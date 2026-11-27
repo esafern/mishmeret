@@ -1,7 +1,10 @@
 # Plan: every tool through the guard - Claude Code's and pi's
 
-DRAFT, for the reviewer's four answers below; its prototype's measure (below) is run on them, then the plan goes to
-girsa-verifier for its one review and the design questions to girsa-architect.
+THE REVIEWER'S ANSWERS (2026-11-27, in mishmeret-builder's pane, each the recommended one): Q1 every tool through the
+hook (`*`); Q2 a tool's owners in `guard.tools` - for the first project, its host's tools the two operators', Chrome's
+and Claude Docs' left to any role; Q3 an unknown Claude Code tool refused (fail closed, as pi); Q4 the in-place edit
+rule for every role, on a file git tracks in a guarded tree. NEXT: the prototype's measure (below) on these; then
+girsa-verifier's one review, the design questions to girsa-architect.
 
 ## The case
 

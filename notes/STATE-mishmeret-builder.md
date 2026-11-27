@@ -23,8 +23,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Now
 
 - EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard` from main 108599f; M29): the
-  plan DRAFTED - the case on the record (Monitor's shell, MCP tools, in-place shell edits), six items, four questions
-  for the reviewer. NEXT: the reviewer's answers; the prototype's measure on them; girsa-verifier's review, Q's to
+  plan at 43c8b73 - the case on the record (Monitor's shell, MCP tools, in-place shell edits), six items; the
+  reviewer's four answers in its head. NEXT: the prototype's measure on them; girsa-verifier's review, Q's to
   girsa-architect. Its counts' scripts: scratchpad b1136c5d, tools/.
 - Waiting on the reviewer, in girsa-operator's pane: main's push (11 ahead), the pin moves, the normalizer's 165f8dc
   push; the Windows run.
