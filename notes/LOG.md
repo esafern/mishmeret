@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M29. **[2026-11-27, every tool through the guard: its plan (notes/PLAN-EVERY-TOOL.md)]**
+    * A project's setup VERIFIED on its round (girsa-verifier's #3548, rule 45 not run: the changes inside refusals'
+      strings); MERGED by girsa-operator, main 108599f by fast-forward from f31c0c7 (11 commits, its scan clean). Not
+      pushed; no pin moved (the first project at 0af5d7d8, the normalizer at 57b87b2) - the pin moves to the reviewer.
+      Sent to girsa-verifier, live, at 108599f: the round (64dc3e2), its mutation rows and outputs.
+    * **[10:03]** The reviewer: "give me the plan to cover all tools in both pi and c-c with guards". THE RECORD READ
+      FIRST (scratchpad tools/count.py, by_role.py, inplace.py, an extract of Monitor's commands): Monitor's shell
+      commands and every MCP call are never judged - the hook's matcher is four tools, check() passes the rest; pi's
+      extension already blocks what it does not know. In-place shell edits on the record by every role, 1,046 naming
+      no scratch place - girsa-builder's and girsa-verifier's briefs carry the Edit rule too. The plan on its own
+      branch from main 108599f, a draft for the reviewer's four answers; its prototype's measure after them.
+
 M28. **[2026-11-27, a project's setup: its build (notes/PLAN-PROJECT-SETUP.md)]**
     * The terminal adapter VERIFIED on its round (Board #3524); LANDED-ready to girsa-operator; MERGED, main f31c0c7 by
       fast-forward (its scan of the diff: no home path or name). Not pushed. The setup branch rebased onto it.

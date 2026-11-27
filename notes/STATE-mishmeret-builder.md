@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main f31c0c7, origin's at it; each verified by girsa-verifier, merged by girsa-operator)
+## Built, on main (main 108599f, origin's f31c0c7; each verified by girsa-verifier, merged by girsa-operator)
 
 - To 2026-11-24 (M01-M19), by the log. 70a6ffe-4715362: a ref judged by the repository (M20). 43a9d97: the Board's
   tab icon (M22). 94cd205: git's reference-transaction hook (M21) - main forward any role's, else the operator's;
@@ -16,26 +16,26 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   the guard reads a script with the `.sh` files it sources, a library's function when called, and keeps WezTerm's
   live panes as tmux's server; notes/terminal-adapter/measure.sh, 22 of 22 on each. Windows the reviewer's own run.
   At the first project's pin bump: its operator-sessions skill's test line names both servers (LOW 1, girsa-operator's).
+- 108599f: a project's setup (PLAN-PROJECT-SETUP; M26, M28) - setup_project.py writes the guard alone into a main clone
+  (`~` paths, a pi role's runner) and prints git's steps; project_shim.py; with no Board the refusals ask the owner
+  (role_guard.BOARD, ask()). Its round 64dc3e2 verified (#3548).
 
 ## Now
 
-- A PROJECT'S SETUP (PLAN-PROJECT-SETUP, branch `builder-project-setup` on main f31c0c7; M26, M28): BUILT at 24bee91 -
-  setup_project.py, project_shim.py, the guard's words with no Board (role_guard.BOARD, ask()); the plan review's
-  MEDIUM 1 taken; 19 red; measured on a copy of the normalizer; rule 45 0/0/0; suite 209. girsa-verifier's check of
-  26589c0 (#3544) NOT YET on LOW 1; its round 64dc3e2 (all but NIT 1) sent. NEXT: its answer by
-  SendMessage (none come: ask it, live); then LANDED-ready, girsa-operator's merge. Measures: scratchpads
-  aa55e80c st/, b1136c5d round/. The normalizer
-  set up by the prototype already (its 165f8dc); norm-builder runs under pi by its line with the pin's pi_guard.ts.
-- Waiting on the reviewer, in girsa-operator's pane: the normalizer's 165f8dc push (its repository public); the
-  Windows run. Main pushed (origin f31c0c7).
+- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard` from main 108599f; M29): the
+  plan DRAFTED - the case on the record (Monitor's shell, MCP tools, in-place shell edits), six items, four questions
+  for the reviewer. NEXT: the reviewer's answers; the prototype's measure on them; girsa-verifier's review, Q's to
+  girsa-architect. Its counts' scripts: scratchpad b1136c5d, tools/.
+- Waiting on the reviewer, in girsa-operator's pane: main's push (11 ahead), the pin moves, the normalizer's 165f8dc
+  push; the Windows run.
 - The first project's pin bump: girsa-operator's, `ref_hook.py --install` run again after it (girsa-verifier's NOTE 1).
 - To resume: `git -C ~/work/mishmeret log --oneline -3`; `git -C ~/work/mishmeret-builder status -sb`; the Board, and a
   watcher on any Board item a piece waits on.
 
 ## Next, in order
 
-1. The setup's build (above). If wanted, a session started by MISHMERET_ROLE with no agent file (measured top-level
-   and nested first).
+1. Every tool through the guard (above). If wanted, a session started by MISHMERET_ROLE with no agent file (measured
+   top-level and nested first).
 2. The move to the names in the first project and Mishmeret itself (every shim, the settings' hook paths, the configs'
    `transcripts`), then the old names' removal once both pins pass - its own piece. The first project's share:
    `.claude/mishmeret.json` 208 times in 107 files, CLAUDE_CODE_AGENT 90 in 39 (girsa-architect, 7501436fb).
