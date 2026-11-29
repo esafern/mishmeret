@@ -23,8 +23,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Now
 
 - EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard` from 108599f; M29, M30): the
-  reviewer's answers and the prototype's measure in the plan's head. NEXT: girsa-verifier's review, girsa-architect's
-  Q-A to Q-D (both live); the build from the prototype, scratchpad 78289493 proto3/ (tools/, r45/ its measure).
+  reviewer's answers and the prototype's measure in the plan's head, a7069c8. NEXT: send girsa-verifier the review
+  and girsa-architect Q-A to Q-D once live (unsent: no session; scratchpad 78289493 unsent.md); the build from its
+  proto3/ (tools/, r45/ the measure).
 - Waiting on the reviewer, in girsa-operator's pane: main's push (11 ahead), the pin moves, the normalizer's 165f8dc
   push; the Windows run.
 - The first project's pin bump: girsa-operator's, `ref_hook.py --install` run again after it (girsa-verifier's NOTE 1).

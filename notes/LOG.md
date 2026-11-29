@@ -25,6 +25,9 @@ M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes
       faults 0. The tool rules 0 of 30,656 and of 702; an unnamed MCP tool refused would cost 46. The hook a Read 33 ms,
       Monitor 47 ms. Into the plan's head, with four design questions for girsa-architect (Q-A to Q-D). The plan's
       Files corrected: guard-measure's rules.py is this branch's (M16 built it; the draft said the operator's).
+    * **[00:42]** Committed a7069c8. NOT SENT: the review request to girsa-verifier and Q-A to Q-D to girsa-architect -
+      SendMessage "No agent named ... is reachable"; ListAgents shows girsa-operator alone (the night's sessions
+      closed). Their texts in the scratchpad's unsent.md; each sent when its session is live.
 
 M29. **[2026-11-27, every tool through the guard: its plan (notes/PLAN-EVERY-TOOL.md)]**
     * A project's setup VERIFIED on its round (girsa-verifier's #3548, rule 45 not run: the changes inside refusals'
