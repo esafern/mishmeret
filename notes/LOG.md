@@ -3,6 +3,29 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
+    * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627
+      distinct commands by project, Monitor's 223 + 1. The prototype in scratch copies of `mishmeret/` (proto/,
+      proto2/), the branch the plan alone until its review.
+    * LIVE, Claude Code 2.1.332 (`claude -p --model haiku`, a placeholder project, the matcher `*`, an MCP server of
+      its own): ToolSearch, Read, the MCP tool and Monitor each reached the hook; with the hook refusing Monitor and
+      MCP, neither ran (the server logged no call, Monitor's file not made) and Read did - the state, not the report.
+    * THE RECORD FOUND TWO FLAWS in the first prototype's in-place rule: a name with a loop variable in a scratch
+      folder the command sets (`$S/x$i.txt`) was judged by the cwd, a worktree (3 rows, 2 commands); and a redirect's
+      word was read as a file. Both fixed in proto2; the new side run again.
+    * **[00:08]** On proto2: Mishmeret 8 newly refused (5 distinct commands, every one an in-place edit of this
+      builder's own notes - the slips the log records), the normalizer 12 as its operator, each an in-place edit of a
+      tracked file; Monitor's 224: the Bash rules refuse 2, as main's, the in-place rule none; faults 0. The first
+      project's run going.
+    * The first project on proto2: 1,110 newly refused by each one's role, 75 of them "cannot name" - read whole: most
+      a `for f in LIST` loop, many scrubbing scratch files, and an assignment PREFIX took into the match (`S=<scratch>`
+      on the line before) not read. Proto3 reads both and `${S:?}`: 75 to 7.
+    * **[00:40]** On proto3 (each count from compare.py and classify.py on screen): the first project 956 / 1,053 /
+      1,097 (its builder / its operator / each one's role), Mishmeret 8, the normalizer 7 / 12 / 4; newly let through 0,
+      faults 0. The tool rules 0 of 30,656 and of 702; an unnamed MCP tool refused would cost 46. The hook a Read 33 ms,
+      Monitor 47 ms. Into the plan's head, with four design questions for girsa-architect (Q-A to Q-D). The plan's
+      Files corrected: guard-measure's rules.py is this branch's (M16 built it; the draft said the operator's).
+
 M29. **[2026-11-27, every tool through the guard: its plan (notes/PLAN-EVERY-TOOL.md)]**
     * A project's setup VERIFIED on its round (girsa-verifier's #3548, rule 45 not run: the changes inside refusals'
       strings); MERGED by girsa-operator, main 108599f by fast-forward from f31c0c7 (11 commits, its scan clean). Not
