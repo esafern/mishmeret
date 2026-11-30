@@ -4,3 +4,12 @@
 # builder starts in the main clone, so its own edit there would reach main only through this check.
 mishmeret-builder may *
 mishmeret-builder not .claude/*
+# Mishmeret's own operator, verifier and architect (notes/PLAN-RELATIONSHIPS.md, step 3): the operator's the whole tree;
+# the verifier its reviews, the architect its answers and notebook, each its own state and log
+mishmeret-operator may *
+mishmeret-verifier may notes/reviews/*
+mishmeret-verifier may notes/STATE-mishmeret-verifier.md
+mishmeret-verifier may notes/LOG-mishmeret-verifier.md
+mishmeret-architect may notes/design/*
+mishmeret-architect may notes/STATE-mishmeret-architect.md
+mishmeret-architect may notes/LOG-mishmeret-architect.md

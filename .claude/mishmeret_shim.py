@@ -92,3 +92,24 @@ def stand_in(name, old, module, kind):
     except Exception:
         _fail(old, kind, traceback.format_exc().strip())
     sys.exit(0)
+
+
+def main(argv):
+    """`--sh NAME OLD ARGS...`: the shell script NAME of the tree, run by /bin/bash with ARGS, after the same checks - the
+    root's agents.sh and agents-morning.sh (notes/PLAN-RELATIONSHIPS.md step 3: the watch runs `<root>/agents.sh
+    --watch`; girsa-verifier's NOTE 2 on step 2). As the first project's own shim does it."""
+    if len(argv) < 3 or argv[0] != "--sh":
+        print("usage: mishmeret_shim.py --sh NAME OLD [ARGS...]", file=sys.stderr)
+        return 2
+    script, old = argv[1], argv[2]
+    try:
+        pkg = _prepare(old, "command")
+    except Missing as e:
+        _fail(old, "command", str(e))
+    except Exception:
+        _fail(old, "command", "Mishmeret could not be found: " + traceback.format_exc().strip())
+    os.execv("/bin/bash", ["/bin/bash", os.path.join(pkg, script)] + argv[3:])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
