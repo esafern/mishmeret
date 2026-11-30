@@ -226,8 +226,9 @@ Finished sessions list keeps each end without the sentence, marked. Whether a ro
 is read from the start rows. A session that said nothing (the one `/clear` leaves between a finish and its `/exit`) is
 left out.
 
-Its costs: two hook runs a session; a project's settings that do not name the two events write no rows, so its
-corners keep a finished session's summary until a session runs again. Measured on Claude Code 2.1.332 (macOS): every
+Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
+finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
+bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin. Measured on Claude Code 2.1.332 (macOS): every
 end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role
 runs no Claude Code hook: its sessions are not recorded.
 

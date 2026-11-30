@@ -62,8 +62,12 @@ def session(data, sid, event):
         return
     path = data.get("transcript_path")
     said = role_usage.said_closing(path) if path and os.path.exists(path) else None
-    last = None if said else (role_usage.last_words(path) if path else "")[-board.LAST_WORDS:]
-    board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=last)
+    words = "" if said or not path else role_usage.last_words(path)
+    last = words[-board.LAST_WORDS:]
+    # from a word's start (girsa-verifier's NIT 1 on 9b93924): a cut inside a word drops that word's end
+    if len(words) > board.LAST_WORDS and not words[-board.LAST_WORDS - 1].isspace() and len(last.split(None, 1)) > 1:
+        last = last.split(None, 1)[1]
+    board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=None if said else last)
 
 
 if __name__ == "__main__":

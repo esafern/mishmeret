@@ -124,6 +124,39 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       branch's: Mishmeret's own `.claude/settings.json` (the two events) moves with the pin bump - the old pin's hook
       would take SessionStart as a prompt's event. A SLIP: the `not-started` subcommand went into board.py by a
       Python replace, not the Edit tool (the brief's rule); the diff read, three hunks as meant; the Edit tool since.
+    * COMMITTED 9b93924 (code; its gate 81 passed, the lane check PASS). **[20:54]** THE LIVE RUN (the scratch's live1/:
+      a placeholder project, its role ex-verifier by `--agents`, this branch's board_hook.py on the two events, a
+      private tmux server): start (startup, woken "message #1"); `/clear` - its end (clear) and the next start
+      (clear); `/exit` (prompt_input_exit); a second session's pane killed (other) - 6 rows, as the tests have them.
+      Each session said nothing (no prompt, no model call), so last words were not run live: the tests' transcripts
+      hold them. The server killed; no live- session left (`claude agents`, pgrep 1).
+    * SENT girsa-verifier step 1's check at 9b93924 (the scratch's mut1/ and live1/, what was not done, the slip).
+      THE SCRATCH PAGE: this branch's server on port 8460, a copy of the first project's config (the page draws only its
+      roles) with a scratch Board of placeholder rows and a stub `claude` (no role live) - each corner as designed
+      (read from /api/board). SENT girsa-ui-steward the port. **[20:56]** ITS SHOTS (1864x1033 and 1229x673, 2x,
+      light and dark; its scratch's board-9b93924/): as asked; ONE CHANGE - at 1229 the muted reason is cut before its
+      why: "Not restarted: ..." short forms, the full sentence in the title. Its (a): a gone session listed in Finished
+      sessions too, "gone, no end recorded", marked; its (b): the list's times 12-hour with seconds (toLocaleString)
+      against the corners' 20:34 - when() at its next touch. Both and the change into step 1's one round with
+      girsa-verifier's findings; SENT it so. The branch `builder-relationships-2` from 9b93924 for step 2.
+      girsa-ui-steward, after: whole phrases for my two whys ("its prompt could not be read", "its pane is not
+      agents.sh's").
+    * STEP 2 BUILT on `builder-relationships-2` (d5247f7, its gate 139 passed; not yet sent): config's `on_call`,
+      role_usage's `last_work_end` (a KEEPALIVE's turn skipped) and `request_means`, board.py `due`, `means` (kept a
+      day), `role_limit`, `finishes_at`, the start row's `limit`; agents.sh one start (`start_bounded`) for --next,
+      `--watch` and a role by name, the morning start leaving on-call roles down; `agents-morning.sh --install-watch`;
+      the page's "Idle · finishes at" and Start (/api/start). FOUND: the page's script is rendered per project
+      (`_rendered`: one prefix, every spot counted) - girsa-ui-steward's aside answered there; a second `girsa-${short}`
+      failed that count. MUTATIONS (mut2/): 34 of 34 RED, after four cases added for rules no test could see (an old
+      answer, the mean's 12 hours and its ping, today's mean kept, the watch standing down for a finish, a busy pane, a
+      first start). The suite 223 before them. A SECOND SLIP: the watch's test was appended to test_sessions.py by a
+      shell heredoc, not the Edit tool; the Edit tool since.
+    * **[21:19]** girsa-verifier #3784: step 1 at 9b93924 VERIFIED, LOW 1, NIT 1, NOTEs 1-2 (in the plan's head). THE
+      ROUND on `builder-relationships`: LOW 1 the README (no start rows, the summary stays for good; the two events in
+      the pin bump's commit); NIT 1 the last words from a word's start (a cut on a word's start keeps it); girsa-ui-steward's
+      short whys with the sentence in the title, and a gone session in Finished sessions; NOTE 2 and the step 3 line
+      on the page in the plan. MUTATIONS: the round's 8 (mut3/) RED; step 1's 23 again - 17 RED, 5 moved by the round
+      (mut1/moved.json) RED, the 23rd the line deleted before. The suite 213.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

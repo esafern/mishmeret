@@ -198,8 +198,8 @@ function drawNoCorner() {
 // A FINISHED ROLE NOT STARTED AGAIN (notes/PLAN-RELATIONSHIPS.md step 1; girsa-ui-steward's look): why, muted where
 // .tele sits - with the amber .stall outline when it needs a hand
 const notStarted = e => e && e.kind === "not-started"
-  ? (e.hand ? `<span class="stall" title="Not started again: ${esc(e.words)}">Not started again: ${esc(e.words)}</span>`
-            : `<div class="tele"><span title="Not started again: ${esc(e.words)}">Not started again: ${esc(e.words)}</span></div>`) : "";
+  ? (e.hand ? `<span class="stall" title="Not restarted: ${esc(e.sentence)}">Not restarted: ${esc(e.words)}</span>`
+            : `<div class="tele"><span title="Not restarted: ${esc(e.sentence)}">Not restarted: ${esc(e.words)}</span></div>`) : "";
 function corner(short) {
   const r = data.roles["girsa-" + short] || {}, wide = short === "builder";
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
@@ -314,8 +314,8 @@ function draw() {
     document.getElementById("toggle").textContent = "Back";
     document.getElementById("deftoggle").hidden = true; document.getElementById("qatoggle").hidden = false;
     document.getElementById("qlist").innerHTML = lands.map(l => `<div class="qa landing" style="--role:${ROLE_VAR(l.role)}">
-      <div class="head"><span class="role">${esc(l.role)}</span>${l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}</div>
-      <div class="sum" dir="auto">${l.unfinished ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary)}</div></div>`).join("");
+      <div class="head"><span class="role">${esc(l.role)}</span>${l.gone ? `<span>last seen ${esc(when(l.ts))}</span><span class="nofin">gone, no end recorded</span>` : l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}</div>
+      <div class="sum" dir="auto">${l.unfinished && l.summary ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary)}</div></div>`).join("");
     return;
   }
   if (showVisitors) {
@@ -733,13 +733,26 @@ def visitors():
         return {"error": f"{path} could not be read: {e}"}
 
 
-def unfinished(events):
-    """Each session that ended without its finish sentence, as a row of the Finished sessions list: marked, its last
-    words in the summary's place (girsa-ui-steward's look, notes/PLAN-RELATIONSHIPS.md step 1)."""
-    return [{"role": e["role"], "ts": e["ts"], "session": e.get("session"), "summary": e.get("last", ""),
-             "unfinished": True}
-            for role in board.ROLES for e in board.session_rows(role, events)
-            if e["event"] == "end" and not e.get("said")]
+def unfinished(events, live):
+    """Each session that ended without its finish sentence, and each gone with no end recorded (its session not live,
+    a minute after its start), as a row of the Finished sessions list: marked, its last words in the summary's place
+    (girsa-ui-steward's look and its (a) on 9b93924's shots: "so I know the role started worked and left" - the list is
+    where the reviewer looks back)."""
+    out = []
+    for role in board.ROLES:
+        rows = board.session_rows(role, events)
+        ends = {e.get("session") for e in rows if e["event"] == "end"}
+        for e in rows:
+            if e["event"] == "end" and not e.get("said"):
+                out.append({"role": role, "ts": e["ts"], "session": e.get("session"), "summary": e.get("last", ""),
+                            "unfinished": True})
+            elif e["event"] == "start" and e.get("session") not in ends \
+                    and e.get("session") != (live.get(role) or {}).get("session_id"):
+                seen = board.gone_since(e)
+                if seen:
+                    out.append({"role": role, "ts": seen, "session": e.get("session"), "summary": "",
+                                "unfinished": True, "gone": True})
+    return out
 
 
 def board_view():
@@ -780,7 +793,8 @@ def board_view():
     held = board.held(events)
     return {"roles": roles, "items": items, "plans": board.plans(events), "held": held, "quiet": quiet(roles, live, its, held),
             "qa": list(board.qas(events).values()),
-            "landings": sorted([with_facts(l) for l in board.landings(events)] + unfinished(events), key=lambda l: l["ts"]),
+            "landings": sorted([with_facts(l) for l in board.landings(events)] + unfinished(events, live),
+                               key=lambda l: l["ts"]),
             # a role with no corner shows its open messages elsewhere on the page (message #14, the reviewer: "give
             # demo op a mailbox counter")
             "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False) if roles[r]["unacted"]},

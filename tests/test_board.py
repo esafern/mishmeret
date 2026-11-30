@@ -1255,17 +1255,27 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
     assert bs.board_view()["roles"]["ex-verifier"]["shown"] == "working", "live: its own state"
     # THE END WITHOUT ITS SENTENCE: its reason and last words (the last 300 characters); the corner LEFT, waiting for
     # the reviewer, and in the Finished sessions list, marked
-    words = "x" * 50 + "I found nothing to do here, so I stop. " + "y" * 280
+    # ...from a word's start (girsa-verifier's NIT 1 on 9b93924): the last 300 characters fall inside a word, whose end
+    # is dropped; a cut that falls on a word's start keeps it
+    words = "Reading the brief." + " abcdefghij" * 40 + " I found nothing to do here, so I stop."
+    assert not words[-bd.LAST_WORDS - 1].isspace(), "the cut falls inside a word"
+    tail = words[-bd.LAST_WORDS:].split(None, 1)[1]
     rows = hook(session_id="a1", hook_event_name="SessionEnd", reason="prompt_input_exit", agent_type="ex-verifier",
                 transcript_path=transcript("a1", "Reading the brief.", words))
     assert rows[-1]["event"] == "end" and rows[-1]["reason"] == "prompt_input_exit" and "said" not in rows[-1]
-    assert rows[-1]["last"] == words[-bd.LAST_WORDS:] and len(rows[-1]["last"]) == 300
+    assert rows[-1]["last"] == tail and tail.startswith("abcdefghij ") and len(tail) < 300, rows[-1]["last"]
+    whole = "w" * 9 + " " + "a" * 150 + " " + "b" * 149    # the cut falls on a word's start: "aaa..." kept
+    assert whole[-bd.LAST_WORDS - 1] == " "
+    rows2 = hook(session_id="w1", hook_event_name="SessionEnd", reason="other", agent_type="ex-architect",
+                 transcript_path=transcript("w1", whole))
+    assert rows2[-1]["last"] == whole[-300:], rows2[-1]["last"]
     del live["ex-verifier"]
     view = bs.board_view()
     r = view["roles"]["ex-verifier"]
     assert r["shown"] == "ended" and r["shown_words"] == f"Left {rows[-1]['ts'][11:16]} without finishing", r
-    assert r["ended"]["last"] == words[-300:] and r["landing"] is None
-    assert [(l["role"], l.get("unfinished"), l["summary"]) for l in view["landings"]] == [("ex-verifier", True, words[-300:])]
+    assert r["ended"]["last"] == tail and r["landing"] is None
+    assert [(l["role"], l.get("unfinished"), l["summary"]) for l in view["landings"] if l["role"] == "ex-verifier"] \
+        == [("ex-verifier", True, tail)]
     # NOT "NOTHING IS MOVING" while it is the reviewer's to see: a live role's transcript an hour still, nothing else
     tx = tmp_path / "tx"
     tx.mkdir()
@@ -1289,9 +1299,16 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
     r = bs.board_view()["roles"]["ex-verifier"]
     assert r["ended"] is None and r["shown"] == "idle", "live: no state of its leaving"
     del live["ex-verifier"]
-    r = bs.board_view()["roles"]["ex-verifier"]
+    view = bs.board_view()
+    r = view["roles"]["ex-verifier"]
     assert r["shown"] == "ended" and r["shown_words"].startswith("Gone since ") and r["shown_words"].endswith(
         ", no end recorded"), r
+    # ...and in the Finished sessions list, last seen (girsa-ui-steward's (a) on 9b93924's shots)
+    gone = [l for l in view["landings"] if l.get("gone")]
+    assert [(l["role"], l["session"], bd._when(l["ts"]).timestamp()) for l in gone] == [("ex-verifier", "a2", seen)]
+    live["ex-verifier"] = {"status": "idle", "last_prompt": None, "session_id": "a2"}
+    assert not [l for l in bs.board_view()["landings"] if l.get("gone")], "its session live: not gone"
+    del live["ex-verifier"]
     # A FINISH: the sentence read, no last words; then the empty session /clear leaves and its /exit - none unfinished
     rows = hook(session_id="a2", hook_event_name="SessionEnd", reason="clear", agent_type="ex-verifier",
                 transcript_path=transcript("a2", "Done.\n\nThe session is ready to clear and exit."))
@@ -1302,19 +1319,24 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
     assert [e["session"] for e in bd.session_rows("ex-verifier")] == ["a1", "a1", "a2", "a2"], "a3 said nothing"
     assert bd.ended("ex-verifier") is None
     assert bs.board_view()["roles"]["ex-verifier"]["shown"] == "not-running"
+    assert not [l for l in bs.board_view()["landings"] if l.get("gone")], "a2 ended: not gone"
     # NOT STARTED AGAIN: why, beside the Finished - muted, or needing a hand; an unknown why refused
     bd.landed("ex-verifier", "- checked X", "a2")
     for why, hand in (("twice", False), ("words", True)):
         assert bd.main(["not-started", "--role", "ex-verifier", "--why", why]) == 0
         r = bs.board_view()["roles"]["ex-verifier"]
         assert r["shown"] == "landed" and r["ended"]["kind"] == "not-started" and r["ended"]["hand"] is hand, r
-        assert r["ended"]["words"] == bd.NOT_STARTED[why][0]
+        assert (r["ended"]["words"], r["ended"]["sentence"]) == bd.NOT_STARTED[why][:2]
+    # THE WORDS FIT (girsa-ui-steward, on 9b93924's shots: at 1229 wide about 45 characters beside "Finished 20:34")
+    assert all(len("Not restarted: " + w) <= 45 for w, _, _ in bd.NOT_STARTED.values()), bd.NOT_STARTED
     with pytest.raises(ValueError, match="--why is one of"):
         bd.session_event("ex-verifier", "not-started", why="bored")
     page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
     assert '["ended", "Ended without finishing"]' in page and "--st-ended:var(--st-waiting-reviewer)" in page
-    assert 'row("Last words", (r.ended || {}).last)' in page and "Not started again: ${esc(e.words)}" in page
+    assert 'row("Last words", (r.ended || {}).last)' in page and 'title="Not restarted: ${esc(e.sentence)}">Not ' \
+        'restarted: ${esc(e.words)}' in page
     assert '<span class="nofin">no finish sentence</span>' in page and 'Last words: </span>' in page
+    assert '<span class="nofin">gone, no end recorded</span>' in page
 
 
 def test_the_board_shows_a_role_idle_once_its_turn_ended_and_a_keepalive_refreshes_its_corner(tmp_path, monkeypatch):

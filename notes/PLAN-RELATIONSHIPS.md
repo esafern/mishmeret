@@ -92,9 +92,18 @@ start row. girsa-verifier #3782: READY ONCE REVISED on MEDIUM 2 - the `with` fin
 (a verifier finished mid-check after the builder's handover): taken, every finish idle with no unacted message. NOTE 4
 - the mean's read took 17 s: kept once a day. Its correction: #3781's per-role split keyed on each period's own role,
 which idle.py leaves None until the transcript's role record is read; by the transcript's role the plan's were right.
-girsa-ui-steward's look for steps 1 and 2: in the steps. Its aside: the page's script reads `"girsa-" + short`, draws
-`girsa-${short}` and strips `^girsa-` (board_server.py:159, :194, :197, :269-270) - Mishmeret's own page cannot draw its
-roles; made general in step 3.
+girsa-ui-steward's look for steps 1 and 2: in the steps. Its aside - the page's script reads `"girsa-" + short`, draws
+`girsa-${short}` and strips `^girsa-` - is answered by the server: board_server.py's `_rendered` writes each project's
+prefix, name, colours and order into the template at its start, every spot counted (found building step 2: a second
+`girsa-${short}` failed that count). A project's roles need one prefix and their short names; Mishmeret's have them.
+
+STEP 1'S CHECK (girsa-verifier #3784, 9b93924): VERIFIED - 22 RED re-run, the case through the served path. LOW 1: with
+no SessionStart row a finished summary stays on its corner for good (the README had said "until a session runs
+again"): the README says so, and each project's pin bump brings the two events to its settings in the same commit.
+NIT 1: the last words cut mid-word - from a word's start. NOTE 1: an unreadable `claude agents` reads every started
+role Gone (no change asked). NOTE 2: setup_project.py writes no Board hook - not this plan's file. girsa-ui-steward's
+shots of 9b93924: the reasons shortened to fit at 1229 wide, the whole sentence in the title; a gone session listed in
+Finished sessions too. The round: step 1's.
 
 ## The change - five steps, one plan, each step landing on its own
 
@@ -219,8 +228,8 @@ STEP 5. THE FIRST PROJECT HOLDS MISHMERET AND THE NORMALIZER FOREIGN.
   mishmeret/agents-morning.sh: `--install-watch`, `--remove-watch`.
 - mishmeret/config.py: `roles[].on_call`, `projects` (both OPTIONAL), the raw read of another project's config.
   mishmeret/role_guard.py: the foreign rule.
-- mishmeret/setup_project.py: the settings' SessionStart and SessionEnd hooks. mishmeret/skills/mishmeret-push-and-pin:
-  the pin made at each landing by its checkout's operator.
+- mishmeret/skills/mishmeret-push-and-pin: the pin made at each landing by its checkout's operator. (setup_project.py
+  writes the guard alone, no Board hook: a project's two SessionStart/SessionEnd lines come with its pin bump.)
 - README.md, LESSONS.md (the rule); notes/BRIEF-mishmeret-builder.md; notes/BRIEF-mishmeret-<role>.md (three).
 - The operator's lane, on the reviewer's words: `.claude/settings.json` (the hooks), `.claude/mishmeret.json` (the
   roles, `projects`), `.claude/agents/` (three), `.claude/lanes.txt`.

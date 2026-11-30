@@ -588,13 +588,17 @@ def started_since(role, landing, events=None):
 # (board_hook.py), and a finished role that agents.sh --next did not start again - each a row of its own
 SESSION_EVENTS = ("start", "end", "not-started")
 LAST_WORDS = 300
-# why agents.sh --next did not start a finished role again (its `tell`): the words, and whether it needs a hand
-NOT_STARTED = {"night": ("a night run is going", False),
-               "twice": ("it finished again within 10 minutes", False),
-               "words": ("words are typed in its prompt", True),
-               "prompt": ("its prompt could not be read", True),
-               "shell": ("its pane is not back at the shell", True),
-               "pane": ("its pane was not made by agents.sh", True)}
+# why agents.sh --next did not start a finished role again (its `tell`): the corner's words - short, so the why fits
+# beside "Finished 20:34" at the reviewer's smaller window (girsa-ui-steward, on 9b93924's shots) - the whole sentence
+# for its title, and whether it needs a hand
+NOT_STARTED = {"night": ("a night run is going", "a night run is going: that run closes it and starts nothing", False),
+               "twice": ("finished twice in 10 min", "it finished again within ten minutes of being started", False),
+               "words": ("words typed in its prompt", "words are standing in its prompt: nothing was typed over them",
+                         True),
+               "prompt": ("its prompt could not be read", "its prompt could not be read: nothing was typed", True),
+               "shell": ("its pane is not at the shell", "its pane was not back at its shell a minute after /exit",
+                         True),
+               "pane": ("its pane is not agents.sh's", "its pane was not made by agents.sh: nothing was typed", True)}
 
 
 def session_event(role, event, session=None, **fields):
@@ -637,15 +641,22 @@ def ended(role, events=None, now=None):
     if e["event"] == "end":
         return None if e.get("said") else {"kind": "left", "ts": e["ts"], "last": e.get("last", "")}
     if e["event"] == "start":
-        started = _when(e["ts"])
-        if started and (now or time.time()) - started.timestamp() < GONE_AFTER:
-            return None
-        seen = (session_record(e.get("session")).get("seen_at") or 0) if e.get("session") else 0
-        ts = datetime.fromtimestamp(seen).astimezone().isoformat(timespec="seconds") \
-            if started and seen > started.timestamp() else e["ts"]
-        return {"kind": "gone", "ts": ts, "last": ""}
-    words, hand = NOT_STARTED.get(e.get("why"), (e.get("why") or "", True))
-    return {"kind": "not-started", "ts": e["ts"], "why": e.get("why"), "words": words, "hand": hand}
+        ts = gone_since(e, now)
+        return {"kind": "gone", "ts": ts, "last": ""} if ts else None
+    words, sentence, hand = NOT_STARTED.get(e.get("why"), (e.get("why") or "", e.get("why") or "", True))
+    return {"kind": "not-started", "ts": e["ts"], "why": e.get("why"), "words": words, "sentence": sentence,
+            "hand": hand}
+
+
+def gone_since(start, now=None):
+    """A start row with no end, its session not live (the caller's to know): when it was last seen - the status line's
+    sight of it when later than the start - or None while it is younger than GONE_AFTER."""
+    started = _when(start["ts"])
+    if started and (now or time.time()) - started.timestamp() < GONE_AFTER:
+        return None
+    seen = (session_record(start.get("session")).get("seen_at") or 0) if start.get("session") else 0
+    return datetime.fromtimestamp(seen).astimezone().isoformat(timespec="seconds") \
+        if started and seen > started.timestamp() else start["ts"]
 
 
 def qa_more(number, role, answer_text, question="", links=()):
