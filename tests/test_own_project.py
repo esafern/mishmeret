@@ -26,6 +26,77 @@ def test_the_projects_own_config_loads(monkeypatch):
     assert os.path.isfile(os.path.join(ROOT, cfg["land"]["lane_check"]))
 
 
+def test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log(monkeypatch):
+    """notes/PLAN-RELATIONSHIPS.md step 3: Mishmeret's own operator, verifier and architect beside its builder - each
+    role of its config has a pane and a corner, an agent file whose first prompt reads its brief, a brief whose start
+    reads name its state file, and the state and log files themselves; the start reads' logs exist; each worktree the
+    config names is its role's alone; the main clone and its pins stay the operator's."""
+    monkeypatch.setenv("MISHMERET_CONFIG", os.path.join(ROOT, ".claude", "mishmeret.json"))
+    config._LOADED.clear()
+    try:
+        cfg = config.load()
+    finally:
+        config._LOADED.clear()
+    names = [r["name"] for r in cfg["roles"]]
+    assert names == ["mishmeret-builder", "mishmeret-operator", "mishmeret-verifier", "mishmeret-architect"], names
+    assert all(r["tmux"] and r["corner"] for r in cfg["roles"])
+    assert sorted(cfg["page_order"]) == sorted(r["short"] for r in cfg["roles"])
+    for role in names:
+        agent = open(os.path.join(ROOT, ".claude", "agents", role + ".md"), encoding="utf-8").read()
+        brief = f"notes/BRIEF-{role}.md"
+        assert f"name: {role}\n" in agent and f"initialPrompt: \"Read `{brief}` in full" in agent, role
+        text = open(os.path.join(ROOT, brief), encoding="utf-8").read()
+        assert f"START READS: notes/STATE-{role}.md, README.md, LESSONS.md" in text, role
+        assert os.path.isfile(os.path.join(ROOT, "notes", f"STATE-{role}.md")), role
+        assert len(open(os.path.join(ROOT, "notes", f"STATE-{role}.md"), encoding="utf-8").read().encode()) <= \
+            cfg["sizes"]["state_limit"], role
+    for log in cfg["start_reads"]["logs"]:
+        assert os.path.isfile(os.path.join(ROOT, log)), log
+    worktrees = [w for r in cfg["roles"] for w in r.get("worktrees", [])]
+    assert len(worktrees) == len(set(worktrees)) == 3 and "~/work/mishmeret" not in worktrees, worktrees
+
+
+def test_the_roots_scripts_run_the_pinned_trees_through_the_shim(tmp_path):
+    """notes/PLAN-RELATIONSHIPS.md step 3 (girsa-verifier's NOTE 2 on step 2: the watch runs `<root>/agents.sh
+    --watch`): the root's agents.sh and agents-morning.sh exec `.claude/mishmeret_shim.py --sh NAME OLD ARGS...`, which
+    runs the tree's script of that name with the arguments, this project's config set by the shim - here a placeholder
+    tree named by MISHMERET_TREE, as a command may; without --sh, its usage and 2."""
+    for name in ("agents.sh", "agents-morning.sh"):
+        text = open(os.path.join(ROOT, name), encoding="utf-8").read()
+        assert f'.claude/mishmeret_shim.py" --sh {name} {name} "$@"' in text, name
+    (tmp_path / "mishmeret").mkdir()
+    (tmp_path / "mishmeret" / "agents.sh").write_text('echo "ran $* with $MISHMERET_CONFIG as $MISHMERET_AS"\n',
+                                                       encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}
+    run = subprocess.run(["bash", os.path.join(ROOT, "agents.sh"), "--watch", "x"], capture_output=True, text=True,
+                         env=dict(env, MISHMERET_TREE=str(tmp_path)))
+    assert run.returncode == 0 and run.stdout.strip() == \
+        f"ran --watch x with {os.path.join(ROOT, '.claude', 'mishmeret.json')} as agents.sh", (run.stdout, run.stderr)
+    usage = subprocess.run([sys.executable, os.path.join(ROOT, ".claude", "mishmeret_shim.py")], capture_output=True,
+                           text=True, env=env)
+    assert usage.returncode == 2 and "usage: mishmeret_shim.py --sh NAME OLD" in usage.stderr
+
+
+def test_the_lanes_give_each_role_its_own_files(staged):
+    """notes/PLAN-RELATIONSHIPS.md step 3: the operator the whole tree, `.claude/` too; the verifier its reviews, the
+    architect its answers and notebook, each its own state and log, and nothing else."""
+    stage, check, _ = staged
+    stage(".claude/settings.json")
+    assert check("mishmeret-operator")[0] == 0
+    for role in ("mishmeret-verifier", "mishmeret-architect"):
+        rc, out = check(role)
+        assert rc == 1 and ".claude/settings.json" in out, (role, "not .claude/")
+    subprocess.run(["git", "-C", str(staged[2]), "rm", "-q", "--cached", ".claude/settings.json"], check=True)
+    for role, mine, own in (("mishmeret-verifier", "notes/reviews/a-piece.md", "notes/STATE-mishmeret-verifier.md"),
+                            ("mishmeret-architect", "notes/design/a-piece.md", "notes/LOG-mishmeret-architect.md")):
+        stage(mine)
+        stage(own)
+        assert check(role)[0] == 0, role
+        stage("mishmeret/board.py")
+        assert check(role)[0] == 1, (role, "no code")
+        subprocess.run(["git", "-C", str(staged[2]), "rm", "-q", "--cached", "mishmeret/board.py", mine, own], check=True)
+
+
 @pytest.fixture
 def staged(tmp_path):
     """A placeholder repository with this project's lane check and table; returns (stage(path, text), check(*args))."""

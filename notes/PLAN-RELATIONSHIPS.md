@@ -158,15 +158,22 @@ STEP 2. EACH ROLE STARTED AND FINISHED BY ITS OWN POLICY (the reviewer's Q3; eve
   finished role. Its night run is unchanged.
 
 STEP 3. MISHMERET'S OWN ROLES.
-- Its config: mishmeret-builder (its worktree, `{"idle": 120}`), mishmeret-operator (the main clone ~/work/mishmeret:
-  lands, pushes on the reviewer's word, pins main's new head at each landing - D5), mishmeret-verifier (its worktree
-  ~/work/mishmeret-verifier, with the builder), mishmeret-architect (~/work/mishmeret-architect, its mean), each with a
-  pane in Mishmeret's tmux session. `land.verifier` is mishmeret-verifier already.
+- Its config: mishmeret-builder (its worktree, `{"idle": 7200}`), mishmeret-operator (the main clone ~/work/mishmeret:
+  pushes on the reviewer's word, pins main's new head at each landing - D5 - and moves Mishmeret's own pin),
+  mishmeret-verifier (its worktree ~/work/mishmeret-verifier, with the builder), mishmeret-architect
+  (~/work/mishmeret-architect, its mean), each with a pane in Mishmeret's tmux session. `land.verifier` is
+  mishmeret-verifier already. A LANDING IS ITS OWN ROLE'S (found building this step): under Mishmeret's own guard a
+  landing `git merge` in the main clone is refused to every role, the operator too, and `land.py land ROLE` runs from
+  the landing role's worktree - so the builder lands its verified piece, as the first project's builder does, and the
+  operator makes the pin of main's new head after it. The roles' `on_call` lines come in the commit that moves
+  Mishmeret's own pin to step 2's merge (girsa-verifier's NOTE 1 on step 2: the pin read before then refuses the
+  key); the root's `agents.sh` and `agents-morning.sh` shims for the watch (its NOTE 2), through the shim's `--sh`.
 - Their agent files (`.claude/agents/`), briefs (`notes/BRIEF-mishmeret-<role>.md`, each from the first project's
   brief for the same role, its particulars left out) and lane rows (`.claude/lanes.txt`). `.claude/` is the operator's
   lane: its files go in on the reviewer's words (M16's 5bccb49), until mishmeret-operator exists to commit them.
 - The builder's brief: the plan's review and the check to mishmeret-verifier, design questions to mishmeret-architect,
-  LANDED-READY to mishmeret-operator; the page's look still girsa-ui-steward's, asked by step 4's channel.
+  its own landing through land.py and the word to mishmeret-operator; the page's look still girsa-ui-steward's, asked
+  live until step 4's channel.
 - THE FIRST PROJECT'S SIDE, for its owners (girsa-verifier's NOTE 2), each its own commit: girsa-verifier's brief (its
   rule 81's copies, and Mishmeret's checks no longer its own); girsa-operator's (Mishmeret's merges, pushes and pins
   no longer its own); girsa-architect's (Mishmeret's design answers); its roles' lanes (roles/LANES.md).

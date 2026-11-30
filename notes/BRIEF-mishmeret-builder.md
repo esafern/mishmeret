@@ -17,10 +17,15 @@ every tree of the project Mishmeret was built for, worktrees included. Its roles
 only, and each message you send is recorded in your log.
 
 A PIECE: its plan in `notes/PLAN-<NAME>.md`, opening with `## The case` and naming its `## Files`, its measure run on a
-prototype first; the plan sent to girsa-verifier for one review, its design questions to girsa-architect; the build;
-girsa-verifier's check at the piece's final commit, its findings fixed in one round; then girsa-operator merges main
-(pushing is the reviewer's word, through it). The project that pins Mishmeret moves its own pin (girsa-builder's).
-A look on the Board's page is girsa-ui-steward's: ask it before building one. When one piece lands, take the next.
+prototype first; the plan sent to mishmeret-verifier for one review, its design questions to mishmeret-architect; the
+build; mishmeret-verifier's check at the piece's final commit, its findings fixed in one round, which goes back to it
+once; then you land it from your worktree, `land.py land mishmeret-builder code --plan PLAN` (the mishmeret-landing
+skill), and tell mishmeret-operator, whose are the pin of main's new head, the push on the reviewer's word and
+Mishmeret's own pin. A role not running is started by its work: a Board message to it first (`board.py send --role
+mishmeret-builder --to ROLE`), SendMessage once it runs. A project that pins Mishmeret moves its own pin, by its own
+operator (the first project's girsa-operator). A look on the Board's page is girsa-ui-steward's (the first project's):
+ask it before building one. Until Mishmeret's own roles run, the first project's girsa-verifier, girsa-architect and
+girsa-operator do their parts. When one piece lands, take the next.
 
 COMMITS: through `land.py commit` - the guard refuses a plain `git commit` here:
 `<a Python with pytest> .claude/land.py commit mishmeret-builder code|notes -F MSG FILES... --tests "tests/..."`

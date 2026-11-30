@@ -212,6 +212,20 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       `git merge --ff-only` in the main clone is refused (measure 3's probe of Mishmeret's guard) - so the builder lands
       its own verified piece, as in the first project, and the operator's part is the pin at each landing (D5), the
       push on the reviewer's word, Mishmeret's own pin and the Board. The plan's step 3 line "lands" to be corrected.
+    * girsa-operator: #351's three done - main 49efe36 pushed; the first project pins a065191 with the two events
+      (its df4263f63), its Board restarted. SENT girsa-operator step 2's LANDED-READY: 49efe36 to 9dc611e by fast-forward
+      (step 2 rebased; a config naming `on_call` lands only with the pin that reads it; the Board restarted). Its answer:
+      put to the reviewer as the first project's Board #352 (merge, push, its own pin alone, no `on_call`); a
+      `board.py wait 352` runs in the background. Step 3 rebased onto 9dc611e (018a89f).
+    * **[22:14]** STEP 3, its second part: the builder's brief (the plan's review and check to mishmeret-verifier,
+      design questions to mishmeret-architect, its own landing through land.py, the word to mishmeret-operator; a role
+      not running started by a Board message; the first project's pin its own operator's) and the plan's step 3
+      corrected. TESTS (test_own_project.py, 3): each role's agent file, brief, state and log; the root's scripts through
+      the shim's `--sh` (a placeholder tree by MISHMERET_TREE); the lanes. MUTATIONS (mut7/run.py - mutate.py copies
+      neither `.claude/`'s own files nor the root's, so a runner of the same rule copying those): 12 of 12 RED. THE
+      GUARD on Mishmeret's record (extract.py, 23 transcripts, 3,435 commands; decide.py `each` under the pin a065191,
+      main's config against this branch's): newly refused 0, newly let through 0, faults 0. The suite 229.
+      girsa-verifier #3789: both pin bumps to a065191 VERIFIED, the two events in each pin's commit.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
