@@ -12,8 +12,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): reviewed READY on
   LOW 1 (#3660, #3666), Q-A to Q-D answered (the first project's ee96ddb22); BUILT 040eb11 - matcher `*`, Monitor as
   Bash, `guard.tools` (`["*"]`), an unknown tool refused (MCP too), PASSES, `--tools` (the pin bump's step 6), the
-  in-place rule. Rule 45 as the prototype's; mutations 32/32; the suite 212. NEXT: girsa-verifier's check at 040eb11
-  (sent 10:58), a round on its findings, then LANDED-ready to girsa-operator. Its scratch:
+  in-place rule. Rule 45 as the prototype's; mutations 32/32; the suite 212. VERIFIED (#3726, NOTEs 1-2); the round:
+  NOTE 2 taken (`bash -c` read), NOTE 1 not (M31). NEXT: the round's commit to girsa-verifier once (its rule 45 run
+  from this worktree, as the old side), then LANDED-ready to girsa-operator. Its scratch:
   `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/);
   the record's extract in 78289493's (under `-work-mishmeret`), tools/.
 - AT THE FIRST PROJECT'S PIN BUMP to it (girsa-operator's): its settings' matcher `*` and `guard.tools` in the same
@@ -45,7 +46,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Open
 
 - The guard expands a variable the command does not set from its own environment (`os.path.expandvars`): a `$PWD` is
-  the guard process's folder (M31). The in-place rule reads no `bash -c "sed -i ..."`, find's -exec or a subshell's cd.
+  the guard process's folder (M31). The in-place rule reads no find's -exec or a subshell's cd; `--tools` no agent
+  file at user scope (`~/.claude/agents/`).
 - girsa-verifier's LOW on 075f49a: PREFIX and TMUX_PREFIX are two copies of one pattern.
 - The piped-check rule does not read a check inside a substitution after another word (`echo $(pytest | tail)`).
 - A GIT_INDEX_FILE set from a variable is taken as temporary (114 such on the record).
@@ -58,7 +60,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   copies `.claude/skills/` alone; rule 45's old side reads a live tree as it now is (girsa-verifier's NOTE 1, 18920ce).
 - The Board's `--waiting-for` takes this config's roles alone: a wait on a first-project role cannot be shown.
 - At the next touch: mishmeret-landing's SKILL.md line 8 (`.claude/land.py`); role_usage.py :3, :28 and
-  role_sessions.py :9 (claude_projects).
+  role_sessions.py :9 (claude_projects); role_usage.py :314 takes `--help` as its day - a traceback, not a usage line
+  (girsa-builder's LOW, the first project's 0NY).
 - A config kept outside its project's tree guards another folder, unsaid but in the README.
 - Not measured: the hook's time on 040eb11; a pi session whose folder differs from its start; pi and the skills on
   Windows and Linux; the night and morning runs as changed (stubs only). The session scripts are macOS-only.

@@ -97,6 +97,22 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       an edit while it runs changes what later tests read: a marker with the gate's pid in the git folder, the guard
       refusing an edit in that tree while it lives; 4, `send` refusing a "#N" above the Board's last number; 5, the
       board hook comparing a live "message #N" with board.jsonl's text. SENT: received, when each goes asked here.
+    * girsa-builder's LOW: `role_usage.py --help` exits 1 with strptime's traceback (`day = (argv or [None])[0]`,
+      role_usage.py:314, read). To the state's next-touch item for role_usage.py; SENT girsa-builder.
+    * girsa-architect's QUESTION (the reviewer's, in its pane: "new skill /review - owned by mish? girs? both?"; the
+      first project's #3720, #3721): SENT my position - both, as status-report; four conditions: the shipped skills
+      reach no guard-alone project today (agents.sh links them, or passes pi `--skill`, :50-52; setup_project.py's
+      starts carry neither - read); no config key, each part's field read only where the part is (who runs it, the
+      gate, the Board or ask()); the served path a server's; lessons by name. An on-demand verifier (the relationships
+      plan) reads it instead of a brief.
+    * **[11:44]** girsa-verifier #3726: 040eb11 VERIFIED, NOTEs 1-2 (its rule 45 run again, each newly refused set
+      equal to this builder's). THE ROUND: NOTE 2 taken - `bash -c`'s argument read by inplace_refusal through
+      shell_c(), as the other four rules; 33 of 33 mutations RED. NOTE 1 not - `--tools` reads where Claude Code reads
+      a role's agent file (`claude --agent ROLE`, agents.sh:131), not the sessions part's `agent_files`; the user
+      scope's `~/.claude/agents/` unread, said. Rule 45's new side again: the first start ran from /tmp while the old
+      side ran from this worktree, so `$PWD` (read from the guard's own environment) would have differed - stopped,
+      no decide.py left (pgrep 0), started again from this worktree. **[11:57]** 11 of 11 rc=0; each decision file
+      byte-equal to 040eb11's: the round changes no decision on the record.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

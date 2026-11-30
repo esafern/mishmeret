@@ -25,6 +25,19 @@ Q-A read (let through) withdrawn for the architect's. What the build takes:
 - The architect's correction: of the 47 `.py` edits read as mutations, at most 42 are (5 delete an unused import); all
   47 are refused either way.
 
+THE CHECK (girsa-verifier, 2026-11-30, message #3726, at 040eb11; the first project's
+design-study/step5-verification/mishmeret-every-tool-build-2026-11-30/CHECK.md): VERIFIED, NOTEs 1-2 - the suite 212
+on a copy, the 32 mutations RED, its plan-review probes, `--tools` on the first project's agent files, rule 45 run again
+by it (the counts below, each newly refused set equal to the builder's index for index). THE ROUND:
+- NOTE 2 TAKEN: inplace_refusal reads `bash -c "..."`'s argument through shell_c(), as the four other rules do; two
+  refused cases and two let through; its mutation RED, the build's 32 RED again (33 of 33). Rule 45's new side on it,
+  from the old side's folder: every decision file byte-equal to 040eb11's - no command on the record changes.
+- NOTE 1 NOT TAKEN: `--tools` reads `<root>/.claude/agents/<role>.md`, not the config's `agent_files` - agents.sh starts
+  each Claude Code role as `claude --agent ROLE`, so the tools a role is granted are the file Claude Code itself finds
+  there (THE GUARD THAT TESTS A PROXY); `agent_files` is where Mishmeret's scripts read the effort and pi's prompt, and
+  is a field of the sessions part, which a guard-alone config lacks. Its limit, said: an agent file at user scope
+  (`~/.claude/agents/`) is not read.
+
 THE BUILD'S RUN OF RULE 45 (2026-11-30; the guard-measure skill's scripts with RULES + inplace_refusal; main 108599f
 against the build, each side's guard a snapshot; today's configs; the prototype's extract of the record):
 - Newly refused, by the role that ran each: the first project 1,097 (956 as its builder, 1,053 as its operator),

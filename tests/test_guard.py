@@ -2271,7 +2271,9 @@ def test_an_in_place_shell_edit_of_a_tracked_file_in_a_guarded_tree_is_refused(t
                     "perl -lpi -e 's/a/b/' README.md", "ruby -i -pe 'x' README.md", "F=README.md; sed -i '' 's/a/b/' $F",
                     "sed -i '' 's/a/b/' *.md", "sed -i '' 's/a/b/' README.md 2>/dev/null",
                     "for r in README LESSONS; do sed -i '' 's/a/b/' $r.md; done",
-                    "for i in 1 2; do sed -i '' 's/a/b/' notes/x$i.md; done"):
+                    "for i in 1 2; do sed -i '' 's/a/b/' notes/x$i.md; done",
+                    "bash -c \"sed -i '' 's/a/b/' README.md\"",              # NOTE 2 on 040eb11: as the other rules
+                    f"cd {scratch} && sh -c 'cd {tree} && perl -pi -e s/a/b/ LESSONS.md'"):
         why = judge(command)
         assert why and "in place, a file git tracks in a guarded tree" in why and "the Edit tool" in why, command
     assert "cannot name" in (judge(f"cd {scratch} && sed -i '' 's/a/b/' x.txt; cd {tree} && "
@@ -2297,7 +2299,8 @@ def test_an_in_place_shell_edit_of_a_tracked_file_in_a_guarded_tree_is_refused(t
                          (f"sed -i '' 's/a/b/' {scratch}/x.txt > README.md", tree),   # a redirect's word is no file
                          (f"sed -i '' 's/a/b/' {scratch}/x.txt 2> README.md", tree),
                          ("sed -i '' \"s/$v/b/\" loose.md", tree),         # BSD's -i '': the next word is the code
-                         ("sed -i '' -e 's/a/b/' -e \"s/$v/b/\" loose.md", tree)):    # each -e takes its code
+                         ("sed -i '' -e 's/a/b/' -e \"s/$v/b/\" loose.md", tree),     # each -e takes its code
+                         ("bash -c \"sed -n 's/a/b/p' README.md\"", tree), ("bash -c \"sed -i '' 's/a/b/' x.txt\"", scratch)):
         assert judge(command, cwd) is None, command
     # as the hook runs it: check() on the placeholder config's `guard.trees`, Bash and Monitor, the operator too
     checkout = os.path.join(REPO, "checkout")

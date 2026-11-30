@@ -133,9 +133,9 @@ exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
 An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i - of a file git tracks in a guarded
 tree is refused to every role, the operator too: such a file is changed through the Edit tool, which the guard and the
 file's own checks see. A scratch file, or one git does not track, is not refused; a name the guard cannot read whole
-(xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names. Not read: a redirect, tee,
-cp, `awk -i inplace`, find's -exec, `bash -c "sed -i ..."` and a script's own write; a subshell's `(cd DIR; sed -i
-...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+(xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names, and `bash -c "..."`'s
+argument is read as a command. Not read: a redirect, tee, cp, `awk -i inplace`, find's -exec and a script's own
+write; a subshell's `(cd DIR; sed -i ...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
 
 Its costs: a project moves its matcher to `*` in its own settings, and brings `guard.tools` in the commit that moves its
 pin - under the old matcher the guard sees Bash and the file tools alone, as before; under `*` with no `guard.tools`,

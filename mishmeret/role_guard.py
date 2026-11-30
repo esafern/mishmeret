@@ -1239,8 +1239,9 @@ def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join
 # in-place edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, by any path to the program - of a file
 # git tracks in a guarded tree, or, where it cannot name the file (xargs, a variable the command does not set, a
 # substitution), run from such a tree (girsa-architect's Q-C). A scratch file, or one git does not track, is not
-# refused. Not read: a redirect, tee, cp, `awk -i inplace`, find's -exec, `bash -c "sed -i ..."`, and a script's own
-# write; a subshell's `(cd DIR; sed -i ...)` is judged by the folder before it (`_dir_before`, as copy_refusal's).
+# refused. `bash -c "..."`'s argument is read as a command (girsa-verifier's NOTE 2 on 040eb11). Not read: a redirect,
+# tee, cp, `awk -i inplace`, find's -exec, and a script's own write; a subshell's `(cd DIR; sed -i ...)` is judged by
+# the folder before it (`_dir_before`, as copy_refusal's).
 INPLACE = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(g?sed|perl|ruby)(?=\s)([^;&|\n]*)", re.M)
 ARG_LETTERS = {"sed": "efl", "perl": "eEMmIFxCdD", "ruby": "eEIrCxFKW"}     # a cluster's letter that takes the rest
 SCRIPT_LETTERS = {"sed": "ef", "perl": "eE", "ruby": "e"}                    # the code itself, not a file to edit
@@ -1332,6 +1333,10 @@ def inplace_refusal(command, cwd, guarded=in_guarded_repo, tracked=_tracked):
                     return (f"refused by the role guard: `{prog}` edits {_home_as_tilde(path)} in place, a file git "
                             "tracks in a guarded tree - change it through the Edit tool, which the guard and the "
                             "file's checks see; a scratch copy may be edited by any means")
+    for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command, as the other rules read it
+        why = inplace_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), guarded, tracked)
+        if why:
+            return why
     return None
 
 # THE LIVE TMUX SERVER IS NO ROLE'S TO STOP (the reviewer, 2026-10-11, the Board #14: "A - Add the guard"). Every role
