@@ -166,6 +166,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       agents.sh on the server, and the scratch config is a copy of the first project's (its tmux session the live
       one) - so the scratch server runs with stub tmux, wezterm, osascript and launchctl first on PATH; a Start posted
       to it reached the stubs alone (has-session, new-session refused), the live session untouched.
+    * COMMITTED 3007d79 (step 2's README), cd5cba2 (the state). SENT girsa-verifier step 2's check (after step 1's
+      round), girsa-ui-steward its look. To the reviewer: the night's status and whether step 3 goes tonight, its
+      `.claude/` files on the reviewer's words.
+    * **[21:26]** girsa-ui-steward on step 2's look (its scratch's board-3007d79/): as asked, ONE CHANGE - the Start was
+      the cards' .change, 24px tall, so a head with one was 28px against 20: at 1229x673 the operator's and verifier's
+      last row cut 7px, the reason cut again. `.chead .change{margin:0;padding:0 8px;font-size:11.5px}`: every head
+      20px. TAKEN, with its suggested browser test (Playwright here): at 1229x673 the heads with and without a Start
+      equal, the reason whole, the operator's last row inside - RED with the rule out (heads 28, 28, 20; mut4/).
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

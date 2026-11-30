@@ -663,6 +663,53 @@ WORDS = """() => { const line = el => { const r = el.getBoundingClientRect(); re
             rows: [...document.querySelectorAll("#qlist .landing .head")].map(h => h.textContent)}; }"""
 
 
+START_FITS = """() => {
+    const c = s => [...document.querySelectorAll(".corner")].find(x => x.querySelector(".rname").textContent === s);
+    const head = s => Math.round(c(s).querySelector(".chead").getBoundingClientRect().height);
+    const why = c("ex-ui-steward").querySelector(".chead .tele span");
+    const last = s => { const k = c(s), dd = [...k.querySelectorAll(".rows dd")].pop();
+        return Math.round(k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom)
+                          - dd.getBoundingClientRect().bottom); };
+    return {heads: [head("ex-operator"), head("ex-ui-steward"), head("ex-architect")],
+            starts: ["ex-operator", "ex-ui-steward", "ex-architect"].map(s => !!c(s).querySelector("button[data-start]")),
+            why: why.textContent, cut: why.scrollWidth > why.clientWidth, spare: last("ex-operator")}; }"""
+
+
+def test_a_corners_start_keeps_its_head_one_line_at_the_smaller_window(tmp_path, monkeypatch):
+    """girsa-ui-steward on step 2's look (3007d79, notes/PLAN-RELATIONSHIPS.md): the Start in a corner's head is as
+    tall as the .stall beside it - the question cards' .change made the head 28px against 20, cut a corner's last row
+    and the "Not restarted" reason at the reviewer's smaller window (1229x673). Measured there: a head with a Start
+    and one without the same height, the reason whole, the operator's last row inside its corner. The real page from
+    a scratch Board, headless; skipped without Playwright."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import threading
+    bs = _on_call_project(tmp_path, monkeypatch)
+    bd = bs.board
+    bd.set_status("ex-operator", now="a placeholder landing of the second step", done="a placeholder pin made",
+                  next_="the placeholder push, on the reviewer's word")
+    bd.landed("ex-ui-steward", "- a placeholder look answered", "u1")
+    bd.session_event("ex-ui-steward", "end", "u1", reason="clear", said="again")
+    bd.session_event("ex-ui-steward", "not-started", why="twice")
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {"ex-architect": {"status": "idle", "last_prompt": None,
+                                                                  "session_id": "a1"}})
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1229, "height": 673})
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.locator("button[data-start]").first.wait_for()
+            got = page.evaluate(START_FITS)
+            browser.close()
+    finally:
+        server.shutdown()
+    assert got["starts"] == [True, True, False], got
+    assert got["heads"][0] == got["heads"][1] == got["heads"][2], f"a head with a Start is as tall as one without: {got}"
+    assert got["why"] == "Not restarted: finished twice in 10 min" and not got["cut"], got
+    assert got["spare"] >= 0, f"the operator's last row inside its corner: {got}"
+
+
 @pytest.mark.parametrize("size", [(1229, 673), (1864, 1033)])
 def test_a_finished_session_reads_finished_on_the_page_at_both_window_sizes(tmp_path, monkeypatch, size):
     """The reviewer, 2026-11-10 (the first project's Board #183): a session finishes, a change lands - so the corner's

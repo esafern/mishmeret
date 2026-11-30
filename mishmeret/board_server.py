@@ -60,8 +60,11 @@ h1{font-size:14px;font-weight:600;margin:0;white-space:nowrap}
  grid-template-areas:"ui-steward architect" "operator verifier" "builder builder"}
 .corner{grid-area:var(--area);min-height:0;overflow:hidden;background:var(--card);border:1px solid var(--line);
  box-shadow:inset 0 2px 0 var(--role);border-radius:4px;padding:9px 12px;display:flex;flex-direction:column;gap:6px}
-/* a corner not running is faded, but not its Start (girsa-ui-steward, notes/PLAN-RELATIONSHIPS.md step 2) */
+/* a corner not running is faded, but not its Start (girsa-ui-steward, notes/PLAN-RELATIONSHIPS.md step 2); the Start
+   as tall as the .stall beside it, so a head with one keeps its 20px and the rows below stay inside the corner at
+   1229x673 (its measure on 3007d79: the card's .change made the head 28px and cut the last row and the reason) */
 .corner.not-running>.rows,.corner.not-running .chead>:not(.change){opacity:.6}
+.chead .change{margin:0;padding:0 8px;font-size:11.5px}
 /* A ROLE WITH NO CORNER: its open messages on a line under the corners, its name muted (no colour in the config),
    lined up with the corners' names - not in the header, full at 1229 wide (the UI steward's measure) */
 #cornerless{flex:none;padding:6px 26px 0}#cornerless:empty{display:none}
