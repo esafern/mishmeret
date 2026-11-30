@@ -47,7 +47,8 @@ def sample():
                  "gate_sets": {"landing": ["tests/test_a.py"]}, "gate_env": {}, "hand_run": {}},
         "budget": {"warn_percent": 70},
         "expiring": [{"name": "a placeholder login", "who": "the reviewer", "how": "placeholder steps",
-                      "source": {"date": "2030-01-02"}}]}
+                      "source": {"date": "2030-01-02"}}],
+        "projects": {"Other": {"config": "~/work/other/.mishmeret/config.json", "accept": ["other-operator"]}}}
 
 
 @pytest.fixture
@@ -247,6 +248,25 @@ def test_a_roles_on_call_policy_is_checked_and_the_shell_form_lists_the_roles_le
         config.load()
 
 
+def test_the_projects_this_one_talks_to_are_each_a_config_and_its_accept_list(write):
+    """notes/PLAN-RELATIONSHIPS.md step 4 (#336 B): the OPTIONAL `projects` - each another project, named by its config's
+    path and the roles of it that may send here; any other form refused by name, and this project itself."""
+    cfg = sample()
+    cfg["projects"] = {"Other": {"config": "~/work/other/.mishmeret/config.json", "accept": ["other-operator"]}}
+    write(cfg)
+    assert config.load()["projects"]["Other"]["accept"] == ["other-operator"]
+    for bad in ({"config": "x"}, {"config": "", "accept": []}, {"config": "x", "accept": "other-operator"},
+                {"config": "x", "accept": [1]}, {"config": "x", "accept": [], "extra": 1}, "x"):
+        cfg["projects"] = {"Other": bad}
+        write(cfg)
+        with pytest.raises(config.ConfigError, match=r"projects\.Other is another project's"):
+            config.load()
+    cfg["projects"] = {cfg["project"]: {"config": "x", "accept": []}}
+    write(cfg)
+    with pytest.raises(config.ConfigError, match="is another project's"):
+        config.load()
+
+
 def test_the_terminal_is_tmux_or_wezterm_and_the_shell_form_names_it(write):
     """notes/PLAN-TERMINAL-ADAPTER.md, item 2 (girsa-architect's Q1): an OPTIONAL top-level `terminal` - absent (tmux),
     "tmux" or "wezterm"; any other refused by name. term.sh reads it as MM_TERMINAL, empty when absent."""
@@ -314,8 +334,11 @@ def test_every_field_is_read_by_some_module_or_the_projects_shim():
     sh = "".join(open(f, encoding="utf-8").read() for f in files if f.endswith(".sh"))
     by_shell = {field: var for field, var, _how in config.SHELL}
     by_shell.update(roles="MM_ROLES", night="MM_NIGHT_")
+    # a field config.py's own function reads for a module (girsa-architect's D4 on notes/PLAN-RELATIONSHIPS.md: another
+    # project's config read raw, in one function there) is read where that function is called
+    through = {"projects": "config.other_project("}
     unread = [f for f in config.FIELDS if f not in shim and f'"{f}"' not in py and f"'{f}'" not in py
-              and not (f in by_shell and by_shell[f] in sh)]
+              and not (f in by_shell and by_shell[f] in sh) and not (f in through and through[f] in py)]
     assert unread == []
 
 

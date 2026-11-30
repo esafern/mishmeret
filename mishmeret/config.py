@@ -61,6 +61,8 @@ FIELDS = {
                                 # lane check it runs, the live ledger, what a review server loads, the gate's lists
     "budget": dict,             # board, statusline: the plan window's percent at which each session is told once
     "expiring": list,           # expiring (board_server's feed): what expires - [{name, who, how, source}]
+    "projects": dict,           # board (send --to PROJECT/ROLE) (OPTIONAL): the projects this one talks to -
+                                # {"<project>": {"config": its config's path, "accept": [its roles that may send here]}}
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict}
@@ -86,7 +88,7 @@ DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
-            "guard.trees",
+            "guard.trees", "projects",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -298,6 +300,12 @@ def load(p=None):
             raise ConfigError(f"{p}: guard.refs gives {pattern!r} to {owner!r}, which is not one of the roles")
         if not pattern.startswith("refs/"):         # the ref hook reads only what git writes under refs/
             raise ConfigError(f"{p}: guard.refs names {pattern!r}: a ref's full name, `refs/...`")
+    for name, other in cfg.get("projects", {}).items():     # notes/PLAN-RELATIONSHIPS.md step 4 (#336 B)
+        if not (isinstance(other, dict) and set(other) == {"config", "accept"} and isinstance(other["config"], str)
+                and other["config"] and isinstance(other["accept"], list)
+                and all(isinstance(r, str) and r for r in other["accept"])) or name == cfg["project"]:
+            raise ConfigError(f"{p}: projects.{name} is another project's {{\"config\": its config's path, \"accept\": "
+                              "[its roles that may send here]}")
     for pattern, owners in cfg["guard"].get("tools", {}).items():     # notes/PLAN-EVERY-TOOL.md: ["*"] every role
         if not (isinstance(owners, list) and owners
                 and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):
@@ -378,6 +386,30 @@ def transcripts(tree):
 def role_names(**only):
     """The roles' names in the config's order; `tmux=True` or `corner=True` keeps those alone."""
     return [r["name"] for r in load()["roles"] if all(r.get(k) == v for k, v in only.items())]
+
+
+def other_project(name):
+    """Another project's Board, as this project's `projects` names it (notes/PLAN-RELATIONSHIPS.md step 4, #336 B):
+    {"board_dir": its folder, "accept": the roles of THIS project it accepts, "roles": its roles' names}. ITS CONFIG IS
+    READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this process's MISHMERET_<FIELD>
+    over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
+    key its pin does not know, so a project on an older pin could not read a newer one's. Raises ConfigError."""
+    mine = load()
+    entry = mine.get("projects", {}).get(name)
+    if entry is None:
+        raise ConfigError(f"this project's config names no project {name!r} in `projects`")
+    path = expand(entry["config"])
+    try:
+        with open(path, encoding="utf-8") as fh:
+            raw = json.load(fh)
+        folder = os.path.expanduser(raw["board_dir"])
+        if not os.path.isabs(folder):           # taken from that project's root, as load() takes a relative path
+            folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(path))), folder)
+        accept = (raw.get("projects") or {}).get(mine["project"], {}).get("accept", [])
+        roles = [r["name"] for r in raw["roles"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
+    return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles}
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.

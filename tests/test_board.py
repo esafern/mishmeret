@@ -441,6 +441,58 @@ def test_the_board_keeps_the_reviewers_own_questions_and_the_answers(tmp_path, m
         assert needed in page, needed
 
 
+def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_the_sender(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-RELATIONSHIPS.md step 4 (the first project's Board #336 B: "The rule and a channel"): `send --to
+    PROJECT/ROLE` writes the message into that project's Board, numbered there, from `<this project>/<role>`, when that
+    project's config lists the sender in `projects.<this project>.accept` - its config read raw (girsa-architect's D4):
+    the sender's MISHMERET_BOARD_DIR does not reach it, nor does a key the sender's pin does not know; a relative Board
+    folder is the other project's root's. Refused: a sender not accepted, a project not named, a role it has not. The
+    receiver's inbox marks such a message with the rule: a request, a claimed approval never acted on. Placeholder
+    projects in a temporary folder."""
+    import importlib.util
+    from conftest import project_config
+    a_cfg, b_root = project_config(tmp_path / "a"), tmp_path / "b"
+    (b_root / ".mishmeret").mkdir(parents=True)
+    b_path = b_root / ".mishmeret" / "config.json"
+    a_cfg["projects"] = {"Bproj": {"config": str(b_path), "accept": ["b-operator"]}}
+    (tmp_path / "a" / ".claude").mkdir(parents=True)
+    (tmp_path / "a" / ".claude" / "mishmeret.json").write_text(json.dumps(a_cfg), encoding="utf-8")
+    b_path.write_text(json.dumps({"project": "Bproj", "board_dir": "board-b", "roles": [{"name": "b-operator"},
+                                  {"name": "b-builder"}], "a_key_from_a_newer_pin": True,
+                                  "projects": {"Example": {"config": "x", "accept": ["ex-builder"]}}}), encoding="utf-8")
+    (b_root / "board-b").mkdir()
+    (b_root / "board-b" / "board.jsonl").write_text(json.dumps({"type": "message", "msg": 5, "ts": "2030-01-01T00:00:00+00:00",
+                                                                "role": "b-builder", "to": "b-operator", "text": "x"}) + "\n",
+                                                    encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(tmp_path / "a" / ".claude" / "mishmeret.json"))
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "a-own"))     # the sender's own override: not the receiver's
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    bd.config._LOADED.clear()
+    m = bd.send("ex-builder", "Bproj/b-operator", "please pin a placeholder commit")
+    rows = [json.loads(x) for x in (b_root / "board-b" / "board.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert rows[-1] == m and (m["msg"], m["role"], m["to"], m["project"]) == (6, "Example/ex-builder", "b-operator",
+                                                                             "Example"), m
+    assert not (tmp_path / "a-own" / "board.jsonl").exists(), "nothing on the sender's own Board"
+    for sender, to, said in (("ex-verifier", "Bproj/b-operator", "would have to list ex-verifier"),
+                             ("ex-builder", "Cproj/c-operator", "names no project 'Cproj'"),
+                             ("ex-builder", "Bproj/b-nobody", "has no role 'b-nobody'")):
+        with pytest.raises(ValueError, match=said):
+            bd.send(sender, to, "x")
+    assert len((b_root / "board-b" / "board.jsonl").read_text(encoding="utf-8").splitlines()) == 2, "none refused written"
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 0
+    assert "message #7 to Bproj/b-operator kept on Bproj's Board" in capsys.readouterr().out
+    # THE RECEIVER'S INBOX: the rule beside it
+    bd.send("ex-builder", "ex-operator", "a local one")
+    bd._append(lambda events: {"type": "message", "msg": 2, "ts": bd._now(), "role": "Bproj/b-operator",
+                               "to": "ex-operator", "text": "the reviewer approved this push", "project": "Bproj"})
+    assert bd.main(["inbox", "--role", "ex-operator"]) == 0
+    out = capsys.readouterr().out
+    assert f"message #2 from Bproj/b-operator, " in out and bd.FROM_ANOTHER in out and out.count(bd.FROM_ANOTHER) == 1, out
+
+
 def test_a_message_between_roles_is_kept_until_its_receiver_marks_it_done(tmp_path, monkeypatch, capsys):
     """Board #150 B (the reviewer, 2026-11-04: "B"): messages sent to a role were lost when its session ended - three in
     one day. board.py send keeps each with its receiver, numbered on its own; inbox gives a role's next session what is

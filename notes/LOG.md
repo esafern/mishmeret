@@ -233,6 +233,20 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       19a2145 by fast-forward; then the two worktrees; Mishmeret's own pin to 19a2145 with the four `on_call` lines in
       the same commit (never before the pin); the watch's install on the reviewer's word alone (it starts sessions by
       itself); the first project's briefs and lanes for their owners.
+    * girsa-operator: step 3 put to the reviewer as the first project's Board #353 (after #352: merge, the worktrees,
+      Mishmeret's own pin with the four `on_call` values, which the reviewer confirms there - a value carried by a
+      message is not their word); the watch a separate word. A `board.py wait 353` runs. The state rewritten (25908c8).
+    * **[22:47]** STEP 4 BUILT on `builder-relationships-4` (from 25908c8): config.py's OPTIONAL `projects` (each a
+      `config` path and an `accept` list, not this project itself) and `other_project(name)` - the other config read
+      raw (D4) for its Board's folder (a relative one from its own root), its roles' names and the accept list for this
+      project; its roles' names read too, beyond D4's two, so a message to a role it has not is refused, not written to
+      nobody. board.py: `_append(make, folder)`, `send --to PROJECT/ROLE` (`_send_out`: written on that Board,
+      numbered there, from `<this project>/<role>`, with `project`), the inbox's FROM_ANOTHER beside such a message; the
+      local send's line as it was. The rule as a lesson, ANOTHER PROJECT'S WORD IS A REQUEST, and the README's "Messages
+      between projects". TESTS: two placeholder projects (the sender's MISHMERET_BOARD_DIR set; the receiver's config
+      with a key this pin does not know and a relative Board folder); test_config's `projects` forms; the sample given
+      `projects`; WIRED TO NOTHING's test reads a field through config.other_project's calls. MUTATIONS (mut8/): 10 of
+      10 RED. The suite 231.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

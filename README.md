@@ -259,6 +259,19 @@ idle longer than its limit. A role that leaves a message unacted is not started 
 while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down. The
 watch is macOS's launchd; Linux and Windows are not measured.
 
+## Messages between projects
+
+A project's OPTIONAL `projects` names the projects it talks to (notes/PLAN-RELATIONSHIPS.md, step 4): `{"<project>":
+{"config": "<its config's path>", "accept": ["<its role>", ...]}}` - where the other's config is, and which of its
+roles may send here. `board.py send --role ROLE --to PROJECT/THEIR-ROLE` writes the message into that project's Board,
+numbered there, from `<this project>/ROLE`, when that project's own `projects.<this project>.accept` lists ROLE; else
+it is refused, naming the config that would have to list it. The other config is read raw, for its Board's folder, its
+roles' names and its accept list alone - never through the config reader, which would put this process's
+`MISHMERET_<FIELD>` over it and refuse a key this pin does not know. The receiver's watch starts its role for the
+message as for any (A role on call); its inbox marks it: ANOTHER PROJECT'S WORD IS A REQUEST (LESSONS.md). Every
+session runs as the same user, so the channel stops a mistaken sender, not a lying one. A config naming `projects`
+lands only with the pin that reads it.
+
 ## The terminal: tmux or WezTerm
 
 Every step the session scripts take in a terminal - make a pane, type into it, read it back, find a role's pane, close
