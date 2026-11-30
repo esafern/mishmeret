@@ -269,6 +269,16 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       dropped (the test's receiver an absolute folder). The suite 231. THE REVIEWER's A on the first project's #352
       (step 2: merge, push, its pin) and #353 (step 3: merge, the worktrees, Mishmeret's own pin with each role's
       `on_call`) - girsa-operator's.
+    * **[23:07]** girsa-verifier #3792: step 4's round 6223eb1 VERIFIED, no findings. MAIN MOVED (read from git, and
+      girsa-operator's word): 28f6824 - steps 2 and 3 merged, Mishmeret's own pin at 19a2145 with the four `on_call`
+      values in the same commit, pushed; ~/work/mishmeret-verifier and ~/work/mishmeret-architect made at 19a2145;
+      Mishmeret's Board started on 8451 with four corners (it had not been running); the first project pins 9dc611e
+      (its 4c70585c5); the watch not installed (a separate word). Step 4 rebased onto 28f6824 (0d7a290; the suite 231)
+      and SENT girsa-operator LANDED-READY: with the reviewer as the first project's #354 (merge and push; no pin, no
+      `projects` entry); a `board.py wait 354` runs. RULE 45, the first project's whole record under its config as it
+      is (extract.py's 180,574): newly refused 0, newly let through 0, faults 0. Step 5 rebased onto 0d7a290
+      (476e5ac, 1abb526): the log conflicted on two entries after one line - both kept in time order, a duplicate
+      line of #3791 dropped, land.py check-conflict accepted by hand. The suite 232.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
