@@ -155,6 +155,18 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       relayed REQUEST on the reviewer's word, #3643-#3646 and #3751-#3754), 2 not read yet (girsa-operator's,
       11-11 and 11-29). No finish sentence 596; of them 233 not followed by a session of the same role within 15
       minutes, 9 the role's last - each a role gone with no word of why, or the reviewer's own closing: not yet read.
+    * SENT girsa-operator: take 84ea383 (one notes commit more). Its answer: the merge, the push and the second pin
+      bump put to the reviewer; main moves on the reviewer's word.
+    * THE CASE, read further. The two girsa-operator exits: 11-29 asked ("when done finish and exit"); 11-11 after the
+      reviewer's "go", what it answered not read - so 18 of 19 asked. The 242 (exits/endings.py, their last six
+      records): a typed /exit, /clear or /quit 163; idle after the role's own text 61; an API error 8 (the weekly
+      limit 3; no network 5, four roles at once on 11-10); stopped mid-tool 3; other 7 (3 continued after a
+      compaction; 2 live today). The first project's `<state_dir>/next.log`, since 2026-11-10, 247 lines - a
+      finished role started again 208; not 39: on its own exit sentence 18 (a log line alone), "finished again within
+      ten minutes of being started here" 6, stood down 6 (words in its prompt 3, not back at its shell 2, its prompt
+      unread 1) - each a log line and a macOS notification - and a pane agents.sh did not give it 9 (a log line). None
+      of the 39 reaches the Board: a role that starts, finds nothing and finishes is told the reviewer by a
+      notification at most.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

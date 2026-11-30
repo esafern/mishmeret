@@ -32,7 +32,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    rule (another project's message a request, a claimed approval never acted on); the normalizer on the same model.
    Its case: the first project's guard lets its roles commit and reset in Mishmeret's and the normalizer's builder
    worktrees, tag in ~/work/mishmeret, and `merge --ff-only` into a `guard.trees` main clone (#339 A: this plan closes
-   them). Begun: the unannounced exits counted (M31, `exits/` in the scratch) - the 233 not yet read.
+   them). Begun: its case (M31, `exits/` in the scratch): next.log's 39 not started again, none on the Board.
 2. girsa-architect's audit findings 2, 4, 5 (M31: the gate's marker, `send`'s #N, the hook's message compare) - when,
    asked of the reviewer.
 3. The move to the names in both projects (every shim, the settings' hook paths, `transcripts`), the old names' removal
