@@ -286,7 +286,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       `on_call`: a first landing from either would leave main held; both fast-forwarded to main before their first
       sessions. This worktree holds 28f6824. Nothing owed from this role.
     * **[23:15]** THE REVIEWER on the first project's #354: "A - Merge and push" (step 4, 0d7a290) - girsa-operator's.
-      Step 5 sits on 0d7a290.
+      Step 5 sits on 0d7a290. girsa-operator, after: main 28f6824 to 0d7a290 by fast-forward, scanned, pushed; neither
+      config touched, no pin moved; the `projects` entries wait for the reviewer's own word.
+    * girsa-verifier #3798: step 5's first half at 7deba79 VERIFIED, NOTEs 1-2 - rule 45 re-run from each hook's root
+      (its decide_at.py; old 0d7a290, new 7deba79): Mishmeret's 3,435 0/0/0, the first project's whole record extracted
+      again (181,107) 0/0/0, the 6,625 under the moved config 198/0/0 as here; 23 RED re-run; the suite 232. NOTE 1:
+      READS_OUT's "write only outside it" holds for archive alone - format-patch, bugreport and diagnose write into
+      the working directory, which `git -C <a foreign tree>` makes that tree; only archive is on the record (104): no
+      change asked - to the state's Open for that rule's next touch. NOTE 2: the hook's time unmeasured, by both.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
