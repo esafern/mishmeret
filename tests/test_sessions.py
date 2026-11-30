@@ -901,8 +901,9 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     closes = ["-t %3 /clear Enter", "-t %3 /exit Enter"]
     if case in ("again", "a lock left behind"):
         assert [s.split("send-keys ")[1] for s in sent[:2]] == closes and len(sent) == 3, sent
-        assert "-t %3 cd '" in sent[2] and "&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM claude --agent " \
-            "ex-builder --name ex-builder" in sent[2] and "--resume" not in sent[2], sent[2]
+        # what woke it on its start's line, for its start's record (notes/PLAN-RELATIONSHIPS.md step 2)
+        assert "-t %3 cd '" in sent[2] and "&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM MISHMERET_WOKEN='again' " \
+            "claude --agent ex-builder --name ex-builder" in sent[2] and "--resume" not in sent[2], sent[2]
         assert "ex-builder: cleared, exited and started again in %3" in log and said == "", (log, said)
         assert (state / "ex-builder.next-started").exists(), "its start marked, for the bound"
     elif case in ("words in the prompt", "no prompt found"):
@@ -934,3 +935,103 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     else:
         assert [s.split("send-keys ")[1] for s in sent] == closes, sent
         assert f"a night run began meanwhile ({lock}) - not started again" in said, said
+
+
+@pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
+                                  "its pane is busy", "idle its limit", "words in its prompt", "by name",
+                                  "the morning start", "the first start"])
+def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
+    """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
+    role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
+    twice in ten minutes; never while a night run is going); a role due its finish is typed the project's finish-and-exit
+    command, only into an empty prompt. `agents.sh ROLE` starts one role by name in its pane, made when missing. The
+    morning start (`bash agents.sh`) leaves a role on call and not `morning` down. Behind stub tmux, claude, sleep and
+    osascript; a placeholder project with the reviewer's model."""
+    from conftest import project_config
+    from datetime import datetime, timedelta, timezone
+    cfg = project_config(tmp_path)
+    policy = {"ex-operator": {"idle": 60, "morning": True}, "ex-verifier": {"idle": 7200, "with": "ex-builder"},
+              "ex-architect": {"idle": 7200}}
+    for r in cfg["roles"]:
+        if r["name"] in policy:
+            r["on_call"] = policy[r["name"]]
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
+    state, board, tx = tmp_path / "scratch" / "state", tmp_path / "board", tmp_path / "tx"
+    for d in (state, board, tx):
+        d.mkdir(parents=True)
+    at = lambda m: (datetime.now(timezone.utc) - timedelta(minutes=m)).astimezone().isoformat(timespec="seconds")
+    rows = []
+    live = []
+    if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy"):
+        rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
+    if case in ("idle its limit", "words in its prompt", "a night run going"):
+        rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
+                     "source": "startup", "limit": 60})
+        (tx / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration", "timestamp": at(10)}) + "\n",
+                                     encoding="utf-8")
+        live.append({"name": "ex-operator", "status": "idle", "sessionId": "o1"})
+    (board / "board.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    if case == "started ten minutes ago":
+        (state / "ex-architect.next-started").touch()
+    lock = state / "night" / "2030-01-01" / ".running"
+    if case == "a night run going":
+        lock.mkdir(parents=True)
+        (lock / "pid").write_text(f"{os.getpid()}\n", encoding="utf-8")
+    panes = {"%1": ("ex-architect", "zsh"), "%2": ("ex-operator", "node"), "%3": ("ex-builder", "zsh"),
+             "%4": ("ex-ui-steward", "zsh"), "%5": ("ex-verifier", "zsh")}
+    if case == "by name":
+        del panes["%5"]
+    if case == "the morning start":           # every pane back at its shell, as after a night run
+        panes["%2"] = ("ex-operator", "zsh")
+    if case == "its pane is busy":            # something else runs in it
+        panes["%1"] = ("ex-architect", "vim")
+    typed = tmp_path / "typed.txt"
+    listing = "".join(f"echo '{p} {r} {c}'; " for p, (r, c) in panes.items())
+    role_of = "".join(f"*{p}*@role*) echo '{r}' ;; " for p, (r, c) in panes.items())
+    cmd_of = "".join(f"*{p}*) echo '{c}' ;; " for p, (r, c) in panes.items())
+    prompt = r"\033[39m\342\235\257\302\240" + ("my half typed" if case == "words in its prompt" else r"\033[2mTry\033[0m") + r"\n"
+    stubs = {"tmux": "case \"$1\" in\n"
+                     f" has-session) exit {1 if case == 'the first start' else 0} ;;\n"
+                     " new-session) echo '%1' ;;\n"
+                     f" list-panes) {listing};;\n"
+                     f" show-options) case \"$*\" in {role_of} *@colour*) echo '#0891b2' ;; esac ;;\n"
+                     f" display-message) case \"$*\" in {cmd_of} *) echo zsh ;; esac ;;\n"
+                     f" capture-pane) printf '{prompt}' ;;\n"
+                     " split-window) echo '%9' ;;\n"
+                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     "esac",
+             "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": "exit 0"}
+    (tmp_path / "bin").mkdir()
+    for name, body in stubs.items():
+        (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = dict(os.environ, MISHMERET_CONFIG=str(tmp_path / ".claude" / "mishmeret.json"), MISHMERET_TRANSCRIPTS=str(tx),
+               PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    env.pop("MISHMERET_BOARD_DIR", None)
+    args = {"by name": ["ex-verifier"], "the morning start": [], "the first start": []}.get(case, ["--watch"])
+    out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
+                         capture_output=True, text=True, timeout=60)
+    sent = [s.split("send-keys ", 1)[1] for s in typed.read_text(encoding="utf-8").splitlines()] if typed.exists() else []
+    log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
+    start = lambda role, woken: (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM MISHMERET_WOKEN='{woken}' "
+                                 f"claude --agent {role} --name {role}")
+    if case == "a message starts it":
+        assert out.returncode == 0 and len(sent) == 1 and sent[0].startswith("-t %1 cd '") and \
+            start("ex-architect", "message #1") in sent[0], (out.stderr, sent)
+        assert "ex-architect: the watch: started in %1 (message #1)" in log and (state / "ex-architect.next-started").exists()
+    elif case == "started ten minutes ago":
+        assert sent == [] and "due a start (message #1), but started here in the last ten minutes - not started" in log, log
+    elif case == "a night run going":       # a start and a finish due: neither while the run holds the panes
+        assert out.returncode == 0 and sent == [] and log == "", (sent, log)
+    elif case == "its pane is busy":
+        assert sent == [] and "due a start (message #1), but its pane is not at its shell - nothing typed" in log, log
+    elif case == "idle its limit":
+        assert sent == ["-t %2 /done-and-out Enter"] and "ex-operator: the watch: its finish typed (idle 10 min)" in log, (sent, log)
+    elif case == "words in its prompt":
+        assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
+    elif case == "by name":
+        assert out.returncode == 0 and sent == [f"-t %9 cd '{tmp_path}' {start('ex-verifier', 'by hand')}  Enter"], (out, sent)
+    else:
+        started = sorted(s.split(" --agent ")[1].split()[0] for s in sent if " --agent " in s)
+        assert started == ["ex-builder", "ex-operator", "ex-ui-steward"], (sent, out.stdout)    # architect, verifier: on call

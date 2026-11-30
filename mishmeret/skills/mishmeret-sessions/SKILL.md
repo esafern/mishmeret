@@ -20,7 +20,13 @@ ends with "The session is ready to clear." (the role is cleared and started agai
 The night run types the second, the morning run the first.
 
 **The keep-alive:** `keepalive_due.py` names each role whose prompt cache is about to go cold; the operator sends each
-named role a keep-alive message, and the role answers with `board.py status --role <role> --still`.
+named role a keep-alive message whose first word is `KEEPALIVE`, and the role answers with `board.py status --role
+<role> --still`. That word is how an on-call role's finish clock knows the ping's turn is no work.
+
+**On call** (the config's `on_call`, notes/PLAN-RELATIONSHIPS.md): such a role is started by its work - a Board message
+or an answer to its item, its `with` role running - and finished idle its limit, by `agents.sh --watch`, which launchd
+runs every minute once `bash agents-morning.sh --install-watch` is run; what it did is in `<state_dir>/next.log`. One
+that is not `morning` is left down at `bash agents.sh`; `bash agents.sh ROLE`, or its corner's Start, starts it.
 
 **A test server:** tmux only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S <its own socket>
 ...`; WezTerm only with `WEZTERM_UNIX_SOCKET=<its own socket>` set, a private server stopped by its pid. agents.sh holds

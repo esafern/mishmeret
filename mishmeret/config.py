@@ -32,7 +32,8 @@ FIELDS = {
     "project": str,             # board_server (the page's title), agents-morning (the morning alert)
     "roles": list,              # board, board_server, agents-lib, agents: [{name, short, colour, page_light, page_dark,
                                 # corner, tmux, runner (OPTIONAL: "claude", absent, or "pi"), worktrees (OPTIONAL: its
-                                # worktrees' paths - each, and the branch checked out there, the role's own)}]
+                                # worktrees' paths - each, and the branch checked out there, the role's own), on_call
+                                # (OPTIONAL: ON_CALL - started by its work and finished idle; absent, always on)}]
     "page_order": list,         # board_server: the corners' order on the page, by short name
     "operator": str,            # agents (the pane selected last), and the guard and the landing tool when they move
     "board_dir": str,           # board: the Board's record and its files
@@ -84,7 +85,8 @@ PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "expiring", "roles.runner", "guard.refs",
-            "roles.worktrees", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots", "guard.trees",
+            "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
+            "guard.trees",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -109,7 +111,13 @@ START_READS = {"briefs": str, "logs": list}
 BUDGET = {"warn_percent": int}
 DRAFTS = {"pattern": str, "check": str, "passed": str, "failed": str, "timeout": int}
 ROLE_KEYS = {"name": str, "short": str, "colour": str, "page_light": str, "page_dark": str, "corner": bool,
-             "tmux": bool, "runner": str, "worktrees": list}
+             "tmux": bool, "runner": str, "worktrees": list, "on_call": dict}
+# A ROLE STARTED AND FINISHED BY ITS OWN POLICY (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer, 2026-11-30, for every
+# project): OPTIONAL `on_call` - absent, the role is always on. `idle`, the seconds idle after which it is finished (as
+# the night run's knobs), or "mean" - MEAN_FACTOR times the mean working-day gap between its requests
+# (role_usage.request_means); `morning`, started by the morning start; `with`, another role it is started and finished
+# with (girsa-architect's D6: one object, its keys composing)
+ON_CALL = {"idle": (int, str), "morning": (bool,), "with": (str,)}
 # WHAT STARTS A ROLE (notes/PLAN-PI-ROLE.md): Claude Code, absent or "claude"; or pi, guarded by mishmeret/pi_guard.ts.
 # A pin older than this commit refuses the key (its role keys are exact): it is named with the pin bump that brings it
 RUNNERS = ("claude", "pi")
@@ -297,6 +305,18 @@ def load(p=None):
     for i, r in enumerate(cfg["roles"]):
         if not all(isinstance(w, str) and w for w in r.get("worktrees", [])):
             raise ConfigError(f"{p}: roles[{i}].worktrees must be a list of paths")
+        oc = r.get("on_call")
+        if oc is not None:
+            bad = sorted(set(oc) - set(ON_CALL)) or [k for k, ts in ON_CALL.items() if k in oc and (
+                not isinstance(oc[k], ts) or (isinstance(oc[k], bool) and bool not in ts))]
+            idle = oc.get("idle")
+            if bad or not (idle == "mean" or (isinstance(idle, int) and not isinstance(idle, bool) and idle > 0)):
+                raise ConfigError(f"{p}: roles[{i}].on_call is {{\"idle\": seconds or \"mean\"}} with \"morning\": "
+                                  "true|false and \"with\": a role, as it needs" + (f" - not {bad[0]!r}" if bad else ""))
+            if oc.get("with") is not None and oc["with"] not in {x["name"] for x in cfg["roles"]} - {r["name"]}:
+                raise ConfigError(f"{p}: roles[{i}].on_call.with names {oc['with']!r}, not another of the roles")
+            if not r.get("tmux"):
+                raise ConfigError(f"{p}: roles[{i}] is on call, so it needs a pane to be started in (\"tmux\": true)")
     for k in ("planned", "verifier") if "land" in cfg else ():
         if cfg["land"][k] not in {r["name"] for r in cfg["roles"]}:
             raise ConfigError(f"{p}: land.{k} {cfg['land'][k]!r} is not one of the roles")
@@ -382,6 +402,8 @@ def shell():
     pairs.append(("MM_LAYOUT", " ".join(by_short[s]["name"] for s in order if s in by_short)))
     pairs.append(("MM_COLOURS", " ".join(f"{r['name']}={r['colour']}" for r in tmux)))
     pairs.append(("MM_PI_ROLES", " ".join(r["name"] for r in tmux if r.get("runner") == "pi")))
+    # the roles the morning start leaves to their work: on call, not `morning` (notes/PLAN-RELATIONSHIPS.md step 2)
+    pairs.append(("MM_CALLED", " ".join(r["name"] for r in tmux if "on_call" in r and not r["on_call"].get("morning"))))
     pairs += [(f"MM_NIGHT_{k.upper()}", str(v)) for k, v in cfg["night"].items()]
     return "".join(f"{k}={shlex.quote(v)}\n" for k, v in pairs)
 

@@ -56,7 +56,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402  (the project's config: mishmeret/config.py)
@@ -659,6 +659,129 @@ def gone_since(start, now=None):
         if started and seen > started.timestamp() else start["ts"]
 
 
+# EACH ROLE STARTED AND FINISHED BY ITS OWN POLICY (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer, 2026-11-30: "spin
+# up other roles when they have work, then spin down ... if no further work"; its Q3, each role's own limit). A role's
+# config `on_call` (config.ON_CALL); its limit is carried on its start row, so the watch and the page read one number
+# (girsa-architect's D6)
+def on_call():
+    """{role: its on_call} for each role of the config that has one."""
+    return {r["name"]: r["on_call"] for r in config.load()["roles"] if "on_call" in r}
+
+
+def _means_path():
+    return os.path.join(config.expand(config.load()["state_dir"]), "means.json")
+
+
+def means(refresh=False, now=None):
+    """{role: the mean working-day gap between its requests, seconds}, as kept in <state_dir>/means.json - read again
+    from the transcripts (role_usage.request_means) when `refresh` and the kept one is not today's after 06:00
+    (girsa-verifier's NOTE 4: one read took 17 s)."""
+    try:
+        with open(_means_path(), encoding="utf-8") as fh:
+            kept = json.load(fh)
+    except (OSError, ValueError):
+        kept = {}
+    when = datetime.fromtimestamp(now or time.time())
+    if refresh and kept.get("date") != when.date().isoformat() and when.hour >= 6:
+        import role_usage
+        kept = {"date": when.date().isoformat(), "means": role_usage.request_means()}
+        os.makedirs(os.path.dirname(_means_path()), exist_ok=True)
+        tmp = f"{_means_path()}.{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(kept, fh)
+        os.replace(tmp, _means_path())
+    return kept.get("means", {})
+
+
+def role_limit(role):
+    """The seconds idle after which an on-call role is finished - its `idle`, or for "mean" MEAN_FACTOR times its kept
+    mean - or None: always on, or no mean known (never finished on a guess: A WRONG VALUE IS WORSE THAN A "?")."""
+    import role_usage
+    oc = on_call().get(role)
+    if not oc:
+        return None
+    if oc["idle"] != "mean":
+        return oc["idle"]
+    mean = means().get(role)
+    return int(mean * role_usage.MEAN_FACTOR) if mean else None
+
+
+def _new_work(role, events, last_start):
+    """What wakes a role that is not running: a message to it not yet acted on, or an answer to an item it asked, written
+    after its last start (the record's order) - "message #N", "#N answered" - or None. Work it was started for and left
+    is not work again: it stays on its corner (its open messages), never a start each pass."""
+    open_msgs = {m["msg"] for m in unacted(role, events)}
+    asked = {i for i, it in items(events).items() if it["role"] == role}
+    after = last_start is None
+    for e in events:
+        if e is last_start:
+            after = True
+        elif after and e.get("type") == "message" and e.get("msg") in open_msgs:
+            return f"message #{e['msg']}"
+        elif after and last_start is not None and e.get("type") == "answer" and e.get("id") in asked:
+            return f"#{e['id']} answered"
+    return None
+
+
+def _held(role, oc, lv, start, live):
+    """(finish, why) for a live on-call role: its `with` role's rule first - started for it, finished once that role is
+    not live; else, while that role is live, never by its limit (D6 and girsa-verifier's MEDIUM 2 on the plan)."""
+    partner, woken = oc.get("with"), (start.get("woken") or "")
+    if partner and woken.startswith("with "):
+        return (partner not in live), f"{partner} is not running"
+    if partner and partner in live:
+        return False, ""
+    return None, ""
+
+
+def due(now=None, live=None, events=None):
+    """Each on-call role due a start or its finish now, as (role, "start" | "finish", why). A START: not running, and its
+    `with` role running ("with ROLE"), or new work for it (_new_work). A FINISH, only for a role `claude agents` lists
+    idle (a background task of its own is busy) with no message to it unacted: started for its `with` role, that role
+    not running; or idle its limit (its start row's) since its last turn that was not a KEEPALIVE's answer."""
+    import role_usage
+    now = now or time.time()
+    events = read_events() if events is None else events
+    live = {r.get("name"): r for r in (live_agents() if live is None else live)}
+    out = []
+    for role, oc in on_call().items():
+        starts = [e for e in session_rows(role, events) if e["event"] == "start"]
+        lv = live.get(role)
+        if lv is None:
+            why = (f"with {oc['with']}" if oc.get("with") in live else None) or \
+                _new_work(role, events, starts[-1] if starts else None)
+            if why:
+                out.append((role, "start", why))
+            continue
+        if lv.get("status") != "idle" or unacted(role, events):
+            continue
+        start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), {})
+        finish, why = _held(role, oc, lv, start, live)
+        if finish is None:
+            end, limit = role_usage.last_work_end(lv.get("sessionId")), start.get("limit")
+            finish = bool(end and limit and now - end.timestamp() >= limit)
+            why = f"idle {int((now - end.timestamp()) // 60)} min" if finish else ""
+        if finish:
+            out.append((role, "finish", why))
+    return out
+
+
+def finishes_at(role, live, events=None):
+    """When an idle on-call role will be finished by its limit, as an aware datetime, or None (always on, not running,
+    held by its `with` role, no limit known, in a turn) - the page's "Idle · finishes at", from the same start row as
+    due(). `live`: the page's {role: {"session_id", ...}} of the running roles."""
+    import role_usage
+    oc, lv = on_call().get(role), live.get(role)
+    if not oc or not lv:
+        return None
+    starts = [e for e in session_rows(role, events) if e["event"] == "start"]
+    start = next((e for e in reversed(starts) if e.get("session") == lv.get("session_id")), {})
+    if _held(role, oc, lv, start, live)[0] is not None or not start.get("limit"):
+        return None
+    end = role_usage.last_work_end(lv.get("session_id"))
+    return end + timedelta(seconds=start["limit"]) if end else None
+
+
 def qa_more(number, role, answer_text, question="", links=()):
     """A follow-up to Q&A #number: the reviewer's next question on it (optional) and the answer."""
     _check_role(role)
@@ -888,7 +1011,7 @@ def prune_sessions(now=None):
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -950,6 +1073,7 @@ def parser():
     ho.add_argument("--why", required=True)
     rl = sub.add_parser("release")
     rl.add_argument("--role", required=True)
+    sub.add_parser("due", help="agents.sh --watch's: each on-call role due a start or its finish, ROLE<tab>start|finish<tab>WHY")
     wf = sub.add_parser("waiting-for", help="print the role ROLE's corner says it waits for (nothing if none)")
     wf.add_argument("role")
     sub.add_parser("at-limit", help="print the plan windows at their limit now (nothing if none)")
@@ -1090,6 +1214,10 @@ def main(argv=None):
         elif args.cmd == "defer":
             defer(args.id)
             print(describe(items()[args.id]))
+        elif args.cmd == "due":
+            means(refresh=True)
+            for role, what, why in due():
+                print(f"{role}\t{what}\t{why}")
         elif args.cmd == "waiting-for":
             w = waiting_on(args.role)
             if w:

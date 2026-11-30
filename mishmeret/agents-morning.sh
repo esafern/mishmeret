@@ -36,6 +36,9 @@
 #                                               reminder (it names this morning run; after a night run the roles
 #                                               are started with `bash agents.sh`)
 #   bash agents-morning.sh --remove-night       removes it
+#   bash agents-morning.sh --install-watch      launchd runs the project's `agents.sh --watch` every minute: the on-call
+#                                               roles (the config's `on_call`) started by their work, finished idle
+#   bash agents-morning.sh --remove-watch       removes it
 #   bash agents-morning.sh --night              the night run itself, now (launchd's command)
 #   MISHMERET_NIGHT_DRY_RUN=1 bash agents-morning.sh --night   says what it would type, types nothing, ends after one check
 #   bash agents-morning.sh --skip-tonight       tonight's run does nothing; the job stays loaded (the reviewer, 2026-10-21:
@@ -162,6 +165,40 @@ PLIST_END
 fi
 if [ "${1:-}" = "--remove-night" ]; then
   launchctl bootout "gui/$(id -u)/$NIGHT_LABEL" 2>/dev/null; rm -f "$NIGHT_PLIST"; echo "Night run removed."; exit 0
+fi
+
+# ---- THE WATCH (notes/PLAN-RELATIONSHIPS.md step 2): the project's `agents.sh --watch` every minute, at any hour (the
+# reviewer's Q2) - it starts each on-call role its work has come for, and finishes each idle its limit; while a night
+# run is going it stands down. Through the project's own agents.sh, which names its config and pinned commit.
+WATCH_LABEL="$MM_LAUNCHD_PREFIX.agents-watch"
+WATCH_PLIST="$HOME/Library/LaunchAgents/$WATCH_LABEL.plist"
+if [ "${1:-}" = "--install-watch" ]; then
+  mkdir -p "$HOME/Library/LaunchAgents" "$MM_STATE_DIR"
+  cat > "$WATCH_PLIST" <<PLIST_END
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$WATCH_LABEL</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/bash</string><string>$DIR/agents.sh</string><string>--watch</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>StandardOutPath</key><string>$MM_STATE_DIR/watch.out</string>
+  <key>StandardErrorPath</key><string>$MM_STATE_DIR/watch.err</string>
+</dict>
+</plist>
+PLIST_END
+  launchctl bootout "gui/$(id -u)/$WATCH_LABEL" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$WATCH_PLIST" || exit 1
+  echo "The watch installed: every minute ($WATCH_PLIST); what it does is in $MM_STATE_DIR/next.log."
+  exit 0
+fi
+if [ "${1:-}" = "--remove-watch" ]; then
+  launchctl bootout "gui/$(id -u)/$WATCH_LABEL" 2>/dev/null; rm -f "$WATCH_PLIST"; echo "The watch removed."; exit 0
 fi
 
 SKIP_DIR="$MM_STATE_DIR/night"

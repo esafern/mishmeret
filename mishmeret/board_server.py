@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -59,7 +60,8 @@ h1{font-size:14px;font-weight:600;margin:0;white-space:nowrap}
  grid-template-areas:"ui-steward architect" "operator verifier" "builder builder"}
 .corner{grid-area:var(--area);min-height:0;overflow:hidden;background:var(--card);border:1px solid var(--line);
  box-shadow:inset 0 2px 0 var(--role);border-radius:4px;padding:9px 12px;display:flex;flex-direction:column;gap:6px}
-.corner.not-running{opacity:.6}
+/* a corner not running is faded, but not its Start (girsa-ui-steward, notes/PLAN-RELATIONSHIPS.md step 2) */
+.corner.not-running>.rows,.corner.not-running .chead>:not(.change){opacity:.6}
 /* A ROLE WITH NO CORNER: its open messages on a line under the corners, its name muted (no colour in the config),
    lined up with the corners' names - not in the header, full at 1229 wide (the UI steward's measure) */
 #cornerless{flex:none;padding:6px 26px 0}#cornerless:empty{display:none}
@@ -205,7 +207,7 @@ function corner(short) {
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
@@ -414,6 +416,11 @@ async function setDeferred(id, on) {
   if (!r.ok) { document.getElementById("qtitle").textContent = "Not changed: " + await r.text(); return; }
   refresh(true);
 }
+async function startRole(role) {   // its corner's Start: agents.sh ROLE on the server (step 2)
+  const r = await fetch("/api/start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({role})});
+  if (!r.ok) { document.getElementById("qtitle").textContent = "Not started: " + await r.text(); return; }
+  refresh(true);
+}
 async function send(id, answer) {
   const note = (document.querySelector(`textarea[data-note="${id}"]`) || {}).value || "";
   const body = answer === null ? {id, answer: note} : {id, answer, note};
@@ -442,6 +449,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "visittoggle") { showVisitors = true; showMsgs = showDone = showQA = showDeferred = showTokens = showLandings = false; return loadVisitors(); }
   if (e.target.id === "qatoggle") { showQA = true; showMsgs = showDone = showDeferred = showTokens = showLandings = showVisitors = false; draw(); return; }
   if (e.target.id === "deftoggle") { showDeferred = true; showMsgs = showDone = showQA = false; draw(); return; }
+  const sr = e.target.closest("button[data-start]"); if (sr) return startRole(sr.dataset.start);
   const df = e.target.closest("button[data-defer], button[data-undefer]");
   if (df) return setDeferred(+(df.dataset.defer || df.dataset.undefer), !!df.dataset.defer);
   const ch = e.target.closest("button[data-change]"); if (ch) { changing.add(+ch.dataset.change); draw(); return; }
@@ -759,6 +767,7 @@ def board_view():
     events = board.read_events()
     its = board.items(events)
     live = LIVE.get()
+    panes = set(config.role_names(tmux=True))       # a role with a pane can be started from its corner
     roles = {}
     for role, st in board.statuses(events).items():
         open_ids = sorted(i for i, it in its.items() if it["role"] == role and board.is_waiting(it))
@@ -783,8 +792,13 @@ def board_view():
                 " \u00b7 " + x for x in (landing.get("length"), landing.get("nth_words")) if x)
         else:
             landing = None
+        # ON CALL (step 2; girsa-ui-steward's words): an idle role's finish by its limit, from its start row
+        at = board.finishes_at(role, live, events) if shown == "idle" else None
+        if at:
+            words = "Idle · finishes at " + at.astimezone().strftime("%H:%M")
         also_words = board.also_waiting(st, lv and lv["status"], lv and lv["last_prompt"])
-        roles[role] = dict(st, shown=shown, shown_words=words, landing=landing, ended=end,
+        roles[role] = dict(st, name=role, shown=shown, shown_words=words, landing=landing, ended=end,
+                           startable=lv is None and role in panes,
                            stall=stalled(st, lv, shown, also_words),
                            also_words=also_words, unacted=board.unacted(role, events),
                            behind=board.behind_its_work(st, lv and lv["status"], lv and lv["last_prompt"]),
@@ -891,6 +905,20 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, TypeError) as e:
                 return self._send(409, str(e), "text/plain; charset=utf-8")
             return self._send(200, json.dumps({"ok": True}))
+        if self.path == "/api/start":
+            # A ROLE'S START FROM ITS CORNER (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer's Q4): `agents.sh ROLE`,
+            # this tree's, detached - in its pane, through the one start (never while a night run is going, never twice in
+            # ten minutes); only a role with a pane that is not running
+            try:
+                role = str(self._body().get("role"))
+            except (ValueError, TypeError) as e:
+                return self._send(400, str(e), "text/plain; charset=utf-8")
+            if role not in config.role_names(tmux=True) or LIVE.get().get(role):
+                return self._send(409, f"{role} is not a role with a pane that is not running", "text/plain; charset=utf-8")
+            subprocess.Popen(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents.sh"), role],
+                             start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+            return self._send(202, json.dumps({"ok": True}))
         if self.path != "/api/answer":
             return self._send(404, "not found", "text/plain; charset=utf-8")
         try:

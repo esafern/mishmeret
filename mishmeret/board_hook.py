@@ -58,7 +58,8 @@ def session(data, sid, event):
     it holds none (measured on Claude Code 2.1.332: each end but a killed process runs this hook)."""
     role = data.get("agent_type")
     if event == "SessionStart":
-        board.session_event(role, "start", sid, source=data.get("source"), woken=os.environ.get("MISHMERET_WOKEN") or None)
+        board.session_event(role, "start", sid, source=data.get("source"), woken=os.environ.get("MISHMERET_WOKEN") or None,
+                            limit=board.role_limit(role))    # step 2: the watch and the page read this one number
         return
     path = data.get("transcript_path")
     said = role_usage.said_closing(path) if path and os.path.exists(path) else None

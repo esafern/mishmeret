@@ -157,6 +157,99 @@ def turn_ended(session_id, tail=256 * 1024):
     return False
 
 
+# A PROMPT, AS A ROLE'S POLICY READS IT (notes/PLAN-RELATIONSHIPS.md step 2): another session's message, or typed; a
+# KEEP-ALIVE is a message whose text begins with the word KEEPALIVE (the mishmeret-sessions skill's), and a background
+# task's notice is Claude Code's own - neither is work
+PING = re.compile(r"\s*KEEPALIVE\b")
+NOTICE = "<task-notification>"
+
+
+def _prompt(rec):
+    """A record's prompt text - a user record's own words or another session's message - or None (a tool's answer, a
+    meta record, a compaction's summary)."""
+    if rec.get("type") != "user" or rec.get("isCompactSummary"):
+        return None
+    c = (rec.get("message") or {}).get("content")
+    blocks = [{"type": "text", "text": c}] if isinstance(c, str) else (c if isinstance(c, list) else [])
+    if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in blocks):
+        return None
+    text = "\n".join(b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("type") == "text")
+    if not text.strip() or (rec.get("isMeta") and "cross-session-message" not in text):
+        return None
+    return text
+
+
+def is_ping(text):
+    """True when a prompt is a keep-alive: its message's text (after Claude Code's cross-session header) begins KEEPALIVE."""
+    body = re.sub(r"(?s)^.*?<cross-session-message[^>]*>", "", text, count=1)
+    return bool(PING.match(body))
+
+
+def last_work_end(session_id, tail=4 * 1024 * 1024):
+    """When the session's last turn that was not a KEEPALIVE's answer ended, as an aware datetime - the finish clock
+    (girsa-verifier's MEDIUM 1 on the plan: a ping's turn had restarted it) - or None: in a turn now, or not read."""
+    path = transcript(session_id)
+    if not path:
+        return None
+    end = None
+    for rec in tail_records(path, tail):
+        if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
+            end = end or rec.get("timestamp")
+            continue
+        text = _prompt(rec)
+        if text is None:
+            continue
+        if end is None:
+            return None                     # a prompt after the last turn's end: in a turn
+        if not is_ping(text):
+            break                           # the turn that ended at `end` was work
+        end = None                          # a ping's turn: the one before it
+    try:
+        return datetime.fromisoformat(end.replace("Z", "+00:00")) if end else None
+    except ValueError:
+        return None
+
+
+MEAN_FACTOR, MEAN_DAY = 1.5, 12 * 3600     # the reviewer's 150%, of the gaps under 12 hours (its working-day gaps)
+
+
+def request_means(folder=None):
+    """{role: the mean working-day gap, in seconds, between the requests to it} over every transcript of the project's
+    folder - a request a prompt reaching the role when its turn has ended, neither a KEEPALIVE nor a background task's
+    notice (the reviewer's "the mean time between hist. requests to them"; measured, notes/PLAN-RELATIONSHIPS.md: 17 s
+    over two projects' folders, so kept once a day, never read per pass). A role with under two gaps is left out."""
+    times = {}
+    for path in glob.glob(os.path.join(folder or project_dir(), "*.jsonl")):
+        role, ended = None, True
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if '"turn_duration"' not in line and '"user"' not in line and role is not None:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                role = role or rec.get("agentSetting") or rec.get("agentName")
+                if rec.get("isSidechain"):
+                    continue
+                if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
+                    ended = True
+                    continue
+                text = _prompt(rec)
+                if text is None or not rec.get("timestamp"):
+                    continue
+                if ended and role and not is_ping(text) and NOTICE not in text:
+                    times.setdefault(role, []).append(datetime.fromisoformat(rec["timestamp"].replace("Z", "+00:00")))
+                ended = False
+    means = {}
+    for role, ts in times.items():
+        ts.sort()
+        gaps = [g for g in ((b - a).total_seconds() for a, b in zip(ts, ts[1:])) if g < MEAN_DAY]
+        if len(gaps) >= 2:
+            means[role] = sum(gaps) / len(gaps)
+    return means
+
+
 def _no_errors():
     return {"api": 0, "hook": 0, "refused": 0, "tool": 0}
 

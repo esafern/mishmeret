@@ -15,6 +15,11 @@
 #                              the Stop hook's (finish_hook.py), never typed by hand: ROLE's session in PANE has said
 #                              its closing sentence - /clear, /exit, and ROLE started again in that pane; with `exit`
 #                              (the longer sentence, "... ready to clear and exit.") nothing is started. Below, NEXT.
+#   bash agents.sh --watch     launchd's, every minute (agents-morning.sh --install-watch): each on-call role due a start
+#                              is started in its pane, each due its finish is typed the finish-and-exit command. Below.
+#   bash agents.sh ROLE        start that one role in its pane (an on-call role the reviewer wants; the page's Start).
+# A role on call (its config's `on_call`, notes/PLAN-RELATIONSHIPS.md) that is not `morning` is left to its work at a
+# start: its pane is made, and the watch starts it.
 #
 # Each role starts as START_HERE says: from the main clone, `claude --agent <role> --name <role>`.
 # The session recap is turned on for every role by .claude/settings.json (CLAUDE_CODE_ENABLE_AWAY_SUMMARY), not here:
@@ -127,9 +132,59 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
     esac
   fi
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
-  # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative")
-  term_send "$1" "cd '$DIR' && $CLEAN claude --agent $2 --name $2 $(effort_of "$2")"
+  # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
+  # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
+  term_send "$1" "cd '$DIR' && $CLEAN ${WOKEN:+MISHMERET_WOKEN='$WOKEN' }claude --agent $2 --name $2 $(effort_of "$2")"
 }
+
+# WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it
+mkdir -p "$MM_STATE_DIR"
+role=""; pane=""
+say() { echo "$(date '+%F %H:%M:%S') $role: $*" >> "$MM_STATE_DIR/next.log"; }
+# ON THE BOARD TOO (notes/PLAN-RELATIONSHIPS.md step 1: the first project's next.log, 39 finished roles not started
+# again since 2026-11-10, each a log line and a notification at most): why, one of board.py's NOT_STARTED
+board_row() { [ -n "$role" ] && "$PY" "$HERE/board.py" not-started --role "$role" --why "$1" >/dev/null 2>&1 \
+  || say "its Board row ($1) could not be written"; }
+tell() { local why="$1"; shift; say "told you: $*"; alert "$role: $*" "$MM_PROJECT: a finished session"; board_row "$why"; }   # agents-lib.sh
+at_shell() { case "$(term_cmd "$pane")" in zsh|-zsh|bash|-bash|sh|-sh) return 0 ;; esac; return 1; }
+in_prompt() {   # -> what stands in the pane's prompt, typed and not sent: nothing when it is empty, "?" when no prompt is found
+  term_capture "$pane" -e | python3 -c '
+import re, sys
+mark = chr(0x276f) + chr(0xa0)
+lines = [line for line in sys.stdin.buffer.read().decode("utf-8", "replace").splitlines() if mark in line]
+rest = lines[-1].split(mark, 1)[1] if lines else "?"
+print("" if rest.startswith(chr(27) + "[2m") else re.sub(chr(27) + "[^m]*m", "", rest).strip())'
+}
+typed_then() {   # the line to type: typed only into an empty prompt; fails, saying why, when it is not
+  local has; has=$(in_prompt)
+  if [ "$has" = "?" ]; then tell prompt "its prompt could not be read - $1 not typed; finish closing it by hand, then: bash agents.sh"; return 1; fi
+  if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; return 1; fi
+  term_send "$pane" "$1"
+}
+# THE ONE START (notes/PLAN-RELATIONSHIPS.md step 2; girsa-architect's D1: --next's bounds, one function that --next,
+# --watch and a role started by name call): never while a night run is going (one actor on a pane), never twice in ten
+# minutes (the stamp <state_dir>/ROLE.next-started) - else a role that leaves with its work undone is started each pass
+start_bounded() {   # pane role colour woken -> 0 typed; 2 a night run is going ($lock); 3 started here in the last ten minutes
+  lock=$(going_run); [ -z "$lock" ] || return 2
+  local stamp="$MM_STATE_DIR/$2.next-started"
+  [ -z "$(find "$stamp" -mmin -10 2>/dev/null)" ] || return 3
+  touch "$stamp"
+  WOKEN="$4" start_role "$1" "$2" "$3"
+}
+pane_for_role() {   # role -> its pane in the roles' session (the one agents.sh tagged), made - and the session - when missing
+  local p r c
+  while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done < <(term_has "$SESSION" && term_list "$SESSION")
+  if term_has "$SESSION"; then
+    p=$(term_list "$SESSION" | tail -1 | cut -d' ' -f1)
+    p=$(term_split "$p" down "$DIR")
+  else
+    p=$(term_new "$SESSION" "$DIR") || return 1
+    load_tmux_conf
+  fi
+  term_tag "$p" role "$1"; term_tag "$p" colour "$(colour_of "$1")"
+  echo "$p"
+}
+is_called() { case " $MM_CALLED " in *" $1 "*) return 0 ;; esac; return 1; }   # on call, left to its work at a start
 
 # NEXT - A FINISHED SESSION IS CLEARED, EXITED AND STARTED AGAIN IN ITS PANE (the reviewer, 2026-11-10, the first
 # project's Board #183: "during the day I want to clear a session after landing, then exit and start a new one. in the
@@ -150,14 +205,6 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
 #   again, with nobody watching): the second time it is cleared and exited, and you are told.
 if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
-  mkdir -p "$MM_STATE_DIR"
-  say() { echo "$(date '+%F %H:%M:%S') $role: $*" >> "$MM_STATE_DIR/next.log"; }
-  # ON THE BOARD TOO (notes/PLAN-RELATIONSHIPS.md step 1: the first project's next.log, 39 finished roles not started
-  # again since 2026-11-10, each a log line and a notification at most): why, one of board.py's NOT_STARTED
-  board_row() { [ -n "$role" ] && "$PY" "$HERE/board.py" not-started --role "$role" --why "$1" >/dev/null 2>&1 \
-    || say "its Board row ($1) could not be written"; }
-  tell() { local why="$1"; shift; say "told you: $*"; alert "$role: $*" "$MM_PROJECT: a finished session"; board_row "$why"; }   # agents-lib.sh
-  at_shell() { case "$(term_cmd "$pane")" in zsh|-zsh|bash|-bash|sh|-sh) return 0 ;; esac; return 1; }
   [ -n "$role" ] && [ -n "$pane" ] && [ "$(term_tag_of "$pane" role)" = "$role" ] \
     || { say "pane $pane was not given to it by agents.sh - nothing typed"; board_row pane; exit 0; }
   lock=$(going_run)
@@ -166,35 +213,62 @@ if [ "$MODE" = "--next" ]; then
     else tell night "finished while a night run is going ($lock) - that run closes it, and it is not started again; bash agents.sh starts it"; fi
     exit 0
   fi
-  in_prompt() {   # -> what stands in the pane's prompt, typed and not sent: nothing when it is empty, "?" when no prompt is found
-    term_capture "$pane" -e | python3 -c '
-import re, sys
-mark = chr(0x276f) + chr(0xa0)
-lines = [line for line in sys.stdin.buffer.read().decode("utf-8", "replace").splitlines() if mark in line]
-rest = lines[-1].split(mark, 1)[1] if lines else "?"
-print("" if rest.startswith(chr(27) + "[2m") else re.sub(chr(27) + "[^m]*m", "", rest).strip())'
-  }
-  typed_then() {   # the line to type: typed only into an empty prompt
-    local has; has=$(in_prompt)
-    if [ "$has" = "?" ]; then tell prompt "its prompt could not be read - $1 not typed; finish closing it by hand, then: bash agents.sh"; exit 0; fi
-    if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; exit 0; fi
-    term_send "$pane" "$1"
-  }
-  sleep 2; typed_then "/clear"; sleep "$MM_NIGHT_GAP"; typed_then "/exit"
+  sleep 2; typed_then "/clear" || exit 0; sleep "$MM_NIGHT_GAP"; typed_then "/exit" || exit 0
   n=0; until at_shell; do
     n=$((n + 1)); [ "$n" -le 60 ] || { tell shell "cleared, but its pane is not back at its shell a minute after /exit - not started again"; exit 0; }
     sleep 1
   done
   if [ "$how" = "exit" ]; then say "cleared and exited - not started again (its sentence asked for that)"; exit 0; fi
-  lock=$(going_run)
-  if [ -n "$lock" ]; then tell night "cleared and exited; a night run began meanwhile ($lock) - not started again; bash agents.sh starts it"; exit 0; fi
-  started="$MM_STATE_DIR/$role.next-started"
-  if [ -n "$(find "$started" -mmin -10 2>/dev/null)" ]; then tell twice "finished again within ten minutes of being started here - cleared and exited, not started a second time; bash agents.sh starts it"; exit 0; fi
-  touch "$started"
   SESSIONS=""   # its last session is the one just exited, not one running elsewhere
-  start_role "$pane" "$role" "$(term_tag_of "$pane" colour)"
+  start_bounded "$pane" "$role" "$(term_tag_of "$pane" colour)" "again"
+  case $? in
+    2) tell night "cleared and exited; a night run began meanwhile ($lock) - not started again; bash agents.sh starts it"; exit 0 ;;
+    3) tell twice "finished again within ten minutes of being started here - cleared and exited, not started a second time; bash agents.sh starts it"; exit 0 ;;
+  esac
   say "cleared, exited and started again in $pane"
   exit 0
+fi
+
+# THE WATCH (notes/PLAN-RELATIONSHIPS.md step 2; launchd's, every minute - agents-morning.sh --install-watch): one pass.
+# Each on-call role board.py names due (`due`): a start, through the one start; or its finish - the project's
+# finish-and-exit command typed into its empty prompt, after which finish_hook.py clears and exits it as for any
+# finish. A night run going, it stands down (one actor on a pane).
+if [ "$MODE" = "--watch" ]; then
+  [ -z "$(going_run)" ] || exit 0
+  "$PY" "$HERE/board.py" due > "$MM_STATE_DIR/due.txt" 2>> "$MM_STATE_DIR/next.log" || { say "the watch: board.py due failed"; exit 0; }
+  while IFS=$'\t' read -r role what why; do
+    pane=$(pane_for_role "$role") || { say "the watch: no pane for it - nothing done"; continue; }
+    if [ "$what" = "start" ]; then
+      at_shell || { say "the watch: due a start ($why), but its pane is not at its shell - nothing typed"; continue; }
+      start_bounded "$pane" "$role" "$(colour_of "$role")" "$why"
+      case $? in
+        0) say "the watch: started in $pane ($why)" ;;
+        3) say "the watch: due a start ($why), but started here in the last ten minutes - not started" ;;
+      esac
+    elif [ -z "${MM_NIGHT_FINISH_EXIT_COMMAND:-}" ]; then
+      say "the watch: due its finish ($why), but the config names no night.finish_exit_command - nothing typed"
+    elif [ -n "$(in_prompt)" ]; then      # words standing there, or no prompt found: the next pass looks again
+      say "the watch: due its finish ($why), but its prompt is not empty - nothing typed"
+    else
+      term_send "$pane" "$MM_NIGHT_FINISH_EXIT_COMMAND" && say "the watch: its finish typed ($why)"
+    fi
+  done < "$MM_STATE_DIR/due.txt"
+  exit 0
+fi
+
+# A ROLE STARTED BY NAME (`bash agents.sh ROLE`; the reviewer's Q4 - the page's Start runs it too): in its pane, through
+# the one start
+if [ -n "$MODE" ] && [ "${MODE#--}" = "$MODE" ]; then
+  case " $ROLES " in *" $MODE "*) ;; *) echo "agents.sh: $MODE is not a role with a pane: one of $ROLES" >&2; exit 2 ;; esac
+  role="$MODE"; pane=$(pane_for_role "$role") || exit 1
+  at_shell || { echo "agents.sh: $role's pane is not at its shell - nothing typed" >&2; exit 1; }
+  start_bounded "$pane" "$role" "$(colour_of "$role")" "by hand"
+  case $? in
+    0) echo "$role: started in $pane"; exit 0 ;;
+    2) echo "$role: a night run is going ($lock) - not started" >&2; exit 1 ;;
+    3) echo "$role: started here in the last ten minutes - not started again" >&2; exit 1 ;;
+    *) exit 1 ;;
+  esac
 fi
 
 if term_has "$SESSION"; then
@@ -206,6 +280,7 @@ if term_has "$SESSION"; then
     started=""
     while read -r pane role cmd; do
       [ -n "$role" ] || continue
+      is_called "$role" && continue        # on call: its work starts it (the watch), or `bash agents.sh ROLE`
       case "$cmd" in
         zsh|-zsh|bash|-bash|sh|-sh) start_role "$pane" "$role" "$(term_tag_of "$pane" colour)" && started="$started $role" ;;
       esac
@@ -237,7 +312,11 @@ for role in $MM_LAYOUT; do
 done
 pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done; }
 for role in $ROLES; do
-  start_role "$(pane_for "$role")" "$role" "$(colour_of "$role")"
+  if is_called "$role"; then          # on call: its pane made and tagged, the role left to its work (the watch)
+    term_tag "$(pane_for "$role")" role "$role"; term_tag "$(pane_for "$role")" colour "$(colour_of "$role")"
+  else
+    start_role "$(pane_for "$role")" "$role" "$(colour_of "$role")"
+  fi
 done
 operator=$(pane_for "$MM_OPERATOR_ROLE")
 

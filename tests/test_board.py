@@ -1339,6 +1339,170 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
     assert '<span class="nofin">gone, no end recorded</span>' in page
 
 
+def _on_call_project(tmp_path, monkeypatch):
+    """The placeholder project with the reviewer's model (notes/PLAN-RELATIONSHIPS.md step 2): the operator each morning
+    and 2 hours, the verifier with the builder, the architect its mean; the builder always on. Its board_server, its
+    Board, its transcripts folder."""
+    import importlib.util
+    from conftest import project_config
+    cfg = project_config(tmp_path)
+    policy = {"ex-operator": {"idle": 7200, "morning": True}, "ex-verifier": {"idle": 7200, "with": "ex-builder"},
+              "ex-architect": {"idle": "mean"}}
+    for r in cfg["roles"]:
+        if r["name"] in policy:
+            r["on_call"] = policy[r["name"]]
+    (tmp_path / ".claude").mkdir(exist_ok=True)
+    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(tmp_path / ".claude" / "mishmeret.json"))
+    monkeypatch.delenv("MISHMERET_BOARD_DIR", raising=False)
+    (tmp_path / "tx").mkdir()
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path / "tx"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    bs.board.config._LOADED.clear()
+    return bs
+
+
+def _transcript(folder, sid, *recs):
+    """A placeholder transcript: ("prompt", minutes ago, text) and ("end", minutes ago) records, oldest first."""
+    from datetime import datetime, timedelta, timezone
+    at = lambda m: (datetime.now(timezone.utc) - timedelta(minutes=m)).isoformat()
+    rows = [{"type": "user", "timestamp": at(r[1]), "message": {"content": r[2]}} if r[0] == "prompt" else
+            {"type": "system", "subtype": "turn_duration", "timestamp": at(r[1])} for r in recs]
+    (folder / f"{sid}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
+
+
+def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_policy(tmp_path, monkeypatch):
+    """notes/PLAN-RELATIONSHIPS.md step 2 (the reviewer, 2026-11-30: "spin up other roles when they have work, then spin
+    down ... if no further work"; its Q3 for every project). board.due() names each on-call role due a START - not
+    running, and new work for it since its last start (a message not acted on, an answer to its item), or its `with`
+    role running - and due its FINISH - listed idle with no message unacted, and idle its start row's limit since its
+    last turn that was not a KEEPALIVE's answer (girsa-verifier's MEDIUM 1); a `with` role by its limit only when woken
+    by its own work with that role down, and by that role's end only when started for it (D6 and MEDIUM 2: one
+    condition). The limit "mean" is 150% of the kept mean, none when none is kept; the start row carries it; the page
+    says "Idle · finishes at" from it. A role with no `on_call` is never due. Placeholder sessions and transcripts."""
+    import subprocess
+    import time as _time
+    bs = _on_call_project(tmp_path, monkeypatch)
+    bd, tx = bs.board, tmp_path / "tx"
+    due = lambda live: sorted(bd.due(live=[dict(name=r, **v) for r, v in live.items()]))
+    idle = lambda sid: {"status": "idle", "sessionId": sid}
+    assert due({}) == [] and bd.role_limit("ex-builder") is None, "no work, no partner: nothing"
+    bd.ask("ex-operator", "An old placeholder question")
+    bd.answer(1, "done")
+    assert due({}) == [], "an answer on the record before the role's first start is no work for it"
+    # START BY ITS WORK: a message not acted on; then, once a start comes after it, that message is not work again
+    bd.send("ex-builder", "ex-architect", "a placeholder design question")
+    assert due({}) == [("ex-architect", "start", "message #1")]
+    bd.session_event("ex-architect", "start", "a1", source="startup", woken="message #1")
+    assert due({}) == [], "the message it was started for, left open, does not start it again"
+    bd.ask("ex-architect", "A placeholder question for the reviewer")
+    bd.answer(2, "yes")
+    assert due({}) == [("ex-architect", "start", "#2 answered")]
+    bd.session_event("ex-architect", "start", "a1b", source="startup", woken="#2 answered")
+    assert due({}) == []
+    # START WITH ITS PARTNER: the verifier while the builder runs
+    assert ("ex-verifier", "start", "with ex-builder") in due({"ex-builder": {"status": "busy", "sessionId": "b1"}})
+    # FINISH BY ITS LIMIT, the KEEPALIVE's turn no work: 3 h since its last work, a ping 10 min ago
+    bd.session_event("ex-operator", "start", "o1", source="startup", limit=7200)
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180),
+                ("prompt", 12, "<cross-session-message from=\"x\">\nKEEPALIVE from ex-operator: answer ok"), ("end", 10))
+    assert due({"ex-operator": idle("o1")}) == [("ex-operator", "finish", "idle 180 min")]
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180),
+                ("prompt", 12, "<cross-session-message from=\"x\">\nplease land 123"), ("end", 10))
+    assert due({"ex-operator": idle("o1")}) == [], "work 10 min ago: not yet"
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180))
+    assert due({"ex-operator": {"status": "busy", "sessionId": "o1"}}) == [], "busy (a task of its own): never"
+    bd.send("ex-builder", "ex-operator", "a placeholder landing")
+    assert due({"ex-operator": idle("o1")}) == [], "a message not acted on: never"
+    bd.done([m["msg"] for m in bd.unacted("ex-operator")][0], "ex-operator")
+    assert due({"ex-operator": idle("o1")}) == [("ex-operator", "finish", "idle 180 min")]
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180), ("prompt", 1, "more"))
+    assert due({"ex-operator": idle("o1")}) == [], "in a turn"
+    # THE `with` ROLE: started for the builder - held while it runs, however long idle; finished once it is down
+    bd.session_event("ex-verifier", "start", "v1", source="startup", woken="with ex-builder", limit=7200)
+    _transcript(tx, "v1", ("prompt", 300, "check"), ("end", 280))
+    builder = {"ex-builder": {"status": "busy", "sessionId": "b1"}}
+    assert due({**builder, "ex-verifier": idle("v1")}) == [], "held by its live partner"
+    assert due({"ex-verifier": idle("v1")}) == [("ex-verifier", "finish", "ex-builder is not running")]
+    bd.send("ex-builder", "ex-verifier", "a placeholder HANDOFF")
+    assert due({"ex-verifier": idle("v1")}) == [], "never mid-check: a message not acted on"
+    bd.done([m["msg"] for m in bd.unacted("ex-verifier")][0], "ex-verifier")
+    # ...woken by its own work: its limit, only with its partner down
+    bd.session_event("ex-verifier", "start", "v2", source="startup", woken="message #3", limit=7200)
+    _transcript(tx, "v2", ("prompt", 300, "check"), ("end", 280))
+    assert due({**builder, "ex-verifier": idle("v2")}) == [], "its partner live: its limit does not finish it"
+    assert due({"ex-verifier": idle("v2")}) == [("ex-verifier", "finish", "idle 280 min")]
+    # THE MEAN: 150% of the kept one, none when none is kept; kept once a day after 06:00 from the transcripts
+    assert bd.role_limit("ex-architect") is None
+    # a request two days before (a gap over 12 hours) and a ping (no request) are left out of the mean
+    _transcript(tx, "r1", ("prompt", 3000, "q0"), ("end", 2990), ("prompt", 300, "q1"), ("end", 290),
+                ("prompt", 240, "q2"), ("end", 230), ("prompt", 200, "q3"), ("end", 190),
+                ("prompt", 170, "<cross-session-message from=\"x\">\nKEEPALIVE from ex-operator"), ("end", 169))
+    (tx / "r1.jsonl").write_text('{"type": "agent-name", "agentName": "ex-architect"}\n' +
+                                 (tx / "r1.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    six = _time.mktime(_time.strptime(_time.strftime("%Y-%m-%d 07:00"), "%Y-%m-%d %H:%M"))
+    assert bd.means(refresh=True, now=six - 3 * 3600) == {}, "before 06:00: not read"
+    assert {k: round(v) for k, v in bd.means(refresh=True, now=six).items()} == {"ex-architect": 50 * 60}, "60, 40 min"
+    assert bd.role_limit("ex-architect") == 75 * 60
+    rows = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], capture_output=True, text=True,
+                          input=json.dumps({"session_id": "a2", "hook_event_name": "SessionStart", "source": "startup",
+                                            "agent_type": "ex-architect"}), env=dict(os.environ))
+    assert rows.returncode == 0 and [e.get("limit") for e in bd.session_rows("ex-architect")][-1] == 75 * 60
+    # THE PAGE: "Idle · finishes at" from the start row and the last work; held by its partner, none
+    _transcript(tx, "a2", ("prompt", 30, "q"), ("end", 20))
+    live = {"ex-architect": {"status": "idle", "last_prompt": None, "session_id": "a2"}}
+    at = bd.finishes_at("ex-architect", live)
+    assert at is not None and abs(at.timestamp() - (_time.time() - 20 * 60 + 75 * 60)) < 5, at
+    monkeypatch.setattr(bs.LIVE, "get", lambda: live)
+    r = bs.board_view()["roles"]["ex-architect"]
+    assert r["shown_words"] == "Idle · finishes at " + at.astimezone().strftime("%H:%M") and not r["startable"]
+    assert bd.finishes_at("ex-verifier", {**{k: {"session_id": "b1"} for k in builder}, "ex-verifier": {"session_id": "v1"}}) is None
+    assert bd.finishes_at("ex-builder", {"ex-builder": {"session_id": "b1"}}) is None, "always on"
+    assert bs.board_view()["roles"]["ex-operator"]["startable"] and not bs.board_view()["roles"]["ex-demo-operator"]["startable"]
+    # today's kept means are not read again
+    kept = tmp_path / "scratch" / "state" / "means.json"
+    kept.write_text(json.dumps({"date": _time.strftime("%Y-%m-%d", _time.localtime(six)), "means": {"ex-architect": 600}}),
+                    encoding="utf-8")
+    assert bd.means(refresh=True, now=six) == {"ex-architect": 600} and bd.role_limit("ex-architect") == 900
+    assert bd.main(["due"]) == 0
+
+
+def test_a_role_is_started_from_its_corner_only_with_a_pane_and_not_running(tmp_path, monkeypatch):
+    """The reviewer's Q4 (notes/PLAN-RELATIONSHIPS.md step 2): the corner's Start posts /api/start, which runs this
+    tree's `agents.sh ROLE` detached - for a role with a pane that is not running, from the page's own origin alone."""
+    import threading
+    import urllib.request
+    bs = _on_call_project(tmp_path, monkeypatch)
+    started = []
+    monkeypatch.setattr(bs.subprocess, "Popen", lambda cmd, **kw: started.append(cmd))
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {"ex-builder": {"status": "busy", "last_prompt": None, "session_id": "b1"}})
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    port = server.server_address[1]
+
+    def post(role, origin=None):
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/start", data=json.dumps({"role": role}).encode(),
+                                     headers={"Content-Type": "application/json",
+                                              "Origin": origin or f"http://127.0.0.1:{port}"})
+        try:
+            return urllib.request.urlopen(req).status
+        except urllib.error.HTTPError as e:
+            return e.code
+    try:
+        assert post("ex-verifier", "http://elsewhere.example") == 403 and started == []
+        assert post("ex-builder") == 409 and post("ex-demo-operator") == 409 and post("ex-nobody") == 409, "running, no pane"
+        assert post("ex-verifier") == 202
+        assert started == [["bash", os.path.join(PKG, "agents.sh"), "ex-verifier"]], started
+    finally:
+        server.shutdown()
+    page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
+    assert '<button class="change" data-start="${esc(r.name)}">Start</button>' in page
+    assert ".corner.not-running>.rows,.corner.not-running .chead>:not(.change){opacity:.6}" in page
+
+
 def test_the_board_shows_a_role_idle_once_its_turn_ended_and_a_keepalive_refreshes_its_corner(tmp_path, monkeypatch):
     """The reviewer, 2026-10-26: "ui says working in the title bar but idle in the body" - `claude agents` calls a
     session busy while a background task of its own runs (a `board.py wait`, a watcher loop), so the corner said

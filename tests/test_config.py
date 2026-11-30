@@ -214,6 +214,39 @@ def test_a_role_may_name_its_runner_and_the_shell_form_lists_the_pi_roles(write)
             config.load()
 
 
+def test_a_roles_on_call_policy_is_checked_and_the_shell_form_lists_the_roles_left_to_their_work(write):
+    """notes/PLAN-RELATIONSHIPS.md step 2 (the reviewer, 2026-11-30, for every project; girsa-architect's D6): a role
+    entry's OPTIONAL `on_call` - `idle` seconds or "mean", `morning` true or false, `with` another role - each other
+    form refused by name, and a role on call needs a pane. agents.sh leaves MM_CALLED (on call, not `morning`) down at
+    a start."""
+    cfg = sample()
+    tmuxed = [i for i, r in enumerate(cfg["roles"]) if r.get("tmux")]
+    assert len(tmuxed) >= 2, cfg["roles"]
+    a, b = tmuxed[:2]
+    cfg["roles"][a]["on_call"] = {"idle": 7200, "morning": True}
+    cfg["roles"][b]["on_call"] = {"idle": "mean", "with": cfg["roles"][a]["name"]}
+    write(cfg)
+    assert [r.get("on_call") for r in config.load()["roles"]][b] == {"idle": "mean", "with": cfg["roles"][a]["name"]}
+    out = subprocess.run([sys.executable, os.path.join(PKG, "config.py"), "--shell"], capture_output=True, text=True,
+                         env=os.environ)
+    got = subprocess.run(["bash", "-c", 'eval "$1"; printf "%s" "$MM_CALLED"', "-", out.stdout], capture_output=True,
+                         text=True)
+    assert out.returncode == 0 and got.stdout == cfg["roles"][b]["name"], (out.stderr, got.stdout)
+    for bad, said in (({"idle": 0}, "on_call is"), ({"idle": "never"}, "on_call is"), ({"idle": True}, "on_call is"),
+                      ({}, "on_call is"), ({"idle": 60, "morning": "yes"}, "not 'morning'"),
+                      ({"idle": 60, "after": "x"}, "not 'after'"), ({"idle": 60, "with": "ex-nobody"}, "on_call.with"),
+                      ({"idle": 60, "with": cfg["roles"][b]["name"]}, "on_call.with")):
+        cfg["roles"][b]["on_call"] = bad
+        write(cfg)
+        with pytest.raises(config.ConfigError, match=rf"roles\[{b}\]\.{said}" if said.startswith("on_call") else said):
+            config.load()
+    cfg["roles"][b]["on_call"] = {"idle": 60}
+    cfg["roles"][b]["tmux"], cfg["roles"][b]["colour"] = False, ""
+    write(cfg)
+    with pytest.raises(config.ConfigError, match="needs a pane"):
+        config.load()
+
+
 def test_the_terminal_is_tmux_or_wezterm_and_the_shell_form_names_it(write):
     """notes/PLAN-TERMINAL-ADAPTER.md, item 2 (girsa-architect's Q1): an OPTIONAL top-level `terminal` - absent (tmux),
     "tmux" or "wezterm"; any other refused by name. term.sh reads it as MM_TERMINAL, empty when absent."""
