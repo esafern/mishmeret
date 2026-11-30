@@ -121,6 +121,21 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       1 (3e104b4ad) moved to `.mishmeret/config.json` during the run - 040eb11's side run again then, byte-equal: no
       command changes. LANDED-READY to girsa-operator: main 108599f to e424eec by fast-forward, with what the merge
       and the first project's pin bump bring (its config now `.mishmeret/config.json`).
+    * **[14:08]** Merged: main d8339ae. The reviewer pasted the first project's hook failure: `config.ConfigError:
+      <the first project>/.mishmeret/config.json: guard: unknown tools`, board_hook.py not run, every shell command
+      refused. Read: `guard.tools` in the main tree's config, uncommitted (13:42), `mishmeret_commit` still 108599f -
+      that pin's reader refuses the key, every hook there reads the file at each call, the guard fails closed, Edit
+      too, so no session there could undo it. The d8339ae pin (already in .pins) reads the edited config, `--tools`
+      exit 0. To the reviewer: the fix its `!` (`git checkout` of the file; one hunk, the `tools` lines), not the pin
+      moved by hand (the bump unverified). The pin-bump skill's step 3 already said "never before"; asked when its
+      wording goes - "as a round before the bump".
+    * The reviewer: "tell operator what happened". SENT girsa-operator (a new session under the name). Its answer:
+      the edit its own, the pin line's edit refused right after it; the checkout recommended to the reviewer, the bump
+      as one commit once this round lands. The host copies deleted were girsa-demo-operator's, on the reviewer's
+      "yes del" in its pane.
+    * COMMITTED 1319cc7 (the suite 212): the skill's step 2 - the bump's commit made in a worktree of the project and
+      merged, never the main tree's config edited; step 6 - `--tools` on that worktree's config. NOT SENT: ListAgents
+      shows no girsa-verifier session (girsa-builder, girsa-operator, girsa-demo-operator alone).
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627
