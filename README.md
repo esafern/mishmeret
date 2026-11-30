@@ -232,6 +232,33 @@ bump that brings this code adds the two events to the project's `.claude/setting
 end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role
 runs no Claude Code hook: its sessions are not recorded.
 
+## A role on call
+
+A role's OPTIONAL `on_call` (notes/PLAN-RELATIONSHIPS.md, step 2) starts it by its work and finishes it idle; absent,
+the role is always on. `idle` is the seconds idle after which it is finished, or `"mean"` - 150% of the mean gap under
+12 hours between the requests that reached it (a work message or a typed prompt), read from the project's transcripts
+once a day into `<state_dir>/means.json`; `morning: true` starts it at `bash agents.sh`; `with` names a role it is
+started and finished with. The reviewer's model: `{"idle": 7200, "morning": true}` for the operator, `{"idle": 7200}`
+for the builder, `{"with": "<the builder>", "idle": 7200}` for the verifier, `{"idle": "mean"}` for an architect or a
+UI steward.
+
+`agents.sh --watch`, which launchd runs every minute once `bash agents-morning.sh --install-watch` is run, acts on
+`board.py due`. A role not running is started in its pane when new work has come for it since its last start - a
+Board message not acted on, or an answer to an item it asked - or when its `with` role runs. A running role is
+finished - typed the project's `night.finish_exit_command`, only into an empty prompt - when `claude agents` lists it
+idle, no message to it is unacted, and either it has been idle its limit since its last turn that was not a keep-alive's
+answer (a message whose first word is `KEEPALIVE`), or it was started for its `with` role and that role is not running.
+While its `with` role runs, its own limit does not finish it. Every start, the watch's, `--next`'s and `bash agents.sh
+ROLE`'s, goes through one function: never while a night run is going, never twice in ten minutes. Its start row
+carries what woke it and its limit, and the page shows an idle one "Idle · finishes at 18:20"; a corner not running has
+a Start, which runs `agents.sh ROLE` on the server.
+
+Its costs: a role on call starts afresh when its work comes - its start reads again, its context gone. On the first
+project's record (to 2026-11-30), at the reviewer's limits, 222 work messages and 126 typed prompts reached a role
+idle longer than its limit. A role that leaves a message unacted is not started for it again, and is not finished
+while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down. The
+watch is macOS's launchd; Linux and Windows are not measured.
+
 ## The terminal: tmux or WezTerm
 
 Every step the session scripts take in a terminal - make a pane, type into it, read it back, find a role's pane, close

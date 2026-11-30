@@ -157,6 +157,15 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       short whys with the sentence in the title, and a gone session in Finished sessions; NOTE 2 and the step 3 line
       on the page in the plan. MUTATIONS: the round's 8 (mut3/) RED; step 1's 23 again - 17 RED, 5 moved by the round
       (mut1/moved.json) RED, the 23rd the line deleted before. The suite 213.
+    * COMMITTED a065191 (step 1's round). SENT girsa-verifier the round, once. The scratch page restarted on it;
+      girsa-ui-steward re-shot it at both sizes, light and dark: nothing to change, both whys whole at 1229; its aside
+      withdrawn (it had read the template's source, not `_rendered`'s page).
+    * **[21:24]** STEP 2 REBASED onto a065191 (c2859c2, clean); the suite 225. Its README section, "A role on call".
+      THE SCRATCH PAGE on step 2: the scratch config given the reviewer's model, the architect live and idle by a stub
+      `claude` - "Idle · finishes at 22:45", a Start on each corner not running. FOUND: the page's Start runs
+      agents.sh on the server, and the scratch config is a copy of the first project's (its tmux session the live
+      one) - so the scratch server runs with stub tmux, wezterm, osascript and launchctl first on PATH; a Start posted
+      to it reached the stubs alone (has-session, new-session refused), the live session untouched.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
