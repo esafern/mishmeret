@@ -14,14 +14,16 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Now
 
-- STEP 5'S FIRST HALF, the guard's foreign rule widened: branch `builder-relationships-5`, e143bbb (code 476e5ac,
-  words 1abb526) on main 0d7a290 - VERIFIED (#3798), LANDED-READY sent to girsa-operator (no pin, no config needed).
-- WAITING ON THE REVIEWER'S OWN WORD, each: the watch's install in ~/work/mishmeret (`bash agents-morning.sh
-  --install-watch`: it starts sessions by itself); each project's `projects` entry (step 4's channel); step 5's second
-  half - the first project's config moving ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its
-  record newly refused, each a write there; the normalizer has no operator session yet, so its move is the reviewer's
-  to time). girsa-operator's MEDIUM 1 (#3794): the two new worktrees fast-forwarded to main before their first
-  sessions.
+- Main e143bbb (pushed): steps 1-4 and step 5's first half (the guard's foreign rule widened); the first project pins
+  e143bbb, nothing foreign in its config.
+- THE WATCH: installed on the reviewer's word (23:51), every pass failed - Mishmeret's config names no `python`, so
+  "$PY" was "" - removed on its word (00:03). THE FIX, `builder-watch-python` 5a661b7 (agents-lib.sh `PY="${MM_PYTHON:-
+  python3}"`): VERIFIED (#3801), LANDED-READY sent. Then, each on the reviewer's word: Mishmeret's own pin to 5a661b7;
+  the watch installed again (its first pass starts mishmeret-verifier, "with mishmeret-builder").
+- WAITING ON THE REVIEWER'S OWN WORD, each: each project's `projects` entry (step 4's channel); step 5's second half -
+  the first project's config moving ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record
+  newly refused, each a write there; the normalizer has no operator session yet, so its move is the reviewer's to
+  time).
 - Mishmeret's roles under their policy: `bash agents.sh` in ~/work/mishmeret starts the operator (`morning`); the
   builder, verifier and architect start by their work or `bash agents.sh ROLE`. Until the watch is installed nothing
   finishes them by their limits. This session runs outside Mishmeret's tmux session.
@@ -30,7 +32,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
-1. Step 5's landing; then the plan's close in the README and the plan's head (each step's landing).
+1. The fix's landing. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made
+   and nothing typed, a next.log line each minute - this role's own sessions run outside tmux: reached after 2 hours
+   idle; girsa-verifier #3801 agrees it is its own piece). The plan's close in its head (each step's landing).
 2. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. The move to the names. Answered, not
    planned: the runner adapter; Gemini CLI; reviews in Mishmeret's repo.
 

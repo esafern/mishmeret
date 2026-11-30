@@ -324,6 +324,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       named" - a message starts its role; RED with the fix out (mut10/). The suite 233. A READ under Mishmeret's real
       config (board.due() called alone, no means written, nothing typed): due - mishmeret-verifier start, "with
       mishmeret-builder" (this session live), nothing else.
+    * COMMITTED 5a661b7. SENT girsa-verifier its check, and the second flaw for its weighing. **[00:11]**
+      girsa-verifier #3801: 5a661b7 VERIFIED, no findings - agents-lib.sh the one place PY is set, both scripts source
+      it; its escape in steps 1-2 recorded in its notebook; the second flaw (a pane made for a role live outside its
+      pane, nothing typed) reached soon - this role's sessions run outside tmux, idle 7200 - harmless, its own piece.
+      That girsa-verifier session then finished (the reviewer's "finish when ready"). SENT girsa-operator LANDED-READY:
+      e143bbb to 5a661b7 by fast-forward; then, each on the reviewer's word, Mishmeret's own pin to 5a661b7 and the
+      watch installed again (its first pass starts mishmeret-verifier). ListAgents' note: girsa-operator is a new
+      session under the name.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
