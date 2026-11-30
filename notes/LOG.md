@@ -113,6 +113,14 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       side ran from this worktree, so `$PWD` (read from the guard's own environment) would have differed - stopped,
       no decide.py left (pgrep 0), started again from this worktree. **[11:57]** 11 of 11 rc=0; each decision file
       byte-equal to 040eb11's: the round changes no decision on the record.
+    * COMMITTED e424eec (the suite 212). SENT girsa-verifier the round, once (its session new since #3726: a new
+      session under the name).
+    * girsa-verifier #3750: e424eec VERIFIED - NOTE 2 read at each `for m in shell_c(`, NOTE 1's reason accepted; the
+      suite 212 on a copy; NOTE 2's mutation RED; rule 45's new side byte-equal to its 040eb11 run but in the first
+      project's 13, 17 and 17 rows, each an in-place edit of `.claude/mishmeret.json`, which that project's #337 B step
+      1 (3e104b4ad) moved to `.mishmeret/config.json` during the run - 040eb11's side run again then, byte-equal: no
+      command changes. LANDED-READY to girsa-operator: main 108599f to e424eec by fast-forward, with what the merge
+      and the first project's pin bump bring (its config now `.mishmeret/config.json`).
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627
