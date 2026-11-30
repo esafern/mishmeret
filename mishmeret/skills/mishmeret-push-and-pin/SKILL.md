@@ -15,7 +15,10 @@ a remote is the reviewer's own `!` command.
 
 **A pin bump**, the project's own step, through its verifier first:
 1. The new pin as its own worktree of the Mishmeret checkout: `git -C <the checkout> worktree add --detach
-   <the checkout>/.pins/<sha> <sha>`. A pin is never edited; a change is a new commit and a new pin.
+   <the checkout>/.pins/<sha> <sha>`, made by the checkout's own operator at each landing of its main
+   (notes/PLAN-RELATIONSHIPS.md, D5), so a project's bump finds it made. A project that holds the checkout
+   foreign cannot make one - its guard refuses every write there: a commit not pinned is asked of the checkout's
+   operator. A pin is never edited; a change is a new commit and a new pin.
 2. The project's `mishmeret_commit` set to that sha, in one commit of the project, so the code every hook runs and the
    config it reads change together. The commit is made in a worktree of the project and merged, never by editing the
    main tree's config: every hook of every session there reads that file at each call, and a half-made edit - a new

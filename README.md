@@ -66,7 +66,10 @@ a whole block of each goes (`sizes`), the briefs and the logs never named at sta
 effort per role (`effort`), and which files are drafts, their check and its two sentences (`drafts`); and the guard's
 and the landing's - the list of the project's homes (its corpus roots) with a fallback, the other trees whose main
 tree is the operator's (the Mishmeret checkout: nothing is written into its `.pins/`, by any role), the repositories
-no role changes in any tree, their main clone or any worktree (another project's), the remotes never
+no role changes in any tree, their main clone or any worktree (another project's: `guard.foreign` - every git write
+there refused to every role, a fetch, a tag, a push and a worktree too, and an in-place edit of a file it tracks; its
+reads pass, and the list, show and get forms of branch, tag, worktree, notes, reflog, remote, config and
+symbolic-ref; notes/PLAN-RELATIONSHIPS.md, step 5), the remotes never
 pushed to, the checks whose own status must decide a commit, the pre-commit hook's path, the refs only their owner
 moves (`guard.refs`, `{"refs/<ref glob>": "<role>"}`), main's branch by name (`guard.main`), and a tool's owners
 (`guard.tools`, below); each role's worktrees
