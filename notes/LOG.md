@@ -143,6 +143,10 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       answer, read from git at 14:45: committed as the bump, f36cb4093 (the pin d8339ae, `guard.tools`, the matcher
       `*`; gated, 2210 passed, by its word), main d71e1e203, nothing staged; the roles restarted on d8339ae's skills.
       A second bump to 1319cc7's merge when it lands, at a convenient restart.
+    * **[14:48]** girsa-verifier #3760: 1319cc7 VERIFIED, no findings (step 2's "every hook reads that file" against
+      the shim, `land` in a worktree runnable for the operator, step 6 run on its worktree's config: exit 0). Its
+      correction, the bump committed (f36cb4093, 14:29:58) - this log's 14:24 read was before it. The suite as the
+      brief runs it (`env -u` the three): 212, rc 0. LANDED-READY to girsa-operator at this commit.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

@@ -12,8 +12,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): BUILT 040eb11,
   VERIFIED (#3726); its round e424eec VERIFIED (#3750); merged, main d8339ae. A round on the reviewer's word, 1319cc7:
   the pin-bump skill's steps 2 and 6 (the bump made in a worktree, never the main tree's config by hand - the first
-  project's guard locked by `guard.tools` ahead of its pin, 2026-11-30). NEXT: girsa-verifier's check of 1319cc7
-  (no session of it live at 14:23), LANDED-READY to girsa-operator, whose bump pins that sha; then Next 1. Its scratch:
+  project's guard locked by `guard.tools` ahead of its pin, 2026-11-30), VERIFIED (#3760). LANDED-READY to
+  girsa-operator (main d8339ae by fast-forward). NEXT: its merge; Next 1 begun (its case's count, M31). Its scratch:
   `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/).
 - The first project PINS d8339ae (its f36cb4093: the pin, `guard.tools` and the matcher `*` in one commit; its roles
   restarted, skills linked there); a second bump to 1319cc7's merge for the skill's wording, at a convenient restart.
