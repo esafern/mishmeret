@@ -40,7 +40,8 @@ def sample():
         "guard": {"homes": "homes.json", "fallback_roots": ["~/book"], "trees": ["~/checkout"], "foreign": [],
                   "main": "main", "retired_remotes": [],
                   "checks": ["pytest"], "precommit": ".claude/hooks/time_check.py",
-                  "refs": {"refs/tags/known-good": "ex-operator"}},
+                  "refs": {"refs/tags/known-good": "ex-operator"},
+                  "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]}},
         "land": {"planned": "ex-builder", "verifier": "ex-operator", "lane_check": "tools/lanes.py",
                  "ledger": "rulings.jsonl", "server": {"entry": "app/server.py", "folders": ["app"], "page": "page/"},
                  "gate_sets": {"landing": ["tests/test_a.py"]}, "gate_env": {}, "hand_run": {}},
@@ -255,7 +256,14 @@ def test_the_refs_owners_and_the_roles_worktrees_are_checked(write):
                          (lambda c: c["guard"].update(main=["main"]), "guard.main must be str"),
                          (lambda c: c["guard"].update(refs=["refs/tags/x"]), "guard.refs must be dict"),
                          (lambda c: c["roles"][1].update(worktrees="~/book-builder"), "roles[1].worktrees must be list"),
-                         (lambda c: c["roles"][1].update(worktrees=[""]), "roles[1].worktrees must be a list of paths")):
+                         (lambda c: c["roles"][1].update(worktrees=[""]), "roles[1].worktrees must be a list of paths"),
+                         # a tool's owners (notes/PLAN-EVERY-TOOL.md): a list of the roles, or ["*"] alone
+                         (lambda c: c["guard"]["tools"].update({"X": ["nobody"]}),
+                          "guard.tools gives 'X' to ['nobody']: a list of the roles, or [\"*\"]"),
+                         (lambda c: c["guard"]["tools"].update({"X": []}), "guard.tools gives 'X' to []"),
+                         (lambda c: c["guard"]["tools"].update({"X": "ex-operator"}), "guard.tools gives 'X' to"),
+                         (lambda c: c["guard"]["tools"].update({"X": ["*", "ex-operator"]}), "guard.tools gives 'X'"),
+                         (lambda c: c["guard"].update(tools=["X"]), "guard.tools must be dict")):
         cfg = sample()
         change(cfg)
         write(cfg)

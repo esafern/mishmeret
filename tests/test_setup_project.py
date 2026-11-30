@@ -94,6 +94,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert settings["model"] == "x" and settings["hooks"]["Stop"] == [{"hooks": []}]
     assert [h["hooks"][0]["command"] for h in settings["hooks"]["PreToolUse"]] == \
         ['python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"']
+    assert [h["matcher"] for h in settings["hooks"]["PreToolUse"]] == ["*"]      # every tool (PLAN-EVERY-TOOL.md)
     assert open(os.path.join(PKG, "project_shim.py")).read() == (root / ".claude" / "mishmeret_shim.py").read_text()
     assert "~/work/placeholder-builder && claude --agent ex-builder --name ex-builder" in \
         (root / ".claude/agents/ex-builder.md").read_text()

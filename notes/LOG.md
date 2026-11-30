@@ -36,6 +36,57 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       READY on LOW 1, NOTEs 1-2. THE ANSWERS, girsa-architect ee96ddb22: Q-A refused as unknown with `["*"]`, Q-B to
       Q-D as the builder leaned. Into the plan's head, with what the build takes; ArtifactComments' and ArtifactData's
       own text not loadable here (ToolSearch: no such tool) - placed from girsa-operator's read.
+    * The reviewer: "mish should not sit under girsa ... a first-level proj ... it needs to work with some oper arch
+      ver maybe ui. propose sol." Proposed in the pane: its own builder, operator, verifier, architect (agent files,
+      briefs), the builder alone always on and the rest started when a Board item names them; the page's look a
+      consult of girsa-ui-steward by the #336 channel; the first project's config holding ~/work/mishmeret foreign,
+      so its pins become mishmeret-operator's to make; the normalizer on the same model. The relationships plan's main
+      part, after this piece; the UI and the starts asked.
+    * girsa-operator's FINDING: with the normalizer's main clone in its `guard.trees` (a5dbae332, #338 A), a
+      `tag -f x` in a `guard.trees` tree is let through. PROBED, the first project's guard, girsa-builder, run
+      nowhere: in ~/work/mishmeret `tag -f x` 0 (no `guard.refs` there: an unowned tag is any role's, as designed);
+      `branch -f main HEAD~1` and `update-ref refs/heads/main` 2; a tag's delete push 2; and in THIS worktree,
+      `git -C ~/work/mishmeret-builder reset --hard HEAD~1` 0 and `commit` 0 - no first-project role owns it, so it is
+      any first-project role's. No ref hook installed in Mishmeret's clone. The first project holding ~/work/mishmeret
+      foreign (the proposal above) closes all three. SENT girsa-operator the rows; its #339, the reviewer's A: the
+      worktrees (Mishmeret's builder's and the normalizer's) and the tag wait for the decoupling plan, which closes
+      them. girsa-operator's further FINDING (girsa-verifier's NOTE 1 on a5dbae332): `git merge --ff-only` into a
+      `guard.trees` main clone is let through to every first-project role (LEAVES_IT; 0 such on the record but its
+      operator's) - for the same plan.
+    * **[10:31]** THE BUILD, from proto3 with the review's changes: role_guard.py's tool rules as `tool_refusal()`
+      and `placed()` (an MCP tool unnamed refused; `["*"]`; PASSES with ReportFindings, ArtifactComments and Claude
+      Code's plan and notice tools), `--tools`; the in-place rule as proto3's; config.py's `guard.tools`; setup's
+      matcher `*`; RULES with inplace_refusal, LEFT_OUT tool_refusal; the pin bump's step 6. Tests: three new, the
+      config's and setup's legs. MUTATIONS 32 of 32 RED (five cases added first: BSD's -i suffix, a redirect, -e's
+      code, xargs beside a named file, a tracked file outside a guarded tree - each rule seen by no case before).
+      THE TOOLS MEASURE on the build: the first project's config as it is, 617 of 30,656 refused (every MCP call);
+      with the `guard.tools` its bump adds (its host's two operators', Chrome's and Claude Docs' `["*"]`,
+      ArtifactData its two operators'), 0; Mishmeret 0 of 702. `--tools` on its agent files: exit 1, ArtifactData,
+      `mcp__claude-in-chrome` and the host for each operator; 0 with that `guard.tools`; Mishmeret's 0. Rule 45
+      running, both sides afresh on today's configs (the first project's `guard.trees` moved, a5dbae332).
+    * The reviewer, on the proposal's two questions: "cons with girsa ui when needed. spin up other roles when they
+      have work, then spin down after 45 min delay if no further work, in state 'idle-will-finish-soon' or similar.
+      leave evidence behind so I know the role started worked and left - we have been bitten a few times by roles
+      that start, then decide to exit and I never find out till i ask". For the relationships plan: the page's look a
+      consult of girsa-ui-steward; a role started by the work that waits for it; 45 minutes idle in a state of its
+      own on the Board, then finished; each start's record - what woke it, what it did, how it left - on the Board and
+      in a file, and an exit without the role's finish sentence shown to the reviewer, never silent.
+    * girsa-operator's REQUEST: the first project's Board #337 answered B (10:13, "via": "command"), its
+      girsa-architect plan at 333468b69 (STEP-337B-HARNESS-NEUTRAL-ARCHITECT.md), step 1 Mishmeret's -
+      setup_project.py writes the shim to `.mishmeret/mishmeret_shim.py`, its hook template importing it there;
+      pi_guard.ts finds `.mishmeret/hooks/role_guard.py` first, `.claude/hooks/` second; the docstrings. SENT: received,
+      its place asked of the reviewer here. It meets the state's Next 2 (the move to the names). The reviewer: "yes
+      337 next" - after this piece, before the relationships plan; SENT girsa-operator. Its answer: girsa-verifier
+      found 333468b69 NOT READY (the first project's #3684), MEDIUM 1 on this half - Mishmeret's project_shim.py has
+      no `--sh` entry point, which the first project's agents.sh and agents-morning.sh start through; girsa-architect
+      revising. Step 1 is planned against the revision. WITHDRAWN by girsa-operator: the revision (the first
+      project's 927dde9b2, accepted #3692) has no Mishmeret half and owes no pin bump - the slot after this piece is
+      the relationships plan's again. Whether setup_project.py writes a new project's shim to `.mishmeret/`: with the
+      move to the names (Next 2).
+    * Rule 45 on the build, the suite 212, into the plan's head ("THE BUILD'S RUN OF RULE 45"). Found on the way:
+      the guard expands a variable the command does not set from its own environment (`os.path.expandvars`), so a
+      `$PWD` is the guard process's folder - this run, started in this worktree, judged 4 `cp "$PWD"` commands a copy
+      of a linked worktree on both sides; the prototype's, from the main clone, did not. Pre-existing: the open item.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

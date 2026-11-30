@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import config  # noqa: E402  (this tree's: the config written is the one it loads)
 
-HOOK = {"matcher": "Bash|Edit|Write|NotebookEdit",
+HOOK = {"matcher": "*",                 # every tool (notes/PLAN-EVERY-TOOL.md): a tool it does not know is refused
         "hooks": [{"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"',
                    "timeout": 15}]}
 HOOK_SHIM = '''#!/usr/bin/env python3

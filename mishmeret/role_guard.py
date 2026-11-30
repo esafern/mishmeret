@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The role guard: a PreToolUse hook on Bash, Edit, Write and NotebookEdit for every session in this repository
-(`.claude/settings.json`) - the file tools since 2026-10-09 (FILE_TOOLS below).
+"""The role guard: a PreToolUse hook on every tool (the matcher `*`) for every session in this repository
+(`.claude/settings.json`) - the file tools since 2026-10-09 (FILE_TOOLS below), every tool since notes/PLAN-EVERY-TOOL.md
+(PASSES, `guard.tools`; a hook on the old matcher sees Bash and the file tools alone, and judges them as before).
 
 The reviewer, 2026-10-01: "i want each role to have tools explicitly set so we can prevent certain activities", then
 "yes go on your tool and role recomm." A role's tool list can take Bash away but cannot stop one command inside it,
@@ -37,9 +38,11 @@ do not run for a session started as that agent (probed 2026-10-01, Claude Code 2
 a settings hook ran, an agent file's did not) - hence the settings file.
 
 usage:  python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py" [ROLE]   (ROLE overrides agent_type, for a probe)
+        python3 .claude/hooks/role_guard.py --tools   (each tool an agent file grants that it refuses as unknown)
 Exit 2 refuses the command and says why; exit 0 lets it run. Needs only Python's standard library.
 """
 import fnmatch
+import glob
 import json
 import os
 import re
@@ -1229,6 +1232,108 @@ def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join
                         f"a rehearsal copies the main clone: `cp -c -R {_home_as_tilde(HOOK_REPO)} <copy>`")
     return None
 
+
+# THE EDIT TOOL, NOT THE SHELL (notes/PLAN-EVERY-TOOL.md, item 5; the reviewer's Q4, 2026-11-27: every role, a file git
+# tracks in a guarded tree). A file changed by `sed -i` is no file tool's call: the main tree's and a pin's rules, a
+# project's draft check and the Edit tool's read-before-edit never see it. Refused for every role, the operator too: an
+# in-place edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, by any path to the program - of a file
+# git tracks in a guarded tree, or, where it cannot name the file (xargs, a variable the command does not set, a
+# substitution), run from such a tree (girsa-architect's Q-C). A scratch file, or one git does not track, is not
+# refused. Not read: a redirect, tee, cp, `awk -i inplace`, find's -exec, `bash -c "sed -i ..."`, and a script's own
+# write; a subshell's `(cd DIR; sed -i ...)` is judged by the folder before it (`_dir_before`, as copy_refusal's).
+INPLACE = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(g?sed|perl|ruby)(?=\s)([^;&|\n]*)", re.M)
+ARG_LETTERS = {"sed": "efl", "perl": "eEMmIFxCdD", "ruby": "eEIrCxFKW"}     # a cluster's letter that takes the rest
+SCRIPT_LETTERS = {"sed": "ef", "perl": "eE", "ruby": "e"}                    # the code itself, not a file to edit
+REDIRECT = re.compile(r"\d*(?:>>?|<<?|&>>?)&?")                              # a redirect's word, its target attached or not
+
+
+def _in_place_files(prog, words):
+    """None when `words` (the program's, quotes off) edit nothing in place; else the words that name its files."""
+    in_place, files, script, take = False, [], False, None
+    for w in words:
+        if (r := REDIRECT.match(w)) or take == "redirect":
+            take = "redirect" if r and r.end() == len(w) else None     # `>` alone: its target is the next word
+            continue
+        if take == "suffix" and not (w == "" or w.startswith(".")):
+            take = None                         # GNU sed's bare -i: the word is its code or a file
+        if take:                                # the word an option before it takes
+            script, take = script or take == "script", None
+            continue
+        if w == "--in-place" or w.startswith("--in-place="):
+            in_place = in_place or prog == "sed"
+        elif w.startswith("-") and len(w) > 1 and not w.startswith("--"):
+            for at, ch in enumerate(w[1:], 1):
+                if ch == "i" or (ch == "I" and prog == "sed"):
+                    in_place = True
+                    if prog == "sed" and w == "-i":     # BSD sed's -i takes the next word as its suffix: '' or .bak
+                        take = "suffix"
+                    break
+                if ch in ARG_LETTERS[prog]:
+                    if at == len(w) - 1:
+                        take = "script" if ch in SCRIPT_LETTERS[prog] else "arg"
+                    elif ch in SCRIPT_LETTERS[prog]:
+                        script = True
+                    break
+        elif not script:
+            script = True                       # the first other word is the code (sed) or the script (perl, ruby)
+        else:
+            files.append(w)
+    return files if in_place else None
+
+
+FOR_LIST = re.compile(r"\bfor\s+([A-Za-z_]\w*)\s+in\s+([^;\n]*)")
+
+
+def _loop_words(name, text, masked, at):
+    """`name` once for each word of the list a `for VAR in LIST` before `at` gives a variable it holds (each loop
+    before it, in order), and `${VAR:?...}` or `${VAR:-...}` read as `$VAR` - else `[name]`."""
+    names = [re.sub(r"\$\{(\w+):[?-][^}]*\}", r"${\1}", name)]
+    for f in FOR_LIST.finditer(masked[:at]):
+        var = re.compile(r"\$(?:\{%s\}|%s(?!\w))" % (f.group(1), f.group(1)))
+        listed = _expand(text[f.start(2):f.end(2)], text[:f.start()])
+        words = None if UNREAD.search(listed) else _split(listed)       # `$(git ls-files)`: the name stays unread
+        names = [x for n in names for x in ([var.sub(lambda _, w=w: w, n) for w in words]
+                                            if words and var.search(n) else [n])]
+    return names
+
+
+def _tracked(path):
+    """True when git tracks `path` (a file) in the repository its folder is in."""
+    try:
+        return subprocess.run(["git", "-C", os.path.dirname(path), "ls-files", "--error-unmatch", "--",
+                               os.path.basename(path)], capture_output=True, timeout=10).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def inplace_refusal(command, cwd, guarded=in_guarded_repo, tracked=_tracked):
+    """None, or the reason to refuse an in-place shell edit of a file git tracks in a guarded tree."""
+    masked = mask(command)
+    for m in INPLACE.finditer(masked):
+        prog = m.group(2).lstrip("g")
+        files = _in_place_files(prog, _split(command[m.start(3):m.end(3)]))
+        if files is None:
+            continue
+        here = _dir_before(command, masked, m.start(), cwd)
+        # an assignment PREFIX took into the match (`S=<scratch>` on the line before) is read: up to the program's words
+        named = [_expand(n, command[:m.start(3)]) for f in files for n in _loop_words(f, command, masked, m.start())]
+        # a name it cannot read whole is judged by the folder its readable start names (`$S/x$i.txt` the scratch
+        # folder S is; `"$f"` the folder it runs in); xargs's or no name at all, by that folder
+        cuts = [n[:u.start()] for n in named if (u := UNREAD.search(n))]
+        if "xargs" in m.group(1).split() or not named:
+            cuts.append("")
+        if any(guarded(os.path.join(here, os.path.dirname(c))) for c in cuts):
+            return (f"refused by the role guard: `{prog}` edits files in place that this guard cannot name, in a "
+                    "guarded tree - change a tracked file through the Edit tool, which the guard and the file's "
+                    "checks see; a scratch copy may be edited by any means")
+        for name in (n for n in named if not UNREAD.search(n)):
+            for path in glob.glob(os.path.join(here, name)) or [os.path.join(here, name)]:
+                if os.path.isfile(path) and guarded(os.path.dirname(path)) and tracked(path):
+                    return (f"refused by the role guard: `{prog}` edits {_home_as_tilde(path)} in place, a file git "
+                            "tracks in a guarded tree - change it through the Edit tool, which the guard and the "
+                            "file's checks see; a scratch copy may be edited by any means")
+    return None
+
 # THE LIVE TMUX SERVER IS NO ROLE'S TO STOP (the reviewer, 2026-10-11, the Board #14: "A - Add the guard"). Every role
 # runs in a pane of the "girsa" tmux server, so $TMUX is set in its shell, and tmux follows $TMUX ahead of TMUX_TMPDIR:
 # on 2026-10-11 at 17:51 the operator's test of agents.sh ran `TMUX_TMPDIR=<its folder> tmux kill-server`, meant for a
@@ -1818,6 +1923,8 @@ def role_of(event, argv):
 
 
 def main(argv):
+    if argv[1:2] == ["--tools"]:
+        return tools_report()
     try:
         event = json.load(sys.stdin)
     except ValueError:
@@ -1833,8 +1940,52 @@ def main(argv):
         return 2
 
 
+# EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md; the reviewer's Q1-Q3, 2026-11-27; girsa-architect's Q-A and
+# Q-B): the hook's matcher is `*`, so a call of any tool comes here. Monitor runs its command in a shell, as Bash does;
+# a tool `guard.tools` names is its owners' alone (`["*"]` every role of the config; a subagent is no role, so never
+# one); and a tool none of these place, nor one that only reads, asks, talks or keeps the session's own tasks (PASSES:
+# the record's, the first project's agent files', and Claude Code's own plan and notice tools), is refused until it is
+# placed - an MCP tool too, since an account's connectors reach every session - so a tool Claude Code adds is not let
+# through unjudged (pi's extension blocks every tool it does not know).
+SHELL_TOOLS = ("Bash", "Monitor")
+PASSES = frozenset({"Read", "Glob", "Grep", "WebFetch", "WebSearch", "SendMessage", "ListAgents", "ToolSearch", "Skill",
+                    "AskUserQuestion", "TaskStop", "Agent", "SubagentHandback", "SendFeedback", "CronCreate", "CronList",
+                    "CronDelete", "Artifact", "ArtifactComments", "ReportFindings", "EnterPlanMode", "ExitPlanMode",
+                    "PushNotification"})
+TOOLS = GUARD.get("tools", {})      # {tool name glob: [role, ...] or ["*"]}; absent (config.OPTIONAL): none
+ROLE_NAMES = frozenset(r["name"] for r in _CFG["roles"])
+
+
+def placed(tool):
+    """True when the guard judges `tool`, passes it, or `guard.tools` names it."""
+    return (tool in SHELL_TOOLS or tool in FILE_TOOLS or tool in PASSES
+            or any(fnmatch.fnmatchcase(tool, p) for p in TOOLS))
+
+
+def tool_refusal(tool, role):
+    """None, or the reason to refuse `role` the tool: another's by `guard.tools`, or one the guard does not know."""
+    named = [o for p, o in TOOLS.items() if fnmatch.fnmatchcase(tool, p)]
+    if any(role not in (ROLE_NAMES if o == ["*"] else o) for o in named):
+        if all(o == ["*"] for o in named):
+            return (f"refused by the role guard: `{tool}` is for the project's roles (the config's `guard.tools`), "
+                    f"and this session is {role} - a role's own session runs it")
+        owners = sorted({r for o in named if o != ["*"] for r in o})
+        return (f"refused by the role guard: `{tool}` is {' and '.join(owners)}'s alone (the config's `guard.tools`) - "
+                f"{ask(owners[0])}")
+    if placed(tool):
+        return None
+    return (f"refused by the role guard: `{tool}` is a tool it does not know - each tool is judged, or placed as one "
+            f"that only reads, asks or talks, before it runs; {ask(OPERATOR)} to place it (in Mishmeret's "
+            "role_guard.PASSES, or the project's `guard.tools`)")
+
+
 def check(event, argv):
-    tool = event.get("tool_name")
+    tool = event.get("tool_name") or ""
+    why = tool_refusal(tool, role_of(event, argv))
+    if why:
+        print(why, file=sys.stderr)
+        return 2
+    tool = "Bash" if tool in SHELL_TOOLS else tool
     why = time_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:
         print(why, file=sys.stderr)
@@ -1853,12 +2004,39 @@ def check(event, argv):
     command = (event.get("tool_input") or {}).get("command") or ""
     cwd = event.get("cwd") or os.getcwd()
     why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
-           or check_status_refusal(command, cwd)
+           or inplace_refusal(command, cwd) or check_status_refusal(command, cwd)
            or piped_check_refusal(command, cwd))
     if why:
         print(why, file=sys.stderr)
         return 2
     return 0
+
+
+def granted(text):
+    """The tools an agent file's frontmatter grants (`tools: A, B` or a `- A` list), or None: no `tools:` line grants
+    every tool, which cannot be listed."""
+    head = text.split("\n---", 1)[0] if text.startswith("---") else ""
+    m = re.search(r"^tools:[ \t]*(.*)\n?((?:[ \t]*-[ \t]*\S.*\n?)*)", head, re.M)
+    if not m:
+        return None
+    return [t.strip().strip("'\"") for t in m.group(1).split(",") + re.findall(r"-[ \t]*(\S.*)", m.group(2))
+            if t.strip()]
+
+
+def tools_report(root=None):
+    """`role_guard.py --tools` (LOW 1 of girsa-verifier's review): each tool a role's agent file grants that the guard
+    refuses as unknown, as `role: tool`; exit 1 when any. A grant of a whole MCP server (`mcp__<server>`) is placed
+    when a `guard.tools` glob covers every tool of it. Run at a pin bump, before the roles meet the refusal."""
+    root, missing = root or HOOK_REPO, []
+    for role in sorted(ROLE_NAMES):
+        path = os.path.join(root, ".claude", "agents", role + ".md")
+        if not os.path.isfile(path):
+            continue                            # a pi role, or one started with no agent file
+        for t in granted(open(path, encoding="utf-8").read()) or ():
+            if not placed(t + "__*" if t.startswith("mcp__") and "__" not in t[5:] else t):
+                missing.append(f"{role}: {t}")
+    print("\n".join(missing) or "every tool an agent file grants is placed")
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":

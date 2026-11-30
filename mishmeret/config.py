@@ -62,7 +62,7 @@ FIELDS = {
     "expiring": list,           # expiring (board_server's feed): what expires - [{name, who, how, source}]
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
-         "precommit": str, "refs": dict, "main": str}
+         "precommit": str, "refs": dict, "main": str, "tools": dict}
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
         "gate_env": dict, "hand_run": dict}
 SERVER = {"entry": str, "folders": list, "page": str}
@@ -84,7 +84,7 @@ PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "expiring", "roles.runner", "guard.refs",
-            "roles.worktrees", "guard.main", "claude_projects", "guard.fallback_roots", "guard.trees",
+            "roles.worktrees", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots", "guard.trees",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -290,6 +290,10 @@ def load(p=None):
             raise ConfigError(f"{p}: guard.refs gives {pattern!r} to {owner!r}, which is not one of the roles")
         if not pattern.startswith("refs/"):         # the ref hook reads only what git writes under refs/
             raise ConfigError(f"{p}: guard.refs names {pattern!r}: a ref's full name, `refs/...`")
+    for pattern, owners in cfg["guard"].get("tools", {}).items():     # notes/PLAN-EVERY-TOOL.md: ["*"] every role
+        if not (isinstance(owners, list) and owners
+                and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):
+            raise ConfigError(f"{p}: guard.tools gives {pattern!r} to {owners!r}: a list of the roles, or [\"*\"]")
     for i, r in enumerate(cfg["roles"]):
         if not all(isinstance(w, str) and w for w in r.get("worktrees", [])):
             raise ConfigError(f"{p}: roles[{i}].worktrees must be a list of paths")

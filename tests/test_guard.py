@@ -2173,6 +2173,152 @@ def test_the_role_guard_guards_this_repository_and_the_named_corpus_roots_not_a_
     assert os.path.realpath(rg.HOOK_REPO) == os.path.realpath(config.root())
 
 
+def test_every_tool_reaches_the_guard_and_one_it_does_not_know_is_refused(tmp_path):
+    """notes/PLAN-EVERY-TOOL.md (the reviewer's Q1-Q3, 2026-11-27; girsa-architect's Q-A; girsa-verifier's LOW 1 and
+    NOTE 2). Run as the hook runs, on stdin, the placeholder project's `guard.tools`: Monitor's command is judged as
+    Bash's, and its WebSocket form (no command) runs; a tool `guard.tools` names is its owners' - a subagent of an
+    owner's type is no owner, `["*"]` every role of the config and no one else; a tool that only reads, asks or talks
+    runs; one the guard does not know is refused, an MCP tool no entry names too."""
+    import subprocess
+    guard = os.path.join(PKG, "role_guard.py")
+
+    def run(tool, role="ex-builder", sub=False, **tool_input):
+        event = {"tool_name": tool, "tool_input": tool_input, "cwd": str(tmp_path)}
+        event.update({"agent_type": role} if role else {}, **({"agent_id": "a1"} if sub else {}))
+        r = subprocess.run([sys.executable, guard], input=json.dumps(event), capture_output=True, text=True)
+        return r.returncode, r.stderr
+
+    for tool in ("Read", "Glob", "ReportFindings", "ArtifactComments", "SendMessage", "Agent"):
+        assert run(tool) == (0, ""), tool
+    assert run("Monitor", command="ls") == (0, "")
+    assert run("Monitor", ws={"url": "wss://example.org/x"}) == (0, "")              # NOTE 2: no command at all
+    rc, why = run("Monitor", command="git push origin main")
+    assert rc == 2 and "pushing is the operator's" in why, why
+    rc, why = run("SomeNewTool")
+    assert rc == 2 and "`SomeNewTool` is a tool it does not know" in why and "ex-operator" in why, why
+    rc, why = run("mcp__ex-unnamed__write")                                           # Q-A: refused as unknown
+    assert rc == 2 and "a tool it does not know" in why, why
+    assert run("mcp__ex-host__shell", "ex-operator") == (0, "")
+    assert run("mcp__ex-host__shell", "ex-demo-operator") == (0, "")
+    rc, why = run("mcp__ex-host__shell")
+    assert rc == 2 and "`mcp__ex-host__shell` is ex-demo-operator and ex-operator's alone" in why, why
+    rc, why = run("mcp__ex-host__shell", "ex-operator", sub=True)                    # a subagent is no role
+    assert rc == 2 and "alone" in why, why
+    assert run("mcp__ex-browser__click") == (0, "")                                    # ["*"]: every role
+    rc, why = run("mcp__ex-browser__click", None)
+    assert rc == 2 and "is for the project's roles" in why and "a session with no role" in why, why
+    rc, why = run("ArtifactData")                                                      # placed by the project alone
+    assert rc == 2 and "ex-operator's alone" in why, why
+
+
+def test_the_tools_an_agent_file_grants_are_each_placed_or_named(tmp_path, capsys):
+    """girsa-verifier's LOW 1 (PLAN-EVERY-TOOL.md's review): PASSES was drawn from the record, but an agent file grants
+    tools too - three the first project's grant were refused as unknown. `role_guard.py --tools` names each granted
+    tool the guard would refuse as unknown (a whole MCP server's grant placed only when one glob covers all of it),
+    exit 1 when any; a role with no agent file, or a file with no `tools:` line (every tool), names none."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard_tools", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    assert rg.granted("---\nname: x\ntools: Read, Bash , mcp__ex-host\nmodel: y\n---\nbody tools: Z\n") == \
+        ["Read", "Bash", "mcp__ex-host"]
+    assert rg.granted("---\nname: x\ntools:\n  - Read\n  - Monitor\n---\n") == ["Read", "Monitor"]
+    assert rg.granted("---\nname: x\n---\ntools: Read\n") is None                       # no frontmatter line
+    agents = tmp_path / ".claude" / "agents"
+    agents.mkdir(parents=True)
+    (agents / "ex-operator.md").write_text("---\nname: ex-operator\ntools: Read, Monitor, mcp__ex-host, ArtifactData, "
+                                           "mcp__ex-browser\n---\n", encoding="utf-8")
+    (agents / "ex-builder.md").write_text("---\nname: ex-builder\n---\n", encoding="utf-8")
+    assert rg.tools_report(str(tmp_path)) == 0
+    assert capsys.readouterr().out == "every tool an agent file grants is placed\n"
+    (agents / "ex-verifier.md").write_text("---\nname: ex-verifier\ntools: Read, NewThing, mcp__ex-unnamed, "
+                                           "mcp__ex\n---\n", encoding="utf-8")
+    assert rg.tools_report(str(tmp_path)) == 1
+    assert capsys.readouterr().out.splitlines() == ["ex-verifier: NewThing", "ex-verifier: mcp__ex-unnamed",
+                                                    "ex-verifier: mcp__ex"]
+    import subprocess                       # as a command: the placeholder project has no agent file
+    r = subprocess.run([sys.executable, os.path.join(PKG, "role_guard.py"), "--tools"], capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL)
+    assert (r.returncode, r.stdout) == (0, "every tool an agent file grants is placed\n"), (r.returncode, r.stderr)
+
+
+def test_an_in_place_shell_edit_of_a_tracked_file_in_a_guarded_tree_is_refused(tmp_path):
+    """notes/PLAN-EVERY-TOOL.md, item 5 (the reviewer's Q4; girsa-architect's Q-C and Q-D): sed, gsed, perl or ruby
+    editing in place a file git tracks in a guarded tree is refused, for every role - each form read as the shell
+    would: options letter by letter, BSD's and GNU's -i, a path to the program, a redirect's word dropped, the
+    command's assignments, a `for` loop's list, a glob, a cd. A name it cannot read whole (xargs, `$(...)`) is judged
+    by the folder its readable start names. Let through: a read, an untracked or scratch file, a tree not guarded, the
+    words of an echo. Placeholder repositories."""
+    import importlib.util
+    import subprocess
+    spec = importlib.util.spec_from_file_location("role_guard_inplace", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    tree, scratch = tmp_path / "tree", tmp_path / "scratch"
+    (tree / "notes").mkdir(parents=True)
+    scratch.mkdir()
+    for name in ("README.md", "LESSONS.md", "notes/x1.md"):
+        (tree / name).write_text("a\n", encoding="utf-8")
+    (tree / "loose.md").write_text("a\n", encoding="utf-8")                     # in the tree, not tracked
+    (scratch / "x.txt").write_text("a\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", str(tree)], check=True)
+    subprocess.run(["git", "-C", str(tree), "add", "README.md", "LESSONS.md", "notes/x1.md"], check=True)
+    guarded = lambda p: os.path.realpath(p).startswith(os.path.realpath(tree))
+    judge = lambda command, cwd=tree: rg.inplace_refusal(command, str(cwd), guarded)
+    for command in ("sed -i '' 's/a/b/' README.md", "sed -i 's/a/b/' README.md", "sed -i.bak -e 's/a/b/' README.md",
+                    "/usr/bin/sed -i '' 's/a/b/' README.md", "gsed --in-place 's/a/b/' README.md",
+                    "sed -E -i '' 's/a/b/' README.md", "sed -e 's/a/b/' -i README.md", "perl -pi -e 's/a/b/' README.md",
+                    "perl -lpi -e 's/a/b/' README.md", "ruby -i -pe 'x' README.md", "F=README.md; sed -i '' 's/a/b/' $F",
+                    "sed -i '' 's/a/b/' *.md", "sed -i '' 's/a/b/' README.md 2>/dev/null",
+                    "for r in README LESSONS; do sed -i '' 's/a/b/' $r.md; done",
+                    "for i in 1 2; do sed -i '' 's/a/b/' notes/x$i.md; done"):
+        why = judge(command)
+        assert why and "in place, a file git tracks in a guarded tree" in why and "the Edit tool" in why, command
+    assert "cannot name" in (judge(f"cd {scratch} && sed -i '' 's/a/b/' x.txt; cd {tree} && "
+                                   "git ls-files | xargs sed -i '' 's/a/b/'") or "")
+    assert judge(f"cd {tree} && sed -i '' 's/x/y/' LESSONS.md", scratch)                # the cd is followed
+    for command in ("git ls-files | xargs sed -i '' 's/a/b/'", "for f in $(git ls-files); do sed -i '' 's/a/b/' \"$f\"; done",
+                    "while read f; do sed -i '' 's/a/b/' \"$f\"; done < list",
+                    f"git ls-files | xargs sed -i '' 's/a/b/' {scratch}/x.txt"):    # xargs adds names to the one given
+        assert "cannot name" in (judge(command) or ""), command
+    other = tmp_path / "other"                                  # a repository the guard does not hold
+    other.mkdir()
+    (other / "y.txt").write_text("a\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", str(other)], check=True)
+    subprocess.run(["git", "-C", str(other), "add", "y.txt"], check=True)
+    assert judge(f"sed -i '' 's/a/b/' {other}/y.txt") is None
+    for command, cwd in (("sed -n 's/a/b/p' README.md", tree), ("perl -ne 'print' README.md", tree),
+                         ("echo 'sed -i x README.md'", tree), ("sed -i '' 's/a/b/' loose.md", tree),
+                         ("sed -i '' 's/a/b/' notes/nothere.md", tree), (f"sed -i '' 's/a/b/' {scratch}/x.txt", tree),
+                         ("sed -i '' 's/a/b/' x.txt", scratch), ("git ls-files | xargs sed -i '' 's/a/b/'", scratch),
+                         (f"S={scratch}; for i in 1 2; do sed -i '' 's/a/b/' $S/x$i.txt; done", tree),
+                         (f"S={scratch}\nsed -i '' 's/a/b/' $S/x.txt", tree),
+                         (f"S={scratch}; sed -i '' 's/a/b/' \"${{S:?}}\"/x.txt", tree),
+                         (f"sed -i '' 's/a/b/' {scratch}/x.txt > README.md", tree),   # a redirect's word is no file
+                         (f"sed -i '' 's/a/b/' {scratch}/x.txt 2> README.md", tree),
+                         ("sed -i '' \"s/$v/b/\" loose.md", tree),         # BSD's -i '': the next word is the code
+                         ("sed -i '' -e 's/a/b/' -e \"s/$v/b/\" loose.md", tree)):    # each -e takes its code
+        assert judge(command, cwd) is None, command
+    # as the hook runs it: check() on the placeholder config's `guard.trees`, Bash and Monitor, the operator too
+    checkout = os.path.join(REPO, "checkout")
+    os.makedirs(checkout)
+    try:
+        subprocess.run(["git", "init", "-q", checkout], check=True)
+        for name in ("README.md", "loose.md"):
+            with open(os.path.join(checkout, name), "w", encoding="utf-8") as fh:
+                fh.write("a\n")
+        subprocess.run(["git", "-C", checkout, "add", "README.md"], check=True)
+        event = lambda tool, role, command: {"tool_name": tool, "agent_type": role, "cwd": checkout,
+                                             "tool_input": {"command": command}}
+        for tool in ("Bash", "Monitor"):
+            for role in ("ex-operator", "ex-builder"):
+                assert rg.check(event(tool, role, "sed -i '' 's/a/b/' README.md"), [""]) == 2, (tool, role)
+                assert rg.check(event(tool, role, "sed -i '' 's/a/b/' loose.md"), [""]) == 0, (tool, role)
+    finally:
+        import shutil
+        shutil.rmtree(checkout, ignore_errors=True)
+
+
 def test_the_role_guard_keeps_the_file_tools_out_of_the_main_tree(tmp_path):
     """The reviewer, 2026-10-09: "A" (girsa-verifier's finding: the role guard ran on Bash only, so a role's Edit, Write and
     NotebookEdit changed the main tree's files unguarded). The hook now runs on the file tools too (.claude/settings.json's

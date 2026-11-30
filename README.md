@@ -68,7 +68,8 @@ and the landing's - the list of the project's homes (its corpus roots) with a fa
 tree is the operator's (the Mishmeret checkout: nothing is written into its `.pins/`, by any role), the repositories
 no role changes in any tree, their main clone or any worktree (another project's), the remotes never
 pushed to, the checks whose own status must decide a commit, the pre-commit hook's path, the refs only their owner
-moves (`guard.refs`, `{"refs/<ref glob>": "<role>"}`), and main's branch by name (`guard.main`); each role's worktrees
+moves (`guard.refs`, `{"refs/<ref glob>": "<role>"}`), main's branch by name (`guard.main`), and a tool's owners
+(`guard.tools`, below); each role's worktrees
 (`roles[].worktrees`); the role whose code
 landing names its plan, the verifier a round goes back to, the project's lane check (a script run with ROLE,
 `--doc-only`, `--range`, `--because`, `--plan`, read by its exit status), the live rulings file, what a review server
@@ -89,7 +90,7 @@ either. The Bash guard's own role is the hook input's alone (Claude Code's from 
 
 A project may take the guard and nothing else (notes/PLAN-GUARD-ONLY.md). Its config holds six fields - `repository`,
 `mishmeret_commit`, `project`, `roles` (each a name, and a role's `worktrees`), `operator`, `guard` (`foreign`,
-`refs`, `main` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
+`refs`, `main`, `tools` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
 hook in `.claude/settings.json`, and an agent file for each role, so that a session starts as its role (or pi's
 `--role` with `pi_guard.ts`); for its protected refs, the ref hook's install. With no landing part, `git commit` and a
 landing `git merge` run as git makes them - there is no `land.py`; every other rule stands: the main clone the
@@ -118,6 +119,29 @@ copy of the shim's helper, which a later run does not replace; a pi role is guar
 bare `pi` runs no hook; settings.json is written back in json's own form (its spacing, and any non-ASCII as `\uXXXX`);
 a relative path is taken from the folder the command runs in; the agent file names no tools, model or brief. With no
 Board part, a refusal sends a role to ask its owner, never to send a Board REQUEST.
+
+## Every tool through the guard
+
+The hook's matcher is `*` (notes/PLAN-EVERY-TOOL.md), so every Claude Code tool call comes to the guard. Monitor's
+command is judged as Bash's. A tool the config's OPTIONAL `guard.tools` names (`{"<tool name glob>": ["<role>", ...]}`,
+or `["*"]`, every role of the config) is its owners' alone; a subagent, or a session with no role, is no owner. A tool
+that only reads, asks, talks or keeps the session's own tasks (`role_guard.PASSES`) runs. Any other is refused until it
+is placed - an MCP tool too, since an account's connectors reach every session - as pi's extension refuses a tool it
+does not know. `role_guard.py --tools` names each tool a role's agent file grants that the guard would refuse, and
+exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
+
+An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i - of a file git tracks in a guarded
+tree is refused to every role, the operator too: such a file is changed through the Edit tool, which the guard and the
+file's own checks see. A scratch file, or one git does not track, is not refused; a name the guard cannot read whole
+(xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names. Not read: a redirect, tee,
+cp, `awk -i inplace`, find's -exec, `bash -c "sed -i ..."` and a script's own write; a subshell's `(cd DIR; sed -i
+...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+
+Its costs: a project moves its matcher to `*` in its own settings, and brings `guard.tools` in the commit that moves its
+pin - under the old matcher the guard sees Bash and the file tools alone, as before; under `*` with no `guard.tools`,
+every MCP call is refused (the first project's 617 of 30,656 calls on the record). Every other call pays the hook's
+start, about 33 ms for a Read (47 ms for Monitor's command), measured on the prototype. A tool Claude Code adds is
+refused until a Mishmeret commit places it, or the project's `guard.tools` names it.
 
 ## A ref is judged by the repository
 

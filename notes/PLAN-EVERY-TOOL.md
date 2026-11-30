@@ -25,6 +25,25 @@ Q-A read (let through) withdrawn for the architect's. What the build takes:
 - The architect's correction: of the 47 `.py` edits read as mutations, at most 42 are (5 delete an unused import); all
   47 are refused either way.
 
+THE BUILD'S RUN OF RULE 45 (2026-11-30; the guard-measure skill's scripts with RULES + inplace_refusal; main 108599f
+against the build, each side's guard a snapshot; today's configs; the prototype's extract of the record):
+- Newly refused, by the role that ran each: the first project 1,097 (956 as its builder, 1,053 as its operator),
+  Mishmeret 8, the normalizer 4 (7, 12); Monitor's 224 commands 0 (the 2 both sides refuse, as before). Newly let
+  through 0, faults 0. Each newly refused set is the prototype's, command for command; Mishmeret's, the normalizer's and
+  Monitor's decision files the prototype's byte for byte - so the prototype's reading above stands for the build.
+- The first project's files moved since the prototype's run in 8, 6 and 6 rows, the same rows on both sides: merges,
+  adds and commits in the normalizer's main clone, refused since that project's `guard.trees` named it (a5dbae332); and
+  a `cp` of `"$PWD"` judged a copy of a linked worktree - the guard expands a variable the command does not set from its
+  own environment, and this run's was this worktree's (the open item).
+- THE TOOL RULES on the build: the first project's config as it is today, 617 of 30,656 calls refused - every MCP call;
+  with the `guard.tools` its pin bump adds (its host's tools and ArtifactData its two operators', Chrome's and Claude
+  Docs' `["*"]`), 0; Mishmeret 0 of 702. `role_guard.py --tools` on the first project's agent files: exit 1, naming
+  ArtifactData, `mcp__claude-in-chrome` and the host's server for each of its two operators; 0 with that `guard.tools`;
+  Mishmeret's 0.
+- MUTATIONS: 32 of 32 RED (each tool rule, each in-place reading, `--tools`, config.py's field, setup's matcher, RULES);
+  five cases added first, each a reading no case had seen (BSD's `-i ''`, a redirect, each `-e`'s code, xargs beside a
+  named file, a tracked file outside a guarded tree). The suite 212.
+
 THE REVIEWER'S ANSWERS (2026-11-27, in mishmeret-builder's pane, each the recommended one): Q1 every tool through the
 hook (`*`); Q2 a tool's owners in `guard.tools` - for the first project, its host's tools the two operators', Chrome's
 and Claude Docs' left to any role; Q3 an unknown Claude Code tool refused (fail closed, as pi); Q4 the in-place edit
@@ -178,8 +197,10 @@ calls it does not see, about 17 minutes in all.
 - mishmeret/config.py: `guard.tools` (OPTIONAL: `{"<tool name glob>": ["<role>", ...]}`, each a role of the config).
 - mishmeret/setup_project.py: the matcher it writes.
 - mishmeret/skills/mishmeret-push-and-pin/SKILL.md: the pin bump runs `role_guard.py --tools` (LOW 1).
-- .claude/skills/guard-measure/rules.py: `inplace_refusal` in RULES, in check()'s order - tests/test_guard_measure.py
-  fails on a check() rule RULES lacks (the skill is this role's build, the log's M16; the draft said the operator's).
+- .claude/skills/guard-measure/rules.py: `inplace_refusal` in RULES, in check()'s order, and `tool_refusal` in
+  LEFT_OUT - tests/test_guard_measure.py fails on a check() rule in neither. `.claude/` is the operator's lane
+  (`.claude/lanes.txt`): the skill was built by this role under the reviewer's words (M16, 5bccb49, `--because`), and
+  this change needs words of its own.
 - README.md: "The guard alone" and the guard's sections - the tools it judges and its costs; LESSONS.md unchanged.
 - tests/test_guard.py, tests/test_setup_project.py, tests/test_config.py.
 - Not this branch's: `.claude/settings.json` (the operator's lane); the first project's and the normalizer's settings
