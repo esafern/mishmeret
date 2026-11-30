@@ -87,6 +87,16 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       the guard expands a variable the command does not set from its own environment (`os.path.expandvars`), so a
       `$PWD` is the guard process's folder - this run, started in this worktree, judged 4 `cp "$PWD"` commands a copy
       of a linked worktree on both sides; the prototype's, from the main clone, did not. Pre-existing: the open item.
+    * The commit's lane check: `.claude/skills/guard-measure/rules.py` OUTSIDE THE LANE (`.claude/` the operator's;
+      M16's 5bccb49 went in on the reviewer's words). Asked; the reviewer: "commit". **[10:58]** COMMITTED 040eb11,
+      `--because "commit"`, the gate the whole suite (212). SENT girsa-verifier the check at 040eb11: each review item
+      and where it is, the measure, the scratchpad's files to reproduce it, what was not done (the hook's time on the
+      build, ArtifactComments' own text, Linux and Windows).
+    * girsa-architect's REQUEST: findings 2, 4 and 5 of its 11-16 audit of the first project, each in Mishmeret's
+      code (the first project's Board #340 C sends each to its owner) - 2, land.py's gate runs pytest in the tree, so
+      an edit while it runs changes what later tests read: a marker with the gate's pid in the git folder, the guard
+      refusing an edit in that tree while it lives; 4, `send` refusing a "#N" above the Board's last number; 5, the
+      board hook comparing a live "message #N" with board.jsonl's text. SENT: received, when each goes asked here.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

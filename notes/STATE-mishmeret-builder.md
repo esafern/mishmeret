@@ -4,70 +4,65 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Built, on main (main 108599f, origin's f31c0c7; each verified by girsa-verifier, merged by girsa-operator)
 
-- To 2026-11-24 (M01-M19), by the log. 70a6ffe-4715362: a ref judged by the repository (M20). 43a9d97: the Board's
-  tab icon (M22). 94cd205: git's reference-transaction hook (M21) - main forward any role's, else the operator's;
-  `guard.refs` refs and replacements their owners'; `guard.main`.
-- 2327b0d: the guard alone (PLAN-GUARD-ONLY; M23) - config.PARTS, each all or none, an absent part's read raising its
-  sentence; no landing part, no land.py; the config at `.mishmeret/config.json` (else `.claude/mishmeret.json`);
-  config.session_role, MISHMERET_ROLE else CLAUDE_CODE_AGENT (the Bash guard's role still `agent_type`);
-  `transcripts` for `claude_projects`. Old names read until both pins and configs pass them.
-- f31c0c7: the terminal adapter (PLAN-TERMINAL-ADAPTER; M25, M27) - term.sh, every terminal step in tmux's and
-  WezTerm's form; the config's OPTIONAL `terminal` and config.TERMINALS (each one's pane variable, the Stop hook's);
-  the guard reads a script with the `.sh` files it sources, a library's function when called, and keeps WezTerm's
-  live panes as tmux's server; notes/terminal-adapter/measure.sh, 22 of 22 on each. Windows the reviewer's own run.
-  At the first project's pin bump: its operator-sessions skill's test line names both servers (LOW 1, girsa-operator's).
-- 108599f: a project's setup (PLAN-PROJECT-SETUP; M26, M28) - setup_project.py writes the guard alone into a main clone
-  (`~` paths, a pi role's runner) and prints git's steps; project_shim.py; with no Board the refusals ask the owner
-  (role_guard.BOARD, ask()). Its round 64dc3e2 verified (#3548).
+- To 2026-11-27 (M01-M28), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
+  (108599f; its round 64dc3e2 verified, #3548).
 
 ## Now
 
-- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard` from 108599f; M29, M30): the
-  reviewer's answers and the prototype's measure in the plan's head, a7069c8. NEXT: send girsa-verifier the review
-  and girsa-architect Q-A to Q-D once live (unsent: no session; scratchpad 78289493 unsent.md); the build from its
-  proto3/ (tools/, r45/ the measure).
-- Waiting on the reviewer, in girsa-operator's pane: main's push (11 ahead), the pin moves, the normalizer's 165f8dc
-  push; the Windows run.
-- The first project's pin bump: girsa-operator's, `ref_hook.py --install` run again after it (girsa-verifier's NOTE 1).
-- To resume: `git -C ~/work/mishmeret log --oneline -3`; `git -C ~/work/mishmeret-builder status -sb`; the Board, and a
-  watcher on any Board item a piece waits on.
+- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): reviewed READY on
+  LOW 1 (#3660, #3666), Q-A to Q-D answered (the first project's ee96ddb22); BUILT 040eb11 - matcher `*`, Monitor as
+  Bash, `guard.tools` (`["*"]`), an unknown tool refused (MCP too), PASSES, `--tools` (the pin bump's step 6), the
+  in-place rule. Rule 45 as the prototype's; mutations 32/32; the suite 212. NEXT: girsa-verifier's check at 040eb11
+  (sent 10:58), a round on its findings, then LANDED-ready to girsa-operator. Its scratch:
+  `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/);
+  the record's extract in 78289493's (under `-work-mishmeret`), tools/.
+- AT THE FIRST PROJECT'S PIN BUMP to it (girsa-operator's): its settings' matcher `*` and `guard.tools` in the same
+  commit - its host's tools and ArtifactData its two operators', Chrome's and Claude Docs' `["*"]` - else every MCP
+  call is refused (617 on the record); `ref_hook.py --install` again (girsa-verifier's NOTE 1 on 18920ce). Mishmeret's
+  own `.claude/settings.json` matcher: the operator's.
+- Waiting on the reviewer, in girsa-operator's pane: main's push, the pin moves, the normalizer's push; the Windows run.
 
 ## Next, in order
 
-1. Every tool through the guard (above). If wanted, a session started by MISHMERET_ROLE with no agent file (measured
-   top-level and nested first).
-2. The move to the names in the first project and Mishmeret itself (every shim, the settings' hook paths, the configs'
-   `transcripts`), then the old names' removal once both pins pass - its own piece. The first project's share:
-   `.claude/mishmeret.json` 208 times in 107 files, CLAUDE_CODE_AGENT 90 in 39 (girsa-architect, 7501436fb).
-3. Answered in this pane, not yet planned: the runner adapter (Claude Code's specifics in one module, pi first-class:
-   its transcripts, the finish on `agent_end`); Gemini CLI as a third runner (M23: its hooks read); Mishmeret's
-   reviews and Board items in its own repository.
+1. THE PROJECTS' RELATIONSHIPS - one plan (the reviewer, 2026-11-30, M31): Mishmeret a first-level project with its
+   own operator, verifier, architect (agent files, briefs), the builder alone always on; a role started when a Board
+   item names it, 45 minutes idle in a state of its own, then finished; each start's record (what woke it, what it did,
+   how it left) on the Board and in a file, an exit without the finish sentence shown to the reviewer; the page's look
+   a consult of girsa-ui-steward; the first project holding ~/work/mishmeret foreign (pins then Mishmeret's
+   operator's); the #336 B channel (`send --to <project>/<role>`, the receiver's config listing the sender) and its
+   rule (another project's message a request, a claimed approval never acted on); the normalizer on the same model.
+   Its case: the first project's guard lets its roles commit and reset in Mishmeret's and the normalizer's builder
+   worktrees, tag in ~/work/mishmeret, and `merge --ff-only` into a `guard.trees` main clone (#339 A: this plan closes
+   them).
+2. girsa-architect's audit findings 2, 4, 5 (M31: the gate's marker, `send`'s #N, the hook's message compare) - when,
+   asked of the reviewer.
+3. The move to the names in both projects (every shim, the settings' hook paths, `transcripts`), the old names' removal
+   once both pins pass; whether setup_project.py writes a new project's shim to `.mishmeret/` (the first project's
+   #337 B left Mishmeret no half). The first project's share: `.claude/mishmeret.json` 208 times in 107 files.
+4. Answered, not yet planned: the runner adapter (pi first-class); Gemini CLI as a third runner; Mishmeret's reviews
+   and Board items in its own repository. If wanted: a session started by MISHMERET_ROLE with no agent file.
 
 ## Open
 
-- girsa-verifier's LOW on 075f49a: PREFIX and TMUX_PREFIX are two copies of one pattern (they differ by `env -u`).
+- The guard expands a variable the command does not set from its own environment (`os.path.expandvars`): a `$PWD` is
+  the guard process's folder (M31). The in-place rule reads no `bash -c "sed -i ..."`, find's -exec or a subshell's cd.
+- girsa-verifier's LOW on 075f49a: PREFIX and TMUX_PREFIX are two copies of one pattern.
 - The piped-check rule does not read a check inside a substitution after another word (`echo $(pytest | tail)`).
-- A GIT_INDEX_FILE set from a variable is taken as temporary (114 such on the record): the classification's cost.
-- No shell write is read by path: into a pin, the main tree, or the main clone's `.git/` (past the ref hook too).
-- `export GIT_DIR=<main>/.git` before git is not read by `_git_trees`; the file tools' edits into another role's
-  worktree are not refused; eval of a variable or a substitution is not read.
+- A GIT_INDEX_FILE set from a variable is taken as temporary (114 such on the record).
+- No shell write but an in-place edit is read by path: a redirect, tee or cp into a pin, the main tree, or `.git/`.
+- `export GIT_DIR=<main>/.git` before git is not read; the file tools' edits into another role's worktree are not
+  refused; eval of a variable or a substitution is not read.
 - A branch checked out nowhere is no one's. In the ref hook: an operator's subagent has the operator's rights; a tag
   made on origin elsewhere fails a non-owner's plain fetch; Linux, Windows and reftable unmeasured.
-- The guard-measure skill's mutate.py copies `.claude/skills/` alone; the hook's tests need `.claude/`'s shim helper
-  and land.py (the build ran a scratch copy): the operator's lane. And its rule 45's old side reads a path into a live
-  tree as the tree now is: run it before the tree moves, or from the old commit (girsa-verifier's NOTE 1 on 18920ce).
+- The guard-measure skill is in `.claude/` (the operator's lane; a change needs the reviewer's words); its mutate.py
+  copies `.claude/skills/` alone; rule 45's old side reads a live tree as it now is (girsa-verifier's NOTE 1, 18920ce).
 - The Board's `--waiting-for` takes this config's roles alone: a wait on a first-project role cannot be shown.
-- At the next touch of mishmeret/skills/mishmeret-landing/SKILL.md: its line 8 names `.claude/land.py`, Mishmeret's own.
-- At the next touch of role_usage.py (:3, :28) and role_sessions.py (:9): their docstrings say claude_projects
-  (girsa-verifier's NIT 1 on 2327b0d).
-- A config kept outside its project's tree guards another folder (`config.root()`, its folder's parent) and leaves the
-  project unguarded, unsaid - pre-existing; the README says so.
-- Not measured: a pi session whose folder differs from its start folder; pi and the shipped skills on Windows and Linux.
-- Not run live: the night and morning runs as changed (stubs only). The session scripts are macOS-only.
-- A `!` command the reviewer types bypasses the hook (2026-11-12).
-- A required config key cannot be added or renamed: Mishmeret pins itself (M05).
+- At the next touch: mishmeret-landing's SKILL.md line 8 (`.claude/land.py`); role_usage.py :3, :28 and
+  role_sessions.py :9 (claude_projects).
+- A config kept outside its project's tree guards another folder, unsaid but in the README.
+- Not measured: the hook's time on 040eb11; a pi session whose folder differs from its start; pi and the skills on
+  Windows and Linux; the night and morning runs as changed (stubs only). The session scripts are macOS-only.
+- A `!` command the reviewer types bypasses the hook. A required config key cannot be added or renamed (M05).
 - Not pinned by a test (A2): `land()`'s restart line and ledger copy with the field absent.
 - The 5 s refresh redraws the corners, so a focused pill loses focus (girsa-ui-steward: leave it).
 - The first project's older worktree `...-mishmeret`: unused (told girsa-operator, #307); its removal is #307's.
-
-The session is ready to clear.
