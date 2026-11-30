@@ -1316,6 +1316,11 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
     rows2 = hook(session_id="w1", hook_event_name="SessionEnd", reason="other", agent_type="ex-architect",
                  transcript_path=transcript("w1", whole))
     assert rows2[-1]["last"] == whole[-300:], rows2[-1]["last"]
+    after = "abc" + " def " + "g" * 295                    # the cut on the space after a word: "def" kept (NIT 2)
+    assert len(after) == 303 and after[-bd.LAST_WORDS] == " " and not after[-bd.LAST_WORDS - 1].isspace()
+    rows3 = hook(session_id="w2", hook_event_name="SessionEnd", reason="other", agent_type="ex-architect",
+                 transcript_path=transcript("w2", after))
+    assert rows3[-1]["last"] == "def " + "g" * 295, rows3[-1]["last"][:20]
     del live["ex-verifier"]
     view = bs.board_view()
     r = view["roles"]["ex-verifier"]

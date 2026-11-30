@@ -65,9 +65,12 @@ def session(data, sid, event):
     said = role_usage.said_closing(path) if path and os.path.exists(path) else None
     words = "" if said or not path else role_usage.last_words(path)
     last = words[-board.LAST_WORDS:]
-    # from a word's start (girsa-verifier's NIT 1 on 9b93924): a cut inside a word drops that word's end
-    if len(words) > board.LAST_WORDS and not words[-board.LAST_WORDS - 1].isspace() and len(last.split(None, 1)) > 1:
+    # from a word's start (girsa-verifier's NIT 1 on 9b93924): a cut inside a word drops that word's end; a cut on a
+    # word's first letter, or on the space after a word (its NIT 2 on a065191), keeps the next word whole
+    if len(words) > board.LAST_WORDS and not words[-board.LAST_WORDS - 1].isspace() and not last[:1].isspace() \
+            and len(last.split(None, 1)) > 1:
         last = last.split(None, 1)[1]
+    last = last.lstrip()
     board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=None if said else last)
 
 

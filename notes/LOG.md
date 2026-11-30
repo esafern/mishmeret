@@ -174,6 +174,15 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       last row cut 7px, the reason cut again. `.chead .change{margin:0;padding:0 8px;font-size:11.5px}`: every head
       20px. TAKEN, with its suggested browser test (Playwright here): at 1229x673 the heads with and without a Start
       equal, the reason whole, the operator's last row inside - RED with the rule out (heads 28, 28, 20; mut4/).
+      COMMITTED b411f8f, the round's first part; SENT girsa-ui-steward.
+    * **[21:47]** girsa-verifier #3785: step 1's round a065191 VERIFIED, NIT 2 (the round's own: a cut on the space
+      after a word dropped that word - `last` began with the space, the character before the cut a letter); "it may be
+      LANDED-READY". SENT girsa-operator LANDED-READY: main 16737c3 to a065191 by fast-forward, 7 commits, and what
+      the pin bump must bring in the pin's commit - SessionStart and SessionEnd naming board_hook.py in the project's
+      settings (LOW 1), not before the pin; the Board's server restarted after. Its answer: put to the reviewer as the
+      first project's Board #351 (merge, push, both pins with the two events, the restart); a `board.py wait 351` runs
+      in the background. NIT 2 into step 2's round (board_hook.py's next touch): `last` kept, stripped, when it begins
+      with whitespace; a test for the third place; both rules RED (mut5/). SENT girsa-verifier so.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
