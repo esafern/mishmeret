@@ -279,6 +279,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       is (extract.py's 180,574): newly refused 0, newly let through 0, faults 0. Step 5 rebased onto 0d7a290
       (476e5ac, 1abb526): the log conflicted on two entries after one line - both kept in time order, a duplicate
       line of #3791 dropped, land.py check-conflict accepted by hand. The suite 232.
+    * COMMITTED 7deba79 (the log). SENT girsa-verifier step 5's first half for its check, and after it, checked by cmp:
+      rule 45's new copy's role_guard.py byte-identical to 7deba79's (its config.py differs by step 4's round alone).
+    * **[23:08]** girsa-verifier #3794: Mishmeret's own pin to 19a2145 with `on_call` (28f6824) VERIFIED, MEDIUM 1 for
+      girsa-operator - the two new worktrees were made at 19a2145, whose config pins a065191, whose reader refuses
+      `on_call`: a first landing from either would leave main held; both fast-forwarded to main before their first
+      sessions. This worktree holds 28f6824. Nothing owed from this role.
+    * **[23:15]** THE REVIEWER on the first project's #354: "A - Merge and push" (step 4, 0d7a290) - girsa-operator's.
+      Step 5 sits on 0d7a290.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
