@@ -147,6 +147,14 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       the shim, `land` in a worktree runnable for the operator, step 6 run on its worktree's config: exit 0). Its
       correction, the bump committed (f36cb4093, 14:29:58) - this log's 14:24 read was before it. The suite as the
       brief runs it (`env -u` the three): 212, rc 0. LANDED-READY to girsa-operator at this commit.
+    * SENT girsa-operator LANDED-READY at d4a799d (main d8339ae by fast-forward, five commits).
+    * THE RELATIONSHIPS PLAN'S CASE, begun (the scratch's exits/exits.py: each top-level transcript of the first
+      project's, Mishmeret's, this worktree's and the normalizer's folders - its role, its last text's finish
+      sentence, its last four prompts, another session's message counted as one). 1,062 transcripts, 1,036 of a
+      girsa- or mishmeret- role. The exit sentence 19: asked in 17 (`/finish-and-exit` typed, or girsa-operator's
+      relayed REQUEST on the reviewer's word, #3643-#3646 and #3751-#3754), 2 not read yet (girsa-operator's,
+      11-11 and 11-29). No finish sentence 596; of them 233 not followed by a session of the same role within 15
+      minutes, 9 the role's last - each a role gone with no word of why, or the reviewer's own closing: not yet read.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627
