@@ -1,15 +1,16 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "a065191e0f0c6712a94c3f6666bb8372b1dfe567",
+  "mishmeret_commit": "19a2145cd7151e3302af02702ad73a5016806618",
   "project": "Mishmeret",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
-     "worktrees": ["~/work/mishmeret-builder"]},
-    {"name": "mishmeret-operator", "short": "operator", "colour": "#ca8a04", "page_light": "#9a7f2e", "page_dark": "#bfa66e", "corner": true, "tmux": true},
+     "worktrees": ["~/work/mishmeret-builder"], "on_call": {"idle": 7200}},
+    {"name": "mishmeret-operator", "short": "operator", "colour": "#ca8a04", "page_light": "#9a7f2e", "page_dark": "#bfa66e", "corner": true, "tmux": true,
+     "on_call": {"idle": 7200, "morning": true}},
     {"name": "mishmeret-verifier", "short": "verifier", "colour": "#16a34a", "page_light": "#4f8048", "page_dark": "#8fb487", "corner": true, "tmux": true,
-     "worktrees": ["~/work/mishmeret-verifier"]},
+     "worktrees": ["~/work/mishmeret-verifier"], "on_call": {"with": "mishmeret-builder", "idle": 7200}},
     {"name": "mishmeret-architect", "short": "architect", "colour": "#6a9bcc", "page_light": "#4a6fa0", "page_dark": "#86a2c9", "corner": true, "tmux": true,
-     "worktrees": ["~/work/mishmeret-architect"]}
+     "worktrees": ["~/work/mishmeret-architect"], "on_call": {"idle": "mean"}}
   ],
   "page_order": ["architect", "operator", "verifier", "builder"],
   "operator": "mishmeret-operator",
