@@ -561,29 +561,91 @@ def session_of_role(role):
     return next((r.get("sessionId") for r in live_agents() if r.get("name") == role), None)
 
 
-def started_since(role, landing):
-    """Whether a session other than the landed one has run as `role` since `landing` was posted - from the sessions'
-    own records (`name` and `seen_at`, kept by the status line and the hook). Then the landed summary has had its time on
-    the corner, though that next session has stopped without landing (girsa-verifier, 2026-10-26, MEDIUM 2: the reviewer,
-    "that summary is on the board till the next session starts")."""
-    posted = _when(landing.get("posted") or landing.get("ts"))
-    folder = os.path.join(board_dir(), "sessions")
-    try:
-        names = [n for n in os.listdir(folder) if n.endswith(".json")]
-    except OSError:
-        return False
-    if not posted:
-        return False
-    for name in names:
-        sid = name[:-5]
-        # a record last written before the posting cannot have been seen after it (record_session writes seen_at, then
-        # the file), so it is not opened - every 5 s, for every record kept (the audit's item 14)
-        if sid == landing.get("session") or os.path.getmtime(os.path.join(folder, name)) <= posted.timestamp():
-            continue
-        rec = session_record(sid)
-        if rec.get("name") == role and (rec.get("seen_at") or 0) > posted.timestamp():
+def started_since(role, landing, events=None):
+    """Whether a session other than the landed one has started as `role` since `landing` was posted - from the start
+    rows (session_rows). Then the landed summary has had its time on the corner, though that next session has stopped
+    without landing (girsa-verifier, 2026-10-26, MEDIUM 2: the reviewer, "that summary is on the board till the next
+    session starts"). Read from the start rows since notes/PLAN-RELATIONSHIPS.md's step 1 (girsa-architect's D2: one
+    answer to "a session of this role since T" for the corner; it had read the status line's `seen_at` records). SINCE
+    IS THE RECORD'S ORDER, a start row after the landing's own row: the record is append-only, and its times are to the
+    second, in which a session's start and another's posting can both fall."""
+    events = events if events is not None else read_events()
+    starts = {id(e) for e in session_rows(role, events)
+              if e["event"] == "start" and e.get("session") not in (None, landing.get("session"))}
+    after = False
+    for e in events:
+        if e.get("type") == "landed" and e.get("role") == role and e.get("session") == landing.get("session") \
+                and e.get("posted") == landing.get("posted"):
+            after = True
+        elif after and id(e) in starts:
             return True
     return False
+
+
+# EACH SESSION'S RECORD (notes/PLAN-RELATIONSHIPS.md, step 1; the reviewer, 2026-11-30: "leave evidence behind so I know
+# the role started worked and left - we have been bitten a few times by roles that start, then decide to exit and I
+# never find out till i ask"): a role's session's start and end, from Claude Code's SessionStart and SessionEnd
+# (board_hook.py), and a finished role that agents.sh --next did not start again - each a row of its own
+SESSION_EVENTS = ("start", "end", "not-started")
+LAST_WORDS = 300
+# why agents.sh --next did not start a finished role again (its `tell`): the words, and whether it needs a hand
+NOT_STARTED = {"night": ("a night run is going", False),
+               "twice": ("it finished again within 10 minutes", False),
+               "words": ("words are typed in its prompt", True),
+               "prompt": ("its prompt could not be read", True),
+               "shell": ("its pane is not back at the shell", True),
+               "pane": ("its pane was not made by agents.sh", True)}
+
+
+def session_event(role, event, session=None, **fields):
+    """A row of the role's session record: `start` (its `source`, what woke it), `end` (its `reason`, the closing
+    sentence it `said` or None, its `last` words when it said none), or `not-started` (`why`, a key of NOT_STARTED).
+    A field given None is left out."""
+    _check_role(role)
+    if event not in SESSION_EVENTS:
+        raise ValueError(f"a session's event is one of {', '.join(SESSION_EVENTS)}, not {event!r}")
+    if event == "not-started" and fields.get("why") not in NOT_STARTED:
+        raise ValueError(f"--why is one of {', '.join(NOT_STARTED)}, not {fields.get('why')!r}")
+    row = {"type": "session", "event": event, "ts": _now(), "role": role, "session": session}
+    row.update({k: v for k, v in fields.items() if v is not None})
+    return _append(lambda events: row)
+
+
+def session_rows(role, events=None):
+    """The role's session rows, oldest first, an EMPTY SESSION'S left out: one whose end says it said nothing (no
+    sentence, no last words) - as the session /clear leaves between a finish and its /exit, which is the finish's own
+    step, not a session that left unfinished."""
+    rows = [e for e in (events if events is not None else read_events())
+            if e.get("type") == "session" and e.get("role") == role]
+    empty = {e.get("session") for e in rows if e["event"] == "end" and not e.get("said") and not e.get("last")} - {None}
+    return [e for e in rows if e.get("session") not in empty]
+
+
+GONE_AFTER = 60     # seconds: a start row younger than this may be a session `claude agents` does not list yet
+
+
+def ended(role, events=None, now=None):
+    """What the role's corner says of how its last session left - asked only while no session of it is live (the
+    page's caller): {"kind": "left", "ts", "last"} - it ended without its closing sentence; {"kind": "gone", "ts",
+    "last"} - it started and no end was recorded (its process killed, the Mac stopped); {"kind": "not-started", "ts",
+    "why", "words", "hand"} - finished and not started again; or None (its last session finished with its sentence,
+    or no row)."""
+    rows = session_rows(role, events)
+    if not rows:
+        return None
+    e = rows[-1]
+    if e["event"] == "end":
+        return None if e.get("said") else {"kind": "left", "ts": e["ts"], "last": e.get("last", "")}
+    if e["event"] == "start":
+        started = _when(e["ts"])
+        if started and (now or time.time()) - started.timestamp() < GONE_AFTER:
+            return None
+        seen = (session_record(e.get("session")).get("seen_at") or 0) if e.get("session") else 0
+        ts = datetime.fromtimestamp(seen).astimezone().isoformat(timespec="seconds") \
+            if started and seen > started.timestamp() else e["ts"]
+        return {"kind": "gone", "ts": ts, "last": ""}
+    words, hand = NOT_STARTED.get(e.get("why"), (e.get("why") or "", True))
+    return {"kind": "not-started", "ts": e["ts"], "why": e.get("why"), "words": words, "hand": hand}
 
 
 def qa_more(number, role, answer_text, question="", links=()):
@@ -814,7 +876,7 @@ def prune_sessions(now=None):
 # write as `--role`, which a role's session runs only as itself; the reads; and those with no `--role`. A test fails on
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
-AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done")
+AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started")
 READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit")
 NO_ROLE = ("withdraw", "defer", "answer")
 
@@ -914,6 +976,9 @@ def parser():
     dn = sub.add_parser("done")
     dn.add_argument("number", type=int, nargs="+")
     dn.add_argument("--role", required=True)
+    ns = sub.add_parser("not-started", help="agents.sh --next's: a finished role it did not start again, and why")
+    ns.add_argument("--role", required=True)
+    ns.add_argument("--why", required=True, choices=sorted(NOT_STARTED))
     return ap
 
 
@@ -1055,6 +1120,8 @@ def main(argv=None):
             for n in args.number:
                 done(n, args.role)
                 print(f"message #{n} done")
+        elif args.cmd == "not-started":
+            session_event(args.role, "not-started", why=args.why)
     except ValueError as e:
         print(f"board: {e}", file=sys.stderr)
         return 2

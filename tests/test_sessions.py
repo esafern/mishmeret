@@ -878,7 +878,9 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
         (tmp_path / "bin" / name).chmod(0o755)
-    env = dict(os.environ, MISHMERET_CONFIG=cfg, PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    # the Stop hook's environment is the role's session's: its CLAUDE_CODE_AGENT, by which board.py writes as itself
+    env = dict(os.environ, MISHMERET_CONFIG=cfg, CLAUDE_CODE_AGENT="ex-builder",
+               PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
     out = subprocess.run(["bash", os.path.join(PKG, "agents.sh"), "--next", "ex-builder", "%3"] + ["exit"] * (case == "exit"),
                          env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stdout + out.stderr
@@ -887,6 +889,15 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     sent = typed.read_text(encoding="utf-8").splitlines() if typed.exists() else []
     said = shown.read_text(encoding="utf-8") if shown.exists() else ""
     log = (state / "next.log").read_text(encoding="utf-8")
+    # ON THE BOARD TOO (notes/PLAN-RELATIONSHIPS.md step 1: 39 such on the first project's next.log, none on its
+    # Board): each finished role not started again, and why - none where it was started, or asked to stay down
+    rows = tmp_path / "board" / "board.jsonl"
+    rows = [json.loads(x) for x in rows.read_text(encoding="utf-8").splitlines()] if rows.exists() else []
+    why = {"words in the prompt": "words", "no prompt found": "prompt", "words typed after /clear": "words",
+           "finished twice": "twice", "another's pane": "pane", "night run going": "night",
+           "never at its shell": "shell", "a run begun meanwhile": "night"}.get(case)
+    assert [(r["type"], r["event"], r["role"], r["why"]) for r in rows] == \
+        ([("session", "not-started", "ex-builder", why)] if why else []), (rows, log)
     closes = ["-t %3 /clear Enter", "-t %3 /exit Enter"]
     if case in ("again", "a lock left behind"):
         assert [s.split("send-keys ")[1] for s in sent[:2]] == closes and len(sent) == 3, sent

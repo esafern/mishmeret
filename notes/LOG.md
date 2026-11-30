@@ -109,6 +109,21 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       on each period's own role, None until the role record is read). Its addition, live: D6's condition and MEDIUM 2
       one fault - by its limit only when woken by its own work with its `with` role down, by that role's end only idle
       with no unacted message. All into the plan's step 2 and head (notes, with step 1's commit).
+    * COMMITTED cb7f204 (notes: the round). girsa-verifier #3783: the plan READY at cb7f204.
+    * **[20:52]** STEP 1 BUILT (each session's record): board_hook.py on SessionStart and SessionEnd (a row each: the
+      start's source and MISHMERET_WOKEN; the end's reason, the sentence said_closing reads, else the last 300
+      characters of role_usage.last_words); board.py `session_event`, `session_rows` (an empty session left out),
+      `ended` (left, gone after a minute with the status line's last sight, not-started), `not-started` (AS_ROLE),
+      `started_since` from the start rows BY THE RECORD'S ORDER - by time it failed: the rows are to the second, and an
+      older session's start fell in the landing's second; board_server.py the "ended" state and words, Last words,
+      "Not started again" muted or .stall, the Finished list's mark, quiet() taking "ended" as the reviewer's;
+      agents.sh --next's `tell` and the pane case a Board row each. FOUND before building on it: a `/clear` after the
+      sentence is not written into the old transcript (8 finished sessions read), so said_closing reads it at the end.
+      MUTATIONS (the scratch's mut1/): 22 of 23 RED; GREEN, the hook's own role check - board.session_event refuses a
+      name not a role and main's catch keeps it silent: the line deleted. The suite 213 (`env -u` the three). Not this
+      branch's: Mishmeret's own `.claude/settings.json` (the two events) moves with the pin bump - the old pin's hook
+      would take SessionStart as a prompt's event. A SLIP: the `not-started` subcommand went into board.py by a
+      Python replace, not the Edit tool (the brief's rule); the diff read, three hunks as meant; the Edit tool since.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

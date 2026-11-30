@@ -213,6 +213,24 @@ in the pane's prompt, and does not start a role twice in ten minutes; what it di
 While a night run is going it stands down and the run closes the session itself: at night nothing is started again,
 and `bash agents.sh` starts each closed role in its pane when you are back.
 
+## Each session's record
+
+How each role's session started and left is on the Board (notes/PLAN-RELATIONSHIPS.md, step 1): `board_hook.py`, named
+in the project's `.claude/settings.json` on `SessionStart` and `SessionEnd` beside its other events, writes a row for
+each start - why it began (Claude Code's `source`: startup, clear, resume) and what woke it (`MISHMERET_WOKEN`, when
+its start set one) - and each end - Claude Code's `reason`, the closing sentence its transcript's last message holds,
+and its last words (300 characters) when it holds none. `agents.sh --next` writes one for a finished role it did not
+start again, and why. A role's corner, while no session of it runs, says "Left 14:32 without finishing" with its last
+words, or "Gone since 14:32, no end recorded" (a start with no end: its process killed, or the Mac stopped); the
+Finished sessions list keeps each end without the sentence, marked. Whether a role has started since its last finish
+is read from the start rows. A session that said nothing (the one `/clear` leaves between a finish and its `/exit`) is
+left out.
+
+Its costs: two hook runs a session; a project's settings that do not name the two events write no rows, so its
+corners keep a finished session's summary until a session runs again. Measured on Claude Code 2.1.332 (macOS): every
+end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role
+runs no Claude Code hook: its sessions are not recorded.
+
 ## The terminal: tmux or WezTerm
 
 Every step the session scripts take in a terminal - make a pane, type into it, read it back, find a role's pane, close

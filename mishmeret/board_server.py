@@ -34,7 +34,8 @@ PAGE = r"""<!doctype html>
    No filled pills, no thick stripes, no sentence in colour. */
 :root{--bg:#f5f5f4;--card:#fff;--ink:#24272b;--muted:#6b7075;--line:#e0e0dd;--accent:#3a6596;--ok:#4f8048;
  --operator:#9a7f2e;--builder:#3d8590;--verifier:#4f8048;--ui-steward:#a75a80;--architect:#4a6fa0;
- --st-done:#4f8048;--st-next:#8a8f94;--st-working:#4f8048;--st-background:#4f8048;--st-idle:#8a8f94;--st-waiting-agent:#b07a2a;--st-waiting-reviewer:#b5493f;--st-not-running:#a0a4a8;--st-landed:#4a6f9a}
+ --st-done:#4f8048;--st-next:#8a8f94;--st-working:#4f8048;--st-background:#4f8048;--st-idle:#8a8f94;--st-waiting-agent:#b07a2a;--st-waiting-reviewer:#b5493f;--st-not-running:#a0a4a8;--st-landed:#4a6f9a;
+ --st-ended:var(--st-waiting-reviewer)}
 @media (prefers-color-scheme:dark){:root{--bg:#161719;--card:#1d1e21;--ink:#d6d8db;--muted:#868b92;--line:#2b2d31;
  --accent:#86a8d2;--ok:#8fb487;--operator:#bfa66e;--builder:#73aab2;--verifier:#8fb487;--ui-steward:#c793ab;--architect:#86a2c9;
  --st-done:#8fb487;--st-next:#868b92;--st-working:#8fb487;--st-background:#8fb487;--st-idle:#7b8087;--st-waiting-agent:#cda265;
@@ -75,6 +76,10 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 #copied{position:fixed;z-index:1;font-size:11.5px;color:var(--muted);background:var(--bg);padding:0 4px;pointer-events:none}
 .landed-sum{white-space:pre-wrap;overflow:auto;min-height:0;font-size:12.5px}
 .landing .sum{white-space:pre-wrap;margin:4px 0 0}
+/* A SESSION ENDED WITHOUT ITS FINISH SENTENCE, in the Finished sessions list (girsa-ui-steward): the state's dot and
+   words in its head, its last words after a muted label - notes/PLAN-RELATIONSHIPS.md step 1 */
+.landing .nofin::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;background:var(--st-ended)}
+.landing .lw{color:var(--muted)}
 .tele{display:flex;gap:10px;flex:1 1 0;min-width:0;font-size:11.5px;color:var(--muted)}.tele span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tele .inpane{color:var(--st-waiting-reviewer);font-weight:600;flex:none;max-width:60%}
 .tokens{border-collapse:collapse;font-size:12.5px}.tokens th,.tokens td{padding:3px 10px;text-align:right;border-bottom:1px solid var(--line)}
@@ -155,7 +160,7 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 "use strict";
 const ROLES = ["ui-steward", "architect", "operator", "verifier", "builder"];
 const STATES = [["working", "Working"], ["background", "Working in the background"], ["idle", "Idle"], ["waiting-agent", "Waiting for another role"],
-                ["waiting-reviewer", "Waiting for you"], ["landed", "Finished"], ["not-running", "Not running"]];
+                ["waiting-reviewer", "Waiting for you"], ["ended", "Ended without finishing"], ["landed", "Finished"], ["not-running", "Not running"]];
 const ROLE_VAR = r => "var(--" + r.replace(/^girsa-/, "") + ")";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
@@ -190,13 +195,19 @@ function drawNoCorner() {
   document.getElementById("cornerless").innerHTML = Object.entries(data.no_corner || {})
     .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}</div>`).join("");
 }
+// A FINISHED ROLE NOT STARTED AGAIN (notes/PLAN-RELATIONSHIPS.md step 1; girsa-ui-steward's look): why, muted where
+// .tele sits - with the amber .stall outline when it needs a hand
+const notStarted = e => e && e.kind === "not-started"
+  ? (e.hand ? `<span class="stall" title="Not started again: ${esc(e.words)}">Not started again: ${esc(e.words)}</span>`
+            : `<div class="tele"><span title="Not started again: ${esc(e.words)}">Not started again: ${esc(e.words)}</span></div>`) : "";
 function corner(short) {
   const r = data.roles["girsa-" + short] || {}, wide = short === "builder";
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${tele(r.session || {})}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}</div>`
+      : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
 }
 function card(it, open) {
@@ -303,8 +314,8 @@ function draw() {
     document.getElementById("toggle").textContent = "Back";
     document.getElementById("deftoggle").hidden = true; document.getElementById("qatoggle").hidden = false;
     document.getElementById("qlist").innerHTML = lands.map(l => `<div class="qa landing" style="--role:${ROLE_VAR(l.role)}">
-      <div class="head"><span class="role">${esc(l.role)}</span><span>finished ${esc(when(l.ts))}</span>${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}</div>
-      <div class="sum" dir="auto">${linkify(l.summary)}</div></div>`).join("");
+      <div class="head"><span class="role">${esc(l.role)}</span>${l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}</div>
+      <div class="sum" dir="auto">${l.unfinished ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary)}</div></div>`).join("");
     return;
   }
   if (showVisitors) {
@@ -649,8 +660,9 @@ def quiet(roles, live, its, held, now=None):
         return None
     stuck = {role: r.get("waiting_for") for role, r in roles.items()
              if r["shown"] == "waiting-agent" and not _ends_at_the_reviewer(role, roles)}
+    # a role ended without its finish sentence is the reviewer's to see too (girsa-ui-steward, step 1's look)
     if not stuck and (any(board.is_waiting(it) for it in its.values())
-                      or any(r["shown"] == "waiting-reviewer" for r in roles.values())):
+                      or any(r["shown"] in ("waiting-reviewer", "ended") for r in roles.values())):
         return None
     paths = [role_usage.transcript(lv.get("session_id")) for lv in live.values()]
     moved = [os.path.getmtime(p) for p in paths if p]
@@ -721,6 +733,15 @@ def visitors():
         return {"error": f"{path} could not be read: {e}"}
 
 
+def unfinished(events):
+    """Each session that ended without its finish sentence, as a row of the Finished sessions list: marked, its last
+    words in the summary's place (girsa-ui-steward's look, notes/PLAN-RELATIONSHIPS.md step 1)."""
+    return [{"role": e["role"], "ts": e["ts"], "session": e.get("session"), "summary": e.get("last", ""),
+             "unfinished": True}
+            for role in board.ROLES for e in board.session_rows(role, events)
+            if e["event"] == "end" and not e.get("said")]
+
+
 def board_view():
     events = board.read_events()
     its = board.items(events)
@@ -732,16 +753,26 @@ def board_view():
         shown, words = board.shown_state(st, lv and lv["status"], open_ids, lv and lv["last_prompt"])
         # FINISHED (the reviewer, 2026-10-25; the word 2026-11-10): the role's last finished session is shown until another session runs as it - over
         # "Not running" once the night run has closed it, and over Idle while the landed session is still open
+        # HOW ITS LAST SESSION LEFT (notes/PLAN-RELATIONSHIPS.md, step 1; girsa-ui-steward's look): ended without its
+        # finish sentence, or gone with no end recorded - shown over Not running and over an older Finished, until the
+        # role's next start; finished and not started again - beside the Finished, with why
+        end = None if lv else board.ended(role, events)
         landing = board.last_landing(role, events)
+        if end and end["kind"] in ("left", "gone"):
+            hm = end["ts"][11:16]
+            shown, words = "ended", (f"Left {hm} without finishing" if end["kind"] == "left"
+                                     else f"Gone since {hm}, no end recorded")
+            landing = None
         if landing and shown in ("not-running", "idle") and (
-                lv.get("session_id") == landing.get("session") if lv else not board.started_since(role, landing)):
+                lv.get("session_id") == landing.get("session") if lv else not board.started_since(role, landing, events)):
             landing = with_facts(landing)
             shown, words = "landed", "Finished " + landing["ts"][11:16] + "".join(
                 " \u00b7 " + x for x in (landing.get("length"), landing.get("nth_words")) if x)
         else:
             landing = None
         also_words = board.also_waiting(st, lv and lv["status"], lv and lv["last_prompt"])
-        roles[role] = dict(st, shown=shown, shown_words=words, landing=landing, stall=stalled(st, lv, shown, also_words),
+        roles[role] = dict(st, shown=shown, shown_words=words, landing=landing, ended=end,
+                           stall=stalled(st, lv, shown, also_words),
                            also_words=also_words, unacted=board.unacted(role, events),
                            behind=board.behind_its_work(st, lv and lv["status"], lv and lv["last_prompt"]),
                            session=board.session_record(lv["session_id"]) if lv and lv.get("session_id") else {})
@@ -749,7 +780,7 @@ def board_view():
     held = board.held(events)
     return {"roles": roles, "items": items, "plans": board.plans(events), "held": held, "quiet": quiet(roles, live, its, held),
             "qa": list(board.qas(events).values()),
-            "landings": [with_facts(l) for l in board.landings(events)],
+            "landings": sorted([with_facts(l) for l in board.landings(events)] + unfinished(events), key=lambda l: l["ts"]),
             # a role with no corner shows its open messages elsewhere on the page (message #14, the reviewer: "give
             # demo op a mailbox counter")
             "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False) if roles[r]["unacted"]},

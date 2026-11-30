@@ -109,7 +109,8 @@ def test_a_roles_session_writes_to_the_board_only_as_itself(tmp_path, monkeypatc
                 "qa": ["qa", "--role", role, "--question", "placeholder?", "--answer", "placeholder"],
                 "qa-more": ["qa-more", "1", "--role", role, "--answer", "placeholder"],
                 "send": ["send", "--role", role, "--to", other if role == me else me, "--text-file", str(msg)],
-                "done": ["done", str(n - 1), "--role", role]}
+                "done": ["done", str(n - 1), "--role", role],
+                "not-started": ["not-started", "--role", role, "--why", "twice"]}
     assert set(forms(me)) == set(bd.AS_ROLE), "one form per writing command"
     choices = bd.parser()._subparsers._group_actions[0].choices
     assert sorted(choices) == sorted(bd.AS_ROLE + bd.READS + bd.NO_ROLE) and \
@@ -1057,7 +1058,7 @@ def test_a_session_tells_the_board_its_prompt_its_file_and_its_cache(tmp_path, m
     run("statusline.py", session_id="s2", session_name="ex-verifier", transcript_path=str(tmp_path / "none.jsonl"))
     assert "last_turn" not in bd.session_record("s2"), "a new session with no call yet says nothing"
     page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
-    assert "${tele(r.session || {})}" in page and "Waiting for you in its pane since" in page
+    assert "${notStarted(r.ended) || tele(r.session || {})}" in page and "Waiting for you in its pane since" in page
     assert "else if (s.last_turn) parts.push(`compacted: context not known until its next turn (it was " in page
 
 
@@ -1161,15 +1162,18 @@ def test_a_landing_shows_on_its_corner_until_the_next_session_and_stays_in_the_h
     live["ex-builder"] = {"status": "idle", "last_prompt": None, "session_id": "s2"}
     r = bs.board_view()["roles"]["ex-builder"]
     assert r["shown"] == "idle" and r["landing"] is None, "the next session: the corner moves on"
-    # ...AND STAYS MOVED ON when that session stops without landing (ex-verifier's MEDIUM 2): its own record (the
-    # status line's) names the role and was seen after the landing; the landed session's own record does not count
-    import time as _time
-    bd.record_session("s1", name="ex-builder", seen_at=int(_time.time()) + 5)
+    # ...AND STAYS MOVED ON when that session stops without landing (ex-verifier's MEDIUM 2): its start row (since
+    # notes/PLAN-RELATIONSHIPS.md step 1, girsa-architect's D2 - the status line's records before) names the role and
+    # comes after the landing; the landed session's own start row does not count
+    bd.session_event("ex-builder", "start", "s1", source="startup")
     del live["ex-builder"]
-    assert bs.board_view()["roles"]["ex-builder"]["shown"] == "landed", "the landed session's own record"
-    bd.record_session("s2", name="ex-builder", seen_at=int(_time.time()) + 5)
+    assert bs.board_view()["roles"]["ex-builder"]["shown"] == "landed", "the landed session's own start row"
+    bd.session_event("ex-builder", "end", "s1", reason="clear", said="again")
+    bd.session_event("ex-builder", "start", "s2", source="startup")
+    bd.session_event("ex-builder", "end", "s2", reason="prompt_input_exit", said="exit")
     r = bs.board_view()["roles"]["ex-builder"]
     assert r["shown"] == "not-running" and r["landing"] is None, "s2 ran and stopped: Not running, not s1's Landed"
+    assert not bd.started_since("ex-builder", {"posted": "2099-01-01T00:00:00+00:00", "session": "s1"}), "none since"
     bd.landed("ex-builder", "- second", "s2")
     assert [l["summary"] for l in bs.board_view()["landings"]] == ["- built X (abc123)\n- open: Y", "- second"]
     # posted again for the same session: its last posting only; `at` is when it landed
@@ -1205,6 +1209,112 @@ def test_a_landing_shows_on_its_corner_until_the_next_session_and_stays_in_the_h
         bd.main(["landed", "--role", "ex-verifier", "--summary", "- by landed", "--session", "v-2"])
     assert gone.value.code == 2
     assert [l["summary"] for l in bs.board_view()["landings"] if l["role"] == "ex-verifier"] == ["- by finished"]
+
+
+def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_on_its_corner(tmp_path, monkeypatch):
+    """notes/PLAN-RELATIONSHIPS.md step 1 (the reviewer, 2026-11-30: "leave evidence behind so I know the role started
+    worked and left - we have been bitten a few times by roles that start, then decide to exit and I never find out
+    till i ask"). board_hook.py on SessionStart and SessionEnd writes a role's session's rows - its start's source and
+    what woke it; its end's reason, the closing sentence its transcript's last message holds, else its last words - and
+    nothing for a session with no role. The corner, while no session of the role is live: LEFT without its finish
+    sentence, GONE with no end recorded (a minute after its start; the status line's last sight its time), or a
+    finished role NOT STARTED AGAIN and why (girsa-ui-steward's look); the empty session /clear leaves between a finish
+    and its /exit is no unfinished end. Placeholder sessions and transcripts in a temporary board."""
+    import importlib.util
+    import subprocess
+    import time as _time
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    bd = bs.board
+    live = {}
+    monkeypatch.setattr(bs.LIVE, "get", lambda: live)
+    env = dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path / "board"), MISHMERET_WOKEN="message #7")
+
+    def hook(**data):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, capture_output=True,
+                             text=True, input=json.dumps(data))
+        assert out.returncode == 0 and out.stdout == "", out
+        return [e for e in bd.read_events() if e.get("type") == "session"]
+
+    def transcript(name, *texts):
+        p = tmp_path / f"{name}.jsonl"
+        p.write_text("".join(json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": t}]}})
+                             + "\n" for t in texts), encoding="utf-8")
+        return str(p)
+    # A SESSION WITH NO ROLE, OR A SUBAGENT'S, WRITES NOTHING
+    assert hook(session_id="x", hook_event_name="SessionStart", source="startup") == []
+    assert hook(session_id="x", hook_event_name="SessionStart", source="startup", agent_type="Explore") == []
+    # THE START: its source and what woke it
+    rows = hook(session_id="a1", hook_event_name="SessionStart", source="startup", agent_type="ex-verifier")
+    assert [(r["event"], r["role"], r["session"], r["source"], r["woken"]) for r in rows] == \
+        [("start", "ex-verifier", "a1", "startup", "message #7")]
+    live["ex-verifier"] = {"status": "busy", "last_prompt": None, "session_id": "a1"}
+    assert bs.board_view()["roles"]["ex-verifier"]["shown"] == "working", "live: its own state"
+    # THE END WITHOUT ITS SENTENCE: its reason and last words (the last 300 characters); the corner LEFT, waiting for
+    # the reviewer, and in the Finished sessions list, marked
+    words = "x" * 50 + "I found nothing to do here, so I stop. " + "y" * 280
+    rows = hook(session_id="a1", hook_event_name="SessionEnd", reason="prompt_input_exit", agent_type="ex-verifier",
+                transcript_path=transcript("a1", "Reading the brief.", words))
+    assert rows[-1]["event"] == "end" and rows[-1]["reason"] == "prompt_input_exit" and "said" not in rows[-1]
+    assert rows[-1]["last"] == words[-bd.LAST_WORDS:] and len(rows[-1]["last"]) == 300
+    del live["ex-verifier"]
+    view = bs.board_view()
+    r = view["roles"]["ex-verifier"]
+    assert r["shown"] == "ended" and r["shown_words"] == f"Left {rows[-1]['ts'][11:16]} without finishing", r
+    assert r["ended"]["last"] == words[-300:] and r["landing"] is None
+    assert [(l["role"], l.get("unfinished"), l["summary"]) for l in view["landings"]] == [("ex-verifier", True, words[-300:])]
+    # NOT "NOTHING IS MOVING" while it is the reviewer's to see: a live role's transcript an hour still, nothing else
+    tx = tmp_path / "tx"
+    tx.mkdir()
+    (tx / "q1.jsonl").write_text("{}\n", encoding="utf-8")
+    os.utime(tx / "q1.jsonl", (_time.time() - 3600, _time.time() - 3600))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tx))
+    still = {"ex-builder": {"session_id": "q1"}}
+    assert bs.quiet(view["roles"], still, {}, None) is None, "the reviewer's to see"
+    calm = {k: dict(v, shown="idle") for k, v in view["roles"].items()}
+    assert bs.quiet(calm, still, {}, None) is not None, "the same Board with no ended corner: quiet"
+    # THE NEXT START CLEARS IT
+    hook(session_id="a2", hook_event_name="SessionStart", source="startup", agent_type="ex-verifier")
+    assert bd.ended("ex-verifier") is None, "a start a moment old may not be listed live yet"
+    # GONE: a start with no end, a minute old, no session live - its time the status line's last sight of it
+    seen = int(_time.time()) + 30
+    bd.record_session("a2", name="ex-verifier", seen_at=seen)
+    e = bd.ended("ex-verifier", now=_time.time() + bd.GONE_AFTER + 1)
+    assert e["kind"] == "gone" and bd._when(e["ts"]).timestamp() == seen, e
+    monkeypatch.setattr(bd, "GONE_AFTER", -1)
+    live["ex-verifier"] = {"status": "idle", "last_prompt": None, "session_id": "a2"}
+    r = bs.board_view()["roles"]["ex-verifier"]
+    assert r["ended"] is None and r["shown"] == "idle", "live: no state of its leaving"
+    del live["ex-verifier"]
+    r = bs.board_view()["roles"]["ex-verifier"]
+    assert r["shown"] == "ended" and r["shown_words"].startswith("Gone since ") and r["shown_words"].endswith(
+        ", no end recorded"), r
+    # A FINISH: the sentence read, no last words; then the empty session /clear leaves and its /exit - none unfinished
+    rows = hook(session_id="a2", hook_event_name="SessionEnd", reason="clear", agent_type="ex-verifier",
+                transcript_path=transcript("a2", "Done.\n\nThe session is ready to clear and exit."))
+    assert rows[-1]["said"] == "exit" and "last" not in rows[-1]
+    hook(session_id="a3", hook_event_name="SessionStart", source="clear", agent_type="ex-verifier")
+    hook(session_id="a3", hook_event_name="SessionEnd", reason="prompt_input_exit", agent_type="ex-verifier",
+         transcript_path=str(tmp_path / "no-such.jsonl"))
+    assert [e["session"] for e in bd.session_rows("ex-verifier")] == ["a1", "a1", "a2", "a2"], "a3 said nothing"
+    assert bd.ended("ex-verifier") is None
+    assert bs.board_view()["roles"]["ex-verifier"]["shown"] == "not-running"
+    # NOT STARTED AGAIN: why, beside the Finished - muted, or needing a hand; an unknown why refused
+    bd.landed("ex-verifier", "- checked X", "a2")
+    for why, hand in (("twice", False), ("words", True)):
+        assert bd.main(["not-started", "--role", "ex-verifier", "--why", why]) == 0
+        r = bs.board_view()["roles"]["ex-verifier"]
+        assert r["shown"] == "landed" and r["ended"]["kind"] == "not-started" and r["ended"]["hand"] is hand, r
+        assert r["ended"]["words"] == bd.NOT_STARTED[why][0]
+    with pytest.raises(ValueError, match="--why is one of"):
+        bd.session_event("ex-verifier", "not-started", why="bored")
+    page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
+    assert '["ended", "Ended without finishing"]' in page and "--st-ended:var(--st-waiting-reviewer)" in page
+    assert 'row("Last words", (r.ended || {}).last)' in page and "Not started again: ${esc(e.words)}" in page
+    assert '<span class="nofin">no finish sentence</span>' in page and 'Last words: </span>' in page
 
 
 def test_the_board_shows_a_role_idle_once_its_turn_ended_and_a_keepalive_refreshes_its_corner(tmp_path, monkeypatch):

@@ -12,7 +12,9 @@ commit the project pins. It reads records and runs read-only counts; it changes 
    and the report says which it used.
 2. What is LEFT, where it is written: the plan of each piece in flight, its case and its review; the latest log item's
    findings not fixed.
-3. The Board, `board_dir`: `board.py list --open`, and each role's corner, its last `status` record.
+3. The Board, `board_dir`: `board.py list --open`, and each role's corner, its last `status` record; and how each
+   role's last session left - its `"type": "session"` rows in board.jsonl: an end without its finish sentence, a
+   start with no end, a finished role not started again (`not-started`, and why).
 4. The counts, run then: main against origin (`git rev-list --count origin/main..main`, said "not fetched" unless
    fetched in that turn); branches not merged; worktrees and whether a session runs in each; the project's
    `mishmeret_commit` against Mishmeret's main; the suite's size from `pytest --collect-only -q`, never a grep.
@@ -23,8 +25,8 @@ commit the project pins. It reads records and runs read-only counts; it changes 
    wrong.
 3. Loose ends and technical debt: open lines, review findings left for a later touch, tests red or skipped,
    housekeeping (commits not pushed, branches merged and not deleted).
-4. Now: each role's piece, and who waits on whom - a role waiting on an idle one, or a corner older than its role's
-   last commit, named first.
+4. Now: each role's piece, and who waits on whom - a role waiting on an idle one, a corner older than its role's
+   last commit, or a role whose last session left without its finish sentence, named first.
 5. What waits on the reviewer: each item, why it is theirs, what happens on their answer, its Board item or path.
 
 **The rules:**

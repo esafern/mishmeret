@@ -152,14 +152,18 @@ if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
   mkdir -p "$MM_STATE_DIR"
   say() { echo "$(date '+%F %H:%M:%S') $role: $*" >> "$MM_STATE_DIR/next.log"; }
-  tell() { say "told you: $*"; alert "$role: $*" "$MM_PROJECT: a finished session"; }   # agents-lib.sh
+  # ON THE BOARD TOO (notes/PLAN-RELATIONSHIPS.md step 1: the first project's next.log, 39 finished roles not started
+  # again since 2026-11-10, each a log line and a notification at most): why, one of board.py's NOT_STARTED
+  board_row() { [ -n "$role" ] && "$PY" "$HERE/board.py" not-started --role "$role" --why "$1" >/dev/null 2>&1 \
+    || say "its Board row ($1) could not be written"; }
+  tell() { local why="$1"; shift; say "told you: $*"; alert "$role: $*" "$MM_PROJECT: a finished session"; board_row "$why"; }   # agents-lib.sh
   at_shell() { case "$(term_cmd "$pane")" in zsh|-zsh|bash|-bash|sh|-sh) return 0 ;; esac; return 1; }
   [ -n "$role" ] && [ -n "$pane" ] && [ "$(term_tag_of "$pane" role)" = "$role" ] \
-    || { say "pane $pane was not given to it by agents.sh - nothing typed"; exit 0; }
+    || { say "pane $pane was not given to it by agents.sh - nothing typed"; board_row pane; exit 0; }
   lock=$(going_run)
   if [ -n "$lock" ]; then
     if [ -e "$(dirname "$lock")/$role.land-sent" ]; then say "the night run ($lock) asked it to finish - left to that run"
-    else tell "finished while a night run is going ($lock) - that run closes it, and it is not started again; bash agents.sh starts it"; fi
+    else tell night "finished while a night run is going ($lock) - that run closes it, and it is not started again; bash agents.sh starts it"; fi
     exit 0
   fi
   in_prompt() {   # -> what stands in the pane's prompt, typed and not sent: nothing when it is empty, "?" when no prompt is found
@@ -172,20 +176,20 @@ print("" if rest.startswith(chr(27) + "[2m") else re.sub(chr(27) + "[^m]*m", "",
   }
   typed_then() {   # the line to type: typed only into an empty prompt
     local has; has=$(in_prompt)
-    if [ "$has" = "?" ]; then tell "its prompt could not be read - $1 not typed; finish closing it by hand, then: bash agents.sh"; exit 0; fi
-    if [ -n "$has" ]; then tell "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; exit 0; fi
+    if [ "$has" = "?" ]; then tell prompt "its prompt could not be read - $1 not typed; finish closing it by hand, then: bash agents.sh"; exit 0; fi
+    if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; exit 0; fi
     term_send "$pane" "$1"
   }
   sleep 2; typed_then "/clear"; sleep "$MM_NIGHT_GAP"; typed_then "/exit"
   n=0; until at_shell; do
-    n=$((n + 1)); [ "$n" -le 60 ] || { tell "cleared, but its pane is not back at its shell a minute after /exit - not started again"; exit 0; }
+    n=$((n + 1)); [ "$n" -le 60 ] || { tell shell "cleared, but its pane is not back at its shell a minute after /exit - not started again"; exit 0; }
     sleep 1
   done
   if [ "$how" = "exit" ]; then say "cleared and exited - not started again (its sentence asked for that)"; exit 0; fi
   lock=$(going_run)
-  if [ -n "$lock" ]; then tell "cleared and exited; a night run began meanwhile ($lock) - not started again; bash agents.sh starts it"; exit 0; fi
+  if [ -n "$lock" ]; then tell night "cleared and exited; a night run began meanwhile ($lock) - not started again; bash agents.sh starts it"; exit 0; fi
   started="$MM_STATE_DIR/$role.next-started"
-  if [ -n "$(find "$started" -mmin -10 2>/dev/null)" ]; then tell "finished again within ten minutes of being started here - cleared and exited, not started a second time; bash agents.sh starts it"; exit 0; fi
+  if [ -n "$(find "$started" -mmin -10 2>/dev/null)" ]; then tell twice "finished again within ten minutes of being started here - cleared and exited, not started a second time; bash agents.sh starts it"; exit 0; fi
   touch "$started"
   SESSIONS=""   # its last session is the one just exited, not one running elsewhere
   start_role "$pane" "$role" "$(term_tag_of "$pane" colour)"

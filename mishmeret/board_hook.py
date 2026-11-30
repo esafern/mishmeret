@@ -7,6 +7,7 @@ go", then "1. 2. 3. 4. 5. go"). Runs on Notification, PostToolUse and UserPrompt
 - PostToolUse of Edit, Write or NotebookEdit: the file, recorded as the session's `editing` (idea 5).
 - PostToolUse and UserPromptSubmit: once per plan window and reset at board.BUDGET_WARN percent, a sentence telling the
   session to keep its work landable and keep working (board.budget_notice).
+- SessionStart and SessionEnd of a role's session: a row of its record (notes/PLAN-RELATIONSHIPS.md, step 1).
 
 Silent otherwise; never blocks."""
 import json
@@ -16,6 +17,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # board.py is beside it
 import board  # noqa: E402
+import role_usage  # noqa: E402
 
 FOR_THE_REVIEWER = ("permission_prompt", "elicitation_dialog")
 EDITS = ("Edit", "Write", "NotebookEdit")
@@ -28,6 +30,9 @@ def main():
         return
     sid, event = data.get("session_id"), data.get("hook_event_name", "PostToolUse")
     try:
+        if event in ("SessionStart", "SessionEnd"):
+            session(data, sid, event)
+            return
         if event == "Notification":
             if data.get("notification_type") in FOR_THE_REVIEWER:
                 board.record_session(sid, prompt={"message": str(data.get("message") or "")[:200], "ts": int(time.time())})
@@ -43,6 +48,22 @@ def main():
         return
     if said:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": said}}))
+
+
+def session(data, sid, event):
+    """A role's session's start or end, as a Board row (board.session_event): the role is the hook input's
+    `agent_type`, the one a session was started as (`claude --agent ROLE`), as the guard reads it - a subagent or a
+    session with no role writes nothing (board.session_event refuses a name not the config's role, and main's catch
+    keeps that silent). At an end, the closing sentence its transcript's last message holds, and its last words when
+    it holds none (measured on Claude Code 2.1.332: each end but a killed process runs this hook)."""
+    role = data.get("agent_type")
+    if event == "SessionStart":
+        board.session_event(role, "start", sid, source=data.get("source"), woken=os.environ.get("MISHMERET_WOKEN") or None)
+        return
+    path = data.get("transcript_path")
+    said = role_usage.said_closing(path) if path and os.path.exists(path) else None
+    last = None if said else (role_usage.last_words(path) if path else "")[-board.LAST_WORDS:]
+    board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=last)
 
 
 if __name__ == "__main__":

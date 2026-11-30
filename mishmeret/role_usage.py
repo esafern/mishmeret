@@ -125,6 +125,21 @@ def said_closing(path, tail=4 * 1024 * 1024):
     return None
 
 
+def last_words(path, tail=4 * 1024 * 1024):
+    """The text of a transcript's last message of the session's own, or "" - none, or no transcript (the record of a
+    session that ended without its closing sentence, notes/PLAN-RELATIONSHIPS.md step 1)."""
+    try:
+        for rec in tail_records(path, tail):
+            c = (rec.get("message") or {}).get("content") if rec.get("type") == "assistant" else None
+            text = "\n".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text") \
+                if isinstance(c, list) else ""
+            if text.strip():
+                return text.strip()
+    except OSError:
+        pass
+    return ""
+
+
 def turn_ended(session_id, tail=256 * 1024):
     """True when a session's last turn has ended - its transcript's last main-chain record is the turn's closing `system`
     record (`turn_duration`), with no prompt or answer after it - else False, unknown included (A WRONG VALUE IS
