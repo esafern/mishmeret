@@ -85,6 +85,17 @@ measure 2's figures with the scripts that print them; the 813 pings were every p
 ones. LOW 2, NOTE 1 and LOW 3 - D4's, D1's and D2's conditions, above. NOTE 2 - step 3's changes to the first
 project's briefs and lanes, listed for their owners (step 3). NOTE 3 - measure 3's root, above.
 
+THE REVISION'S ROUND (2e3f2f4). girsa-architect's D6 (the first project's d8ea2ed29): one `on_call` object, its keys
+composing - `idle` in seconds or `"mean"`, the 150% and the 12 hours code constants, `with` checked at load; a `with`
+role's limit does not finish it while that role is live; `"mean"` resolved once, by the start function, carried on the
+start row. girsa-verifier #3782: READY ONCE REVISED on MEDIUM 2 - the `with` finish had none of the other's conditions
+(a verifier finished mid-check after the builder's handover): taken, every finish idle with no unacted message. NOTE 4
+- the mean's read took 17 s: kept once a day. Its correction: #3781's per-role split keyed on each period's own role,
+which idle.py leaves None until the transcript's role record is read; by the transcript's role the plan's were right.
+girsa-ui-steward's look for steps 1 and 2: in the steps. Its aside: the page's script reads `"girsa-" + short`, draws
+`girsa-${short}` and strips `^girsa-` (board_server.py:159, :194, :197, :269-270) - Mishmeret's own page cannot draw its
+roles; made general in step 3.
+
 ## The change - five steps, one plan, each step landing on its own
 
 STEP 1. EACH SESSION'S RECORD, ON THE BOARD (every project; the reviewer's "leave evidence behind").
@@ -103,26 +114,35 @@ STEP 1. EACH SESSION'S RECORD, ON THE BOARD (every project; the reviewer's "leav
 - pi: no Claude Code hook - a pi role's start and end are not recorded (said in the README).
 
 STEP 2. EACH ROLE STARTED AND FINISHED BY ITS OWN POLICY (the reviewer's Q3; every project).
-- A role's OPTIONAL `on_call` in the config; absent, the role is always on, as every role is today. Its keys (the
-  config's shape is girsa-architect's question, D6): `idle`, minutes or `"mean"` (150% of the mean working-day gap
-  between its requests, read from the record at each start); `morning`, started by the morning start; `with`, a role
-  it is started and finished with. The reviewer's model, as a project writes it: the operator `{"idle": 120, "morning":
-  true}`; the builder `{"idle": 120}`; the verifier `{"with": "<the builder>", "idle": 120}`; the ui-steward and the
-  architect `{"idle": "mean"}`.
+- A role's OPTIONAL `on_call` in the config (D6: one object, its keys composing); absent, the role is always on, as
+  every role is today. Its keys: `idle`, SECONDS (as the night run's knobs) or `"mean"` - 150% of the mean
+  working-day gap (under 12 hours) between its requests, both code constants; `morning`, started by the morning start;
+  `with`, another role of the config (checked at load) it is started and finished with. The reviewer's model, as a
+  project writes it: the operator `{"idle": 7200, "morning": true}`; the builder `{"idle": 7200}`; the verifier
+  `{"with": "<the builder>", "idle": 7200}`; the ui-steward and the architect `{"idle": "mean"}`.
+- THE MEAN IS KEPT, NOT READ EACH PASS (girsa-verifier's NOTE 4: one read of the two folders took 17 s, 7.4 GB):
+  refreshed once a day into the state folder (`<state_dir>/means.json`, the first watch pass after 06:00), and the
+  start function (D1) carries the role's limit on its start row; the watch's finish and the page's "finishes at" read
+  that row's limit, never a second reckoning (D6).
 - WHAT STARTS IT: while no session of the role is live - an unacted Board message to it (`send`, from its project or
   another, step 4); an answer to an item it asked; its `with` role live; the morning start (`bash agents.sh`) for a
   `morning` role; the reviewer, by `bash agents.sh ROLE` or the Start on its corner (the page's server runs the same).
-- WHAT FINISHES IT: `claude agents` lists it idle and its last turn not a KEEPALIVE's answer ended `idle` minutes ago
-  (MEDIUM 1), with no unacted message; or its `with` role is no longer live and it was started for that role. It is
-  typed the project's `night.finish_exit_command`; its steps done, it says the exit sentence and finish_hook.py clears
-  and exits it, as today. A role with its own background task running (a `board.py wait`) is busy, not idle.
+- WHAT FINISHES IT, ALWAYS IDLE WITH NO UNACTED MESSAGE: `claude agents` lists it idle (a role with its own background
+  task running, a `board.py wait`, is busy) and no message to it is unacted; then - its last turn not a KEEPALIVE's
+  answer (MEDIUM 1) ended its limit ago, and, for a `with` role, it was woken by its own work and its `with` role is not
+  live (D6: else a verifier idle two hours under a live builder is finished and started again at the next pass); or,
+  started for its `with` role, that role no longer live - one condition, one test, the two halves of one fault in
+  girsa-verifier's words (its MEDIUM 2 on 2e3f2f4: a builder's stint ends with its
+  handover, and the verifier's check runs after - the first project's HANDOFF #3739 at 12:12, its verdict #3768 at
+  15:06; never finished mid-check). It is typed the project's `night.finish_exit_command`; its steps done, it says the
+  exit sentence and finish_hook.py clears and exits it, as today.
 - WHO: `agents.sh --watch`, one pass, every minute by launchd (`agents-morning.sh --install-watch`, `--remove-watch`,
   beside the night run's job; D1). It reads `board.py due` (a new read: each role due a start and why, each due its
   finish) and acts through ONE function with `--next`: start_role in the role's pane (made when missing), with
   MISHMERET_WOKEN set, standing down while a night run is going, typing only into an empty prompt, never starting a
   role twice in ten minutes - the stamp `--next` keeps. At any hour (Q2). The role's initialPrompt reads its inbox.
-- THE STATE OF ITS OWN: the page shows an idle on-call role as "Idle - finishes at 18:20" (its last turn's end and its
-  limit), computed as the page computes Idle today - no row written.
+- THE STATE OF ITS OWN: the page shows an idle on-call role as "Idle · finishes at 18:20" (girsa-ui-steward's words:
+  its last turn's end and the limit its start row carries) - no row written.
 - `bash agents.sh` starts the always-on and `morning` roles and makes the panes of the rest; `bash agents.sh ROLE`
   starts one. The keep-alive is unchanged: a ping keeps a waiting role's cache warm, and no longer keeps it up.
 - ITS COST (measure 2): on the first project's record, 222 work messages and 126 typed prompts would have met a
@@ -184,11 +204,10 @@ STEP 5. THE FIRST PROJECT HOLDS MISHMERET AND THE NORMALIZER FOREIGN.
 - Q1: the five steps one by one, or one landing? Q2: an on-call role started at any hour, or by day alone? Q3: the
   first project's roles always on, or on call too? Q4: `bash agents.sh ROLE`, or a Start on the corner too?
 
-## Design questions for girsa-architect (D1-D5 answered: the head)
+## Design questions for girsa-architect (answered: the head)
 
-- D6: the per-role policy's shape in the config - one OPTIONAL `on_call` object (`idle` minutes or `"mean"`,
-  `morning`, `with`), the builder's leaning; or the reviewer's model named as kinds (`"start": "day" | "work" | "with
-  ROLE" | "call"`) with the limits in one table of the config?
+- D1-D5 on c73fb39; D6 on 2e3f2f4 - the per-role policy's shape in the config: one OPTIONAL `on_call` object, or the
+  reviewer's model named as kinds with the limits in a table?
 
 ## Files
 

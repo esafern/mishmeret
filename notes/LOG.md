@@ -83,6 +83,32 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       (architect 1h42, ui 1h20 today). And: "you will need ver tonight, what about other roles" - answered: girsa-ui-steward
       (step 1's corner and the Start, asked before the build), girsa-operator (step 1's merge), girsa-architect once
       (the per-role policy's config); girsa-builder and girsa-demo-operator not.
+    * Measure 2 at the reviewer's limits (gaps/limits.py; operator, builder, verifier 120, architect 102, ui-steward
+      80): work messages 222, typed 126 would have met a finished role. **[20:37]** THE PLAN REVISED: the head's answers
+      and review, step 2 as each role's policy (`on_call`: `idle`, `morning`, `with`), the KEEPALIVE's turn skipped, the
+      Start, step 3's list of the first project's briefs and lanes. COMMITTED 2e3f2f4 (notes). SENT girsa-architect D6
+      (the policy's shape in the config); girsa-ui-steward the look of step 1's three corner states and step 2's
+      finishes-at and Start, before the build; girsa-verifier how each finding was taken, LOW 1 its count right, and
+      step 1 coming to it tonight.
+    * **[20:38]** girsa-ui-steward's LOOK, from what the page has (no new colour token): 1, a new state "ended"
+      ("Ended without finishing"), the dot `--st-waiting-reviewer`, "Left 14:32 without finishing", a first row "Last
+      words" before Working on and Next - waiting for the reviewer, not a Board card; 2, the same state, "Gone since
+      14:32, no end recorded", Last words or row()'s "not reported"; 3, the "landed" state kept, "Not started again:
+      <reason>" muted where .tele sits - a night run going or finished again within 10 minutes muted, words in its
+      prompt or its pane not back at the shell with the amber .stall outline; the Finished sessions list: "no finish
+      sentence" with the dot, and "Last words:" as its summary; 4, Idle's dot, "Idle · finishes at 18:20", a
+      `.change` Start in .chead before .age on a corner not running, the fade moved off the button. Shots at
+      1864x1033 and 1229x673 at 2x once built. ITS ASIDE: the page's script reads `data.roles["girsa-" + short]`,
+      draws `girsa-${short}` and strips `^girsa-` (board_server.py:159, :194, :197, :269-270) - a project's names in
+      Mishmeret's code; Mishmeret's own page cannot draw its roles. Into step 3 (its own page) and the state's Open.
+    * **[20:40]** girsa-architect's D6 (the first project's d8ea2ed29): one `on_call` object; `idle` in SECONDS or
+      "mean"; the 150% and 12 hours constants; `with` checked at load; a `with` role's limit does not finish it while
+      that role is live; "mean" resolved by the start function and carried on the start row. girsa-verifier #3782 on
+      2e3f2f4: READY ONCE REVISED on MEDIUM 2 - the `with` finish had none of the other's conditions (a verifier finished
+      mid-check after the builder's handover); NOTE 4, the mean's read 17 s; its #3781 per-role split corrected (keyed
+      on each period's own role, None until the role record is read). Its addition, live: D6's condition and MEDIUM 2
+      one fault - by its limit only when woken by its own work with its `with` role down, by that role's end only idle
+      with no unacted message. All into the plan's step 2 and head (notes, with step 1's commit).
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
