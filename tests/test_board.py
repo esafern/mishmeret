@@ -1524,12 +1524,19 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
 
 def test_a_role_is_started_from_its_corner_only_with_a_pane_and_not_running(tmp_path, monkeypatch):
     """The reviewer's Q4 (notes/PLAN-RELATIONSHIPS.md step 2): the corner's Start posts /api/start, which runs this
-    tree's `agents.sh ROLE` detached - for a role with a pane that is not running, from the page's own origin alone."""
+    tree's `agents.sh ROLE` - for a role with a pane that is not running, from the page's own origin alone - and
+    answers its refusal to the page, where the reviewer clicked (girsa-verifier's LOW 1 on 3007d79: run detached, a
+    refused click had shown nothing)."""
+    import subprocess as _sp
     import threading
     import urllib.request
     bs = _on_call_project(tmp_path, monkeypatch)
-    started = []
-    monkeypatch.setattr(bs.subprocess, "Popen", lambda cmd, **kw: started.append(cmd))
+    started, answer = [], {"rc": 0, "err": ""}
+
+    def run(cmd, **kw):
+        started.append(cmd)
+        return _sp.CompletedProcess(cmd, answer["rc"], "", answer["err"])
+    monkeypatch.setattr(bs.subprocess, "run", run)
     monkeypatch.setattr(bs.LIVE, "get", lambda: {"ex-builder": {"status": "busy", "last_prompt": None, "session_id": "b1"}})
     server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -1540,16 +1547,20 @@ def test_a_role_is_started_from_its_corner_only_with_a_pane_and_not_running(tmp_
                                      headers={"Content-Type": "application/json",
                                               "Origin": origin or f"http://127.0.0.1:{port}"})
         try:
-            return urllib.request.urlopen(req).status
+            r = urllib.request.urlopen(req)
+            return r.status, r.read().decode()
         except urllib.error.HTTPError as e:
-            return e.code
+            return e.code, e.read().decode()
     try:
-        assert post("ex-verifier", "http://elsewhere.example") == 403 and started == []
-        assert post("ex-builder") == 409 and post("ex-demo-operator") == 409 and post("ex-nobody") == 409, "running, no pane"
-        assert post("ex-verifier") == 202
+        assert post("ex-verifier", "http://elsewhere.example")[0] == 403 and started == []
+        assert [post(r)[0] for r in ("ex-builder", "ex-demo-operator", "ex-nobody")] == [409] * 3, "running, no pane"
+        assert post("ex-verifier")[0] == 202
         assert started == [["bash", os.path.join(PKG, "agents.sh"), "ex-verifier"]], started
+        answer.update(rc=1, err="ex-verifier: started here in the last ten minutes - not started again\n")
+        assert post("ex-verifier") == (409, "ex-verifier: started here in the last ten minutes - not started again")
     finally:
         server.shutdown()
+    assert 'const r = await fetch("/api/start"' in open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
     page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
     assert '<button class="change" data-start="${esc(r.name)}">Start</button>' in page
     assert ".corner.not-running>.rows,.corner.not-running .chead>:not(.change){opacity:.6}" in page

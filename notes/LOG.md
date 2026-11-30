@@ -182,7 +182,18 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       settings (LOW 1), not before the pin; the Board's server restarted after. Its answer: put to the reviewer as the
       first project's Board #351 (merge, push, both pins with the two events, the restart); a `board.py wait 351` runs
       in the background. NIT 2 into step 2's round (board_hook.py's next touch): `last` kept, stripped, when it begins
-      with whitespace; a test for the third place; both rules RED (mut5/). SENT girsa-verifier so.
+      with whitespace; a test for the third place; both rules RED (mut5/). SENT girsa-verifier so. COMMITTED 3025fa9.
+      girsa-operator: #351 put to the reviewer.
+    * girsa-verifier #3786: step 2 at 3007d79 VERIFIED, LOW 1, NOTEs 1-2 - 33 RED re-run, "finishes at" in again.json's
+      form; MEDIUM 1's clock on real transcripts (a ping's turn skipped). LOW 1: the page's Start said nothing when the
+      one start refused it (agents.sh ROLE detached, its stderr dropped, 202 at once) - a night run every night, a role
+      left within ten minutes. TAKEN: /api/start runs agents.sh ROLE and answers its refusal (409, its last stderr
+      line; 504 past 60 s), the page's "Not started: <why>"; RED with it out (mut6/). NOTE 1: `on_call` is new to this
+      commit - a project's config naming it lands only with the pin that reads it (as `guard.tools`, f36cb4093). NOTE
+      2, step 3's: the watch runs `$DIR/agents.sh --watch`; Mishmeret's root has no agents.sh shim (the first project's
+      has) - step 3 brings one, or Mishmeret's watch fails each minute. The suite 226.
+    * **[22:00]** THE REVIEWER on the first project's #351: "A - All three" (merge 16737c3 to a065191, push, both pins
+      with SessionStart and SessionEnd in the pin's commit, the Board restarted) - girsa-operator's to make.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

@@ -910,17 +910,24 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps({"ok": True}))
         if self.path == "/api/start":
             # A ROLE'S START FROM ITS CORNER (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer's Q4): `agents.sh ROLE`,
-            # this tree's, detached - in its pane, through the one start (never while a night run is going, never twice in
-            # ten minutes); only a role with a pane that is not running
+            # this tree's - in its pane, through the one start (never while a night run is going, never twice in ten
+            # minutes); only a role with a pane that is not running. It returns once the line is typed, and ITS REFUSAL
+            # IS ANSWERED to the page, where the reviewer clicked (girsa-verifier's LOW 1 on 3007d79: run detached, a
+            # refused click had done nothing visible)
             try:
                 role = str(self._body().get("role"))
             except (ValueError, TypeError) as e:
                 return self._send(400, str(e), "text/plain; charset=utf-8")
             if role not in config.role_names(tmux=True) or LIVE.get().get(role):
                 return self._send(409, f"{role} is not a role with a pane that is not running", "text/plain; charset=utf-8")
-            subprocess.Popen(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents.sh"), role],
-                             start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL)
+            try:
+                run = subprocess.run(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents.sh"), role],
+                                     stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+            except subprocess.TimeoutExpired:
+                return self._send(504, f"agents.sh {role} did not return in 60 s", "text/plain; charset=utf-8")
+            if run.returncode != 0:
+                why = (run.stderr.strip().splitlines() or [f"agents.sh {role} exited {run.returncode}"])[-1]
+                return self._send(409, why, "text/plain; charset=utf-8")
             return self._send(202, json.dumps({"ok": True}))
         if self.path != "/api/answer":
             return self._send(404, "not found", "text/plain; charset=utf-8")
