@@ -1,5 +1,30 @@
 # Plan: every tool through the guard - Claude Code's and pi's
 
+THE REVIEW (girsa-verifier, 2026-11-30, messages #3660 and #3666, at a7069c8; the first project's
+design-study/step5-verification/mishmeret-every-tool-plan-2026-11-30/REVIEW.md): READY on LOW 1; NOTEs 1-2. THE DESIGN
+ANSWERS (girsa-architect, the first project's ee96ddb22, design-study/MISHMERET-EVERY-TOOL-ARCHITECT.md): Q-A refused as
+unknown, `["*"]` in `guard.tools` read as every role of the config; Q-B in Mishmeret's code; Q-C by the readable start;
+Q-D every guarded tree, no carve-out for a role's worktree. Each half written before reading the other; the verifier's
+Q-A read (let through) withdrawn for the architect's. What the build takes:
+- Q-A: an MCP tool `guard.tools` does not name is refused as unknown (46 on the record, 0 once the first project's
+  `guard.tools` names Chrome's and Claude Docs' tools `["*"]`); `["*"]` is every role of the config - a subagent and a
+  session with no role are refused it.
+- LOW 1: tools the first project's agent files grant that the prototype refused as unknown - ReportFindings (girsa-
+  verifier's; by its own text it reports code-review findings to the host's screen and writes no file) and
+  ArtifactComments (girsa-operator's read, #3661: reads a page's comments and replies) to PASSES; ArtifactData (reads
+  and writes a page's stored data, which its viewers see) is not placed in the code: the first project's `guard.tools`
+  gives it to its two operators at its pin bump. Its limit: neither Artifact tool's own text was read - not loaded in
+  girsa-operator's session or this one; placed from their names and the artifacts server's matching tools. And the
+  check LOW 1 asks: `role_guard.py --tools` names each tool a role's agent file (`.claude/agents/<role>.md`, where
+  Claude Code reads it) grants that the guard refuses as unknown, exit 1 when any - a step of the shipped pin bump
+  (mishmeret-push-and-pin), so a tool is placed with the bump that would refuse it. A grant of a whole MCP server
+  (`mcp__<server>`) is placed only when one `guard.tools` glob covers every tool of it.
+- NOTE 1: the in-place rule takes `_dir_before`, so a subshell's `(cd book; sed -i ...)` is judged by the folder before
+  it, and `bash -c "sed -i ..."` is not read; 0 of each on the record - named in the open item, with find's -exec.
+- NOTE 2: Monitor's WebSocket form has no `command`; judged as "" and let through - a test keeps it so.
+- The architect's correction: of the 47 `.py` edits read as mutations, at most 42 are (5 delete an unused import); all
+  47 are refused either way.
+
 THE REVIEWER'S ANSWERS (2026-11-27, in mishmeret-builder's pane, each the recommended one): Q1 every tool through the
 hook (`*`); Q2 a tool's owners in `guard.tools` - for the first project, its host's tools the two operators', Chrome's
 and Claude Docs' left to any role; Q3 an unknown Claude Code tool refused (fail closed, as pi); Q4 the in-place edit
@@ -152,6 +177,7 @@ calls it does not see, about 17 minutes in all.
 - mishmeret/role_guard.py: `check()` - Monitor, `guard.tools`, the unknown tool (PASSES), `inplace_refusal`.
 - mishmeret/config.py: `guard.tools` (OPTIONAL: `{"<tool name glob>": ["<role>", ...]}`, each a role of the config).
 - mishmeret/setup_project.py: the matcher it writes.
+- mishmeret/skills/mishmeret-push-and-pin/SKILL.md: the pin bump runs `role_guard.py --tools` (LOW 1).
 - .claude/skills/guard-measure/rules.py: `inplace_refusal` in RULES, in check()'s order - tests/test_guard_measure.py
   fails on a check() rule RULES lacks (the skill is this role's build, the log's M16; the draft said the operator's).
 - README.md: "The guard alone" and the guard's sections - the tools it judges and its costs; LESSONS.md unchanged.

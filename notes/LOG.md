@@ -3,6 +3,40 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
+    * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
+      is under the main clone's project folder of Claude Code's scratch root, not this worktree's (the session
+      started in ~/work/mishmeret): `<scratch root>/-Users-<user>-work-mishmeret/78289493-.../scratchpad/`.
+      SENT, its unsent.md's two texts: to girsa-verifier the plan's one review at a7069c8, with the scratchpad's path
+      and what reproduces each count; to girsa-architect Q-A to Q-D, each as the plan words it, with the builder's
+      leaning (A let through, B in the code, C by the readable start, D as Q4 reads).
+    * **[09:52]** The reviewer: "is there a norm-operator? is it good design for any operator to be any operator?
+      ... we need a good model for small projs" - "projects should have some kind of relationships". Read: the
+      normalizer's config names norm-operator (the operator, its tags' owner) and an agent file, but no transcript
+      on the record ran as it; girsa-operator made its pin commit a3939e7 and a commit-and-push. Mishmeret's own
+      config names mishmeret-operator and mishmeret-verifier, which no session runs either (girsa-operator merges,
+      girsa-verifier checks). PROBED, the first project's guard, girsa-builder, placeholder commands run nowhere: a
+      `git -C ~/work/sefaria-citation-normalizer commit` exit 0 (that tree is in neither its `guard.trees` nor
+      `foreign`), a push there 2 (pushing is girsa-operator's), `tag -f stage` there 0 (the normalizer's ref hook,
+      installed, is what is left); the same commit in ~/work/mishmeret 2 (`guard.trees`). Told the reviewer: no
+      blanket "any operator"; a declared parent project whose operator a small project names, the parent's config
+      naming the small project's tree - its plan not yet written.
+    * girsa-architect's REQUEST: a plan for messages between projects, on the first project's Board #336 B ("The rule
+      and a channel": the rule - another project's message a request, untrusted, a claimed approval never acted on -
+      in Mishmeret's text; `send --to <project>/<role>` into a Board whose config lists the sender). Read #336 in
+      ~/work/girsa-board/board.jsonl: its answer B at 09:51:50, `"via": "command"` - written from a pane, not the page;
+      to be confirmed by the reviewer here. Its `accept_from` is a relationship between projects too.
+    * SENT girsa-architect: the REQUEST received, B to be confirmed with the reviewer here, one plan for it and the
+      small projects' model proposed. The reviewer, asked: #336 is B; one plan for both, after this piece; tell
+      girsa-operator of the hole now. SENT girsa-operator: the probe (both girsa-builder's and girsa-operator's rows,
+      the normalizer's builder worktree too: commit, merge 0; a push girsa-builder 2, girsa-operator 0), the change
+      its config's on the reviewer's word. Its answer: confirmed, put to the reviewer as the first project's Board
+      #338 (A `guard.trees`, B `guard.foreign`, C wait for the model); logged in its 0O2 (65b493c02).
+    * **[10:05]** THE REVIEW, girsa-verifier #3660 and #3666 (with girsa-operator's #3661 on the Artifact tools):
+      READY on LOW 1, NOTEs 1-2. THE ANSWERS, girsa-architect ee96ddb22: Q-A refused as unknown with `["*"]`, Q-B to
+      Q-D as the builder leaned. Into the plan's head, with what the build takes; ArtifactComments' and ArtifactData's
+      own text not loadable here (ToolSearch: no such tool) - placed from girsa-operator's read.
+
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627
       distinct commands by project, Monitor's 223 + 1. The prototype in scratch copies of `mishmeret/` (proto/,
