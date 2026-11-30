@@ -9,20 +9,15 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Now
 
-- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): reviewed READY on
-  LOW 1 (#3660, #3666), Q-A to Q-D answered (the first project's ee96ddb22); BUILT 040eb11 - matcher `*`, Monitor as
-  Bash, `guard.tools` (`["*"]`), an unknown tool refused (MCP too), PASSES, `--tools` (the pin bump's step 6), the
-  in-place rule. Rule 45 as the prototype's; mutations 32/32; the suite 212. VERIFIED (#3726, NOTEs 1-2); the round
-  e424eec (NOTE 2 taken, NOTE 1 not) VERIFIED (#3750). Merged, main d8339ae. A round on the reviewer's word, 1319cc7:
+- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): BUILT 040eb11,
+  VERIFIED (#3726); its round e424eec VERIFIED (#3750); merged, main d8339ae. A round on the reviewer's word, 1319cc7:
   the pin-bump skill's steps 2 and 6 (the bump made in a worktree, never the main tree's config by hand - the first
   project's guard locked by `guard.tools` ahead of its pin, 2026-11-30). NEXT: girsa-verifier's check of 1319cc7
   (no session of it live at 14:23), LANDED-READY to girsa-operator, whose bump pins that sha; then Next 1. Its scratch:
-  `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/);
-  the record's extract in 78289493's (under `-work-mishmeret`), tools/.
-- AT THE FIRST PROJECT'S PIN BUMP to it (girsa-operator's, made in a worktree): its settings' matcher `*` and
-  `guard.tools` in the same commit as the pin - its host's tools and ArtifactData its two operators', Chrome's and Claude Docs' `["*"]` - else every MCP
-  call is refused (617 on the record); `ref_hook.py --install` again (girsa-verifier's NOTE 1 on 18920ce). Mishmeret's
-  own `.claude/settings.json` matcher: the operator's.
+  `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/).
+- AT THE FIRST PROJECT'S PIN BUMP (girsa-operator's, in a worktree): matcher `*` and `guard.tools` in the pin's commit
+  - else every MCP call is refused (617 on the record); `ref_hook.py --install` again (girsa-verifier's NOTE 1 on
+  18920ce). Mishmeret's own `.claude/settings.json` matcher: the operator's.
 - Waiting on the reviewer, in girsa-operator's pane: main's push, the pin moves, the normalizer's push; the Windows run.
 
 ## Next, in order
