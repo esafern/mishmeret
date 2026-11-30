@@ -167,6 +167,11 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
       unread 1) - each a log line and a macOS notification - and a pane agents.sh did not give it 9 (a log line). None
       of the 39 reaches the Board: a role that starts, finds nothing and finishes is told the reviewer by a
       notification at most.
+    * **[17:25]** girsa-operator, on the reviewer's A (the first project's #350): Mishmeret's own config pins 84ea383
+      (from dd3bcdb), its settings' matcher `*` - main 16737c3, pushed (read from git: origin/main holds it). This
+      session started under the old matcher: a restart takes it (Mishmeret's settings run no Stop hook, so the
+      finish sentence starts nothing - the reviewer's restart). Rebased builder-tool-guard onto main, a command of
+      its own: 74cdf02 is 8f3d066.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

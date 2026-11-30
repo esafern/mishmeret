@@ -2,23 +2,22 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main d8339ae, origin's f31c0c7; each verified by girsa-verifier, merged by girsa-operator)
+## Built, on main (main 16737c3, pushed; each verified by girsa-verifier, merged by girsa-operator)
 
 - To 2026-11-27 (M01-M28), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f; its round 64dc3e2 verified, #3548).
+- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md; M29-M31): 040eb11 (#3726), its rounds e424eec (#3750) and
+  1319cc7 (#3760, the pin-bump skill's steps 2 and 6), merged to 84ea383. Mishmeret pins 84ea383 with the matcher `*`
+  (16737c3, the reviewer's A on the first project's #350); the first project pins d8339ae (its f36cb4093), a second
+  bump to 84ea383 for the skill's wording put to the reviewer. Not yet known: `ref_hook.py --install` again
+  (girsa-verifier's NOTE 1 on 18920ce).
 
 ## Now
 
-- EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md, branch `builder-tool-guard`; M29-M31): BUILT 040eb11,
-  VERIFIED (#3726); its round e424eec VERIFIED (#3750); merged, main d8339ae. A round on the reviewer's word, 1319cc7:
-  the pin-bump skill's steps 2 and 6 (the bump made in a worktree, never the main tree's config by hand - the first
-  project's guard locked by `guard.tools` ahead of its pin, 2026-11-30), VERIFIED (#3760). LANDED-READY to
-  girsa-operator (main d8339ae by fast-forward). NEXT: its merge; Next 1 begun (its case's count, M31). Its scratch:
-  `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/).
-- The first project PINS d8339ae (its f36cb4093: the pin, `guard.tools` and the matcher `*` in one commit; its roles
-  restarted, skills linked there); a second bump to 1319cc7's merge for the skill's wording, at a convenient restart.
-  Not yet known: `ref_hook.py --install` again (girsa-verifier's NOTE 1 on 18920ce). Mishmeret's own
-  `.claude/settings.json` matcher: the operator's.
+- The branch `builder-tool-guard` rebased onto main: 8f3d066 (notes alone), the relationships plan's branch starts
+  there. This session started under the old matcher: the reviewer's restart takes the new (no Stop hook here). The
+  case's scratch: `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/exits/` (exits.py,
+  endings.py, their .jsonl).
 - Waiting on the reviewer, in girsa-operator's pane: main's push, the pin moves, the normalizer's push; the Windows run.
 
 ## Next, in order
