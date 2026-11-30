@@ -136,6 +136,13 @@ M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-
     * COMMITTED 1319cc7 (the suite 212): the skill's step 2 - the bump's commit made in a worktree of the project and
       merged, never the main tree's config edited; step 6 - `--tools` on that worktree's config. NOT SENT: ListAgents
       shows no girsa-verifier session (girsa-builder, girsa-operator, girsa-demo-operator alone).
+    * **[14:24]** The reviewer's `git checkout` of the first project's config, from this pane: nothing changed - the
+      edit was staged by then, with the pin at d8339ae (14:22, the reviewer's sed in girsa-operator's pane) and the
+      settings' matcher `*`; the guard loads there again (`ls` rc=0). To the reviewer: leave it as it is.
+    * The reviewer: "go". girsa-verifier live again: SENT it 1319cc7. SENT girsa-operator the staged state. Its
+      answer, read from git at 14:45: committed as the bump, f36cb4093 (the pin d8339ae, `guard.tools`, the matcher
+      `*`; gated, 2210 passed, by its word), main d71e1e203, nothing staged; the roles restarted on d8339ae's skills.
+      A second bump to 1319cc7's merge when it lands, at a convenient restart.
 
 M30. **[2026-11-29, every tool through the guard: the prototype's measure (notes/PLAN-EVERY-TOOL.md)]**
     * The record extracted again (scratchpad 78289493, tools/): 203,245 tool calls; the shell's 176,806 + 2,668 + 627

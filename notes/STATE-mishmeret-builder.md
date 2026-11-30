@@ -15,9 +15,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   project's guard locked by `guard.tools` ahead of its pin, 2026-11-30). NEXT: girsa-verifier's check of 1319cc7
   (no session of it live at 14:23), LANDED-READY to girsa-operator, whose bump pins that sha; then Next 1. Its scratch:
   `<scratch root>/-Users-<user>-work-mishmeret-builder/5eca016f-.../scratchpad/` (r45/, mutations.json, cfg-girsa/).
-- AT THE FIRST PROJECT'S PIN BUMP (girsa-operator's, in a worktree): matcher `*` and `guard.tools` in the pin's commit
-  - else every MCP call is refused (617 on the record); `ref_hook.py --install` again (girsa-verifier's NOTE 1 on
-  18920ce). Mishmeret's own `.claude/settings.json` matcher: the operator's.
+- The first project PINS d8339ae (its f36cb4093: the pin, `guard.tools` and the matcher `*` in one commit; its roles
+  restarted, skills linked there); a second bump to 1319cc7's merge for the skill's wording, at a convenient restart.
+  Not yet known: `ref_hook.py --install` again (girsa-verifier's NOTE 1 on 18920ce). Mishmeret's own
+  `.claude/settings.json` matcher: the operator's.
 - Waiting on the reviewer, in girsa-operator's pane: main's push, the pin moves, the normalizer's push; the Windows run.
 
 ## Next, in order
