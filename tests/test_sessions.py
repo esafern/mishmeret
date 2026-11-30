@@ -939,7 +939,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
 
 @pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
-                                  "the morning start", "the first start"])
+                                  "the morning start", "the first start", "no python named"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -955,6 +955,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     for r in cfg["roles"]:
         if r["name"] in policy:
             r["on_call"] = policy[r["name"]]
+    if case == "no python named":     # OPTIONAL: Mishmeret's own config names none - its watch's first pass failed
+        del cfg["python"]
     (tmp_path / ".claude").mkdir()
     (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
     state, board, tx = tmp_path / "scratch" / "state", tmp_path / "board", tmp_path / "tx"
@@ -963,7 +965,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     at = lambda m: (datetime.now(timezone.utc) - timedelta(minutes=m)).astimezone().isoformat(timespec="seconds")
     rows = []
     live = []
-    if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy"):
+    if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
+                "no python named"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     if case in ("idle its limit", "words in its prompt", "a night run going"):
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
@@ -1016,7 +1019,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
     start = lambda role, woken: (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM MISHMERET_WOKEN='{woken}' "
                                  f"claude --agent {role} --name {role}")
-    if case == "a message starts it":
+    if case in ("a message starts it", "no python named"):
         assert out.returncode == 0 and len(sent) == 1 and sent[0].startswith("-t %1 cd '") and \
             start("ex-architect", "message #1") in sent[0], (out.stderr, sent)
         assert "ex-architect: the watch: started in %1 (message #1)" in log and (state / "ex-architect.next-started").exists()

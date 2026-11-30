@@ -17,7 +17,10 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MM_CFG=$(python3 "$HERE/config.py" --shell) || { echo "$(basename "$0"): the Mishmeret config $MISHMERET_CONFIG cannot be read" >&2; exit 1; }
 eval "$MM_CFG"
 DIR="$MM_ROOT"
-PY="$MM_PYTHON"
+# THE PROJECT'S PYTHON, OR python3 WHEN ITS CONFIG NAMES NONE (the `python` field is OPTIONAL; these scripts' Python
+# needs the standard library alone): with none, every `"$PY" ...` here ran a command named "" - Mishmeret's own watch's
+# first pass, 2026-12-01 ("board.py due failed"; the log's M32), and its night run's reads of a role
+PY="${MM_PYTHON:-python3}"
 ROLES="$MM_ROLES"
 PROJECTS="$MM_PROJECTS"
 SESSION="$MM_SESSION"

@@ -294,6 +294,36 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       READS_OUT's "write only outside it" holds for archive alone - format-patch, bugreport and diagnose write into
       the working directory, which `git -C <a foreign tree>` makes that tree; only archive is on the record (104): no
       change asked - to the state's Open for that rule's next touch. NOTE 2: the hook's time unmeasured, by both.
+    * SENT girsa-operator step 5's first half LANDED-READY at e143bbb (0d7a290 by fast-forward; no pin, no config
+      needed; the foreign move its own word). Its answer: the first project's Board #355. The state rewritten
+      (b1f3b07). **[23:48]** THE REVIEWER on #355: "A - Merge, push, Girsa's pin" - girsa-operator's.
+    * THE REVIEWER, in this pane: "install the watch". Said first: the install is the operator's step, in the main
+      clone; the verifier starts at once (its `with` is the builder, this session); and A FLAW found in step 2's watch -
+      a role due its finish but live outside its pane has a pane MADE for it (pane_for_role, in a new tmux session),
+      then nothing typed (no prompt read there), a next.log line each minute; not this session (it began before the
+      hooks: no start row, no limit) - a later builder started outside tmux. The guard judged the install (the main
+      clone's hook, as mishmeret-builder and mishmeret-operator): 0, 0. The reviewer: "2. go". **[23:51]** Read: both
+      new worktrees at 28f6824 (MEDIUM 1 done); main e143bbb (step 5's guard landed). INSTALLED, `cd ~/work/mishmeret
+      && bash agents-morning.sh --install-watch`: rc 0, the job com.mishmeret.agents-watch (every 60 s, the root's
+      agents.sh --watch); its first run awaited.
+    * **[23:52]** ITS FIRST RUN FAILED (launchd: runs 1, exit 0; next.log "the watch: board.py due failed"; agents.sh
+      at the pin 19a2145, lines 238 and 101: ": command not found"): Mishmeret's config names no `python` (OPTIONAL),
+      so MM_PYTHON is '' and agents.sh's `"$PY" "$HERE/board.py" due` ran a command named "". A DEFECT OF STEPS 1 AND
+      2: their new calls through `$PY` (the watch's `due`, `--next`'s not-started rows) need a Python, and every test's
+      placeholder config names one (sys.executable) - the first project's names its venv. Nothing was started
+      (`claude agents`: mishmeret-builder alone; tmux: the first project's session alone). The fix: agents-lib.sh takes
+      python3 when the config names none (the scripts are the standard library's), a test with no `python`; a round to
+      girsa-verifier and a pin bump. Asked of the reviewer: the watch kept failing each minute, or removed until then.
+    * The reviewer: "Remove it until fixed". girsa-operator, meanwhile: main e143bbb pushed (step 5's first half), the
+      first project pins e143bbb (its 239fe8901), nothing foreign in its config. **[00:03]** REMOVED, `bash
+      agents-morning.sh --remove-watch` in ~/work/mishmeret: rc 0, the job not loaded (launchctl 113), its plist gone;
+      next.log holds about ten failed passes, nothing started.
+    * **[00:06]** THE FIX on `builder-watch-python` (from b1f3b07): agents-lib.sh `PY="${MM_PYTHON:-python3}"` - every
+      `"$PY"` of agents.sh, agents-morning.sh and agents-lib.sh (the watch's due, --next's rows, role_info and
+      role_state, the night run's reads) had run "" in a project naming no Python. TEST: the watch's case "no python
+      named" - a message starts its role; RED with the fix out (mut10/). The suite 233. A READ under Mishmeret's real
+      config (board.due() called alone, no means written, nothing typed): due - mishmeret-verifier start, "with
+      mishmeret-builder" (this session live), nothing else.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
