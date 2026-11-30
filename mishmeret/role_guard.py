@@ -912,6 +912,46 @@ def _has(flags, *options):
     return any(f == o or _long(f, (o,)) for f in flags for o in options)       # the push rule's reading (Lesson 60)
 
 
+# WHAT A PIN OR A FOREIGN REPOSITORY LETS THROUGH (notes/PLAN-RELATIONSHIPS.md step 5; measure 3: the rule there had
+# read CHANGES_MAIN's verbs alone, so a tag, a push, a fetch, a pin's worktree passed): READS; the verbs that write only
+# outside it (READS_OUT); and the read forms of the others that have one - a list, a show, a get. Every other form is a
+# write, a fetch too (girsa-architect's D3: with a refspec it moves any ref)
+READS_OUT = frozenset({"archive", "bugreport", "diagnose", "difftool", "format-patch"})
+
+
+def _reads_only(verb, words, leaves_it):
+    """True when `git VERB WORDS` only reads the repository it runs in; `leaves_it()` decides a CHANGES_MAIN verb's
+    (its forms that change nothing, _leaves_it)."""
+    flags, _, rest = _parse(words, verb)
+    names = [w for w in rest if w != "--"]
+    if verb in READS or verb in READS_OUT or _has(flags, "-h", "--help"):
+        return True
+    if verb == "branch":
+        return not _has(flags, "-d", "-D", "--delete", "-m", "-M", "--move", "-c", "-C", "--copy", "-u",
+                        "--set-upstream-to", "--unset-upstream", "--edit-description", "-f", "--force", "-t",
+                        "--track", "--no-track", "--create-reflog") and (
+            not names or _has(flags, "-l", "--list", "--contains", "--no-contains", "--merged", "--no-merged",
+                              "--points-at"))
+    if verb == "tag":
+        return not _has(flags, "-d", "--delete", "-f", "--force", "-a", "--annotate", "-s", "--sign", "-u",
+                        "--local-user", "-m", "--message", "-F", "--file", "-e", "--edit", "--create-reflog") and (
+            not names or _has(flags, "-l", "--list", "-v", "--verify", "--contains", "--no-contains", "--merged",
+                              "--no-merged", "--points-at"))
+    if verb == "worktree":
+        return names[:1] == ["list"]
+    if verb == "notes":
+        return names[:1] in ([], ["list"], ["show"])
+    if verb == "reflog":
+        return names[:1] not in (["delete"], ["expire"], ["drop"], ["write"])
+    if verb == "remote":
+        return names[:1] in ([], ["show"], ["get-url"])
+    if verb == "config":
+        return not _config_writes(verb, words)
+    if verb == "symbolic-ref":
+        return len(names) == 1 and not _has(flags, "-d", "--delete")
+    return verb in CHANGES_MAIN and leaves_it()
+
+
 def _written(verb, words, xargs):
     """(the refs the command writes as [(name, kind)], why the guard cannot read them or None). kind: heads, tags,
     None (either), deleted (a branch deleted), HEAD (the branch checked out where it runs), or wt (a worktree, by its
@@ -1113,9 +1153,10 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
         why = _ref_refusal(role, verb, command, masked, m, cwd, guarded)
         if why:
             return why + no_role
-        # a pin or a foreign repository: refused to every role, merge --ff-only too, but a form that changes nothing
-        if verb in CHANGES_MAIN and not (verb != "merge" and _leaves_it(verb, rest, command, masked, m,
-                                                                        _git_trees(command, masked, m, cwd))):
+        # a pin or a foreign repository: EVERY WRITE refused to every role, merge --ff-only too - not only a change of
+        # its checked-out tree (notes/PLAN-RELATIONSHIPS.md step 5: a tag, a push, a fetch, a pin's worktree had passed)
+        if not _reads_only(verb, _git_words(command, masked, m), lambda: verb != "merge" and _leaves_it(
+                verb, rest, command, masked, m, _git_trees(command, masked, m, cwd))):
             for where in _git_trees(command, masked, m, cwd):
                 pin = pin_of(where)                                 # a pin: refused to every role, merge --ff-only too
                 if pin:
@@ -1307,7 +1348,14 @@ def _tracked(path):
         return False
 
 
-def inplace_refusal(command, cwd, guarded=in_guarded_repo, tracked=_tracked):
+def in_guarded_or_foreign(path):
+    """in_guarded_repo, or any tree of a foreign repository: the in-place rule reads one as it reads a guarded tree
+    (notes/PLAN-RELATIONSHIPS.md step 5, measure 3: a repository moved from `guard.trees` to `guard.foreign` had lost the
+    rule - 9 `sed -i` on the record newly let through)."""
+    return in_guarded_repo(path) or bool(foreign_tree(path))
+
+
+def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracked):
     """None, or the reason to refuse an in-place shell edit of a file git tracks in a guarded tree."""
     masked = mask(command)
     for m in INPLACE.finditer(masked):

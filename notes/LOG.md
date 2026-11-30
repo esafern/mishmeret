@@ -247,12 +247,28 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       with a key this pin does not know and a relative Board folder); test_config's `projects` forms; the sample given
       `projects`; WIRED TO NOTHING's test reads a field through config.other_project's calls. MUTATIONS (mut8/): 10 of
       10 RED. The suite 231.
+    * COMMITTED 9c24495 (step 4). SENT girsa-verifier its check; girsa-architect told #336 B is built.
+    * **[22:56]** STEP 5'S GUARD BUILT on `builder-relationships-5` (from 9c24495): in a pin or a foreign repository
+      every git write refused to every role - `_reads_only`: READS, READS_OUT (archive, bugreport, diagnose, difftool,
+      format-patch), `--help`, and the read forms of branch, tag, worktree (list), notes (list, show), reflog, remote
+      (-v, show, get-url), config and symbolic-ref (one name), and CHANGES_MAIN's `_leaves_it` forms (merge --ff-only
+      not); a fetch refused (D3). The in-place rule's tree test `in_guarded_or_foreign`. TEST: a foreign repository's
+      main clone and worktree, three roles - 23 writes refused, 23 reads let through, a tracked file's `sed -i` refused
+      and an untracked one's not, `HOME=` before a worktree add refused. MUTATIONS (mut9/): 23 of 23 RED, after one
+      GREEN - `--help`, unseen while the case was `tag --help` (a bare tag reads anyway): now `worktree add --help`.
+      RULE 45 (r45s5/; main's guard against this branch's, decide.py `each`): Mishmeret's record under its own config
+      3,435 - 0, 0, 0; the 6,625 commands naming Mishmeret or the normalizer, the first project's config with both
+      moved to foreign, its real root (decide_at.py patching config.root) - newly refused 198 (girsa-operator 182:
+      fetches, pins' worktrees, pushes, tags, a branch's delete; girsa-builder 10: 9 `sed -i` and a worktree add;
+      girsa-verifier 6: a fetch or `merge-tree --write-tree`, each after a board.py line), newly let through 0, faults 0
+      - each read, each a write in the repository, the work that becomes Mishmeret's and the normalizer's own roles'.
+      The first project's whole record under its config as it is: running.
     * **[22:59]** girsa-verifier #3791: step 4 at 9c24495 VERIFIED, LOW 1 - other_project took a relative board_dir from
       the receiver's root, the receiver's own board_dir() from the working directory (no config has one). THE ROUND:
       other_project reads it as board_dir() does (expanduser), the relative branch, its comment and its test leg
-      dropped (the test's receiver an absolute folder). The suite 231. (Step 5's guard is built meanwhile on its own
-      branch, cf66b8c - its entry there.) THE REVIEWER's A on the first project's #352 (step 2: merge, push, its pin)
-      and #353 (step 3: merge, the worktrees, Mishmeret's own pin with each role's `on_call`) - girsa-operator's.
+      dropped (the test's receiver an absolute folder). The suite 231. THE REVIEWER's A on the first project's #352
+      (step 2: merge, push, its pin) and #353 (step 3: merge, the worktrees, Mishmeret's own pin with each role's
+      `on_call`) - girsa-operator's.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

@@ -2514,6 +2514,64 @@ def test_no_role_changes_a_foreign_repository_in_its_main_clone_or_any_worktree(
     assert rg.foreign_tree(foreign + "-wt") == foreign and rg.foreign_tree(other) is None
 
 
+FOREIGN_WRITES = ("tag -f x", "tag -d x", "tag -a x -m y", "push origin main", "fetch origin",
+                  "fetch origin +refs/tags/t:refs/tags/t", "worktree add --detach {tree}/.pins/abc HEAD",
+                  "worktree remove {tree}-wt", "branch x", "branch -f x", "branch -D feature",
+                  "branch --set-upstream-to=origin/main", "notes add -m x", "reflog expire --all", "gc --prune=now",
+                  "symbolic-ref HEAD refs/heads/x", "update-ref refs/heads/x HEAD", "pack-refs --all", "replace a b",
+                  "remote prune origin", "config user.name x", "tag -d x --contains HEAD",
+                  "branch -D feature --merged")
+FOREIGN_READS = ("tag", "tag -l", "tag --list v*", "tag -n", "branch -a", "branch --show-current", "branch --list f*",
+                 "branch -r --contains HEAD", "worktree list", "notes", "notes list", "notes show", "reflog",
+                 "reflog show main", "remote -v", "remote get-url origin", "config --get user.name",
+                 "symbolic-ref --short HEAD", "ls-remote origin", "merge-base --is-ancestor HEAD main",
+                 "archive HEAD -o {scratch}/x.tar", "format-patch -1 -o {scratch}/p", "worktree add --help")
+
+
+def test_every_write_in_a_foreign_repository_is_refused_and_its_reads_pass(tmp_path):
+    """notes/PLAN-RELATIONSHIPS.md step 5 (measure 3, on the first project's pin with Mishmeret and the normalizer moved
+    to `guard.foreign`: a tag, a push, a fetch and a pin's worktree passed - the rule read CHANGES_MAIN's verbs alone -
+    and a tracked file's `sed -i` passed, the in-place rule reading guarded trees alone). Now in a foreign repository's
+    main clone and any worktree, for every role, the operator too: every git write is refused - a fetch too
+    (girsa-architect's D3: with a refspec it moves a tag) - and its reads pass: READS, the verbs that write only outside
+    it, the list, show and get forms of the rest; an in-place edit of a tracked file is refused, an untracked one's
+    passes. Placeholder repositories in tmp_path."""
+    import importlib.util
+    import subprocess
+    foreign = str(tmp_path / "foreign")
+    git = lambda cwd, *a: subprocess.run(["git", "-C", str(cwd), "-c", "user.name=placeholder", "-c",
+                                          "user.email=placeholder@example.org", *a], check=True, capture_output=True)
+    os.makedirs(foreign)
+    git(foreign, "init", "-q", "-b", "main")
+    (tmp_path / "foreign" / "tracked.txt").write_text("a\n", encoding="utf-8")
+    git(foreign, "add", "tracked.txt")
+    git(foreign, "commit", "-q", "-m", "placeholder")
+    git(foreign, "worktree", "add", "-q", "-b", "feature", foreign + "-wt")
+    for tree in (foreign, foreign + "-wt"):
+        (tmp_path / os.path.basename(tree) / "untracked.txt").write_text("a\n", encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    rg.FOREIGN = (foreign,)
+    bash = lambda role, command, cwd: {"tool_name": "Bash", "agent_type": role, "cwd": cwd,
+                                       "tool_input": {"command": command}}
+    for role in ("ex-operator", "ex-builder", rg.NO_ROLE):
+        for tree in (foreign, foreign + "-wt"):
+            for words in FOREIGN_WRITES:
+                command = f"git -C {tree} " + words.format(tree=foreign, scratch=tmp_path)
+                assert rg.check(bash(role, command, REPO), [""]) == 2, (role, command)
+            for words in FOREIGN_READS:
+                command = f"git -C {tree} " + words.format(tree=foreign, scratch=tmp_path)
+                assert rg.check(bash(role, command, REPO), [""]) == 0, (role, command)
+            assert rg.check(bash(role, f"sed -i '' s/a/b/ {tree}/tracked.txt", REPO), [""]) == 2, (role, tree)
+            assert rg.check(bash(role, f"sed -i '' s/a/b/ {tree}/untracked.txt", REPO), [""]) == 0, (role, tree)
+            assert rg.check(bash(role, f"HOME={tmp_path} git -C {tree} worktree add -b y {tmp_path}/y", REPO),
+                            [""]) == 2, (role, tree)
+    # the same reads and writes in a repository not foreign: the operator's writes there are the other rules' as before
+    rg.FOREIGN = ()
+    assert rg.check(bash("ex-operator", f"git -C {foreign} tag -f x", REPO), [""]) == 0, "not foreign: as before"
+
+
 def test_a_clean_rebase_leaves_its_stamp_so_a_rebase_by_hand_before_the_next_call_is_checked(tmp_path, monkeypatch):
     """girsa-verifier's LOW 2 on step 3: the stamp, dropped after a rebase that finished in the call, left a rebase run
     by hand in the worktree before the next call unchecked. Now it is kept marked clean: at the next call it is dropped
