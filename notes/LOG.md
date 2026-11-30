@@ -226,6 +226,13 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       GUARD on Mishmeret's record (extract.py, 23 transcripts, 3,435 commands; decide.py `each` under the pin a065191,
       main's config against this branch's): newly refused 0, newly let through 0, faults 0. The suite 229.
       girsa-verifier #3789: both pin bumps to a065191 VERIFIED, the two events in each pin's commit.
+    * COMMITTED 19a2145 (step 3's second part). SENT girsa-verifier step 3's check at 19a2145.
+    * **[22:40]** girsa-verifier #3790: step 3 at 19a2145 VERIFIED, no findings - the reviewer's words read in this
+      session's transcript (20:02:55Z), 12 RED re-run, the suite 229, rule 45 with the hook's own root (its
+      decide_at.py; the pin a065191): 0, 0, 0. SENT girsa-operator LANDED-READY: after step 2's merge, 9dc611e to
+      19a2145 by fast-forward; then the two worktrees; Mishmeret's own pin to 19a2145 with the four `on_call` lines in
+      the same commit (never before the pin); the watch's install on the reviewer's word alone (it starts sessions by
+      itself); the first project's briefs and lanes for their owners.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
