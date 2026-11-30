@@ -3,6 +3,48 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
+    * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
+      girsa-operator, girsa-builder, girsa-demo-operator, girsa-ui-steward, girsa-verifier live. Mishmeret's Board: 0
+      open, the inbox empty; the first project's: nothing open of this role's. The branch `builder-relationships` from
+      a26e197.
+    * **[17:33]** girsa-verifier (the first project's message #3780, a copy for this role): 16737c3 VERIFIED - every
+      tool call of the 19 transcripts started in ~/work/mishmeret and this worktree, each pin's own check(): 7,561
+      calls, newly refused 20 (8 `sed -i` of tracked notes, 9 probes of the WezTerm test servers, 3 `git $c ...`),
+      newly let through 0, faults 0; the live hook 9 cases, the suite 212. NOTE 1, at that rule's next touch: `git $c`
+      is refused as "not one of git's own commands - an alias or an add-on"; what it cannot read is a shell variable.
+      To the state's Open. SENT girsa-verifier: received, NOTE 1 for the rule's next touch. girsa-operator relayed the
+      same; SENT it: received from girsa-verifier too.
+    * **[17:35]** THE MEASURE, 1 - WHAT CLAUDE CODE SAYS OF A SESSION'S START AND END (Claude Code 2.1.332, macOS; the
+      scratch's se/: rec.py on SessionStart and SessionEnd through `--settings`, a placeholder role by `--agents` and
+      `--agent proto-role`, a private tmux server on a relative socket - the scratch path is too long for one - the
+      parent's CLAUDE_CODE_* markers unset, else Claude Code saves no transcript). SessionStart: `source` startup,
+      clear (a new session id) or resume (the same id); the input carries `agent_type` (the role), `session_title`
+      (`--name`), the session id; its environment TMUX_PANE. SessionEnd's `reason`: `/exit` and Ctrl-C twice
+      prompt_input_exit; `/clear` clear; tmux kill-pane, SIGTERM and SIGHUP other; SIGKILL none - a start with no end
+      and no live session is one gone unrecorded. A hook sleeping 3 s still wrote on SIGHUP and on /exit. 9 cases, 19
+      rows; the server killed, no proto session left (`claude agents`, pgrep 1). Not measured: compact, logout, a
+      shutdown of the Mac; pi (no Claude Code hook).
+    * THE MEASURE, 2 - WHAT 45 MINUTES IDLE WOULD HAVE FINISHED (the scratch's gaps/idle.py: each role transcript of
+      the first project's, Mishmeret's and this worktree's folders; an idle period from a turn's end to the next prompt
+      that is not a keep-alive ping, a ping and its answer counted as no work). 1,042 role transcripts; periods of 45
+      minutes or more ended by: another session's work message 521, the reviewer typing 243, a background task's
+      notice 82, a finish asked 10; pings sent inside them 813. By role (work message, typed): girsa-architect 128,
+      51; girsa-ui-steward 158, 37; girsa-verifier 98, 46; girsa-builder 57, 39; girsa-operator 21, 33; mishmeret-builder
+      6, 11. Under the rule each of the 521 is a fresh start, the 243 a role the reviewer finds finished.
+    * THE MEASURE, 3 - THE FIRST PROJECT HOLDING MISHMERET AND THE NORMALIZER FOREIGN (the scratch's probe/: its pin
+      84ea383's guard, decide.py `each`, its config copied as it is and with both moved from `guard.trees` to
+      `guard.foreign`). 14 placeholder cases: a commit, a reset and a merge in Mishmeret's builder worktree or main
+      clone, and a commit in the normalizer's builder worktree, refused; still let through - `tag -f` in
+      ~/work/mishmeret, girsa-operator's push there, a pin's `worktree add`, `tag -f stage` in the normalizer. The guard's
+      foreign rule reads CHANGES_MAIN's verbs alone (role_guard.py:1116), not push or WRITES_ELSEWHERE's. On the record
+      (extract.py: 1,201 transcripts, 180,574 triples; 6,625 naming either repository): newly refused 160
+      (girsa-operator 88, girsa-builder 72 - Mishmeret's merges and commits made by first-project roles), newly let
+      through 10, faults 0. THE 10: 9 `sed -i` into Mishmeret's builder worktree and 1 `HOME=` before `git worktree` -
+      the in-place rule and the hooks rule read guarded trees, and a foreign one is not: the move loosens them. A
+      pattern count (writes.py, not the guard) of the rest: 191 commands still aim a push (39), a worktree (35), a
+      fetch (127), a branch, a tag or a symbolic-ref at either repository, girsa-operator's 186.
+
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
       is under the main clone's project folder of Claude Code's scratch root, not this worktree's (the session
