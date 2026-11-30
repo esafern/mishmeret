@@ -44,6 +44,45 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       the in-place rule and the hooks rule read guarded trees, and a foreign one is not: the move loosens them. A
       pattern count (writes.py, not the guard) of the rest: 191 commands still aim a push (39), a worktree (35), a
       fetch (127), a branch, a tag or a symbolic-ref at either repository, girsa-operator's 186.
+    * **[17:46]** THE PLAN WRITTEN (notes/PLAN-RELATIONSHIPS.md): five steps, each landing on its own - each session's
+      record (SessionStart and SessionEnd through board_hook.py), on-call roles (`agents.sh --watch` by launchd, a
+      finish at 45 minutes idle), Mishmeret's own roles, messages between projects, the first project holding both
+      foreign with the guard's foreign rule widened first. COMMITTED c73fb39 (notes). SENT girsa-verifier the plan's
+      one review, the scratch's se/, gaps/ and probe/ to reproduce each measure, what was not done (no prototype of the
+      watch; compact and logout; pi). SENT girsa-architect D1-D5 as the plan words them, with the leanings, and measure
+      3's finding. SENT girsa-operator the finding on its #339: holding them foreign closes commit, reset and merge but
+      not the tag, a push or a pin's worktree, and loosens the in-place and hooks rules - no move to `guard.foreign`
+      before step 5. The corner: Q1-Q4 to the reviewer in this pane (`--waiting-for` takes this config's roles alone,
+      so not girsa-verifier).
+    * **[19:53]** THE REVIEWER'S ANSWERS: Q1 one by one; Q2 any hour; Q4 `bash agents.sh ROLE` and a Start on the
+      corner. Q3, in its own words: "op on during day but exits after 2 hrs w/ nothing to do. builder starts when
+      there's work then stays on for two hours after idle, ver on whenever builder is running. ui and arch on call but
+      once started should stay open when idle for 150% of the mean time between hist. requests to them." Whether it is
+      the first project's alone or every project's, and how the mean is read: to be asked.
+    * girsa-architect (the first project's 1bba385c6, design-study/MISHMERET-RELATIONSHIPS-ARCHITECT.md): D1 launchd,
+      the watch starting through start_role with `--next`'s three bounds, not twice in ten minutes included - one
+      function, one test; D2 board.jsonl, `started_since` moved to the start rows; D3 a fetch REFUSED with the rest (a
+      refspec moves a tag; 102 fetches on the record, none needed after step 5 - `ls-remote` and `merge-base` read);
+      D4 one field, the other config read raw for `board_dir` and the accept list alone; D5 neither - mishmeret-operator
+      pins main's new head at each landing (32 of 33 pins are main's tips, 20 within 3 s).
+    * girsa-verifier #3781: READY ONCE REVISED. MEDIUM 1, a KEEPALIVE's turn restarts the finish clock
+      (keepalive_due.py:5, role_usage.turn_ended): on-call roles out of the pings, or the clock skipping a ping's turn.
+      LOW 1, measure 2's figures not its read of idle.jsonl (523, 277, 85, 10, 757; typed girsa-verifier 31, girsa-builder
+      35, girsa-ui-steward 35) - the command that made them, or corrected. LOW 2 = D4's condition; NOTE 1 = D1's; LOW 3
+      = D2's. NOTE 2, step 3 changes the first project's briefs and lanes - list them for their owners. NOTE 3,
+      measure 3's configs make the scratch folder the root: 23 decisions differ with the real root, alike on both
+      sides - step 5's rule 45 with the real root.
+    * LOW 1 READ: the scratch's gaps/count_idle.py on the same idle.jsonl prints both - the role transcripts (1,042):
+      work 521, typed 243, task 82, finish 10; every transcript (1,065): 523, 277, 85, 10 (girsa-verifier's). Pings
+      inside the 45-minute periods 757; 813 summed every period, the trailing ones too - the plan's 813 WRONG, 757.
+    * Q3's mean, measured (gaps/requests.py: a request is a work message or a typed prompt reaching a role whose turn
+      has ended): girsa-architect 769 requests on 53 days, the mean gap 113 minutes, under 12 hours 68, the median 20;
+      girsa-ui-steward 1,042, 83, 53, 18. **[20:34]** THE REVIEWER, on Q3's reading: every project; the operator started
+      each morning, finished after 2 hours idle, started again by its work; the verifier tied to the builder and woken
+      by its work while the builder is down; the mean of the working-day gaps (under 12 hours), read at each start
+      (architect 1h42, ui 1h20 today). And: "you will need ver tonight, what about other roles" - answered: girsa-ui-steward
+      (step 1's corner and the Start, asked before the build), girsa-operator (step 1's merge), girsa-architect once
+      (the per-role policy's config); girsa-builder and girsa-demo-operator not.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
