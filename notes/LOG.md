@@ -247,6 +247,12 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       with a key this pin does not know and a relative Board folder); test_config's `projects` forms; the sample given
       `projects`; WIRED TO NOTHING's test reads a field through config.other_project's calls. MUTATIONS (mut8/): 10 of
       10 RED. The suite 231.
+    * **[22:59]** girsa-verifier #3791: step 4 at 9c24495 VERIFIED, LOW 1 - other_project took a relative board_dir from
+      the receiver's root, the receiver's own board_dir() from the working directory (no config has one). THE ROUND:
+      other_project reads it as board_dir() does (expanduser), the relative branch, its comment and its test leg
+      dropped (the test's receiver an absolute folder). The suite 231. (Step 5's guard is built meanwhile on its own
+      branch, cf66b8c - its entry there.) THE REVIEWER's A on the first project's #352 (step 2: merge, push, its pin)
+      and #353 (step 3: merge, the worktrees, Mishmeret's own pin with each role's `on_call`) - girsa-operator's.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

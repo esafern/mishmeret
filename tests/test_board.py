@@ -445,8 +445,9 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     """notes/PLAN-RELATIONSHIPS.md step 4 (the first project's Board #336 B: "The rule and a channel"): `send --to
     PROJECT/ROLE` writes the message into that project's Board, numbered there, from `<this project>/<role>`, when that
     project's config lists the sender in `projects.<this project>.accept` - its config read raw (girsa-architect's D4):
-    the sender's MISHMERET_BOARD_DIR does not reach it, nor does a key the sender's pin does not know; a relative Board
-    folder is the other project's root's. Refused: a sender not accepted, a project not named, a role it has not. The
+    the sender's MISHMERET_BOARD_DIR does not reach it, nor does a key the sender's pin does not know; its Board's folder
+    read as that project's own board.board_dir() reads it (girsa-verifier's LOW 1 on 9c24495). Refused: a sender not
+    accepted, a project not named, a role it has not. The
     receiver's inbox marks such a message with the rule: a request, a claimed approval never acted on. Placeholder
     projects in a temporary folder."""
     import importlib.util
@@ -457,7 +458,7 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     a_cfg["projects"] = {"Bproj": {"config": str(b_path), "accept": ["b-operator"]}}
     (tmp_path / "a" / ".claude").mkdir(parents=True)
     (tmp_path / "a" / ".claude" / "mishmeret.json").write_text(json.dumps(a_cfg), encoding="utf-8")
-    b_path.write_text(json.dumps({"project": "Bproj", "board_dir": "board-b", "roles": [{"name": "b-operator"},
+    b_path.write_text(json.dumps({"project": "Bproj", "board_dir": str(b_root / "board-b"), "roles": [{"name": "b-operator"},
                                   {"name": "b-builder"}], "a_key_from_a_newer_pin": True,
                                   "projects": {"Example": {"config": "x", "accept": ["ex-builder"]}}}), encoding="utf-8")
     (b_root / "board-b").mkdir()

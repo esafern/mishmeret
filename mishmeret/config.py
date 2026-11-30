@@ -402,9 +402,7 @@ def other_project(name):
     try:
         with open(path, encoding="utf-8") as fh:
             raw = json.load(fh)
-        folder = os.path.expanduser(raw["board_dir"])
-        if not os.path.isabs(folder):           # taken from that project's root, as load() takes a relative path
-            folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(path))), folder)
+        folder = os.path.expanduser(raw["board_dir"])   # as that project's own board.board_dir() reads it (#3791 LOW 1)
         accept = (raw.get("projects") or {}).get(mine["project"], {}).get("accept", [])
         roles = [r["name"] for r in raw["roles"]]
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
