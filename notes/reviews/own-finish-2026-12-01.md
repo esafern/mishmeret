@@ -155,6 +155,28 @@ builder runs outside tmux today, so neither the watch nor the hook acts on it.
 - NOTE 1: finish.md's step 4 now names the piece's branch with its notes commits.
 - The added lines hold no home path and no address.
 
+## The finish keys' test fix, once - 2026-12-01 16:57, `builder-finish-keys` 3883743 (on main 96cf117)
+
+**VERIFIED, LANDED-READY.** The fix is to girsa-operator's red at the own-pin bump. All of it ran on `git archive`
+copies:
+- **The cause, reproduced.** Main's tree with the bump's two keys set gives the own-finish test RED:
+  `assert [] == ['/finish-and...its sentence']`, as girsa-operator found.
+- **The fix**, `finish_missing`'s (command, kind) pairs as a set. With the dict put back it is RED at
+  `("/finish-and-exit's file with its sentence", True)`.
+- **The suite on 3883743**: 238 passed, rc 0. On 3883743 with the bump's config (pin f127816, both finish keys):
+  238 passed, rc 0. So the bump's own suite is green.
+- Only tests/test_own_project.py and notes/LOG.md changed. The added lines hold no home path and no address.
+
+**MY MISS ON b53635b (THE UNRUN CHECK).** I ran this test only under the branch's config, which had no finish keys.
+The plan put the keys in the pin bump, so the bump's config was a config the test would run under. I also wrote
+"The pin's land.py `session_refusal` (:165-178) lets any role land from its own worktree" from reading alone. The
+landing itself is refused: Mishmeret's lane check refuses `--range` (the builder's log [16:27]).
+
+**NOTE 3 - for the bump.** With the keys, the watch types `/finish-and-exit` into an on-call Mishmeret role.
+finish.md's step 4 then asks it to land its notes through land.py, which no Mishmeret role can do until the lane
+check takes `--range`. So each such finish ends with what is left, not its sentence, and the role stays up: once a
+session, with a next.log line each pass, until the lane check's piece lands.
+
 ## NOTE 2 - for the push's word on what each pinning project's bump brings
 
 The first project pins 5e1a1f8 with both finish keys set. It has `com.girsa.agents-night` installed and no watch

@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V05.** 2026-12-01 16:57 - the finish keys' test fix, at `builder-finish-keys` 3883743 (on main 96cf117):
+  VERIFIED, LANDED-READY.
+  - The cause reproduced on main with the bump's keys. The dict put back is RED.
+  - The suite: 238 passed as is, and 238 with the bump's config (pin f127816, both keys).
+  - MY MISS ON b53635b (THE UNRUN CHECK): the test was run without the keys the bump brings. The landing claim
+    (`session_refusal`) came from reading, and Mishmeret's lane check refuses land.py's `--range`.
+  - NOTE 3: with the keys, a watch-typed finish cannot do step 4's landing, so the role stays up.
+  - Scratch: `<scratchpad>/keys/`.
+  - Sent to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V04.** 2026-12-01 16:26 - the round on LOW 1, at `builder-own-finish` a7d4877: VERIFIED, LANDED-READY.
   - The new case is RED with the `"-"` guard taken out: 1 failed, 12 passed. `mishmeret/` is unchanged from
     f127816.
