@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main b8b5d2d; origin/main 9d2ee4f, the push waits on the reviewer's word)
+## Built, on main (main 7986a14, pushed)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's
@@ -32,7 +32,6 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
-0. The push of main (b8b5d2d) to origin: the reviewer's word, and whose (girsa-operator pushed the last).
 1. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made and nothing typed,
    a next.log line each minute; girsa-verifier #3801 agrees it is its own piece). The relationships plan's close in
    its head (each step's landing).

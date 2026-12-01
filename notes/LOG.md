@@ -480,6 +480,13 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       the gate 239 on the worktree and 239 on the frozen copy, main 9d2ee4f to 6828805, released. mishmeret-verifier
       then landed its 8 commits as itself (main b8b5d2d); main's two files are byte-identical to 7ab6929's (its
       diff). origin/main is still 9d2ee4f: the push waits on the reviewer's word.
+    * **[21:18]** THE PUSH. The reviewer said "push it yourself", and the guard refused this role's push ("the
+      operator's (mishmeret-operator)"). `bash agents.sh mishmeret-operator` was refused too: the guard reads the
+      script's `wezterm cli kill-pane`. The reviewer chose to start mishmeret-operator. A LANDED went on the Board,
+      message #1, and the watch started it at 21:04:23 in %6. That was the watch's first start by a message outside
+      the night. The operator took the relayed word as no approval and asked the reviewer on the Board, decision #1.
+      On the reviewer's A it pushed 9d2ee4f..7986a14; ls-remote reads 7986a14. Its "pin of 7986a14" is the worktree
+      .pins/7986a14..., not the config's pin (still f127816).
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
