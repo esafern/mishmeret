@@ -20,8 +20,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The builder's next piece: the watch makes no pane for a role live outside its agents.sh pane. Its plan is
-   checked once, then its build once at its final commit.
+1. The watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md): the plan is READY ONCE REVISED at
+   `builder-live-elsewhere` ea646be (V08; MEDIUM 1, `pane_of`). Its build is checked once, at its final commit.
+   Scratch: `<scratchpad>/lw/`.
 
 ## How to resume
 
