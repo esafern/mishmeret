@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V02.** 2026-12-01 16:00 - the plan's review of notes/PLAN-OWN-FINISH.md, at `builder-own-finish` 726267d:
+  READY ONCE REVISED (notes/reviews/own-finish-2026-12-01.md). The case occurs, and the measure re-ran on archive
+  copies with the plan's four results. MEDIUM 1: the watch types `/finish-and-exit` again on every pass while the
+  role stays due (repeat.py: two passes, two send-keys). Two ways the plan leaves a role due: the landing step, where
+  the briefs disagree, and a role started before the merge. NOTE 1 (the morning and night runs turned on), NOTE 2
+  (the reviewer's word for `.claude/`), NIT 1. Scratch: `<scratchpad>/own/` (measure.py, repeat.py, wt/, mm/). The
+  verdict was sent to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V01.** 2026-12-01 15:51 - the first session, at main d863cc4, not a check. The watch started it at 15:49:22
   in pane %5, "with mishmeret-builder" (`next.log`; `MISHMERET_WOKEN`). This was the watch's first start of a real
   claude. Inbox: 0 open. Seen: the watch cannot finish a Mishmeret role. `.claude/mishmeret.json`'s `night` names
