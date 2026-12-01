@@ -351,6 +351,12 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       case "no session, no TERM", with a tmux stub that refuses a size not a number: RED with the fix out (the live
       three lines). The suite 234. MEASURED on a private tmux 3.8 server with no TERM: old "width invalid", new 200x50.
       COMMITTED 09d9dbe. **[15:23]** SENT girsa-verifier its check.
+    * girsa-verifier #3807: LOW 1, the rest VERIFIED. It ran the watch's pass on a private tmux server with no TERM,
+      on copies: ca9c9ea gave the live three lines; 13b8265 started mishmeret-verifier in a 200x50 "mishmeret" session.
+      LOW 1: `2>/dev/null` took the terminal from tput (inside $(...) its stdout is a pipe), so it printed 80x24 and
+      exited 0, and `bash agents.sh` from a 150x40 terminal made an 80x24 session. My CHECK's "under a terminal, as
+      before" did not hold. THE ROUND, 5e1a1f8: the redirect gone (its line). TEST: term_new under a 150x40 pty, and
+      with no TERM. RED on 09d9dbe's line (80x24). The suite 235. **[15:35]** SENT girsa-verifier the round.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
