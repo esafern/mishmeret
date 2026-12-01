@@ -470,6 +470,12 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       the suite at 17:07; no site-packages folder changed today; not traced further). The suite and land.py through a
       scratch venv with pytest alone: 232 passed, 7 skipped - the Board's browser tests, no playwright. **[20:46]**
       COMMITTED d1138dd (.claude/lane_check.py and its test, `--because "start the lane check piece"`).
+    * **[20:55]** mishmeret-verifier (660be52 on its branch, its review's second part): 7ab6929 VERIFIED,
+      LANDED-READY. On the brief's Python, 239 passed, none skipped; four mutations RED (the plan's two, NIT 1's catch
+      out, `--because` out of the no-value refusal); its own landing run on a scratch clone after this one, rc 0,
+      its commits landed. Its NOTE 1: the 20:41 FINDING above is WRONG, and so is d1138dd's message, which repeats it.
+      Nothing went missing. The brief :32 names the other project's venv Python, which has pytest 9.2.0 and
+      playwright (read in this pane); /opt/homebrew's python3 never had either. Landing through the brief's Python.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
