@@ -426,6 +426,13 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       through land.py, against the operator's brief :18 ("A LANDING is its own role's"), step 3's record, and now
       finish.md's step 4 and the two briefs this piece changed. Every landing today was girsa-operator's ff merge.
       The hold was taken and released. Asked of the reviewer.
+    * The reviewer chose "girsa-operator now": LANDED-READY sent to girsa-operator for an ff merge of 3012e05 onto
+      d863cc4. Then, each on the reviewer's word: Mishmeret's own pin to f127816 with both finish keys in the same
+      commit, the push, and Girsa's pin to f127816 before any Girsa watch is installed. The lane check's `--range` and
+      `--plan` are the next piece (the state's Next 0). **[16:45]** girsa-operator: not merged yet. The Stop hook
+      changes Mishmeret's settings, and the reviewer's "yes go ahead" reaches it only through my commits, so the merge
+      and its three follow-ons are put to the reviewer on the first project's Board, #357. On the answer it merges,
+      makes .pins/f127816, and sends each bump to girsa-verifier first.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
