@@ -10,20 +10,18 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   checked Mishmeret's pieces. The piece is on main 96cf117. Its test fix, `builder-finish-keys` 3883743, is VERIFIED,
   LANDED-READY (V05). The own-pin bump (f127816 and both finish keys) is on main 9d2ee4f.
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
-  notes/reviews/lane-range-2026-12-01.md). The check is done.
-- This role's own commits, not landed: bc9c5eb, 746297d, ee1a304, 9aa1a10, a8561d8, 6ff5ec3, 08b0859 and V07's, on
-  a branch from d863cc4. This role lands them itself once the lane-range piece is on main.
-- The worktree `~/work/mishmeret-verifier` is on its own branch and was fast-forwarded to main d863cc4.
+  notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
+  the same as 7ab6929's.
+- This role's notes through V07 are on main 9904dec. This role landed them itself with `land.py land
+  mishmeret-verifier notes` from its worktree (rc 0), the first landing of its own. Later notes land the same way.
+- The worktree `~/work/mishmeret-verifier` is on its own branch, on main 9904dec.
 - Sent: a NOTE to mishmeret-builder (V01). The watch cannot finish a Mishmeret role, because the config names no
-  `night.finish_exit_command` and the settings name no Stop hook. No answer is owed to this role.
+  `night.finish_exit_command` and the settings name no Stop hook. Answered by the own-finish piece.
 
 ## Next
 
-1. This role's notes landed with `land.py land mishmeret-verifier notes`, once the lane-range piece is on main.
-   The lane check's `--range` and `--plan` (notes/PLAN-LANE-RANGE.md): the plan was READY (V06). The build,
-   `builder-lane-range` 7ab6929, is VERIFIED, LANDED-READY (V07), and mishmeret-builder lands it itself. In a scratch
-   clone, this landing ran after it with rc 0 (`<scratchpad>/lb/`).
-2. The builder's next piece: the watch makes no pane for a role live outside its agents.sh pane.
+1. The builder's next piece: the watch makes no pane for a role live outside its agents.sh pane. Its plan is
+   checked once, then its build once at its final commit.
 
 ## How to resume
 
