@@ -465,6 +465,11 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       keys) merged and pushed, origin/main 9d2ee4f. Girsa's pin landed (e0172025c, to f127816). The 8451 Board
       restarted. When this session ends, the watch types /finish-and-exit into mishmeret-verifier once, and it stops
       at finish.md step 4 until the lane-check piece lands.
+    * **[20:41]** THE REVIEWER, in this pane: "start the lane check piece" - its words for the `.claude/` file.
+      FOUND: pytest and playwright are gone from every Python on this machine (the same Claude process and PATH ran
+      the suite at 17:07; no site-packages folder changed today; not traced further). The suite and land.py through a
+      scratch venv with pytest alone: 232 passed, 7 skipped - the Board's browser tests, no playwright. **[20:46]**
+      COMMITTED d1138dd (.claude/lane_check.py and its test, `--because "start the lane check piece"`).
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
