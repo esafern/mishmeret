@@ -10,6 +10,14 @@ M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-
       pane made and the wrong line each minute, nothing typed; a placeholder session stopped at the trust question
       (not answered: the user's ~/.claude.json). The prototype green, three mutations red, the suite 241. A SLIP against
       the brief's Edit-tool rule: the test's first edits by a Python replace; its diff read whole.
+      COMMITTED ea646be. SENT mishmeret-verifier the plan's review.
+    * **[21:49]** mishmeret-verifier (notes/reviews/live-elsewhere-2026-12-01.md, main 4b78918): READY ONCE REVISED.
+      MEDIUM 1: `pane_of`, the night run's rule (agents-morning.sh:327, :399-401), already finds the pane a role's
+      claude runs in; the tag-and-screen test missed an editor in the pane and another session at an empty prompt
+      there (typed into it). NOTE 1: the case is a prediction - 0 lines on either watch log; its conditions live (this
+      session's claude has no pane, limit 7200). NOTE 2: the night run notifies once for the same case. ALL TAKEN: the
+      watch's finish through pane_of and the tag rule, said and notified once a session; the test's live rows carry a
+      pid, the stub answers `#{pane_pid}`, four cases; five mutations each RED; the suite 243. The plan revised.
 
 M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
     * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
