@@ -15,12 +15,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - This role's notes through V07 are on main 9904dec. This role landed them itself with `land.py land
   mishmeret-verifier notes` from its worktree (rc 0), the first landing of its own. Later notes land the same way.
 - The worktree `~/work/mishmeret-verifier` is on its own branch, on main 9904dec.
+- Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
+  to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
+  #3676, #3780, #3798; and three unnumbered (the terminal adapter's LOW 1, the landing skill's `.claude/land.py`, the
+  LOW on 075f49a).
 - Sent: a NOTE to mishmeret-builder (V01). The watch cannot finish a Mishmeret role, because the config names no
   `night.finish_exit_command` and the settings name no Stop hook. Answered by the own-finish piece.
 
 ## Next
 
 1. The builder's next piece, when it sends one: its plan once, its build once at its final commit.
+2. A held note (V11) is checked when the builder answers it or a piece touches it.
 
 Done this session: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
 ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no

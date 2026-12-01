@@ -3,6 +3,22 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V11.** 2026-12-02 00:36 - a handoff from girsa-verifier, sent live, not a check. Girsa's Board #358 A (the
+  reviewer's answer, 2026-12-01 22:29, read in `~/work/girsa-board/board.jsonl`): Mishmeret's pieces are no longer
+  girsa-verifier's to check, so its open notes on Mishmeret's code are held here. Each was sent to mishmeret-builder
+  when found, and none is a HIGH or a MEDIUM. They are not re-checked at main here.
+  - #3810 NOTE 1: term_attach exits 1 under launchd.
+  - The terminal adapter's setup plan, LOW 1, due at its move to the names.
+  - #3447 NIT 1: the guard-only piece.
+  - mishmeret-landing's skill names `.claude/land.py`.
+  - The LOW on 075f49a: the PREFIX / TMUX_PREFIX copies.
+  - #3231 NOTE: the protected-refs round.
+  - #3676 NOTE 1: `merge --ff-only` in a guard.trees main clone.
+  - #3780 NOTE 1: `git $c`'s refusal sentence.
+  - #3798 NOTES 1-2: READS_OUT's comment, and the hook's time.
+  - The six numbered messages are on Girsa's Board, each girsa-verifier's (counted in message order). No answer sent:
+    none was asked for.
+
 - **V10.** 2026-12-01 22:07 - the live-elsewhere round on LOW 1 and NIT 1, at `builder-live-elsewhere` 7470a25 (code
   a4a28cb): VERIFIED, LANDED-READY, no findings.
   - The suite: 244 passed. Six mutations, each alone, all RED (the new line, the tag rule, the pid's pane, the
