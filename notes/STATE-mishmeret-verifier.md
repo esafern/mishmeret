@@ -12,8 +12,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The builder's next plan (by its state: the watch makes no pane for a role live outside its agents.sh pane) - its
-   review, once, when it is sent.
+1. The builder's next piece, to check when it is sent. It put V01's gap first in its next (its log M32, 15:51): the
+   finish commands, their command files and finish_hook.py on Stop for Mishmeret's own project. That piece waits on
+   the reviewer's word and timing, since it adds a Stop hook to every Mishmeret session. After it: the watch makes
+   no pane for a role live outside its agents.sh pane.
 
 ## How to resume
 
