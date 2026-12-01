@@ -418,6 +418,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       "-" from an earlier such pass): RED with the guard taken out. The stub keys on `--all`, because the means'
       refresh calls `claude agents --json --all` first. finish.md's step 4 now names the piece's branch, its notes
       included. The suite 238. **[16:22]** SENT mishmeret-verifier the round.
+    * mishmeret-verifier: a7d4877 VERIFIED, LANDED-READY (its a8561d8). **[16:27]** THE LANDING REFUSED:
+      `land.py land mishmeret-builder code --plan notes/PLAN-OWN-FINISH.md --because "yes go ahead"` rc 2, "outside
+      the lane without them" listing all eight in-lane commits. The cause: Mishmeret's own .claude/lane_check.py
+      refuses `--range` and `--plan` (exit 2; its docstring: "no one runs `land.py land` here; the operator merges"),
+      and land.py's landing calls it with `--range` for each commit and for the range. So no Mishmeret role can land
+      through land.py, against the operator's brief :18 ("A LANDING is its own role's"), step 3's record, and now
+      finish.md's step 4 and the two briefs this piece changed. Every landing today was girsa-operator's ff merge.
+      The hold was taken and released. Asked of the reviewer.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
