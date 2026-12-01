@@ -32,6 +32,18 @@ A range is read as git's `diff A..B`, between its two ends. A landing rebases fi
 branch's own changes alone. Run by hand on a branch not rebased, it also reads main's newer files, which fails rather
 than passes.
 
+## The review (mishmeret-verifier, notes/reviews/lane-range-2026-12-01.md: READY) and the answers
+
+- THE LANDING AS mishmeret-verifier, run by it: on a scratch clone of main 9d2ee4f, `land.py land mishmeret-verifier
+  notes` rc 2 ("the lane check refused the range"); with the prototype on scratch main, rc 0, "3 paths in
+  0730f75..HEAD", its six commits landed.
+- NOTE 1: 2 of the 35 plans open with no `##` section (notes/PLAN-AUDIT-FIXES-LANE-CHECK.md,
+  notes/PLAN-KNOWN-GAPS-SEVEN-LANE-CHECK.md); every other opens with `## The case`. TAKEN AS THE RULE'S COST: a round
+  landed under either would be refused. Both are applied lane-check halves, and a new piece gets a plan of its own.
+  No exemption by date (the first project's CASE_FROM).
+- NIT 1: `--plan` naming a file that is not there raised a traceback. TAKEN: it fails with the check's own line,
+  "THE PLAN ...: cannot be read (...)". The test has the case.
+
 ## Files
 
 - `.claude/lane_check.py`: `--range A..B` reads the range's paths and added lines in place of the staged ones;
