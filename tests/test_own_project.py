@@ -68,11 +68,12 @@ def finish_missing(root):
     if not any("/.claude/hooks/finish_hook.py" in h.get("command", "") for e in stop for h in e.get("hooks", ())):
         out.append("the Stop entry")
     sentence = {kind: s for s, kind in role_usage.CLOSING.items()}
-    wanted = {"/finish": "again", "/finish-and-exit": "exit"}
+    # (command, kind) pairs, each checked: two keys naming one file are two checks (girsa-operator's finding at the pin
+    # bump - keyed by the command, finish_exit_command's pair overwrote finish_command's, and the mismatch passed)
     night = json.loads(read("mishmeret.json")).get("night", {})
-    wanted.update({night[key]: kind for key, kind in (("finish_command", "again"), ("finish_exit_command", "exit"))
-                   if night.get(key)})
-    out += [f"{c}'s file with its sentence" for c, kind in wanted.items()
+    wanted = {("/finish", "again"), ("/finish-and-exit", "exit")} | {
+        (night[key], kind) for key, kind in (("finish_command", "again"), ("finish_exit_command", "exit")) if night.get(key)}
+    out += [f"{c}'s file with its sentence" for c, kind in sorted(wanted)
             if sentence[kind] not in read("commands", c.lstrip("/") + ".md")]
     return out
 
@@ -80,12 +81,17 @@ def finish_missing(root):
 def test_the_projects_own_finish_has_the_first_projects_four_parts(tmp_path):
     """notes/PLAN-OWN-FINISH.md (mishmeret-verifier's NOTE at its first start: the watch could start a Mishmeret role
     and finish none): the shim, the Stop entry, both command files with their sentences, and each finish key the
-    config names joined to its file - on the project's own `.claude/`, then each part broken on a copy."""
+    config names joined to its file - on the project's own `.claude/`, then each part broken on a copy, the copy's config
+    as it is and with both finish keys set, as the pin bump sets them (girsa-operator's finding: only there did two
+    keys name one file)."""
     assert finish_missing(ROOT) == []
+    keys = {"finish_command": "/finish", "finish_exit_command": "/finish-and-exit"}
 
-    def broken(name, change):
-        copy = tmp_path / name.replace("/", "").replace(" ", "-").replace("'", "")
+    def broken(name, change, with_keys):
+        copy = tmp_path / f"{with_keys}-{name}".replace("/", "").replace(" ", "-").replace("'", "")
         shutil.copytree(os.path.join(ROOT, ".claude"), copy / ".claude", ignore=shutil.ignore_patterns("__pycache__"))
+        if with_keys:
+            edit_json(copy / ".claude" / "mishmeret.json", lambda d: d["night"].update(keys))
         change(copy / ".claude")
         return finish_missing(str(copy))
 
@@ -103,8 +109,10 @@ def test_the_projects_own_finish_has_the_first_projects_four_parts(tmp_path):
               lambda c: edit_json(c / "mishmeret.json", lambda d: d["night"].update(finish_exit_command="/done-and-out"))),
              ("/finish-and-exit's file with its sentence",   # a key naming the other kind's file
               lambda c: edit_json(c / "mishmeret.json", lambda d: d["night"].update(finish_command="/finish-and-exit")))]
-    for i, (name, change) in enumerate(cases):
-        assert broken(f"{i}-{name}", change) == [name], name
+    for with_keys in (False, True):
+        assert broken("whole", lambda c: None, with_keys) == [], with_keys
+        for i, (name, change) in enumerate(cases):
+            assert broken(f"{i}-{name}", change, with_keys) == [name], (name, with_keys)
 
 
 def test_the_roots_scripts_run_the_pinned_trees_through_the_shim(tmp_path):

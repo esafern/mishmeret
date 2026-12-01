@@ -433,6 +433,13 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       changes Mishmeret's settings, and the reviewer's "yes go ahead" reaches it only through my commits, so the merge
       and its three follow-ons are put to the reviewer on the first project's Board, #357. On the answer it merges,
       makes .pins/f127816, and sends each bump to girsa-verifier first.
+    * girsa-operator, a FINDING at the pin bump: the reviewer answered A on #357 (all four). Mishmeret main went from
+      d863cc4 to 96cf117 (ff), and .pins/f127816 was made. The own-pin bump (pin and both finish keys) turned the suite
+      red: the own-finish test's case 5 (finish_command naming /finish-and-exit) gave []. finish_missing's `wanted` was
+      keyed by the command, so finish_exit_command's pair overwrote finish_command's whenever both keys name one file.
+      With no keys on my branch, the case passed. THE FIX on `builder-finish-keys` (from main 96cf117): (command,
+      kind) pairs as a set, each checked. The test now runs every case with the config as is and with both keys set,
+      as the bump sets them. RED with the dict put back: case 5 with the keys, as found. The suite 238. **[16:51]**
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
