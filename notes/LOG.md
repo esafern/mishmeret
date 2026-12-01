@@ -386,6 +386,11 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       operator's and verifier's briefs end with "...clear and exit."; the builder's with "...clear.". A gap of step 3's
       (Mishmeret's own roles). Its build adds a Stop hook to every Mishmeret session: the reviewer's word and its
       timing asked.
+    * **[15:56]** The reviewer: "yes go ahead". Branch `builder-own-finish` from main d863cc4, the notes rebased onto
+      it. THE PLAN, notes/PLAN-OWN-FINISH.md (726267d): the first project's four parts copied. Its MEASURE on scratch
+      copies (the scratchpad's own/): the watch without the keys "nothing typed", with them `/finish-and-exit` typed
+      into %5; the hook through the shim, with a pane, /clear and /exit typed, without one nothing. SENT
+      mishmeret-verifier the plan for its review.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
