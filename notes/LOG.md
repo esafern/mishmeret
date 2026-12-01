@@ -394,6 +394,18 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
     * girsa-operator, on #3810: Mishmeret's own pin bump d863cc4 merged and pushed (origin/main ca9c9ea to d863cc4).
       Girsa's pin bump landed (ed2496ee6, e143bbb to 5e1a1f8). The 8451 Board restarted (#3805 NOTE 1 closed). The
       "mishmeret" tmux session exists since the watch's 15:49:22 pass.
+    * mishmeret-verifier's REVIEW of the plan (its notes/reviews/own-finish-2026-12-01.md, ee1a304 on its branch):
+      READY ONCE REVISED. MEDIUM 1: the watch typed `/finish-and-exit` again each pass while a role stayed due
+      (own/repeat.py: two passes, two typed). It asked for (a) the landing step per role, (b) the order at the merge,
+      and (c) the retyping costed or limited. NOTE 1: the keys also turn on the night run's and morning run's
+      finishes. NOTE 2: record where the reviewer's words were given. NIT 1: the test should read
+      role_usage.CLOSING. THE PLAN REVISED, each answered there. BUILT: f127816, the watch types a finish once a
+      session (the session id in `<state_dir>/<role>.finish-typed`); the case "its finish typed already" is RED with
+      the check taken out. f8e09c7: the shim, the Stop entry, both command files (`--because "yes go ahead"`); the
+      verifier's and architect's briefs (each lands its own notes, as the operator's brief says); the test of the four
+      parts (on the project's own `.claude/`, then six cases each breaking one part on a copy). The state was rewritten:
+      at 6,120 bytes it failed the suite's 6,000-byte check (notes commits run no tests). The suite 237. **[16:09]**
+      SENT mishmeret-verifier the build for its check.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
