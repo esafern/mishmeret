@@ -140,6 +140,21 @@ b53635b, "The log's M32", on `builder-own-finish`. Landing them would land the u
 done as written while a piece waits. The exemption could name the piece's branch, its notes commits included. The
 builder runs outside tmux today, so neither the watch nor the hook acts on it.
 
+## The round on LOW 1, once - 2026-12-01 16:26, `builder-own-finish` a7d4877
+
+**VERIFIED, LANDED-READY.** All of it ran on a `git archive` of a7d4877 and a clone of it:
+- `mishmeret/` is unchanged from f127816 (`git diff --quiet`).
+- The new watch case "its session lost at its finish" has a claude stub with three answers:
+  - `--all` is answered as before;
+  - the first plain call (due's) lists the session;
+  - later calls (role_info's) list `sessionId` null.
+  The mark holds "-".
+- With `[ "$sid" != "-" ] &&` taken out, the case is RED: 1 failed (the new case), 12 passed. Its assert that the
+  finish is typed also shows that due saw the session.
+- The suite: 238 collected, 238 passed, rc 0.
+- NOTE 1: finish.md's step 4 now names the piece's branch with its notes commits.
+- The added lines hold no home path and no address.
+
 ## NOTE 2 - for the push's word on what each pinning project's bump brings
 
 The first project pins 5e1a1f8 with both finish keys set. It has `com.girsa.agents-night` installed and no watch

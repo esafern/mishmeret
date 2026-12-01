@@ -3,6 +3,13 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V04.** 2026-12-01 16:26 - the round on LOW 1, at `builder-own-finish` a7d4877: VERIFIED, LANDED-READY.
+  - The new case is RED with the `"-"` guard taken out: 1 failed, 12 passed. `mishmeret/` is unchanged from
+    f127816.
+  - The suite: 238 passed. finish.md's step 4 answers NOTE 1.
+  - Scratch: `<scratchpad>/round/`.
+  - Sent to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V03.** 2026-12-01 16:17 - the build's check of Mishmeret's own finish, at `builder-own-finish` b53635b:
   VERIFIED, LANDED-READY (notes/reviews/own-finish-2026-12-01.md, its second part).
   - The suite: 237 passed. The mutations: three RED, and one GREEN, the `"-"` guard (LOW 1).
