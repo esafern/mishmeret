@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 7986a14, pushed)
+## Built, on main (main 8f6ee49; origin 7986a14)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's
@@ -17,11 +17,15 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - MISHMERET'S OWN LANE CHECK TAKES `--range` AND `--plan` (notes/PLAN-LANE-RANGE.md): d1138dd, VERIFIED at 7ab6929
   (mishmeret-verifier, 660be52), LANDED by land.py as this role, 6828805 - the first landing here through land.py.
   mishmeret-verifier then landed its 8 commits as itself (b8b5d2d). Read from the repository's top: no pin bump.
+  Pushed by mishmeret-operator on the reviewer's A (Board #1), 7986a14.
+- THE WATCH'S FINISH ONLY IN THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md): be87822 and LOW 1's a4a28cb,
+  VERIFIED at 7470a25 (mishmeret-verifier, b730e76), LANDED 8f6ee49. Live only at the pin: Mishmeret's own pin and
+  the push go to mishmeret-operator, each on the reviewer's word; the first project's pin to girsa-operator.
 
 ## Now
 
 - ASKED BY THE REVIEWER: sessions without tmux (Claude Code's `--bg`; pi's RPC mode and its extension; WezTerm, built
-  but unmeasured off macOS). Recommended: a plan with a measure of `claude --bg`, after this piece.
+  but unmeasured off macOS). Recommended: a plan with a measure of `claude --bg` - Next 1.
 - WAITING ON THE REVIEWER'S OWN WORD, each: each project's `projects` entry (step 4's channel); step 5's second half -
   the first project's config moving ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record
   newly refused, each a write there; the normalizer has no operator session yet).
@@ -32,9 +36,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
-1. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made and nothing typed,
-   a next.log line each minute; girsa-verifier #3801 agrees it is its own piece). The relationships plan's close in
-   its head (each step's landing).
+1. A PLAN: sessions without tmux, with a measure of `claude --bg` (above). The relationships plan's close in its head
+   (each step's landing). Not covered by the live-elsewhere piece: `agents.sh ROLE` for a role running elsewhere
+   makes a pane; the page's "finishes at" for such a role.
 2. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. The move to the names. Answered, not
    planned: the runner adapter; Gemini CLI; reviews in Mishmeret's repo.
 

@@ -24,6 +24,10 @@ M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-
       LOW 1: a session gone between due()'s read and pane_of's was said and notified "runs outside" - TAKEN, one read,
       "could not be read - nothing done", no alert, no mark; the case "its session gone at its finish", RED with the
       line out; the suite 244. NIT 1, the plan's count - TAKEN. The round goes back to it once.
+    * **[22:11]** mishmeret-verifier (main b730e76, V10): 7470a25 VERIFIED, no findings; six mutations RED; on the live
+      record, the builder elsewhere, the rest each in its own pane, mishmeret-architect (not running) "could not be
+      read". LANDED by land.py: "4 paths in b730e76..HEAD", gates 244 and 244, main 8f6ee49, released. It is live at the
+      pin alone: SENT mishmeret-operator the LANDED (its own pin to 8f6ee49 and the push, each the reviewer's word).
 
 M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
     * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
