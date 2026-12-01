@@ -43,7 +43,8 @@ THE MEASURE, on a prototype (the change below, in the worktree):
    for the scratch folder, and answering it would change the user's ~/.claude.json.
 3. The prototype: all four cases GREEN over two passes - no `split-window` or `new-session`, nothing typed, one line,
    one notification. The cases where the role runs in its own pane ("idle its limit" and the rest) still get their
-   finish, found by `pane_of`. Five mutations, each alone, each RED:
+   finish, found by `pane_of`. Four mutations, each alone, each RED (mishmeret-verifier's NIT 1 on be87822: this said
+   five):
    - the tag rule out: "in another role's pane" (typed into %1);
    - `pane_for_role` in place of `pane_of`: all four;
    - the notification out: all four;
@@ -64,13 +65,28 @@ THE MEASURE, on a prototype (the change below, in the worktree):
 - NOTE 2: it is notified once a session, as the night run does for the same case (alert, the night run's notify).
   TAKEN.
 
+THE BUILD'S CHECK (be87822: VERIFIED, LANDED-READY, its review's second part, main 6c89211). On the live record, the
+branch's decision per role: Mishmeret's verifier %5 and operator %6 each in its own pane, the builder elsewhere; the
+first project's five roles each in its tagged pane %0-%4; no false "elsewhere".
+- LOW 1, a mutation that did not fail (the new mark's "-" guard out): no case reached "elsewhere" with no session
+  read, and that path is real. due() reads `claude agents`, then pane_of's role_info reads it again. A session gone in
+  between (ended, or the call failed: "absent - -") had no pane and was said AND notified "runs outside the pane".
+  TAKEN: the finish branch reads the session once (role_info, then term_pane_of_pid on its pid: pane_of's rule on
+  that one read). Found in no pane with no session read, it says "its session could not be read - nothing done", with
+  no notification and no mark; the mark's "-" guard is gone. A role in its own pane whose session id is not read
+  still gets its finish, as "its session lost at its finish" has it. The test's case "its session gone at its
+  finish": the claude stub answers `[]` after due()'s read. RED with the line taken out (the mark written and the
+  alert sent). The suite 244.
+- NIT 1: the count. TAKEN.
+
 ## Files
 
 - `mishmeret/agents.sh`, in the watch: a role due its finish is finished only in `pane_of`'s pane, and only if that
   pane is tagged for it. Otherwise no pane is made and nothing is typed. Once a session it says "due its finish (WHY),
   but it runs outside the pane agents.sh gave it - nothing typed; finish it where it runs" and sends a notification.
-  The mark `<state_dir>/ROLE.elsewhere-said` holds the session id; as with `finish-typed`, "-" (no session read) is
-  never the same session. A start is unchanged: `pane_for_role`.
+  The mark `<state_dir>/ROLE.elsewhere-said` holds the session id. Found in no pane with no session read, it says
+  "its session could not be read - nothing done", with no notification and no mark (LOW 1). A start is unchanged:
+  `pane_for_role`.
 - `tests/test_sessions.py`, the watch test:
   - four cases, each over two passes: "outside its pane", "its pane at its shell", "another session in its pane", "in
     another role's pane";
@@ -92,5 +108,5 @@ Not covered:
 - The page's "Idle · finishes at" (finishes_at) is still shown for such a role. The notification is what says it
   will not be finished.
 
-What it costs: one more `claude agents --json` (pane_of's role_info) and one `ps` for each role due its finish, each
-pass, in the watch alone.
+What it costs: one more `claude agents --json` (role_info) and one `ps` for each role due its finish, each pass, in
+the watch alone.

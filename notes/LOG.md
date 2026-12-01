@@ -18,6 +18,12 @@ M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-
       session's claude has no pane, limit 7200). NOTE 2: the night run notifies once for the same case. ALL TAKEN: the
       watch's finish through pane_of and the tag rule, said and notified once a session; the test's live rows carry a
       pid, the stub answers `#{pane_pid}`, four cases; five mutations each RED; the suite 243. The plan revised.
+      COMMITTED c137f40 (the plan) and be87822 (the code). SENT mishmeret-verifier its check.
+    * **[22:02]** mishmeret-verifier (main 6c89211, V09): be87822 VERIFIED, LANDED-READY; on the live record no false
+      "elsewhere" (Mishmeret's verifier %5, operator %6, the builder elsewhere; the first project's five in %0-%4).
+      LOW 1: a session gone between due()'s read and pane_of's was said and notified "runs outside" - TAKEN, one read,
+      "could not be read - nothing done", no alert, no mark; the case "its session gone at its finish", RED with the
+      line out; the suite 244. NIT 1, the plan's count - TAKEN. The round goes back to it once.
 
 M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
     * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
