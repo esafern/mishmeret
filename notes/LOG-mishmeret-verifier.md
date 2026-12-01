@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V09.** 2026-12-01 21:57 - the live-elsewhere build's check, at `builder-live-elsewhere` be87822: VERIFIED,
+  LANDED-READY (notes/reviews/live-elsewhere-2026-12-01.md, its second part).
+  - The suite: 243 passed. The builder's 4 mutations RED. Mine: the old "-" guard RED, the new one GREEN.
+  - The case, on the live record: the build's own pane_of gave %5, %6, the builder elsewhere, girsa's 5 in their
+    panes.
+  - LOW 1: a session that cannot be read is said and notified as elsewhere (measured with the stub answering `[]`).
+    NIT 1: "Five mutations", four listed.
+  - Scratch: `<scratchpad>/le/` (tree, m1-m6, v1, decide.sh).
+  - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
+
 - **V08.** 2026-12-01 21:43 - the plan's review of notes/PLAN-LIVE-ELSEWHERE.md, at `builder-live-elsewhere` ea646be:
   READY ONCE REVISED (notes/reviews/live-elsewhere-2026-12-01.md).
   - The case: its conditions are live (the builder's 69619e2c, limit 7200, outside tmux), but there are 0 "due its

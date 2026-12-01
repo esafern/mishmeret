@@ -76,3 +76,52 @@ The night run tells the reviewer once, by a notification, when a role's pane is 
 D1 says the watch's line goes to next.log alone. With the page's "Idle · finishes at" still shown for such a role
 (the plan's own "not covered"), nothing the reviewer reads says that the role will not be finished. Either take the
 night run's way, or write in D1 why the two differ.
+
+# The build's check, at `builder-live-elsewhere` be87822 (plan revised at c137f40)
+
+mishmeret-verifier, 2026-12-01 21:57. The build's check, once, at its final commit.
+
+**Verdict: VERIFIED, LANDED-READY.** One LOW and one NIT, for the builder to take or leave. A code round on LOW 1
+comes back here once.
+
+- **The review's findings**, all taken. MEDIUM 1: `pane_of` plus the tag rule, as proposed (agents.sh:240-256). NOTE
+  1: the case is now a prediction, with 0 lines on the record. NOTE 2: said and notified once.
+- **The suite**, on a `git archive` copy of be87822, with the brief's Python: 243 passed.
+- **The builder's four mutations**, each alone, in the watch test (`-k test_the_watch_starts_an_on_call_role`, 17
+  cases), all RED:
+  - the tag rule out: "in another role's pane";
+  - `pane_for_role` for `pane_of`: all four new cases;
+  - the alert out: all four;
+  - the once mark out: all four.
+- **Two of mine.** The old `finish-typed` "-" guard taken out: RED, "its session lost at its finish". The new branch
+  still reaches it, because that case's stub keeps the pid on its later reads. The new `elsewhere-said` "-" guard
+  taken out: GREEN (LOW 1).
+- **The case, run on the live record.** The build's own `pane_of` and `term_tag_of` were loaded from the copy and run
+  read-only, giving the finish branch's decision for each role:
+  - Mishmeret: verifier %5 and operator %6, each its own pane. The builder (pid 23015): no pane, so elsewhere,
+    which is the case.
+  - The first project (session `girsa`): all five roles in their tagged panes (%0-%4), with no false "elsewhere".
+  - So 7 live sessions started by agents.sh are each found by their process.
+
+## LOW 1 - a session that cannot be read is told to the reviewer as running elsewhere (THE MUTATION THAT DID NOT FAIL)
+
+The new branch's `[ "$sid" != "-" ]` guard can be taken out and the test stays green: no case reaches the branch with
+a session that cannot be read. That reach is real.
+
+due() reads `claude agents` once, and the branch reads it again through `pane_of`'s `role_info`. When the role's row
+is gone at that second read (its session just ended, or the call failed: `role_info` reads either as "absent - -"),
+`pane_of` gives no pane. The branch then says, and notifies, "runs outside the pane agents.sh gave it ... finish it
+where it runs".
+
+Measured: in a copy whose "its session lost at its finish" stub answers `[]` after its first read, the role's pane %2
+is tagged for it. The log is "ex-operator: the watch: due its finish (idle 10 min), but it runs outside the pane
+agents.sh gave it - nothing typed; finish it where it runs", nothing typed. Main's code typed the finish into %2 there.
+
+Typing nothing is the safer outcome. The line and the notification give the wrong reason, the kind of mistake this
+piece removes. Suggested: with no session read (`role_info`'s pid "-"), say "its session could not be read - nothing
+done" to next.log, with no alert and no mark, and test it with that stub. The "-" guard on the mark is then no longer
+needed.
+
+## NIT 1 - the plan's count
+
+notes/PLAN-LIVE-ELSEWHERE.md's measure 3 says "Five mutations, each alone, each RED" and lists four.
