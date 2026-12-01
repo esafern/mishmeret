@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
+    * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.
+      THE PLAN WRITTEN, measured on a prototype: main's code red on both new cases under the stub; five real shell
+      panes of the first project's session (read-only) all read "?" by in_prompt's reader, so on main a real pane gets a
+      pane made and the wrong line each minute, nothing typed; a placeholder session stopped at the trust question
+      (not answered: the user's ~/.claude.json). The prototype green, three mutations red, the suite 241. A SLIP against
+      the brief's Edit-tool rule: the test's first edits by a Python replace; its diff read whole.
+
 M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
     * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
       girsa-operator, girsa-builder, girsa-demo-operator, girsa-ui-steward, girsa-verifier live. Mishmeret's Board: 0
