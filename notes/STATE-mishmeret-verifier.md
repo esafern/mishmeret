@@ -19,9 +19,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. This role's notes landed, once a landing can run (above).
-2. The builder's next pieces: the lane check's `--range` and `--plan`; the watch makes no pane for a role live outside
-   its agents.sh pane.
+1. The lane check's `--range` and `--plan` (notes/PLAN-LANE-RANGE.md): the plan is READY (V06). Its build is
+   checked once, at its final commit. Scratch: `<scratchpad>/lane/`. The clone, its worktree `wt` and the pins `mm`
+   reproduce a landing as this role.
+2. This role's notes landed, once that piece is on main.
+3. The builder's next piece: the watch makes no pane for a role live outside its agents.sh pane.
 
 ## How to resume
 

@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V06.** 2026-12-01 17:13 - the plan's review of notes/PLAN-LANE-RANGE.md, at `builder-lane-range` 1ce8dd9: READY
+  (notes/reviews/lane-range-2026-12-01.md).
+  - The case was run: in a scratch clone, `land.py land mishmeret-verifier notes` was REFUSED, rc 2. With the
+    prototype on scratch main the landing gave rc 0, all six commits landed.
+  - The plan's by-hand measures: all five as it says.
+  - The suite: 239 passed. Both of the builder's mutations RED.
+  - NOTE 1: 2 of 34 plans have no `##` section. NIT 1: `--plan` on a missing file gives a traceback.
+  - Scratch: `<scratchpad>/lane/` (clone, wt, mm, proto, tree, mr, mp).
+  - Sent to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V05.** 2026-12-01 16:57 - the finish keys' test fix, at `builder-finish-keys` 3883743 (on main 96cf117):
   VERIFIED, LANDED-READY.
   - The cause reproduced on main with the bump's keys. The dict put back is RED.
