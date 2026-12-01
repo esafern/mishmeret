@@ -56,6 +56,57 @@ def test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log(monkey
     assert len(worktrees) == len(set(worktrees)) == 3 and "~/work/mishmeret" not in worktrees, worktrees
 
 
+def finish_missing(root):
+    """What Mishmeret's own finish lacks under `root` (notes/PLAN-OWN-FINISH.md: the first project's four parts), one
+    name each: the Stop hook's shim; its Stop entry; each finish command's file holding its closing sentence
+    (role_usage.CLOSING) - /finish and /finish-and-exit, and whatever the config's finish keys name, by their kind."""
+    import role_usage
+    claude = os.path.join(root, ".claude")
+    read = lambda *p: open(os.path.join(claude, *p), encoding="utf-8").read() if os.path.isfile(os.path.join(claude, *p)) else ""
+    out = [] if '"finish_hook", "reports")' in read("hooks", "finish_hook.py") else ["the shim"]
+    stop = json.loads(read("settings.json")).get("hooks", {}).get("Stop", [])
+    if not any("/.claude/hooks/finish_hook.py" in h.get("command", "") for e in stop for h in e.get("hooks", ())):
+        out.append("the Stop entry")
+    sentence = {kind: s for s, kind in role_usage.CLOSING.items()}
+    wanted = {"/finish": "again", "/finish-and-exit": "exit"}
+    night = json.loads(read("mishmeret.json")).get("night", {})
+    wanted.update({night[key]: kind for key, kind in (("finish_command", "again"), ("finish_exit_command", "exit"))
+                   if night.get(key)})
+    out += [f"{c}'s file with its sentence" for c, kind in wanted.items()
+            if sentence[kind] not in read("commands", c.lstrip("/") + ".md")]
+    return out
+
+
+def test_the_projects_own_finish_has_the_first_projects_four_parts(tmp_path):
+    """notes/PLAN-OWN-FINISH.md (mishmeret-verifier's NOTE at its first start: the watch could start a Mishmeret role
+    and finish none): the shim, the Stop entry, both command files with their sentences, and each finish key the
+    config names joined to its file - on the project's own `.claude/`, then each part broken on a copy."""
+    assert finish_missing(ROOT) == []
+
+    def broken(name, change):
+        copy = tmp_path / name.replace("/", "").replace(" ", "-").replace("'", "")
+        shutil.copytree(os.path.join(ROOT, ".claude"), copy / ".claude", ignore=shutil.ignore_patterns("__pycache__"))
+        change(copy / ".claude")
+        return finish_missing(str(copy))
+
+    def edit_json(path, change):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        change(data)
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+    cases = [("the shim", lambda c: (c / "hooks" / "finish_hook.py").unlink()),
+             ("the Stop entry", lambda c: edit_json(c / "settings.json", lambda d: d["hooks"].pop("Stop"))),
+             ("/finish's file with its sentence", lambda c: (c / "commands" / "finish.md").unlink()),
+             ("/finish-and-exit's file with its sentence",
+              lambda c: (c / "commands" / "finish-and-exit.md").write_text("Finish.\n", encoding="utf-8")),
+             ("/done-and-out's file with its sentence",      # a key naming a command with no file
+              lambda c: edit_json(c / "mishmeret.json", lambda d: d["night"].update(finish_exit_command="/done-and-out"))),
+             ("/finish-and-exit's file with its sentence",   # a key naming the other kind's file
+              lambda c: edit_json(c / "mishmeret.json", lambda d: d["night"].update(finish_command="/finish-and-exit")))]
+    for i, (name, change) in enumerate(cases):
+        assert broken(f"{i}-{name}", change) == [name], name
+
+
 def test_the_roots_scripts_run_the_pinned_trees_through_the_shim(tmp_path):
     """notes/PLAN-RELATIONSHIPS.md step 3 (girsa-verifier's NOTE 2 on step 2: the watch runs `<root>/agents.sh
     --watch`): the root's agents.sh and agents-morning.sh exec `.claude/mishmeret_shim.py --sh NAME OLD ARGS...`, which

@@ -32,7 +32,8 @@ HOW TO ANSWER:
   the same plan; your notebook's section 2 lists each with its question.
 
 COMMITS through `land.py commit mishmeret-architect notes -F MSG FILES...` (a Python with pytest, as the builder's brief
-names it); mishmeret-operator lands them. Your answer goes to the one who asked by SendMessage, and its path.
+names it); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
+the operator's brief). Your answer goes to the one who asked by SendMessage, and its path.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; a check's own
 exit status decides the next step, never a pipe's; a time is read from `date`; no `git stash`; a file is changed
