@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "5e1a1f8884da0a4b910fc2238e89557d9d2740e3",
+  "mishmeret_commit": "f127816a844c859f1b46350c14061e6930c80e6f",
   "project": "Mishmeret",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
@@ -22,7 +22,8 @@
   "agent_files": ".claude/agents/{role}.md",
   "launchd_prefix": "com.mishmeret",
   "state_dir": ".night",
-  "night": {"check_every": 1800, "you_idle": 900, "role_idle": 900, "landed_quiet": 120, "poll": 60, "context_limit": 200000, "gap": 5},
+  "night": {"check_every": 1800, "you_idle": 900, "role_idle": 900, "landed_quiet": 120, "poll": 60, "context_limit": 200000, "gap": 5,
+            "finish_command": "/finish", "finish_exit_command": "/finish-and-exit"},
   "sizes": {"warn_percent": 80, "files": {
     "notes/BRIEF-mishmeret-builder.md": [30000, "notes/LOG.md, under a dated heading"],
     "LESSONS.md": [25000, "a new lesson file, by the reviewer's word"]
