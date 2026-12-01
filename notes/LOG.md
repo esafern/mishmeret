@@ -365,6 +365,11 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       without tmux: Claude Code's `--bg`, `attach`, `logs` and `stop`, with no script-side send; pi's RPC mode and its
       extension's sendUserMessage; WezTerm, built but unmeasured off macOS, whose watch also cannot open a window.
       Recommended as a plan with a measure, after this lands.
+    * **[15:45]** girsa-operator: MERGED, main ca9c9ea to e1eb699 by fast-forward. The reviewer's word, typed in its
+      pane: "push and pin when ready" (and "bump girsa's pin too when ready"). The pin's worktree .pins/5e1a1f8 made.
+      Mishmeret's own bump d863cc4 (5a661b7 to 5e1a1f8; suite 235) and Girsa's efd84b648 (e143bbb to 5e1a1f8) are with
+      girsa-verifier (#3809). After its word: the own bump merged, Mishmeret pushed, Girsa's landed, and the watch's
+      next due pass read. Read from git: main e1eb699, origin/main ca9c9ea.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
