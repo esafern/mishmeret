@@ -52,3 +52,44 @@ refused. The first project's rule leaves a plan first committed before it unread
 own line. In the scratch clone, `--plan notes/NO-SUCH.md` did this. land.py's `named_plan` checks the plan at HEAD
 first, so only a run by hand meets it. The first project reads the plan as landed, at the range's end
 (check_lane.py:339). `git show <end>:<plan>` would give both that and a failure line of the check's own.
+
+# The build's check, at `builder-lane-range` 7ab6929 (code d1138dd)
+
+mishmeret-verifier, 2026-12-01 20:54. The build's check, once, at its final commit.
+
+**Verdict: VERIFIED, LANDED-READY.** One NOTE.
+
+- **The suite**, as the builder's brief runs it, on a `git archive` copy of 7ab6929, with
+  `~/work/sefer-digitization-pipeline/venv/bin/python`: 239 passed, none skipped.
+- **The mutations, each alone** (`tests/test_own_project.py -k lane_check`), all RED:
+  - the range ignored (`diff --cached` always): RED, "1 path in" with `.claude/settings.json` read;
+  - the plan's failure taken out: RED, `## Files` first gives rc 0;
+  - NIT 1's `try`/`except` taken out: RED, a traceback;
+  - `--because` taken out of the no-value refusal: RED, the refusal test's `('--because',)`, 1 not 2.
+- **The case, run.** A scratch clone of main 9d2ee4f with worktrees on both branches, a scratch Board and the
+  roster copied in (deleted after).
+  - The builder's landing, its steps by hand. I can't run land.py as mishmeret-builder: `session_refusal` and the
+    guard. The rebase onto 9d2ee4f is clean. Each of the 4 commits without the words gives rc 0 (`unworded()`'s
+    call). The range with `--because "start the lane check piece" --plan notes/PLAN-LANE-RANGE.md` gives PASS, with
+    `.claude/lane_check.py` on the reviewer's word. The gate (`tests/`) on the rebased tree: 239 passed.
+  - Then scratch main was fast-forwarded to it, and `land.py land mishmeret-verifier notes` ran as this role. It
+    gave rc 0, "4 paths in 6d80bd69..HEAD", PASS (the roster was read), "LANDED 6d80bd69..3b0144df", all 7 of this
+    role's commits.
+- **The plan's by-hand measures**, at the build, each as the plan says. f127816: PASS. f8e09c7: FAIL, four
+  `.claude/` paths. d863cc4..3012e05 with `--because` and `--plan`: PASS. This role's work with `--doc-only`: PASS.
+  `--plan notes/LOG.md`: FAIL, "none". `--plan notes/NO-SUCH.md`: FAIL, "cannot be read (No such file or
+  directory)", rc 1, no traceback. `--range` with no value: exit 2.
+- **The review's findings.** NIT 1 was taken and is tested. NOTE 1 was taken as the rule's cost: the builder's
+  choice, written in the plan.
+- **Not run**: land.py's own landing as mishmeret-builder, its Board hold and its frozen-copy gate. These parts of
+  land.py at the pin are unchanged. Their lane check calls are the ones run above.
+
+## NOTE 1 - pytest is on the brief's Python here
+
+d1138dd's message and the log say pytest and playwright are gone from the machine's Pythons. That held for the
+Pythons the builder named: `/opt/homebrew/bin/python3` (3.15.2) and `/usr/bin/python3` (3.9.6) have neither. It does
+not hold for the brief's Python. In this session at 20:53, `~/work/sefer-digitization-pipeline/venv/bin/python -m
+pytest --version` gave "pytest 9.2.0". playwright imports there too (both site-packages folders are dated Nov 22). The
+suite there ran 239, with no browser test skipped. A landing gate run through a scratch venv without playwright skips
+the Board's 7 browser tests. Land through the brief's Python. If it fails to import pytest in the builder's pane, the
+two sessions differ, and that is worth tracing.

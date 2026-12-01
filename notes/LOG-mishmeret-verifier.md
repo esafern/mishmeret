@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V07.** 2026-12-01 20:54 - the lane-range build's check, at `builder-lane-range` 7ab6929 (code d1138dd): VERIFIED,
+  LANDED-READY (notes/reviews/lane-range-2026-12-01.md, its second part).
+  - The suite: 239 passed. Mutations: 4 RED (the builder's 2 and 2 of mine: NIT 1's except, `--because` no-value).
+  - The case, in a scratch clone. The builder's landing steps by hand gave rc 0 and the gate 239. Then
+    `land.py land mishmeret-verifier notes` gave rc 0, all 7 commits landed.
+  - NOTE 1: the brief's Python has pytest 9.2.0 and playwright here.
+  - Scratch: `<scratchpad>/lb/` (tree, m1-m4, clone, wtb, wtv, board).
+  - Sent to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V06.** 2026-12-01 17:13 - the plan's review of notes/PLAN-LANE-RANGE.md, at `builder-lane-range` 1ce8dd9: READY
   (notes/reviews/lane-range-2026-12-01.md).
   - The case was run: in a scratch clone, `land.py land mishmeret-verifier notes` was REFUSED, rc 2. With the
