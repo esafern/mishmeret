@@ -240,12 +240,16 @@ if [ "$MODE" = "--watch" ]; then
     # A FINISH GOES ONLY TO THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md; mishmeret-verifier's MEDIUM 1):
     # the pane whose shell is its claude's parent (pane_of, as the night run finds it) and tagged for it. Else it runs
     # elsewhere - its own terminal, or its pane back at its shell or holding another session: no pane made, nothing
-    # typed, said and notified once a session, as the night run does (before: a pane made, a line each minute)
+    # typed, said and notified once a session, as the night run does (before: a pane made, a line each minute).
+    # Its session read once here (pane_of's rule on that one read). Found in no pane and no session read - gone since
+    # due() read it (ended, or `claude agents` failed: "absent - -") - is not elsewhere: said, nothing done, no
+    # notification or mark (mishmeret-verifier's LOW 1 on be87822)
     if [ "$what" = "finish" ]; then
-      pane=$(pane_of "$role")
+      read -r _ sid pid < <(role_info "$role")
+      pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
       if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then
-        sid=$(role_info "$role" | cut -d' ' -f2)
-        [ "$sid" != "-" ] && [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
+        if [ "${sid:--}" = "-" ]; then say "the watch: due its finish ($why), but its session could not be read - nothing done"; continue; fi
+        [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
         echo "$sid" > "$MM_STATE_DIR/$role.elsewhere-said"
         say "the watch: due its finish ($why), but it runs outside the pane agents.sh gave it - nothing typed; finish it where it runs"
         alert "$role: due its finish ($why), but it runs outside its pane - finish it where it runs" "$MM_PROJECT: the watch"

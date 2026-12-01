@@ -941,7 +941,8 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
                                   "the morning start", "the first start", "no python named", "no session, no TERM",
                                   "its finish typed already", "its session lost at its finish", "outside its pane",
-                                  "its pane at its shell", "another session in its pane", "in another role's pane"])
+                                  "its pane at its shell", "another session in its pane", "in another role's pane",
+                                  "its session gone at its finish"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -972,7 +973,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     elsewhere = ("outside its pane", "its pane at its shell", "another session in its pane", "in another role's pane")
     if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
-                "its session lost at its finish") + elsewhere:
+                "its session lost at its finish", "its session gone at its finish") + elsewhere:
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
                      "source": "startup", "limit": 60})
         (tx / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration", "timestamp": at(10)}) + "\n",
@@ -1024,11 +1025,13 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
                      f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
                      "esac",
              "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": f"echo \"$*\" >> '{alerted}'"}
-    if case == "its session lost at its finish":  # board.py due's call lists it with its session; role_info's, without
-        first = tmp_path / "claude-asked"         # (`--all`, the means' refresh, answered as before)
+    if case in ("its session lost at its finish", "its session gone at its finish"):
+        # board.py due's call lists it with its session; role_info's, without it - or, gone, without the role
+        # (mishmeret-verifier's LOW 1 on be87822: ended, or `claude agents` failed); `--all`, the means' refresh, as before
+        first, later = tmp_path / "claude-asked", [] if case == "its session gone at its finish" else \
+            [dict(r, sessionId=None) for r in live]
         stubs["claude"] = (f"case \"$*\" in *--all*) echo '{json.dumps(live)}' ;; *) if [ -e '{first}' ]; then "
-                           f"echo '{json.dumps([dict(r, sessionId=None) for r in live])}'; "
-                           f"else touch '{first}'; echo '{json.dumps(live)}'; fi ;; esac")
+                           f"echo '{json.dumps(later)}'; else touch '{first}'; echo '{json.dumps(live)}'; fi ;; esac")
     (tmp_path / "bin").mkdir()
     for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
@@ -1067,6 +1070,11 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
             (sent, log)
     elif case == "words in its prompt":
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
+    elif case == "its session gone at its finish":   # not "elsewhere": said, nothing done, no notification, no mark
+        assert sent == [] and not made.exists() and not alerted.exists(), (sent, made.exists(), alerted.exists())
+        assert log.count("\n") == 1 and \
+            "ex-operator: the watch: due its finish (idle 10 min), but its session could not be read - nothing done" in log, log
+        assert not (state / "ex-operator.elsewhere-said").exists()
     elif case in elsewhere:   # no pane made, nothing typed, said and notified once a session
         assert out.returncode == 0 and sent == [] and not made.exists(), (sent, made.exists() and made.read_text())
         assert log.count("ex-operator: the watch: due its finish (idle 10 min), but it runs outside the pane agents.sh "
