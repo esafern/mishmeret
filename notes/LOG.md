@@ -391,6 +391,9 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       copies (the scratchpad's own/): the watch without the keys "nothing typed", with them `/finish-and-exit` typed
       into %5; the hook through the shim, with a pane, /clear and /exit typed, without one nothing. SENT
       mishmeret-verifier the plan for its review.
+    * girsa-operator, on #3810: Mishmeret's own pin bump d863cc4 merged and pushed (origin/main ca9c9ea to d863cc4).
+      Girsa's pin bump landed (ed2496ee6, e143bbb to 5e1a1f8). The 8451 Board restarted (#3805 NOTE 1 closed). The
+      "mishmeret" tmux session exists since the watch's 15:49:22 pass.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
