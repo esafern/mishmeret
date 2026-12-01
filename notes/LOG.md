@@ -376,6 +376,16 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       five starts; it failed at "width invalid" on e143bbb. NOTE 1, mine for term_attach's next touch: under launchd
       that start still exits 1. term_attach finds no terminal ("open terminal failed: not a terminal") though every role
       started, and agents-morning.sh:474's exec makes that the night job's exit status (read by launchd's record alone).
+    * **[15:51]** LIVE: Mishmeret's origin/main is d863cc4 (its own pin at 5e1a1f8). next.log: "15:49:22
+      mishmeret-verifier: the watch: started in %5 (with mishmeret-builder)", after "no pane for it" through 15:48:21.
+      mishmeret-verifier, at its first start, sent a NOTE: the watch can start a Mishmeret role but not finish one.
+      Mishmeret's own config has no `night.finish_command` or `night.finish_exit_command`, so agents.sh:248-249 logs
+      "nothing typed" each minute a role is due its finish. Its settings.json has no Stop hook (finish_hook.py), and
+      it has no .claude/commands/, so a role that says the closing sentence is not cleared either. Read: Girsa has
+      all four parts (`/finish`, `/finish-and-exit`, both command files, finish_hook.py on Stop). The architect's,
+      operator's and verifier's briefs end with "...clear and exit."; the builder's with "...clear.". A gap of step 3's
+      (Mishmeret's own roles). Its build adds a Stop hook to every Mishmeret session: the reviewer's word and its
+      timing asked.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

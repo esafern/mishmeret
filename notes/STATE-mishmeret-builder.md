@@ -36,7 +36,11 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
-1. The fix's landing. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made
+0. MISHMERET'S OWN FINISH (mishmeret-verifier's NOTE, 15:51): the watch started mishmeret-verifier live (15:49:22)
+   but can finish no Mishmeret role. Its config has no `night.finish_command` or `night.finish_exit_command`, its
+   settings.json no Stop hook, and it has no .claude/commands/. Girsa has all four. Step 3's gap; it waits on the
+   reviewer's word and timing (a Stop hook on every Mishmeret session).
+1. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made
    and nothing typed, a next.log line each minute - this role's own sessions run outside tmux: reached after 2 hours
    idle; girsa-verifier #3801 agrees it is its own piece). The plan's close in its head (each step's landing).
 2. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. The move to the names. Answered, not
