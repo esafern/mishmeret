@@ -342,6 +342,15 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       Mishmeret's 23 transcripts, 0 changed; the suite 233. Its NOTE 1, girsa-operator's: the 8451 Board server runs
       19a2145's code until restarted. Read from git: origin/main 3bde45c (pushed), main ca9c9ea (the pin, not pushed);
       launchctl lists no agents-watch - its reinstall waits on the reviewer's word.
+    * girsa-operator, a FINDING: main ca9c9ea pushed and the watch installed at 15:17 on the reviewer's "3. go". Its
+      first good pass, 15:18:08, logged "mishmeret-verifier: the watch: no pane for it - nothing done", with watch.err
+      showing "tput: No value for $TERM" twice, then "width invalid". The cause is term.sh's term_new: launchd sets no
+      TERM, so `-x "$(tput cols)"` came out empty. No "mishmeret" tmux session exists, so no role could start. The
+      watch is left installed (nothing typed); its removal is the reviewer's word.
+      THE FIX on `builder-watch-size` (from 0ae4a12): `tput cols 2>/dev/null || echo 200` (lines: 50). TEST: the watch's
+      case "no session, no TERM", with a tmux stub that refuses a size not a number: RED with the fix out (the live
+      three lines). The suite 234. MEASURED on a private tmux 3.8 server with no TERM: old "width invalid", new 200x50.
+      COMMITTED 09d9dbe. **[15:23]** SENT girsa-verifier its check.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
