@@ -127,6 +127,29 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
     assert out.returncode == 1 and "run this from a WezTerm window" in out.stderr and made == [], out.stderr
 
 
+def test_a_new_tmux_session_is_its_terminals_size_or_a_fixed_one_with_no_terminal(tmp_path):
+    """term_new's detached session: the size of the terminal it runs from (`bash agents.sh`), tput reading it through
+    stderr, its stdout a pipe inside $(...); 200x50 with no TERM, as launchd runs the watch (the log's M32: tmux refused
+    `-x ""`). girsa-verifier's LOW 1 on 09d9dbe: tput's stderr sent to /dev/null read no terminal - 80x24."""
+    import fcntl
+    import pty
+    import struct
+    import termios
+    run = lambda env, err: subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; term_new ex /d'], env=env, stdout=subprocess.PIPE,
+                                          stderr=err, stdin=subprocess.DEVNULL, timeout=30)
+    master, slave = pty.openpty()
+    try:
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 150, 0, 0))     # rows, cols
+        run(dict(stubs(tmp_path), MM_TERMINAL="tmux", TERM="xterm"), slave)
+    finally:
+        os.close(slave)
+        os.close(master)
+    env = dict(stubs(tmp_path), MM_TERMINAL="tmux")
+    env.pop("TERM")
+    run(env, subprocess.DEVNULL)
+    assert [c[5:9] for c in calls(tmp_path)] == [["-x", "150", "-y", "40"], ["-x", "200", "-y", "50"]], calls(tmp_path)
+
+
 def test_wezterms_tags_are_its_sessions_file_begun_afresh_and_its_capture_joins_a_wrapped_line(tmp_path):
     """WezTerm keeps no option of a pane's own (the probe), so a pane's tags are lines of <state_dir>/panes-<session>.tsv,
     the latest of a key the one read; the file begun afresh by term_new and gone with the session (girsa-architect's
