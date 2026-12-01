@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""This project's lane check (its config's `land.lane_check`), run by `land.py commit` from the repository's top:
+"""This project's lane check (its config's `land.lane_check`), run by `land.py commit` and `land.py land` from the
+repository's top:
 
-    python3 .claude/lane_check.py ROLE [--doc-only] [--because WORDS]
+    python3 .claude/lane_check.py ROLE [--doc-only] [--because WORDS] [--range A..B] [--plan PLAN]
 
-Fails (exit 1) on a staged path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
+`--range`, a landing's commits (land.py land: the range, and each commit for its `--because` words), read as the staged
+paths are; without it, the staged paths. `--plan`, the builder's code landing: fails when the plan's first `##` section
+is not `## The case` (the builder's brief). Each role lands its own work (notes/PLAN-LANE-RANGE.md: until this took
+`--range`, no role here could).
+
+Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
 the reviewer's words the commit message then carries; on a path not a `.md` under `--doc-only`; and, on every commit,
 whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or address from
 the local roster, or this machine's home folder - counted by file, the text never shown - and on a line of the commit's
 message so holding one, the file land.py names in MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset,
 no message is read). The roster is
 `.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}}, a Girsa roster's
-shape); without it the names go unchecked and the report says so. `--range` and `--plan` are refused (exit 2): no one
-runs `land.py land` here; the operator merges."""
+shape); without it the names go unchecked and the report says so. An option with no value is refused (exit 2)."""
 import fnmatch
 import json
 import os
@@ -53,15 +58,26 @@ def forbidden():
 
 
 def main(argv):
-    if not argv or argv[0].startswith("-") or any(a in ("--range", "--plan") for a in argv):
+    value = lambda flag: argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else None
+    if not argv or argv[0].startswith("-") or any(f in argv and not value(f) for f in ("--range", "--plan", "--because")):
         print(__doc__.strip(), file=sys.stderr)
         return 2
-    role, doc_only = argv[0], "--doc-only" in argv
-    because = argv[argv.index("--because") + 1] if "--because" in argv else None
+    role, doc_only, because, rng, plan = argv[0], "--doc-only" in argv, value("--because"), value("--range"), value("--plan")
+    diff = ["diff", rng] if rng else ["diff", "--cached"]     # a landing's commits, or a commit's staged paths
     with open(os.path.join(HERE, "lanes.txt"), encoding="utf-8") as fh:
         rows = [tuple(line.split()) for line in fh if line.strip() and not line.startswith("#")]
-    names = sorted(set(git("diff", "--cached", "--name-only", "--no-renames").split("\n")) - {""})
-    out, failed = [f"lane check, {role}: {len(names)} path{'s' * (len(names) != 1)} staged"], False
+    names = sorted(set(git(*diff, "--name-only", "--no-renames").split("\n")) - {""})
+    out, failed = [f"lane check, {role}: {len(names)} path{'s' * (len(names) != 1)} {f'in {rng}' if rng else 'staged'}"], False
+    if plan:     # the builder's brief: a piece's plan opens with `## The case`
+        try:
+            with open(plan, encoding="utf-8") as fh:
+                first = next((line.strip() for line in fh if line.startswith("## ")), None)
+            why = None if first == "## The case" else f"its first section is {first or 'none'}, not `## The case`"
+        except OSError as e:     # a run by hand (land.py names a plan it found): the check's own line, no traceback
+            why = f"cannot be read ({e.strerror})"
+        if why:
+            out.append(f"  THE PLAN {plan}: {why}")
+            failed = True
     for p in names:
         if not lane(role, p, rows):
             said = f", ON THE REVIEWER'S WORD ({because})" if because else ""
@@ -73,7 +89,7 @@ def main(argv):
     pattern, why = forbidden()
     carries = lambda line: [a for a in PERSONAL_ADDRESS.findall(line) if not NOT_PERSONAL.search(a)] or pattern.search(line)
     added, path, hunk = {}, None, False
-    for line in git("diff", "--cached", "-U0", "--no-color", "--no-renames").splitlines():
+    for line in git(*diff, "-U0", "--no-color", "--no-renames").splitlines():
         # a "+++ " line is a header only before the file's first @@: an added line "++ x" reads "+++ x" too, and was
         # left unscanned, the file's next lines filed under it (notes/PLAN-KNOWN-GAPS.md, item 9)
         if line.startswith("diff --git "):

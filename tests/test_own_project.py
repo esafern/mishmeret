@@ -189,8 +189,42 @@ def test_the_lane_check_keeps_claude_from_the_builder_and_takes_the_reviewers_wo
     assert rc == 1 and "OUTSIDE THE LANE: .claude/settings.json" in out
     rc, out = check("mishmeret-builder", "--because", "A - yes")
     assert rc == 0 and "ON THE REVIEWER'S WORD (A - yes): .claude/settings.json" in out
-    for refused in (("--range", "a..b"), ("--plan", "p.md"), ()):
+    for refused in (("--range",), ("--plan",), ("--because",), ()):      # an option with no value
         assert check(*(("mishmeret-builder",) if refused else ()) + refused)[0] == 2, refused
+
+
+def test_the_lane_check_reads_a_landings_range_and_its_plans_case(staged):
+    """notes/PLAN-LANE-RANGE.md: land.py's landing runs the lane check on its range (`--range`) and, for the builder's
+    code, its plan (`--plan`) - both refused here before, so no role here could land (the log's M32, 16:27). A range
+    is read as the staged paths are - its lanes, `--doc-only`, `--because`, the scan of its added lines - and nothing
+    staged counts; the plan's first section must be `## The case`."""
+    stage, check, top = staged
+    git = lambda *a: subprocess.run(["git", "-C", str(top), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                                    check=True, capture_output=True, text=True).stdout.strip()
+    commit = lambda: git("commit", "-qm", "c")
+    git("commit", "-qm", "base", "--allow-empty")
+    base = git("rev-parse", "HEAD")
+    stage("notes/reviews/r.md")
+    commit()
+    one = f"{base}..{git('rev-parse', 'HEAD')}"
+    stage(".claude/settings.json")                        # staged, not in the range: not read
+    rc, out = check("mishmeret-verifier", "--doc-only", "--range", one)
+    assert rc == 0 and "1 path in" in out and "settings" not in out, out
+    commit()
+    rc, out = check("mishmeret-verifier", "--doc-only", "--range", f"{base}..HEAD")
+    assert rc == 1 and "OUTSIDE THE LANE: .claude/settings.json" in out and "NOT A DOCUMENT" in out, out
+    rc, out = check("mishmeret-builder", "--range", f"{base}..HEAD", "--because", "A - yes")
+    assert rc == 0 and "ON THE REVIEWER'S WORD (A - yes): .claude/settings.json" in out, out
+    stage("notes/home.md", f"see {os.path.expanduser('~')}/x\n")
+    commit()
+    rc, out = check("mishmeret-builder", "--range", "HEAD^..HEAD")
+    assert rc == 1 and "notes/home.md: 1 added line carries" in out, out
+    for first, want in (("## The case\n\nx\n\n## Files\n", 0), ("## Files\n\n## The case\n", 1), ("no section\n", 1)):
+        (top / "plan.md").write_text("# P\n\n" + first, encoding="utf-8")
+        rc, out = check("mishmeret-builder", "--range", one, "--plan", "plan.md")
+        assert rc == want and (want == 0 or "not `## The case`" in out), (first, out)
+    rc, out = check("mishmeret-builder", "--range", one, "--plan", "no-such.md")    # mishmeret-verifier's NIT 1
+    assert rc == 1 and "THE PLAN no-such.md: cannot be read" in out and "Traceback" not in out, out
 
 
 def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folder(staged):
