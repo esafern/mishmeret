@@ -248,7 +248,8 @@ UI steward.
 `agents.sh --watch`, which launchd runs every minute once `bash agents-morning.sh --install-watch` is run, acts on
 `board.py due`. A role not running is started in its pane when new work has come for it since its last start - a
 Board message not acted on, or an answer to an item it asked - or when its `with` role runs. A running role is
-finished - typed the project's `night.finish_exit_command`, only into an empty prompt - when `claude agents` lists it
+finished - typed the project's `night.finish_exit_command`, only into an empty prompt and once a session (a finish
+that did not end with its sentence leaves the role up for the reviewer, a next.log line each pass) - when `claude agents` lists it
 idle, no message to it is unacted, and either it has been idle its limit since its last turn that was not a keep-alive's
 answer (a message whose first word is `KEEPALIVE`), or it was started for its `with` role and that role is not running.
 While its `with` role runs, its own limit does not finish it. Every start, the watch's, `--next`'s and `bash agents.sh

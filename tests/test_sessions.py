@@ -939,7 +939,8 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
 
 @pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
-                                  "the morning start", "the first start", "no python named", "no session, no TERM"])
+                                  "the morning start", "the first start", "no python named", "no session, no TERM",
+                                  "its finish typed already"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -968,7 +969,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
                 "no python named", "no session, no TERM"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
-    if case in ("idle its limit", "words in its prompt", "a night run going"):
+    if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already"):
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
                      "source": "startup", "limit": 60})
         (tx / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration", "timestamp": at(10)}) + "\n",
@@ -977,6 +978,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     (board / "board.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     if case == "started ten minutes ago":
         (state / "ex-architect.next-started").touch()
+    if case == "its finish typed already":    # in this session (o1): its finish did not end with its sentence
+        (state / "ex-operator.finish-typed").write_text("o1\n", encoding="utf-8")
     lock = state / "night" / "2030-01-01" / ".running"
     if case == "a night run going":
         lock.mkdir(parents=True)
@@ -1035,6 +1038,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         assert sent == [] and "due a start (message #1), but its pane is not at its shell - nothing typed" in log, log
     elif case == "idle its limit":
         assert sent == ["-t %2 /done-and-out Enter"] and "ex-operator: the watch: its finish typed (idle 10 min)" in log, (sent, log)
+        assert (state / "ex-operator.finish-typed").read_text(encoding="utf-8") == "o1\n"    # once a session
+    elif case == "its finish typed already":
+        assert sent == [] and "due its finish (idle 10 min), but it was typed in this session already - not typed again" \
+            in log, (sent, log)
     elif case == "words in its prompt":
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
     elif case == "by name":

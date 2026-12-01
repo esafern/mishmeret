@@ -247,10 +247,15 @@ if [ "$MODE" = "--watch" ]; then
       esac
     elif [ -z "${MM_NIGHT_FINISH_EXIT_COMMAND:-}" ]; then
       say "the watch: due its finish ($why), but the config names no night.finish_exit_command - nothing typed"
+    # ONCE A SESSION (mishmeret-verifier's MEDIUM 1, notes/PLAN-OWN-FINISH.md): a finish that did not end with its
+    # sentence leaves the role idle and due - typed again each pass, it would be asked to finish every minute
+    elif sid=$(role_info "$role" | cut -d' ' -f2); [ "$sid" != "-" ] && [ "$(cat "$MM_STATE_DIR/$role.finish-typed" 2>/dev/null)" = "$sid" ]; then
+      say "the watch: due its finish ($why), but it was typed in this session already - not typed again"
     elif [ -n "$(in_prompt)" ]; then      # words standing there, or no prompt found: the next pass looks again
       say "the watch: due its finish ($why), but its prompt is not empty - nothing typed"
     else
-      term_send "$pane" "$MM_NIGHT_FINISH_EXIT_COMMAND" && say "the watch: its finish typed ($why)"
+      term_send "$pane" "$MM_NIGHT_FINISH_EXIT_COMMAND" && echo "$sid" > "$MM_STATE_DIR/$role.finish-typed" &&
+        say "the watch: its finish typed ($why)"
     fi
   done < "$MM_STATE_DIR/due.txt"
   exit 0
