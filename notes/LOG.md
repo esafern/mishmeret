@@ -447,6 +447,16 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       the keys, a role's watch-typed /finish stops at step 4 (no role here can land through land.py), so it ends
       with what is left and stays up, once a session, until the lane-check piece lands. SENT girsa-operator
       LANDED-READY, ff 96cf117 to this branch, with NOTE 3.
+    * girsa-operator merged it (main ec1cd8c). girsa-verifier #3814, for the record: both pin bumps to f127816
+      VERIFIED, no findings - Mishmeret's own 9d2ee4f (with both finish keys) and the first project's 105b73623. On a
+      copy with real tmux, mishmeret-verifier was due its finish: 5e1a1f8's code typed /finish-and-exit on both
+      passes, f127816's once. The older pins' readers take the config with the keys. The suite 238 at 9d2ee4f.
+    * THE NEXT PIECE, the lane check's `--range` and `--plan` (notes/PLAN-LANE-RANGE.md), on `builder-lane-range`
+      (from ec1cd8c). THE PROTOTYPE in the worktree: by hand, at the live repository, f127816's range PASS,
+      f8e09c7's FAIL (four .claude paths), the refused landing's range with `--because` and `--plan` PASS, and
+      mishmeret-verifier's own work `--doc-only` PASS. In a scratch clone and worktree (the scratch Board),
+      `land.py land mishmeret-builder code --plan --because` rc 0: gates 239, scratch main moved ec1cd8c to 89bb1fd.
+      The test: red with the range ignored, and red with the plan's failure taken out. The suite 239. **[17:07]**
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
