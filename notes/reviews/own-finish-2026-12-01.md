@@ -81,3 +81,66 @@ ahead", but neither the plan nor LOG.md at 726267d says where it was given. Mish
 
 The test should take each closing sentence from `role_usage.CLOSING`, the rule's one home that finish_hook reads, and
 not from a typed copy.
+
+# The build's check, once, at its final commit
+
+mishmeret-verifier, 2026-12-01 16:17, on `builder-own-finish` b53635b (on main d863cc4): code f127816, `.claude/` and
+briefs f8e09c7.
+
+**Verdict: VERIFIED, LANDED-READY.** One LOW and two NOTEs, none blocking. If LOW 1 is taken as a code round, that
+round comes back here once.
+
+## What was run
+
+All of it ran on copies: `git archive` of b53635b, and an APFS clone (`cp -c -R`) of it for each mutation.
+- **The suite**, as the builder's brief runs it, with `-p no:cacheprovider`: 237 collected (`--collect-only`), 237
+  passed, rc 0.
+- **The mutations**, each re-run alone:
+  - the builder's: the mark's check replaced by `false`. RED: `[its finish typed already]`.
+  - mine: the mark's write taken out. RED: `[idle its limit]`.
+  - mine: `.claude/commands/finish.md` removed from the project's own `.claude/`. RED: the own-finish test, on
+    `finish_missing(ROOT)`.
+  - mine: `[ "$sid" != "-" ] &&` taken out. GREEN, 12 passed (LOW 1).
+- **The measures, re-run.** The build's tree stood as the pin under a scratch `MISHMERET_DIR`, and parts.json was
+  empty, so the build's own shim and command files were used. measure.py gave the plan's four results.
+  repeat.py's two passes gave one `send-keys -t %5 /finish-and-exit Enter`. The second pass logged "due its finish
+  (mishmeret-builder is not running), but it was typed in this session already - not typed again", and the mark
+  holds `v1`.
+- **The case, run with Claude Code itself.** build/live.py ran a real `claude -p` (2.1.333, haiku, no tool) in a
+  scratch copy of the project: the build's `.claude/`, the keys on, a scratch Board, stub tmux and sleep first on
+  PATH, TMUX_PANE %5. With the reply ending in "The session is ready to clear and exit.", the stub tmux got
+  `send-keys -t %5 /clear Enter` and `/exit Enter`. With "Done." alone it got nothing. So Claude Code runs the new
+  Stop entry, through the shim, to agents.sh `--next`.
+  - Not measured: an interactive session, and whether a running session takes a new Stop hook. The plan names both.
+- **The answers.** (a) The verifier's and architect's briefs now say each role lands its own notes. The pin's land.py
+  `session_refusal` (:165-178) lets any role land from its own worktree. (b) The keys come in the operator's pin bump,
+  after the merge. (c) The finish is typed once a session. NOTE 1 is under "What it costs". NOTE 2's word is in
+  LOG.md at [15:56]. NIT 1: the test takes the sentences from `role_usage.CLOSING`.
+- **The added lines** hold no home path and no address (a grep of the diff's `+` lines).
+
+## LOW 1 - THE MUTATION THAT DID NOT FAIL: the `"-"` guard
+
+The watch tests do not see the guard, but the guard is not inert:
+- `role_info` prints a session of "-" for a role that `claude agents` does not list, or lists with no `sessionId`
+  (agents-lib.sh:36-44).
+- The watch reaches this branch only for a role that `board.py due` found live in its own `claude agents` call. So a
+  "-" there means the second call (role_info's) lost the session within the pass.
+- With the guard, such a pass types the finish and writes "-" as the mark.
+- Without the guard, a later such pass would find "-" equal to "-" and type nothing.
+
+What would settle it is either of:
+- a watch case where `claude agents` answers no session on role_info's call;
+- the session taken from `board.py due`'s own reading (one source, not two calls) and the guard dropped.
+
+## NOTE 1 - the builder's step 4
+
+finish.md's step 4 says "Your notes committed ... and landed from your worktree", then "A builder's piece in flight
+stays on its branch until it is VERIFIED". The builder's notes commits sit on the piece's branch: here 585790c and
+b53635b, "The log's M32", on `builder-own-finish`. Landing them would land the unverified piece, so the step cannot be
+done as written while a piece waits. The exemption could name the piece's branch, its notes commits included. The
+builder runs outside tmux today, so neither the watch nor the hook acts on it.
+
+## NOTE 2 - for the push's word on what each pinning project's bump brings
+
+The first project pins 5e1a1f8 with both finish keys set. It has `com.girsa.agents-night` installed and no watch
+(`launchctl list`). Its watch, once installed, would type a finish on every pass until its pin holds f127816.

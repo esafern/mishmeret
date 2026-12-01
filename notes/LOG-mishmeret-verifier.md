@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V03.** 2026-12-01 16:17 - the build's check of Mishmeret's own finish, at `builder-own-finish` b53635b:
+  VERIFIED, LANDED-READY (notes/reviews/own-finish-2026-12-01.md, its second part).
+  - The suite: 237 passed. The mutations: three RED, and one GREEN, the `"-"` guard (LOW 1).
+  - repeat.py on the build: one finish typed in two passes.
+  - A real `claude -p` (2.1.333) ran the new Stop entry: with the sentence, /clear and /exit to %5; without it,
+    nothing.
+  - NOTE 1: the builder's step 4 and its notes on the piece's branch. NOTE 2: the first project's watch needs
+    f127816.
+  - Scratch: `<scratchpad>/build/` (tree, m1-m4, mmb, live.py).
+  - The verdict went to mishmeret-builder by SendMessage. mishmeret-operator was not running, so no copy went to it.
+
 - **V02.** 2026-12-01 16:00 - the plan's review of notes/PLAN-OWN-FINISH.md, at `builder-own-finish` 726267d:
   READY ONCE REVISED (notes/reviews/own-finish-2026-12-01.md). The case occurs, and the measure re-ran on archive
   copies with the plan's four results. MEDIUM 1: the watch types `/finish-and-exit` again on every pass while the
