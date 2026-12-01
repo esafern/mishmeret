@@ -370,6 +370,12 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       Mishmeret's own bump d863cc4 (5a661b7 to 5e1a1f8; suite 235) and Girsa's efd84b648 (e143bbb to 5e1a1f8) are with
       girsa-verifier (#3809). After its word: the own bump merged, Mishmeret pushed, Girsa's landed, and the watch's
       next due pass read. Read from git: main e1eb699, origin/main ca9c9ea.
+    * girsa-verifier #3810: both pin bumps to 5e1a1f8 VERIFIED (d863cc4, efd84b648). On d863cc4's tree, the watch with
+      real tmux under launchd's environment started mishmeret-verifier in a 200x50 session ("width invalid" at the
+      current pin). The first project's night-run layout start, with no TERM, made its five panes on 5e1a1f8 and typed
+      five starts; it failed at "width invalid" on e143bbb. NOTE 1, mine for term_attach's next touch: under launchd
+      that start still exits 1. term_attach finds no terminal ("open terminal failed: not a terminal") though every role
+      started, and agents-morning.sh:474's exec makes that the night job's exit status (read by launchd's record alone).
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

@@ -54,6 +54,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   TMUX_PREFIX two copies. The piped-check rule misses `echo $(pytest | tail)`. A branch checked out nowhere is no one's.
 - In the ref hook: an operator's subagent has its rights; a tag made on origin elsewhere fails a plain fetch; Linux,
   Windows and reftable unmeasured.
+- Under launchd the night run's layout start exits 1 though every role started: term_attach has no terminal, and
+  agents-morning.sh:474's exec makes that the job's exit status (#3810 NOTE 1), at term_attach's next touch.
 - An unreadable `claude agents` reads every started role "Gone". The page's list times are 12-hour with seconds
   (`when()`). A role live outside its pane cannot be finished by the watch. The watch has not run live with a real
   claude.
