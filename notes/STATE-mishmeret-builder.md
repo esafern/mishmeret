@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 8f6ee49; origin 7986a14)
+## Built, on main (main 7fea664; origin f37caea)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's
@@ -19,8 +19,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   mishmeret-verifier then landed its 8 commits as itself (b8b5d2d). Read from the repository's top: no pin bump.
   Pushed by mishmeret-operator on the reviewer's A (Board #1), 7986a14.
 - THE WATCH'S FINISH ONLY IN THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md): be87822 and LOW 1's a4a28cb,
-  VERIFIED at 7470a25 (mishmeret-verifier, b730e76), LANDED 8f6ee49. Live only at the pin: Mishmeret's own pin and
-  the push go to mishmeret-operator, each on the reviewer's word; the first project's pin to girsa-operator.
+  VERIFIED at 7470a25 (mishmeret-verifier, b730e76), LANDED 8f6ee49. Pushed (f37caea) and Mishmeret's own pin moved
+  to 8f6ee49 (main 7fea664, not pushed), each on the reviewer's A: LIVE. The first project's pin is girsa-operator's.
 
 ## Now
 

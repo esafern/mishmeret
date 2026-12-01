@@ -28,6 +28,9 @@ M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-
       record, the builder elsewhere, the rest each in its own pane, mishmeret-architect (not running) "could not be
       read". LANDED by land.py: "4 paths in b730e76..HEAD", gates 244 and 244, main 8f6ee49, released. It is live at the
       pin alone: SENT mishmeret-operator the LANDED (its own pin to 8f6ee49 and the push, each the reviewer's word).
+    * mishmeret-operator, each on the reviewer's A: Board #2, pushed 7986a14..f37caea (ls-remote f37caea); Board #3,
+      Mishmeret's own pin f127816 to 8f6ee49, landed at main 7fea664 (`mishmeret_commit` read there). LIVE from the
+      watch's next pass. 7fea664 not pushed.
 
 M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSHIPS.md)]**
     * **[17:29]** A new session, under the matcher `*` (the pin 84ea383, main 16737c3). ListAgents: girsa-architect,
