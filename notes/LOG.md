@@ -457,6 +457,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       mishmeret-verifier's own work `--doc-only` PASS. In a scratch clone and worktree (the scratch Board),
       `land.py land mishmeret-builder code --plan --because` rc 0: gates 239, scratch main moved ec1cd8c to 89bb1fd.
       The test: red with the range ignored, and red with the plan's failure taken out. The suite 239. **[17:07]**
+      SENT mishmeret-verifier the plan. Its REVIEW (08b0859 on its branch): READY. It ran the landing as itself on a
+      scratch clone: rc 2 on the live lane check, rc 0 with the prototype, its six commits landed in scratch.
+      NOTE 1: 2 of 35 plans open with no section; taken as the rule's cost. NIT 1: a missing `--plan` file raised a
+      traceback; taken, it now fails with "cannot be read". The reviewer was asked for words for the `.claude/` file.
+    * **[17:15]** girsa-operator: all four of #357 A done. Mishmeret's own pin bump 9d2ee4f (f127816 with both finish
+      keys) merged and pushed, origin/main 9d2ee4f. Girsa's pin landed (e0172025c, to f127816). The 8451 Board
+      restarted. When this session ends, the watch types /finish-and-exit into mishmeret-verifier once, and it stops
+      at finish.md step 4 until the lane-check piece lands.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
