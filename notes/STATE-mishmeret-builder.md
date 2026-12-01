@@ -18,8 +18,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   reviewed by mishmeret-verifier: READY ONCE REVISED (MEDIUM 1, NOTEs 1-2, NIT 1), and revised. CODE f127816: the
   watch types a finish once a session. Then the `.claude/` parts (the shim, the Stop entry, both command files, under
   "--because" with the reviewer's "yes go ahead"), the verifier's and architect's briefs (each lands its own notes),
-  and the test of the four parts. Next: mishmeret-verifier's check at the final commit; then the landing and
-  mishmeret-operator's pin bump to f127816, carrying the two finish keys in the same commit.
+  and the test of the four parts. VERIFIED (a8561d8, after one round, a7d4877). land.py's landing was REFUSED:
+  Mishmeret's own lane check refuses `--range`. On the reviewer's choice, LANDED-READY went to girsa-operator for an
+  ff merge. Then Mishmeret's own pin goes to f127816 with the two finish keys in the same commit, and Girsa's pin to
+  f127816 before any Girsa watch is installed (it already has both keys).
 - ASKED BY THE REVIEWER: sessions without tmux (Claude Code's `--bg`; pi's RPC mode and its extension; WezTerm, built
   but unmeasured off macOS). Recommended: a plan with a measure of `claude --bg`, after this piece.
 - WAITING ON THE REVIEWER'S OWN WORD, each: each project's `projects` entry (step 4's channel); step 5's second half -
@@ -32,6 +34,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
+0. A PIECE, the reviewer's choice (16:27): Mishmeret's own lane check takes land.py's `--range` and `--plan` (it
+   refuses both: "no one runs `land.py land` here; the operator merges"), so each role lands its own work as the
+   operator's brief, finish.md's step 4 and the verifier's and architect's briefs say. Until then, a role with notes
+   unlanded on its branch stops at /finish's step 4 and is not cleared. Before the no-tmux plan.
 1. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made and nothing typed,
    a next.log line each minute; girsa-verifier #3801 agrees it is its own piece). The relationships plan's close in
    its head (each step's landing).
