@@ -940,7 +940,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
 @pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
                                   "the morning start", "the first start", "no python named", "no session, no TERM",
-                                  "its finish typed already"])
+                                  "its finish typed already", "its session lost at its finish"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -969,7 +969,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
                 "no python named", "no session, no TERM"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
-    if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already"):
+    if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
+                "its session lost at its finish"):
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
                      "source": "startup", "limit": 60})
         (tx / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration", "timestamp": at(10)}) + "\n",
@@ -980,6 +981,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         (state / "ex-architect.next-started").touch()
     if case == "its finish typed already":    # in this session (o1): its finish did not end with its sentence
         (state / "ex-operator.finish-typed").write_text("o1\n", encoding="utf-8")
+    if case == "its session lost at its finish":  # the mark an earlier such pass wrote; no session is never the same one
+        (state / "ex-operator.finish-typed").write_text("-\n", encoding="utf-8")
     lock = state / "night" / "2030-01-01" / ".running"
     if case == "a night run going":
         lock.mkdir(parents=True)
@@ -1010,6 +1013,11 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
                      f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
                      "esac",
              "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": "exit 0"}
+    if case == "its session lost at its finish":  # board.py due's call lists it with its session; role_info's, without
+        first = tmp_path / "claude-asked"         # (`--all`, the means' refresh, answered as before)
+        stubs["claude"] = (f"case \"$*\" in *--all*) echo '{json.dumps(live)}' ;; *) if [ -e '{first}' ]; then "
+                           f"echo '{json.dumps([dict(r, sessionId=None) for r in live])}'; "
+                           f"else touch '{first}'; echo '{json.dumps(live)}'; fi ;; esac")
     (tmp_path / "bin").mkdir()
     for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
@@ -1042,6 +1050,9 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     elif case == "its finish typed already":
         assert sent == [] and "due its finish (idle 10 min), but it was typed in this session already - not typed again" \
             in log, (sent, log)
+    elif case == "its session lost at its finish":   # mishmeret-verifier's LOW 1 on b53635b: "-" names no session
+        assert sent == ["-t %2 /done-and-out Enter"] and "ex-operator: the watch: its finish typed (idle 10 min)" in log, \
+            (sent, log)
     elif case == "words in its prompt":
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
     elif case == "by name":

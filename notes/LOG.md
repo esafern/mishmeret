@@ -406,6 +406,18 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       parts (on the project's own `.claude/`, then six cases each breaking one part on a copy). The state was rewritten:
       at 6,120 bytes it failed the suite's 6,000-byte check (notes commits run no tests). The suite 237. **[16:09]**
       SENT mishmeret-verifier the build for its check.
+    * mishmeret-verifier's CHECK (its review's second part, 9aa1a10 on its branch): b53635b VERIFIED, LANDED-READY,
+      with LOW 1 and NOTEs 1-2. It ran the suite (237) and four mutations, and measure.py and repeat.py with the build
+      as the pin (one finish typed, then "typed in this session already"). WITH CLAUDE CODE ITSELF (`claude -p`
+      2.1.333 in a scratch copy, stub tmux, TMUX_PANE %5): a reply ending with the exit sentence got /clear and /exit
+      typed; "Done." alone, nothing. LOW 1: taking out the `"-"` guard left every test green (role_info answers "-"
+      when it loses the session within the pass). NOTE 1: finish.md's step 4 asked to land notes that sit on the
+      piece's branch. NOTE 2, for the push message: the first project pins 5e1a1f8 with both keys set. Its watch is
+      not installed, but once installed it would type a finish every pass until its pin holds f127816.
+      THE ROUND: the watch's case "its session lost at its finish" (role_info's call answers no session; the mark
+      "-" from an earlier such pass): RED with the guard taken out. The stub keys on `--all`, because the means'
+      refresh calls `claude agents --json --all` first. finish.md's step 4 now names the piece's branch, its notes
+      included. The suite 238. **[16:22]** SENT mishmeret-verifier the round.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

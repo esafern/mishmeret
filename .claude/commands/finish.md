@@ -32,7 +32,8 @@ file's size, what your log holds, what you land - is your brief's, `notes/BRIEF-
 4. **Check the work.** In your worktree: `git status --short` clean, or every remaining file accounted for. Your notes
    committed (`<a Python with pytest> .claude/land.py commit <your role> notes -F MSG FILES...`) and landed from your
    worktree (`land.py land <your role> notes`): a landing is its own role's (BRIEF-mishmeret-operator.md). A builder's
-   piece in flight stays on its branch until it is VERIFIED, named in its state. Every server you started was restarted
+   piece in flight stays on its branch until it is VERIFIED, the notes committed on that branch with it (landing them
+   would land the piece), named in its state. Every server you started was restarted
    after the last change to it or anything it imports, or stopped. Re-run, do not recall.
 
 5. **Rules and memory.** A correction the reviewer gave that should outlive this session goes into its ONE home in a
