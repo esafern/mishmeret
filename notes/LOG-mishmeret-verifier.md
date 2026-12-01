@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V10.** 2026-12-01 22:07 - the live-elsewhere round on LOW 1 and NIT 1, at `builder-live-elsewhere` 7470a25 (code
+  a4a28cb): VERIFIED, LANDED-READY, no findings.
+  - The suite: 244 passed. Six mutations, each alone, all RED (the new line, the tag rule, the pid's pane, the
+    alert, the mark, the old "-" guard).
+  - The round's lines on the live record: the builder elsewhere, 7 roles in their own panes.
+  - Scratch: `<scratchpad>/lr/`.
+  - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
+
 - **V09.** 2026-12-01 21:57 - the live-elsewhere build's check, at `builder-live-elsewhere` be87822: VERIFIED,
   LANDED-READY (notes/reviews/live-elsewhere-2026-12-01.md, its second part).
   - The suite: 243 passed. The builder's 4 mutations RED. Mine: the old "-" guard RED, the new one GREEN.

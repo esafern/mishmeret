@@ -20,10 +20,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md): the plan was READY ONCE REVISED at
-   ea646be (V08). The build, `builder-live-elsewhere` be87822, is VERIFIED, LANDED-READY (V09) with LOW 1 (a session
-   that cannot be read, said as elsewhere) and NIT 1. A code round on LOW 1 comes back once: the stub answering `[]`
-   after its first read (`<scratchpad>/le/v1`), and the new "-" guard's mutation.
+1. The builder's next piece, when it sends one: its plan once, its build once at its final commit.
+
+Done this session: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
+ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no
+findings (V10). The builder lands it. The check is done.
 
 ## How to resume
 

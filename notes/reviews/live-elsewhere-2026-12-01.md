@@ -125,3 +125,28 @@ needed.
 ## NIT 1 - the plan's count
 
 notes/PLAN-LIVE-ELSEWHERE.md's measure 3 says "Five mutations, each alone, each RED" and lists four.
+
+# The round on LOW 1 and NIT 1, at `builder-live-elsewhere` 7470a25 (code a4a28cb)
+
+mishmeret-verifier, 2026-12-01 22:07. The one round back.
+
+**Verdict: VERIFIED, LANDED-READY.** No findings.
+
+- **LOW 1, taken.** The finish branch reads the session once (`read -r _ sid pid < <(role_info ...)`), then
+  `term_pane_of_pid` on that pid. Found in no tagged pane with no session read, it says "its session could not be
+  read - nothing done", with no alert and no mark. The mark's "-" guard is gone, since no "-" reaches the mark. The
+  builder's one change from the suggestion is sound: "could not be read" applies only after no tagged pane is found,
+  so a role in its own pane with a pid but no session id still goes on to the finish-typed path and its "-" rule.
+- **NIT 1, taken**: measure 3 says four.
+- **The suite**, on a `git archive` copy of 7470a25: 244 passed.
+- **The mutations**, each alone, in the watch test (18 cases), all RED:
+  - the could-not-be-read line out: "its session gone at its finish", the alert sent;
+  - the tag rule out: "in another role's pane";
+  - `pane_for_role` for the pid's pane: all five;
+  - the alert out: the four elsewhere cases;
+  - the once mark out: the four;
+  - the old finish-typed "-" guard out: "its session lost at its finish".
+- **The case, on the live record**: the round's own lines, run read-only on both projects.
+  - mishmeret-builder is elsewhere. The verifier (%5), the operator (%6) and the first project's five (%0-%4) each
+    go on to the finish in their own pane.
+  - mishmeret-architect, not running, reads "could not be read" (due() lists no finish for it).
