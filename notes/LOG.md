@@ -440,6 +440,13 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       With no keys on my branch, the case passed. THE FIX on `builder-finish-keys` (from main 96cf117): (command,
       kind) pairs as a set, each checked. The test now runs every case with the config as is and with both keys set,
       as the bump sets them. RED with the dict put back: case 5 with the keys, as found. The suite 238. **[16:51]**
+      SENT mishmeret-verifier its check. **[16:57]** mishmeret-verifier (6ff5ec3 on its branch): 3883743 VERIFIED,
+      LANDED-READY. It reproduced girsa-operator's red on main with the keys, made the mutation red, and ran the suite
+      at 238 both as is and under the bump's config (pin f127816, both keys). It names its miss on b53635b: it ran
+      the test only without the keys, and read land.py's landing rule without running it. NOTE 3, for the bump: with
+      the keys, a role's watch-typed /finish stops at step 4 (no role here can land through land.py), so it ends
+      with what is left and stays up, once a session, until the lane-check piece lands. SENT girsa-operator
+      LANDED-READY, ff 96cf117 to this branch, with NOTE 3.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
