@@ -332,6 +332,16 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       e143bbb to 5a661b7 by fast-forward; then, each on the reviewer's word, Mishmeret's own pin to 5a661b7 and the
       watch installed again (its first pass starts mishmeret-verifier). ListAgents' note: girsa-operator is a new
       session under the name.
+    * **[00:14]** girsa-operator: MERGED, main e143bbb to 3bde45c by fast-forward (5a661b7 with b1f3b07 and 3bde45c),
+      the suite on main 233; read from git: main 3bde45c, origin/main e143bbb - not pushed. The push, Mishmeret's own
+      pin to 5a661b7 and the watch's reinstall go to the reviewer, each its own word. Its note: the first project's
+      `send` refuses mishmeret-builder as a role - no `projects` entry yet (step 4's channel waits on the reviewer).
+    * **[15:16]** girsa-verifier, for the record (its #3805 to girsa-operator): Mishmeret's own pin bump ca9c9ea
+      (19a2145 to 5a661b7, the pin line alone) VERIFIED - the watch's launchd job run on copies: at 3bde45c "line 238:
+      : command not found" and "board.py due failed", at ca9c9ea board.py due ran; rule 45 over 8,725 calls of
+      Mishmeret's 23 transcripts, 0 changed; the suite 233. Its NOTE 1, girsa-operator's: the 8451 Board server runs
+      19a2145's code until restarted. Read from git: origin/main 3bde45c (pushed), main ca9c9ea (the pin, not pushed);
+      launchctl lists no agents-watch - its reinstall waits on the reviewer's word.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad
