@@ -476,6 +476,10 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       its commits landed. Its NOTE 1: the 20:41 FINDING above is WRONG, and so is d1138dd's message, which repeats it.
       Nothing went missing. The brief :32 names the other project's venv Python, which has pytest 9.2.0 and
       playwright (read in this pane); /opt/homebrew's python3 never had either. Landing through the brief's Python.
+    * **[20:59]** LANDED by `land.py land mishmeret-builder code --plan --because`: rc 0, "4 paths in 9d2ee4f..HEAD",
+      the gate 239 on the worktree and 239 on the frozen copy, main 9d2ee4f to 6828805, released. mishmeret-verifier
+      then landed its 8 commits as itself (main b8b5d2d); main's two files are byte-identical to 7ab6929's (its
+      diff). origin/main is still 9d2ee4f: the push waits on the reviewer's word.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

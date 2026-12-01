@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main d863cc4, pushed)
+## Built, on main (main b8b5d2d; origin/main 9d2ee4f, the push waits on the reviewer's word)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's
@@ -12,16 +12,14 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - THE WATCH, live: the python fix 5a661b7 and the size fix 5e1a1f8 (a 200x50 session with no TERM). Both projects pin
   5e1a1f8. The watch is installed (15:17) and started mishmeret-verifier at 15:49:22 in the "mishmeret" session.
 
+- MISHMERET'S OWN FINISH (notes/PLAN-OWN-FINISH.md): f127816 and the `.claude/` parts, main 9d2ee4f by
+  girsa-operator's ff merge; both pins at f127816 with both finish keys.
+- MISHMERET'S OWN LANE CHECK TAKES `--range` AND `--plan` (notes/PLAN-LANE-RANGE.md): d1138dd, VERIFIED at 7ab6929
+  (mishmeret-verifier, 660be52), LANDED by land.py as this role, 6828805 - the first landing here through land.py.
+  mishmeret-verifier then landed its 8 commits as itself (b8b5d2d). Read from the repository's top: no pin bump.
+
 ## Now
 
-- THE PIECE, MISHMERET'S OWN FINISH (notes/PLAN-OWN-FINISH.md), on `builder-own-finish`. Its plan (726267d) was
-  reviewed by mishmeret-verifier: READY ONCE REVISED (MEDIUM 1, NOTEs 1-2, NIT 1), and revised. CODE f127816: the
-  watch types a finish once a session. Then the `.claude/` parts (the shim, the Stop entry, both command files, under
-  "--because" with the reviewer's "yes go ahead"), the verifier's and architect's briefs (each lands its own notes),
-  and the test of the four parts. VERIFIED (a8561d8, after one round, a7d4877). land.py's landing was REFUSED:
-  Mishmeret's own lane check refuses `--range`. On the reviewer's choice, LANDED-READY went to girsa-operator for an
-  ff merge. Then Mishmeret's own pin goes to f127816 with the two finish keys in the same commit, and Girsa's pin to
-  f127816 before any Girsa watch is installed (it already has both keys).
 - ASKED BY THE REVIEWER: sessions without tmux (Claude Code's `--bg`; pi's RPC mode and its extension; WezTerm, built
   but unmeasured off macOS). Recommended: a plan with a measure of `claude --bg`, after this piece.
 - WAITING ON THE REVIEWER'S OWN WORD, each: each project's `projects` entry (step 4's channel); step 5's second half -
@@ -34,10 +32,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order
 
-0. A PIECE, the reviewer's choice (16:27): Mishmeret's own lane check takes land.py's `--range` and `--plan` (it
-   refuses both: "no one runs `land.py land` here; the operator merges"), so each role lands its own work as the
-   operator's brief, finish.md's step 4 and the verifier's and architect's briefs say. Until then, a role with notes
-   unlanded on its branch stops at /finish's step 4 and is not cleared. Before the no-tmux plan.
+0. The push of main (b8b5d2d) to origin: the reviewer's word, and whose (girsa-operator pushed the last).
 1. A PIECE: the watch makes no pane for a role live outside its agents.sh pane (today one is made and nothing typed,
    a next.log line each minute; girsa-verifier #3801 agrees it is its own piece). The relationships plan's close in
    its head (each step's landing).
