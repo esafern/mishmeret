@@ -51,8 +51,9 @@ term_new() {   # session dir -> its first pane, made in dir; its id
     [ -n "${WEZTERM_UNIX_SOCKET:-}" ] || { echo "$(basename "$0"): the config's terminal is wezterm - run this from a WezTerm window, whose server the roles' panes are made in (none is started by a script)" >&2; exit 1; }
     mkdir -p "$MM_STATE_DIR" && : > "$(term_tags_file "$1")"
     wezterm cli --no-auto-start spawn --new-window --workspace "$1" --cwd "$2"
-  else
-    tmux new-session -d -s "$1" -x "$(tput cols)" -y "$(tput lines)" -c "$2" -P -F '#{pane_id}'
+  else   # launchd's watch has no TERM, so tput sizes nothing and tmux refuses -x "": a fixed size then (the log's M32)
+    tmux new-session -d -s "$1" -x "$(tput cols 2>/dev/null || echo 200)" -y "$(tput lines 2>/dev/null || echo 50)" \
+      -c "$2" -P -F '#{pane_id}'
   fi
 }
 

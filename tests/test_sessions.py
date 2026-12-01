@@ -939,7 +939,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
 
 @pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
-                                  "the morning start", "the first start", "no python named"])
+                                  "the morning start", "the first start", "no python named", "no session, no TERM"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -966,7 +966,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     rows = []
     live = []
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
-                "no python named"):
+                "no python named", "no session, no TERM"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     if case in ("idle its limit", "words in its prompt", "a night run going"):
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
@@ -995,8 +995,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     cmd_of = "".join(f"*{p}*) echo '{c}' ;; " for p, (r, c) in panes.items())
     prompt = r"\033[39m\342\235\257\302\240" + ("my half typed" if case == "words in its prompt" else r"\033[2mTry\033[0m") + r"\n"
     stubs = {"tmux": "case \"$1\" in\n"
-                     f" has-session) exit {1 if case == 'the first start' else 0} ;;\n"
-                     " new-session) echo '%1' ;;\n"
+                     f" has-session) exit {1 if case in ('the first start', 'no session, no TERM') else 0} ;;\n"
+                     # a size not a number refused, as tmux does ("width invalid")
+                     " new-session) while [ $# -gt 0 ]; do case \"$1\" in -x|-y) case \"$2\" in ''|*[!0-9]*)"
+                     " echo 'width invalid' >&2; exit 1 ;; esac ;; esac; shift; done; echo '%1' ;;\n"
                      f" list-panes) {listing};;\n"
                      f" show-options) case \"$*\" in {role_of} *@colour*) echo '#0891b2' ;; esac ;;\n"
                      f" display-message) case \"$*\" in {cmd_of} *) echo zsh ;; esac ;;\n"
@@ -1012,6 +1014,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     env = dict(os.environ, MISHMERET_CONFIG=str(tmp_path / ".claude" / "mishmeret.json"), MISHMERET_TRANSCRIPTS=str(tx),
                PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
     env.pop("MISHMERET_BOARD_DIR", None)
+    if case == "no session, no TERM":       # launchd's environment, the roles' session absent: the watch's live pass
+        env.pop("TERM", None)
     args = {"by name": ["ex-verifier"], "the morning start": [], "the first start": []}.get(case, ["--watch"])
     out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
                          capture_output=True, text=True, timeout=60)
@@ -1019,7 +1023,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
     start = lambda role, woken: (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM MISHMERET_WOKEN='{woken}' "
                                  f"claude --agent {role} --name {role}")
-    if case in ("a message starts it", "no python named"):
+    if case in ("a message starts it", "no python named", "no session, no TERM"):
         assert out.returncode == 0 and len(sent) == 1 and sent[0].startswith("-t %1 cd '") and \
             start("ex-architect", "message #1") in sent[0], (out.stderr, sent)
         assert "ex-architect: the watch: started in %1 (message #1)" in log and (state / "ex-architect.next-started").exists()
