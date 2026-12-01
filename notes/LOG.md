@@ -357,6 +357,14 @@ M32. **[2026-11-30, the projects' relationships: the plan (notes/PLAN-RELATIONSH
       exited 0, and `bash agents.sh` from a 150x40 terminal made an 80x24 session. My CHECK's "under a terminal, as
       before" did not hold. THE ROUND, 5e1a1f8: the redirect gone (its line). TEST: term_new under a 150x40 pty, and
       with no TERM. RED on 09d9dbe's line (80x24). The suite 235. **[15:35]** SENT girsa-verifier the round.
+    * **[15:41]** girsa-verifier #3808: 5042fa1 (code 5e1a1f8) VERIFIED, no findings. The watch on a private tmux
+      server with no TERM started mishmeret-verifier in a 200x50 session. Under a 150x40 pty: ca9c9ea 150x40, 13b8265
+      80x24, 5e1a1f8 150x40. The suite 235; each test red with term.sh from the earlier commits. Read: main ca9c9ea =
+      origin/main. SENT girsa-operator LANDED-READY: ca9c9ea to this branch by fast-forward; then, each on the
+      reviewer's word, the push and Mishmeret's own pin to 5e1a1f8. The reviewer asked whether sessions can talk
+      without tmux: Claude Code's `--bg`, `attach`, `logs` and `stop`, with no script-side send; pi's RPC mode and its
+      extension's sendUserMessage; WezTerm, built but unmeasured off macOS, whose watch also cannot open a window.
+      Recommended as a plan with a measure, after this lands.
 
 M31. **[2026-11-30, every tool through the guard: the plan's review (notes/PLAN-EVERY-TOOL.md)]**
     * **[09:44]** A new session; ListAgents shows girsa-verifier and girsa-architect live. The prototype's scratchpad

@@ -16,11 +16,14 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - Main e143bbb (pushed): steps 1-4 and step 5's first half (the guard's foreign rule widened); the first project pins
   e143bbb, nothing foreign in its config.
-- THE WATCH: installed on the reviewer's word (23:51), every pass failed - Mishmeret's config names no `python`, so
-  "$PY" was "" - removed on its word (00:03). THE FIX 5a661b7 (agents-lib.sh `PY="${MM_PYTHON:-python3}"`): VERIFIED
-  (#3801), merged and pushed (origin/main 3bde45c). Mishmeret's own pin to 5a661b7: ca9c9ea on main, VERIFIED (#3805),
-  not pushed. Left on the reviewer's word: that push; the watch installed again (its first pass starts
-  mishmeret-verifier, "with mishmeret-builder"). girsa-operator's: restart the 8451 Board server (#3805 NOTE 1).
+- THE WATCH: the python fix 5a661b7 and Mishmeret's own pin to it (ca9c9ea), each VERIFIED, are on main and pushed.
+  The watch was installed again at 15:17. Its passes log "no pane for it" while no "mishmeret" tmux session exists:
+  launchd sets no TERM, so tput gave no size. THE FIX, `builder-watch-size` 5042fa1 (code 5e1a1f8; a 200x50
+  fallback, tput's stderr kept), is VERIFIED (#3808) and LANDED-READY was sent. Each on the reviewer's word: the
+  push, then Mishmeret's own pin to 5e1a1f8. Its first pass after that makes the session and starts
+  mishmeret-verifier. girsa-operator's: restart the 8451 Board server (#3805 NOTE 1).
+- ASKED BY THE REVIEWER: sessions without tmux (Claude Code's `--bg`; pi's RPC mode and its extension; WezTerm, built
+  but unmeasured off macOS). Recommended as a plan with a measure of `claude --bg`, after this lands.
 - WAITING ON THE REVIEWER'S OWN WORD, each: each project's `projects` entry (step 4's channel); step 5's second half -
   the first project's config moving ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record
   newly refused, each a write there; the normalizer has no operator session yet, so its move is the reviewer's to
