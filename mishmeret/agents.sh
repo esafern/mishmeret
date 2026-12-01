@@ -237,7 +237,23 @@ if [ "$MODE" = "--watch" ]; then
   [ -z "$(going_run)" ] || exit 0
   "$PY" "$HERE/board.py" due > "$MM_STATE_DIR/due.txt" 2>> "$MM_STATE_DIR/next.log" || { say "the watch: board.py due failed"; exit 0; }
   while IFS=$'\t' read -r role what why; do
-    pane=$(pane_for_role "$role") || { say "the watch: no pane for it - nothing done"; continue; }
+    # A FINISH GOES ONLY TO THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md; mishmeret-verifier's MEDIUM 1):
+    # the pane whose shell is its claude's parent (pane_of, as the night run finds it) and tagged for it. Else it runs
+    # elsewhere - its own terminal, or its pane back at its shell or holding another session: no pane made, nothing
+    # typed, said and notified once a session, as the night run does (before: a pane made, a line each minute)
+    if [ "$what" = "finish" ]; then
+      pane=$(pane_of "$role")
+      if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then
+        sid=$(role_info "$role" | cut -d' ' -f2)
+        [ "$sid" != "-" ] && [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
+        echo "$sid" > "$MM_STATE_DIR/$role.elsewhere-said"
+        say "the watch: due its finish ($why), but it runs outside the pane agents.sh gave it - nothing typed; finish it where it runs"
+        alert "$role: due its finish ($why), but it runs outside its pane - finish it where it runs" "$MM_PROJECT: the watch"
+        continue
+      fi
+    else
+      pane=$(pane_for_role "$role") || { say "the watch: no pane for it - nothing done"; continue; }
+    fi
     if [ "$what" = "start" ]; then
       at_shell || { say "the watch: due a start ($why), but its pane is not at its shell - nothing typed"; continue; }
       start_bounded "$pane" "$role" "$(colour_of "$role")" "$why"

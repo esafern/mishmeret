@@ -940,7 +940,8 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
 @pytest.mark.parametrize("case", ["a message starts it", "started ten minutes ago", "a night run going",
                                   "its pane is busy", "idle its limit", "words in its prompt", "by name",
                                   "the morning start", "the first start", "no python named", "no session, no TERM",
-                                  "its finish typed already", "its session lost at its finish"])
+                                  "its finish typed already", "its session lost at its finish", "outside its pane",
+                                  "its pane at its shell", "another session in its pane", "in another role's pane"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -969,13 +970,15 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
                 "no python named", "no session, no TERM"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
+    elsewhere = ("outside its pane", "its pane at its shell", "another session in its pane", "in another role's pane")
     if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
-                "its session lost at its finish"):
+                "its session lost at its finish") + elsewhere:
         rows.append({"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1",
                      "source": "startup", "limit": 60})
         (tx / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration", "timestamp": at(10)}) + "\n",
                                      encoding="utf-8")
-        live.append({"name": "ex-operator", "status": "idle", "sessionId": "o1"})
+        # its claude: this process, whose parent is %2's shell unless it runs elsewhere (pane_of reads `ps`)
+        live.append({"name": "ex-operator", "status": "idle", "sessionId": "o1", "pid": os.getpid()})
     (board / "board.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     if case == "started ten minutes ago":
         (state / "ex-architect.next-started").touch()
@@ -995,24 +998,32 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         panes["%2"] = ("ex-operator", "zsh")
     if case == "its pane is busy":            # something else runs in it
         panes["%1"] = ("ex-architect", "vim")
-    typed = tmp_path / "typed.txt"
+    if case == "outside its pane":            # its session runs in a terminal of its own: no pane tagged for it
+        del panes["%2"]
+    if case == "its pane at its shell":       # its pane back at its shell, its session running elsewhere
+        panes["%2"] = ("ex-operator", "zsh")
+    # "another session in its pane": %2 runs a Claude Code at an empty prompt, not the role's session; "in another
+    # role's pane": the role's session runs in %1, tagged ex-architect (--next types nothing into a pane not its own)
+    typed, made, alerted = tmp_path / "typed.txt", tmp_path / "made.txt", tmp_path / "alerted.txt"
     listing = "".join(f"echo '{p} {r} {c}'; " for p, (r, c) in panes.items())
+    runs_in = "%1" if case == "in another role's pane" else None if case in elsewhere else "%2"
+    shells = "".join(f"echo '{os.getppid() if p == runs_in else 1000 + i} {p}'; " for i, p in enumerate(panes))
     role_of = "".join(f"*{p}*@role*) echo '{r}' ;; " for p, (r, c) in panes.items())
     cmd_of = "".join(f"*{p}*) echo '{c}' ;; " for p, (r, c) in panes.items())
     prompt = r"\033[39m\342\235\257\302\240" + ("my half typed" if case == "words in its prompt" else r"\033[2mTry\033[0m") + r"\n"
     stubs = {"tmux": "case \"$1\" in\n"
                      f" has-session) exit {1 if case in ('the first start', 'no session, no TERM') else 0} ;;\n"
                      # a size not a number refused, as tmux does ("width invalid")
-                     " new-session) while [ $# -gt 0 ]; do case \"$1\" in -x|-y) case \"$2\" in ''|*[!0-9]*)"
-                     " echo 'width invalid' >&2; exit 1 ;; esac ;; esac; shift; done; echo '%1' ;;\n"
-                     f" list-panes) {listing};;\n"
+                     f" new-session) echo \"$*\" >> '{made}'; while [ $# -gt 0 ]; do case \"$1\" in -x|-y) case \"$2\" in"
+                     " ''|*[!0-9]*) echo 'width invalid' >&2; exit 1 ;; esac ;; esac; shift; done; echo '%1' ;;\n"
+                     f" list-panes) case \"$*\" in *pane_pid*) {shells};; *) {listing};; esac ;;\n"
                      f" show-options) case \"$*\" in {role_of} *@colour*) echo '#0891b2' ;; esac ;;\n"
                      f" display-message) case \"$*\" in {cmd_of} *) echo zsh ;; esac ;;\n"
                      f" capture-pane) printf '{prompt}' ;;\n"
-                     " split-window) echo '%9' ;;\n"
+                     f" split-window) echo \"$*\" >> '{made}'; echo '%9' ;;\n"
                      f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
                      "esac",
-             "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": "exit 0"}
+             "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": f"echo \"$*\" >> '{alerted}'"}
     if case == "its session lost at its finish":  # board.py due's call lists it with its session; role_info's, without
         first = tmp_path / "claude-asked"         # (`--all`, the means' refresh, answered as before)
         stubs["claude"] = (f"case \"$*\" in *--all*) echo '{json.dumps(live)}' ;; *) if [ -e '{first}' ]; then "
@@ -1028,8 +1039,9 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     if case == "no session, no TERM":       # launchd's environment, the roles' session absent: the watch's live pass
         env.pop("TERM", None)
     args = {"by name": ["ex-verifier"], "the morning start": [], "the first start": []}.get(case, ["--watch"])
-    out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
-                         capture_output=True, text=True, timeout=60)
+    for _ in range(2 if case in elsewhere else 1):   # two passes: said once
+        out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
+                             capture_output=True, text=True, timeout=60)
     sent = [s.split("send-keys ", 1)[1] for s in typed.read_text(encoding="utf-8").splitlines()] if typed.exists() else []
     log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
     start = lambda role, woken: (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM MISHMERET_WOKEN='{woken}' "
@@ -1055,6 +1067,12 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
             (sent, log)
     elif case == "words in its prompt":
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
+    elif case in elsewhere:   # no pane made, nothing typed, said and notified once a session
+        assert out.returncode == 0 and sent == [] and not made.exists(), (sent, made.exists() and made.read_text())
+        assert log.count("ex-operator: the watch: due its finish (idle 10 min), but it runs outside the pane agents.sh "
+                         "gave it - nothing typed; finish it where it runs") == 1 and log.count("\n") == 1, log
+        notes = alerted.read_text(encoding="utf-8") if alerted.exists() else ""
+        assert notes.count("ex-operator: due its finish (idle 10 min), but it runs outside its pane") == 1, notes
     elif case == "by name":
         assert out.returncode == 0 and sent == [f"-t %9 cd '{tmp_path}' {start('ex-verifier', 'by hand')}  Enter"], (out, sent)
     else:
