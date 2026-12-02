@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O04. The fourth session, 2026-12-02 19:26 to 21:11
+
+- On the reviewer's word in this pane ("push/ cleanup. pin bump."): main pushed dd99ac5..1a1ba06 (3 commits, notes
+  alone), read back by `git fetch` (origin/main = main = 1a1ba06). Removed, each clean and merged into main: the
+  worktrees ~/work/mishmeret-ownpin-8f6ee49, ~/work/mishmeret-girsa-projects, ~/work/mishmeret-ownpin
+  (`git worktree remove`, no force), `git worktree prune`, and the branches own-pin-8f6ee49, girsa-projects,
+  own-pin-f127816, operator-own-claude (`git branch -d`).
+- THE STATE'S NEXT 2 WAS STALE: the `on_call` lines landed with a pin bump at 28f6824 (the first project's operator's,
+  before this role), and launchd lists com.mishmeret.agents-watch (the watch installed). Said to the reviewer; the
+  only code since the pin 8f6ee49 is 2cfa795 (the OPTIONAL favicon). The reviewer: no bump now. No message sent.
+
 ## O03. The third session, 2026-12-02 15:20 to 17:49
 
 - Start reads only; no landing came, inbox 0 open; main 2 ahead of origin (notes, not fetched); pins made through
