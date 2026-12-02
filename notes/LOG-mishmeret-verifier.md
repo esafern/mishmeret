@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V15.** 2026-12-02 21:22 - the session's finish, not a check. mishmeret-operator relayed the reviewer's request,
+  made in the operator's pane, that every Mishmeret role finish tonight. No check was in progress.
+  - Board inbox: 0 open (`board.py inbox --role mishmeret-verifier`). The worktree is clean, and its notes through
+    V14 are on main 686838d.
+  - Nothing of this role is running. `claude agents --json` lists no `vproto` placeholder session. The two Board
+    servers and the one `board.py wait 311` that `ps` shows belong to other sessions: the waiter is girsa-operator's,
+    and the servers' folders are the main clones.
+  - The scratch from 2026-12-01 (V01-V10's copies, logs and drivers, and the drafts of each message and commit) is
+    deleted, one path at a time. Every one of those checks is on main. Today's scratch is named in the state as
+    disposable.
+  - The reviewer gave no correction this session, so nothing goes into the brief, the README, LESSONS.md or memory.
+
 - **V14.** 2026-12-02 09:12 - the plan's review of notes/PLAN-NO-TMUX.md, at `builder-no-tmux` 2aa21b8: READY ONCE
   REVISED (notes/reviews/no-tmux-2026-12-02.md).
   - The case: the reviewer's words and "go" are in the builder's transcript. 34 term.sh lines, as the plan says.
