@@ -13,6 +13,9 @@ At start read section 1 alone; the rest by section, on demand.
   tool reports, not from an inherited variable (no-tmux-2026-12-02.md, Q3).
 - A RECORD'S ROW IS A CLAIM. A step of a mechanism that looks like an end, such as a stop made to deliver a prompt, is
   not recorded as an end (no-tmux-2026-12-02.md, Q2).
+- A CLICK TO SEE NEVER RUNS. A command started for the reviewer to look at something is safe because of its own form
+  (`open -t`), not because of a list of folders it may reach. The Board's checks keep out web pages, not local
+  programs; a role can already run what the click would (board-open-file-2026-12-02.md).
 
 ## 2. Questions and answers
 
@@ -24,5 +27,9 @@ At start read section 1 alone; the rest by section, on demand.
   enough, or refuse while the daemon holds a MISHMERET_ variable: the settings' `env`, from CLEAN's one list plus
   MISHMERET_ROLE and the pane variables, and no refusal; field overrides cannot be blanked (measured), a cost for the
   README.
+- notes/design/board-open-file-2026-12-02.md - mishmeret-operator's #7, the reviewer's rethink of #8: "something that I
+  can do to trigger an 'open file' bash command? still risky?" Yes: a click on a path runs `open -t`, never plain `open`,
+  which runs `.command` files and executables without an extension in Terminal. There is no folder limit, conditions
+  1-5 apply, and it was put to the reviewer as Board #10 (A `open -t`, B `open -R`, C not now).
 
 ## 3. The reviewer's decisions on its advice

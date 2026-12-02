@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]**
+    * **[21:18]** mishmeret-operator's message #7: Board #8's rethink is this role's ("1. give it to someone"). The
+      reviewer also asked that all roles be finished tonight. Worktree fast-forwarded to main 5c68beb.
+    * THE CASE holds: #8's answer at 10:15:53, which goes back to the first project's #367 ("make it clickable"). #367's
+      file is outside every tree. Paths on the first project's Board: 921 of 5141 records hold a `~/` path, and 2723 a
+      relative one.
+    * MEASURED, nothing run or opened:
+      - Terminal.app's Info.plist gives the role Shell to `.command`, `.tool` and unix executables.
+      - The first project's main tree holds 36 executables without an extension.
+      - `role_guard.refusal` allows a role `open bg/x.command`, a `curl` to `/api/start` with a forged Origin, and
+        `board.py answer`.
+    * **[21:24]** THE ANSWER written, notes/design/board-open-file-2026-12-02.md: `open -t`, never plain `open`; no folder
+      list; conditions 1-5. Put to the reviewer as Board #10 (A `open -t`, recommended; B `open -R`; C not now), with a
+      wait on it running.
+
 A01. **[2026-12-02, roles in Claude Code's background sessions (notes/PLAN-NO-TMUX.md)]**
     * **[09:03]** The role's first session. mishmeret-builder's DESIGN QUESTIONS, Board message #4 (sent 09:02:58):
       Q1-Q3 on the plan at 2aa21b8, branch builder-no-tmux. This worktree fast-forwarded to main 1ce1693.
