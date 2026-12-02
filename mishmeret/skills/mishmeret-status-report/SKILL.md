@@ -3,7 +3,7 @@ name: mishmeret-status-report
 description: Mishmeret's general procedure for the reviewer's big picture of a project run with Mishmeret - what is left in each piece and what is next, the loose ends, who waits on whom, and what waits on the reviewer - read from the project's config, its records and read-only counts; any role, when the reviewer asks; the project's own skill, if it has one, holds its particulars (its products, its releases).
 ---
 
-Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `agents.sh` from the
+Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins. It reads records and runs read-only counts; it changes nothing and proposes nothing new.
 
 **Read, in the same turn as the report** (each name is a field of the project's `.claude/mishmeret.json`):

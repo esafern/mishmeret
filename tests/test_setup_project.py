@@ -19,7 +19,7 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py"):
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
@@ -65,18 +65,23 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     root = clone(tmp_path)
     (root / ".claude").mkdir()
     (root / ".claude" / "settings.json").write_text(json.dumps({"model": "x", "hooks": {"Stop": [{"hooks": []}]}}))
+    (root / ".gitignore").write_text("build/")              # the project's own, its last line unended: kept, a line added
     builder = os.path.join(HOME, "work", "placeholder-builder")
     args = [root, "--project", "Placeholder", "--operator", "ex-operator", "--role", f"ex-builder={builder}",
             "--role", "ex-pi=~/work/placeholder-pi:pi", "--foreign", os.path.join(HOME, "work", "placeholder-foreign"),
             "--protect", "refs/tags/stage"]
     out = setup(tmp_path, *args)
     assert out.returncode == 0 and "Nothing written" in out.stdout, out.stderr
-    assert written(root) == [".claude/settings.json"], written(root)
+    assert written(root) == [".claude/settings.json", ".gitignore"], written(root)
     out = setup(tmp_path, *args, "--write")
     assert out.returncode == 0, out.stderr
     assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/hooks/ref_hook.py",
-                             ".claude/hooks/role_guard.py", ".claude/mishmeret_shim.py", ".claude/settings.json",
-                             ".mishmeret/config.json"], written(root)      # no agent file for the pi role
+                             ".claude/hooks/role_guard.py", ".claude/link_skills.py", ".claude/mishmeret_shim.py",
+                             ".claude/settings.json", ".gitignore", ".mishmeret/config.json"], written(root)
+    # no agent file for the pi role; the shipped skills' links never committed (notes/PLAN-SKILLS-REACH.md)
+    assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n"
+    assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
+        (root / ".claude" / "link_skills.py").read_text()
     for rel in written(root):
         assert HOME not in (root / rel).read_text(encoding="utf-8"), rel
     cfg = json.loads((root / ".mishmeret" / "config.json").read_text())
@@ -101,7 +106,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
-    assert out.returncode == 0 and out.stdout.count("as it is") == 7 and "wrote" not in out.stdout, out.stdout
+    assert out.returncode == 0 and out.stdout.count("as it is") == 9 and "wrote" not in out.stdout, out.stdout
     (root / ".claude" / "mishmeret_shim.py").write_text("# the project's own\n")
     out = setup(tmp_path, *args, "--write")
     assert "KEPT       .claude/mishmeret_shim.py - the project's own, not replaced: it differs from " \
@@ -126,15 +131,28 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     pin = tmp_path / "mm" / ".pins" / head
     assert lines[0] == f"git -C {tmp_path / 'mm'} worktree add --detach {pin} {head}", lines
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
-                        ".claude/hooks/ref_hook.py .claude/agents/ex-operator.md .claude/agents/ex-builder.md "
-                        ".claude/settings.json"), lines                   # the add alone, the commit its own line
+                        ".claude/link_skills.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
+                        ".claude/agents/ex-builder.md .claude/settings.json"), lines   # the add alone, the commit its own
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
     assert lines[5] == f"cd {root} && python3 .claude/hooks/ref_hook.py --install", lines
-    assert lines[6:] == [f"cd {root} && claude --agent ex-operator --name ex-operator", f"cd {tmp_path / 'book-builder'} "
-                         "&& claude --agent ex-builder --name ex-builder", f"cd {pi_tree} && pi --no-extensions --name "
-                         f"ex-pi --role ex-pi -e {pin}/mishmeret/pi_guard.ts"], lines   # --name, as agents.sh starts one
+    # --name, as agents.sh starts one; each Claude Code start links the shipped skills first, from the pin, and a pi
+    # start names them - a guard-only config takes push-and-pin alone (notes/PLAN-SKILLS-REACH.md)
+    assert lines[6:] == [f"cd {root} && {{ python3 .claude/link_skills.py; claude --agent ex-operator --name ex-operator; }}",
+                         f"cd {tmp_path / 'book-builder'} && {{ python3 .claude/link_skills.py; claude --agent ex-builder "
+                         "--name ex-builder; }", f"cd {pi_tree} && pi --no-extensions --name ex-pi --role ex-pi -e "
+                         f"{pin}/mishmeret/pi_guard.ts --skill {pin}/mishmeret/skills/mishmeret-push-and-pin"], lines
+    # A FAILED CD STARTS NOTHING (mishmeret-verifier's LOW 1): the builder's line run as printed, its worktree not made
+    # yet, a stand-in claude first on PATH
+    stub = tmp_path / "stub"
+    stub.mkdir()
+    (stub / "claude").write_text(f"#!/bin/sh\necho started >> '{tmp_path / 'started'}'\n", encoding="utf-8")
+    (stub / "claude").chmod(0o755)
+    for shell in ("bash", "zsh"):
+        ran = subprocess.run([shell, "-c", lines[7]], capture_output=True, text=True,
+                             env=dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}"))
+        assert ran.returncode != 0 and not (tmp_path / "started").exists(), (shell, ran.stderr)
     # the pin there, its step gone; nothing written, no add and no commit; a role's branch there before its worktree is
     # checked out, not made again (girsa-verifier's NOTE 4 on 26589c0: `-b` fails, a branch of that name exists)
     subprocess.run(["git", "-C", str(root), "branch", "ex-pi"], check=True)
@@ -157,6 +175,10 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     assert out.returncode != 0 and "--role takes ROLE=WORKTREE" in out.stderr, out.stderr
     out = setup(tmp_path, other, "--project", "P", "--operator", "ex-operator", "--commit", "HEAD~1")
     assert "is not the commit this runs from" in out.stdout, out.stdout
+    # A PIN WITH NO LINKER (mishmeret-verifier's LOW 2): HEAD~1 has no link_skills.py - no shim, no link step, said
+    assert "has no mishmeret/link_skills.py: no start line links the shipped skills" in out.stdout, out.stdout
+    assert "link_skills" not in out.stdout.split("has no mishmeret/link_skills.py", 1)[1], out.stdout
+    assert f"cd {other} && claude --agent ex-operator --name ex-operator" in out.stdout, out.stdout
 
 
 def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
@@ -187,3 +209,15 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
     assert "the operator's alone" in hook(work, "ex-builder", f"git -C {root} commit -m x")
     assert hook(work, "ex-builder", "git commit -m x") is None
     assert hook(root, "ex-operator", "git commit -m x") is None
+    # THE START LINE'S FIRST STEP (notes/PLAN-SKILLS-REACH.md), run as printed in each tree: the shim links the pin's
+    # skills this guard-only config takes - push-and-pin alone - into the tree it runs in, and git does not see them
+    for tree in (root, work):
+        r = subprocess.run("python3 .claude/link_skills.py", shell=True, cwd=tree, env=env, capture_output=True,
+                           text=True, timeout=60)
+        assert r.returncode == 0 and r.stderr == "", r.stderr
+        skills = tree / ".claude" / "skills"
+        assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin"], os.listdir(skills)
+        assert os.path.realpath(skills / "mishmeret-push-and-pin") == \
+            os.path.realpath(os.path.join(PKG, "skills", "mishmeret-push-and-pin"))     # the pin (here, this tree)
+        assert subprocess.run(["git", "-C", str(tree), "status", "--porcelain", "--", ".claude/skills"],
+                              capture_output=True, text=True).stdout == "", tree

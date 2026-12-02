@@ -88,3 +88,53 @@ def test_a_skill_older_than_the_scripts_it_names_is_reported():
                  and (when(os.path.join("mishmeret", s)) or "0") > when(skill)]
         if later:
             warnings.warn(f"re-read the shipped skill {name}: {', '.join(later)} changed after it")
+
+
+def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_where_they_are(tmp_path, capsys):
+    """notes/PLAN-SKILLS-REACH.md (mishmeret-architect's conditions 1-4): link_skills.NEEDS names each folder under
+    mishmeret/skills/ and only those, each part one of config.PARTS (WRITE THE ENUMERATION DOWN); a guard-only config
+    takes push-and-pin alone - a link to a skill whose parts it lacks is removed, said - while a link already right is
+    not written again, a file or folder of the project's own is left, and a mishmeret-* link to a skill not shipped is
+    removed; a fault is said on stderr and the start goes on (exit 0). Placeholder folders."""
+    import link_skills
+    assert sorted(link_skills.NEEDS) == sorted(n for n in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, n)))
+    assert all(set(parts) <= set(config.PARTS) for parts in link_skills.NEEDS.values()), link_skills.NEEDS
+    guard_only = {"repository": "x", "mishmeret_commit": "x", "project": "P", "roles": [{"name": "ex-operator"}],
+                  "operator": "ex-operator", "guard": {}}
+    assert link_skills.taken(guard_only) == ["mishmeret-push-and-pin"]
+    assert link_skills.taken(config.load()) == list(link_skills.NEEDS)      # the placeholder project has every part
+    skills = tmp_path / ".claude" / "skills"
+    skills.mkdir(parents=True)
+    (skills / "mishmeret-landing").symlink_to(os.path.join(SKILLS, "mishmeret-landing"))    # its part absent: removed
+    (skills / "mishmeret-retired").symlink_to(tmp_path)                                      # not shipped: removed
+    (skills / "mishmeret-sessions").mkdir()                                                  # the project's own: left
+    (skills / "own-link").symlink_to(tmp_path)                                               # not mishmeret-*: left
+    right = skills / "mishmeret-push-and-pin"
+    right.symlink_to(os.path.join(SKILLS, "mishmeret-push-and-pin"))
+    before = os.lstat(right).st_ino
+    link_skills.link(str(tmp_path), guard_only)
+    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-sessions", "own-link"]
+    assert os.lstat(right).st_ino == before, "a link already right is not written again"
+    out = capsys.readouterr().out
+    assert "mishmeret-landing needs parts this config lacks (landing) - its link removed" in out, out
+    assert "mishmeret-retired is no longer shipped - its link removed" in out, out
+    # ANOTHER RUN, BETWEEN THIS ONE'S LINK AND ITS MOVE (mishmeret-verifier's NOTE 1 on the plan): it leaves this run's
+    # temporary link, and the move lands (with `mishmeret-*.tmp`, the other run removed it and the move failed)
+    right.unlink()
+    symlink, getpid = os.symlink, os.getpid
+
+    def and_another_run(src, dst):
+        symlink(src, dst)
+        os.symlink, os.getpid = symlink, (lambda: 99999)                # another process: its own temporary name
+        link_skills.link(str(tmp_path), guard_only)
+        os.getpid = getpid
+    os.symlink = and_another_run
+    try:
+        link_skills.link(str(tmp_path), guard_only)                                          # made when absent
+    finally:
+        os.symlink, os.getpid = symlink, getpid
+    assert os.readlink(right) == os.path.join(SKILLS, "mishmeret-push-and-pin")
+    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-sessions", "own-link"], os.listdir(skills)
+    r = subprocess.run(["python3", os.path.join(PKG, "link_skills.py"), str(tmp_path)], capture_output=True, text=True,
+                       env=dict(os.environ, MISHMERET_CONFIG=str(tmp_path / "no-such-config.json")))
+    assert r.returncode == 0 and "skills: not linked - ConfigError" in r.stderr and r.stdout == "", (r.stderr, r.stdout)

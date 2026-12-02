@@ -3,7 +3,7 @@ name: mishmeret-push-and-pin
 description: Mishmeret's general procedure for the operator's push and for a project moving its Mishmeret pin - pushing a branch by name on the reviewer's word, never a force, a delete or a retired remote; and a pin bump, its worktree, mishmeret_commit and each tree of the project; the project's own skill, if it has one, holds its particulars (its scans before a push, its release steps).
 ---
 
-Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `agents.sh` from the
+Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins.
 
 **The push:** the config's `operator` alone, on the reviewer's own word typed in its own pane - a word relayed by another

@@ -3,7 +3,7 @@ name: mishmeret-sessions
 description: Mishmeret's general procedure for the roles' sessions - starting them with agents.sh (and a role run by pi), the night and morning runs and the two finish commands, the keep-alive, and a test tmux server - for the operator of a project run with Mishmeret; the project's own skill, if it has one, holds its particulars.
 ---
 
-Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `agents.sh` from the
+Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins. The modes and options are each script's own: read its header (`agents.sh`,
 `agents-morning.sh`) - this skill lists none of them.
 

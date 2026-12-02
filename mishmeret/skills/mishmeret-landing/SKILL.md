@@ -3,7 +3,7 @@ name: mishmeret-landing
 description: Mishmeret's general procedure for committing and landing work through land.py - commit, land, check-conflict, the gate, the Board's hold, the lane check and --because - for any role of a project run with Mishmeret; the project's own skill, if it has one, holds its particulars (its paths, its gate's files, its roles).
 ---
 
-Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `agents.sh` from the
+Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins: it describes that commit's `land.py`. Its options are the script's own: run
 `<the project's Python> .claude/land.py --help`, and a subcommand's after it - this skill lists none of them.
 

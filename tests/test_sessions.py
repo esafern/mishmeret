@@ -405,6 +405,10 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
                MISHMERET_CONFIG=str(root / ".claude" / "mishmeret.json"))
     run = lambda script, *mode: subprocess.run(["bash", script, *mode], env=env, capture_output=True, text=True,
                                                stdin=subprocess.DEVNULL, timeout=60)
+    # each shipped skill by its own path, as the config's parts take them - this config has every part, so all four
+    # (notes/PLAN-SKILLS-REACH.md; a guard-only config's are in test_setup_project.py)
+    shipped = " ".join(f"--skill {PKG}/skills/mishmeret-{n}" for n in ("landing", "sessions", "status-report",
+                                                                       "push-and-pin"))
     for mode in ((), ("--resume",)):
         typed.write_text("")
         out = run(os.path.join(PKG, "agents.sh"), *mode)
@@ -413,7 +417,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
         assert out.returncode == 0 and len(pi_line) == 1, (mode, out.stderr, lines)
         assert (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM pi --no-extensions --name ex-builder "
                 f"--role ex-builder -e '{PKG}/pi_guard.ts' --thinking high --append-system-prompt "
-                f"'{root}/.claude/agents/ex-builder.md' --skill '{PKG}/skills' "
+                f"'{root}/.claude/agents/ex-builder.md' {shipped} "
                 f"'Read `BRIEF.md` in full: it'\\''s the brief.' Enter") in pi_line[0], pi_line
         assert not [line for line in lines if "claude --" in line and "ex-builder" in line], lines
         assert len([line for line in lines if "claude --" in line]) == 4, lines          # the others, by Claude Code
@@ -424,8 +428,8 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     typed.write_text("")
     run(os.path.join(PKG, "agents.sh"))
     pi_line = [line for line in typed.read_text().splitlines() if " pi --" in line]
-    assert f"--skill '{PKG}/skills' --skill '{root}/.claude/skills/own-skill' 'Read" in pi_line[0], pi_line
-    assert pi_line[0].count("--skill") == 2, pi_line
+    assert f"{shipped} --skill '{root}/.claude/skills/own-skill' 'Read" in pi_line[0], pi_line
+    assert pi_line[0].count("--skill") == 5, pi_line
     # the extension missing from the tree agents.sh runs from: that role is not started, and its pane says why
     copy = tmp_path / "mishmeret"
     shutil.copytree(PKG, copy, ignore=shutil.ignore_patterns("pi_guard.ts", "__pycache__"))
