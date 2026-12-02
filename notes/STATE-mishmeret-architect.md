@@ -11,7 +11,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - One module; agents.sh's link_skills goes or calls it. Links in `$CLAUDE_PROJECT_DIR/.claude/skills/` alone.
   - A skill is linked only where its config parts are: a guard-only project gets push-and-pin alone.
   - pi: `--skill` per skill from the pin. Conditions 1-9.
-  - To be sent to mishmeret-builder; then #19 marked done.
+  - Landed as 8f5a02c; SENT to mishmeret-builder (SendMessage, 00:03); #19 marked done. The inbox: 0 open.
 - ANSWERED: mishmeret-operator's #13, the reviewer's "refuse dang opens", in notes/design/guard-open-2026-12-02.md.
   - One rule, `launch_refusal`, with one table, read as `inplace_refusal` reads, for every role, the operator too.
   - `open` passes with -t/-e/-f/-R, with -a and a viewer (Preview, QuickTime Player, TextEdit), or plainly on a shown

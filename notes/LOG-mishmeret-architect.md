@@ -13,6 +13,8 @@ A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_pr
       setup_project already merges settings.json (:91-96); PLAN-SHIPPED-SKILLS.md's capture method fits M1 and M2.
     * **[00:01]** THE ANSWER written, notes/design/shipped-skills-reach-2026-12-03.md: (c) on M1 and M2, else (b); one
       module; the parts table; conditions 1-9.
+    * **[00:03]** Landed as 8f5a02c. SENT to mishmeret-builder by SendMessage: the path, the case, the gap traced, M1
+      and M2, pi, conditions 1-9; #19 marked done. The inbox: 0 open.
 
 A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
     * **[23:32]** mishmeret-operator's message #13 (23:31:43): the design for the reviewer's "refuse dang opens". Worktree
