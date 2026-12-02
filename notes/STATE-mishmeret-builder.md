@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main fb81b3d; origin fb81b3d, pushed 08:45:09 2026-12-02 - not by this role, no Board item)
+## Built, on main (main 1ef87d5; origin fb81b3d, pushed by mishmeret-operator on the reviewer's word in its pane)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's

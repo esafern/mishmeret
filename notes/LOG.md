@@ -24,6 +24,9 @@ M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
       released. ORIGIN'S MAIN IS fb81b3d, "update by push" at 08:45:09, 16 s after main moved (08:44:53): not this
       role's (land.py has no push; no hook in the repository), and no Board item for it - put to mishmeret-operator.
       SENT mishmeret-operator the LANDED.
+    * mishmeret-operator: the 08:45 push was its own, on the reviewer's word typed in its pane ("push when ready"), not
+      a Board item; 2cfa795 checked against the verified b7638c5 first. girsa-operator has the commit and the
+      one-commit warning. 1ef87d5 not pushed.
 
 M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
     * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.
