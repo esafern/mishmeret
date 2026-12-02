@@ -16,6 +16,8 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
     failed). NOTE 3: the untrusted folder. NITs: UTC times; #3810's exit 1 is a probe's.
   - mishmeret-architect's answers: none on the Board at 09:13.
   - Scratch: `<scratchpad>/nt/` (drive.py, events.jsonl, step*.out).
+  - 09:15: the builder says every finding is taken, in its plan revision c7d756d on `builder-no-tmux` (notes/LOG.md
+    and the plan only). A notes-only fix does not come back here, so it was not re-checked.
   - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
 
 - **V13.** 2026-12-02 08:41 - the favicon build's check, at `builder-favicon` b7638c5 (code 9e86bd3): VERIFIED,
