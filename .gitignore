@@ -3,3 +3,7 @@ __pycache__/
 .pins/
 # this project's roster of names kept out of every commit (.claude/lane_check.py reads the main clone's)
 .claude/roster.local.json
+# the shipped skills agents.sh links in at each start (this machine's paths), and the sessions' state folder
+.claude/skills/mishmeret-*
+.night/
+.DS_Store
