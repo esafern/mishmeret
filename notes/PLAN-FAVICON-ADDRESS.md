@@ -20,30 +20,41 @@ address being fetched afresh, which is how a browser treats an address it has no
 
 ## The change
 
-- D1. At the server's start, after it reads the icon (ICON, :591-592), both pages' link becomes
-  `/favicon.png?v=<sha1 of ICON, 12 hex>`: the address changes exactly when the bytes do. The pages themselves are
-  served `no-store` (`_send`, :838), so a load always meets the current link.
+- D1. At the server's start the icon is read first (ICON, :589-592 moved above `_rendered`'s call), and both pages'
+  link becomes `href="/favicon.png?v=<sha1 of ICON, 12 hex>"` as two rows of `_rendered`'s table (:548-582), which
+  takes ICON - the one place the server writes a project's values into the pages, each spot counted, so a template
+  edit that moves the link stops the start (mishmeret-verifier's LOW 1: the prototype's first form was a second,
+  uncounted replace after it). The address changes exactly when the bytes do. The pages themselves are served
+  `no-store` (`_send`, :838), so a load always meets the current link.
 - D2. The route serves the icon whatever the query (`self.path.split("?")[0]`, the house's form at :871 and :877); the
   bare `/favicon.png` too, for a page or bookmark that names it.
 - D3. README's `favicon` line says it.
 
-Not taken: a count check of the link in the templates at start (the `_rendered` table's way) - the icon test fails
-on the same template edit, and the start needs no second guard for one string.
-
 ## The measure (a prototype of D1-D2 in the worktree; the brief's Python)
 
 1. The icon test (`test_the_boards_pages_name_its_icon_and_the_server_serves_it`, three cases) now asks for the hashed
-   link in both pages, computed in the test from the file's own bytes, and fetches both the linked and the bare
-   address. Main's board_server.py: the two serving cases RED (the link without `?v=`); the prototype GREEN.
-2. Three mutations, each alone in a copy of the tree, each RED in both serving cases:
-   - f1, the link left as it was: the hashed link missing;
+   link in both pages, computed in the test from the file's own bytes, in the page the server sends for `/` as well
+   (NOTE 1: the deliverable; the mock-up window, which needs an item, is checked in the module), and fetches both the
+   linked and the bare address. Main's board_server.py: the two serving cases RED (the link without `?v=`); the
+   prototype GREEN.
+2. Five mutations, each alone in a copy of the tree, each RED in both serving cases:
+   - f1, the link left as it was (both rows): the hashed link missing;
    - f2, the route matching the path exactly: the linked address 404;
-   - f3, the hash of fixed bytes, not ICON's: the link's `?v=` wrong.
+   - f3, the hash of fixed bytes, not ICON's: the link's `?v=` wrong;
+   - g4, the mock-up window's row alone left as it was (the verifier's): its link missing;
+   - c5, the page template's link moved (`href="./favicon.png"`): the start stops, "the Board's page template has 0
+     of 'href="/favicon.png"', not 1".
 3. The suite: 248 collected, 248 passed (the test changed, none added).
+
+## When it is done (NOTE 2)
+
+Not at the landing: when the reviewer's tab shows Girsa's icon - after Girsa's pin bump (girsa-operator's), its
+Board's restart and a reload. Mishmeret's own Board, at its own pin move and restart (mishmeret-operator's).
 
 ## Files
 
-- `mishmeret/board_server.py`: the link rewritten after ICON is read; the route's path without its query.
+- `mishmeret/board_server.py`: ICON read before `_rendered`, which takes it and rewrites the link in its table; the
+  route's path without its query.
 - `tests/test_board.py`: the icon test, above.
 - `README.md`: the `favicon` line.
 
@@ -55,3 +66,11 @@ on the same template edit, and the start needs no second guard for one string.
 - It reaches a project at its pin: Girsa's at girsa-operator's bump (it offered to measure it on Girsa's Board).
 - A tab already open keeps its icon until it is loaded again.
 - Not measured: Chrome's own store (above), any other browser; Linux and Windows (nothing here is platform-specific).
+
+## The review (mishmeret-verifier, notes/reviews/favicon-address-2026-12-02.md, main f04c5a5: READY ONCE REVISED)
+
+It re-read both live Boards' halves read-only (:8450 Girsa's icon, 329bbda; :8451 the mem, 640b146622d8; each page's
+bare link, `?v=1` a 404), re-ran the measure on copies (main's code RED, the prototype GREEN, f1-f3 as it wrote them
+and its own g4 each RED, 248 passed) and read D2 as the house's form. ALL TAKEN: LOW 1 (DON'T REINVENT THE WHEEL: the
+link two rows of `_rendered`'s table, ICON read before it) in D1, with c5; NOTE 1 (the page served) in the test; NOTE 2
+(when it is done) its own section.
