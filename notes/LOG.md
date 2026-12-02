@@ -3,6 +3,25 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M36. **[2026-12-02, land.py's failed release of main's hold (Board #7; girsa-verifier's message #5)]**
+    * **[22:46-22:55]** STARTED by the watch for Girsa's message #8 (girsa-operator: link the Board's tab icon by an
+      address that changes with its bytes - Chrome keeps the old icon by URL). ASKED of the reviewer, whether and when:
+      Board #11 (recommended A, after this piece, before no-tmux); message #8 done. THIS PIECE: the branch
+      `builder-land-release` from main d00cbdf (M35, the no-tmux plan, stays on `builder-no-tmux`; this item's first
+      bullet and LESSONS.md's A QUESTION THE REVIEWER CAN DECIDE, e8113ea there, carried here by hand). The plan
+      notes/PLAN-LAND-RELEASE.md: the release in land.py's own process on the config it started with (D1), its status
+      read and a failure said (D2), the landing skill (D3). MEASURED on the prototype: main's code RED, the prototype
+      GREEN, four mutations each RED (m1 reproduces the case: "unknown a_newer_key"); the suite 247 passed.
+    * **[~10:10]** THE REVIEWER on #7: "do it first but first explain better, pins etc". EXPLAINED in this role's
+      session: a pinning project runs land.py from its pin; the landing's rebase brings main's newer config (a pin bump
+      with a new key) into the worktree; the release then runs the old pin's board.py on that config, which refuses
+      it; `_held` (land.py:296, the release at :305 at main) prints the line and ignores its status, so main stays
+      held and every later landing is refused until `board.py release --role ROLE` by hand. Only a pinning project
+      (Girsa); Mishmeret's own roles rebase code and config together. The fix: read the release's status - on failure
+      say main is still held, the error and the command, exit non-zero, a test red without it; the plan also weighs a
+      release main's config cannot break (the project's own Board command in the main tree). NOT STARTED: the session
+      finished at the reviewer's word. The next piece, before no-tmux.
+
 M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
     * **[00:49]** mishmeret-operator relayed girsa-operator's REQUEST (message #3): the Board serves the project's own
       icon by an OPTIONAL `favicon` key, Mishmeret's mem when none. Waited on Mishmeret's Board #5. Also open then, the

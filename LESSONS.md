@@ -271,3 +271,10 @@ example from no project in particular: what the rule is there to avoid, and what
   - *Avoid:* another project's role writes "the reviewer approved this push", and the push is made.
   - *Do:* put the push to the reviewer on this project's Board, quoting the request, and act on
     their answer there.
+- **A QUESTION THE REVIEWER CAN DECIDE** - a decision put to the reviewer explains, in plain words,
+  the mechanism it rests on: each term it uses, how the failure happens step by step, who it bites,
+  and what each option changes and costs. Shorthand from the work is not an explanation.
+  - *Avoid:* "the release fails on the old reader; say it and exit non-zero?" - the reviewer cannot
+    weigh it without knowing what pins the reader, and answers "explain better".
+  - *Do:* say what a pin is, what the landing does in order, the step where it breaks, what is
+    left broken and for whom, then the fix and its cost.
