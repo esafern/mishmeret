@@ -54,8 +54,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - This session's (`<scratch root>/-Users-<user>-work-mishmeret/eb61b83b-.../scratchpad/`): lr-m0..m8/ (the mutation
   copies), fv-*/ and fw-*/ (the icon's), mutate*.py, mutfav*.py, msg-*.txt, the logs - DISPOSABLE at the finish.
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/,
-  mut7/run.py, r45s5/, bg/ (no-tmux's measures); DISPOSABLE fav/, ask-release.txt, msg-*.txt.
-- The worktree's untracked blocks.out, daily.out, monthly.out, claude-*.csv (11-19) are not this role's: left.
+  mut7/run.py, r45s5/, bg/ (no-tmux's); DISPOSABLE fav/, ask-release.txt, msg-*.txt.
+- The worktree's untracked *.out and claude-*.csv (11-19) are not this role's: left.
 
 ## Open
 
@@ -75,4 +75,3 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - land.py: a stop's signal during the release unmeasured (the signal test replaces `board()`).
 - Not measured: pi and the skills on Windows and Linux; the night and morning runs as changed (stubs only). A `!`
   command bypasses the hook. A required config key cannot be added or renamed (M05).
-- This session ran outside Mishmeret's tmux session (no pane): the Stop hook does nothing here.
