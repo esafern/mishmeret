@@ -16,4 +16,7 @@ A01. **[2026-12-02, roles in Claude Code's background sessions (notes/PLAN-NO-TM
       - Between 09:03 and 09:11, a daemon spawned from mishmeret-verifier's worktree held a placeholder
         MISHMERET_CONFIG; it had exited by 09:14.
     * **[09:14]** THE ANSWER written, notes/design/no-tmux-2026-12-02.md: Q1 its own key; Q2 yes, through --next;
-      Q3 the settings' `env` from one list, no refusal. Not yet sent.
+      Q3 the settings' `env` from one list, no refusal. Landed on main fe14aed; mishmeret-verifier's review
+      (cc67863) landed just before it, and I have not read it.
+    * **[09:15]** SENT to mishmeret-builder by SendMessage: the answer's path and its conditions, 1.1-3.4. Board #4
+      marked done.
