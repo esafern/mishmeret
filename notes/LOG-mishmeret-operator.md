@@ -2,3 +2,33 @@
 
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
+
+## O01. The role's first session, 2026-12-01 21:04 to 2026-12-02 12:15
+
+- PUSHES, each a fast-forward, read back by `git ls-remote`: 9d2ee4f..7986a14 (Board #1 A, asked by mishmeret-builder's
+  message #1, which relayed the reviewer's "push it yourself" from its pane - a relayed word was not taken; asked on
+  #1); 7986a14..f37caea (#2 A, builder's message #2); f37caea..fb81b3d (the reviewer's "push when ready", typed in this
+  pane, once the favicon piece had landed - 16 s after the landing, before the builder's 1ef87d5; the builder asked
+  whose push it was, and was told).
+- MISHMERET'S OWN PIN f127816 -> 8f6ee49 (#3 A): main 7fea664, from the worktree ~/work/mishmeret-ownpin-8f6ee49; the
+  new pin's config reader rc 0, `role_guard.py --tools` exit 0, gates 244 and 244. The Board's server restarted.
+- GIRSA'S `projects` ENTRY (girsa-operator's request; #4 A): main 39407a7, from ~/work/mishmeret-girsa-projects; the
+  pin 8f6ee49 reads it (rc 0), gates 244 and 244; the Board's server restarted. Girsa's own config did not yet name
+  Mishmeret when read (2026-12-01).
+- GIRSA'S REQUESTS: the favicon (#5 A) - relayed to mishmeret-builder (Board message #3), landed by it (code 2cfa795,
+  main fb81b3d), pushed, and the commit sent to girsa-operator with mishmeret-verifier's warning (key and pin in one
+  Girsa commit: on f127816 the key makes Girsa's guard refuse every call, rc 2). Clickable local paths (Girsa's
+  message #6; #8 B, not now) - girsa-operator told, #6 done.
+- PINS made at each head of main this role saw: 7986a14, 6b6aa5f, 4b78918, 6c89211, b730e76, 8f6ee49, f37caea, 7fea664,
+  751b067, f3804e5, 39407a7, c20c427, 6a7e4d4, fb81b3d, 1ef87d5, cc67863, 686838d. Not made: e96085d, dc66d75, fe14aed,
+  3a2065a, ddb2de3 (heads passed between two reads; no project pins them).
+- THE REVIEWER'S QUESTION, Girsa's `bash agents.sh` slow to show tmux (2026-12-01): read-only, the script had handed
+  over to `tmux attach` about 22 s after the tab's shell started (process start times); `role_sessions.py` on Girsa's
+  config took 1 s; the girsa tmux server at 0.5% CPU, each pane's history under 350 lines. None of Girsa's pin's
+  changes since 9dc611e is in the path that attaches to a running session. The 2-minute draw is not explained and was
+  not reproduced (a re-run would type into Girsa's live panes). girsa-operator's empty pane: role_sessions.py read its
+  last session as live, so agents.sh does not start it.
+- `land.py commit -F -` does not read stdin (FileNotFoundError: '-'): a message is a file.
+- MESSAGES SENT (SendMessage): mishmeret-builder 8 (each ask's Board number, each push and the pin, the favicon's
+  relay as message #3 and #5's A, whose push fb81b3d was); girsa-operator 7 (#4, #5 and #8 on the Board, #4 and #5's
+  A, #4 landed, the favicon commit, #8 B).
