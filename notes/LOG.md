@@ -20,6 +20,10 @@ M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
       on scratch copies of Girsa's config - its own PNG, mem with no key, a missing file stopping `--detach` before it
       forks. NIT 1 (notes alone): the refusal at Girsa's bump is its shim's exit 2 - the pinned guard alone exits 1,
       non-blocking. TAKEN in the plan.
+    * **[08:47]** LANDED by land.py: "7 paths in 6a7e4d4..HEAD", gates 246 and 246, main fb81b3d (the code 2cfa795),
+      released. ORIGIN'S MAIN IS fb81b3d, "update by push" at 08:45:09, 16 s after main moved (08:44:53): not this
+      role's (land.py has no push; no hook in the repository), and no Board item for it - put to mishmeret-operator.
+      SENT mishmeret-operator the LANDED.
 
 M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
     * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.

@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 7fea664; origin f37caea)
+## Built, on main (main fb81b3d; origin fb81b3d, pushed 08:45:09 2026-12-02 - not by this role, no Board item)
 
 - To 2026-11-30 (M01-M31), by the log: the guard alone (2327b0d), the terminal adapter (f31c0c7), a project's setup
   (108599f), every tool through the guard (84ea383). Not yet known: `ref_hook.py --install` again (girsa-verifier's
@@ -21,6 +21,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - THE WATCH'S FINISH ONLY IN THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md): be87822 and LOW 1's a4a28cb,
   VERIFIED at 7470a25 (mishmeret-verifier, b730e76), LANDED 8f6ee49. Pushed (f37caea) and Mishmeret's own pin moved
   to 8f6ee49 (main 7fea664, not pushed), each on the reviewer's A: LIVE. The first project's pin is girsa-operator's.
+- EACH PROJECT'S OWN TAB ICON (notes/PLAN-FAVICON.md; Girsa's request, Board #5 A): an OPTIONAL `favicon`. The plan
+  READY, the build VERIFIED (mishmeret-verifier, c20c427, 6a7e4d4), LANDED 2cfa795 (main fb81b3d). Live at a pin
+  alone; no config names it yet. Girsa's key and pin in ONE commit: on an older pin its shim refuses every call.
 
 ## Now
 
