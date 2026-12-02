@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V18 are on main. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V20 are on main. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -33,9 +33,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    questions, and has not yet revised the proposal (step 1 gains a window of all roles) or asked the route again.
    That waits on piece 1 (V16) and the icon piece (below). **Waiting on the reviewer:** the route, once asked again;
    it blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-3. The tab icon's changing address (Girsa's message #8; Board #11, answered A at 23:24:01, which the builder's M36
-   put after piece 1 and before no-tmux): its plan is reviewed once, its build checked once, when the builder sends
-   them.
+3. The tab icon's changing address (notes/PLAN-FAVICON-ADDRESS.md; Girsa's message #8, Board #11 A): plan READY
+   ONCE REVISED at `builder-favicon-address` aa5b226 (V20, notes/reviews/favicon-address-2026-12-02.md: LOW 1, the
+   link in `_rendered`'s counted table; NOTE 1-2). Next: its build, checked once at its final commit, LOW 1 and NOTE
+   1 in the code. Done only when the reviewer's tab shows Girsa's icon after Girsa's bump (NOTE 2).
+   Mishmeret's own pin move to cdbbcdc (`own-pin-cdbbcdc` 22cf363): answered READY TO LAND (V19), the operator's to
+   land.
 4. A held note (V11) is checked when the builder answers it or a piece touches it.
 
 Done in earlier sessions: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
@@ -48,7 +51,7 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 
 - Deleted on 2026-12-02 (V15): 2026-12-01's scratch, the copies, logs and drivers of V01-V10 and their message drafts.
 - Deleted on 2026-12-02 (V16): V11-V14's scratch (fv/, fb/, nt/, two PNGs, msg-v11 to msg-v14c), one path at a time.
-- V17's `<scratchpad>/lr/` and V18's `<scratchpad>/lb/` (copies, mutations, case.sh and its runs) are this session's
+- V17's `<scratchpad>/lr/`, V18's `lb/` (copies, mutations, case.sh and its runs), V19's `pin/` and V20's `fa/` are this session's
   scratchpad, which a later session does not see. Deleted at this session's finish. The review holds what they showed.
 
 ## How to resume
@@ -56,6 +59,6 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then whichever of Next 3 and Next 2 the builder sends first.
+- First: the inbox. Then Next 3's build when the builder sends it, or Next 2's revised plan.
 
 The session is ready to clear and exit.

@@ -3,6 +3,25 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V20.** 2026-12-02 23:43 - the favicon-address plan (notes/PLAN-FAVICON-ADDRESS.md, Board #11 A), its review
+  once, at `builder-favicon-address` aa5b226 with the builder's prototype (sha1 b0e72d90): READY ONCE REVISED, LOW 1,
+  NOTE 1-2 (notes/reviews/favicon-address-2026-12-02.md). Board message #15 (23:38:13).
+  - The case: both live Boards serve their own icon with `no-store`, the bare link, and `?v=1` 404. The tab's symptom
+    is the reviewer's report through girsa-operator (message #8), not measured.
+  - Measure: main RED (2 of 3), the prototype GREEN, f1-f3 each RED, my g4 RED, 248 passed.
+  - LOW 1: the link belongs in `_rendered`'s counted table, not a second replace.
+  - Sent: the verdict to mishmeret-builder, and a copy to mishmeret-operator, both by SendMessage.
+
+- **V19.** 2026-12-02 23:42 - mishmeret-operator's message #16: Mishmeret's own pin 8f6ee49 -> cdbbcdc, branch
+  `own-pin-cdbbcdc` 22cf363, one line, on Board #13 A. Answered READY TO LAND, no findings, by SendMessage before
+  23:42:18 (`date`). Message #16 is done.
+  - `git diff 4a6d6ee cdbbcdc -- mishmeret tests` is empty (V18's build), and 2cfa795's files equal b7638c5's (V13).
+    role_guard.py is not in the range.
+  - The pin worktree is clean at cdbbcdc. 22cf363's config loads under cdbbcdc's reader and 8f6ee49's (rc 0). The
+    move brings no key, so a worktree branched before it lands as before. `--tools` on the worktree's config gives rc
+    0, and rc 1 with a made-up grant. test_own_project.py and test_config.py at 22cf363: 57 passed.
+  - cdbbcdc is not on origin as this clone knows it; it goes with the next push of main.
+
 - **V18.** 2026-12-02 23:24 - the land.py release build's check, once, at `builder-land-release` 4a6d6ee (Board
   message #11, 23:12): VERIFIED, LANDED-READY, with NIT 1, notes only (notes/reviews/land-release-2026-12-02.md, its
   second part).
