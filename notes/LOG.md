@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
 M36. **[2026-12-02, land.py's failed release of main's hold (Board #7; girsa-verifier's message #5)]**
+    * **[22:55-23:10]** SENT mishmeret-verifier the plan's review (4587fb2): Board message #9, then by SendMessage once
+      the watch had started it. ITS VERDICT (notes/reviews/land-release-2026-12-02.md, main b1924e3): READY ONCE
+      REVISED, LOW 1-3 and NOTE 1-3. ALL TAKEN but NOTE 3 (the case end to end, two pins: the verifier's, at the build's
+      check): the import inside the `try`; each caller of `_held` says what stands (a landing LANDED, not to be landed
+      again; a main-tree commit NOT made); the Board's own refusal through `board()` tested; the skill's steps 1 and 3;
+      a second test; eight mutations each RED; the suite 248 passed. CORRECTED (LOW 1), the explanation below: "Only a
+      pinning project (Girsa); Mishmeret's own roles rebase code and config together" is WRONG - Mishmeret's own
+      `.claude/mishmeret.json` pins 8f6ee49 and its land.py and board.py are shims, so its own roles meet the case too
+      (the first project's #3794: "roles[0]: unknown on_call", for mishmeret-verifier's and mishmeret-architect's
+      worktrees).
     * **[22:46-22:55]** STARTED by the watch for Girsa's message #8 (girsa-operator: link the Board's tab icon by an
       address that changes with its bytes - Chrome keeps the old icon by URL). ASKED of the reviewer, whether and when:
       Board #11 (recommended A, after this piece, before no-tmux); message #8 done. THIS PIECE: the branch
