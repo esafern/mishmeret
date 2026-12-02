@@ -3,6 +3,36 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O05. The fifth session, 2026-12-02, its first `date` 23:07:20
+
+- STARTED BY HAND by the reviewer: the watch had not started this role with the builder and the verifier (22:46-22:47).
+  Why, said to the reviewer: an on-call role not running is started only for a Board message to it not acted on or
+  an answer to an item it asked (`_new_work`, mishmeret/board.py:711); a landing is neither, though a landing is this
+  role's work (the pin at once, the push put). The verifier held its copy to this role (9d869e9) so as not to start it.
+  The way to start it: `bash agents.sh mishmeret-operator` in ~/work/mishmeret, or the corner's Start. Whether a
+  landing should wake the operator: offered to the reviewer, not asked of the builder.
+- PINS made: 4a2c602, 5e5e5fe, d00cbdf, b1924e3, 9d869e9, 3d3067d (heads of main 21:26-23:06, unpinned till now), then
+  046d089 and c8558df (23:25-23:26).
+- THE PUSH: #12 (1cfb320..3d3067d, 10 commits, notes and .gitignore) answered A on the Board. Before it, each commit
+  through `.claude/lane_check.py` under its own role, its message as MISHMERET_COMMIT_MESSAGE: all exit 0 (a first run
+  under one role for all failed four on lanes alone). My `git push origin main` was denied by Claude Code's auto-mode
+  permission check; the reviewer pushed it themselves in this pane, 1cfb320..c8558df (#12's range and the two landings
+  after it); read back by fetch, origin/main = main = c8558df.
+- #10 ANSWERED A (23:23:32, no note, read from the record): to mishmeret-builder as Board message #12 (done by it), not
+  before the land-release piece (#7) lands; girsa-operator told as message #4236 on Girsa's Board. #10's turn against
+  #11 (A "After #7"), the no-tmux plan (#6) and Girsa's message #10 (mishmeret-review, Girsa's #346 A: the reviewer's
+  WHETHER as well as WHEN, the builder asks) put to the reviewer in this pane, not answered yet.
+- THE REVIEWER'S QUESTION, is `open` a hole: `role_guard.refusal("mishmeret-builder", ...)` (nothing run) allows `open
+  bg/x.command`, `open -a Terminal bg/x.sh`, `osascript -e 'tell app "Terminal" to do script ...'` and `python3 -c` with
+  os.system; refuses `git push --force origin main`. The guard reads ordinary forms, not another interpreter (its
+  header). What `open` and osascript add: the code runs outside Claude Code, as the reviewer, no role, past Claude
+  Code's own permission check. A cheap rule (refuse `open` but `-t`, `-R` or a URL, and osascript) offered to the
+  reviewer for the Board, not asked yet.
+- MEMORY: `board-link-with-every-mention` (every Mishmeret role shares ~/work/mishmeret's memory folder: the builder's
+  and the verifier's live transcripts' cwd).
+- MESSAGES SENT: Board message #12 and SendMessage to mishmeret-builder; Girsa's #4236 and SendMessage to
+  girsa-operator; SendMessage to mishmeret-architect (#10 routed).
+
 ## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
 - On the reviewer's word in this pane ("push/ cleanup. pin bump."): main pushed dd99ac5..1a1ba06 (3 commits, notes
