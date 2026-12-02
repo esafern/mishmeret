@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
+    * **[00:49]** mishmeret-operator relayed girsa-operator's REQUEST (message #3): the Board serves the project's own
+      icon by an OPTIONAL `favicon` key, Mishmeret's mem when none. Waited on Mishmeret's Board #5. Also open then, the
+      reviewer's own: #4 (Girsa in Mishmeret's `projects`; since landed by mishmeret-operator, 39407a7).
+    * **[08:18]** Board #5 answered A ("Take it"); mishmeret-operator said the same. Message #3 done. The branch
+      `builder-favicon` from main f3804e5. THE PLAN WRITTEN, measured on a prototype: main's code red on both keyed
+      cases; the prototype green on three; four mutations each red; both live configs through the prototype serve mem
+      (3,715 bytes); the suite 246.
+
 M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
     * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.
       THE PLAN WRITTEN, measured on a prototype: main's code red on both new cases under the stub; five real shell
