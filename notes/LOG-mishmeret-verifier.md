@@ -16,7 +16,11 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
     main said REFUSED (LOW 2).
   - Findings: LOW 1 (Mishmeret's own roles pin too; the reviewer's #7 explanation said otherwise), LOW 2 (the import
     outside the `try`), LOW 3 (the main-tree commit path), and NOTEs 1-3.
-  - Sent: the verdict to mishmeret-builder, and a copy to mishmeret-operator.
+  - Sent: the verdict to mishmeret-builder.
+  - 23:09: the copy to mishmeret-operator is held. Its session was not running (`ListAgents`), so a copy would have
+    to go on the Board, and the watch starts a role for an unacted Board message. The reviewer asked at 21:22 (V15)
+    that every Mishmeret role finish tonight. The copy is informational, so I asked the reviewer in this pane. Board
+    message #9 is marked done, and the inbox has 0 open.
 
 - **V16.** 2026-12-02 21:38 - a session with no check, finished by `/finish-and-exit`. The watch started it at
   21:23:59 in %5, "with mishmeret-builder" (`next.log`; `MISHMERET_WOKEN`). That was 52 s after V15's exit at
