@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V15 are on main. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V16 are on main. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -23,16 +23,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
-   notes/reviews/no-tmux-2026-12-02.md). The builder took every finding in its revision c7d756d (notes only, not
-   re-checked). mishmeret-architect's answers (main fe14aed) are folded into the review, with no conflict.
-   **Waiting on the reviewer:** the route, on the plan at `builder-no-tmux` 62d8d6d. It blocks step 1's build. At
-   21:22 the branch was still at 62d8d6d, and the builder's state on main records no route. Step 1's build is checked
-   once, at its final commit.
-2. The builder's next piece: its plan once, its build once at its final commit.
+1. The land.py failed-release piece (Board #7, the builder's Next 1 at `builder-no-tmux` 3b522c3; the reviewer: "do
+   it first"): not started at 21:38. Its plan is reviewed once, its build checked once at its final commit.
+2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
+   notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
+   not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
+   questions, and has not yet revised the proposal (step 1 gains a window of all roles) or asked the route again.
+   That waits on piece 1 (V16). **Waiting on the reviewer:** the route, once asked again; it blocks step 1's build. A
+   revised plan that changes step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done this session: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
+Done in earlier sessions: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
 ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no
 findings (V10). The builder lands it. The check is done. The favicon piece (notes/PLAN-FAVICON.md): plan READY at
 3614f9a (V12), build VERIFIED, LANDED-READY at `builder-favicon` b7638c5 with NIT 1, notes only (V13;
@@ -41,18 +42,14 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 ## Scratch
 
 - Deleted on 2026-12-02 (V15): 2026-12-01's scratch, the copies, logs and drivers of V01-V10 and their message drafts.
-- Disposable, made 2026-12-02 and saved nowhere else. The next finish deletes each, one path at a time, under
-  this session's scratchpad, `/private/tmp/claude-501/-Users-<user>-work-mishmeret/94cda5d3-7cfe-4da3-8231-1b086ccbc2ae/scratchpad/`
-  (`<user>` is the home folder's name):
-  - `fv/` and `fb/` (favicon V12-V13);
-  - `nt/` (no-tmux V14: drive.py and events.jsonl; the review's "The measure, re-run" says how it ran);
-  - `fav-8450.png` and `fav-8451.png`;
-  - `msg-v11.txt` through `msg-v14c.txt`, drafts of messages and commits, which git or the log holds.
+- Deleted on 2026-12-02 (V16): V11-V14's scratch (fv/, fb/, nt/, two PNGs, msg-v11 to msg-v14c), one path at a time.
+- Kept: none. The V16 session made no scratch.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
-- First: the inbox. Then Next 1, once the reviewer has given the route and the builder has sent step 1's build.
+- The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
+- First: the inbox. Then Next 1, when the builder sends its plan.
 
 The session is ready to clear and exit.

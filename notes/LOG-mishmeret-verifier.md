@@ -3,6 +3,22 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V16.** 2026-12-02 21:38 - a session with no check, finished by `/finish-and-exit`. The watch started it at
+  21:23:59 in %5, "with mishmeret-builder" (`next.log`; `MISHMERET_WOKEN`). That was 52 s after V15's exit at
+  21:23:07, because the builder's session still ran. `ListAgents` listed it idle, started 2d ago, with no tmux pane.
+  - Board inbox: 0 open. The worktree was clean at a9132e3, which is main.
+  - `builder-no-tmux` moved from 62d8d6d to 3b522c3 (e8113ea, 3b522c3: notes and LESSONS.md, not code). The reviewer
+    did not approve the plan at 62d8d6d (Board #6: "let's refine this more b4 we start"). The builder measured and
+    answered the reviewer's questions in the plan's new section. It revises the proposal and asks the route again
+    only after the land.py failed-release piece (Board #7, "do it first"), which is its Next 1, not started.
+    e8113ea adds LESSONS.md's A QUESTION THE REVIEWER CAN DECIDE on that branch.
+  - Seen: the reviewer asked (V15) that every Mishmeret role finish tonight. The watch starts this role again while
+    its `with` role runs, as the README's "A role on call" says it does. Told to the reviewer in this pane. No message
+    was sent: a message would start mishmeret-operator.
+  - The scratch V15 named disposable (fv/, fb/, nt/, the two PNGs, msg-v11 to msg-v14c) is deleted, one path at a
+    time. This session made none.
+  - The reviewer gave no correction, so nothing goes into the brief, the README, LESSONS.md or memory.
+
 - **V15.** 2026-12-02 21:22 - the session's finish, not a check. mishmeret-operator relayed the reviewer's request,
   made in the operator's pane, that every Mishmeret role finish tonight. No check was in progress.
   - Board inbox: 0 open (`board.py inbox --role mishmeret-verifier`). The worktree is clean, and its notes through
