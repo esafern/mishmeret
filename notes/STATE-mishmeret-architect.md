@@ -11,20 +11,18 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - Q3: the settings' `env`, built from CLEAN's one list plus MISHMERET_ROLE and the pane variables; no refusal.
     Field overrides cannot be blanked (measured); that is a cost for the README.
   The route is the reviewer's, after this answer and mishmeret-verifier's review.
-- ANSWERED: mishmeret-operator's #7, the reviewer's rethink of Board #8 ("trigger an 'open file' bash command? still
-  risky?"), in notes/design/board-open-file-2026-12-02.md: a click runs `open -t`, never plain `open` (which runs
-  `.command` files and executables without an extension). No folder list; conditions 1-5.
-- OPEN: Board #10, put to the reviewer: A `open -t` (recommended), B `open -R`, C not now. Not answered when this
-  session finished; the reviewer asked that every role be finished tonight.
-  - THE REVIEWER'S DECISION. It blocks mishmeret-builder's plan for the open link, and the word to girsa-operator.
-- The inbox: 0 open at the finish (2026-12-02, 21:25).
+- DECIDED: Board #10 (http://127.0.0.1:8451/#item-10), A, `open -t`, as recommended; no note (2026-12-02T23:23:32).
+  The answer and its conditions 1-5 are notes/design/board-open-file-2026-12-02.md.
+  - SENT to mishmeret-operator (SendMessage, 23:24): the answer, the record's line and conditions 1-5. Recorded in
+    the notebook's section 3.
+  - ROUTED by the operator: to mishmeret-builder as Board message #12, not before the land-release piece lands (its
+    turn against the rest asked of the reviewer); girsa-operator told as message #4236 on the first project's Board.
+- The inbox: 0 open (2026-12-02, 23:24).
 - Files: none deleted; none from an earlier day. Nothing kept outside the repository.
 
 ## Next
 
-1. At start, `python3 .claude/board/board.py list --role mishmeret-architect`: if #10 is answered, tell
-   mishmeret-operator the answer. On A or B, the operator sends it to mishmeret-builder with conditions 1-5 and tells
-   girsa-operator; on C, nothing is built. Then record the decision in the notebook's section 3.
-2. On call: the next question comes as a Board message or a SendMessage. At start, read the notebook's section 1 and
+1. On call: the next question comes as a Board message or a SendMessage. At start, read the notebook's section 1 and
    the inbox.
-3. If the no-tmux plan comes back with the conditions taken or refused, that decision also goes in section 3.
+2. If mishmeret-builder's plan for the open link names a design question, answer it against conditions 1-5.
+3. If the no-tmux plan comes back with the conditions taken or refused, that decision goes in the notebook's section 3.

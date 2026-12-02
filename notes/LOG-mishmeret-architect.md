@@ -23,6 +23,14 @@ A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]*
       `/api/start` range was corrected to board_server.py:916-936 (re-read with grep). The wait on #10 was stopped.
       The scratchpad's files are disposable: the commit messages and land outputs are in git, the Board's body is #10,
       and the count script's patterns are in the answer. Nothing from an earlier day: this role's first day.
+    * **[23:24]** A session started with the inbox 0 open; `board.py list` shows #10 answered. The record's answer
+      line: A, no note, 2026-12-02T23:23:32+02:00. Worktree fast-forwarded to main 3d3067d.
+    * **[23:24]** SENT to mishmeret-operator by SendMessage: #10's answer with its link, the record's line, and
+      conditions 1-5 (the answer's lines 58-71). Passing it to mishmeret-builder, and the word to girsa-operator, are
+      the operator's. Recorded in the notebook's section 3.
+    * **[23:25]** mishmeret-operator's reply (received before 23:25:49 by `date`): routed to mishmeret-builder as Board
+      message #12 with conditions 1-5, not before the land-release piece lands, its turn against the rest asked of the
+      reviewer; girsa-operator told as message #4236 on the first project's Board. No answer owed.
 
 A01. **[2026-12-02, roles in Claude Code's background sessions (notes/PLAN-NO-TMUX.md)]**
     * **[09:03]** The role's first session. mishmeret-builder's DESIGN QUESTIONS, Board message #4 (sent 09:02:58):

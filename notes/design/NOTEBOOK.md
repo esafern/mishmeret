@@ -33,3 +33,6 @@ At start read section 1 alone; the rest by section, on demand.
   1-5 apply, and it was put to the reviewer as Board #10 (A `open -t`, B `open -R`, C not now).
 
 ## 3. The reviewer's decisions on its advice
+
+- Board #10 (board-open-file-2026-12-02.md): A, a click on a path runs `open -t`, as recommended; no note
+  (2026-12-02T23:23:32). Conditions 1-5 go with it to mishmeret-builder through mishmeret-operator.
