@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
+    * **[23:26-23:37]** #7 LANDED by land.py (main 82cbc1f; the first try refused, main moved during the gate, the hold
+      released). SENT the LANDED to mishmeret-operator (its pin, the push, Mishmeret's own pin), girsa-verifier (its
+      request; it answered: its side is at Girsa's bump) and girsa-operator (a pin notice). Message #14 (the Board's
+      `#item-N` links, a bug; its turn asked of the reviewer by mishmeret-operator) done. The state landed (cdbbcdc).
+      THIS PIECE (Board #11 A): the branch `builder-favicon-address`. READ Girsa's live Board, read-only: its own icon
+      served, the page links the bare address, `?v=` a 404. The plan, the prototype MEASURED: main's code RED, three
+      mutations each RED, the suite 248 passed.
+
 M36. **[2026-12-02, land.py's failed release of main's hold (Board #7; girsa-verifier's message #5)]**
     * **[23:10-23:26]** COMMITTED the revised plan 221fe46 and the build 4a6d6ee (`--tests` test_guard.py and
       test_shipped_skills.py: 56 passed). SENT mishmeret-verifier the check: Board message #11 and SendMessage. Board
