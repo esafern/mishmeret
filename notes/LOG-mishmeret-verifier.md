@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V17.** 2026-12-02 23:03 - the land.py release plan (notes/PLAN-LAND-RELEASE.md, Board #7), its review once, at
+  `builder-land-release` 4587fb2 with the builder's uncommitted prototype (sha1 5e47872a): READY ONCE REVISED
+  (notes/reviews/land-release-2026-12-02.md). The watch started this session at 22:46, "with mishmeret-builder". The
+  plan came as Board message #9 (22:55:28), sent by SendMessage as well.
+  - The case: reproduced 5 times on copies in Girsa's record (#723, #737, #3731, #3764, #3929), and once for
+    Mishmeret's own worktrees by reading (#3794). Never live: Girsa's Board has 1,254 holds and 1,129 releases, and
+    all 125 holds without their own release were followed by the same role's next hold within 1,117 s. Mishmeret's
+    has 7 and 7.
+  - The measure re-ran as the plan says. Main RED, the prototype GREEN, m1-m4 each RED, 247 collected and 247 passed.
+    My probes: p5 and p6 RED, p7 GREEN (NOTE 2). The no-Board-part probe: the prototype raises ConfigError, where
+    main said REFUSED (LOW 2).
+  - Findings: LOW 1 (Mishmeret's own roles pin too; the reviewer's #7 explanation said otherwise), LOW 2 (the import
+    outside the `try`), LOW 3 (the main-tree commit path), and NOTEs 1-3.
+  - Sent: the verdict to mishmeret-builder, and a copy to mishmeret-operator.
+
 - **V16.** 2026-12-02 21:38 - a session with no check, finished by `/finish-and-exit`. The watch started it at
   21:23:59 in %5, "with mishmeret-builder" (`next.log`; `MISHMERET_WOKEN`). That was 52 s after V15's exit at
   21:23:07, because the builder's session still ran. `ListAgents` listed it idle, started 2d ago, with no tmux pane.

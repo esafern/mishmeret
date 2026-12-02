@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V16 are on main. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V17 are on main. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -23,8 +23,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The land.py failed-release piece (Board #7, the builder's Next 1 at `builder-no-tmux` 3b522c3; the reviewer: "do
-   it first"): not started at 21:38. Its plan is reviewed once, its build checked once at its final commit.
+1. The land.py failed-release piece (notes/PLAN-LAND-RELEASE.md, Board #7): plan READY ONCE REVISED at
+   `builder-land-release` 4587fb2 (V17, notes/reviews/land-release-2026-12-02.md: LOW 1-3, NOTE 1-3). Next: the
+   build, checked once at its final commit. In that check: LOW 2 and LOW 3 in the code and tests, and the case run
+   end to end (NOTE 3: an older worktree's landing through the shim, two pins, a newer config key, a scratch Board).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -43,13 +45,15 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 
 - Deleted on 2026-12-02 (V15): 2026-12-01's scratch, the copies, logs and drivers of V01-V10 and their message drafts.
 - Deleted on 2026-12-02 (V16): V11-V14's scratch (fv/, fb/, nt/, two PNGs, msg-v11 to msg-v14c), one path at a time.
-- Kept: none. V16's two drafts (its commit message and its Board summary) are deleted; git and the Board hold them.
+- Kept (V17, until the build's check): `<scratchpad>/lr/` holds the copies (copy, mainred, m1-m4, p5-p8), the
+  prototype's diff, `mutate.py` and `test_probe_noboard.py`. The scratchpad is this session's alone; a later session
+  writes its own.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then Next 1, when the builder sends its plan.
+- First: the inbox. Then Next 1, when the builder sends its build.
 
 The session is ready to clear and exit.
