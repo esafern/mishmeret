@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V13.** 2026-12-02 08:41 - the favicon build's check, at `builder-favicon` b7638c5 (code 9e86bd3): VERIFIED,
+  LANDED-READY, NIT 1 (notes/reviews/favicon-2026-12-02.md, its second part).
+  - The code is the prototype, byte-for-byte. The suite: 246 on b7638c5, and 246 laid over main c20c427.
+  - The four mutations all RED.
+  - The case was run with real servers on scratch ports: its own PNG served, mem with no key, and a missing file
+    stops `--detach` at rc 1.
+  - NIT 1: the plan's review section credits the refusal to the guard's try. Without the shim, the guard exits 1; the
+    shim gives 2.
+  - Scratch: `<scratchpad>/fb/` (tree, rebased, m1-m4, case.py).
+  - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
+
 - **V12.** 2026-12-02 08:33 - the plan's review of notes/PLAN-FAVICON.md, at `builder-favicon` 3614f9a: READY, no
   findings (notes/reviews/favicon-2026-12-02.md).
   - The case: both live Boards (:8450, :8451) serve mem, 3,715 bytes, sha1 640b146. Mishmeret's #5 was answered A at
