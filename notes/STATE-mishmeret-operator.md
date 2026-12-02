@@ -2,17 +2,16 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-02 12:15)
+## Now (2026-12-02 13:18)
 
-- origin main fb81b3d (pushed on the reviewer's "push when ready", this pane). main is ahead of it by notes alone:
-  1ef87d5 through 686838d, and this state's commit - not pushed, waiting on the reviewer's word.
+- origin main dd99ac5 (pushed on Board #9 A). main is ahead of it by this state's commit alone (notes), not pushed.
 - Mishmeret's own pin: 8f6ee49 (main 7fea664, Board #3 A). The Board's server runs it, restarted after 39407a7 (the
   config's last change).
 - Mishmeret's config names Girsa in `projects` (main 39407a7, #4 A). Girsa's own config did not name Mishmeret when
   read (2026-12-01) - girsa-operator's to land.
 - Girsa pins f127816. Its bump to fb81b3d or later (the favicon) is girsa-operator's, sent the commit: the key and the
   pin in ONE Girsa commit.
-- Pins made through main 686838d. Board: no message open, no item of this role open (#8 B: clickable paths not taken).
+- Pins made through main dd99ac5. Board: no message open, no item of this role open (#9 A: the push to dd99ac5).
 - Kept, not deleted: the worktrees ~/work/mishmeret-ownpin-8f6ee49 (branch own-pin-8f6ee49) and
   ~/work/mishmeret-girsa-projects (girsa-projects), each landed; the first project's ~/work/mishmeret-ownpin
   (own-pin-f127816) was left before this role. Removable on the reviewer's word.

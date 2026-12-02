@@ -3,6 +3,11 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O02. The second session, 2026-12-02 12:17 to 13:18
+
+- PUSH fb81b3d..dd99ac5 (8 commits, notes alone) on Board #9 A, asked at 12:17 and answered by 13:17; read back by
+  `git fetch`: origin/main dd99ac5, main 0 ahead. dd99ac5's pin was already made. No message sent.
+
 ## O01. The role's first session, 2026-12-01 21:04 to 2026-12-02 12:15
 
 - PUSHES, each a fast-forward, read back by `git ls-remote`: 9d2ee4f..7986a14 (Board #1 A, asked by mishmeret-builder's
