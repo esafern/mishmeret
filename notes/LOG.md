@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
+    * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
+      ANSWER: the sort is its Board message #3723 to girsa-architect and a draft in its worktree (not landed, waiting on
+      Girsa's reviewer); 19 entries Girsa's, the rest of LEARNT and WHAT IS YOURS general; the shipped skill numbers its
+      own, Girsa's /review a table to it; 91 general, 89, 90 and 92 general forms, 93-94 Girsa's. SENT it: agreed; a
+      read of the review plan before mishmeret-verifier. SENT mishmeret-architect the design question: Board message #19
+      and SendMessage. ITS ANSWER (notes/design/shipped-skills-reach-2026-12-03.md, main 8f5a02c): (c) if M1 and M2
+      hold, else (b); conditions 1-9. MEASURED 00:03-00:04 (the capture-server method, scratchpad ss/): M1 and M2 both
+      FAIL - a session reads its skills before SessionStart - so (b). SENT the architect the result. The prototype, the
+      plan; nine mutations each RED; the suite 249 passed. A SLIP against the brief's Edit-tool rule: the new test was
+      appended to tests/test_shipped_skills.py by a shell heredoc (`cat >>`); its diff read, as intended.
+
 M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
     * **[23:48-23:56]** COMMITTED the revised plan e3c63fb and the build 9d52596. SENT mishmeret-verifier the check:
       Board message #18 and SendMessage. ITS CHECK: VERIFIED, LANDED-READY, no findings (real servers on a copy of
