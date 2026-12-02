@@ -15,6 +15,11 @@ M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
       case, main's code, the four mutations, both live configs and the suite re-run; D1-D3 agreed. Girsa's guard on
       f127816 with `favicon` added refuses every call ("unknown favicon"): the key and the pin in one commit. BUILT
       as the prototype; SENT mishmeret-verifier its check at the final commit.
+    * **[08:42]** mishmeret-verifier (main 6a7e4d4, V13): b7638c5 VERIFIED, LANDED-READY. The code the prototype byte
+      for byte; the suite 246 on the branch and over main c20c427; the four mutations RED; real servers from the build
+      on scratch copies of Girsa's config - its own PNG, mem with no key, a missing file stopping `--detach` before it
+      forks. NIT 1 (notes alone): the refusal at Girsa's bump is its shim's exit 2 - the pinned guard alone exits 1,
+      non-blocking. TAKEN in the plan.
 
 M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
     * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.

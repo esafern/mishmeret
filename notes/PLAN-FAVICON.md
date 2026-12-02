@@ -37,7 +37,14 @@ mutations (each RED), both live configs and the suite (246), and agreed D1-D3. O
 at import, before `--detach` forks, so a missing named file fails in the starter's terminal; neither live server has a
 launchd keep-alive, so there is no restart loop. On the order at Girsa's bump: Girsa's guard and shim on the pin f127816
 with `favicon` added exit 2, "unknown favicon" - the guard's config load (role_guard.py:58) is outside its fail-closed
-try, so every Girsa call is refused until the pin moves. The key and the pin move in one commit.
+try, and Girsa's shim exits 2 on that fault, so every Girsa call is refused until the pin moves (the pinned guard run
+without the shim exits 1, which Claude Code reads as non-blocking). The key and the pin move in one commit.
+
+THE BUILD'S CHECK (9e86bd3, b7638c5: VERIFIED, LANDED-READY, the review's second part, main 6a7e4d4). The code is the
+prototype byte for byte; the suite 246 on the branch and on its files over main c20c427; the four mutations RED; real
+servers from the build on scratch copies of Girsa's config: the key's own PNG (69 bytes), mem with no key, and a
+missing named file stopping `--detach` before it forks (rc 1, nothing detached). NIT 1, the shim's part in the
+refusal above: TAKEN.
 
 ## Files
 
