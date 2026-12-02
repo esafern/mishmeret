@@ -14,6 +14,11 @@ M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reac
       FAIL - a session reads its skills before SessionStart - so (b). SENT the architect the result. The prototype, the
       plan; nine mutations each RED; the suite 249 passed. A SLIP against the brief's Edit-tool rule: the new test was
       appended to tests/test_shipped_skills.py by a shell heredoc (`cat >>`); its diff read, as intended.
+    * **[00:14-]** SENT mishmeret-verifier the plan (Board message #20). ITS VERDICT (notes/reviews/skills-reach-2026-12-03.md):
+      READY ONCE REVISED, LOW 1-2, NOTE 1-2, NIT 1 - all taken: the start line's session behind its cd; no link step
+      at a pin without link_skills.py, said; a dot-named temporary link; NOTE 2 and the order for a project set up
+      before in the plan; the skills' line 6. Each fix undone RED (r1-r4); my first r4 test was GREEN on the undone
+      fix (a planted dotfile, never taken either way) - rewritten to run a second run mid-move. The nine re-run, RED.
 
 M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
     * **[23:48-23:56]** COMMITTED the revised plan e3c63fb and the build 9d52596. SENT mishmeret-verifier the check:

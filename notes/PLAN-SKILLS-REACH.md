@@ -49,18 +49,26 @@ outcome. Records: the scratchpad's ss/records/.
 - D3. IT NEVER STOPS A START (condition 3, as (b) has it): any fault is said on stderr and it exits 0; its messages are
   `link_skills`'s, on stdout, in the terminal a start line runs in.
 - D4. SAFE BESIDE ITSELF (condition 4): a link already right is not written; one to change is made under a temporary
-  name (with the process id) and moved over with `os.replace`, never removed first.
+  name, `.<skill>.<process id>.tmp`, and moved over with `os.replace`, never removed first. The name starts with a dot
+  so the removal loop, which takes `mishmeret-*`, never takes another run's mid-move (mishmeret-verifier's NOTE 1: as
+  `mishmeret-<skill>.<pid>.tmp` it did, and 25 of 800 runs at once stopped on the move).
 - D5. WHERE (condition 5): the folder named, else the one it runs in - each start line `cd`s into the tree first;
   `agents.sh` names `$DIR`, the main clone.
 - D6. AGENTS.SH: `link_skills` deleted; `python3 "$HERE/link_skills.py" "$DIR"` in its place. Its pi line takes `--skill`
   per skill from `link_skills.py --pi` (condition 7), not the whole folder.
 - D7. SETUP_PROJECT.PY (condition 6, under (b)): writes `.claude/link_skills.py`, a command shim (as `.claude/land.py`
   is); adds `.claude/skills/mishmeret-*` to the project's `.gitignore` when absent, keeping the rest (as settings.json
-  gains the hook); each Claude Code start line runs `python3 .claude/link_skills.py;` before `claude` - `;`, not `&&`: a
-  missing pin is said and the session still starts, guarded as before; a pi start line names `--skill
-  <the pin>/mishmeret/skills/<name>` for each skill the config takes. The skills are read from the config on disk when
-  the project has one (kept), else from the one it writes. A second run on a project set up before adds the shim and
-  the line and prints the new start lines.
+  gains the hook); each Claude Code start line is `cd <tree> && { python3 .claude/link_skills.py; claude ...; }` - the
+  session behind the `cd`, as before (mishmeret-verifier's LOW 1: `cd && link; claude` started claude in the terminal's
+  folder when the cd failed), and `;` inside: a linker's fault is said and the session still starts, guarded as before;
+  a pi start line names `--skill <the pin>/mishmeret/skills/<name>` for each skill the config takes. The skills and
+  the pin are read from the config on disk when the project has one (kept), else from the one it writes.
+- D7a. A PIN WITH NO LINKER (LOW 2): when the pin that config names has no `mishmeret/link_skills.py` (`git cat-file -e`
+  in this checkout), setup_project.py writes no shim, prints the start lines without the link step and the pi lines
+  without `--skill`, and says: "the pin X has no mishmeret/link_skills.py: no start line links the shipped skills -
+  move the project's pin to a commit that has it (its operator's step), then run this again". Never a line that fails
+  at every start. The `.gitignore` line is written either way.
+- D9. THE FOUR SKILLS' LINE 6 (NIT 1): "linked ... by `link_skills.py`", not "by `agents.sh`".
 - D8. THE README (condition 9): the skills section - where the links are made and by what, the table, what a guard-only
   project gets, the cost, the measure; setup_project's paragraph names the shim and the line.
 - Condition 8 (the SessionStart hook in each pin bump) falls away with (c): no settings change; the first project and
@@ -86,9 +94,28 @@ outcome. Records: the scratchpad's ss/records/.
    first form left a broken line and was red for that; redone, red on the module test.)
 3. The suite: 249 collected, 249 passed (248 and the new test).
 
+4. After mishmeret-verifier's review (2026-12-03): the start-line test runs the builder's printed line in bash and zsh
+   with its worktree not yet made and a stand-in `claude` on PATH - it exits non-zero and starts nothing; the `--commit
+   HEAD~1` run (a pin with no link_skills.py) says so, and prints no link step and a bare start line; the module test
+   runs a second run between this run's temporary link and its move (by wrapping `os.symlink`, another process id) and
+   the move lands. Each fix undone alone in a copy, RED: r1 the braces dropped (red on the line's form, and, that
+   assert bypassed, on the failed cd starting the stand-in in bash); r2 the shim written at an old pin; r3 the link
+   step printed at an old pin; r4 the `mishmeret-*.tmp` name (FileNotFoundError on the move). The nine above, re-run on
+   the revised tree: all RED. The suite: 249 passed.
+
+## When it is done
+
+A start of the citation normalizer's operator, after the steps in the costs below, links `mishmeret-push-and-pin` alone
+into its main clone. Whose and when: this piece lands (mishmeret-builder); mishmeret-operator moves Mishmeret's own pin
+at the push (no change to what Mishmeret's roles get); mishmeret-builder sends the normalizer's operator the order -
+pin, setup_project.py again, the commit - as a request on its reviewer's word, through this Board's reviewer; its
+operator does those steps and starts with the printed line. Girsa's pin bump (girsa-operator's) brings the module
+through agents.sh, nothing else to do.
+
 ## Files
 
-- `mishmeret/link_skills.py` (new); `mishmeret/agents.sh`; `mishmeret/setup_project.py`; `README.md`.
+- `mishmeret/link_skills.py` (new); `mishmeret/agents.sh`; `mishmeret/setup_project.py`; `README.md`; the four
+  `mishmeret/skills/*/SKILL.md` (line 6).
 - `tests/test_shipped_skills.py`, `tests/test_setup_project.py`, `tests/test_sessions.py`.
 
 ## Its costs and what it does not cover
@@ -96,8 +123,14 @@ outcome. Records: the scratchpad's ss/records/.
 - A Claude Code session started without the link step - a bare `claude --agent R` typed by hand, a resume outside
   agents.sh - keeps the last start's links: after a bump, the old pin's procedure until the next linked start (the
   architect's (b) cost). The README says so.
-- A project set up before this keeps its old start lines until setup_project.py is run again (it writes the shim and
-  the line, and prints the new lines).
+- A project set up before this keeps its old start lines until, in this order: (1) its pin moves to this piece's landing
+  commit or later - its operator's step, by mishmeret-push-and-pin, on its reviewer's word; (2) setup_project.py is run
+  again (it keeps the config, so it does not move the pin itself; at an older pin it says so, D7a); (3) its two new
+  files, `.claude/link_skills.py` and `.gitignore`, are committed.
+- A worktree made before the `.gitignore` line's commit shows `?? .claude/skills/` until it merges that commit
+  (mishmeret-verifier's NOTE 2, measured in a scratch repository); the same line in the clone's `.git/info/exclude`,
+  which every worktree reads, hides it at once. It does not occur here today: the normalizer's worktree role runs pi,
+  which gets no link.
 - The first project and Mishmeret link from their pin's agents.sh: what they get is unchanged (each has every part);
   they move at their pin bumps, no settings change.
 - Claude Code reading skills before SessionStart is measured on 2.1.334 with `-p` alone.
