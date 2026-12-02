@@ -43,7 +43,7 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 
 - Deleted on 2026-12-02 (V15): 2026-12-01's scratch, the copies, logs and drivers of V01-V10 and their message drafts.
 - Deleted on 2026-12-02 (V16): V11-V14's scratch (fv/, fb/, nt/, two PNGs, msg-v11 to msg-v14c), one path at a time.
-- Kept: none. The V16 session made no scratch.
+- Kept: none. V16's two drafts (its commit message and its Board summary) are deleted; git and the Board hold them.
 
 ## How to resume
 

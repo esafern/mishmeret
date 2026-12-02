@@ -16,7 +16,7 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
     its `with` role runs, as the README's "A role on call" says it does. Told to the reviewer in this pane. No message
     was sent: a message would start mishmeret-operator.
   - The scratch V15 named disposable (fv/, fb/, nt/, the two PNGs, msg-v11 to msg-v14c) is deleted, one path at a
-    time. This session made none.
+    time. This session's two drafts (the commit message and the Board summary) are deleted too.
   - The reviewer gave no correction, so nothing goes into the brief, the README, LESSONS.md or memory.
 
 - **V15.** 2026-12-02 21:22 - the session's finish, not a check. mishmeret-operator relayed the reviewer's request,
