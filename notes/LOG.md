@@ -19,6 +19,9 @@ M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reac
       at a pin without link_skills.py, said; a dot-named temporary link; NOTE 2 and the order for a project set up
       before in the plan; the skills' line 6. Each fix undone RED (r1-r4); my first r4 test was GREEN on the undone
       fix (a planted dotfile, never taken either way) - rewritten to run a second run mid-move. The nine re-run, RED.
+    * Build 97761a5 at mishmeret-verifier's check (message #21): VERIFIED, LANDED-READY, no findings (it ran the case
+      on copies of the normalizer's clone). LANDED 6c22d2a (the first try refused: main moved while the gate ran). Not
+      checked, its word: a crash's leftover `.<skill>.<pid>.tmp` is not under the ignore line.
 
 M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
     * **[23:48-23:56]** COMMITTED the revised plan e3c63fb and the build 9d52596. SENT mishmeret-verifier the check:

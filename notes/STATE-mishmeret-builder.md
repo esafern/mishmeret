@@ -2,23 +2,21 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main ff15b11; Mishmeret's own pin cdbbcdc, moved by mishmeret-operator)
+## Built, on main (main 6c22d2a; Mishmeret's own pin cdbbcdc, moved by mishmeret-operator)
 
 - To 2026-12-02, by the log (M01-M34): the guard alone, the terminal adapter, a project's setup, every tool through the
   guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
   check's `--range`/`--plan`; the watch's finish only in its own pane; each project's tab icon (`favicon`, 2cfa795).
-- LAND.PY'S RELEASE OF MAIN'S HOLD (notes/PLAN-LAND-RELEASE.md; Board #7; the log's M36): the release in land.py's
-  own process on the config it started with, a failed release said. VERIFIED (mishmeret-verifier, main 046d089, the
-  case run end to end through the shim), LANDED, code e89683b. Mishmeret's own roles run it (pin cdbbcdc); Girsa's
-  at girsa-operator's bump.
-- THE TAB ICON'S CHANGING ADDRESS (notes/PLAN-FAVICON-ADDRESS.md; Board #11 A; Girsa's #8; the log's M37):
-  `/favicon.png?v=<sha1, 12 hex>` as two rows of `_rendered`'s table, the route taking any query. VERIFIED (no
-  findings; real servers on Girsa's config), LANDED, code ff15b11. DONE only when the reviewer's tab shows Girsa's icon
-  after Girsa's bump, its Board's restart and a reload. Told mishmeret-operator and girsa-operator.
+- LAND.PY'S RELEASE OF MAIN'S HOLD (PLAN-LAND-RELEASE.md; M36): VERIFIED, LANDED e89683b; Girsa's at its bump.
+- THE TAB ICON'S CHANGING ADDRESS (PLAN-FAVICON-ADDRESS.md; M37): VERIFIED, LANDED ff15b11. DONE when the reviewer's
+  tab shows Girsa's icon after Girsa's bump, its Board's restart and a reload.
+- THE SHIPPED SKILLS REACH EVERY START (notes/PLAN-SKILLS-REACH.md; mishmeret-review's part 1; M38): SessionStart
+  measured out; link_skills.py before each start, a skill only where its parts are. VERIFIED (no findings), LANDED,
+  code 6c22d2a. DONE when the normalizer's operator starts with push-and-pin linked (the plan's "When it is done").
 
 ## In flight
 
-- The worktree is on `builder-review-skill` (from main ff15b11): this state alone, so far.
+- The worktree is on `builder-review-skill`, landed (6c22d2a): part 2, the review skill, goes on a new branch.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and the log's M35, not landed, the plan
   unapproved (Board #6: "refine this more b4 we start"); its M36 and LESSONS.md's new lesson are on main now (carried
   by hand) - drop them from the branch at its rebase.
@@ -27,10 +25,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 1. MISHMERET-REVIEW (Girsa's message #10, done; the reviewer's "review-skill after 11", relayed by mishmeret-operator
    as message #17): Mishmeret ships the general review procedure, Girsa's /review its particulars; only the verifier
-   runs it (/review elsewhere posts a REQUEST to the verifier and stops). Girsa's four conditions from its #346: (1)
-   the shipped skills reach every project's starts (setup_project.py's) FIRST; (2) no new required config key - the
-   verifier from `land.verifier`; (3) the served paths only for a project with a server; (4) lessons by name. Ask
-   girsa-verifier for its general rules (it drafts Girsa's /review) before the plan.
+   runs it (/review elsewhere posts a REQUEST to the verifier and stops). Girsa's #346 conditions: (1) DONE, 6c22d2a;
+   (2) no new required config key - the verifier from `land.verifier`; (3) the served paths only for a project with a
+   server; (4) lessons by name. The source is girsa-verifier's sort (M38); it reads the plan before
+   mishmeret-verifier. Its NEEDS row.
 2. NOT YET ORDERED by the reviewer (mishmeret-operator relays each turn):
    - the open-file piece (Board #10 A; message #12, done): a click on a path runs `open -t`, under mishmeret-architect's
      conditions 1-5 (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's;
@@ -52,7 +50,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## The scratch
 
 - This session's (`<scratch root>/-Users-<user>-work-mishmeret/eb61b83b-.../scratchpad/`): lr-m0..m8/ (the mutation
-  copies), fv-*/ and fw-*/ (the icon's), mutate*.py, mutfav*.py, msg-*.txt, the logs - DISPOSABLE at the finish.
+  copies), fv-*/ and fw-*/ (the icon's), sk-*/, sk2-*/, rv-*/ (the skills'), ss/ (the SessionStart measure's records),
+  mutate*.py, mutfav*.py, mutsk.py, mutrv.py, msg-*.txt, the logs - DISPOSABLE at the finish.
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/,
   mut7/run.py, r45s5/, bg/ (no-tmux's); DISPOSABLE fav/, ask-release.txt, msg-*.txt.
 - The worktree's untracked *.out and claude-*.csv (11-19) are not this role's: left.
@@ -73,5 +72,6 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   setup_project.py writes no finish parts. At the next touch: mishmeret-landing's SKILL.md line 8; role_usage.py :3,
   :28, role_sessions.py :9 (claude_projects); role_usage.py takes `--help` as its day.
 - land.py: a stop's signal during the release unmeasured (the signal test replaces `board()`).
+- link_skills.py: a crash leaves `.<skill>.<pid>.tmp`, which the ignore line does not cover (mishmeret-verifier).
 - Not measured: pi and the skills on Windows and Linux; the night and morning runs as changed (stubs only). A `!`
   command bypasses the hook. A required config key cannot be added or renamed (M05).
