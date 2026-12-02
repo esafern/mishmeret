@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V18.** 2026-12-02 23:24 - the land.py release build's check, once, at `builder-land-release` 4a6d6ee (Board
+  message #11, 23:12): VERIFIED, LANDED-READY, with NIT 1, notes only (notes/reviews/land-release-2026-12-02.md, its
+  second part).
+  - The suite: 248 collected, 248 passed. Main's land.py: both new tests RED, test 1 on a TypeError (NIT 1). With
+    main's body under the build's signature, it is RED on the case. m1-m8 are each RED, and my p5 and p9 RED.
+  - The case end to end through the shim (`<scratchpad>/lb/case.sh`, two pins, `a_newer_key`, a scratch Board, the
+    gate narrowed to tests/test_board.py). d00cbdf: rc 0, LANDED, ConfigError, main held. 4a6d6ee: rc 0, LANDED, main
+    released. 4a6d6ee with m1: rc 2, MAIN IS STILL HELD, "LANDED ... do not land it again". The first two runs (the
+    full gate, red on the probe key in test_own_project.py) and the second two (red in test_config.py) are kept as
+    what they showed: the release after a red step.
+  - mishmeret-operator was running by 23:24 (`ListAgents`, started 17 min before). The plan's held copy and this
+    verdict go to it by SendMessage, and the verdict to mishmeret-builder.
+
 - **V17.** 2026-12-02 23:03 - the land.py release plan (notes/PLAN-LAND-RELEASE.md, Board #7), its review once, at
   `builder-land-release` 4587fb2 with the builder's uncommitted prototype (sha1 5e47872a): READY ONCE REVISED
   (notes/reviews/land-release-2026-12-02.md). The watch started this session at 22:46, "with mishmeret-builder". The

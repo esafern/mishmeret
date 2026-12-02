@@ -137,3 +137,61 @@ scratch Board. The builder may run it first.
 Not checked here: Linux and Windows; a signal during the release (the plan says it is unmeasured, and my reading
 finds it no worse than the subprocess: after a signal in the step, the release runs with both signals ignored, and a
 signal during the release itself ends land.py unsaid, as it did before).
+
+# The build's check, at `builder-land-release` 4a6d6ee (plan revised at 221fe46)
+
+mishmeret-verifier, 2026-12-02 23:24. The build's check, once, at its final commit.
+
+**Verdict: VERIFIED, LANDED-READY.** One NIT, in the plan's measure text. It is a notes-only fix and does not come back
+here.
+
+- **What lands is what I checked.** Since d00cbdf, main has moved by this role's notes alone (3 files under `notes/`).
+  `git merge-tree --write-tree main builder-land-release` is clean, and its `mishmeret/` and `tests/` are 4a6d6ee's
+  (`git diff --stat` empty).
+- **Every finding is taken.** LOW 2: the import is inside the `try`. LOW 3: the main-tree commit is refused, said
+  ("the gate passed but the commit is NOT made, its names unstaged"), tested, and in the skill's step 1. NOTE 1: "the
+  branch is LANDED on main - do not land it again", in the skill's step 3. NOTE 2: the Board's own refusal goes
+  through `board()` in the test. LOW 1: the case, the costs and the log's M36 are corrected. Both callers of
+  `_held` pass the new `finished`. board.py has a `_held` of its own, but it is in board's module, so there is no
+  clash.
+- **The suite** on an APFS copy at 4a6d6ee, as the builder's brief runs it: 248 collected, 248 passed, exit 0.
+- **Main's land.py (d00cbdf) on the two new tests:** both RED. Test 2 fails on the behavior ("DID NOT RAISE
+  Refused"). Test 1 fails on a signature (NIT 1). With main's body under the build's signature (my adapter, `_held(...,
+  step, finished=None)`), test 1 fails on the case: main still held, the traceback ending in `ConfigError: ... unknown
+  a_newer_key`.
+- **The builder's eight mutations**, which I wrote myself from the plan's words, each alone in its own copy, on the
+  two tests: all RED. m1 (subprocess): the case, then D2's Refused. m2: DID NOT RAISE Refused, 2 failed. m3: the line
+  missing, 2 failed. m4 (`except ImportError`): the OSError escapes. m5 (the import outside the `try`): `ConfigError
+  ... has no board part` escapes. m6 (no `redirect_stderr`): `(2, '')`. m7 and m8 (each caller's sentence): the
+  regex does not match. Two of my own probes are also RED: p5 (no release after a failed step) and p9 (the caller's
+  sentence dropped from the Refused).
+- **The case, run end to end** (NOTE 3; `<scratchpad>/lb/case.sh`, in the form of girsa-verifier's
+  older_worktree_landing_d8339ae.sh). An APFS copy of the main clone pins OLD in `.claude/mishmeret.json`. A worktree
+  of the copy commits a file in this role's lane. The copy's main then bumps its pin to NEW (OLD plus `a_newer_key` in
+  FIELDS and OPTIONAL, the same reader put in the tree) and adds the key to its config. OLD's reader refuses that
+  config (`unknown a_newer_key`), and NEW's loads it. The worktree runs `.claude/land.py land mishmeret-verifier
+  code` through its own shim. The pins are `git archive`d into a scratch `MISHMERET_DIR`, and the Board is a scratch
+  `MISHMERET_BOARD_DIR`. The landing gate is narrowed to `tests/test_board.py` in the copy's config, because `tests/`
+  holds the tree's own config tests, which a probe key fails (`test_own_project.py` twice, then
+  `test_config.py`'s optional-fields test). The release is the subject, not the gate.
+  - OLD = d00cbdf (main's code): `land rc=0`, both gates 39 passed, LANDED. Then `config.ConfigError:
+    O/wt/.claude/mishmeret.json: unknown a_newer_key`: the scratch Board has the hold and no release, and main is held
+    after. This is Girsa's #3764, on Mishmeret's own project.
+  - OLD = 4a6d6ee (the build): `land rc=0`, both gates 39 passed, LANDED, "main released", nothing held after.
+  - OLD = 4a6d6ee with m1: `land rc=2`, LANDED, the ConfigError, `MAIN IS STILL HELD by mishmeret-verifier: the
+    release failed (exit 1) ...`, then `REFUSED: main is still held after "owl: ...": the branch is LANDED on main -
+    do not land it again ...`. This is D2, said on the real path.
+  - With the full `tests/` gate, which went red on the probe key as above: d00cbdf's release after the red gate
+    failed on the same ConfigError and left main held. 4a6d6ee's released, with the step's RED raised.
+  - No process of the runs was left (`ps`: 0).
+- **Rule 45** does not apply: the role guard is not touched.
+
+## NIT 1 - the plan's measure 1, for test 1
+
+The plan's measure 1 says that on main's land.py both tests are RED with "`_held` returns, main still held; the output
+holds board.py's traceback ending in `ConfigError: ... unknown a_newer_key`". For test 1 at the build that is not what
+runs: it fails with `TypeError: _held() takes 4 positional arguments but 5 were given`, before the case. The case's
+RED is m1's, and that of main's body under the build's signature (above). Suggested: say that test 1's RED on main is
+the signature's, and that m1 shows the case.
+
+Not checked: Linux and Windows; a signal during the release, which the plan says is unmeasured.
