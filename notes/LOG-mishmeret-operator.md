@@ -35,8 +35,19 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   item's list. Sent to mishmeret-builder as Board message #14 (read from the code, not reproduced in a browser).
 - THE REVIEWER, "yes on the board - refuse dang opens": the design sent to mishmeret-architect as Board message #13
   (and by SendMessage; it was already running in pane %7), the build the builder's after it.
-- MESSAGES SENT: Board message #12 and SendMessage to mishmeret-builder; Girsa's #4236 and SendMessage to
-  girsa-operator; SendMessage to mishmeret-architect (#10 routed).
+- #13 (push main to 1a8418b, move the own pin) answered A at 23:39:20. Its body said "7 commits ahead"; it was 6 (said
+  to the reviewer). The pin move: worktree ~/work/mishmeret-ownpin-cdbbcdc, 22cf363; cdbbcdc's reader rc 0,
+  `role_guard.py --tools` rc 0, tests/test_config.py 48 passed; mishmeret-verifier: READY TO LAND, no findings
+  (message #16). First `land.py land`: rc 2, "HEAD or main moved while the gate ran" (f04c5a5 landed meanwhile); the
+  second: LANDED 3eec6b8, gates 248 and 248. Board server pid 7510 (from 08:23) stopped, started again (pid 66073,
+  answers 200). Worktree and branch own-pin-cdbbcdc removed. Pins made through 7dd43bb.
+- The reviewer: "2. no. review-skill after 11" - a landing does not wake the operator; mishmeret-review taken, after
+  #11 (message #17 to mishmeret-builder; Girsa's #4246 to girsa-operator).
+- mishmeret-architect's design for the open rule landed (notes/design/guard-open-2026-12-02.md, 77c8af3): its turn and
+  condition 7 put to the reviewer in this pane.
+- MESSAGES SENT, each on the Board and by SendMessage: mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and
+  #10's routing by SendMessage alone); mishmeret-verifier #16; girsa-operator Girsa's #4236, #4241 (its SendMessage
+  first, the number after), #4246.
 
 ## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
