@@ -19,6 +19,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A PASS LIST FAILS CLOSED. Where a rule's safety is read from a kind (a file's type, a flag, an app), it lists what is
   safe. A list of what is dangerous fails open on the next handler, another Mac's, or a link. The kind is read from what
   the tool itself goes by (LaunchServices: the extension, after the link) (guard-open-2026-12-02.md).
+- A STEP EVERY START NEEDS RUNS WHERE EVERY START RUNS IT. A start script is one way in of several (by hand, resumed,
+  cleared, another project's printed line). What each start must find (the pin's skills) is made by a hook on the
+  start itself, through the shim, once it is measured to land before the session reads it
+  (shipped-skills-reach-2026-12-03.md).
 
 ## 2. Questions and answers
 
@@ -39,6 +43,12 @@ At start read section 1 alone; the rest by section, on demand.
   passes with -t/-e/-f/-R, with -a and a viewer, or plainly on a shown kind (judged after the link); osascript,
   automator and shortcuts are refused whole. launchctl's writes go to the operator, as a separable condition. Cost on
   the record: 13 of 195,755 (2 opens, 11 osascript); conditions 1-9.
+- notes/design/shipped-skills-reach-2026-12-03.md - mishmeret-builder's #19, for mishmeret-review: how the shipped
+  skills reach a project set up by setup_project.py ((a) links at --write, (b) a linker on the start line, (c) a
+  SessionStart hook, (d) starts in the main clone). (c), if M1 and M2 measure that a link made in SessionStart reaches
+  that session's first request; else (b). One module either way, with agents.sh's link_skills gone or calling it.
+  The links go in the start folder; a skill is linked only where its config parts are (only push-and-pin applies to a
+  guard-only project). pi takes `--skill` per skill; conditions 1-9.
 
 ## 3. The reviewer's decisions on its advice
 

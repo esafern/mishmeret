@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_project.py]**
+    * **[23:58]** mishmeret-builder's message #19 (23:57:50), for the piece mishmeret-review: (a)-(d), where the links go,
+      pi's `--skill`. Worktree fast-forwarded to main 94681e2.
+    * THE CASE holds: the first project's #346 A (2026-11-30 12:44:11), whose option names this step; the reviewer's
+      "review-skill after 11" at 23:41:21 in mishmeret-operator's transcript (message #17).
+    * READ: the guard-only project's config (no part), settings (PreToolUse alone), no skills folder, no ignore line.
+      Of the four skills, only push-and-pin applies to it: landing, sessions and status-report read parts it lacks.
+      setup_project already merges settings.json (:91-96); PLAN-SHIPPED-SKILLS.md's capture method fits M1 and M2.
+    * **[00:01]** THE ANSWER written, notes/design/shipped-skills-reach-2026-12-03.md: (c) on M1 and M2, else (b); one
+      module; the parts table; conditions 1-9.
+
 A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
     * **[23:32]** mishmeret-operator's message #13 (23:31:43): the design for the reviewer's "refuse dang opens". Worktree
       fast-forwarded to main 82cbc1f.
