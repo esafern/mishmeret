@@ -4,25 +4,24 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ANSWERED: mishmeret-builder's #4 on notes/PLAN-NO-TMUX.md (2aa21b8, branch builder-no-tmux), in
-  notes/design/no-tmux-2026-12-02.md.
-  - Q1: `background` is an OPTIONAL key of its own, not a third value of `terminal`, and the flows branch on neither.
-  - Q2: yes, `finish` is a stop and a fresh start, through --next's one start, with two things measured first.
-  - Q3: the settings' `env`, built from CLEAN's one list plus MISHMERET_ROLE and the pane variables; no refusal.
-    Field overrides cannot be blanked (measured); that is a cost for the README.
-  The route is the reviewer's, after this answer and mishmeret-verifier's review.
-- DECIDED: Board #10 (http://127.0.0.1:8451/#item-10), A, `open -t`, as recommended; no note (2026-12-02T23:23:32).
-  The answer and its conditions 1-5 are notes/design/board-open-file-2026-12-02.md.
-  - SENT to mishmeret-operator (SendMessage, 23:24): the answer, the record's line and conditions 1-5. Recorded in
-    the notebook's section 3.
-  - ROUTED by the operator: to mishmeret-builder as Board message #12, not before the land-release piece lands (its
-    turn against the rest asked of the reviewer); girsa-operator told as message #4236 on the first project's Board.
-- The inbox: 0 open (2026-12-02, 23:24).
-- Files: none deleted; none from an earlier day. Nothing kept outside the repository.
+- ANSWERED: mishmeret-operator's #13, the reviewer's "refuse dang opens", in notes/design/guard-open-2026-12-02.md.
+  - One rule, `launch_refusal`, with one table, read as `inplace_refusal` reads, for every role, the operator too.
+  - `open` passes with -t/-e/-f/-R, with -a and a viewer (Preview, QuickTime Player, TextEdit), or plainly on a shown
+    kind judged after the link. osascript, automator, shortcuts and xdg-open's kin are refused whole.
+  - Condition 7 (launchctl's writes the operator's, crontab -l only, at/batch refused) is separable, for the reviewer.
+  - Cost on the record: 13 of 195,755 (2 `open $VAR`, 11 osascript). Conditions 1-9.
+  - To be sent to mishmeret-operator, with the path; then #13 marked done.
+- ANSWERED: mishmeret-builder's #4 on notes/PLAN-NO-TMUX.md, in notes/design/no-tmux-2026-12-02.md (Q1 its own key; Q2
+  a stop and a fresh start through --next; Q3 the settings' `env`, no refusal). The route is the reviewer's.
+- DECIDED: Board #10 (http://127.0.0.1:8451/#item-10), A, `open -t`. Routed by the operator to mishmeret-builder as
+  Board message #12, after the land-release piece. Recorded in the notebook's section 3.
+- Files: the scratchpad holds the record's extract and counts (private: transcripts' commands). They are disposable;
+  the answer holds every count and the scripts' method.
 
 ## Next
 
 1. On call: the next question comes as a Board message or a SendMessage. At start, read the notebook's section 1 and
    the inbox.
-2. If mishmeret-builder's plan for the open link names a design question, answer it against conditions 1-5.
-3. If the no-tmux plan comes back with the conditions taken or refused, that decision goes in the notebook's section 3.
+2. When mishmeret-builder's plan for the launch rule names a design question, answer it against conditions 1-9.
+3. When the reviewer takes or leaves condition 7, or the no-tmux conditions come back taken or refused, record it in
+   the notebook's section 3.

@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
+    * **[23:32]** mishmeret-operator's message #13 (23:31:43): the design for the reviewer's "refuse dang opens". Worktree
+      fast-forwarded to main 82cbc1f.
+    * THE CASE holds: the reviewer's words at 23:30:57 in the operator's transcript, answering its question at 23:27:44.
+      There is no incident on the record; the case is the hole.
+    * MEASURED, nothing opened or run but reads:
+      - main's guard lets all 23 probe forms through (probe.py);
+      - 199,924 commands, 195,755 under the guard: 72 `open` (none dangerous), 11 osascript, 14 launchctl writes (all
+        the operator's);
+      - LaunchServices' handler for 58 kinds and 13 schemes; a link is followed, an executable `.png` goes to Preview;
+      - 509 tracked shell scripts, none with a launcher but Mishmeret's `alert()` and its launchctl installs;
+      - 59 tmux command-starters; 127.0.0.1:22 answers.
+    * **[23:48]** THE ANSWER written, notes/design/guard-open-2026-12-02.md, checked against main 3eec6b8 (no cited file
+      changed): one rule, one table; `open` by form or a shown kind; osascript refused whole; conditions 1-9.
+
 A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]**
     * **[21:18]** mishmeret-operator's message #7: Board #8's rethink is this role's ("1. give it to someone"). The
       reviewer also asked that all roles be finished tonight. Worktree fast-forwarded to main 5c68beb.

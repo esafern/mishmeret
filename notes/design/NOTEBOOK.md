@@ -16,6 +16,9 @@ At start read section 1 alone; the rest by section, on demand.
 - A CLICK TO SEE NEVER RUNS. A command started for the reviewer to look at something is safe because of its own form
   (`open -t`), not because of a list of folders it may reach. The Board's checks keep out web pages, not local
   programs; a role can already run what the click would (board-open-file-2026-12-02.md).
+- A PASS LIST FAILS CLOSED. Where a rule's safety is read from a kind (a file's type, a flag, an app), it lists what is
+  safe. A list of what is dangerous fails open on the next handler, another Mac's, or a link. The kind is read from what
+  the tool itself goes by (LaunchServices: the extension, after the link) (guard-open-2026-12-02.md).
 
 ## 2. Questions and answers
 
@@ -31,6 +34,11 @@ At start read section 1 alone; the rest by section, on demand.
   can do to trigger an 'open file' bash command? still risky?" Yes: a click on a path runs `open -t`, never plain `open`,
   which runs `.command` files and executables without an extension in Terminal. There is no folder limit, conditions
   1-5 apply, and it was put to the reviewer as Board #10 (A `open -t`, B `open -R`, C not now).
+- notes/design/guard-open-2026-12-02.md - mishmeret-operator's #13, the reviewer's "refuse dang opens": which forms of
+  `open` and its kin the guard refuses. One rule, one table, read as `inplace_refusal` reads, for every role. `open`
+  passes with -t/-e/-f/-R, with -a and a viewer, or plainly on a shown kind (judged after the link); osascript,
+  automator and shortcuts are refused whole. launchctl's writes go to the operator, as a separable condition. Cost on
+  the record: 13 of 195,755 (2 opens, 11 osascript); conditions 1-9.
 
 ## 3. The reviewer's decisions on its advice
 
