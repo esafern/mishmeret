@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V21 are on main. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V22 are on main. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -41,6 +41,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    Mishmeret's own pin move to cdbbcdc (`own-pin-cdbbcdc` 22cf363): answered READY TO LAND (V19), the operator's to
    land.
 4. A held note (V11) is checked when the builder answers it or a piece touches it.
+5. mishmeret-review's first part, the shipped skills reaching every project's starts (notes/PLAN-SKILLS-REACH.md):
+   plan READY ONCE REVISED at `builder-review-skill` e9a4e49 (V22, notes/reviews/skills-reach-2026-12-03.md).
+   Next: its build, checked once at its final commit. Look for LOW 1 and LOW 2 in the code, and re-run the case.
 
 Done in earlier sessions: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
 ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no
@@ -52,7 +55,7 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 
 - Deleted on 2026-12-02 (V15): 2026-12-01's scratch, the copies, logs and drivers of V01-V10 and their message drafts.
 - Deleted on 2026-12-02 (V16): V11-V14's scratch (fv/, fb/, nt/, two PNGs, msg-v11 to msg-v14c), one path at a time.
-- V17's `<scratchpad>/lr/`, V18's `lb/` (copies, mutations, case.sh and its runs), V19's `pin/`, V20's `fa/` and V21's `fb2/` are this session's
+- V17's `<scratchpad>/lr/`, V18's `lb/` (copies, mutations, case.sh and its runs), V19's `pin/`, V20's `fa/`, V21's `fb2/` and V22's `sr/` are this session's
   scratchpad, which a later session does not see. Deleted at this session's finish. The review holds what they showed.
 
 ## How to resume
@@ -60,6 +63,6 @@ notes/reviews/favicon-2026-12-02.md). The builder lands it. The check is done.
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then Next 2's revised plan, when the builder sends it.
+- First: the inbox. Then Next 5's build, or Next 2's revised plan, whichever the builder sends.
 
 The session is ready to clear and exit.

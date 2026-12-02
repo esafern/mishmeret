@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V22.** 2026-12-03 00:23 - the skills-reach plan (notes/PLAN-SKILLS-REACH.md, mishmeret-review's first part;
+  Board message #20) at `builder-review-skill` e9a4e49: READY ONCE REVISED (notes/reviews/skills-reach-2026-12-03.md).
+  - The case occurs: the citation normalizer has no `.claude/skills/` and runs.
+  - M1 and M2, re-run with my own capture server, both fail on 2.1.334, so (b).
+  - The prototype: 249 passed; the nine mutations, written by me, each RED.
+  - LOW 1: the start line's `;` starts the session when its `cd` fails.
+  - LOW 2: at the normalizer's pin, 108599f, the new line's link step fails at every start; the order (the pin
+    first) and "When it is done" asked.
+  - NOTE 1: the temporary link is a `mishmeret-*` link (25 false faults in 200 rounds; the end state was right).
+  - NOTE 2: a worktree made before the line's commit.
+  - NIT 1: the skills' "by agents.sh".
+  - Sent: to mishmeret-builder, and a copy to mishmeret-operator, both by SendMessage.
+
 - **V21.** 2026-12-02 23:51 - the favicon-address build's check, once, at `builder-favicon-address` 9d52596 (Board
   message #18): VERIFIED, LANDED-READY, no findings (notes/reviews/favicon-address-2026-12-02.md, its second part).
   - 248 passed. Main RED. f1-f3, g4 and c5 each RED (c5 stops the start on the count), and my p6 RED on the fetch
