@@ -57,7 +57,8 @@ sentence, naming itself. A role's drawing keys are required with the Board or th
 `FIELDS` lists them with the module that reads each: the project's name, its roles (name, short name, tmux colour, the Board page's two
 colours, whether it has a corner and a tmux pane), the page's order, the operator, the Board's folder and port, the
 Board tab's icon (`favicon`, OPTIONAL: a PNG, its path from the project's root - Mishmeret's mem when absent; read at
-the server's start, which a named file it cannot read stops), the terminal (`terminal`: tmux, absent, or wezterm - below), the tmux session and settings file, each runner's transcripts
+the server's start, which a named file it cannot read stops; linked as `/favicon.png?v=<its hash>`, so a browser that
+keeps a tab's icon by its address shows a changed one once the server restarts), the terminal (`terminal`: tmux, absent, or wezterm - below), the tmux session and settings file, each runner's transcripts
 folder (`transcripts`, `{"claude": "~/.claude/projects",
 "pi": "~/.pi/agent/sessions"}`; its old name `claude_projects`, Claude Code's folder alone, read as its `claude` until
 both configs move), the agent files, the project's Python, the launchd

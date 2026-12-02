@@ -545,11 +545,14 @@ load();
 </script></body></html>"""
 
 
-def _rendered(cfg):
+def _rendered(cfg, icon):
     """THE PAGES WITH THE PROJECT'S NAMES (mishmeret/config.py): its name, its roles' prefix, page colours and order -
     each put where the template names the project it was written for, every spot counted, so a template edit that
     moves one fails here at start rather than drawing a page half one project's. The corners are laid out two to a
-    row in `page_order`, a last odd one across the row."""
+    row in `page_order`, a last odd one across the row. THE ICON'S ADDRESS CHANGES WITH ITS BYTES
+    (notes/PLAN-FAVICON-ADDRESS.md; Board #11, Girsa's request): a browser keeps a tab's icon by its address, past
+    no-store, so a Board whose icon changed showed the old one."""
+    linked = f'href="/favicon.png?v={hashlib.sha1(icon).hexdigest()[:12]}"'
     corners = [r for r in cfg["roles"] if r["corner"]]
     prefixes = {r["name"][:-len(r["short"])] for r in cfg["roles"] if r["name"].endswith(r["short"])}
     if len(prefixes) != 1 or any(not r["name"].endswith(r["short"]) for r in cfg["roles"]):
@@ -571,7 +574,8 @@ def _rendered(cfg):
             ('short === "builder"', f'short === "{wide}"', 1, "page"),
             ("/^girsa-/", "/^" + prefix + "/", 4, "page"), ('"girsa-" + short', f'"{prefix}" + short', 1, "page"),
             ("girsa-${short}", prefix + "${short}", 1, "page"), ('"girsa-mockups"', f'"{prefix}mockups"', 1, "page"),
-            ("http://127.0.0.1:8450/#qa-N", f"http://127.0.0.1:{cfg['board_port']}/#qa-N", 1, "page")):
+            ("http://127.0.0.1:8450/#qa-N", f"http://127.0.0.1:{cfg['board_port']}/#qa-N", 1, "page"),
+            ('href="/favicon.png"', linked, 1, "page"), ('href="/favicon.png"', linked, 1, "mock")):
         text = page if which == "page" else mock
         if text.count(old) != n:
             raise RuntimeError(f"the Board's {which} template has {text.count(old)} of {old!r}, not {n}")
@@ -583,13 +587,13 @@ def _rendered(cfg):
 
 
 _cfg = config.load()
-PAGE, MOCKUPS = _rendered(_cfg)
 # the tab's icon: the project's own when its config names one (notes/PLAN-FAVICON.md), else Mishmeret's mem. A named
 # file that cannot be read stops the server at its start, as any config error does - never mem in its place
 _icon = config.expand(_cfg["favicon"]) if "favicon" in _cfg else os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                                               "favicon.png")
 with open(_icon, "rb") as _fh:
     ICON = _fh.read()
+PAGE, MOCKUPS = _rendered(_cfg, ICON)
 
 
 class Live:
@@ -846,7 +850,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, "host not allowed", "text/plain; charset=utf-8")
         if self.path in ("/", "/index.html") or self.path.startswith("/#"):
             return self._send(200, PAGE, "text/html; charset=utf-8")
-        if self.path == "/favicon.png":             # the tab's icon: mem on slate (the first project's Board #249 B)
+        if self.path.split("?")[0] == "/favicon.png":   # the tab's icon, whatever its ?v= (the first project's #249 B)
             return self._send(200, ICON, "image/png")
         if self.path.startswith("/img/"):          # only an image an item names, and only an image
             try:

@@ -250,7 +250,11 @@ def test_the_boards_pages_name_its_icon_and_the_server_serves_it(tmp_path, monke
     """The tab's icon (the reviewer: "girsa and mishmeret needfavicons [need favicons]"; the first project's Board #249 B, made by
     girsa-ui-steward: mem, white on slate): both pages link /favicon.png, served as the file's own bytes - Mishmeret's
     mem, or the project's own when its config's `favicon` names one (notes/PLAN-FAVICON.md: Girsa's request, Mishmeret's
-    Board #5 A). A named icon that is not there stops the server at its start, naming it - never mem in its place."""
+    Board #5 A). A named icon that is not there stops the server at its start, naming it - never mem in its place. The
+    link's address carries the bytes' hash, `?v=`, so a browser that keeps a tab's icon by its address meets a new one
+    when the icon changes (notes/PLAN-FAVICON-ADDRESS.md: Girsa's request, Board #11 A); the route serves the icon
+    whatever the query, the bare address too."""
+    import hashlib
     import importlib.util
     import threading
     import urllib.request
@@ -273,17 +277,22 @@ def test_the_boards_pages_name_its_icon_and_the_server_serves_it(tmp_path, monke
         assert icon in str(e.value)
         return
     spec.loader.exec_module(bs)
-    link = '<link rel="icon" type="image/png" href="/favicon.png">'
-    assert link in bs.PAGE and link in bs.MOCKUPS
+    with open(icon, "rb") as fh:
+        want = fh.read()
+    address = f"/favicon.png?v={hashlib.sha1(want).hexdigest()[:12]}"
+    link = f'<link rel="icon" type="image/png" href="{address}">'
+    assert link in bs.PAGE and link in bs.MOCKUPS, (link, bs.PAGE[:400])
     srv = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
-        got = urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}/favicon.png", timeout=10)
-        body = got.read()
+        page = urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}/", timeout=10).read().decode()
+        assert link in page                                     # the page served, not only the module's copy
+        for path in (address, "/favicon.png"):
+            got = urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}{path}", timeout=10)
+            body = got.read()
+            assert got.status == 200 and got.headers["Content-Type"] == "image/png" and body == want, path
     finally:
         srv.shutdown()
-    with open(icon, "rb") as fh:
-        assert got.status == 200 and got.headers["Content-Type"] == "image/png" and body == fh.read()
     assert body.startswith(b"\x89PNG")
 
 
