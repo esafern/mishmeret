@@ -32,6 +32,7 @@ import argparse
 import ast
 import contextlib
 import fcntl
+import io
 import json
 import os
 import shlex
@@ -117,9 +118,18 @@ def unworded(top, role, rng, because):
 
 
 def board(repo, *args):
-    run = subprocess.run([sys.executable, os.path.join(HERE, "board.py"), *args], cwd=repo,      # this package's Board
-                         capture_output=True, text=True)
-    return run.returncode, (run.stdout + run.stderr).strip()
+    """This package's board.py ARGS, run in this process: (exit status, what it said). IN THIS PROCESS, ON THE CONFIG
+    READ AT THE START (notes/PLAN-LAND-RELEASE.md; Board #7): a landing's rebase can bring main's newer config into the
+    worktree, which an older pin's reader refuses - its release run as a new process failed, and main stayed held.
+    `repo` is the callers' and unused: the config is the one this process read."""
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            import board as board_py    # inside: its import reads the config's Board part, which a project may lack
+            rc = board_py.main(list(args))
+    except Exception as e:          # a fault is a status, as a process's was: the caller says it
+        return 1, f"{out.getvalue()}{type(e).__name__}: {e}".strip()
+    return rc, out.getvalue().strip()
 
 
 def run_gate(tree, name):
@@ -260,7 +270,8 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
         if rc:
             raise Refused("the lane check refused")
         if kind == "code" and where.in_main:
-            _held(where.main_tree, role, "a code commit in the main tree", lambda: _gated(where.top))
+            _held(where.main_tree, role, "a code commit in the main tree", lambda: _gated(where.top),
+                  "the gate passed but the commit is NOT made, its names unstaged - commit again once main is free")
         elif kind == "code" and not untested:
             run = subprocess.run([sys.executable, "-m", "pytest", *shlex.split(tests), "-q", "-p", "no:cacheprovider"],
                                  cwd=where.top)
@@ -293,17 +304,32 @@ def _gated(tree, name="landing"):
         raise Red(f"the {name} gate is red in {tree}")
 
 
-def _held(main_tree, role, why, step):
-    """`step` run under the Board's hold for ROLE, released on every exit."""
+def _held(main_tree, role, why, step, finished):
+    """`step` run under the Board's hold for ROLE, released on every exit. `finished`: what stands when the step passed
+    and only the release failed - the caller's to say (a landing is on main; a main-tree commit is not made)."""
     rc, output = board(main_tree, "hold", "--role", role, "--why", why)
     print(f"  {output}")
     if rc:
         raise Refused("the Board refused the hold")
     try:
-        return step()
-    finally:
-        rc, output = board(main_tree, "release", "--role", role)
-        print(f"  {output}")
+        done = step()
+    except BaseException:
+        _release(main_tree, role)       # said when it fails; the step's own error is the one raised
+        raise
+    if _release(main_tree, role):
+        raise Refused(f"main is still held after {why!r}: {finished}, and only the release failed (above) - run "
+                      f"`board.py release --role {role}`")
+    return done
+
+
+def _release(main_tree, role):
+    """The Board's release for ROLE, its status read: a failure is said, with the command that frees main."""
+    rc, output = board(main_tree, "release", "--role", role)
+    print(f"  {output}")
+    if rc:
+        print(f"  MAIN IS STILL HELD by {role}: the release failed (exit {rc}) - every later landing is refused until "
+              f"`board.py release --role {role}` is run")
+    return rc
 
 
 STAMP = "land-rebase.json"
@@ -354,7 +380,8 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None):
         copy = tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-")      # for the frozen gate
         try:
             return _held(where.main_tree, role, f"{branch}{named}: {subject}",
-                         lambda: _landing(role, kind, where, branch, accept, plan, because, copy))
+                         lambda: _landing(role, kind, where, branch, accept, plan, because, copy),
+                         f"the branch is LANDED on {where.main_branch} - do not land it again")
         finally:    # after the release: a stop's grace before SIGKILL is ~1.5 s, a big clone's removal longer
             shutil.rmtree(copy, ignore_errors=True)
     return _landing(role, kind, where, branch, accept, plan, because)

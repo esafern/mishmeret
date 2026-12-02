@@ -1834,6 +1834,98 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
     assert not os.path.exists(os.path.join(git_dir, land.STAMP))
 
 
+def test_land_releases_main_on_the_config_it_started_with_and_says_a_release_that_fails(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-LAND-RELEASE.md (Board #7; girsa-verifier's message #5): a landing whose rebase brought main's newer
+    config into the worktree released main through a new board.py process, which the older pin's reader refused - main
+    stayed held, unsaid, and every later landing was refused. Now: the release runs on the config land.py read at its
+    start; a release that fails anyway - the Board's own refusal, a fault in its code - is said, with the command, and
+    land.py exits non-zero; after a step that failed, the step's own error is the one raised. A project with no Board
+    part is refused the hold, said, as before (mishmeret-verifier's LOW 2 on the plan). A placeholder project and
+    Board."""
+    import config
+    import board as bd
+    from conftest import write_project
+    land = _land()
+    real_board = land.board
+    cfg = write_project(tmp_path / "project")
+    monkeypatch.setenv("MISHMERET_CONFIG", cfg)
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    monkeypatch.setattr(config, "_LOADED", {})
+    config.load()                                               # read at land.py's start
+
+    def rebased():                                              # the rebase brings a key this reader does not know
+        with open(cfg, encoding="utf-8") as fh:
+            raw = json.load(fh)
+        with open(cfg, "w", encoding="utf-8") as fh:
+            json.dump(dict(raw, a_newer_key=True), fh)
+        return "landed"
+    landing = (str(tmp_path), "ex-builder", "a placeholder landing")
+    assert land._held(*landing, rebased, "placeholder: landed") == "landed"
+    assert bd.held() is None, capsys.readouterr().out
+    # the Board's own refusal, its sentence on stderr (mishmeret-verifier's NOTE 2): a release while holding nothing
+    rc, output = land.board(str(tmp_path), "release", "--role", "ex-builder")
+    assert rc == 2 and "ex-builder does not hold main" in output, (rc, output)
+
+    def unwritable(role):
+        raise OSError("placeholder: the Board's folder is not writable")
+    monkeypatch.setattr(bd, "release", unwritable)              # a fault in the Board's own code: a status, said
+    with pytest.raises(land.Refused, match="main is still held after 'a placeholder landing': placeholder: landed, "
+                                           "and only the release failed"):
+        land._held(*landing, lambda: "landed", "placeholder: landed")
+    out = capsys.readouterr().out
+    assert "OSError: placeholder: the Board's folder is not writable" in out and "MAIN IS STILL HELD" in out, out
+    monkeypatch.setattr(land, "board", lambda repo, *a: (2 if a[0] == "release" else 0, f"placeholder {a[0]}"))
+    with pytest.raises(land.Refused, match=r"main is still held after 'a placeholder landing'.* `board.py release "
+                                           r"--role ex-builder`"):
+        land._held(*landing, lambda: "landed", "placeholder: landed")
+    assert "MAIN IS STILL HELD by ex-builder: the release failed (exit 2)" in capsys.readouterr().out
+
+    def red():
+        raise land.Red("a placeholder gate is red")
+    with pytest.raises(land.Red, match="a placeholder gate is red"):
+        land._held(*landing, red, "placeholder: landed")
+    assert "MAIN IS STILL HELD by ex-builder" in capsys.readouterr().out
+    # A PROJECT WITH NO BOARD PART: board.py's import reads it and stops - the hold refused and said, never a traceback
+    bare = write_project(tmp_path / "bare")
+    with open(bare, encoding="utf-8") as fh:
+        raw = json.load(fh)
+    with open(bare, "w", encoding="utf-8") as fh:
+        json.dump({k: v for k, v in raw.items() if k not in config.PARTS["board"]}, fh)
+    monkeypatch.setenv("MISHMERET_CONFIG", bare)
+    monkeypatch.delenv("MISHMERET_BOARD_DIR")
+    monkeypatch.delitem(sys.modules, "board")                   # imported afresh, on this config
+    monkeypatch.setattr(land, "board", real_board)
+    with pytest.raises(land.Refused, match="the Board refused the hold"):
+        land._held(*landing, lambda: "landed", "placeholder: landed")
+    assert "board.py needs it" in capsys.readouterr().out
+
+
+def test_a_release_that_fails_says_what_stands_a_landing_on_main_and_a_main_tree_commit_not_made(tmp_path, monkeypatch,
+                                                                                                capsys):
+    """mishmeret-verifier's LOW 3 and NOTE 1 on notes/PLAN-LAND-RELEASE.md: `_held`'s two callers. A landing whose
+    release fails is on main - said, so it is not landed again; a main-tree code commit whose release fails after a
+    green gate is not made, its names unstaged - said, so it is made again once main is free. Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "board", lambda repo, *a: (2 if a[0] == "release" else 0, f"placeholder {a[0]}"))
+    (tree / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: a change")
+    with pytest.raises(land.Refused, match="the branch is LANDED on main - do not land it again, and only the release "
+                                           "failed"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main") == git(tree, "rev-parse", "HEAD")
+    assert "MAIN IS STILL HELD by ex-builder" in capsys.readouterr().out
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
+    head = git(main, "rev-parse", "HEAD")
+    (main / "placeholder.py").write_text("def kept():\n    return 3\n", encoding="utf-8")
+    message = tmp_path / "message.txt"
+    message.write_text("Placeholder change\n", encoding="utf-8")
+    with pytest.raises(land.Refused, match="the gate passed but the commit is NOT made, its names unstaged"):
+        land.commit("ex-operator", "code", str(message), ["placeholder.py"], cwd=str(main))
+    assert git(main, "rev-parse", "HEAD") == head and git(main, "diff", "--cached", "--name-only") == ""
+    assert "MAIN IS STILL HELD by ex-operator" in capsys.readouterr().out
+
+
 def test_the_gate_after_a_landing_takes_the_main_tree_whole_with_its_uncommitted_apply(tmp_path, monkeypatch, capsys):
     """notes/PLAN-FROZEN-GATE.md (the first project's Board #495 and #1086): the copy had been reset to HEAD and the
     live ledger copied over it, so an uncommitted Apply's rows met book files that predate them - red for no landing.
