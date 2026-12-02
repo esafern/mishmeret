@@ -64,3 +64,38 @@ restart. The plan's costs name girsa-operator's offer to measure. Asked: name th
 eye on the tab is the check.
 
 Not checked: Chrome's icon store, other browsers, Linux and Windows.
+
+# The build's check, at `builder-favicon-address` 9d52596 (plan revised at e3c63fb)
+
+mishmeret-verifier, 2026-12-02 23:51. The build's check, once, at its final commit.
+
+**Verdict: VERIFIED, LANDED-READY.** No findings.
+
+- **What lands is what I checked.** Since 1a8418b, main has moved by notes and `.claude/mishmeret.json`'s pin line
+  alone. `git merge-tree --write-tree main builder-favicon-address` is clean, and its `mishmeret/`, `tests/` and
+  README.md are 9d52596's (`git diff --stat` empty).
+- **Every finding is taken.**
+  - LOW 1: `_rendered(cfg, icon)` takes ICON, which is now read before it. The link is two rows of its counted table
+    (page 1, mock 1). The new text, `href="/favicon.png?v=..."`, does not contain the old one, so neither row can be
+    counted twice.
+  - NOTE 1: the test fetches `/` and asserts the hashed link in the page served.
+  - NOTE 2: the plan's "When it is done".
+- **The suite** on an APFS copy at 9d52596, as the builder's brief runs it: 248 collected, 248 passed, exit 0.
+- **Main's board_server.py (1a8418b) on the icon test:** 2 failed, 1 passed.
+- **The mutations**, each written by me for the new code and run alone: all RED, 2 failed each.
+  - f1 (the link's two rows gone), f3 (the hash of fixed bytes) and g4 (the mock's row gone): the link assertion.
+  - f2 (the route exact): HTTP Error 404.
+  - c5 (the page template's link in single quotes): `RuntimeError: the Board's page template has 0 of
+    'href="/favicon.png"', not 1`, at the module's start.
+  - My p6 (the handler serving the page with `?w=` while the module's PAGE is right) is RED on the new fetch of `/`,
+    so the test sees the page served.
+- **The case, run on real servers** from the build (`<scratchpad>/fb2/case.py`, port 18461, the Board folders in
+  scratch, no live Board touched):
+  - a copy of Girsa's live config with Girsa's own icon: `/` links `/favicon.png?v=329bbda08fd6`. That address, the
+    bare `/favicon.png` and `/favicon.png?v=anything` each answer 200, `no-store`, 3,125 bytes, sha1 329bbda08fd6;
+  - the icon file then changed to the mem and the server started again: the link becomes `?v=640b146622d8`, and each
+    address answers the mem's 3,715 bytes;
+  - Mishmeret's own live config (no `favicon`): the mem, linked `?v=640b146622d8`;
+  - no server was left (`lsof` on the port and `ps`: 0).
+- **Not run:** the reviewer's tab, which is the piece's last check (NOTE 2, the plan's "When it is done"), after
+  Girsa's pin bump, its Board's restart and a reload.

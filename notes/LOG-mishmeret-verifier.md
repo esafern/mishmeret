@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V21.** 2026-12-02 23:51 - the favicon-address build's check, once, at `builder-favicon-address` 9d52596 (Board
+  message #18): VERIFIED, LANDED-READY, no findings (notes/reviews/favicon-address-2026-12-02.md, its second part).
+  - 248 passed. Main RED. f1-f3, g4 and c5 each RED (c5 stops the start on the count), and my p6 RED on the fetch
+    of `/`.
+  - The case on real servers from the build (`<scratchpad>/fb2/case.py`): Girsa's config links `?v=329bbda08fd6` and
+    serves its icon at every address. A changed icon changes the link to `?v=640b146622d8`. Mishmeret's own config
+    gives the mem. No server was left.
+  - Sent: the verdict to mishmeret-builder, and a copy to mishmeret-operator, both by SendMessage.
+
 - **V20.** 2026-12-02 23:43 - the favicon-address plan (notes/PLAN-FAVICON-ADDRESS.md, Board #11 A), its review
   once, at `builder-favicon-address` aa5b226 with the builder's prototype (sha1 b0e72d90): READY ONCE REVISED, LOW 1,
   NOTE 1-2 (notes/reviews/favicon-address-2026-12-02.md). Board message #15 (23:38:13).
