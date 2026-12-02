@@ -26,8 +26,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 1. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md). The builder took every finding in its revision c7d756d (notes only, not
-   re-checked). mishmeret-architect's answers to Q1-Q3 are folded into the review when
-   they reach this role. Step 1's build comes once, at its final commit, after the reviewer's word on the route.
+   re-checked). mishmeret-architect's answers (main fe14aed) are folded into the review, with no conflict. The plan
+   at 62d8d6d goes to the reviewer for the route. Step 1's build comes once, at its final commit, after the reviewer's word on the route.
 2. The builder's next piece: its plan once, its build once at its final commit.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
