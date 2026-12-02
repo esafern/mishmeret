@@ -3,7 +3,7 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
-## O04. The fourth session, 2026-12-02 19:26 to 21:11
+## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
 - On the reviewer's word in this pane ("push/ cleanup. pin bump."): main pushed dd99ac5..1a1ba06 (3 commits, notes
   alone), read back by `git fetch` (origin/main = main = 1a1ba06). Removed, each clean and merged into main: the
@@ -12,7 +12,23 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   own-pin-f127816, operator-own-claude (`git branch -d`).
 - THE STATE'S NEXT 2 WAS STALE: the `on_call` lines landed with a pin bump at 28f6824 (the first project's operator's,
   before this role), and launchd lists com.mishmeret.agents-watch (the watch installed). Said to the reviewer; the
-  only code since the pin 8f6ee49 is 2cfa795 (the OPTIONAL favicon). The reviewer: no bump now. No message sent.
+  only code since the pin 8f6ee49 is 2cfa795 (the OPTIONAL favicon). The reviewer: no bump now.
+- The reviewer's "4. go 5. go - then finish all roles": 1cfb320 pushed (1a1ba06..1cfb320, read back by fetch);
+  .gitignore (5c68beb, gate 246 passed) lists the skill links, `.night/` and `.DS_Store`; the three empty files of
+  2026-11-05 deleted (untracked). "1. give it to someone": #8's rethink sent to mishmeret-architect as Board message
+  #7. The state's Girsa lines were stale: Girsa pins fb81b3d and names Mishmeret (its config read in this session).
+- Finishing the roles: mishmeret-verifier's pane %5 held `/finish-and-exit` standing at its prompt, by whom not found
+  (next.log has no line for it); Enter sent twice, the line stayed, the session idle - asked by SendMessage to
+  finish instead. mishmeret-builder has no pane in the mishmeret tmux session: asked by
+  SendMessage to finish; its V15 (a9132e3) landed after. mishmeret-architect answered #7 as Board #10 (1249682) and
+  finishes itself; #10's routing on the reviewer's answer is the operator's. Pins made of a9132e3 and 1249682.
+  NOT ALL FINISHED: mishmeret-builder idle, its message not acted on, in no pane of the mishmeret tmux session (its
+  window somewhere else, 2 days old) - so the watch started mishmeret-verifier again at 21:23:59 "with
+  mishmeret-builder" (next.log), 52 s after its finish. Once the builder finishes, the watch finishes the verifier
+  (started for its `with` role, that role not running). Girsa's roles are girsa-operator's, not
+  finished by this role.
+- MESSAGES SENT (SendMessage): mishmeret-architect 1 (message #7); mishmeret-builder 1 and mishmeret-verifier 1 (the
+  finish).
 
 ## O03. The third session, 2026-12-02 15:20 to 17:49
 
