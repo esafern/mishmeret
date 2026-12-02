@@ -3,6 +3,13 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O03. The third session, 2026-12-02 15:20 to 17:49
+
+- Start reads only; no landing came, inbox 0 open; main 2 ahead of origin (notes, not fetched); pins made through
+  c651a1a. No message sent. Finished by `/finish-and-exit`.
+- Seen in `git worktree list`, not recorded before: branch `operator-own-claude` (a73f20d, 2026-11-04), its worktree
+  under a Girsa session's scratchpad, gone and listed prunable. Not pruned: older than this role, recorded in the state.
+
 ## O02. The second session, 2026-12-02 12:17 to 15:20
 
 - PUSH fb81b3d..dd99ac5 (8 commits, notes alone) on Board #9 A, asked at 12:17 and answered by 13:17; read back by
