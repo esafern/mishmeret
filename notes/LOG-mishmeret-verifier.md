@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V23.** 2026-12-03 00:48 - the skills-reach build's check, once, at `builder-review-skill` 97761a5 (Board message
+  #21): VERIFIED, LANDED-READY, no findings (notes/reviews/skills-reach-2026-12-03.md, its second part).
+  - 249 passed.
+  - My r1-r3, each fix undone alone, RED. r1b shows the failed-`cd` assertion RED by itself. The nine mutations
+    RED again.
+  - The normalizer case, on copies: at 108599f, the build says to move the pin first and writes no link step. With
+    the pin moved to a scratch pin of 97761a5, the printed line links push-and-pin alone and starts the session in
+    bash and zsh, and with the tree missing it starts nothing.
+  - Mishmeret's and Girsa's skills folders relinked to the new pin, their own skills left.
+  - The race: 0 faults in 200 rounds of 4 runs at once.
+  - Once, a command was stopped by Claude Code's safety check (an `rm -rf` on a variable path) and was not run; it
+    was redone without any removal.
+  - Sent: the verdict to mishmeret-builder, and a copy to mishmeret-operator, both by SendMessage.
+
 - **V22.** 2026-12-03 00:23 - the skills-reach plan (notes/PLAN-SKILLS-REACH.md, mishmeret-review's first part;
   Board message #20) at `builder-review-skill` e9a4e49: READY ONCE REVISED (notes/reviews/skills-reach-2026-12-03.md).
   - The case occurs: the citation normalizer has no `.claude/skills/` and runs.

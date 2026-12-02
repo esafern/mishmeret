@@ -145,3 +145,57 @@ normalizer nothing runs agents.sh.
 - A pi start with the printed `--skill` paths. pi's load of a `--skill` path was measured in
   notes/PLAN-SHIPPED-SKILLS.md and not re-run here.
 - The README's new lines, beyond reading them.
+
+# The build's check, at `builder-review-skill` 97761a5 (plan revised at ca4d859)
+
+mishmeret-verifier, 2026-12-03 00:48. The build's check, once, at its final commit, on Board message #21.
+
+**Verdict: VERIFIED, LANDED-READY.** No findings.
+
+- **What lands is what I checked.** `git merge-tree --write-tree main builder-review-skill` is clean, and its
+  `mishmeret/`, `tests/` and README.md are 97761a5's (`git diff --stat` empty).
+- **Every finding is taken.**
+  - LOW 1: each Claude Code start line is now `cd <tree> && { python3 .claude/link_skills.py; claude ...; }`. A
+    test runs the printed builder line in bash and zsh, with its worktree absent and a stand-in claude first on
+    PATH.
+  - LOW 2: setup_project.py looks for `mishmeret/link_skills.py` at the kept config's pin (`git cat-file -e`).
+    Without it, it writes no shim, prints no link step and gives pi no `--skill`, and it says to move the pin first.
+    The plan names the order and has a "When it is done" section.
+  - NOTE 1: the temporary link is now `.<skill>.<pid>.tmp`. A test runs a second run between the first run's link
+    and its move.
+  - NOTE 2: in the plan's costs.
+  - NIT 1: line 6 of the four skills now says `link_skills.py`.
+- **The suite** on an APFS copy at 97761a5, as the builder's brief runs it: 249 passed, exit 0. The copy came from
+  the main clone, so it also held the main clone's one uncommitted notes file, `notes/STATE-mishmeret-operator.md`.
+- **Each fix undone alone**, written by me (`<scratchpad>/sb/undo.py`): all RED.
+  - r1 (the session after `;` again) fails at the printed-lines assertion. With that assertion disabled (r1b), it is
+    RED on the failed-`cd` assertion by itself, in bash. The same test on the build passes.
+  - r2 (every pin taken as having the linker) is RED on the "has no mishmeret/link_skills.py" assertion.
+  - r3 (the old temporary name) is RED on the new mid-move run: `FileNotFoundError` at `os.replace`.
+- **The nine mutations** (`<scratchpad>/sr/mutate.py`), re-run alone on the build: all RED.
+- **The case, on copies of the normalizer's main clone**, run with the build's setup_project.py:
+  - **At its pin, 108599f:** it says "the pin 108599f50 has no mishmeret/link_skills.py: no start line links the
+    shipped skills - move the project's pin to a commit that has it (its operator's step), then run this again". It
+    writes no shim, and the start lines are the old ones, with no `--skill` for pi. The `.gitignore` line is still
+    written.
+  - **With the pin moved to 97761a5:** I made a scratch `MISHMERET_DIR` holding `.pins/<sha>` (`git archive`), and
+    used the Edit tool to set the copy's `mishmeret_commit` to that sha. setup_project.py then wrote
+    `.claude/link_skills.py` and the `.gitignore` line, and printed
+    `cd <root> && { python3 .claude/link_skills.py; claude --agent norm-operator --name norm-operator; }`.
+  - **That line, run as printed** in bash and then zsh, with a stand-in claude (`<scratchpad>/sb/startline.sh`):
+    rc 0, nothing printed. It linked `mishmeret-push-and-pin` alone, into the pin, and the stand-in started in the
+    project's main clone. `git status -- .claude/skills` was empty.
+  - **The same line with its tree missing:** rc 1 in bash and in zsh, and nothing started.
+  - The pi line's `--skill <pin>/mishmeret/skills/mishmeret-push-and-pin` exists.
+- **Mishmeret's and Girsa's skills folders**, relinked through the build's `link_skills.py` from the scratch pin,
+  each config read-only:
+  - a copy of Mishmeret's main clone: the four links moved from pin cdbbcdc to the new pin, with nothing printed.
+    The project's own `guard-measure` and `status-report` were left, and `git status -- .claude/skills` was empty;
+  - a copy of Girsa's `.claude/skills/`: the four links moved from pin fb81b3d. Its nine skills of its own were left.
+- **NOTE 1's race, re-run on the build** (`<scratchpad>/sr/race.py`): in 200 rounds of 4 runs at once, 0 runs said
+  a fault, and the end state was right in all 200. No temporary link was left. A planted link with the old
+  temporary name, `mishmeret-landing.99999.tmp`, is still removed as not shipped, as a leftover should be.
+- **Not run:** a real Claude Code or pi start of the normalizer. Its pin move and its re-run of setup are its
+  operator's, by the plan's "When it is done". Also not checked: a link left behind by a crash between its creation
+  and its move (`.<skill>.<pid>.tmp`, which the ignore line does not cover), and whether Claude Code reads a
+  dot-named skill folder.
