@@ -24,8 +24,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The builder's next piece, when it sends one: its plan once, its build once at its final commit.
-2. A held note (V11) is checked when the builder answers it or a piece touches it.
+1. The favicon piece (notes/PLAN-FAVICON.md): plan READY at `builder-favicon` 3614f9a (V12,
+   notes/reviews/favicon-2026-12-02.md). Its build, once, at its final commit, when the builder sends it.
+2. The builder's next piece after that: its plan once, its build once at its final commit.
+3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
 Done this session: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
 ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no

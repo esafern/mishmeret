@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V12.** 2026-12-02 08:33 - the plan's review of notes/PLAN-FAVICON.md, at `builder-favicon` 3614f9a: READY, no
+  findings (notes/reviews/favicon-2026-12-02.md).
+  - The case: both live Boards (:8450, :8451) serve mem, 3,715 bytes, sha1 640b146. Mishmeret's #5 was answered A at
+    08:18:31, after message #3.
+  - Measures: main's code 2 RED, 1 GREEN. The four mutations all RED. Both live configs serve mem. The suite: 246.
+  - Girsa's hook on f127816 with `favicon` in its config: rc 2, every call refused (a Read included). Without it:
+    rc 0.
+  - Scratch: `<scratchpad>/fv/` (tree, onmain, m1-m4, g-plain, g-keyed, live.py).
+  - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
+
 - **V11.** 2026-12-02 00:36 - a handoff from girsa-verifier, sent live, not a check. Girsa's Board #358 A (the
   reviewer's answer, 2026-12-01 22:29, read in `~/work/girsa-board/board.jsonl`): Mishmeret's pieces are no longer
   girsa-verifier's to check, so its open notes on Mishmeret's code are held here. Each was sent to mishmeret-builder
