@@ -54,8 +54,10 @@ says the rest.
 
 ## The measure (a prototype of D1-D3 in the worktree; the brief's Python)
 
-1. The two tests below on main's land.py (d00cbdf): both RED - `_held` returns, main still held; the output holds
-   board.py's traceback ending in `ConfigError: ... unknown a_newer_key`.
+1. The two tests below on main's land.py (d00cbdf): both RED - the first on a `TypeError` (main's `_held` takes no
+   `finished`), the second "DID NOT RAISE Refused". The case's own RED is m1's below, and main's body under the new
+   signature's (mishmeret-verifier's check): `_held` returns, main still held, `ConfigError: ... unknown a_newer_key`.
+   (Before the review's revision, without `finished`, test 1 on main's code was that same RED.)
 2. On the prototype: both GREEN.
 3. Eight mutations, each alone in a copy of the tree, each RED:
    - m1, `board()` a new process again (main's body): the case reproduced - `unknown a_newer_key`, now said and
@@ -107,3 +109,12 @@ It re-ran the measure on copies (main's code RED, the prototype GREEN, m1-m4 eac
 the log; LOW 2 (the import inside the `try`) in D1, a test case and m5; LOW 3 (the main-tree commit) in D2, a test, the
 skill's step 1 and m8; NOTE 1 (a landing's sentence) in D2, the skill's step 3 and m7; NOTE 2 (the Board's own
 refusal through `board()`) a test case and m6; NOTE 3 (the case end to end) left to the build's check, above.
+
+## The check (mishmeret-verifier, the same review file, main 046d089: VERIFIED, LANDED-READY at 4a6d6ee, NIT 1)
+
+The suite 248 passed on a copy; main's land.py RED on both tests; m1-m8, as it wrote them from this plan, each RED,
+and its own p5 and p9. THE CASE END TO END through the shim, two pins archived into a scratch checkout and a scratch
+Board (an older worktree on OLD, main bumped to NEW with a key OLD does not know): OLD d00cbdf landed and left main
+HELD; OLD 4a6d6ee landed and released; 4a6d6ee with m1 said MAIN IS STILL HELD and "the branch is LANDED on main - do
+not land it again", rc 2; after a red gate, d00cbdf left main held and 4a6d6ee released it. NIT 1 (measure 1's RED on
+main at the build is the TypeError) taken, above.

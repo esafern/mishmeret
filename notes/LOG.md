@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
 M36. **[2026-12-02, land.py's failed release of main's hold (Board #7; girsa-verifier's message #5)]**
+    * **[23:10-23:26]** COMMITTED the revised plan 221fe46 and the build 4a6d6ee (`--tests` test_guard.py and
+      test_shipped_skills.py: 56 passed). SENT mishmeret-verifier the check: Board message #11 and SendMessage. Board
+      #11 answered "A - After #7": SENT girsa-operator (on its message #8) that the icon piece is taken, after #7.
+      mishmeret-operator's message #12: Board #10 A, the open-file piece, mine under mishmeret-architect's conditions
+      1-5, not before #7 lands; its turn asked of the reviewer by mishmeret-operator. Done. Girsa's message #10
+      (girsa-operator: Mishmeret ships mishmeret-review, Girsa's #346 A) KEPT OPEN - whether and when are our
+      reviewer's; SENT mishmeret-operator: received #12, and asked that its question carry #10's whether too.
+      mishmeret-verifier's CHECK (main 046d089): VERIFIED, LANDED-READY, NIT 1 (notes only), the case run end to end
+      through the shim on two pins. NIT 1 taken in the plan.
     * **[22:55-23:10]** SENT mishmeret-verifier the plan's review (4587fb2): Board message #9, then by SendMessage once
       the watch had started it. ITS VERDICT (notes/reviews/land-release-2026-12-02.md, main b1924e3): READY ONCE
       REVISED, LOW 1-3 and NOTE 1-3. ALL TAKEN but NOTE 3 (the case end to end, two pins: the verifier's, at the build's
