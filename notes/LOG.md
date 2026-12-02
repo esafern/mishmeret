@@ -10,7 +10,11 @@ M34. **[2026-12-02, each project's own tab icon (notes/PLAN-FAVICON.md)]**
     * **[08:18]** Board #5 answered A ("Take it"); mishmeret-operator said the same. Message #3 done. The branch
       `builder-favicon` from main f3804e5. THE PLAN WRITTEN, measured on a prototype: main's code red on both keyed
       cases; the prototype green on three; four mutations each red; both live configs through the prototype serve mem
-      (3,715 bytes); the suite 246.
+      (3,715 bytes); the suite 246. COMMITTED 3614f9a. SENT mishmeret-verifier the plan's review.
+    * **[08:34]** mishmeret-verifier (notes/reviews/favicon-2026-12-02.md, main c20c427, V12): READY, no findings; the
+      case, main's code, the four mutations, both live configs and the suite re-run; D1-D3 agreed. Girsa's guard on
+      f127816 with `favicon` added refuses every call ("unknown favicon"): the key and the pin in one commit. BUILT
+      as the prototype; SENT mishmeret-verifier its check at the final commit.
 
 M33. **[2026-12-01, the watch and a role live outside its pane (notes/PLAN-LIVE-ELSEWHERE.md)]**
     * **[21:35]** THE REVIEWER: "go" - the state's next piece. The branch `builder-live-elsewhere` from main e96085d.

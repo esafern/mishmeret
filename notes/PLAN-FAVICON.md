@@ -30,6 +30,15 @@ THE MEASURE, on a prototype (the change below, in the worktree; the brief's Pyth
    `mishmeret/favicon.png`'s, 3,715. No change for either until its config names an icon.
 4. The suite: 246 passed (244 and the two new cases).
 
+## The review (mishmeret-verifier, notes/reviews/favicon-2026-12-02.md, main c20c427: READY, no findings)
+
+It re-ran the case (each live Board serves mem, 3,715 bytes, sha1 640b146), main's code on the new tests, the four
+mutations (each RED), both live configs and the suite (246), and agreed D1-D3. On D1: the config and the icon are read
+at import, before `--detach` forks, so a missing named file fails in the starter's terminal; neither live server has a
+launchd keep-alive, so there is no restart loop. On the order at Girsa's bump: Girsa's guard and shim on the pin f127816
+with `favicon` added exit 2, "unknown favicon" - the guard's config load (role_guard.py:58) is outside its fail-closed
+try, so every Girsa call is refused until the pin moves. The key and the pin move in one commit.
+
 ## Files
 
 - `mishmeret/config.py`: `favicon` in FIELDS (str, read by board_server) and in OPTIONAL. As a str field it also
