@@ -63,6 +63,8 @@ FIELDS = {
     "expiring": list,           # expiring (board_server's feed): what expires - [{name, who, how, source}]
     "projects": dict,           # board (send --to PROJECT/ROLE) (OPTIONAL): the projects this one talks to -
                                 # {"<project>": {"config": its config's path, "accept": [its roles that may send here]}}
+    "favicon": str,             # board_server (OPTIONAL): the Board tab's icon, a PNG, its path from the project's root -
+                                # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict}
@@ -88,7 +90,7 @@ DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
-            "guard.trees", "projects",
+            "guard.trees", "projects", "favicon",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -

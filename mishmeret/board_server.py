@@ -582,8 +582,13 @@ def _rendered(cfg):
     return page, mock
 
 
-PAGE, MOCKUPS = _rendered(config.load())
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "favicon.png"), "rb") as _fh:
+_cfg = config.load()
+PAGE, MOCKUPS = _rendered(_cfg)
+# the tab's icon: the project's own when its config names one (notes/PLAN-FAVICON.md), else Mishmeret's mem. A named
+# file that cannot be read stops the server at its start, as any config error does - never mem in its place
+_icon = config.expand(_cfg["favicon"]) if "favicon" in _cfg else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                              "favicon.png")
+with open(_icon, "rb") as _fh:
     ICON = _fh.read()
 
 

@@ -245,16 +245,33 @@ def test_the_reviewer_can_change_an_answer_on_the_board(tmp_path, monkeypatch):
     assert "data-change=" in page and "body.change = true" in page and "Changed from" in page
 
 
-def test_the_boards_pages_name_its_icon_and_the_server_serves_it(tmp_path, monkeypatch):
+@pytest.mark.parametrize("case", ["mem", "the project's own", "the project's own missing"])
+def test_the_boards_pages_name_its_icon_and_the_server_serves_it(tmp_path, monkeypatch, case):
     """The tab's icon (the reviewer: "girsa and mishmeret needfavicons [need favicons]"; the first project's Board #249 B, made by
-    girsa-ui-steward: mem, white on slate): both pages link /favicon.png, served as the file's own bytes."""
+    girsa-ui-steward: mem, white on slate): both pages link /favicon.png, served as the file's own bytes - Mishmeret's
+    mem, or the project's own when its config's `favicon` names one (notes/PLAN-FAVICON.md: Girsa's request, Mishmeret's
+    Board #5 A). A named icon that is not there stops the server at its start, naming it - never mem in its place."""
     import importlib.util
     import threading
     import urllib.request
+    from conftest import write_project
     monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    icon = os.path.join(PKG, "favicon.png")
+    if case != "mem":
+        icon = str(tmp_path / "p" / ".mishmeret" / "icon.png")
+        if case == "the project's own":
+            os.makedirs(os.path.dirname(icon))
+            with open(icon, "wb") as fh:
+                fh.write(b"\x89PNG\r\n\x1a\n" + b"the project's own icon")
+        monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path / "p", favicon=".mishmeret/icon.png"))
     monkeypatch.syspath_prepend(PKG)
     spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
     bs = importlib.util.module_from_spec(spec)
+    if case == "the project's own missing":
+        with pytest.raises(FileNotFoundError) as e:
+            spec.loader.exec_module(bs)
+        assert icon in str(e.value)
+        return
     spec.loader.exec_module(bs)
     link = '<link rel="icon" type="image/png" href="/favicon.png">'
     assert link in bs.PAGE and link in bs.MOCKUPS
@@ -265,7 +282,7 @@ def test_the_boards_pages_name_its_icon_and_the_server_serves_it(tmp_path, monke
         body = got.read()
     finally:
         srv.shutdown()
-    with open(os.path.join(PKG, "favicon.png"), "rb") as fh:
+    with open(icon, "rb") as fh:
         assert got.status == 200 and got.headers["Content-Type"] == "image/png" and body == fh.read()
     assert body.startswith(b"\x89PNG")
 
