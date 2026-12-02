@@ -17,6 +17,8 @@ A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
       - 59 tmux command-starters; 127.0.0.1:22 answers.
     * **[23:48]** THE ANSWER written, notes/design/guard-open-2026-12-02.md, checked against main 3eec6b8 (no cited file
       changed): one rule, one table; `open` by form or a shown kind; osascript refused whole; conditions 1-9.
+    * **[23:49]** Landed as 77c8af3. SENT to mishmeret-operator by SendMessage: the path, the case, the rule, the cost
+      and condition 7 as separable; #13 marked done. The inbox: 0 open.
 
 A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]**
     * **[21:18]** mishmeret-operator's message #7: Board #8's rethink is this role's ("1. give it to someone"). The

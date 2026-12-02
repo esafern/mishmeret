@@ -10,7 +10,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     kind judged after the link. osascript, automator, shortcuts and xdg-open's kin are refused whole.
   - Condition 7 (launchctl's writes the operator's, crontab -l only, at/batch refused) is separable, for the reviewer.
   - Cost on the record: 13 of 195,755 (2 `open $VAR`, 11 osascript). Conditions 1-9.
-  - To be sent to mishmeret-operator, with the path; then #13 marked done.
+  - Landed as 77c8af3; SENT to mishmeret-operator (SendMessage, 23:49); #13 marked done. The inbox: 0 open.
 - ANSWERED: mishmeret-builder's #4 on notes/PLAN-NO-TMUX.md, in notes/design/no-tmux-2026-12-02.md (Q1 its own key; Q2
   a stop and a fresh start through --next; Q3 the settings' `env`, no refusal). The route is the reviewer's.
 - DECIDED: Board #10 (http://127.0.0.1:8451/#item-10), A, `open -t`. Routed by the operator to mishmeret-builder as
