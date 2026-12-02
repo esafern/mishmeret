@@ -6,8 +6,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - ANSWERED: mishmeret-builder's #19, for the piece mishmeret-review, in
   notes/design/shipped-skills-reach-2026-12-03.md: how the shipped skills reach a project set up by setup_project.py.
-  - (c) a SessionStart hook through the shim, if the builder's M1 and M2 show a link made in SessionStart reaching
-    that session's first request; else (b) the same module on the start line. Not (a), not (d).
+  - (c) a SessionStart hook if the builder's M1 and M2 held, else (b) the same module on the start line. Both FAILED
+    (the builder, 00:03-00:04, 2.1.334: the session reads its skills before SessionStart), so (b). The builder's plan
+    for it goes to mishmeret-verifier as a piece of its own, before mishmeret-review.
   - One module; agents.sh's link_skills goes or calls it. Links in `$CLAUDE_PROJECT_DIR/.claude/skills/` alone.
   - A skill is linked only where its config parts are: a guard-only project gets push-and-pin alone.
   - pi: `--skill` per skill from the pin. Conditions 1-9.
@@ -31,6 +32,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. On call: the next question comes as a Board message or a SendMessage. At start, read the notebook's section 1 and
    the inbox.
 2. When mishmeret-builder's plan for the launch rule, or for mishmeret-review's first part, names a design question,
-   answer it against that answer's conditions. M1 and M2 decide (c) or (b) there.
+   answer it against that answer's conditions.
 3. When the reviewer takes or leaves condition 7, or the no-tmux conditions come back taken or refused, record it in
    the notebook's section 3.

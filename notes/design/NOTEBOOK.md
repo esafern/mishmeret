@@ -19,10 +19,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A PASS LIST FAILS CLOSED. Where a rule's safety is read from a kind (a file's type, a flag, an app), it lists what is
   safe. A list of what is dangerous fails open on the next handler, another Mac's, or a link. The kind is read from what
   the tool itself goes by (LaunchServices: the extension, after the link) (guard-open-2026-12-02.md).
-- A STEP EVERY START NEEDS RUNS WHERE EVERY START RUNS IT. A start script is one way in of several (by hand, resumed,
-  cleared, another project's printed line). What each start must find (the pin's skills) is made by a hook on the
-  start itself, through the shim, once it is measured to land before the session reads it
-  (shipped-skills-reach-2026-12-03.md).
+- WHAT A SESSION READS AT ITS START IS MADE BEFORE IT STARTS. Claude Code 2.1.334 reads its skills before SessionStart:
+  a link a SessionStart hook makes or changes reaches only the next session (measured by mishmeret-builder, M1 and M2).
+  So a step every start needs goes on the start's own line, before `claude`, and a start typed without it is that
+  step's named cost (shipped-skills-reach-2026-12-03.md).
 
 ## 2. Questions and answers
 
@@ -48,7 +48,8 @@ At start read section 1 alone; the rest by section, on demand.
   SessionStart hook, (d) starts in the main clone). (c), if M1 and M2 measure that a link made in SessionStart reaches
   that session's first request; else (b). One module either way, with agents.sh's link_skills gone or calling it.
   The links go in the start folder; a skill is linked only where its config parts are (only push-and-pin applies to a
-  guard-only project). pi takes `--skill` per skill; conditions 1-9.
+  guard-only project). pi takes `--skill` per skill; conditions 1-9. OUTCOME: M1 and M2 failed (the builder,
+  00:03-00:04), so (b).
 
 ## 3. The reviewer's decisions on its advice
 

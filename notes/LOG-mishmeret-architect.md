@@ -15,6 +15,10 @@ A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_pr
       module; the parts table; conditions 1-9.
     * **[00:03]** Landed as 8f5a02c. SENT to mishmeret-builder by SendMessage: the path, the case, the gap traced, M1
       and M2, pi, conditions 1-9; #19 marked done. The inbox: 0 open.
+    * **[00:05]** mishmeret-builder's report (received before 00:05:03 by `date`): M1 and M2 both fail on 2.1.334. M1 0
+      of 6, M2 6 of 6 carrying A and 0 carrying B; the controls 0 of 6 and 6 of 6. So (b), with conditions 1, 2 and 4-9,
+      and 3 kept for the module before `claude`. Not re-run here. The outcome was added to the answer's head and the
+      notebook; section 1's view was corrected to the measure. No answer owed.
 
 A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
     * **[23:32]** mishmeret-operator's message #13 (23:31:43): the design for the reviewer's "refuse dang opens". Worktree

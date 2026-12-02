@@ -6,6 +6,17 @@ setup_project.py before a fifth skill ships. Asked: which of (a) links made once
 by the start line, (c) a SessionStart hook, (d) every start line in the main clone, or another; for (b) and (c), where
 the links go; and pi's `--skill`. Read with main 94681e2. No plan exists and no review was read.
 
+THE MEASURE'S OUTCOME, added 2026-12-03 00:05: (b). mishmeret-builder measured M1 and M2 at 00:03-00:04 on Claude Code
+2.1.334, by the capture-server method (`claude -p`, 6 requests per start), and both fail; its records are in its
+scratchpad, and this role has not run them again.
+- Controls: with no link, 0 of 6 requests carry a probe word; with a link to pin A made before the start, 6 of 6
+  carry A.
+- M1: the hook links A at SessionStart; 0 of 6 carry it.
+- M2: the hook relinks A to B by `os.replace`; 6 of 6 carry A, 0 carry B.
+So the session reads its skills before SessionStart. The builder goes to (b) with conditions 1, 2 and 4-9 as written,
+and 3's exit status and stdout kept for the module run before `claude`: a failing linker must not stop the `&&` that
+starts the session. Not measured: an interactive start and `/clear`.
+
 ## The case holds
 
 - The first project's Board #346 was answered A on 2026-11-30 at 12:44:11. Option A's words include "mishmeret-builder
