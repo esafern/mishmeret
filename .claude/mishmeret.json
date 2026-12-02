@@ -14,6 +14,8 @@
   ],
   "page_order": ["architect", "operator", "verifier", "builder"],
   "operator": "mishmeret-operator",
+  "projects": {"Girsa": {"config": "~/work/sefer-digitization-pipeline/.mishmeret/config.json",
+                         "accept": ["girsa-operator", "girsa-builder", "girsa-verifier", "girsa-ui-steward", "girsa-architect"]}},
   "board_dir": "~/work/mishmeret-board",
   "board_port": 8451,
   "tmux_session": "mishmeret",
