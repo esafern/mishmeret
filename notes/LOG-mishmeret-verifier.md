@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V14.** 2026-12-02 09:12 - the plan's review of notes/PLAN-NO-TMUX.md, at `builder-no-tmux` 2aa21b8: READY ONCE
+  REVISED (notes/reviews/no-tmux-2026-12-02.md).
+  - The case: the reviewer's words and "go" are in the builder's transcript. 34 term.sh lines, as the plan says.
+  - My own placeholder sessions (5 started, a copy among them, all stopped).
+    - Claim 9 holds both ways, and the settings `env` "" reaches the session (G1's fix works).
+    - Claims 6 (a running session, no flag: a copy) and 7 hold.
+  - The scratchpad is untrusted: `claude --bg` gives rc 1, so the runs went from this worktree.
+  - MEDIUM 1: a copy takes only its own flags (project hooks ran, the start's settings lost) and the role's name.
+    LOW 1: keepalive_due.py:86 drops every background role.
+  - NOTE 1: test the pid, not the state. NOTE 2: the whole environment is the daemon's (a bare PATH: node hooks
+    failed). NOTE 3: the untrusted folder. NITs: UTC times; #3810's exit 1 is a probe's.
+  - mishmeret-architect's answers: none on the Board at 09:13.
+  - Scratch: `<scratchpad>/nt/` (drive.py, events.jsonl, step*.out).
+  - Sent to mishmeret-builder by SendMessage, with a copy to mishmeret-operator.
+
 - **V13.** 2026-12-02 08:41 - the favicon build's check, at `builder-favicon` b7638c5 (code 9e86bd3): VERIFIED,
   LANDED-READY, NIT 1 (notes/reviews/favicon-2026-12-02.md, its second part).
   - The code is the prototype, byte-for-byte. The suite: 246 on b7638c5, and 246 laid over main c20c427.

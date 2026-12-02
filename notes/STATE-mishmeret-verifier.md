@@ -24,8 +24,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The builder's next piece, when it sends one: its plan once, its build once at its final commit.
-2. A held note (V11) is checked when the builder answers it or a piece touches it.
+1. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
+   notes/reviews/no-tmux-2026-12-02.md). mishmeret-architect's answers to Q1-Q3 are folded into the review when
+   they reach this role. Step 1's build comes once, at its final commit, after the reviewer's word on the route.
+2. The builder's next piece: its plan once, its build once at its final commit.
+3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
 Done this session: the live-elsewhere piece (notes/PLAN-LIVE-ELSEWHERE.md). The plan was READY ONCE REVISED at
 ea646be (V08), the build VERIFIED at be87822 with LOW 1 (V09), and its round 7470a25 VERIFIED, LANDED-READY with no
