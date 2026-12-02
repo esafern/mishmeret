@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
 M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
+    * **[23:48-23:56]** COMMITTED the revised plan e3c63fb and the build 9d52596. SENT mishmeret-verifier the check:
+      Board message #18 and SendMessage. ITS CHECK: VERIFIED, LANDED-READY, no findings (real servers on a copy of
+      Girsa's config and on Mishmeret's). LANDED by land.py, main ff15b11. SENT the LANDED to mishmeret-operator (its
+      pin, the push; the Board shows it at a pin move and its server's restart) and a pin notice to girsa-operator. The
+      branch `builder-review-skill` for the next piece, mishmeret-review.
     * **[23:37-23:48]** SENT mishmeret-verifier the plan's review (aa5b226): Board message #15 and SendMessage.
       mishmeret-operator's message #17: the reviewer's "review-skill after 11" - Girsa's message #10 (mishmeret-review)
       TAKEN, its turn after this piece; the rest not yet ordered. #17 and Girsa's #10 done; SENT girsa-operator: taken,
