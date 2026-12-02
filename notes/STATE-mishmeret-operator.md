@@ -24,8 +24,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. The order of the builder's pieces after #7: #10 (open -t, routed as message #12), #11 (A "After #7"), the no-tmux
    plan (#6), and Girsa's message #10 (mishmeret-review, Girsa's #346 A) - its WHETHER as well as its WHEN. The
    builder's order until told: #7, then #11. The answer goes to mishmeret-builder.
-2. Whether to put on the Board a guard rule refusing `open` (but `-t`, `-R`, a URL) and osascript to every role (the
-   reviewer's `open` question, O05): design mishmeret-architect's, code mishmeret-builder's.
+2. The turn of two pieces sent on the reviewer's word in this pane (O05): the guard refusing dangerous `open` forms
+   ("refuse dang opens"; design sent to mishmeret-architect as Board message #13, the build the builder's after it),
+   and the Board's `#item-N` links, which the page does not follow (bug sent to mishmeret-builder as message #14).
 3. Whether a landing should wake the operator (the watch counts no landing as its work, O05): the builder's code.
 
 ## Next

@@ -29,7 +29,12 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   Code's own permission check. A cheap rule (refuse `open` but `-t`, `-R` or a URL, and osascript) offered to the
   reviewer for the Board, not asked yet.
 - MEMORY: `board-link-with-every-mention` (every Mishmeret role shares ~/work/mishmeret's memory folder: the builder's
-  and the verifier's live transcripts' cwd).
+  and the verifier's live transcripts' cwd). Corrected after the reviewer: "those board links with #item aren't
+  working - i dont see the item". The page follows `#qa-N` alone (goToQA, board_server.py:464-469); a card is drawn by
+  script after load, an answered one only under "Answered and withdrawn". Until a fix lands: the page's link and the
+  item's list. Sent to mishmeret-builder as Board message #14 (read from the code, not reproduced in a browser).
+- THE REVIEWER, "yes on the board - refuse dang opens": the design sent to mishmeret-architect as Board message #13
+  (and by SendMessage; it was already running in pane %7), the build the builder's after it.
 - MESSAGES SENT: Board message #12 and SendMessage to mishmeret-builder; Girsa's #4236 and SendMessage to
   girsa-operator; SendMessage to mishmeret-architect (#10 routed).
 
