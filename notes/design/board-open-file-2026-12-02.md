@@ -22,7 +22,7 @@ and no review was read.
 ## The answer: yes, a click that runs `open -t`. Plain `open` is the risk.
 
 WHAT EXISTS (DON'T REINVENT THE WHEEL):
-- The Board already runs a command on a click. `/api/start` runs `agents.sh ROLE` (board_server.py:916-935), and its
+- The Board already runs a command on a click. `/api/start` runs `agents.sh ROLE` (board_server.py:916-936), and its
   refusal is answered to the page.
 - Every POST is checked first (:903-907): the Host, `Origin` equal to the Board's own address, and a JSON body.
 - Copy on select (:470-489) already puts a selected path on the clipboard.

@@ -16,6 +16,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   `.command` files and executables without an extension). No folder list; conditions 1-5.
 - OPEN: Board #10, put to the reviewer: A `open -t` (recommended), B `open -R`, C not now. Not answered when this
   session finished; the reviewer asked that every role be finished tonight.
+  - THE REVIEWER'S DECISION. It blocks mishmeret-builder's plan for the open link, and the word to girsa-operator.
+- The inbox: 0 open at the finish (2026-12-02, 21:25).
+- Files: none deleted; none from an earlier day. Nothing kept outside the repository.
 
 ## Next
 

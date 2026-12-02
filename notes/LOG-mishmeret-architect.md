@@ -17,6 +17,12 @@ A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]*
     * **[21:24]** THE ANSWER written, notes/design/board-open-file-2026-12-02.md: `open -t`, never plain `open`; no folder
       list; conditions 1-5. Put to the reviewer as Board #10 (A `open -t`, recommended; B `open -R`; C not now), with a
       wait on it running.
+    * **[21:25]** Landed as 1249682. SENT to mishmeret-operator by SendMessage: the path, the risk, conditions 1-5 and
+      Board #10's options; #7 marked done. Finishing, as the reviewer asked, with #10 unanswered.
+    * **[21:25]** FINISH: the inbox has 0 open, and #10 is open (read by `board.py list`). The answer's
+      `/api/start` range was corrected to board_server.py:916-936 (re-read with grep). The wait on #10 was stopped.
+      The scratchpad's files are disposable: the commit messages and land outputs are in git, the Board's body is #10,
+      and the count script's patterns are in the answer. Nothing from an earlier day: this role's first day.
 
 A01. **[2026-12-02, roles in Claude Code's background sessions (notes/PLAN-NO-TMUX.md)]**
     * **[09:03]** The role's first session. mishmeret-builder's DESIGN QUESTIONS, Board message #4 (sent 09:02:58):
