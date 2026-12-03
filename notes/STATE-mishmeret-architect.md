@@ -10,7 +10,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     Keeping the landing part goes to the reviewer first.
   - (2) No config key, agreed; R52-R53's section is opened by the change, not the project (Mishmeret's own Board
     server needs them). Conditions 1-6.
-  - To be sent to mishmeret-builder; then #27 marked done.
+  - Landed as b3f59dc; SENT to mishmeret-builder (SendMessage, 09:57); #27 marked done. The inbox: 0 open.
+  - If the builder keeps the landing part, the reviewer's word on #346's "AFTER A" decides; record it in section 3.
 - ANSWERED: mishmeret-builder's #19, for the piece mishmeret-review, in
   notes/design/shipped-skills-reach-2026-12-03.md: how the shipped skills reach a project set up by setup_project.py.
   - (c) a SessionStart hook if the builder's M1 and M2 held, else (b) the same module on the start line. Both FAILED

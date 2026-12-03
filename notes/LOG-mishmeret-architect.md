@@ -13,6 +13,9 @@ A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW
       ThreadingHTTPServer with /api routes, and Mishmeret's config names no land.server.
     * **[09:56]** THE ANSWER written, notes/design/review-skill-2026-12-03.md: (1) NEEDS `()`, else the reviewer's word on
       #346; (2) no key, the section opened by the change; conditions 1-6.
+    * **[09:57]** Landed as b3f59dc. SENT to mishmeret-builder by SendMessage (a new session under that name): the path,
+      the record's two sentences, the 10 ids, the Board server's case, conditions 1-6; #27 marked done. The inbox: 0
+      open.
 
 A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_project.py]**
     * **[23:58]** mishmeret-builder's message #19 (23:57:50), for the piece mishmeret-review: (a)-(d), where the links go,
