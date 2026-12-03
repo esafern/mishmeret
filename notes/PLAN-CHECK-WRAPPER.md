@@ -5,6 +5,13 @@ change"); ordered by Mishmeret's reviewer, all three parts, after mishmeret-revi
 Its reviewer's words, quoted there: "the guards are a fail-safe we should avoid triggering them in the 1st pl, not
 effic. how do we convince all roles to stop doing that? even they will figure a way around the guard if we let them".
 
+THE PROTOTYPE'S RUN OF RULE 45 (the guard-measure skill, 2026-12-03): main's guard against the prototype's on every
+command on the record - the first project's 194,066 (command, cwd, role) lines, Mishmeret's 6,517 - as a builder, as
+the operator and as the role that ran each: newly refused 0, newly let through 0, faults 0, in all six. Every refusal
+of the new side carries a tag (untagged 0 of 20,388, 17,721, 11,996, 235, 698 and 83). The wrapper's reading moves no
+decision on the record: no command there runs a program named exactly `check.py` (599 name another script ending so,
+`look_only_check.py` and the like, which the guard does not read as the wrapper).
+
 ## The case
 
 Measured 2026-12-03 on every Claude Code transcript of both projects' folders (`~/.claude/projects`: the first
@@ -25,17 +32,42 @@ session copies earlier lines into its new transcript); a role is the transcript'
 
 ## Files
 
-- `mishmeret/check.py` (new): `check.py LOG [-n N] -- COMMAND...` runs COMMAND with stdout and stderr to LOG, prints
-  LOG's last N lines (20) and `rc=<its status>`, and exits with that status. No shell: a pipeline is `-- bash -c '...'`.
-- Its shim in each project, `.claude/check.py` (setup_project.py's list of shims), and the short form - Design 1.
-- `mishmeret/role_guard.py`: the piped-check and check-status refusals name the wrapper with the refused command filled
-  in; `_check_in` reads `check.py LOG -- <check>` as the check it runs (a commit after it on `;` is refused as
-  before); each refusal appended to the refusals' record (Design 2).
-- `mishmeret/board.py`, `board_server.py`: a count per role of its refusals (Design 3; the page's look girsa-ui-steward's).
-- Tests: `tests/test_check.py` (new), `tests/test_guard.py`, `tests/test_board*.py`, `tests/test_setup_project.py`.
+- `mishmeret/check.py` (new): `check.py [LOG] [-n N] -- COMMAND...` runs COMMAND with stdout and stderr to LOG (a new
+  temporary file when absent), prints LOG's last N lines (20), `rc=<its status>` and LOG's path, and exits with that
+  status. No shell: a pipeline is `-- bash -c '...'`. Its `run_to_log` is the one function that runs a command to a
+  log: `land.py`'s gate and `commit --tests` call it (`land.run_pytest`), each printing its own.
+- Its shim in each project, `.claude/check.py` (setup_project.py's list of shims).
+- `mishmeret/role_guard.py`: every refusal's text carries its rule's tag at one place, `refused by the role guard
+  [<tag>]: ...`, written at its site; the piped-check and check-status refusals name the wrapper with the refused
+  check filled in, `python3 <root>/.claude/check.py -n 5 -- <the check>`; `_check_in` reads `check.py ... -- <check>`
+  as the check it runs (a commit after it on `;` is refused as before); at `check()`'s exit, where the config has the
+  Board part, a refusal row through `board._append`.
+- `mishmeret/board.py`: the row type `refusal` (time, role or null, tag, session id; no word of the command);
+  `board_server.py`: a count per role (the page's look girsa-ui-steward's).
+- Tests: `tests/test_check.py` (new), `tests/test_guard.py`, `tests/test_board.py`, `tests/test_setup_project.py`.
 - `README.md`: the wrapper; the record of refusals. `LESSONS.md` unchanged.
 
-## The design questions (to mishmeret-architect)
+## The design (mishmeret-architect's notes/design/check-wrapper-2026-12-03.md, main d30e22a, folded in)
+
+Conditions 1-6, all taken:
+1. LOG optional, a new temporary file when absent, its path printed; the refusal's filled-in line names no LOG, so two
+   checks never share one. (My (a), the shim, agreed: a PATH entry misses every start not made by the start lines.)
+2. One run-to-a-log function, `check.run_to_log`, called by `run_gate` and `commit --tests`.
+3. THE BOARD'S OWN RECORD where the Board is, NONE where it is not (not my `.git` file): its one reader is the Board, so
+   a guard-only project's record would be read by no one. A row `{"type": "refusal", "ts", "role", "rule",
+   "session"}` through `board._append`, as board_hook's rows are; the role null for a session with none, never
+   dropped. NO WORD of the command (a secret can be its second or third word); the session's id leads to the
+   transcript, which has it. A fault writing the row never changes the refusal: it goes to stderr.
+4. A TAG IN EACH REFUSAL'S TEXT, not the function's name (`refusal` alone holds 14 of the 45 refusal sites - the main
+   tree, push and stash, up to 553 of the 1,377 - and check()'s `or` chain cannot tell which rule returned). A test
+   fails on a "refused by the role guard" with no tag; the record writes `untagged` for one, never drops it. A tag is
+   never renamed once written. Rule 45 compares refused against let through, so the text's change moves no decision.
+5. A WAY AROUND IS NOT COUNTED: it passes, so it is never refused. Only the sweep of what passed (roles.py's PASSED
+   table) sees one; running it again is the reviewer's to ask for, not built here.
+6. The refusal's write timed against the first project's record (its board.jsonl, 11,219,041 bytes: read and parsed
+   in 40-51 ms by the architect).
+
+## The design questions, as asked (to mishmeret-architect, #37)
 
 1. THE WRAPPER'S NAME AND HOW A ROLE REACHES IT. (a) Through the project's shim alone: `python3 <root>/.claude/
    check.py LOG -- pytest -q` - works for every role and runner, from any folder, with nothing on PATH; long to type,
@@ -60,18 +92,50 @@ session copies earlier lines into its new transcript); a role is the transcript'
 PART 1, RUN on the uncommitted prototype (`mishmeret/check.py`, `tests/test_check.py`), 2026-12-03: the wrapper exits
 with the command's own status (0, 1, 3), 143 for a SIGTERM, 127 for a program not found; stderr goes to LOG with
 stdout; LOG's last 20 lines by default, 5 with `-n 5`, the status alone with `-n 0`; a line it cannot read exits 2 with
-its usage. Three tests, passed. Six mutations (`bash notes/check-wrapper/mutations.sh <a scratch folder> <a Python
-with pytest>`), each alone on an APFS copy, each RED on the assertion of its own rule: w1 the status dropped, w2
-stderr not kept, w3 a signal's raw -15, w4 the whole LOG printed, w5 a missing program raising, w6 a bad head taken.
+its usage. After conditions 1-2: LOG optional (two runs, two logs, each named); land.py's gate and `--tests` through
+`run_to_log` (`run_pytest`). Five tests, passed; land.py's tests (`-k "check or land or gate or commit"`): 32 passed.
+Eight mutations (`bash notes/check-wrapper/mutations.sh <a scratch folder> <a Python with pytest>`), each alone on an
+APFS copy, each RED on the test of its own rule: w1 the status dropped, w2 stderr not kept, w3 a signal's raw -15,
+w4 the whole LOG printed, w5 a missing program raising, w6 a bad head taken, w7 land.py running pytest past the one
+function (its real pytest's exit 4, not the stub's 1), w8 one fixed log for every run.
 
-PARTS 2-3, to be run after the design's answer: rule 45 (the guard-measure skill) - the old guard against the new on
-every command on the record, every change of verdict listed; each new test red with its rule taken out; a refusal's
-write timed.
+PARTS 2-3, RUN on their uncommitted prototype (role_guard.py, board.py, board_server.py, setup_project.py; tests in
+test_guard.py, test_board.py, test_setup_project.py; the guard-measure skill):
+- The tests: every "refused by the role guard" string in role_guard.py carries a tag (45 sites; its wrong cases an
+  untagged and a capitalised one); the piped-check refusal's filled-in line for a plain check, `2>&1` dropped, an
+  assignment through `env`, `$(...)` through `bash -c`, a `bash -c` argument, a script; the check-status one; a check
+  through the wrapper judged as that check (a commit after it on `;` refused, on `&&` not, `ls` not a check); a
+  refusal's row (role, None for no role, tag, session; no command word; `untagged`; a write's fault said, the refusal
+  kept; no Board, no row); the counts (today, 7 days, top rule, an 8-day-old row out); the setup's shim, and none at a
+  pin without check.py.
+- Fourteen mutations (`mutate.py`, `tests/test_guard.py -k "tag_at_one_place or wrapper or boards_record"`), the
+  baseline passed, each RED on its own rule's assertion: g1/g14 a tag dropped, g2/g12 the wrapper's line dropped,
+  g3 no `bash -c`, g4 no `env`, g5 `2>&1` kept, g6 the wrapper opaque, g7 no row, g8 the raw role kept, g9 no
+  `untagged`, g10 a write's fault raising, g11 a row with no Board, g13 the `bash -c` argument lost.
+- THE WRITE, TIMED (condition 6): the whole hook on a refused command, five runs a side, on a copy of the first
+  project's board.jsonl (11,236,485 bytes): the old guard 69-83 ms, the new 128-138 ms - about 50 ms a refusal for its
+  row; a call let through writes nothing. Its row read back: `{"type": "refusal", "role": "girsa-builder", "rule":
+  "piped-check", "session": ...}`, and the refusal's text named `~/work/<the first project>/.claude/check.py -n 5 --
+  pytest -q`.
+- THE PAGE'S LOOK (girsa-ui-steward, Girsa's #4662, taken whole): the count in the corner's head as one more muted
+  `.tele` span, "3 refused today"; on hover, plain words first, the tag after: "Refused by the role guard: 3 today, 21
+  in the last 7 days; most often a check's exit status read through a pipe (piped-check)"; nothing at 0; no colour; a
+  session with no role on the cornerless line. Not seen in a browser yet.
 
 ## Its costs
 
-To be measured: a refusal's write (the guard's time per refused call); the record's growth (1,377 refusals of every
-kind on the record since October).
+- A refusal's write: about 50 ms a refused call on the first project's record (above); a call let through, nothing.
+  The record grows by one short row a refusal (1,377 of every kind since October, by the transcripts).
+- A project with no Board keeps no record (condition 3); adding the Board later starts its count then.
+- The shim: written by setup_project.py at a pin that has check.py; the two running projects add `.claude/check.py`
+  at the pin bump past this (each operator's step, the shim's text as setup_project.py writes it). Until then the
+  refusal names a shim that is not there.
+- A project's own program named exactly `check.py`, run with `--`, would be read as the wrapper: none on the record.
+- The refusal texts change (a tag; the two check refusals' advice): a reader matching "refused by the role guard:"
+  exactly no longer matches - in Mishmeret, one test, changed; role_usage.py and time_precommit.py match the words
+  without the colon and are unchanged.
+- The guard's own fault (`guard-fault`) is printed in main(), outside check(): it is tagged but not recorded.
+- Not measured: Windows (a signal's status there); the page in a browser (girsa-ui-steward's look, read from text).
 
 ## When it is done
 

@@ -16,9 +16,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
-  measured (0999561); the plan a544344; design questions 1-4 with mishmeret-architect (#37). Part 1's prototype
-  UNCOMMITTED: mishmeret/check.py, tests/test_check.py, notes/check-wrapper/mutations.sh (6 RED). Next: the
-  answer, the page's look (girsa-ui-steward), parts 2-3 (the guard-measure skill), mishmeret-verifier's review.
+  measured (0999561); the architect's answer (#37, d30e22a) and girsa-ui-steward's look (#4662) taken. The prototype
+  of parts 1-3 UNCOMMITTED (check.py, land.py, role_guard.py, board.py, board_server.py, setup_project.py, README,
+  tests; suite 261): w1-w8 and g1-g14 RED, rule 45 no change (r45/ in the scratch). The plan with
+  mishmeret-verifier for its review. Then: fix in one round, commit, its check, land --plan, tell the operators.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 

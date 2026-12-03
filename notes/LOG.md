@@ -16,6 +16,21 @@ M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25,
       SENT mishmeret-architect design questions 1-4 (Board message #37 and SendMessage).
     * PART 1's prototype, uncommitted: mishmeret/check.py, tests/test_check.py (3 passed); six mutations
       (notes/check-wrapper/mutations.sh) each RED on its own assertion's line, w3-w5 read by line.
+    * **[-14:14]** mishmeret-architect's answer to #37 (notes/design/check-wrapper-2026-12-03.md, main d30e22a):
+      (1) agreed, LOG optional, one run-to-a-log function; (2) the Board's own record, none without it, no command
+      words; (3) a tag in each refusal's text, not the function's name; (4) agreed, but a way around is seen only by
+      the sweep. Conditions 1-6, all taken. girsa-ui-steward's look (Girsa's #4662, its answer): the count in the
+      corner's head, "3 refused today", plain words on hover, nothing at 0, no colour - taken whole.
+    * The prototype of parts 1-3: check.run_to_log (land.py's gate and --tests through it), the 45 refusal sites
+      tagged, the two check refusals print the wrapper's line, _check_in through the wrapper, refuse() and the Board's
+      refusal row, refusal_counts and the page, setup_project's shim. Wrapper mutations w1-w8 RED; the guard's
+      g1-g14 RED (mutate.py); the write timed on a copy of the first project's record, about 50 ms a refusal; RULE 45:
+      0 newly refused, 0 newly let through, 0 faults on 194,066 and 6,517 lines, every new refusal tagged. My first
+      timing ran `python3 -I`, which keeps the script's folder off the path: both sides failed at import (rc 1) and
+      were read before being taken; re-run without -I (rc 2, a refusal), the numbers kept. A tautological assertion I
+      wrote in test_check.py (a list compared with itself) caught before running, replaced. The suite: 261 collected,
+      261 passed.
+    * SENT mishmeret-verifier the plan's review (Board message and SendMessage).
 
 M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
