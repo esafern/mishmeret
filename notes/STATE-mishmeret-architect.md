@@ -4,6 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
+- HOLD (the reviewer, 2026-12-03 15:41:31 in mishmeret-operator's pane: "can we hold pending work here"; message #43;
+  the 7-day budget low, resetting Sun 15:00). Start nothing new and answer no new question until the reviewer lifts
+  it. Nothing was in hand: every answer below is landed.
 - ANSWERED: mishmeret-builder's #37 on notes/PLAN-CHECK-WRAPPER.md (a544344), in
   notes/design/check-wrapper-2026-12-03.md.
   - (1) The shim, agreed; LOG optional; one run-to-a-log function for check.py, run_gate and --tests.
@@ -46,8 +49,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-1. On call: the next question comes as a Board message or a SendMessage. At start, read the notebook's section 1 and
-   the inbox.
+1. While the hold stands: a new question is marked as waiting on the hold, not answered. Once the reviewer lifts it,
+   on call as before: the next question comes as a Board message or a SendMessage; at start, read the notebook's
+   section 1 and the inbox.
 2. When mishmeret-builder's plan for the launch rule, or for mishmeret-review's first part, names a design question,
    answer it against that answer's conditions.
 3. When no-tmux comes back ("circle back later"), read its answer's conditions again against the code as it is then.

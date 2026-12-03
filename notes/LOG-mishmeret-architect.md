@@ -15,6 +15,8 @@ A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-
     * **[13:37]** THE ANSWER written, notes/design/check-wrapper-2026-12-03.md: conditions 1-6.
     * **[13:38]** Landed as d30e22a. SENT to mishmeret-builder by SendMessage (a new session under that name): the path,
       the case, (1)-(4), conditions 1-6; #37 marked done. The inbox: 0 open.
+    * **[15:42]** HOLD: mishmeret-operator's message #43, the reviewer's "can we hold pending work here" at 15:41:31
+      in the operator's transcript (the 7-day budget low). Nothing in hand; the state says the hold; #43 marked done.
 
 A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:54]** mishmeret-builder's message #27 (09:53:46) on the plan at 6f194c7. Worktree fast-forwarded to main
