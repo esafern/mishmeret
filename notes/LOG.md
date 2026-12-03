@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25, ordered #30)]**
+    * **[13:27-13:32]** Branch `builder-check-wrapper` from main 93798aa. THE CASE, measured read-only on both
+      projects' transcripts (notes/check-wrapper/count.py, roles.py, their *.out): 1,377 guard refusals, 559 piped
+      checks; by role 555 (girsa-builder 200, girsa-verifier 126, girsa-operator 120 ...); 12,887 of 30,081 check
+      commands already write a file; `|| true` 2 and `; true` 2 passed. My first roles.py counted 785: it did not
+      dedupe a resumed session's copied lines - caught before sending, fixed, re-run. count.out printed the home
+      folder's user name in the transcript folders: replaced by `~` before any commit. A SLIP against the brief's
+      Edit-tool rule: the dedupe went into roles.py (untracked then) by a python replace; its diff read.
+    * The plan's case, files and four design questions written; the measure waits on the prototype.
+    * SENT mishmeret-architect design questions 1-4 (Board message and SendMessage).
+
 M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
       done. Branch `builder-review-procedure` from main eeef706. READ, read-only: the first project's `/review`
