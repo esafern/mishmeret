@@ -22,6 +22,9 @@ M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reac
     * Build 97761a5 at mishmeret-verifier's check (message #21): VERIFIED, LANDED-READY, no findings (it ran the case
       on copies of the normalizer's clone). LANDED 6c22d2a (the first try refused: main moved while the gate ran). Not
       checked, its word: a crash's leftover `.<skill>.<pid>.tmp` is not under the ignore line.
+    * **[00:56-02:59]** SENT mishmeret-operator message #22 (the push, Mishmeret's pin to 9e28def, the normalizer's
+      steps for the reviewer) and girsa-operator its bump notice (SendMessage alone: the Board takes Mishmeret's roles).
+      THE FINISH: LESSONS.md's THE MUTATION RED FOR ANOTHER REASON (the s5 and r4 slips); the 12-01 scratch deleted.
 
 M37. **[2026-12-02, the Board's tab icon by an address that changes with its bytes (notes/PLAN-FAVICON-ADDRESS.md)]**
     * **[23:48-23:56]** COMMITTED the revised plan e3c63fb and the build 9d52596. SENT mishmeret-verifier the check:

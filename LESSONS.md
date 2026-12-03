@@ -170,6 +170,13 @@ example from no project in particular: what the rule is there to avoid, and what
     "validates the input".
   - *Do:* first find out whether the tests cannot see the line or the line does nothing; then fix
     the test or delete the line.
+- **THE MUTATION RED FOR ANOTHER REASON** - a red run proves the rule only when it fails where the
+  rule is checked (mishmeret-builder, the skills-reach piece, 2026-12-03).
+  - *Avoid:* a mutation's text replacement leaves half a comment behind, the module no longer
+    parses, and every test fails - "red", for a syntax error; or a fixture planted for the test is
+    left alone by the old code too, so the test stays green with the fix taken out.
+  - *Do:* check the mutated file still parses, read which test failed and on what line, and expect
+    that test alone; build the fixture the way the old code goes wrong, then run it with the fix out.
 - **THE PROBE THAT CANNOT SEE** - in browser tests, scroll into view, assert on settled properties,
   fail loudly off-frame.
   - *Avoid:* a test clicks a button below the fold while the page is still moving; the click lands

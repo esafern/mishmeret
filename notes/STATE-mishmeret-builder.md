@@ -18,8 +18,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - The worktree is on `builder-review-skill`, landed (6c22d2a): part 2, the review skill, goes on a new branch.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and the log's M35, not landed, the plan
-  unapproved (Board #6: "refine this more b4 we start"); its M36 and LESSONS.md's new lesson are on main now (carried
-  by hand) - drop them from the branch at its rebase.
+  unapproved (Board #6: "refine this more b4 we start"); its M36 and lesson are on main (carried by hand): drop
+  them at its rebase.
 
 ## Next, in order
 
@@ -46,14 +46,15 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - Each project's `projects` entry (step 4's channel); step 5's second half - the first project's config moving
   ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record newly refused).
 - The order in Next 2.
+- The normalizer's steps for the skills (message #22's (3), to mishmeret-operator): its own reviewer's word.
 
 ## The scratch
 
-- This session's (`<scratch root>/-Users-<user>-work-mishmeret/eb61b83b-.../scratchpad/`): lr-m0..m8/ (the mutation
-  copies), fv-*/ and fw-*/ (the icon's), sk-*/, sk2-*/, rv-*/ (the skills'), ss/ (the SessionStart measure's records),
-  mutate*.py, mutfav*.py, mutsk.py, mutrv.py, msg-*.txt, the logs - DISPOSABLE at the finish.
+- The 12-02/03 session's (`<scratch root>/-Users-<user>-work-mishmeret/eb61b83b-.../scratchpad/`): ALL DISPOSABLE -
+  the mutation copies, ss/ (the SessionStart measure, its numbers in the plan), scripts, msg-*.txt, logs.
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/,
-  mut7/run.py, r45s5/, bg/ (no-tmux's); DISPOSABLE fav/, ask-release.txt, msg-*.txt.
+  mut7/run.py, r45s5/, bg/ (no-tmux's); DELETED 12-03 fav/, ask-release.txt (Board #5), msg-*.txt; DISPOSABLE
+  commit-finish*.out, finished.txt.
 - The worktree's untracked *.out and claude-*.csv (11-19) are not this role's: left.
 
 ## Open
