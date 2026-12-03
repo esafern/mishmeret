@@ -10,7 +10,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - (2) A row of the Board's record through board._append where the Board is; none without it; no command words.
   - (3) A tag in each refusal's text, not the function's name. (4) No new refusal, agreed; the sweep, not the count,
     sees a way around. Conditions 1-6.
-  - To be sent to mishmeret-builder; then #37 marked done.
+  - Landed as d30e22a; SENT to mishmeret-builder (13:38); #37 done. The inbox: 0 open.
 - ANSWERED: mishmeret-builder's #27 on notes/PLAN-REVIEW-SKILL.md (6f194c7), in notes/design/review-skill-2026-12-03.md.
   - (1) NEEDS `()`, not the landing part: #346 A's body gives the normalizer the general half, and its runner is
     land.verifier "else whoever is asked". The 11 land.py rules of 63 (10 as first sent; R11 was missed) hold where

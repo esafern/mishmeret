@@ -13,6 +13,8 @@ A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-
       land.py's run_gate and --tests; board._append and session_event; the prototype check.py; compare.py.
     * MEASURED: the first project's board.jsonl, 11,219,041 bytes and 19,537 lines, read and parsed in 41, 51 and 40 ms.
     * **[13:37]** THE ANSWER written, notes/design/check-wrapper-2026-12-03.md: conditions 1-6.
+    * **[13:38]** Landed as d30e22a. SENT to mishmeret-builder by SendMessage (a new session under that name): the path,
+      the case, (1)-(4), conditions 1-6; #37 marked done. The inbox: 0 open.
 
 A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:54]** mishmeret-builder's message #27 (09:53:46) on the plan at 6f194c7. Worktree fast-forwarded to main
