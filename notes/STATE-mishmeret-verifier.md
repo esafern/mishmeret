@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V24 are on main (V24: this session's finish, 2026-12-03). This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V24 are on main (V24: the 12-02/03 session's finish); V25 is on this role's branch. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -43,6 +43,8 @@ over mishmeret/, tests/ and README.md, 2026-12-03 03:00):
 - The shipped skills reaching every start (notes/reviews/skills-reach-2026-12-03.md): VERIFIED at 97761a5, landed
   as 6c22d2a. The normalizer's pin move and setup re-run are its operator's.
 - Mishmeret's own pin move to cdbbcdc: READY TO LAND (V19); main's pin is cdbbcdc.
+- Mishmeret's own pin move to 9e28def (`own-pin-9e28def` 2aa97df, message #23): READY TO LAND, NOTE 1-3 (V25),
+  sent 2026-12-03 08:17. Its landing, the Board server's restart and the push are mishmeret-operator's.
 
 Done in earlier sessions: live-elsewhere (V08-V10) and the favicon (V12-V13), each VERIFIED, LANDED-READY.
 
@@ -52,6 +54,8 @@ Done in earlier sessions: live-elsewhere (V08-V10) and the favicon (V12-V13), ea
 - Deleted on 2026-12-03, after 03:00:44 (`date`; V24), one path at a time, after a look: V17-V23's `lr/`, `lb/`,
   `pin/`, `fa/`, `fb2/`, `sr/` and `sb/`. They held copies, mutations and probe scripts, including copies of the
   normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
+- V25's `op/` in this session's scratchpad: three copies of 2aa97df (`tree` and `tree2` relinked, `tree2` with a
+  made-up grant), scratch state, Board and tmux folders, `suite.log`. Deleted at the session's finish.
 
 ## How to resume
 

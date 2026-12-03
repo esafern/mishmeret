@@ -3,6 +3,24 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V25.** 2026-12-03 08:17 - mishmeret-operator's message #23: Mishmeret's own pin cdbbcdc -> 9e28def, branch
+  `own-pin-9e28def` 2aa97df, one line, on Board #14 A. Answered READY TO LAND, no findings, NOTE 1-3, by SendMessage
+  before 08:17:42 (`date`). Message #23 is done. The watch started this session at 08:11:15 for it.
+  - `git diff --stat 97761a5 9e28def -- mishmeret tests README.md` is empty (97761a5 holds ff15b11). role_guard.py
+    and config.py are not in the range.
+  - The pin worktree is clean at 9e28def. 2aa97df's config loads under 9e28def's reader and cdbbcdc's (rc 0 each).
+    `--tools` gives rc 0, and rc 1 with a made-up grant. The suite at 2aa97df on a copy: rc=0, 249 passed.
+  - The operator's question, the relink: the copy's root `agents.sh no-such-role` (private tmux and WezTerm
+    sockets, scratch state and Board) runs the pin's link step, then exits 2. The four links move to 9e28def; the
+    project's own skills are unchanged (sorted checksum 4502afd5 before and after); no .tmp is left; a second run
+    writes nothing. A first, unsorted checksum on another copy differed and was not reproduced: every file there
+    cmp-equal to 2aa97df, none written after extraction.
+  - NOTE 1: the watch relinks at its first minute after the landing. In both pins the link step comes before
+    `--watch` (cdbbcdc 93 vs 236, 9e28def 75 vs 218). The live links were rewritten at 08:16:16 by cdbbcdc's
+    `ln -sfn`. The skills' text change is line 6 alone. NOTE 2: the Board server (pid 66073, from 2026-12-02 23:49:39)
+    runs cdbbcdc's code until restarted. NOTE 3: 9e28def is not on origin as this clone knows it (c8558df); the
+    push is in #14 A.
+
 - **V24.** 2026-12-03 03:03 - the session's finish (`/finish-and-exit`).
   - The reviewer's one request: follow this role's brief. Done: V17-V23, each check's verdict sent with a copy to
     mishmeret-operator, and each Board message marked done. The inbox has 0 open.
