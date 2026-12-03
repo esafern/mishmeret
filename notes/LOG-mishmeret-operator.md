@@ -55,10 +55,21 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   links favicon.png?v=640b146622d8. Worktree and branch own-pin-9e28def removed. The push not made: the reviewer's.
 - The reviewer's "explain. status.": the status-report skill's reads, the report on the Board as Q&A #2. Then the
   reviewer pushed c8558df..50cb561 in this pane; read back by fetch, origin/main = main = 50cb561.
+- 2026-12-03: "girsa did the review skill - now you do it" to mishmeret-builder (message #24; the skill is its code);
+  Girsa's check wrapper (message #25) put as Board #15, answered A in this pane, withdrawn with it (message #30, Girsa's
+  #4648); "fold in the push skills" (#31); the order "1 go 2. go 3. go do this last, with 7 4. circle back later 5.
+  after check" (#32 to the builder, #33 to the architect); "tell the ver to add the line" (#36, landed 68a286b).
+  mishmeret-review landed (2b5ec7a, bf26341); Board #16 put; the reviewer "push. yes": 19+2 commits scanned, 0
+  failed; `git push origin 68a286b:refs/heads/main` passed (on the reviewer's word typed here), 50cb561..68a286b, read
+  back by fetch. "move pin": #16 withdrawn with both answers; 2d6dc76, reader rc 0, --tools rc 0, 63 tests;
+  mishmeret-verifier READY TO LAND (#38); the first land refused (main moved), the second LANDED ed1e149, gate 251;
+  the Board's server restarted; worktree and branch own-pin-93798aa removed; five links at 93798aa. The verifier's
+  brief's transition sentence out on "yes" (699d96d).
 - MESSAGES SENT, each on the Board and by SendMessage (#23 on the Board alone - its session was down):
   mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and #10's routing by SendMessage alone);
   mishmeret-verifier #16, #23; girsa-operator Girsa's #4236, #4241 (its SendMessage first, the number after), #4246,
-  #4264, #4292.
+  #4264, #4292, #4648; then mishmeret-builder #24, #30, #31, #32; mishmeret-architect #33; mishmeret-verifier #36,
+  #38.
 
 ## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
