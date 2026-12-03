@@ -22,7 +22,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's order (the reviewer, O05)
 
-#11 landed; now mishmeret-review (its first part landed, 6c22d2a). Not yet placed: #10 (open -t, message #12), the
+#11 landed; now mishmeret-review part 2 (the reviewer: "girsa did the review skill - now you do it", message #24),
+then Girsa's check wrapper, all three parts (#15 answered A in this pane, withdrawn with it; message #30, Girsa's
+#4648). Proposed to the reviewer, not answered: the general rules of Girsa's operator-push folded into
+mishmeret-push-and-pin. Not yet placed: #10 (open -t, message #12), the
 #item-N links (message #14), the guard's refusal of dangerous opens (notes/design/guard-open-2026-12-02.md, 77c8af3;
 its condition 7 the reviewer's), no-tmux (#6). A landing does not wake the operator ("no").
 
