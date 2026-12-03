@@ -15,7 +15,11 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The worktree is on `builder-check-wrapper` (from main 93798aa) for the check wrapper; nothing built yet.
+- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
+  measured (0999561); the plan a544344; design questions 1-4 with mishmeret-architect (#37). Part 1's prototype
+  UNCOMMITTED: mishmeret/check.py, tests/test_check.py, notes/check-wrapper/mutations.sh (6 RED). Next: the
+  answer, the page's look from girsa-ui-steward, parts 2-3 (role_guard.py: the guard-measure skill), the plan's
+  review by mishmeret-verifier.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 

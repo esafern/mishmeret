@@ -57,9 +57,16 @@ session copies earlier lines into its new transcript); a role is the transcript'
 
 ## The measure (on the prototype, before the plan's review)
 
-To be run: the wrapper's exit status for 0, 1, 2 and a signal; LOG's tail at 0, 5 and 50 lines; rule 45 (the
-guard-measure skill) - the old guard against the new on every command on the record, every change of verdict listed;
-each new test red with its rule taken out.
+PART 1, RUN on the uncommitted prototype (`mishmeret/check.py`, `tests/test_check.py`), 2026-12-03: the wrapper exits
+with the command's own status (0, 1, 3), 143 for a SIGTERM, 127 for a program not found; stderr goes to LOG with
+stdout; LOG's last 20 lines by default, 5 with `-n 5`, the status alone with `-n 0`; a line it cannot read exits 2 with
+its usage. Three tests, passed. Six mutations (`bash notes/check-wrapper/mutations.sh <a scratch folder> <a Python
+with pytest>`), each alone on an APFS copy, each RED on the assertion of its own rule: w1 the status dropped, w2
+stderr not kept, w3 a signal's raw -15, w4 the whole LOG printed, w5 a missing program raising, w6 a bad head taken.
+
+PARTS 2-3, to be run after the design's answer: rule 45 (the guard-measure skill) - the old guard against the new on
+every command on the record, every change of verdict listed; each new test red with its rule taken out; a refusal's
+write timed.
 
 ## Its costs
 

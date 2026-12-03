@@ -12,7 +12,10 @@ M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25,
       folder's user name in the transcript folders: replaced by `~` before any commit. A SLIP against the brief's
       Edit-tool rule: the dedupe went into roles.py (untracked then) by a python replace; its diff read.
     * The plan's case, files and four design questions written; the measure waits on the prototype.
-    * SENT mishmeret-architect design questions 1-4 (Board message and SendMessage).
+    * COMMITTED the case's scripts 0999561 (code; a notes commit refused them, not documents) and the plan a544344.
+      SENT mishmeret-architect design questions 1-4 (Board message #37 and SendMessage).
+    * PART 1's prototype, uncommitted: mishmeret/check.py, tests/test_check.py (3 passed); six mutations
+      (notes/check-wrapper/mutations.sh) each RED on its own assertion's line, w3-w5 read by line.
 
 M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
