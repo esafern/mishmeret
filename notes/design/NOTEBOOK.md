@@ -55,8 +55,8 @@ At start read section 1 alone; the rest by section, on demand.
   00:03-00:04), so (b).
 - notes/design/review-skill-2026-12-03.md - mishmeret-builder's #27 on notes/PLAN-REVIEW-SKILL.md (6f194c7), Design
   1-2. (1) NEEDS is `()`, not the landing part. #346 A's body says the normalizer gets the general half, and the runner
-  is land.verifier "else whoever is asked"; 53 of 63 rules need no land.py, and the 10 that do hold where the project
-  lands through it. Keeping the landing part would change #346 A, which is the reviewer's to decide. (2) No key,
+  is land.verifier "else whoever is asked"; 52 of 63 rules need no land.py, and the 11 that do hold where the project
+  lands through it (10 in the answer as first sent: R11 was missed). Keeping the landing part would change #346 A, which is the reviewer's to decide. (2) No key,
   agreed; the section is opened by the change, not the project, since Mishmeret's own Board server is threaded, takes
   paths, and has no land.server. Conditions 1-6.
 
@@ -64,3 +64,7 @@ At start read section 1 alone; the rest by section, on demand.
 
 - Board #10 (board-open-file-2026-12-02.md): A, a click on a path runs `open -t`, as recommended; no note
   (2026-12-02T23:23:32). Conditions 1-5 go with it to mishmeret-builder through mishmeret-operator.
+
+Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
+- #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
+  to mishmeret-verifier as #29.

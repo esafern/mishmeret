@@ -33,6 +33,9 @@ WHAT THE SKILL READS. A script over the prototype's 63 rules (each `- (R<n>)` bu
 gate or a landing: R2, R12, R22, R23, R29, R35, R42, R50, R57 and R58. The other 53 apply to a review in any project:
 the case first, a copy pinned to the commit, claims and counts as run, sentences of absence, mutations read by their
 red.
+- CORRECTED 2026-12-03 10:02: 11, not 10, and the other 52. The script's pattern matched "the gate" and missed R11's
+  "its own gate on that commit"; mishmeret-builder found it. Its pattern with any `gate` gives 11: R2, R11, R12, R22,
+  R23, R29, R35, R42, R50, R57, R58. The answer's 10 below reads 11.
 - So the skill does not need the landing part. It reads the part where it is there, as #346's condition 2 put it.
 - My condition 2 on #19 (shipped-skills-reach-2026-12-03.md) links a skill where the parts it needs are. For this skill
   that is none.

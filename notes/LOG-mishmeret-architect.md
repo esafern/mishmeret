@@ -16,6 +16,10 @@ A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW
     * **[09:57]** Landed as b3f59dc. SENT to mishmeret-builder by SendMessage (a new session under that name): the path,
       the record's two sentences, the 10 ids, the Board server's case, conditions 1-6; #27 marked done. The inbox: 0
       open.
+    * **[10:02]** mishmeret-builder's reply (received before 10:01:56 by `date`): conditions 1-4 and 6 taken, 5 not
+      needed; plan efe3b4d sent to mishmeret-verifier (#29). It found that R11 ("its own gate on that commit") names a
+      gate too. My count was wrong: 11 rules, not 10. The script's pattern `the gate\b` missed "its own gate"; a pattern
+      with any `gate` gives 11. Corrected in the answer and the notebook. No answer owed.
 
 A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_project.py]**
     * **[23:58]** mishmeret-builder's message #19 (23:57:50), for the piece mishmeret-review: (a)-(d), where the links go,
