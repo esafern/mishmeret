@@ -3,7 +3,7 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
-## O05. The fifth session, 2026-12-02, its first `date` 23:07:20
+## O05. The fifth session, 2026-12-02 23:07 to 2026-12-03 15:51
 
 - STARTED BY HAND by the reviewer: the watch had not started this role with the builder and the verifier (22:46-22:47).
   Why, said to the reviewer: an on-call role not running is started only for a Board message to it not acted on or
@@ -65,11 +65,23 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   mishmeret-verifier READY TO LAND (#38); the first land refused (main moved), the second LANDED ed1e149, gate 251;
   the Board's server restarted; worktree and branch own-pin-93798aa removed; five links at 93798aa. The verifier's
   brief's transition sentence out on "yes" (699d96d).
+- Then: "push" - 6 commits scanned, 0 failed, `git push origin 5a97bb9:refs/heads/main`, read back by fetch. "hold
+  no-tmux - budget is low" (the builder told). "what else is open" answered from the Board, the inboxes and the
+  states. "c-n 3 steps ready now?" and "girsa pin move ready?": each read only - its config loads under 93798aa's
+  reader and `role_guard.py --tools` rc 0; Girsa's bump changes no guard, config or ref hook code; the normalizer's
+  brings the widened foreign rule (~/work/rav-shvat-blog), its cost unmeasured; neither sent. "can we hold pending
+  work here": messages #41-#43. The verifier finished the check wrapper's check under the hold on the reviewer's word
+  in its pane (VERIFIED, LANDED-READY at 11a7996, LOW 1; 2bba018). "finish all sessions when ready to end in a clean
+  state": each role asked by SendMessage; the builder (d2c6ae2, the check wrapper not landed), the verifier (93b77dd)
+  and the architect (e815cbf) finished and exited 15:50:30-15:51:14 (next.log). Pins made through e815cbf.
+- This finish: the 2026-12-02 scratch of O02-O04 (10 drafts) deleted, one path a command; inbox 0; no background task
+  left.
 - MESSAGES SENT, each on the Board and by SendMessage (#23 on the Board alone - its session was down):
   mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and #10's routing by SendMessage alone);
   mishmeret-verifier #16, #23; girsa-operator Girsa's #4236, #4241 (its SendMessage first, the number after), #4246,
   #4264, #4292, #4648; then mishmeret-builder #24, #30, #31, #32; mishmeret-architect #33; mishmeret-verifier #36,
-  #38.
+  #38; then #41, #42, #43 (the hold), and by SendMessage alone the no-tmux hold and the finish request to each of the
+  three.
 
 ## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
