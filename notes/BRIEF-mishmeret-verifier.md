@@ -32,6 +32,10 @@ the piece is for run, not only read; for a change to the role guard, rule 45 by 
 on every command the record holds). The verdict: VERIFIED (it may be LANDED-READY), with findings, or NOT YET. A code
 round on your findings comes back to you once; a notes-only fix does not.
 
+THE PROCEDURE of each review and check is the shipped skill `mishmeret-review` (mishmeret/skills/mishmeret-review/
+SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own particulars beside it. Until Mishmeret's
+own pin passes 93798aa, a session does not link it: read it from main.
+
 YOUR REVIEW is written in your worktree, `notes/reviews/<piece>-<date>.md`, committed through `land.py commit
 mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder's brief names it), and landed by you
 from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder by SendMessage, and a copy to mishmeret-operator.

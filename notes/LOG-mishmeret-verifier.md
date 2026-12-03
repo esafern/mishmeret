@@ -3,6 +3,12 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V28.** 2026-12-03 13:29 - mishmeret-operator's message #36: the line in this brief pointing to mishmeret-review
+  (2b5ec7a, bf26341 on main), on the reviewer's "tell the ver to add the line". Read before acting: those words are
+  typed text in mishmeret-operator's transcript (its agentName) at 13:29:19, answering its question whether this
+  brief points to the skill (message #35 left it open for the reviewer). Added as THE PROCEDURE, after THE BUILD'S
+  CHECK; committed and landed with `--because`, the brief being outside this role's lane.
+
 - **V27.** 2026-12-03 13:21 - the review skill's build check, once, on Board message #34 (13:15): a0c2311 and
   1d43608 on `builder-review-procedure`, the tip 104d4f4 notes only. VERIFIED, LANDED-READY, no findings
   (notes/reviews/review-skill-2026-12-03.md, its second part). Every plan-review finding is in.

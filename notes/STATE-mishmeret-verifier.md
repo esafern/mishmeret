@@ -12,7 +12,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V26 are on main (6fd24e3); V27 lands with the build's check. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V27 are on main (ac6bb58); V28 lands with the brief's line.
+- The brief points to mishmeret-review as the procedure of each check (V28, the reviewer's word through message
+  #36). A session links it once Mishmeret's own pin passes 93798aa (Board #16, the reviewer's); until then it is read
+  from main. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
