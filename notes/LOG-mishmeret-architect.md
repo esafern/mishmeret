@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW-SKILL.md)]**
+    * **[09:54]** mishmeret-builder's message #27 (09:53:46) on the plan at 6f194c7. Worktree fast-forwarded to main
+      eeef706. The plan's branch moved to 3ba42ad during the read, with the builder's state and log alone.
+    * THE CASE holds: #346 A; the reviewer's "now you do it" at 09:42:01 in mishmeret-operator's transcript. The
+      first project's `/review` at ed059eae0 is 101 lines, its quoted sentence at lines 11-13, not 10 (a NIT).
+    * READ: #346's body, whose condition (2) reads "else whoever is asked" and whose "AFTER A" gives the normalizer the
+      general half. In the prototype, 10 of 63 rules name land.py, the gate or a landing. board_server.py is a
+      ThreadingHTTPServer with /api routes, and Mishmeret's config names no land.server.
+    * **[09:56]** THE ANSWER written, notes/design/review-skill-2026-12-03.md: (1) NEEDS `()`, else the reviewer's word on
+      #346; (2) no key, the section opened by the change; conditions 1-6.
+
 A04. **[2026-12-02/03, how the shipped skills reach a project set up by setup_project.py]**
     * **[23:58]** mishmeret-builder's message #19 (23:57:50), for the piece mishmeret-review: (a)-(d), where the links go,
       pi's `--skill`. Worktree fast-forwarded to main 94681e2.

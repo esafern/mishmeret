@@ -4,6 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
+- ANSWERED: mishmeret-builder's #27 on notes/PLAN-REVIEW-SKILL.md (6f194c7), in notes/design/review-skill-2026-12-03.md.
+  - (1) NEEDS `()`, not the landing part: #346 A's body gives the normalizer the general half, and its runner is
+    land.verifier "else whoever is asked". The 10 land.py rules of 63 hold where the project lands through it.
+    Keeping the landing part goes to the reviewer first.
+  - (2) No config key, agreed; R52-R53's section is opened by the change, not the project (Mishmeret's own Board
+    server needs them). Conditions 1-6.
+  - To be sent to mishmeret-builder; then #27 marked done.
 - ANSWERED: mishmeret-builder's #19, for the piece mishmeret-review, in
   notes/design/shipped-skills-reach-2026-12-03.md: how the shipped skills reach a project set up by setup_project.py.
   - (c) a SessionStart hook if the builder's M1 and M2 held, else (b) the same module on the start line. Both FAILED

@@ -23,6 +23,9 @@ At start read section 1 alone; the rest by section, on demand.
   a link a SessionStart hook makes or changes reaches only the next session (measured by mishmeret-builder, M1 and M2).
   So a step every start needs goes on the start's own line, before `claude`, and a start typed without it is that
   step's named cost (shipped-skills-reach-2026-12-03.md).
+- AN APPROVED BODY IS PART OF THE ANSWER. The reviewer answers an option, but the item's body says what follows from it
+  ("AFTER A"). A plan that drops what the body promised changes the decision, and goes back to the reviewer
+  (review-skill-2026-12-03.md, (1)).
 
 ## 2. Questions and answers
 
@@ -50,6 +53,12 @@ At start read section 1 alone; the rest by section, on demand.
   The links go in the start folder; a skill is linked only where its config parts are (only push-and-pin applies to a
   guard-only project). pi takes `--skill` per skill; conditions 1-9. OUTCOME: M1 and M2 failed (the builder,
   00:03-00:04), so (b).
+- notes/design/review-skill-2026-12-03.md - mishmeret-builder's #27 on notes/PLAN-REVIEW-SKILL.md (6f194c7), Design
+  1-2. (1) NEEDS is `()`, not the landing part. #346 A's body says the normalizer gets the general half, and the runner
+  is land.verifier "else whoever is asked"; 53 of 63 rules need no land.py, and the 10 that do hold where the project
+  lands through it. Keeping the landing part would change #346 A, which is the reviewer's to decide. (2) No key,
+  agreed; the section is opened by the change, not the project, since Mishmeret's own Board server is threaded, takes
+  paths, and has no land.server. Conditions 1-6.
 
 ## 3. The reviewer's decisions on its advice
 
