@@ -16,10 +16,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
-  measured (0999561); the architect's answer (#37, d30e22a) and girsa-ui-steward's look (#4662) taken. The prototype
-  of parts 1-3 UNCOMMITTED (check.py, land.py, role_guard.py, board.py, board_server.py, setup_project.py, README,
-  tests; suite 261): w1-w8 and g1-g14 RED, rule 45 no change (r45/ in the scratch). The plan with
-  mishmeret-verifier for its review. Then: fix in one round, commit, its check, land --plan, tell the operators.
+  measured (0999561); design taken (#37 d30e22a; #4662). mishmeret-verifier's plan review (5a97bb9) taken in one
+  round; the build COMMITTED cdfcdd5 (suite 262; w1-w9, g1-g19 RED; rule 45 no change). With mishmeret-verifier for
+  its check at that commit. Then: land --plan, tell mishmeret-operator and girsa-operator.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 
@@ -38,7 +37,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's.
 6. LAST: the guard's refusal of dangerous `open` forms (notes/design/guard-open-2026-12-02.md, conditions 1-9) WITH
    condition 7 (launchctl's writes the operator's, reads every role's; crontab only -l; at and batch refused).
-- no-tmux (#6): circled back to later, not now.
+- no-tmux (#6): HELD by the reviewer ("hold no-tmux - budget is low", 12-03); untouched till lifted.
 7. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. Answered, not planned: the runner
    adapter; Gemini CLI; reviews in Mishmeret's repo.
 

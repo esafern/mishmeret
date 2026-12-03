@@ -12,6 +12,23 @@ of the new side carries a tag (untagged 0 of 20,388, 17,721, 11,996, 235, 698 an
 decision on the record: no command there runs a program named exactly `check.py` (599 name another script ending so,
 `look_only_check.py` and the like, which the guard does not read as the wrapper).
 
+THE REVIEW (mishmeret-verifier, notes/reviews/check-wrapper-2026-12-03.md, main 5a97bb9): READY ONCE REVISED.
+Revised, each in the prototype, its test and its mutation:
+- MEDIUM 1: the taught line keeps what stands before the check as written (a `cd`, a variable), then the wrapper's
+  line; a `$NAME`, `$(...)` or backquote is no reason for `bash -c` (the shell expands them first). Run: from a green
+  folder, the line taught for `cd <a red folder> && pytest ... | tail -3` reads rc=1. Every piped-check and check-status
+  refusal on the record, its taught line judged as the same role at the same folder by the new guard: passes 5,200 of
+  5,200 (first project) and 34 of 34 (Mishmeret); 2,691 of them keep a `cd`, 995 start with a variable. Rule 45 again:
+  0 / 0 / 0 in all six. Mutations g15 (the prefix dropped), g16 and g19 (not passed, each refusal) RED.
+- LOW 1: the wrapper named is the project's `.claude/check.py` where it is, else the `check.py` beside the guard (in
+  every pin that runs it, no config). g17 RED.
+- NIT 1: `python3 -I|-u|-B|-q <...>/check.py -- <check>` is read as the wrapper. g18 RED.
+- NIT 3: a LOG that cannot be written is said, nothing runs, exit 2 (not a check's 1). w9 RED.
+- NIT 2: taken as a floor - about 200 piped refusals carry no month (no timestamp on their record or their call's);
+  "girsa-builder 9 in December" is at least 9. roles.py unchanged (taking the call's month moved none).
+- NOTE 1 (`bash -c "pytest -q"; git commit` passes check-status; older than this piece): left open, named below.
+- NOTE 2: the cost, as named. The page: the refused span is `flex:none`, beside the telemetry, not sharing its width.
+
 ## The case
 
 Measured 2026-12-03 on every Claude Code transcript of both projects' folders (`~/.claude/projects`: the first
@@ -116,7 +133,7 @@ test_guard.py, test_board.py, test_setup_project.py; the guard-measure skill):
   project's board.jsonl (11,236,485 bytes): the old guard 69-83 ms, the new 128-138 ms - about 50 ms a refusal for its
   row; a call let through writes nothing. Its row read back: `{"type": "refusal", "role": "girsa-builder", "rule":
   "piped-check", "session": ...}`, and the refusal's text named `~/work/<the first project>/.claude/check.py -n 5 --
-  pytest -q`.
+  pytest -q` (the project's shim, before the review's LOW 1).
 - THE PAGE'S LOOK (girsa-ui-steward, Girsa's #4662, taken whole): the count in the corner's head as one more muted
   `.tele` span, "3 refused today"; on hover, plain words first, the tag after: "Refused by the role guard: 3 today, 21
   in the last 7 days; most often a check's exit status read through a pipe (piped-check)"; nothing at 0; no colour; a
@@ -127,9 +144,10 @@ test_guard.py, test_board.py, test_setup_project.py; the guard-measure skill):
 - A refusal's write: about 50 ms a refused call on the first project's record (above); a call let through, nothing.
   The record grows by one short row a refusal (1,377 of every kind since October, by the transcripts).
 - A project with no Board keeps no record (condition 3); adding the Board later starts its count then.
-- The shim: written by setup_project.py at a pin that has check.py; the two running projects add `.claude/check.py`
-  at the pin bump past this (each operator's step, the shim's text as setup_project.py writes it). Until then the
-  refusal names a shim that is not there.
+- The shim: written by setup_project.py at a pin that has check.py; a running project may add `.claude/check.py` at
+  its pin bump. Until then the refusal names the pin's own check.py (`.pins/<sha>/mishmeret/check.py`), which moves
+  with each pin.
+- Open, older than this piece: `bash -c "<check>"; git commit` passes the check-status rule (review NOTE 1).
 - A project's own program named exactly `check.py`, run with `--`, would be read as the wrapper: none on the record.
 - The refusal texts change (a tag; the two check refusals' advice): a reader matching "refused by the role guard:"
   exactly no longer matches - in Mishmeret, one test, changed; role_usage.py and time_precommit.py match the words

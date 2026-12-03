@@ -30,7 +30,16 @@ M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25,
       were read before being taken; re-run without -I (rc 2, a refusal), the numbers kept. A tautological assertion I
       wrote in test_check.py (a list compared with itself) caught before running, replaced. The suite: 261 collected,
       261 passed.
-    * SENT mishmeret-verifier the plan's review (Board message and SendMessage).
+    * SENT mishmeret-verifier the plan's review (Board message #39 and SendMessage). 37643f5 left the state at 6,090
+      bytes (its size printed, then committed anyway - the third time); trimmed in dba43a1.
+    * **[-15:26]** mishmeret-verifier's review (5a97bb9): READY ONCE REVISED, MEDIUM 1, LOW 1, NIT 1-3, NOTE 1-2; all
+      taken (the plan's head). The taught line keeps the prefix; the guard's own check.py where no shim; python's
+      flags read; a LOG fault exit 2; the page's width. NIT 2's month fix tried (the call's month), moved none,
+      undone; taken as a floor. Mutations g1-g19 and w1-w9 RED (the old g2, g3, g6, g12, g13 rows re-quoted to the
+      changed text; mutate.py needs a Python with pytest - `python3` here has none, its baseline read EXIT 1 first).
+      Rule 45 again 0 / 0 / 0; every taught line passes (5,200 and 34). A `sed -i` on the plan: refused by the
+      guard, done through Edit. The suite 262 passed. COMMITTED the build cdfcdd5.
+    * mishmeret-operator: the reviewer's "hold no-tmux - budget is low"; builder-no-tmux untouched till lifted.
 
 M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
