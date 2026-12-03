@@ -13,39 +13,36 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - MISHMERET-REVIEW PART 2 (notes/PLAN-REVIEW-SKILL.md; M39): branch `builder-review-procedure` over main eeef706,
-  the plan revised on girsa-verifier's read (#28) and mishmeret-architect's #27 (main b3f59dc), with
-  mishmeret-verifier for its one review (Board #29). The prototype is UNCOMMITTED in the worktree (the skill
-  R1-R63, link_skills.py NEEDS (), README, tests/test_shipped_skills.py, test_sessions.py, test_setup_project.py;
-  suite 251, rc 0 at 13:05). Measure: notes/review-skill/ (coverage rc 0, 8 RED). On its verdict: fix in one
-  round, commit, its check, land `--plan`, tell mishmeret-operator, girsa-operator, girsa-verifier.
+  the plan READY ONCE REVISED by mishmeret-verifier (#29; notes/reviews/review-skill-2026-12-03.md, main 6fd24e3),
+  MEDIUM 1, LOW 1, NIT 1-2 fixed (11 mutations RED, coverage rc 0). BUILD a0c2311 + 1d43608, at mishmeret-verifier's
+  check (message #34). Then: its findings in one round (back to it once), land `--plan PLAN-REVIEW-SKILL.md`, tell
+  mishmeret-operator, girsa-operator, girsa-verifier.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 
-## Next, in order
+## Next, in order (the reviewer's, messages #30-#32, done; #32 places 4-5 by the operator's reading)
 
 1. MISHMERET-REVIEW part 2, in flight (above; message #24).
-2. THE CHECK WRAPPER (Girsa's #25; ORDERED, Board #15 A, message #30, done): all three parts - the shipped wrapper
-   (`check LOG -- <command>`), the piped-check refusal naming it with the command filled in and its kin, each refusal
-   logged with a count per role on the Board. Part 2 changes role_guard.py: the guard-measure skill.
-3. THE PUSH SKILLS FOLDED IN (message #31, done; its turn asked of the reviewer, till then after 2): the general
-   rules of the first project's operator-push skill (read only) into mishmeret-push-and-pin; #31 lists them.
-4. NOT YET ORDERED by the reviewer (mishmeret-operator relays each turn):
-   - the open-file piece (Board #10 A; message #12, done): a click on a path runs `open -t`, under mishmeret-architect's
-     conditions 1-5 (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's;
-   - the Board's `#item-N` links (message #14, done; a bug): `board.py ask` prints them (board.py:1160), the page
-     follows only `#qa-N` (goToQA, board_server.py:464-469) - open the list that holds the item and scroll to its
-     card, at load and on hashchange, a test red without it;
-   - the guard's refusal of dangerous `open` forms, after mishmeret-architect's design (message #13, the operator's);
-   - no-tmux (#6): fold the answers into the proposal (a window of all roles by `claude attach` loops, its two
-     measures first), then ask the route again.
-5. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. Answered, not planned: the runner
+2. THE CHECK WRAPPER (Girsa's #25; Board #15 A): all three parts - the shipped wrapper (`check LOG -- <command>`),
+   the piped-check refusal naming it with the command filled in and its kin, each refusal logged with a count per
+   role on the Board. Part 2 changes role_guard.py: the guard-measure skill.
+3. THE PUSH SKILLS (#31): the general rules of the first project's operator-push skill (read only) into
+   mishmeret-push-and-pin; #31 lists them.
+4. The Board's `#item-N` links (message #14; a bug): `board.py ask` prints them (board.py:1160), the page follows
+   only `#qa-N` (goToQA, board_server.py:464-469) - open the list holding the item, scroll to its card, at load
+   and on hashchange, a test red without it.
+5. The open-file piece (Board #10 A; #12): a click on a path runs `open -t`, mishmeret-architect's conditions 1-5
+   (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's.
+6. LAST: the guard's refusal of dangerous `open` forms (notes/design/guard-open-2026-12-02.md, conditions 1-9) WITH
+   condition 7 (launchctl's writes the operator's, reads every role's; crontab only -l; at and batch refused).
+- no-tmux (#6): circled back to later, not now.
+7. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. Answered, not planned: the runner
    adapter; Gemini CLI; reviews in Mishmeret's repo.
 
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry (step 4's channel); step 5's second half - the first project's config moving
   ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record newly refused).
-- #31's turn; the order in Next 4.
 - The normalizer's steps for the skills (message #22's (3), to mishmeret-operator): its own reviewer's word.
 - Whether Mishmeret's verifier's brief points to mishmeret-review (its owner's, the reviewer's; not yet asked).
 

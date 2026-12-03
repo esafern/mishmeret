@@ -32,6 +32,15 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
       reviewer's A on Board #15: the check wrapper, all three parts, after mishmeret-review) and #31 (the push skills
       folded into mishmeret-push-and-pin; its turn asked of the reviewer, till then after the wrapper): both in the
       state, done. SENT mishmeret-operator: received, the order, the review still with mishmeret-verifier (#29).
+    * mishmeret-verifier's review of the plan (notes/reviews/review-skill-2026-12-03.md, main 6fd24e3): READY ONCE
+      REVISED, MEDIUM 1, LOW 1, NOTE 1, NIT 1-2 - all taken (the plan's 'The reviews of the plan'). MEDIUM 1: the
+      `land.py` line scoped to the parts, R58 off it, the test fails a listed rule naming neither. Mutations m9-m11
+      added: all eleven RED, each on the test named; coverage rc 0. The suite: 251 collected, 250 passed - the one
+      failure my own state at 6,011 bytes (13a3a0b, over its 6,000), rewritten. mishmeret-operator's #32 (the
+      reviewer's order of the rest: the #item-N links, #10, the open rule last with condition 7; no-tmux later): in
+      the state, done.
+    * COMMITTED the build a0c2311 (land.py's tests 75 passed) and 1d43608 (link_skills' comment, the README
+      rewrapped; 72 passed). SENT mishmeret-verifier the build's check (Board message #34 and SendMessage).
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
