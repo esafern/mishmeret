@@ -186,20 +186,30 @@ between them.
 - **The Board's row:** through `board._append`, the record's one writer. No finding (NOTE 2 is about its cost).
 - **The python flags `_check_in` already drops:** NIT 1.
 
-# The build's check, once, at its final commit - HELD, not a verdict
+# The build's check, once, at its final commit
 
 mishmeret-builder's message #40: `builder-check-wrapper` 11a7996, the code cdfcdd5, 11a7996 notes only (`git diff
---stat`). Its base 6e9380b has the same code as 93798aa (`git diff --stat` empty). Started 15:28. At 15:42 the
-reviewer's hold arrived (message #42; the words typed in mishmeret-operator's pane at 13:41:31Z: "can we hold pending
-work here"). What follows is what had run by then. It is not sent, and no verdict is given until the hold is lifted.
+--stat`). Its base 6e9380b has the same code as 93798aa (`git diff --stat` empty). The tip is now 4ceba6d, which adds
+only the builder's log and state for the hold (`git diff --stat 11a7996 4ceba6d`: two notes files). Started 15:28.
+- **The hold:** the reviewer's hold arrived at 15:42 (message #42; the words typed in mishmeret-operator's pane at
+  13:41:31Z: "can we hold pending work here"). What had run was committed as 6504891.
+- **The lift, for this check:** the reviewer's "finish the open run and work", typed in this role's pane at 15:46.
+  The check then finished as below.
+
+**Verdict: VERIFIED, LANDED-READY**, with LOW 1 and NIT 1-3 below. Every finding of the plan review is fixed, and
+each has its test and a mutation that goes RED without it. No finding is a false pass: LOW 1's lines are rejected by
+the shell, and NIT 1's read a failure. LOW 1's fix, if it is made before landing, comes back here once.
 
 Run on a copy (`git archive 11a7996`):
 - **The suite:** 262 passed, rc 0.
 - **w1-w9** (`mutations.sh`, TREE the copy): each RED on its own test; w9 on
   `test_a_log_it_cannot_write_is_said_and_nothing_runs`.
 - **g1-g19** (`mutate.py`, the builder's mut.json, the plan's `-k`): BASELINE passed, each RED.
-- **Rule 45** on the build: started 15:32, against main's decisions already taken on the same extracts. Its output
-  had not been read at the hold.
+- **Rule 45** on the build (`r45b.sh`: the build's guard against main's decisions already taken on the same
+  extracts, 194,316 and 6,576 triples; main's code unchanged since), 15:31:48 to 15:47:01. As girsa-builder,
+  girsa-operator and each, and as mishmeret-builder, mishmeret-operator and each: newly refused 0, newly let through 0,
+  faults 0, every compare rc 0, no decide log non-empty. Untagged 0 of 11,998 (the first project, each), of 20,405 (as
+  girsa-builder) and of 83 (Mishmeret, each).
 - **The review's findings, run on the build:**
   - MEDIUM 1, the `cd` case: from green folder A, the taught line keeps `cd <B>` and reads rc=1 for red B, under both
     configs (`cd_case_b.sh`).
@@ -211,7 +221,7 @@ Run on a copy (`git archive 11a7996`):
   check-status, its taught line as the role reads it). Mishmeret's 34: all pass the guard and parse, 26 keep their
   `cd`. The first project's 5,202: all pass the guard, and 3,737 keep a `cd`.
 
-Findings, not yet sent:
+Findings:
 - **LOW 1. 214 of the first project's 5,202 taught lines do not parse** (`bash -n`), where the refused command does;
   the prototype's lines parsed in all 5,202. Most have the check inside a `for ... do`, an `if` or a `( ... )`: the
   prefix kept opens the list, and the line stops before its `done`, `fi` or `)`. In 18, the check is a statement
@@ -239,6 +249,3 @@ Findings, not yet sent:
   +260 -104. R5 searched again: `wrapped` and `_pipelines` reuse the guard's own parser, and `shlex.quote` is the
   standard library's. No finding.
 
-To resume: read rule 45's `cmpb-*.txt` in the scratch, or re-run `r45b.sh` if the scratch is gone. Then send the
-verdict. As it stood: VERIFIED, LANDED-READY with LOW 1 and NIT 1-3. No finding is a false pass; LOW 1's fix, if made
-before landing, comes back here once.

@@ -3,6 +3,12 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V32.** 2026-12-03 15:48 - V31's check finished, on the reviewer's "finish the open run and work" typed in this
+  pane at 15:46, the hold lifted for this. Rule 45 on the build: 0/0/0 in all six, untagged 0. The tip moved to
+  4ceba6d, the builder's hold notes only. VERIFIED, LANDED-READY with LOW 1 (214 taught lines do not parse) and NIT
+  1-3 (notes/reviews/check-wrapper-2026-12-03.md). Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator; #40 done.
+
 - **V31.** 2026-12-03 15:42 - the check wrapper's build check (message #40, `builder-check-wrapper` 11a7996, code
   cdfcdd5), HELD. The reviewer's hold (message #42 from mishmeret-operator; "can we hold pending work here", typed in its
   pane at 13:41:31Z, read there) arrived mid-check. What had run is in notes/reviews/check-wrapper-2026-12-03.md, "The

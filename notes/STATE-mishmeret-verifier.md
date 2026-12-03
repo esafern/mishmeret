@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V30 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V32 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
   main as ed1e149), so a start links the skill.
@@ -18,12 +18,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 0. **HELD** on the reviewer's word (message #42, done; "can we hold pending work here", the 7-day budget low, resetting
-   Sun 15:00): start no check or review round until the reviewer lifts it, even if a plan or build arrives.
-1. The check wrapper: the plan READY ONCE REVISED (V30). Its build check (message #40, 11a7996) stopped at the hold
-   (V31). The measured part and the findings not yet sent (LOW 1 and NIT 1-3) are in the review file's last part.
-   On the lift: read rule 45's output (`r45/cmpb-*.txt` in the scratch, or re-run `r45b.sh`), check that 11a7996 is
-   still the branch's tip, then send the verdict (VERIFIED, LANDED-READY with findings, as it stood) and land this
-   branch's notes.
+   Sun 15:00). The reviewer's "finish the open run and work" (15:46, this pane) lifted it for the check in hand only
+   (V32). Start no new check or review round until the reviewer lifts the hold, even if a plan or build arrives.
+1. The check wrapper: the plan READY ONCE REVISED (V30); the build VERIFIED, LANDED-READY at 11a7996, code cdfcdd5
+   (V31-V32), with LOW 1 (214 taught lines do not parse) and NIT 1-3. The check is done. Its landing is the
+   builder's; LOW 1's fix, if made before landing, comes back here once (after the hold).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -68,8 +67,8 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox, and whether the hold (Next 0) is lifted. Then Next 1's verdict.
-- V31's notes are committed on this role's branch and not landed (the hold); `land.py land` lands them with the next
-  notes.
+- First: the inbox, and whether the hold (Next 0) is lifted. Nothing is in hand.
+- At the session's finish: log the live relink seen at 13:42:33 (V29's), and delete the scratch above one path at a
+  time.
 
-Not ready to clear: held mid-check (Next 0, Next 1). The session waits for the reviewer's lift.
+Not ready to clear: held (Next 0); the session waits for the reviewer's lift or finish.
