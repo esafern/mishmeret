@@ -22,7 +22,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's order (the reviewer, O05)
 
-The reviewer's order (O05; message #32 to mishmeret-builder, #33 to mishmeret-architect):
+ALL PENDING WORK HELD: the reviewer, "can we hold pending work here" (2026-12-03, the budget; it resets Sun 15:00) -
+messages #41-#43 to the builder, verifier and architect: nothing new, what is in hand committed to its branch, work
+resumes on the reviewer's word only. The citation normalizer's and Girsa's pin moves found ready from Mishmeret's side
+(93798aa: each config loads, --tools rc 0), their steps their operators'; not sent.
+The reviewer's order for after the hold (O05; message #32 to mishmeret-builder, #33 to mishmeret-architect):
 1. mishmeret-review part 2: LANDED (code 2b5ec7a, bf26341), in Mishmeret's own pin 93798aa. Girsa told by the builder
    (Girsa's #4650).
 2. Girsa's check wrapper, all three parts (#15 A in this pane; message #30, Girsa's #4648).
@@ -32,7 +36,7 @@ The reviewer's order (O05; message #32 to mishmeret-builder, #33 to mishmeret-ar
    the reviewer.
 6. The dangerous-open rule with condition 7 ("go do this last, with 7"; notes/design/guard-open-2026-12-02.md). At its
    landing, girsa-operator told: osascript refused whole (8 of its own uses on the record).
-no-tmux (#6): "circle back later". A landing does not wake the operator ("no").
+no-tmux (#6): HELD, "hold no-tmux - budget is low" (2026-12-03; the builder told). A landing does not wake the operator ("no").
 
 ## Next
 
