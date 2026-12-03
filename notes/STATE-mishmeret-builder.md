@@ -2,28 +2,27 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 87a416a; Mishmeret's pin 9e28def)
+## Built, on main (main 93798aa; Mishmeret's pin 9e28def)
 
 - To 2026-12-02, by the log (M01-M34): the guard alone, the terminal adapter, a project's setup, every tool through the
   guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
   check's `--range`/`--plan`; the watch's finish only in its own pane; each project's tab icon (`favicon`, 2cfa795).
 - LANDED, VERIFIED: land.py's release of main's hold (M36, e89683b); the tab icon's changing address (M37, ff15b11;
   DONE at Girsa's tab after its bump); the skills reach every start (M38, 6c22d2a; DONE at the normalizer's start).
+- MISHMERET-REVIEW PART 2, the shipped review procedure (PLAN-REVIEW-SKILL.md, M39): VERIFIED (no findings),
+  LANDED, code 2b5ec7a + bf26341. Told mishmeret-operator (#35: push, own pin), girsa-operator (Girsa's #4650: its
+  bump), girsa-verifier (its table, role file after it). DONE when Girsa's pin passes it and its /review maps to it.
 
 ## In flight
 
-- MISHMERET-REVIEW PART 2 (notes/PLAN-REVIEW-SKILL.md; M39): branch `builder-review-procedure` over main eeef706,
-  the plan READY ONCE REVISED by mishmeret-verifier (#29; notes/reviews/review-skill-2026-12-03.md, main 6fd24e3),
-  MEDIUM 1, LOW 1, NIT 1-2 fixed (11 mutations RED, coverage rc 0). BUILD a0c2311 + 1d43608, at mishmeret-verifier's
-  check (message #34). Then: its findings in one round (back to it once), land `--plan PLAN-REVIEW-SKILL.md`, tell
-  mishmeret-operator, girsa-operator, girsa-verifier.
+- The worktree is on `builder-check-wrapper` (from main 93798aa) for the check wrapper; nothing built yet.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 
 ## Next, in order (the reviewer's, messages #30-#32, done; #32 places 4-5 by the operator's reading)
 
-1. MISHMERET-REVIEW part 2, in flight (above; message #24).
-2. THE CHECK WRAPPER (Girsa's #25; Board #15 A): all three parts - the shipped wrapper (`check LOG -- <command>`),
+1. (Done: mishmeret-review part 2.)
+2. THE CHECK WRAPPER, now (Girsa's #25; Board #15 A): all three parts - the shipped wrapper (`check LOG -- <command>`),
    the piped-check refusal naming it with the command filled in and its kin, each refusal logged with a count per
    role on the Board. Part 2 changes role_guard.py: the guard-measure skill.
 3. THE PUSH SKILLS (#31): the general rules of the first project's operator-push skill (read only) into
@@ -44,7 +43,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - Each project's `projects` entry (step 4's channel); step 5's second half - the first project's config moving
   ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record newly refused).
 - The normalizer's steps for the skills (message #22's (3), to mishmeret-operator): its own reviewer's word.
-- Whether Mishmeret's verifier's brief points to mishmeret-review (its owner's, the reviewer's; not yet asked).
+- Whether Mishmeret's verifier's brief points to mishmeret-review (its owner's, the reviewer's; put to mishmeret-operator in #35).
 
 ## The scratch
 

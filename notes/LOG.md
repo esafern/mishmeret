@@ -40,7 +40,14 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
       reviewer's order of the rest: the #item-N links, #10, the open rule last with condition 7; no-tmux later): in
       the state, done.
     * COMMITTED the build a0c2311 (land.py's tests 75 passed) and 1d43608 (link_skills' comment, the README
-      rewrapped; 72 passed). SENT mishmeret-verifier the build's check (Board message #34 and SendMessage).
+      rewrapped; 72 passed). SENT mishmeret-verifier the build's check (Board message #34 and SendMessage); SENT
+      mishmeret-operator #32's receipt and the order.
+    * mishmeret-verifier's check (#34; the review's second part, main ac6bb58): VERIFIED, LANDED-READY, no findings
+      (it ran the case on copies of Mishmeret's root and the normalizer's config). LANDED by land.py --plan, main
+      ac6bb58..93798aa (code 2b5ec7a, bf26341; the gate 251 passed in the worktree and on the frozen copy; main
+      released). SENT mishmeret-operator #35 (the push, its own pin; the verifier's brief, the reviewer's),
+      girsa-operator #4650 on Girsa's Board and SendMessage (its pin bump), girsa-verifier SendMessage (its table and
+      role file after the bump; MEDIUM 1's change since its read). Branch `builder-check-wrapper` from 93798aa.
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
