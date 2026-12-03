@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
+    * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
+      done. Branch `builder-review-procedure` from main eeef706. READ, read-only: the first project's `/review`
+      (ed059eae0) and its verifier's role file. The prototype: the skill (R1-R63), `NEEDS` with the landing part, a
+      test of lessons by name. MEASURED: coverage.py (scratchpad rv/) rc 0 - 60 role-file lines and 3 architect lines
+      each to one R-id; RED with a mapping removed. Six mutations each RED on the test named; the suite 250 passed.
+    * Girsa/girsa-operator's message #25 (a shipped check wrapper; the guard's piped-check refusal naming it; refusals
+      counted per role): done - its turn asked of the reviewer through mishmeret-operator (message #26 and
+      SendMessage); SENT girsa-operator: received, not started, two notes (its reach by the pin; the guard-measure
+      procedure for its part 2).
+
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
       ANSWER: the sort is its Board message #3723 to girsa-architect and a draft in its worktree (not landed, waiting on
