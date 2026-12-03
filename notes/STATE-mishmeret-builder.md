@@ -16,19 +16,17 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The worktree is on `builder-review-skill`, landed (6c22d2a): part 2, the review skill, goes on a new branch.
+- MISHMERET-REVIEW PART 2 (notes/PLAN-REVIEW-SKILL.md; M39): `builder-review-procedure`, the plan 6f194c7 over main
+  eeef706; the prototype uncommitted (the skill, link_skills.py's NEEDS, three test files, README; suite 250, six
+  mutations RED). Waiting: girsa-verifier's read, then mishmeret-verifier's review; mishmeret-architect's #27.
+- Message #25 (a check wrapper, Girsa's request): its turn asked of the reviewer (#26, mishmeret-operator).
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and the log's M35, not landed, the plan
   unapproved (Board #6: "refine this more b4 we start"); its M36 and lesson are on main (carried by hand): drop
   them at its rebase.
 
 ## Next, in order
 
-1. MISHMERET-REVIEW (Girsa's message #10, done; the reviewer's "review-skill after 11", relayed by mishmeret-operator
-   as message #17): Mishmeret ships the general review procedure, Girsa's /review its particulars; only the verifier
-   runs it (/review elsewhere posts a REQUEST to the verifier and stops). Girsa's #346 conditions: (1) DONE, 6c22d2a;
-   (2) no new required config key - the verifier from `land.verifier`; (3) the served paths only for a project with a
-   server; (4) lessons by name. The source is girsa-verifier's sort (M38); it reads the plan before
-   mishmeret-verifier. Its NEEDS row.
+1. MISHMERET-REVIEW part 2, in flight (above; message #24).
 2. NOT YET ORDERED by the reviewer (mishmeret-operator relays each turn):
    - the open-file piece (Board #10 A; message #12, done): a click on a path runs `open -t`, under mishmeret-architect's
      conditions 1-5 (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's;

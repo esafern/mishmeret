@@ -13,6 +13,9 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
       counted per role): done - its turn asked of the reviewer through mishmeret-operator (message #26 and
       SendMessage); SENT girsa-operator: received, not started, two notes (its reach by the pin; the guard-measure
       procedure for its part 2).
+    * COMMITTED the plan 6f194c7. SENT mishmeret-architect the design question (Board message #27 and SendMessage:
+      NEEDS the landing part; the served-page section without a key) and girsa-verifier its agreed read before
+      mishmeret-verifier's (SendMessage: general forms, the sort, the mapping). mishmeret-verifier's review waits on it.
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
