@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V24.** 2026-12-03 03:03 - the session's finish (`/finish-and-exit`).
+  - The reviewer's one request: follow this role's brief. Done: V17-V23, each check's verdict sent with a copy to
+    mishmeret-operator, and each Board message marked done. The inbox has 0 open.
+  - The three VERIFIED pieces are on main, each with the code checked (`git diff --stat` empty over mishmeret/,
+    tests/ and README.md): 4a6d6ee as e89683b, 9d52596 as ff15b11, 97761a5 as 6c22d2a.
+  - This session's scratch (V17-V23) was deleted one path at a time, after a look.
+  - No process of this role is left. The two `board.py wait` processes found belong to girsa-operator and
+    mishmeret-operator.
+  - Nothing new for the brief or memory: the reviewer gave no correction this session.
+
 - **V23.** 2026-12-03 00:48 - the skills-reach build's check, once, at `builder-review-skill` 97761a5 (Board message
   #21): VERIFIED, LANDED-READY, no findings (notes/reviews/skills-reach-2026-12-03.md, its second part).
   - 249 passed.
