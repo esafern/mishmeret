@@ -22,13 +22,17 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's order (the reviewer, O05)
 
-#11 landed; now mishmeret-review part 2 (the reviewer: "girsa did the review skill - now you do it", message #24),
-then Girsa's check wrapper, all three parts (#15 answered A in this pane, withdrawn with it; message #30, Girsa's
-#4648). The reviewer: "fold in the push skills" - Girsa's operator-push's general rules into mishmeret-push-and-pin
-(message #31), its turn asked; until answered, after the check wrapper. At its landing, girsa-operator told to cut its
-skill to Girsa's particulars. Not yet placed: #10 (open -t, message #12), the
-#item-N links (message #14), the guard's refusal of dangerous opens (notes/design/guard-open-2026-12-02.md, 77c8af3;
-its condition 7 the reviewer's), no-tmux (#6). A landing does not wake the operator ("no").
+The reviewer's order (O05; message #32 to mishmeret-builder, #33 to mishmeret-architect):
+1. mishmeret-review part 2 ("girsa did the review skill - now you do it", message #24): plan READY ONCE REVISED
+   (notes/reviews/review-skill-2026-12-03.md, 6fd24e3).
+2. Girsa's check wrapper, all three parts (#15 A in this pane; message #30, Girsa's #4648).
+3. The push rules: Girsa's operator-push's general rules into mishmeret-push-and-pin ("fold in the push skills", "after
+   check"; message #31). At its landing, girsa-operator told to cut its skill to Girsa's particulars.
+4. The #item-N links (message #14) and 5. #10, open -t (message #12): "go" - their place after 3 is my reading, put to
+   the reviewer.
+6. The dangerous-open rule with condition 7 ("go do this last, with 7"; notes/design/guard-open-2026-12-02.md). At its
+   landing, girsa-operator told: osascript refused whole (8 of its own uses on the record).
+no-tmux (#6): "circle back later". A landing does not wake the operator ("no").
 
 ## Next
 
