@@ -64,6 +64,11 @@ At start read section 1 alone; the rest by section, on demand.
 
 - Board #10 (board-open-file-2026-12-02.md): A, a click on a path runs `open -t`, as recommended; no note
   (2026-12-02T23:23:32). Conditions 1-5 go with it to mishmeret-builder through mishmeret-operator.
+- The guard's refusal of `open` and its kin (guard-open-2026-12-02.md): "go do this last, with 7", in
+  mishmeret-operator's pane at 2026-12-03 13:09:45 (its item 3). It is built under conditions 1-9 with the separable 7
+  (launchctl's writes, crontab -l alone, at and batch), the last piece in mishmeret-builder's order (message #33).
+- no-tmux (no-tmux-2026-12-02.md; Board #6): "circle back later", the same prompt (its item 4). Not built now; the
+  answer's conditions wait with it.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

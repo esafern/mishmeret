@@ -54,6 +54,9 @@ A03. **[2026-12-02, the guard's refusal of `open` and its kin]**
       changed): one rule, one table; `open` by form or a shown kind; osascript refused whole; conditions 1-9.
     * **[23:49]** Landed as 77c8af3. SENT to mishmeret-operator by SendMessage: the path, the case, the rule, the cost
       and condition 7 as separable; #13 marked done. The inbox: 0 open.
+    * **[2026-12-03 13:10]** mishmeret-operator's message #33: the reviewer's "go do this last, with 7". Read in the
+      operator's transcript at 13:09:45 as its item 3, the `open` rule. Built under conditions 1-9 with 7, the
+      builder's last piece. Recorded in the notebook's section 3; #33 marked done.
 
 A02. **[2026-12-02, opening a file named on the Board: the rethink of Board #8]**
     * **[21:18]** mishmeret-operator's message #7: Board #8's rethink is this role's ("1. give it to someone"). The
@@ -101,3 +104,5 @@ A01. **[2026-12-02, roles in Claude Code's background sessions (notes/PLAN-NO-TM
       (cc67863) landed just before it, and I have not read it.
     * **[09:15]** SENT to mishmeret-builder by SendMessage: the answer's path and its conditions, 1.1-3.4. Board #4
       marked done.
+    * **[2026-12-03 13:10]** The reviewer on no-tmux (#6): "circle back later", in mishmeret-operator's pane at 13:09:45
+      (its item 4; message #33). Recorded in the notebook's section 3.
