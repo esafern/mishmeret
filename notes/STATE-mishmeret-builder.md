@@ -17,9 +17,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
   measured (0999561); design taken (#37 d30e22a; #4662). mishmeret-verifier's plan review (5a97bb9) taken in one
-  round; the build COMMITTED cdfcdd5 (suite 262; w1-w9, g1-g19 RED; rule 45 no change). Its check asked of
-  mishmeret-verifier (#40) before the HOLD. HOLD (#41, the reviewer, 12-03 15:41): nothing new; resume on the
-  reviewer's word alone - then read #40's answer, fix in one round, land --plan, tell both operators.
+  round; the build cdfcdd5 VERIFIED, LANDED-READY at 11a7996 (#40, review 2bba018; LOW 1: 214 taught lines do not
+  parse; NIT 1-3). HOLD (#41): on the reviewer's word, ask: fix LOW 1 first (back to the verifier once) or land as
+  is; then land --plan, tell both operators.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 
