@@ -35,7 +35,7 @@ the case first, a copy pinned to the commit, claims and counts as run, sentences
 red.
 - CORRECTED 2026-12-03 10:02: 11, not 10, and the other 52. The script's pattern matched "the gate" and missed R11's
   "its own gate on that commit"; mishmeret-builder found it. Its pattern with any `gate` gives 11: R2, R11, R12, R22,
-  R23, R29, R35, R42, R50, R57, R58. The answer's 10 below reads 11.
+  R23, R29, R35, R42, R50, R57, R58. The count and the list below are corrected in place.
 - So the skill does not need the landing part. It reads the part where it is there, as #346's condition 2 put it.
 - My condition 2 on #19 (shipped-skills-reach-2026-12-03.md) links a skill where the parts it needs are. For this skill
   that is none.
@@ -43,8 +43,8 @@ red.
 THE ANSWER: `NEEDS` is `()`. The runner and the landing-bound rules each say what holds without the landing part:
 - the runner is the role `land.verifier` names; in a project without the landing part, the role the reviewer asks to
   review. Typed in any other role's pane, the skill sends a REQUEST to that role, as now;
-- the 10 rules that name `land.py`, the gate or a landing hold where the project lands through `land.py`. One line
-  above the procedure says so. A project without `land.py` keeps the other 53.
+- the 11 rules that name `land.py`, the gate or a landing hold where the project lands through `land.py`. One line
+  above the procedure says so. A project without `land.py` keeps the other 52.
 
 IF THE BUILDER KEEPS THE LANDING PART: it is a change to #346 A. It goes to the reviewer, quoting "The citation
 normalizer gets the general half once its starts carry the shipped skills", before the plan is built. It is not
@@ -76,8 +76,8 @@ only when it touches one.
 - 2 THE RUNNER, in the skill's opening paragraph and its description: the role `land.verifier` names; without the
   landing part, the role the reviewer asks. The REQUEST from another pane goes by `board.py send` where the project has
   the Board, else by the live message, as the prototype says.
-- 3 ONE LINE above the procedure: the rules that name `land.py`, the gate or a landing (R2, R12, R22, R23, R29, R35,
-  R42, R50, R57, R58) hold where the project lands through `land.py`. The ids are listed once, in that line, and a test
+- 3 ONE LINE above the procedure: the rules that name `land.py`, the gate or a landing (R2, R11, R12, R22, R23, R29,
+  R35, R42, R50, R57, R58) hold where the project lands through `land.py`. The ids are listed once, in that line, and a test
   reads them against the rules that name `land.py`.
 - 4 R52-R53's section opens on the change, as above, and names the Board's server. Its heading says a change to what a
   server serves, not a project that serves pages.

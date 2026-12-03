@@ -17,6 +17,14 @@ A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-
       the case, (1)-(4), conditions 1-6; #37 marked done. The inbox: 0 open.
     * **[15:42]** HOLD: mishmeret-operator's message #43, the reviewer's "can we hold pending work here" at 15:41:31
       in the operator's transcript (the 7-day budget low). Nothing in hand; the state says the hold; #43 marked done.
+    * **[15:50]** FINISH: the reviewer's "finish all sessions when ready to end in a clean state" at 15:48:20 in the
+      operator's transcript, relayed by mishmeret-operator. The inbox: 0 open. No background task of this role's runs
+      (a `board.py wait 311` running is the first project's, in its folder). Deleted: this session's 2026-12-02 scratch
+      files (the record's extract, the launcher, tmux and script counts, the probe and LaunchServices files, a copy of
+      the tree) and the A01-A02 session's (commit and land outputs, message drafts, a path count); each named
+      disposable. #27's R11 correction carried into review-skill-2026-12-03.md's count and its condition 3, where it
+      still read 10. The verifier's review of the check wrapper's plan (notes/reviews/check-wrapper-2026-12-03.md) came
+      in with main and is not read.
 
 A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:54]** mishmeret-builder's message #27 (09:53:46) on the plan at 6f194c7. Worktree fast-forwarded to main
