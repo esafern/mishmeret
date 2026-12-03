@@ -45,9 +45,18 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   #11 (message #17 to mishmeret-builder; Girsa's #4246 to girsa-operator).
 - mishmeret-architect's design for the open rule landed (notes/design/guard-open-2026-12-02.md, 77c8af3): its turn and
   condition 7 put to the reviewer in this pane.
-- MESSAGES SENT, each on the Board and by SendMessage: mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and
-  #10's routing by SendMessage alone); mishmeret-verifier #16; girsa-operator Girsa's #4236, #4241 (its SendMessage
-  first, the number after), #4246.
+- LANDINGS after: ff15b11 (#11, the favicon's address) and 6c22d2a (the shipped skills reach every start), each
+  pinned and told to girsa-operator (Girsa's #4264, #4292); the citation normalizer's steps (its pin past 6c22d2a,
+  setup_project.py again, its commit - the builder's message #22) put to the reviewer. 21 commits 1a8418b..9e28def
+  scanned by lane_check (personal data, messages too): 0 failed. #14 (push to 9e28def, own pin cdbbcdc -> 9e28def)
+  answered A 2026-12-03 08:09:58. The move: 2aa97df, the reader rc 0, `--tools` rc 0, 61 tests; mishmeret-verifier
+  (started by the watch 08:11:15 for message #23) READY TO LAND, no findings; the first land rc 2 (main moved during
+  the gate), the second LANDED 8d3f9d3, gates 249 and 249. Board server pid 66073 stopped and started again; its page
+  links favicon.png?v=640b146622d8. Worktree and branch own-pin-9e28def removed. The push not made: the reviewer's.
+- MESSAGES SENT, each on the Board and by SendMessage (#23 on the Board alone - its session was down):
+  mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and #10's routing by SendMessage alone);
+  mishmeret-verifier #16, #23; girsa-operator Girsa's #4236, #4241 (its SendMessage first, the number after), #4246,
+  #4264, #4292.
 
 ## O04. The fourth session, 2026-12-02 19:26 to 21:25
 
