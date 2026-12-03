@@ -22,6 +22,12 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
       its AFTER A (the normalizer gets the general half), read on the first project's Board; the land.py rules named on
       one line, tested (R11 added to its 10); the server section opened by the change. All taken. Coverage rc 0; eight
       mutations each RED; the suite 251 passed. The plan revised.
+    * **[10:01-]** COMMITTED the plan efe3b4d. SENT mishmeret-verifier the review (Board message #29 and SendMessage),
+      mishmeret-architect and girsa-verifier what was taken. Message #28 done.
+    * THE FINISH (/finish-and-exit): the measure's two scripts moved from the scratchpad to notes/review-skill/
+      (coverage.py, mutations.sh), re-run from there: coverage rc 0, the eight RED - mishmeret-verifier was given the
+      scratchpad's path in #29, now gone; the plan names the new one. The prototype stays uncommitted on the branch
+      for the review. The 12-02/03 scratch and the 12-01 session's three disposable files deleted.
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS

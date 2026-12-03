@@ -94,13 +94,14 @@ refused) not needed.
 
 ## The measure (run on the prototype, 2026-12-03)
 
-`coverage.py` (this role's scratchpad, `rv/`): reads the first project's role file and `/review` read-only, and the
+`notes/review-skill/coverage.py ROLE_FILE GIRSA_REVIEW SHIPPED_SKILL`: reads the first project's role file and `/review` read-only, and the
 prototype's skill; every LEARNT line (by its number group, a repeated group by its order) and every WHAT IS YOURS
 bullet maps to exactly one R-id, every R-id of the skill is mapped once. Run after both reviews: 53 LEARNT lines, 7
 bullets, 60 mapped, 3 architect lines; nothing unmapped, nothing mapped twice, 63 R-ids each mapped - rc 0. With one
 mapping removed ("70"): rc 1, `unmapped: ['70']`, R45 unmapped.
 
-Mutations, each alone on an APFS copy, `tests/test_shipped_skills.py` run, each RED on the test named: m1 the lesson
+Mutations (`bash notes/review-skill/mutations.sh <a scratch folder> <a Python with pytest>`), each alone on an APFS
+copy, `tests/test_shipped_skills.py` run, each RED on the test named: m1 the lesson
 check returns nothing - the lessons test (its own wrong cases); m2 "Lesson 60" in the skill - the lessons test; m3 an
 unknown lesson name - the lessons test; m4 review needs the landing part - the linking test (a guard-only config no
 longer takes it); m5 review out of `NEEDS` - the linking test (the table against the folders); m6 a `land.py` option
