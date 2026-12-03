@@ -17,15 +17,26 @@ Revised, each in the prototype, its test and its mutation:
 - MEDIUM 1: the taught line keeps what stands before the check as written (a `cd`, a variable), then the wrapper's
   line; a `$NAME`, `$(...)` or backquote is no reason for `bash -c` (the shell expands them first). Run: from a green
   folder, the line taught for `cd <a red folder> && pytest ... | tail -3` reads rc=1. Every piped-check and check-status
-  refusal on the record, its taught line judged as the same role at the same folder by the new guard: passes 5,200 of
+  refusal on the record, its taught line (notes/check-wrapper/taught.py, then decide.py `each`) judged as the same
+  role at the same folder by the new guard: passes 5,200 of
   5,200 (first project) and 34 of 34 (Mishmeret); 2,691 of them keep a `cd`, 995 start with a variable. Rule 45 again:
   0 / 0 / 0 in all six. Mutations g15 (the prefix dropped), g16 and g19 (not passed, each refusal) RED.
 - LOW 1: the wrapper named is the project's `.claude/check.py` where it is, else the `check.py` beside the guard (in
   every pin that runs it, no config). g17 RED.
 - NIT 1: `python3 -I|-u|-B|-q <...>/check.py -- <check>` is read as the wrapper. g18 RED.
 - NIT 3: a LOG that cannot be written is said, nothing runs, exit 2 (not a check's 1). w9 RED.
-- NIT 2: taken as a floor - about 200 piped refusals carry no month (no timestamp on their record or their call's);
-  "girsa-builder 9 in December" is at least 9. roles.py unchanged (taking the call's month moved none).
+- NIT 2: taken as a floor - about 200 piped refusals carry no month in roles.py (first seen in an api-request-blob
+  record; a `user` record dates all of them, mishmeret-verifier's NIT 3 on the build); "girsa-builder 9 in December"
+  is at least 9. roles.py unchanged.
+
+THE BUILD'S CHECK (#40; review's last part, main 2bba018): VERIFIED, LANDED-READY at 11a7996, LOW 1 and NIT 1-3,
+under the reviewer's hold (#41). LOW 1: 214 of 5,202 taught lines do not parse (`bash -n`) - the check inside a
+`for`/`if`/`( )`, the kept prefix opening a list the line never closes; loud (rc 2, nothing runs), not a false pass.
+Suggested: where the line does not parse, say to put the wrapper's words before the check where it stands. NIT 1: a
+variable still lost when the check has a redirect of its own (`bash -c`): 1 and 3 on the record. NIT 2: an
+exec-format error (a script with no shebang) reads "cannot write the log", exit 2 - the `except OSError` also catches
+the command's start. NIT 3: this plan's NIT 2 sentence, corrected above. Open for the reviewer: fix LOW 1 (and the
+NITs) before landing, back to the verifier once, or land as is.
 - NOTE 1 (`bash -c "pytest -q"; git commit` passes check-status; older than this piece): left open, named below.
 - NOTE 2: the cost, as named. The page: the refused span is `flex:none`, beside the telemetry, not sharing its width.
 
@@ -125,7 +136,8 @@ test_guard.py, test_board.py, test_setup_project.py; the guard-measure skill):
   refusal's row (role, None for no role, tag, session; no command word; `untagged`; a write's fault said, the refusal
   kept; no Board, no row); the counts (today, 7 days, top rule, an 8-day-old row out); the setup's shim, and none at a
   pin without check.py.
-- Fourteen mutations (`mutate.py`, `tests/test_guard.py -k "tag_at_one_place or wrapper or boards_record"`), the
+- Fourteen mutations, nineteen after the review (`mutate.py` with notes/check-wrapper/guard-mutations.json, `tests/
+  test_guard.py -k "tag_at_one_place or wrapper or boards_record"`, a Python with pytest), the
   baseline passed, each RED on its own rule's assertion: g1/g14 a tag dropped, g2/g12 the wrapper's line dropped,
   g3 no `bash -c`, g4 no `env`, g5 `2>&1` kept, g6 the wrapper opaque, g7 no row, g8 the raw role kept, g9 no
   `untagged`, g10 a write's fault raising, g11 a row with no Board, g13 the `bash -c` argument lost.

@@ -51,8 +51,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## The scratch
 
-- 12-03's (`<scratch root>/-Users-<user>-work-mishmeret/0852f4ff-...`, `f7ef4dab-...`): disposable once the check
-  wrapper lands (f7ef4dab's r45/, gm/ hold its measure).
+- 12-03's (`<scratch root>/-Users-<user>-work-mishmeret/0852f4ff-...`, `f7ef4dab-...`): DISPOSABLE (the measure's
+  scripts and rows in notes/check-wrapper/; r45/'s extracts are made again by extract.py).
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/,
   probe/, mut7/run.py, r45s5/, bg/ (no-tmux's).
 

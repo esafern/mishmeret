@@ -42,6 +42,13 @@ M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25,
     * mishmeret-operator: the reviewer's "hold no-tmux - budget is low"; builder-no-tmux untouched till lifted.
     * SENT mishmeret-verifier the build's check (#40). **[15:41]** HOLD (#41, the reviewer's "can we hold pending work
       here"): all in hand already committed (cdfcdd5, 11a7996); the state written to resume from #40's answer.
+      Marked #41 done before its commit had run: the message file was written after a size check that exited first
+      (the same slip as dba43a1's); committed 4ceba6d right after.
+    * mishmeret-verifier's #40 answer (2bba018, run to its end on the reviewer's word in its pane): VERIFIED,
+      LANDED-READY at 11a7996, LOW 1 (214 of 5,202 taught lines do not parse) and NIT 1-3, in the plan's head. Not
+      fixed: the hold. The reviewer's "finish all sessions" (relayed by mishmeret-operator): finished; the guard's
+      mutation rows and taught.py moved from the scratch to notes/check-wrapper/. The two `board.py wait`/`quiet`
+      processes running are girsa-operator's (their parent its claude), not this role's.
 
 M39. **[2026-12-03, mishmeret-review, its second part: the shipped review procedure (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:42-09:53]** mishmeret-operator's message #24 (the reviewer's "girsa did the review skill - now you do it"):
