@@ -23,6 +23,9 @@ At start read section 1 alone; the rest by section, on demand.
   a link a SessionStart hook makes or changes reaches only the next session (measured by mishmeret-builder, M1 and M2).
   So a step every start needs goes on the start's own line, before `claude`, and a start typed without it is that
   step's named cost (shipped-skills-reach-2026-12-03.md).
+- A RECORD GOES WHERE ITS READER IS. Before a new file, ask who reads it: a record with no reader is not kept, and one
+  read by an existing reader is a row of that reader's record, through its writer. A count of refusals cannot show a
+  way around; only a sweep of what passed can (check-wrapper-2026-12-03.md).
 - AN APPROVED BODY IS PART OF THE ANSWER. The reviewer answers an option, but the item's body says what follows from it
   ("AFTER A"). A plan that drops what the body promised changes the decision, and goes back to the reviewer
   (review-skill-2026-12-03.md, (1)).
@@ -59,6 +62,12 @@ At start read section 1 alone; the rest by section, on demand.
   lands through it (10 in the answer as first sent: R11 was missed). Keeping the landing part would change #346 A, which is the reviewer's to decide. (2) No key,
   agreed; the section is opened by the change, not the project, since Mishmeret's own Board server is threaded, takes
   paths, and has no land.server. Conditions 1-6.
+- notes/design/check-wrapper-2026-12-03.md - mishmeret-builder's #37 on notes/PLAN-CHECK-WRAPPER.md (a544344), four
+  questions. (1) The shim, agreed; LOG optional (a temp file); one run-to-a-log function that land.py's run_gate and
+  --tests call. (2) A row of the Board's own record through board._append where the Board is, none where it is not
+  (its one reader is the Board); no command words, the session's id instead. (3) Not the function (refusal holds 14
+  of 45 sites, up to 553 of 1,377): a tag in each refusal's text. (4) No new refusal, agreed, but a way around passes
+  and is never counted; only the plan's sweep sees it. Conditions 1-6.
 
 ## 3. The reviewer's decisions on its advice
 

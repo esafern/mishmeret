@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
+    * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
+      68a286b. The branch moved to ce6d8f6 during the read: part 1's measure added to the plan.
+    * THE CASE holds: message #25 with the first project's reviewer's words; Board #15 A, the reviewer's "A" at 13:01:33
+      in mishmeret-operator's transcript, withdrawn with it at 13:01:46 (message #30). count.out and roles.out read;
+      12,887 = 12,804 named roles + 83 none.
+    * READ: role_guard.py's refusal sites (45 lines, 14 in `refusal`), the piped refusal's text, `check()`'s chain;
+      land.py's run_gate and --tests; board._append and session_event; the prototype check.py; compare.py.
+    * MEASURED: the first project's board.jsonl, 11,219,041 bytes and 19,537 lines, read and parsed in 41, 51 and 40 ms.
+    * **[13:37]** THE ANSWER written, notes/design/check-wrapper-2026-12-03.md: conditions 1-6.
+
 A05. **[2026-12-03, the shipped review procedure's Design 1-2 (notes/PLAN-REVIEW-SKILL.md)]**
     * **[09:54]** mishmeret-builder's message #27 (09:53:46) on the plan at 6f194c7. Worktree fast-forwarded to main
       eeef706. The plan's branch moved to 3ba42ad during the read, with the builder's state and log alone.
