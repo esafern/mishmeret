@@ -1,0 +1,32 @@
+PIPED-CHECK REFUSALS per role, by month:
+   200 girsa-builder          {'': 66, '2026-10': 11, '2026-11': 114, '2026-12': 9}  (commands running a check: 10544)
+   126 girsa-verifier         {'': 48, '2026-10': 6, '2026-11': 67, '2026-12': 5}  (commands running a check: 7944)
+   120 girsa-operator         {'': 51, '2026-10': 15, '2026-11': 51, '2026-12': 3}  (commands running a check: 4581)
+    41 girsa-ui-steward       {'': 19, '2026-10': 6, '2026-11': 13, '2026-12': 3}  (commands running a check: 2553)
+    23 girsa-architect        {'2026-10': 8, '2026-11': 14, '2026-12': 1}  (commands running a check: 1499)
+    21 mishmeret-builder      {'': 6, '2026-11': 10, '2026-12': 5}  (commands running a check: 899)
+    14 girsa-demo-operator    {'': 7, '2026-10': 2, '2026-11': 5}  (commands running a check: 378)
+     4 mishmeret-verifier     {'': 1, '2026-12': 3}  (commands running a check: 162)
+     3 girsa-verifier-2       {'': 2, '2026-11': 1}  (commands running a check: 150)
+     2 girsa-builder-mishmeret {'': 1, '2026-11': 1}  (commands running a check: 52)
+     1 mishmeret-operator     {'': 1}  (commands running a check: 58)
+PASSED, a check's status hidden or the fix used, per role:
+  Lesson 35 word-count change audit > file; tail   5
+  girsa-architect        > file; tail   551
+  girsa-builder          > file; tail   5566
+  girsa-builder-mishmeret > file; tail   29
+  girsa-demo-operator    > file; tail   220
+  girsa-operator         > file; tail   1981
+  girsa-operator         || true        1
+  girsa-ui-steward       ; true         1
+  girsa-ui-steward       > file; tail   852
+  girsa-verifier         ; true         1
+  girsa-verifier         > file; tail   2854
+  girsa-verifier         || true        1
+  girsa-verifier-2       > file; tail   55
+  mishmeret-architect    > file; tail   4
+  mishmeret-builder      > file; tail   590
+  mishmeret-operator     > file; tail   24
+  mishmeret-verifier     > file; tail   73
+  none                   > file; tail   83
+TOTALS: piped refusals 555 | commands running a check 30081 | {'|| true': 2, '; true': 2, '> file; tail': 12887}
