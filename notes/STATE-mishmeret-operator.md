@@ -4,9 +4,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-03 08:23)
 
-- origin main c8558df (fetched 08:10). main is 31 ahead plus this state's commit, each scanned by lane_check (O05).
-  #14 A (08:09:58) is the reviewer's word to push; my `git push` is refused by Claude Code's auto-mode permission
-  check, so the reviewer runs it (`! git -C ~/work/mishmeret push origin main`), read back by fetch after.
+- origin main 50cb561: pushed by the reviewer in this pane on #14 A (c8558df..50cb561), read back by fetch. main ahead
+  by this state's commit alone. My own `git push` is refused by Claude Code's auto-mode permission check: a push is
+  the reviewer's to run (`! git -C ~/work/mishmeret push origin main`).
 - Mishmeret's own pin: 9e28def (main 8d3f9d3, #14 A; mishmeret-verifier READY TO LAND, message #23; gates 249 and 249;
   the first land refused as main moved during the gate). The Board's server restarted after it and serves
   favicon.png?v=640b146622d8 (ff15b11's address: the new pin runs). The watch relinks the four skills at its next run
@@ -28,6 +28,7 @@ its condition 7 the reviewer's), no-tmux (#6). A landing does not wake the opera
 
 ## Next
 
-1. The push, the reviewer's to run on #14 A; read back by fetch.
+1. The reviewer's answers in this pane: the open rule's turn and its condition 7; the turn of #10, the #item-N fix and
+   no-tmux; the normalizer's steps; whether to start mishmeret-builder for mishmeret-review part 2 (status Q&A #2).
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
 3. The reviewer's turn for the unplaced pieces, and condition 7, each sent to mishmeret-builder.

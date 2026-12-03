@@ -53,6 +53,8 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   (started by the watch 08:11:15 for message #23) READY TO LAND, no findings; the first land rc 2 (main moved during
   the gate), the second LANDED 8d3f9d3, gates 249 and 249. Board server pid 66073 stopped and started again; its page
   links favicon.png?v=640b146622d8. Worktree and branch own-pin-9e28def removed. The push not made: the reviewer's.
+- The reviewer's "explain. status.": the status-report skill's reads, the report on the Board as Q&A #2. Then the
+  reviewer pushed c8558df..50cb561 in this pane; read back by fetch, origin/main = main = 50cb561.
 - MESSAGES SENT, each on the Board and by SendMessage (#23 on the Board alone - its session was down):
   mishmeret-builder #12, #14, #17; mishmeret-architect #13 (and #10's routing by SendMessage alone);
   mishmeret-verifier #16, #23; girsa-operator Girsa's #4236, #4241 (its SendMessage first, the number after), #4246,
