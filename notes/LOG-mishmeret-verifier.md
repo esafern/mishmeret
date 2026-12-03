@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V26.** 2026-12-03 13:07 - the review-skill plan (notes/PLAN-REVIEW-SKILL.md, mishmeret-review part 2), its review
+  once, on Board message #29 (10:01:36) and the builder's addendum: at `builder-review-procedure` f8094ba, with the
+  builder's uncommitted prototype (diff sha1 308944872e58, skill sha1 10efc77d1a38). READY ONCE REVISED, MEDIUM 1,
+  LOW 1, NOTE 1, NIT 1-2 (notes/reviews/review-skill-2026-12-03.md).
+  - The case: re-run read-only on the first project's record (101 lines, 7 bullets, 53 LEARNT lines, 19 groups, #346
+    A and its AFTER A); the normalizer has no landing part and no verifier.
+  - Measure: coverage rc 0, rc 1 two ways; the eight mutations RED with TREE my copy; the suite 251 passed.
+  - MEDIUM 1: the land.py line drops whole rules (R2 8 of 9 sentences general, R35 4 of 5, R58 names neither).
+    LOW 1: R26's form refused by the live guard for agents.sh without `WEZTERM_UNIX_SOCKET`.
+  - My own read written at 13:06:09, before the architect's answer and girsa-verifier's read were opened.
+
 - **V25.** 2026-12-03 08:17 - mishmeret-operator's message #23: Mishmeret's own pin cdbbcdc -> 9e28def, branch
   `own-pin-9e28def` 2aa97df, one line, on Board #14 A. Answered READY TO LAND, no findings, NOTE 1-3, by SendMessage
   before 08:17:42 (`date`). Message #23 is done. The watch started this session at 08:11:15 for it.
