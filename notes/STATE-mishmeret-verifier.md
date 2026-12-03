@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V32 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V33 are on main. The session of 2026-12-03 (V25-V33) finished at the reviewer's word. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
   main as ed1e149), so a start links the skill.
@@ -53,22 +53,17 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
 - Deleted on 2026-12-03, after 03:00:44 (`date`; V24), one path at a time, after a look: V17-V23's `lr/`, `lb/`,
   `pin/`, `fa/`, `fb2/`, `sr/` and `sb/`. They held copies, mutations and probe scripts, including copies of the
   normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
-- V25's `op/` in this session's scratchpad: three copies of 2aa97df (`tree` and `tree2` relinked, `tree2` with a
-  made-up grant), scratch state, Board and tmux folders, `suite.log`. Deleted at the session's finish.
-- V26's `rs/` in the same scratchpad: the prototype's copy `proto/`, its diff, the mutations' copy and logs `mut/`,
-  the first project's two files at ed059eae0, `own-read.md`. V27's `bc/`: copies of 1d43608, 104d4f4 and the merged
-  tree, the mutations' copy and logs, `v1.sh`, the normalizer's copied config. V29's `p3/`: two copies of 2d6dc76
-  (one with a made-up grant, one relinked), scratch folders, `suite.log`. V30's `cw/`: the prototype's copy, rule
-  45's extracts and decisions, the probes, a copy of the first project's board.jsonl (private). Deleted at the
-  session's finish.
+- Deleted on 2026-12-03 at 15:49 (V33), one path at a time, after a look: V25-V32's `cw/`, `op/`, `rs/`, `bc/`,
+  `p3/` and three loose files. They held copies, extracts, probes and a private copy of the first project's
+  board.jsonl. The reviews hold what they showed. Nothing is kept; the scratchpad's commit and land logs repeat git
+  and go with the session.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox, and whether the hold (Next 0) is lifted. Nothing is in hand.
-- At the session's finish: log the live relink seen at 13:42:33 (V29's), and delete the scratch above one path at a
-  time.
+- First: the inbox, and whether the hold (Next 0) is lifted. Nothing is in hand. Then Next 1 if the builder's
+  LOW 1 fix has come, else Next 2's revised plan.
 
-Not ready to clear: held (Next 0); the session waits for the reviewer's lift or finish.
+The session is ready to clear and exit.

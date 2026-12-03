@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V33.** 2026-12-03 15:49 - the session's finish, on the reviewer's "finish all sessions when ready to end in a
+  clean state" (typed in mishmeret-operator's pane at 13:48:20Z, read there; relayed by it).
+  - V29's live relink, read again: the main clone's `.claude/skills/mishmeret-review` points to
+    `.pins/93798aa.../mishmeret/skills/mishmeret-review`, the link's time 13:42:33 (`stat`).
+  - Scratch deleted one path at a time after a look (15:49): `cw/`, `op/`, `rs/`, `bc/`, `p3/` and three loose
+    files. They held copies, extracts, probes and a private copy of the first project's board.jsonl. The reviews hold
+    what they showed. The commit and land logs left in the scratchpad repeat what git holds.
+  - No background run or wait of this role is left: the two `board.py wait 311` processes are another session's, on
+    the first project's Board.
+  - A lesson for whoever keeps LESSONS.md (not this role's lane): a fix this role suggests for a line a role will copy
+    is run through the shell's parse (`bash -n`), not only the guard. V30's MEDIUM 1 fix passed the guard on 5,236
+    lines, and 214 of its lines then failed to parse (V32's LOW 1).
+
 - **V32.** 2026-12-03 15:48 - V31's check finished, on the reviewer's "finish the open run and work" typed in this
   pane at 15:46, the hold lifted for this. Rule 45 on the build: 0/0/0 in all six, untagged 0. The tip moved to
   4ceba6d, the builder's hold notes only. VERIFIED, LANDED-READY with LOW 1 (214 taught lines do not parse) and NIT
