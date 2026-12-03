@@ -312,7 +312,8 @@ done.
 `mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions`, `mishmeret-push-and-pin` and `mishmeret-review`
 (notes/PLAN-REVIEW-SKILL.md: the verifier's check, its rules numbered R1, R2 ..., run by the role `land.verifier`
 names, else the one the reviewer asks - typed elsewhere, it sends that role a REQUEST; where a project does not land
-through `land.py`, the parts of the rules naming it or its gate are skipped and the rest holds; a project's own review skill maps its numbers to these, and lessons are cited by name). Before each start
+through `land.py`, the parts of the rules naming it or its gate are skipped and the rest holds; a project's own
+review skill maps its numbers to these, and lessons are cited by name). Before each start
 `link_skills.py` (notes/PLAN-SKILLS-REACH.md) links each skill whose config parts the project has into the
 `.claude/skills/` of the folder the session starts in, from the pin, so a pin bump moves them at the next start:
 `agents.sh` runs it for the main clone, and each start line `setup_project.py` prints runs it first through the
