@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V29.** 2026-12-03 13:34 - mishmeret-operator's message #38: Mishmeret's own pin 9e28def -> 93798aa, branch
+  `own-pin-93798aa` 2d6dc76, one line, on the reviewer's "move pin" (Board #16). Answered READY TO LAND, no findings,
+  by SendMessage.
+  - `git diff --stat 1d43608 93798aa -- mishmeret tests README.md` is empty (V27's build). role_guard.py, config.py and
+    board_server.py are not in the range.
+  - The pin worktree is clean at 93798aa. 2d6dc76's config loads under 93798aa's reader and 9e28def's (rc 0 each).
+    `--tools` gives rc 0, and rc 1 with a made-up grant. The suite at 2d6dc76 on a copy: rc=0, 251 passed.
+  - The relink through the copy's root shim on the real pin: four links 9e28def -> 93798aa, review added; the
+    project's own skills unchanged (sorted checksum bfcdfc6b before and after); no .tmp.
+  - The second part: the reviewer's "push. yes" (mishmeret-operator's transcript, 13:32:01) answers "Should the
+    verifier remove it when the pin move lands?". The pin move landed as ed1e149 (main named 93798aa by 13:41:46,
+    `date` after a watch on main); the brief's transition sentence removed after it, with `--because "yes"`.
+
 - **V28.** 2026-12-03 13:29 - mishmeret-operator's message #36: the line in this brief pointing to mishmeret-review
   (2b5ec7a, bf26341 on main), on the reviewer's "tell the ver to add the line". Read before acting: those words are
   typed text in mishmeret-operator's transcript (its agentName) at 13:29:19, answering its question whether this

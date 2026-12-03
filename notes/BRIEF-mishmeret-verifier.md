@@ -33,8 +33,7 @@ on every command the record holds). The verdict: VERIFIED (it may be LANDED-READ
 round on your findings comes back to you once; a notes-only fix does not.
 
 THE PROCEDURE of each review and check is the shipped skill `mishmeret-review` (mishmeret/skills/mishmeret-review/
-SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own particulars beside it. Until Mishmeret's
-own pin passes 93798aa, a session does not link it: read it from main.
+SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own particulars beside it.
 
 YOUR REVIEW is written in your worktree, `notes/reviews/<piece>-<date>.md`, committed through `land.py commit
 mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder's brief names it), and landed by you

@@ -12,10 +12,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V27 are on main (ac6bb58); V28 lands with the brief's line.
+- This role's notes through V29 are on main, with the brief's transition sentence removed.
 - The brief points to mishmeret-review as the procedure of each check (V28, the reviewer's word through message
-  #36). A session links it once Mishmeret's own pin passes 93798aa (Board #16, the reviewer's); until then it is read
-  from main. This role lands them itself, with `land.py land mishmeret-verifier
+  #36). Mishmeret's own pin move to 93798aa: READY TO LAND (V29), on main as ed1e149, so a start links the skill; the
+  brief's "until ... 93798aa" sentence removed after it, on the reviewer's "yes". This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -63,7 +63,8 @@ Done in earlier sessions: live-elsewhere (V08-V10) and the favicon (V12-V13), ea
   made-up grant), scratch state, Board and tmux folders, `suite.log`. Deleted at the session's finish.
 - V26's `rs/` in the same scratchpad: the prototype's copy `proto/`, its diff, the mutations' copy and logs `mut/`,
   the first project's two files at ed059eae0, `own-read.md`. V27's `bc/`: copies of 1d43608, 104d4f4 and the merged
-  tree, the mutations' copy and logs, `v1.sh`, the normalizer's copied config. Deleted at the session's finish.
+  tree, the mutations' copy and logs, `v1.sh`, the normalizer's copied config. V29's `p3/`: two copies of 2d6dc76
+  (one with a made-up grant, one relinked), scratch folders, `suite.log`. Deleted at the session's finish.
 
 ## How to resume
 
