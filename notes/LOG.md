@@ -28,6 +28,10 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
       (coverage.py, mutations.sh), re-run from there: coverage rc 0, the eight RED - mishmeret-verifier was given the
       scratchpad's path in #29, now gone; the plan names the new one. The prototype stays uncommitted on the branch
       for the review. The 12-02/03 scratch and the 12-01 session's three disposable files deleted.
+    * **[13:02-]** A new session. The prototype's suite re-run: 251 passed, rc 0. mishmeret-operator's #30 (the
+      reviewer's A on Board #15: the check wrapper, all three parts, after mishmeret-review) and #31 (the push skills
+      folded into mishmeret-push-and-pin; its turn asked of the reviewer, till then after the wrapper): both in the
+      state, done. SENT mishmeret-operator: received, the order, the review still with mishmeret-verifier (#29).
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS
