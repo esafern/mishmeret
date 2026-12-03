@@ -19,7 +19,7 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py"):
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
@@ -75,9 +75,12 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert written(root) == [".claude/settings.json", ".gitignore"], written(root)
     out = setup(tmp_path, *args, "--write")
     assert out.returncode == 0, out.stderr
-    assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/hooks/ref_hook.py",
-                             ".claude/hooks/role_guard.py", ".claude/link_skills.py", ".claude/mishmeret_shim.py",
-                             ".claude/settings.json", ".gitignore", ".mishmeret/config.json"], written(root)
+    assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/check.py",
+                             ".claude/hooks/ref_hook.py", ".claude/hooks/role_guard.py", ".claude/link_skills.py",
+                             ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore", ".mishmeret/config.json"], \
+        written(root)
+    # the check wrapper's shim, which the guard's refusal names (notes/PLAN-CHECK-WRAPPER.md)
+    assert "stand_in(__name__, \".claude/check.py\", \"check\", \"command\")" in (root / ".claude" / "check.py").read_text()
     # no agent file for the pi role; the shipped skills' links never committed (notes/PLAN-SKILLS-REACH.md)
     assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n"
     assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
@@ -106,7 +109,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
-    assert out.returncode == 0 and out.stdout.count("as it is") == 9 and "wrote" not in out.stdout, out.stdout
+    assert out.returncode == 0 and out.stdout.count("as it is") == 10 and "wrote" not in out.stdout, out.stdout
     (root / ".claude" / "mishmeret_shim.py").write_text("# the project's own\n")
     out = setup(tmp_path, *args, "--write")
     assert "KEPT       .claude/mishmeret_shim.py - the project's own, not replaced: it differs from " \
@@ -131,7 +134,7 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     pin = tmp_path / "mm" / ".pins" / head
     assert lines[0] == f"git -C {tmp_path / 'mm'} worktree add --detach {pin} {head}", lines
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
-                        ".claude/link_skills.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
+                        ".claude/link_skills.py .claude/check.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
                         ".claude/agents/ex-builder.md .claude/settings.json"), lines   # the add alone, the commit its own
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
@@ -180,6 +183,7 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     # A PIN WITH NO LINKER (mishmeret-verifier's LOW 2): HEAD~1 has no link_skills.py - no shim, no link step, said
     assert "has no mishmeret/link_skills.py: no start line links the shipped skills" in out.stdout, out.stdout
     assert "link_skills" not in out.stdout.split("has no mishmeret/link_skills.py", 1)[1], out.stdout
+    assert ".claude/check.py" not in out.stdout, out.stdout          # nor the wrapper's shim, at a pin without it
     assert f"cd {other} && claude --agent ex-operator --name ex-operator" in out.stdout, out.stdout
 
 

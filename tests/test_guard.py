@@ -2740,3 +2740,112 @@ def test_no_refusal_cites_one_projects_documents_board_items_or_dated_incidents(
                     if isinstance(c, ast.Constant) and isinstance(c.value, str) and cited.search(c.value):
                         found.append(f"{name}:{c.lineno}: {c.value}")
     assert not found, "\n".join(found)
+
+
+def _fresh_guard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    return rg
+
+
+def untagged(source):
+    """Each string of `source` that says "refused by the role guard" without its rule's tag right after it, as
+    `refused by the role guard [<tag>]:` (mishmeret-architect's condition 4, notes/design/check-wrapper-2026-12-03.md)."""
+    import ast
+    return [c.value for c in ast.walk(ast.parse(source)) if isinstance(c, ast.Constant) and isinstance(c.value, str)
+            and "refused by the role guard" in c.value and not c.value.startswith("^")
+            and not re.search(r"refused by the role guard \[[a-z-]+\]:", c.value)]
+
+
+def test_every_refusal_names_its_rule_by_a_tag_at_one_place():
+    with open(os.path.join(PKG, "role_guard.py"), encoding="utf-8") as fh:
+        assert untagged(fh.read()) == []
+    assert untagged("x = f'refused by the role guard: `{a}` no tag'")          # A SIGNAL THAT CANNOT DISAGREE
+    assert untagged("x = 'refused by the role guard [Push]: a capital'")
+    assert untagged("x = f'refused by the role guard [push]: {a}'") == []
+
+
+def test_the_piped_and_check_status_refusals_print_the_wrapper_filled_in():
+    """notes/PLAN-CHECK-WRAPPER.md, part 2: the refusal teaches the fix - the refused check as the wrapper's line, with
+    no LOG; a check with shell syntax of its own through `bash -c`, one with an assignment through `env`."""
+    rg = _fresh_guard()
+    piped = lambda c: rg.piped_check_refusal(c, "/work/elsewhere", read=lambda p: None)
+    status = lambda c: rg.check_status_refusal(c, "/work/elsewhere", read=lambda p: None)
+    # the wrapper named: the guard's own check.py where the project has no shim, the project's shim where it has one
+    # (mishmeret-verifier's LOW 1 on the plan)
+    own = rg._home_as_tilde(os.path.join(PKG, "check.py"))
+    assert f"`python3 {own} -n 5 -- pytest -q`" in piped("pytest -q | tail -1")
+    shim = os.path.join(rg.HOOK_REPO, ".claude", "check.py")
+    os.makedirs(os.path.dirname(shim), exist_ok=True)
+    with open(shim, "w", encoding="utf-8") as fh:
+        fh.write("# the project's shim\n")
+    try:
+        shim = rg._home_as_tilde(shim)
+        # what stands before the check is kept as written (mishmeret-verifier's MEDIUM 1: a `cd` dropped ran the check
+        # in another folder; a variable dropped left it empty); a redirect or a list of its own through `bash -c`
+        for command, line in (("pytest -q tests/ 2>&1 | tail -5", "pytest -q tests/"),
+                              ("cd /work/b && pytest -q 2>&1 | tail -3", "cd /work/b && #pytest -q"),
+                              ("P=python3; $P -m pytest x | tail -1", "P=python3; #$P -m pytest x"),
+                              ("X=1 pytest -q | tail -1", "env X=1 pytest -q"),
+                              ("pytest -q $(cat args) | tail -1", "pytest -q $(cat args)"),
+                              ("pytest -q > out.txt | tail -1", "bash -c 'pytest -q > out.txt'"),
+                              ("cd /work/b && bash -c 'pytest x' | tail -1", "cd /work/b && #pytest x"),
+                              ("python3 tools/check_draft.py d.txt | head", "python3 tools/check_draft.py d.txt")):
+            before, _, check = line.rpartition("#")
+            taught = f"{before}python3 {shim} -n 5 -- {check}"
+            why = piped(command)
+            assert why.startswith("refused by the role guard [piped-check]:"), why
+            assert f"Run it as `{taught}`" in why, (command, why)
+            assert piped(taught) is None and status(taught) is None, taught         # the line taught runs
+        why = status("cd /work/b; pytest -q; git commit -m x")
+        assert why.startswith("refused by the role guard [check-status]:"), why
+        assert f"`cd /work/b; python3 {shim} -n 5 -- pytest -q`" in why, why
+    finally:
+        os.unlink(os.path.join(rg.HOOK_REPO, ".claude", "check.py"))
+
+
+def test_a_check_run_through_the_wrapper_is_judged_as_that_check():
+    rg = _fresh_guard()
+    status = lambda c: rg.check_status_refusal(c, "/work/elsewhere", read=lambda p: None)
+    piped = lambda c: rg.piped_check_refusal(c, "/work/elsewhere", read=lambda p: None)
+    assert status("python3 .claude/check.py -- pytest -q; git commit -m x")           # its status read by nothing
+    assert status("python3 ~/w/.claude/check.py log -n 5 -- pytest -q; git commit -m x")
+    assert status("python3 .claude/check.py -n 5 -- pytest -q && git commit -m x") is None
+    assert status("python3 .claude/check.py -- ls; git commit -m x") is None             # not a check
+    assert piped("python3 .claude/check.py -- pytest -q | tail -3")                       # its status piped away
+    assert piped("python3 .claude/check.py -n 5 -- pytest -q") is None
+    # a python's own flags before the wrapper (mishmeret-verifier's NIT 1)
+    assert piped("python3 -I .claude/check.py -- pytest -q | tail -3")
+    assert status("python3 -I -u .claude/check.py -- pytest -q; git commit -m x")
+
+
+def test_each_refusal_is_a_row_of_the_boards_record_and_never_a_word_of_the_command(tmp_path, monkeypatch, capsys):
+    """mishmeret-architect's condition 3: where the Board is, a row - its time, role (None for a session with none,
+    never dropped), tag and session id; `untagged` for a text with no tag; a fault writing it leaves the refusal; with
+    no Board part, nothing kept. Placeholder commands."""
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rg = _fresh_guard()
+    import board
+    rows = lambda: [e for e in board.read_events() if e.get("type") == "refusal"]
+    ev = lambda role, cmd, sid: {"tool_name": "Bash", "agent_type": role, "cwd": str(tmp_path), "session_id": sid,
+                                 "tool_input": {"command": cmd}}
+    assert rg.check(ev("ex-builder", "pytest -q placeholder-secret | tail -1", "s1"), [""]) == 2
+    assert rg.check(ev(None, "pytest -q | tail -1", "s2"), [""]) == 2
+    assert rg.check(ev("ex-builder", "ls", "s3"), [""]) == 0
+    assert [(r["role"], r["rule"], r["session"]) for r in rows()] == [("ex-builder", "piped-check", "s1"),
+                                                                     (None, "piped-check", "s2")]
+    assert all(r["ts"] for r in rows())
+    assert "placeholder-secret" not in (tmp_path / "board" / "board.jsonl").read_text()
+    monkeypatch.setattr(rg, "piped_check_refusal", lambda c, cwd: "refused by the role guard: placeholder")
+    assert rg.check(ev("ex-builder", "x", "s4"), [""]) == 2 and rows()[-1]["rule"] == "untagged"
+    monkeypatch.setattr(board, "refusal_event", lambda *a: 1 / 0)
+    capsys.readouterr()
+    assert rg.check(ev("ex-builder", "x", "s5"), [""]) == 2
+    err = capsys.readouterr().err
+    assert "refused by the role guard: placeholder" in err and "not kept on the Board: ZeroDivisionError" in err, err
+    monkeypatch.undo()
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setattr(rg, "BOARD", False)
+    assert rg.check(ev("ex-builder", "pytest -q | tail -1", "s6"), [""]) == 2 and len(rows()) == 3

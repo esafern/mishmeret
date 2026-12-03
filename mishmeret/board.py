@@ -617,6 +617,29 @@ def session_event(role, event, session=None, **fields):
     return _append(lambda events: row)
 
 
+def refusal_event(role, rule, session=None):
+    """A refusal by the role guard (notes/PLAN-CHECK-WRAPPER.md, part 3; mishmeret-architect's condition 3): the time,
+    the role (None for a session with no role), the rule's tag and the session's id - never a word of the command."""
+    return _append(lambda events: {"type": "refusal", "ts": _now(), "role": role, "rule": rule, "session": session})
+
+
+def refusal_counts(events, now):
+    """{role or None: (refused today, refused in the 7 days to `now`, the rule refused most in those 7 days)}, from
+    the refusal rows; a role with none in the 7 days is absent. `now` is an aware datetime."""
+    week, rows = now - timedelta(days=7), {}
+    for e in events:
+        if e.get("type") == "refusal":
+            at = datetime.fromisoformat(e["ts"])
+            if at > week:
+                rows.setdefault(e.get("role"), []).append((at, e.get("rule") or "untagged"))
+    counts = {}
+    for role, r in rows.items():
+        rules = [rule for _, rule in r]
+        counts[role] = (sum(at.astimezone(now.tzinfo).date() == now.date() for at, _ in r), len(r),
+                        max(sorted(set(rules)), key=rules.count))
+    return counts
+
+
 def session_rows(role, events=None):
     """The role's session rows, oldest first, an EMPTY SESSION'S left out: one whose end says it said nothing (no
     sentence, no last words) - as the session /clear leaves between a finish and its /exit, which is the finish's own

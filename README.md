@@ -263,6 +263,33 @@ every MCP call is refused (the first project's 617 of 30,656 calls on the record
 start, about 33 ms for a Read (47 ms for Monitor's command), measured on the prototype. A tool Claude Code adds is
 refused until a Mishmeret commit places it, or the project's `guard.tools` names it.
 
+### A check's own status, and each refusal counted
+
+A check piped into `tail` shows `tail`'s exit status, so a failure reads as a pass; the guard refuses it, and was the
+first project's most frequent refusal (notes/PLAN-CHECK-WRAPPER.md). The wrapper keeps the end of the output and the
+check's own status in one step, through the project's shim:
+
+    python3 <root>/.claude/check.py [LOG] [-n N] -- pytest -q tests/
+
+It runs the command with its output and errors to LOG (a new temporary file when none is named), prints LOG's last N
+lines (20), `rc=<its status>` and LOG's path, and exits with that status. No shell runs the command: a pipeline or a
+redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not found 127. `land.py`'s gate and
+`commit --tests` run pytest through the same function. A LOG that cannot be written is said, nothing runs, exit 2. The
+guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status refusals print the refused
+command up to the check as written (a `cd`, a variable), then the check as the wrapper's line - naming the project's
+shim where it has one, else the `check.py` beside the guard itself.
+
+Every refusal's text names its rule as a tag, `refused by the role guard [<tag>]: ...`, never renamed once written.
+Where the config has the Board part, each refusal is a row of the Board's record - its time, the role (none for a
+session with no role), the tag and the session's id, never a word of the command - and the page shows each role's
+count in its corner's head, "3 refused today", the week's and its most frequent rule on hover. A project with no Board
+keeps no record. A fault writing the row is said and the refusal stands. Its costs: the shim is written by
+`setup_project.py` at a pin that has `check.py`, and a project with its own shims may add it at its pin bump (until
+then the refusal names the pin's own `check.py`); a refusal's write reads the whole record under its lock, about 40-50
+ms a refusal on the first project's (11 MB), measured; a call let
+through pays nothing. A way around the guard is let through, so it is never counted: only a sweep of what passed
+(notes/check-wrapper/roles.py) sees one. Windows is unmeasured (a signal's status has no equivalent there).
+
 ### A ref is judged by the repository
 
 A branch or a tag belongs to the shared repository, which the main clone and every worktree read, so the guard judges a

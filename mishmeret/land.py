@@ -43,6 +43,7 @@ import sys
 import tempfile
 import time
 
+import check
 import config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -132,22 +133,26 @@ def board(repo, *args):
     return rc, out.getvalue().strip()
 
 
+def run_pytest(label, tree, args, env=None):
+    """pytest with `args` in the folder `tree`, its output to a log (check.run_to_log, the one function that runs a
+    command to a log; mishmeret-architect's condition 2, notes/design/check-wrapper-2026-12-03.md): its exit status, its
+    last line printed under `label`, and on a failure its FAILED lines and the log's path (the log removed on a pass)."""
+    rc, log = check.run_to_log([sys.executable, "-m", "pytest", *args, "-q", "-p", "no:cacheprovider"], cwd=tree,
+                               env=env)
+    with open(log, encoding="utf-8", errors="replace") as fh:
+        lines = fh.read().strip().splitlines()
+    print(f"  {label} in {tree}: exit {rc}: {lines[-1] if lines else 'no output'}")
+    if rc:
+        print("".join(f"    {line}\n" for line in lines if line.startswith("FAILED"))[:4000], end="")
+        print(f"  the whole log: {log}")
+    else:
+        os.unlink(log)
+    return rc
+
+
 def run_gate(tree, name):
     """The gate set `name` in the folder `tree`: pytest's exit status, its last line printed."""
-    env = dict(os.environ, **GATE_ENV.get(name, {}))
-    log = tempfile.NamedTemporaryFile("w+", encoding="utf-8", suffix=".log", delete=False)
-    with log:
-        run = subprocess.run([sys.executable, "-m", "pytest", *GATE_SETS[name], "-q", "-p", "no:cacheprovider"],
-                             cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT)
-    with open(log.name, encoding="utf-8", errors="replace") as fh:
-        lines = fh.read().strip().splitlines()
-    print(f"  gate ({name}) in {tree}: exit {run.returncode}: {lines[-1] if lines else 'no output'}")
-    if run.returncode:
-        print("".join(f"    {line}\n" for line in lines if line.startswith("FAILED"))[:4000], end="")
-        print(f"  the whole log: {log.name}")
-    else:
-        os.unlink(log.name)
-    return run.returncode
+    return run_pytest(f"gate ({name})", tree, GATE_SETS[name], dict(os.environ, **GATE_ENV.get(name, {})))
 
 
 def time_refusal(text, now=None):
@@ -273,12 +278,11 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
             _held(where.main_tree, role, "a code commit in the main tree", lambda: _gated(where.top),
                   "the gate passed but the commit is NOT made, its names unstaged - commit again once main is free")
         elif kind == "code" and not untested:
-            run = subprocess.run([sys.executable, "-m", "pytest", *shlex.split(tests), "-q", "-p", "no:cacheprovider"],
-                                 cwd=where.top)
-            if run.returncode == 5:                 # pytest's "no tests collected" (found by the plan's rehearsal)
+            rc = run_pytest("the tests named", where.top, shlex.split(tests))
+            if rc == 5:                             # pytest's "no tests collected" (found by the plan's rehearsal)
                 raise Refused(f"--tests {tests!r} collected no test: name the tests the change touches")
-            if run.returncode:
-                raise Red(f"the tests named exited {run.returncode}")
+            if rc:
+                raise Red(f"the tests named exited {rc}")
         with locked("committing"):
             if said(where.top, "rev-parse", "HEAD") != head or _staged(where.top) != staged:
                 raise Refused("HEAD or the staged names moved while the checks ran")

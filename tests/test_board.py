@@ -574,7 +574,7 @@ def test_a_message_between_roles_is_kept_until_its_receiver_marks_it_done(tmp_pa
         {"ex-demo-operator": ["REQUEST placeholder two"]}, "only the role with no corner, and only while one is open"
     assert "\">${ms.length} open message${ms.length > 1 ? \"s\" : \"\"}</button>" in bs.PAGE
     assert 'title="${esc(ms.map(' in bs.PAGE, "a role's text escaped in the title (the browser test reads it)"
-    assert "openPill(r.unacted || [])" in bs.PAGE and "${openPill(ms)}</div>" in bs.PAGE, "one pill, two places"
+    assert "openPill(r.unacted || [])" in bs.PAGE and "${openPill(ms)}${refused(" in bs.PAGE, "one pill, two places"
 
 
 STRIP = """() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
@@ -1981,3 +1981,21 @@ def test_a_sessions_number_that_day_counts_its_own_roles_sessions_of_its_own_day
     got = {sid: ru.session_facts(sid)["nth_today"] for sid in ("b1", "b2", "b3", "b4", "a1")}
     assert got == {"b1": 1, "b2": 2, "b3": 3, "b4": 1, "a1": 1}
     assert ru.session_facts("nobody") == {}
+
+
+def test_the_refusals_are_counted_per_role_today_and_over_seven_days(tmp_path, monkeypatch):
+    """notes/PLAN-CHECK-WRAPPER.md, part 3: {role or None: (today, the 7 days, the rule refused most)}; a refusal older
+    than 7 days is not counted, a role with none is absent; the page shows them (girsa-ui-steward's look, #4662)."""
+    from datetime import datetime, timedelta, timezone
+    import board
+    tz = timezone(timedelta(hours=2))
+    now = datetime(2026, 12, 3, 13, 0, tzinfo=tz)
+    at = lambda days, hour=9: (now - timedelta(days=days)).replace(hour=hour).isoformat()
+    row = lambda ts, role, rule: {"type": "refusal", "ts": ts, "role": role, "rule": rule, "session": "s"}
+    events = [row(at(0), "ex-builder", "piped-check"), row(at(0, 1), "ex-builder", "piped-check"),
+              row(at(3), "ex-builder", "main-tree"), row(at(3), "ex-builder", "main-tree"),
+              row(at(5), "ex-builder", "main-tree"), row(at(8), "ex-builder", "piped-check"),
+              row(at(0), None, "untagged"), row(at(9), "ex-verifier", "push"), {"type": "status", "ts": at(0)}]
+    assert board.refusal_counts(events, now) == {"ex-builder": (2, 5, "main-tree"), None: (1, 1, "untagged")}
+    import board_server as bs
+    assert "${refused(r.refused)}" in bs.PAGE and "refused_no_role" in bs.PAGE and "refused today" in bs.PAGE

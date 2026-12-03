@@ -85,7 +85,7 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
    words in its head, its last words after a muted label - notes/PLAN-RELATIONSHIPS.md step 1 */
 .landing .nofin::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;background:var(--st-ended)}
 .landing .lw{color:var(--muted)}
-.tele{display:flex;gap:10px;flex:1 1 0;min-width:0;font-size:11.5px;color:var(--muted)}.tele span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tele.refused{flex:none}.tele{display:flex;gap:10px;flex:1 1 0;min-width:0;font-size:11.5px;color:var(--muted)}.tele span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tele .inpane{color:var(--st-waiting-reviewer);font-weight:600;flex:none;max-width:60%}
 .tokens{border-collapse:collapse;font-size:12.5px}.tokens th,.tokens td{padding:3px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .tokens th:first-child,.tokens td:first-child,.tokens td:last-child{text-align:left}
@@ -196,9 +196,17 @@ function tele(s) {
 const openPill = ms => ms.length ? `<button class="stall" data-msgs="${esc(ms[0].to)}" aria-pressed="${showMsgs === ms[0].to}" title="${esc(ms.map(m => `message #${m.msg} from ${m.role}, ${when(m.ts)}: ${m.text}`).join("\n\n"))}">${ms.length} open message${ms.length > 1 ? "s" : ""}</button>` : "";
 const msgCard = m => `<div class="qa msg" style="--role:${ROLE_VAR(m.role)}"><div class="head"><span class="role">${esc(m.role)}</span><span>message #${m.msg}</span><span>${esc(when(m.ts))}</span></div>
   <div class="ans" dir="auto">${linkify(m.text)}</div></div>`;
+// THE ROLE GUARD'S REFUSALS OF A ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; girsa-ui-steward's look, Girsa's #4662):
+// today's count, muted where .tele sits, the week's and its most frequent rule on hover - plain words, the tag after;
+// nothing at 0, no colour (a refusal needs no hand: the guard did its job)
+const REFUSED_WORDS = {"piped-check": "a check's exit status read through a pipe",
+  "check-status": "a check that could not stop the commit after it", "main-tree": "a write in the main tree",
+  "push": "a push that is the operator's", "time-ahead": "a time later than the clock"};
+const refused = f => f && f[0] ? `<div class="tele refused"><span title="Refused by the role guard: ${f[0]} today, ${f[1]} in the last 7 days; most often ${esc(REFUSED_WORDS[f[2]] ? REFUSED_WORDS[f[2]] + " (" + f[2] + ")" : f[2])}">${f[0]} refused today</span></div>` : "";
 function drawNoCorner() {
   document.getElementById("cornerless").innerHTML = Object.entries(data.no_corner || {})
-    .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}</div>`).join("");
+    .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}${refused((data.roles[role] || {}).refused)}</div>`).join("")
+    + (refused(data.refused_no_role) && `<div><span class="rname">a session with no role</span>${refused(data.refused_no_role)}</div>`);
 }
 // A FINISHED ROLE NOT STARTED AGAIN (notes/PLAN-RELATIONSHIPS.md step 1; girsa-ui-steward's look): why, muted where
 // .tele sits - with the amber .stall outline when it needs a hand
@@ -210,7 +218,7 @@ function corner(short) {
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
@@ -780,6 +788,7 @@ def board_view():
     its = board.items(events)
     live = LIVE.get()
     panes = set(config.role_names(tmux=True))       # a role with a pane can be started from its corner
+    refused = board.refusal_counts(events, board.datetime.now().astimezone())
     roles = {}
     for role, st in board.statuses(events).items():
         open_ids = sorted(i for i, it in its.items() if it["role"] == role and board.is_waiting(it))
@@ -812,7 +821,7 @@ def board_view():
         roles[role] = dict(st, name=role, shown=shown, shown_words=words, landing=landing, ended=end,
                            startable=lv is None and role in panes,
                            stall=stalled(st, lv, shown, also_words),
-                           also_words=also_words, unacted=board.unacted(role, events),
+                           also_words=also_words, unacted=board.unacted(role, events), refused=refused.get(role),
                            behind=board.behind_its_work(st, lv and lv["status"], lv and lv["last_prompt"]),
                            session=board.session_record(lv["session_id"]) if lv and lv.get("session_id") else {})
     items = [dict(it, mockup_pages=len(board.mockup_pages(it))) for it in its.values()]
@@ -823,7 +832,9 @@ def board_view():
                                key=lambda l: l["ts"]),
             # a role with no corner shows its open messages elsewhere on the page (message #14, the reviewer: "give
             # demo op a mailbox counter")
-            "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False) if roles[r]["unacted"]},
+            "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False)
+                          if roles[r]["unacted"] or roles[r]["refused"]},
+            "refused_no_role": refused.get(None),
             "usage": board.usage(), "budget_warn": board.BUDGET_WARN}
 
 

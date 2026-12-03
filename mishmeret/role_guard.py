@@ -573,7 +573,7 @@ def pin_of(path):
 
 
 def pin_refusal(pin):
-    return (f"refused by the role guard: {pin} is a pinned Mishmeret tree - every hook runs its code, so no role, the "
+    return (f"refused by the role guard [pin]: {pin} is a pinned Mishmeret tree - every hook runs its code, so no role, the "
             "operator too, changes it: a change is a new Mishmeret commit, its own pin made from it, and the "
             "project's `mishmeret_commit` set to that sha")
 
@@ -589,7 +589,7 @@ def foreign_tree(path):
 
 
 def foreign_refusal(repo):
-    return (f"refused by the role guard: this is a tree of {repo}, a repository no role of this project changes "
+    return (f"refused by the role guard [foreign]: this is a tree of {repo}, a repository no role of this project changes "
             "(its config's `guard.foreign`) - not its main clone, not any worktree of it; " + ask("its own roles"))
 
 
@@ -693,7 +693,7 @@ def _config_refusal(command, masked, m, cwd, verb, guarded):
     repository or a foreign one, a `-f` file's by the folder it is in - or None."""
     words = _split(command[m.start(3):m.end(3)])
     if verb == "config" and any(_long(w, ("--global", "--system")) for w in words):
-        return ("refused by the role guard: a `git config --global` or `--system` write is read by every repository on "
+        return ("refused by the role guard [git-config]: a `git config --global` or `--system` write is read by every repository on "
                 "this machine, the guarded ones too - a change to it is the reviewer's own command: `! git config ...` "
                 "in the operator's pane")
     named = [words[i + 1] for i, w in enumerate(words[:-1]) if w in ("-f", "--file")] + \
@@ -708,7 +708,7 @@ def _config_refusal(command, masked, m, cwd, verb, guarded):
         if repo:
             return foreign_refusal(repo)
         if guarded(where):
-            return (f"refused by the role guard: `git {verb}` here writes the config of a guarded tree's repository, "
+            return (f"refused by the role guard [git-config]: `git {verb}` here writes the config of a guarded tree's repository, "
                     "which its main clone and every worktree read - a key there changes what every role's git does "
                     "(an alias, a mirror, where a push goes), and the file tools are refused that file too; a change "
                     f"to it is the reviewer's own command: `! git {verb} ...` in the operator's pane")
@@ -1033,7 +1033,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
     flags, _, rest = _parse(words, verb)
     names = [w for w in rest if w != "--"]
     if verb == "maintenance" and names[:1] in (["register"], ["unregister"], ["start"], ["stop"]):
-        return ("refused by the role guard: `git maintenance register`, `start` and their undoing write the global "
+        return ("refused by the role guard [git-maintenance]: `git maintenance register`, `start` and their undoing write the global "
                 "config, which every repository on this machine reads - the reviewer's own command: `! git "
                 "maintenance ...` in the operator's pane")
     places = _git_trees(command, masked, m, cwd)
@@ -1041,7 +1041,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
     if verb in ("init", "init-db") and _has(flags, "--separate-git-dir"):
         named = [os.path.join(t, n) for t in places for n in names[:1]]
         if trees or any(guarded(p) for p in named if os.path.isdir(p)):
-            return ("refused by the role guard: `git init --separate-git-dir` in a guarded tree moves the repository "
+            return ("refused by the role guard [separate-git-dir]: `git init --separate-git-dir` in a guarded tree moves the repository "
                     "its main clone and every worktree share - no role's, the reviewer's own command")
     if not trees:
         return None
@@ -1050,7 +1050,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
         + [a.group(1) + "=" for a in OTHER_CONFIG.finditer(masked, m.start(), m.start(1))]
         + [a.group(1) + "=" for p in OTHER_CONFIG_SET for a in p.finditer(masked[:m.start()])])
     if moved:
-        return (f"refused by the role guard: `git {verb}` here with {', '.join(moved)} may switch off or move git's "
+        return (f"refused by the role guard [hooks-off]: `git {verb}` here with {', '.join(moved)} may switch off or move git's "
                 "hooks - the reference-transaction hook guards main's branch and the `guard.refs` refs, whatever "
                 "writes them; run git with the repository's own config, or the reviewer runs it: `! git ...`")
     if role != OPERATOR:
@@ -1059,12 +1059,12 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
                 or verb == "gc" and _has(flags, "--prune")
                 or verb == "prune" and not _has(flags, "-n", "--dry-run"))
         if wide:
-            return (f"refused by the role guard: `git {verb}` here changes the shared repository's objects or the "
+            return (f"refused by the role guard [shared-repository]: `git {verb}` here changes the shared repository's objects or the "
                     f"history of its refs, for every worktree - the operator's ({OPERATOR}), on the reviewer's word")
     xargs = bool(re.search(r"(?<![\w-])xargs(?![\w-])", masked[m.start():m.start(1)]))
     refs, unreadable = _written(verb, words, xargs)
     if unreadable and role != OPERATOR:
-        return (f"refused by the role guard: `git {verb}` here {unreadable}, and a ref in this repository is judged by "
+        return (f"refused by the role guard [unread-ref]: `git {verb}` here {unreadable}, and a ref in this repository is judged by "
                 f"the ref it moves - name each ref, or ask the operator ({OPERATOR})")
     for where in trees:
         listing = _checked_out(where) if refs else []
@@ -1073,7 +1073,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
             if kind == "wt":
                 if "*" in name:
                     if role != OPERATOR and WORKTREES:
-                        return (f"refused by the role guard: `git {verb}` here names a worktree by a part the guard "
+                        return (f"refused by the role guard [worktree-name]: `git {verb}` here names a worktree by a part the guard "
                                 "cannot read - name the worktree")
                     continue
                 # a worktree by its path, or by a unique last part of it, as git takes it (the review's MEDIUM 2)
@@ -1081,19 +1081,19 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
                 tail = os.sep + os.path.normpath(name).lstrip(os.sep)
                 owner = WORKTREES.get(path) or next((r for w, r in WORKTREES.items() if w.endswith(tail)), None)
                 if owner and role not in (owner, OPERATOR):
-                    return (f"refused by the role guard: {name} is {owner}'s worktree - its own, and the operator's to "
+                    return (f"refused by the role guard [others-worktree]: {name} is {owner}'s worktree - its own, and the operator's to "
                             f"remove or move on the reviewer's word; {ask(owner)}")
                 continue
             if listing is None:
                 if role != OPERATOR:
-                    return (f"refused by the role guard: `git {verb}` here moves a ref, and git could not list this "
+                    return (f"refused by the role guard [unread-ref]: `git {verb}` here moves a ref, and git could not list this "
                             "repository's worktrees to say whose it is - try again, or ask the operator")
                 continue
             if kind == "HEAD":               # detached, "HEAD" is no one's
                 name, kind = _head(where), None
                 if name is None:
                     if role != OPERATOR:
-                        return (f"refused by the role guard: `git {verb}` here moves the branch checked out here, and "
+                        return (f"refused by the role guard [checked-out-branch]: `git {verb}` here moves the branch checked out here, and "
                                 "git could not say which it is - name the ref")
                     continue
             for ref, owner, why in _owners(name, "heads" if kind == "deleted" else kind, listing):
@@ -1107,7 +1107,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
                 whose = {"main": "main's branch", "refs": f"a ref `guard.refs` gives to {owner}",
                          "replace": "an object replacement, as `git replace` makes",
                          "worktree": f"the branch checked out in {owner}'s worktree"}[why]
-                return (f"refused by the role guard: `git {verb}` here {'may move' if '*' in name else 'moves'} {ref}, "
+                return (f"refused by the role guard [protected-ref]: `git {verb}` here {'may move' if '*' in name else 'moves'} {ref}, "
                         f"{whose} - {owner}'s alone, from any worktree of this repository"
                         + (" (and the operator's, on the reviewer's word)" if why == "worktree" else "")
                         + f"; name another ref, or {ask(owner)}")
@@ -1138,14 +1138,14 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     for m in GIT.finditer(masked):
         verb, rest = _expand(_word(command[m.start(2):m.end(2)]), command[:m.start()]), m.group(3).split()
         if verb not in GIT_VERBS:
-            return (f"refused by the role guard: `git {verb}` is not one of git's own commands - an alias or an add-on "
+            return (f"refused by the role guard [git-alias]: `git {verb}` is not one of git's own commands - an alias or an add-on "
                     "runs what this guard cannot read; write the git command it stands for" + no_role)
         if verb in REFUSED_VERBS or (verb == "submodule" and rest[:1] == ["foreach"]):
             # for every role, the operator too (notes/PLAN-GIT-CLASSIFICATION.md; `submodule foreach` for the same
             # reason as for-each-repo - girsa-verifier's NOTE 2 on the plan)
             why = REFUSED_VERBS.get(verb) or ("runs a shell command in each submodule, a command this guard cannot "
                                               "read - run it in each submodule by name")
-            return f"refused by the role guard: `git {verb}` {why}" + no_role
+            return f"refused by the role guard [git-verb]: `git {verb}` {why}" + no_role
         if verb in ("config", "remote") and _config_writes(verb, _split(command[m.start(3):m.end(3)])):
             why = _config_refusal(command, masked, m, cwd, verb, guarded)
             if why:
@@ -1169,34 +1169,34 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
             in_main = any(map(main_tree, trees))
             if ((verb == "commit" or in_main) and not (role == NO_ROLE and not in_main)
                     and any(map(project_tree, trees))):
-                return (f"refused by the role guard: `git {verb}` in this repository goes through {THROUGH_LAND[verb]}"
+                return (f"refused by the role guard [through-land]: `git {verb}` in this repository goes through {THROUGH_LAND[verb]}"
                         + no_role)
         if role == OPERATOR and verb in OPERATOR_THROUGH_LAND and "--abort" not in rest:
             if any(main_tree(w) and project_tree(w) for w in _git_trees(command, masked, m, cwd)):
-                return (f"refused by the role guard: `git {verb}` in the main tree makes a commit no gate saw - make the "
+                return (f"refused by the role guard [main-tree-commit]: `git {verb}` in the main tree makes a commit no gate saw - make the "
                         "change in a worktree and land it with `land.py land`, or commit its result with "
                         "`land.py commit`")
         if verb == "push":
             if role != OPERATOR:
-                return (f"refused by the role guard: pushing is the operator's ({OPERATOR}), on the reviewer's "
+                return (f"refused by the role guard [push]: pushing is the operator's ({OPERATOR}), on the reviewer's "
                         f"word - {ask(OPERATOR, 'a LANDED or a REQUEST')} instead" + no_role)
             retired = GUARD.get("retired_remotes", [])
             set_here = _push_config(command[m.start():m.start(1)], command[m.start(1):m.end(1)])
             if set_here:
-                return ("refused by the role guard: the operator's push takes no config from its own line (found "
+                return ("refused by the role guard [push-config]: the operator's push takes no config from its own line (found "
                         f"{', '.join(set_here)}) - a remote., url., alias., branch. or push. key, or GIT_CONFIG..., "
                         "changes where a push goes or what it sends; push the branch to origin by name")
             # the words as given: masked, a quoted word is spaces
             bad = [w for w in _split(command[m.start(3):m.end(3)]) if w in retired or push_forces(w)]
             if bad:
-                return ("refused by the role guard: the operator never pushes --all, --mirror, a force or a delete"
+                return ("refused by the role guard [push-force]: the operator never pushes --all, --mirror, a force or a delete"
                         + (f", nor to {' or '.join(retired)}" if retired else "")
                         + f" (found {' '.join(bad)}) - push the branch to origin by name; a delete on a remote runs "
                         "only as the reviewer's own command: `! git push origin --delete <branch>` in the operator's "
                         "pane")
         elif (verb == "stash" and not (rest[:1] and rest[0] in LEAVES_IT["stash"])
               and any(map(project_tree, _git_trees(command, masked, m, cwd)))):
-            return ("refused by the role guard: `git stash` in this repository - its stash list is shared by the main "
+            return ("refused by the role guard [stash]: `git stash` in this repository - its stash list is shared by the main "
                     "clone and every worktree, so a pop can take another role's work - set the work aside as a patch: `git diff > <file>.patch`" + no_role)
         elif verb in CHANGES_MAIN and role != OPERATOR:
             # another role's worktree, its branch, index and files (girsa-verifier's MEDIUM 1 on
@@ -1205,18 +1205,18 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
             leaves = _leaves_it(verb, rest, command, masked, m, _git_trees(command, masked, m, cwd))
             owner = next((o for o in map(worktree_owner, _git_trees(command, masked, m, cwd)) if o and o != role), None)
             if owner and not (leaves and verb != "merge"):
-                return (f"refused by the role guard: `git {verb}` would change {owner}'s worktree - its branch, index "
+                return (f"refused by the role guard [others-worktree]: `git {verb}` would change {owner}'s worktree - its branch, index "
                         f"and files are its own (and the operator's, on the reviewer's word); work in your own "
                         f"worktree, or {ask(owner)}" + no_role)
             if leaves:
                 continue
             if any(map(main_tree, _git_trees(command, masked, m, cwd))):
-                return (f"refused by the role guard: `git {verb}` would change the main tree or a root the "
+                return (f"refused by the role guard [main-tree]: `git {verb}` would change the main tree or a root the "
                         "project lists, which are the operator's alone - work in your worktree or a copy and land with `git "
                         f"merge --ff-only`, or {ask(OPERATOR, 'a HANDOFF')}" + no_role)
     sets = SETS_AGENT.search(masked)
     if sets:
-        return (f"refused by the role guard: a command may not set {sets.group(1)} - the session's start sets it to "
+        return (f"refused by the role guard [role-variable]: a command may not set {sets.group(1)} - the session's start sets it to "
                 "the session's role, and land.py lands as that role" + no_role)
     for m in LAND.finditer(masked):
         verb = m.group(1)
@@ -1229,14 +1229,14 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
         words = command[m.start(2):m.end(2)].split()
         named = _expand(_unquote(words[0]), command[:m.start()]) if words else ""
         if named != role:
-            return (f"refused by the role guard: `land.py {verb}` names the role {named or '(none)'}, and this session "
+            return (f"refused by the role guard [land-role]: `land.py {verb}` names the role {named or '(none)'}, and this session "
                     f"is {role} - a role commits and lands only as itself" + no_role)
         if verb == "commit" and role != OPERATOR and main_tree(_dir_before(command, masked, m.start(), cwd)):
-            return ("refused by the role guard: `land.py commit` in the main tree is the operator's alone - commit in "
+            return ("refused by the role guard [land-main-tree]: `land.py commit` in the main tree is the operator's alone - commit in "
                     "your worktree and land with `land.py land`" + no_role)
         owner = worktree_owner(_dir_before(command, masked, m.start(), cwd))
         if verb == "commit" and role != OPERATOR and owner and owner != role:
-            return (f"refused by the role guard: `land.py commit` here commits onto {owner}'s branch, in its worktree - "
+            return (f"refused by the role guard [others-branch]: `land.py commit` here commits onto {owner}'s branch, in its worktree - "
                     "commit in your own" + no_role)
     return None
 
@@ -1268,7 +1268,7 @@ def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join
         for src in paths[:-1]:
             path = os.path.join(here, _expand(_unquote(src), command[:m.start(1)]))    # an assignment may lead it
             if is_worktree(path.rstrip("/") or "/"):
-                return (f"refused by the role guard: `cp` of {src}, a linked worktree - its .git is a file pointing "
+                return (f"refused by the role guard [worktree-copy]: `cp` of {src}, a linked worktree - its .git is a file pointing "
                         "into the main repository, so git in the copy changes that worktree; "
                         f"a rehearsal copies the main clone: `cp -c -R {_home_as_tilde(HOOK_REPO)} <copy>`")
     return None
@@ -1372,13 +1372,13 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
         if "xargs" in m.group(1).split() or not named:
             cuts.append("")
         if any(guarded(os.path.join(here, os.path.dirname(c))) for c in cuts):
-            return (f"refused by the role guard: `{prog}` edits files in place that this guard cannot name, in a "
+            return (f"refused by the role guard [in-place]: `{prog}` edits files in place that this guard cannot name, in a "
                     "guarded tree - change a tracked file through the Edit tool, which the guard and the file's "
                     "checks see; a scratch copy may be edited by any means")
         for name in (n for n in named if not UNREAD.search(n)):
             for path in glob.glob(os.path.join(here, name)) or [os.path.join(here, name)]:
                 if os.path.isfile(path) and guarded(os.path.dirname(path)) and tracked(path):
-                    return (f"refused by the role guard: `{prog}` edits {_home_as_tilde(path)} in place, a file git "
+                    return (f"refused by the role guard [in-place]: `{prog}` edits {_home_as_tilde(path)} in place, a file git "
                             "tracks in a guarded tree - change it through the Edit tool, which the guard and the "
                             "file's checks see; a scratch copy may be edited by any means")
     for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command, as the other rules read it
@@ -1562,7 +1562,7 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
     masked = mask(command)
     for m in WEZ_KILL.finditer(masked):
         if not (own_wez or _own_wez_env(command[m.start(1):m.end(1)], command, masked, m.start())):
-            return ("refused by the role guard: `wezterm cli kill-pane` here would reach WezTerm's LIVE panes - every "
+            return ("refused by the role guard [wezterm-live]: `wezterm cli kill-pane` here would reach WezTerm's LIVE panes - every "
                     "role's, and with no --pane-id this one's own. A test server is reached only with "
                     "`WEZTERM_UNIX_SOCKET=<its own socket>` set for the command; the live panes are the reviewer's to "
                     "close")
@@ -1581,7 +1581,7 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
             session = (_unquote(target.group(1)) if target else "").lstrip("=").split(":")[0]
             if re.fullmatch(r"[A-Za-z][\w.-]*", session) and session != ROLES_SESSION:
                 continue                    # another session on the live server, named outright: not the roles'
-        return (f"refused by the role guard: `tmux {verb}` here would reach the LIVE tmux server - the one every "
+        return (f"refused by the role guard [tmux-live]: `tmux {verb}` here would reach the LIVE tmux server - the one every "
                 f"role's session runs in. "
                 "A test server is reached only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S "
                 f"<its own socket> ...`; "
@@ -1589,10 +1589,10 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                 + " the reviewer's to stop")
     for m in PKILL.finditer(masked):
         if re.search(r"(?<![\w-])tmux(?![\w-])", command[m.start(1):m.end(1)]):
-            return ("refused by the role guard: pkill / killall of tmux would stop the LIVE tmux server with every "
+            return ("refused by the role guard [tmux-kill]: pkill / killall of tmux would stop the LIVE tmux server with every "
                     "role's session in it - stop a test server by its own socket (`tmux -S <socket> kill-server`)")
         if re.search(r"(?i)(?<![\w-])wezterm", command[m.start(1):m.end(1)]):
-            return ("refused by the role guard: pkill / killall / taskkill of wezterm would stop WezTerm with every "
+            return ("refused by the role guard [wezterm-kill]: pkill / killall / taskkill of wezterm would stop WezTerm with every "
                     "role's LIVE pane in it - it matches by name, which no socket narrows: stop a test server by its "
                     "pid (`kill <pid>`)")
     if depth == 0:                          # one level into a script the command runs, with that command's environment
@@ -1668,6 +1668,10 @@ def _check_in(stmt):
     words, _ = _words(stmt)
     if not words:
         return None
+    # the wrapper runs its command as it is (notes/PLAN-CHECK-WRAPPER.md): `check.py [LOG] [-n N] -- <check>` is that check
+    bare = [w for w in words if w not in ("-I", "-u", "-B", "-q")]      # a python's flags, as below (NIT 1)
+    if "--" in bare and "check.py" in map(os.path.basename, bare[:2]):
+        return _check_in(" ".join(bare[bare.index("--") + 1:]))
     prog = os.path.basename(words[0])
     if prog in CHECKS:
         return prog
@@ -1694,25 +1698,26 @@ def _gated_step_in(stmt):
 
 
 def _pipelines(command, masked):
-    """(pipes, raws): the command's pipelines - each its statements (as masked) joined by `|`, with the operator after
-    its last one - and each pipeline's first statement as written."""
-    stmts, at = [], 0                       # (the statement as masked, the operator after it, its own text)
+    """(pipes, raws, starts): the command's pipelines - each its statements (as masked) joined by `|`, with the
+    operator after its last one - each pipeline's first statement as written, and where in `command` it starts."""
+    stmts, at = [], 0                       # (the statement as masked, the operator after it, its own text, its start)
     for m in STEP_SPLIT.finditer(masked):
-        stmts.append((masked[at:m.start()].strip(), m.group(1), command[at:m.start()]))
+        stmts.append((masked[at:m.start()].strip(), m.group(1), command[at:m.start()], at))
         at = m.end()
-    stmts.append((masked[at:].strip(), "\n", command[at:]))
+    stmts.append((masked[at:].strip(), "\n", command[at:], at))
     stmts = [x for x in stmts if x[0] or x[1] in ("|", "|&")]
-    pipes, raws, cur = [], [], []
-    for s, op, raw in stmts:
+    pipes, raws, starts, cur = [], [], [], []
+    for s, op, raw, start in stmts:
         if not cur:
             raws.append(raw)
+            starts.append(start)
         cur.append(s)
         if op not in ("|", "|&"):
             pipes.append((cur, op.strip() or ";"))
             cur = []
     if cur:
         pipes.append((cur, ";"))
-    return pipes, raws
+    return pipes, raws, starts
 
 
 def check_status_refusal(command, cwd, read=_read, depth=0):
@@ -1733,7 +1738,7 @@ def check_status_refusal(command, cwd, read=_read, depth=0):
         why = check_status_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), read, depth)
         if why:
             return why
-    pipes, raws = _pipelines(command, masked)
+    pipes, raws, starts = _pipelines(command, masked)
     errexit = pipefail = False
     for i, (pipe, op) in enumerate(pipes):
         first_words, lead = _words(pipe[0])
@@ -1782,9 +1787,11 @@ def check_status_refusal(command, cwd, read=_read, depth=0):
                 continue
             else:
                 how = "it is followed by `;` or a new line with no `set -e` before it"
-        return (f"refused by the role guard: `{check}` cannot stop `{later}` later in this command - {how}. A check's "
-                "own exit status decides the step after it: put `set -e` first and the check alone on its line, or `if ! <check>; then ...; exit 1; "
-                "fi`; send its output to a file and read the file, never through a pipe")
+        return (f"refused by the role guard [check-status]: `{check}` cannot stop `{later}` later in this command - "
+                f"{how}. A check's own exit status decides the step after it: run the check alone first, as "
+                f"`{wrapped(raws[i] if n == 0 else check, command[:starts[i]] if n == 0 else '')}`, and the step "
+                "after it only on its rc=0; or put `set -e` "
+                "first and the check alone on its line, or `if ! <check>; then ...; exit 1; fi`")
     return None
 
 
@@ -1819,7 +1826,7 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
                 if why:
                     return f"{why} (in the script {path})"
     runs = lambda text: next((c for p, _ in _pipelines(text, mask(text, runs=False))[0] for c in map(_check_in, p) if c),
-                             None)
+                             None)      # [0]: the pipelines alone
     for m in shell_c(command, masked):
         why = piped_check_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), read, depth)
         if why:
@@ -1827,8 +1834,9 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
         # `bash -c "<check>" | tail`: the argument runs the check, and the pipe hides the shell's status
         after = masked[m.end():].lstrip()
         if after.startswith("|") and not after.startswith("||") and runs(shell_arg(m)):
-            return _piped_why(f"bash -c running {runs(shell_arg(m))}", (after[1:].lstrip("&").split() or ["?"])[0])
-    pipes, raws = _pipelines(command, masked)
+            return _piped_why(f"bash -c running {runs(shell_arg(m))}", (after[1:].lstrip("&").split() or ["?"])[0],
+                              shell_arg(m), command[:m.start()])
+    pipes, raws, starts = _pipelines(command, masked)
     pipefail = False
     for i, (pipe, op) in enumerate(pipes):
         first_words, _ = _words(pipe[0])
@@ -1845,15 +1853,41 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
             hidden = next((c for p, _ in pipes[j:i] for c in map(_check_in, p) if c), None)
         if not hidden or (i + 1 < len(raws) and "PIPESTATUS" in raws[i + 1]):
             continue
-        return _piped_why(hidden, (_words(pipe[-1])[0] or ["?"])[0])
+        first = _check_in(pipe[0]) or _script_in(pipe[0])
+        return _piped_why(hidden, (_words(pipe[-1])[0] or ["?"])[0], raws[i] if first else None,
+                          command[:starts[i]] if first else "")
     return None
 
 
-def _piped_why(hidden, last):
-    return (f"refused by the role guard: `{hidden}` is piped into `{last}`, so the exit status you see is `{last}`'s "
-            "and a failure reads as a pass. Write its output to a file and read the check's own status: "
-            "`<check> > log 2>&1; echo \"rc=$?\"; tail log` - or put `set -o pipefail` first, or read "
-            "`${PIPESTATUS[0]}` in the next statement")
+# THE REFUSAL TEACHES THE FIX (notes/PLAN-CHECK-WRAPPER.md, part 2; the first project's request, message #25): the
+# piped-check and check-status refusals print the refused command up to the check, as written, then the check as the
+# wrapper's line, so it is copied, not typed - with no LOG (the wrapper makes a new one, mishmeret-architect's
+# condition 1). What comes before the check is kept (mishmeret-verifier's MEDIUM 1: a `cd` dropped ran the check in
+# another folder, which passed; a variable dropped left `$P` empty). The shell expands the line's variables and
+# substitutions before the wrapper runs; it runs no shell itself, so a check with a redirect, a pipe or a list of its
+# own goes through `bash -c`. The wrapper named is the project's shim where it has one, else the check.py beside this
+# guard - in every pin that runs it, needing no config (mishmeret-verifier's LOW 1).
+CHECK_SHIM = os.path.join(".claude", "check.py")
+
+
+def wrapped(check, before=""):
+    """The command `before` (as written), then the check `check` (a statement as written) as the wrapper's line."""
+    text = re.sub(r"\s*2>&1\s*$", "", check.strip())
+    if re.search(r"[<>|;&]", text):
+        text = "bash -c " + shlex.quote(text)
+    elif re.match(r"[A-Za-z_]\w*=", text):
+        text = "env " + text
+    before = before.rstrip() + " " if before.strip() else ""
+    shim = os.path.join(HOOK_REPO, CHECK_SHIM)
+    shim = shim if os.path.isfile(shim) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "check.py")
+    return f"{before}python3 {_home_as_tilde(shim)} -n 5 -- {text}"
+
+
+def _piped_why(hidden, last, check=None, before=""):
+    return (f"refused by the role guard [piped-check]: `{hidden}` is piped into `{last}`, so the exit status you see is "
+            f"`{last}`'s and a failure reads as a pass. Run it as `{wrapped(check or hidden, before)}` - its last lines and "
+            "its own rc, in one step - or put `set -o pipefail` first, or read `${PIPESTATUS[0]}` in the next "
+            "statement")
 
 
 # A TIME TYPED AHEAD OF THE CLOCK (the reviewer, 2026-10-13, Q&A #8 "go 1 and 2": "we're wasting time on this class of
@@ -1874,7 +1908,7 @@ def future_time_refusal(text, now=None):
     # A MINUTE LEFT AS X, WITH OR WITHOUT A DATE (Board #51 A, 2026-10-18: an architect's Board corner wrote one with
     # no date, the dated check let it through, and the correction cost turns) - "19:1x", "14:xx"; never a slice's "1:x"
     if (x := _X_MINUTE.search(text or "")):
-        return (f"refused by the role guard: {x.group(0)!r} leaves a minute as x - read `date` or the record, "
+        return (f"refused by the role guard [time-x]: {x.group(0)!r} leaves a minute as x - read `date` or the record, "
                 "and write the minute it says, or no time at all")
     stamp = re.compile(re.escape(now.strftime("%Y-%m-%d")) + r"(?:,\s*|\s+|T)" + _CLOCK)
     for m in stamp.finditer(text or ""):
@@ -1885,7 +1919,7 @@ def future_time_refusal(text, now=None):
         for hh, mm, tz in times:
             written = text[m.start():at].strip()
             if not mm.isdigit():
-                return (f"refused by the role guard: {written!r} leaves a minute as x - read `date` or the record, "
+                return (f"refused by the role guard [time-x]: {written!r} leaves a minute as x - read `date` or the record, "
                         "and write the minute it says, or no time at all")
             try:
                 t = now.replace(hour=int(hh), minute=int(mm), second=0, microsecond=0)
@@ -1896,7 +1930,7 @@ def future_time_refusal(text, now=None):
                 t = t.replace(tzinfo=None) - timedelta(minutes=off) + now.utcoffset()
                 t = t.replace(tzinfo=now.tzinfo)
             if t > now + timedelta(minutes=1):
-                return (f"refused by the role guard: {written!r} is later than the clock ({now:%H:%M}) - a time is "
+                return (f"refused by the role guard [time-ahead]: {written!r} is later than the clock ({now:%H:%M}) - a time is "
                         "read from `date` or a record, never typed ahead; tell events in order and by their record "
                         "(a commit, a ruling, a Board item), and write a plan's time without the date")
     return None
@@ -1955,7 +1989,7 @@ def edit_refusal(role, path, main_tree=is_main_tree):
     if main_tree(here):
         no_role = (" (this session was started without a role: a one-off session works in a worktree)"
                    if role == NO_ROLE else "")
-        return ("refused by the role guard: this file is in the main tree or a root the project lists, which only the "
+        return ("refused by the role guard [main-tree-edit]: this file is in the main tree or a root the project lists, which only the "
                 f"operator ({OPERATOR}) changes - edit your worktree's copy and land with `git merge --ff-only`, or "
                 f"{ask(OPERATOR, 'a HANDOFF')}" + no_role)
     return None
@@ -1988,7 +2022,7 @@ def main(argv):
     try:
         return check(event, argv)
     except Exception as e:
-        print(f"refused by the role guard: the guard itself failed ({type(e).__name__}: {e}) - nothing was checked, so "
+        print(f"refused by the role guard [guard-fault]: the guard itself failed ({type(e).__name__}: {e}) - nothing was checked, so "
               f"nothing runs; tell {OPERATOR}, which owns the hooks", file=sys.stderr)
         return 2
 
@@ -2020,49 +2054,62 @@ def tool_refusal(tool, role):
     named = [o for p, o in TOOLS.items() if fnmatch.fnmatchcase(tool, p)]
     if any(role not in (ROLE_NAMES if o == ["*"] else o) for o in named):
         if all(o == ["*"] for o in named):
-            return (f"refused by the role guard: `{tool}` is for the project's roles (the config's `guard.tools`), "
+            return (f"refused by the role guard [tool-owner]: `{tool}` is for the project's roles (the config's `guard.tools`), "
                     f"and this session is {role} - a role's own session runs it")
         owners = sorted({r for o in named if o != ["*"] for r in o})
-        return (f"refused by the role guard: `{tool}` is {' and '.join(owners)}'s alone (the config's `guard.tools`) - "
+        return (f"refused by the role guard [tool-owner]: `{tool}` is {' and '.join(owners)}'s alone (the config's `guard.tools`) - "
                 f"{ask(owners[0])}")
     if placed(tool):
         return None
-    return (f"refused by the role guard: `{tool}` is a tool it does not know - each tool is judged, or placed as one "
+    return (f"refused by the role guard [tool-unknown]: `{tool}` is a tool it does not know - each tool is judged, or placed as one "
             f"that only reads, asks or talks, before it runs; {ask(OPERATOR)} to place it (in Mishmeret's "
             "role_guard.PASSES, or the project's `guard.tools`)")
 
 
+# EACH REFUSAL KEPT, COUNTED PER ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; mishmeret-architect's conditions 3-4,
+# notes/design/check-wrapper-2026-12-03.md): every refusal's text names its rule as a tag at one place, `refused by
+# the role guard [<tag>]:`, written at its site and never renamed; where the config has the Board part, each refusal is
+# a row of the Board's record - the time, the role (None for a session with none), the tag (`untagged` for a text
+# without one) and the session's id, never a word of the command (a secret can be its second word). A fault writing
+# the row never changes the refusal: it is said on stderr. A project with no Board keeps no record: none would read it.
+TAG = re.compile(r"^refused by the role guard \[([a-z-]+)\]:")
+
+
+def refuse(why, event, role):
+    """Print the refusal `why`, keep its row on the Board where there is one, and return the hook's refusing status."""
+    print(why, file=sys.stderr)
+    if BOARD:
+        try:
+            import board
+            board.refusal_event(role if role in ROLE_NAMES else None, (TAG.match(why) or [None, "untagged"])[1],
+                                event.get("session_id"))
+        except Exception as e:
+            print(f"(the refusal above was not kept on the Board: {type(e).__name__}: {e})", file=sys.stderr)
+    return 2
+
+
 def check(event, argv):
-    tool = event.get("tool_name") or ""
-    why = tool_refusal(tool, role_of(event, argv))
+    tool, role = event.get("tool_name") or "", role_of(event, argv)
+    why = tool_refusal(tool, role)
     if why:
-        print(why, file=sys.stderr)
-        return 2
+        return refuse(why, event, role)
     tool = "Bash" if tool in SHELL_TOOLS else tool
     why = time_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:
-        print(why, file=sys.stderr)
-        return 2
+        return refuse(why, event, role)
     if tool in FILE_TOOLS:
         path = (event.get("tool_input") or {}).get(FILE_TOOLS[tool]) or ""
         pin = pin_of(path) if path else None
-        why = pin_refusal(pin) if pin else edit_refusal(role_of(event, argv), path)
-        if why:
-            print(why, file=sys.stderr)
-            return 2
-        return 0
+        why = pin_refusal(pin) if pin else edit_refusal(role, path)
+        return refuse(why, event, role) if why else 0
     if tool != "Bash":
         return 0
-    role = role_of(event, argv)
     command = (event.get("tool_input") or {}).get("command") or ""
     cwd = event.get("cwd") or os.getcwd()
     why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
            or inplace_refusal(command, cwd) or check_status_refusal(command, cwd)
            or piped_check_refusal(command, cwd))
-    if why:
-        print(why, file=sys.stderr)
-        return 2
-    return 0
+    return refuse(why, event, role) if why else 0
 
 
 def granted(text):

@@ -100,7 +100,8 @@ def files(root, project, operator, roles, foreign, protect, commit):
         shim = fh.read()
     out = {".mishmeret/config.json": json.dumps(cfg, indent=2) + "\n", SHIM: shim,
            ".claude/hooks/role_guard.py": HOOK_SHIM.format(module="role_guard"),
-           ".claude/link_skills.py": COMMAND_SHIM.format(module="link_skills")}
+           ".claude/link_skills.py": COMMAND_SHIM.format(module="link_skills"),
+           ".claude/check.py": COMMAND_SHIM.format(module="check")}
     path = os.path.join(root, ".gitignore")
     ignore = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     if IGNORED not in ignore.splitlines():
@@ -179,6 +180,10 @@ def main(argv):
         del made[".claude/link_skills.py"]
         print(f"the pin {cfg['mishmeret_commit'][:9]} has no mishmeret/link_skills.py: no start line links the shipped "
               "skills - move the project's pin to a commit that has it (its operator's step), then run this again")
+    # the check wrapper's shim (notes/PLAN-CHECK-WRAPPER.md), which the guard's refusal names: only where the pin has it
+    if subprocess.run(["git", "-C", HERE, "cat-file", "-e", f"{cfg['mishmeret_commit']}:mishmeret/check.py"],
+                      capture_output=True).returncode != 0:
+        del made[".claude/check.py"]
     for rel, text in made.items():
         if rel == ".mishmeret/config.json":
             why = refused(text)
