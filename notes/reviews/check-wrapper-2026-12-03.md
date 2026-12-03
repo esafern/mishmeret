@@ -1,0 +1,187 @@
+# The check wrapper, each refusal tagged and counted (notes/PLAN-CHECK-WRAPPER.md): the plan's review
+
+mishmeret-verifier, 2026-12-03 14:30 (`date`). One round, on Board message #39.
+- **What was reviewed:** the plan at `builder-check-wrapper` dba43a1 (`git rev-parse` in the builder's worktree and the
+  main clone), with the case's scripts committed at `notes/check-wrapper/`.
+- **The prototype:** the uncommitted diff in the builder's worktree, its `git diff` sha1 72a62b4b3e75 at the first
+  read, at 14:30 and at 15:01 (the three files `cmp`-equal to my copy then too), and three untracked files: `mishmeret/check.py`, `tests/test_check.py`,
+  `notes/check-wrapper/mutations.sh`. My copy: dba43a1's tree, the diff applied, the three copied; each file
+  `cmp`-equal to the worktree's.
+- **The design:** mishmeret-architect's notes/design/check-wrapper-2026-12-03.md (main d30e22a) and girsa-ui-steward's
+  look (the first project's Board, #4662), read after this read was written (below, "The design answers, folded in").
+  What reached this pane before it (R59): d30e22a's commit subject, in the session's opening `git log`, which sums
+  up conditions 1-6, and the prototype's own comments, which cite conditions 1-4. Neither touches the findings below.
+
+**Verdict: READY ONCE REVISED.** MEDIUM 1, LOW 1, NIT 1-3, NOTE 1-2. The case holds; the measure re-runs as the
+plan says (the suite, 22 mutations RED, rule 45 0/0/0, the write about 40 ms). MEDIUM 1 is part 2's taught line: it
+drops the `cd` and the variables before the check, and a copied line can read a pass from the wrong folder. LOW 1 is
+the shim it names. The revision is in the code the build will carry, so the build's check reads it there, with a test
+and a mutation for each form.
+
+## Does the case occur?
+
+Yes. Re-run read-only on the record before any code was read: the plan's `count.py` and `roles.py` (dba43a1), on
+every transcript folder.
+- **count.py:** 1,393 refusals (the plan: 1,377), 566 of them a piped check (559). By folder:
+  `~-work-sefer-digitization-pipeline` 1,176, `~-work-mishmeret` 163, `~-work-mishmeret-builder` 53. The rise is the
+  record's growth since the plan's run.
+- **roles.py:** 562 piped refusals (555); girsa-builder 200, girsa-verifier 126, girsa-operator 121. Checks run
+  30,175 (30,081); checks written `> file; tail` 12,928; `|| true` 2; `; true` 2, as the plan says.
+- **The Board's record today:** no `refusal` rows (`grep -c '"type": "refusal"'`: 0 in each project's
+  `board.jsonl`).
+
+## The measure, re-run
+
+On the copy above (the copies made before each run, R17).
+- **The suite:** 261 passed, rc 0 (138 s).
+- **The wrapper's mutations** (`mutations.sh`, TREE my copy): all eight RED, each on its own rule's assertion (its
+  first `E` line read): w2 `'out\n' == 'out\nerr\n'`, w7 `4 == 1` (the real pytest's exit, as the plan says), w8 two
+  runs naming one log. w4 fails two tests.
+- **The guard's mutations** (the guard-measure skill's `mutate.py`, the builder's `mut.json`, `-k "tag_at_one_place
+  or wrapper or boards_record"`): BASELINE passed, then all fourteen RED, exit 0. g10 fails on the test's own injected
+  fault (`ZeroDivisionError`), the one it raises to show a fault never changes the refusal.
+- **Rule 45** (the guard-measure skill's extract, decide and compare, `r45.sh` in my scratch, each side in its own
+  process). Old: a `git archive` of main 805915e's `mishmeret/`, the same code as the plan's base 93798aa (`git diff
+  --stat` empty over `mishmeret/` and `tests/`). New: a copy of the prototype's. Extracted from 1,260 transcripts
+  (194,316 command-cwd-role triples) on the first project's record, and 60 (6,576) on Mishmeret's: the record has
+  grown since the builder's 194,066 and 6,517. As girsa-builder, girsa-operator and each command's own
+  role, and as mishmeret-builder, mishmeret-operator and each: newly refused 0, newly let through 0, faults 0, every
+  compare rc 0, every decide log empty. Every refusal on the new side is tagged (`^refused by the role guard
+  [<tag>]:`): untagged 0 of 11,998 (the first project, each role), of 20,405 (as girsa-builder) and of 83 (Mishmeret,
+  each role).
+- **The write, timed** (the plan describes its timing but commits no script for it, so it was timed here with
+  `timing.py` in my scratch). The whole hook on `pytest -q tests/ 2>&1 | tail -3` as girsa-builder, under the first
+  project's config with board_dir moved to a copy of its board.jsonl (11,284,881 bytes, 19,674 lines). Main's guard
+  and the prototype's alternated, five runs each, each its own process, every exit 2. Main's: 43, 38, 37, 37, 37 ms;
+  the prototype's: 94, 81, 79, 76, 77 ms. That is about 40 ms a refusal; the plan says about 50 (69-83 against
+  128-138). The copy gained five rows, one per prototype run, each `{"type": "refusal", "ts", "role": "girsa-builder",
+  "rule": "piped-check", "session"}` and no word of the command.
+
+## Findings
+
+### MEDIUM 1. The line the refusal teaches drops what comes before the check
+
+The piped-check refusal prints the wrapper's line with the check filled in, "so it is copied, not typed" (the guard's
+comment above `wrapped`). It holds only the check. A `cd` before the check, and a variable the command assigns before
+it, are not in it.
+- **On the record** (`teach2.py` in my scratch: each recorded command the prototype refuses as a piped check or a
+  check-status, the check `wrapped` receives captured, the text before it read): on Mishmeret's, 34 refused, all piped.
+  In 26 a `cd` came before the check and the taught line has none. In 5 the taught line is `bash -c '$P ...'`, where
+  `P` is assigned earlier in the same command and never exported. On the first project's, the prototype refuses 5,202
+  of the recorded commands (5,197 piped, 5 check-status): it drops a `cd` in 3,441 (3,438 and 3) and loses a variable
+  in 631 (630 and 1). These are distinct commands on the record judged by today's guard, not refusals that happened.
+  The classes are teach2.py's reading of the text before the check: a `cd` in it; a `$NAME` assigned in it, not
+  exported, and used inside the taught `bash -c`. Eight sampled cases, four of each, are each classed right. Every
+  taught line passes the guard itself (`teach.py`: 34 of 34 on Mishmeret's, 5,202 of 5,202 on the first project's).
+- **Run.** Two folders, A green and B red. A session in A runs `cd <B> && <venv python> -m pytest -q -p
+  no:cacheprovider 2>&1 | tail -3`; the prototype's guard refuses it. The taught line, run as copied from A, prints `1
+  passed` and `rc=0`, while B's own run is rc 1 (`cd_case.sh`). The variable form, `P=python3; python3 check.py -n 5 --
+  bash -c '$P -c "print(41+1)"'`: `bash: line 1: -c: command not found`, rc 127.
+- **If never fixed:** a role that copies the refusal's line for `cd <worktree> && <check> | tail`, the commonest form
+  on Mishmeret's record, checks the folder its session stands in and can read a pass that is not its worktree's. That
+  folder is the main clone for 15 of the 19 such commands whose folder the record names (21 name none). This is the
+  failure the piece is for.
+- **The fix, tried (R37):** the line is the refused command up to the check, kept as written, then the wrapper's line;
+  and a bare `$NAME` or `${NAME}` is no reason for `bash -c` (the outer shell expands it before the wrapper runs). Tried
+  on Mishmeret's 34 and the first project's 5,202: each passes every Bash rule of the prototype's guard, as the same
+  role at the same folder. In one first-project case the check is not found in the command as written, so the line is
+  the wrapper's alone. Asked with it: a test of each form beside
+  `test_the_piped_and_check_status_refusals_print_the_wrapper_filled_in`, and a mutation that drops the prefix.
+
+### LOW 1. The shim the refusal names is not there, and the text the plan names for it does not run in the first project
+
+The refusal names `<root>/.claude/check.py`. setup_project.py writes it where the pin has `check.py`; the two running
+projects add it "at the pin bump past this ... the shim's text as setup_project.py writes it. Until then the refusal
+names a shim that is not there" (the plan, lines 130-132).
+- **Run.** setup_project.py's `COMMAND_SHIM` for `check`, written into a copy of the first project's layout (its
+  `.mishmeret/mishmeret_shim.py` copied in; it has no `.claude/mishmeret_shim.py`, `ls`): `python3 .claude/check.py -n
+  5 -- true` exits 1, `ModuleNotFoundError: No module named 'mishmeret_shim'`. That project's shims reach their helper
+  through `.mishmeret/` (its `.claude/hooks/role_guard.py`, read).
+- **If never fixed:** in the first project, which holds 1,176 of the 1,393 refusals, each piped-check refusal teaches a
+  line that fails, from the pin bump until its operator writes a shim of its own form.
+- **The fix:** the refusal names the shim where it exists, else the `check.py` beside the guard itself
+  (`os.path.dirname(os.path.abspath(__file__))`). It is in every pin that runs this guard, and it needs no config, so
+  the refusal holds from the pin bump on. The shim stays the stable name for briefs.
+
+### NIT 1. `python3 -I <shim> ...` is not read as the wrapper
+
+`_check_in` looks for `check.py` in the first two words. With `-I`, the habit of this project's measure scripts,
+`python3 -I <shim> -n 5 -- pytest -q | tail -3` and `python3 -I <shim> -n 5 -- pytest -q; git commit -m x` both pass,
+while the same lines without `-I` are refused (probed on the copy). Twelve lines below, the same function already drops
+`-I`, `-u`, `-B` and `-q` after a python: the wrapper's test could do the same. If never fixed: the wrapper run with
+`-I` and piped into `tail`, or followed by a commit on `;`, passes, one more way around that only the sweep sees.
+
+### NIT 2. roles.py's months hold about 202 refusals under `''`
+
+roles.py takes a refusal's month from the first record that holds its tool_result. For some ids that is an
+`api-request-blob` record, which carries no timestamp. Its December column sums to 36; by the user records alone,
+December holds 44. "Still coming: girsa-builder 9 in December's three days" is a floor. No code reads it. If never
+fixed: a month read from roles.py reads low, with 202 of its 562 piped refusals in no month; its totals and its PASSED
+table are unchanged.
+
+### NIT 3. A LOG in a missing folder prints a traceback and exits 1
+
+`python3 check.py ./no/such/dir/x.log -n 3 -- true`: `FileNotFoundError`, rc 1, the same status as a check that ran
+and failed. The `open` sits outside `run_to_log`'s `try`. A usage-style message and rc 2 would tell the two apart.
+If never fixed: a mistyped LOG folder reads as the check's failure under the traceback.
+
+### NOTE 1. `bash -c "<check>"; git commit` passes the check-status rule, on main as well
+
+Main's guard (a `git archive` of main) and the prototype's both let `bash -c "pytest -q"; git commit -m x` through,
+and the prototype lets `<shim> -- bash -c "pytest -q"; git commit -m x` through. This is older than the piece; the
+refusal now teaches the `bash -c` form for a check with shell syntax of its own, so the hole is one more step from a
+taught line. A way around that passes, as the plan's sweep counts them.
+
+### NOTE 2. The row's write reads the whole record and uses none of it
+
+`refusal_event` calls `board._append(lambda events: {...})`; the lambda ignores `events`. `_append` reads and parses
+the whole record under its lock first. The architect timed that read and parse at 40-51 ms; the hook's difference
+timed above is about 40 ms; and it grows with the record. An
+append of the one line under the same lock, with `_append`'s care for a cut-off last line, would not. The plan names
+the cost; this is a choice, not a fault.
+
+## The design answers, folded in (read at 14:31, after the read above)
+
+**mishmeret-architect** (notes/design/check-wrapper-2026-12-03.md, main d30e22a, `shasum` the same at main): conditions
+1-6, each met in the prototype as read and run:
+- 1, LOG optional: the refusal's line names none; w8 is its mutation.
+- 2, one function: `run_gate` and `commit --tests` call `check.run_to_log` through `land.run_pytest`; w7 is its
+  mutation.
+- 3, the Board's own row, none without the Board, a fault never changing the refusal: g7, g10 and g11.
+- 4, the tag at one place, `untagged` kept: the test over role_guard.py's strings, g9.
+- 5, the way around seen only by the sweep: the README's last paragraph names roles.py.
+- 6, the write timed: the plan's line 115, re-timed above.
+
+Nothing in it touches MEDIUM 1, LOW 1 or the NITs. Two points meet them:
+- **MEDIUM 1** comes with the filled-in line. The architect's "What exists" quotes the old refusal's advice, unfilled:
+  "`<check> > log 2>&1; echo \"rc=$?\"; tail log`". A role then rewrote its own command and kept its `cd`. Filling the
+  line in is condition 1's reason ("no path for the role to choose"); the prefix kept fixes MEDIUM 1 without giving
+  that up.
+- **LOW 1**: (1)'s "It reaches every role and runner from any folder" holds where the shim runs. In the first project
+  it does not yet, and the plan's named text for it does not run there.
+
+Its "Still coming: 29 piped refusals in December's first three days" is summed from roles.out's December column, the
+floor of NIT 2.
+
+**girsa-ui-steward's look**: its answer to #4662, sent live to mishmeret-builder (its session's SendMessage at
+13:42:11 local, read in its transcript; its log line beside it). It is advice: "The decision is the reviewer's or
+Mishmeret's." The prototype follows each of its points:
+- one more muted `.tele` in the corner's head, "N refused today";
+- the week and the most frequent rule on hover, plain words first and the tag after;
+- nothing at 0, and no color;
+- a session with no role on the cornerless line, with no list of its own.
+Plain words exist for five tags of the 39 (`REFUSED_WORDS`: piped-check, check-status, main-tree, push,
+time-ahead); any other shows its tag alone, tmux's (57 on the record) and in-place's (30) among them.
+The page has not been seen in a browser, as the plan says. Its look is not this role's to judge. One thing for the
+look at the build: `.tele` is `flex:1 1 0`, so a second `.tele` in a head with a session's telemetry splits the width
+between them.
+
+## DON'T REINVENT THE WHEEL (R5)
+
+- **Run to a log:** searched `stderr=subprocess.STDOUT` and `NamedTemporaryFile` over `mishmeret/` and the shims: the
+  one other runner was `land.py`'s `run_gate`, now folded into `check.run_to_log` with `commit --tests`. The other
+  `NamedTemporaryFile` (land.py's commit message) writes text, not a run. No finding.
+- **A file's last lines:** `check.tail` beside `role_usage.tail_records`, which reads a transcript's last bytes as
+  records, not lines. No finding.
+- **The Board's row:** through `board._append`, the record's one writer. No finding (NOTE 2 is about its cost).
+- **The python flags `_check_in` already drops:** NIT 1.

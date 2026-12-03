@@ -3,6 +3,22 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V30.** 2026-12-03 15:01 - the check wrapper's plan review, once, on mishmeret-builder's message #39 (14:15):
+  notes/PLAN-CHECK-WRAPPER.md at `builder-check-wrapper` dba43a1 and its uncommitted prototype (diff sha1
+  72a62b4b3e75, unchanged through 15:01). READY ONCE REVISED: MEDIUM 1, LOW 1, NIT 1-3, NOTE 1-2
+  (notes/reviews/check-wrapper-2026-12-03.md). Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+  - Under mishmeret-review, loaded when the check started. My read was written at 14:30, then the architect's answer
+    (d30e22a) and girsa-ui-steward's look (its session's SendMessage, 13:42:11 local) were read at 14:31. d30e22a's
+    commit subject was in the session's opening `git log`, before my read (R59), and is said in the review.
+  - Re-run on a copy: the case (1,393 refusals, 566 piped); the suite 261 passed; w1-w8 and g1-g14 RED; rule 45 0/0/0
+    on 194,316 and 6,576 triples, untagged 0; the write about 40 ms a refusal.
+  - MEDIUM 1, run: the taught line drops a `cd` (Mishmeret's record: 26 of 34; the first project's: 3,441 of 5,202) and
+    variables (5; 631). Copied from a green folder, it gave rc=0 while the red folder meant gave rc 1. The fix tried,
+    the command's start kept and no `bash -c` for a bare `$NAME`, passes every Bash rule on all 5,236.
+  - LOW 1, run: setup_project.py's shim text exits 1 in the first project's layout (no `.claude/mishmeret_shim.py`).
+  - Scratch `cw/` in this session's scratchpad (copies, rule 45's extracts and decisions, the probes, a copy of the
+    first project's board.jsonl): private, deleted at the session's finish.
+
 - **V29.** 2026-12-03 13:34 - mishmeret-operator's message #38: Mishmeret's own pin 9e28def -> 93798aa, branch
   `own-pin-93798aa` 2d6dc76, one line, on the reviewer's "move pin" (Board #16). Answered READY TO LAND, no findings,
   by SendMessage.
