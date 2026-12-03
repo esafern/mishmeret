@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
+
+- STARTED BY THE WATCH 50 s after O05 exited (next.log 15:54:02, "the watch: started in %6 (#12 answered)"), with no
+  new work: Board #12 (O05's push question) was answered 2026-12-02 23:23:40, during O05. A WATCH BUG, found, not
+  fixed (Mishmeret's code is mishmeret-builder's; not sent - a Board message would start the builder under the hold):
+  `_new_work` (mishmeret/board.py:711-725, main 383e4dc) counts an answer to the role's item written after its last
+  start row as new work, and never looks at the end row after it. O05's start is the record's line 294, #12's answer
+  line 302, O05's end line 502; the /clear session between (lines 503-504) is left out as empty by `session_rows`, so
+  the last start was O05's. So any on-call role whose item is answered while its session runs is started again once
+  after that session finishes - its start reads paid for no work. Not again for this role: this session's start (line
+  505) follows every answer. The fix is likely to count from the later of the last start and its session's end; not
+  measured.
+- The reviewer's one request, "finish": this finish. Inbox 0 at start and finish; no message sent; nothing pushed,
+  pinned or landed; scratchpad empty; no background task.
+
 ## O05. The fifth session, 2026-12-02 23:07 to 2026-12-03 15:51
 
 - STARTED BY HAND by the reviewer: the watch had not started this role with the builder and the verifier (22:46-22:47).

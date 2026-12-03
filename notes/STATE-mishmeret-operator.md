@@ -2,15 +2,19 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-03 15:51, at O05's finish)
+## Now (2026-12-03 16:02, at O06's finish)
+
+- O06 (from 15:54) was started by the watch for no new work: an answer handled in O05 (#12) woke it after O05's
+  exit. The watch bug is in the log's O06 (mishmeret/board.py:711 `_new_work` ignores the session's end); for
+  mishmeret-builder after the hold, not sent (a message would start it). Nothing else changed in O06.
 
 - ALL MISHMERET WORK HELD on the reviewer's word: "can we hold pending work here" (the 7-day budget at 89%, resetting
   Sun 15:00; messages #41-#43), then "finish all sessions when ready to end in a clean state". The builder, verifier and
   architect finished and exited 15:50-15:51 (next.log); this session finishes after them. Work resumes on the
   reviewer's word only.
-- origin main 5a97bb9 (this role's push on the reviewer's "push", by the scanned sha, read back by fetch). main is 8
-  ahead with this state's commit: notes only (the verifier's check-wrapper review 2bba018, the roles' finishes, this
-  role's state) - not pushed, not yet put to the reviewer.
+- origin main 5a97bb9 (this role's push on the reviewer's "push", by the scanned sha, read back by fetch). main is 9
+  ahead with this state's commit (not fetched since O05): notes only (the verifier's check-wrapper review 2bba018,
+  the roles' finishes, this role's state and log) - not pushed; said to the reviewer in O06's pane, not on the Board.
 - A push by this role passes Claude Code's permission check when the reviewer has typed "push" in this pane; after a
   Board answer alone it was refused, and the reviewer ran `! git -C ~/work/mishmeret push origin main`.
 - Mishmeret's own pin: 93798aa (main ed1e149): the land.py release fix, the favicon's address, the shipped skills'
@@ -51,3 +55,4 @@ no-tmux (#6): HELD ("hold no-tmux - budget is low"). A landing does not wake the
 2. The push of main past 5a97bb9, on the reviewer's "push": scan, then by the scanned sha.
 3. At each landing: the new head's pin at once; girsa-operator told what it brings.
 4. With the reviewer: the normalizer's three steps, and whether girsa-operator is sent 93798aa as its target pin.
+5. On resuming: send mishmeret-builder the watch bug (the log's O06), and ask the reviewer when it goes in the order.
