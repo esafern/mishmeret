@@ -47,15 +47,15 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - Each project's `projects` entry (step 4's channel); step 5's second half - the first project's config moving
   ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record newly refused).
 - The normalizer's steps for the skills (message #22's (3), to mishmeret-operator): its own reviewer's word.
-- Whether Mishmeret's verifier's brief points to mishmeret-review (its owner's, the reviewer's; put to mishmeret-operator in #35).
+- Whether mishmeret-verifier's brief points to mishmeret-review (asked in #35).
 
 ## The scratch
 
-- 12-03's two sessions (`<scratch root>/-Users-<user>-work-mishmeret/0852f4ff-...` and `f7ef4dab-...`): ALL
-  DISPOSABLE (the measure's scripts are in notes/review-skill/).
+- 12-03's (`<scratch root>/-Users-<user>-work-mishmeret/0852f4ff-...`, `f7ef4dab-...`): disposable once the check
+  wrapper lands (f7ef4dab's r45/, gm/ hold its measure).
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/,
   probe/, mut7/run.py, r45s5/, bg/ (no-tmux's).
-- The worktree's untracked *.out, claude-*.csv (11-19): not this role's, left.
+- The worktree's untracked *.out, claude-*.csv: not this role's, left.
 
 ## Open
 
@@ -72,7 +72,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The guard-measure skill is the operator's lane. The Board's `--waiting-for` takes this config's roles alone.
   setup_project.py writes no finish parts. At the next touch: mishmeret-landing's SKILL.md line 8; role_usage.py :3,
   :28, role_sessions.py :9 (claude_projects); role_usage.py takes `--help` as its day.
-- land.py: a stop's signal during the release unmeasured (its test replaces `board()`).
+- land.py: a stop's signal during the release unmeasured.
 - link_skills.py: a crash leaves `.<skill>.<pid>.tmp`, which the ignore line does not cover (mishmeret-verifier).
-- Not measured: pi and the skills on Windows and Linux; the night and morning runs as changed (stubs only). A `!`
-  command bypasses the hook. A required config key cannot be added or renamed (M05).
+- Not measured: pi, the skills on Windows, Linux; the night and morning runs as changed. A `!` command bypasses the
+  hook. A required config key cannot be added or renamed (M05).
