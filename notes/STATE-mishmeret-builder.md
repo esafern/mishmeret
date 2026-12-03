@@ -17,8 +17,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
   measured (0999561); design taken (#37 d30e22a; #4662). mishmeret-verifier's plan review (5a97bb9) taken in one
-  round; the build COMMITTED cdfcdd5 (suite 262; w1-w9, g1-g19 RED; rule 45 no change). With mishmeret-verifier for
-  its check at that commit. Then: land --plan, tell mishmeret-operator and girsa-operator.
+  round; the build COMMITTED cdfcdd5 (suite 262; w1-w9, g1-g19 RED; rule 45 no change). Its check asked of
+  mishmeret-verifier (#40) before the HOLD. HOLD (#41, the reviewer, 12-03 15:41): nothing new; resume on the
+  reviewer's word alone - then read #40's answer, fix in one round, land --plan, tell both operators.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
   (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
 
@@ -54,7 +55,6 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   wrapper lands (f7ef4dab's r45/, gm/ hold its measure).
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/,
   probe/, mut7/run.py, r45s5/, bg/ (no-tmux's).
-- The worktree's untracked *.out, claude-*.csv: not this role's, left.
 
 ## Open
 
@@ -75,3 +75,5 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - link_skills.py: a crash leaves `.<skill>.<pid>.tmp`, which the ignore line does not cover (mishmeret-verifier).
 - Not measured: pi, the skills on Windows, Linux; the night and morning runs as changed. A `!` command bypasses the
   hook. A required config key cannot be added or renamed (M05).
+
+The session is ready to clear.
