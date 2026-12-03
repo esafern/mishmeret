@@ -16,6 +16,12 @@ M39. **[2026-12-03, mishmeret-review, its second part: the shipped review proced
     * COMMITTED the plan 6f194c7. SENT mishmeret-architect the design question (Board message #27 and SendMessage:
       NEEDS the landing part; the served-page section without a key) and girsa-verifier its agreed read before
       mishmeret-verifier's (SendMessage: general forms, the sort, the mapping). mishmeret-verifier's review waits on it.
+    * **[09:55-10:01]** girsa-verifier's read (message #28): the mapping right; nine changes to general forms, all
+      taken; R23's move not taken (one id per line). mishmeret-architect's answer to #27 (notes/design/
+      review-skill-2026-12-03.md, main b3f59dc): NEEDS (), not the landing part - #346's "else whoever is asked" and
+      its AFTER A (the normalizer gets the general half), read on the first project's Board; the land.py rules named on
+      one line, tested (R11 added to its 10); the server section opened by the change. All taken. Coverage rc 0; eight
+      mutations each RED; the suite 251 passed. The plan revised.
 
 M38. **[2026-12-02/03, mishmeret-review, its first part: the shipped skills reach every start (notes/PLAN-SKILLS-REACH.md)]**
     * **[23:56-00:14]** SENT girsa-verifier: where its sort of the review rules is, the numbers, the four lines. ITS

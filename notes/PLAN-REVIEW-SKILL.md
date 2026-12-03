@@ -8,50 +8,56 @@ The reviewer's "girsa did the review skill - now you do it" (2026-12-03, relayed
 ## The case
 
 - The first project's verifier runs its `/review` today (`.claude/skills/review/SKILL.md`, its commit ed059eae0, 101
-  lines; read 2026-12-03, read-only). Its line 10 says the general procedure waits for this skill: "Until it ships, the
-  general rules stay in `roles/girsa-verifier.md` (WHAT IS YOURS, LEARNT); then they move there, Girsa's numbers mapped
-  to its own in a table here."
+  lines; read 2026-12-03, read-only). Its lines 11-13 say the general procedure waits for this skill: "Until it ships,
+  the general rules stay in `roles/girsa-verifier.md` (WHAT IS YOURS, LEARNT); then they move there, Girsa's numbers
+  mapped to its own in a table here."
 - Those general rules are 60 lines of that role file - 7 WHAT IS YOURS bullets and 53 LEARNT lines (the measure below
   counts them) - plus 3 lines its `/review` holds with general forms (its 89, 90, 92). girsa-verifier's sort (its log,
   the 23:51-00:03 entry of 2026-12-03, "mishmeret-builder's mishmeret-review: my sort, the numbers"): its 19 Girsa-only
-  entries moved to its `/review`, the rest general; the shipped skill numbers its own, the first project maps to them;
-  91 general, 89, 90 and 92 general forms, 93 and 94 the first project's.
+  entries moved to its `/review`, the rest general; the shipped skill numbers its own, the first project maps to them.
+- #346's AFTER A (the first project's Board, read 2026-12-03): "The citation normalizer gets the general half once its
+  starts carry the shipped skills" - a guard-only project, no landing part.
 - Mishmeret's own verifier has the short form in its brief (notes/BRIEF-mishmeret-verifier.md, THE PLAN'S REVIEW and
   THE BUILD'S CHECK) and no procedure beyond it.
 
 ## Files
 
 - `mishmeret/skills/mishmeret-review/SKILL.md` (new, 63 rules R1-R63).
-- `mishmeret/link_skills.py`: `NEEDS` gains `"mishmeret-review": ("landing",)`.
-- `tests/test_shipped_skills.py`: the shipped names; a new test, every lesson a shipped skill cites is a name
-  `LESSONS.md` has, and none is cited by a number. `tests/test_sessions.py`: the shipped names in two places; the pi
-  line's count of `--skill` read from the folder, not written as a number.
+- `mishmeret/link_skills.py`: `NEEDS` gains `"mishmeret-review": ()`.
+- `tests/test_shipped_skills.py`: the shipped names; a guard-only config takes push-and-pin and review; two new tests -
+  every lesson a shipped skill cites is a name `LESSONS.md` has, none by a number; and every review rule naming
+  `land.py` or a gate is on the skill's line of rules that hold only with `land.py`, which names no other id.
+  `tests/test_sessions.py`: the shipped names in two places; the pi line's count of `--skill` read from the folder.
+  `tests/test_setup_project.py`: a guard-only project's start links and pi line carry review too.
 - `README.md`: the skills section (five skills; review's part).
 
-## The design
+## The design (mishmeret-architect's notes/design/review-skill-2026-12-03.md, main b3f59dc, folded in)
 
-1. WHO RUNS IT (the first project's #346 condition 2: no new required config key). The verifier is the role
-   `land.verifier` names. Typed in another role's pane, the skill says to send that role a REQUEST - `board.py send`
-   where the project has the Board, then the live message - and stop. So its `NEEDS` is the landing part: a project
-   without one names no verifier, and is not handed the skill. A guard-only project (the normalizer) still takes
-   push-and-pin alone.
-2. A PROJECT THAT SERVES PAGES (condition 3). The two rules about load and visitors' paths (R52, R53) stand in a
-   section the skill opens with "a project without one skips this section". No config key: whether a project has a
-   server of its own is not one today (`land.server` is the review server's load list, the first project's alone), and
-   adding one for two rules is a field nobody else reads.
-3. LESSONS BY NAME (condition 4). A lesson is cited in bold capitals, as `LESSONS.md` names it; the new test fails on a
+1. WHO RUNS IT, AND WHERE IT IS LINKED (#346 condition 2: no new required config key). The verifier is the role
+   `land.verifier` names, else the role the reviewer asks - #346's own words, "else whoever is asked". Typed in another
+   role's pane, the skill sends that role a REQUEST - `board.py send` where the project has the Board, then the live
+   message - and stops. Its `NEEDS` is no part, so the normalizer takes it, as #346's AFTER A says. 11 rules name
+   `land.py`, its gate or a landing by it (R2, R11, R12, R22, R23, R29, R35, R42, R50, R57, R58); one line above the
+   procedure says they hold where the project lands through `land.py`, and a test reads that line against every rule
+   naming `land.py` or a gate. (My first answer, the landing part, is withdrawn: it would have given the normalizer no
+   skill, against #346 A.) The architect's list had 10; R11 is added ("its own gate on that commit").
+2. A CHANGE TO A SERVER (#346 condition 3). The two rules about load and visitors' paths (R52, R53) stand in a section
+   opened by the change: "a change to a server's code or to what it serves (a route, a handler, a page, a file a request
+   reads) - the Board's server too; a change that touches none skips this section". No config key. (My first answer,
+   "a project without a server skips it", tested a proxy: Mishmeret names no `land.server`, yet `board_server.py` is a
+   threading server whose routes take a visitor's input, in every project with a Board.)
+3. LESSONS BY NAME (#346 condition 4). A lesson is cited in bold capitals, as `LESSONS.md` names it; a test fails on a
    name `LESSONS.md` lacks and on "Lesson N". The first project's "Lesson 63, THE PROBE CALLS THE SERVED PATH" is not in
-   Mishmeret's `LESSONS.md`: R27 says the rule in words instead.
+   Mishmeret's `LESSONS.md`: R27 says the rule in words.
 4. NUMBERS. The skill's own ids, R1-R63, never reused; the first project's `/review` maps its numbers to them (its
-   table, girsa-verifier's to write; the mapping below is the source). Each first-project line keeps its own R-id, so
-   the table is one line to one id.
-5. GENERAL FORMS. Each rule is the first project's line without its particulars: its file paths, its books, its page
-   and its scripts go (each project's own skill names its own); Mishmeret's names stay where they are Mishmeret's
-   (`land.py gate --tree`, `MISHMERET_CONFIG_BY_SHIM`, `role_guard.py`'s main). Changed in substance, said: R33 reads
-   "every rule `role_guard.py`'s main runs for that tool, read from main" where the first project listed five
-   functions (main runs six for Bash, `inplace_refusal` added since: role_guard.py:2059-2061 at main eeef706); R50's
-   older-worktree landing is said as what it does, the first project's script left to its skill; R63 keeps "the
-   project's own limit" where the first project's is 400k tokens.
+   table, girsa-verifier's to write; the mapping below is the source). Each first-project line keeps its own R-id.
+5. GENERAL FORMS. Each rule is the first project's line without its particulars (its paths, its books, its page, its
+   scripts - each project's own skill names its own); Mishmeret's names stay where they are Mishmeret's. Changed in
+   substance, said: R33 reads every rule `role_guard.py`'s `main()` runs for the tool, "read from its `main()` at the
+   pinned commit", where the first project listed five (six run for Bash: role_guard.py:2059-2061 at main eeef706);
+   R42's "an Apply" (a run that rewrites the first project's books) is "a run that rewrites the data"; R50's
+   older-worktree landing is said as what it does; R63 keeps "the project's own limit" where the first project's is
+   400k tokens.
 
 ## The mapping (the first project's line -> R-id)
 
@@ -66,32 +72,53 @@ R35; (1, 58) R36; (3, 15, 52) R37; (26) R38; (27) R39; (35, 69) R40; (60) R41; (
 (68) marked rows R44; (70) R45; (71) R46; (72) R47; (85) R48; (83) R49; (23, 24, 43) R50; (14) R51; (91) R55; (13, 40)
 R56; (33) R57; (50) R58; (67) the other half R59; (63) a note at the next touch R60; (20) R61; (81) R62; (42) R63.
 
-Its `/review`'s general forms: (89) R52; (92) R53; (90) R54. Its 93 and 94 stay its own.
+Its `/review`'s general forms: (89) R52; (92) R53; (90) R54. Its 94 stays its own (93 was taken out on 2026-12-03).
+What the general forms leave out (R2's soak and chains, R6's measure script, R22's live ledger, R35's run on the book,
+R42's served row, R58's `known-good`) stays in its `/review` - girsa-verifier's side.
+
+## The reviews of the plan
+
+girsa-verifier's read (Mishmeret's message #28; its record in its worktree,
+design-study/step5-verification/mishmeret-review-mapping-2026-12-03/READ.md): the mapping right, line by line; no
+line filed general that is its project's. Every change it found, taken: R42 "a run that rewrites the data"; R2 no
+longer adds "the builder's mutations re-run" (R35 re-runs a red an owner reports); R3 keeps "a small piece ... gets
+one review"; R13 keeps "against the queue that owns it"; R62 keeps (81)'s scope - Mishmeret's pieces are Mishmeret's
+verifier's, the project's own pin bump and config change stay its own verifier's; R5 keeps "performs an action
+existing code could perform"; R26 keeps "its panes a profile-less shell, the stubs first"; R63 keeps "with nothing
+queued, that the session stays open"; R33 "its `main()` at the pinned commit"; the stale 93. Not taken: R23's first
+sentence moved under the server section - each first-project line keeps one id, and the sentence binds only where a
+measure runs against a server anyway.
+
+mishmeret-architect's answer to #27 (above, Design 1-2): conditions 1-4 and 6 taken; 5 (the reviewer's word if 1 were
+refused) not needed.
 
 ## The measure (run on the prototype, 2026-12-03)
 
 `coverage.py` (this role's scratchpad, `rv/`): reads the first project's role file and `/review` read-only, and the
 prototype's skill; every LEARNT line (by its number group, a repeated group by its order) and every WHAT IS YOURS
-bullet maps to exactly one R-id, every R-id of the skill is mapped once. Run: 53 LEARNT lines, 7 bullets, 60 mapped,
-3 architect lines; nothing unmapped, nothing mapped twice, 63 R-ids each mapped - rc 0. With one mapping removed
-("70"): rc 1, `unmapped: ['70']`, R45 unmapped.
+bullet maps to exactly one R-id, every R-id of the skill is mapped once. Run after both reviews: 53 LEARNT lines, 7
+bullets, 60 mapped, 3 architect lines; nothing unmapped, nothing mapped twice, 63 R-ids each mapped - rc 0. With one
+mapping removed ("70"): rc 1, `unmapped: ['70']`, R45 unmapped.
 
-Mutations, each alone on an APFS copy, `tests/test_shipped_skills.py` run, each RED on the test named:
-m1 the lesson check returns nothing - the new test (its own wrong cases); m2 "Lesson 60" in the skill - the new test;
-m3 an unknown lesson name - the new test; m4 review needs no part - the linking test (a guard-only config takes it);
-m5 review out of `NEEDS` - the linking test (the table against the folders); m6 a `land.py` option the script lacks -
-the drift test. The suite: 250 passed.
+Mutations, each alone on an APFS copy, `tests/test_shipped_skills.py` run, each RED on the test named: m1 the lesson
+check returns nothing - the lessons test (its own wrong cases); m2 "Lesson 60" in the skill - the lessons test; m3 an
+unknown lesson name - the lessons test; m4 review needs the landing part - the linking test (a guard-only config no
+longer takes it); m5 review out of `NEEDS` - the linking test (the table against the folders); m6 a `land.py` option
+the script lacks - the drift test; m7 R11 off the `land.py` line - the line's test, `['11']`; m8 the line's check
+returns nothing - the line's test (its own wrong cases). The suite: 251 passed.
 
 ## Its costs
 
-- The skill is 63 rules, 175 lines, read when a check starts, not at a session's start.
-- A project without the landing part gets no review skill, even with a verifier role of its own.
+- The skill is 63 rules, 183 lines, read when a check starts, not at a session's start.
+- A guard-only project's roles now get two shipped skills; its verifier, where it has one, reads 11 rules that do not
+  apply to it, each named.
 - Two sources, until the first project's side lands: its role file keeps the general rules until girsa-verifier moves
-  them out and writes its table (its side, at its pin bump); Mishmeret's verifier's brief keeps its short form.
+  them out and writes its table (at its pin bump); Mishmeret's verifier's brief keeps its short form.
 - Not measured: a session reading the skill (it is text; the linking is 6c22d2a's, measured there).
 
 ## When it is done
 
 Landed; the first project's pin past it and its `/review`'s table and role file changed by girsa-verifier; Mishmeret's
-own pin past it, so mishmeret-verifier's start links it. Whether Mishmeret's verifier's brief points to the skill is
-for that brief's owner and the reviewer - asked, not done here.
+own pin past it, so mishmeret-verifier's start links it; the normalizer's pin past it (its operator's, its reviewer's
+word). Whether Mishmeret's verifier's brief points to the skill is for that brief's owner and the reviewer - asked, not
+done here.
