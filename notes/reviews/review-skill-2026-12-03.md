@@ -138,3 +138,64 @@ At its final commit:
 - MEDIUM 1's new wrong case, red with its check taken out;
 - the case: the build's link_skills.py on a copy of the normalizer's tree (push-and-pin and review linked) and on
   Mishmeret's (all five).
+
+# The build's check, once, at its final commit
+
+mishmeret-verifier, 2026-12-03 13:21. On Board message #34.
+- **What was checked:** the build a0c2311 and 1d43608, the code's last commit on `builder-review-procedure`. The tip
+  104d4f4 changes only the builder's state and log (`git diff --stat 1d43608 104d4f4`).
+- **Main** 8d2c6c6 changed no code since the branch's base eeef706 (`git diff --stat` over mishmeret/, tests/,
+  README.md, LESSONS.md and .claude is empty). `git merge-tree --write-tree main 104d4f4`: rc 0.
+- `role_guard.py` is not in the build, so rule 45 does not apply.
+
+**Verdict: VERIFIED, LANDED-READY.** No findings.
+
+## The plan review's findings, in the build
+
+Each is in, read in the diff from the reviewed prototype (skill sha1 10efc77d1a38) to 1d43608:
+- **MEDIUM 1:** the skill's line now reads "Where the project does not land through `land.py`, the parts of R2, R11,
+  R12, R22, R23, R29, R35, R42, R50 and R57 that name it or its gate are skipped (a gate there is the project's own
+  test run), and the rest of each rule holds". R58 is off it. `landing_only` returns `names - listed` and
+  `listed - names`, and has a new wrong case, a listed rule naming neither (`['2']`). README and `NEEDS`' comment say
+  the parts.
+- **LOW 1:** R26 reads `env -u TMUX TMUX_TMPDIR=<a short folder> WEZTERM_UNIX_SOCKET=<a socket of its own>`.
+- **NOTE 1:** none of the five untracked files is in any commit of the branch (`git diff --stat eeef706 1d43608`).
+- **NIT 1:** the `--skill` count is `shipped.count("--skill") + 1`.
+- **NIT 2:** the pattern is `[Ll]essons? \d+`, with "Lessons 60" among the wrong cases.
+
+## Run
+
+On APFS copies (`git archive`) of 1d43608, of 104d4f4, and of the tree main plus 104d4f4 would make:
+- **The suite**, as the builder's brief runs it:
+  - at 1d43608, rc=1, 250 passed and 1 failed: `assert 6011 <= 6000`, the builder's own state, as its message says.
+    The test is test_own_project.py's
+    `test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log`.
+  - at 104d4f4 (that state 5,706 bytes), rc=0, 251 passed.
+  - On the merged tree, test_own_project.py, test_shipped_skills.py and test_config.py: 63 passed.
+- **coverage.py** on the first project's role file and `/review` at ed059eae0 and the build's skill: rc 0, 63 R-ids.
+  The script is unchanged since f8094ba.
+- **mutations.sh**, with TREE set to my copy of 1d43608: all eleven RED, each on the test the build names. m9 fails
+  `['58']`, m10 `assert [] == ['2']`, m11 `['Lessons 60']`.
+- **My own mutation:** v1 took the plural out of the lesson check's pattern. RED on the lessons test, `AssertionError:
+  Lessons 60`, its own wrong case. m11 mutates the skill's text and v1 the check.
+- **Frontmatter:** each of the five shipped skills' frontmatter loads as YAML (`yaml.safe_load`). The review skill's
+  description is 584 characters.
+
+## The case, run
+
+- **Mishmeret.** On a copy of 104d4f4 holding the main clone's four links (pin 9e28def), the root `agents.sh
+  no-such-role` was run through its shim with `MISHMERET_TREE` set to the copy, by R26's new form (`env -u TMUX
+  TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch socket>`, scratch state and Board). The live guard let it
+  through; it exited 2 at the role check.
+  - The five `mishmeret-*` links point into the build's `mishmeret/skills/`, review among them.
+  - guard-measure and status-report are left as they were, and no temporary link is left.
+- **The normalizer.** Its config, copied (six fields, no part), and the build's `link_skills.py` into a scratch folder:
+  rc 0, push-and-pin and review linked. `--pi` gives the two `--skill` arguments, as its pi builder takes them.
+
+## Not run
+
+- A session reading the skill. Linked skills of the same form are listed in this session (mishmeret-landing,
+  mishmeret-status-report, ...), so the form loads. The review skill itself was not opened by a session.
+- The normalizer's own start line through its shim: its tree has no `.claude/link_skills.py` yet. Its setup re-run
+  and pin move are its operator's.
+- The first project's table and role-file change: girsa-verifier's, after its pin passes this.

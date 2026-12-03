@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V27.** 2026-12-03 13:21 - the review skill's build check, once, on Board message #34 (13:15): a0c2311 and
+  1d43608 on `builder-review-procedure`, the tip 104d4f4 notes only. VERIFIED, LANDED-READY, no findings
+  (notes/reviews/review-skill-2026-12-03.md, its second part). Every plan-review finding is in.
+  - The suite: 1d43608 rc=1 (the builder's state at 6,011 bytes, as it said), 104d4f4 rc=0, 251 passed; the merged
+    tree's three notes-reading files 63 passed. coverage rc 0; eleven mutations RED; my v1 RED.
+  - The case: Mishmeret's root agents.sh through its shim with MISHMERET_TREE at the build, by R26's new form, let
+    through by the live guard: five links. The normalizer's config: push-and-pin and review, and their pi line.
+
 - **V26.** 2026-12-03 13:07 - the review-skill plan (notes/PLAN-REVIEW-SKILL.md, mishmeret-review part 2), its review
   once, on Board message #29 (10:01:36) and the builder's addendum: at `builder-review-procedure` f8094ba, with the
   builder's uncommitted prototype (diff sha1 308944872e58, skill sha1 10efc77d1a38). READY ONCE REVISED, MEDIUM 1,

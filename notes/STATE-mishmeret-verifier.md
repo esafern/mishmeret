@@ -12,7 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lane-range piece: plan READY (V06), build VERIFIED, LANDED-READY at `builder-lane-range` 7ab6929 (V07;
   notes/reviews/lane-range-2026-12-01.md). The check is done. The piece is on main 6828805, its lane check and test
   the same as 7ab6929's.
-- This role's notes through V25 are on main (d9db12c); V26 lands with its review. This role lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V26 are on main (6fd24e3); V27 lands with the build's check. This role lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, which is on its own branch.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
@@ -23,10 +23,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. mishmeret-review part 2, the review skill (notes/PLAN-REVIEW-SKILL.md): the plan READY ONCE REVISED at
-   `builder-review-procedure` f8094ba (V26, notes/reviews/review-skill-2026-12-03.md: MEDIUM 1, LOW 1, NOTE 1,
-   NIT 1-2). Next: its build's check once, at its final commit, as the review's last section says. A revision that
-   changes only the skill's text and its test is read at the build.
+1. mishmeret-review part 2, the review skill (notes/PLAN-REVIEW-SKILL.md): the plan READY ONCE REVISED at f8094ba
+   (V26); the build VERIFIED, LANDED-READY at `builder-review-procedure` 1d43608, tip 104d4f4 notes only (V27;
+   notes/reviews/review-skill-2026-12-03.md). The check is done. Its landing is the builder's; the pin moves and the
+   first project's table are their owners'.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -59,13 +59,14 @@ Done in earlier sessions: live-elsewhere (V08-V10) and the favicon (V12-V13), ea
 - V25's `op/` in this session's scratchpad: three copies of 2aa97df (`tree` and `tree2` relinked, `tree2` with a
   made-up grant), scratch state, Board and tmux folders, `suite.log`. Deleted at the session's finish.
 - V26's `rs/` in the same scratchpad: the prototype's copy `proto/`, its diff, the mutations' copy and logs `mut/`,
-  the first project's two files at ed059eae0, `own-read.md`. Deleted at the session's finish.
+  the first project's two files at ed059eae0, `own-read.md`. V27's `bc/`: copies of 1d43608, 104d4f4 and the merged
+  tree, the mutations' copy and logs, `v1.sh`, the normalizer's copied config. Deleted at the session's finish.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then Next 1's build, or Next 2's revised plan, whichever the builder sends.
+- First: the inbox. Then the builder's next plan (its state orders the check wrapper next), or Next 2's revised plan.
 
 The session is ready to clear and exit.
