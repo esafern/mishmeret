@@ -308,14 +308,17 @@ done.
 
 ## Skills shipped to every project
 
-`mishmeret/skills/` holds four Claude Code skills, Mishmeret's general procedures, pinned with the code they describe:
-`mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions` and `mishmeret-push-and-pin`. Before each start
+`mishmeret/skills/` holds five Claude Code skills, Mishmeret's general procedures, pinned with the code they describe:
+`mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions`, `mishmeret-push-and-pin` and `mishmeret-review`
+(notes/PLAN-REVIEW-SKILL.md: the verifier's check, its rules numbered R1, R2 ..., run by the role `land.verifier`
+names, else the one the reviewer asks - typed elsewhere, it sends that role a REQUEST; where a project does not land
+through `land.py`, the parts of the rules naming it or its gate are skipped and the rest holds; a project's own review skill maps its numbers to these, and lessons are cited by name). Before each start
 `link_skills.py` (notes/PLAN-SKILLS-REACH.md) links each skill whose config parts the project has into the
 `.claude/skills/` of the folder the session starts in, from the pin, so a pin bump moves them at the next start:
 `agents.sh` runs it for the main clone, and each start line `setup_project.py` prints runs it first through the
 project's shim, `.claude/link_skills.py`. Its table names each skill's parts: landing the landing part, sessions the
-sessions part, status-report the board, sizes and start_reads parts, push-and-pin none - so a guard-only project gets
-push-and-pin alone. It replaces or removes only a link - one to a skill the pin no longer ships, or whose parts the
+sessions part, status-report the board, sizes and start_reads parts, push-and-pin and review none - so a guard-only
+project gets those two. It replaces or removes only a link - one to a skill the pin no longer ships, or whose parts the
 config lacks, is removed - and never a file or folder of the project's own; a fault is said and the start goes on. The
 links hold this machine's path and are not committed: the project's `.gitignore` lists `.claude/skills/mishmeret-*`,
 below any line that un-ignores the folder (setup_project.py adds the line). A role run by pi gets the same skills by

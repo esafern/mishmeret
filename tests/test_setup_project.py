@@ -138,11 +138,13 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
     assert lines[5] == f"cd {root} && python3 .claude/hooks/ref_hook.py --install", lines
     # --name, as agents.sh starts one; each Claude Code start links the shipped skills first, from the pin, and a pi
-    # start names them - a guard-only config takes push-and-pin alone (notes/PLAN-SKILLS-REACH.md)
+    # start names them - a guard-only config takes push-and-pin and review (notes/PLAN-SKILLS-REACH.md,
+    # notes/PLAN-REVIEW-SKILL.md)
     assert lines[6:] == [f"cd {root} && {{ python3 .claude/link_skills.py; claude --agent ex-operator --name ex-operator; }}",
                          f"cd {tmp_path / 'book-builder'} && {{ python3 .claude/link_skills.py; claude --agent ex-builder "
                          "--name ex-builder; }", f"cd {pi_tree} && pi --no-extensions --name ex-pi --role ex-pi -e "
-                         f"{pin}/mishmeret/pi_guard.ts --skill {pin}/mishmeret/skills/mishmeret-push-and-pin"], lines
+                         f"{pin}/mishmeret/pi_guard.ts --skill {pin}/mishmeret/skills/mishmeret-push-and-pin "
+                         f"--skill {pin}/mishmeret/skills/mishmeret-review"], lines
     # A FAILED CD STARTS NOTHING (mishmeret-verifier's LOW 1): the builder's line run as printed, its worktree not made
     # yet, a stand-in claude first on PATH
     stub = tmp_path / "stub"
@@ -210,14 +212,15 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
     assert hook(work, "ex-builder", "git commit -m x") is None
     assert hook(root, "ex-operator", "git commit -m x") is None
     # THE START LINE'S FIRST STEP (notes/PLAN-SKILLS-REACH.md), run as printed in each tree: the shim links the pin's
-    # skills this guard-only config takes - push-and-pin alone - into the tree it runs in, and git does not see them
+    # skills this guard-only config takes - push-and-pin and review - into the tree it runs in, and git does not see them
     for tree in (root, work):
         r = subprocess.run("python3 .claude/link_skills.py", shell=True, cwd=tree, env=env, capture_output=True,
                            text=True, timeout=60)
         assert r.returncode == 0 and r.stderr == "", r.stderr
         skills = tree / ".claude" / "skills"
-        assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin"], os.listdir(skills)
-        assert os.path.realpath(skills / "mishmeret-push-and-pin") == \
-            os.path.realpath(os.path.join(PKG, "skills", "mishmeret-push-and-pin"))     # the pin (here, this tree)
+        assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-review"], os.listdir(skills)
+        for name in os.listdir(skills):
+            assert os.path.realpath(skills / name) == \
+                os.path.realpath(os.path.join(PKG, "skills", name))     # the pin (here, this tree)
         assert subprocess.run(["git", "-C", str(tree), "status", "--porcelain", "--", ".claude/skills"],
                               capture_output=True, text=True).stdout == "", tree

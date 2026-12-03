@@ -13,7 +13,7 @@ P
   env -u MISHMERET_CONFIG -u MISHMERET_AS -u CLAUDE_PROJECT_DIR "$PY" -m pytest tests/test_shipped_skills.py -q > "$S/$1.log" 2>&1
   rc=$?; echo "$1: rc=$rc $(grep -E '^FAILED' "$S/$1.log" | tr '\n' ' ') | $(grep -m1 '^E ' "$S/$1.log")"
 }
-run m1-lesson-check-off tests/test_shipped_skills.py '    return [n for n in cited if n not in names] + re.findall(r"\b[Ll]esson \d+", text)' '    return []'
+run m1-lesson-check-off tests/test_shipped_skills.py '    return [n for n in cited if n not in names] + re.findall(r"\b[Ll]essons? \d+", text)' '    return []'
 run m2-numbered-lesson mishmeret/skills/mishmeret-review/SKILL.md '(**DON'"'"'T REINVENT THE WHEEL**)' '(Lesson 60)'
 run m3-unknown-lesson mishmeret/skills/mishmeret-review/SKILL.md '(**A SENTENCE OF ABSENCE IS A CLAIM**)' '(**THE SENTENCE OF ABSENCE**)'
 run m4-review-needs-landing mishmeret/link_skills.py '"mishmeret-review": ()}' '"mishmeret-review": ("landing",)}'
@@ -21,5 +21,7 @@ run m5-review-not-in-table mishmeret/link_skills.py ',
          "mishmeret-review": ()}' '}'
 run m6-misnamed-option mishmeret/skills/mishmeret-review/SKILL.md '`land.py gate --tree <a copy>`)' '`land.py gate --frozen <a copy>`)'
 run m7-r11-off-the-line mishmeret/skills/mishmeret-review/SKILL.md 'R2, R11, R12,' 'R2, R12,'
-run m8-check-off tests/test_shipped_skills.py '    return sorted(n for n, rule in rules.items() if re.search(r"land\.py|\bgate\b", rule) and n not in listed) + \
-        sorted(listed - set(rules))' '    return []'
+run m8-check-off tests/test_shipped_skills.py '    return sorted(names - listed) + sorted(listed - names)' '    return []'
+run m9-r58-on-the-line mishmeret/skills/mishmeret-review/SKILL.md 'R50 and R57 that' 'R50, R57 and R58 that'
+run m10-listed-naming-neither-unchecked tests/test_shipped_skills.py '    return sorted(names - listed) + sorted(listed - names)' '    return sorted(names - listed) + sorted(listed - set(rules))'
+run m11-plural-lesson mishmeret/skills/mishmeret-review/SKILL.md '(**DON'"'"'T REINVENT THE WHEEL**)' '(Lessons 60)'

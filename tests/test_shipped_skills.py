@@ -54,7 +54,8 @@ def misnamed(text):
 
 def test_each_shipped_skill_names_only_what_the_code_has_and_says_it_is_mishmerets():
     names = shipped()
-    assert names == ["mishmeret-landing", "mishmeret-push-and-pin", "mishmeret-sessions", "mishmeret-status-report"]
+    assert names == ["mishmeret-landing", "mishmeret-push-and-pin", "mishmeret-review", "mishmeret-sessions",
+                     "mishmeret-status-report"]
     for name in names:
         text = open(os.path.join(SKILLS, name, "SKILL.md"), encoding="utf-8").read()
         head = text.split("---")[1]
@@ -62,6 +63,48 @@ def test_each_shipped_skill_names_only_what_the_code_has_and_says_it_is_mishmere
         description = re.search(r"^description: (.*)$", head, re.M).group(1)
         assert "Mishmeret's general procedure" in description and "the project's own skill" in description, name
         assert misnamed(text) == [], (name, misnamed(text))
+
+
+def unnamed_lessons(text):
+    """Each lesson `text` cites that LESSONS.md lacks - a bold all-capitals run is a lesson's name - and each lesson
+    cited by a number, which is one project's and means nothing in another (the first project's #346, condition 4)."""
+    names = set(re.findall(r"^- \*\*(.+?)\*\*", open(os.path.join(os.path.dirname(PKG), "LESSONS.md"),
+                                                       encoding="utf-8").read(), re.M))
+    cited = [" ".join(n.split()) for n in re.findall(r"\*\*([^*a-z]+)\*\*", text)]
+    return [n for n in cited if n not in names] + re.findall(r"\b[Ll]essons? \d+", text)
+
+
+def test_each_shipped_skill_cites_lessons_by_a_name_lessons_md_has():
+    for name in shipped():
+        text = open(os.path.join(SKILLS, name, "SKILL.md"), encoding="utf-8").read()
+        assert unnamed_lessons(text) == [], (name, unnamed_lessons(text))
+    assert unnamed_lessons("**DON'T REINVENT THE\n  WHEEL**, **THE UNRUN CHECK**") == []
+    for wrong in ("**NO SUCH LESSON**", "Lesson 60", "lesson 63", "Lessons 60"):   # A SIGNAL THAT CANNOT DISAGREE
+        assert unnamed_lessons(wrong), wrong
+
+
+def landing_only(text):
+    """The review skill's R-ids that name `land.py` or a gate but are missing from its line of the rules whose parts
+    naming land.py or its gate are skipped where a project does not land through it (mishmeret-architect's condition
+    3, #27, narrowed by mishmeret-verifier's MEDIUM 1), and the ids that line names that are no rule of the skill or
+    a rule naming neither."""
+    rules = dict(re.findall(r"^- \(R(\d+)\)(.*?)(?=^- \(R|^## |\Z)", text, re.M | re.S))
+    line = re.search(r"^Where the project does not land through `land\.py`, the parts of\s+(R\d+(?:,\s+R\d+)* and\s+"
+                     r"R\d+) that\s+name it or its gate are skipped", text, re.M)
+    listed = set(re.findall(r"R(\d+)", line.group(1))) if line else set()
+    names = {n for n, rule in rules.items() if re.search(r"land\.py|\bgate\b", rule)}
+    return sorted(names - listed) + sorted(listed - names)
+
+
+def test_the_review_skill_names_each_rule_that_holds_only_with_land_py():
+    text = open(os.path.join(SKILLS, "mishmeret-review", "SKILL.md"), encoding="utf-8").read()
+    assert landing_only(text) == [], landing_only(text)
+    line = ("Where the project does not land through `land.py`, the parts of R1 and R2 that name it or its gate are "
+            "skipped.\n\n")
+    assert landing_only(line + "- (R1) `land.py`\n- (R2) the gate\n- (R3) none\n") == []
+    assert landing_only(line + "- (R1) `land.py`\n- (R2) the gate\n- (R3) the gate\n") == ["3"]   # left off the line
+    assert landing_only(line + "- (R1) `land.py`\n") == ["2"]                              # a line naming no rule
+    assert landing_only(line + "- (R1) `land.py`\n- (R2) x\n") == ["2"]                    # a listed rule naming neither
 
 
 def test_the_drift_check_sees_a_name_the_code_lacks():
@@ -93,7 +136,8 @@ def test_a_skill_older_than_the_scripts_it_names_is_reported():
 def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_where_they_are(tmp_path, capsys):
     """notes/PLAN-SKILLS-REACH.md (mishmeret-architect's conditions 1-4): link_skills.NEEDS names each folder under
     mishmeret/skills/ and only those, each part one of config.PARTS (WRITE THE ENUMERATION DOWN); a guard-only config
-    takes push-and-pin alone - a link to a skill whose parts it lacks is removed, said - while a link already right is
+    takes push-and-pin and review (notes/PLAN-REVIEW-SKILL.md) - a link to a skill whose parts it lacks is removed,
+    said - while a link already right is
     not written again, a file or folder of the project's own is left, and a mishmeret-* link to a skill not shipped is
     removed; a fault is said on stderr and the start goes on (exit 0). Placeholder folders."""
     import link_skills
@@ -101,7 +145,7 @@ def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_
     assert all(set(parts) <= set(config.PARTS) for parts in link_skills.NEEDS.values()), link_skills.NEEDS
     guard_only = {"repository": "x", "mishmeret_commit": "x", "project": "P", "roles": [{"name": "ex-operator"}],
                   "operator": "ex-operator", "guard": {}}
-    assert link_skills.taken(guard_only) == ["mishmeret-push-and-pin"]
+    assert link_skills.taken(guard_only) == ["mishmeret-push-and-pin", "mishmeret-review"]
     assert link_skills.taken(config.load()) == list(link_skills.NEEDS)      # the placeholder project has every part
     skills = tmp_path / ".claude" / "skills"
     skills.mkdir(parents=True)
@@ -113,7 +157,7 @@ def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_
     right.symlink_to(os.path.join(SKILLS, "mishmeret-push-and-pin"))
     before = os.lstat(right).st_ino
     link_skills.link(str(tmp_path), guard_only)
-    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-sessions", "own-link"]
+    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-review", "mishmeret-sessions", "own-link"]
     assert os.lstat(right).st_ino == before, "a link already right is not written again"
     out = capsys.readouterr().out
     assert "mishmeret-landing needs parts this config lacks (landing) - its link removed" in out, out
@@ -134,7 +178,8 @@ def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_
     finally:
         os.symlink, os.getpid = symlink, getpid
     assert os.readlink(right) == os.path.join(SKILLS, "mishmeret-push-and-pin")
-    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-sessions", "own-link"], os.listdir(skills)
+    assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-review", "mishmeret-sessions",
+                                          "own-link"], os.listdir(skills)
     r = subprocess.run(["python3", os.path.join(PKG, "link_skills.py"), str(tmp_path)], capture_output=True, text=True,
                        env=dict(os.environ, MISHMERET_CONFIG=str(tmp_path / "no-such-config.json")))
     assert r.returncode == 0 and "skills: not linked - ConfigError" in r.stderr and r.stdout == "", (r.stderr, r.stdout)

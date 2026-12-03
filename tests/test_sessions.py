@@ -408,7 +408,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     # each shipped skill by its own path, as the config's parts take them - this config has every part, so all four
     # (notes/PLAN-SKILLS-REACH.md; a guard-only config's are in test_setup_project.py)
     shipped = " ".join(f"--skill {PKG}/skills/mishmeret-{n}" for n in ("landing", "sessions", "status-report",
-                                                                       "push-and-pin"))
+                                                                       "push-and-pin", "review"))
     for mode in ((), ("--resume",)):
         typed.write_text("")
         out = run(os.path.join(PKG, "agents.sh"), *mode)
@@ -429,7 +429,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     run(os.path.join(PKG, "agents.sh"))
     pi_line = [line for line in typed.read_text().splitlines() if " pi --" in line]
     assert f"{shipped} --skill '{root}/.claude/skills/own-skill' 'Read" in pi_line[0], pi_line
-    assert pi_line[0].count("--skill") == 5, pi_line
+    assert pi_line[0].count("--skill") == shipped.count("--skill") + 1, pi_line
     # the extension missing from the tree agents.sh runs from: that role is not started, and its pane says why
     copy = tmp_path / "mishmeret"
     shutil.copytree(PKG, copy, ignore=shutil.ignore_patterns("pi_guard.ts", "__pycache__"))
@@ -467,7 +467,8 @@ def test_agents_sh_links_the_shipped_skills_and_only_ever_a_link(tmp_path):
                          stdin=subprocess.DEVNULL, timeout=60)
     assert out.returncode == 0, out.stderr
     shipped = sorted(os.listdir(os.path.join(PKG, "skills")))
-    assert shipped == ["mishmeret-landing", "mishmeret-push-and-pin", "mishmeret-sessions", "mishmeret-status-report"]
+    assert shipped == ["mishmeret-landing", "mishmeret-push-and-pin", "mishmeret-review", "mishmeret-sessions",
+                       "mishmeret-status-report"]
     for name in shipped:
         if name != "mishmeret-sessions":
             assert (skills / name).is_symlink(), name

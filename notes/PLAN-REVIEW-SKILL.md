@@ -36,11 +36,14 @@ The reviewer's "girsa did the review skill - now you do it" (2026-12-03, relayed
 1. WHO RUNS IT, AND WHERE IT IS LINKED (#346 condition 2: no new required config key). The verifier is the role
    `land.verifier` names, else the role the reviewer asks - #346's own words, "else whoever is asked". Typed in another
    role's pane, the skill sends that role a REQUEST - `board.py send` where the project has the Board, then the live
-   message - and stops. Its `NEEDS` is no part, so the normalizer takes it, as #346's AFTER A says. 11 rules name
-   `land.py`, its gate or a landing by it (R2, R11, R12, R22, R23, R29, R35, R42, R50, R57, R58); one line above the
-   procedure says they hold where the project lands through `land.py`, and a test reads that line against every rule
-   naming `land.py` or a gate. (My first answer, the landing part, is withdrawn: it would have given the normalizer no
-   skill, against #346 A.) The architect's list had 10; R11 is added ("its own gate on that commit").
+   message - and stops. Its `NEEDS` is no part, so the normalizer takes it, as #346's AFTER A says. 10 rules name
+   `land.py` or its gate (R2, R11, R12, R22, R23, R29, R35, R42, R50, R57); one line above the procedure says that
+   where the project does not land through `land.py`, the parts of them naming it or its gate are skipped (a gate
+   there is the project's own test run) and the rest of each holds - not the whole rule (mishmeret-verifier's MEDIUM
+   1: R2 is 9 sentences, 8 hold anywhere). A test reads that line against every rule: each naming `land.py` or a gate
+   listed, each listed naming one. (My first answer, the landing part, is withdrawn: it would have given the
+   normalizer no skill, against #346 A.) The architect's list had 10; R11 is added ("its own gate on that commit"),
+   R58 (it names neither) taken off.
 2. A CHANGE TO A SERVER (#346 condition 3). The two rules about load and visitors' paths (R52, R53) stand in a section
    opened by the change: "a change to a server's code or to what it serves (a route, a handler, a page, a file a request
    reads) - the Board's server too; a change that touches none skips this section". No config key. (My first answer,
@@ -92,6 +95,13 @@ measure runs against a server anyway.
 mishmeret-architect's answer to #27 (above, Design 1-2): conditions 1-4 and 6 taken; 5 (the reviewer's word if 1 were
 refused) not needed.
 
+mishmeret-verifier's review (#29; notes/reviews/review-skill-2026-12-03.md, main 6fd24e3): READY ONCE REVISED, all
+taken. MEDIUM 1, the `land.py` line dropped whole rules where only a part needs it: scoped to the parts, R58 off it,
+and the test fails a listed rule naming neither (m9, m10). LOW 1, R26's private-server form names
+`WEZTERM_UNIX_SOCKET=<a socket of its own>` too (the guard refuses agents.sh without it). NOTE 1, the worktree's five
+untracked files: not this piece's, never named in a commit. NIT 1, test_sessions counts `--skill` from the test's
+own list, not the folder. NIT 2, the lessons check reads "Lessons 60" too (m11).
+
 ## The measure (run on the prototype, 2026-12-03)
 
 `notes/review-skill/coverage.py ROLE_FILE GIRSA_REVIEW SHIPPED_SKILL`: reads the first project's role file and `/review` read-only, and the
@@ -106,13 +116,15 @@ check returns nothing - the lessons test (its own wrong cases); m2 "Lesson 60" i
 unknown lesson name - the lessons test; m4 review needs the landing part - the linking test (a guard-only config no
 longer takes it); m5 review out of `NEEDS` - the linking test (the table against the folders); m6 a `land.py` option
 the script lacks - the drift test; m7 R11 off the `land.py` line - the line's test, `['11']`; m8 the line's check
-returns nothing - the line's test (its own wrong cases). The suite: 251 passed.
+returns nothing - the line's test (its own wrong cases); after mishmeret-verifier's review: m9 R58 put on the line -
+the line's test, `['58']`; m10 the check no longer reads a listed rule naming neither - the line's test (its own wrong
+case, `['2']`); m11 "Lessons 60" in the skill - the lessons test. All eleven RED, re-run by 13:10 on 2026-12-03.
 
 ## Its costs
 
-- The skill is 63 rules, 183 lines, read when a check starts, not at a session's start.
-- A guard-only project's roles now get two shipped skills; its verifier, where it has one, reads 11 rules that do not
-  apply to it, each named.
+- The skill is 63 rules, 184 lines, read when a check starts, not at a session's start.
+- A guard-only project's roles now get two shipped skills; its verifier, where it has one, skips the parts of 10 named
+  rules that name `land.py` or its gate.
 - Two sources, until the first project's side lands: its role file keeps the general rules until girsa-verifier moves
   them out and writes its table (at its pin bump); Mishmeret's verifier's brief keeps its short form.
 - Not measured: a session reading the skill (it is text; the linking is 6c22d2a's, measured there).
