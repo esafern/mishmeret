@@ -185,3 +185,60 @@ between them.
   records, not lines. No finding.
 - **The Board's row:** through `board._append`, the record's one writer. No finding (NOTE 2 is about its cost).
 - **The python flags `_check_in` already drops:** NIT 1.
+
+# The build's check, once, at its final commit - HELD, not a verdict
+
+mishmeret-builder's message #40: `builder-check-wrapper` 11a7996, the code cdfcdd5, 11a7996 notes only (`git diff
+--stat`). Its base 6e9380b has the same code as 93798aa (`git diff --stat` empty). Started 15:28. At 15:42 the
+reviewer's hold arrived (message #42; the words typed in mishmeret-operator's pane at 13:41:31Z: "can we hold pending
+work here"). What follows is what had run by then. It is not sent, and no verdict is given until the hold is lifted.
+
+Run on a copy (`git archive 11a7996`):
+- **The suite:** 262 passed, rc 0.
+- **w1-w9** (`mutations.sh`, TREE the copy): each RED on its own test; w9 on
+  `test_a_log_it_cannot_write_is_said_and_nothing_runs`.
+- **g1-g19** (`mutate.py`, the builder's mut.json, the plan's `-k`): BASELINE passed, each RED.
+- **Rule 45** on the build: started 15:32, against main's decisions already taken on the same extracts. Its output
+  had not been read at the hold.
+- **The review's findings, run on the build:**
+  - MEDIUM 1, the `cd` case: from green folder A, the taught line keeps `cd <B>` and reads rc=1 for red B, under both
+    configs (`cd_case_b.sh`).
+  - LOW 1: with no shim, the line names the `check.py` beside the guard, and it runs.
+  - NIT 1: `python3 -I|-u -B <shim> ...` is refused as the wrapper, piped or followed by a commit.
+  - NIT 3: a LOG in a missing folder exits 2, "nothing was run", and nothing ran.
+  Each is fixed.
+- **The taught lines on the record** (`teach3.py`: every command the build refuses as a piped check or a
+  check-status, its taught line as the role reads it). Mishmeret's 34: all pass the guard and parse, 26 keep their
+  `cd`. The first project's 5,202: all pass the guard, and 3,737 keep a `cd`.
+
+Findings, not yet sent:
+- **LOW 1. 214 of the first project's 5,202 taught lines do not parse** (`bash -n`), where the refused command does;
+  the prototype's lines parsed in all 5,202. Most have the check inside a `for ... do`, an `if` or a `( ... )`: the
+  prefix kept opens the list, and the line stops before its `done`, `fi` or `)`. In 18, the check is a statement
+  starting at `do` with an unclosed `$(`, which the prototype hid inside `bash -c '...'`. If never fixed: the line
+  the role copies is rejected, rc 2, and nothing on it runs, as `bash -c 'echo first-ran; for x in a; do echo y'`
+  showed. Loud, not a false pass. Tried:
+  - rebuilding the line in place, with the rest of the command kept: parses in 67 of the 214. Not suggested.
+  - the check's line alone: parses in 194 and passes the guard in 214.
+  A fix to put to the builder: where the taught line does not parse (`bash -n`, about 6 ms, run only when refusing),
+  say to put the wrapper's words in front of the check where it stands. The plan review's MEDIUM 1 fix, as I
+  suggested it, had this side effect: my try then asked the guard, not the shell's parse (R37).
+- **NIT 1. A variable is still lost when the check has a redirect of its own** (it still goes through `bash -c`).
+  Mishmeret's 1, the first project's 3: `P` is assigned before the check and not exported. Run from green A:
+  `bash -c 'env -u MISHMERET_CONFIG $P -m pytest ... 2>/dev/null'` gives rc=1 with an empty log. env's `illegal
+  option -- m` went to the check's own `/dev/null`: a failure that is not the check's.
+- **NIT 2. A program the OS cannot start is said as the LOG's fault.** For a script with no shebang (`[Errno 8] Exec
+  format error`), check.py prints "cannot write the log ... nothing was run" and exits 2. Its docstring says 126 for
+  "not runnable". The new `except OSError` sits around `run_to_log`, whose own handlers catch only `FileNotFoundError`
+  and `PermissionError`.
+- **NIT 3. The plan's NIT 2 sentence does not hold.** "About 200 piped refusals carry no month (no timestamp on their
+  record or their call's)": `months.py` dates all 572 piped refusals by a `user` record. The 203 that roles.py leaves
+  with no month were each first seen in an `api-request-blob`.
+- NOTE 1 (the review's) is open, as the plan says.
+- Net lines (R54): +508 -111 over code, tests and README (`git diff --numstat 6e9380b 11a7996`); `mishmeret/` alone
+  +260 -104. R5 searched again: `wrapped` and `_pipelines` reuse the guard's own parser, and `shlex.quote` is the
+  standard library's. No finding.
+
+To resume: read rule 45's `cmpb-*.txt` in the scratch, or re-run `r45b.sh` if the scratch is gone. Then send the
+verdict. As it stood: VERIFIED, LANDED-READY with LOW 1 and NIT 1-3. No finding is a false pass; LOW 1's fix, if made
+before landing, comes back here once.

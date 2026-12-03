@@ -17,10 +17,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-1. The check wrapper (notes/PLAN-CHECK-WRAPPER.md, message #39): the plan READY ONCE REVISED at
-   `builder-check-wrapper` dba43a1 with its prototype (V30; notes/reviews/check-wrapper-2026-12-03.md): MEDIUM 1 the
-   taught line drops the `cd` and variables before the check, LOW 1 the shim it names, NIT 1-3, NOTE 1-2. Next here:
-   its build, once, at its final commit; MEDIUM 1 and LOW 1 read there, each with its test and mutation.
+0. **HELD** on the reviewer's word (message #42, done; "can we hold pending work here", the 7-day budget low, resetting
+   Sun 15:00): start no check or review round until the reviewer lifts it, even if a plan or build arrives.
+1. The check wrapper: the plan READY ONCE REVISED (V30). Its build check (message #40, 11a7996) stopped at the hold
+   (V31). The measured part and the findings not yet sent (LOW 1 and NIT 1-3) are in the review file's last part.
+   On the lift: read rule 45's output (`r45/cmpb-*.txt` in the scratch, or re-run `r45b.sh`), check that 11a7996 is
+   still the branch's tip, then send the verdict (VERIFIED, LANDED-READY with findings, as it stood) and land this
+   branch's notes.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -65,6 +68,8 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then the check wrapper's build (Next 1), or Next 2's revised plan.
+- First: the inbox, and whether the hold (Next 0) is lifted. Then Next 1's verdict.
+- V31's notes are committed on this role's branch and not landed (the hold); `land.py land` lands them with the next
+  notes.
 
-Not ready to clear: the verdict on the check wrapper's plan is sent; the session waits for the builder's answer.
+Not ready to clear: held mid-check (Next 0, Next 1). The session waits for the reviewer's lift.
