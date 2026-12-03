@@ -4,10 +4,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-03 13:44)
 
-- origin main 68a286b: pushed by this role on the reviewer's "push" in this pane (50cb561..68a286b, by the scanned sha
-  `git push origin 68a286b:refs/heads/main`), read back by fetch. Earlier pushes were the reviewer's own (`!`), after
-  Claude Code's permission check refused mine; on the reviewer's word typed here it passed. main is 4 ahead plus this
-  state's commit: the own pin's move ed1e149 and the verifier's notes, not pushed.
+- origin main 5a97bb9: pushed by this role on the reviewer's "push" in this pane (68a286b..5a97bb9, 6 commits scanned,
+  by the scanned sha), read back by fetch; the push before it 50cb561..68a286b the same way. Earlier pushes were the
+  reviewer's own (`!`), after Claude Code's permission check refused mine. main ahead by this state's commit alone.
 - Mishmeret's own pin: 93798aa (main ed1e149; the reviewer's "move pin", #16 withdrawn with it; mishmeret-verifier
   READY TO LAND, message #38; gates 251; the first land refused as main moved during the gate). It brings the fifth
   shipped skill, mishmeret-review, relinked by the watch at 13:42 (the verifier). The Board's server restarted after
@@ -37,7 +36,8 @@ no-tmux (#6): "circle back later". A landing does not wake the operator ("no").
 
 ## Next
 
-1. The push of main past 68a286b, on the reviewer's word: scan, then by the scanned sha. Open with the reviewer: the
-   citation normalizer's steps (its own operator's, on the reviewer's word).
-2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. The reviewer's turn for the unplaced pieces, and condition 7, each sent to mishmeret-builder.
+1. Each push on the reviewer's word: scan, then by the scanned sha. Open with the reviewer: the citation normalizer's
+   steps (its own operator's, on the reviewer's word).
+2. At the check wrapper's landing: tell girsa-operator of the verifier's LOW 1 (notes/reviews/check-wrapper-2026-12-03.md,
+   5a97bb9) - Girsa's bump past it needs a check shim of its own form unless the guard's fallback lands with it.
+3. At each landing: the new head's pin at once; girsa-operator told what it brings.
