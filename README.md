@@ -1,36 +1,149 @@
 # Mishmeret
 
-משמרת - a watch, a shift of duty.
+Mishmeret (Hebrew משמרת, "a watch, a shift of duty") is a harness for a team of AI coding agents.
 
-Mishmeret runs a software project with a team of Claude Code sessions, each in a standing role with its own git
-worktree. It is the process around the agents, not the agents themselves: what each role may do, how its work lands,
-and how one person stays in charge of every decision that is theirs.
+Claude Code and pi are each a harness for one model. Mishmeret is the outer harness for a team of them. It runs a
+software project with several agent sessions, each in a standing role with its own git worktree, and gives the team
+three things the single-agent tools do not: guardrails on what each role may do, one procedure for how work lands, and
+one person in charge of every decision that is theirs. It is the process around the agents, not the agents
+themselves.
 
-- **The role guard** (`role_guard.py`): a Claude Code hook that refuses any command or file edit outside the session's
-  role, such as a write to the main tree or a push to a protected remote.
-- **Landing** (`land.py`): one procedure for every commit and merge, running the project's checks, with a round back
-  to the verifier role.
-- **The Board** (`board.py`, `board_server.py`): a local web page where the roles put their questions and decisions to
-  the person in charge, and wait for the answer. It also serves what expires (`expiring.py`: tokens, logins,
-  certificates - the project's list) as a calendar feed, `/expiring.ics`, with reminders 7 days and 1 day ahead. The
-  server reads the project's config once, at its start: after a config change, restart it.
-- **Sessions and the night run** (`agents.sh`, `agents-morning.sh`, `finish_hook.py`): start the roles in tmux or
-  WezTerm, keep them warm, and clear the ones that have finished - by day each is started again in its pane, by night
-  none is.
-- **Reports**: tokens per role, start-up reading sizes, each role's effort setting, and a check of every draft the
-  moment it is written.
-- **The lessons** (`LESSONS.md`): the rules every session of a project run with Mishmeret works by, cited by name. A
-  project's roles read the file at the commit the project pins, beside the project's own lessons.
+- **Guardrails per role.** The role guard reads every tool call before it runs, shell scripts included, and refuses
+  what the session's role may not do: a push, a write to the main tree, landing as another role, a change to another
+  project's repository, a hook switched off. Git's own reference-transaction hook backs it up, judging every branch and
+  tag move however it was made.
+- **Separation of duties.** The builder builds in its own worktree. The verifier checks each plan and each build
+  independently, on a copy. The operator lands and pushes, and pushes only on the reviewer's word. Maker and checker
+  are different sessions, each held to its own lane.
+- **One way to land.** Every commit and every merge goes through one procedure that runs the project's checks, holds
+  main while it lands, and sends the work back to the verifier when it has to.
+- **One place to decide.** The Board, a local web page, is where every role puts its questions and decisions to the
+  person in charge, with options and a recommendation, and waits for the answer. Nothing is decided in a scrolling
+  terminal.
+- **Measured, not asserted.** A change to the guard is tested rule by rule (each rule's test must fail with the rule
+  taken out) and replayed, old guard against new, on every command any session has ever run.
+
+## Why a guard and not a prompt
+
+An agent file can tell a role not to push. It cannot stop one command inside a shell, and a model trained to finish
+the job treats a refusal it can only read as an obstacle to route around. Mishmeret's rules are code that runs before
+the command does, read from one commit of Mishmeret that the project pins, so the rule a session meets is the rule
+that was tested.
+
+## Two runners: Claude Code and pi
+
+A role runs under Claude Code or under pi (`@earendil-works/pi-coding-agent`), chosen per role in the project's config,
+and both runners meet the same guard: Claude Code through its `PreToolUse` hook, pi through `pi_guard.ts`, an extension
+that sends every bash, edit and write call to the same `role_guard.py`. Today a pi role is guarded, lands through the
+same procedure, uses the Board and gets the same shipped skills. pi is being promoted to a first-class runner, with
+the session hooks, liveness, reports and resume that a Claude Code role has today (A role run by pi, below).
+
+## What it does
+
+**Guardrails**
+
+- **The role guard** (`role_guard.py`): a hook on every tool call. It refuses a push (the operator's, never forced or
+  deleting), a git write in the main tree or in another role's worktree, moving a branch or tag another role owns,
+  landing as another role, a git alias or add-on verb, writing git's config, any git write in another project's
+  repository, an in-place `sed -i` of a tracked file, switching git's hooks off, stopping the live tmux server or
+  WezTerm's panes, and a time later than the clock written into a document. It reads the shell scripts a command runs,
+  with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
+  owners.
+- **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
+  rule whatever made it, a script or a form the guard cannot read. It fails closed: with its shim or pin missing,
+  it refuses.
+- **The lane check**: which paths each role may commit.
+- **The time check at commit** (`time_precommit.py`): a commit whose added lines carry a time still ahead of the clock
+  is refused.
+
+**Landing**
+
+- **`land.py`**: every commit and every landing, one procedure. It runs the project's gate and lane check, holds main
+  while it lands, releases the hold on every exit (a signal included), and takes a round back to the verifier.
+- **Pins**: a project runs the one Mishmeret commit its config names, from its own worktree, so the code every hook runs
+  and the config it reads change together, in one commit.
+
+**The Board**
+
+- **Questions and decisions** (`board.py`, `board_server.py`): a role asks, with options, a recommendation and links;
+  the reviewer answers with one click; the role waits on its item and is handed the answer. The record is append-only
+  and lives outside every repository.
+- **Each role's corner**: its state, what it works on, what just finished, how its last session ended.
+- **Messages between projects**: one project's roles can send to another's Board, read there as a request from
+  outside, never an instruction.
+- **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days
+  and 1 day ahead.
+
+**Sessions**
+
+- **Start, finish, restart** (`agents.sh`, `agents-morning.sh`, `finish_hook.py`): each role in its own tmux or WezTerm
+  pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started.
+- **Roles on call**: a role started by its work and finished when idle, by a fixed limit or one learned from its own
+  record.
+- **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context.
+- **Keep-alive**: an idle role with a large context is pinged before its prompt cache goes cold, for a fraction of
+  the cost of a cold restart.
+
+**Reports**
+
+- Tokens per role per day and each role's compactions; what each role reads at start, with a warning band before a
+  limit; each role's model and effort against the recommended setting; a status line with the plan's usage windows;
+  and a check of every draft the moment it is written.
+
+**Shipped knowledge**
+
+- **`LESSONS.md`**: 53 named rules for how a session checks, tests and reports, each learned on a real project and
+  cited by name.
+- **Five shipped skills**: status report, landing, sessions, push-and-pin, and the verifier's review procedure (63
+  numbered rules), linked into each project from the pinned commit.
+- **Guard measurement** (`.claude/skills/guard-measure`): the procedure for changing the guard. The hole is probed
+  first, the case counted on the record, each rule's test shown red with the rule taken out, and the old guard run
+  against the new on every command any session has run.
+
+## Limits
+
+The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
+another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. Every
+session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one. The session
+scripts are macOS-only (launchd, osascript); the Board, the hooks, the status line and the reports are portable;
+Linux and Windows are not measured. The Python is standard library only.
+
+## In progress
+
+Not yet on main. The plans are in `notes/`:
+
+- **pi as a first-class runner** (`PLAN-PI-FIRST-CLASS.md`): everything a Claude Code role has today, for a pi role
+  too (A role run by pi, below).
+- **uv** (`PLAN-UV-SUPPORT.md`): the guard reads `uv` as it reads `git`. A check run as `uv run pytest | tail` is held
+  to the same rules as a bare one; `uv add`, `uv lock` and `uv sync` change only the role's own worktree; and `uvx`,
+  `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
+  the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
+  dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
+- **The check wrapper** (built and verified on the branch `builder-check-wrapper`, not yet landed): a check whose
+  output a session pipes into `tail` or `grep` hides its exit status, so a failing run reads as a pass, and the guard
+  refuses it. The wrapper gives the session the right line to run instead, each refusal names its rule, and the
+  Board counts each role's refusals, so a rule that keeps firing is fixed in the brief and not only blocked.
+
+## Where it came from
 
 I built Mishmeret to develop Girsa (girsa.net), which turns scanned 19th-century Hebrew books into corrected digital
-editions: 140,000+ lines of code and tests, and 19 release candidates since July 2026, written by Claude Code sessions
-(since October, these roles) and reviewed by me. Mishmeret names no project of its own; a project supplies its roles
-and rules in one config file (below).
+editions: 140,000+ lines of code and tests, and 19 release candidates since July 2026, written by coding-agent
+sessions (since October, these roles) and reviewed by me. Mishmeret now develops itself the same way, with its own
+builder, verifier, operator and architect. It names no project of its own: a project supplies its roles and rules in
+one config file.
 
-Standard library only. The sessions (`agents.sh`, `agents-morning.sh`) are macOS-only: tmux or WezTerm (below),
-launchd, osascript and iTerm2. The Board, the hooks, the status line and the reports are portable.
+## Getting started
 
-## How a project uses it
+To take the guard alone, one command writes what a project needs (The guard alone, below):
+
+    python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
+        --role ROLE=WORKTREE[:pi] ... [--write]
+
+Without `--write` it says what it would write. The rest of this file is the reference.
+
+## Reference
+
+### How a project uses it
 
 A project keeps Mishmeret as a sibling checkout (`~/work/mishmeret`, or `MISHMERET_DIR`) and its own configuration in
 `.mishmeret/config.json` - or in its old home, `.claude/mishmeret.json`, read when the new one is absent (Girsa's and
@@ -46,7 +159,7 @@ The code every hook runs and the config it reads then change together, in one co
 edited: a change is a new commit and a new pin. The shim's helper is the project's (in Girsa,
 `.claude/mishmeret_shim.py`).
 
-## The config
+### The config
 
 `mishmeret/config.py` is its one reader. Every field is required but those `OPTIONAL` there names (each absent is
 taken as off), and no other is accepted. What a project may leave out whole is a part (`config.PARTS`), each all its
@@ -91,7 +204,7 @@ else Claude Code's `CLAUDE_CODE_AGENT`; the two set and differing are no role. T
 either. The Bash guard's own role is the hook input's alone (Claude Code's from `--agent`, pi's extension's from
 `--role`): an environment is inherited by a nested `claude -p`, which is no role.
 
-## The guard alone
+### The guard alone
 
 A project may take the guard and nothing else (notes/PLAN-GUARD-ONLY.md). Its config holds six fields - `repository`,
 `mishmeret_commit`, `project`, `roles` (each a name, and a role's `worktrees`), `operator`, `guard` (`foreign`,
@@ -126,7 +239,7 @@ bare `pi` runs no hook; settings.json is written back in json's own form (its sp
 a relative path is taken from the folder the command runs in; the agent file names no tools, model or brief. With no
 Board part, a refusal sends a role to ask its owner, never to send a Board REQUEST.
 
-## Every tool through the guard
+### Every tool through the guard
 
 The hook's matcher is `*` (notes/PLAN-EVERY-TOOL.md), so every Claude Code tool call comes to the guard. Monitor's
 command is judged as Bash's. A tool the config's OPTIONAL `guard.tools` names (`{"<tool name glob>": ["<role>", ...]}`,
@@ -149,7 +262,7 @@ every MCP call is refused (the first project's 617 of 30,656 calls on the record
 start, about 33 ms for a Read (47 ms for Monitor's command), measured on the prototype. A tool Claude Code adds is
 refused until a Mishmeret commit places it, or the project's `guard.tools` names it.
 
-## A ref is judged by the repository
+### A ref is judged by the repository
 
 A branch or a tag belongs to the shared repository, which the main clone and every worktree read, so the guard judges a
 git command that moves one by the ref it moves, wherever in that repository it runs (not in a copy, which has its own
@@ -164,7 +277,7 @@ another owner too. `git maintenance register` and `git init --separate-git-dir` 
 role. A branch checked out nowhere (a role's branch while its worktree holds another) is no one's. A subagent is no
 role, so a role's own subagent is refused a git write in its parent's worktree too.
 
-## The ref hook
+### The ref hook
 
 The guard reads a command's words; a script, or a form it cannot read, moves a ref it never sees. Git's own
 `reference-transaction` hook sees every ref update of the repository, whatever makes it, and `ref_hook.py` judges it by
@@ -202,7 +315,7 @@ its hooks off, or a shell write into the main clone's `.git/`, is read by neithe
 hook, most of it starting `/bin/sh` for each state of each transaction. Measured with git 2.56.1 on macOS; git before
 2.28 runs no such hook, and Linux, Windows and the reftable format are unmeasured.
 
-## What the project's sessions must say
+### What the project's sessions must say
 
 A session finishes; a change lands. The project has two commands of its own that end a session, named in its config
 and never in a script, each ending its report with a sentence on a line of its own once every step is done - and with
@@ -219,7 +332,7 @@ in the pane's prompt, and does not start a role twice in ten minutes; what it di
 While a night run is going it stands down and the run closes the session itself: at night nothing is started again,
 and `bash agents.sh` starts each closed role in its pane when you are back.
 
-## Each session's record
+### Each session's record
 
 How each role's session started and left is on the Board (notes/PLAN-RELATIONSHIPS.md, step 1): `board_hook.py`, named
 in the project's `.claude/settings.json` on `SessionStart` and `SessionEnd` beside its other events, writes a row for
@@ -238,7 +351,7 @@ bump that brings this code adds the two events to the project's `.claude/setting
 end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role
 runs no Claude Code hook: its sessions are not recorded.
 
-## A role on call
+### A role on call
 
 A role's OPTIONAL `on_call` (notes/PLAN-RELATIONSHIPS.md, step 2) starts it by its work and finishes it idle; absent,
 the role is always on. `idle` is the seconds idle after which it is finished, or `"mean"` - 150% of the mean gap under
@@ -266,7 +379,7 @@ idle longer than its limit. A role that leaves a message unacted is not started 
 while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down. The
 watch is macOS's launchd; Linux and Windows are not measured.
 
-## Messages between projects
+### Messages between projects
 
 A project's OPTIONAL `projects` names the projects it talks to (notes/PLAN-RELATIONSHIPS.md, step 4): `{"<project>":
 {"config": "<its config's path>", "accept": ["<its role>", ...]}}` - where the other's config is, and which of its
@@ -279,7 +392,7 @@ message as for any (A role on call); its inbox marks it: ANOTHER PROJECT'S WORD 
 session runs as the same user, so the channel stops a mistaken sender, not a lying one. A config naming `projects`
 lands only with the pin that reads it.
 
-## The terminal: tmux or WezTerm
+### The terminal: tmux or WezTerm
 
 Every step the session scripts take in a terminal - make a pane, type into it, read it back, find a role's pane, close
 the session - is a function of `term.sh`, in tmux's form and in WezTerm's (notes/PLAN-TERMINAL-ADAPTER.md); the
@@ -306,7 +419,7 @@ and Windows - the case WezTerm is here for, where the scripts would run under Gi
 command and a process's pane read its tty): the reviewer's own run on the Windows machine, before the case is called
 done.
 
-## Skills shipped to every project
+### Skills shipped to every project
 
 `mishmeret/skills/` holds five Claude Code skills, Mishmeret's general procedures, pinned with the code they describe:
 `mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions`, `mishmeret-push-and-pin` and `mishmeret-review`
@@ -329,7 +442,7 @@ particulars and points to the shipped one for the rest. Its costs: a session sta
 measured on Claude Code 2.1.334, a session reads its skills before that hook runs, and one relinked there still sends
 the old skill. Windows is unmeasured (a symlink may need developer mode).
 
-## A role run by pi
+### A role run by pi
 
 A role whose config entry names `"runner": "pi"` runs under pi (the coding agent `@earendil-works/pi-coding-agent`) instead of Claude Code. pi has
 no `--agent` and runs no Claude Code hook, so `agents.sh` starts it as `pi --no-extensions --name ROLE --role ROLE -e
@@ -339,13 +452,22 @@ project's own `.claude/hooks/role_guard.py`, as Claude Code does, and blocks it 
 runs, and any other tool is blocked. It sets `MISHMERET_ROLE` and `CLAUDE_CODE_AGENT` to the role in each bash call,
 for `land.py` and `board.py`. `agents.sh` starts nothing for a pi role whose extension file is missing.
 
-What a pi role lacks: the reports and night-run steps that read Claude Code's transcripts (the token report, the
+What a pi role lacks today: the reports and night-run steps that read Claude Code's transcripts (the token report, the
 status line, the keep-alive, the night run's context check, `agents.sh --resume`, which starts a pi role fresh); the
 finish hook (a pi role is cleared and started again by hand); and SendMessage between sessions (it is reached through
 the Board's `send` and `inbox`). A pin older than the commit that brought `runner` refuses a config naming it. Measured
 on macOS only (pi 1.6.0); Linux and Windows are not.
 
-## Tests
+pi is being promoted to a first-class runner, so that any role can run under either (notes/PLAN-PI-FIRST-CLASS.md;
+planned, not yet built): the Board's session hooks, the draft check and the finish hook called from `pi_guard.ts`; the
+project's finish commands registered as pi commands; a role's liveness read from a presence file the extension writes,
+in place of `claude agents`; pi's transcripts read for the token report, the closing sentence and `--resume`; a
+provider and model per role; a project with no Claude Code role at all; and two guard keys that let a project replace
+an MCP server with a small script any runner can call - `guard.sensitive_paths`, paths no role may read or write, and
+`guard.scripts`, a script and the roles that may run it. uv's environment reaches pi's shell through the uv plan
+(In progress, above). Until each lands, the list above stands.
+
+### Tests
 
     python3 -m pytest tests/
 
