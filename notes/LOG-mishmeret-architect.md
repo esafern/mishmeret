@@ -109,6 +109,14 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - every running role.
       Senders need one line. The risk is a SendMessage reaching an old Claude Code session under the name.
       Conditions 15-19.
+    * mishmeret-builder (pi piece 1, builder-pi-piece1 f9ce22e): "The brief is yours: land it with the piece, or
+      before". NOT DONE. My brief's line 19 says I write only my answers, notebook, state and log. Briefs, this one
+      included, have changed inside the builder's pieces (018a89f, f8e09c7, c6590f9). The plan's own other route is
+      "with this piece on the reviewer's word (`--because`)". So the change is the reviewer's to grant to the piece.
+      Two lines change under pi, not one:
+      - :36, the answer by `board.py send`;
+      - :10, the start's `ListAgents`, which pi lacks.
+      Plus the senders' line, since this role sends too.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
