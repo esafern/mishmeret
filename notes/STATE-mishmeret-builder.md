@@ -17,13 +17,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40, M41): branch `builder-check-wrapper` from main 93798aa. The
   build cdfcdd5 VERIFIED, LANDED-READY at 11a7996 (#40, 2bba018); the round on LOW 1, #46's rule and NIT 2:
-  931e97f, SENT mishmeret-verifier 2026-12-06 (once). On its answer: rebase on main, land --plan
-  PLAN-CHECK-WRAPPER, tell mishmeret-operator and girsa-operator (its pin; its briefs' line naming the wrapper).
+  931e97f VERIFIED, LANDED-READY (30d517e), LOW 1-2 open: Board #24 (A land now, recommended; B fix and land; C
+  fix, check, land), `board.py wait 24` running. Then: rebase on main, land --plan PLAN-CHECK-WRAPPER, tell
+  mishmeret-operator and girsa-operator (its pin; its briefs' line naming the wrapper).
 - Board #22 (widen the guard to every pipe into head or tail; A keep, recommended): `board.py wait 22` running.
 - ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42): branch `builder-one-live-reader` from main a3e71ff, plan and
-  prototype e2d1a94 (r1-r10 RED, 257 passed). SENT mishmeret-verifier its plan review (queued after the round) and
-  mishmeret-architect one question (agents.sh's resume, list unread). Then the build's check at its final commit.
-  Its log and state lines live on this branch (M42), which lands first.
+  prototype 072aeb6 (conditions 1-6; r1-r12 RED, 262 passed), with mishmeret-verifier for its plan review. Then
+  the build's check at its final commit. Its log and state lines live on this branch, which lands first.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
   at its rebase.
 

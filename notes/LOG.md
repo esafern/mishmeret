@@ -11,6 +11,11 @@ M42. **[2026-12-06, one reader of the running sessions (notes/PLAN-ONE-LIVE-READ
       My first enumeration test matched docstrings: split by file kind, its pattern shown to match the old forms.
       COMMITTED plan and prototype e2d1a94. SENT mishmeret-verifier the plan's review (after the round) and
       mishmeret-architect one question (agents.sh's resume with the list unread: refuse to start, or as condition 3).
+    * **[-23:05]** mishmeret-architect's answer: refuse (conditions 6-7, 1af8a35; 7 is pi's). Condition 6 built:
+      `role_sessions.py ROLES` exits 3 unread, agents.sh starts nothing in any mode, the watch one line. Mutation r3
+      (the exit status unread) read GREEN once the watch test no longer checked the message: a stub printing `[]` and
+      exiting 1 added. The enumeration test matched the new sentence in agents.sh: quoted words cut. r1-r12 RED, the
+      suite 262 passed. COMMITTED 072aeb6; told mishmeret-verifier, which was reading e2d1a94.
 
 M41. **[2026-12-06, the check wrapper's round (LOW 1, #44; the rule taught, #46)]**
     * **[22:10]** Started on the brief. Inbox: #44 (the hold lifted; LOW 1 fixed first, back to the verifier once,
@@ -28,6 +33,11 @@ M41. **[2026-12-06, the check wrapper's round (LOW 1, #44; the rule taught, #46)
       one-live-reader-2026-12-06.md), pi in two pieces, uv after pi, then the old order; the watch faults' turn not set.
     * The verifier's pi plan review (a3e71ff: NOT READY, MEDIUM 1-7) and #50 (uv conditions 1 and 6 stand, Board #21
       A; pi's new condition 14, the brief through the agent file's body): read, for the pi and uv pieces.
+    * mishmeret-verifier's check of the round (30d517e): VERIFIED, LANDED-READY, LOW 1 (9 of 5,205 taught lines keep a
+      `while`/`until`/`{` after `--`, which parse: rc 127, loud) and LOW 2 (the refusal and README say "head, tail or
+      any other command", the briefs and the guard's comment "head or tail"). My counts, 5,203 and 36, were from an
+      earlier extract than its 5,205. ASKED the reviewer Board #24 (A land now, B fix and land, C fix, check, land; A
+      recommended); `board.py wait 24` running.
 
 M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25, ordered #30)]**
     * **[13:27-13:32]** Branch `builder-check-wrapper` from main 93798aa. THE CASE, measured read-only on both
