@@ -1,0 +1,259 @@
+# pi as a first-class runner (notes/PLAN-PI-FIRST-CLASS.md): the plan's review
+
+mishmeret-verifier, 2026-12-06 22:31 (`date`). One round, on Board message #48 (the reviewer's "Both review now").
+- **What was reviewed:** the plan at 0d9c7fa (`git log` of the file), read by `git show 0d9c7fa:notes/PLAN-PI-FIRST-CLASS.md`.
+  `git diff --stat 0d9c7fa 84c3f0b` over the plan, the uv plan, `mishmeret/`, `tests/` and both start scripts is empty:
+  the plan and the code are the same at main 84c3f0b.
+- **The code read:** a `git archive` of 0d9c7fa in my scratchpad. pi 1.8.0 (`pi --version`; its
+  `install/current-version`), its docs and CHANGELOG in the release's `node_modules/@earendil-works/pi-coding-agent/`.
+- **No prototype and no measure** come with the plan (R6): each "immediately work" in it is a prediction. Every probe
+  below is mine, on copies, run with the suite's fake provider (`tests/pi/fake.ts`, `fake_server.py`; no model).
+- **The design half:** mishmeret-architect's notes/design/pi-first-class-2026-12-06.md, read after this read was written
+  (below, "The design answers, folded in"). What reached this pane before it (R59): the titles of the architect's Board
+  items #17 ("which model provider will they spend") and #18 ("what the first piece holds - parity in two pieces, the
+  two guard keys as their own plan?"), in a `grep` of the Board's record for the guard keys' names; and the file name
+  `notes/design/one-live-reader-2026-12-06.md`, in my branch's fast-forward to main. MEDIUM 7 (c)'s split and MEDIUM 2's
+  one reader therefore are not a second, independent signal beside #18 and that note.
+
+**Verdict: NOT READY.** MEDIUM 1-7, LOW 1-3, NOTE 1-3, NIT 1-3. The gaps the plan lists are real in the code, but the
+case is the reviewer's decision, not a fault on the record. No role of this project or the first project runs under pi,
+so no phase has a role to run its case on. The design misreads pi's own lifecycle (MEDIUM 1). It misses the readers
+that decide the watch and the night run (MEDIUM 2, 3). It writes false end rows until its last phase (MEDIUM 4). It
+rebuilds three things pi or Mishmeret already do (MEDIUM 5). It builds a general bridge "for later" (MEDIUM 6). And it
+rests its guard keys on a premise pi 1.8.0 no longer holds (MEDIUM 7). These change every phase's design, not a line of
+it, so the plan is written again rather than revised: in pieces, each with its case run on a named role.
+
+## Does the case occur?
+
+**In the code, yes:** each of the plan's five gaps, read at 0d9c7fa.
+- `pi_guard.ts:54` bridges `tool_call` alone.
+- `agents-lib.sh:37` (`role_info`) reads `claude agents --json`.
+- `agents.sh:132` (`in_prompt`) looks for `❯` and a no-break space.
+- `agents.sh:198` types `/clear` and `/exit`.
+- `agents-morning.sh:446` and `:510` run `claude update`.
+- `agents.sh:47` (`pi_line`) reads effort and `initialPrompt`, not `model:`.
+- `config.py:246` requires `claude` in `transcripts`.
+- `agents.sh:101` starts a pi role fresh at `--resume`.
+
+**On the record, no.** Neither project runs a role under pi: `runner` is absent for all 4 of this project's roles
+(`.claude/mishmeret.json`) and all 6 of the first project's (`.mishmeret/config.json`), both read in this round. This
+machine's one pi role is the normalizer's `norm-builder`. Its project is guard-only, with no Board, sessions or landing
+part, so neither Phase A's Board hooks nor Phases B and C reach it. pi's session files: 5 in 4 folders of
+`~/.pi/agent/sessions`. That is 2 in `~/work`, 1 in each of the normalizer's two trees, and 1 in the first project's,
+from 2026-11-22: the unguarded session that `pi_guard.ts`'s header names.
+
+So the case is the reviewer's decision (message #44; README.md, "A role run by pi"), not a fault a role meets today.
+R2 asks that a build's case be run, not only read. **For the reviewer:** which role runs under pi first? Phase D3
+proposes the first project's builder, verifier, architect and steward. Each piece's check then starts that role under
+pi and runs its case there.
+
+Case 5 (uv) is the uv plan's. Neither project's `.claude/settings.json` sets `UV_PROJECT_ENVIRONMENT`. Their `env`
+blocks hold `CLAUDE_CODE_SHELL`, and in the first project also `CLAUDE_CODE_ENABLE_AWAY_SUMMARY`.
+
+## The probes
+
+In my scratchpad's `pi/probe/`, each a script run on a copy.
+- **P1, pi's events** (`events.ts` logs each; `run.sh`, `run2.sh`). With no tool call: `session_start {reason:
+  startup}`, `agent_start`, `turn_start`, `turn_end`, `agent_end`, `agent_settled {aborted: false}`,
+  `session_shutdown {reason: quit}`. With one tool call: `turn_start`, `turn_end`, `turn_start`, `turn_end`, then
+  `agent_end` and `agent_settled`.
+- **P2, a command file as pi's template.** This project's `.claude/commands/finish-and-exit.md` was given as
+  `--prompt-template`, with the prompt `/finish-and-exit`. The provider received the file's text as the user's message
+  ("Finish this session and leave it closed: read `.claude/commands/finish.md` ...").
+- **P3, pi's own environment reaches its bash** (`run3.sh`). With `UV_PROJECT_ENVIRONMENT=venv` in pi's environment and
+  bash called through today's `pi_guard.ts`, the tool printed `UV=[venv] ROLE=[ex-builder]`.
+- **P4, `role_usage` on a pi file** (`closing.py`, through `MISHMERET_CONFIG` and its shim mark, R28). The file is
+  pi-format, and its last assistant message ends "The session is ready to clear and exit.". `closing(text)` gives
+  `'exit'`, `said_closing(file)` gives `None`, and `last_words(file)` gives `''`.
+- **The record's shape.** The 5 pi session files hold these entry types: `session`, `session_info` (1 file),
+  `model_change`, `thinking_level_change`, `message`, `usage` (kind `cache_warm`: 138 and 270, in the normalizer's two),
+  `compaction` (1) and `context_edit` (1). The messages' roles: system 5, user 175, assistant 1,296, and `toolResult`
+  1,247 (51 with `isError`).
+
+## Findings
+
+**MEDIUM 1 - The Stop event and the idle state are tied to events that are not the end of the work.** Phase A runs
+`finish_hook.py` on `agent_end` and shuts the session down on a closing sentence. Phase B marks the role idle on
+`turn_end` or `agent_end`. pi's `extensions.md:665` says `agent_end` "fires when that run ends, but Pi may still
+auto-retry, auto-compact and retry, or continue with queued follow-up messages"; only `agent_settled` "is final". P1
+shows `turn_end` between the turns of one run. Seen if not fixed: a working role's presence reads idle between a tool
+call and its next turn, and the watch or the night run takes it for idle. A closing sentence followed by a retry or a
+queued message shuts the session down in mid-work. The fix: busy on `agent_start` and idle on `agent_settled`; Stop on
+`agent_settled` with `aborted` false, using the last assistant text `agent_end` carried.
+
+**MEDIUM 2 - Four readers of liveness are missed.** The plan changes `role_info` (`agents-lib.sh:36`) alone. Four other
+readers call `claude agents` and stay blind to a pi role:
+- `board.py:548`, `live_agents`, "the one reader for the Board's page and this command". It feeds `due()`
+  (`board.py:739`), which makes every start and finish the watch acts on.
+- `board_server.py:599`, `Live` (the page's corners).
+- `keepalive_due.py:82`.
+- `role_sessions.py:57` (`--resume` and "running elsewhere").
+
+The plan says `pane_of()`, `agents.sh --watch`, the duplicate-start checks and `agents-morning.sh` "immediately work".
+That is not so for the watch (read, not run): `due()` never lists a pi role as running, so whenever work is new it is
+due a start, and it is never due a finish. Even when due, the watch types the finish only into a prompt `in_prompt`
+reads as empty (`agents.sh:256`), and that reads `?` for pi's screen. The idle limit (`role_usage.last_work_end`) reads
+Claude Code's transcript. Seen if not fixed: a pi role on call is never finished by the watch. **DON'T REINVENT THE
+WHEEL:** `live_agents` is already the one reader. The pi presence goes into it, merged by name, and `role_info` reads
+it, rather than a second reader in bash. The plan says how the watch finishes an idle pi role.
+
+**MEDIUM 3 - The night run is not covered.** Phase B3 changes only its `claude update`. Every decision of step 2's close
+loop reads Claude Code's transcript or types Claude Code's words:
+- reading: `transcript_of` (`agents-lib.sh:32`), `quiet_for` (`agents-morning.sh:247`), `context_of` (`:251`),
+  `said_ready` (`:281`), `synthetic-after` (`:368`), and the `"type": "assistant"` grep (`:407`);
+- typing: `/clear` and `/exit` (`:342`, `:381`), through `type_in` (`:243`), which reads no prompt first. pi has neither
+  command (`slash-commands.md:23`, `:53`: `/new`, `/quit`).
+
+Read, not run: once B2's `role_info` lists a pi role, the loop reaches it with `quiet_for` 0, since no transcript is
+found. So the role is never finished and is counted pending at every pass. Seen if not fixed: night runs that never
+close a pi role. The fix: each step and its pi form listed in the plan; or the night run leaves pi roles out, said in
+its log, until it has them.
+
+**MEDIUM 4 - Phase A writes false end rows until Phase C.** `board_hook.py:64-74` reads an end's closing sentence and
+last words with `role_usage.said_closing` and `last_words`, in Claude Code's format. On a pi file that ends with the
+sentence, P4 gives `None` and `''`. Phase A sends `SessionEnd` with `transcript_path` before Phase C's parser exists.
+So every pi session's end row says it left without finishing and with no words (**A SENTENCE OF ABSENCE IS A CLAIM**).
+The fix: the end's bridge lands with the pi reading of both, or it hands over the sentence it already holds.
+
+**MEDIUM 5 - DON'T REINVENT THE WHEEL, in three places.**
+- (a) **A second config reader, in TypeScript.** A1 reads `python` (and the presence's `state_dir`) from
+  `MISHMERET_CONFIG`, `.mishmeret/config.json` or `.claude/mishmeret.json`. That rewrites `config.py`'s search without
+  its `MISHMERET_<FIELD>` overrides or its `~`. P3 shows pi's own environment reaching the bash tool through today's
+  `pi_guard.ts`. `pi_line` already starts pi through `$CLEAN` (`agents.sh:49`, `:92`), which the uv plan's step 2
+  extends, so A1 needs no code in the extension. The presence's folder comes from `agents.sh` or from a hook run
+  through the project's shim, which reads the config already.
+- (b) **`pi.registerCommand` for `.claude/commands/`.** pi's `--prompt-template <path>` (`cli.md:208`) loads a Markdown
+  file as a `/` command named after the file; P2 ran it. `pi_line` adds a flag per file, as it adds `--skill` per skill
+  (`agents.sh:58`). Both projects' command files are plain text, with no `$ARGUMENTS` (grep).
+- (c) **One change in two plans.** A1 is the uv plan's step 2 (`notes/PLAN-UV-SUPPORT.md:51`). It belongs to one of them.
+
+**MEDIUM 6 - A general bridge "for later", holding two designs.** Phase A builds `createClaudeBridge` so it "can be
+extracted ... into a standalone public Pi package ... later". It takes options nothing in Mishmeret sets (`roleFlag`,
+`roleEnv`, `env`, `presenceDir`, `commandsDir`, `hooks`), and `failClosed`, an option that turns the guard's fail-closed
+off. "For later" is no case (R1). The plan also holds two designs that disagree. One "reads `.claude/settings.json`
+(hooks + env)"; the other calls `<project>/.claude/hooks/draft_check_hook.py`, `board_hook.py` and `finish_hook.py` by
+fixed path. The projects' hooks differ (`ls .claude/hooks/`). This project has no `draft_check_hook.py`, and the
+normalizer has only `role_guard.py` and `ref_hook.py`. Seen if not fixed: either a call to a missing script on every
+write in this project, or a TypeScript copy of Claude Code's hook protocol (matchers, shell commands, JSON outputs)
+beyond the three hooks Mishmeret has. Recommended:
+- the project's own list in `settings.json`, each command run as it is written there, for only the events Mishmeret's
+  hooks use;
+- `PreToolUse` fail-closed, fixed and never an option;
+- the `env` block not applied: it holds Claude Code's own variables.
+
+**MEDIUM 7 - Phase D2's premise is out of date, and its keys claim more than the guard keeps.**
+- (a) **pi has MCP.** The plan replaces MCP servers "without adding an MCP bridge to `pi`". pi has had built-in MCP since
+  1.0.4 (CHANGELOG:734, `--no-mcp`). 1.8.0 names a server's tools `mcp__<server>__<tool>`, with every character but a
+  letter, digit or `_` made `_` (`mcp.md:80`, `:220`). Today `pi_guard.ts:58` blocks any such tool. The existing
+  `guard.tools` (README, "Every tool through the guard") gives an MCP tool to its owners. If `pi_guard.ts` sent an
+  unknown tool to `role_guard.py` by name, pi's MCP would meet that same rule, a server name with `-` written in both
+  forms. The first project's `spaceship-cli-plan.md` gives other reasons for its CLI (66+ tools, `fetch_traffic.py`'s
+  headless run); weighing them is the reviewer's, with this fact beside them.
+- (b) **A boundary the guard does not keep.** `guard.sensitive_paths` is to stop "**no** agent role may access" a path.
+  The guard reads a command's words; it is "not a sandbox" (README, Limits), and every session runs as the same user.
+  `Read` is in `PASSES` (`role_guard.py:2004`), and `pi_guard.ts:24` lets pi's `read` through by name without the
+  guard; the plan changes neither. `guard.scripts` judges a script by the path in the command's words, and any form
+  that names it otherwise passes. The first project's plan says the keys mean "no model can inspect or exfiltrate the
+  raw JWT". The plan must say they stop a mistaken read, not a determined one.
+- (c) **A change to the guard.** It goes by the guard-measure skill: each rule's test red with the rule taken out, and
+  rule 45, old against new on every command of the record. The plan's Tests name neither. It is a piece of its own,
+  with its own case in the first project.
+
+**LOW 1 - The Stop bridge starts nothing as written.** `finish_hook.py:33` takes the role from the environment
+(`config.session_role`, `config.py:187`: `MISHMERET_ROLE`, else `CLAUDE_CODE_AGENT`). pi's own process has neither:
+`pi_guard.ts` sets them in the bash tool's environment alone, and `pi_line` sets none. Run without them, the hook
+returns at `:36`. The bridge sets them on the hook's environment, and a test runs the real hook through a shim and sees
+`agents.sh --next` called.
+
+**LOW 2 - A pi start row carries no "woken".** `pi_line` (`agents.sh:49`) does not pass `MISHMERET_WOKEN`, which
+Claude Code's line does (`:119`). The plan bridges `SessionStart`, so the row it writes would lack what woke the role.
+
+**LOW 3 - The start and end rows' fields.** The plan sends `SessionStart` with `source: "pi"`. A start row's source is
+why the session began (README, "Each session's record": startup, clear, resume). pi's `session_start` carries `reason`
+(startup, reload, new, resume or fork; P1 gives startup), and `new` is Claude Code's `clear`. No code reads `source`
+today (grep), so only the record's meaning is at stake. The `SessionEnd` the plan sends has no reason, which
+`board_hook.py:74` records; pi's `session_shutdown` gives one (P1: quit).
+
+**NOTE 1 - The keep-alive is pi's own.** pi warms its cache itself (`settings.md:26`), and its record holds `usage`
+entries of kind `cache_warm` (138 and 270 in the normalizer's sessions). The plan does not mention the keep-alive the
+README lists as missing. It needs no Mishmeret code. But Phase C's parser names only `message`, and must count `usage`
+entries too, or the token report misses them.
+
+**NOTE 2 - Phase C's record.** pi writes no `tool_result` entry: a tool's result is a `message` of role `toolResult`,
+with `isError`. `session_info`, which holds the name, is in 1 of the 5 files. The folder name follows pi's rule
+(`session-format.md:14`), not `config.transcripts`' (`config.py:381`, every character but a letter or digit made `-`),
+and the header's `cwd` names the folder exactly. pi's `--session-id` and `--session-dir` (`cli.md:94`, `:98`) let
+`agents.sh` name the session's file at the start. Liveness and `--resume` could then read it with no search.
+
+**NOTE 3 - D1 takes a model from two places:** the role's config entry, or the agent file's `model:`. One will do. A new
+role key falls under R50: a landing from a worktree branched before it, run on a copy.
+
+**NIT 1** - Files and Tests name `tests/test_role_usage.py` and `tests/test_role_guard.py`. Neither exists; the tests
+are in `tests/test_reports.py` and `tests/test_guard.py`. "`config.py` (relative `MM_UV_ENV`)" is the uv plan's.
+**NIT 2** - "Optionally expose a status summary via `ctx.ui.setStatus(...)`": an option nobody asked for. Make it a step,
+or cut it.
+**NIT 3** - The README's pi facts were measured on pi 1.6.0; 1.8.0 is installed. A plan names the version it measured on.
+
+## What the plan needs before it is read again
+
+Pieces, each with its case run on the role the reviewer names, and the suite:
+1. **The hooks:** the events of MEDIUM 1; the end rows with the pi reading (MEDIUM 4); the command files as templates.
+2. **Liveness:** in the one reader, then the watch's finish (MEDIUM 2).
+3. **The night run's steps** (MEDIUM 3).
+4. **The record:** Phase C, with NOTE 1-2.
+5. **The guard keys:** their own plan, by the guard-measure skill (MEDIUM 7).
+
+The helpers the R5 search tried, and what it found:
+- `config.py`, the one config reader: the TypeScript reader would be a second (MEDIUM 5a).
+- pi's `--prompt-template`: does what `registerCommand` would (MEDIUM 5b).
+- `board.live_agents`, the one liveness reader: missed (MEDIUM 2).
+- `guard.tools`: already places MCP tools (MEDIUM 7a).
+- pi's cache warming: does the keep-alive (NOTE 1).
+- pi's `--session-id` and `--session-dir`: no search needed for a session's file (NOTE 2).
+- `settings.json`'s hook list: each project's own (MEDIUM 6).
+
+## The design answers, folded in
+
+mishmeret-architect's notes/design/pi-first-class-2026-12-06.md (main 84c3f0b), read after everything above was
+written. The verdict stands: NOT READY.
+
+**Where the two reads agree:**
+- The case is the reviewer's direction.
+- The four `claude agents` readers (MEDIUM 2; its 1).
+- `agent_settled`, not `turn_end` or `agent_end` (MEDIUM 1; its 3, condition 2).
+- The three places that type into a pane (MEDIUM 2-3; its 4).
+- The hooks' environment and `source` (LOW 1-3; its 5, condition 7).
+- No guard option (MEDIUM 6; its 6, condition 5). Both say the other hooks come from `settings.json`.
+- The TypeScript config reader (MEDIUM 5a; its 7, condition 6).
+- `--prompt-template`, `--session` and pi's cache warming (MEDIUM 5b, NOTE 1-2).
+- The model's one home (NOTE 3; its 9: the agent file's `model:`, 11 of 11 files `opus`).
+- The guard keys as a guard change of their own (MEDIUM 7b-c; its 11).
+- pi updating itself unpinned (NIT 3; its 12).
+
+**Its, not in this read:**
+- Phase B needs Phase C (its 2).
+- The budget notice reads Claude Code's plan (its 8; Board #17).
+- Eight `role_usage` readers, not one `_parse` (its 10). pi's file is a tree, so its tail is not the current branch
+  after `/tree` or a fork.
+- The extension shutting down by itself would be a second home for `role_usage.closing` (its 4).
+- The verbs' seam: a request file the extension takes while idle.
+
+**This read's, not in its:**
+- The false end rows before Phase C (MEDIUM 4, P4).
+- pi's built-in MCP, and `guard.tools` reaching it through `pi_guard.ts` (MEDIUM 7a).
+- A1 as the uv plan's step 2 (MEDIUM 5c).
+- The night run's six transcript reads, listed (MEDIUM 3).
+- The record's entry types and the `toolResult` messages (NOTE 2).
+- The probes P1-P4, which ran what its read took from pi's docs ("pi not run for this answer").
+
+**One difference.** Its condition 6 allows the extension's settings to come "from settings.json's `env`". That block
+holds Claude Code's own variables (`CLAUDE_CODE_SHELL`; in the first project, `CLAUDE_CODE_ENABLE_AWAY_SUMMARY`). Read
+for named keys only, it is a source; applied whole to pi's bash, it is not (MEDIUM 6).
+
+**Decided since, on the Board:**
+- #17 C: each role spends its own provider.
+- #18 A: parity in two pieces, with the guard keys as their own plan.
+- The one live reader, its own piece before this one (the reviewer, 2026-12-06, in the architect's note).
+
+The plan, written again, folds in both reads' findings and the architect's conditions 1-13. This read's question to
+the reviewer stands: which role runs under pi first, so that each piece runs its case there.
