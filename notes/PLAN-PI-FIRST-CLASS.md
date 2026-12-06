@@ -7,6 +7,11 @@ provider), #18 A (parity in two pieces: on call first, the reports and resume se
 guard.scripts a plan of their own), #23 A (mishmeret-architect is the first role run by pi; each piece's check runs
 its case on it under pi - a real start, the Board, the watch's start and finish, the night run). Measured on pi 1.8.0.
 
+THE REVIEW OF THIS PLAN (mishmeret-verifier, 96218dc: READY ONCE REVISED, MEDIUM 1, LOW 1, NOTE 1-3), each taken:
+MEDIUM 1 (the ring reads the corrected idle status) in item 7; LOW 1 (one request at a time, created exclusively) in
+item 4; NOTE 1 (a reused pid ruled out by its start time) in item 3; NOTE 2 (MCP refused under pi) in item 6; NOTE 3
+(a ring names its sender) in item 7. Each with its test (Files).
+
 ## The case
 
 The reviewer's direction (README, "A role run by pi"; message #44), not a fault on the record: no role of this project
@@ -75,7 +80,9 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
 3. THE PRESENCE AND THE ONE READER (condition 1; MEDIUM 2). The extension writes `<presence>/<role>.json` (a temporary
    file, then renamed): pid, sessionId, session file, `status` busy|idle, `idleSince`, the last message's last line,
    `context` (`ctx.getContextUsage()`); it removes the file at `session_shutdown`. `role_sessions.running()` adds a row
-   for each file whose pid is alive and is pi (`ps -o comm=`; a dead pid or a reused one is absent):
+   for each file whose pid is alive and is pi (`ps -o comm=`), started before the file was first written (`ps -o
+   lstart=` against the presence's `started`, the review's NOTE 1: another project's pi on a reused pid); a dead pid
+   or a reused one is absent:
    `{name, sessionId, pid, status, kind: "pi"}`. Its readers - `due()`, the page, role_info, role_sessions' resume
    check - read a pi role unchanged; keepalive_due.py's `kind != "interactive"` already leaves it out (pi warms its own
    cache, NOTE 1). `role_usage.last_work_end` and `turn_ended` read a pi session's presence when it has no Claude Code
@@ -87,7 +94,10 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
    `command TEXT` or `close`) and waits up to 10 s for `<role>.answer` with that id: `sent`, `words` (the editor holds
    text), `busy`, or no answer (`?`). The extension takes a request only when idle and the editor is empty, answers
    once, and never holds one: the scripts decide "when", as they do today, and a pass that finds `words` or `busy` says
-   so and looks again. A close is `ctx.shutdown()`.
+   so and looks again. A close is `ctx.shutdown()`. ONE REQUEST AT A TIME (the review's LOW 1: the watch's ring and
+   `--next`'s close may meet, and a second writer would replace the first, whose close is then lost): the request file
+   is created exclusively (`set -C`, noclobber); a writer that finds one standing waits for its answer (10 s at most)
+   and then says so and stops - never replaces it. The extension removes the request as it answers.
    - `--next`: `close_role`, then wait for the shell, then the one start (a clear is a close and a start; pi's `/new`
      cannot be reached from a script, measured). Its rules stay: only the role's own pane, a night run stands down, not
      twice in ten minutes.
@@ -97,12 +107,21 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
      and "only a /clear" read as no message yet); its typing goes through the two verbs; `READY_LINE`'s screen grep is
      not run for a pi role (the last line stands in for it).
 5. `claude update` only when a role's runner is Claude Code (condition 12).
-6. README's "A role run by pi": what a pi role has now and what it lacks (below), measured on pi 1.8.0 (NIT 3).
+6. README's "A role run by pi": what a pi role has now and what it lacks (below), measured on pi 1.8.0 (NIT 3); that
+   an MCP tool is refused under pi (pi_guard.ts's unknown-tool rule; the review's NOTE 2).
 
 7. THE RING (Q1, put to mishmeret-architect; its answer, conditions 15-19, main 535016f). pi has no SendMessage,
    ListAgents, Monitor, Skill tool, AskUserQuestion or WebFetch (the architect's agent file lists all six), and cannot
    keep a background `board.py wait N`. A running role hears another only by SendMessage; the Board's `board.py send`
    is the kept copy, and wakes only a role that is not running (`_new_work`). So:
+   - IDLE IS THE CORRECTED STATUS (the review's MEDIUM 1): Claude Code says busy while a role's own background task
+     runs (a `board.py wait`) after its turn has ended; the page, keepalive_due.py and role_state correct that with
+     `role_usage.turn_ended`, and the ring reads it the same way - else a Claude Code role keeping a wait is never rung
+     for a pi role's message though its prompt is free. (due()'s finish keeps the raw status, as board.py:763-764
+     chose.) Each ring is typed after `type_to`'s own check of the prompt or editor, so a role that is truly working is
+     not rung.
+   - THE RING NAMES ITS SENDER (the review's NOTE 3): a ring is a user's turn in a Claude Code pane, the channel the
+     reviewer's word comes by (BRIEF-mishmeret-operator.md:37), so each begins "the watch (not the reviewer): ...".
    - the watch rings a running, idle role through `type_to`, once for each wake: a message whose sender or receiver
      runs pi, "message #N for you: board.py inbox --role R"; an answer to a Board item a pi role asked, "#N answered:
      board.py wait N" (condition 15). A message between two Claude Code roles keeps SendMessage and is not rung. A
@@ -143,8 +162,10 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
   check; a dead pid and a reused one absent; `--next`, the watch and the night run with a pi role behind stubs; the
   ring, condition 19: a message to an idle pi role rung once over two passes and after a restart of the watch, an
   answer to a pi role's item rung, a pi role's message to an idle Claude Code role rung through Claude Code's form, a
-  message between two Claude Code roles not rung, a busy role rung only once idle; a start refused while a Claude Code
-  session under the role's name runs);
+  message between two Claude Code roles not rung, a busy role rung only once idle; a Claude Code role busy only by its
+  own background task, its turn ended, rung (MEDIUM 1); two writers of one request, the second waiting and never
+  replacing the first (LOW 1); a live pid whose process started after the presence was written, absent (NOTE 1); a
+  start refused while a Claude Code session under the role's name runs);
   `tests/test_board.py` (the end row from `last_assistant_message`); `tests/test_setup.py`.
 - `README.md` ("A role run by pi").
 
