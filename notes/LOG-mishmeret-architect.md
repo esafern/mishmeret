@@ -44,6 +44,16 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       answer's two "not measured" lines corrected. Put as Board #21, four options, A recommended; a background wait.
     * **[22:42]** THE REVIEWER, in this pane: "A." Both conditions stand. #21 withdrawn with the answer recorded (as
       #15 was); recorded in the uv answer's Q3 and the notebook's section 3.
+    * THE REVIEWER relayed another project's pi builder's words: it started with only a typed "go hold is lifted",
+      nothing at pi's start named its brief, and it weighed a CLAUDE.md or AGENTS.md routed by worktree. Asked: "is
+      this gap addressed in the plan". READ:
+      - that project's config: guard-only, its builder `runner: pi`;
+      - its agent file: written for Claude Code, naming no brief;
+      - its brief under docs/notes/; no AGENTS.md or CLAUDE.md in either tree;
+      - setup_project.py:226: its pi line appends no agent file and sends no first message;
+      - agents.sh:51, 60-61: pi_line does both;
+      - the plan: no mention.
+      Not addressed by the plan or my answer. Added the pi answer's item 12 and condition 14.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

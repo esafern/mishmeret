@@ -7,7 +7,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The hold is lifted (the reviewer, 2026-12-06, message #45). The reviewer's order: the check wrapper's LOW 1 fix,
   then the pi and uv plans reviewed, approved and built, pi first.
 - ANSWERED: mishmeret-operator's #45, the design reading of both plans (main 0d9c7fa), for the reviewer.
-  - notes/design/pi-first-class-2026-12-06.md, conditions 1-13. In short:
+  - notes/design/pi-first-class-2026-12-06.md, conditions 1-14 (14 added: the brief by the agent file's body, one pi
+    start line). In short:
     - one liveness function for the four `claude agents` readers;
     - busy and idle at `agent_start` and `agent_settled`;
     - the scripts' verbs with a pi form, through pi's own state;

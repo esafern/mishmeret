@@ -35,6 +35,9 @@ At start read section 1 alone; the rest by section, on demand.
 - A RULE BESIDE AN OPEN DOOR GUARDS NOTHING. A refusal of one front end of a job (uvx) while another does the same job
   and passes (pip) is no rule: it covers the job, or it is left out. Count which front end the record uses
   (uv-support-2026-12-06.md).
+- ROUTE BY THE ROLE'S NAME, NOT ITS FOLDER. A tracked file is the same in every worktree, and a role may start
+  outside its own (agents.sh starts in the main clone). What differs by role goes by the name each start line already
+  carries (`--agent`, `--role`), in the role's own file (pi-first-class-2026-12-06.md, item 12).
 - A LINK IS SHARED STATE. Before "each in its own worktree", look at what the worktree holds: a link to the main
   clone's folder makes a local write a shared one (uv-support-2026-12-06.md).
 
@@ -81,7 +84,10 @@ At start read section 1 alone; the rest by section, on demand.
   plan changes one); B needs C; idle is `agent_settled`, not `turn_end` or `agent_end`; the watch and the night run
   cannot type into pi. One liveness function, the live facts from the extension, the scripts' verbs with a pi form
   through pi's own state, the guard fixed and fail-closed, the model from the agent file, `--prompt-template` and
-  `--session`. Conditions 1-13; Board #17 (provider), #18 (the first piece).
+  `--session`. Conditions 1-13; Board #17 (provider), #18 (the first piece). Added the same evening, on another
+  project's case the reviewer relayed: item 12 and condition 14. The brief reaches a session only by a first message;
+  setup_project.py's pi line appends no agent file and sends none. So: the agent file's body names the brief, and
+  one pi start line serves both scripts.
 - notes/design/uv-support-2026-12-06.md - the same message, on notes/PLAN-UV-SUPPORT.md (0d9c7fa). The mechanisms
   hold, the symptoms are not on the record (0 `uv run` by a role). The first project's worktrees share the main
   clone's venv by links, and uv writes through them (measured). The env from settings.json alone; `uv run` unwrapped

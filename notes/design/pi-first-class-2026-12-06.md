@@ -89,7 +89,24 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
     (pi_guard.ts:24, 56), and Read is in the guard's PASSES. Read from a command's words, they stop the ordinary forms
     alone (README, "Limits"): a role's own script that reads the file passes. Their measure is guard-measure's (each
     rule red with it out, rule 45 on every command run), on the first project's record (Q2).
-12. pi UPDATES ITSELF, UNPINNED. README measured pi 1.6.0. This machine runs 1.8.0 (2026-12-03). The extension uses
+12. THE BRIEF HAS NO ROUTE INTO A pi SESSION BUT ONE FIRST MESSAGE. (Added 2026-12-06, from a case the reviewer
+    relayed: another project's guard-only pi builder started with a typed "go hold is lifted" and never read its
+    brief.) Not in the plan, and not in this answer as first written.
+    - A role's brief is named only in its agent file's `initialPrompt:` (and its description); Mishmeret's own agent
+      files have no body after the frontmatter.
+    - agents.sh's pi_line appends the agent file and sends `initialPrompt` as the first message (agents.sh:51, 60-61).
+    - setup_project.py's printed pi line does neither (setup_project.py:226): `pi --no-extensions --name R --role R
+      -e <pin>/pi_guard.ts [--skill ...]`. So there are two pi start lines for one job, and they have drifted.
+    - setup_project.py writes no agent file for a pi role (README, "The guard alone"). That project's agent file was
+      written when the role ran under Claude Code, names no brief, and is not on pi's line. Neither tree has an
+      AGENTS.md or CLAUDE.md.
+    - So a pi session started any other way gets nothing that names its brief. That covers a by-hand start, another
+      first message, and pi's `/new`.
+    - A committed CLAUDE.md or AGENTS.md cannot route it. A tracked file is the same in every worktree of the
+      repository, the operator's and the builder's, so it would route by folder in prose. Claude Code roles start in
+      the main clone (agents.sh), so the folder does not name the role. The role is named on both start lines
+      (`--role`, `--agent`): route by that.
+13. pi UPDATES ITSELF, UNPINNED. README measured pi 1.6.0. This machine runs 1.8.0 (2026-12-03). The extension uses
     pi's API, which the pin does not hold. tests/pi runs pi itself, so a breaking update shows at the next test run,
     not at a role's start.
 
@@ -158,6 +175,17 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
 12. `claude update` runs only when a role's runner is Claude Code. pi's version goes on each start row, so a pi update
     shows on the record.
 13. guard.sensitive_paths and guard.scripts are left out of this piece (Q2).
+14. (Item 12.) The brief reaches the session through the system prompt, not only a first message.
+    - The agent file's body says what to read first: the brief, again after a compaction. For Claude Code the body
+      is the `--agent` system prompt; for pi it is appended with `--append-system-prompt`. So one line in one file
+      serves both runners, whatever the first message is.
+    - `initialPrompt` stays as the nudge to read it now.
+    - One function builds the pi start line, and both agents.sh's pi_line and setup_project.py's printed line use
+      it: the agent file appended, its `initialPrompt` sent.
+    - setup_project.py writes an agent file for a pi role too, its body naming no brief until the project adds one,
+      as for a Claude Code role.
+    - A test starts pi through the line with another first message and checks the system prompt holds the body's
+      line. Measured at build: the appended prompt survives pi's `/new` (expected, since it is a start flag).
 
 ## Questions for the reviewer (put on the Board)
 
