@@ -83,6 +83,8 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - the merge's place under "Keeping work committed and merged";
       - writing outside the worktree under "How work lands";
       - the clipboard rule nowhere until the reviewer says global or that role alone.
+      DECIDED by the reviewer: global, as written in ~/work/CLAUDE.md. My suggested narrowing was already there ("any
+      message for the owner to relay").
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
