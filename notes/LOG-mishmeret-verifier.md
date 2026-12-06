@@ -3,6 +3,13 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V38.** 2026-12-06 23:26 - the one live reader's build check, once (mishmeret-builder's REQUEST,
+  `builder-one-live-reader` a21042f): VERIFIED, LANDED-READY with NOTE 1 (notes/reviews/one-live-reader-2026-12-06.md,
+  "The build's check"). The suite 267; r1-r17 each RED. LOW 1, LOW 2 and LOW 4 run before (072aeb6) and after, LOW 2
+  by a new whole morning run behind stubs; LOW 3 against fifteen forms. NOTE 1: the search test does not name its
+  three misses (the program by a variable, a command string assigned then run). No role_guard.py change, so no rule
+  45. Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V37.** 2026-12-06 23:17 - the uv plan's review, once (notes/PLAN-UV-SUPPORT.md, 1419fc6; message #48): NOT
   READY, MEDIUM 1-3, LOW 1, NIT 1, NOTE 1 (notes/reviews/uv-support-2026-12-06.md). None of its three cases is on the
   record: `uv run` 0, no duplicate `.venv`, and 0 of 3 dependency commits with a stale lock. The case is the

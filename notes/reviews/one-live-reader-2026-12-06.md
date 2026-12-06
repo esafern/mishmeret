@@ -161,3 +161,64 @@ architect's answer names none of them.
 - Condition 7 (a pi-only project never reads `claude agents`) is for the pi piece and does not touch this plan.
 - One difference: the design's condition 3 says each caller states what an unreadable list does. LOW 1 and LOW 2 are
   callers the plan's sentence on role_info's callers covers but does not hold for.
+
+## The build's check (2026-12-06), once, at its final commit
+
+mishmeret-builder's REQUEST: `builder-one-live-reader` a21042f (from main a3e71ff), the plan revised on this review
+with each finding in its head. Code since 072aeb6: agents-morning.sh, agents.sh and role_sessions.py (`git diff --stat
+072aeb6 a21042f`). role_guard.py is not touched, so there is no rule 45. Every run was on a copy (`git archive a21042f`,
+three times: the suite, the mutations, the probes).
+
+**Verdict: VERIFIED, LANDED-READY**, with NOTE 1 below. Each of LOW 1-4 and NIT 1 is fixed. LOW 1, LOW 2 and LOW 4 were
+run before and after, and LOW 3 against fifteen forms.
+
+- **The suite**, as the builder's brief runs it: 267 passed (131 s), rc 0, the plan's count.
+- **r1-r17** (the plan's `mutate.py` command, its `-k` with `neither_closed or latest_session`, from a separate
+  archive): BASELINE passed, each of the 17 RED on its own assertion:
+  - r9 on `0 == 3`, r11 on the watch's "role_sessions.py failed (rc 3)" line, r13 on the night run's log, r16 on the
+    four-mode test's second run;
+  - r10, r14, r15 and r17 on the script's text, as the plan says. LOW 2's run above stands in for r14 and r17's.
+- **LOW 1, run** (`night_unknown.py`, unchanged since the review): the first pass logs "its session could not be read
+  (claude agents) - looked at again next pass" for each of the five roles, once. ex-builder keeps `.cleared` and
+  `.closed`, and gets no `.outside`. The run ends "5 closed (4 of them outside this run)", the four never closed by
+  this run. Nothing is typed. At 072aeb6 the same run said "ex-builder: running again after it was closed" and "5 of
+  them outside".
+- **LOW 2, run** (`morning_before.py`, new: a whole morning run behind stubs). `claude agents` fails only while step
+  2's `BEFORE` is taken: a stub `sleep` turns failure on at step 1's third pass, and the stub `claude update` turns it
+  off. Every role stays idle in one session; the answers are "no", then Enter. At a21042f, step 3 says "its session
+  before step 2 could not be read (claude agents) - look at its pane" for all five. At 072aeb6 it said "finished, and
+  started again in a new session" for all five. The builder's own test reads the script's text; this run shows the
+  sentence comes out.
+- **LOW 3, run** (`search_forms.py`, each form added alone to keepalive_due.py or agents-lib.sh, the test run alone,
+  the file restored after). Found (the test fails, rc 1):
+  - every form of the review;
+  - `subprocess.run(("claude", "agents", "--json"))`, a tuple;
+  - `os.system("claude agents --json > x")`;
+  - `~/.local/bin/claude agents --json | x`.
+
+  Not found (rc 0): `echo "claude agents could not be read"` and `say "its session could not be read (claude
+  agents)"`, as meant. The misses are NOTE 1.
+- **LOW 4, run** (`crash_start.py`, the four-mode test's setup on a copy whose role_sessions.py raises where it
+  returns 3). The plain start, `--restart`, `--resume` and `ex-builder` each exit 1 with "agents.sh: role_sessions.py
+  failed (rc 1) - nothing started: a role running elsewhere is never started again." No tmux step is run. At 072aeb6,
+  `--restart` killed the session and typed five start lines.
+- **NIT 1**, read: `send_land` says "its session could not be read (claude agents) - type $FINISH in its pane
+  yourself" for an unread role. **NIT 2**: the plan's cost line now carries both measures.
+- **The live list, run read-only.** `role_sessions.py --running` for the four Mishmeret roles gives rc 0, each with
+  its status, session and pid. `role_sessions.py` with the four roles (Mishmeret's config) marks each `live`, so
+  agents.sh would start none again.
+- Net lines (R54): `git diff --numstat a3e71ff a21042f -- mishmeret/ tests/`: role_sessions.py +61 -13, board.py +21
+  -14, agents.sh +15 -1, agents-morning.sh +14 -1, board_server.py +8 -2, agents-lib.sh +5 -9, keepalive_due.py +4 -2,
+  tests/test_sessions.py +218 -13.
+
+Findings:
+- **NOTE 1. What condition 1's search cannot see, unnamed in its test.** Three forms are missed, each run (rc 0):
+  - the program by a variable in a script, `"$CLAUDE" agents --json`;
+  - the program by a variable in a Python string, `subprocess.run(f"{EXE} agents --json", shell=True)`;
+  - a command string assigned, then run: `CMD = "claude agents --json"` and `subprocess.run(CMD, shell=True)`.
+
+  An argument list with the program by a variable (`[exe, "agents", ...]`) is found. The other way, a Python call
+  printing a sentence that names `claude agents` outside role_sessions.py, is found: a false hit, which fails safe.
+  The test's docstring and `_agents_calls` name what they find but not these limits (WRITE THE ENUMERATION DOWN). No
+  such form is in mishmeret/ today, since the test passes. The fix, if wanted: a line in `_agents_calls`'s docstring
+  naming the three. Not a reason to hold the landing.
