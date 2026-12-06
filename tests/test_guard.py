@@ -2797,11 +2797,25 @@ def test_the_piped_and_check_status_refusals_print_the_wrapper_filled_in():
             taught = f"{before}python3 {shim} -n 5 -- {check}"
             why = piped(command)
             assert why.startswith("refused by the role guard [piped-check]:"), why
-            assert f"Run it as `{taught}`" in why, (command, why)
+            assert f"run it as `{taught}` - " in why, (command, why)
             assert piped(taught) is None and status(taught) is None, taught         # the line taught runs
+            # a rule with no judgment in it (the reviewer, message #46)
+            assert "Never pipe a command's output into head, tail or any other command: write it to a file" in why
         why = status("cd /work/b; pytest -q; git commit -m x")
         assert why.startswith("refused by the role guard [check-status]:"), why
         assert f"`cd /work/b; python3 {shim} -n 5 -- pytest -q`" in why, why
+        # a check inside a list the line would leave open: the check alone, put where it stands (mishmeret-verifier's
+        # LOW 1 on the build); the line that parses keeps what comes before it, as above
+        for command, alone in (("for x in a b; do pytest -q $x 2>&1 | tail -1; done", "pytest -q $x"),
+                               ("if true; then pytest -q | tail -1; fi", "pytest -q"),
+                               ("(cd /work/b && pytest -q | tail -1)", "pytest -q"),
+                               ("for d in a; do r=$(pytest -q $d | tail -1); done", "pytest")):
+            why = piped(command)
+            line = f"python3 {shim} -n 5 -- {alone}"
+            assert f"run it as `{line}`, put where the check stands" in why, (command, why)
+            assert rg._parses(line) and piped(line) is None, line
+        why = status("for x in a; do pytest -q $x; done; git commit -m x")
+        assert f"`python3 {shim} -n 5 -- pytest -q $x`, put where the check stands" in why, why
     finally:
         os.unlink(os.path.join(rg.HOOK_REPO, ".claude", "check.py"))
 

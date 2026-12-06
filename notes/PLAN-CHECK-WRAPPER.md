@@ -38,6 +38,26 @@ exec-format error (a script with no shebang) reads "cannot write the log", exit 
 the command's start. NIT 3: this plan's NIT 2 sentence, corrected above. Open for the reviewer: fix LOW 1 (and the
 NITs) before landing, back to the verifier once, or land as is.
 - NOTE 1 (`bash -c "pytest -q"; git commit` passes check-status; older than this piece): left open, named below.
+
+THE ROUND (the reviewer's "Fix first", message #44; their word on the rule, #46; 2026-12-06), back to the verifier once:
+- LOW 1: `taught()` reads the line with `bash -n` (only when refusing). Where it does not parse, the refusal names the
+  check alone as the wrapper's line, "put where the check stands in the command", the list's word before it (`do`,
+  `then`, `(` ...) dropped, and the check's name where the check alone does not parse either. On the record as each
+  role, the build 11a7996 against this round: taught lines 5,203 and 36; not parsed by `bash -n` 214 and 0 at the
+  build, 0 and 0 now, 214 and 0 of them the check alone; every taught line passes the new guard (0 refused, 0 faults).
+- #46: the piped-check refusal teaches a rule with no judgment in it - "Never pipe a command's output into head, tail
+  or any other command: write it to a file, read the command's own status, then read the file. The wrapper does all
+  three"; `set -o pipefail` and `PIPESTATUS` are no longer taught (the guard still takes them). The same rule in the
+  four briefs' kept rules and README. The guard itself unchanged: widening it to every pipe into head or tail would
+  newly refuse 77,082 of 195,608 commands on the first project's record and 2,528 of 7,182 on Mishmeret's, by any role
+  (a count of the let-through commands with head or tail after a `|` in a pipeline; scratch headtail.py). Put to the
+  reviewer on the Board, not built.
+- NIT 2: a program the OS cannot start reads 126 in the log, not "cannot write the log" (`except OSError` in
+  `run_to_log`). NIT 1 (a variable lost through `bash -c`, 1 and 3 on the record) and NIT 3 (corrected above) as named.
+- Measured: rule 45, the build against this round, as each role: newly refused 0, newly let through 0, faults 0 on
+  195,608 and 7,182 lines; g1-g23 RED (g2, g12, g19 rewritten for the new text; g20 the parse unread, g21 the list's
+  word kept, g22 no name fallback, g23 the rule's sentence dropped); w1-w10 RED (w10: the start's fault read as the
+  log's). The suite 262 passed.
 - NOTE 2: the cost, as named. The page: the refused span is `flex:none`, beside the telemetry, not sharing its width.
 
 ## The case

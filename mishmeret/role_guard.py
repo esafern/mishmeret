@@ -1789,7 +1789,7 @@ def check_status_refusal(command, cwd, read=_read, depth=0):
                 how = "it is followed by `;` or a new line with no `set -e` before it"
         return (f"refused by the role guard [check-status]: `{check}` cannot stop `{later}` later in this command - "
                 f"{how}. A check's own exit status decides the step after it: run the check alone first, as "
-                f"`{wrapped(raws[i] if n == 0 else check, command[:starts[i]] if n == 0 else '')}`, and the step "
+                f"{taught(raws[i] if n == 0 else check, command[:starts[i]] if n == 0 else '', check)}, and the step "
                 "after it only on its rc=0; or put `set -e` "
                 "first and the check alone on its line, or `if ! <check>; then ...; exit 1; fi`")
     return None
@@ -1866,7 +1866,9 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
 # another folder, which passed; a variable dropped left `$P` empty). The shell expands the line's variables and
 # substitutions before the wrapper runs; it runs no shell itself, so a check with a redirect, a pipe or a list of its
 # own goes through `bash -c`. The wrapper named is the project's shim where it has one, else the check.py beside this
-# guard - in every pin that runs it, needing no config (mishmeret-verifier's LOW 1).
+# guard - in every pin that runs it, needing no config (mishmeret-verifier's LOW 1). The piped-check refusal teaches a
+# rule with no judgment in it, never a pipe into head or tail at all (the reviewer, message #46, 2026-12-06: a session
+# judged `<a script> --help 2>&1 | head -20` not a check, and was refused); the guard still refuses checks alone.
 CHECK_SHIM = os.path.join(".claude", "check.py")
 
 
@@ -1883,11 +1885,33 @@ def wrapped(check, before=""):
     return f"{before}python3 {_home_as_tilde(shim)} -n 5 -- {text}"
 
 
+def _parses(line):
+    """Whether bash reads `line` whole (`bash -n`, about 6 ms, run only when refusing); True where bash cannot run."""
+    try:
+        return subprocess.run(["bash", "-n", "-c", line], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return True
+
+
+def taught(check, before="", name=None):
+    """The wrapper's line a refusal teaches, in backquotes: with what stands before the check where that parses, else
+    the check alone - or its name `name` - put where the check stands (mishmeret-verifier's LOW 1 on the build: a check
+    inside a `for`, an `if` or a `( )` left the line before its `done`, `fi` or `)`, 214 of 5,202 on the record)."""
+    line = wrapped(check, before)
+    if not before.strip() or _parses(line):
+        return f"`{line}`"
+    alone = wrapped(re.sub(r"^\s*(?:(?:do|then|else|elif|if|while|until|!)\s+|[({]\s*)+", "", check))  # the list's word
+    if name and not _parses(alone):
+        alone = wrapped(name)
+    return f"`{alone}`, put where the check stands in the command (with what comes before it, the line does not parse)"
+
+
 def _piped_why(hidden, last, check=None, before=""):
     return (f"refused by the role guard [piped-check]: `{hidden}` is piped into `{last}`, so the exit status you see is "
-            f"`{last}`'s and a failure reads as a pass. Run it as `{wrapped(check or hidden, before)}` - its last lines and "
-            "its own rc, in one step - or put `set -o pipefail` first, or read `${PIPESTATUS[0]}` in the next "
-            "statement")
+            f"`{last}`'s and a failure reads as a pass. Never pipe a command's output into head, tail or any other "
+            "command: write it to a file, read the command's own status, then read the file. The wrapper does all "
+            f"three: run it as {taught(check or hidden, before, hidden)} - its last lines, its own rc and the file")
 
 
 # A TIME TYPED AHEAD OF THE CLOCK (the reviewer, 2026-10-13, Q&A #8 "go 1 and 2": "we're wasting time on this class of

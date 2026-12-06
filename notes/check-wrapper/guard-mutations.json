@@ -1,6 +1,6 @@
 [
  ["g1-piped-tag", "refused by the role guard [piped-check]: `{hidden}`", "refused by the role guard: `{hidden}`"],
- ["g2-piped-no-wrapper", "Run it as `{wrapped(check or hidden, before)}`", "Run it as `<check>`"],
+ ["g2-piped-no-wrapper", "run it as {taught(check or hidden, before, hidden)}", "run it as `<check>`"],
  ["g3-no-bash-c", "    if re.search(r\"[<>|;&]\", text):", "    if False:"],
  ["g4-no-env", "    elif re.match(r\"[A-Za-z_]\\w*=\", text):", "    elif False:"],
  ["g5-2to1-kept", "re.sub(r\"\\s*2>&1\\s*$\", \"\", check.strip())", "check.strip()"],
@@ -10,12 +10,16 @@
  ["g9-no-untagged", "(TAG.match(why) or [None, \"untagged\"])[1]", "TAG.match(why)[1]"],
  ["g10-fault-raises", "            print(f\"(the refusal above was not kept on the Board: {type(e).__name__}: {e})\", file=sys.stderr)", "            raise"],
  ["g11-board-always", "    if BOARD:\n        try:\n            import board", "    if True:\n        try:\n            import board"],
- ["g12-status-no-wrapper", "`{wrapped(raws[i] if n == 0 else check, command[:starts[i]] if n == 0 else '')}`", "`<check>`"],
+ ["g12-status-no-wrapper", "{taught(raws[i] if n == 0 else check, command[:starts[i]] if n == 0 else '', check)}", "`<check>`"],
  ["g13-bash-c-arg-lost", "shell_arg(m), command[:m.start()])", ")"],
  ["g14-status-tag", "refused by the role guard [check-status]:", "refused by the role guard:"],
  ["g15-prefix-dropped", "    return f\"{before}python3 {_home_as_tilde(shim)}", "    return f\"python3 {_home_as_tilde(shim)}"],
  ["g16-piped-prefix-not-passed", "                          command[:starts[i]] if first else \"\")", "                          \"\")"],
  ["g17-no-own-check-py", "shim = shim if os.path.isfile(shim) else os.path.join(os.path.dirname(os.path.abspath(__file__)), \"check.py\")", "pass"],
  ["g18-python-flags-kept", "    bare = [w for w in words if w not in (\"-I\", \"-u\", \"-B\", \"-q\")]", "    bare = list(words)"],
- ["g19-status-prefix-not-passed", "command[:starts[i]] if n == 0 else '')}`", "'')}`"]
+ ["g19-status-prefix-not-passed", "command[:starts[i]] if n == 0 else '', check)}", "'', check)}"],
+ ["g20-parse-unread", "    if not before.strip() or _parses(line):", "    if True:"],
+ ["g21-list-word-kept", "    alone = wrapped(re.sub(r\"^\\s*(?:(?:do|then|else|elif|if|while|until|!)\\s+|[({]\\s*)+\", \"\", check))", "    alone = wrapped(check)"],
+ ["g22-no-name-fallback", "    if name and not _parses(alone):", "    if False:"],
+ ["g23-no-judgment-rule-dropped", "Never pipe a command's output into head, tail or any other ", ""]
 ]

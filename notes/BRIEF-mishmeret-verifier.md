@@ -40,8 +40,8 @@ mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder'
 from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder by SendMessage, and a copy to mishmeret-operator.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
-or an id in a message is copied from output on screen; a check's own exit status decides the next step, never a pipe's;
-a time is read from `date`; no `git stash`; a file is changed through the Edit tool. A claim you send names the command
+or an id in a message is copied from output on screen; no command's output is piped into head or tail - it goes
+to a file, the command's own status is read, then the file; a time is read from `date`; no `git stash`; a file is changed through the Edit tool. A claim you send names the command
 that ran it.
 
 NOT YOURS: building or fixing what you check; the page's look (girsa-ui-steward's); the reviewer's decisions - a

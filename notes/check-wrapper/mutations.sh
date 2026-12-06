@@ -27,3 +27,4 @@ run w6-any-head mishmeret/check.py '    if len(head) > 1 or any(h.startswith("-"
 run w7-land-runs-its-own mishmeret/land.py '    rc, log = check.run_to_log(' '    rc, log = __import__("importlib").reload(check).run_to_log(' $T
 run w8-one-fixed-log mishmeret/check.py 'tempfile.NamedTemporaryFile(prefix="check-", suffix=".log", delete=False)' 'open(tempfile.gettempdir() + "/check.log", "wb")' $T
 run w9-log-fault-uncaught mishmeret/check.py '    except OSError as e:            # the LOG cannot be written' '    except NotImplementedError as e:            # the LOG cannot be written' $T
+run w10-not-runnable-as-log-fault mishmeret/check.py '        except OSError as e:        # not runnable' '        except PermissionError as e:        # not runnable' $T

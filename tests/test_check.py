@@ -23,6 +23,11 @@ def test_the_wrapper_exits_with_the_commands_own_status_and_prints_it_last(tmp_p
     assert r.returncode == 143 and "rc=143" in r.stdout, r
     r = check(tmp_path, "--", "no-such-program-here")
     assert r.returncode == 127 and "rc=127" in r.stdout, r
+    script = tmp_path / "no-shebang"                                     # mishmeret-verifier's NIT 2 on the build
+    script.write_text("echo hi\n")
+    script.chmod(0o755)
+    r = check(tmp_path, "--", str(script))
+    assert r.returncode == 126 and "rc=126" in r.stdout and "cannot write the log" not in r.stderr, r
 
 
 def test_the_wrapper_prints_the_logs_last_lines(tmp_path):

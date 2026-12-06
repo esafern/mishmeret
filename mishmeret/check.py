@@ -28,7 +28,7 @@ def run_to_log(command, log=None, cwd=None, env=None):
         except FileNotFoundError as e:
             out.write(f"check.py: {e}\n".encode())
             rc = 127
-        except PermissionError as e:
+        except OSError as e:        # not runnable: a permission, a file with no shebang (mishmeret-verifier's NIT 2)
             out.write(f"check.py: {e}\n".encode())
             rc = 126
     return (128 - rc if rc < 0 else rc), out.name
