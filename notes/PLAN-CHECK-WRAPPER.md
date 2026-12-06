@@ -58,6 +58,12 @@ THE ROUND (the reviewer's "Fix first", message #44; their word on the rule, #46;
   195,608 and 7,182 lines; g1-g23 RED (g2, g12, g19 rewritten for the new text; g20 the parse unread, g21 the list's
   word kept, g22 no name fallback, g23 the rule's sentence dropped); w1-w10 RED (w10: the start's fault read as the
   log's). The suite 262 passed.
+
+THE ROUND'S CHECK (mishmeret-verifier, 30d517e): VERIFIED, LANDED-READY, LOW 1-2. The reviewer's answers (relayed by
+mishmeret-operator, message #51, 2026-12-06): "Fix LOW 2, then land", without another round - the rule is one sentence
+everywhere, "head or tail", as #46 and the briefs say (the refusal, README, the test and g23 changed); LOW 1, 9 of
+5,205 taught lines whose `while`, `until` or `{` stays after `--` (exit 127, loud), a known limit, named in README;
+"Yes, land the briefs" - the three other roles' briefs land on that word.
 - NOTE 2: the cost, as named. The page: the refused span is `flex:none`, beside the telemetry, not sharing its width.
 
 ## The case

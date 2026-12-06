@@ -1909,8 +1909,8 @@ def taught(check, before="", name=None):
 
 def _piped_why(hidden, last, check=None, before=""):
     return (f"refused by the role guard [piped-check]: `{hidden}` is piped into `{last}`, so the exit status you see is "
-            f"`{last}`'s and a failure reads as a pass. Never pipe a command's output into head, tail or any other "
-            "command: write it to a file, read the command's own status, then read the file. The wrapper does all "
+            f"`{last}`'s and a failure reads as a pass. Never pipe a command's output into head or tail: write it "
+            "to a file, read the command's own status, then read the file. The wrapper does all "
             f"three: run it as {taught(check or hidden, before, hidden)} - its last lines, its own rc and the file")
 
 
