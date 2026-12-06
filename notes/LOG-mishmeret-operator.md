@@ -15,6 +15,16 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
 - The reviewer's answers (asked in the pane): the plans' turn "after the check wrapper"; "both, pi first"; LOW 1 "fix
   first". MESSAGES SENT: #44 to mishmeret-builder (the order, LOW 1, the watch bug with its turn unset), #45 to
   mishmeret-architect (the design reading of both plans now). The watch starts each for its message.
+- The architect started 22:00:38 (#45). THE BUILDER'S START LOST: its stamp written 21:59, no line in next.log, its pane
+  at a shell; from 22:01 each pass "started here in the last ten minutes - not started". Cause, confirmed by the
+  reviewer ("yes the pager was running"): `git diff | more` stood in pane %8; tmux reported the pane `zsh` (git had
+  exited; the pager ran on), so `at_shell` passed and the start line was typed into the pager. Two faults in
+  mishmeret/agents.sh, for mishmeret-builder, their turn the reviewer's: (1) `at_shell` reads the pane's command as
+  tmux names it, which a pager behind an exited git hides, and the start is not read back; (2) `start_bounded`'s stamp
+  is written before the start, and the watch's `case` logs only 0 and 3, so a failed or lost start says nothing and
+  blocks the retry ten minutes.
+- "send to the builder": message #46 (the no-judgment rule for the check wrapper's LOW 1 round: never pipe into
+  head or tail; write to a file, read the status, read the file).
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
