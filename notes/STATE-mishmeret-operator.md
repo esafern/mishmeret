@@ -10,7 +10,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   old order (below, 2-5). Sent as message #44 (builder) and #45 (architect: the design reading of both plans now).
 - Committed on the reviewer's word: their README edit and another model's revision of PLAN-PI-FIRST-CLASS.md (0d9c7fa).
   1419fc6 (2026-12-04, plans and README) is the reviewer's own commit, not through land.py.
-- origin main = main = 0d9c7fa: pushed 5a97bb9..0d9c7fa on the reviewer's "push when ready", by the scanned sha
+- origin main 0d9c7fa; main ahead with notes only (the architect's designs, this role's log and state). Pushed 5a97bb9..0d9c7fa on the reviewer's "push when ready", by the scanned sha
   (lane_check --range origin/main..0d9c7fa, 12 paths, PASS), read back by fetch.
 - Why only the operator started: it alone is `morning: true`; the builder, verifier (`with` the builder) and architect
   are on call, started by the watch for new work (a Board message, an answer). None came under the hold.
@@ -28,17 +28,20 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - O06's watch bug: mishmeret/board.py:711 `_new_work` ignores the session's end (the log's O06); in message #44, its
   turn not set by the reviewer.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Left as is.
-- Pins made through 0d9c7fa. Board: no item of this role open.
+- Pins made through 84c3f0b. Board: no item of this role open. Messages sent in O07: #44, #45, #46-#49.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 
-## The builder's order (the reviewer, O05 and O07; messages #30-#33, #44, #45)
+## The builder's order (the reviewer, O05 and O07; messages #30-#33, #44, #49)
 
 1. The check wrapper: LOW 1 fixed, one round to the verifier, landed. At its landing: girsa-operator told what it
    brings, and the verifier's plan LOW 1 - Girsa's bump past it needs a check shim of its own form unless the guard's
    own fallback lands with it.
-2. The two new plans, pi first, then uv: the architect's design reading (asked now), the verifier's plan check, the
-   reviewer's approval on the Board, the build.
+2. One live reader (notes/design/one-live-reader-2026-12-06.md, 421df20): "After LOW 1, before pi".
+   Then pi in two pieces (#18 A), then the whole uv plan (#19 A; #20 A, the shared venv the operator's). The designs:
+   notes/design/pi-first-class-2026-12-06.md, notes/design/uv-support-2026-12-06.md. Both plans checked now by the
+   verifier ("Both review now", #48). Open: uv conditions 1 and 6 against #19's "the whole plan" (the architect asked).
+   guard.sensitive_paths and guard.scripts: their own plan, turn not set.
 3. The push rules: Girsa's operator-push's general rules into mishmeret-push-and-pin (message #31). At its landing,
    girsa-operator told to cut its skill to Girsa's particulars.
 4. The #item-N links (message #14), then #10, open -t (message #12).

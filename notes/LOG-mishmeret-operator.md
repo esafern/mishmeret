@@ -25,6 +25,13 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   blocks the retry ten minutes.
 - "send to the builder": message #46 (the no-judgment rule for the check wrapper's LOW 1 round: never pipe into
   head or tail; write to a file, read the status, read the file).
+- #45 to the architect said "asked now", past the reviewer's "after the check wrapper" (the plans' work); the
+  verifier asked whether its plan check was wanted now. Put to the reviewer: "Both review now" - message #48 to
+  mishmeret-verifier. The architect's reading landed 1ba0675 (pinned); its questions #17-#20 put to the reviewer.
+- The architect landed one live reader's design (421df20, the reviewer's decision in its pane) and #17-#20's answers
+  (4c43362 C, c3bfa53 A, ae37421 A, 84c3f0b A), each pinned. The reviewer here: one live reader "After LOW 1, before
+  pi". The revised order sent as message #49 to mishmeret-builder (Board and session). Open: whether #19's "the whole
+  plan" overrides uv conditions 1 and 6 (asked by the architect in its pane).
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
