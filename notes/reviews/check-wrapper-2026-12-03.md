@@ -306,3 +306,53 @@ Findings:
   own parse, and `taught` builds on `wrapped`. `grep -n` in the round's `role_guard.py` for another `bash -n` call or
   line builder finds only `wrapped` (:1875), `_parses` (:1888) and `taught` (:1897). No finding.
 
+## The sentence's build check (2026-12-06): Board #25
+
+mishmeret-builder's REQUEST: `builder-headtail-wording` 00dac1c, one commit over main e77ee20. The check wrapper had
+landed with the round's LOW 2 fixed (0478db2, on the reviewer's "Fix LOW 2, then land", message #51). The reviewer's
+answer to #25 (the Board's record, 23:45:04) gave the sentence: "When you act on a command's result, write its output
+to a file, read its own status, then read the file (with tail, head or grep, as much as you need). A read whose status
+you don't act on may pipe." The build puts it, with a semicolon for the last period, in five places: `_piped_why` and
+its comment, README's wrapper section, the four briefs (in their passive form), test_guard's assertion, and g23.
+
+**Verdict: VERIFIED, LANDED-READY**, with NOTE 1. The builder ran neither the full suite nor rule 45; both are run here.
+
+Run on copies (`git archive 00dac1c`, three times: the suite, the mutations, rule 45's new side; `git archive e77ee20`
+for its old side):
+- **The suite**, as the builder's brief runs it: 278 passed (188 s), rc 0.
+- **g1-g23** (`mutate.py`, guard-mutations.json, the plan's `-k "tag_at_one_place or wrapper or boards_record"`):
+  BASELINE passed, each RED on its own assertion. g23 fails on the new sentence's assertion.
+- **Rule 45**, e77ee20 against 00dac1c (`hw/r45.sh`, each side in its own process). It ran on this evening's extracts
+  (cw2/cmds-*.jsonl: 196,016 and 7,401 lines), not fresh ones. As girsa-builder, girsa-operator and each, and as
+  mishmeret-builder, mishmeret-operator and each: `compare.py` reads "newly refused 0, newly let through 0, faults
+  0" in all six (196,016 judged in each of the first three, 7,401 in each of the last three).
+- **The text, read whole** (`whydiff.py`: each refusal's text, old against new, with the old sentence swapped for the
+  new one and each side's copy path for the other's), 0 other differences in all six:
+  - Mishmeret's record, each of its three roles: 36 refusals differ, all 36 the same once swapped.
+  - The first project's record: as girsa-builder 5,073 differ (5,069 held the old sentence), as girsa-operator 5,223
+    (5,217), as each 5,205 (5,200); all the same once swapped. The few more that differ than held the sentence are
+    `[check-status]` refusals ("`pytest` cannot stop `git tag` later in this command - it is piped ..."), which name
+    the taught `check.py` line by each copy's path. Five such as each, read by `i` (60876, 60880, 60885, 89652,
+    122019).
+  So no decision changed and no other text did: the builder's claim, now shown.
+- **The case, run**: the record's line 33 of Mishmeret's extract (a mishmeret-builder pytest piped into `tail -15`),
+  judged by 00dac1c as each: "refused by the role guard [piped-check]: `pytest` is piped into `tail`, so the exit
+  status you see is `tail`'s and a failure reads as a pass. When you act on a command's result, write its output to a
+  file, read its own status, then read the file (with tail, head or grep, as much as you need); a read whose status
+  you don't act on may pipe. The wrapper does all three: run it as `cd ~/work/mishmeret-builder && python3
+  .../check.py -n 5 -- env ... -m pytest tests/test_shipped_skills.py tests/test_sessions.py tests/test_setup_project.py
+  -q` - its last lines, its own rc and the file". The reviewer's sentence, whole, between the cause and the wrapper.
+- **The old wording**: `grep -rn "Never pipe\|into head or tail\|head, tail or any"` over README.md, notes/BRIEF-*.md
+  and mishmeret/ at 00dac1c finds none (rc 1). The rule is one sentence in every place that teaches it, which closes
+  the round's LOW 2 for this wording too.
+- Net lines (R54): `git diff --numstat e77ee20 00dac1c`: README.md +4 -3, role_guard.py +6 -4, test_guard.py +4 -2.
+
+Findings:
+- **NOTE 1. The refusal's "may pipe" clause, read beside its own refusal.** The piped-check refusal now says "a read
+  whose status you don't act on may pipe". It says so to a session just refused for a piped check, which the guard
+  refuses whatever its use (README: "The guard itself still refuses only a check or a script so piped"). A session
+  that judged it would not act on its pytest's status reads that it may pipe, and is refused all the same. The
+  wording is the reviewer's (#25), given for the briefs' sentence; the builder carried it into the refusal, as #46's
+  was. No record can show yet how sessions read it. If wanted, the refusal could add "a check is refused piped either
+  way". Not a reason to hold the landing.
+

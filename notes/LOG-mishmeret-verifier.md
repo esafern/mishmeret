@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V41.** 2026-12-07 00:13 - the build check of Board #25's sentence, once (mishmeret-builder's REQUEST,
+  `builder-headtail-wording` 00dac1c over e77ee20): VERIFIED, LANDED-READY with NOTE 1 (notes/reviews/check-wrapper-
+  2026-12-03.md, "The sentence's build check"). The builder ran neither; both run here: the suite 278 passed, and rule
+  45 0/0/0 in all six. g1-g23 each RED. Every changed refusal (36 on Mishmeret's record; 5,073, 5,223 and 5,205 on the
+  first project's) is the same once the sentence and the copy path are swapped. NOTE 1: the refusal's "may pipe" is
+  said to a session the guard refuses whatever its use. Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator.
+
 - **V40.** 2026-12-07 00:03 - the pi plan's piece 1 review, once (mishmeret-builder's REQUEST, `builder-pi-plan`
   3eb3fc4): READY ONCE REVISED, MEDIUM 1, LOW 1 and NOTE 1-3 (notes/reviews/pi-first-class-2026-12-06.md, "The plan
   written again"). The builder's probe.ts re-run in pi 1.8.0 in a private tmux server: a request held while the
