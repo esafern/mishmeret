@@ -21,5 +21,5 @@
  ["g20-parse-unread", "    if not before.strip() or _parses(line):", "    if True:"],
  ["g21-list-word-kept", "    alone = wrapped(re.sub(r\"^\\s*(?:(?:do|then|else|elif|if|while|until|!)\\s+|[({]\\s*)+\", \"\", check))", "    alone = wrapped(check)"],
  ["g22-no-name-fallback", "    if name and not _parses(alone):", "    if False:"],
- ["g23-no-judgment-rule-dropped", "Never pipe a command's output into head or tail: write it ", ""]
+ ["g23-no-judgment-rule-dropped", "may pipe. The wrapper", "The wrapper"]
 ]

@@ -281,9 +281,10 @@ line - naming the project's shim where it has one, else the `check.py` beside th
 not parse (`bash -n`: the check inside a `for`, an `if` or a `( )`), the refusal names the check alone as the wrapper's
 line, to be put where the check stands (a known limit: a retry loop's `while`, `until` or `{` before the check parses
 as a word after `--`, so the line taught runs a program of that name and fails, exit 127 - 9 of the first project's
-5,205 taught lines, loud, never a pass). The rule the piped-check refusal teaches needs no judging whether a command is
-a check: never pipe a command's output into head or tail - write it to a file, read the command's own status, then
-read the file. The guard itself still refuses only a check or a script so piped.
+5,205 taught lines, loud, never a pass). The rule the piped-check refusal teaches is tied to how a result is used, not
+to whether a command is a check: when you act on a command's result, write its output to a file, read its own status,
+then read the file (with tail, head or grep, as much as you need); a read whose status you don't act on may pipe. The
+guard itself still refuses only a check or a script so piped.
 
 Every refusal's text names its rule as a tag, `refused by the role guard [<tag>]: ...`, never renamed once written.
 Where the config has the Board part, each refusal is a row of the Board's record - its time, the role (none for a

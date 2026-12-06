@@ -34,8 +34,9 @@ file; never `git add -A`. The suite: `env -u MISHMERET_CONFIG -u MISHMERET_AS -u
 pytest tests/ -q` - a placeholder project, stubs first on PATH (`tests/conftest.py`), never the live Board or tmux.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
-or an id in a message is copied from output on screen; no command's output is piped into head or tail - it goes
-to a file, the command's own status is read, then the file; a time is read from `date`; no `git stash`; a file is changed through the Edit tool.
+or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,
+its own status is read, then the file (with tail, head or grep, as much as you need) - a read whose status you don't
+act on may pipe; a time is read from `date`; no `git stash`; a file is changed through the Edit tool.
 
 YOUR STATE, `notes/STATE-mishmeret-builder.md` (6,000 bytes at most): what is built and not, what is next, how to
 resume - each by commit, no history; rewritten in place when a piece lands and at the end of a session, which ends with

@@ -2799,8 +2799,10 @@ def test_the_piped_and_check_status_refusals_print_the_wrapper_filled_in():
             assert why.startswith("refused by the role guard [piped-check]:"), why
             assert f"run it as `{taught}` - " in why, (command, why)
             assert piped(taught) is None and status(taught) is None, taught         # the line taught runs
-            # a rule with no judgment in it (the reviewer, message #46)
-            assert "Never pipe a command's output into head or tail: write it to a file" in why
+            # a rule tied to how a result is used (the reviewer, message #46; Board #25)
+            assert ("When you act on a command's result, write its output to a file, read its own status, then read "
+                    "the file (with tail, head or grep, as much as you need); a read whose status you don't act on "
+                    "may pipe.") in why
         why = status("cd /work/b; pytest -q; git commit -m x")
         assert why.startswith("refused by the role guard [check-status]:"), why
         assert f"`cd /work/b; python3 {shim} -n 5 -- pytest -q`" in why, why

@@ -35,8 +35,9 @@ COMMITS through `land.py commit mishmeret-architect notes -F MSG FILES...` (a Py
 names it); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
 the operator's brief). Your answer goes to the one who asked by SendMessage, and its path.
 
-RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; no command's
-output is piped into head or tail - it goes to a file, the command's own status is read, then the file; a time is read from `date`; no `git stash`; a file is changed
+RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
+act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,
+as much as you need) - a read whose status you don't act on may pipe; a time is read from `date`; no `git stash`; a file is changed
 through the Edit tool.
 
 NOT YOURS: code, tests, the config; the page's look (girsa-ui-steward's); the reviewer's decisions.

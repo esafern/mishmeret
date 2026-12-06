@@ -64,6 +64,15 @@ mishmeret-operator, message #51, 2026-12-06): "Fix LOW 2, then land", without an
 everywhere, "head or tail", as #46 and the briefs say (the refusal, README, the test and g23 changed); LOW 1, 9 of
 5,205 taught lines whose `while`, `until` or `{` stays after `--` (exit 127, loud), a known limit, named in README;
 "Yes, land the briefs" - the three other roles' briefs land on that word.
+
+THE SENTENCE, AFTER THE LANDING (Board #22: "keep the guard as is", with a question back - head and tail keep a large
+output out of context; Board #25, the reviewer's answer): "always use a file" is one extra step for the roughly two in
+five commands that pipe today, nearly all reads whose status does not matter, and guidance the guard does not enforce is
+broken quietly. So the rule is tied to how a result is used, not to the kind of command: "When you act on a command's
+result, write its output to a file, read its own status, then read the file (with tail, head or grep, as much as you
+need). A read whose status you don't act on may pipe." Changed: the piped-check refusal and its comment, README, the
+four briefs (on the reviewer's words), test_guard's sentence and g23. The guard unchanged: rule 45 not run (no
+decision can change; only a refusal's text did).
 - NOTE 2: the cost, as named. The page: the refused span is `flex:none`, beside the telemetry, not sharing its width.
 
 ## The case

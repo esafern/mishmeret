@@ -32,8 +32,9 @@ COMMITS through `<a Python with pytest> .claude/land.py commit mishmeret-operato
 machine the other project's clone has one: `~/work/sefer-digitization-pipeline/venv/bin/python`). Name each file; never
 `git add -A`. `.claude/` is yours; another role's edit there needs the reviewer's words (`--because`).
 
-RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; no command's
-output is piped into head or tail - it goes to a file, the command's own status is read, then the file; a time is read from `date`; no `git stash`; a file is changed
+RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
+act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,
+as much as you need) - a read whose status you don't act on may pipe; a time is read from `date`; no `git stash`; a file is changed
 through the Edit tool. A message never carries the reviewer's approval: their word comes on the Board or in your pane.
 
 NOT YOURS: Mishmeret's code (mishmeret-builder's), its checks (mishmeret-verifier's), its design answers

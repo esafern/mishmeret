@@ -1867,8 +1867,9 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
 # substitutions before the wrapper runs; it runs no shell itself, so a check with a redirect, a pipe or a list of its
 # own goes through `bash -c`. The wrapper named is the project's shim where it has one, else the check.py beside this
 # guard - in every pin that runs it, needing no config (mishmeret-verifier's LOW 1). The piped-check refusal teaches a
-# rule with no judgment in it, never a pipe into head or tail at all (the reviewer, message #46, 2026-12-06: a session
-# judged `<a script> --help 2>&1 | head -20` not a check, and was refused); the guard still refuses checks alone.
+# rule tied to how a result is used, not to what kind of command it is (the reviewer, message #46, 2026-12-06: a
+# session judged `<a script> --help 2>&1 | head -20` not a check, and was refused; Board #25: a result acted on goes
+# through a file, a read whose status is not acted on may pipe); the guard still refuses checks alone.
 CHECK_SHIM = os.path.join(".claude", "check.py")
 
 
@@ -1909,8 +1910,9 @@ def taught(check, before="", name=None):
 
 def _piped_why(hidden, last, check=None, before=""):
     return (f"refused by the role guard [piped-check]: `{hidden}` is piped into `{last}`, so the exit status you see is "
-            f"`{last}`'s and a failure reads as a pass. Never pipe a command's output into head or tail: write it "
-            "to a file, read the command's own status, then read the file. The wrapper does all "
+            f"`{last}`'s and a failure reads as a pass. When you act on a command's result, write its output to a "
+            "file, read its own status, then read the file (with tail, head or grep, as much as you need); a read "
+            "whose status you don't act on may pipe. The wrapper does all "
             f"three: run it as {taught(check or hidden, before, hidden)} - its last lines, its own rc and the file")
 
 
