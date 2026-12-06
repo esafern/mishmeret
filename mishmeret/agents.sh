@@ -41,25 +41,14 @@ effort_of() {   # role -> "--effort X" for the effort its agent file names, sinc
 
 # A ROLE RUN BY PI (notes/PLAN-PI-ROLE.md; the config's `runner: pi`): pi has no --agent and runs no Claude Code hook, so
 # it is started with Mishmeret's guard extension beside this script (its tree is the pin the project's shim names) and
-# no other extension; its effort as pi's --thinking, its agent file appended to the system prompt, and the agent
-# file's initialPrompt as its first message (Claude Code sends that itself)
+# no other extension. THE LINE IS pi_start.py's, the one setup_project.py prints too (notes/PLAN-PI-FIRST-CLASS.md,
+# item 1; mishmeret-architect's condition 14): the agent file's model, effort, body and initialPrompt, the project's
+# commands as prompt templates, the skills, its presence folder. What woke it goes on the line, as on Claude Code's.
 is_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
-pi_line() {   # role -> the command that starts it under pi
-  local agent="$DIR/${MM_AGENT_FILES//\{role\}/$1}" first
-  local line="cd '$DIR' && $CLEAN pi --no-extensions --name $1 --role $1 -e '$HERE/pi_guard.ts'"
-  line="$line$(sed -n 's/^effort: *\([^ ][^ ]*\).*/ --thinking \1/p' "$agent" 2>/dev/null | head -1)"
-  [ -f "$agent" ] && line="$line --append-system-prompt '$agent'"
-  # the skills: pi reads no .claude/skills/, and a link in its own folder only in a trusted project (measured,
-  # notes/PLAN-SHIPPED-SKILLS.md) - so the shipped ones by their tree, each the config's parts take
-  # (notes/PLAN-SKILLS-REACH.md), and the project's own one by one, its mishmeret-* links left out (girsa-verifier's
-  # NOTE 2 on the plan: no skill twice)
-  line="$line $(python3 "$HERE/link_skills.py" --pi)"
-  local d; for d in "$DIR"/.claude/skills/*/; do
-    [ -d "$d" ] && [ ! -L "${d%/}" ] && line="$line --skill '${d%/}'"
-  done
-  first=$(sed -n 's/^initialPrompt: *"\{0,1\}\(.*[^"]\)"\{0,1\} *$/\1/p' "$agent" 2>/dev/null | head -1)
-  [ -n "$first" ] && line="$line '${first//\'/\'\\\'\'}'"
-  echo "$line"
+pi_line() {   # role -> the command that starts it under pi; fails, saying why, when the line cannot be made
+  local line
+  line=$("$PY" "$HERE/pi_start.py" "$1" 2>&1) || { echo "echo '$1: not started - pi_start.py failed: ${line//\'/}'"; return 1; }
+  echo "cd '$DIR' && $CLEAN ${WOKEN:+MISHMERET_WOKEN='$WOKEN' }$line"
 }
 
 # THE AGENTS' TMUX SETTINGS, LOADED EVERY TIME (the reviewer, 2026-10-11: "control-a z doesn't work today for zooming"):
@@ -117,8 +106,17 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
       term_send "$1" "echo '$2: not started - its runner is pi, and the guard extension $HERE/pi_guard.ts is missing'"
       return 1
     fi
-    term_send "$1" "$(pi_line "$2")"
-    return
+    # NEVER TWO SESSIONS UNDER ONE NAME (mishmeret-architect's condition 18): a session named for it already running -
+    # pi's, or a Claude Code one left from before its runner was pi, which a SendMessage would still reach - or the
+    # running sessions unread: not started
+    local info; info=$(role_info "$2")
+    if [ "${info%% *}" != "absent" ]; then
+      term_send "$1" "echo '$2: not started - a session named $2 is running (${info%% *}, pid ${info##* }), or the running sessions could not be read'"
+      return 1
+    fi
+    local line rc; line=$(pi_line "$2"); rc=$?
+    term_send "$1" "$line"
+    return $rc
   fi
   if [ "$MODE" = "--resume" ]; then
     case "$sid" in

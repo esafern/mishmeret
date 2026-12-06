@@ -19,7 +19,7 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py"):
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
@@ -75,13 +75,16 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert written(root) == [".claude/settings.json", ".gitignore"], written(root)
     out = setup(tmp_path, *args, "--write")
     assert out.returncode == 0, out.stderr
-    assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/check.py",
+    assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/agents/ex-pi.md",
+                             ".claude/check.py",
                              ".claude/hooks/ref_hook.py", ".claude/hooks/role_guard.py", ".claude/link_skills.py",
                              ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore", ".mishmeret/config.json"], \
         written(root)
     # the check wrapper's shim, which the guard's refusal names (notes/PLAN-CHECK-WRAPPER.md)
     assert "stand_in(__name__, \".claude/check.py\", \"check\", \"command\")" in (root / ".claude" / "check.py").read_text()
-    # no agent file for the pi role; the shipped skills' links never committed (notes/PLAN-SKILLS-REACH.md)
+    # an agent file for the pi role too, pi's line appending it (mishmeret-architect's condition 14); the shipped
+    # skills' links never committed (notes/PLAN-SKILLS-REACH.md)
+    assert "~/work/placeholder-pi && pi --role ex-pi" in (root / ".claude/agents/ex-pi.md").read_text()
     assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n"
     assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
         (root / ".claude" / "link_skills.py").read_text()
@@ -109,7 +112,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
-    assert out.returncode == 0 and out.stdout.count("as it is") == 10 and "wrote" not in out.stdout, out.stdout
+    assert out.returncode == 0 and out.stdout.count("as it is") == 11 and "wrote" not in out.stdout, out.stdout
     (root / ".claude" / "mishmeret_shim.py").write_text("# the project's own\n")
     out = setup(tmp_path, *args, "--write")
     assert "KEPT       .claude/mishmeret_shim.py - the project's own, not replaced: it differs from " \
@@ -135,18 +138,20 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     assert lines[0] == f"git -C {tmp_path / 'mm'} worktree add --detach {pin} {head}", lines
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
                         ".claude/link_skills.py .claude/check.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
-                        ".claude/agents/ex-builder.md .claude/settings.json"), lines   # the add alone, the commit its own
+                        ".claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json"), lines   # the add alone
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
     assert lines[5] == f"cd {root} && python3 .claude/hooks/ref_hook.py --install", lines
     # --name, as agents.sh starts one; each Claude Code start links the shipped skills first, from the pin, and a pi
     # start names them - a guard-only config takes push-and-pin and review (notes/PLAN-SKILLS-REACH.md,
-    # notes/PLAN-REVIEW-SKILL.md)
+    # notes/PLAN-REVIEW-SKILL.md). The pi line is pi_start.py's, agents.sh's one (mishmeret-architect's condition 14):
+    # its agent file appended, as its worktree will hold it
     assert lines[6:] == [f"cd {root} && {{ python3 .claude/link_skills.py; claude --agent ex-operator --name ex-operator; }}",
                          f"cd {tmp_path / 'book-builder'} && {{ python3 .claude/link_skills.py; claude --agent ex-builder "
                          "--name ex-builder; }", f"cd {pi_tree} && pi --no-extensions --name ex-pi --role ex-pi -e "
-                         f"{pin}/mishmeret/pi_guard.ts --skill {pin}/mishmeret/skills/mishmeret-push-and-pin "
+                         f"{pin}/mishmeret/pi_guard.ts --append-system-prompt {pi_tree}/.claude/agents/ex-pi.md "
+                         f"--skill {pin}/mishmeret/skills/mishmeret-push-and-pin "
                          f"--skill {pin}/mishmeret/skills/mishmeret-review"], lines
     # A FAILED CD STARTS NOTHING (mishmeret-verifier's LOW 1): the builder's line run as printed, its worktree not made
     # yet, a stand-in claude first on PATH

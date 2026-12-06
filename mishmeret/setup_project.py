@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import config  # noqa: E402  (this tree's: the config written is the one it loads)
 import link_skills  # noqa: E402  (the skills each start links, and pi's --skill for them)
+import pi_start  # noqa: E402  (a pi role's start line, the one agents.sh types)
 
 HOOK = {"matcher": "*",                 # every tool (notes/PLAN-EVERY-TOOL.md): a tool it does not know is refused
         "hooks": [{"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"',
@@ -109,10 +110,13 @@ def files(root, project, operator, roles, foreign, protect, commit):
     out[".gitignore"] = ignore
     if protect:
         out[".claude/hooks/ref_hook.py"] = HOOK_SHIM.format(module="ref_hook")
-    for role, place, tree in [(operator, "the main clone", root)] + [(r, f"{r}'s own worktree", w)
-                                                                    for r, w, pi in roles if not pi]:
+    # a role run by pi gets its agent file too (mishmeret-architect's condition 14): pi's line appends it, so its body
+    # is where the project names the role's brief, for both runners
+    for role, place, tree, pi in [(operator, "the main clone", root, False)] + [(r, f"{r}'s own worktree", w, pi)
+                                                                               for r, w, pi in roles]:
+        start = f"pi --role {role} (its whole line: setup_project.py's)" if pi else f"claude --agent {role} --name {role}"
         out[f".claude/agents/{role}.md"] = AGENT.format(role=role, project=project, place=place,
-                                                        start=f"cd {tilde(tree)} && claude --agent {role} --name {role}")
+                                                        start=f"cd {tilde(tree)} && {start}")
     path = os.path.join(root, ".claude", "settings.json")
     settings = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
@@ -225,11 +229,19 @@ def main(argv):
     start = (lambda r: f"{{ {LINK} claude --agent {r} --name {r}; }}") if linker else \
         (lambda r: f"claude --agent {r} --name {r}")
     steps.append((f"{a.operator}'s start", f"cd {tilde(root)} && {start(a.operator)}"))
-    skills = "".join(f" --skill {tilde(pin)}/mishmeret/skills/{n}" for n in link_skills.taken(cfg)) if linker else ""
+    # a pi role's line is pi_start.py's, as agents.sh types it (mishmeret-architect's condition 14): its agent file -
+    # the project's own where it keeps one, else the one written here - and the project's commands, as its worktree
+    # holds them
+    skills = [os.path.join(pin, "mishmeret", "skills", n) for n in link_skills.taken(cfg)] if linker else []
+    folder = os.path.join(root, ".claude", "commands")
+    commands = sorted(n for n in (os.listdir(folder) if os.path.isdir(folder) else ()) if n.endswith(".md"))
     for r, w, pi in roles:
-        steps.append((f"{r}'s start", f"cd {tilde(w)} && " + (
-            f"pi --no-extensions --name {r} --role {r} -e {tilde(pin)}/mishmeret/pi_guard.ts{skills}" if pi
-            else start(r))))
+        if pi:
+            rel = f".claude/agents/{r}.md"
+            text = pi_start.read(os.path.join(root, rel)) or made.get(rel)
+            line = pi_start.line(r, os.path.join(pin, "mishmeret"), os.path.join(w, rel), text,
+                                 [os.path.join(w, ".claude", "commands", n) for n in commands], skills, show=tilde)
+        steps.append((f"{r}'s start", f"cd {tilde(w)} && " + (line if pi else start(r))))
     print(("\nThen, in your own terminal or the operator's, in order:" if a.write else
            "\nNothing written (--write writes it). Then, in order:"))
     for i, (what, command) in enumerate(steps, 1):

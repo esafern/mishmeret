@@ -400,8 +400,11 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     next(r for r in cfg["roles"] if r["name"] == "ex-builder")["runner"] = "pi"
     (root / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
     (root / ".claude" / "agents" / "ex-builder.md").write_text(
-        "---\nname: ex-builder\neffort: high\ninitialPrompt: \"Read `BRIEF.md` in full: it's the brief.\"\n---\nBody.\n",
-        encoding="utf-8")
+        "---\nname: ex-builder\nmodel: opus\neffort: high\ninitialPrompt: \"Read `BRIEF.md` in full: it's the brief.\"\n"
+        "---\nBody.\n", encoding="utf-8")
+    (root / ".claude" / "commands").mkdir()
+    for name in ("finish.md", "finish-and-exit.md", "notes.txt"):
+        (root / ".claude" / "commands" / name).write_text("Finish.\n", encoding="utf-8")
     env = dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}", TERM="dumb",
                MISHMERET_CONFIG=str(root / ".claude" / "mishmeret.json"))
     run = lambda script, *mode: subprocess.run(["bash", script, *mode], env=env, capture_output=True, text=True,
@@ -416,9 +419,12 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
         lines = typed.read_text().splitlines()
         pi_line = [line for line in lines if " pi --" in line]
         assert out.returncode == 0 and len(pi_line) == 1, (mode, out.stderr, lines)
+        # the line is pi_start.py's (notes/PLAN-PI-FIRST-CLASS.md, item 1): the agent file's model and effort, the
+        # file appended, each command file a prompt template, the skills, the presence folder, the first message
+        cmds = " ".join(f"--prompt-template {root}/.claude/commands/{n}" for n in ("finish-and-exit.md", "finish.md"))
         assert (f"&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM pi --no-extensions --name ex-builder "
-                f"--role ex-builder -e '{PKG}/pi_guard.ts' --thinking high --append-system-prompt "
-                f"'{root}/.claude/agents/ex-builder.md' {shipped} "
+                f"--role ex-builder -e {PKG}/pi_guard.ts --model opus --thinking high --append-system-prompt "
+                f"{root}/.claude/agents/ex-builder.md {cmds} {shipped} --presence {root}/scratch/state/pi-sessions "
                 f"'Read `BRIEF.md` in full: it'\\''s the brief.' Enter") in pi_line[0], pi_line
         assert not [line for line in lines if "claude --" in line and "ex-builder" in line], lines
         assert len([line for line in lines if "claude --" in line]) == 4, lines          # the others, by Claude Code
@@ -429,8 +435,22 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     typed.write_text("")
     run(os.path.join(PKG, "agents.sh"))
     pi_line = [line for line in typed.read_text().splitlines() if " pi --" in line]
-    assert f"{shipped} --skill '{root}/.claude/skills/own-skill' 'Read" in pi_line[0], pi_line
+    assert f"{shipped} --skill {root}/.claude/skills/own-skill --presence" in pi_line[0], pi_line
     assert pi_line[0].count("--skill") == shipped.count("--skill") + 1, pi_line
+    # NEVER TWO SESSIONS UNDER ONE NAME (mishmeret-architect's condition 18): a Claude Code session named ex-builder
+    # still running - a SendMessage would reach it, not the pi role - and the pi role is not started, its pane saying
+    # why; the others are started as before
+    (stub / "claude").write_text("#!/bin/sh\n[ \"$1\" = agents ] && echo '[{\"name\": \"ex-builder\", \"sessionId\": "
+                                 "\"old\", \"pid\": 4242, \"status\": \"idle\", \"kind\": \"interactive\"}]'\nexit 0\n",
+                                 encoding="utf-8")
+    (stub / "claude").chmod(0o755)
+    typed.write_text("")
+    out = run(os.path.join(PKG, "agents.sh"))
+    lines = typed.read_text().splitlines()
+    assert not [line for line in lines if " pi --" in line], lines
+    assert [line for line in lines if "ex-builder: not started - a session named ex-builder is running (idle, pid 4242)"
+            in line], lines
+    (stub / "claude").unlink()
     # the extension missing from the tree agents.sh runs from: that role is not started, and its pane says why
     copy = tmp_path / "mishmeret"
     shutil.copytree(PKG, copy, ignore=shutil.ignore_patterns("pi_guard.ts", "__pycache__"))
