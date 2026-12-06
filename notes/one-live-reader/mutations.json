@@ -8,5 +8,7 @@
  ["r7-page-all-gone", "                    print(f\"board_server: {e} - the last states read stand\", file=sys.stderr)", "                    self.value = {}", "mishmeret/board_server.py"],
  ["r8-landing-raises", "    except role_sessions.Unreadable:\n        return None", "    except NotImplementedError:\n        return None", "mishmeret/board.py"],
  ["r9-resume-none-silent", "    except Unreadable:\n        return None", "    except Unreadable:\n        return set()", "mishmeret/role_sessions.py"],
+ ["r11-start-on-unread", "  if [ \"$rc\" = 3 ]; then", "  if false; then", "mishmeret/agents.sh"],
+ ["r12-watch-stands-down-unsaid", "    if [ \"$MODE\" = \"--watch\" ]; then\n      mkdir -p", "    if false; then\n      mkdir -p", "mishmeret/agents.sh"],
  ["r10-morning-unknown-dropped", "  elif [ \"${info%% *}\" = \"unknown\" ]; then\n    echo \"         $r: its session could not be read (claude agents) - look at its pane\"\n", "", "mishmeret/agents-morning.sh"]
 ]

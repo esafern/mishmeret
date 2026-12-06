@@ -36,29 +36,34 @@ Measured 2026-12-06 22:35, read-only, on this machine's running sessions:
 - `mishmeret/keepalive_due.py`: `running()`; its failure is the existing KEEPALIVE CHECK FAILED, exit 0.
 - `tests/test_sessions.py`: condition 1, a search of mishmeret/ for any other `claude agents` call (its own pattern
   shown to match the old forms); condition 2, a stub listing a completed background row only under `--all`;
-  condition 3, three stubs that cannot be read (exit 1, not JSON, an object) through every caller; the watch's case
-  "the running sessions unreadable"; the keepalive and E26 tests moved to the new forms. Condition 5: stub `claude`.
+  condition 3, four stubs that cannot be read (exit 1, not JSON, an object, a list with exit 1) through every
+  caller; condition 6, the four terminal modes with a failing stub (exit 1, the sentence, no tmux step typed, killed
+  or made) and the watch's case "the running sessions unreadable" (its one next.log line, nothing typed); the
+  keepalive, resume and E26 tests moved to the new forms. Condition 5: stub `claude`.
+- `mishmeret/agents.sh` (mishmeret-architect's condition 6, its answer to my question, 1af8a35): with the list
+  unread, `role_sessions.py ROLES` says so and exits 3, and agents.sh starts nothing - the plain start, --restart
+  (before its kill), --resume and a role by name say why on stderr and exit 1; the watch writes a next.log line and
+  exits 0; --next reads no sessions. An unread list cannot show a role is not running elsewhere (agents.sh:79-81).
+  Condition 7 (a config with no Claude Code role never reads `claude agents`) is pi's first piece's.
 - `notes/one-live-reader/mutations.json`: the mutation rows.
 
 ## Not changed, named
 
-- agents.sh's resume (`role_sessions.py ROLES`): with the list unread it still warns and counts none running (the
-  design's condition 3, "role_sessions still warns"), so `bash agents.sh` may start a role that runs outside tmux, as
-  today. Making it refuse to start would be a change of behavior beyond the design: put to the architect, not built.
 - #47's two watch faults (`at_shell` naming the pane's shell while a pager runs; `start_bounded`'s stamp before the
   start) are not readers of the running sessions: a different piece, turn not set. Nor O06's `_new_work`.
 - The busy correction and the kind filter stay where they are (condition 4); `due()` keeps the raw status.
 
 ## The measure (on the prototype, before the plan's review)
 
-- The suite: 257 passed (main a3e71ff plus this prototype).
-- Mutations r1-r10 (`python3 -I <guard-measure>/mutate.py <worktree> mishmeret/role_sessions.py
+- The suite: 262 passed (main a3e71ff plus this prototype, condition 6 in it).
+- Mutations r1-r12 (`python3 -I <guard-measure>/mutate.py <worktree> mishmeret/role_sessions.py
   notes/one-live-reader/mutations.json <scratch> -- tests/test_sessions.py -k "one_function or completed_background
-  or never_none or watch_starts or keepalive_check_says or share_one_clone" -q -x`, a Python with pytest): BASELINE
-  passed, each RED - r1 a second call (keepalive_due's old one), r2 `--all` again, r3 the exit status unread, r4 a
-  non-list taken, r5 unknown printed as absent, r6 `board.py due` uncaught, r7 the page emptied, r8 the landing's
-  lookup raising, r9 the resume's failure silent, r10 the morning's unknown line dropped (r10's test reads the
-  script's text, not a run).
+  or never_none or watch_starts or keepalive_check_says or share_one_clone or unread" -q -x`, a Python with pytest):
+  BASELINE passed, each RED - r1 a second call (keepalive_due's old one), r2 `--all` again, r3 the exit status unread
+  (GREEN until the stub printing `[]` and exiting 1 was added), r4 a non-list taken, r5 unknown printed as absent, r6
+  `board.py due` uncaught, r7 the page emptied, r8 the landing's lookup raising, r9 the resume's failure silent, r10
+  the morning's unknown line dropped (its test reads the script's text, not a run), r11 a start on an unread list
+  (RED alone on the four modes' test too), r12 the watch's stand-down unsaid.
 - Timed, the live list, three runs each: `role_sessions.py --running` 0.15-0.17 s; the old role_info pipe 0.11-0.16 s.
   About 0.05 s more a call, for the one reader's import.
 

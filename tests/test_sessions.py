@@ -47,11 +47,12 @@ def test_role_sessions_finds_each_roles_latest_session_for_agents_sh_resume(tmp_
     assert rows[0][:2] == ["role-a", "aaaa-new"]
     assert rows[1] == ["role-b", "live", "bbbb-run"]
     assert rows[2] == ["role-c", "none"]
-    # the running sessions unreadable: none counts as running, and it says so
+    # the running sessions unreadable: said, nothing named, exit 3 - agents.sh starts nothing (mishmeret-architect's
+    # condition 6 on one-live-reader; before, none counted as running)
     claude_prints("not json")
-    assert rs.main(["role-b"]) == 0
+    assert rs.main(["role-b"]) == 3
     out = capsys.readouterr()
-    assert out.out.split("\t")[:2] == ["role-b", "bbbb-run"] and "could not read" in out.err
+    assert out.out == "" and "could not read" in out.err
 
 
 def test_the_night_run_does_not_land_a_role_waiting_for_another_roles_work(tmp_path, monkeypatch, capsys):
@@ -1081,8 +1082,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
     elif case == "the running sessions unreadable":   # a start was due by its message: nothing started that pass
         assert out.returncode == 0 and sent == [] and not made.exists(), (sent, made.exists())
-        assert "board.py due: claude agents exited 1: agents: not logged in - nothing due this pass" in log and \
-            "the watch: board.py due failed" in log, log
+        # mishmeret-architect's condition 6: the watch stands down at the resume check, before board.py due
+        assert log.count("\n") == 1 and log.endswith(" : the watch: the running sessions could not be read (claude "
+                                                     "agents) - nothing started: a role running elsewhere is never "
+                                                     "started again\n"), log
     elif case == "its session gone at its finish":   # not "elsewhere": said, nothing done, no notification, no mark
         assert sent == [] and not made.exists() and not alerted.exists(), (sent, made.exists(), alerted.exists())
         assert log.count("\n") == 1 and \
@@ -1123,9 +1126,10 @@ def test_every_reader_of_the_running_sessions_calls_the_one_function():
                 path = os.path.join(folder, name)
                 with open(path, encoding="utf-8") as fh:
                     for i, line in enumerate(fh, 1):
-                        code = re.sub(r"(^|\s)#.*", "", line) if name.endswith(".sh") else line
-                        if (shell.search(code) and name.endswith(".sh") and not re.search(r"echo\s", code)) or \
-                                listed.search(line):
+                        # a shell line's code: its quoted words (what is said) and its comment cut
+                        code = re.sub(r"(^|\s)#.*", "", re.sub(r"\"[^\"]*\"|'[^']*'", '""', line)) \
+                            if name.endswith(".sh") else ""
+                        if shell.search(code) or listed.search(line):
                             found.append((os.path.relpath(path, PKG), i))
     assert [p for p, _ in found] == ["role_sessions.py"], found
     # the search sees a call: the old role_info's and keepalive_due's forms
@@ -1147,7 +1151,7 @@ def test_a_completed_background_session_is_not_running(tmp_path, monkeypatch):
     assert (out.returncode, out.stdout) == (0, "absent - -\n"), out
 
 
-@pytest.mark.parametrize("stub", ["exit 1", "echo 'not json'", "echo '{\"agents\": []}'"])
+@pytest.mark.parametrize("stub", ["exit 1", "echo 'not json'", "echo '{\"agents\": []}'", "echo '[]'; exit 1"])
 def test_a_list_that_cannot_be_read_is_never_none_running(tmp_path, monkeypatch, stub):
     """Condition 3: each reader says what an unreadable list does - never nobody running without saying so."""
     import board
@@ -1170,10 +1174,35 @@ def test_a_list_that_cannot_be_read_is_never_none_running(tmp_path, monkeypatch,
     run = lambda *a: subprocess.run([sys.executable, *a], capture_output=True, text=True, timeout=60)
     out = run(os.path.join(PKG, "role_sessions.py"), "--running", "ex-builder")      # agents-lib.sh's role_info
     assert (out.returncode, out.stdout) == (1, "unknown - -\n") and "could not read" in out.stderr, out
-    out = run(os.path.join(PKG, "role_sessions.py"), "ex-builder")                  # agents.sh's resume: warned
-    assert out.returncode == 0 and "could not read the running sessions" in out.stderr, out
+    out = run(os.path.join(PKG, "role_sessions.py"), "ex-builder")                  # agents.sh's resume check
+    assert (out.returncode, out.stdout) == (3, "") and "could not read the running sessions" in out.stderr, out
     out = run(os.path.join(PKG, "board.py"), "due")
     assert out.returncode == 1 and out.stdout == "" and "nothing due this pass" in out.stderr, out
     # the morning run's step 3 names an unread role as such, never "started again in a new session" (read, not run)
     morning = open(os.path.join(PKG, "agents-morning.sh"), encoding="utf-8").read()
     assert 'elif [ "${info%% *}" = "unknown" ]; then\n    echo "         $r: its session could not be read' in morning
+
+
+@pytest.mark.parametrize("args", [[], ["--restart"], ["--resume"], ["ex-builder"]])
+def test_a_start_with_the_running_sessions_unread_starts_and_kills_nothing(tmp_path, args):
+    """mishmeret-architect's condition 6 (notes/design/one-live-reader-2026-12-06.md): an unread list cannot show that a
+    role is not running elsewhere - every mode of the terminal says why and exits 1 before it types or kills anything
+    (the watch's own line: the watch test's case). Stub tmux, claude failing; a placeholder project."""
+    from conftest import project_config
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(project_config(tmp_path)), encoding="utf-8")
+    calls = tmp_path / "tmux-calls.txt"
+    (tmp_path / "bin").mkdir()
+    for name, body in {"tmux": f"echo \"$*\" >> '{calls}'", "claude": "echo 'not logged in' >&2; exit 1",
+                       "sleep": "exit 0", "osascript": "exit 0"}.items():
+        (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = dict(os.environ, MISHMERET_CONFIG=str(tmp_path / ".claude" / "mishmeret.json"),
+               PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 1 and "agents.sh: the running sessions could not be read (claude agents) - nothing " \
+        "started: a role running elsewhere is never started again." in out.stderr, out
+    done = calls.read_text(encoding="utf-8") if calls.exists() else ""
+    assert not [c for c in done.splitlines() if c.split()[:1] and c.split()[0] in
+                ("send-keys", "kill-session", "kill-server", "kill-pane", "new-session", "split-window")], done

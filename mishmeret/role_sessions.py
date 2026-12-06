@@ -17,7 +17,8 @@ prints one line per ROLE, tab-separated:
   ROLE  SESSION_ID  LAST_WRITTEN       its latest session, not running - the one to resume
   ROLE  live  SESSION_ID               its latest session is running
   ROLE  none                           no session of this role in the clone
-When the running sessions cannot be read, every session counts as not running and a warning goes to stderr.
+When the running sessions cannot be read, nothing is printed, the reason goes to stderr, and the exit is 3: agents.sh
+then starts nothing (mishmeret-architect's condition 6).
 
 usage:  python3 role_sessions.py --running ROLE      (agents-lib.sh's role_info)
 prints `status sessionId pid` of the running session named ROLE, or `absent - -`; when the running sessions cannot
@@ -87,7 +88,7 @@ def running():
 
 
 def live_sessions():
-    """The ids of the sessions running now; None when the list cannot be read (main warns, and counts none running)."""
+    """The ids of the sessions running now; None when the list cannot be read (main says so and exits 3)."""
     try:
         return {r.get("sessionId") for r in running() if r.get("sessionId")}
     except Unreadable:
@@ -135,9 +136,8 @@ def main(argv):
     found = latest_sessions(role_usage.project_dir(), set(args.roles))
     live = live_sessions()
     if live is None:
-        print("role_sessions: could not read the running sessions (claude agents) - none counted as running",
-              file=sys.stderr)
-        live = set()
+        print("role_sessions: could not read the running sessions (claude agents)", file=sys.stderr)
+        return 3
     for role in args.roles:
         if role not in found:
             print(f"{role}\tnone")
