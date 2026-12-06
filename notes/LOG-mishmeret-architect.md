@@ -85,6 +85,15 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - the clipboard rule nowhere until the reviewer says global or that role alone.
       DECIDED by the reviewer: global, as written in ~/work/CLAUDE.md. My suggested narrowing was already there ("any
       message for the owner to relay").
+    * THE REVIEWER relayed an article's claim: Claude Code's prompt suggestions fork a full agent of the session's
+      model over the whole context, and may be costly. READ Claude Code 2.1.337's own code (strings, read-only).
+      - The fork is real: the session's model and whole context, through the session's prompt cache, one turn, tools
+        refused, no transcript, no cache write.
+      - It is skipped when the last answer's uncached tokens, or those plus its cache writes, exceed 10,000; in plan
+        mode; under a rate-limit warning; before the second answer.
+      - After a run of unused suggestions it runs on every 10th turn.
+      - Off: `promptSuggestionEnabled: false`.
+      Cost not measured: suggestions write no transcript. Estimated from list prices; the reviewer decides.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
