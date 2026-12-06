@@ -136,7 +136,7 @@ def main(argv):
     found = latest_sessions(role_usage.project_dir(), set(args.roles))
     live = live_sessions()
     if live is None:
-        print("role_sessions: could not read the running sessions (claude agents)", file=sys.stderr)
+        print("role_sessions: could not read the running sessions", file=sys.stderr)
         return 3
     for role in args.roles:
         if role not in found:

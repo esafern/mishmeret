@@ -1114,26 +1114,65 @@ def _claude(tmp_path, monkeypatch, body):
     monkeypatch.setenv("PATH", f"{d}{os.pathsep}{os.environ['PATH']}")
 
 
-def test_every_reader_of_the_running_sessions_calls_the_one_function():
-    """Condition 1: one `claude agents` call in mishmeret/, role_sessions.running's - a test that names every other."""
+def _agents_calls(text, kind):
+    """The lines of `text` (a .py file's, or a shell or TypeScript file's) that run `claude agents`: in Python, an
+    argument list whose second word is `agents`, or a call holding a string that names `claude agents` (docstrings and
+    comments are no calls; a path's `agents` folder is no second word); in a script, the code with a comment cut, and
+    each quoted part said (with spaces, no `$(`) cut, a one-word one kept as a word."""
+    import ast
     import re
-    shell = re.compile(r"\bclaude\s+agents\b")                       # a shell line's code, its comment cut
-    listed = re.compile(r"""["']agents["']\s*,\s*["']--json""")       # an argument list: Python, TypeScript
+    named = re.compile(r"\bclaude\s+agents\b")
+    if kind == "py":
+        hits = set()
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, (ast.List, ast.Tuple)) and len(node.elts) > 1 and \
+                    isinstance(node.elts[1], ast.Constant) and node.elts[1].value == "agents":
+                hits.add(node.lineno)
+            elif isinstance(node, ast.Call) and any(isinstance(c, ast.Constant) and isinstance(c.value, str) and
+                                                    named.search(c.value) for c in ast.walk(node)):
+                hits.add(node.lineno)
+        return sorted(hits)
+
+    def unquote(m):
+        inner = m.group(0)[1:-1]
+        if not re.search(r"\s", inner):
+            return inner
+        return " ".join(re.findall(r"\$\([^)]*\)", inner)) if m.group(0)[0] == '"' else ""
+    out = []
+    for i, line in enumerate(text.splitlines(), 1):
+        code = re.sub(r"(^|\s)(#|//).*", "", re.sub(r"\"[^\"]*\"|'[^']*'", unquote, line))
+        if named.search(code) or re.search(r"""["']agents["']\s*,""", line):
+            out.append(i)
+    return out
+
+
+def test_every_reader_of_the_running_sessions_calls_the_one_function():
+    """Condition 1: one `claude agents` call in mishmeret/, role_sessions.running's - a test that names every other
+    (mishmeret-verifier's LOW 3 on the plan: the forms it missed, each shown found below)."""
+    import role_sessions
     found = []
     for folder, _, names in os.walk(PKG):
         for name in names:
             if name.endswith((".py", ".sh", ".ts", ".js")):
                 path = os.path.join(folder, name)
                 with open(path, encoding="utf-8") as fh:
-                    for i, line in enumerate(fh, 1):
-                        # a shell line's code: its quoted words (what is said) and its comment cut
-                        code = re.sub(r"(^|\s)#.*", "", re.sub(r"\"[^\"]*\"|'[^']*'", '""', line)) \
-                            if name.endswith(".sh") else ""
-                        if shell.search(code) or listed.search(line):
-                            found.append((os.path.relpath(path, PKG), i))
-    assert [p for p, _ in found] == ["role_sessions.py"], found
-    # the search sees a call: the old role_info's and keepalive_due's forms
-    assert shell.search("  claude agents --json 2>/dev/null | x") and listed.search('["claude", "agents", "--json"]')
+                    lines = _agents_calls(fh.read(), "py" if name.endswith(".py") else "sh")
+                found += [(os.path.relpath(path, PKG), i) for i in lines]
+    import inspect
+    src, first = inspect.getsourcelines(role_sessions.running)
+    inside = range(first, first + len(src))
+    assert found and all(p == "role_sessions.py" and i in inside for p, i in found), found
+    # the search sees a call in each form (the old role_info's and keepalive_due's, and the review's)
+    for py in ('subprocess.run(["claude", "agents", "--json", "--all"])', 'subprocess.run("claude agents --json".split())',
+               'subprocess.run("claude agents --json", shell=True)', 'subprocess.run(["claude", "agents"])',
+               'subprocess.run([exe, "agents", "--json"])'):
+        assert _agents_calls(py, "py") == [1], py
+    for sh in ("  claude agents --json 2>/dev/null | x", 'x="$(claude agents --json)"', 'claude "agents" --json',
+               "x=$(claude agents --json)", "spawn('claude', ['agents', '--json'])"):
+        assert _agents_calls(sh, "sh") == [1], sh
+    for said in ('echo "  No role is running (claude agents lists none)"', '"""`claude agents --json` lists it"""',
+                 'why="the running sessions could not be read (claude agents)"', "# claude agents --json"):
+        assert _agents_calls(said, "py" if said.startswith('"""') else "sh") == [], said
 
 
 def test_a_completed_background_session_is_not_running(tmp_path, monkeypatch):
@@ -1181,28 +1220,79 @@ def test_a_list_that_cannot_be_read_is_never_none_running(tmp_path, monkeypatch,
     # the morning run's step 3 names an unread role as such, never "started again in a new session" (read, not run)
     morning = open(os.path.join(PKG, "agents-morning.sh"), encoding="utf-8").read()
     assert 'elif [ "${info%% *}" = "unknown" ]; then\n    echo "         $r: its session could not be read' in morning
+    # and one unread before step 2 (mishmeret-verifier's LOW 2), and step 2's send for an unread role (its NIT 1)
+    assert '[ "${i%% *}" = unknown ] && echo "$r ?"' in morning
+    assert 'elif [ "$was" = "?" ]; then\n    echo "         $r: its session before step 2 could not be read' in morning
+    assert 'elif [ "$(role_info "$r" | cut -d\' \' -f1)" = unknown ]; then\n      echo "         $r: its session ' \
+        'could not be read (claude agents) - type $FINISH in its pane yourself"' in morning
 
 
+@pytest.mark.parametrize("failure", ["unread", "role_sessions.py crashed"])
 @pytest.mark.parametrize("args", [[], ["--restart"], ["--resume"], ["ex-builder"]])
-def test_a_start_with_the_running_sessions_unread_starts_and_kills_nothing(tmp_path, args):
+def test_a_start_with_the_running_sessions_unread_starts_and_kills_nothing(tmp_path, args, failure):
     """mishmeret-architect's condition 6 (notes/design/one-live-reader-2026-12-06.md): an unread list cannot show that a
     role is not running elsewhere - every mode of the terminal says why and exits 1 before it types or kills anything
-    (the watch's own line: the watch test's case). Stub tmux, claude failing; a placeholder project."""
+    (the watch's own line: the watch test's case). Nor any other failure of role_sessions.py (mishmeret-verifier's
+    LOW 4 on the plan: a crash there killed and started every role under --restart). Stub tmux, claude failing - or
+    the config's Python failing role_sessions.py alone; a placeholder project."""
     from conftest import project_config
-    (tmp_path / ".claude").mkdir()
-    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(project_config(tmp_path)), encoding="utf-8")
-    calls = tmp_path / "tmux-calls.txt"
+    cfg = project_config(tmp_path)
     (tmp_path / "bin").mkdir()
-    for name, body in {"tmux": f"echo \"$*\" >> '{calls}'", "claude": "echo 'not logged in' >&2; exit 1",
-                       "sleep": "exit 0", "osascript": "exit 0"}.items():
+    stubs = {"tmux": f"echo \"$*\" >> '{tmp_path / 'tmux-calls.txt'}'", "claude": "echo 'not logged in' >&2; exit 1",
+             "sleep": "exit 0", "osascript": "exit 0"}
+    if failure == "role_sessions.py crashed":
+        stubs["claude"] = "echo '[]'"
+        stubs["py"] = f"case \"$1\" in *role_sessions.py) echo 'Traceback' >&2; exit 1 ;; esac\nexec {sys.executable} \"$@\""
+        cfg["python"] = str(tmp_path / "bin" / "py")
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
+    calls = tmp_path / "tmux-calls.txt"
+    for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
         (tmp_path / "bin" / name).chmod(0o755)
     env = dict(os.environ, MISHMERET_CONFIG=str(tmp_path / ".claude" / "mishmeret.json"),
                PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
     out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
                          capture_output=True, text=True, timeout=60)
-    assert out.returncode == 1 and "agents.sh: the running sessions could not be read (claude agents) - nothing " \
-        "started: a role running elsewhere is never started again." in out.stderr, out
+    why = "the running sessions could not be read (claude agents)" if failure == "unread" else \
+        "role_sessions.py failed (rc 1)"
+    assert out.returncode == 1 and f"agents.sh: {why} - nothing started: a role running elsewhere is never started " \
+        "again." in out.stderr, out
     done = calls.read_text(encoding="utf-8") if calls.exists() else ""
     assert not [c for c in done.splitlines() if c.split()[:1] and c.split()[0] in
                 ("send-keys", "kill-session", "kill-server", "kill-pane", "new-session", "split-window")], done
+
+
+def test_the_night_run_reads_an_unread_list_as_neither_closed_nor_running_again(tmp_path):
+    """mishmeret-verifier's LOW 1 on notes/PLAN-ONE-LIVE-READER.md: a role this run closed, its session unread on one
+    pass, was logged "running again after it was closed", its markers removed, and counted "closed outside this run".
+    Now an unread role is said once a night and looked at again next pass. A whole night run behind stub claude
+    (its first pass unread, then nobody running), tmux, sleep, caffeinate and osascript; ex-builder closed and cleared
+    by this run."""
+    import datetime
+    from conftest import write_project
+    cfg = write_project(tmp_path)
+    night = tmp_path / "scratch" / "state" / "night" / datetime.date.today().isoformat()
+    night.mkdir(parents=True)
+    for mark in ("closed", "cleared"):
+        (night / f"ex-builder.{mark}").touch()
+    roles = 5               # the placeholder's roles the night run works: its six but ex-demo-operator ("tmux": False)
+    n, typed = tmp_path / "agents-asked", tmp_path / "typed.txt"
+    stubs = {"claude": f"if [ \"$1\" = agents ]; then k=$(cat '{n}' 2>/dev/null || echo 0); echo $((k + 1)) > '{n}'; "
+                       f"if [ \"$k\" -lt {roles} ]; then exit 1; fi; echo '[]'; fi",
+             "tmux": f"case \"$1\" in send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "sleep": "exit 0", "caffeinate": "exit 0", "osascript": "exit 0"}
+    (tmp_path / "bin").mkdir()
+    for name, body in stubs.items():
+        (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = dict(os.environ, MISHMERET_CONFIG=cfg, PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    out = subprocess.run(["bash", os.path.join(PKG, "agents-morning.sh"), "--night"], env=env,
+                         stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    log = (night / "log.txt").read_text(encoding="utf-8")
+    assert out.returncode == 0, out.stdout + out.stderr + log
+    assert log.count("ex-builder: its session could not be read (claude agents) - looked at again next pass") == 1, log
+    assert "running again after it was closed" not in log and "ex-builder: not running" not in log, log
+    assert (night / "ex-builder.cleared").exists() and not (night / "ex-builder.outside").exists()
+    assert f"{roles} closed ({roles - 1} of them outside this run)" in log, log
+    assert not typed.exists(), typed.read_text(encoding="utf-8")

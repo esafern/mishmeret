@@ -305,6 +305,12 @@ if [ "${1:-}" = "--night" ]; then
     open=0; landing=0; pending=0; you=$(you_idle)
     for r in $ROLES; do
       info=$(role_info "$r"); st=${info%% *}; rest=${info#* }; sid=${rest%% *}; pid=${rest#* }
+      # AN UNREAD LIST TELLS NOTHING OF THE ROLE (notes/PLAN-ONE-LIVE-READER.md; mishmeret-verifier's LOW 1): neither
+      # closed nor running again - said once a night, looked at again next pass
+      if [ "$st" = "unknown" ]; then
+        [ -e "$NIGHT/$r.unknown-said" ] || { say "$r: its session could not be read (claude agents) - looked at again next pass"; touch "$NIGHT/$r.unknown-said"; }
+        pending=$((pending + 1)); continue
+      fi
       if [ "$st" = "absent" ]; then
         # WHO CLOSED IT, AND EACH ROLE COUNTED ONCE (2026-10-11: three roles kept running, then closed outside the run,
         # were counted both ways - "5 closed, 3 kept running" for five roles - and "closed" read as the run's own doing;
@@ -493,13 +499,16 @@ echo
 need_command "$FINISH" finish_command
 echo "Step 2 - $FINISH in each role's pane. Each finishes its session and ends by saying it is ready to clear;"
 echo "         it is then cleared, exited and started again in its pane. Answer any question one asks you in its pane."
-BEFORE=$(for r in $ROLES; do echo "$r $(role_info "$r" | cut -d' ' -f2)"; done)   # each role's session, for step 3
+# each role's session, for step 3 - `?` when the list could not be read (mishmeret-verifier's LOW 2: `-` read as a value)
+BEFORE=$(for r in $ROLES; do i=$(role_info "$r"); [ "${i%% *}" = unknown ] && echo "$r ?" || echo "$r $(echo "$i" | cut -d' ' -f2)"; done)
 read -r -p "         Type yes to send $FINISH - to the others first, the operator last (anything else: you type it): " answer
 send_land() {   # roles...
   local r pane
   for r in "$@"; do
     pane=$(pane_of "$r")
     if [ -n "$pane" ]; then term_send "$pane" "$FINISH"; echo "         sent to $r ($pane)"
+    elif [ "$(role_info "$r" | cut -d' ' -f1)" = unknown ]; then
+      echo "         $r: its session could not be read (claude agents) - type $FINISH in its pane yourself"
     else echo "         $r: its pane was not found - type $FINISH in it yourself"; fi
   done
 }
@@ -536,6 +545,8 @@ for r in $ROLES; do
   if [ "${info%% *}" = "absent" ]; then echo "         $r: not running - bash agents.sh starts it in its pane"
   elif [ "${info%% *}" = "unknown" ]; then
     echo "         $r: its session could not be read (claude agents) - look at its pane"
+  elif [ "$was" = "?" ]; then
+    echo "         $r: its session before step 2 could not be read (claude agents) - look at its pane"
   elif [ "$now" != "$was" ]; then echo "         $r: finished, and started again in a new session"
   elif pane=$(pane_of "$r"); [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
     echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"

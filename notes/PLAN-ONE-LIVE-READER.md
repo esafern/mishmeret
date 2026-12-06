@@ -5,6 +5,27 @@ one". The shape is mishmeret-architect's notes/design/one-live-reader-2026-12-06
 whole. Its turn, the reviewer's: "After LOW 1, before pi" (message #49). pi's rows join this reader in pi's first
 piece, not here.
 
+THE REVIEW (mishmeret-verifier, notes/reviews/one-live-reader-2026-12-06.md, main f174f85): READY ONCE REVISED on
+072aeb6, LOW 1-4, NIT 1-2. Each taken, with its test and its mutation:
+- LOW 1: the night run's loop reads `unknown` at its head - said once a night (`<role>.unknown-said`), counted
+  pending, looked at again next pass - so a role this run closed is neither "running again" nor "closed outside this
+  run". A whole night run behind stubs, the first pass unread: the role said once, its `.cleared` kept, "5 closed (4
+  of them outside this run)", nothing typed. r13. A list never readable keeps the run looking, as a busy role does,
+  until the run's own hold (`skip`).
+- LOW 2: step 3's BEFORE keeps `?` for an unread role, and step 3 says "its session before step 2 could not be read".
+  r14, r17 (their test reads the script's text: the morning run waits on typed input).
+- LOW 3: condition 1's search reads Python by its syntax tree - an argument list whose second word is `agents`, or a
+  call holding a string naming `claude agents` (docstrings and a path's `agents` folder are neither) - and a script's
+  code with its comment and each quoted part said cut, a one-word quote kept as a word, a `$(...)` in double quotes
+  kept. Each of the review's forms is shown found in the test, and what is said shown not found.
+- LOW 4: agents.sh refuses on any non-zero exit of role_sessions.py, 3 named as the unread list, any other as
+  "role_sessions.py failed (rc N)"; the four-mode test runs each mode twice, the second with the config's Python
+  failing role_sessions.py alone. r16.
+- NIT 1: step 2's send says "its session could not be read" for an unread role, not "its pane was not found". r15.
+- NIT 2: the cost is 0.05-0.1 s a call (mine 0.15-0.17 s against 0.11-0.16 s; the verifier's 0.21-0.22 s against
+  0.11-0.15 s).
+Measured after: the suite 267 passed; r1-r17 each RED (the -k below, with `neither_closed or latest_session` added).
+
 ## The case
 
 Measured 2026-12-06 22:35, read-only, on this machine's running sessions:
@@ -55,22 +76,24 @@ Measured 2026-12-06 22:35, read-only, on this machine's running sessions:
 
 ## The measure (on the prototype, before the plan's review)
 
-- The suite: 262 passed (main a3e71ff plus this prototype, condition 6 in it).
-- Mutations r1-r12 (`python3 -I <guard-measure>/mutate.py <worktree> mishmeret/role_sessions.py
+- The suite: 267 passed (main a3e71ff plus this prototype, conditions 1-6 and the review's revision in it).
+- Mutations r1-r17 (`python3 -I <guard-measure>/mutate.py <worktree> mishmeret/role_sessions.py
   notes/one-live-reader/mutations.json <scratch> -- tests/test_sessions.py -k "one_function or completed_background
-  or never_none or watch_starts or keepalive_check_says or share_one_clone or unread" -q -x`, a Python with pytest):
-  BASELINE passed, each RED - r1 a second call (keepalive_due's old one), r2 `--all` again, r3 the exit status unread
-  (GREEN until the stub printing `[]` and exiting 1 was added), r4 a non-list taken, r5 unknown printed as absent, r6
-  `board.py due` uncaught, r7 the page emptied, r8 the landing's lookup raising, r9 the resume's failure silent, r10
-  the morning's unknown line dropped (its test reads the script's text, not a run), r11 a start on an unread list
-  (RED alone on the four modes' test too), r12 the watch's stand-down unsaid.
+  or never_none or watch_starts or keepalive_check_says or share_one_clone or unread or neither_closed or
+  latest_session" -q -x`, a Python with pytest): BASELINE passed, each RED - r1 a second call (keepalive_due's old
+  one), r2 `--all` again, r3 the exit status unread (GREEN until the stub printing `[]` and exiting 1 was added), r4 a
+  non-list taken, r5 unknown printed as absent, r6 `board.py due` uncaught, r7 the page emptied, r8 the landing's
+  lookup raising, r9 the resume's failure silent, r10 the morning's unknown line dropped, r11 the unread list
+  unnamed, r12 the watch's stand-down unsaid, r13 the night's unknown read as open, r14 BEFORE's `?` dropped, r15
+  step 2's unread role said as no pane, r16 a start on any other failure, r17 step 3's unread BEFORE unsaid. r10, r14,
+  r15 and r17's test reads the script's text, not a run.
 - Timed, the live list, three runs each: `role_sessions.py --running` 0.15-0.17 s; the old role_info pipe 0.11-0.16 s.
-  About 0.05 s more a call, for the one reader's import.
+  The verifier's: 0.21-0.22 s against 0.11-0.15 s. About 0.05-0.1 s more a call, for the one reader's import.
 
 ## Its costs
 
-- role_info starts Python with role_sessions' imports: about 0.05 s a call (above), at most a role's count of calls a
-  night-run pass.
+- role_info starts Python with role_sessions' imports: about 0.05-0.1 s a call (above), at most a role's count of
+  calls a night-run pass.
 - `unknown` is a new status word for the shell; every caller of role_info was read for it (above).
 - A list unreadable at the first read leaves the page with no states until a read succeeds.
 

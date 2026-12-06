@@ -80,18 +80,20 @@ python3 "$HERE/link_skills.py" "$DIR"
 # not restart this sessions or other low-consumption sessions currently running" - an operator running outside tmux, its
 # pane back at the shell, would have got a second operator)
 # AN UNREAD LIST STARTS NOTHING (mishmeret-architect's condition 6, notes/design/one-live-reader-2026-12-06.md): it cannot
-# show that a role is not running elsewhere - said, before anything is typed or killed (--restart's kill is below)
+# show that a role is not running elsewhere - said, before anything is typed or killed (--restart's kill is below).
+# Nor can any other failure of role_sessions.py (mishmeret-verifier's LOW 4)
 SESSIONS=""   # --next sets none: its role's last session is the one just exited (below)
 if [ "$MODE" != "--next" ]; then
   SESSIONS=$("$PY" "$HERE/role_sessions.py" $ROLES); rc=$?
-  if [ "$rc" = 3 ]; then
-    why="the running sessions could not be read (claude agents) - nothing started: a role running elsewhere is never started again"
+  if [ "$rc" != 0 ]; then
+    if [ "$rc" = 3 ]; then why="the running sessions could not be read (claude agents)"
+    else why="role_sessions.py failed (rc $rc)"; fi
+    why="$why - nothing started: a role running elsewhere is never started again"
     if [ "$MODE" = "--watch" ]; then
       mkdir -p "$MM_STATE_DIR"; echo "$(date '+%F %H:%M:%S') : the watch: $why" >> "$MM_STATE_DIR/next.log"; exit 0
     fi
-    echo "agents.sh: $why. Run it again when \`claude agents\` answers." >&2; exit 1
+    echo "agents.sh: $why. Run it again once that is fixed." >&2; exit 1
   fi
-  [ "$rc" = 0 ] || SESSIONS=""
 fi
 if [ "$MODE" = "--resume" ]; then
   echo "Resuming each role's last session:"; printf '%s\n' "$SESSIONS" | sed 's/^/  /'

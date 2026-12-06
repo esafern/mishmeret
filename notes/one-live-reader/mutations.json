@@ -8,7 +8,12 @@
  ["r7-page-all-gone", "                    print(f\"board_server: {e} - the last states read stand\", file=sys.stderr)", "                    self.value = {}", "mishmeret/board_server.py"],
  ["r8-landing-raises", "    except role_sessions.Unreadable:\n        return None", "    except NotImplementedError:\n        return None", "mishmeret/board.py"],
  ["r9-resume-none-silent", "    except Unreadable:\n        return None", "    except Unreadable:\n        return set()", "mishmeret/role_sessions.py"],
- ["r11-start-on-unread", "  if [ \"$rc\" = 3 ]; then", "  if false; then", "mishmeret/agents.sh"],
+ ["r11-unread-unnamed", "  if [ \"$rc\" = 3 ]; then", "  if false; then", "mishmeret/agents.sh"],
+ ["r16-start-on-any-other-failure", "  if [ \"$rc\" != 0 ]; then", "  if [ \"$rc\" = 3 ]; then", "mishmeret/agents.sh"],
+ ["r13-night-unknown-as-open", "      if [ \"$st\" = \"unknown\" ]; then\n        [ -e", "      if false; then\n        [ -e", "mishmeret/agents-morning.sh"],
+ ["r14-before-unread-as-dash", "[ \"${i%% *}\" = unknown ] && echo \"$r ?\" || ", "", "mishmeret/agents-morning.sh"],
+ ["r17-step3-before-unread-unsaid", "  elif [ \"$was\" = \"?\" ]; then", "  elif false; then", "mishmeret/agents-morning.sh"],
+ ["r15-send-land-unread-as-no-pane", "    elif [ \"$(role_info \"$r\" | cut -d' ' -f1)\" = unknown ]; then", "    elif false; then", "mishmeret/agents-morning.sh"],
  ["r12-watch-stands-down-unsaid", "    if [ \"$MODE\" = \"--watch\" ]; then\n      mkdir -p", "    if false; then\n      mkdir -p", "mishmeret/agents.sh"],
  ["r10-morning-unknown-dropped", "  elif [ \"${info%% *}\" = \"unknown\" ]; then\n    echo \"         $r: its session could not be read (claude agents) - look at its pane\"\n", "", "mishmeret/agents-morning.sh"]
 ]
