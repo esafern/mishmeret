@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M43. **[2026-12-06, both pieces landed; the reviewer's answers]**
+    * **[-23:41]** mishmeret-verifier's build check of one live reader (28d40cf): VERIFIED, LANDED-READY, NOTE 1 (three
+      forms the search test misses; in the state's Open). My first landing of it was refused twice: `--plan` takes the
+      plan's path, not its name; then "HEAD or main moved while the gate ran" - nothing landed.
+    * The reviewer's answers: #51 (relayed by mishmeret-operator) - "Fix LOW 2, then land", LOW 1 a known limit, "Yes,
+      land the briefs"; Board #24 "A - Land now". LOW 2 fixed (d2a015a: "head or tail" everywhere; g23 RED on it). The
+      rebase stopped on README.md: main's README moved the reference sections to `###`; resolved by keeping the check
+      wrapper's section whole at `###`, compared by hand against main (the only change), `check-conflict --accept`.
+      LANDED the check wrapper 0d0fe56..0478db2 with the briefs' --because, then one live reader f30f9f8..20c487c
+      (gates 262 and 278 passed). Told mishmeret-operator each sha and what it brings.
+    * Board #22 answered "keep the guard as is", with a question back: why teach no pipe into head or tail, when they
+      keep a large output out of context? Put the pros and cons as Board #25 (A reword: head, tail or grep on the file,
+      recommended). Board #23 A (relayed by mishmeret-verifier): mishmeret-architect is the first role run under pi.
+
 M42. **[2026-12-06, one reader of the running sessions (notes/PLAN-ONE-LIVE-READER.md; #49)]**
     * **[22:33-22:52]** Branch `builder-one-live-reader` from main a3e71ff. The case again: 9 rows, 24 with `--all`.
       Every caller of role_info read for the new `unknown` word; the morning's step 3 was the one that misnamed it.
