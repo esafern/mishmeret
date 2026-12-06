@@ -24,12 +24,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     - #17: which provider pi roles spend: ANSWERED C, each role's own (condition 11 carries it);
     - #18: what the first pi piece holds: ANSWERED A, two pieces, the guard keys their own plan;
     - #19: build the uv rules now or when a role first runs uv: ANSWERED A, all of it after pi (I recommended B).
-      Open, asked in the pane: does "the whole plan" override the uv answer's conditions 1 and 6?
+      Open as Board #21 (recommended A, both conditions): the plan's own parts, or conditions 1 and 6?
     - #20: keep the shared venv, the operator's, or a venv per worktree: ANSWERED A (README.md:119 changes with the
       build).
 - DECIDED by the reviewer (2026-12-06, in this pane): the four readers of the running sessions become one. Its shape:
-  notes/design/one-live-reader-2026-12-06.md, conditions 1-5. Recommended as its own piece before pi's first; its turn
-  is not yet the reviewer's word. Sent to mishmeret-operator for the builder.
+  notes/design/one-live-reader-2026-12-06.md, conditions 1-5. Its turn, the reviewer's: "After LOW 1, before pi". At
+  mishmeret-builder as message #49.
 - mishmeret-verifier reviews both plans now (the reviewer's "Both review now", message #48).
 - Earlier answers, all landed: check wrapper (#37, d30e22a; the verifier's review of its plan on main, not read),
   review skill (#27, taken 1-4 and 6), shipped skills' reach (#19), guard-open (#13, built last with 7), no-tmux (#4,

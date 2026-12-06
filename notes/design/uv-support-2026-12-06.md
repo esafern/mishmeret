@@ -69,8 +69,8 @@ is built before any role runs uv is Q3.
    open on the next one. Reading forward to the first word that is a check, a python or git fails safe for those.
 7. THE LOCK CHECK IS ALREADY POSSIBLE. The gate is the project's pytest sets (land.py:140). A test in the project's
    own suite that runs `uv lock --check` (skipped where uv is absent) runs at `commit --tests`, at the landing and in
-   the frozen gate after it, with no land.py code. That test needs uv's cache or the network: `uv lock --check`
-   offline was not measured with a real lock.
+   the frozen gate after it, with no land.py code. Measured later the same evening on a copy of the first project's
+   pyproject.toml and uv.lock (104 packages): `uv lock --check` passes offline in 0.46 s, and in 0.29 s online.
 8. A PRINTED NOTICE IS NOT A STEP (PRINTING IS NOT RUNNING). "dependencies changed: run uv sync" is printed in the
    lander's pane. The trees it names are other roles'. With one shared venv there is one sync, the operator's.
 9. THE CHECK WRAPPER COMES FIRST. builder-check-wrapper (VERIFIED, LANDED-READY at 11a7996, its LOW 1 being fixed)
@@ -139,8 +139,8 @@ is built before any role runs uv is Q3.
   not a determined path (README, "Limits").
 - `uv run` flags read forward: a flag whose value is a check's name (`--with pytest`) is read as the check. That only
   adds a refusal (a fail-safe), and `--with` is refused anyway.
-- Not measured: `uv lock --check` offline on a real lock; Claude Code's settings `env` reaching its Bash tool (taken
-  from the setting's documented purpose); Linux, Windows.
+- Not measured: Claude Code's settings `env` reaching its Bash tool (taken from the setting's documented purpose);
+  Linux, Windows.
 
 ## Considered, not recommended
 

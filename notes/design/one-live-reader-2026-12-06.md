@@ -62,4 +62,5 @@ What has drifted:
 ## Its turn
 
 Recommended: its own small piece, built before pi's first piece (which adds pi's rows to it), and after the check
-wrapper's LOW 1 fix now in hand. The reviewer may place it otherwise.
+wrapper's LOW 1 fix now in hand. DECIDED by the reviewer, relayed by mishmeret-operator: "After LOW 1, before pi". It
+went to mishmeret-builder as message #49.

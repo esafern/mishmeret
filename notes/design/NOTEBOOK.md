@@ -107,7 +107,10 @@ At start read section 1 alone; the rest by section, on demand.
   and `--resume`. The guard keys get their own plan; no package options.
 - Board #19 (uv-support-2026-12-06.md, Q3): A, all of it after pi, NOT the recommended B. The uv rules are built.
   Whether "the whole plan" in A's text also overrides conditions 1 and 6 (each replaces a plan part with what exists)
-  was asked of the reviewer in this pane; until their word, the two stand as advice.
+  was asked of the reviewer in this pane; until their word, the two stand as advice. On their "explain q more.
+  pros/cons", put as Board #21 (recommended A, both conditions).
+- The one reader's turn (one-live-reader-2026-12-06.md): "After LOW 1, before pi", relayed by mishmeret-operator; to
+  mishmeret-builder as message #49.
 - Board #20 (uv-support-2026-12-06.md, Q4): A, as recommended. One shared venv, the operator's: environment writes
   pass in the main clone only; lock-only writes pass in a role's own worktree. README.md:119 changes with the build.
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
