@@ -4,12 +4,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V38 are on main (28d40cf). It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V39 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
-- Open on the Board: #23, which role runs under pi first (http://127.0.0.1:8451/, the open list). A `board.py wait 23`
-  runs while the session does.
+- Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. No Board
+  item of this role is open.
 - The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
   main as ed1e149), so a start links the skill.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
@@ -29,8 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    a notes-only fix does not come back.
 1a. The one live reader: plan READY ONCE REVISED at 072aeb6 (V36); build VERIFIED, LANDED-READY at a21042f with NOTE
    1 (V38, 28d40cf). The check is done. Its landing is the builder's; a code round on NOTE 1 would come back once.
-1b. pi first-class: plan NOT READY at 0d9c7fa (V34, a3e71ff). To be written again in pieces, each run on a named
-   role (Board #23).
+1b. pi first-class: plan NOT READY at 0d9c7fa (V34, a3e71ff). To be written again in pieces, each piece's case run
+   on mishmeret-architect under pi (#23 A).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -74,4 +74,4 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox and Board #23's answer. Then a build or a revision when one comes (Next 1-1b, 0).
+- First: the inbox. Then a build or a revision when one comes (Next 0, 1, 1a, 1b).
