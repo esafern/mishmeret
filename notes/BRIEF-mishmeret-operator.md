@@ -28,6 +28,8 @@ notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERI
 - THE BOARD: its server (`python3 .claude/board/board_server.py --detach`), restarted after a pin bump.
 A project that pins Mishmeret moves its own pin, by its own operator; you tell its operator what a landing brings.
 
+SENDING: to a role not running, or run by pi: `board.py send`; to a running Claude Code role: SendMessage.
+
 COMMITS through `<a Python with pytest> .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (on this
 machine the other project's clone has one: `~/work/sefer-digitization-pipeline/venv/bin/python`). Name each file; never
 `git add -A`. `.claude/` is yours; another role's edit there needs the reviewer's words (`--because`).
