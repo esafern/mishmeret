@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V42.** 2026-12-07 01:07 - pi piece 1's build check, once (mishmeret-builder's REQUEST, `builder-pi-piece1`
+  f9ce22e over a9f50b3): WITH FINDINGS - MEDIUM 1 and LOW 1 to fix, NIT 1, NOTE 1-3; the code round comes back once
+  (notes/reviews/pi-first-class-2026-12-06.md, "The build's check: piece 1"). The suite 300 passed; 31 of 31
+  mutations RED. Run against the real pi and its extension on a placeholder project: presence, busy, start and end
+  rows, the ring's words, the finish template, words, the close.
+  - MEDIUM 1: the ring row as `_new_work`'s mark passes over wakes never rung: a second answer to a pi role, and
+    `due()`'s start for a message left unacted. It is the architect's condition 16 word for word, which the plan's
+    review passed: an escape of that review.
+  - LOW 1: one answer file for two writers; 2 of 30 first writers got `?` for a request acted on.
+  - Both fixes were run on copies.
+  Not run: the case on the live mishmeret-architect, which needs the piece landed and pinned. The builder asked this
+  role to land the senders' line in its own brief: left to the reviewer, not done on a peer's word. Sent to
+  mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V41.** 2026-12-07 00:13 - the build check of Board #25's sentence, once (mishmeret-builder's REQUEST,
   `builder-headtail-wording` 00dac1c over e77ee20): VERIFIED, LANDED-READY with NOTE 1 (notes/reviews/check-wrapper-
   2026-12-03.md, "The sentence's build check"). The builder ran neither; both run here: the suite 278 passed, and rule

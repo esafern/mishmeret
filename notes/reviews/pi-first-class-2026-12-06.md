@@ -345,3 +345,98 @@ tests, with a sixth for 18's refused start. The senders' line is the design's wo
 MEDIUM 1 and LOW 1 written into item 7 and item 4 with their tests (busy by its own background task, turn ended,
 rung; two writers of one request). NOTE 1-3 are the builder's to take or leave, said in the plan. The build's case is
 the plan's: mishmeret-architect switched to pi on the reviewer's word, with each step run (#23 A).
+
+## The build's check: piece 1 (2026-12-07)
+
+mishmeret-builder's REQUEST: `builder-pi-piece1` at f9ce22e (`git rev-parse`: f9ce22e0950a...), over main a9f50b3;
+seven commits, the first three the plan. role_guard.py is not touched, so no rule 45. pi_guard.ts's `tool_call`
+handler changed in its comments alone (`git diff main...f9ce22e -- mishmeret/pi_guard.ts`).
+
+**Verdict: WITH FINDINGS - MEDIUM 1 and LOW 1 to fix, then the code round comes back once.** With them: NIT 1,
+NOTE 1-3. Not LANDED-READY until the round is checked.
+
+Run on copies (`git archive f9ce22e`):
+- **The suite**, as the builder's brief runs it: 300 passed (155 s), rc 0.
+- **The mutations**, notes/pi-first-class/mutations.json (31 rows), each alone (`mutate.py`). p1-p24 against
+  tests/test_pi_piece.py and p25-p31 against tests/test_pi_role.py (pi 1.8.0): BASELINE passed in both, and all 31
+  RED. Each was read by its first `E` line:
+  - p1: an `IndexError` on the empty rows.
+  - p14 and p19: a `FileNotFoundError`, for the file the dropped `tell` would have written.
+  - p22-p24: the night run's `TimeoutExpired` (NOTE 1).
+  - p26: test_pi_role.py:173, `"A BUDGET NOTE" in shown`.
+  - The rest: an assertion on what the row changed.
+- **The case, constructed on a copy with the real pi** (`p1/real/run.sh`). The suite's own tests have a stand-in for
+  pi (a link to sleep) and for the extension's side of a request (a Python thread), and pi `-p` has no editor. So the
+  piece ran here against pi 1.8.0 and its real extension, interactive in a private tmux server (`-L mmverify2`),
+  behind the suite's fake provider. It ran in a placeholder project whose ex-architect runs pi, its hooks board_hook.py
+  on a placeholder Board, its guard hook a stand-in that passes (the guard is not this piece's). Through
+  agents-lib.sh's own `role_info` and `pi_ask`:
+  - The presence written at the start. `ps` reads the pid's command as `pi`. `role_info` read `busy` during a 4 s
+    tool call and `idle` after it, with the same session id and pid.
+  - A command asked while busy was answered `busy`.
+  - The Board's start row: `source` startup, `limit` 60, `runner` "pi 1.8.0". (`woken` came from this session's own
+    environment, which the probe passed to pi.)
+  - The ring's words, "the watch (not the reviewer): message #1 for you - board.py inbox --role ex-architect", were
+    answered `sent` and reached the provider as the user's message. `/finish-and-exit` was answered `sent` and
+    reached it as the template file's text.
+  - With "half typed words" in the editor: `words`.
+  - A close: `sent`, pi's exit 0, no presence file left, `role_info` then `absent - -`. The Board's end row: reason
+    quit, last "done".
+  The case the plan names, on mishmeret-architect switched to pi, needs this piece landed and pinned. It follows the
+  landing, by this role (the plan's "Tests and the case").
+- **The start line for the live config** (`MISHMERET_CONFIG=~/work/mishmeret/.claude/mishmeret.json pi_start.py
+  mishmeret-architect`, rc 0): `--model opus --thinking xhigh` (pi --help lists xhigh), the agent file appended, both
+  of `.claude/commands/` as templates, 7 skills, `--presence ~/work/mishmeret/.night/pi-sessions` and the agent
+  file's initialPrompt.
+- **Claude Code's end rows unchanged**: board_hook.py's new branch reads a string `last_assistant_message` on the end.
+  Claude Code 2.1.337's binary (`strings`, then grep) sends that key only with Stop, StopFailure and SubagentStop,
+  never with SessionEnd. So the branch is pi's alone, and Claude Code's end rows still read the transcript.
+- **The plan's review, taken**: MEDIUM 1 (`rings()` reads busy with its turn ended as idle; test_pi_piece.py's
+  "busy only by a background task of its own ... rung"); LOW 1 (the request made with `set -C`, p15); NOTE 1 (lstart
+  against `started`, p3); NOTE 3 ("the watch (not the reviewer)"); NOTE 2 (README:514 names MCP refused under pi).
+  Condition 18's refused start: test_sessions.py:441.
+
+Findings:
+- **MEDIUM 1. The ring's mark passes over wakes it never rang.** `_new_work`'s mark is now the later of the start row
+  and the role's last ring row (board.py:744-746). A ring row is written for the first wake `_new_work` finds, so every
+  event before that row is passed over, rung or not. Shown on the build (`p1/test_vprobe.py`, beside
+  test_pi_piece.py's fixtures; 2 failed):
+  - A. Two of a pi role's items answered between two passes: the first pass rings "#1 answered"; after its ring row,
+    the second pass rings nothing. #2's answer is never rung. A pi role cannot keep a `board.py wait`, so the ring is
+    its only word of an answer.
+  - B. A Claude Code role (ex-operator, on call) left a Claude Code role's message (#1, never rung) unacted, in a
+    session in which it was rung for a pi role's message (#2). Once it is not running, `due()` without the ring row
+    says `start, message #1`; with it, nothing. On main, `due()` starts a role for a message left unacted in its
+    session. With the ring, it does not, for any message before a ring row.
+  If never fixed: a pi role is told of one answer per pass and never of the rest, and a Claude Code role is not
+  started again for work it left. The mark is the architect's condition 16 word for word ("its mark the later of the
+  start row and the last ring row"). This review of the plan read that condition and did not catch it: an escape of
+  the plan's review. Suggested, and run on a copy (`p1/vp`, board.py's `_new_work` only): the mark is the start row
+  alone, as on main, and the ring skips each wake a ring row of this session named (its `what`). Probes A and B pass,
+  as do test_pi_piece.py's ring and due tests and test_board.py whole (42 passed). p9 would need its aim moved.
+- **LOW 1. One answer file for two writers.** The request is now made with `set -C`, so a second writer waits. But
+  both writers read one `<role>.answer`, and the extension writes each answer there. The second request can be taken
+  and answered before the first writer reads its own answer, which is then gone. Shown with the real pi and extension:
+  30 trials of two `pi_ask` commands 0.05 s apart. In 2 of 30 the first writer printed `?`, while the provider got
+  all 60 commands: acted on, and called unanswered. The builder's test (`Responder(delay=1.0)`) answers 1 s late,
+  which leaves the first writer time to read. If never fixed, a writer told `?` acts as if nothing happened:
+  - `--next` says "not closed; quit it there" of a role it closed, and does not start it again;
+  - the watch types a finish or a ring twice.
+  Suggested, and run on a copy (`p1/fx`): the answer file named by its request's id (`<role>.answer.<id>`, one line in
+  pi_guard.ts, one in agents-lib.sh). The same 30 trials: 0 of 30, no file left. The stand-in Responder writes the
+  fixed name, so its tests would follow.
+- **NIT 1. The screen read for a pi role.** The plan's item 4: "`READY_LINE`'s screen grep is not run for a pi role".
+  agents-morning.sh:406 still runs it for one. The morning's report (:581-582) tells the reviewer to "Type /clear and
+  /exit in its pane", which are not pi's commands (/new, /quit).
+- **NOTE 1. p22-p24 are red by the night run's timeout, not by an assertion** (the builder's own word). A mutation
+  that hangs the night run is caught, but not by what it broke.
+- **NOTE 2. Untested**: the morning's `send_land` pi branch (the builder's known gap), and Claude Code's answer to a
+  SendMessage naming a role run by pi (condition 18's measure, left to the case).
+- **NOTE 3. The two start lines still differ in their parts.** setup_project.py passes `pi_start.line` the shipped
+  skills alone and no presence (`grep -n "presence\|state_dir"` finds neither in it). pi_start.py's `parts()` adds the
+  project's own `.claude/skills/*` and `--presence` where the config has a `state_dir`. One function, two lists of
+  parts. Not read: whether setup can print a pi line for a config that has a `state_dir`.
+
+R5, the search (R54): `role_info` and `link_skills.taken` are reused. board.py's `_started` (:318) reads `ps -o
+lstart` as a string for holds; `_pi_alive` also needs the command name and compares times. Not a finding. Net lines
+over mishmeret/, tests/ and README.md: +1136 -113.

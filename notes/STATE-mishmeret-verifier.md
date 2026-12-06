@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V41 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V42 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -21,9 +21,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Nothing in hand. Board #25's sentence (`builder-headtail-wording` 00dac1c): VERIFIED, LANDED-READY with NOTE 1
-   (V41; notes/reviews/check-wrapper-2026-12-03.md). Its landing is the builder's; a code round on NOTE 1 comes back
-   once.
+0. Nothing in hand. pi piece 1's build (`builder-pi-piece1` f9ce22e): WITH FINDINGS, MEDIUM 1 (the ring's mark passes
+   over wakes never rung) and LOW 1 (one answer file, two writers) to fix; NIT 1, NOTE 1-3 (V42). Its code round
+   comes back here once: re-run `p1/test_vprobe.py` (A, B) and the 30 two-writer trials (`p1/real/run.sh`). After it
+   lands and is pinned, this role runs the plan's case on the live mishmeret-architect switched to pi (the operator's
+   switch, on the reviewer's word). Board #25's sentence: VERIFIED, LANDED-READY (V41); its landing is the builder's.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
@@ -56,7 +58,9 @@ skills' reach, the pin to cdbbcdc); V25-V29 (pins 9e28def and 93798aa, the revie
   normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
 - Deleted on 2026-12-03 at 15:49 (V33), one path at a time, after a look: V25-V32's `cw/`, `op/`, `rs/`, `bc/`,
   `p3/` and three loose files.
-- Held now (V34-V40), to be deleted at the session's end after a look: `pi/` and `pi2/` (the pi plans' trees and
+- Kept until pi piece 1's round is checked (V42): `p1/` (f9ce22e's copy, the mutations, `test_vprobe.py`, the real-pi
+  `real/run.sh`, the fixes run on `vp/` and `fx/`).
+- Held now (V34-V41), to be deleted at the session's end after a look: `pi/` and `pi2/` (the pi plans' trees and
   probes), `hw/` (00dac1c's copies, mutations and rule 45), `cw2/`
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
@@ -68,5 +72,5 @@ skills' reach, the pin to cdbbcdc); V25-V29 (pins 9e28def and 93798aa, the revie
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox, and Next 0 if it is still open (rule 45's outputs are in `hw/r45/`). Then a build or a revision
-  when one comes (Next 0a, 1, 1a, 1b).
+- First: the inbox; pi piece 1's round when it comes (Next 0). Then a build or a revision when one comes (Next 0a,
+  1, 1a, 1b).
