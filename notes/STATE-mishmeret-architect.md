@@ -22,7 +22,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     - the shared venv (worktrees link to the main clone's; uv writes through, measured).
   - ASKED on the Board (http://127.0.0.1:8451/), each waited on by a background `board.py wait N`:
     - #17: which provider pi roles spend: ANSWERED C, each role's own (condition 11 carries it);
-    - #18: what the first pi piece holds (A, two pieces, the guard keys their own plan);
+    - #18: what the first pi piece holds: ANSWERED A, two pieces, the guard keys their own plan;
     - #19: build the uv rules now or when a role first runs uv (B, the small part now);
     - #20: keep the shared venv, the operator's, or a venv per worktree (A).
 - DECIDED by the reviewer (2026-12-06, in this pane): the four readers of the running sessions become one. Its shape:

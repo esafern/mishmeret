@@ -103,6 +103,8 @@ At start read section 1 alone; the rest by section, on demand.
   word.
 - Board #17 (pi-first-class-2026-12-06.md, Q1): C, each role its own provider, as recommended. The budget notice
   follows each role's model (condition 11).
+- Board #18 (pi-first-class-2026-12-06.md, Q2): A, as recommended. Two pieces: running on call first, then the reports
+  and `--resume`. The guard keys get their own plan; no package options.
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
   the build waits for the check wrapper's landing.
 

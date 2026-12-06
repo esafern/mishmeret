@@ -166,7 +166,12 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
   apply to a pi role. Recommended: C, each role's own.
 - Q2, Board #18: what the first pi piece holds. Recommended: A, parity alone, in two pieces (running on call first,
   the reports and resume second), with guard.sensitive_paths and guard.scripts as their own plan and no package
-  overrides. B and C keep it whole.
+  overrides. B and C keep it whole. DECIDED: A.
+  - Piece 1, a pi role running on call: the hooks, the one reader's pi rows, the verbs' pi form, the live facts, the
+    model, `--prompt-template`.
+  - Piece 2: the token report and means from pi's files, and `--resume`.
+  - guard.sensitive_paths and guard.scripts get their own plan.
+  - Conditions 5 and 13 stand as written.
 
 ## What risk remains
 
