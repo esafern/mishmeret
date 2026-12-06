@@ -25,6 +25,47 @@ ROLES="$MM_ROLES"
 PROJECTS="$MM_PROJECTS"
 SESSION="$MM_SESSION"
 
+# A ROLE RUN BY PI (the config's `runner: pi`; notes/PLAN-PI-FIRST-CLASS.md, item 4; mishmeret-architect's condition 4):
+# nothing is typed into its pane and nothing is read off pi's screen. A script asks its guard extension instead, through
+# <state_dir>/pi-sessions/<role>.request; the extension takes it only while the session is idle with nothing in its
+# editor, and answers once in <role>.answer: sent, busy, words (the editor holds text), or stale. The script decides
+# what to do with any answer but sent, as it does with words in Claude Code's prompt; nothing is ever held for later.
+is_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
+any_claude() {   # success when a role with a pane is run by Claude Code (condition 12: `claude update` only then)
+  local r; for r in $ROLES; do is_pi "$r" || return 0; done; return 1
+}
+PRESENCE="$MM_STATE_DIR/pi-sessions"
+pi_ask() {   # role close|command [text] -> prints the answer: sent, busy, words, stale; "?" when none came in 10 s, or
+             # its session could not be read; "held" when another request stood for 10 s
+  local req="$PRESENCE/$1.request" ans="$PRESENCE/$1.answer" sid id n a
+  sid=$(role_info "$1" | cut -d' ' -f2)
+  [ -n "$sid" ] && [ "$sid" != "-" ] || { echo "?"; return; }
+  id="$$.$RANDOM.$(date +%s)"
+  mkdir -p "$PRESENCE"
+  # ONE REQUEST AT A TIME (mishmeret-verifier's LOW 1 on the plan: the watch's ring and --next's close may meet): created
+  # exclusively (noclobber), so a second writer waits for the first to be answered and never replaces it
+  n=0
+  until ( set -C; "$PY" -c 'import json, sys; print(json.dumps(dict(zip(("id", "session", "kind", "text"), sys.argv[1:]))))' \
+            "$id" "$sid" "$2" "${3:-}" > "$req" ) 2>/dev/null; do
+    n=$((n + 1)); [ "$n" -le 20 ] || { echo held; return; }
+    sleep 0.5
+  done
+  n=0
+  while [ "$n" -lt 20 ]; do
+    a=$("$PY" -c 'import json, sys
+d = json.load(open(sys.argv[1]))
+print(d.get("answer", "") if d.get("id") == sys.argv[2] else "")' "$ans" "$id" 2>/dev/null)
+    if [ -n "$a" ]; then rm -f "$ans"; echo "$a"; return; fi
+    n=$((n + 1)); sleep 0.5
+  done
+  # no answer: its request is taken back (if still its own), so it is never acted on later
+  "$PY" -c 'import json, os, sys
+try:
+    if json.load(open(sys.argv[1])).get("id") == sys.argv[2]: os.remove(sys.argv[1])
+except (OSError, ValueError): pass' "$req" "$id" 2>/dev/null
+  echo "?"
+}
+
 colour_of() {   # role -> its colour (MM_COLOURS, "name=colour" words)
   local w; for w in $MM_COLOURS; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done
 }

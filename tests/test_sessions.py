@@ -76,7 +76,7 @@ def test_the_night_run_does_not_land_a_role_waiting_for_another_roles_work(tmp_p
     assert bd.main(["waiting-for", "ex-verifier"]) == 0 and capsys.readouterr().out == ""
     # the night run asks it before /land, and lets a kept, left or closed role's wait go
     script = open(os.path.join(PKG, "agents-morning.sh"), encoding="utf-8").read()
-    ask, land = script.index('board.py" waiting-for "$r"'), script.index('type_in "$pane" "$FINISH_EXIT"')
+    ask, land = script.index('board.py" waiting-for "$r"'), script.index('ask_in "$pane" "$FINISH_EXIT"')
     assert ask < land
     check = script[ask:land]
     for marker in ('"$NIGHT/$w.kept"', '"$NIGHT/$w.left"', '"$NIGHT/$w.closed"', "still running - not idle"):
@@ -93,10 +93,11 @@ def test_the_night_run_lands_a_role_under_the_limit_and_keeps_it_uncleared():
     assert "CONTEXT_LIMIT=$MM_NIGHT_CONTEXT_LIMIT" in script
     under = script[script.index('if [ "${ctx:-0}" -lt "$CONTEXT_LIMIT" ]'):]
     under = under[:under.index("\n      fi\n")]
-    assert 'type_in "$pane" "$FINISH_EXIT"' in under and '"$NIGHT/$r.land-only"' in under and "/clear" not in under
+    # (typed, or sent to a pi role's extension: ask_in and close_in, notes/PLAN-PI-FIRST-CLASS.md, item 4)
+    assert 'ask_in "$pane" "$FINISH_EXIT"' in under and '"$NIGHT/$r.land-only"' in under and "close_in" not in under
     # under the limit and over it, what is typed is the config's night.finish_exit_command - no name in the script
-    assert script.count('type_in "$pane" "$FINISH_EXIT"') == 2 and '"/land"' not in script and '"/finish' not in script
-    clears = [i for i in range(len(script)) if script.startswith('type_in "$pane" "/clear"', i)]
+    assert script.count('ask_in "$pane" "$FINISH_EXIT"') == 2 and '"/land"' not in script and '"/finish' not in script
+    clears = [i for i in range(len(script)) if script.startswith('close_in "$pane"', i)]
     assert len(clears) == 2, "a new place that clears must keep a land-only role too"
     for at in clears:                                                       # the check stands just before each
         assert 'if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi' in script[at - 300:at]

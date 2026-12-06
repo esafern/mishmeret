@@ -599,7 +599,9 @@ NOT_STARTED = {"night": ("a night run is going", "a night run is going: that run
                "prompt": ("its prompt could not be read", "its prompt could not be read: nothing was typed", True),
                "shell": ("its pane is not at the shell", "its pane was not back at its shell a minute after /exit",
                          True),
-               "pane": ("its pane is not agents.sh's", "its pane was not made by agents.sh: nothing was typed", True)}
+               "pane": ("its pane is not agents.sh's", "its pane was not made by agents.sh: nothing was typed", True),
+               # a role run by pi (notes/PLAN-PI-FIRST-CLASS.md, item 4): a prompt came after its closing sentence
+               "busy": ("working again", "it was working again when it was to be closed: it was not closed", True)}
 
 
 def session_event(role, event, session=None, **fields):
@@ -730,21 +732,62 @@ def role_limit(role):
     return int(mean * role_usage.MEAN_FACTOR) if mean else None
 
 
-def _new_work(role, events, last_start):
+def _new_work(role, events, last_start, pi=None):
     """What wakes a role that is not running: a message to it not yet acted on, or an answer to an item it asked, written
     after its last start (the record's order) - "message #N", "#N answered" - or None. Work it was started for and left
-    is not work again: it stays on its corner (its open messages), never a start each pass."""
+    is not work again: it stays on its corner (its open messages), never a start each pass.
+    THE RING'S TOO (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-16): the mark is the later of
+    `last_start` and the role's last ring row, so a wake rung once is not rung - nor started for - again; `pi`, the roles
+    run by pi, given: a message counts only when its sender or receiver is one, an answer only when `role` is."""
     open_msgs = {m["msg"] for m in unacted(role, events)}
     asked = {i for i, it in items(events).items() if it["role"] == role}
-    after = last_start is None
-    for e in events:
-        if e is last_start:
-            after = True
-        elif after and e.get("type") == "message" and e.get("msg") in open_msgs:
+    marks = [i for i, e in enumerate(events) if e is last_start or (e.get("type") == "ring" and e.get("role") == role)]
+    mark = marks[-1] if marks else None
+    for e in events[0 if mark is None else mark + 1:]:
+        if e.get("type") == "message" and e.get("msg") in open_msgs and (pi is None or role in pi or e.get("role") in pi):
             return f"message #{e['msg']}"
-        elif after and last_start is not None and e.get("type") == "answer" and e.get("id") in asked:
+        if mark is not None and e.get("type") == "answer" and e.get("id") in asked and (pi is None or role in pi):
             return f"#{e['id']} answered"
     return None
+
+
+def pi_roles():
+    """The config's roles run by pi."""
+    return {r["name"] for r in config.load().get("roles", []) if r.get("runner") == "pi"}
+
+
+def ring_event(role, session, what):
+    """A ring the watch typed into a running role (item 7, condition 16): its role, session and what it rang."""
+    _check_role(role)
+    return _append(lambda events: {"type": "ring", "ts": _now(), "role": role, "session": session, "what": what})
+
+
+def rings(live=None, events=None):
+    """Each running role due a ring now, as (role, what, the words typed) - item 7, conditions 15-17: every running role
+    of the config, on call or not; idle by the corrected status (a Claude Code role `claude agents` calls busy while
+    only a background task of its own runs, its turn ended: mishmeret-verifier's MEDIUM 1 on the plan); its wake
+    `_new_work`'s, in the ring's form - a message whose sender or receiver runs pi, an answer to a pi role's item. The
+    words name the watch as their sender (the review's NOTE 3): a user's turn is the reviewer's channel. Raises
+    role_sessions.Unreadable when the running sessions cannot be read."""
+    import role_usage
+    events = read_events() if events is None else events
+    pi, out, seen = pi_roles(), [], set()
+    for lv in (live_agents() if live is None else live):
+        role = lv.get("name")
+        if role not in ROLES or role in seen:
+            continue
+        seen.add(role)
+        idle = lv.get("status") == "idle" or (lv.get("status") == "busy" and lv.get("kind") != "pi"
+                                              and role_usage.turn_ended(lv.get("sessionId")))
+        if not idle:
+            continue
+        starts = [e for e in session_rows(role, events) if e["event"] == "start"]
+        start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), starts[-1] if starts else None)
+        what = _new_work(role, events, start, pi=pi)
+        if what:
+            how = f"board.py inbox --role {role}" if what.startswith("message") else f"board.py wait {what[1:].split()[0]}"
+            out.append((role, what, f"the watch (not the reviewer): {what} for you - {how}"))
+    return out
 
 
 def _held(role, oc, lv, start, live):
@@ -1065,8 +1108,8 @@ def prune_sessions(now=None):
 # write as `--role`, which a role's session runs only as itself; the reads; and those with no `--role`. A test fails on
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
-AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due")
+AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started", "ring")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1129,6 +1172,11 @@ def parser():
     rl = sub.add_parser("release")
     rl.add_argument("--role", required=True)
     sub.add_parser("due", help="agents.sh --watch's: each on-call role due a start or its finish, ROLE<tab>start|finish<tab>WHY")
+    sub.add_parser("rings", help="agents.sh --watch's: each running, idle role due a ring, ROLE<tab>WHAT<tab>WORDS")
+    rg = sub.add_parser("ring", help="agents.sh --watch's: a ring typed into ROLE's session")
+    rg.add_argument("--role", required=True)
+    rg.add_argument("--session", default=None)
+    rg.add_argument("--what", required=True)
     wf = sub.add_parser("waiting-for", help="print the role ROLE's corner says it waits for (nothing if none)")
     wf.add_argument("role")
     sub.add_parser("at-limit", help="print the plan windows at their limit now (nothing if none)")
@@ -1279,6 +1327,17 @@ def main(argv=None):
                 return 1
             for role, what, why in rows:
                 print(f"{role}\t{what}\t{why}")
+        elif args.cmd == "rings":
+            import role_sessions
+            try:
+                rows = rings()
+            except role_sessions.Unreadable as e:
+                print(f"board.py rings: {e} - nothing rung this pass", file=sys.stderr)
+                return 1
+            for role, what, words in rows:
+                print(f"{role}\t{what}\t{words}")
+        elif args.cmd == "ring":
+            ring_event(args.role, args.session, args.what)
         elif args.cmd == "waiting-for":
             w = waiting_on(args.role)
             if w:

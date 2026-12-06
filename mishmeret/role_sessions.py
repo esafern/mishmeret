@@ -181,7 +181,33 @@ def latest_sessions(folder, roles):
     return found
 
 
+def pi_fact(session_id, what, now=None):
+    """What the night run reads of a pi session (notes/PLAN-PI-FIRST-CLASS.md, item 4), from its presence: `quiet` -
+    seconds idle (0 when busy or not found, as quiet_for reads a missing transcript); `context` - its tokens (0 when not
+    read); `said` - its last line's closing sentence (role_usage.closing: "again" or "exit"), or ""."""
+    row = pi_row(session_id) or {}
+    if what == "quiet":
+        since = row.get("idleSince")
+        ok = row.get("status") == "idle" and isinstance(since, (int, float))
+        return str(max(0, int((now or time.time()) - since / 1000))) if ok else "0"
+    if what == "context":
+        return str(row.get("context") or 0)
+    if what == "said":
+        return role_usage.closing(row.get("last") or "") or ""
+    raise ValueError(f"a pi fact is quiet, context or said, not {what!r}")
+
+
 def main(argv):
+    if argv[:1] == ["--pi"]:          # agents-morning.sh's reads of a pi session: --pi SESSION quiet|context|said
+        if len(argv) != 3 or argv[2] not in ("quiet", "context", "said"):
+            print("usage: role_sessions.py --pi SESSION quiet|context|said", file=sys.stderr)
+            return 2
+        try:
+            print(pi_fact(argv[1], argv[2]))
+        except Unreadable as e:
+            print(f"role_sessions: could not read pi's presence - {e}", file=sys.stderr)
+            return 1
+        return 0
     if argv[:1] == ["--running"]:
         if len(argv) != 2:
             print("usage: role_sessions.py --running ROLE", file=sys.stderr)

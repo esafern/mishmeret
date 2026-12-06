@@ -243,14 +243,36 @@ if [ "${1:-}" = "--night" ]; then
   type_in() {   # pane text
     if [ -n "$DRY" ]; then say "(dry run) would type $2 into $1"; else term_send "$1" "$2"; fi
   }
+  # A ROLE RUN BY PI ($r, the loop's role) IS ASKED THROUGH ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): nothing
+  # typed into its pane; an answer but "sent" is said, and the role looked at again next pass
+  pi_said() {   # what -> 0 when the extension took it; else said, and 1
+    local a; a=$(pi_ask "$r" "$@")
+    [ "$a" = sent ] && return 0
+    say "$r: its extension did not take the $1 ($a) - looked at again next pass"; return 1
+  }
+  ask_in() {    # pane text -> typed, or sent to a pi role; 1 when a pi role's extension did not take it
+    if is_pi "$r"; then
+      if [ -n "$DRY" ]; then say "(dry run) would send $2 to $r's extension"; return 0; fi
+      pi_said command "$2"
+    else type_in "$1" "$2"; fi
+  }
+  close_in() {  # pane -> Claude Code's /clear and /exit, or a pi role closed by its extension; 1 when it did not take it
+    if is_pi "$r"; then
+      if [ -n "$DRY" ]; then say "(dry run) would ask $r's extension to close it"; return 0; fi
+      pi_said close || return 1
+    else type_in "$1" "/clear"; sleep "$GAP"; type_in "$1" "/exit"; fi
+    sleep "$GAP"
+  }
   you_idle() { ioreg -c IOHIDSystem | awk '/HIDIdleTime/ {print int($NF / 1000000000); exit}'; }
+  # A pi session's reads come from its presence (role_sessions.py --pi): it has no Claude Code transcript
   quiet_for() {   # sessionId -> seconds since its transcript last changed (its last turn); 0 when not found
     local f; f=$(transcript_of "$1")
-    if [ -n "$f" ]; then echo $(( $(date +%s) - $(stat -f %m "$f") )); else echo 0; fi
+    if [ -n "$f" ]; then echo $(( $(date +%s) - $(stat -f %m "$f") ))
+    else "$PY" "$HERE/role_sessions.py" --pi "$1" quiet 2>/dev/null || echo 0; fi
   }
   context_of() {   # sessionId -> the tokens its last turn carried (input, cache read, cache written); 0 when not read
     local f; f=$(transcript_of "$1")
-    [ -n "$f" ] || { echo 0; return; }
+    [ -n "$f" ] || { "$PY" "$HERE/role_sessions.py" --pi "$1" context 2>/dev/null || echo 0; return; }
     "$PY" "$HERE/role_usage.py" context "$f" 2>/dev/null || echo 0   # a notice's zeros passed over (role_usage.last_call)
   }
   # A BOARD WAIT IS NOT WORK (the reviewer, 2026-10-11, Board #12: the steward's background `board.py wait` on its open
@@ -280,7 +302,7 @@ if [ "${1:-}" = "--night" ]; then
   # cleared and exited, nothing started.
   said_ready() {
     local f; f=$(transcript_of "$1")
-    [ -n "$f" ] || return 1
+    [ -n "$f" ] || { [ -n "$("$PY" "$HERE/role_sessions.py" --pi "$1" said 2>/dev/null)" ]; return; }
     "$PY" "$HERE/role_usage.py" closing "$f" >/dev/null 2>&1
   }
   # STARTED BY HAND, IT DOES NOT WAIT FOR YOU TO BE IDLE (the reviewer, 2026-10-11, Board #12: "If I start any of the
@@ -345,7 +367,7 @@ if [ "${1:-}" = "--night" ]; then
           && said_ready "$sid"; then
         if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
         say "$r: its last message says it is ready to clear$bw - /clear, /exit"
-        type_in "$pane" "/clear"; sleep "$GAP"; type_in "$pane" "/exit"; sleep "$GAP"
+        close_in "$pane" || { pending=$((pending + 1)); continue; }
         rm -f "$NIGHT/$r.kept" "$NIGHT/$r.left"; touch "$NIGHT/$r.cleared"
         pending=$((pending + 1)); landing=$((landing + 1)); continue
       fi
@@ -384,13 +406,13 @@ if [ "${1:-}" = "--night" ]; then
           if [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
             if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
             say "$r: finished and says it is ready to clear - /clear, /exit"
-            type_in "$pane" "/clear"; sleep "$GAP"; type_in "$pane" "/exit"; sleep "$GAP"
+            close_in "$pane" || continue
           elif [ ! -e "$NIGHT/$r.asked" ]; then
             # ASKED ONCE TO REPORT BACK before it is left open (the reviewer, 2026-10-10: "when each agent is idle, tell it
             # to land and report back that it is ready to clear" - the operator's landing of 10-09 left out the sentence
             # and held the run open a day)
             say "$r: finished without saying it is ready to clear - asked to report back"
-            type_in "$pane" "$ASK_READY"; touch "$NIGHT/$r.asked"
+            ask_in "$pane" "$ASK_READY" && touch "$NIGHT/$r.asked"
           else
             notify "$r: asked, and still did not say it is ready to clear - left open for you"; touch "$NIGHT/$r.left"
           fi
@@ -436,10 +458,12 @@ if [ "${1:-}" = "--night" ]; then
       if [ "${ctx:-0}" -lt "$CONTEXT_LIMIT" ]; then   # finished, then kept running - never cleared (land-only)
         if [ "${ctx:-0}" -gt 0 ]; then say "$r: context ${ctx} tokens, under ${CONTEXT_LIMIT} - $FINISH_EXIT, then kept running"
         else say "$r: its context could not be read - $FINISH_EXIT, then kept running"; fi
-        type_in "$pane" "$FINISH_EXIT"; touch "$NIGHT/$r.land-sent" "$NIGHT/$r.land-only"; landing=$((landing + 1)); continue
+        ask_in "$pane" "$FINISH_EXIT" || continue
+        touch "$NIGHT/$r.land-sent" "$NIGHT/$r.land-only"; landing=$((landing + 1)); continue
       fi
       say "$r: idle${bw}, last turn ${q}s ago; you idle ${you}s; context ${ctx} tokens - $FINISH_EXIT"
-      type_in "$pane" "$FINISH_EXIT"; touch "$NIGHT/$r.land-sent"; landing=$((landing + 1))
+      ask_in "$pane" "$FINISH_EXIT" || continue
+      touch "$NIGHT/$r.land-sent"; landing=$((landing + 1))
     done
     [ "$pending" -gt 0 ] || break       # every role closed, kept running, or left open for you
     if [ -n "$DRY" ]; then say "(dry run) one look: $open running, $pending to look at, $landing finishing; you idle ${you}s"; exit 0; fi
@@ -448,6 +472,7 @@ if [ "${1:-}" = "--night" ]; then
   closed=$(ls "$NIGHT"/*.closed 2>/dev/null | wc -l | tr -d ' ')
   say "the night's work is done: $closed closed ($(ls "$NIGHT"/*.outside 2>/dev/null | wc -l | tr -d ' ') of them outside this run), $(ls "$NIGHT"/*.kept 2>/dev/null | wc -l | tr -d ' ') kept running, $(ls "$NIGHT"/*.left 2>/dev/null | wc -l | tr -d ' ') left open for you, $(ls "$NIGHT"/*.nopane 2>/dev/null | wc -l | tr -d ' ') whose pane was not found, $(ls "$NIGHT"/*.limit 2>/dev/null | wc -l | tr -d ' ') not finished for the plan's limit"
   if [ "$closed" -eq 0 ]; then say "no role was closed - no update"; exit 0; fi
+  any_claude || { say "every role is run by pi - no claude update (pi updates itself)"; exit 0; }
   if [ -n "$DRY" ]; then say "(dry run) would run claude update, then end - nothing started again"; exit 0; fi
   claude update >> "$NIGHT/log.txt" 2>&1
   say "Claude Code is now $(claude --version 2>/dev/null)"
@@ -503,10 +528,14 @@ echo "         it is then cleared, exited and started again in its pane. Answer 
 BEFORE=$(for r in $ROLES; do i=$(role_info "$r"); [ "${i%% *}" = unknown ] && echo "$r ?" || echo "$r $(echo "$i" | cut -d' ' -f2)"; done)
 read -r -p "         Type yes to send $FINISH - to the others first, the operator last (anything else: you type it): " answer
 send_land() {   # roles...
-  local r pane
+  local r pane a
   for r in "$@"; do
     pane=$(pane_of "$r")
-    if [ -n "$pane" ]; then term_send "$pane" "$FINISH"; echo "         sent to $r ($pane)"
+    if [ -n "$pane" ] && is_pi "$r"; then   # its extension sends it (notes/PLAN-PI-FIRST-CLASS.md, item 4)
+      a=$(pi_ask "$r" command "$FINISH")
+      if [ "$a" = sent ]; then echo "         sent to $r (its pi extension)"
+      else echo "         $r: its extension did not take $FINISH ($a) - type it in its pane yourself"; fi
+    elif [ -n "$pane" ]; then term_send "$pane" "$FINISH"; echo "         sent to $r ($pane)"
     elif [ "$(role_info "$r" | cut -d' ' -f1)" = unknown ]; then
       echo "         $r: its session could not be read (claude agents) - type $FINISH in its pane yourself"
     else echo "         $r: its pane was not found - type $FINISH in it yourself"; fi
@@ -515,6 +544,7 @@ send_land() {   # roles...
 update_claude() {   # while the sessions finish: a running session keeps the version it started with, and the fresh
                     # session each role is started in is on the new one (the reviewer, 2026-10-06: "do claude update
                     # right after telling the sessions to land and before starting new sessions")
+  any_claude || { echo "         Every role is run by pi - Claude Code is not updated."; return; }
   echo "         Updating Claude Code (claude update):"
   claude update 2>&1 | sed 's/^/           /'
   echo "         Claude Code is now $(claude --version 2>/dev/null)."

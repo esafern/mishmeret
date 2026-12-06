@@ -44,7 +44,7 @@ effort_of() {   # role -> "--effort X" for the effort its agent file names, sinc
 # no other extension. THE LINE IS pi_start.py's, the one setup_project.py prints too (notes/PLAN-PI-FIRST-CLASS.md,
 # item 1; mishmeret-architect's condition 14): the agent file's model, effort, body and initialPrompt, the project's
 # commands as prompt templates, the skills, its presence folder. What woke it goes on the line, as on Claude Code's.
-is_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
+# (is_pi is agents-lib.sh's, with the verbs' pi form.)
 pi_line() {   # role -> the command that starts it under pi; fails, saying why, when the line cannot be made
   local line
   line=$("$PY" "$HERE/pi_start.py" "$1" 2>&1) || { echo "echo '$1: not started - pi_start.py failed: ${line//\'/}'"; return 1; }
@@ -155,6 +155,14 @@ typed_then() {   # the line to type: typed only into an empty prompt; fails, say
   if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; return 1; fi
   term_send "$pane" "$1"
 }
+type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: sent by its extension, idle, editor empty);
+              # else 1, why on stdout: "words", "busy", "?" (no prompt read, no answer), "held", "stale"
+  if is_pi "$1"; then local a; a=$(pi_ask "$1" command "$2"); [ "$a" = sent ] && return 0; echo "$a"; return 1; fi
+  local has; has=$(in_prompt)
+  if [ "$has" = "?" ]; then echo "?"; return 1; fi
+  if [ -n "$has" ]; then echo words; return 1; fi
+  term_send "$pane" "$2"
+}
 # THE ONE START (notes/PLAN-RELATIONSHIPS.md step 2; girsa-architect's D1: --next's bounds, one function that --next,
 # --watch and a role started by name call): never while a night run is going (one actor on a pane), never twice in ten
 # minutes (the stamp <state_dir>/ROLE.next-started) - else a role that leaves with its work undone is started each pass
@@ -207,7 +215,19 @@ if [ "$MODE" = "--next" ]; then
     else tell night "finished while a night run is going ($lock) - that run closes it, and it is not started again; bash agents.sh starts it"; fi
     exit 0
   fi
-  sleep 2; typed_then "/clear" || exit 0; sleep "$MM_NIGHT_GAP"; typed_then "/exit" || exit 0
+  sleep 2
+  if is_pi "$role"; then   # A ROLE RUN BY PI IS CLOSED BY ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): pi's /new
+                           # cannot be sent from a script (measured), so a clear is a close and the one start below
+    a=$(pi_ask "$role" close)
+    case "$a" in
+      sent) ;;
+      words) tell words "words are standing in its editor - not closed; send or clear them and quit it there (/quit), then: bash agents.sh"; exit 0 ;;
+      busy) tell busy "it is working again (a prompt came after its closing sentence) - not closed; when it is done: bash agents.sh"; exit 0 ;;
+      *) tell prompt "its extension did not answer ($a) - not closed; quit it there (/quit), then: bash agents.sh"; exit 0 ;;
+    esac
+  else
+    typed_then "/clear" || exit 0; sleep "$MM_NIGHT_GAP"; typed_then "/exit" || exit 0
+  fi
   n=0; until at_shell; do
     n=$((n + 1)); [ "$n" -le 60 ] || { tell shell "cleared, but its pane is not back at its shell a minute after /exit - not started again"; exit 0; }
     sleep 1
@@ -265,13 +285,31 @@ if [ "$MODE" = "--watch" ]; then
     # sentence leaves the role idle and due - typed again each pass, it would be asked to finish every minute
     elif sid=$(role_info "$role" | cut -d' ' -f2); [ "$sid" != "-" ] && [ "$(cat "$MM_STATE_DIR/$role.finish-typed" 2>/dev/null)" = "$sid" ]; then
       say "the watch: due its finish ($why), but it was typed in this session already - not typed again"
-    elif [ -n "$(in_prompt)" ]; then      # words standing there, or no prompt found: the next pass looks again
-      say "the watch: due its finish ($why), but its prompt is not empty - nothing typed"
+    # typed only into an empty prompt - a pi role's sent by its extension, idle with its editor empty (type_to); words
+    # standing there, no prompt found, or a pi role busy: the next pass looks again
+    elif ! not=$(type_to "$role" "$MM_NIGHT_FINISH_EXIT_COMMAND"); then
+      if [ "$not" = words ]; then say "the watch: due its finish ($why), but its prompt is not empty - nothing typed"
+      else say "the watch: due its finish ($why), but it was not typed ($not) - the next pass looks again"; fi
     else
-      term_send "$pane" "$MM_NIGHT_FINISH_EXIT_COMMAND" && echo "$sid" > "$MM_STATE_DIR/$role.finish-typed" &&
-        say "the watch: its finish typed ($why)"
+      echo "$sid" > "$MM_STATE_DIR/$role.finish-typed" && say "the watch: its finish typed ($why)"
     fi
   done < "$MM_STATE_DIR/due.txt"
+  # THE RING (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-17): a running, idle role is
+  # told of a Board message or answer that SendMessage cannot carry - one whose sender or receiver runs pi - once for
+  # each wake (`board.py rings`; the ring row its mark). Typed only in its own pane, into an empty prompt (type_to);
+  # not typed, the next pass looks again. A role outside its pane gets it at its next turn or start.
+  role=""
+  "$PY" "$HERE/board.py" rings > "$MM_STATE_DIR/rings.txt" 2>> "$MM_STATE_DIR/next.log" || { say "the watch: board.py rings failed"; exit 0; }
+  while IFS=$'\t' read -r role what words; do
+    read -r _ sid pid < <(role_info "$role")
+    pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
+    if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then continue; fi
+    if not=$(type_to "$role" "$words"); then
+      "$PY" "$HERE/board.py" ring --role "$role" --session "$sid" --what "$what" >/dev/null 2>&1 \
+        || say "the watch: its ring's Board row could not be written"
+      say "the watch: rang it ($what)"
+    else say "the watch: a ring due ($what), not typed ($not) - the next pass looks again"; fi
+  done < "$MM_STATE_DIR/rings.txt"
   exit 0
 fi
 

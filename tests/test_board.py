@@ -110,7 +110,8 @@ def test_a_roles_session_writes_to_the_board_only_as_itself(tmp_path, monkeypatc
                 "qa-more": ["qa-more", "1", "--role", role, "--answer", "placeholder"],
                 "send": ["send", "--role", role, "--to", other if role == me else me, "--text-file", str(msg)],
                 "done": ["done", str(n - 1), "--role", role],
-                "not-started": ["not-started", "--role", role, "--why", "twice"]}
+                "not-started": ["not-started", "--role", role, "--why", "twice"],
+                "ring": ["ring", "--role", role, "--what", "message #1"]}
     assert set(forms(me)) == set(bd.AS_ROLE), "one form per writing command"
     choices = bd.parser()._subparsers._group_actions[0].choices
     assert sorted(choices) == sorted(bd.AS_ROLE + bd.READS + bd.NO_ROLE) and \
