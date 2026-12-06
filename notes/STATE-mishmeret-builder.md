@@ -25,9 +25,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   The architect's brief (its three lines, its message): Board #26 - A, I change it with `--because`; B, the
   reviewer does. `board.py wait 26` running. The verifier put its own senders' line to the reviewer.
   Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's step 2.
-- Board #25's sentence: LANDED a9f50b3; verifier's NOTE 1 (the refusal's "may pipe" to a session refused) open.
-- `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
-  at its rebase.
+- Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused).
+- `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
 
