@@ -42,6 +42,8 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
     * THE REVIEWER: "explain q more. pros/cons", on conditions 1 and 6. MEASURED on a copy of the first project's
       pyproject.toml and uv.lock (104 packages): `uv lock --check` rc 0, 0.46 s offline and 0.29 s online; the uv
       answer's two "not measured" lines corrected. Put as Board #21, four options, A recommended; a background wait.
+    * **[22:42]** THE REVIEWER, in this pane: "A." Both conditions stand. #21 withdrawn with the answer recorded (as
+      #15 was); recorded in the uv answer's Q3 and the notebook's section 3.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

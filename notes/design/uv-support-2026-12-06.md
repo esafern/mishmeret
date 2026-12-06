@@ -120,8 +120,9 @@ is built before any role runs uv is Q3.
   plan with what exists:
   - condition 1: settings.json's `env` in place of `MM_UV_ENV`, the CLEAN change and `uvEnv()`;
   - condition 6: a project test in place of land.py's lock gate and its notice.
-  #19 asked when, not these. They stand as advice until the reviewer says the plan's own parts; put to the reviewer
-  in this role's pane at the answer.
+  #19 asked when, not these. DECIDED, Board #21 (answered in this role's pane, "A.", 2026-12-06 22:42; the item
+  withdrawn with it recorded): both conditions stand. So there is no `MM_UV_ENV`, no CLEAN change, no `uvEnv()`,
+  and no land.py lock gate or notice.
 - Q4, Board #20: the first project's worktrees share one venv (each `venv` a link to the main clone's), and uv in a
   worktree writes through the link (measured). Keep one shared venv, changed by the operator alone (A, recommended),
   or give each worktree its own venv, as the plan assumes (B)? DECIDED: A.
