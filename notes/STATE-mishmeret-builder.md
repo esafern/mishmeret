@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 20c487c)
+## Built, on main (main a9f50b3)
 
 - To 2026-12-03, by the log (M01-M39): the guard alone, the terminal adapter, a project's setup, every tool through the
   guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
@@ -17,19 +17,20 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- Board #25 (#22's question back: why teach "no pipe into head or tail"; A reword - "then read what you need of the
-  file: tail, head or grep it", recommended; B keep; C drop): `board.py wait 25` running. A: refusal, README, the
-  four briefs, test_guard's sentence and g23 - a small code change, then land.
+- PI PIECE 1 (notes/PLAN-PI-FIRST-CLASS.md; review 96218dc, every finding taken; conditions 1-19): BUILT on
+  `builder-pi-piece1` f9ce22e over main a9f50b3, suite 300 passed, notes/pi-first-class/mutations.json 31 RED. Sent to
+  mishmeret-verifier for its build check (2026-12-07 ~00:55); its findings in one round, back to it once. Then the
+  case (mishmeret-architect under `runner: pi`, the operator's on the reviewer's word), land with `--plan
+  notes/PLAN-PI-FIRST-CLASS.md`, tell mishmeret-operator. The senders' line sent to the other three briefs' owners.
+  Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's step 2.
+- Board #25's sentence: LANDED a9f50b3; verifier's NOTE 1 (the refusal's "may pipe" to a session refused) open.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
   at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
 
-1. PI, the plan written again in pieces (notes/PLAN-PI-FIRST-CLASS.md, the reviewer's and another model's; review
-   a3e71ff NOT READY, MEDIUM 1-7; notes/design/pi-first-class-2026-12-06.md, conditions 1-14, 7 of one-live-reader's
-   design). #23 A: mishmeret-architect is the first role run under pi; each piece's check runs its case on it under
-   pi - a real start, the Board, the watch's start and finish, the night run. Piece 1: on call; piece 2: the token
-   report and --resume. #17 C: each pi role spends its own provider.
+1. PI piece 2 (#18 A): the token report and the means from pi's session files, config.py:246's `claude`
+   requirement, `--resume` by `--session`. #23 A: each piece's case on mishmeret-architect under pi.
 2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
    UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
 3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
