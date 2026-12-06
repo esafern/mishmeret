@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
+
+- Started by `bash agents.sh` (the operator alone is `morning: true`; no watch start in next.log). Inbox 0.
+- The reviewer's own commit 1419fc6 (2026-12-04, plans and README) found on main, not through land.py: pinned.
+- The reviewer: "hold lifted. the readme change is mine, commit it. the new plan is another model's work, commit it as
+  well" - committed 0d9c7fa, pinned. "why did only operator spin up now?" - the other three are on call, started by the
+  watch for new work, and none came under the hold (the watch runs: due.txt rewritten each minute).
+- "push when ready": fetch (origin/main 5a97bb9, 12 behind main), lane_check --range origin/main..0d9c7fa PASS (12
+  paths), `git push origin 0d9c7fa...:refs/heads/main` rc 0, read back by fetch: origin/main = main = 0d9c7fa.
+- The reviewer's answers (asked in the pane): the plans' turn "after the check wrapper"; "both, pi first"; LOW 1 "fix
+  first". MESSAGES SENT: #44 to mishmeret-builder (the order, LOW 1, the watch bug with its turn unset), #45 to
+  mishmeret-architect (the design reading of both plans now). The watch starts each for its message.
+
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
 - STARTED BY THE WATCH 50 s after O05 exited (next.log 15:54:02, "the watch: started in %6 (#12 answered)"), with no
