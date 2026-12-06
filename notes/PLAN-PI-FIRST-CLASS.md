@@ -1,98 +1,150 @@
-# Plan: `pi` as a First-Class Swap for Claude Code
+# Plan: a role run by pi, first class - piece 1, a pi role on call
+
+Written again (the first plan, 0d9c7fa, is in git) on mishmeret-verifier's review (notes/reviews/pi-first-class-2026-12-06.md,
+a3e71ff: NOT READY, MEDIUM 1-7, LOW 1-3, NOTE 1-3, NIT 1-3) and mishmeret-architect's design
+(notes/design/pi-first-class-2026-12-06.md, conditions 1-14). The reviewer's answers: #17 C (each role spends its own
+provider), #18 A (parity in two pieces: on call first, the reports and resume second; guard.sensitive_paths and
+guard.scripts a plan of their own), #23 A (mishmeret-architect is the first role run by pi; each piece's check runs
+its case on it under pi - a real start, the Board, the watch's start and finish, the night run). Measured on pi 1.8.0.
 
 ## The case
 
-`notes/PLAN-PI-ROLE.md` (`7cbe089`) made a `runner: pi` role safe to edit, commit, and land under `role_guard.py`, and `link_skills.py --pi` wired shipped and project skills into `pi_line()`. Everything else in Mishmeret still assumes Claude Code:
+The reviewer's direction (README, "A role run by pi"; message #44), not a fault on the record: no role of this project
+or the first project runs under pi today (`runner` absent from all 4 and all 6 roles). The case is run on
+mishmeret-architect: on call (`roles[].on_call`), started by the watch for a question, finished by its idle limit, closed
+by the night run. Switched to `runner: pi` today, it would:
+- run no hook but the guard: no start or end row, no `editing`, no budget notice, no Stop - so no `--next` (pi_guard.ts
+  bridges `tool_call` alone);
+- never be seen running: the one reader (`role_sessions.running()`, landed 20c487c) reads `claude agents` alone, so
+  the watch's `due()` would start it again each pass while new work stands, and never finish it; the page shows it gone;
+- be typed into as Claude Code: `--next` and the night run type `/clear` and `/exit` (pi's own are `/new`, `/quit`), and
+  the watch types its finish only into a prompt it reads by Claude Code's `❯` (`?` on pi's screen: never typed);
+- never be read by the night run: `quiet_for`, `context_of`, `said_ready`, `synthetic-after` and the assistant grep read
+  Claude Code's transcript; for a pi role each finds none (`quiet_for` 0: never idle; counted pending each pass);
+- start without its brief unless the first message names it, on one of two start lines that have drifted apart
+  (agents.sh's and setup_project.py's; condition 14);
+- run pi's default model, not its agent file's `model: opus`.
 
-1. **Three hooks never fire for `pi`:** `pi_guard.ts` only bridges `tool_call` (`PreToolUse` -> `role_guard.py`). It does not call `draft_check_hook.py` (`PostToolUse`), `board_hook.py` (`SessionStart`, `SessionEnd`, `PostToolUse`), or `finish_hook.py` (`Stop`).
-2. **Liveness and pane control are hardcoded to `claude agents` and Claude Code's TUI:**
-   - `agents-lib.sh` (`role_info`, `role_state`, `pane_of`) and `role_sessions.py` call `claude agents --json`, which always reports `absent - -` for a `pi` role. That breaks `agents.sh --watch` (on-call idle shutdown, "running elsewhere" checks), duplicate-start prevention, and `agents-morning.sh` (night run).
-   - `agents.sh`'s `in_prompt()` scrapes tmux for Claude Code's prompt glyph (`❯\u00a0`) and dim ANSI suggestion (`\x1b[2m`), returning `?` on `pi`'s TUI and refusing to send `/clear`, `/exit`, or `/finish-and-exit`.
-   - `agents.sh --next` types Claude Code's `/clear` and `/exit` rather than `pi`'s `/new` / `/quit` (or `ctx.shutdown()`).
-   - `agents-morning.sh` runs `claude update` unconditionally.
-3. **Slash commands and per-role models:** `pi` does not read `.claude/commands/` (`/finish`, `/finish-and-exit`), and `agents.sh`'s `pi_line()` parses `effort:` (`--thinking`) and `initialPrompt:` from `.claude/agents/<role>.md`, but ignores `model:`.
-4. **Transcripts, usage accounting, context limits, and `--resume`:** `config.py` already has `RUNNERS = ("claude", "pi")` and a `transcripts` dict, but still requires `"claude"` to be present (`config.py:246`), and `config.transcripts()`, `role_usage.py`, and `role_sessions.py` only parse Claude Code's JSONL schema. `agents.sh --resume` always starts `pi` fresh.
-5. **`UV_PROJECT_ENVIRONMENT`:** `pi` ignores `.claude/settings.json`'s `"env"` block, so standalone `pi` sessions (or panes without `direnv`) will create duplicate `.venv/` directories unless `agents.sh` and `pi_guard.ts` inject the relative venv name (`venv`).
+THE PROVIDER (#17 C, condition 11): on this machine pi has one, Anthropic through OAuth (`~/.pi/agent/auth.json`: one
+entry, `anthropic`, type `oauth`). `--model opus` resolves to `claude-opus-5-5`, its footer "(sub)" (measured below):
+the architect under pi spends the same Claude plan, so the budget notice stays on for it.
+
+## The measure (a prototype extension, pi 1.8.0 interactive in a private tmux server, the suite's fake provider)
+
+- PRESENCE: written at `session_start` (pid = pi's own, `ps` comm `pi`; session id; session file), busy at
+  `agent_start`, idle at `agent_settled` (`aborted` false, `ctx.isIdle()` true there). `turn_end` fired twice inside one
+  run with a tool call (MEDIUM 1 confirmed). `agent_end`'s messages carry the last assistant text.
+- THE REQUEST SEAM: a 500 ms timer started at `session_start`, holding that event's ctx, reads a request file.
+  Words in the editor (typed, not sent) held a request for 3 ticks; once cleared it was taken at the next. A close
+  requested during a 4 s tool call was seen `isIdle()` false for 6 ticks and done 0.5 s after `agent_settled`.
+- A COMMAND: `pi.sendUserMessage("/finish-and-exit", {expandPromptTemplates: true})`, with `--prompt-template
+  .claude/commands/finish-and-exit.md` on the line: the provider received the file's text as the user's message.
+- `/new` sent the same way is NOT pi's `/new`: it reached the model as text. (An extension command calling
+  `ctx.newSession()` did work: `session_shutdown` reason new, `session_start` reason new with a new id and file, the old
+  timer cleared, the request taken once.) This piece needs neither: a clear is a close and a start (below).
+- A CLOSE: `ctx.shutdown()` - `session_shutdown` reason quit, the presence file removed, pi exited rc 0, the pane at its
+  shell.
+- A STALE REQUEST (naming an older session's id) was dropped.
+- `--append-system-prompt <text>` was in the system message before and after a new session (condition 14).
+- `--model opus`: "(anthropic) claude-opus-5-5 • medium", "$0.000 (sub)". All 4 of this project's agent files say
+  `model: opus`.
+Not yet measured, measured at build: the hook payloads through the real hooks; the budget notice in a tool result;
+pi's version read by the extension; the presence under `/tree` and a fork (piece 2's).
 
 ## The change
 
-### Phase A — Full Hook Parity & `uv` Env in `mishmeret/pi_guard.ts` (Extractable `createClaudeBridge` Shape)
+1. ONE START LINE (condition 14). `mishmeret/pi_start.py ROLE` prints the line; agents.sh's `pi_line` and
+   setup_project.py's printed pi line both call it. The line: `pi --no-extensions --name R --role R -e <pin>/pi_guard.ts`,
+   `--model` from the agent file's `model:` and `--thinking` from its `effort:`, `--append-system-prompt <agent file>`,
+   `--prompt-template` for each `.claude/commands/*.md`, the skills as today, `--presence <state_dir>/pi-sessions` where
+   the config has the sessions part, and the agent file's `initialPrompt` as the first message. `MISHMERET_WOKEN` goes
+   on pi's line as on Claude Code's (LOW 2). setup_project.py writes an agent file for a pi role too. The agent file's
+   body names the brief ("read <brief> in full first, and again after a compaction"); the role's agent file is its
+   owner's to write (here mishmeret-operator's, `.claude/`): this piece ships the reading, not the line.
+2. THE HOOKS (conditions 2, 3, 5, 7; MEDIUM 1, 4, 6; LOW 1-3). pi_guard.ts keeps the guard's call fixed, fail-closed, no
+   option. The other hooks come from the project's `.claude/settings.json`, each command run as written there with
+   `sh -c`, for these events only: PostToolUse after `tool_result` (tool names and paths through `events()`),
+   UserPromptSubmit after `input`, SessionStart after `session_start` (`source`: pi's reason, `new` read as `clear`;
+   the row also names `runner: "pi <version>"`, condition 12), SessionEnd at `session_shutdown` (its `reason`, and
+   `last_assistant_message`), Stop after `agent_settled` with `aborted` false (`last_assistant_message` from
+   `agent_end`). Each hook runs with `MISHMERET_ROLE`, `CLAUDE_CODE_AGENT`, `CLAUDE_PROJECT_DIR`, `MISHMERET_WOKEN` and
+   pi's own environment (the pane's `TMUX_PANE`). A hook's `additionalContext` (the budget notice) is added to the tool
+   result the model reads. board_hook.py's end reads `last_assistant_message` when given - `role_usage.closing` on it,
+   its tail as the last words - and the transcript otherwise (MEDIUM 4: no false end row). The closing sentence is
+   judged by `role_usage.closing` alone (condition 3); the extension judges nothing.
+3. THE PRESENCE AND THE ONE READER (condition 1; MEDIUM 2). The extension writes `<presence>/<role>.json` (a temporary
+   file, then renamed): pid, sessionId, session file, `status` busy|idle, `idleSince`, the last message's last line,
+   `context` (`ctx.getContextUsage()`); it removes the file at `session_shutdown`. `role_sessions.running()` adds a row
+   for each file whose pid is alive and is pi (`ps -o comm=`; a dead pid or a reused one is absent):
+   `{name, sessionId, pid, status, kind: "pi"}`. Its readers - `due()`, the page, role_info, role_sessions' resume
+   check - read a pi role unchanged; keepalive_due.py's `kind != "interactive"` already leaves it out (pi warms its own
+   cache, NOTE 1). `role_usage.last_work_end` and `turn_ended` read a pi session's presence when it has no Claude Code
+   transcript (the watch's idle clock, role_state). A presence file that cannot be read raises Unreadable, as
+   `claude agents` failing does: never "absent".
+4. THE VERBS (condition 4; MEDIUM 2-3). agents-lib.sh gets two functions, each with a Claude Code form and a pi form:
+   `type_to ROLE PANE TEXT` and `close_role ROLE PANE`. Claude Code's forms are today's (`in_prompt`, then
+   `term_send`; `/clear`, gap, `/exit`). pi's form writes `<presence>/<role>.request` (its session id, a request id,
+   `command TEXT` or `close`) and waits up to 10 s for `<role>.answer` with that id: `sent`, `words` (the editor holds
+   text), `busy`, or no answer (`?`). The extension takes a request only when idle and the editor is empty, answers
+   once, and never holds one: the scripts decide "when", as they do today, and a pass that finds `words` or `busy` says
+   so and looks again. A close is `ctx.shutdown()`.
+   - `--next`: `close_role`, then wait for the shell, then the one start (a clear is a close and a start; pi's `/new`
+     cannot be reached from a script, measured). Its rules stay: only the role's own pane, a night run stands down, not
+     twice in ten minutes.
+   - the watch's finish: `type_to` with the config's finish-and-exit command, once a session, as today.
+   - the night run: its six reads take the presence for a pi role (`quiet_for` from `idleSince`, `context_of` from
+     `context`, `said_ready` by `role_usage.closing` of the last line, no `synthetic-after` - pi writes no such notice -
+     and "only a /clear" read as no message yet); its typing goes through the two verbs; `READY_LINE`'s screen grep is
+     not run for a pi role (the last line stands in for it).
+5. `claude update` only when a role's runner is Claude Code (condition 12).
+6. README's "A role run by pi": what a pi role has now and what it lacks (below), measured on pi 1.8.0 (NIT 3).
 
-Build Phase A around a clean, zero-dependency internal module shape (`createClaudeBridge(opts)`) so `mishmeret/pi_guard.ts` stays a ~15-line config adapter (reading `mishmeret.json` for relative `UV_PROJECT_ENVIRONMENT` and `state_dir`) and the generic bridge can be extracted straight into a standalone public Pi package (`pi-claude-bridge`) later with zero rewrite:
+## Q1 for mishmeret-architect: messages to and from a pi role
 
-- **Default zero-config behavior:** reads `.claude/settings.json` (`hooks` + `env`) and `.claude/commands/*.md`; accepts programmatic overrides (`roleFlag`, `roleEnv`, `env`, `presenceDir`, `failClosed`, `commandsDir`, `hooks`).
-- **Safety invariants:** fail-closed on `PreToolUse` (missing script, crash, or timeout blocks tool call); `spawnHook` injects relative `env` values only when unset; zero network calls or runtime npm dependencies beyond Node 22 built-ins and `@earendil-works/pi-coding-agent`.
+The architect answers "by SendMessage" (its brief), and the operator's messages reach it the same way. pi has no
+SendMessage, ListAgents, Monitor, Skill tool, AskUserQuestion or WebFetch (the agent file's `tools:` lists all six). Out:
+`board.py send --to ROLE` writes a Board message, numbered, read from the receiver's inbox. In: a Board message to a pi
+role that is not running is new work (`_new_work`: the watch starts it); to one running and idle, nothing tells it.
+Recommended: the watch types into a running, idle pi role, once per message, "message #N for you: board.py inbox
+--role R", through `type_to` - one more kind in due(). The question: that, or another way; and whether a role answering
+a pi role (by SendMessage, which cannot reach it) needs more than a line in its brief.
 
-Event & hook mapping (one implementation, zero duplicated Python logic):
+## Not in this piece
 
-1. **`UV_PROJECT_ENVIRONMENT` in `spawnHook`:** Read `"python"` from `MISHMERET_CONFIG`, `.mishmeret/config.json`, or `.claude/mishmeret.json` once at load time. When it is a relative venv path (e.g. `venv/bin/python`), inject `UV_PROJECT_ENVIRONMENT=venv` into `createBashTool`'s `spawnHook` whenever unset in `env`.
-2. **`tool_result` -> `draft_check_hook.py` and `board_hook.py`:**
-   - For `write` and `edit`, invoke `python3 <project>/.claude/hooks/draft_check_hook.py` with `{hook_event_name: "PostToolUse", tool_name, tool_input: {file_path}}`. Surface exit-2 failures or `additionalContext` back to the model.
-   - Invoke `python3 <project>/.claude/hooks/board_hook.py` with `{hook_event_name: "PostToolUse", session_id, tool_name, tool_input}` so the Board records `editing` and surfaces `budget_notice`.
-3. **`session_start` / `session_shutdown` -> `board_hook.py`:**
-   - Emit `{hook_event_name: "SessionStart", session_id, agent_type: role, source: "pi"}` on `session_start`.
-   - Emit `{hook_event_name: "SessionEnd", session_id, agent_type: role, transcript_path}` on `session_shutdown`.
-4. **`agent_end` -> `finish_hook.py`:**
-   - Extract the final assistant text and pass `{hook_event_name: "Stop", last_assistant_message}` to `python3 <project>/.claude/hooks/finish_hook.py`.
-   - When `finish_hook.py` triggers a recycle/exit (or on closing sentence), call `ctx.shutdown()` cleanly rather than relying on tmux keystrokes.
-5. **Slash commands from `.claude/commands/`:**
-   - Register `/finish` and `/finish-and-exit` (or every `.md` in `<project>/.claude/commands/`) via `pi.registerCommand` at extension load time so night-run / watch / human commands work identically in `pi` and Claude Code.
-
-### Phase B — Liveness, Watch & Night-Run Control (`pi_guard.ts`, `agents-lib.sh`, `agents.sh`, `agents-morning.sh`)
-
-1. **Presence file written by `pi_guard.ts`:**
-   - Write `<state_dir>/pi-sessions/<role>.json` containing `{role, pid: process.pid, session_id, state: "idle"|"busy", pane: process.env.TMUX_PANE || process.env.WEZTERM_PANE || "", transcript_path, updated}`.
-   - Update `state` to `"busy"` on `turn_start`, `"idle"` on `turn_end`/`agent_end`, and remove the file on `session_shutdown`.
-2. **Runner-aware `role_info()` in `mishmeret/agents-lib.sh`:**
-   - When `is_pi "$1"`, read `<state_dir>/pi-sessions/$1.json`, verify `kill -0 "$pid"`, and return `"$state $sid $pid"` (or `"absent - -"` if stale/dead).
-   - `pane_of()`, `agents.sh --watch`, duplicate-start checks, and `agents-morning.sh` immediately work for `pi` roles with no TUI scraping.
-3. **Runner-aware `--next` and `agents-morning.sh`:**
-   - In `agents.sh --next`, if `is_pi "$role"`, wait for `at_shell` (since `pi_guard.ts` handles shutdown via `ctx.shutdown()`) instead of scraping `❯\u00a0` via `in_prompt()` or typing `/clear` and `/exit`.
-   - In `agents-morning.sh`, skip `claude update` if no Claude Code roles are configured (or gate it on `claude` being used by at least one role).
-
-### Phase C — Multi-Runner Transcripts, Usage & `--resume` (`config.py`, `role_usage.py`, `role_sessions.py`, `agents.sh`)
-
-1. **`mishmeret/config.py`:**
-   - Relax `transcripts` validation (`config.py:246`) so `"claude"` is only required when at least one role uses `runner: "claude"` (allowing 100%-`pi` projects).
-   - Add `config.transcripts(tree, runner="claude")` so callers can resolve either Claude Code's or `pi`'s session directory (`~/.pi/agent/sessions/<encoded-cwd>`).
-2. **`mishmeret/role_usage.py`:**
-   - Add a `pi` JSONL parser alongside Claude Code's `_parse()`, mapping `pi`'s `session`, `message` (token usage + model), `compaction`, `tool_result` errors, and `session_info` (name/role) into the same internal record shape.
-   - `role_usage`, `role_week`, `last_call` (`context`), `said_closing`, `last_words`, `last_work_end`, and `request_means` then work across mixed Claude Code + `pi` teams transparently.
-   - Optionally expose a status summary via `ctx.ui.setStatus(...)` in `pi_guard.ts` to replace `statusline.py`.
-3. **`mishmeret/role_sessions.py` and `mishmeret/agents.sh --resume`:**
-   - Detect each `pi` role's latest session file from `config.transcripts(root, "pi")` and check liveness via `<state_dir>/pi-sessions/<role>.json`.
-   - In `agents.sh:start_role()`, support `--resume` for `pi` roles via `pi --session <path> ...`.
-
-### Phase D — Per-Role Model Selection, CLI Script Gating & Rollout
-
-1. **Per-role model/provider in `agents.sh` (`pi_line()`):**
-   - Support optional `provider` and `model` fields on a role entry in `config.json` (or map `model:` frontmatter in `.claude/agents/<role>.md`) to `--provider <P> --model <M>` in `pi_line()`.
-2. **Generic CLI script & secret-path gating in `mishmeret/role_guard.py` (unblocks zero-MCP operator roles):**
-   - `guard.sensitive_paths`: list of paths (expanding `~`) that **no** agent role may access via `Read`, `Write`, `Edit`, `Grep`, `Glob`, or `Bash` command arguments (e.g. local credential files like `~/.claude.json` or `~/.config/<project>/*.json`).
-   - `guard.scripts`: map of repo-relative script path -> list of allowed roles (e.g. `{"tools/spaceship_cli.py": ["girsa-operator", "girsa-demo-operator"]}`). Any other role invoking that script in `Bash` gets exit `2`.
-   - Lets projects replace Claude-only MCP servers with tiny runner-agnostic CLI scripts without adding an MCP bridge to `pi` or widening token access.
-3. **Role swap order (Girsa):**
-   - **Swap-ready immediately after Phases A–B:** `girsa-builder`, `girsa-verifier`, `girsa-architect`, `girsa-ui-steward` (zero MCP dependencies; `girsa-ui-steward` already runs Playwright via `Bash`).
-   - **Swap-ready after `guard.sensitive_paths` / `guard.scripts` + Girsa's `spaceship-cli-plan.md`:** `girsa-operator` and `girsa-demo-operator`.
+- PIECE 2 (#18 A): the token report and the means from pi's session files (one function, tested on a real file with
+  `/tree` and a compaction; NOTE 1-2, condition 10), config.py:246's `claude` requirement (condition 9), `--resume` by
+  `--session` (condition 8's second half). Until then a pi role is absent from the token report and `--resume` starts
+  it fresh.
+- guard.sensitive_paths and guard.scripts: their own plan (#18 A; MEDIUM 7, condition 13).
+- uv's environment: the uv plan's (MEDIUM 5c).
+- `ctx.ui.setStatus`: cut (NIT 2).
 
 ## Files
 
-- `mishmeret/pi_guard.ts` (hooks, `UV_PROJECT_ENVIRONMENT` per `notes/PLAN-UV-SUPPORT.md`, presence file, `/finish` commands, `ctx.shutdown()`, `ctx.ui.setStatus`)
-- `mishmeret/role_guard.py` (`guard.sensitive_paths`, `guard.scripts`)
-- `mishmeret/config.py` (relative `MM_UV_ENV`, multi-runner `transcripts()`)
-- `mishmeret/agents-lib.sh`, `mishmeret/agents.sh`, `mishmeret/agents-morning.sh` (runner-aware `role_info`, `--next`, `--resume`, `pi_line` model flags, conditional `claude update`)
-- `mishmeret/role_usage.py`, `mishmeret/role_sessions.py` (`pi` JSONL parser and session discovery)
-- `tests/test_pi_role.py`, `tests/test_sessions.py`, `tests/test_config.py`, `tests/test_role_usage.py`, `tests/test_role_guard.py`
-- `README.md` (update "A role run by pi" parity list)
+- `mishmeret/pi_guard.ts` (hooks from settings.json, presence, requests); `mishmeret/pi_start.py` (new: the one start
+  line); `mishmeret/agents.sh` (pi_line, `--next`, the watch's finish); `mishmeret/agents-lib.sh` (`type_to`,
+  `close_role`); `mishmeret/agents-morning.sh` (the night run's reads and typing, `claude update`);
+  `mishmeret/role_sessions.py` (pi rows); `mishmeret/role_usage.py` (`last_work_end`, `turn_ended`);
+  `mishmeret/board_hook.py` (the end's sentence); `mishmeret/setup_project.py` (the line, a pi role's agent file).
+- `tests/test_pi_role.py` (pi itself, fake provider: each hook through a recording shim, the presence, each request
+  and answer, the start line); `tests/test_sessions.py` (pi rows in due(), the page's Live, role_info, the resume
+  check; a dead pid and a reused one absent; `--next`, the watch and the night run with a pi role behind stubs);
+  `tests/test_board.py` (the end row from `last_assistant_message`); `tests/test_setup.py`.
+- `README.md` ("A role run by pi").
 
-## Tests
+## Tests and the case
 
-- `pi_guard.ts` under `pi` with fake provider (`tests/test_pi_role.py`):
-  - `UV_PROJECT_ENVIRONMENT=venv` injected into bash when unset, preserved when set, omitted when project has no `python` field.
-  - `draft_check_hook.py` fires on `write`/`edit` of `draft_*.txt`.
-  - `board_hook.py` receives `SessionStart`, `PostToolUse` (`editing`), and `SessionEnd`.
-  - `finish_hook.py` fires on `agent_end` with closing sentence.
-  - `<state_dir>/pi-sessions/<role>.json` created on start, updated on turn, removed on shutdown.
-- `role_guard.py`: `guard.sensitive_paths` denies `Read`/`Grep`/`Glob`/`Bash` across all roles; `guard.scripts` allows listed roles and refuses unlisted roles.
-- `agents-lib.sh` / `agents.sh`: `role_info` reads `pi-sessions/<role>.json` and treats dead PIDs as `absent`; `--resume` passes `--session <path>` for `pi` roles.
-- `role_usage.py` / `config.py`: `pi`-only config accepted; `pi` JSONL fixture yields accurate token totals, compactions, context size, and closing sentence.
+Each rule's test shown red with the rule taken out (`notes/pi-first-class/mutations.json`). Then the case, by
+mishmeret-verifier on mishmeret-architect switched to pi (`"runner": "pi"` in `.claude/mishmeret.json`, the operator's,
+on the reviewer's word): a real start by the watch for a Board message; its start row; its idle limit and the watch's
+finish; `--next` closing it; a night run closing it; the page's corner throughout.
+
+## Costs
+
+- A timer in every pi session, every 500 ms: one `stat` of the request file when none stands.
+- A pi role's verb waits up to 10 s in the scripts.
+- Two runners' forms in three scripts, and a test with a pi role for each.
+- pi updates itself, unpinned (the design's item 13; the review's NIT 3): pi_guard.ts uses its extension API, and a
+  breaking update shows at the next suite run (tests/test_pi_role.py runs pi), not at a role's start.
+- A pi role lacks SendMessage and the other tools Q1 names; its token report and `--resume` wait for piece 2.
+- Untested: Linux, Windows, a pi role in WezTerm.
