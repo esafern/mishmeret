@@ -41,7 +41,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    Then pi in two pieces (#18 A), then the whole uv plan (#19 A; #20 A, the shared venv the operator's). The designs:
    notes/design/pi-first-class-2026-12-06.md, notes/design/uv-support-2026-12-06.md. Both plans checked now by the
    verifier ("Both review now", #48). Open: uv conditions 1 and 6 against #19's "the whole plan" (the architect asked).
-   guard.sensitive_paths and guard.scripts: their own plan, turn not set.
+   guard.sensitive_paths and guard.scripts: their own plan, turn not set. Verifier's checks: pi plan NOT READY
+   (a3e71ff), uv plan NOT READY (93b5829), each to be written again. #23 A: mishmeret-architect is the first role run
+   by pi; its switch (`"runner": "pi"` in .claude/mishmeret.json, this role's file) made when a pi piece needs it,
+   on the reviewer's word then - not before (a pi role today has no hooks, liveness or finish).
 3. The push rules: Girsa's operator-push's general rules into mishmeret-push-and-pin (message #31). At its landing,
    girsa-operator told to cut its skill to Girsa's particulars.
 4. The #item-N links (message #14), then #10, open -t (message #12).
