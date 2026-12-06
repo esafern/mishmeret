@@ -33,6 +33,8 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       now" (message #48): mishmeret-verifier checks both plans now.
     * **[22:24]** Board #17 answered: C, each role its own (as recommended). The pi answer's condition 11 carries it.
     * **[22:25]** Board #18 answered: A, two pieces, the guard keys apart (as recommended). Recorded in the pi answer's Q2.
+    * **[22:26]** Board #19 answered: A, all of it after pi (I recommended B). A's text said "the whole plan"; asked the
+      reviewer in this pane whether that overrides the uv answer's conditions 1 and 6, which #19 did not ask.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

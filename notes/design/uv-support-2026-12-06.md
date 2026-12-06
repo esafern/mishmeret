@@ -115,7 +115,13 @@ is built before any role runs uv is Q3.
 
 - Q3, Board #19 (http://127.0.0.1:8451/): build the uv guard now (after pi, as ordered), or when a role first runs
   `uv run` (none has: 0 of 13,469 pytest runs)? Recommended: B, the environment line and the unwrap now, the uv
-  rules when a role first runs uv.
+  rules when a role first runs uv. DECIDED: A, all of it, after pi, so the uv rules are built in this piece. Option
+  A's text read "build the whole plan after pi, as you ordered". Two of this answer's conditions replace parts of the
+  plan with what exists:
+  - condition 1: settings.json's `env` in place of `MM_UV_ENV`, the CLEAN change and `uvEnv()`;
+  - condition 6: a project test in place of land.py's lock gate and its notice.
+  #19 asked when, not these. They stand as advice until the reviewer says the plan's own parts; put to the reviewer
+  in this role's pane at the answer.
 - Q4, Board #20: the first project's worktrees share one venv (each `venv` a link to the main clone's), and uv in a
   worktree writes through the link (measured). Keep one shared venv, changed by the operator alone (A, recommended),
   or give each worktree its own venv, as the plan assumes (B)?

@@ -105,6 +105,9 @@ At start read section 1 alone; the rest by section, on demand.
   follows each role's model (condition 11).
 - Board #18 (pi-first-class-2026-12-06.md, Q2): A, as recommended. Two pieces: running on call first, then the reports
   and `--resume`. The guard keys get their own plan; no package options.
+- Board #19 (uv-support-2026-12-06.md, Q3): A, all of it after pi, NOT the recommended B. The uv rules are built.
+  Whether "the whole plan" in A's text also overrides conditions 1 and 6 (each replaces a plan part with what exists)
+  was asked of the reviewer in this pane; until their word, the two stand as advice.
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
   the build waits for the check wrapper's landing.
 
