@@ -2,7 +2,7 @@
 
 Mishmeret (Hebrew משמרת, "a watch, a shift of duty") is a harness for a team of AI coding agents.
 
-Claude Code and pi are each a harness for one model. Mishmeret is the outer harness for a team of them. It runs a
+Claude Code and pi are each a harness for a single session of a specified model. Mishmeret is the outer harness for a team of them. It runs a
 software project with several agent sessions, each in a standing role with its own git worktree, and gives the team
 three things the single-agent tools do not: guardrails on what each role may do, one procedure for how work lands, and
 one person in charge of every decision that is theirs. It is the process around the agents, not the agents
@@ -20,6 +20,7 @@ themselves.
 - **One place to decide.** The Board, a local web page, is where every role puts its questions and decisions to the
   person in charge, with options and a recommendation, and waits for the answer. Nothing is decided in a scrolling
   terminal.
+- **Transparent messaging and co-ordination.** Every role uses the Board for comms with the other roles.
 - **Measured, not asserted.** A change to the guard is tested rule by rule (each rule's test must fail with the rule
   taken out) and replayed, old guard against new, on every command any session has ever run.
 

@@ -16,9 +16,14 @@
 
 ## The change
 
-### Phase A — Full Hook Parity & `uv` Env in `mishmeret/pi_guard.ts`
+### Phase A — Full Hook Parity & `uv` Env in `mishmeret/pi_guard.ts` (Extractable `createClaudeBridge` Shape)
 
-Expand `mishmeret/pi_guard.ts` so every Claude Code hook event maps to the project's existing `.claude/hooks/*.py` shims (one implementation, zero duplicated Python logic):
+Build Phase A around a clean, zero-dependency internal module shape (`createClaudeBridge(opts)`) so `mishmeret/pi_guard.ts` stays a ~15-line config adapter (reading `mishmeret.json` for relative `UV_PROJECT_ENVIRONMENT` and `state_dir`) and the generic bridge can be extracted straight into a standalone public Pi package (`pi-claude-bridge`) later with zero rewrite:
+
+- **Default zero-config behavior:** reads `.claude/settings.json` (`hooks` + `env`) and `.claude/commands/*.md`; accepts programmatic overrides (`roleFlag`, `roleEnv`, `env`, `presenceDir`, `failClosed`, `commandsDir`, `hooks`).
+- **Safety invariants:** fail-closed on `PreToolUse` (missing script, crash, or timeout blocks tool call); `spawnHook` injects relative `env` values only when unset; zero network calls or runtime npm dependencies beyond Node 22 built-ins and `@earendil-works/pi-coding-agent`.
+
+Event & hook mapping (one implementation, zero duplicated Python logic):
 
 1. **`UV_PROJECT_ENVIRONMENT` in `spawnHook`:** Read `"python"` from `MISHMERET_CONFIG`, `.mishmeret/config.json`, or `.claude/mishmeret.json` once at load time. When it is a relative venv path (e.g. `venv/bin/python`), inject `UV_PROJECT_ENVIRONMENT=venv` into `createBashTool`'s `spawnHook` whenever unset in `env`.
 2. **`tool_result` -> `draft_check_hook.py` and `board_hook.py`:**
