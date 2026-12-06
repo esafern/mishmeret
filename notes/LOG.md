@@ -3,6 +3,23 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M44. **[2026-12-06/07, Board #25's sentence; pi piece 1 (notes/PLAN-PI-FIRST-CLASS.md; #18 A, #23 A)]**
+    * Board #25 answered with the sentence to use; LANDED a9f50b3 after mishmeret-verifier's check (306df98, NOTE 1
+      open: "may pipe" is said to a session the guard refuses whatever its use).
+    * Pi piece 1 built on `builder-pi-piece1` in four steps over the reviewed plan. A copied `sleep` named `pi` is
+      killed by macOS (code signing); a symlink named `pi` is what `ps` reads as pi - the tests' stand-in process. The
+      stub tests went to tests/test_pi_piece.py, not the plan's files (the plan's AS BUILT note). The first suite run
+      after the verbs: 6 red, one my own (`elif not=$(type_to ...)` lacked its `!`). f9ce22e: suite 300, 31 rows RED.
+    * **[-01:20]** mishmeret-verifier's check (1360440): WITH FINDINGS. MEDIUM 1 - the ring row as a mark skipped wakes
+      never rung (condition 16 word for word; its plan review missed it too); LOW 1 - one answer file for two writers
+      (2 of 30 lost with real pi; my Responder's 1 s delay hid it). My first LOW 1 test passed on the shared file too:
+      the first writer's immediate look already caught its answer - rewritten to order the race for certain. p35 read
+      GREEN at first: the mutation re-set a flag already set, not the old mark - re-aimed. One test edit made by a
+      Python one-off, not Edit (said to the verifier). The state went to 6,062 bytes and 6,006 in two commits, one
+      message wrongly saying "under" (8560e07); 9b93128 at 5,993.
+    * **[-01:56]** The round e922587 (suite 304, 36 RED): VERIFIED, LANDED-READY with NOTE 1 (0f9deff). Board #26 (the
+      architect's brief: A, I change it with `--because`; B, the reviewer) still open - not in this landing.
+
 M43. **[2026-12-06, both pieces landed; the reviewer's answers]**
     * **[-23:41]** mishmeret-verifier's build check of one live reader (28d40cf): VERIFIED, LANDED-READY, NOTE 1 (three
       forms the search test misses; in the state's Open). My first landing of it was refused twice: `--plan` takes the
