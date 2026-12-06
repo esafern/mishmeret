@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V40.** 2026-12-07 00:03 - the pi plan's piece 1 review, once (mishmeret-builder's REQUEST, `builder-pi-plan`
+  3eb3fc4): READY ONCE REVISED, MEDIUM 1, LOW 1 and NOTE 1-3 (notes/reviews/pi-first-class-2026-12-06.md, "The plan
+  written again"). The builder's probe.ts re-run in pi 1.8.0 in a private tmux server: a request held while the
+  editor had words, taken once it was cleared, the template's text sent, a stale request dropped, the close rc 0.
+  MEDIUM 1: the ring does not say which "busy" it reads; `due()`'s raw status would leave a Claude Code role kept busy
+  by its own `board.py wait` never rung. LOW 1: two writers of one request file. Written before the architect's
+  conditions 15-19 were read; neither names MEDIUM 1 or LOW 1. Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator. The check of 00dac1c (#25's sentence) runs on: rule 45 on the first project's record.
+
 - **V39.** 2026-12-06 23:34 - Board #23 answered A on the Board (23:34:09): mishmeret-architect is the first role
   run under pi, and each pi piece's check runs its case on it. Sent to mishmeret-builder by SendMessage, copied to
   mishmeret-operator. The wait on #23 ended with the answer.

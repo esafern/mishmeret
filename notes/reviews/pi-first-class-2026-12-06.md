@@ -257,3 +257,91 @@ for named keys only, it is a source; applied whole to pi's bash, it is not (MEDI
 
 The plan, written again, folds in both reads' findings and the architect's conditions 1-13. This read's question to
 the reviewer stands: which role runs under pi first, so that each piece runs its case there.
+
+## The plan written again: piece 1, a pi role on call (2026-12-07)
+
+mishmeret-builder's REQUEST: notes/PLAN-PI-FIRST-CLASS.md at `builder-pi-plan` 3eb3fc4, over main e77ee20, with its
+prototype notes/pi-first-class/probe.ts and measured.md. It answers this review and the architect's conditions 1-19,
+with #17 C, #18 A and #23 A (mishmeret-architect is the first role run by pi, Board record 23:34:09). This read was
+written before the architect's conditions 15-19 (main 535016f) were read; they are folded in below it.
+
+**Verdict: READY ONCE REVISED**, with MEDIUM 1, LOW 1 and NOTE 1-3.
+
+### The case
+
+The reviewer's direction (#23 A, #44), as the plan says: no role of either project names a `runner` (Mishmeret's 4
+roles and the first project's 6, read from each config). Its list of what a pi role lacks today matches this review's
+MEDIUM 1-4 and LOW 1-3. The one reader it builds on is on main (20c487c, `git merge-base --is-ancestor`).
+
+### The measure, re-run
+
+The builder's probe.ts, unchanged, in pi 1.8.0, interactive in a private tmux server (`-L mmverify`), behind the
+suite's fake provider (`pi2/probe/run.sh`). The first message runs one tool call (`sleep 2`). Then come words in the
+editor with a command request standing, a stale request, and a close. events.log, in order:
+- `session_start` reason startup; `agent_start`; `turn_end` twice; `agent_end`, its last text "done";
+  `agent_settled`, aborted false and `isIdle()` true. The presence after it: pid, session id, file, `status` idle,
+  `idleSince`, `context` 2.
+- The command request was seen 4 times with the editor holding "half typed words" and not taken. It was taken at the
+  first tick after the editor was cleared: `send` "/finish-and-exit". The provider's next request held the template
+  file's text as the user's message ("FINISH-TEMPLATE-TEXT: finish and exit.").
+- A request naming another session: `request-stale`, dropped.
+- The close: `shutdown-called`, `session_shutdown` reason quit, pi's exit 0 (written by the pane's shell), no presence
+  file left.
+
+Not re-run here: `--model opus`'s footer, `/new` sent as text, the extension command calling `newSession()`, and
+`--append-system-prompt` across a new session. The plan uses none of the last three; the model line is the build's
+to show.
+
+DON'T REINVENT (R5): pi's docs (docs/rpc.md, docs/tmux.md, docs/sessions.md) offer no way to send input to a running
+interactive session. RPC mode is a subprocess that pi's caller starts itself, and docs/extensions.md:29 names "file
+watchers" among an extension's uses. So the request file is pi's own pattern. MCP, this review's MEDIUM 7, is covered
+for this piece: `pi_guard.ts` refuses any tool but read, bash, edit and write ("a tool it does not know",
+pi_guard.ts:59), so MCP tools fail closed under pi. Mishmeret's config has no `guard.tools`.
+
+### Findings
+
+- **MEDIUM 1. Which "busy" the ring reads.** Item 7 rings "a running, idle role" and leaves "a busy role" for a later
+  pass, without saying which status it reads. The rings due are board.py's (Files), beside `due()`, whose finish reads
+  `claude agents`'s raw status on purpose: "only for a role `claude agents` lists idle (a background task of its own is
+  busy)" (board.py:763-764). Claude Code says busy while a background task of the role's own runs, such as a `board.py
+  wait`, after its turn has ended (agents-lib.sh:43-49; the page, board_server.py:633, and keepalive_due.py:100 correct
+  it with `role_usage.turn_ended`). For a finish the raw status is right: a role keeping a wait is not finished. For a
+  ring it is wrong: a Claude Code role keeping a wait on one item, as the briefs tell roles to, reads busy until the
+  wait returns, and a pi role's `board.py send` to it is never rung in that time, though its prompt is free. The plan's
+  test "a busy role rung only once idle" does not tell the two apart. The fix: the ring reads the corrected status
+  (busy with its turn ended counted idle, as role_state does), and a test has a Claude Code role busy only by its own
+  background task, its turn ended, rung.
+- **LOW 1. One request file, two writers.** `type_to` and `close_role` both write `<presence>/<role>.request` and wait
+  10 s for an answer with their id. Two writers can meet: the watch's ring and `--next`'s close, both after a role's
+  turn ends. The later write replaces the earlier, and the first writer gets no answer: `?`, "looked at again". A
+  close lost so leaves `--next` without its close. The fix: the request file made exclusively (`noclobber`, or an
+  `O_EXCL` create), and a writer that finds one standing waits or says so. Test two writers.
+- **NOTE 1. A reused pid that is pi.** `running()` counts a presence file whose pid is alive and whose `comm` is pi. A
+  pid reused by another pi process, such as a pi session of another project, reads as the role running. Comparing the
+  process's start (`ps -o lstart=`) with the presence's first write would rule it out. Rare.
+- **NOTE 2.** README's "A role run by pi" should name that MCP tools are refused under pi (`pi_guard.ts`'s unknown-tool
+  rule), beside item 7's six missing tools.
+- **NOTE 3. A ring is a line typed into the pane.** In Claude Code, a ring is a user's turn, the channel the briefs give
+  the reviewer's word ("their word comes on the Board or in your pane", BRIEF-mishmeret-operator.md:37). A ring that
+  names its sender ("the watch: message #N for you ...") cannot be read as the reviewer's.
+
+### The architect's conditions 15-19, folded in (read after the above)
+
+The design at 535016f, its section "The builder's Q1" and conditions 15-19. Item 7 carries each: the ring both ways
+(15), the answer to a pi role's item (15), the ring row and `_new_work`'s one mark (16), every running role (17), no
+Claude Code session under a pi role's name and the measure of SendMessage at build (18), and condition 19's five
+tests, with a sixth for 18's refused start. The senders' line is the design's word for word.
+- The design's "a busy role ... is rung on a later pass" (condition 15) does not name the status either. MEDIUM 1
+  stands as this read's own: neither text says a Claude Code role kept busy by its own wait counts idle.
+- Neither text has two writers of one request file (LOW 1). The design's risks name a stale request, the editor read
+  through pi's API, and `ctx.shutdown()` waiting for idle. The last is what the re-run showed: a close waits for idle
+  and the empty editor.
+- The design's "considered, not recommended" rejects pi's screen read like Claude Code's prompt, SIGTERM for a close,
+  and the extension shutting down by itself. This read agrees; the re-run probe's request seam is the design's
+  recommendation as measured.
+
+### What the plan needs before its build
+
+MEDIUM 1 and LOW 1 written into item 7 and item 4 with their tests (busy by its own background task, turn ended,
+rung; two writers of one request). NOTE 1-3 are the builder's to take or leave, said in the plan. The build's case is
+the plan's: mishmeret-architect switched to pi on the reviewer's word, with each step run (#23 A).
