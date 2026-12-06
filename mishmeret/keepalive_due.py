@@ -64,7 +64,8 @@ def has_background_run(pid):
 
 def main():
     """A crash is said, and ends the operator's `until` loop (exit 0): its exit 1 read as "none due", and the loop slept
-    on with no role ever pinged (the audit's item 4). `_main`'s own exits, and argparse's, pass through."""
+    on with no role ever pinged (the audit's item 4). `_main`'s own exits, and argparse's, pass through. Running
+    sessions that cannot be read (role_sessions.Unreadable) are such a crash: said, never "none due"."""
     try:
         _main()
     except Exception as e:
@@ -79,7 +80,8 @@ def _main():
     import board  # noqa: E402  (reads the config at import: here, so a bad one is said - the loop's exit 0)
     seen_path = _state("keepalive_seen.json")
     now = datetime.datetime.now(datetime.timezone.utc)
-    sessions = json.loads(subprocess.run(["claude", "agents", "--json", "--all"], capture_output=True, text=True).stdout)
+    import role_sessions  # noqa: E402  (the one reader of the running sessions)
+    sessions = role_sessions.running()
     seen = json.load(open(seen_path, encoding="utf-8")) if os.path.exists(seen_path) else {}
     due, waiting_any, me_row = [], False, None
     for s in sessions:

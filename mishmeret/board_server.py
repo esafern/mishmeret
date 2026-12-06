@@ -606,16 +606,22 @@ PAGE, MOCKUPS = _rendered(_cfg, ICON)
 
 class Live:
     """Each role's running state, from `claude agents --json`, and the time of the last prompt put to it (from the tail of
-    its transcript) - read at most every few seconds, whatever the number of pages open."""
+    its transcript) - read at most every few seconds, whatever the number of pages open. When the running sessions
+    cannot be read, the last states read stand (none before the first read), said on stderr - never every role gone."""
     EVERY = 5
 
     def __init__(self):
         self.lock, self.at, self.value = threading.Lock(), 0.0, {}
 
     def get(self):
+        import role_sessions
         with self.lock:
             if time.time() - self.at >= self.EVERY:
-                self.value, self.at = self._read(), time.time()
+                try:
+                    self.value = self._read()
+                except role_sessions.Unreadable as e:
+                    print(f"board_server: {e} - the last states read stand", file=sys.stderr)
+                self.at = time.time()
             return self.value
 
     @staticmethod

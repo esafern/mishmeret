@@ -534,6 +534,8 @@ echo "Step 3 - each role now:"
 for r in $ROLES; do
   was=$(printf '%s\n' "$BEFORE" | awk -v r="$r" '$1 == r {print $2}'); info=$(role_info "$r"); now=$(echo "$info" | cut -d' ' -f2)
   if [ "${info%% *}" = "absent" ]; then echo "         $r: not running - bash agents.sh starts it in its pane"
+  elif [ "${info%% *}" = "unknown" ]; then
+    echo "         $r: its session could not be read (claude agents) - look at its pane"
   elif [ "$now" != "$was" ]; then echo "         $r: finished, and started again in a new session"
   elif pane=$(pane_of "$r"); [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
     echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"

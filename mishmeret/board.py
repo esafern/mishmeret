@@ -546,21 +546,20 @@ def last_landing(role, events=None):
 
 
 def live_agents():
-    """The running sessions, as `claude agents --json` lists them (a list of rows), or [] when it cannot be read - the one
-    reader for the Board's page and this command (girsa-verifier, 2026-10-26, LOW 4)."""
-    import shutil
-    import subprocess
-    exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
-    try:
-        rows = json.loads(subprocess.run([exe, "agents", "--json"], capture_output=True, text=True, timeout=15).stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return []
-    return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    """The running sessions (a list of rows) from the one reader, role_sessions.running - which raises
+    role_sessions.Unreadable when the list cannot be read, never [] (notes/design/one-live-reader-2026-12-06.md)."""
+    import role_sessions
+    return role_sessions.running()
 
 
 def session_of_role(role):
-    """The running session named `role`, or None."""
-    return next((r.get("sessionId") for r in live_agents() if r.get("name") == role), None)
+    """The running session named `role`, or None - also when the running sessions cannot be read: a landing's row is
+    then kept without its session, never refused after the landing."""
+    import role_sessions
+    try:
+        return next((r.get("sessionId") for r in live_agents() if r.get("name") == role), None)
+    except role_sessions.Unreadable:
+        return None
 
 
 def started_since(role, landing, events=None):
@@ -763,7 +762,9 @@ def due(now=None, live=None, events=None):
     """Each on-call role due a start or its finish now, as (role, "start" | "finish", why). A START: not running, and its
     `with` role running ("with ROLE"), or new work for it (_new_work). A FINISH, only for a role `claude agents` lists
     idle (a background task of its own is busy) with no message to it unacted: started for its `with` role, that role
-    not running; or idle its limit (its start row's) since its last turn that was not a KEEPALIVE's answer."""
+    not running; or idle its limit (its start row's) since its last turn that was not a KEEPALIVE's answer. When the
+    running sessions cannot be read, role_sessions.Unreadable is raised: `board.py due` exits 1 and the watch starts
+    and finishes nothing that pass ("board.py due failed")."""
     import role_usage
     now = now or time.time()
     events = read_events() if events is None else events
@@ -1270,7 +1271,13 @@ def main(argv=None):
             print(describe(items()[args.id]))
         elif args.cmd == "due":
             means(refresh=True)
-            for role, what, why in due():
+            import role_sessions
+            try:
+                rows = due()
+            except role_sessions.Unreadable as e:
+                print(f"board.py due: {e} - nothing due this pass", file=sys.stderr)
+                return 1
+            for role, what, why in rows:
                 print(f"{role}\t{what}\t{why}")
         elif args.cmd == "waiting-for":
             w = waiting_on(args.role)

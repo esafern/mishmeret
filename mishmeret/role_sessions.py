@@ -8,8 +8,9 @@ day and all five sessions ended mid-work, none landed. Their transcripts stay on
 A role's sessions are the transcripts Claude Code keeps for the project's tree, where the roles start
 (`role_usage.project_dir()`: `<claude_projects>/<the tree's path, every character but a letter or digit made
 "-">/<session id>.jsonl`), whose `agent-setting` record names the role (`claude --agent <role>` writes it near the
-top). The latest is the one written last. A role whose latest session is still running (`claude agents --json --all` lists it) is marked live:
-agents.sh never starts a second copy of it, and never falls back to an older session of a role that is running.
+top). The latest is the one written last. A role whose latest session is still running (`claude agents --json` lists
+it) is marked live: agents.sh never starts a second copy of it, and never falls back to an older session of a role
+that is running.
 
 usage:  python3 role_sessions.py ROLE...
 prints one line per ROLE, tab-separated:
@@ -17,10 +18,15 @@ prints one line per ROLE, tab-separated:
   ROLE  live  SESSION_ID               its latest session is running
   ROLE  none                           no session of this role in the clone
 When the running sessions cannot be read, every session counts as not running and a warning goes to stderr.
+
+usage:  python3 role_sessions.py --running ROLE      (agents-lib.sh's role_info)
+prints `status sessionId pid` of the running session named ROLE, or `absent - -`; when the running sessions cannot
+be read, `unknown - -` and exit 1.
 """
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -51,16 +57,47 @@ def role_of(path):
     return None
 
 
-def live_sessions():
-    """The ids of the sessions running now; None when the list cannot be read."""
+# ONE READER OF THE RUNNING SESSIONS (the reviewer, 2026-12-06: "4 places read which sess are runn - should be factored
+# into one"; mishmeret-architect's notes/design/one-live-reader-2026-12-06.md, conditions 1-5): every reader in
+# Mishmeret calls running(), the shell through `role_sessions.py --running ROLE`. No `--all`: it adds completed
+# background sessions, one named as a role, which would read as running. A list it cannot read raises, never "none";
+# each caller says what that does. The kind filter and the busy correction stay with the callers that apply them.
+AGENTS_TIMEOUT = 15     # seconds; one call takes about 0.1 s
+
+
+class Unreadable(RuntimeError):
+    """`claude agents --json` could not be run or read."""
+
+
+def running():
+    """The sessions running now, `claude agents --json`'s rows (each a dict: name, sessionId, pid, status, kind ...).
+    Raises Unreadable when the list cannot be read."""
+    exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     try:
-        rows = json.loads(subprocess.run(["claude", "agents", "--json", "--all"], capture_output=True, text=True,
-                                         timeout=30).stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
+        r = subprocess.run([exe, "agents", "--json"], capture_output=True, text=True, timeout=AGENTS_TIMEOUT,
+                           stdin=subprocess.DEVNULL)
+        if r.returncode:
+            raise Unreadable(f"claude agents exited {r.returncode}: {r.stderr.strip()[:200]}")
+        rows = json.loads(r.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        raise Unreadable(f"claude agents: {type(e).__name__}: {e}") from e
+    if not isinstance(rows, list):
+        raise Unreadable(f"claude agents --json gave a {type(rows).__name__}, not a list")
+    return [x for x in rows if isinstance(x, dict)]
+
+
+def live_sessions():
+    """The ids of the sessions running now; None when the list cannot be read (main warns, and counts none running)."""
+    try:
+        return {r.get("sessionId") for r in running() if r.get("sessionId")}
+    except Unreadable:
         return None
-    if isinstance(rows, dict):
-        rows = rows.get("agents") or rows.get("sessions") or []
-    return {r.get("sessionId") for r in rows if isinstance(r, dict) and r.get("sessionId")}
+
+
+def role_info(role):
+    """`status sessionId pid` of the running session named `role`, or `absent - -`. Raises Unreadable."""
+    a = next((x for x in running() if x.get("name") == role), None)
+    return "absent - -" if a is None else f"{a.get('status')} {a.get('sessionId') or '-'} {a.get('pid') or '-'}"
 
 
 def latest_sessions(folder, roles):
@@ -81,6 +118,17 @@ def latest_sessions(folder, roles):
 
 
 def main(argv):
+    if argv[:1] == ["--running"]:
+        if len(argv) != 2:
+            print("usage: role_sessions.py --running ROLE", file=sys.stderr)
+            return 2
+        try:
+            print(role_info(argv[1]))
+        except Unreadable as e:
+            print("unknown - -")
+            print(f"role_sessions: could not read the running sessions - {e}", file=sys.stderr)
+            return 1
+        return 0
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("roles", nargs="+")
     args = ap.parse_args(argv)

@@ -494,7 +494,8 @@ def test_the_agents_scripts_share_one_clone_one_role_list_and_one_pane_lookup():
     assert source in start and source in night
     assert 'MM_CFG=$(python3 "$HERE/config.py" --shell)' in lib and 'DIR="$MM_ROOT"' in lib
     assert '[ -n "${MISHMERET_CONFIG:-}" ] ||' in lib and "MISHMERET_CONFIG:-$DIR" not in lib, "no config guessed, none set"
-    for copy in ("ROLES=", "\nDIR=\"", "claude agents --json", '.jsonl 2>/dev/null', "PROJECTS=", "config.py --shell"):
+    for copy in ("ROLES=", "\nDIR=\"", 'role_sessions.py" --running', '.jsonl 2>/dev/null', "PROJECTS=",
+                 "config.py --shell"):
         assert copy in lib, copy
         assert copy not in start and copy not in night, f"a second copy of {copy!r}"
     # the pane of a process is term.sh's, as every terminal step (girsa-verifier, on notes/PLAN-TERMINAL-ADAPTER.md:
@@ -661,8 +662,9 @@ def test_the_keepalive_check_says_a_crash_and_pings_a_due_role_once(tmp_path):
         claude.chmod(0o755)
         return subprocess.run([sys.executable, os.path.join(PKG, "keepalive_due.py"), "--self", "me"], env=env,
                               capture_output=True, text=True, encoding="utf-8", timeout=60)
-    out = run("")
-    assert out.returncode == 0 and out.stdout.startswith("KEEPALIVE CHECK FAILED: JSONDecodeError"), out.stdout + out.stderr
+    out = run("")       # the one reader's Unreadable (notes/design/one-live-reader-2026-12-06.md, condition 3)
+    assert out.returncode == 0 and out.stdout.startswith("KEEPALIVE CHECK FAILED: Unreadable: claude agents: "
+                                                         "JSONDecodeError"), out.stdout + out.stderr
     # a bad config is said the same way: it was read at import, before main's catch, and exited 1 ("none due")
     # (Girsa's loose ends E4, Board #131 B)
     bad = tmp_path / "bad.json"
@@ -947,7 +949,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                                   "the morning start", "the first start", "no python named", "no session, no TERM",
                                   "its finish typed already", "its session lost at its finish", "outside its pane",
                                   "its pane at its shell", "another session in its pane", "in another role's pane",
-                                  "its session gone at its finish"])
+                                  "its session gone at its finish", "the running sessions unreadable"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -974,7 +976,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     rows = []
     live = []
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
-                "no python named", "no session, no TERM"):
+                "no python named", "no session, no TERM", "the running sessions unreadable"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     elsewhere = ("outside its pane", "its pane at its shell", "another session in its pane", "in another role's pane")
     if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
@@ -1031,12 +1033,14 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
                      "esac",
              "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": f"echo \"$*\" >> '{alerted}'"}
     if case in ("its session lost at its finish", "its session gone at its finish"):
-        # board.py due's call lists it with its session; role_info's, without it - or, gone, without the role
-        # (mishmeret-verifier's LOW 1 on be87822: ended, or `claude agents` failed); `--all`, the means' refresh, as before
-        first, later = tmp_path / "claude-asked", [] if case == "its session gone at its finish" else \
+        # role_sessions.py's call and board.py due's list it with its session; role_info's, without it - or, gone,
+        # without the role (mishmeret-verifier's LOW 1 on be87822: ended since)
+        n, later = tmp_path / "claude-asked", [] if case == "its session gone at its finish" else \
             [dict(r, sessionId=None) for r in live]
-        stubs["claude"] = (f"case \"$*\" in *--all*) echo '{json.dumps(live)}' ;; *) if [ -e '{first}' ]; then "
-                           f"echo '{json.dumps(later)}'; else touch '{first}'; echo '{json.dumps(live)}'; fi ;; esac")
+        stubs["claude"] = (f"k=$(cat '{n}' 2>/dev/null || echo 0); echo $((k + 1)) > '{n}'; if [ \"$k\" -ge 2 ]; then "
+                           f"echo '{json.dumps(later)}'; else echo '{json.dumps(live)}'; fi")
+    if case == "the running sessions unreadable":   # never read as nobody running (one-live-reader, condition 3)
+        stubs["claude"] = "echo 'agents: not logged in' >&2; exit 1"
     (tmp_path / "bin").mkdir()
     for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
@@ -1075,6 +1079,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
             (sent, log)
     elif case == "words in its prompt":
         assert sent == [] and "due its finish (idle 10 min), but its prompt is not empty - nothing typed" in log, log
+    elif case == "the running sessions unreadable":   # a start was due by its message: nothing started that pass
+        assert out.returncode == 0 and sent == [] and not made.exists(), (sent, made.exists())
+        assert "board.py due: claude agents exited 1: agents: not logged in - nothing due this pass" in log and \
+            "the watch: board.py due failed" in log, log
     elif case == "its session gone at its finish":   # not "elsewhere": said, nothing done, no notification, no mark
         assert sent == [] and not made.exists() and not alerted.exists(), (sent, made.exists(), alerted.exists())
         assert log.count("\n") == 1 and \
@@ -1091,3 +1099,81 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     else:
         started = sorted(s.split(" --agent ")[1].split()[0] for s in sent if " --agent " in s)
         assert started == ["ex-builder", "ex-operator", "ex-ui-steward"], (sent, out.stdout)    # architect, verifier: on call
+
+
+# ONE READER OF THE RUNNING SESSIONS (notes/design/one-live-reader-2026-12-06.md, conditions 1-5; placeholder rows)
+def _claude(tmp_path, monkeypatch, body):
+    """A stub `claude` first on PATH, for this test alone."""
+    d = tmp_path / "claude-bin"
+    d.mkdir(exist_ok=True)
+    (d / "claude").write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+    (d / "claude").chmod(0o755)
+    monkeypatch.setenv("PATH", f"{d}{os.pathsep}{os.environ['PATH']}")
+
+
+def test_every_reader_of_the_running_sessions_calls_the_one_function():
+    """Condition 1: one `claude agents` call in mishmeret/, role_sessions.running's - a test that names every other."""
+    import re
+    shell = re.compile(r"\bclaude\s+agents\b")                       # a shell line's code, its comment cut
+    listed = re.compile(r"""["']agents["']\s*,\s*["']--json""")       # an argument list: Python, TypeScript
+    found = []
+    for folder, _, names in os.walk(PKG):
+        for name in names:
+            if name.endswith((".py", ".sh", ".ts", ".js")):
+                path = os.path.join(folder, name)
+                with open(path, encoding="utf-8") as fh:
+                    for i, line in enumerate(fh, 1):
+                        code = re.sub(r"(^|\s)#.*", "", line) if name.endswith(".sh") else line
+                        if (shell.search(code) and name.endswith(".sh") and not re.search(r"echo\s", code)) or \
+                                listed.search(line):
+                            found.append((os.path.relpath(path, PKG), i))
+    assert [p for p, _ in found] == ["role_sessions.py"], found
+    # the search sees a call: the old role_info's and keepalive_due's forms
+    assert shell.search("  claude agents --json 2>/dev/null | x") and listed.search('["claude", "agents", "--json"]')
+
+
+def test_a_completed_background_session_is_not_running(tmp_path, monkeypatch):
+    """Condition 2: no `--all` - which lists completed background sessions, one of them named as a role."""
+    import role_sessions
+    live = [{"name": "ex-builder", "status": "idle", "sessionId": "s1", "pid": 11, "kind": "interactive"}]
+    done = [{"name": "ex-verifier", "status": None, "sessionId": "bg1", "pid": None, "kind": "background"}]
+    _claude(tmp_path, monkeypatch, f"case \"$*\" in *--all*) echo '{json.dumps(live + done)}' ;; "
+                                   f"*) echo '{json.dumps(live)}' ;; esac")
+    assert role_sessions.live_sessions() == {"s1"}
+    assert role_sessions.role_info("ex-verifier") == "absent - -"
+    assert role_sessions.role_info("ex-builder") == "idle s1 11"
+    out = subprocess.run([sys.executable, os.path.join(PKG, "role_sessions.py"), "--running", "ex-verifier"],
+                         capture_output=True, text=True, timeout=60)
+    assert (out.returncode, out.stdout) == (0, "absent - -\n"), out
+
+
+@pytest.mark.parametrize("stub", ["exit 1", "echo 'not json'", "echo '{\"agents\": []}'"])
+def test_a_list_that_cannot_be_read_is_never_none_running(tmp_path, monkeypatch, stub):
+    """Condition 3: each reader says what an unreadable list does - never nobody running without saying so."""
+    import board
+    import board_server
+    import role_sessions
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rows = [{"name": "ex-builder", "status": "idle", "sessionId": "s1", "pid": 11, "kind": "interactive"}]
+    _claude(tmp_path, monkeypatch, f"echo '{json.dumps(rows)}'")
+    page = board_server.Live()
+    page.EVERY = 0
+    assert page.get()["ex-builder"]["status"] == "idle"
+    _claude(tmp_path, monkeypatch, stub)
+    with pytest.raises(role_sessions.Unreadable):
+        role_sessions.running()
+    with pytest.raises(role_sessions.Unreadable):
+        board.due()                                     # the watch: nothing due that pass
+    assert page.get()["ex-builder"]["status"] == "idle"   # the page: the last states read stand
+    assert board.session_of_role("ex-builder") is None    # a landing's row: kept, without its session
+    assert role_sessions.live_sessions() is None
+    run = lambda *a: subprocess.run([sys.executable, *a], capture_output=True, text=True, timeout=60)
+    out = run(os.path.join(PKG, "role_sessions.py"), "--running", "ex-builder")      # agents-lib.sh's role_info
+    assert (out.returncode, out.stdout) == (1, "unknown - -\n") and "could not read" in out.stderr, out
+    out = run(os.path.join(PKG, "role_sessions.py"), "ex-builder")                  # agents.sh's resume: warned
+    assert out.returncode == 0 and "could not read the running sessions" in out.stderr, out
+    out = run(os.path.join(PKG, "board.py"), "due")
+    assert out.returncode == 1 and out.stdout == "" and "nothing due this pass" in out.stderr, out
+    # the morning run's step 3 names an unread role as such, never "started again in a new session" (read, not run)
+    morning = open(os.path.join(PKG, "agents-morning.sh"), encoding="utf-8").read()
+    assert 'elif [ "${info%% *}" = "unknown" ]; then\n    echo "         $r: its session could not be read' in morning

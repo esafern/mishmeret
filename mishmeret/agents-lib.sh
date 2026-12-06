@@ -33,15 +33,11 @@ transcript_of() {   # sessionId -> its transcript's path, or nothing
   ls "$PROJECTS"/*/"$1".jsonl 2>/dev/null | head -1
 }
 
-role_info() {   # role -> "status sessionId pid", or "absent - -" when it is not running
-  claude agents --json 2>/dev/null | "$PY" -c '
-import sys, json
-try:
-    rows = json.load(sys.stdin)
-except Exception:
-    rows = []
-a = next((x for x in rows if isinstance(x, dict) and x.get("name") == sys.argv[1]), None)
-print(*(("absent", "-", "-") if a is None else (a.get("status"), a.get("sessionId") or "-", a.get("pid") or "-")))' "$1"
+role_info() {   # role -> "status sessionId pid", or "absent - -" when it is not running; "unknown - -" and status 1
+                # when the running sessions cannot be read - never "absent" (the one reader, role_sessions.running:
+                # notes/design/one-live-reader-2026-12-06.md, condition 3). A caller comparing to "absent" takes
+                # unknown as running, so it waits or does nothing; its sid and pid are "-".
+  "$PY" "$HERE/role_sessions.py" --running "$1" 2>/dev/null
 }
 
 role_state() {   # role -> its status from `claude agents` (idle, busy, ..., or absent), with a busy role whose turn has
