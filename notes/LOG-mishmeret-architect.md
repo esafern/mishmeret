@@ -72,6 +72,12 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
         next.log.
       ANSWERED: refuse. Condition 6: every mode but `--next`, before typing or killing; the watch logs and exits 0.
       Condition 7: a pi-only project never reads `claude agents`. In the one-reader file and the notebook's section 2.
+    * THE REVIEWER asked whether another project's pi builder acted rightly. The reviewer told it "put it on c-b.
+      always do that" (21:01:25Z). Nine seconds later it edited the reviewer's own instruction file for every project
+      under ~/work, which no repository holds and every role of three projects loads. The guard passed it: the path
+      is outside every guarded tree. The home fits a shared preference, but "always" to one role was widened to every
+      role without asking. A candidate case for the guard keys' own plan (#18 A): the files every session loads as
+      its instructions.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
