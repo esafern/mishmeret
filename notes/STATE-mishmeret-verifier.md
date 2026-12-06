@@ -4,8 +4,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V33 are on main. The session of 2026-12-03 (V25-V33) finished at the reviewer's word. It lands them itself, with `land.py land mishmeret-verifier notes` from
-  its worktree `~/work/mishmeret-verifier`, on its own branch.
+- This role's notes through V36 are on main (f174f85). It lands them itself, with `land.py land mishmeret-verifier
+  notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
+- The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
+  mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
+- Open on the Board: #23, which role runs under pi first (http://127.0.0.1:8451/, the open list). A `board.py wait 23`
+  runs while the session does.
 - The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
   main as ed1e149), so a start links the skill.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
@@ -17,12 +21,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. **HELD** on the reviewer's word (message #42, done; "can we hold pending work here", the 7-day budget low, resetting
-   Sun 15:00). The reviewer's "finish the open run and work" (15:46, this pane) lifted it for the check in hand only
-   (V32). Start no new check or review round until the reviewer lifts the hold, even if a plan or build arrives.
-1. The check wrapper: the plan READY ONCE REVISED (V30); the build VERIFIED, LANDED-READY at 11a7996, code cdfcdd5
-   (V31-V32), with LOW 1 (214 taught lines do not parse) and NIT 1-3. The check is done. Its landing is the
-   builder's; LOW 1's fix, if made before landing, comes back here once (after the hold).
+0. **In hand: the uv plan's review** (notes/PLAN-UV-SUPPORT.md, last changed in 1419fc6, the same at main f174f85;
+   message #48). The decisions are #20 A
+   and #21 A. My read was started before the architect's notes/design/uv-support-2026-12-06.md, which is folded in
+   after. Its facts so far are in the scratchpad's uv-notes.md (lost on a reboot; re-run from the plan if gone).
+1. The check wrapper: the build VERIFIED (V31-V32). Its one round (931e97f, tip 2af4d73) is VERIFIED, LANDED-READY
+   with LOW 1-2 (V35, 30d517e). The builder puts fix-or-land to the reviewer on the Board. Its code round is spent;
+   a notes-only fix does not come back.
+1a. The one live reader: plan READY ONCE REVISED at 072aeb6 (V36, f174f85), LOW 1-4, NIT 1-2. Its build is checked
+   here once at its final commit.
+1b. pi first-class: plan NOT READY at 0d9c7fa (V34, a3e71ff). To be written again in pieces, each run on a named
+   role (Board #23).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -54,16 +63,14 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
   `pin/`, `fa/`, `fb2/`, `sr/` and `sb/`. They held copies, mutations and probe scripts, including copies of the
   normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
 - Deleted on 2026-12-03 at 15:49 (V33), one path at a time, after a look: V25-V32's `cw/`, `op/`, `rs/`, `bc/`,
-  `p3/` and three loose files. They held copies, extracts, probes and a private copy of the first project's
-  board.jsonl. The reviews hold what they showed. Nothing is kept; the scratchpad's commit and land logs repeat git
-  and go with the session.
+  `p3/` and three loose files.
+- Held now (V34-V36), to be deleted at the session's end after a look: `pi/` (the pi plan's tree and probes), `cw2/`
+  (the round's copies and rule 45's extracts and decisions), `olr/` (the one live reader's copies and probes),
+  plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox, and whether the hold (Next 0) is lifted. Nothing is in hand. Then Next 1 if the builder's
-  LOW 1 fix has come, else Next 2's revised plan.
-
-The session is ready to clear and exit.
+- First: the inbox and Board #23's answer. Then Next 0, the uv review; then a build or a revision when one comes.
