@@ -54,6 +54,15 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - agents.sh:51, 60-61: pi_line does both;
       - the plan: no mention.
       Not addressed by the plan or my answer. Added the pi answer's item 12 and condition 14.
+    * THE REVIEWER: "explain what I tell norm-builder to do and how i start it next run". READ:
+      - that builder's latest pi session: its system prompt names no brief; its first message was "go hold is
+        lifted";
+      - its pin 108599f, whose pi_guard.ts is present; no link_skills shim, so no `--skill`;
+      - its brief's own start line and pin, both stale (`claude --agent`; 57b87b256).
+      - pi's `--append-system-prompt` takes text or an existing file (cli.md:234-235): a wrong path is appended as
+        its own words, silently.
+      ADVISED: edit the role's own agent file's body to name the brief (no CLAUDE.md or AGENTS.md), and start it with
+      `--append-system-prompt <that file's full path>` and the brief's line as the first message.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
