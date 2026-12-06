@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V37 are on main (93b5829). It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V38 are on main (28d40cf). It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -27,8 +27,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 1. The check wrapper: the build VERIFIED (V31-V32). Its one round (931e97f, tip 2af4d73) is VERIFIED, LANDED-READY
    with LOW 1-2 (V35, 30d517e). The builder puts fix-or-land to the reviewer on the Board. Its code round is spent;
    a notes-only fix does not come back.
-1a. The one live reader: plan READY ONCE REVISED at 072aeb6 (V36, f174f85), LOW 1-4, NIT 1-2. Its build is checked
-   here once at its final commit.
+1a. The one live reader: plan READY ONCE REVISED at 072aeb6 (V36); build VERIFIED, LANDED-READY at a21042f with NOTE
+   1 (V38, 28d40cf). The check is done. Its landing is the builder's; a code round on NOTE 1 would come back once.
 1b. pi first-class: plan NOT READY at 0d9c7fa (V34, a3e71ff). To be written again in pieces, each run on a named
    role (Board #23).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
@@ -63,8 +63,9 @@ Done in earlier sessions: own finish (V02-V05), lane range (V06-V07), live-elsew
   normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
 - Deleted on 2026-12-03 at 15:49 (V33), one path at a time, after a look: V25-V32's `cw/`, `op/`, `rs/`, `bc/`,
   `p3/` and three loose files.
-- Held now (V34-V37), to be deleted at the session's end after a look: `pi/` (the pi plan's tree and probes), `cw2/`
-  (the round's copies and rule 45's extracts and decisions), `olr/` (the one live reader's copies and probes),
+- Held now (V34-V38), to be deleted at the session's end after a look: `pi/` (the pi plan's tree and probes), `cw2/`
+  (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
+  probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), plan-*.md, uv-notes.md and the message and
   land logs. The reviews hold what they showed.
 
