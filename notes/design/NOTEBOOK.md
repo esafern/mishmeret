@@ -108,6 +108,8 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #19 (uv-support-2026-12-06.md, Q3): A, all of it after pi, NOT the recommended B. The uv rules are built.
   Whether "the whole plan" in A's text also overrides conditions 1 and 6 (each replaces a plan part with what exists)
   was asked of the reviewer in this pane; until their word, the two stand as advice.
+- Board #20 (uv-support-2026-12-06.md, Q4): A, as recommended. One shared venv, the operator's: environment writes
+  pass in the main clone only; lock-only writes pass in a role's own worktree. README.md:119 changes with the build.
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
   the build waits for the check wrapper's landing.
 

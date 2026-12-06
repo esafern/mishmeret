@@ -35,6 +35,8 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
     * **[22:25]** Board #18 answered: A, two pieces, the guard keys apart (as recommended). Recorded in the pi answer's Q2.
     * **[22:26]** Board #19 answered: A, all of it after pi (I recommended B). A's text said "the whole plan"; asked the
       reviewer in this pane whether that overrides the uv answer's conditions 1 and 6, which #19 did not ask.
+    * **[22:27]** Board #20 answered: A, one shared venv, the operator's (as recommended). Recorded in the uv answer's
+      Q4, with README.md:119's "uv sync change only the role's own worktree" to change with the build.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

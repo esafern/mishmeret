@@ -124,7 +124,14 @@ is built before any role runs uv is Q3.
   in this role's pane at the answer.
 - Q4, Board #20: the first project's worktrees share one venv (each `venv` a link to the main clone's), and uv in a
   worktree writes through the link (measured). Keep one shared venv, changed by the operator alone (A, recommended),
-  or give each worktree its own venv, as the plan assumes (B)?
+  or give each worktree its own venv, as the plan assumes (B)? DECIDED: A.
+  - What writes the environment passes in the operator's main clone and is refused elsewhere: `uv sync`,
+    `uv pip install` or `uninstall`, bare `uv run`, and `uv add` or `uv remove` without `--no-sync`.
+  - What writes the lock alone passes in a role's own worktree: `uv lock`, and `uv add` or `uv remove` with
+    `--no-sync`.
+  - Conditions 3 and 4 hold as written.
+  - README.md:119 says "`uv add`, `uv lock` and `uv sync` change only the role's own worktree". It changes with the
+    build: `uv sync` becomes the operator's, in the main clone.
 
 ## What risk remains
 
