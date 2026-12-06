@@ -20,7 +20,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The check wrapper: VERIFIED, LANDED-READY at builder-check-wrapper 11a7996 (the branch at d2c6ae2); LOW 1 (214 of the
   first project's 5,202 taught lines do not parse) to be fixed first (notes/reviews/check-wrapper-2026-12-03.md).
 - Girsa pins 93798aa (its config read in O07; moved 2026-12-03 - this state had fb81b3d, wrong). Told of the check
-  wrapper's landing 0478db2 (Girsa's #377: its move put to its reviewer - now, after rc22, or not now; 64 commits).
+  wrapper's landing 0478db2 and one live reader 20c487c: Girsa's #378 (#377 withdrawn), its move 93798aa -> 20c487c
+  answered B (message #54): it moves after Girsa's rc22 cut and its audits, not before.
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins 108599f. Its move to 93798aa found ready from
   Mishmeret's side (the widened foreign rule reaches ~/work/rav-shvat-blog, its cost unmeasured); its three steps - the
   pin, `setup_project.py --write` with its first setup's arguments, the two new files committed - are norm-operator's on
