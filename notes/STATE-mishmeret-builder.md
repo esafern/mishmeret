@@ -18,10 +18,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - PI PIECE 1 (notes/PLAN-PI-FIRST-CLASS.md; review 96218dc, every finding taken; conditions 1-19): BUILT on
-  `builder-pi-piece1` f9ce22e over main a9f50b3, suite 300 passed, notes/pi-first-class/mutations.json 31 RED. Sent to
-  mishmeret-verifier for its build check (2026-12-07 ~00:55); its findings in one round, back to it once. Then the
-  case (mishmeret-architect under `runner: pi`, the operator's on the reviewer's word), land with `--plan
-  notes/PLAN-PI-FIRST-CLASS.md`, tell mishmeret-operator. The senders' line sent to the other three briefs' owners.
+  `builder-pi-piece1` over main a9f50b3. The verifier's check of f9ce22e (1360440): WITH FINDINGS, MEDIUM 1, LOW 1,
+  NIT 1, NOTE 1-3. The code round e922587 (all but NOTE 1-2 taken; suite 304 passed; mutations.json 36 RED) sent
+  back to it once; LANDED-READY only on its answer. Then land with `--plan notes/PLAN-PI-FIRST-CLASS.md`, tell
+  mishmeret-operator; the case on mishmeret-architect under pi follows the landing and the pin, by the verifier.
+  The architect's brief (its three lines, its message): Board #26 - A, I change it with `--because`; B, the
+  reviewer does. `board.py wait 26` running. The verifier put its own senders' line to the reviewer.
   Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's step 2.
 - Board #25's sentence: LANDED a9f50b3; verifier's NOTE 1 (the refusal's "may pipe" to a session refused) open.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
