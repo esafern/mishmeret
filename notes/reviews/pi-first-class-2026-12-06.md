@@ -440,3 +440,50 @@ Findings:
 R5, the search (R54): `role_info` and `link_skills.taken` are reused. board.py's `_started` (:318) reads `ps -o
 lstart` as a string for holds; `_pi_alive` also needs the command name and compares times. Not a finding. Net lines
 over mishmeret/, tests/ and README.md: +1136 -113.
+
+## The round's check: piece 1 (2026-12-07)
+
+mishmeret-builder's REQUEST: the code round, `builder-pi-piece1` at e922587 (`git rev-parse`: e922587b933e...), over
+f9ce22e (`git merge-base --is-ancestor`); 593853e is its state, e922587 the round. It takes MEDIUM 1, LOW 1, NIT 1
+and NOTE 3; NOTE 1 and NOTE 2 stand.
+
+**Verdict: VERIFIED, LANDED-READY**, with NOTE 1 below. MEDIUM 1 and LOW 1 are closed, each shown on the case that
+found it. The case on the live mishmeret-architect follows the landing and the pin (the plan's "Tests and the case").
+
+Run on copies (`git archive e922587`):
+- **The suite**, as the builder's brief runs it: 304 passed (161 s), rc 0. It ran beside the mutations and the
+  real-pi trials.
+- **The mutations**, notes/pi-first-class/mutations.json (36 rows), each alone (`mutate.py`). p1-p24 and p34-p36
+  against tests/test_pi_piece.py, p25-p33 against tests/test_pi_role.py: BASELINE passed in both, and all 36 RED.
+  Each was read by its first `E` line:
+  - p9 (rung not skipped): a wake rung again.
+  - p34 (ring rows of any session): "assert [] == ['#1 answered']", another session's ring hiding this one's.
+  - p35 (the ring row a mark again): "assert [] == ['#2 answered']", probe A's symptom.
+  - p36: the presence not under the tree given.
+  - p32 (the shared answer file) and p33 (any id a file name): the folder's listing.
+  - p30 (the presence kept): that same listing, now before its own assertion; the kept file shows in it.
+  - p1-p8, p10-p24 and p25-p31: as on f9ce22e.
+- **MEDIUM 1, the probes that found it** (`p1/test_vprobe.py`, unchanged, beside the round's tests): 2 passed. A:
+  pass 1 rings "#1 answered", and after its ring row pass 2 rings "#2 answered". B: `due()` says `start, message #1`
+  before the ring row and after it. The round's code is the suggestion run on f9ce22e's copy: the mark is the start
+  row (main's loop), and `rings()` skips the wakes named by ring rows of this session (board.py `_new_work`'s
+  `rung`). `due()` passes no `rung`, so it reads as on main. The round's tests are the two probes, and B's adds the
+  session's end row.
+- **LOW 1, the measure that found it** (`p1/real/run.sh` on e922587, the real pi 1.8.0 and extension, 30 trials of
+  two `pi_ask` commands 0.05 s apart): 0 of 30 first writers without their answer, all 60 commands at the provider,
+  no file left in the presence folder. Every other step read as on f9ce22e: presence, busy, the start row (runner
+  "pi 1.8.0"), the ring's words and the finish template sent, words, the close (exit 0), the end row. The round's
+  test makes the order certain with a `sleep` stand-in that marks the first writer's look. The id check
+  (`[\w.-]{1,64}`, the request removed unanswered) is tested under pi (test_pi_role.py, "..%2Fx": no answer file, the
+  request gone).
+- **NOTE 3**: the live config's line at e922587 (`pi_start.py mishmeret-architect`) is byte for byte f9ce22e's, the
+  copy's path aside (`cmp`). `parts()` now resolves `state_dir` as `config.expand` does (`expanduser`, then the root
+  for a relative path) but from the `root` it is given. For agents.sh that root is `config.root()`, so the folder pi
+  writes is the folder `role_sessions.presence_dir()` reads.
+- **NIT 1**: agents-morning.sh parses (`bash -n`, rc 0). Its second ready check reads a pi role by `said_ready`, and
+  the morning's "Type /clear and /exit" is said of a Claude Code role alone. No test, as the builder says.
+- Net lines of the round over mishmeret/, tests/ and README.md: +149 -39.
+
+- **NOTE 1. One rule broken in the round, by its builder's own report**: tests/test_pi_piece.py changed once through a
+  Python one-off (the Responder's answer file name and its docstring), not the Edit tool. The diff (`git diff f9ce22e
+  e922587 -- tests/test_pi_piece.py`) shows those two lines changed, as said, beside the new tests.

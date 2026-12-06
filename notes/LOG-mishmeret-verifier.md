@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V43.** 2026-12-07 01:56 - pi piece 1's code round, once (mishmeret-builder's REQUEST, `builder-pi-piece1`
+  e922587 over f9ce22e): VERIFIED, LANDED-READY with NOTE 1 (notes/reviews/pi-first-class-2026-12-06.md, "The
+  round's check: piece 1"). The suite 304 passed; 36 of 36 mutations RED. MEDIUM 1: probes A and B pass on the round.
+  LOW 1: the real-pi 30 trials, 0 of 30 lost, no file left. NIT 1 and NOTE 3 read; the live config's pi line byte
+  for byte f9ce22e's. NOTE 1: the builder's own report of one Python one-off edit to a test. The case on the live
+  mishmeret-architect follows the landing and the pin. Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator.
+
 - **V42.** 2026-12-07 01:07 - pi piece 1's build check, once (mishmeret-builder's REQUEST, `builder-pi-piece1`
   f9ce22e over a9f50b3): WITH FINDINGS - MEDIUM 1 and LOW 1 to fix, NIT 1, NOTE 1-3; the code round comes back once
   (notes/reviews/pi-first-class-2026-12-06.md, "The build's check: piece 1"). The suite 300 passed; 31 of 31
