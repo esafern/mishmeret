@@ -87,7 +87,13 @@ At start read section 1 alone; the rest by section, on demand.
   `--session`. Conditions 1-13; Board #17 (provider), #18 (the first piece). Added the same evening, on another
   project's case the reviewer relayed: item 12 and condition 14. The brief reaches a session only by a first message;
   setup_project.py's pi line appends no agent file and sends none. So: the agent file's body names the brief, and
-  one pi start line serves both scripts.
+  one pi start line serves both scripts. Then the builder's Q1 on its plan (8f5857c): how messages reach and leave
+  a pi role. The watch rings through `type_to`, and that holds, with four additions (conditions 15-19):
+  - both directions;
+  - Board answers as well as messages;
+  - once per wake, kept as a row on the Board's record;
+  - every running role, not only on-call ones.
+  The risk is a SendMessage that succeeds, reaching an old Claude Code session under the name.
 - notes/design/uv-support-2026-12-06.md - the same message, on notes/PLAN-UV-SUPPORT.md (0d9c7fa). The mechanisms
   hold, the symptoms are not on the record (0 `uv run` by a role). The first project's worktrees share the main
   clone's venv by links, and uv writes through them (measured). The env from settings.json alone; `uv run` unwrapped

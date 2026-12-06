@@ -94,6 +94,21 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - After a run of unused suggestions it runs on every 10th turn.
       - Off: `promptSuggestionEnabled: false`.
       Cost not measured: suggestions write no transcript. Estimated from list prices; the reviewer decides.
+    * mishmeret-builder's Q1 on the pi plan (builder-pi-plan 8f5857c; #23 A runs this role first under pi): how
+      messages reach and leave a pi role. READ:
+      - the plan's Q1 and its measured.md;
+      - board.py: _new_work :711, due :739, send :813, on_call :668;
+      - SendMessage in mishmeret/ only in the guard's pass list, so no hook copies it to the Board;
+      - the watch's 60 s interval (agents-morning.sh:189);
+      - the four roles, all `claude` and on call;
+      - the briefs' sending lines.
+      ANSWERED in the pi answer's "The builder's Q1": the watch's ring through `type_to`, with four additions:
+      - both directions (this role answers Claude Code roles);
+      - Board answers too (`_new_work`'s two wakes);
+      - once per wake as a ring row on the record;
+      - every running role.
+      Senders need one line. The risk is a SendMessage reaching an old Claude Code session under the name.
+      Conditions 15-19.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

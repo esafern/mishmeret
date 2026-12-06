@@ -187,6 +187,66 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
     - A test starts pi through the line with another first message and checks the system prompt holds the body's
       line. Measured at build: the appended prompt survives pi's `/new` (expected, since it is a start flag).
 
+## The builder's Q1: messages to and from a pi role
+
+mishmeret-builder's plan (builder-pi-plan 8f5857c, its Q1). Board #23 A runs this role, mishmeret-architect, first
+under pi. The case holds:
+- A running role hears another only by SendMessage. No hook copies SendMessage to the Board (`SendMessage` appears in
+  mishmeret/ only in the guard's pass list, role_guard.py:2004).
+- The Board's `board.py send` is the kept copy. It wakes a role that is not running (`_new_work`, board.py:711).
+- pi has no SendMessage. Its docs name no background task that wakes the session.
+
+YES to the doorbell through the watch and the plan's `type_to`, with four additions. The design:
+- reaches the session through its state (the request file);
+- keeps the Board the one record and Python its one reader. The extension would need the Board's place to ring
+  itself, and condition 6 has it read no config.
+- Its delay is the watch's pass, 60 s (agents-morning.sh:189).
+
+What the plan leaves open:
+1. THE ANSWER GOES THE OTHER WAY TOO. This role answers the builder and the operator, both run by Claude Code. A pi
+   role's `board.py send` to a running, idle Claude Code role rings nothing: due() starts only a role not running, and
+   SendMessage was the doorbell. So the ring is for each message whose sender or receiver runs pi. A message between
+   two Claude Code roles keeps SendMessage and is not rung twice.
+2. AN ANSWER ON THE BOARD WAKES TOO. A Claude Code role waits on its Board items with a background `board.py wait N`.
+   A pi role cannot. `_new_work` already names both wakes, "message #N" and "#N answered". The ring uses that
+   function for a running role, not a second list.
+3. ONCE PER MESSAGE NEEDS A RECORD. The watch is a new process each minute, so its memory is the Board's record: a
+   ring row (role, session, what it rang). `_new_work`'s mark is the later of the session's start row and its last
+   ring row. That gives once per wake and per session, across the watch's restarts. A message rung and not marked done
+   is not rung again. It keeps the role from its idle finish, as today.
+4. EVERY RUNNING ROLE, NOT ONLY THE ON-CALL ONES. due() walks on-call roles (board.py:668), and a message's delivery
+   should not hang on the idle policy. All four roles here are on call, so this does not bite now.
+
+The senders need one line each, in the shape the builder's brief already has. It says "a Board message to it
+first ... SendMessage once it runs" (BRIEF-mishmeret-builder.md:24-25). The line: "to a role not running, or run by
+pi: `board.py send`; to a running Claude Code role: SendMessage". This role's brief, under pi, answers by `board.py
+send` (BRIEF-mishmeret-architect.md:36 says SendMessage).
+
+The real risk is not the line: it is a SendMessage that SUCCEEDS. While an old Claude Code session under the role's
+name is still listed, a sender's SendMessage reaches that old session and not the pi role. So no Claude Code session
+under a role's name runs while its runner is pi.
+
+## Conditions, added (Q1)
+
+15. The watch rings a running, idle role through `type_to`, once for each wake:
+    - a message whose sender or receiver runs pi: "message #N for you: board.py inbox --role R";
+    - an answer to a Board item a pi role asked: "#N answered: board.py wait N".
+    A busy role or a held editor (`words`) is rung on a later pass. A Claude Code role outside tmux cannot be typed
+    into; its message waits for its next turn or start, as its finish does today.
+16. The ring is a row on the Board's record. `_new_work` serves both the start and the ring, its mark the later of the
+    start row and the last ring row.
+17. The ring walks every running role of the config, on call or not.
+18. Before a role's runner becomes pi, no Claude Code session under its name runs. The one reader's rows show both
+    runners, and agents.sh refuses a start that would make two.
+    - Measured at build: Claude Code's answer to a SendMessage naming a role that runs under pi.
+    - The senders' briefs carry the line above, and this role's brief answers by `board.py send`.
+19. Tests, with stub sessions, in which:
+    - a message to an idle pi role is rung once over two passes and after a restart of the watch;
+    - an answer to a pi role's item is rung;
+    - a pi role's message to an idle Claude Code role is rung through Claude Code's form;
+    - a message between two Claude Code roles is not rung;
+    - a busy role is rung only once idle.
+
 ## Questions for the reviewer (put on the Board)
 
 - Q1, Board #17 (http://127.0.0.1:8451/): which provider will pi roles spend: the same Claude plan, another, or each
