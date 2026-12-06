@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V36.** 2026-12-06 23:12 - the one-live-reader plan's review, once (mishmeret-builder's REQUEST, `builder-one-live-reader`
+  e2d1a94; moved to 072aeb6 mid-review with the architect's condition 6, so both were read and the verdict is on
+  072aeb6): READY ONCE REVISED, LOW 1-4 and NIT 1-2 (notes/reviews/one-live-reader-2026-12-06.md). LOW 1, LOW 3 and
+  LOW 4 were each run on a copy:
+  - LOW 1: the night run calls a role it had closed "running again" on an unread list.
+  - LOW 3: condition 1's search misses Python's string forms and `x="$(claude agents --json)"`.
+  - LOW 4: agents.sh refuses on exit 3 alone; a crash under `--restart` killed the session and started five roles.
+  Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V35.** 2026-12-06 23:04 - the check wrapper's one round (mishmeret-builder's REQUEST, `builder-check-wrapper`
   931e97f, tip 2af4d73): VERIFIED, LANDED-READY with LOW 1 (the list's word kept where the line still parses: 9 of
   the first project's 5,205 taught lines) and LOW 2 (the refusal and README say "head, tail or any other command"; the
