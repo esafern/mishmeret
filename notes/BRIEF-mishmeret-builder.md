@@ -22,7 +22,8 @@ build; mishmeret-verifier's check at the piece's final commit, its findings fixe
 once; then you land it from your worktree, `land.py land mishmeret-builder code --plan PLAN` (the mishmeret-landing
 skill), and tell mishmeret-operator, whose are the pin of main's new head, the push on the reviewer's word and
 Mishmeret's own pin. A role not running is started by its work: a Board message to it first (`board.py send --role
-mishmeret-builder --to ROLE`), SendMessage once it runs. A project that pins Mishmeret moves its own pin, by its own
+mishmeret-builder --to ROLE`), SendMessage once it runs. To a role not running, or run by pi: `board.py send`; to a
+running Claude Code role: SendMessage. A project that pins Mishmeret moves its own pin, by its own
 operator (the first project's girsa-operator). A look on the Board's page is girsa-ui-steward's (the first project's):
 ask it before building one. Until Mishmeret's own roles run, the first project's girsa-verifier, girsa-architect and
 girsa-operator do their parts. When one piece lands, take the next.

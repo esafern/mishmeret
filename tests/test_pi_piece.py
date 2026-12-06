@@ -1,0 +1,378 @@
+"""A role run by pi, on call (notes/PLAN-PI-FIRST-CLASS.md, piece 1; mishmeret-architect's conditions 1-19 and
+mishmeret-verifier's review of the plan): its presence one of the running sessions, its end row from the message it
+hands over, the ring, the verbs' pi form in --next, the watch and the night run, and `claude update` only for Claude
+Code. Behind stubs: a placeholder project whose ex-architect runs pi; a stand-in pi process (a link named `pi` to
+sleep, so `ps` reads it as pi); a stand-in for the guard extension's side of a request (Responder). pi itself, with its
+real extension, is tests/test_pi_role.py's."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from conftest import PKG, project_config
+
+PI_ROLE = "ex-architect"
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(PKG, f"{name}.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+@pytest.fixture
+def proj(tmp_path, monkeypatch):
+    """The project: its config (ex-architect run by pi, on call), its Board, its state folder, its transcripts."""
+    cfg = project_config(tmp_path, state_dir=str(tmp_path / "state"))
+    for r in cfg["roles"]:
+        if r["name"] == PI_ROLE:
+            r["runner"], r["on_call"] = "pi", {"idle": 60}
+    (tmp_path / ".claude").mkdir()
+    path = tmp_path / ".claude" / "mishmeret.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    for d in ("board", "projects", "state/pi-sessions", "tx"):
+        (tmp_path / d).mkdir(parents=True)
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path / "tx"))
+    return tmp_path
+
+
+@pytest.fixture
+def fake_pi(tmp_path):
+    """A process `ps` names pi (a link to sleep), started now: the role's pi session."""
+    (tmp_path / "pibin").mkdir()
+    os.symlink("/bin/sleep", tmp_path / "pibin" / "pi")
+    p = subprocess.Popen([str(tmp_path / "pibin" / "pi"), "300"])
+    time.sleep(0.3)
+    yield p
+    p.kill()
+    p.wait()
+
+
+def ms(minutes_ago=0):
+    return int((time.time() - minutes_ago * 60) * 1000)
+
+
+def presence(proj, pid, sid="s1", status="idle", idle_min=10, last="", started=None, role=PI_ROLE):
+    """The guard extension's presence file for `role`, as pi_guard.ts writes it."""
+    f = proj / "state" / "pi-sessions" / f"{role}.json"
+    f.write_text(json.dumps({"role": role, "pid": pid, "sessionId": sid, "file": f"/x/{sid}.jsonl", "status": status,
+                             "idleSince": ms(idle_min), "last": last, "context": 1234,
+                             "started": ms() if started is None else started, "updated": ms()}), encoding="utf-8")
+    return f
+
+
+def board_rows(proj, *rows):
+    with open(proj / "board" / "board.jsonl", "a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
+def at(minutes_ago):
+    return (datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)).astimezone().isoformat(timespec="seconds")
+
+
+class Responder(threading.Thread):
+    """The guard extension's side of a request (pi_guard.ts's take): each request in DIR/<role>.request answered once in
+    DIR/<role>.answer - `answer(request)` its word (None: no answer), `then(request, word)` after it."""
+    def __init__(self, proj, answer="sent", then=None, delay=0.0, role=PI_ROLE):
+        super().__init__(daemon=True)
+        self.dir, self.role, self.answer, self.then, self.delay = proj / "state" / "pi-sessions", role, answer, then, delay
+        self.seen, self.halt = [], threading.Event()
+
+    def run(self):
+        req, done = self.dir / f"{self.role}.request", set()
+        while not self.halt.is_set():
+            try:
+                r = json.loads(req.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                time.sleep(0.02)
+                continue
+            if r["id"] not in done:
+                done.add(r["id"])
+                self.seen.append(r)
+                time.sleep(self.delay)
+                word = self.answer(r) if callable(self.answer) else self.answer
+                if word is not None:
+                    tmp = self.dir / f".answer.{r['id']}"
+                    tmp.write_text(json.dumps({"id": r["id"], "answer": word}), encoding="utf-8")
+                    os.replace(tmp, self.dir / f"{self.role}.answer")
+                    req.unlink()
+                    if self.then:
+                        self.then(r, word)
+            time.sleep(0.02)
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *a):
+        self.halt.set()
+        self.join(5)
+
+
+def bash(proj, script, stubs=None, timeout=60):
+    """`script` run by bash with agents-lib.sh sourced, in the project, behind the suite's stubs and `stubs`."""
+    env = dict(os.environ)
+    if stubs:
+        (proj / "bin").mkdir(exist_ok=True)
+        for name, body in stubs.items():
+            (proj / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+            (proj / "bin" / name).chmod(0o755)
+        env["PATH"] = f"{proj / 'bin'}{os.pathsep}{env['PATH']}"
+    return subprocess.run(["bash", "-c", f'. "{PKG}/agents-lib.sh"; {script}'], env=env, capture_output=True,
+                          text=True, stdin=subprocess.DEVNULL, timeout=timeout)
+
+
+# 1. THE PRESENCE IS A RUNNING SESSION (item 3; condition 1; the review's NOTE 1)
+
+def test_a_pi_roles_presence_is_one_of_the_running_sessions(proj, fake_pi):
+    rs = load("role_sessions")
+    presence(proj, fake_pi.pid)
+    rows = [r for r in rs.running() if r["name"] == PI_ROLE]
+    assert rows == [{"name": PI_ROLE, "sessionId": "s1", "pid": fake_pi.pid, "status": "idle", "kind": "pi",
+                     "idleSince": rows[0]["idleSince"], "last": "", "context": 1234, "file": "/x/s1.jsonl"}], rows
+    out = subprocess.run([sys.executable, os.path.join(PKG, "role_sessions.py"), "--running", PI_ROLE],
+                         capture_output=True, text=True)
+    assert (out.returncode, out.stdout) == (0, f"idle s1 {fake_pi.pid}\n"), out
+    # the Board's one reader and the page's, the watch's due(): a pi role idle past its limit is due its finish
+    bd = load("board")
+    assert [r["name"] for r in bd.live_agents()] == [PI_ROLE]
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1",
+                      "source": "startup", "limit": 60})
+    assert bd.due() == [(PI_ROLE, "finish", "idle 10 min")]
+    ru = load("role_usage")
+    assert ru.turn_ended("s1") and abs(ru.last_work_end("s1").timestamp() - (time.time() - 600)) < 5
+    presence(proj, fake_pi.pid, status="busy")
+    assert not ru.turn_ended("s1") and ru.last_work_end("s1") is None and bd.due() == []
+
+
+@pytest.mark.parametrize("case", ["its pid gone", "its pid not pi", "its pid reused since"])
+def test_a_presence_whose_process_is_not_its_session_is_absent(proj, fake_pi, case):
+    rs = load("role_sessions")
+    if case == "its pid gone":
+        fake_pi.kill()
+        fake_pi.wait()
+        presence(proj, fake_pi.pid)
+    elif case == "its pid not pi":
+        presence(proj, os.getpid())
+    else:                   # the file written a minute before its process began: another pi on a reused pid
+        presence(proj, fake_pi.pid, started=ms(1))
+    assert [r for r in rs.running() if r["name"] == PI_ROLE] == []
+    assert rs.role_info(PI_ROLE) == "absent - -"
+
+
+def test_a_presence_that_cannot_be_read_is_never_absent(proj, fake_pi):
+    rs = load("role_sessions")
+    (proj / "state" / "pi-sessions" / f"{PI_ROLE}.json").write_text("{not json", encoding="utf-8")
+    with pytest.raises(rs.Unreadable):
+        rs.running()
+    out = subprocess.run([sys.executable, os.path.join(PKG, "role_sessions.py"), "--running", PI_ROLE],
+                         capture_output=True, text=True)
+    assert (out.returncode, out.stdout) == (1, "unknown - -\n"), out
+
+
+# 2. THE END ROW FROM THE MESSAGE pi HANDS OVER (item 2; the review's MEDIUM 4); the start row's runner
+
+@pytest.mark.parametrize("message, said, last", [
+    ("All landed.\nThe session is ready to clear and exit.", "exit", None),
+    ("Still working on the plan.", None, "Still working on the plan.")])
+def test_a_pi_sessions_end_row_reads_the_message_it_hands_over(proj, message, said, last):
+    def hook(data):
+        return subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], input=json.dumps(data), text=True,
+                              capture_output=True)
+    hook({"hook_event_name": "SessionStart", "session_id": "s1", "agent_type": PI_ROLE, "source": "startup",
+          "runner": "pi 1.8.0"})
+    hook({"hook_event_name": "SessionEnd", "session_id": "s1", "agent_type": PI_ROLE, "reason": "quit",
+          "transcript_path": str(proj / "pi-session.jsonl"), "last_assistant_message": message})
+    rows = [json.loads(line) for line in (proj / "board" / "board.jsonl").read_text().splitlines()]
+    start, end = [r for r in rows if r.get("type") == "session"]
+    assert start["runner"] == "pi 1.8.0" and start["source"] == "startup"
+    assert (end.get("said"), end.get("last"), end["reason"]) == (said, last, "quit"), end
+
+
+# 3. THE RING (item 7; conditions 15-19; the review's MEDIUM 1 and NOTE 3)
+
+def live(role, status="idle", sid="s1", kind="pi"):
+    return {"name": role, "status": status, "sessionId": sid, "pid": 1, "kind": kind}
+
+
+def test_a_message_to_an_idle_pi_role_is_rung_once(proj):
+    bd = load("board")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1"},
+               {"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": PI_ROLE, "text": "q"})
+    words = f"the watch (not the reviewer): message #1 for you - board.py inbox --role {PI_ROLE}"
+    assert bd.rings(live=[live(PI_ROLE, "busy")]) == []                         # busy: rung only once idle
+    assert bd.rings(live=[live(PI_ROLE)]) == [(PI_ROLE, "message #1", words)]
+    bd.ring_event(PI_ROLE, "s1", "message #1")
+    assert bd.rings(live=[live(PI_ROLE)]) == []                                 # once, over two passes
+    assert load("board").rings(live=[live(PI_ROLE)]) == []                       # and after the watch's restart
+    board_rows(proj, {"type": "message", "msg": 2, "ts": at(1), "role": "ex-operator", "to": PI_ROLE, "text": "q2"})
+    assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE)])] == ["message #2"]  # the next wake is rung
+
+
+def test_an_answer_to_a_pi_roles_item_is_rung(proj):
+    bd = load("board")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1"})
+    n = bd.ask(PI_ROLE, "A question", "Body.")["id"]
+    bd.answer(n, "A")
+    assert bd.rings(live=[live(PI_ROLE)]) == [(PI_ROLE, f"#{n} answered",
+                                               f"the watch (not the reviewer): #{n} answered for you - board.py wait {n}")]
+
+
+def test_a_pi_roles_message_rings_an_idle_claude_code_role_and_two_claude_code_roles_keep_sendmessage(proj):
+    bd = load("board")
+    (proj / "tx" / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
+                                                      "timestamp": at(2)}) + "\n", encoding="utf-8")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1"},
+               {"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-operator", "text": "cc"})
+    claude = live("ex-operator", sid="o1", kind="interactive")
+    assert bd.rings(live=[claude]) == []                                        # Claude Code to Claude Code: not rung
+    board_rows(proj, {"type": "message", "msg": 2, "ts": at(4), "role": PI_ROLE, "to": "ex-operator", "text": "pi"})
+    assert [w for _, w, _ in bd.rings(live=[claude])] == ["message #2"]
+    # busy only by a background task of its own, its turn ended (the review's MEDIUM 1): rung
+    assert [w for _, w, _ in bd.rings(live=[dict(claude, status="busy")])] == ["message #2"]
+    # truly busy (its transcript in a turn): not rung
+    with open(proj / "tx" / "o1.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"type": "user", "message": {"content": "go on"}, "timestamp": at(1)}) + "\n")
+    assert bd.rings(live=[dict(claude, status="busy")]) == []
+
+
+# 4. THE VERBS' pi FORM (item 4; condition 4; the review's LOW 1)
+
+def test_one_request_at_a_time_a_second_writer_waits_and_never_replaces_the_first(proj, fake_pi):
+    presence(proj, fake_pi.pid)
+    with Responder(proj, delay=1.0) as ext:
+        p1 = subprocess.Popen(["bash", "-c", f'. "{PKG}/agents-lib.sh"; pi_ask {PI_ROLE} command first'],
+                              stdout=subprocess.PIPE, text=True)
+        time.sleep(0.5)
+        two = bash(proj, f"pi_ask {PI_ROLE} close")
+        one = p1.communicate(timeout=30)[0]
+    assert (one, two.stdout) == ("sent\n", "sent\n"), (one, two.stdout, two.stderr)
+    assert [(r["kind"], r["text"]) for r in ext.seen] == [("command", "first"), ("close", "")], ext.seen
+    assert {r["session"] for r in ext.seen} == {"s1"}
+
+
+def test_a_request_with_no_answer_is_taken_back(proj, fake_pi):
+    presence(proj, fake_pi.pid)
+    with Responder(proj, answer=None):
+        out = bash(proj, f"pi_ask {PI_ROLE} command hello")
+    assert out.stdout == "?\n" and not (proj / "state" / "pi-sessions" / f"{PI_ROLE}.request").exists(), out
+
+
+@pytest.mark.parametrize("word", ["sent", "words", "busy"])
+def test_next_closes_a_pi_role_through_its_extension(proj, fake_pi, word):
+    """--next: a pi role is closed by its extension, never typed into; words in its editor or a turn begun since: told,
+    its Board row written, not closed."""
+    presence(proj, fake_pi.pid, last="The session is ready to clear and exit.")
+    typed = proj / "typed.txt"
+    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
+                     f"send-keys) echo \"$*\" >> '{typed}' ;; esac", "sleep": "exit 0", "osascript": "exit 0"}
+    with Responder(proj, answer=word) as ext:
+        out = bash(proj, f'bash "{PKG}/agents.sh" --next {PI_ROLE} %1 exit', stubs)
+    log = (proj / "state" / "next.log").read_text(encoding="utf-8")
+    assert out.returncode == 0 and [r["kind"] for r in ext.seen] == ["close"], (out.stderr, log)
+    assert not typed.exists(), typed.read_text()
+    if word == "sent":
+        assert "cleared and exited - not started again" in log, log
+    else:
+        rows = [json.loads(line) for line in (proj / "board" / "board.jsonl").read_text().splitlines()]
+        assert [r["why"] for r in rows if r.get("event") == "not-started"] == [word], rows
+        assert "not closed" in log, log
+
+
+@pytest.mark.parametrize("case", ["a ring", "its finish", "a ring to a Claude Code role"])
+def test_the_watch_reaches_a_pi_role_through_its_extension(proj, fake_pi, case):
+    """The watch: a pi role's finish and its ring sent through its extension, never typed into its pane; a pi role's
+    message to an idle Claude Code role typed into that role's empty prompt; the ring once, its row on the Board."""
+    presence(proj, fake_pi.pid)
+    claude = []
+    rows = [{"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1", "limit": 60}]
+    if case == "a ring":
+        rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": PI_ROLE, "text": "q"})
+    if case == "a ring to a Claude Code role":
+        (proj / "tx" / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
+                                                          "timestamp": at(2)}) + "\n", encoding="utf-8")
+        rows += [{"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1"},
+                 {"type": "message", "msg": 1, "ts": at(5), "role": PI_ROLE, "to": "ex-operator", "text": "a"}]
+        claude = [{"name": "ex-operator", "status": "idle", "sessionId": "o1", "pid": os.getpid(), "kind": "interactive"}]
+    if case != "its finish":       # its idle limit not reached
+        presence(proj, fake_pi.pid, idle_min=0)
+    board_rows(proj, *rows)
+    typed = proj / "typed.txt"
+    # %1 runs the pi role (its process's parent: this one), %2 the Claude Code role (this process; its parent's)
+    prompt = r"\033[39m\342\235\257\302\240\033[2mTry\033[0m\n"
+    stubs = {"tmux": "case \"$1\" in\n"
+                     f" list-panes) case \"$*\" in *pane_pid*) echo '{os.getpid()} %1'; echo '{os.getppid()} %2' ;;"
+                     f" *) echo '%1 {PI_ROLE} node'; echo '%2 ex-operator node' ;; esac ;;\n"
+                     f" show-options) case \"$*\" in *%1*@role*) echo {PI_ROLE} ;; *%2*@role*) echo ex-operator ;; esac ;;\n"
+                     " display-message) echo node ;;\n"
+                     f" capture-pane) printf '{prompt}' ;;\n"
+                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     " has-session) exit 0 ;;\nesac",
+             "claude": f"echo '{json.dumps(claude)}'", "sleep": "exit 0", "osascript": "exit 0"}
+    with Responder(proj) as ext:
+        out = bash(proj, f'bash "{PKG}/agents.sh" --watch', stubs)
+        again = bash(proj, f'bash "{PKG}/agents.sh" --watch', stubs)
+    log = (proj / "state" / "next.log").read_text(encoding="utf-8") if (proj / "state" / "next.log").exists() else ""
+    assert out.returncode == 0 and again.returncode == 0, (out.stderr, log)
+    sent = [(r["kind"], r["text"]) for r in ext.seen]
+    keys = typed.read_text().splitlines() if typed.exists() else []
+    if case == "a ring":
+        assert sent == [("command", f"the watch (not the reviewer): message #1 for you - board.py inbox --role {PI_ROLE}")]
+        assert not keys, keys
+    elif case == "its finish":
+        assert sent == [("command", "/done-and-out")] and not keys, (sent, keys, log)
+        assert (proj / "state" / f"{PI_ROLE}.finish-typed").read_text().strip() == "s1"
+    else:
+        assert sent == [] and len(keys) == 1 and "message #1 for you - board.py inbox --role ex-operator" in keys[0], keys
+    if case != "its finish":
+        rings = [json.loads(line) for line in (proj / "board" / "board.jsonl").read_text().splitlines()
+                 if '"ring"' in line]
+        assert [r["what"] for r in rings] == ["message #1"], rings            # once, over two passes
+        assert log.count("the watch: rang it (message #1)") == 1, log
+
+
+# 5. THE NIGHT RUN (item 4; MEDIUM 3) AND `claude update` (item 5; condition 12)
+
+def test_the_night_run_closes_a_pi_role_through_its_extension(proj, fake_pi):
+    """A pi role whose last line is its closing sentence, idle past the run's quiet: closed by its extension (never /clear
+    or /exit typed), then counted closed by this run. Every other role absent (stub claude lists none)."""
+    import datetime as dt
+    presence(proj, fake_pi.pid, idle_min=10, last="The session is ready to clear and exit.")
+    night = proj / "state" / "night" / dt.date.today().isoformat()
+    typed = proj / "typed.txt"
+
+    def closed(request, word):          # its extension closes it: the session ends, its presence removed
+        fake_pi.kill()
+        (proj / "state" / "pi-sessions" / f"{PI_ROLE}.json").unlink()
+    stubs = {"tmux": f"case \"$1\" in list-panes) case \"$*\" in *pane_pid*) echo '{os.getpid()} %1' ;; "
+                     f"*) echo '%1 {PI_ROLE} node' ;; esac ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "claude": "echo '[]'", "sleep": "exit 0", "caffeinate": "exit 0", "osascript": "exit 0",
+             "ioreg": "echo '\"HIDIdleTime\" = 99999000000000'"}
+    with Responder(proj, then=closed) as ext:
+        out = bash(proj, f'bash "{PKG}/agents-morning.sh" --night', stubs, timeout=120)
+    log = (night / "log.txt").read_text(encoding="utf-8")
+    assert out.returncode == 0, out.stderr + log
+    assert [r["kind"] for r in ext.seen] == ["close"], ext.seen
+    assert f"{PI_ROLE}: its last message says it is ready to clear" in log, log
+    assert f"{PI_ROLE}: not running - closed by this run (cleared, then /exit)" in log, log
+    assert not typed.exists(), typed.read_text()
+
+
+@pytest.mark.parametrize("all_pi", [False, True])
+def test_claude_update_runs_only_when_a_role_is_run_by_claude_code(proj, all_pi):
+    if all_pi:
+        cfg = json.loads((proj / ".claude" / "mishmeret.json").read_text())
+        for r in cfg["roles"]:
+            r["runner"] = "pi"
+        (proj / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
+    out = bash(proj, "any_claude && echo claude || echo none")
+    assert out.stdout == ("none\n" if all_pi else "claude\n"), out.stderr

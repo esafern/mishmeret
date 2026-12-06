@@ -135,3 +135,51 @@ def test_the_shipped_skills_reach_pi_by_their_tree(tmp_path):
         said = head.split("description: ", 1)[1].split("\n")[0][:60].replace("'", "&apos;")    # pi's list escapes it
         assert said in body, name
     assert body.count("<name>mishmeret-landing</name>") == 1, "each shipped skill once"
+
+
+# THE PROJECT'S HOOKS, ITS PRESENCE AND ITS REQUESTS UNDER pi (notes/PLAN-PI-FIRST-CLASS.md, items 2-4): each hook the
+# project's .claude/settings.json names run by pi_guard.ts on pi's matching event, with Claude Code's fields; the
+# presence written while the session runs and removed at its end; a request for another session answered "stale", one
+# made while the session works answered "busy" (sent and words: measured interactive, notes/pi-first-class/measured.md)
+RECORD = """import json, sys
+ev = json.loads(sys.stdin.read())
+with open(%r, "a", encoding="utf-8") as fh:
+    fh.write(json.dumps(ev) + "\\n")
+if ev["hook_event_name"] == "PostToolUse":
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "A BUDGET NOTE"}}))
+"""
+
+
+def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(tmp_path):
+    proj = project(tmp_path / "proj")
+    rec, log, there = tmp_path / "record.py", tmp_path / "events.jsonl", tmp_path / "pi-sessions"
+    rec.write_text(RECORD % str(log), encoding="utf-8")
+    hook = lambda: [{"hooks": [{"type": "command", "command": f"{sys.executable} {rec}"}]}]
+    hooks = {ev: hook() for ev in ("SessionStart", "UserPromptSubmit", "Stop", "SessionEnd")}
+    hooks["PostToolUse"] = [{"matcher": "Bash", "hooks": hook()[0]["hooks"]}, {"matcher": "Write", "hooks": [
+        {"type": "command", "command": "echo never >> " + str(tmp_path / "unmatched")}]}]
+    (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
+    there.mkdir()
+    me, req = there / "ex-builder.json", there / "ex-builder.request"
+    ask = ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], \"kind\": \"command\", "
+           "\"text\": \"hi\"}, open(sys.argv[3], \"w\"))' %s %s " + str(req) + "; sleep 1.5; cat " + str(there / "ex-builder.answer"))
+    script = [["bash", {"command": f"cat {me}"}],
+              ["bash", {"command": ask % ("r1", "another-session")}],
+              ["bash", {"command": ask % ("r2", f"$(python3 -c 'import json; print(json.load(open(\"{me}\"))[\"sessionId\"])')")}]]
+    shown, stale, busy = pi_run(tmp_path, proj, script, more=("--presence", str(there)))
+    seen = json.loads(shown.split("\n")[0])
+    assert (seen["role"], seen["status"], seen["pid"] != os.getpid(), seen["sessionId"] != "") == \
+        ("ex-builder", "busy", True, True), seen
+    assert "A BUDGET NOTE" in shown, shown                          # a PostToolUse hook's additionalContext reaches pi
+    assert json.loads(stale.split("\n")[0]) == {"id": "r1", "answer": "stale"}, stale
+    assert json.loads(busy.split("\n")[0]) == {"id": "r2", "answer": "busy"}, busy
+    events = [json.loads(line) for line in log.read_text().splitlines()]
+    names = [e["hook_event_name"] for e in events]
+    assert names == ["SessionStart", "UserPromptSubmit", "PostToolUse", "PostToolUse", "PostToolUse", "Stop",
+                     "SessionEnd"], names
+    start, prompt, post, stop, end = events[0], events[1], events[2], events[5], events[6]
+    assert start["source"] == "startup" and start["runner"].startswith("pi 1.") and start["agent_type"] == "ex-builder"
+    assert start["session_id"] == seen["sessionId"] and all(e["session_id"] == seen["sessionId"] for e in events)
+    assert prompt["prompt"] == "go" and (post["tool_name"], post["tool_input"]["command"]) == ("Bash", f"cat {me}")
+    assert stop["last_assistant_message"] == "done" and end["last_assistant_message"] == "done", (stop, end)
+    assert not (tmp_path / "unmatched").exists() and not me.exists() and not req.exists()   # removed at its end

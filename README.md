@@ -35,9 +35,9 @@ that was tested.
 
 A role runs under Claude Code or under pi (`@earendil-works/pi-coding-agent`), chosen per role in the project's config,
 and both runners meet the same guard: Claude Code through its `PreToolUse` hook, pi through `pi_guard.ts`, an extension
-that sends every bash, edit and write call to the same `role_guard.py`. Today a pi role is guarded, lands through the
-same procedure, uses the Board and gets the same shipped skills. pi is being promoted to a first-class runner, with
-the session hooks, liveness, reports and resume that a Claude Code role has today (A role run by pi, below).
+that sends every bash, edit and write call to the same `role_guard.py`. A pi role is guarded, lands through the same
+procedure, uses the Board, gets the same shipped skills, runs the project's session hooks and is on call like a Claude
+Code role; the token report and `--resume` for it are the next piece (A role run by pi, below).
 
 ## What it does
 
@@ -113,8 +113,8 @@ Linux and Windows are not measured. The Python is standard library only.
 
 Not yet on main. The plans are in `notes/`:
 
-- **pi as a first-class runner** (`PLAN-PI-FIRST-CLASS.md`): everything a Claude Code role has today, for a pi role
-  too (A role run by pi, below).
+- **pi as a first-class runner** (`PLAN-PI-FIRST-CLASS.md`), its second piece: the token report and the means from
+  pi's session files, and `--resume` for a pi role (A role run by pi, below).
 - **uv** (`PLAN-UV-SUPPORT.md`): the guard reads `uv` as it reads `git`. A check run as `uv run pytest | tail` is held
   to the same rules as a bare one; `uv add`, `uv lock` and `uv sync` change only the role's own worktree; and `uvx`,
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
@@ -234,7 +234,8 @@ role; without `--write` it says what it would. Every path under the home folder 
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each
 worktree, the ref hook's install (after the pin and the commit: the hook fails closed), each role's start. A pi role
-(`:pi`) has no agent file; its start line runs pi with the pin's `pi_guard.ts`. Its costs: each project keeps its own
+(`:pi`) gets an agent file too, which its start line appends to pi's system prompt; that line, printed by
+`pi_start.py` (the one agents.sh runs), runs pi with the pin's `pi_guard.ts`. Its costs: each project keeps its own
 copy of the shim's helper, which a later run does not replace; a pi role is guarded only when started by its line - a
 bare `pi` runs no hook; settings.json is written back in json's own form (its spacing, and any non-ASCII as `\uXXXX`);
 a relative path is taken from the folder the command runs in; the agent file names no tools, model or brief. With no
@@ -383,8 +384,9 @@ left out.
 Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
 finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
 bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin. Measured on Claude Code 2.1.332 (macOS): every
-end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role
-runs no Claude Code hook: its sessions are not recorded.
+end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role's
+sessions are recorded the same way: its extension runs the project's hooks (A role run by pi, below), the start row
+carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hands the hook.
 
 ### A role on call
 
@@ -487,20 +489,33 @@ project's own `.claude/hooks/role_guard.py`, as Claude Code does, and blocks it 
 runs, and any other tool is blocked. It sets `MISHMERET_ROLE` and `CLAUDE_CODE_AGENT` to the role in each bash call,
 for `land.py` and `board.py`. `agents.sh` starts nothing for a pi role whose extension file is missing.
 
-What a pi role lacks today: the reports and night-run steps that read Claude Code's transcripts (the token report, the
-status line, the keep-alive, the night run's context check, `agents.sh --resume`, which starts a pi role fresh); the
-finish hook (a pi role is cleared and started again by hand); and SendMessage between sessions (it is reached through
-the Board's `send` and `inbox`). A pin older than the commit that brought `runner` refuses a config naming it. Measured
-on macOS only (pi 1.6.0); Linux and Windows are not.
+The start line is `pi_start.py`'s alone (`setup_project.py` prints the same): the agent file's `model` as `--model`
+(pi matches it to a model of its providers: `opus` is Claude Opus on the Anthropic subscription), each of the
+project's `.claude/commands/*.md` as a `--prompt-template` (so `/finish-and-exit` is the project's own), and
+`--presence <state_dir>/pi-sessions`. A pi role is not started while a session under its name runs, under either
+runner, or while the running sessions cannot be read.
 
-pi is being promoted to a first-class runner, so that any role can run under either (notes/PLAN-PI-FIRST-CLASS.md;
-planned, not yet built): the Board's session hooks, the draft check and the finish hook called from `pi_guard.ts`; the
-project's finish commands registered as pi commands; a role's liveness read from a presence file the extension writes,
-in place of `claude agents`; pi's transcripts read for the token report, the closing sentence and `--resume`; a
-provider and model per role; a project with no Claude Code role at all; and two guard keys that let a project replace
-an MCP server with a small script any runner can call - `guard.sensitive_paths`, paths no role may read or write, and
-`guard.scripts`, a script and the roles that may run it. uv's environment reaches pi's shell through the uv plan
-(In progress, above). Until each lands, the list above stands.
+ON CALL LIKE A CLAUDE CODE ROLE (notes/PLAN-PI-FIRST-CLASS.md, piece 1). The extension runs the project's own hooks
+from its `.claude/settings.json` on pi's matching events - SessionStart, UserPromptSubmit, PostToolUse (by its
+matcher), Stop and SessionEnd, with Claude Code's fields and the last assistant message - so the Board records the
+session, the draft check runs, and a hook's added context reaches the model. It writes `<state_dir>/pi-sessions/
+<role>.json` while the session runs (its pid, session, busy or idle, its last line, its context) and removes it at
+the end; `role_sessions.running()` reads it beside `claude agents`, taking only a live pi process started before the
+file was written, so the Board, the page, the watch and the night run see a pi role as they see any other. Nothing is
+typed into a pi role's pane: a script writes a request (`close`, or a command) to `<role>.request`, one at a time, and
+the extension answers it once - sent when the session is idle with an empty editor, else busy, words or stale -
+and the script acts on that answer as on words in Claude Code's prompt. A clear is a close and a fresh start: pi's
+`/new` cannot be sent from a script (measured). A running role is told of a Board message or answer SendMessage
+cannot carry (one whose sender or receiver runs pi) by the watch's ring, once, in words that name the watch, never
+the reviewer. `claude update` runs only when some role is run by Claude Code.
+
+What a pi role lacks: the token report and the means (it is absent from them), and `agents.sh --resume`, which
+starts it fresh - the next piece; the status line and the keep-alive (Claude Code's alone); SendMessage, ListAgents,
+Monitor, the Skill tool and the other tools outside bash, edit, write and read; and any MCP tool, which the extension
+refuses as a tool it does not know. A pin older than the commit that brought `runner` refuses a config naming it.
+Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `guard.sensitive_paths` and
+`guard.scripts` have a plan of their own; uv's environment reaches pi's shell through the uv plan (In progress,
+above).
 
 ### Tests
 

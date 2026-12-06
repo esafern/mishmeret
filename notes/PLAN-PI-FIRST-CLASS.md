@@ -167,6 +167,13 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
   replacing the first (LOW 1); a live pid whose process started after the presence was written, absent (NOTE 1); a
   start refused while a Claude Code session under the role's name runs);
   `tests/test_board.py` (the end row from `last_assistant_message`); `tests/test_setup.py`.
+- AS BUILT: the stub tests above are in `tests/test_pi_piece.py`, not test_sessions.py and test_board.py (one
+  project, one stand-in pi process and one stand-in extension for all of them); the end row's test is there too.
+  test_sessions.py keeps the start line and the condition-18 refusal; test_setup_project.py the printed line. Under
+  pi itself (test_pi_role.py) the requests answered are stale and busy: pi's `-p` has no editor, so sent and words are
+  the measure's (notes/pi-first-class/measured.md). `close_role` was built as agents-lib.sh's `pi_ask`, with
+  agents.sh's `type_to` and the night run's `ask_in` and `close_in` on it. The morning's step 2 (`send_land`,
+  `update_claude`) has no test, for either runner, as before this piece.
 - `README.md` ("A role run by pi").
 
 ## Tests and the case
