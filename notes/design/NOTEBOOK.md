@@ -97,6 +97,12 @@ At start read section 1 alone; the rest by section, on demand.
   (launchctl's writes, crontab -l alone, at and batch), the last piece in mishmeret-builder's order (message #33).
 - no-tmux (no-tmux-2026-12-02.md; Board #6): "circle back later", the same prompt (its item 4). Not built now; the
   answer's conditions wait with it.
+- One reader of the running sessions (pi-first-class-2026-12-06.md, item 1 and condition 1): "4 places read which sess
+  are runn - should be factored into one", in this role's pane on 2026-12-06. Its shape and five conditions:
+  one-live-reader-2026-12-06.md. Recommended as its own piece before pi's first; the turn is not yet the reviewer's
+  word.
+- "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
+  the build waits for the check wrapper's landing.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

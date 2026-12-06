@@ -22,6 +22,15 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
     * **[22:14]** ASKED the reviewer on the Board: #17 pi's provider (recommend C), #18 the first pi piece (A), #19 the uv
       guard now or later (B), #20 the shared venv (A). My first background wait loop passed `--role` to `wait`, which
       takes none: all four waits failed at once, and the loop's own exit 0 hid it; restarted one wait per item.
+    * **[22:16]** Landed as 1ba0675 (rebased onto main 88ef8be). SENT to mishmeret-operator by SendMessage: both paths,
+      the findings, #17-#20 with each recommendation. #45 marked done; the inbox: 0 open.
+    * **[22:23]** THE REVIEWER, in this pane: "4 places read which sess are runn - should be factored into one". Measured
+      the four: `--json` against `--json --all` (9 rows against 24; the extra 15 completed background sessions, one
+      named girsa-architect, `done`), three failure readings, two ways to find `claude`, ~0.1 s a call. role_sessions
+      counts a completed background session as running; latent (girsa-architect's latest is its running session).
+      Written: notes/design/one-live-reader-2026-12-06.md, conditions 1-5; the pi answer's condition 1 points to it.
+    * mishmeret-operator's reply: 1ba0675 pinned; #17-#20 put to the reviewer in its pane; the reviewer's "Both review
+      now" (message #48): mishmeret-verifier checks both plans now.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

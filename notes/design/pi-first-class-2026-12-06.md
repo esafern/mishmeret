@@ -128,9 +128,11 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
 
 ## Conditions
 
-1. One function lists running sessions for both runners; the four `claude agents` readers call it. A test puts a pi
-   presence file in and sees it in due(), the page's Live, role_sessions and role_info. A dead pid, or a live pid that
-   is not pi (a reused pid), counts as absent.
+1. One function lists running sessions for both runners; the four `claude agents` readers call it. DECIDED by the
+   reviewer on 2026-12-06 ("4 places read which sess are runn - should be factored into one"). The shape, and a
+   piece of its own before this one: notes/design/one-live-reader-2026-12-06.md. Here, pi's rows join that function.
+   A test puts a pi presence file in and sees it in due(), the page's Live, role_sessions and role_info. A dead pid,
+   or a live pid that is not pi (a reused pid), counts as absent.
 2. Busy at `agent_start`, idle at `agent_settled` (an `aborted` run included). Nothing is marked or decided at
    `turn_end` or `agent_end`.
 3. The closing sentence is judged by `role_usage.closing` alone: in finish_hook.py, and by whatever reads the presence
