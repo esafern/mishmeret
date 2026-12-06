@@ -19,8 +19,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Mishmeret's own pin: 93798aa (main ed1e149). The Board's server restarted after it (pid 12581).
 - The check wrapper: VERIFIED, LANDED-READY at builder-check-wrapper 11a7996 (the branch at d2c6ae2); LOW 1 (214 of the
   first project's 5,202 taught lines do not parse) to be fixed first (notes/reviews/check-wrapper-2026-12-03.md).
-- Girsa pins fb81b3d (its main tree and 5 worktrees; -web 84ea383). Its move to 93798aa found ready from Mishmeret's
-  side; its steps girsa-operator's. Not sent the target pin.
+- Girsa pins 93798aa (its config read in O07; moved 2026-12-03 - this state had fb81b3d, wrong). Told of the check
+  wrapper's landing 0478db2 (Girsa's #377: its move put to its reviewer - now, after rc22, or not now; 64 commits).
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins 108599f. Its move to 93798aa found ready from
   Mishmeret's side (the widened foreign rule reaches ~/work/rav-shvat-blog, its cost unmeasured); its three steps - the
   pin, `setup_project.py --write` with its first setup's arguments, the two new files committed - are norm-operator's on
@@ -28,7 +28,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - O06's watch bug: mishmeret/board.py:711 `_new_work` ignores the session's end (the log's O06); in message #44, its
   turn not set by the reviewer.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Left as is.
-- Pins made through 84c3f0b. Board: no item of this role open. Messages sent in O07: #44, #45, #46-#49.
+- LANDED: the check wrapper (0478db2) and one live reader (20c487c), each told to girsa-operator. Mishmeret's own
+  pin is still 93798aa: neither runs in this project's own hooks and watch until that pin moves, on the reviewer's word.
+- Pins made through 20c487c. Board: no item of this role open. Messages sent in O07: #44, #45, #46-#49.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 
@@ -56,4 +58,4 @@ no-tmux (#6): HELD. A landing does not wake the operator ("no").
 
 1. At each landing: the new head's pin at once; girsa-operator told what it brings.
 2. A push on the reviewer's word: scan, then by the scanned sha.
-3. With the reviewer: the watch bug's turn; the normalizer's three steps; whether girsa-operator is sent 93798aa.
+3. With the reviewer: the watch bug's turn; the normalizer's three steps.
