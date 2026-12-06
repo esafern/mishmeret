@@ -15,32 +15,29 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40): branch `builder-check-wrapper` from main 93798aa. The case
-  measured (0999561); design taken (#37 d30e22a; #4662). mishmeret-verifier's plan review (5a97bb9) taken in one
-  round; the build cdfcdd5 VERIFIED, LANDED-READY at 11a7996 (#40, review 2bba018; LOW 1: 214 taught lines do not
-  parse; NIT 1-3). HOLD (#41): on the reviewer's word, ask: fix LOW 1 first (back to the verifier once) or land as
-  is; then land --plan, tell both operators.
-- `builder-no-tmux` (3b522c3, over main 1ce1693): notes/PLAN-NO-TMUX.md and M35, not landed, the plan unapproved
-  (Board #6: "refine this more b4 we start"); its M36 and lesson are on main: drop them at its rebase.
+- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40, M41): branch `builder-check-wrapper` from main 93798aa. The
+  build cdfcdd5 VERIFIED, LANDED-READY at 11a7996 (#40, 2bba018); the round on LOW 1, #46's rule and NIT 2:
+  931e97f, SENT mishmeret-verifier 2026-12-06 (once). On its answer: rebase on main, land --plan
+  PLAN-CHECK-WRAPPER, tell mishmeret-operator and girsa-operator (its pin; its briefs' line naming the wrapper).
+- Board #22 (widen the guard to every pipe into head or tail; A keep, recommended): `board.py wait 22` running.
+- `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
+  at its rebase.
 
-## Next, in order (the reviewer's, messages #30-#32, done; #32 places 4-5 by the operator's reading)
+## Next, in order (mishmeret-operator's #49, the reviewer's answers of 2026-12-06; Board #17-#20)
 
-1. (Done: mishmeret-review part 2.)
-2. THE CHECK WRAPPER, now (Girsa's #25; Board #15 A): all three parts - the shipped wrapper (`check LOG -- <command>`),
-   the piped-check refusal naming it with the command filled in and its kin, each refusal logged with a count per
-   role on the Board. Part 2 changes role_guard.py: the guard-measure skill.
-3. THE PUSH SKILLS (#31): the general rules of the first project's operator-push skill (read only) into
-   mishmeret-push-and-pin; #31 lists them.
-4. The Board's `#item-N` links (message #14; a bug): `board.py ask` prints them (board.py:1160), the page follows
-   only `#qa-N` (goToQA, board_server.py:464-469) - open the list holding the item, scroll to its card, at load
-   and on hashchange, a test red without it.
-5. The open-file piece (Board #10 A; #12): a click on a path runs `open -t`, mishmeret-architect's conditions 1-5
-   (notes/design/board-open-file-2026-12-02.md:58-71); the page's look is girsa-ui-steward's.
-6. LAST: the guard's refusal of dangerous `open` forms (notes/design/guard-open-2026-12-02.md, conditions 1-9) WITH
-   condition 7 (launchctl's writes the operator's, reads every role's; crontab only -l; at and batch refused).
-- no-tmux (#6): HELD by the reviewer ("hold no-tmux - budget is low", 12-03); untouched till lifted.
-7. girsa-architect's audit findings 2, 4, 5 (M31) - when, asked of the reviewer. Answered, not planned: the runner
-   adapter; Gemini CLI; reviews in Mishmeret's repo.
+1. The check wrapper landed (above).
+2. ONE LIVE READER, its own small piece: notes/design/one-live-reader-2026-12-06.md (421df20, conditions 1-5) - the
+   four readers of running sessions one function in role_sessions.py; `role_sessions.py --running ROLE`. #47's two
+   watch faults may join it if the reviewer agrees.
+3. PI, two pieces (notes/design/pi-first-class-2026-12-06.md, conditions 1-13): the pi role on call; then the token
+   report and --resume. No package overrides; budget notice only for an Anthropic `model:` (condition 11).
+4. UV, the whole plan, after pi (notes/design/uv-support-2026-12-06.md; #20 A; README.md:119 changes). Conditions
+   1 and 6 held open with the reviewer: told by the operator.
+5. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
+   goToQA, board_server.py:464-469); #10 open -t (notes/design/board-open-file-2026-12-02.md:58-71); the
+   dangerous-open rule (notes/design/guard-open-2026-12-02.md, conditions 1-9, with 7).
+- Turn not set: the watch faults (O06's `_new_work`, board.py:711; #47's `at_shell` and `start_bounded`);
+  girsa-architect's audit findings 2, 4, 5 (M31).
 
 ## Waiting on the reviewer's own word
 
@@ -75,5 +72,3 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - link_skills.py: a crash leaves `.<skill>.<pid>.tmp`, which the ignore line does not cover (mishmeret-verifier).
 - Not measured: pi, the skills on Windows, Linux; the night and morning runs as changed. A `!` command bypasses the
   hook. A required config key cannot be added or renamed (M05).
-
-The session is ready to clear.

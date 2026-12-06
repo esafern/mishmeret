@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
 first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M41. **[2026-12-06, the check wrapper's round (LOW 1, #44; the rule taught, #46)]**
+    * **[22:10]** Started on the brief. Inbox: #44 (the hold lifted; LOW 1 fixed first, back to the verifier once,
+      then the pi and uv plans), #46 (the reviewer's rule with no judgment: never pipe into head or tail; widening the
+      guard mine to measure and put to them), #47 (two watch faults: agents.sh `at_shell` typed a start into a pager in
+      pane %8; `start_bounded` stamps before the start, so a lost start blocks the retry ten minutes - its turn not set).
+      The main clone's copy of this state was older than the worktree's (d2c6ae2): the worktree's is the one read.
+    * The round, built and measured (the plan's "THE ROUND"): rule 45 0/0/0; taught lines not parsed 214 -> 0; g1-g23
+      and w1-w10 RED; the suite 262 passed. My first `taught()` kept the list's word (`do pytest -q $x` parses as an
+      argument): caught by its own test, the word dropped. COMMITTED 931e97f. The four briefs' kept rule changed in
+      the same commit, as #46 asked of "the briefs" - other roles' files; the lane check passed it.
+    * ASKED the reviewer Board #22 (widen the guard to every pipe into head or tail: 77,082 of 195,608 and 2,528 of
+      7,182 newly refused; A keep, recommended). SENT mishmeret-verifier the round (SendMessage).
+    * mishmeret-operator's #49 (SendMessage): the order after the round - one live reader (notes/design/
+      one-live-reader-2026-12-06.md), pi in two pieces, uv after pi, then the old order; the watch faults' turn not set.
+
 M40. **[2026-12-03, the check wrapper (notes/PLAN-CHECK-WRAPPER.md; Girsa's #25, ordered #30)]**
     * **[13:27-13:32]** Branch `builder-check-wrapper` from main 93798aa. THE CASE, measured read-only on both
       projects' transcripts (notes/check-wrapper/count.py, roles.py, their *.out): 1,377 guard refusals, 559 piped
