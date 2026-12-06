@@ -31,7 +31,8 @@
 //   busy from `agent_start`, idle from `agent_settled` and since when, the last message's last line, the context's
 //   size - written whole (a temporary file renamed), removed at `session_shutdown`. role_sessions.running() reads it.
 // - THE SCRIPTS' VERBS (condition 4): DIR/<role>.request, which agents-lib.sh's pi forms write - {id, session,
-//   kind: "command" | "close", text}. Looked at every 500 ms; answered once in DIR/<role>.answer {id, answer}: "sent"
+//   kind: "command" | "close", text}. Looked at every 500 ms; answered once in DIR/<role>.answer.<id> {id, answer} -
+//   its own file, so a second request answered first never replaces it (mishmeret-verifier's LOW 1 on f9ce22e): "sent"
 //   when idle with nothing in the editor (a command sent as typed, a prompt template expanded; a close by
 //   ctx.shutdown()), else "busy" or "words", or "stale" for another session's. Never held: the scripts decide when.
 import { spawnSync } from "node:child_process";
@@ -185,8 +186,10 @@ export default function (pi: any) {
     if (!existsSync(req)) return;
     let r: any;
     try { r = JSON.parse(readFileSync(req, "utf-8")); } catch { return; }   // being written: the next tick reads it
+    // its id names the answer's file: anything but a plain word is dropped, never answered (the writer reads "?")
+    if (typeof r?.id !== "string" || !/^[\w.-]{1,64}$/.test(r.id)) { try { unlinkSync(req); } catch {} return; }
     const answer = (a: string) => {
-      try { writeWhole(join(dir(), `${role()}.answer`), { id: r.id, answer: a }); unlinkSync(req); } catch {}
+      try { writeWhole(join(dir(), `${role()}.answer.${r.id}`), { id: r.id, answer: a }); unlinkSync(req); } catch {}
     };
     if (r.session !== sid) return answer("stale");
     if (!ctx.isIdle()) return answer("busy");

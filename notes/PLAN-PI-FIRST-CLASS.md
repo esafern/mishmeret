@@ -129,7 +129,9 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
      into, and its message waits for its next turn or start, as its finish does today.
    - the ring is a row on the Board's record (role, session, what it rang); `_new_work` serves the start and the ring,
      its mark the later of the session's start row and its last ring row - once per wake and per session, across the
-     watch's restarts. A message rung and not marked done is not rung again, and still holds the role from its idle
+     watch's restarts. (AS BUILT, on mishmeret-verifier's MEDIUM 1 on f9ce22e: a mark at the last ring row passed over
+     every wake before it that was never rung; the mark is the start row alone, and the ring skips each wake a ring
+     row of the session names.) A message rung and not marked done is not rung again, and still holds the role from its idle
      finish, as today (condition 16).
    - it walks every running role of the config, on call or not (condition 17).
    - before a role's runner becomes pi, no Claude Code session under its name runs: the one reader's rows show both
@@ -174,6 +176,12 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
   the measure's (notes/pi-first-class/measured.md). `close_role` was built as agents-lib.sh's `pi_ask`, with
   agents.sh's `type_to` and the night run's `ask_in` and `close_in` on it. The morning's step 2 (`send_land`,
   `update_claude`) has no test, for either runner, as before this piece.
+- THE CODE ROUND on mishmeret-verifier's check of f9ce22e (notes/reviews/pi-first-class-2026-12-06.md): MEDIUM 1, the
+  ring's mark (item 7's AS BUILT); LOW 1, each answer in `<role>.answer.<id>`, its own writer's (an id that is no
+  plain word is dropped unanswered); NIT 1, a pi role's readiness read from its presence at the night run's second
+  ready check too, and the morning's "Type /clear and /exit" said only of Claude Code; NOTE 3, setup_project.py's
+  pi line from pi_start.parts (the project's own skills and --presence), a relative state_dir taken from the tree
+  given. NIT 1 has no test; NOTE 3's setup side is checked by its source text, its parts() by a test.
 - `README.md` ("A role run by pi").
 
 ## Tests and the case

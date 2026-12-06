@@ -28,7 +28,8 @@ SESSION="$MM_SESSION"
 # A ROLE RUN BY PI (the config's `runner: pi`; notes/PLAN-PI-FIRST-CLASS.md, item 4; mishmeret-architect's condition 4):
 # nothing is typed into its pane and nothing is read off pi's screen. A script asks its guard extension instead, through
 # <state_dir>/pi-sessions/<role>.request; the extension takes it only while the session is idle with nothing in its
-# editor, and answers once in <role>.answer: sent, busy, words (the editor holds text), or stale. The script decides
+# editor, and answers once in <role>.answer.<the request's id> - its own file, so two writers never read each other's
+# (mishmeret-verifier's LOW 1 on f9ce22e): sent, busy, words (the editor holds text), or stale. The script decides
 # what to do with any answer but sent, as it does with words in Claude Code's prompt; nothing is ever held for later.
 is_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
 any_claude() {   # success when a role with a pane is run by Claude Code (condition 12: `claude update` only then)
@@ -37,10 +38,10 @@ any_claude() {   # success when a role with a pane is run by Claude Code (condit
 PRESENCE="$MM_STATE_DIR/pi-sessions"
 pi_ask() {   # role close|command [text] -> prints the answer: sent, busy, words, stale; "?" when none came in 10 s, or
              # its session could not be read; "held" when another request stood for 10 s
-  local req="$PRESENCE/$1.request" ans="$PRESENCE/$1.answer" sid id n a
+  local req="$PRESENCE/$1.request" ans sid id n a
   sid=$(role_info "$1" | cut -d' ' -f2)
   [ -n "$sid" ] && [ "$sid" != "-" ] || { echo "?"; return; }
-  id="$$.$RANDOM.$(date +%s)"
+  id="$$.$RANDOM.$(date +%s)"; ans="$PRESENCE/$1.answer.$id"
   mkdir -p "$PRESENCE"
   # ONE REQUEST AT A TIME (mishmeret-verifier's LOW 1 on the plan: the watch's ring and --next's close may meet): created
   # exclusively (noclobber), so a second writer waits for the first to be answered and never replaces it
@@ -63,6 +64,7 @@ print(d.get("answer", "") if d.get("id") == sys.argv[2] else "")' "$ans" "$id" 2
 try:
     if json.load(open(sys.argv[1])).get("id") == sys.argv[2]: os.remove(sys.argv[1])
 except (OSError, ValueError): pass' "$req" "$id" 2>/dev/null
+  rm -f "$ans"   # an answer written since; one written after this line stays behind, read by no one
   echo "?"
 }
 

@@ -231,16 +231,19 @@ def main(argv):
     steps.append((f"{a.operator}'s start", f"cd {tilde(root)} && {start(a.operator)}"))
     # a pi role's line is pi_start.py's, as agents.sh types it (mishmeret-architect's condition 14): its agent file -
     # the project's own where it keeps one, else the one written here - and the project's commands, as its worktree
-    # holds them
-    skills = [os.path.join(pin, "mishmeret", "skills", n) for n in link_skills.taken(cfg)] if linker else []
-    folder = os.path.join(root, ".claude", "commands")
-    commands = sorted(n for n in (os.listdir(folder) if os.path.isdir(folder) else ()) if n.endswith(".md"))
+    # holds them; its skills and presence pi_start.parts' (one list: mishmeret-verifier's NOTE 3 on f9ce22e) - the
+    # shipped ones the pin's, only when the pin links skills; the presence in the main tree's state folder
+    shipped = os.path.join(pin, "mishmeret", "skills")
+    _, commands, skills, presence = pi_start.parts(cfg, root, shipped)
+    skills = [s for s in skills if linker or not s.startswith(shipped + os.sep)]
     for r, w, pi in roles:
         if pi:
             rel = f".claude/agents/{r}.md"
             text = pi_start.read(os.path.join(root, rel)) or made.get(rel)
+            moved = lambda p: os.path.join(w, os.path.relpath(p, root)) if p.startswith(root + os.sep) else p
             line = pi_start.line(r, os.path.join(pin, "mishmeret"), os.path.join(w, rel), text,
-                                 [os.path.join(w, ".claude", "commands", n) for n in commands], skills, show=tilde)
+                                 [moved(c) for c in commands], [moved(s) for s in skills], presence=presence,
+                                 show=tilde)
         steps.append((f"{r}'s start", f"cd {tilde(w)} && " + (line if pi else start(r))))
     print(("\nThen, in your own terminal or the operator's, in order:" if a.write else
            "\nNothing written (--write writes it). Then, in order:"))

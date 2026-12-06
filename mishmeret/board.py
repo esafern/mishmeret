@@ -732,22 +732,30 @@ def role_limit(role):
     return int(mean * role_usage.MEAN_FACTOR) if mean else None
 
 
-def _new_work(role, events, last_start, pi=None):
+def _new_work(role, events, last_start, pi=None, rung=()):
     """What wakes a role that is not running: a message to it not yet acted on, or an answer to an item it asked, written
     after its last start (the record's order) - "message #N", "#N answered" - or None. Work it was started for and left
     is not work again: it stays on its corner (its open messages), never a start each pass.
-    THE RING'S TOO (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-16): the mark is the later of
-    `last_start` and the role's last ring row, so a wake rung once is not rung - nor started for - again; `pi`, the roles
-    run by pi, given: a message counts only when its sender or receiver is one, an answer only when `role` is."""
+    THE RING'S TOO (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-16): `pi`, the roles run by
+    pi, given, a message counts only when its sender or receiver is one, an answer only when `role` is; `rung`, the
+    wakes this session was rung for (its ring rows' `what`), each skipped - and only those: a ring row is never a mark,
+    so a later wake is still rung and work left unacted still starts the role (mishmeret-verifier's MEDIUM 1 on f9ce22e)."""
     open_msgs = {m["msg"] for m in unacted(role, events)}
     asked = {i for i, it in items(events).items() if it["role"] == role}
-    marks = [i for i, e in enumerate(events) if e is last_start or (e.get("type") == "ring" and e.get("role") == role)]
-    mark = marks[-1] if marks else None
-    for e in events[0 if mark is None else mark + 1:]:
+    after = last_start is None
+    for e in events:
+        if e is last_start:
+            after = True
+            continue
+        if not after:
+            continue
+        what = None
         if e.get("type") == "message" and e.get("msg") in open_msgs and (pi is None or role in pi or e.get("role") in pi):
-            return f"message #{e['msg']}"
-        if mark is not None and e.get("type") == "answer" and e.get("id") in asked and (pi is None or role in pi):
-            return f"#{e['id']} answered"
+            what = f"message #{e['msg']}"
+        elif last_start is not None and e.get("type") == "answer" and e.get("id") in asked and (pi is None or role in pi):
+            what = f"#{e['id']} answered"
+        if what and what not in rung:
+            return what
     return None
 
 
@@ -783,7 +791,10 @@ def rings(live=None, events=None):
             continue
         starts = [e for e in session_rows(role, events) if e["event"] == "start"]
         start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), starts[-1] if starts else None)
-        what = _new_work(role, events, start, pi=pi)
+        sid = lv.get("sessionId")
+        rung = {e.get("what") for e in events if e.get("type") == "ring" and e.get("role") == role
+                and e.get("session") == sid}
+        what = _new_work(role, events, start, pi=pi, rung=rung)
         if what:
             how = f"board.py inbox --role {role}" if what.startswith("message") else f"board.py wait {what[1:].split()[0]}"
             out.append((role, what, f"the watch (not the reviewer): {what} for you - {how}"))

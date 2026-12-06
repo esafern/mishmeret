@@ -161,12 +161,17 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
     there.mkdir()
     me, req = there / "ex-builder.json", there / "ex-builder.request"
-    ask = ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], \"kind\": \"command\", "
-           "\"text\": \"hi\"}, open(sys.argv[3], \"w\"))' %s %s " + str(req) + "; sleep 1.5; cat " + str(there / "ex-builder.answer"))
+    ask = lambda rid, sid: ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], "
+                            f"\"kind\": \"command\", \"text\": \"hi\"}}, open(sys.argv[3], \"w\"))' {rid} {sid} {req}; "
+                            f"sleep 1.5; cat {there / ('ex-builder.answer.' + rid)}")
     script = [["bash", {"command": f"cat {me}"}],
-              ["bash", {"command": ask % ("r1", "another-session")}],
-              ["bash", {"command": ask % ("r2", f"$(python3 -c 'import json; print(json.load(open(\"{me}\"))[\"sessionId\"])')")}]]
-    shown, stale, busy = pi_run(tmp_path, proj, script, more=("--presence", str(there)))
+              ["bash", {"command": ask("r1", "another-session")}],
+              ["bash", {"command": ask("r2", f"$(python3 -c 'import json; print(json.load(open(\"{me}\"))[\"sessionId\"])')")}],
+              # an id that is no plain word names no answer file: dropped, never answered
+              ["bash", {"command": ask("..%2Fx", "another-session").replace("cat ", "ls ")}]]
+    shown, stale, busy, odd = pi_run(tmp_path, proj, script, more=("--presence", str(there)))
+    assert "No such file" in odd and sorted(p.name for p in there.iterdir()) == \
+        ["ex-builder.answer.r1", "ex-builder.answer.r2"], (odd, list(there.iterdir()))
     seen = json.loads(shown.split("\n")[0])
     assert (seen["role"], seen["status"], seen["pid"] != os.getpid(), seen["sessionId"] != "") == \
         ("ex-builder", "busy", True, True), seen
@@ -175,9 +180,8 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     assert json.loads(busy.split("\n")[0]) == {"id": "r2", "answer": "busy"}, busy
     events = [json.loads(line) for line in log.read_text().splitlines()]
     names = [e["hook_event_name"] for e in events]
-    assert names == ["SessionStart", "UserPromptSubmit", "PostToolUse", "PostToolUse", "PostToolUse", "Stop",
-                     "SessionEnd"], names
-    start, prompt, post, stop, end = events[0], events[1], events[2], events[5], events[6]
+    assert names == ["SessionStart", "UserPromptSubmit"] + ["PostToolUse"] * 4 + ["Stop", "SessionEnd"], names
+    start, prompt, post, stop, end = events[0], events[1], events[2], events[6], events[7]
     assert start["source"] == "startup" and start["runner"].startswith("pi 1.") and start["agent_type"] == "ex-builder"
     assert start["session_id"] == seen["sessionId"] and all(e["session_id"] == seen["sessionId"] for e in events)
     assert prompt["prompt"] == "go" and (post["tool_name"], post["tool_input"]["command"]) == ("Bash", f"cat {me}")

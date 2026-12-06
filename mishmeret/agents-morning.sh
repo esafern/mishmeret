@@ -403,7 +403,8 @@ if [ "${1:-}" = "--night" ]; then
           # THE PANE'S RECENT HISTORY, ITS WRAPPED LINES JOINED (2026-10-09, the night of 10-08: the builder and the verifier
           # said "ready to clear" and were left open - the phrase had scrolled above the visible pane, or a narrow pane
           # broke it across two lines; the steward wrote "can be cleared")
-          if [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
+          # (a pi role's from its presence, never off its screen: mishmeret-verifier's NIT 1 on f9ce22e)
+          if [ -n "$pane" ] && if is_pi "$r"; then said_ready "$sid"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
             if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
             say "$r: finished and says it is ready to clear - /clear, /exit"
             close_in "$pane" || continue
@@ -578,7 +579,8 @@ for r in $ROLES; do
   elif [ "$was" = "?" ]; then
     echo "         $r: its session before step 2 could not be read (claude agents) - look at its pane"
   elif [ "$now" != "$was" ]; then echo "         $r: finished, and started again in a new session"
-  elif pane=$(pane_of "$r"); [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
+  elif ! is_pi "$r" && pane=$(pane_of "$r") && [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
+    # (Claude Code's alone: a pi role is not read off its screen, nor told Claude Code's commands - NIT 1 on f9ce22e)
     echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"
     echo "           the Stop hook (finish_hook.py), or it could not run agents.sh --next. Type /clear and /exit in its pane, then: bash agents.sh"
   else echo "         $r: still in the session it had - it did not finish; look at its pane"; fi

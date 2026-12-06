@@ -69,9 +69,10 @@ def line(role, pin, agent=None, text=None, commands=(), skills=(), presence=None
     return " ".join(word(x) for x in w) + (" " + word(first) if first else "")
 
 
-def parts(cfg, root):
-    """(agent file, commands, skills, presence) of a project: its config `cfg`, its tree `root`."""
-    import config
+def parts(cfg, root, shipped=None):
+    """(agent file, commands, skills, presence) of a project: its config `cfg`, its tree `root`; `shipped`, the shipped
+    skills' folder (this checkout's, or setup_project.py's pin's - one list for both: mishmeret-verifier's NOTE 3 on
+    f9ce22e). A relative state_dir is taken from `root`."""
     import link_skills
     agent = os.path.join(root, cfg["agent_files"]) if cfg.get("agent_files") else None
     folder = os.path.join(root, ".claude", "commands")
@@ -79,11 +80,12 @@ def parts(cfg, root):
                       if n.endswith(".md"))
     # the shipped skills by their tree, each the config's parts take; the project's own one by one, its mishmeret-*
     # links left out (no skill twice: girsa-verifier's NOTE 2 on notes/PLAN-SHIPPED-SKILLS.md)
-    skills = [os.path.join(link_skills.SKILLS, n) for n in link_skills.taken(cfg)]
+    skills = [os.path.join(shipped or link_skills.SKILLS, n) for n in link_skills.taken(cfg)]
     own = os.path.join(root, ".claude", "skills")
     skills += sorted(os.path.join(own, n) for n in (os.listdir(own) if os.path.isdir(own) else ())
                      if os.path.isdir(os.path.join(own, n)) and not os.path.islink(os.path.join(own, n)))
-    presence = os.path.join(config.expand(cfg["state_dir"]), "pi-sessions") if cfg.get("state_dir") else None
+    sd = cfg.get("state_dir")
+    presence = os.path.join(root, os.path.expanduser(sd), "pi-sessions") if sd else None
     return agent, commands, skills, presence
 
 

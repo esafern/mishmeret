@@ -7,7 +7,7 @@
  ["p6-pi-idle-since-unread", "            return datetime.fromtimestamp(row[\"idleSince\"] / 1000, tz=timezone.utc)", "            return None", "mishmeret/role_usage.py"],
  ["p7-end-from-transcript", "    if isinstance(message, str):\n        said = role_usage.closing(message)", "    if False:\n        said = role_usage.closing(message)", "mishmeret/board_hook.py"],
  ["p8-runner-dropped", "runner=data.get(\"runner\"))", "runner=None)", "mishmeret/board_hook.py"],
- ["p9-ring-not-a-mark", "e is last_start or (e.get(\"type\") == \"ring\" and e.get(\"role\") == role)", "e is last_start", "mishmeret/board.py"],
+ ["p9-rung-not-skipped", "        if what and what not in rung:", "        if what:", "mishmeret/board.py"],
  ["p10-ring-every-message", " and (pi is None or role in pi or e.get(\"role\") in pi):", ":", "mishmeret/board.py"],
  ["p11-ring-pi-answer-dropped", " and e.get(\"id\") in asked and (pi is None or role in pi):", " and e.get(\"id\") in asked and (pi is None or role not in pi):", "mishmeret/board.py"],
  ["p12-medium1-busy-never-idle", "and role_usage.turn_ended(lv.get(\"sessionId\")))", "and False)", "mishmeret/board.py"],
@@ -29,5 +29,10 @@
  ["p28-stale-unchecked", "    if (r.session !== sid) return answer(\"stale\");", "", "mishmeret/pi_guard.ts"],
  ["p29-busy-unchecked", "    if (!ctx.isIdle()) return answer(\"busy\");", "", "mishmeret/pi_guard.ts"],
  ["p30-presence-kept", "    try { if (dir() && role()) unlinkSync(presence()); } catch {}", "", "mishmeret/pi_guard.ts"],
- ["p31-pid-not-pis", "pid: process.pid,", "pid: process.ppid,", "mishmeret/pi_guard.ts"]
+ ["p31-pid-not-pis", "pid: process.pid,", "pid: process.ppid,", "mishmeret/pi_guard.ts"],
+ ["p32-answer-shared", "`${role()}.answer.${r.id}`", "`${role()}.answer`", "mishmeret/pi_guard.ts"],
+ ["p33-any-id-a-file-name", "    if (typeof r?.id !== \"string\" || !/^[\\w.-]{1,64}$/.test(r.id)) { try { unlinkSync(req); } catch {} return; }", "", "mishmeret/pi_guard.ts"],
+ ["p34-rung-in-any-session", "                and e.get(\"session\") == sid}", "                and True}", "mishmeret/board.py"],
+ ["p35-the-ring-row-a-mark-again", "    after = last_start is None\n    for e in events:", "    marks = [i for i, e in enumerate(events) if e is last_start or (e.get(\"type\") == \"ring\" and e.get(\"role\") == role)]\n    after = last_start is None or bool(marks)\n    for e in events[marks[-1] + 1 if marks else 0:]:", "mishmeret/board.py"],
+ ["p36-presence-not-from-the-tree", "    presence = os.path.join(root, os.path.expanduser(sd), \"pi-sessions\") if sd else None", "    presence = os.path.join(os.path.expanduser(sd), \"pi-sessions\") if sd else None", "mishmeret/pi_start.py"]
 ]

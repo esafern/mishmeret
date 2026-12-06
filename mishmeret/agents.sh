@@ -296,7 +296,7 @@ if [ "$MODE" = "--watch" ]; then
   done < "$MM_STATE_DIR/due.txt"
   # THE RING (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-17): a running, idle role is
   # told of a Board message or answer that SendMessage cannot carry - one whose sender or receiver runs pi - once for
-  # each wake (`board.py rings`; the ring row its mark). Typed only in its own pane, into an empty prompt (type_to);
+  # each wake (`board.py rings`; a ring row names the wake it rang, skipped in that session). Typed only in its own pane, into an empty prompt (type_to);
   # not typed, the next pass looks again. A role outside its pane gets it at its next turn or start.
   role=""
   "$PY" "$HERE/board.py" rings > "$MM_STATE_DIR/rings.txt" 2>> "$MM_STATE_DIR/next.log" || { say "the watch: board.py rings failed"; exit 0; }

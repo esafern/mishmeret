@@ -81,7 +81,7 @@ def at(minutes_ago):
 
 class Responder(threading.Thread):
     """The guard extension's side of a request (pi_guard.ts's take): each request in DIR/<role>.request answered once in
-    DIR/<role>.answer - `answer(request)` its word (None: no answer), `then(request, word)` after it."""
+    DIR/<role>.answer.<its id> - `answer(request)` its word (None: no answer), `then(request, word)` after it."""
     def __init__(self, proj, answer="sent", then=None, delay=0.0, role=PI_ROLE):
         super().__init__(daemon=True)
         self.dir, self.role, self.answer, self.then, self.delay = proj / "state" / "pi-sessions", role, answer, then, delay
@@ -103,7 +103,7 @@ class Responder(threading.Thread):
                 if word is not None:
                     tmp = self.dir / f".answer.{r['id']}"
                     tmp.write_text(json.dumps({"id": r["id"], "answer": word}), encoding="utf-8")
-                    os.replace(tmp, self.dir / f"{self.role}.answer")
+                    os.replace(tmp, self.dir / f"{self.role}.answer.{r['id']}")
                     req.unlink()
                     if self.then:
                         self.then(r, word)
@@ -227,6 +227,43 @@ def test_an_answer_to_a_pi_roles_item_is_rung(proj):
                                                f"the watch (not the reviewer): #{n} answered for you - board.py wait {n}")]
 
 
+def test_a_ring_passes_over_no_wake_it_did_not_ring(proj):
+    """mishmeret-verifier's MEDIUM 1 on f9ce22e, its probe A: a ring row was the mark, so of two answers between passes
+    the second was never rung. Now each wake is rung once in its session, the others still due."""
+    bd = load("board")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1"})
+    one, two = (bd.ask(PI_ROLE, f"Question {k}", "Body.")["id"] for k in (1, 2))
+    bd.answer(one, "A")
+    bd.answer(two, "B")
+    assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE)])] == [f"#{one} answered"]
+    bd.ring_event(PI_ROLE, "s1", f"#{one} answered")
+    assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE)])] == [f"#{two} answered"]
+    bd.ring_event(PI_ROLE, "s1", f"#{two} answered")
+    assert bd.rings(live=[live(PI_ROLE)]) == []
+    assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE, sid="s2")])] == [f"#{one} answered"]   # another session's
+
+
+def test_a_ring_row_never_stops_a_start_for_work_left_unacted(proj):
+    """Its probe B: ex-operator (Claude Code, on call) left message #1 - between two Claude Code roles, never rung -
+    unacted in a session where it was rung for a pi role's #2. Its session ended, it is due a start for message #1,
+    as on main; the ring row changes nothing in due()."""
+    cfg = json.loads((proj / ".claude" / "mishmeret.json").read_text())
+    for r in cfg["roles"]:
+        if r["name"] == "ex-operator":
+            r["on_call"] = {"idle": 60}
+    (proj / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
+    bd = load("board")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1"},
+               {"type": "message", "msg": 1, "ts": at(20), "role": "ex-builder", "to": "ex-operator", "text": "cc"},
+               {"type": "message", "msg": 2, "ts": at(10), "role": PI_ROLE, "to": "ex-operator", "text": "pi"},
+               {"type": "session", "event": "end", "ts": at(1), "role": "ex-operator", "session": "o1",
+                "said": None, "last": "stopped"})
+    before = [d for d in bd.due(live=[]) if d[0] == "ex-operator"]
+    bd.ring_event("ex-operator", "o1", "message #2")
+    assert before == [("ex-operator", "start", "message #1")]
+    assert [d for d in bd.due(live=[]) if d[0] == "ex-operator"] == before
+
+
 def test_a_pi_roles_message_rings_an_idle_claude_code_role_and_two_claude_code_roles_keep_sendmessage(proj):
     bd = load("board")
     (proj / "tx" / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
@@ -258,6 +295,34 @@ def test_one_request_at_a_time_a_second_writer_waits_and_never_replaces_the_firs
     assert (one, two.stdout) == ("sent\n", "sent\n"), (one, two.stdout, two.stderr)
     assert [(r["kind"], r["text"]) for r in ext.seen] == [("command", "first"), ("close", "")], ext.seen
     assert {r["session"] for r in ext.seen} == {"s1"}
+
+
+def test_a_second_request_answered_before_the_first_writer_reads_never_takes_its_answer(proj, fake_pi, tmp_path):
+    """mishmeret-verifier's LOW 1 on f9ce22e: both writers read one <role>.answer, so a second request answered before
+    the first writer looked replaced the first one's answer (2 of 30 with the real extension: the first printed "?").
+    Here the order is made certain: the first writer's `sleep` (2 s) marks when it has looked once and found nothing;
+    only then is its request answered; the second request, made meanwhile, is answered at once - before the first
+    writer looks again. Each answer is in its own file, read by its own writer, none left."""
+    presence(proj, fake_pi.pid)
+    slow, looked = tmp_path / "slow", tmp_path / "first-looked"
+    slow.mkdir()
+    (slow / "sleep").write_text(f"#!/bin/sh\ntouch '{looked}'\nexec /bin/sleep 2\n", encoding="utf-8")
+    (slow / "sleep").chmod(0o755)
+
+    def answer(r):
+        while r["text"] == "first" and not looked.exists():
+            time.sleep(0.02)
+        return "sent"
+    with Responder(proj, answer=answer) as ext:
+        p1 = subprocess.Popen(["bash", "-c", f'. "{PKG}/agents-lib.sh"; pi_ask {PI_ROLE} command first'],
+                              stdout=subprocess.PIPE, text=True,
+                              env=dict(os.environ, PATH=f"{slow}{os.pathsep}{os.environ['PATH']}"))
+        time.sleep(0.2)
+        two = bash(proj, f"pi_ask {PI_ROLE} close")
+        one = p1.communicate(timeout=60)[0]          # the old shared file: "?" after its 20 looks, about 42 s
+    assert [r["kind"] for r in ext.seen] == ["command", "close"], ext.seen
+    assert (one, two.stdout) == ("sent\n", "sent\n"), (one, two.stdout, two.stderr)
+    assert list((proj / "state" / "pi-sessions").glob(f"{PI_ROLE}.answer*")) == []
 
 
 def test_a_request_with_no_answer_is_taken_back(proj, fake_pi):
@@ -365,6 +430,24 @@ def test_the_night_run_closes_a_pi_role_through_its_extension(proj, fake_pi):
     assert f"{PI_ROLE}: its last message says it is ready to clear" in log, log
     assert f"{PI_ROLE}: not running - closed by this run (cleared, then /exit)" in log, log
     assert not typed.exists(), typed.read_text()
+
+
+def test_one_list_of_a_pi_lines_parts_for_agents_sh_and_setup(tmp_path):
+    """mishmeret-verifier's NOTE 3 on f9ce22e: setup_project.py built its pi line from the shipped skills alone, with no
+    presence; agents.sh's (pi_start.parts) adds the project's own skills and --presence. Now both take parts(): the
+    shipped skills from the folder given (setup's pin), the project's own (not its mishmeret-* links), the presence from
+    a relative state_dir under the tree given - not the config's root, which setup does not run in."""
+    import pi_start
+    root = tmp_path / "proj"
+    (root / ".claude" / "skills" / "ours").mkdir(parents=True)
+    os.symlink(tmp_path, root / ".claude" / "skills" / "mishmeret-linked")
+    cfg = project_config(root, state_dir="scratch/state")
+    _, _, skills, presence = pi_start.parts(cfg, str(root), "/pin/mishmeret/skills")
+    shipped = [s for s in skills if s.startswith("/pin/mishmeret/skills/")]
+    assert shipped and skills == shipped + [str(root / ".claude" / "skills" / "ours")], skills
+    assert presence == str(root / "scratch" / "state" / "pi-sessions")
+    setup = open(os.path.join(PKG, "setup_project.py"), encoding="utf-8").read()
+    assert "pi_start.parts(cfg, root, shipped)" in setup and "presence=presence" in setup
 
 
 @pytest.mark.parametrize("all_pi", [False, True])
