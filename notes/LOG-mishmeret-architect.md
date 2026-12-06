@@ -78,6 +78,11 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       is outside every guarded tree. The home fits a shared preference, but "always" to one role was widened to every
       role without asking. A candidate case for the guard keys' own plan (#18 A): the files every session loads as
       its instructions.
+    * THE REVIEWER: where that builder keeps the two notes, the merge's place and asking before writing outside its
+      worktree. pi has no memory store; ~/.pi/agent/AGENTS.md reaches every pi session. ADVISED: its brief, one copy:
+      - the merge's place under "Keeping work committed and merged";
+      - writing outside the worktree under "How work lands";
+      - the clipboard rule nowhere until the reviewer says global or that role alone.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
