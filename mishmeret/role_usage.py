@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
@@ -34,6 +34,15 @@ def transcript(session_id):
     2026-10-26, LOW 3)."""
     path = os.path.join(project_dir(), f"{os.path.basename(str(session_id))}.jsonl") if session_id else None
     return path if path and os.path.exists(path) else None
+
+
+def _pi(session_id):
+    """The running pi session's presence row (role_sessions.pi_row), or None - not pi's, not running, or not read."""
+    import role_sessions
+    try:
+        return role_sessions.pi_row(session_id)
+    except role_sessions.Unreadable:
+        return None
 
 
 def tail_records(path, nbytes):
@@ -145,10 +154,12 @@ def turn_ended(session_id, tail=256 * 1024):
     record (`turn_duration`), with no prompt or answer after it - else False, unknown included (A WRONG VALUE IS
     WORSE THAN A "?"). `claude
     agents` calls a session busy while a background task of its own runs (a `board.py wait`, a watcher loop), though its
-    turn has ended (the reviewer, 2026-10-26: "ui says working in the title bar but idle in the body")."""
+    turn has ended (the reviewer, 2026-10-26: "ui says working in the title bar but idle in the body"). A session run by
+    pi has no such transcript: its presence says (notes/PLAN-PI-FIRST-CLASS.md, item 3)."""
     path = transcript(session_id)
     if not path:
-        return False
+        row = _pi(session_id)
+        return bool(row) and row.get("status") == "idle"
     for rec in tail_records(path, tail):
         if rec.get("type") in ("user", "assistant"):
             return False
@@ -187,9 +198,13 @@ def is_ping(text):
 
 def last_work_end(session_id, tail=4 * 1024 * 1024):
     """When the session's last turn that was not a KEEPALIVE's answer ended, as an aware datetime - the finish clock
-    (girsa-verifier's MEDIUM 1 on the plan: a ping's turn had restarted it) - or None: in a turn now, or not read."""
+    (girsa-verifier's MEDIUM 1 on the plan: a ping's turn had restarted it) - or None: in a turn now, or not read. A
+    session run by pi: when its presence turned idle (pi_guard.ts; no keep-alive reaches it, so every turn is work)."""
     path = transcript(session_id)
     if not path:
+        row = _pi(session_id)
+        if row and row.get("status") == "idle" and isinstance(row.get("idleSince"), (int, float)):
+            return datetime.fromtimestamp(row["idleSince"] / 1000, tz=timezone.utc)
         return None
     end = None
     for rec in tail_records(path, tail):

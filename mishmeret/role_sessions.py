@@ -67,12 +67,75 @@ AGENTS_TIMEOUT = 15     # seconds; one call takes about 0.1 s
 
 
 class Unreadable(RuntimeError):
-    """`claude agents --json` could not be run or read."""
+    """`claude agents --json`, or a pi role's presence, could not be run or read."""
+
+
+# A ROLE RUN BY PI IS ONE OF THEM (notes/PLAN-PI-FIRST-CLASS.md, item 3; mishmeret-architect's condition 1): pi_guard.ts
+# writes <state_dir>/pi-sessions/<role>.json while its session runs - its pid, session id and file, busy or idle, idle
+# since, its last line, its context - and removes it at the session's end. A file whose pid is gone, is not pi, or is a
+# process started after the file was first written (another pi on a reused pid: mishmeret-verifier's NOTE 1) is no
+# session. Its row has `claude agents`' keys, `kind` "pi", so every reader reads a pi role unchanged.
+def presence_dir():
+    """The folder pi roles' presence files are in, or None: the config has no state_dir (no sessions part)."""
+    import config
+    try:
+        cfg = config.load()
+    except config.ConfigError as e:
+        raise Unreadable(f"pi's presence: the config: {e}") from e
+    return os.path.join(config.expand(cfg["state_dir"]), "pi-sessions") if cfg.get("state_dir") else None
+
+
+def _pi_alive(pid, started):
+    """True when `pid` is a pi process that was running by `started` (ms since the epoch)."""
+    try:
+        r = subprocess.run(["ps", "-o", "lstart=", "-o", "comm=", "-p", str(int(pid))], capture_output=True, text=True,
+                           timeout=5, env=dict(os.environ, LC_ALL="C"))
+        words = r.stdout.split()
+        if r.returncode or len(words) < 6 or os.path.basename(words[5]) != "pi":
+            return False
+        began = time.mktime(time.strptime(" ".join(words[:5]), "%a %b %d %H:%M:%S %Y"))
+        return began <= float(started) / 1000 + 1          # lstart is to the second
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        return False
+
+
+def pi_rows():
+    """A row for each pi session running now. Raises Unreadable when the folder or a file in it cannot be read."""
+    folder = presence_dir()
+    if not folder or not os.path.isdir(folder):
+        return []
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".json"))
+    except OSError as e:
+        raise Unreadable(f"pi's presence: {e}") from e
+    rows = []
+    for name in names:
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                p = json.load(fh)
+        except FileNotFoundError:
+            continue                                          # its session ended since the folder was listed
+        except (OSError, ValueError) as e:
+            raise Unreadable(f"pi's presence {name}: {type(e).__name__}: {e}") from e
+        if isinstance(p, dict) and p.get("role") and _pi_alive(p.get("pid"), p.get("started")):
+            rows.append({"name": p["role"], "sessionId": p.get("sessionId"), "pid": p.get("pid"),
+                         "status": p.get("status"), "kind": "pi", "idleSince": p.get("idleSince"),
+                         "last": p.get("last"), "context": p.get("context"), "file": p.get("file")})
+    return rows
+
+
+def pi_row(session_id):
+    """The running pi session `session_id`'s row, or None (not pi's, or not running)."""
+    return next((r for r in pi_rows() if session_id and r.get("sessionId") == session_id), None)
 
 
 def running():
-    """The sessions running now, `claude agents --json`'s rows (each a dict: name, sessionId, pid, status, kind ...).
-    Raises Unreadable when the list cannot be read."""
+    """The sessions running now, `claude agents --json`'s rows (each a dict: name, sessionId, pid, status, kind ...)
+    and a pi role's (pi_rows). Raises Unreadable when either cannot be read."""
+    return _claude_rows() + pi_rows()
+
+
+def _claude_rows():
     exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     try:
         r = subprocess.run([exe, "agents", "--json"], capture_output=True, text=True, timeout=AGENTS_TIMEOUT,

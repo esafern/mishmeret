@@ -1167,7 +1167,8 @@ def _agents_calls(text, kind):
 
 
 def test_every_reader_of_the_running_sessions_calls_the_one_function():
-    """Condition 1: one `claude agents` call in mishmeret/, role_sessions.running's - a test that names every other
+    """Condition 1: one `claude agents` call in mishmeret/, role_sessions.running's (its Claude Code half, _claude_rows,
+    since a pi role's rows joined it: notes/PLAN-PI-FIRST-CLASS.md, item 3) - a test that names every other
     (mishmeret-verifier's LOW 3 on the plan: the forms it missed, each shown found below)."""
     import role_sessions
     found = []
@@ -1179,9 +1180,10 @@ def test_every_reader_of_the_running_sessions_calls_the_one_function():
                     lines = _agents_calls(fh.read(), "py" if name.endswith(".py") else "sh")
                 found += [(os.path.relpath(path, PKG), i) for i in lines]
     import inspect
-    src, first = inspect.getsourcelines(role_sessions.running)
+    src, first = inspect.getsourcelines(role_sessions._claude_rows)
     inside = range(first, first + len(src))
     assert found and all(p == "role_sessions.py" and i in inside for p, i in found), found
+    assert "_claude_rows() + pi_rows()" in inspect.getsource(role_sessions.running)       # the one reader holds both
     # the search sees a call in each form (the old role_info's and keepalive_due's, and the review's)
     for py in ('subprocess.run(["claude", "agents", "--json", "--all"])', 'subprocess.run("claude agents --json".split())',
                'subprocess.run("claude agents --json", shell=True)', 'subprocess.run(["claude", "agents"])',

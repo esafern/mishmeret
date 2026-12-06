@@ -59,11 +59,19 @@ def session(data, sid, event):
     role = data.get("agent_type")
     if event == "SessionStart":
         board.session_event(role, "start", sid, source=data.get("source"), woken=os.environ.get("MISHMERET_WOKEN") or None,
-                            limit=board.role_limit(role))    # step 2: the watch and the page read this one number
+                            limit=board.role_limit(role),    # step 2: the watch and the page read this one number
+                            runner=data.get("runner"))       # a role run by pi: "pi <version>" (pi_guard.ts)
         return
-    path = data.get("transcript_path")
-    said = role_usage.said_closing(path) if path and os.path.exists(path) else None
-    words = "" if said or not path else role_usage.last_words(path)
+    # A ROLE RUN BY PI HANDS OVER ITS LAST MESSAGE (pi_guard.ts; mishmeret-verifier's MEDIUM 4 on the pi plan: its
+    # session file is not Claude Code's, and read as one it gave "no sentence, no words" for every end) - judged by the
+    # same rule; Claude Code's end is read from its transcript, as before
+    path, message = data.get("transcript_path"), data.get("last_assistant_message")
+    if isinstance(message, str):
+        said = role_usage.closing(message)
+        words = "" if said else message.strip()
+    else:
+        said = role_usage.said_closing(path) if path and os.path.exists(path) else None
+        words = "" if said or not path else role_usage.last_words(path)
     last = words[-board.LAST_WORDS:]
     # from a word's start (girsa-verifier's NIT 1 on 9b93924): a cut inside a word drops that word's end; a cut on a
     # word's first letter, or on the space after a word (its NIT 2 on a065191), keeps the next word whole
