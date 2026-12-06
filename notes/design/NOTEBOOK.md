@@ -93,6 +93,11 @@ At start read section 1 alone; the rest by section, on demand.
   clone's venv by links, and uv writes through them (measured). The env from settings.json alone; `uv run` unwrapped
   in `_words`; installs judged as a job or not at all; the lock check a project test. Conditions 1-7; Board #19 (now
   or later), #20 (the shared venv).
+- notes/design/one-live-reader-2026-12-06.md - the reviewer's decision, given its shape (conditions 1-5). Then
+  mishmeret-builder's question on its plan (e2d1a94): should agents.sh refuse to start when the list cannot be read?
+  Yes. Condition 3 meant it: the start cannot confirm the reviewer's "never started again" rule. Every mode reading
+  the last sessions stops before it types or kills (condition 6). A pi-only project never reads `claude agents`
+  (condition 7).
 
 ## 3. The reviewer's decisions on its advice
 

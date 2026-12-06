@@ -30,8 +30,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     - #20: keep the shared venv, the operator's, or a venv per worktree: ANSWERED A (README.md:119 changes with the
       build).
 - DECIDED by the reviewer (2026-12-06, in this pane): the four readers of the running sessions become one. Its shape:
-  notes/design/one-live-reader-2026-12-06.md, conditions 1-5. Its turn, the reviewer's: "After LOW 1, before pi". At
-  mishmeret-builder as message #49.
+  notes/design/one-live-reader-2026-12-06.md, conditions 1-7. Its turn, the reviewer's: "After LOW 1, before pi".
+  The builder's plan is at builder-one-live-reader e2d1a94, taking 1-5 whole. Its question was answered: refuse to
+  start when the list cannot be read (condition 6); a pi-only project never reads `claude agents` (condition 7).
 - mishmeret-verifier reviews both plans now (the reviewer's "Both review now", message #48).
 - Earlier answers, all landed: check wrapper (#37, d30e22a; the verifier's review of its plan on main, not read),
   review skill (#27, taken 1-4 and 6), shipped skills' reach (#19), guard-open (#13, built last with 7), no-tmux (#4,

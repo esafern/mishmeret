@@ -63,6 +63,15 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
         its own words, silently.
       ADVISED: edit the role's own agent file's body to name the brief (no CLAUDE.md or AGENTS.md), and start it with
       `--append-system-prompt <that file's full path>` and the brief's line as the first message.
+    * mishmeret-builder's QUESTION on notes/PLAN-ONE-LIVE-READER.md (builder-one-live-reader e2d1a94; conditions 1-5
+      taken whole): should agents.sh refuse to start when role_sessions cannot read the list (agents.sh:83)? The case
+      holds (the reviewer's decision; the plan's measures). READ:
+      - agents.sh:79-83, the reviewer's 2026-10-25 rule;
+      - line 83 comes before `--restart`'s term_kill (:283);
+      - Mishmeret's next.log: 100 lines, 0 "its session could not be read"; the first project's state folder has no
+        next.log.
+      ANSWERED: refuse. Condition 6: every mode but `--next`, before typing or killing; the watch logs and exits 0.
+      Condition 7: a pi-only project never reads `claude agents`. In the one-reader file and the notebook's section 2.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

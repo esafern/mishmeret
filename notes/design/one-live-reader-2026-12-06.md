@@ -59,6 +59,38 @@ What has drifted:
 4. The busy correction and the kind filter stay with the callers that apply them now. `due()` keeps the raw status.
 5. The tests use the stub `claude` tests/conftest.py already puts first on PATH.
 
+## The builder's question: agents.sh's start when the list cannot be read
+
+mishmeret-builder's question on notes/PLAN-ONE-LIVE-READER.md (branch builder-one-live-reader, e2d1a94). The plan's
+case holds: the reviewer's decision, and the drift measured again in the plan. The question:
+- agents.sh reads each role's last session through `role_sessions.py ROLES` (agents.sh:83).
+- With the list unreadable, it still warns and counts none running, and starts every role.
+- That includes one running outside tmux.
+Should it refuse instead?
+
+YES, REFUSE. This is condition 3's own consequence, not a change beyond it. Condition 3 said none reads the failure
+as nobody running "without saying so". agents.sh is told, and still acts on "none".
+- The rule it serves is the reviewer's (agents.sh:79-81, 2026-10-25): "A ROLE WHOSE SESSION IS RUNNING ELSEWHERE IS
+  NEVER STARTED AGAIN, in any mode". An unreadable list cannot show that a role is not running elsewhere. A WRONG
+  VALUE IS WORSE THAN A "?"; THE CALLER DECIDES WHAT FAILURE MEANS, and for a start it means "do not start".
+- The cost on the record is small. Mishmeret's next.log (100 lines) holds no "its session could not be read". The
+  first project's state folder has no next.log. A refusal costs a second `bash agents.sh`. A role started twice
+  costs two sessions writing one worktree.
+- The order is already safe. Line 83 runs before `--restart`'s `term_kill` (agents.sh:283), so a refusal never leaves
+  the session killed and nothing started.
+
+## Conditions, added
+
+6. Every agents.sh mode that reads the last sessions stops when they cannot be read, before it types or kills
+   anything: the plain start, `--restart`, `--resume`, a role by name (the page's Start) and `--watch`.
+   - The terminal's modes say why on stderr and exit 1.
+   - The watch says it in next.log and exits 0, as its other stand-downs do (agents.sh:219-220).
+   - `--next` reads none and is unchanged.
+   - Tests use a failing stub `claude`. `bash agents.sh` and `bash agents.sh ROLE` exit 1 with the sentence, with
+     nothing typed. `--restart` leaves the session running. The watch writes its line and types nothing.
+7. For the pi piece: with no Claude Code role in the config, `claude agents` is not read at all. So a project run by
+   pi alone is never "unreadable" for a `claude` it does not use.
+
 ## Its turn
 
 Recommended: its own small piece, built before pi's first piece (which adds pi's rows to it), and after the check
