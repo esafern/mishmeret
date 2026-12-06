@@ -16,6 +16,11 @@ M42. **[2026-12-06, one reader of the running sessions (notes/PLAN-ONE-LIVE-READ
       (the exit status unread) read GREEN once the watch test no longer checked the message: a stub printing `[]` and
       exiting 1 added. The enumeration test matched the new sentence in agents.sh: quoted words cut. r1-r12 RED, the
       suite 262 passed. COMMITTED 072aeb6; told mishmeret-verifier, which was reading e2d1a94.
+    * **[-23:23]** mishmeret-verifier's plan review (f174f85): READY ONCE REVISED, LOW 1-4, NIT 1-2 - all taken (the
+      plan's head). My first AST search hit role_guard's os.path.join(..., "agents", ...): narrowed to an argument
+      list's second word. The night test's first count took the config's six roles; the night works five (ex-demo-
+      operator has no pane). r1-r17 RED, the suite 267 passed. COMMITTED a21042f; SENT mishmeret-verifier the build's
+      check. Its uv review (93b5829, NOT READY, MEDIUM 1-3) read, for the uv piece.
 
 M41. **[2026-12-06, the check wrapper's round (LOW 1, #44; the rule taught, #46)]**
     * **[22:10]** Started on the brief. Inbox: #44 (the hold lifted; LOW 1 fixed first, back to the verifier once,
