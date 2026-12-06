@@ -45,6 +45,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Board #17-#20: each answer goes to mishmeret-operator (and the builder, through it) with the conditions it changes.
 - no-tmux's turn ("circle back later").
+- Board #26: may the builder change this role's brief in pi piece 1 (A, recommended) or does the reviewer (B). Waited
+  on by a background `board.py wait 26`. On the answer, tell mishmeret-builder the item number; it quotes the words
+  in `--because`.
 
 ## Next
 
