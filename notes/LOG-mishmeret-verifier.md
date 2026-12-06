@@ -3,6 +3,13 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V37.** 2026-12-06 23:17 - the uv plan's review, once (notes/PLAN-UV-SUPPORT.md, 1419fc6; message #48): NOT
+  READY, MEDIUM 1-3, LOW 1, NIT 1, NOTE 1 (notes/reviews/uv-support-2026-12-06.md). None of its three cases is on the
+  record: `uv run` 0, no duplicate `.venv`, and 0 of 3 dependency commits with a stale lock. The case is the
+  reviewer's #19 A, build it after pi. The plan goes against #20 A (the operator's main-clone writes refused) and #21 A
+  (MM_UV_ENV, uvEnv(), the lock gate). My read reached "not to build" before the architect's note led me to #19 A on
+  the Board; the verdict follows #19 A. Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V36.** 2026-12-06 23:12 - the one-live-reader plan's review, once (mishmeret-builder's REQUEST, `builder-one-live-reader`
   e2d1a94; moved to 072aeb6 mid-review with the architect's condition 6, so both were read and the verdict is on
   072aeb6): READY ONCE REVISED, LOW 1-4 and NIT 1-2 (notes/reviews/one-live-reader-2026-12-06.md). LOW 1, LOW 3 and
