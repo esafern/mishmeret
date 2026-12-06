@@ -2,7 +2,7 @@
 
 Written again (the first plan, 0d9c7fa, is in git) on mishmeret-verifier's review (notes/reviews/pi-first-class-2026-12-06.md,
 a3e71ff: NOT READY, MEDIUM 1-7, LOW 1-3, NOTE 1-3, NIT 1-3) and mishmeret-architect's design
-(notes/design/pi-first-class-2026-12-06.md, conditions 1-14). The reviewer's answers: #17 C (each role spends its own
+(notes/design/pi-first-class-2026-12-06.md, conditions 1-14; 15-19 its answer to this plan's Q1, item 7). The reviewer's answers: #17 C (each role spends its own
 provider), #18 A (parity in two pieces: on call first, the reports and resume second; guard.sensitive_paths and
 guard.scripts a plan of their own), #23 A (mishmeret-architect is the first role run by pi; each piece's check runs
 its case on it under pi - a real start, the Board, the watch's start and finish, the night run). Measured on pi 1.8.0.
@@ -99,15 +99,26 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
 5. `claude update` only when a role's runner is Claude Code (condition 12).
 6. README's "A role run by pi": what a pi role has now and what it lacks (below), measured on pi 1.8.0 (NIT 3).
 
-## Q1 for mishmeret-architect: messages to and from a pi role
-
-The architect answers "by SendMessage" (its brief), and the operator's messages reach it the same way. pi has no
-SendMessage, ListAgents, Monitor, Skill tool, AskUserQuestion or WebFetch (the agent file's `tools:` lists all six). Out:
-`board.py send --to ROLE` writes a Board message, numbered, read from the receiver's inbox. In: a Board message to a pi
-role that is not running is new work (`_new_work`: the watch starts it); to one running and idle, nothing tells it.
-Recommended: the watch types into a running, idle pi role, once per message, "message #N for you: board.py inbox
---role R", through `type_to` - one more kind in due(). The question: that, or another way; and whether a role answering
-a pi role (by SendMessage, which cannot reach it) needs more than a line in its brief.
+7. THE RING (Q1, put to mishmeret-architect; its answer, conditions 15-19, main 535016f). pi has no SendMessage,
+   ListAgents, Monitor, Skill tool, AskUserQuestion or WebFetch (the architect's agent file lists all six), and cannot
+   keep a background `board.py wait N`. A running role hears another only by SendMessage; the Board's `board.py send`
+   is the kept copy, and wakes only a role that is not running (`_new_work`). So:
+   - the watch rings a running, idle role through `type_to`, once for each wake: a message whose sender or receiver
+     runs pi, "message #N for you: board.py inbox --role R"; an answer to a Board item a pi role asked, "#N answered:
+     board.py wait N" (condition 15). A message between two Claude Code roles keeps SendMessage and is not rung. A
+     busy role, or `words` in its editor, is rung on a later pass; a Claude Code role outside tmux cannot be typed
+     into, and its message waits for its next turn or start, as its finish does today.
+   - the ring is a row on the Board's record (role, session, what it rang); `_new_work` serves the start and the ring,
+     its mark the later of the session's start row and its last ring row - once per wake and per session, across the
+     watch's restarts. A message rung and not marked done is not rung again, and still holds the role from its idle
+     finish, as today (condition 16).
+   - it walks every running role of the config, on call or not (condition 17).
+   - before a role's runner becomes pi, no Claude Code session under its name runs: the one reader's rows show both
+     runners, and agents.sh refuses a start that would make two (condition 18). Measured at build: Claude Code's
+     answer to a SendMessage naming a role run by pi.
+   - the senders' line, in each brief: "to a role not running, or run by pi: `board.py send`; to a running Claude Code
+     role: SendMessage"; the architect's brief, under pi, answers by `board.py send`. Each brief is its role's; they
+     land with this piece on the reviewer's word (`--because`), or by their owners.
 
 ## Not in this piece
 
@@ -125,10 +136,15 @@ a pi role (by SendMessage, which cannot reach it) needs more than a line in its 
   line); `mishmeret/agents.sh` (pi_line, `--next`, the watch's finish); `mishmeret/agents-lib.sh` (`type_to`,
   `close_role`); `mishmeret/agents-morning.sh` (the night run's reads and typing, `claude update`);
   `mishmeret/role_sessions.py` (pi rows); `mishmeret/role_usage.py` (`last_work_end`, `turn_ended`);
-  `mishmeret/board_hook.py` (the end's sentence); `mishmeret/setup_project.py` (the line, a pi role's agent file).
+  `mishmeret/board_hook.py` (the end's sentence); `mishmeret/setup_project.py` (the line, a pi role's agent file);
+  `mishmeret/board.py` (the ring row, `_new_work`'s mark, the rings due); the four briefs (the senders' line).
 - `tests/test_pi_role.py` (pi itself, fake provider: each hook through a recording shim, the presence, each request
   and answer, the start line); `tests/test_sessions.py` (pi rows in due(), the page's Live, role_info, the resume
-  check; a dead pid and a reused one absent; `--next`, the watch and the night run with a pi role behind stubs);
+  check; a dead pid and a reused one absent; `--next`, the watch and the night run with a pi role behind stubs; the
+  ring, condition 19: a message to an idle pi role rung once over two passes and after a restart of the watch, an
+  answer to a pi role's item rung, a pi role's message to an idle Claude Code role rung through Claude Code's form, a
+  message between two Claude Code roles not rung, a busy role rung only once idle; a start refused while a Claude Code
+  session under the role's name runs);
   `tests/test_board.py` (the end row from `last_assistant_message`); `tests/test_setup.py`.
 - `README.md` ("A role run by pi").
 
@@ -146,5 +162,6 @@ finish; `--next` closing it; a night run closing it; the page's corner throughou
 - Two runners' forms in three scripts, and a test with a pi role for each.
 - pi updates itself, unpinned (the design's item 13; the review's NIT 3): pi_guard.ts uses its extension API, and a
   breaking update shows at the next suite run (tests/test_pi_role.py runs pi), not at a role's start.
-- A pi role lacks SendMessage and the other tools Q1 names; its token report and `--resume` wait for piece 2.
+- A pi role lacks SendMessage and the other tools item 7 names; a message reaches it within the watch's pass (60 s),
+  not at once. Its token report and `--resume` wait for piece 2.
 - Untested: Linux, Windows, a pi role in WezTerm.
