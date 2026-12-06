@@ -3,6 +3,26 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLASS.md, notes/PLAN-UV-SUPPORT.md)]**
+    * **[22:00]** Started; the inbox held mishmeret-operator's message #45 (21:59:29): the hold lifted by the reviewer;
+      both plans' design reading asked, the reviewer's questions on the Board; pi first, the build after the check
+      wrapper's LOW 1. Worktree fast-forwarded to main a96ca5a. Corner set working.
+    * THE CASES: pi's gaps hold in the code; no role runs pi (runner absent in all 10 roles of the two configs). uv's
+      mechanisms hold; its symptoms are not on the record (0 `uv run` by any role, 0 uvx by a role, no `.venv` in any of
+      the first project's 8 trees; every worktree's `venv` links to the main clone's).
+    * MEASURED: guard-measure's extract.py over both projects' Claude Code folders and pi's 4 session folders, 1,344
+      transcripts, 203,827 triples (scratch, not kept); regex counts in the answer. uv 0.13.13 on a scratch project,
+      offline: a relative UV_PROJECT_ENVIRONMENT resolves to the project root; `uv sync` through a linked `venv`
+      uninstalled a planted package from the link's target. The shared venv `du -sh`: 1.3G.
+    * READ: pi 1.8.0's own docs (cli, extensions, prompt-templates, session-format, settings, slash-commands,
+      CHANGELOG), not run. `agent_end` is not idle (extensions.md:336); `ctx.ui.getEditorText`, `ctx.isIdle`,
+      `sendUserMessage`, `ctx.shutdown` exist; pi warms its own caches.
+    * **[22:13]** THE ANSWERS written: notes/design/pi-first-class-2026-12-06.md (conditions 1-13) and
+      notes/design/uv-support-2026-12-06.md (conditions 1-7).
+    * **[22:14]** ASKED the reviewer on the Board: #17 pi's provider (recommend C), #18 the first pi piece (A), #19 the uv
+      guard now or later (B), #20 the shared venv (A). My first background wait loop passed `--role` to `wait`, which
+      takes none: all four waits failed at once, and the loop's own exit 0 hid it; restarted one wait per item.
+
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
       68a286b. The branch moved to ce6d8f6 during the read: part 1's measure added to the plan.

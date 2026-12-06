@@ -29,6 +29,14 @@ At start read section 1 alone; the rest by section, on demand.
 - AN APPROVED BODY IS PART OF THE ANSWER. The reviewer answers an option, but the item's body says what follows from it
   ("AFTER A"). A plan that drops what the body promised changes the decision, and goes back to the reviewer
   (review-skill-2026-12-03.md, (1)).
+- A SESSION IS REACHED THROUGH ITS STATE, NOT ITS SCREEN. Where a runner gives its own state (idle, the editor's text,
+  a send, a shutdown), a script's step goes through it. The scripts keep every rule of when; the session's side
+  decides nothing (pi-first-class-2026-12-06.md).
+- A RULE BESIDE AN OPEN DOOR GUARDS NOTHING. A refusal of one front end of a job (uvx) while another does the same job
+  and passes (pip) is no rule: it covers the job, or it is left out. Count which front end the record uses
+  (uv-support-2026-12-06.md).
+- A LINK IS SHARED STATE. Before "each in its own worktree", look at what the worktree holds: a link to the main
+  clone's folder makes a local write a shared one (uv-support-2026-12-06.md).
 
 ## 2. Questions and answers
 
@@ -68,6 +76,17 @@ At start read section 1 alone; the rest by section, on demand.
   (its one reader is the Board); no command words, the session's id instead. (3) Not the function (refusal holds 14
   of 45 sites, up to 553 of 1,377): a tag in each refusal's text. (4) No new refusal, agreed, but a way around passes
   and is never counted; only the plan's sweep sees it. Conditions 1-6.
+- notes/design/pi-first-class-2026-12-06.md - mishmeret-operator's #45 for the reviewer: what notes/PLAN-PI-FIRST-CLASS.md
+  (0d9c7fa) gets wrong or leaves open. The case holds in the code; no role runs pi. Liveness has four readers (the
+  plan changes one); B needs C; idle is `agent_settled`, not `turn_end` or `agent_end`; the watch and the night run
+  cannot type into pi. One liveness function, the live facts from the extension, the scripts' verbs with a pi form
+  through pi's own state, the guard fixed and fail-closed, the model from the agent file, `--prompt-template` and
+  `--session`. Conditions 1-13; Board #17 (provider), #18 (the first piece).
+- notes/design/uv-support-2026-12-06.md - the same message, on notes/PLAN-UV-SUPPORT.md (0d9c7fa). The mechanisms
+  hold, the symptoms are not on the record (0 `uv run` by a role). The first project's worktrees share the main
+  clone's venv by links, and uv writes through them (measured). The env from settings.json alone; `uv run` unwrapped
+  in `_words`; installs judged as a job or not at all; the lock check a project test. Conditions 1-7; Board #19 (now
+  or later), #20 (the shared venv).
 
 ## 3. The reviewer's decisions on its advice
 
