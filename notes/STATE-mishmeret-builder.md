@@ -20,19 +20,22 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   931e97f, SENT mishmeret-verifier 2026-12-06 (once). On its answer: rebase on main, land --plan
   PLAN-CHECK-WRAPPER, tell mishmeret-operator and girsa-operator (its pin; its briefs' line naming the wrapper).
 - Board #22 (widen the guard to every pipe into head or tail; A keep, recommended): `board.py wait 22` running.
+- ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42): branch `builder-one-live-reader` from main a3e71ff, plan and
+  prototype e2d1a94 (r1-r10 RED, 257 passed). SENT mishmeret-verifier its plan review (queued after the round) and
+  mishmeret-architect one question (agents.sh's resume, list unread). Then the build's check at its final commit.
+  Its log and state lines live on this branch (M42), which lands first.
 - `builder-no-tmux` (3b522c3, over main 1ce1693): HELD by the reviewer; its M36 and lesson are on main: drop them
   at its rebase.
 
 ## Next, in order (mishmeret-operator's #49, the reviewer's answers of 2026-12-06; Board #17-#20)
 
 1. The check wrapper landed (above).
-2. ONE LIVE READER, its own small piece: notes/design/one-live-reader-2026-12-06.md (421df20, conditions 1-5) - the
-   four readers of running sessions one function in role_sessions.py; `role_sessions.py --running ROLE`. #47's two
-   watch faults may join it if the reviewer agrees.
-3. PI, two pieces (notes/design/pi-first-class-2026-12-06.md, conditions 1-13): the pi role on call; then the token
-   report and --resume. No package overrides; budget notice only for an Anthropic `model:` (condition 11).
-4. UV, the whole plan, after pi (notes/design/uv-support-2026-12-06.md; #20 A; README.md:119 changes). Conditions
-   1 and 6 held open with the reviewer: told by the operator.
+2. ONE LIVE READER landed (above). #47's faults kept apart (not readers; the plan says so).
+3. PI, two pieces (notes/design/pi-first-class-2026-12-06.md, conditions 1-14; 14: the brief through the agent
+   file's body, one pi start line): the plan written again in pieces, each on a named role (mishmeret-verifier's
+   a3e71ff, NOT READY, MEDIUM 1-7); which role runs pi first is the reviewer's, on the Board.
+4. UV, the whole plan, after pi (notes/design/uv-support-2026-12-06.md; #20 A; README.md:119 changes); conditions 1
+   and 6 stand (Board #21 A): UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test.
 5. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
    goToQA, board_server.py:464-469); #10 open -t (notes/design/board-open-file-2026-12-02.md:58-71); the
    dangerous-open rule (notes/design/guard-open-2026-12-02.md, conditions 1-9, with 7).
