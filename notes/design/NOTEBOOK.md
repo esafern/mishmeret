@@ -101,6 +101,8 @@ At start read section 1 alone; the rest by section, on demand.
   are runn - should be factored into one", in this role's pane on 2026-12-06. Its shape and five conditions:
   one-live-reader-2026-12-06.md. Recommended as its own piece before pi's first; the turn is not yet the reviewer's
   word.
+- Board #17 (pi-first-class-2026-12-06.md, Q1): C, each role its own provider, as recommended. The budget notice
+  follows each role's model (condition 11).
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
   the build waits for the check wrapper's landing.
 

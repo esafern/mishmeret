@@ -152,7 +152,9 @@ promoted"; message #45), not a failure on the record. What it is for decides Q1 
    pi's is tested against a real folder name (`--<path with / as ->--`, as this machine's 4 are).
 10. The token report reads pi's usage through one function, tested on a real pi session file with a `/tree` branch and
     a compaction.
-11. The budget notice follows Q1's answer.
+11. The budget notice follows Q1's answer. DECIDED, Board #17: C, each role its own. The notice is on for a role
+    whose model (its agent file's `model:`) is Anthropic's, and off otherwise. A test covers a pi role on another
+    provider's model.
 12. `claude update` runs only when a role's runner is Claude Code. pi's version goes on each start row, so a pi update
     shows on the record.
 13. guard.sensitive_paths and guard.scripts are left out of this piece (Q2).

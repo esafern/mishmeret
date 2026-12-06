@@ -31,6 +31,7 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       Written: notes/design/one-live-reader-2026-12-06.md, conditions 1-5; the pi answer's condition 1 points to it.
     * mishmeret-operator's reply: 1ba0675 pinned; #17-#20 put to the reviewer in its pane; the reviewer's "Both review
       now" (message #48): mishmeret-verifier checks both plans now.
+    * **[22:24]** Board #17 answered: C, each role its own (as recommended). The pi answer's condition 11 carries it.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
