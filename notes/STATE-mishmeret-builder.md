@@ -23,7 +23,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   back to it once; LANDED-READY only on its answer. Then land with `--plan notes/PLAN-PI-FIRST-CLASS.md`, tell
   mishmeret-operator; the case on mishmeret-architect under pi follows the landing and the pin, by the verifier.
   The architect's brief (its three lines, its message): Board #26 - A, I change it with `--because`; B, the
-  reviewer does. `board.py wait 26` running. The verifier put its own senders' line to the reviewer.
+  reviewer does; `wait 26` running. The verifier put its senders' line to the reviewer.
   Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's step 2.
 - Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused).
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
