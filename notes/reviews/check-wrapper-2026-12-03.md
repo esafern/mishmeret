@@ -249,3 +249,60 @@ Findings:
   +260 -104. R5 searched again: `wrapped` and `_pipelines` reuse the guard's own parser, and `shlex.quote` is the
   standard library's. No finding.
 
+## The round's check (2026-12-06), once, on the build check's findings
+
+mishmeret-builder's REQUEST, `builder-check-wrapper` 931e97f, the round's code alone. The tip is 2af4d73
+(`git rev-parse`), which adds the builder's log and state. Checked at 2af4d73 against the build 11a7996 (`git diff 11a7996
+2af4d73 -- mishmeret/ tests/`: `role_guard.py`, `check.py` and their tests). It follows the reviewer's "Fix first"
+(message #44) and their word on the rule taught (#46).
+
+**Verdict: VERIFIED, LANDED-READY**, with LOW 1-2 below. LOW 1 of the build check is fixed for the case it was about:
+the first project's 214 taught lines that did not parse now name the check alone, and all 5,205 parse. NIT 2 is
+fixed. Neither new finding is a false pass. LOW 1 is a sibling of the fixed class, the list's word, kept where the line
+still parses. LOW 2 is a wording that the four briefs and #46 do not hold. This is the round's one return, so whether
+LOW 1-2 are fixed before landing is open for the reviewer, as at the build.
+
+Run on copies (`git archive 2af4d73`; the old side `git archive 11a7996`):
+- **The suite**, as the builder's brief runs it: 262 passed, rc 0 (140 s).
+- **g1-g23** (`mutate.py`, `guard-mutations.json`, `-k "tag_at_one_place or wrapper or boards_record"`): BASELINE passed,
+  each RED on its own assertion. g20 and g21 fail on the `for ... do` line, g22 on the `r=$(...)` line, g23 on the
+  rule's sentence, and g10 on the test's injected `ZeroDivisionError`, as at the build.
+- **w1-w10** (`mutations.sh`, TREE a separate copy): each rc 1. w10 fails on the no-shebang assertion ("cannot
+  write the log ... nothing was run").
+- **Rule 45**, 11a7996 against 2af4d73, each side in its own process (`r45.sh`). It ran on fresh extracts
+  (`extract.py`): the first project's folder with its pi folder, 196,016 lines; Mishmeret's three folders, 7,401. As
+  girsa-builder, girsa-operator and each, and as mishmeret-builder, mishmeret-operator and each: newly refused 0,
+  newly let through 0, faults 0, every compare rc 0, every decide log empty. Untagged 0 of 20,489, 17,822, 12,005,
+  294, 754 and 83.
+- **The case** (`taught.py` on the decisions as each). The first project's 5,205 taught lines: not parsed 214 at the
+  build, 0 in the round, and the round names the check alone in 214. Mishmeret's 36: 0 and 0. The taught lines judged
+  by the round's guard as each (`decide.py` on taught.py's output): 5,205 and 36 judged, 0 refused, 0 faults. The
+  builder's counts (5,203 and 36 taught; 195,608 and 7,182 lines) were on an earlier extract; the record has grown since.
+- **Sibling forms** (`probe_full.py`, the whole guard on the placeholder paths; R16). Each refusal's taught line passes
+  the guard. Two forms with nothing before the check still teach a line that does not parse:
+  `case x in a) <check> | tail` and `r=$(<check> | tail)`. On the record, 0 of 5,205 lines.
+
+Findings:
+- **LOW 1. The list's word stays where the line still parses.** `taught()` drops `do`, `then`, `while`, `until`, `!`,
+  `{` and `(` only after `_parses` rejects the line. But `while`, `until` and `!` after the wrapper's `--` are plain
+  words to the shell, so a line such as `<prefix>; python3 <check.py> -n 5 -- until ! <check>` parses and is taught.
+  The first project's record (`listword.py`, the words after ` -- `): at the build, 68 of 5,205 lines started with
+  such a word; in the round, 9 (`while` 2, `until` 6, `{` 1), each a retry loop around a lane check, behind a `cd` and
+  a counter. If never fixed, a role that copies one of them gets `check.py`'s rc 127, the word not found as a program
+  (`check.py -n 5 -- until ! false`, run: "No such file or directory: 'until'", rc 127): loud, not a pass. The fix
+  is to drop the list's word before the line is built, whether or not it parses, with a `while`/`until` case beside
+  the `for` ones in the test.
+- **LOW 2. The refusal and README teach a wider rule than the reviewer's word and the four briefs.** The reviewer's
+  word (#46, as the guard's comment quotes it): "never a pipe into head or tail at all". The four briefs now say "no
+  command's output is piped into head or tail", and so does the guard's own comment, role_guard.py:1870 (`grep -n
+  "head or tail\|head, tail or any other"` at 2af4d73). The refusal (`_piped_why`, role_guard.py:1912) and
+  README.md:169 say "into head, tail or any other command". The builder's request says "Same rule in the four briefs
+  and README". If never fixed, a role is told by every piped-check refusal never to pipe into `grep` or `sort` either, a rule its brief and the reviewer did not give, in
+  two texts that differ (THE SECOND COPY OF THE TRUTH). The fix is the reviewer's wording in both, unless the reviewer
+  wants the wider one; the guard's widening is #22.
+- **NOTE.** NIT 1 of the build (a variable lost through `bash -c`) and the review's NOTE 1 stay open, as the plan names.
+- Net lines (R54): `git diff --numstat 11a7996 2af4d73 -- mishmeret/ tests/` gives `check.py` +1 -1, `role_guard.py`
+  +29 -5, `tests/test_check.py` +5 -0 and `tests/test_guard.py` +15 -1. R5: `_parses` runs `bash -n`, the shell's
+  own parse, and `taught` builds on `wrapped`. `grep -n` in the round's `role_guard.py` for another `bash -n` call or
+  line builder finds only `wrapped` (:1875), `_parses` (:1888) and `taught` (:1897). No finding.
+

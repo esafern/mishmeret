@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V35.** 2026-12-06 23:04 - the check wrapper's one round (mishmeret-builder's REQUEST, `builder-check-wrapper`
+  931e97f, tip 2af4d73): VERIFIED, LANDED-READY with LOW 1 (the list's word kept where the line still parses: 9 of
+  the first project's 5,205 taught lines) and LOW 2 (the refusal and README say "head, tail or any other command"; the
+  four briefs and #46 say "head or tail"). Rule 45 0/0/0 in all six; every taught line parses and passes the guard.
+  In notes/reviews/check-wrapper-2026-12-03.md, "The round's check". Sent to mishmeret-builder by SendMessage, copied
+  to mishmeret-operator.
+
+- **V34.** 2026-12-06 22:34 - the pi plan's review, once (notes/PLAN-PI-FIRST-CLASS.md, 0d9c7fa; message #48, the
+  reviewer's "Both review now", relayed by mishmeret-operator): NOT READY, MEDIUM 1-7, LOW 1-3, NOTE 1-3, NIT 1-3
+  (notes/reviews/pi-first-class-2026-12-06.md). Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator. Asked the reviewer on the Board, #23: which role runs under pi first
+  (http://127.0.0.1:8451/, the open list); a `board.py wait 23` kept running.
+
 - **V33.** 2026-12-03 15:49 - the session's finish, on the reviewer's "finish all sessions when ready to end in a
   clean state" (typed in mishmeret-operator's pane at 13:48:20Z, read there; relayed by it).
   - V29's live relink, read again: the main clone's `.claude/skills/mishmeret-review` points to
