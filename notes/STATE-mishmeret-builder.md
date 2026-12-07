@@ -30,7 +30,11 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
-1. #68 with #70, on #32 and #33's answers. Then ~/Downloads' rule (message #66; the case and rule 45 first).
+1. #68 with #70, on #32 and #33's answers. Then ~/Downloads' rule (message #66; the case and rule 45 first). Its
+   case, read: Girsa's record has 648 commands naming ~/Downloads - 207 `ln -sf` making a link there (the roles'
+   hand-over of a file to the reviewer, a name re-pointed at a revised draft) and 6 `rm` of a role's own file there;
+   Mishmeret's 7. #66's rules 2 and 4 as worded would refuse them: the plan's question, a role's own link vs the
+   reviewer's file.
 2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
    UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
 3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
