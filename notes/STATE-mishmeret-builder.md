@@ -22,9 +22,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- Board #26, the architect's brief (its three lines, its message): A, I change it with `--because`, a notes commit
-  of its own now the piece is landed; B, the reviewer does. `wait 26` running. The verifier put its senders' line to
-  the reviewer; the operator's not answered.
+- Board #26 answered "A - The builder changes it in pi piece 1": the architect's brief's three lines, 7a88375
+  (`--because`), landed with this state. The operator's brief's senders' line: not answered.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
