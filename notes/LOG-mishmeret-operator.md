@@ -45,6 +45,11 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   Girsa's pin 93798aa with Girsa's config as girsa-builder (scratch Board): both rc 0. origin/main b7dd451, unchanged.
   The reviewer: "Next, before #29" - message #67 to mishmeret-builder; girsa-operator told by SendMessage. This role's
   first probe (live Board) wrote one refusal row (mishmeret-builder, push, ~13:05) - the verifier's slip, repeated.
+- The live pi case passed (V53: the watch's finish 14:03:18, --next's close 14:05:28; not run: a night run's close).
+  The own pin b7dd451 with .claude/check.py: the first land refused (main moved), the second LANDED f18f854, gate 313;
+  the Board's server stopped (69519) and started (13085); worktree and branch removed.
+- The reviewer's "the board is stale": two corners 14-16 h old (this role's, the builder's); documented in
+  notes/GAP-BOARD-CORNERS-2026-12-07.md; "With the time rule" - message #70 to mishmeret-builder.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
