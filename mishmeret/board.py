@@ -188,6 +188,24 @@ def _when(ts):
         return None
 
 
+CORNER_STALE = 30 * 60   # seconds: at send, done and wait, a corner older than this is shown to its role
+
+
+def corner_reminder(role, since=None):
+    """THE CORNER AT ITS MOMENTS (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5): the role's corner line and its
+    age, when it was set before `since` (epoch seconds; CORNER_STALE ago when None) - words to the role, never a write.
+    None when it is newer, or when `role` is none of the config's."""
+    if role not in ROLES:
+        return None
+    st = statuses()[role]
+    at, now = _when(st["ts"]), time.time()
+    if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):
+        return None
+    age = f"{(now - at.timestamp()) / 3600:.1f} h old" if at else "never set"
+    return (f"your corner ({age}): '{(st['now'] or '')[:120]}' - set it if it moved: python3 "
+            f"{os.environ.get('MISHMERET_AS', 'board.py')} status --role {role} --now '...' [--state ...]")
+
+
 def shown_state(st, live, open_ids, last_prompt=None):
     """What the corner says, as (key, words). The running session's own state decides first - a reported state is a
     claim, and a stale one would say the wrong thing (A WRONG VALUE IS WORSE THAN A "?"): busy is Working, a question
@@ -1131,8 +1149,16 @@ def prune_sessions(now=None):
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started", "ring")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner")
 NO_ROLE = ("withdraw", "defer", "answer")
+
+
+def _say_corner(role, rc=0, since=None):
+    """Print corner_reminder's words, if any; `rc` back, so a command can end with it."""
+    said = corner_reminder(role, since)
+    if said:
+        print(said)
+    return rc
 
 
 def as_self(role):
@@ -1236,6 +1262,9 @@ def parser():
     dn = sub.add_parser("done")
     dn.add_argument("number", type=int, nargs="+")
     dn.add_argument("--role", required=True)
+    co = sub.add_parser("corner", help="land.py's, at a landing: the role's corner, when set before --since")
+    co.add_argument("--role", required=True)
+    co.add_argument("--since", type=float)
     ns = sub.add_parser("not-started", help="agents.sh --next's: a finished role it did not start again, and why")
     ns.add_argument("--role", required=True)
     ns.add_argument("--why", required=True, choices=sorted(NOT_STARTED))
@@ -1263,16 +1292,16 @@ def main(argv=None):
                     raise ValueError(f"no item {args.id}")
                 if it["answer"] or it["withdrawn"]:
                     print(describe(it))
-                    return 0
+                    return _say_corner(config.session_role(), 0)
                 # deferred while this wait ran: said once, so the role goes on with other work (a wait started on an
                 # item already deferred keeps waiting for its answer)
                 if it["deferred"] and not put_off_before:
                     print(f"#{args.id} deferred by the reviewer - go on with other work; its answer comes later "
                           f"(wait {args.id} again to receive it)")
-                    return 3
+                    return _say_corner(config.session_role(), 3)
                 if args.timeout and time.time() - start >= args.timeout:
                     print(f"#{args.id} still open after {int(args.timeout)} s - wait {args.id} again")
-                    return 1
+                    return _say_corner(config.session_role(), 1)
                 time.sleep(5)
         elif args.cmd == "quiet":
             # NOTHING IS MOVING (the reviewer, 2026-10-28: "why are we stuck? not waiting for me"; "go"): the page's own
@@ -1400,6 +1429,7 @@ def main(argv=None):
                     f"now send it to {m['to']}'s session as well, headed \"message #{m['msg']}\""
                 print(f"message #{m['msg']} to {m['to']} kept on the Board - {then}; {m['to']} marks it done: "
                       f"python3 {me} done {m['msg']} --role {m['to']}")
+            _say_corner(args.role)
         elif args.cmd == "inbox":
             _check_role(args.role)
             open_ = unacted(args.role)
@@ -1412,6 +1442,9 @@ def main(argv=None):
             for n in args.number:
                 done(n, args.role)
                 print(f"message #{n} done")
+            _say_corner(args.role)
+        elif args.cmd == "corner":
+            _say_corner(args.role, since=args.since)
         elif args.cmd == "not-started":
             session_event(args.role, "not-started", why=args.why)
     except ValueError as e:

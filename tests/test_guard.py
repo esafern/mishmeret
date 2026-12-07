@@ -2922,3 +2922,26 @@ def test_each_refusal_is_a_row_of_the_boards_record_and_never_a_word_of_the_comm
     monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
     monkeypatch.setattr(rg, "BOARD", False)
     assert rg.check(ev("ex-builder", "pytest -q | tail -1", "s6"), [""]) == 2 and len(rows()) == 3
+
+
+def test_a_landing_ends_by_showing_the_roles_corner_when_set_before_it(tmp_path, monkeypatch, capsys):
+    """Message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5: a landing is a corner's moment - after it lands, land.py
+    asks the Board for the role's corner set before the landing began (`board.py corner --since`) and prints what it
+    says; nothing when it says nothing. Placeholder repository."""
+    import time as _time
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    asked = []
+
+    def board(repo, *args):
+        asked.append(args)
+        return 0, ("your corner (3.0 h old): 'placeholder'" if args[0] == "corner" else "")
+    monkeypatch.setattr(land, "board", board)
+    monkeypatch.chdir(tree)
+    (tree / "plan.md").write_text("# A placeholder plan, changed\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: the plan changed")
+    before = _time.time()
+    assert land.main(["land", "ex-builder", "notes"]) == 0
+    corner = [a for a in asked if a[0] == "corner"]
+    assert len(corner) == 1 and corner[0][:3] == ("corner", "--role", "ex-builder"), asked
+    assert before <= float(corner[0][4]) <= _time.time(), corner
+    assert capsys.readouterr().out.rstrip().endswith("  your corner (3.0 h old): 'placeholder'")

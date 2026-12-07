@@ -2036,3 +2036,82 @@ def test_each_prompt_and_at_most_one_tool_call_in_ten_minutes_is_told_the_time(t
     bh.board.record_usage({"five_hour": {"used_percentage": 90, "resets_at": int(_time.time()) + 3600}})
     both = said("UserPromptSubmit", sid="s3")
     assert both.startswith("Now: ") and "5-hour window is at 90%" in both.split("\n", 1)[1], both
+
+
+def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monkeypatch, capsys):
+    """Message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5: at a message sent or marked done, and at a wait's end, a
+    corner older than CORNER_STALE is shown to its role with its age; `corner --since` (land.py's) the same against a
+    moment. A newer corner, or another role's, says nothing; nothing is written. Placeholder board."""
+    import time as _time
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.delenv("CLAUDE_CODE_AGENT", raising=False)
+    monkeypatch.delenv("MISHMERET_ROLE", raising=False)
+    import importlib.util
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    a, b = bd.ROLES[0], bd.ROLES[1]
+    assert bd.corner_reminder(a).startswith("your corner (never set)")
+    bd.set_status(a, now="placeholder work")
+    assert bd.corner_reminder(a) is None, "a fresh corner says nothing"
+    assert bd.corner_reminder(a, since=_time.time() + 1).startswith("your corner (0.0 h old): 'placeholder work'")
+    old = bd._now()
+    monkeypatch.setattr(bd, "_now", lambda: "2020-01-01T00:00:00+00:00")
+    bd.set_status(a, now="placeholder old work")
+    monkeypatch.setattr(bd, "_now", lambda: old)
+    rows = len(bd.read_events())
+    capsys.readouterr()
+    assert bd.main(["send", "--role", a, "--to", b, "--text", "placeholder"]) == 0
+    sent = capsys.readouterr().out
+    assert "your corner (" in sent and "'placeholder old work'" in sent, sent
+    msg = [e for e in bd.read_events() if e.get("type") == "message"][-1]["msg"]
+    assert bd.main(["done", str(msg), "--role", b]) == 0
+    assert "your corner (never set)" in capsys.readouterr().out, "the marking role's own corner"
+    assert bd.main(["corner", "--role", a, "--since", "0"]) == 0 and capsys.readouterr().out == "", "set after 0"
+    assert bd.main(["corner", "--role", a]) == 0 and "'placeholder old work'" in capsys.readouterr().out
+    it = bd.ask(a, "placeholder", "", "question", [], None, [], [])
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", a)
+    assert bd.main(["wait", str(it["id"]), "--timeout", "0.01"]) == 1
+    assert "'placeholder old work'" in capsys.readouterr().out, "at a wait's end, the session's own role"
+    assert len([e for e in bd.read_events() if e.get("type") == "status"]) == 2 and len(bd.read_events()) > rows
+
+
+def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkeypatch):
+    """Message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6: a corner's age stands beside its line, in amber when over
+    two hours - a running role's corner, set long ago, is marked; one set now is not. The real page from a scratch
+    Board, headless; skipped without Playwright."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import importlib.util
+    import threading
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    old, new = "ex-builder", "ex-verifier"
+    now = bs.board._now
+    monkeypatch.setattr(bs.board, "_now", lambda: "2020-01-01T00:00:00+00:00")
+    bs.board.set_status(old, now="placeholder old work")
+    monkeypatch.setattr(bs.board, "_now", now)
+    bs.board.set_status(new, now="placeholder new work")
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {r: {"status": "busy", "last_prompt": None, "session_id": None}
+                                                 for r in (old, new)})
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page()
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.locator(".corner .age").first.wait_for()
+            assert not errors, errors
+            ages = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.corner')].map(c =>
+                [c.querySelector('.rname').textContent, c.querySelector('.age').className]))""")
+            browser.close()
+    finally:
+        server.shutdown()
+    assert ages[old] == "age old" and ages[new] == "age", ages

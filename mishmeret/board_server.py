@@ -92,6 +92,9 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .tokens.visits td:last-child{text-align:right}
 .chead{display:flex;align-items:center;gap:10px;min-width:0}
 .rname{flex:none;white-space:nowrap;font-weight:600;color:var(--role)}.age{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+/* AN OLD CORNER READS AS OLD (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6): over OLD_CORNER_H hours, its age
+   in the stall's amber */
+.age.old{color:var(--st-waiting-agent);font-weight:600}
 .badge{flex:none;color:var(--sc);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
 .badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sc);margin-right:6px;
  vertical-align:1px}
@@ -170,6 +173,7 @@ const ROLE_VAR = r => "var(--" + r.replace(/^girsa-/, "") + ")";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ts; } };
+const OLD_CORNER_H = 2;   // the plan's case measures a corner's age against two hours
 const ago = ts => { if (!ts) return "no report yet"; const m = Math.round((Date.now() - new Date(ts)) / 60000);
   return m < 1 ? "reported just now" : m < 60 ? `reported ${m} min ago` : m < 1440 ? `reported ${Math.floor(m / 60)} h ${m % 60} min ago` : "reported " + when(ts); };
 let last = "", showDone = false, showQA = false, showDeferred = false, showTokens = false, showLandings = false, showVisitors = false, showMsgs = false, visitors = null, tokens = null, tokenDay = "", data = {items: [], roles: {}, qa: []};
@@ -218,7 +222,7 @@ function corner(short) {
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;

@@ -798,7 +798,13 @@ def main(argv=None):
         if args.verb == "commit":
             commit(args.role, args.kind, args.message, args.names, args.tests, args.because)
         elif args.verb == "land":
+            began = time.time()
             land(args.role, args.kind, accept=args.accept, plan=args.plan, because=args.because)
+            # A LANDING IS A CORNER'S MOMENT (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5): set before the
+            # landing began, the role's corner is shown to it - words, never a write
+            rc, said = board(None, "corner", "--role", args.role, "--since", str(began))
+            if rc == 0 and said:
+                print(f"  {said}")
         elif args.verb == "check-conflict":
             check_conflict(args.files, args.accept)
         else:
