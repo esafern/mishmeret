@@ -84,12 +84,11 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
    sessions list and the corner's "Just finished" link the short summary to it (a route of the Board's server that
    shows that section of the file).
 
-## Questions for the reviewer (on the Board)
+## The reviewer's answers (on the Board)
 
-- Q1 (Board #32), part 2's PostToolUse line: (A) at most one per 10 minutes, about 0.03-0.06% (recommended); (B)
-  after every tool call, about 1%; (C) none - the prompt's line alone.
-- Q2 (Board #33), the briefs and logs are each role's own lane: the builder changes all four briefs, the log heads
-  and the skills in this piece (on the reviewer's word, given with --because), or each role its own?
+- Board #32, part 2's PostToolUse line: "A - At most once per 10 minutes" (item 2 as written).
+- Board #33, the briefs and logs, each role's own lane: "A - The builder, all four, in this piece" - given with
+  --because at the commit and the landing.
 
 ## Not in this piece
 
