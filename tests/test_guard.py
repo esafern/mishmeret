@@ -2945,3 +2945,24 @@ def test_a_landing_ends_by_showing_the_roles_corner_when_set_before_it(tmp_path,
     assert len(corner) == 1 and corner[0][:3] == ("corner", "--role", "ex-builder"), asked
     assert before <= float(corner[0][4]) <= _time.time(), corner
     assert capsys.readouterr().out.rstrip().endswith("  your corner (3.0 h old): 'placeholder'")
+
+
+def test_a_landings_board_hint_names_the_boards_stand_in_not_land_py(monkeypatch):
+    """V67 LOW 1 on #70: land.board runs board.py in land.py's process, where the shim set MISHMERET_AS to land.py's
+    stand-in, so the corner's hint named `.claude/land.py status`, a command that fails. For the call MISHMERET_AS is
+    the Board's own stand-in beside it, and land.py's again after - a fault's exit too. A stand-in board module."""
+    land, said = _land(), []
+
+    class Board:
+        @staticmethod
+        def main(args):
+            said.append(os.environ.get("MISHMERET_AS"))
+            if args == ["fault"]:
+                raise RuntimeError("placeholder")
+            return 0
+    monkeypatch.setitem(sys.modules, "board", Board)
+    monkeypatch.setenv("MISHMERET_AS", ".claude/land.py")
+    assert land.board(None, "corner")[0] == 0 and land.board(None, "fault")[0] == 1
+    assert said == [".claude/board/board.py"] * 2 and os.environ["MISHMERET_AS"] == ".claude/land.py"
+    monkeypatch.delenv("MISHMERET_AS")
+    assert land.board(None, "corner")[0] == 0 and said[-1] is None and "MISHMERET_AS" not in os.environ

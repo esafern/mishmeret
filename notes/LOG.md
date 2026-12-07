@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M46. **[2026-12-07, V67 LOW 1 on #70; message #77]**
+    * LOW 1, a landing's corner hint naming `.claude/land.py status` (rc 2): land.board now runs board.py with
+      MISHMERET_AS the Board's stand-in, `.claude/board/board.py`, restored after (the plan's "As built"). One test;
+      t21-t22 RED; suite 334. A round for the verifier.
+    * #77, mishmeret-architect's answer to #75: the five orphan files of 2026-11-19 are no role's on the record
+      (none of 1,239 session files writes them; the architect did not exist then) - by their text, a usage tool's
+      reports run in a terminal; gone by 16:36. Done.
+    * Next, on the reviewer's word: #79 (the watch's ring typed but not submitted), then #66.
+
 M45. **[2026-12-07, messages #68, #70 and #74 (notes/PLAN-TIME-AND-CORNERS.md; Board #32 A, #33 A)]**
     * Plan reviewed by mishmeret-verifier (V60 READY ONCE REVISED; the revision 89b1122 READY, V61). Built 3636d6f..3c2ddc4:
       the time line (board_hook.py; pi through before_agent_start, measured with pi 1.8.0), the corner's reminder

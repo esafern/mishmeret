@@ -122,14 +122,21 @@ def board(repo, *args):
     """This package's board.py ARGS, run in this process: (exit status, what it said). IN THIS PROCESS, ON THE CONFIG
     READ AT THE START (notes/PLAN-LAND-RELEASE.md; Board #7): a landing's rebase can bring main's newer config into the
     worktree, which an older pin's reader refuses - its release run as a new process failed, and main stayed held.
-    `repo` is the callers' and unused: the config is the one this process read."""
-    out = io.StringIO()
+    `repo` is the callers' and unused: the config is the one this process read.
+    ITS HINTS NAME THE BOARD'S STAND-IN (V67 LOW 1): board.py names itself by MISHMERET_AS, which the shim set to this
+    land.py's; for the call it is the Board's own, `.claude/board/board.py` beside it (mishmeret_shim.py's layout)."""
+    out, was = io.StringIO(), os.environ.get("MISHMERET_AS")
+    if was:
+        os.environ["MISHMERET_AS"] = os.path.join(os.path.dirname(was), "board", "board.py")
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             import board as board_py    # inside: its import reads the config's Board part, which a project may lack
             rc = board_py.main(list(args))
     except Exception as e:          # a fault is a status, as a process's was: the caller says it
         return 1, f"{out.getvalue()}{type(e).__name__}: {e}".strip()
+    finally:
+        if was:
+            os.environ["MISHMERET_AS"] = was
     return rc, out.getvalue().strip()
 
 

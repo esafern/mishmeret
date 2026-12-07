@@ -1,0 +1,2 @@
+[["t21-hint", "        os.environ[\"MISHMERET_AS\"] = os.path.join(os.path.dirname(was), \"board\", \"board.py\")\n", "        pass\n", "mishmeret/land.py"],
+ ["t22-restore", "            os.environ[\"MISHMERET_AS\"] = was\n", "            pass\n", "mishmeret/land.py"]]

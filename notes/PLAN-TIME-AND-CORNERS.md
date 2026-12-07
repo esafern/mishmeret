@@ -153,3 +153,10 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
 - The build's check (mishmeret-verifier, 605aacd): VERIFIED, LANDED-READY. NOTE 2 taken (item 8's field name). NOTE 1
   left open: a prompt's line does not restart the ten minutes (now_said is set at PostToolUse alone), so a prompt's
   first tool call repeats the line - one 20-token line per prompt more than item 2's measure; its fix is a round.
+- V67 LOW 1 (mishmeret-verifier, after the landing): at a landing the corner's hint named `.claude/land.py status`,
+  rc 2 - board.py names itself by MISHMERET_AS, which the shim sets to land.py's stand-in, and land.board runs
+  board.py in land.py's process. Fixed in land.board: for the call, MISHMERET_AS is the Board's stand-in beside it,
+  `.claude/board/board.py` (mishmeret_shim.py's layout), and land.py's again after, a fault's exit too. Every hint of
+  board.main at a landing gains it, the release's too. Test
+  `test_a_landings_board_hint_names_the_boards_stand_in_not_land_py`; `notes/time-corners/mutations-v67.json`,
+  t21-t22, each RED (mutate.py, baseline passed). Suite 334 passed. A round, read by the verifier once.
