@@ -16,6 +16,13 @@ A10. **[2026-12-07, pi piece 2's three design questions (notes/PLAN-PI-PIECE2.md
       mishmeret-builder; #63 done.
     * **[12:48]** On the reviewer's word in this pane: SENT message #65 to mishmeret-operator - the presence folder
       exists (my file rewritten 12:48:03; `.night` last changed 11:11:19); is the cause fixed, or was it made by hand?
+    * **[14:04]** THE FINISH (the reviewer's finish-and-exit). The inbox 0 open; no answer to #65 yet; no background
+      wait or run. Confirmed at the finish, not left from memory: Claude Code 2.1.337's binary holds
+      `CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects` (added to pi-piece2-2026-12-07.md's Q3). FOUR [time-x] refusals
+      this session, each a minute written as x (twice in #58's draft, once each in the two answers), against this
+      brief's rule "a time is read from `date`": the guard held each, and nothing wrong was written. Deleted, each by
+      its full path: this session's 56 /tmp/arch-* files (the counts' scripts kept in the answers' appendices, the
+      messages on the Board); none from an earlier day remained.
 
 A09. **[2026-12-07, a timeout manager: waking a role when its background job ends, fails or stalls]**
     * **[before 11:17]** The reviewer's ask in this pane: norm-builder's text (its session, 08:24:21), on the

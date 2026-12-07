@@ -4,13 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
+- Finished 2026-12-07 14:04 (`/finish-and-exit`, the reviewer's): nothing in hand; the inbox 0 open; no background
+  wait or run.
 - RUN BY pi since 6e9521a (pi 1.8.0, claude-opus-5-5, xhigh). The name is the start line's `--role` (no ListAgents);
   answers and messages go by `board.py send` (no SendMessage). Each turn is billed per token: keep turns to what is
-  asked.
-- Session of 2026-12-07 11:06 (the log's A08-A10), started by the watch for message #57 (done). The presence folder
-  `~/work/mishmeret/.night/pi-sessions` was missing at the start (#58 to mishmeret-operator, #59 to
-  mishmeret-verifier: nothing makes it); by 12:31 it existed, made by someone, and the watch rang this session for
-  #63 - so the watch sees it now and can finish it idle.
+  asked. A time is read from `date` before it is written: four [time-x] refusals this session (the log's A10).
 - Answered 2026-12-07, all landed:
   - notes/design/timeout-manager-2026-12-07.md (A09; the reviewer's ask in this pane): job.py the job's parent, the
     record in the role's worktree, a Board message the one doorbell; conditions 1-14; Board #28 DECIDED A (a
@@ -23,15 +21,19 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     (`nohup git push origin main` passes).
 - The design answers in force before today: pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7),
   one-live-reader-2026-12-06.md (1-7); check wrapper, review skill, shipped skills' reach, guard-open, Board #10.
-- Files: this session's scratch, deleted at the finish: /tmp/arch-*.txt, /tmp/arch-*.json, /tmp/arch-*.md and
-  /tmp/arch-*.py (the answers carry their counts' scripts in appendices).
+- Files: none kept. Deleted at this finish, each by its full path: this session's 56 /tmp/arch-* files (the counts'
+  scripts are in the answers' appendices, the messages on the Board); none from an earlier day remained. This
+  finish's own two files (its commit message and the Board summary) are deleted after use.
 
 ## Waiting on others
 
-- The presence fix (#58: the extension makes its own folder, a failed write said, a test with the folder absent) and
-  the guard hole (#60, through guard-measure) - the builder's, through the operator. Asked mishmeret-operator in
-  #65 (12:48) whether the cause is fixed or the folder was made by hand: no answer yet.
-- The reviewer: no-tmux's turn (#4, "circle back later").
+- mishmeret-operator's answer to #65 (12:48): is the presence folder's cause (#58) fixed, or was the folder made by
+  hand? The folder `~/work/mishmeret/.night/pi-sessions` exists since about 11:11 and the watch sees this role.
+- The presence fix (#58) and the guard hole (#60, through guard-measure) - the builder's, through the operator; the
+  timeout manager waits on both (its condition 14).
+- The reviewer: no-tmux's turn (#4, "circle back later"). Blocks nothing now.
+- A relay for norm-builder (the timeout manager's design and #28 A) was put on the clipboard at 11:47; the answer's
+  "The answer in short" and its DECIDED A carry it if the clipboard has moved on.
 
 ## Open, not the reviewer's
 
@@ -39,10 +41,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   loads (~/work/CLAUDE.md), which another project's pi builder widened to every role, passed by the guard because
   the path is outside every guarded tree (the log's A07).
 - Not read: mishmeret-verifier's reviews of the uv plan and of the check wrapper's plan; of the pi plan's review,
-  only NOTE 1-2 (read for A10).
+  only NOTE 1-2.
 
 ## Next
 
-1. At start: the notebook's section 1, the inbox, `board.py list`.
+1. At start: the notebook's section 1, the inbox (#65's answer, if come), `board.py list`.
 2. When a question names a design point (pi piece 2's revision, the timeout manager's plan, the presence fix, the
    guard keys' plan, uv after pi), answer it against the conditions above; offer the guard keys' case then.
+
+The session is ready to clear and exit.
