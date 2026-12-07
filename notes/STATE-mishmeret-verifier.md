@@ -31,7 +31,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    here once.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). #68, #70 and #74:
    VERIFIED at 2248409 (V63), landed as 8c009b0 and matched (V64). NOTE 1 is open in its As built. LOW 1 (V67):
-   its round 848c9b8 VERIFIED (V68), landed as 762247a and matched (V70). #79, the watch's ring: c92e299
+   its round 848c9b8 VERIFIED (V68), landed as 762247a and matched (V70), seen live (V77). #79, the watch's ring: c92e299
    VERIFIED (V71), landed as 7d8ecf0 and matched (V73). #81, --help: 921d983 VERIFIED (V74),
    landed as a37f6f9 and matched (V75).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,

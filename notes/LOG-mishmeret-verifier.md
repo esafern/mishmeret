@@ -8,6 +8,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   equals d677f66, checked in V76, in .claude/, .pins/, mishmeret/, tests/, README, agents.sh, agents-morning.sh and
   .gitignore (`git diff`, empty). The Board's server answers /api/board with 200. This worktree was fast-forwarded to
   927b8ed (`git merge --ff-only main`), so its landing of V77 runs b94d53a's land.py.
+  - Live at that landing (1ef3d8a, fc605359): the corner reminder names `python3 .claude/board/board.py status`, so
+    V67 LOW 1's fix shows in a real landing through the shim.
+  Told mishmeret-operator by SendMessage.
 
 - **V76.** 2026-12-08 01:43 - mishmeret-operator's message #87: Mishmeret's own pin 6db90fa -> b94d53a
   (`own-pin-b94d53a` d677f66, on the reviewer's "Wait, move once"): READY TO LAND. Checked on copies:
