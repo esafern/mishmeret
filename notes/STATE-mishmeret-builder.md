@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 017e3c4)
+## Built, on main (main 885d3bf)
 
 - To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
@@ -17,16 +17,16 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313.
 - #29 A, A RUNNING SESSION'S RUNNER (notes/PLAN-LIVE-RUNNER.md): VERIFIED (V54, no findings), LANDED
   a1ee85a..017e3c4, gate 322; piece 2's NIT 1 in it. Told mishmeret-operator.
+- THE PUSH HOLE (message #67, done; notes/PLAN-GUARD-WRAPPERS.md): one WRAP list before git, tmux, pkill, wezterm
+  and a piped check; V55's round (MEDIUM 1, a parse doubling per repeat) VERIFIED, LANDED ed65f55..885d3bf, gate 323.
+  Told mishmeret-operator, for girsa-operator too (Girsa's pin 93798aa has the hole). Open: V55 NOTE 3's wrappers.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
-- THE PUSH HOLE (message #67; notes/PLAN-GUARD-WRAPPERS.md), `builder-guard-wrappers`: one WRAP list before git,
-  tmux, pkill, wezterm and a piped check. V55: NOT LANDED-READY, MEDIUM 1 (a parse doubling per repeated wrapper);
-  the round fixes it with LOW 1-2, NIT 4; back to the verifier once. Girsa's pin 93798aa has the hole.
-- THE TIME AND THE CORNER (messages #68, #70, planned and built together): the plan drafted with its case in this
-  session's scratch (gw/PLAN-TIME-AND-CORNERS.md); waiting on Board #32 (the time line's rate) and #33 (who changes
-  the briefs and log heads), http://127.0.0.1:8451/.
+- THE TIME AND THE CORNER (messages #68, #70, planned and built together), `builder-time-corners`: the plan drafted
+  with its case (notes/PLAN-TIME-AND-CORNERS.md); waiting on Board #32 (the time line's rate) and #33 (who changes
+  the briefs and log heads), http://127.0.0.1:8451/; then the verifier's plan review.
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
