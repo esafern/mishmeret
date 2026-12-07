@@ -27,8 +27,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
 
-1. PI piece 2 (#18 A): the token report and the means from pi's session files, config.py:246's `claude`
-   requirement, `--resume` by `--session`. #23 A: each piece's case on mishmeret-architect under pi.
+1. PI piece 2 (notes/PLAN-PI-PIECE2.md; items 1-4, item 5 out on #30 B; the config on #31 A): built b49893e, with
+   the verifier for its build check. Then #29 A (`is_pi` by the live kind), then ~/Downloads' rule (message #66, the
+   reviewer's "builder, after pi 2"; no architect reading first; the case and rule 45 first).
 2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
    UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
 3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
