@@ -29,8 +29,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   READY TO LAND (V49); lands after the verifier's live pi case ends (its word), then the Board's server restarted.
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- At pi piece 2's own-pin move (its plan's condition 8): this config's `claude_projects` becomes `transcripts`
-  {claude, pi} in that same commit. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
+- The builder's queue (the reviewer, O07): the push hole (#67), #29, the time rule at its source (#68: no clock times
+  in notes, the time handed to each session by hook), ~/Downloads (#66).
+- pi piece 2 landed (a962226) with the config's `transcripts` {claude, pi} (#31 A); the own pin's next move after
+  own-pin-b7dd451 brings it. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
   change its provider.
 - Pins made through 6e9521a. Board: no item of this role open. Messages sent in O07: #44-#51, #55-#57.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
