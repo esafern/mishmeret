@@ -30,7 +30,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
 - The builder's queue: V67 LOW 1 (the corner hint), then the unsubmitted rings (#79: the watch's rings to Claude Code
   panes are typed without a working Enter, none of six submitted; "Next, after LOW 1"; its plan READY ONCE REVISED), then Girsa's --help request (#80 -> #81: usage_tokens.py and
-  role_usage.py; "After the ring fix"; Girsa told), then ~/Downloads (#66). V67 LOW 1's fix VERIFIED (848c9b8), to land. Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
+  role_usage.py; "After the ring fix"; Girsa told), then ~/Downloads (#66). V67 LOW 1's fix LANDED 762247a (pinned); the own pin
+  moves once, after #79 lands (the reviewer: "Wait, move once"), then Girsa's notice for both. Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
   the ten minutes (about 20 tokens a prompt; its fix a round).
 - `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
   provider.
