@@ -2,11 +2,15 @@
  ["w1-the-old-seven-alone", "WRAP_NAMES = (\"env\", \"time\", \"command\", \"exec\", \"nice\", \"sudo\", \"doas\", \"xargs\", \"nohup\", \"setsid\", \"stdbuf\",\n              \"caffeinate\", \"ionice\", \"taskpolicy\", \"arch\", \"unbuffer\", \"chronic\", \"watch\")", "WRAP_NAMES = (\"env\", \"time\", \"command\", \"exec\", \"nice\", \"sudo\", \"xargs\")"],
  ["w2-no-timeout", "WRAP = (r\"(?:\\S*/)?(?:(?:g?timeout|chrt)\"", "WRAP = (r\"(?:\\S*/)?(?:(?:chrt)\""],
  ["w3-no-flock-or-script", "|(?:flock|script)\" + _OPTS", "|(?:xflock)\" + _OPTS"],
- ["w4-no-options", "_OPTS = r\"(?:\\s+-\" + WORD + r\"(?:\\s+(?!-)\" + WORD + r\")?)*\"", "_OPTS = r\"\""],
- ["w5-no-option-argument", "_OPTS = r\"(?:\\s+-\" + WORD + r\"(?:\\s+(?!-)\" + WORD + r\")?)*\"", "_OPTS = r\"(?:\\s+-\" + WORD + r\")*\""],
+ ["w4-no-options", "_OPTS = r\"(?:\\s+-\" + WORD + r\"(?:\\s+\" + _ARG + r\")?)*\"", "_OPTS = r\"\""],
+ ["w5-no-option-argument", "_OPTS = r\"(?:\\s+-\" + WORD + r\"(?:\\s+\" + _ARG + r\")?)*\"", "_OPTS = r\"(?:\\s+-\" + WORD + r\")*\""],
  ["w6-no-path", "WRAP = (r\"(?:\\S*/)?(?:", "WRAP = (r\"(?:"],
- ["w7-duration-digits-only", "r\"\\s+\\d[\\w.]*|(?:flock", "r\"\\s+\\d+|(?:flock"],
+ ["w7-duration-digits-only", "(?:g?timeout|chrt)\" + _OPTS + r\"\\s+\" + _ARG + r\"|(?:flock", "(?:g?timeout|chrt)\" + _OPTS + r\"\\s+\\d+|(?:flock"],
  ["w8-tmux-its-old-list", "TMUX_PREFIX = PREFIX ", "TMUX_PREFIX = r\"(?:(?:[A-Za-z_]\\w*=\\S*|env|time|command|exec|nice|sudo|xargs)\\s+)*\" "],
  ["w9-check-reads-no-wrapper", "        elif WRAP_HEAD.fullmatch(w):", "        elif False:"],
- ["w10-check-takes-an-option-for-the-program", "                      and not re.match(r\"[-\\d]\", words[k])), None)", "                      ), None)"]
+ ["w10-check-takes-an-option-for-the-program", "                      and not re.match(r\"[-\\d]\", words[k])), None)", "                      ), None)"],
+ ["w11-an-argument-may-be-a-wrapper", "_ARG = r\"(?!-|[A-Za-z_]\\w*=|\" + _ANY_WRAPPER + r\")\" + WORD", "_ARG = r\"(?!-)\" + WORD"],
+ ["w12-an-argument-may-be-an-assignment", "_ARG = r\"(?!-|[A-Za-z_]\\w*=|\" + _ANY_WRAPPER + r\")\" + WORD", "_ARG = r\"(?!-|\" + _ANY_WRAPPER + r\")\" + WORD"],
+ ["w13-time-p-ends-the-lead", "                or (w == \"-p\" and lead & {\"time\", \"command\"}):", "                or False:"],
+ ["w14-a-parameter-brace-split", "    words, lead = re.sub(r\"(?<!\\$)\\{\", \" { \", stmt.replace(\"(\", \" ( \")).split(), set()", "    words, lead = stmt.replace(\"(\", \" ( \").replace(\"{\", \" { \").split(), set()"]
 ]

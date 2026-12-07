@@ -26,7 +26,8 @@ the shell's keywords then, do, else, elif, if, while, until, ! and {, and after 
 or a heredoc's body: `grep "git push"` and a commit message saying "never git push --all" are words, not commands
 (the builder's and the verifier's probes). It
 is a guard on the ordinary forms, not a sandbox: `bash -c "..."`'s argument and git behind a wrapper of WRAP's list
-(timeout, nohup, env, sudo...), or by a path, are read; git hidden in a variable, behind a wrapper the list does not name, another interpreter or a deeper script is not.
+(timeout, nohup, env, sudo...), or by a path, are read; git hidden in a variable, behind a wrapper the list does not
+name, another interpreter or a deeper script is not.
 Anything it cannot judge runs - but a verb it cannot read (`git $V` with V set elsewhere) is not git's own, and is refused.
 
 WHO: the hook input's `agent_type` - the agent a session was started as (`claude --agent girsa-builder`). A SUBAGENT
@@ -101,11 +102,16 @@ SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the 
 # a program that runs the rest of its line as a command, with its options (an option's argument too), bare or by a path
 # (/usr/bin/nohup). `timeout 60 git push` is git's push: timeout, nohup, stdbuf and the rest had let it through every
 # rule (mishmeret-operator's message #67, mishmeret-architect's probe; notes/PLAN-GUARD-WRAPPERS.md). timeout, gtimeout
-# and chrt take a number after their options, flock and script a file. One list, for git, tmux, pkill and wezterm alike.
+# and chrt take a duration after their options (`60`, `1m`, `$T`, `inf`), flock and script a file. One list, for git,
+# tmux, pkill and wezterm alike. AN OPTION'S ARGUMENT, A DURATION OR A FILE (_ARG) IS NEVER AN OPTION, AN ASSIGNMENT OR
+# A WRAPPER (mishmeret-verifier's MEDIUM 1 on 7f50d2f): were it either, `stdbuf -oL stdbuf -oL ...` parsed two ways per
+# repeat and a command no rule refuses took twice as long with each - 20 s at 22 repeats, past the hook's 15 s.
 WRAP_NAMES = ("env", "time", "command", "exec", "nice", "sudo", "doas", "xargs", "nohup", "setsid", "stdbuf",
               "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic", "watch")
-_OPTS = r"(?:\s+-" + WORD + r"(?:\s+(?!-)" + WORD + r")?)*"
-WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+\d[\w.]*|(?:flock|script)" + _OPTS + r"\s+" + WORD
+_ANY_WRAPPER = r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")(?![^\s;&|()<>])"
+_ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + r")" + WORD
+_OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
+WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
         + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + r")")
 PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + r")\s+)*"
 # git's own options before the verb: those with a spaced argument, then any other word starting with `-`. THE VERB IS
@@ -1654,7 +1660,8 @@ def _words(stmt):
     assignments, env and its options, a wrapper and its options (`timeout N`, `nohup`); and the keywords so taken, as a
     set."""
     stmt = CASE_LEAD.sub("", stmt, count=1)
-    words, lead = stmt.replace("(", " ( ").replace("{", " { ").split(), set()
+    # a group's `{`, never a parameter's `${` (`timeout ${T:-600} pytest`: V55 LOW 1)
+    words, lead = re.sub(r"(?<!\$)\{", " { ", stmt.replace("(", " ( ")).split(), set()
     while words:
         w = words[0]
         if w in LEAD_WORDS or w == "env":
@@ -1662,7 +1669,8 @@ def _words(stmt):
             words = words[1:]
         elif "env" in lead and w in ("-u", "--unset"):
             words = words[2:]
-        elif re.match(r"[A-Za-z_]\w*=", w) or ("env" in lead and w.startswith("-")):
+        elif re.match(r"[A-Za-z_]\w*=", w) or ("env" in lead and w.startswith("-")) \
+                or (w == "-p" and lead & {"time", "command"}):     # `time -p pytest | tail` (V55 LOW 2); never -v
             words = words[1:]
         elif WRAP_HEAD.fullmatch(w):
             # the shortest wrapper whose next word is no option and no number: with no program to anchor it (PREFIX

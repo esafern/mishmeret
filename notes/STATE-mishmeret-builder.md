@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main bcf1566)
+## Built, on main (main 017e3c4)
 
 - To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
@@ -11,25 +11,26 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows joined running() (piece 1).
 - PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71 on 2026-12-07; the
   case's round on V46 (HIGH 1, the presence folder made; LOW 1, send's words) VERIFIED (V47), LANDED ..dac2a913, gate
-  305. DONE when the live case (mishmeret-architect under pi, the verifier) passes. Untested: the morning's step 2.
-  Open: V45 LOW 1, `is_pi` reads the config, not the live `kind` (#29 A: fix it, after piece 2's plan); V47 NIT 1, send's "or starts
-  it" holds only on call; NOTE 2, the cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed
-  presence write is silent. Board #25's NOTE 1 open.
-- PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313. NIT 1 (the page's legend
-  and role_usage.py:7 name one cache-write weight) folds into #29.
+  305. Untested: the morning's step 2. Open: V47 NIT 1, send's "or starts it" holds only on call; NOTE 2, the
+  cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed presence write is silent. Board #25's
+  NOTE 1 open.
+- PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313.
+- #29 A, A RUNNING SESSION'S RUNNER (notes/PLAN-LIVE-RUNNER.md): VERIFIED (V54, no findings), LANDED
+  a1ee85a..017e3c4, gate 322; piece 2's NIT 1 in it. Told mishmeret-operator.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 - THE PUSH HOLE (message #67; notes/PLAN-GUARD-WRAPPERS.md), `builder-guard-wrappers`: one WRAP list before git,
-  tmux, pkill, wezterm and a piped check; built, suite 314, 10 mutations RED; rule 45 running; then the verifier.
-  Girsa's pin 93798aa has the hole (the same 250 probe decisions as main).
+  tmux, pkill, wezterm and a piped check. V55: NOT LANDED-READY, MEDIUM 1 (a parse doubling per repeated wrapper);
+  the round fixes it with LOW 1-2, NIT 4; back to the verifier once. Girsa's pin 93798aa has the hole.
+- THE TIME AND THE CORNER (messages #68, #70, planned and built together): the plan drafted with its case in this
+  session's scratch (gw/PLAN-TIME-AND-CORNERS.md); waiting on Board #32 (the time line's rate) and #33 (who changes
+  the briefs and log heads), http://127.0.0.1:8451/.
 
-## Next, in order (the operator's state bcf1566, on the reviewer's word)
+## Next, in order (the operator's state, on the reviewer's word)
 
-1. #29 A (notes/PLAN-LIVE-RUNNER.md, READY; NOTE 1-2, NIT 1; piece 2's NIT 1). Then the time rule at its source
-   (message #68: no clock time in notes where order matters; "Now:" handed in by the prompt and tool hooks, pi too;
-   its cost per call measured). Then ~/Downloads' rule (message #66; the case and rule 45 first).
+1. #68 with #70, on #32 and #33's answers. Then ~/Downloads' rule (message #66; the case and rule 45 first).
 2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
    UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
 3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:

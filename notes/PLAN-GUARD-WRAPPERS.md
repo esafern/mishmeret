@@ -56,9 +56,30 @@ git reset -q` in its worktree (1) - each one the guard lets through after the ch
 
 - A wrapper the list does not name (a new tool, a shell function, an alias): the guard is a guard on the ordinary
   forms, not a sandbox (role_guard.py's head). A command in a variable, another interpreter, a deeper script: as before.
+  Named by mishmeret-verifier (V55 NOTE 3), none before a push on the record: xcrun, `uv run` (nearest, with the uv
+  plan), `find -exec ... \;`, parallel, `env -S '...'` (a command as its argument, as `bash -c`'s), and an escaped or
+  quoted wrapper (`\nohup`, `'nohup'`).
 
 ## Files
 
 - `mishmeret/role_guard.py`; `tests/test_guard.py` (`test_a_wrapper_before_a_command_never_hides_it`: 32 wrapper forms
   before a push, a main-tree commit, `tmux kill-server` and `pkill tmux`; the nohup form of the message; 9 before a
-  piped check; six that still run); this plan; `notes/guard-wrappers/mutations.json` (10 rows, each RED).
+  piped check; six that still run; the round's cases below); this plan; `notes/guard-wrappers/mutations.json` (14
+  rows, each RED).
+
+## The round (mishmeret-verifier's V55 on 7f50d2f: NOT LANDED-READY, MEDIUM 1)
+
+- MEDIUM 1, taken: an option's optional argument could also be read as the next wrapper or an assignment, so
+  `stdbuf -oL ` or `env -i A=1 ` repeated parsed two ways per repeat - the verifier's 20.5 s at 22 repeats, past the
+  hook's 15 s, with a later rule's refusal (tmux kill-server) waiting behind it. Now an option's argument, a duration
+  and a file (`_ARG`) is never an option, an assignment or a wrapper: one parse. Measured on the round's guard, a
+  command judged by refusal() and tmux_refusal() together: 0.004 s at 10, 22 and 100 repeats, 0.006 s at 400, both
+  forms. The test judges 40 repeats of four forms in a child process with a 10 s limit (w11, w12: the limit expires).
+- LOW 1, taken: timeout's and chrt's duration is any such word - `$T`, `"$T"`, `${T:-600}`, `inf` - and `_words`
+  no longer splits a parameter's `${`.
+- LOW 2, taken: `time -p` and `command -p` before a piped check are read (`command -v`, a lookup, still is not).
+- NOTE 3: in "Not in this piece" above. NIT 4: the head's line wrapped.
+- The 250 probe cases: the same decisions as 7f50d2f (170 refused). Mutations: 14 rows, each RED. Rule 45 again, old
+  a837611 against the round (a frozen copy): Mishmeret's 9,285 unchanged as builder, operator and each; Girsa's 200,898
+  the same 4 newly refused (5 as girsa-builder) as at 7f50d2f, the same commands; 0 newly let through; 0 faults.
+  Suite: 323 passed.

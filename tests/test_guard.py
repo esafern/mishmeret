@@ -196,6 +196,28 @@ def test_a_wrapper_before_a_command_never_hides_it():
         assert no(fine, "/work/book-builder") is None, fine
     assert rg.piped_check_refusal("timeout 600 pytest -q > o 2>&1; echo rc=$?; tail o", "/work/elsewhere",
                                   read=lambda p: None) is None
+    # mishmeret-verifier's V55 (the round): a duration that is no number (LOW 1); `time -p` and `command -p` before a
+    # piped check (LOW 2), `command -v` still a lookup
+    for d in ("$T", '"$T"', "${T:-600}", "inf"):
+        assert "operator's" in (no(f"timeout {d} git push origin main", "/work/book-builder") or ""), d
+        assert rg.piped_check_refusal(f"timeout {d} pytest -q | tail -1", "/work/elsewhere", read=lambda p: None), d
+    for lead in ("time -p", "command -p"):
+        assert rg.piped_check_refusal(f"{lead} python3 -m pytest -q | tail -1", "/work/elsewhere", read=lambda p: None)
+    assert rg.piped_check_refusal("command -v pytest | head -1", "/work/elsewhere", read=lambda p: None) is None
+    # MEDIUM 1: one parse per repeat - a wrapper repeated 40 times is judged at once (it doubled with each repeat: 20 s
+    # at 22, past the hook's 15 s), and the rule after it still refuses
+    for rep in ("stdbuf -oL ", "env -i A=1 ", "timeout -s KILL 60 ", "nice -n 5 "):
+        assert no(rep * 3 + "git status", "/work/book-builder") is None, rep
+        assert rg.tmux_refusal(rep * 3 + "tmux kill-server", "/work/elsewhere", lambda p: None), rep
+    # in a child process with a limit: a parse that doubles per repeat would run for hours at 40
+    script = ("import sys; sys.path.insert(0, sys.argv[1]); import role_guard as rg\n"
+              "for rep in ('stdbuf -oL ', 'env -i A=1 ', 'timeout -s KILL 60 ', 'nice -n 5 '):\n"
+              "    assert rg.tmux_refusal(rep * 40 + 'tmux kill-server', '/work/elsewhere', lambda p: None), rep\n"
+              "    assert rg.refusal('ex-builder', rep * 40 + 'git status', '/work/book-builder',\n"
+              "                      main_tree=lambda p: False, read=lambda p: None) is None, rep\n")
+    import subprocess
+    out = subprocess.run([sys.executable, "-c", script, PKG], capture_output=True, text=True, timeout=10)
+    assert out.returncode == 0, out.stderr[-2000:]
 
 
 def test_the_role_guard_sees_git_after_a_keyword_behind_its_options_and_quoted():
