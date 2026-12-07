@@ -18,12 +18,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   Python edit), LANDED 0f9deff..2736b71 on 2026-12-07, gate 304 passed. Told mishmeret-operator. DONE when the case
   passes: mishmeret-architect under `runner: pi` (the operator's switch, the reviewer's word), by the verifier, after
   the pin. Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's
-  step 2; NIT 1's lines. Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused).
+  step 2; NIT 1's lines. Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused). V45's
+  LOW 1: `is_pi` reads the config, so a Claude Code session switched to pi under it is asked as pi (fix: the live
+  `kind`, on the reviewer's word). The architect's brief (#26 A): a00672b.
 
 ## In flight
 
-- Board #26 answered "A - The builder changes it in pi piece 1": the architect's brief's three lines, a00672b
-  (`--because`), LANDED 1732a082..fd231aac. The operator's brief's senders' line: not answered.
+- The operator's brief's senders' line: not answered.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
@@ -47,7 +48,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## The scratch
 
 - This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE - extracts, decisions, the
-  probes' outputs; headtail.py (#22's count) is in the check wrapper's plan by its result.
+  probes' outputs.
 - The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/,
   probe/, mut7/run.py, r45s5/, bg/ (no-tmux's).
 
