@@ -68,7 +68,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The page's list times are 12-hour with seconds. A list unreadable at the page's first read shows no states.
 - The guard-measure skill is the operator's lane. The Board's `--waiting-for` takes this config's roles alone.
   setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`: its
-  refusal teaches the pin's check.py path, stale at the next pin move; no pin bump adds it (verifier V44's NOTE 2). At the next touch: mishmeret-landing's SKILL.md line 8 and its `--plan` (a
+  refusal teaches the pin's path, stale at the next pin move; no pin bump adds it (V44's NOTE 2). At the next touch: mishmeret-landing's SKILL.md line 8 and its `--plan` (a
   path); role_usage.py :3, :28, role_sessions.py :9 (claude_projects); role_usage.py takes `--help` as its day.
 - land.py: a stop's signal during the release unmeasured. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`.
 - Not measured: pi, the skills on Windows, Linux; the night and morning runs past stubs. A `!` command bypasses the
