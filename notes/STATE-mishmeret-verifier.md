@@ -49,14 +49,8 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- Deleted on 2026-12-02 (V15, V16): the scratch of V01-V14.
-- Deleted on 2026-12-03, after 03:00:44 (`date`; V24), one path at a time, after a look: V17-V23's `lr/`, `lb/`,
-  `pin/`, `fa/`, `fb2/`, `sr/` and `sb/`. They held copies, mutations and probe scripts, including copies of the
-  normalizer and of Girsa's skills folder. The reviews hold what they showed. Nothing is kept.
-- Deleted on 2026-12-03 at 15:49 (V33), one path at a time, after a look: V25-V32's `cw/`, `op/`, `rs/`, `bc/`,
-  `p3/` and three loose files.
-- Kept until pi piece 1's case: `p1/real/run.sh` (the real-pi probe). `p1/` and `p2/` otherwise (V42-V43's copies,
-  mutations, probes) go with the rest.
+- Deleted, one path at a time after a look (V15-V16, V24, V33): the scratch of V01-V32.
+- `p1/` and `p2/` (V42-V43's copies, mutations, the real-pi probe) go with the rest: pi piece 1's case is over.
 - Held now (V34-V43), to be deleted at the session's end after a look: `pi/` and `pi2/` (the pi plans' trees and
   probes), `hw/` (00dac1c's copies, mutations and rule 45), `cw2/`
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
@@ -69,5 +63,4 @@ piece 1 (V40-V43, 9fe9ef9).
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox; pi piece 1's case once the architect runs under pi (Next 0). Then a plan or a revision when one comes
-  (Next 0a, 1, 2).
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2).
