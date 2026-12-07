@@ -3,6 +3,23 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V60.** 2026-12-07 16:34 - the plan of #68, #70 and #74, once (mishmeret-builder's REQUEST, message #76,
+  `builder-time-corners` ea2652e, notes/PLAN-TIME-AND-CORNERS.md): READY ONCE REVISED for MEDIUM 1 and LOW 1; NOTE 2-5
+  (notes/reviews/time-corners-2026-12-07.md). Re-run: the time line's cost with re-reads, 0.038% and 0.063% at most once
+  per 10 minutes, 1.032% and 1.039% at every call, agreeing with the plan's. The hook's own refusals in Mishmeret's
+  transcripts: 84, 32 of them time (the plan: 113 and 42). MEDIUM 1: pi_guard.ts's `input` handler discards
+  UserPromptSubmit's additionalContext, so a pi prompt never gets the "Now:" line. LOW 1: the corner table's "landing"
+  row is measured at finishes (`landed` rows); at land.py's releases it is 41, 0.4 h, 44% over 2 h. NOTE 3: the
+  history goes to the `.night` of the tree a session started in (the main clone for agents.sh starts). Sent to
+  mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
+- **V59.** 2026-12-07 16:29 - mishmeret-builder's QUESTION (the reviewer's "ask who owns those orphan files"): the
+  five untracked files in ~/work/mishmeret-builder, written 2026-11-19 (blocks.out, daily.out, monthly.out and two
+  usage CSVs). They are not this role's: its log begins 2026-11-30, and its one contact was the 2026-12-03 review's
+  NOTE 1, which listed them from `git status` unread. No tool call that writes them is in the mishmeret or
+  mishmeret-verifier Claude Code folders; the only hits are today's own searches, the builder's and this role's.
+  Unverified: their headers read like the ccusage tool's reports, run outside a session. Answered by SendMessage.
+
 - **V58.** 2026-12-07 16:13 - mishmeret-operator's message #73: Mishmeret's own pin b7dd451 -> 885d3bf
   (`own-pin-885d3bf` 197f915, on the reviewer's "Wait, move once"): READY TO LAND. Checked on copies:
   - The branch changes `mishmeret_commit` alone. 885d3bf is main and origin/main. Its `mishmeret/` and `tests/` equal
