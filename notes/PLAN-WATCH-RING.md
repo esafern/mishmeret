@@ -1,0 +1,66 @@
+# Plan: the watch's ring typed but not sent (message #79)
+
+mishmeret-operator's message #79, the reviewer's report in the operator's pane (2026-12-07): "watch messages are
+showing up on the builder's pane but w/o hitting enter in the pane". Its turn, on the reviewer's "Next, after LOW 1":
+after V67 LOW 1, before ~/Downloads (#66).
+
+## The case
+
+THE RECORD (next.log, and every Claude Code transcript searched for the ring's words "the watch (not the reviewer)"):
+- next.log, 2026-12-07: the watch "rang it" to a Claude Code role seven times - mishmeret-operator for #58
+  (11:10:29), #60 (11:27:38), #61 (11:51:51), #65 (12:48:21); mishmeret-architect for #63 (12:31:11);
+  mishmeret-builder for #64 (12:36:13) and #77 (16:37:53).
+- The transcripts: 4 files hold the words. The only entries that are rings arriving are the builder's own two, each
+  a `queued_command`: #64 at 13:14:16 (38 minutes after its ring), #77 at 20:01:12 (3 h 23 min after). The rest are
+  the words in code, plans and briefs. Each of the two reached the session only when its line, standing in the
+  prompt, was sent later by some other key; the operator's four and the architect's one are in no transcript.
+- next.log's 11:47:49 and 11:48:50: "a ring due (message #61), not typed (words)" - the operator's prompt still held
+  #60's line, typed 20 minutes before.
+- The watch's finish, `/finish-and-exit`, typed the same way, has been sent (the operator's reading: "its finish
+  typed", a session that then closed).
+
+THE PROBE (Claude Code 2.1.337, tmux 3.8; a test tmux server `-L mmprobe`, Claude Code started in the trusted
+`~/work`, which has no hooks of its own; each case typed an unknown slash command, which Claude Code answers without
+the model; one fresh server per case; the script and its output in the session's scratch folder):
+
+| how it was typed | sent? |
+|---|---|
+| `send-keys -t P "/xyzzy-short" Enter` (12 bytes, as the finish is typed) | yes, the prompt empty |
+| `send-keys -t P "<a 106-byte line>" Enter` (term_send today) | no: the line stands in the prompt |
+| `send-keys -t P -l "<the line>"$'\r'` (one literal write) | no: the line stands in the prompt |
+| `send-keys -t P -l "<the line>"`, `sleep 0.5`, `send-keys -t P Enter` | yes, the prompt empty |
+| the same with `sleep 0.1` | yes: "Unknown command: /xyzzy-probe", its args shown |
+
+So the cause is the burst: Claude Code reads the text and the Enter, arriving together, as one paste, and the
+paste's return is a character of it, not a send. A short line is under its threshold. The threshold itself is not
+measured; nor is wezterm, whose `send-text --no-paste "$2"$'\r'` is the same single write.
+
+THE REACH: term_send (mishmeret/term.sh:71-74) is the one way every script types into a pane - the watch's ring and
+its finish (type_to), the starts and resumes (agents.sh), /clear and /exit at a finish (typed_then), the morning's
+lines (agents-morning.sh:244, :539). A start typed into zsh is sent either way (the operator's reading).
+
+## What changes
+
+1. term_send types the text literally, waits half a second, then sends Enter in a call of its own:
+   tmux `send-keys -t "$1" -l "$2"`, `sleep 0.5`, `send-keys -t "$1" Enter`; wezterm `send-text --no-paste "$2"`,
+   `sleep 0.5`, `send-text --no-paste $'\r'`. `-l`: a text that is a key's name ("Enter", "C-c") is typed as its
+   letters, not pressed. The pause is 0.5 s, five times the 0.1 s measured to work: each call to term_send waits it
+   once (a night run of four roles, two seconds). No config knob: nothing has asked for one.
+2. The tests' stand-ins record two calls where they recorded one: test_term.py's table row, and the assertions on the
+   typed line in test_sessions.py (:380, :430, :931, :1095, :1101, :1123, :1372) - each the text call, then Enter.
+3. A test that term_send's Enter is a call of its own, after the text, with a `sleep` between (the stand-in records
+   the order); red with the Enter folded back into the text's call.
+
+## Not in this piece
+
+- Measuring Claude Code's paste threshold, or wezterm live (no wezterm session here).
+- The lines standing unsent in panes now: whoever reads a pane sends or clears them by hand; the next ring of a role
+  whose prompt holds words is "not typed (words)" until then, as today.
+- pi: its roles are sent through their extension (pi_ask), not typed.
+
+## Files
+
+- mishmeret/term.sh (term_send)
+- tests/test_term.py, tests/test_sessions.py, and any other test whose tmux stand-in the suite shows reading the
+  typed line (test_pi_piece.py records send-keys too)
+- notes/PLAN-WATCH-RING.md, notes/LOG.md
