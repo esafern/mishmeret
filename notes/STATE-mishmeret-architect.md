@@ -4,53 +4,41 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- The hold is lifted (the reviewer, 2026-12-06, message #45). The reviewer's order: the check wrapper's LOW 1 fix,
-  then the pi and uv plans reviewed, approved and built, pi first.
-- ANSWERED: mishmeret-operator's #45, the design reading of both plans (main 0d9c7fa), for the reviewer.
-  - notes/design/pi-first-class-2026-12-06.md, conditions 1-19. Added: 14, the brief by the agent file's body and one
-    pi start line; 15-19, the builder's Q1 on builder-pi-plan 8f5857c, messages to and from a pi role (the watch's
-    ring, both ways, once per wake on the record). #23 A runs this role first under pi. In short:
-    - one liveness function for the four `claude agents` readers;
-    - busy and idle at `agent_start` and `agent_settled`;
-    - the scripts' verbs with a pi form, through pi's own state;
-    - the guard fixed and fail-closed;
-    - the model from the agent file; `--prompt-template`, `--session`;
-    - guard.sensitive_paths and guard.scripts apart.
-  - notes/design/uv-support-2026-12-06.md, conditions 1-7. In short:
-    - the env from settings.json alone;
-    - `uv run` unwrapped in `_words`;
-    - installs judged as a job (pip with uv) or not at all;
-    - the lock check a project test;
-    - the shared venv (worktrees link to the main clone's; uv writes through, measured).
-  - ASKED on the Board (http://127.0.0.1:8451/), each waited on by a background `board.py wait N`:
-    - #17: which provider pi roles spend: ANSWERED C, each role's own (condition 11 carries it);
-    - #18: what the first pi piece holds: ANSWERED A, two pieces, the guard keys their own plan;
-    - #19: build the uv rules now or when a role first runs uv: ANSWERED A, all of it after pi (I recommended B).
-      Board #21, answered A in this pane: conditions 1 and 6 stand, so there is no MM_UV_ENV and no land.py lock
-      gate.
-    - #20: keep the shared venv, the operator's, or a venv per worktree: ANSWERED A (README.md:119 changes with the
-      build).
-- DECIDED by the reviewer (2026-12-06, in this pane): the four readers of the running sessions become one. Its shape:
-  notes/design/one-live-reader-2026-12-06.md, conditions 1-7. Its turn, the reviewer's: "After LOW 1, before pi".
-  The builder's plan is at builder-one-live-reader e2d1a94, taking 1-5 whole. Its question was answered: refuse to
-  start when the list cannot be read (condition 6); a pi-only project never reads `claude agents` (condition 7).
-- mishmeret-verifier reviews both plans now (the reviewer's "Both review now", message #48).
-- Earlier answers, all landed: check wrapper (#37, d30e22a; the verifier's review of its plan on main, not read),
-  review skill (#27, taken 1-4 and 6), shipped skills' reach (#19), guard-open (#13, built last with 7), no-tmux (#4,
-  "circle back later"), Board #10 (A, `open -t`).
-- Files: none kept. This session's scratch (the record's extract cmds.jsonl, uv count files, the uv scratch project,
-  the question bodies) is in the session's scratchpad, disposable.
+- Finished 2026-12-07 09:22 (`/finish-and-exit`): nothing in hand; the inbox 0 open; no background wait of this role's.
+- THIS ROLE MOVES TO pi: architect-pi 39cc926 ("runner": "pi" on this role's entry) is READY TO LAND (mishmeret-verifier's
+  V45, main 886027d), in LOW 1's order: this Claude Code session is finished first. Not landed at this finish (main
+  4b9c88d). Under pi, the brief's lines from a00672b apply: the name is the start line's `--role` (no `ListAgents`);
+  answers and messages go by `board.py send` (no SendMessage); to a running Claude Code role, SendMessage is theirs.
+- The design answers in force, all landed:
+  - notes/design/pi-first-class-2026-12-06.md, conditions 1-19 (14: the brief by the agent file's body and one pi
+    start line; 15-19: messages to and from a pi role, the watch's ring both ways, once per wake on the record).
+  - notes/design/uv-support-2026-12-06.md, conditions 1-7 (Board #19 A: all of it after pi; #20 A: one shared venv;
+    #21 A: conditions 1 and 6 stand, no MM_UV_ENV, no land.py lock gate).
+  - notes/design/one-live-reader-2026-12-06.md, conditions 1-7 (6: refuse to start when the list cannot be read;
+    7: a pi-only project never reads `claude agents`).
+- Board #17-#21 and #26: all answered and recorded (the notebook's section 3; the operator relayed #17-#20 to the
+  builder as message #49). Board #26 A landed as a00672b, read as asked.
+- Earlier answers, all landed: check wrapper (#37, d30e22a), review skill (#27, taken 1-4 and 6), shipped skills'
+  reach (#19), guard-open (#13, built last with 7), Board #10 (A, `open -t`).
+- Files: none kept. Deleted at this finish, each by its full path: this session's 2026-12-06 scratch (the record's
+  extract cmds.jsonl, the uv count script and files, the uv scratch projects lockcheck and uvm, process lists, copies
+  of the plans, the question bodies, message drafts); its scratchpad is empty.
 
 ## Waiting on the reviewer
 
-- Board #17-#20: each answer goes to mishmeret-operator (and the builder, through it) with the conditions it changes.
-- no-tmux's turn ("circle back later").
-- Board #26 ANSWERED A (seen Mon 08:05): the builder changes this role's brief in pi piece 1, `--because` quoting
-  #26. LANDED a00672b (read: :10-11 and :36-38 as asked); this brief's pi lines apply from the next start.
+- no-tmux's turn (#4, "circle back later"). Blocks nothing now.
+
+## Open, not the reviewer's
+
+- A candidate case for the guard keys' own plan (#18 A), when it is written: the instruction files every session
+  loads (~/work/CLAUDE.md), which another project's pi builder widened from "always" said to it alone to every role,
+  passed by the guard because the path is outside every guarded tree (the log's A07).
+- Not read: mishmeret-verifier's reviews of the pi and uv plans, and of the check wrapper's plan
+  (notes/reviews/check-wrapper-2026-12-03.md).
 
 ## Next
 
-1. At start: the notebook's section 1, the inbox, and `board.py list` for #17-#20's answers.
-2. On each answer: record it in the notebook's section 3, tell mishmeret-operator what it changes in the conditions.
-3. When mishmeret-builder's pi or uv plan revision names a design question, answer it against these conditions.
-4. Read mishmeret-verifier's reviews of the two plans only after these answers (they are written).
+1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi, the name is the start line's `--role`.
+2. When mishmeret-builder's or mishmeret-operator's question names a design point (pi piece 2, the guard keys' plan,
+   uv after pi, one live reader), answer it against the conditions above; offer the guard keys' case then.
+3. Read mishmeret-verifier's reviews of the two plans before the next answer on either.

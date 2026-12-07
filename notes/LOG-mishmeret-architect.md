@@ -63,6 +63,14 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
         its own words, silently.
       ADVISED: edit the role's own agent file's body to name the brief (no CLAUDE.md or AGENTS.md), and start it with
       `--append-system-prompt <that file's full path>` and the brief's line as the first message.
+    * THE REVIEWER: "n-b wants to know the start line." GIVEN: one line, `cd` into its worktree, pi with
+      `--no-extensions`, `--name` and `--role`, `-e` the pin 108599f's pi_guard.ts, `--append-system-prompt` the agent
+      file's full path, the brief's line as the first message. The full line goes in the agent file's body, not its
+      frontmatter `description:` (a `: ` in the value breaks it); the `-e` path moves with the pin.
+    * THE REVIEWER asked whether that builder's merge request was right. READ that project's git: right in substance
+      (ff-only, ab9dfc2..73c5428, 3 commits: the agent file, the brief, the state); already merged and pushed (main and
+      the clone's origin/main at 73c5428; the remote not queried; its suites not run). One fix: the merge runs in the
+      main clone, not the builder's worktree. Seen at the finish: its brief now says so (59bdc1e).
     * mishmeret-builder's QUESTION on notes/PLAN-ONE-LIVE-READER.md (builder-one-live-reader e2d1a94; conditions 1-5
       taken whole): should agents.sh refuse to start when role_sessions cannot read the list (agents.sh:83)? The case
       holds (the reviewer's decision; the plan's measures). READ:
@@ -120,6 +128,16 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       ASKED as Board #26 (A: the builder changes it in pi piece 1, recommended; B: the reviewer). Waited on; two
       waits ran out at 3300 s, then one of 8 h. ANSWERED A, seen Mon 08:05: "The builder changes it in pi piece 1".
       Told to mishmeret-builder; the notebook's section 3.
+    * **[08:07]** mishmeret-builder: the brief's three lines on main, a00672b (LANDED 1732a082..fd231aac), `--because`
+      quoting #26. READ :8-12 and :35-38: as asked. They apply from this role's next start. The state landed as 8334e4a.
+    * Seen at the finish: mishmeret-verifier's V45 (main 886027d) on architect-pi 39cc926, this role switched to pi:
+      READY TO LAND in LOW 1's order. A Claude Code session of this role still running when the switch lands finishes
+      into an extension that is not there, so it is finished first. Not landed at this finish (main 4b9c88d).
+    * **[09:22]** FINISH (`/finish-and-exit`). The inbox: 0 open. No wait of this role's runs: #26's ended answered; the
+      running `wait 27` is mishmeret-verifier's, `wait 311` the first project's. This session's 2026-12-06 scratch
+      (the record's extract cmds.jsonl, the uv count files and scratch project, process lists, copies of the plans,
+      the question bodies, message drafts): nothing in it unsaved elsewhere; deleted, each by its full path (the
+      auto-mode check gave no verdict on the first tries; retried).
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main
