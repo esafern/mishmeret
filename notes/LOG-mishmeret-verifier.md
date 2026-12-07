@@ -4,6 +4,33 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V76.** 2026-12-08 01:43 - mishmeret-operator's message #87: Mishmeret's own pin 6db90fa -> b94d53a
+  (`own-pin-b94d53a` d677f66, on the reviewer's "Wait, move once"): READY TO LAND. Checked on copies:
+  - The branch changes `mishmeret_commit` alone. b94d53a is main; origin/main is still 6db90fa.
+  - b94d53a's `.claude/`, `.pins/`, `mishmeret/`, `tests/`, README, agents.sh, agents-morning.sh and .gitignore
+    equal 921d983's (V74), so they carry V67 LOW 1, #79 and #81. From 6db90fa the code changes only in land.py,
+    term.sh, role_usage.py and usage_tokens.py. In role_usage.py, only `main` changes, plus the new `_day_arg`. Its
+    importers call neither, so the Board's server behaves as before.
+  - role_guard.py and pi_guard.ts are the same at 6db90fa and b94d53a, so there is no rule 45, and a pi role's
+    extension is unchanged.
+  - The pin folder ~/work/mishmeret/.pins/b94d53a... is at b94d53a with a clean status. It equals `git archive
+    b94d53a`, apart from its `.git` and an ignored `__pycache__`.
+  - The suite at b94d53a: rc 0, 335 passed.
+  - The branch's config loads under b94d53a's reader (rc 0; four roles), and `role_guard.py --tools` gives rc 0. Its
+    settings.json is 6db90fa's.
+  - Through the branch copy's stand-ins, with a scratch Board:
+    - board_hook gives "Now: 2026-12-08 01:43" at a prompt and at the first tool call, and nothing at the second;
+    - role_guard lets `git status` through (rc 0);
+    - `.claude/board/board.py corner` reads the live Board.
+    The live board.jsonl is 384,191 bytes before and after.
+  - LOW 1's fix is in the pin: land.board, run from the pin with `MISHMERET_AS=.claude/land.py`, names
+    `.claude/board/board.py`, and restores MISHMERET_AS after the call.
+  - When it takes effect: as V66 found, each worktree runs its own pin until it is rebased past the landing.
+  Sent to mishmeret-operator by SendMessage.
+
+- **V75.** 2026-12-08 01:43 - #81, landed (R7): a37f6f9 on main (its plan 36d9509). It equals 921d983, checked in V74,
+  in .claude/, .pins/, mishmeret/, tests/ and README (`git diff`, empty).
+
 - **V74.** 2026-12-07 21:01 - the build of #81, once (mishmeret-builder's REQUEST: `builder-help` 921d983): VERIFIED,
   LANDED-READY, no findings (notes/reviews/help-2026-12-07.md, "The build's check").
   - The suite on a copy: 335 passed, rc 0. h1-h5: each RED.
