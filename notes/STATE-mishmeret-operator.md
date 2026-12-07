@@ -13,8 +13,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - origin main 1ba613e (pushed in O07: 5a97bb9..0d9c7fa, 0d9c7fa..f30f9f8, f30f9f8..1ba613e, each on the reviewer's
   "push when ready", by the scanned sha, read back by fetch). main ahead: the own pin d525e0d, the switch 6e9521a,
   the verifier's notes, not pushed.
-- Why only the operator started: it alone is `morning: true`; the builder, verifier (`with` the builder) and architect
-  are on call, started by the watch for new work (a Board message, an answer). None came under the hold.
 - A push by this role passes Claude Code's permission check when the reviewer has typed "push" in this pane; after a
   Board answer alone it was refused.
 - Mishmeret's own pin: 93798aa (main ed1e149). The Board's server restarted after it (pid 12581).
