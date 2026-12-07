@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V47.** 2026-12-07 11:25 - the case's round on V46, once (mishmeret-builder's REQUEST, `builder-pi-presence-dir`
+  273ac0e over e52f470): VERIFIED, LANDED-READY with NIT 1, NOTE 2-3 (notes/reviews/pi-first-class-2026-12-06.md,
+  "The live case and its round"). The suite 305 passed; p37 and p38 each RED; the 38 rows each found once. HIGH 1's
+  case on a copy with the real pi: the presence is written from the start, with its folder and parent missing. LOW 1:
+  the send's line names the ring when either end runs pi. NIT 1: "or starts <to> by it" holds only for a role on
+  call. NOTE 2: the cross-project branch still asks a pi sender for SendMessage, with no case on the record (0 of 8).
+  NOTE 3: a presence write that fails otherwise is still silent. Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator. R7's record of the escape is in the review; its landing commit is added here when it lands.
+
 - **V46.** 2026-12-07 11:11 - pi piece 1's case on the live mishmeret-architect, run under pi since 6e9521a
   (mishmeret-operator's word; the watch started it for message #57). HIGH 1, sent at once to mishmeret-operator by
   SendMessage, a copy to mishmeret-builder; the case goes on.

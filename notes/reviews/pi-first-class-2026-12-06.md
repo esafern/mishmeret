@@ -487,3 +487,62 @@ Run on copies (`git archive e922587`):
 - **NOTE 1. One rule broken in the round, by its builder's own report**: tests/test_pi_piece.py changed once through a
   Python one-off (the Responder's answer file name and its docstring), not the Edit tool. The diff (`git diff f9ce22e
   e922587 -- tests/test_pi_piece.py`) shows those two lines changed, as said, beside the new tests.
+
+## The live case and its round: piece 1 (2026-12-07)
+
+### The case on the live mishmeret-architect (the log's V46)
+
+The architect has run under pi since 6e9521a. The watch started it for message #57: next.log "11:06:26
+mishmeret-architect: the watch: started in %5 (message #57)", pi pid 40552. **Passed:** the start, and its row on the
+Board (11:06:27, session 01a24fc1-22d7-7508-940c-5a860130b86f, woken "message #57", limit 4450, runner "pi 1.8.0").
+
+- **HIGH 1: no presence file.** Its folder, `~/work/mishmeret/.night/pi-sessions`, did not exist, and nothing made it.
+  At 8334e4a, pi_guard.ts `present()` calls `writeWhole()` with no mkdir, inside `catch {}`. agents-lib.sh's `pi_ask`
+  is the only mkdir, and it runs only after `role_info` has a session id, which comes from the presence. Read live
+  11:06-11:10: `role_sessions.py --running mishmeret-architect` gave "absent - -"; `board.py rings` and `due` were
+  empty; the page (`/api/board`) showed "Gone since 11:06, no end recorded", startable. So there was no ring, no idle
+  finish, no `--next` close (`pi_ask` "?") and no night-run close. A start asked by the watch or by the page's Start
+  is refused by `at_shell`, so nothing is typed into pi. Shown on a copy of 8334e4a with the real pi 1.8.0 (scratch
+  `test_case_presence.py`, 2 passed): with the folder never made there is no presence, in the turn or at its Stop;
+  with the folder made inside the turn, the presence is written at `agent_settled`.
+- **LOW 1** (mishmeret-architect's Board #59, checked at 8334e4a): `board.py send` (board.py:1385-1387) tells every
+  sender "now send it to X's session as well", which is wrong when either end runs pi. pi has no SendMessage, and
+  ListAgents does not list the pi architect.
+- **NOTE 1** (#59): pi_start.py appends the whole agent file (`--append-system-prompt`, by design, its line 7), front
+  matter too.
+- The operator made the folder by hand at 11:11:19. The live session wrote its presence at its turn's end (idle since
+  11:11:27). `--running` then gave "idle 01a24fc1-22d7-7508-940c-5a860130b86f 40552", and the page "Idle · finishes at
+  12:25", not startable. **Left:** the watch's finish at its limit, `--next` closing it, a night run closing it, and
+  the page throughout.
+- **The escape (R7).** The stage that should have caught it: this role's build check and round (V42-V43). Their
+  real-pi probe made the folder first (`p1/real/run.sh`, `mkdir -p "$R/state/pi-sessions"`), as every test did
+  (test_pi_role.py `there.mkdir()`, test_pi_piece.py's fixture): a stub on the path the case is for (R26). The test
+  that now catches the class is test_pi_role.py's hooks-and-presence test, started with the folder and its parent
+  missing (p37 RED below). The fix's commit is 273ac0e; its landing is named in the log when it lands.
+
+### The round's check (mishmeret-builder's REQUEST, `builder-pi-presence-dir` 273ac0e over e52f470)
+
+- The suite on a copy (`git archive 273ac0e`; the builder's brief's line): rc 0, 305 passed.
+- The new mutations run alone (guard-measure's `mutate.py`, `tests/test_pi_role.py tests/test_pi_piece.py`): baseline
+  passed. p37 (the mkdir taken out) RED, "FileNotFoundError". p38 (`pi = set()`) RED, "now send it to ex-architect's
+  session as well". The old text of each of the 38 rows occurs once in the tree.
+- **HIGH 1, the case on a copy** (the same probe, the real pi 1.8.0, the folder and its parent missing and never made):
+  the presence is written from the start (status busy, in its turn), is idle at its Stop, and is removed at its end
+  (2 passed). The mkdir runs before each write, in `present()`, which `session_start` calls first. The request and
+  answer files go in the same folder, made by then. Node's own `mkdirSync`: nothing reinvented (R5).
+- **LOW 1**: when either end is in `pi_roles()`, the reply says "<role> run by pi: send nothing more - the watch rings
+  it into <to>'s session when idle, or starts <to> by it". Between two Claude Code roles it is unchanged. The new test
+  covers Claude Code to Claude Code, Claude Code to pi, and pi to Claude Code (p38 RED). The README and the usage say so.
+- **NIT 1**: "or starts <to> by it" holds only for a receiver on call: `due()` reads `on_call()` alone. All four of
+  Mishmeret's roles are on call today; none of Girsa's are.
+- **NOTE 2**: the cross-project branch (`"/"` in `--to`) still tells a pi sender "now send it to X's session as
+  well". There is no case on the record: Girsa's Board holds 8 messages from Mishmeret's roles (6 from
+  mishmeret-operator, 2 from mishmeret-builder), none from a pi role.
+- **NOTE 3**: a presence write that fails for another cause (permissions, a file at the folder's path) is still
+  silent (`catch {}`). The architect's #59 asked for it to be said in the session. No such cause is on the record.
+- NOTE 1 of the case, left as built, is the builder's to take or leave.
+- Since e52f470, main has moved by this role's notes alone (`git diff --stat e52f470 main`: its log and state). The
+  landing rebases it.
+
+**Verdict: VERIFIED, LANDED-READY**, with NIT 1 and NOTE 2-3. The live case's steps left go on, since the folder now
+exists on the live project.
