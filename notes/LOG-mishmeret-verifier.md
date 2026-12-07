@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V51.** 2026-12-07 13:04 - pi piece 2's build check, once (mishmeret-builder's REQUEST, `builder-pi-piece2`
+  b49893e): VERIFIED, LANDED-READY with NIT 1 (notes/reviews/pi-piece2-2026-12-07.md, "The build's check"). The suite
+  313 passed; q1-q17 each RED. The measures re-run: 1,919 calls and 176 requests at 12:41, the same by this role's own
+  count; condition 2 holds on 22,491 lines. The case on the live record, in process with only `config.root()` set:
+  the architect has 3 sessions, 206 calls and 4,784,177 weighted, which is 1,473,748 + its pi file's 3,310,429 by
+  hand; `transcript()` of the pi session gives None and `session_facts` finds it; its mean is 3,529 s with pi, against
+  2,967 s. The config's `transcripts` {claude, pi} (Board #31 A) loads under 8334e4a and b7dd451, and merges cleanly
+  with `own-pin-b7dd451`. NIT 1: the page's legend and the docstring name cache write 2 alone. Sent to
+  mishmeret-builder by SendMessage, copied to mishmeret-operator.
+  - Seen in passing, the architect's own: at 11:23 its session ran role_guard.py on candidate `git push` forms in a
+    bash loop. Each refusal wrote a row to the live Board (10 rows, "push" and "unread-ref"), which is this role's V44
+    slip again. Its output lets through, among others, `nohup git push origin main >/dev/null 2>&1 &` and `timeout 60
+    git push origin main` (rc 0). Not checked here: the architect's guard-keys case, surfaced to the reviewer.
+
 - **V50.** 2026-12-07 12:35 - the plan of pi piece 2, once (mishmeret-builder's REQUEST, `builder-pi-piece2` c596ae7;
   notes/reviews/pi-piece2-2026-12-07.md). This role's own read was landed before the architect's answers to #63 were
   read. The case of items 1-3 re-run exactly: 57 calls and 1,473,748 in the report, and 116 pi entries (107 calls +
