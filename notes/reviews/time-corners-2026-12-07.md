@@ -69,3 +69,29 @@ briefs and the log heads). http://127.0.0.1:8451/
 
 **Verdict: READY ONCE REVISED**, for MEDIUM 1 and LOW 1. NOTE 2-5 are the builder's to take or leave. The
 revision comes back here once, if it changes a design decision. A revision of the case's words alone does not.
+
+## The revision (`builder-time-corners` 89b1122), once
+
+It comes back because MEDIUM 1's answer is a design decision. The plan alone changed (41 lines).
+
+- **MEDIUM 1, taken.** The `input` handler keeps UserPromptSubmit's text. The `before_agent_start` handler returns
+  it as the extension's own message (`customType` "mishmeret-hook", `display: false`). Read here in pi 1.8.0's code:
+  - `emitBeforeAgentStart` gathers each handler's `result.message` (extensions/runner.js, from line 1136).
+  - The run puts them after its starting message as `role: "custom"` messages (agent-session.js:1600-1609).
+  - `convertToLlm` turns every custom message into a user message, whatever its `display` (messages.js:97-103).
+  - `input` is emitted when a prompt is submitted (agent-session.js:1680), before the run it starts.
+
+  So the claim holds as read. The build measures it on pi 1.8.0 (tests/test_pi_role.py, a prompt's run carrying the
+  line in the session file and the request). This also brings today's budget notice to a pi prompt.
+- **LOW 1, taken.** The landing row is now land.py's release rows: Mishmeret 41, a median 0.4 h, 43.9% (18) over
+  2 h, as here. Girsa's 1,188, 0.3 h and 11.0% are not re-run here. The finished rows keep a row of their own.
+- **NOTE 2-5, taken.**
+  - A pi role's pause is a plain wait: words standing in its editor at the end hold it ("words"), and words sent
+    within it start a turn ("busy").
+  - The history's home is the main clone's `.night/history`. A hand-started worktree session's own is a known limit,
+    said in README. The page escapes the history.
+  - The 10 minutes are keyed by session id, which a subagent shares.
+  - The counting rule is stated, for item 7 too.
+
+**Revision's verdict: READY.** Nothing new was found. Its build is checked here once, and that check includes the pi
+measure.

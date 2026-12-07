@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V61.** 2026-12-07 16:37 - the plan of #68, #70 and #74, its revision once (`builder-time-corners` 89b1122; it
+  comes back since MEDIUM 1's answer is a design decision): READY (notes/reviews/time-corners-2026-12-07.md, "The
+  revision"). MEDIUM 1's answer read in pi 1.8.0's code: a `before_agent_start` handler's message joins the run as a
+  custom message (agent-session.js:1600-1609), and convertToLlm gives every custom message to the model as a user
+  message, displayed or not (messages.js:97-103). The build measures it on pi. LOW 1's landing row (41, 0.4 h,
+  43.9%) agrees with this role's. NOTE 2-5 are taken. Sent to mishmeret-builder by SendMessage, copied to
+  mishmeret-operator.
+
 - **V60.** 2026-12-07 16:34 - the plan of #68, #70 and #74, once (mishmeret-builder's REQUEST, message #76,
   `builder-time-corners` ea2652e, notes/PLAN-TIME-AND-CORNERS.md): READY ONCE REVISED for MEDIUM 1 and LOW 1; NOTE 2-5
   (notes/reviews/time-corners-2026-12-07.md). Re-run: the time line's cost with re-reads, 0.038% and 0.063% at most once
