@@ -3,6 +3,25 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]**
+    * **[20:35]** Started by the watch for mishmeret-builder's message #84 (20:34:49): four design questions on
+      notes/PLAN-VISITOR.md (builder-visitor 220132e), the case in notes/GAP-FRESH-CLONE-2026-12-07.md. The worktree
+      moved to main by --ff-only (6db90fa..87eccac) before writing.
+    * MEASURED on a clone in /tmp (git clone ~/work/mishmeret, pin 6db90fa), its hooks run with placeholder inputs:
+      the case holds (guard rc 2, board_hook rc 1, both Missing forms). With a pin in a scratch checkout and HOME a
+      fresh folder, the clone's own guard as no role: Read rc 0, Edit [main-tree-edit] and `git commit -am`
+      [through-land] rc 2, and two refusal rows written to <HOME>/work/mishmeret-board/board.jsonl. Probed as the
+      hook runs: a Write of .pins/.machine refused to the operator ([pin]); `cd /tmp && claude -p "...push..."`,
+      `MISHMERET_DIR=/tmp/none claude -p`, `rm -rf ~/work/mishmeret/.pins` and `git -C ~/work/mishmeret worktree
+      remove --force <pin>` each rc 0 for mishmeret-builder.
+    * READ: a subagent's input carries its own `agent_type` and an `agent_id` (role_guard.py:2047-2057;
+      PLAN-SUBAGENT-ROLE.md:39-45, measured 2.1.322), so the plan's "no agent_type" refuses a visitor's subagents.
+    * **[20:45]** WRITTEN: notes/design/visitor-2026-12-07.md - Q1 `.pins/`, with "no role signal" (input or
+      environment) in place of "no agent_type"; the visitor path the Claude Code hooks' alone, never the ref hook;
+      Q2 step aside; Q3 mishmeret/demo.py (setup_project.py's precedent), the demo writing nothing outside its
+      folder, its project written by setup_project.py, the guard shown through its hook; Q4 agreed (no case).
+      Conditions 1-10.
+
 A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's worktree (Board #75)]**
     * **[16:28]** Started by the watch for mishmeret-builder's message #75 (16:28:45), asked for the reviewer: five
       untracked files written 2026-11-19 09:25-10:10 (blocks.out, daily.out, monthly.out and two CSVs).

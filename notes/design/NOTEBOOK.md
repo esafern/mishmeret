@@ -48,6 +48,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A WRITER MAKES WHERE IT WRITES. A file whose absence a reader takes as a fact (a session's presence: absent = not
   running) is written by a writer that makes its own folder and says a failed write. A test fixture that makes the
   folder first hides the gap: pi's presence was never written live (the log's A08, 2026-12-07).
+- A STEP-ASIDE IS READ FROM WHAT SETUP CANNOT SKIP. Where a guard steps aside on an absence, the absent thing is one
+  every set-up machine must have (the pins the hooks run from), never a token beside it that an older setup or the
+  documented line would lack. Every role signal, the input's or the environment's, keeps the guard: the environment
+  may take a step-aside away, never grant one (visitor-2026-12-07.md).
 
 ## 2. Questions and answers
 
@@ -123,6 +127,14 @@ At start read section 1 alone; the rest by section, on demand.
   field (cacheWrite1h the one-hour subset; Claude Code's by ephemeral_5m/1h). Q2 every branch: every entry carrying
   `usage` (compaction and branch_summary carry it; the record's one compaction ~597,011 weighted). Q3 the config
   gives each used runner's folder, no default. Conditions 1-8.
+
+- notes/design/visitor-2026-12-07.md - mishmeret-builder's Q1-Q4 on notes/PLAN-VISITOR.md (220132e, message #84). The
+  case holds (a fresh clone's guard rc 2 on either Missing form). Q1 `.pins/` is the mark, not `.pins/.machine` (it
+  would fail open on every older setup; the guard refuses its Write to every role); "no agent_type" replaced by "no
+  role signal", since a visitor's subagent carries its own agent_type; the visitor path the Claude Code hooks' alone,
+  never the ref hook. Q2 step aside (measured: the clone's own guard refuses the visitor's Edit and commit and writes
+  a Board under ~/work). Q3 mishmeret/demo.py, writing nothing outside its folder, its project written by
+  setup_project.py. Q4 agreed, no case. Conditions 1-10. Found: a role's `claude -p` in /tmp runs with no hook.
 
 ## 3. The reviewer's decisions on its advice
 
