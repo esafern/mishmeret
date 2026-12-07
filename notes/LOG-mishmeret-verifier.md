@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V74.** 2026-12-07 21:01 - the build of #81, once (mishmeret-builder's REQUEST: `builder-help` 921d983): VERIFIED,
+  LANDED-READY, no findings (notes/reviews/help-2026-12-07.md, "The build's check").
+  - The suite on a copy: 335 passed, rc 0. h1-h5: each RED.
+  - The plan's table on the build: `--help` gives rc 0, and each missing or bad argument gives rc 2 with one line and
+    no traceback.
+  - Main's code and the build's on four live transcripts give the same output and exit in all 16 pairs, and the same
+    2026-12-06 table.
+  - NOTE 1 is taken.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
+- **V73.** 2026-12-07 20:58 - #79, landed (R7): 7d8ecf0 on main (its plan 4bdce02). It equals c92e299, checked in V71,
+  in .claude/, .pins/, mishmeret/, tests/ and README (`git diff`, empty).
+
 - **V72.** 2026-12-07 20:37 - the plan of #81, --help on usage_tokens.py and role_usage.py, once (mishmeret-builder's
   REQUEST, `builder-help` d43af99): READY, NOTE 1 (notes/reviews/help-2026-12-07.md).
   - The case table, re-run on a copy of 06c0370, gives each of the plan's rows.
