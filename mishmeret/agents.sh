@@ -101,7 +101,7 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
     term_send "$1" "echo '$2: its last session is still running elsewhere - not started again here'"
     return 1
   fi
-  if is_pi "$2"; then   # started fresh, never resumed: its sessions are pi's, not in Claude Code's transcripts
+  if config_pi "$2"; then   # started fresh, never resumed: its sessions are pi's, not in Claude Code's transcripts
     if [ ! -f "$HERE/pi_guard.ts" ]; then
       term_send "$1" "echo '$2: not started - its runner is pi, and the guard extension $HERE/pi_guard.ts is missing'"
       return 1

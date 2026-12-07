@@ -31,7 +31,17 @@ SESSION="$MM_SESSION"
 # editor, and answers once in <role>.answer.<the request's id> - its own file, so two writers never read each other's
 # (mishmeret-verifier's LOW 1 on f9ce22e): sent, busy, words (the editor holds text), or stale. The script decides
 # what to do with any answer but sent, as it does with words in Claude Code's prompt; nothing is ever held for later.
-is_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
+# A RUNNING SESSION'S RUNNER IS ITS OWN (Board #29 A; notes/PLAN-LIVE-RUNNER.md): a role the config runs by pi is
+# Claude Code's while a Claude Code session runs under its name (the config switched under it); absent or unreadable,
+# the config's word. A role the config runs by Claude Code is read no further - is_pi runs in loops (any_claude) - so a
+# pi session left running after a switch back to Claude Code is not seen.
+is_pi() {
+  config_pi "$1" || return 1
+  [ "$("$PY" "$HERE/role_sessions.py" --runner "$1" 2>/dev/null)" != claude ]
+}
+# the config's word alone: a START's (agents.sh's start_role) - the role is started by its config's runner, and a
+# session under its name running stops it (condition 18), whichever runner that session is
+config_pi() { case " $MM_PI_ROLES " in *" $1 "*) return 0 ;; esac; return 1; }
 any_claude() {   # success when a role with a pane is run by Claude Code (condition 12: `claude update` only then)
   local r; for r in $ROLES; do is_pi "$r" || return 0; done; return 1
 }

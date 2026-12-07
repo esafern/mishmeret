@@ -1,0 +1,12 @@
+[
+ ["r1-is-pi-the-configs-word-alone", "  [ \"$(\"$PY\" \"$HERE/role_sessions.py\" --runner \"$1\" 2>/dev/null)\" != claude ]", "  true", "mishmeret/agents-lib.sh"],
+ ["r2-is-pi-reads-every-role", "  config_pi \"$1\" || return 1", "  config_pi \"$1\" || { \"$PY\" \"$HERE/role_sessions.py\" --runner \"$1\" >/dev/null 2>&1; return 1; }", "mishmeret/agents-lib.sh"],
+ ["r3-is-pi-unknown-taken-as-claude", "  [ \"$(\"$PY\" \"$HERE/role_sessions.py\" --runner \"$1\" 2>/dev/null)\" != claude ]", "  case \"$(\"$PY\" \"$HERE/role_sessions.py\" --runner \"$1\" 2>/dev/null)\" in pi|absent) ;; *) return 1 ;; esac", "mishmeret/agents-lib.sh"],
+ ["r4-a-pi-row-wins", "    return \"absent\" if not kinds else \"pi\" if kinds == {\"pi\"} else \"claude\"", "    return \"absent\" if not kinds else \"pi\" if \"pi\" in kinds else \"claude\"", "mishmeret/role_sessions.py"],
+ ["r5-runner-ignores-the-name", "    kinds = {r.get(\"kind\") for r in rows if r.get(\"name\") == role}", "    kinds = {r.get(\"kind\") for r in rows}", "mishmeret/role_sessions.py"],
+ ["r6-runner-unreadable-as-absent", "            print(\"unknown\")\n            print(f\"role_sessions: could not read the running sessions - {e}\", file=sys.stderr)\n            return 1\n        return 0\n    if argv[:1] == [\"--running\"]:", "            print(\"absent\")\n            return 0\n        return 0\n    if argv[:1] == [\"--running\"]:", "mishmeret/role_sessions.py"],
+ ["r7-pi-roles-the-configs-alone", "    return {r[\"name\"] for r in config.load().get(\"roles\", []) if r.get(\"runner\") == \"pi\"\n            and role_sessions.runner_of(r[\"name\"], live) != \"claude\"}", "    return {r[\"name\"] for r in config.load().get(\"roles\", []) if r.get(\"runner\") == \"pi\"}", "mishmeret/board.py"],
+ ["r8-rings-not-given-the-live-rows", "    pi, out, seen = pi_roles(live), [], set()", "    pi, out, seen = pi_roles([]), [], set()", "mishmeret/board.py"],
+ ["r10-a-start-follows-the-running-session", "  if config_pi \"$2\"; then   # started fresh", "  if is_pi \"$2\"; then   # started fresh", "mishmeret/agents.sh"],
+ ["r9-pi-roles-unreadable-raises", "        except role_sessions.Unreadable:\n            live = []", "        except ImportError:\n            live = []", "mishmeret/board.py"]
+]

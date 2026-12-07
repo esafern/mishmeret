@@ -4,8 +4,8 @@
 session transcripts (<claude_projects>/<the project tree's path>/*.jsonl): a transcript's
 role is its `agent-name` record, its subagents' transcripts sit in <session>/subagents/, an API call counts once (by
 message id) on the local date of its timestamp, and a compaction is a `compact_boundary` record. `weighted` puts the
-token kinds on one scale at their relative list prices on one model - input 1, cache write 2 (one-hour cache), cache read
-0.1, output 5 - so roles compare; subagents are kept by model, since a Haiku or Sonnet token costs less (C).
+token kinds on one scale at their relative list prices on one model - input 1, cache write 2 (one-hour cache) or 1.25
+(five-minute), cache read 0.1, output 5 - so roles compare; subagents are kept by model, since a Haiku or Sonnet token costs less (C).
 
     python3 role_usage.py [YYYY-MM-DD]      # the table, for that day (default today)
 

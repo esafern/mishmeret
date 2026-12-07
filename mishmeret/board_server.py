@@ -363,7 +363,7 @@ function draw() {
   document.title = (open.length ? "(" + open.length + ") " : "") + "Girsa Board";
 }
 // TOKENS BY ROLE (Q&A #56 ideas 3-4): one day's calls, tokens and compactions per role from the transcripts, weighted
-// at relative list prices (input 1, cache write 2, cache read 0.1, output 5), subagents by model
+// at relative list prices (input 1, cache write 2 one-hour or 1.25 five-minute, cache read 0.1, output 5), subagents by model
 async function loadTokens() {
   const r = await fetch("/api/usage" + (tokenDay ? "?day=" + tokenDay : "")); tokens = r.ok ? await r.json() : {};
   const w = await fetch("/api/usage-week"); week = w.ok ? await w.json() : null; draw();
@@ -383,7 +383,7 @@ function tokenTable() {
   const rows = Object.entries(tokens || {}).sort((a, b) => b[1].main.weighted - a[1].main.weighted).map(([role, r]) =>
     `<tr><td>${esc(role)}</td><td>${r.sessions}</td><td>${n(r.main.calls)}</td><td><b>${n(r.main.weighted)}</b></td><td>${n(r.main.inp)}</td><td>${n(r.main.cw + (r.main.cw5 || 0))}</td><td>${n(r.main.cr)}</td><td>${n(r.main.out)}</td><td>${r.compactions}</td><td>${errWords(r.errors)}</td><td>${
       Object.entries(r.sub).map(([m, t]) => esc(m.replace(/^claude-/, "")) + ": " + n(t.weighted)).join(", ")}</td></tr>`).join("");
-  return `<p><label>Day <input type="date" id="tokenday" value="${esc(tokenDay)}"></label> - weighted: input 1, cache write 2, cache read 0.1, output 5 (relative list prices on one model)</p>
+  return `<p><label>Day <input type="date" id="tokenday" value="${esc(tokenDay)}"></label> - weighted: input 1, cache write 2 (one-hour) or 1.25 (five-minute), cache read 0.1, output 5 (relative list prices on one model)</p>
     <table class="tokens"><tr><th>Role</th><th>Sessions</th><th>Calls</th><th>Weighted</th><th>Input</th><th>Cache write</th><th>Cache read</th><th>Output</th><th>Compactions</th><th>Errors</th><th>Subagents, weighted by model</th></tr>${rows || '<tr><td colspan="11">No calls that day.</td></tr>'}</table>
     <p>Errors: api - the API answered with an error; hook - a hook failed; refused - the role guard refused a call; tool - any other failed tool call.</p>
     ${weekTable()}`;

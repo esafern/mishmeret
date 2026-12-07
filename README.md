@@ -508,6 +508,12 @@ and the script acts on that answer as on words in Claude Code's prompt. A clear 
 cannot carry (one whose sender or receiver runs pi) by the watch's ring, once, in words that name the watch, never
 the reviewer; `board.py send` tells such a message's sender so. `claude update` runs only when some role is run by Claude Code.
 
+A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's #29; notes/PLAN-LIVE-RUNNER.md): a role the config switched to
+pi while its Claude Code session still runs is reached as Claude Code - `--next`, the watch's finish and ring, the
+night run and `board.py send` follow that session (`role_sessions.py --runner ROLE`: claude, pi, absent; a Claude
+Code session under the name wins over a pi one). Absent or unreadable, the config's word stands. The other way round
+- a pi session still running for a role switched back to Claude Code - is not read.
+
 The token report, the role week and the means read pi's session files (notes/PLAN-PI-PIECE2.md) beside Claude Code's
 transcripts: a call is every entry carrying usage - an answer, pi's own cache warming, a compaction, a branch summary
 - on every branch of the session's tree, since a call on a branch left by `/tree` was spent all the same; a cache

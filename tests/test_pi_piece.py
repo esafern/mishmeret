@@ -471,3 +471,77 @@ def test_claude_update_runs_only_when_a_role_is_run_by_claude_code(proj, all_pi)
         (proj / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
     out = bash(proj, "any_claude && echo claude || echo none")
     assert out.stdout == ("none\n" if all_pi else "claude\n"), out.stderr
+
+
+# 6. A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's Board #29 A; notes/PLAN-LIVE-RUNNER.md; mishmeret-verifier's
+# V45 LOW 1 and its NOTE 1-2 on the plan): a role the config runs by pi while a Claude Code session runs under its name
+
+def test_runner_of_reads_the_kind_of_the_session_running_under_a_name(monkeypatch, capsys):
+    rs = load("role_sessions")
+    cc, pi, other = live(PI_ROLE, kind="interactive"), live(PI_ROLE), live("ex-builder", kind="interactive")
+    assert [rs.runner_of(PI_ROLE, rows) for rows in ([], [other], [cc], [pi], [pi, cc], [cc, pi])] == \
+        ["absent", "absent", "claude", "pi", "claude", "claude"]          # NOTE 2: a Claude Code row wins
+    for rows, want in (([cc, other], "claude"), ([pi], "pi"), ([], "absent")):
+        monkeypatch.setattr(rs, "running", lambda rows=rows: rows)
+        assert rs.main(["--runner", PI_ROLE]) == 0 and capsys.readouterr().out == want + "\n"
+
+    def unreadable():
+        raise rs.Unreadable("claude agents exited 1")
+    monkeypatch.setattr(rs, "running", unreadable)
+    assert rs.main(["--runner", PI_ROLE]) == 1 and capsys.readouterr().out == "unknown\n"
+    assert rs.main(["--runner"]) == 2
+
+
+@pytest.mark.parametrize("case, is_pi", [("its Claude Code session", False), ("both", False), ("its pi session", True),
+                                         ("none running", True), ("unreadable", True)])
+def test_is_pi_follows_the_running_session_of_a_role_the_config_runs_by_pi(proj, fake_pi, case, is_pi):
+    if case in ("both", "its pi session"):
+        presence(proj, fake_pi.pid)
+    rows = [live(PI_ROLE, kind="interactive")] if case in ("its Claude Code session", "both") else []
+    claude = "exit 1" if case == "unreadable" else f"echo '{json.dumps(rows)}'"
+    out = bash(proj, f"is_pi {PI_ROLE}; echo rc=$?", {"claude": claude})
+    assert out.stdout.strip() == f"rc={0 if is_pi else 1}", (out.stdout, out.stderr)
+
+
+def test_is_pi_reads_no_running_session_for_a_role_the_config_runs_by_claude_code(proj, tmp_path):
+    calls = tmp_path / "claude-calls"
+    out = bash(proj, "is_pi ex-builder; echo rc=$?", {"claude": f"echo x >> '{calls}'; echo '[]'"})
+    assert out.stdout.strip() == "rc=1" and not calls.exists(), out
+
+
+def test_next_reaches_a_pi_roles_claude_code_session_by_typing(proj, fake_pi):
+    """V45's case: the config switched ex-architect to pi while its Claude Code session still runs. --next types /clear
+    and /exit into its pane, as Claude Code's; no request is written for an extension that is not there."""
+    typed = proj / "typed.txt"
+    prompt = r"\033[39m\342\235\257\302\240\033[2mTry\033[0m\n"
+    rows = [live(PI_ROLE, kind="interactive")]
+    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
+                     f"capture-pane) printf '{prompt}' ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "claude": f"echo '{json.dumps(rows)}'", "sleep": "exit 0", "osascript": "exit 0"}
+    with Responder(proj) as ext:
+        out = bash(proj, f'bash "{PKG}/agents.sh" --next {PI_ROLE} %1 exit', stubs)
+    log = (proj / "state" / "next.log").read_text(encoding="utf-8")
+    keys = typed.read_text().splitlines() if typed.exists() else []
+    assert out.returncode == 0 and ext.seen == [], (out.stderr, log, ext.seen)
+    assert [k for k in keys if "/clear" in k or "/exit" in k] and any("/exit" in k for k in keys), (keys, log)
+    assert not (proj / "state" / "pi-sessions" / f"{PI_ROLE}.request").exists()
+
+
+def test_the_ring_and_sends_words_follow_a_pi_roles_claude_code_session(proj, monkeypatch, capsys):
+    """NOTE 1: board.py's pi set was the config's, so a Claude Code session of a config-pi role was rung for a Claude
+    Code sender's message - which reaches it by SendMessage, as send then told no one. Now both follow the session."""
+    bd = load("board")
+    cc = live(PI_ROLE, kind="interactive")
+    (proj / "tx" / "s1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
+                                                      "timestamp": at(2)}) + "\n", encoding="utf-8")
+    board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1"},
+               {"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": PI_ROLE, "text": "q"})
+    assert bd.rings(live=[cc]) == []                                            # Claude Code to Claude Code
+    assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE)])] == ["message #1"]  # its pi session: rung
+    assert bd.pi_roles(live=[cc]) == set() and bd.pi_roles(live=[]) == {PI_ROLE}
+    monkeypatch.setattr(bd, "live_agents", lambda: [cc])
+    assert bd.main(["send", "--role", "ex-builder", "--to", PI_ROLE, "--text", "hi"]) == 0
+    assert "as well, headed" in capsys.readouterr().out
+    unreadable = sys.modules["role_sessions"].Unreadable                       # the class board.py's import holds
+    monkeypatch.setattr(bd, "live_agents", lambda: (_ for _ in ()).throw(unreadable("x")))
+    assert bd.pi_roles() == {PI_ROLE}                                           # unreadable: the config's word

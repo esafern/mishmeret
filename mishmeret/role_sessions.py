@@ -164,6 +164,16 @@ def role_info(role):
     return "absent - -" if a is None else f"{a.get('status')} {a.get('sessionId') or '-'} {a.get('pid') or '-'}"
 
 
+# A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's Board #29 A; notes/PLAN-LIVE-RUNNER.md): a role the config
+# switched to pi while its Claude Code session still runs is that session's - the scripts type into it, the watch rings
+# it as Claude Code. Any Claude Code row under the name wins over a pi row (mishmeret-verifier's NOTE 2): it is the one
+# a script can always reach. The other way round (a pi session still running for a role switched back) is not read.
+def runner_of(role, rows):
+    """`claude`, `pi` or `absent`: the runner of the session running under `role`, by its rows' kinds."""
+    kinds = {r.get("kind") for r in rows if r.get("name") == role}
+    return "absent" if not kinds else "pi" if kinds == {"pi"} else "claude"
+
+
 def latest_sessions(folder, roles):
     """{role: (session id, mtime)} of each role's latest transcript in `folder`."""
     found = {}
@@ -206,6 +216,17 @@ def main(argv):
             print(pi_fact(argv[1], argv[2]))
         except Unreadable as e:
             print(f"role_sessions: could not read pi's presence - {e}", file=sys.stderr)
+            return 1
+        return 0
+    if argv[:1] == ["--runner"]:     # agents-lib.sh's is_pi: claude, pi, absent; unknown and status 1 when unreadable
+        if len(argv) != 2:
+            print("usage: role_sessions.py --runner ROLE", file=sys.stderr)
+            return 2
+        try:
+            print(runner_of(argv[1], running()))
+        except Unreadable as e:
+            print("unknown")
+            print(f"role_sessions: could not read the running sessions - {e}", file=sys.stderr)
             return 1
         return 0
     if argv[:1] == ["--running"]:

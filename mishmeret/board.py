@@ -760,9 +760,18 @@ def _new_work(role, events, last_start, pi=None, rung=()):
     return None
 
 
-def pi_roles():
-    """The config's roles run by pi."""
-    return {r["name"] for r in config.load().get("roles", []) if r.get("runner") == "pi"}
+def pi_roles(live=None):
+    """The roles run by pi: the config's, less one whose running session is Claude Code's (Board #29 A, as agents-lib.sh's
+    is_pi; mishmeret-verifier's NOTE 1 on notes/PLAN-LIVE-RUNNER.md - its ring and send's words follow the session the
+    message reaches). `live`, the running rows; None reads them, and the config's word stands when they cannot be read."""
+    import role_sessions
+    if live is None:
+        try:
+            live = live_agents()
+        except role_sessions.Unreadable:
+            live = []
+    return {r["name"] for r in config.load().get("roles", []) if r.get("runner") == "pi"
+            and role_sessions.runner_of(r["name"], live) != "claude"}
 
 
 def ring_event(role, session, what):
@@ -780,8 +789,9 @@ def rings(live=None, events=None):
     role_sessions.Unreadable when the running sessions cannot be read."""
     import role_usage
     events = read_events() if events is None else events
-    pi, out, seen = pi_roles(), [], set()
-    for lv in (live_agents() if live is None else live):
+    live = live_agents() if live is None else live
+    pi, out, seen = pi_roles(live), [], set()
+    for lv in live:
         role = lv.get("name")
         if role not in ROLES or role in seen:
             continue
