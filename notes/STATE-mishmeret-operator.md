@@ -4,9 +4,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-07 12:38, O07)
 
-- The hold lifted 2026-12-06. origin main b7dd451 (O07's last push, on the reviewer's "push when ready", by the
-  scanned sha, read back by fetch); main ahead by the roles' notes. A push passes Claude Code's permission check when
-  the reviewer has typed "push" in this pane; after a Board answer alone it was refused.
+- A push is by the scanned sha, read back by fetch; it passes Claude Code's permission check when the reviewer has
+  typed "push" in this pane; after a Board answer alone it was refused.
 - Girsa pins 93798aa (its config read in O07; moved 2026-12-03 - this state had fb81b3d, wrong). Told of the check
   wrapper's landing 0478db2 and one live reader 20c487c: Girsa's #378 (#377 withdrawn), its move 93798aa -> 20c487c
   answered B (message #54): it moves after Girsa's rc22 cut and its audits, not before.
@@ -24,14 +23,16 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   extra usage, not the plan). Started by the watch for message #57, 11:06:26, in %5; pi piece 1's case is the
   verifier's. Seen 11:07: no `.night/pi-sessions/` yet (told the verifier). `bash agents.sh ROLE` from this pane is
   refused by the guard (wezterm-live, term.sh's kill-pane): start a role by a Board message or the page's Start.
-- MISHMERET'S OWN PIN is b7dd451, with .claude/check.py (landed f18f854 after the live pi case passed, V53; the
-  Board's server restarted, pid 13085; worktree and branch removed). The live case passed all but a night run's close.
+- MISHMERET'S OWN PIN is 885d3bf (landed 6fc8f42, V58; #29 A, pi piece 2, the push hole closed; the Board's server
+  restarted, pid 85323). .claude/check.py landed f18f854. The live pi case passed all but a night run's close.
+- origin main 885d3bf (pushed on the reviewer's "push now"). Girsa told of #29 and the pi pieces (Girsa's #5293) and
+  of the push hole closed at 885d3bf, its move's commit now (Girsa's #5359).
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- The builder's queue (the reviewer, O07): the push hole (#67, built 7f50d2f, with the verifier), #29, the time rule
-  at its source (#68) together with stale Board corners (#70; notes/GAP-BOARD-CORNERS-2026-12-07.md - the role writes
-  its own corner), ~/Downloads (#66).
+- The builder's queue (the reviewer, O07): one piece of the time rule at its source (#68), stale Board corners (#70;
+  notes/GAP-BOARD-CORNERS-2026-12-07.md - the role writes its own corner) and the finish's summary (#74: a 120 s
+  pause, a role history file, the Board's link; both runners) - waiting on Board #32, #33; then ~/Downloads (#66).
 - pi piece 2 landed (a962226) with the config's `transcripts` {claude, pi} (#31 A); the own pin's next move after
   own-pin-b7dd451 brings it. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
   change its provider.
