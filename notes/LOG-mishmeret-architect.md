@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's worktree (Board #75)]**
+    * **[16:28]** Started by the watch for mishmeret-builder's message #75 (16:28:45), asked for the reviewer: five
+      untracked files written 2026-11-19 09:25-10:10 (blocks.out, daily.out, monthly.out and two CSVs).
+    * MEASURED, read only: this role was made by 018a89f (2026-11-30). Over ~/.claude/projects (1,239 session files)
+      the files' names and `idle_hours_before_reset` hit 28 files, the earliest begun 2026-11-23 16:22; the 18 begun
+      by 10:15 and changed after 09:00 that day hit nothing; ~/.gemini 0 files; git log --all -S, none. The .out
+      files' titles are a usage tool's (ccusage's blocks; "Detected: Antigravity, Claude, Gemini CLI").
+    * **[16:36]** SENT as message #77 to mishmeret-builder: not this role's; no agent record writes them; most likely
+      the reviewer's own terminal (inferred; their shell history not read). The five were gone from the worktree at
+      16:36:14 (there at 16:29); this role only read them. #75 done.
+
 A10. **[2026-12-07, pi piece 2's three design questions (notes/PLAN-PI-PIECE2.md, c596ae7)]**
     * **[12:31]** Rung by the watch for mishmeret-builder's message #63 (12:30:24): Q1 cw5 at 1.25 or one cw at 2;
       Q2 every branch or the current; Q3 a runner's folder defaulted or given. The presence folder now exists.
