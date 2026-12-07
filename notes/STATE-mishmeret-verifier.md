@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V52 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V54 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -21,19 +21,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. pi piece 1's case on the live mishmeret-architect (pi since 6e9521a), in progress (V46). The start and its row
-   pass. HIGH 1: no presence folder. Its round, 273ac0e (`builder-pi-presence-dir`), is VERIFIED, LANDED-READY with
-   NIT 1 and NOTE 2-3 (V47), and landed as dac2a91 (R7's record, V49). The folder was made by hand at 11:11:19. The
-   watch rang the architect for #63 at 12:31:11; its last turn ended at 12:48:26, so the watch's finish is due about
-   14:02:36 if it does not work again. Left:
-   that finish, `--next` closing it, a night run closing it, the page. The pin move to b7dd451 with `.claude/check.py`
-   (`own-pin-b7dd451` 72bc035, message #62) is READY TO LAND after the case (V49). Tell the operator when the case ends.
+0. pi piece 1's live case on mishmeret-architect: PASSED (V53) on every step but a night run's close, which did not
+   occur today. The operator is told the pin move to b7dd451 (`own-pin-b7dd451` 72bc035, V49) may land.
+   The push hole (message #69, `builder-guard-wrappers` 7f50d2f): checked, LOW 1-2, NOTE 3, NIT 4 drafted in
+   notes/reviews/guard-wrappers-2026-12-07.md; its verdict waits on rule 45 over Girsa's record (gw/r45.sh).
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-1. pi piece 2 (`builder-pi-piece2` b49893e, items 1-4; item 5 out on #30 B): VERIFIED, LANDED-READY with NIT 1
-   (V51). Its idle-limit step is read at the architect's first start after a means run. The plan for #29 A
-   (`builder-live-runner` 1b66ea1, V45 LOW 1): READY with NOTE 1-2, NIT 1 (V52). Its build is checked here once.
+1. pi piece 2 (b49893e): VERIFIED, LANDED-READY (V51); its idle-limit step is read at the architect's first start
+   after a means run. #29 A (`builder-live-runner` 0388247): VERIFIED, LANDED-READY, no findings (V54).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -63,7 +59,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
 
 ## How to resume
 

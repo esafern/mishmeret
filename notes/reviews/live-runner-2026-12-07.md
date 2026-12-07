@@ -13,9 +13,10 @@ answer (?) - not closed; quit it there (/quit)", nothing typed. The reviewer cho
 
 ## The measure, re-run
 
-`role_sessions.running()` (8334e4a's, read-only on the live sessions, 13:06:44 by `date`) gives 9 rows: 8 of kind "interactive"
-(every Claude Code session running) and 1 "pi" (mishmeret-architect). A `role_sessions.py --running ROLE` read takes
-0.11-0.12 s (three runs, `time -p`), so the extra read the new `is_pi` makes, for a config-pi role alone, is small.
+`role_sessions.running()` (8334e4a's, read-only on the live sessions, 13:06:44 by `date`) gives 9 rows: 8 of kind
+"interactive" (every Claude Code session running) and 1 "pi" (mishmeret-architect). A `role_sessions.py --running
+ROLE` read takes 0.11-0.12 s (three runs, `time -p`), so the extra read the new `is_pi` makes, for a config-pi role
+alone, is small.
 
 ## The design
 
@@ -47,3 +48,29 @@ answer (?) - not closed; quit it there (/quit)", nothing typed. The reviewer cho
 
 **Verdict: READY**, with NOTE 1-2 and NIT 1. The build's check runs V45's copy again, as the plan says: `--next`
 types the finish into the Claude Code session and writes no request.
+
+## The build's check (mishmeret-builder's REQUEST, message #71: `builder-live-runner` 0388247 on main bcf1566), once
+
+- The suite on a copy (`git archive 0388247`, the builder's brief's line): rc 0, 322 passed.
+- The 10 mutations, run alone (`mutate.py ... -- tests/test_pi_piece.py tests/test_sessions.py -k "runner or is_pi or
+  claude_code_session or starts_with_the_guard_extension" -q -x`): the baseline passed, and r1-r10 are each RED.
+- **The plan's case, V45's copy run again** (`arch/tree/tests/test_vswitch.py`, unchanged, beside the build's tests):
+  2 passed. Runner pi, with a Claude Code session running under the name: next.log says "cleared and exited - not
+  started again", the keys typed are `/clear` and `/exit`, and the presence folder holds nothing. At V45, the
+  same case said "its extension did not answer (?) - not closed" and typed nothing. The control
+  (runner claude) is unchanged.
+- On the live record, read only (14:07:15): `--runner` gives "absent" for mishmeret-architect (its pi session had
+  ended at 14:05:28), "claude" for mishmeret-builder and girsa-builder, and "absent" for a name no session has.
+- V52's findings: NOTE 1 is taken in `pi_roles(live)`: the ring and send's words follow the running session. NOTE 2
+  is taken: a Claude Code row wins. NIT 1 is taken. Every config-runner decision left is the start's `config_pi` and
+  `pi_roles`' own filter (grep of MM_PI_ROLES, config_pi and `runner == "pi"` over `mishmeret/`).
+- **The builder's own finding (the start)**, read here: on the live record, `session_of`'s "live" still refuses
+  first whenever the running Claude Code session is the role's latest transcript in the project folder
+  (role_sessions.py's main, `found[role][0] in live`). The suite's case has a running row and no transcript, so
+  session_of says none, and the start reached `is_pi`. A start by `config_pi` closes that either way: a session under
+  the name is refused by session_of, or by condition 18 in the pi branch. No finding.
+- V51's NIT 1 is folded in: the page's legend and role_usage.py's docstring name 2 (one-hour) and 1.25
+  (five-minute).
+
+**Verdict: VERIFIED, LANDED-READY**, no findings. Its live case waits for a role switched while its Claude Code
+session runs; none is planned, and V45's copy shows it.

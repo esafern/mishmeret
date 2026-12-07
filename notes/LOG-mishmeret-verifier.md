@@ -3,6 +3,23 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V54.** 2026-12-07 14:10 - #29 A's build, once (mishmeret-builder's REQUEST, message #71, `builder-live-runner`
+  0388247 on bcf1566): VERIFIED, LANDED-READY, no findings (notes/reviews/live-runner-2026-12-07.md, "The build's
+  check"). The suite 322 passed; r1-r10 each RED. V45's case on its own copy, run again: a Claude Code session of a
+  role switched to pi is now cleared and exited by `--next` (`/clear`, `/exit` typed, no request), as the control is.
+  On the live record (read only), `--runner` gives absent for the architect, just ended, and claude for Claude Code
+  roles. V52's NOTE 1-2 and NIT 1 are taken, and V51's NIT 1 is folded in. The builder's own finding (the start by
+  `config_pi`) holds; on the live record session_of's "live" refuses first when the running session's transcript is
+  the role's latest. Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
+- **V53.** 2026-12-07 14:07 - pi piece 1's live case ends (V46; notes/reviews/pi-first-class-2026-12-06.md, "The
+  live case's end"). Read only, by this role's watcher. The watch typed the architect's finish at 14:03:18 ("idle 74
+  min"; its limit 4,450 s, its last turn ended at 12:48:26). It wrote its own landing row at 14:05:10 from the pi
+  session, and at 14:05:28 `--next` reported "cleared and exited - not started again". The Board's end row has reason
+  "quit", said "exit"; the presence folder is empty. The page (`/api/board`) shows it "Finished 14:05". Every step
+  passes but a night run's close, which did not occur today and is tested behind stubs. So the pin move to b7dd451
+  (V49) may land: told mishmeret-operator by SendMessage.
+
 - **V52.** 2026-12-07 13:06 - the plan for #29 A, once (mishmeret-builder's REQUEST, `builder-live-runner` 1b66ea1,
   notes/PLAN-LIVE-RUNNER.md, 48 lines): READY with NOTE 1-2, NIT 1 (notes/reviews/live-runner-2026-12-07.md). The
   case is not on the live record (the one switch followed the order). It was shown on V45's copy, and the reviewer

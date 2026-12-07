@@ -546,3 +546,22 @@ Board (11:06:27, session 01a24fc1-22d7-7508-940c-5a860130b86f, woken "message #5
 
 **Verdict: VERIFIED, LANDED-READY**, with NIT 1 and NOTE 2-3. The live case's steps left go on, since the folder now
 exists on the live project.
+
+## The live case's end: the watch's finish and `--next` (2026-12-07)
+
+Read only, by this role's watcher (each 30 s: the presence, the watch's next.log, the Board's session rows).
+
+- The watch rang the architect for #63 at 12:31:11 (its ring row). Its last turn ran from 12:48:07 to 12:48:26 (the
+  presence's busy, then idleSince); next.log's 12:48:21 line is the operator's ring, not the architect's.
+- 14:03:18, next.log: "mishmeret-architect: the watch: its finish typed (idle 74 min)". The limit on its start row is
+  4,450 s, and 12:48:26 to 14:03:18 is 74 min 52 s, so the finish came on the watch's first pass past the limit.
+- 14:05:10: the architect's own finish wrote its landing row from the pi session (01a24fc1).
+- 14:05:28, next.log: "mishmeret-architect: cleared and exited - not started again (its sentence asked for that)".
+  The Board's end row: reason "quit", said "exit". The presence file is gone, and the folder holds nothing (no request
+  or answer left).
+- The page (`/api/board`, 14:07): the architect shown "landed", "Finished 14:05", from that landing row.
+  `role_sessions.py --runner mishmeret-architect` (#29 A's build, read-only) gives "absent".
+
+**The live case passes** on every step but one: a night run closing a live pi session. That needs the architect
+running at a night run, which did not occur today; it is tested behind stubs (test_the_night_run_closes_a_pi_role_
+through_its_extension). The pin move to b7dd451 (V49, READY TO LAND after the case) may land.
