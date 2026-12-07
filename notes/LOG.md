@@ -3,6 +3,13 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M45. **[2026-12-07, messages #68, #70 and #74 (notes/PLAN-TIME-AND-CORNERS.md; Board #32 A, #33 A)]**
+    * Plan reviewed by mishmeret-verifier (V60 READY ONCE REVISED; the revision 89b1122 READY, V61). Built 3636d6f..3c2ddc4:
+      the time line (board_hook.py; pi through before_agent_start, measured with pi 1.8.0), the corner's reminder
+      and amber age, the finish's pause and history, the words. Suite 333 passed; mutations t1-t20 each RED.
+    * The plan's `sessions.finish_pause` named no config dict: built as `night.finish_pause` (the plan's "As built").
+      The page already showed a corner's age; new is its amber over two hours. Sent for the build check.
+
 M44. **[2026-12-06/07, Board #25's sentence; pi piece 1 (notes/PLAN-PI-FIRST-CLASS.md; #18 A, #23 A)]**
     * Board #25 answered with the sentence to use; LANDED a9f50b3 after mishmeret-verifier's check (306df98, NOTE 1
       open: "may pipe" is said to a session the guard refuses whatever its use).

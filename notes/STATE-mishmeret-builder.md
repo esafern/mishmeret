@@ -22,13 +22,14 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
-- THE TIME AND THE CORNER (messages #68, #70, planned and built together), `builder-time-corners`: the plan drafted
-  with its case (notes/PLAN-TIME-AND-CORNERS.md); waiting on Board #32 (the time line's rate) and #33 (who changes
-  the briefs and log heads), http://127.0.0.1:8451/; then the verifier's plan review.
+- THE TIME, THE CORNER AND THE FINISH (messages #68, #70, #74; notes/PLAN-TIME-AND-CORNERS.md; M45),
+  `builder-time-corners`: plan READY (V61); BUILT 3636d6f..3c2ddc4, suite 333, t1-t20 RED. At the verifier's build
+  check. Then land with `--plan`, `--because "A - The builder, all four, in this piece"` (Board #33); mark #68, #70,
+  #74 done; tell mishmeret-operator (the pin; Girsa's too).
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
-1. #68 with #70, on #32 and #33's answers. Then ~/Downloads' rule (message #66; the case and rule 45 first). Its
+1. ~/Downloads' rule (message #66; the case and rule 45 first). Its
    case, read: Girsa's record has 648 commands naming ~/Downloads - 207 `ln -sf` making a link there (the roles'
    hand-over of a file to the reviewer, a name re-pointed at a revised draft) and 6 `rm` of a role's own file there;
    Mishmeret's 7. #66's rules 2 and 4 as worded would refuse them: the plan's question, a role's own link vs the
