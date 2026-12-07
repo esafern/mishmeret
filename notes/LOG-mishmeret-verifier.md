@@ -3,6 +3,11 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V62.** 2026-12-07 16:38 - the pin move to 885d3bf, landed (R7): 6fc8f42 on main, told by mishmeret-operator. It
+  equals 197f915, checked in V58, in .claude/, .pins/, mishmeret/ and tests/ (`git diff`, empty). It changes
+  `mishmeret_commit` alone. The Board's server (pid 85323) answers /api/board with 200. Told mishmeret-operator by
+  SendMessage.
+
 - **V61.** 2026-12-07 16:37 - the plan of #68, #70 and #74, its revision once (`builder-time-corners` 89b1122; it
   comes back since MEDIUM 1's answer is a design decision): READY (notes/reviews/time-corners-2026-12-07.md, "The
   revision"). MEDIUM 1's answer read in pi 1.8.0's code: a `before_agent_start` handler's message joins the run as a
