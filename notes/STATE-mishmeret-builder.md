@@ -17,7 +17,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71 on 2026-12-07; the
   case's round on V46 (HIGH 1, the presence folder made; LOW 1, send's words) VERIFIED (V47), LANDED ..dac2a913, gate
   305. DONE when the live case (mishmeret-architect under pi, the verifier) passes. Untested: the morning's step 2.
-  Open: V45 LOW 1, `is_pi` reads the config, not the live `kind` (the reviewer's word); V47 NIT 1, send's "or starts
+  Open: V45 LOW 1, `is_pi` reads the config, not the live `kind` (#29 A: fix it, after piece 2's plan); V47 NIT 1, send's "or starts
   it" holds only on call; NOTE 2, the cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed
   presence write is silent. Board #25's NOTE 1 open.
 
