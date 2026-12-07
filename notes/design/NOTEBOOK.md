@@ -40,6 +40,9 @@ At start read section 1 alone; the rest by section, on demand.
   carries (`--agent`, `--role`), in the role's own file (pi-first-class-2026-12-06.md, item 12).
 - A LINK IS SHARED STATE. Before "each in its own worktree", look at what the worktree holds: a link to the main
   clone's folder makes a local write a shared one (uv-support-2026-12-06.md).
+- A WAKE IS A MESSAGE. Whatever should wake a role (a job's end, another project's word) becomes a Board message,
+  and the watch's ring or start delivers it by its own rules. A new event source gets a writer of messages, never a
+  new way into a session (timeout-manager-2026-12-07.md).
 - A WRITER MAKES WHERE IT WRITES. A file whose absence a reader takes as a fact (a session's presence: absent = not
   running) is written by a writer that makes its own folder and says a failed write. A test fixture that makes the
   folder first hides the gap: pi's presence was never written live (the log's A08, 2026-12-07).
@@ -107,6 +110,12 @@ At start read section 1 alone; the rest by section, on demand.
   Yes. Condition 3 meant it: the start cannot confirm the reviewer's "never started again" rule. Every mode reading
   the last sessions stops before it types or kills (condition 6). A pi-only project never reads `claude agents`
   (condition 7).
+- notes/design/timeout-manager-2026-12-07.md - the reviewer's ask in this pane (norm-builder's text): wake a role
+  when its background job ends, fails or stalls. The case holds (norm-builder's chain ended 04:15:35, looked at
+  08:22:31). One detector (job.py, the job's parent: its status, LOG's size and time a minute, no socket), one
+  record (the role's worktree, `.mishmeret/jobs/`), one doorbell (a Board message; the watch rings or starts by its
+  rules). Conditions 1-14; Board #28 (a guard-only project: notification only, or a second doorbell). Found: the
+  guard does not read through nohup, caffeinate, timeout and kin (message #60).
 
 ## 3. The reviewer's decisions on its advice
 

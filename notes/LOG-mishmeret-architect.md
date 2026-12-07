@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A09. **[2026-12-07, a timeout manager: waking a role when its background job ends, fails or stalls]**
+    * **[before 11:17]** The reviewer's ask in this pane: norm-builder's text (its session, 08:24:21), on the
+      reviewer's word there "tell mish arch to plan a timeout manager" (08:23:56). A plan, not code; which role builds.
+    * THE CASE holds: norm-builder's `nohup sh -c 'context; isolate'` at 22:38:08; the logs last written 23:28:45 and
+      04:15:35 (`ls -lT`); the owner's next prompt 08:22:31, the session live and idle. The earlier 12-03 stop's wait
+      was partly a hold ("go hold is lifted"). The class: the answer's appendix script (29 s; run to
+      11:28:52) - run_in_background 11,856, task-notification 10,235, nohup 677 on the first project's record; pi has
+      no notice.
+    * MEASURED, the guard (8334e4a) judging only: `<prefix> git push origin main` passes for nohup, caffeinate,
+      timeout, stdbuf, script, flock, taskpolicy, arch, setsid, ionice, watch, unbuffer, chronic, screen -dm, tmux new
+      -d, launchctl submit; refused for env, time, nice, exec, command, sudo, and `nohup sh -c '...'`.
+    * **[11:26]** SENT message #60 to mishmeret-operator, for mishmeret-builder: the guard hole, its own item.
+    * **[11:27]** THE ANSWER written, notes/design/timeout-manager-2026-12-07.md: job.py the detector (the job's
+      parent), the record in the role's worktree, the doorbell a Board message the watch rings or starts by its rules;
+      conditions 1-14; built by mishmeret-builder after #58's fix and #60's. ASKED Board #28 (decision): a guard-only
+      project's role - A not woken, notification only (recommended), or B a second doorbell.
+
 A08. **[2026-12-07, the first session under pi: what does not work as under Claude Code]**
     * **[11:06]** Started by the watch under pi (pi 1.8.0, claude-opus-5-5, xhigh; pid 40552) for mishmeret-operator's
       message #57: read the brief, mark it done, say on the Board what does not work under pi. Main at f820725 (the
