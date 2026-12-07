@@ -3,6 +3,33 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V46.** 2026-12-07 11:11 - pi piece 1's case on the live mishmeret-architect, run under pi since 6e9521a
+  (mishmeret-operator's word; the watch started it for message #57). HIGH 1, sent at once to mishmeret-operator by
+  SendMessage, a copy to mishmeret-builder; the case goes on.
+  - Passed: the watch's real start (next.log "11:06:26 ... started in %5 (message #57)"), and its start row (11:06:27,
+    session 01a24fc1-22d7-7508-940c-5a860130b86f, woken "message #57", limit 4450, runner "pi 1.8.0"). pi pid 40552.
+  - HIGH 1: no presence file. Its folder `~/work/mishmeret/.night/pi-sessions` did not exist, and nothing makes it.
+    pi_guard.ts present() calls writeWhole() with no mkdir, inside `catch {}`. agents-lib.sh pi_ask is the only
+    mkdir, and it runs only after role_info has a session id, which the presence gives. The result, read live
+    11:06-11:10: `role_sessions.py --running mishmeret-architect` gives "absent - -"; `rings` and `due` are empty; the
+    page (/api/board) shows "Gone since 11:06, no end recorded", startable. So there is no ring, no idle finish, no
+    `--next` close (pi_ask "?") and no night-run close. A start the watch or the page's Start asks for is refused by
+    at_shell: nothing is typed into pi. Shown on a copy of 8334e4a with the real pi 1.8.0 (scratch
+    test_case_presence.py, 2 passed): with the folder never made there is no presence; with the folder made inside
+    the turn, the presence is written at agent_settled.
+  - An escape of V42-V43 (R7, R26): every test made the folder first (test_pi_role.py `there.mkdir()`,
+    test_pi_piece.py's fixture), and so did this role's real-pi probe (run.sh's `mkdir -p`). Its record is due when the
+    fix lands.
+  - mishmeret-architect found the same fault itself (message #59, a copy of #58 to the operator). Its two other points
+    hold at 8334e4a. LOW 1: `board.py send` (board.py:1385-1387) tells every sender "now send it to X's session as
+    well", which is wrong for a pi role at either end: pi has no SendMessage, and ListAgents does not list the pi
+    architect. NOTE 1: pi_start.py appends the whole agent file (`--append-system-prompt`, by design, its line 7),
+    front matter too, so its `tools:` names Claude Code tools pi does not have.
+  - The operator made the folder by hand at 11:11:19. The live session then wrote its presence at its turn's end
+    (idle since 11:11:27). `--running` gives "idle 01a24fc1-... 40552"; the page shows "Idle · finishes at 12:25"
+    (idleSince + 4,450 s = 12:25:37), not startable. Left: the watch's finish at its limit, `--next` closing it, a night
+    run closing it, and the page throughout.
+
 - **V45.** 2026-12-07 08:41 - mishmeret-operator's message #56: mishmeret-architect run by pi, branch `architect-pi`
   39cc926, one line (`"runner": "pi"` on its entry), after the pin move landed (d525e0d). Answered READY TO LAND
   in LOW 1's order, NOTE 1-3, by SendMessage; a copy to mishmeret-builder.

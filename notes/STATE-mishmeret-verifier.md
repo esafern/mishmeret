@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V45 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V46 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -21,12 +21,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The own pin move landed d525e0d (V44). The architect's switch (`architect-pi` 39cc926, message #56): READY TO LAND
-   in LOW 1's order - its Claude Code session finished first (V45); the landing and pi's start are the operator's.
-   Then pi piece 1's case on the live mishmeret-architect: a real start by the watch for a Board message, its start
-   row, its idle limit (4,450 s) and the watch's finish, `--next` closing it, a night run closing it, the page's
-   corner. `p1/real/run.sh` is its placeholder form. Then the `.claude/check.py` shim's commit, read once. Board #27
-   (this brief's senders' line) is open, waited on.
+0. pi piece 1's case on the live mishmeret-architect (pi since 6e9521a), in progress (V46). The start and its row
+   pass. HIGH 1: no presence file, because nothing makes `.night/pi-sessions`. It was sent to the operator, with a copy
+   to mishmeret-builder, whose fix comes back here once as a code round. LOW 1 and NOTE 1 come from the architect's
+   #59. The folder was made by hand at 11:11:19, and the architect has shown as idle since 11:11:27. Left: the watch's
+   finish at its limit (12:25:37 unless it works again), `--next` closing it, a night run closing it, the page. Then
+   the `.claude/check.py` shim's commit, read once. Board #27 (this brief's senders' line) is open, waited on.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
@@ -60,7 +60,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe and live reads), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
 
 ## How to resume
 
