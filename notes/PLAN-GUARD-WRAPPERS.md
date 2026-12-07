@@ -16,7 +16,9 @@ wrapper. As girsa-builder: those 4 and one more, girsa-verifier's `/usr/bin/time
 worktree, refused [others-worktree] when a builder runs it - the rule as meant (as its own role, it runs). Newly let
 through: 0. Faults: 0.
 
-## The hole, before any change (probe.py on main a837611)
+## The case
+
+### The hole, before any change (probe.py on main a837611)
 
 250 cases, as a builder in its worktree: 41 wrapper forms x 6 commands, and 10 more forms. Refused: 7 - the four bare
 commands the guard refuses (`git push`, a main-tree `git commit`, `git branch -D` of another's branch, `tmux
@@ -31,7 +33,7 @@ pytest | tail`, `caffeinate -i ...`, `/usr/bin/time -p ...`, `nice -n 5 ...` and
 copy rule (CP) and the in-place rule (INPLACE) read PREFIX, so they had the same hole (`nohup cp -R <a worktree>` passed).
 Girsa's pin 93798aa: the same 250 decisions as main (7 refused).
 
-## The case on the record
+### On the record
 
 extract.py over each project's Claude Code and pi transcripts: Mishmeret 9,285 distinct commands (74 transcripts),
 Girsa 200,898 (1,270). A wrapper from the list before git, tmux, pkill, killall or wezterm in command position: 6 and
