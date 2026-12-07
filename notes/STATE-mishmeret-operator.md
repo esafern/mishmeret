@@ -29,8 +29,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - O06's watch bug: mishmeret/board.py:711 `_new_work` ignores the session's end (the log's O06); in message #44, its
   turn not set by the reviewer.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Left as is.
-- LANDED: the check wrapper (0478db2) and one live reader (20c487c), each told to girsa-operator. Mishmeret's own
-  pin is still 93798aa: neither runs in this project's own hooks and watch until that pin moves, on the reviewer's word.
+- LANDED: the check wrapper (0478db2), one live reader (20c487c) and the pipe wording (a9f50b3), each told to
+  girsa-operator; pi piece 1 (2736b71). The reviewer's "Both, in order" (2026-12-07): Mishmeret's own pin 93798aa ->
+  8334e4a, committed 68283f2 on own-pin-8334e4a (~/work/mishmeret-own-pin-8334e4a; config loads, --tools rc 0, 57
+  tests), with mishmeret-verifier (message #55). Then: land it, restart the Board's server, remove the worktree and
+  branch; then the architect's `"runner": "pi"` (a second commit, to the verifier), then the verifier's case.
 - Pins made through 20c487c. Board: no item of this role open. Messages sent in O07: #44, #45, #46-#49.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
