@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V48 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V49 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -23,10 +23,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 0. pi piece 1's case on the live mishmeret-architect (pi since 6e9521a), in progress (V46). The start and its row
    pass. HIGH 1: no presence folder. Its round, 273ac0e (`builder-pi-presence-dir`), is VERIFIED, LANDED-READY with
-   NIT 1 and NOTE 2-3 (V47); the landing is the operator's, and its commit goes in the log for R7's record. The folder
-   was made by hand at 11:11:19. The architect was idle from 11:11:27 and in a turn again from 11:16:27, so its idle
-   clock restarted. Left: the watch's finish at its limit (4,450 s after its last turn), `--next` closing it, a night
-   run closing it, the page. Then the `.claude/check.py` shim's commit, read once.
+   NIT 1 and NOTE 2-3 (V47), and landed as dac2a91 (R7's record, V49). The folder was made by hand at 11:11:19. The
+   architect has been idle since 11:47:19, so the watch's finish is due about 13:01:29 if it does not work again. Left:
+   that finish, `--next` closing it, a night run closing it, the page. The pin move to b7dd451 with `.claude/check.py`
+   (`own-pin-b7dd451` 72bc035, message #62) is READY TO LAND after the case (V49). Tell the operator when the case ends.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
@@ -60,7 +60,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
 
 ## How to resume
 

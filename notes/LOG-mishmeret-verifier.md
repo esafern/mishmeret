@@ -3,6 +3,29 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V49.** 2026-12-07 11:54 - mishmeret-operator's message #62: Mishmeret's own pin 8334e4a -> b7dd451 (acb058e) and
+  `.claude/check.py` (72bc035, V44's NOTE 2), branch `own-pin-b7dd451`, on the reviewer's "yes" in the operator's
+  pane. Answered READY TO LAND, after the live case ends, as the operator plans, with NOTE 1-2, by SendMessage; a copy
+  to mishmeret-builder.
+  - The range's code: `git diff --stat 8334e4a b7dd451 -- mishmeret tests README.md` names V47's five files. dac2a91
+    is 273ac0e as verified (`git range-diff`: `=`), and `git diff 273ac0e b7dd451` over that code is empty. R7's
+    record of V46's escape: the fix landed as dac2a91. The scripts a pin move runs (link_skills.py, agents.sh,
+    agents-lib.sh, land.py, role_guard.py, setup_project.py) and `.claude` change only in `.claude/mishmeret.json`. So
+    the relink, R50 and rule 45 are not re-run: V44 ran each on a pin move with this code.
+  - The pin worktree `.pins/b7dd451...` is at b7dd451, clean. 72bc035's config loads under b7dd451's reader and
+    8334e4a's (rc 0 each). `role_guard.py --tools` gives rc 0. The suite at 72bc035 on a copy: rc 0, 305 passed.
+  - The shim: byte-equal to b7dd451's `setup_project.COMMAND_SHIM.format(module="check")` (`cmp` rc 0), mode 100755.
+    On a copy whose Board is a scratch folder, the guard hook refuses a piped pytest ([piped-check], rc 2) and teaches
+    `python3 <copy>/.claude/check.py -n 5 -- ...`. That line runs through the shim to the pin: rc 0 with 48 passed,
+    and rc 1 carried through for a failing command.
+  - Found, this role's slip in V44: its refusal probe's copy kept the live `board_dir`, so two refusal rows reached
+    the live Board (08:22:51 and 08:23:04, role null, rule piped-check, session null). The Board is never rewritten,
+    so they stay in the page's role-less refusal count for seven days. This check's copy pointed its Board at the
+    scratchpad, and the live board.jsonl was not written by it (its mtime came before the probe).
+  - NOTE 1: main has moved since b7dd451 (d93a42f, notes); the landing rebases it. NOTE 2: the running pi architect
+    keeps 8334e4a's extension, loaded at its start, until its session ends. Its presence folder exists, so the round
+    changes nothing for it.
+
 - **V48.** 2026-12-07 11:49 - Board #27 answered A by the reviewer in this role's pane ("27 yes"), recorded with
   `board.py answer 27 --answer A` (relayed by command); the wait on #27 ended with it. The senders' line is added to
   this role's brief, as the other three briefs have it: "To a role not running, or run by pi: `board.py send`; to a
