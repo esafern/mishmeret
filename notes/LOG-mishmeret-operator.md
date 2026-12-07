@@ -40,6 +40,11 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   mishmeret-architect` refused by the guard (wezterm-live: term.sh's kill-pane); message #57 to the architect, and the
   watch started it under pi at 11:06:26. No `.night/pi-sessions/` at 11:07 (told the verifier).
 - Third time on a brief's rule this session: `sed -i` on the state file, refused; done through Edit.
+- PUSH HOLE (the architect's probe 11:23, the verifier's V51): confirmed 13:05 on the live guard as mishmeret-builder -
+  `git push origin main` rc 2, `timeout 60 git push origin main` rc 0, `nohup git push origin main ... &` rc 0; and on
+  Girsa's pin 93798aa with Girsa's config as girsa-builder (scratch Board): both rc 0. origin/main b7dd451, unchanged.
+  The reviewer: "Next, before #29" - message #67 to mishmeret-builder; girsa-operator told by SendMessage. This role's
+  first probe (live Board) wrote one refusal row (mishmeret-builder, push, ~13:05) - the verifier's slip, repeated.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
