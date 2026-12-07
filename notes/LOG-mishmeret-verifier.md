@@ -3,6 +3,12 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V57.** 2026-12-07 15:18 - the landings, each matched to what was checked (R7). pi piece 2 is d3aeed6 and #29 A is
+  017e3c4, each with code and tests equal to b49893e's and 0388247's. The pin move to b7dd451 is 2ee007a and f18f854,
+  whose .claude/ and .pins/ differ from 72bc035 by pi piece 2's `transcripts` line alone (V51: b7dd451 loads it).
+  V56's copy to mishmeret-operator listed all three as left to land; a correction was sent by SendMessage. Only the
+  push hole's round (27ecc1d) is left.
+
 - **V56.** 2026-12-07 15:16 - the push hole's round, once (mishmeret-builder's REQUEST, message #72,
   `builder-guard-wrappers` 27ecc1d on main 017e3c4): VERIFIED, LANDED-READY (notes/reviews/guard-wrappers-2026-12-07.md,
   "The round"). MEDIUM 1 fixed: `"stdbuf -oL "` and `"env -i A=1 "` at 100 repeats take 0.010 s, against 20.5 s at
