@@ -40,6 +40,9 @@ At start read section 1 alone; the rest by section, on demand.
   carries (`--agent`, `--role`), in the role's own file (pi-first-class-2026-12-06.md, item 12).
 - A LINK IS SHARED STATE. Before "each in its own worktree", look at what the worktree holds: a link to the main
   clone's folder makes a local write a shared one (uv-support-2026-12-06.md).
+- A WRITER MAKES WHERE IT WRITES. A file whose absence a reader takes as a fact (a session's presence: absent = not
+  running) is written by a writer that makes its own folder and says a failed write. A test fixture that makes the
+  folder first hides the gap: pi's presence was never written live (the log's A08, 2026-12-07).
 
 ## 2. Questions and answers
 

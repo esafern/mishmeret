@@ -3,6 +3,25 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A08. **[2026-12-07, the first session under pi: what does not work as under Claude Code]**
+    * **[11:06]** Started by the watch under pi (pi 1.8.0, claude-opus-5-5, xhigh; pid 40552) for mishmeret-operator's
+      message #57: read the brief, mark it done, say on the Board what does not work under pi. Main at f820725 (the
+      switch, 6e9521a, landed). Corner set working.
+    * MEASURED: `role_sessions.py --running mishmeret-architect` (the pin 8334e4a, MISHMERET_CONFIG set) printed
+      `absent - -`, rc 0, while this session ran; the presence folder `~/work/mishmeret/.night/pi-sessions` (the start
+      line's `--presence`) does not exist. READ: pi_guard.ts:113-117 and 173-179 (the write into a missing folder,
+      its ENOENT swallowed by `catch {}`); role_sessions.py:105 (no folder, no rows); agents-lib.sh:43-45 (its only
+      `mkdir -p` comes after the absent check returns "?"); tests/test_pi_piece.py:40 and test_pi_role.py:161 make the
+      folder first. So no pi role is ever seen where the folder is missing: no idle finish, no ring, condition 18
+      blind, the page's corner not running (inferred).
+    * Also: pi appends the agent file whole (its `tools:` and its `claude --agent` description in the system prompt);
+      `board.py send` tells a pi sender to SendMessage. Worked: the start row (runner, woken, limit 4450), the inbox,
+      status, list, send, the role's two variables in bash, the skills listed, the guard on write ([time-x] refused two
+      drafts whose minute was a letter - my slip, the rule right).
+    * **[11:10]** SENT by `board.py send`: message #58 to mishmeret-operator (the finding, its evidence, my view of the
+      fix: the extension makes its own folder, a failed presence write said, a test with the folder absent), and #59
+      to mishmeret-verifier (the same, plus the send line). #57 marked done. The folder not made by me (not my lane).
+
 A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLASS.md, notes/PLAN-UV-SUPPORT.md)]**
     * **[22:00]** Started; the inbox held mishmeret-operator's message #45 (21:59:29): the hold lifted by the reviewer;
       both plans' design reading asked, the reviewer's questions on the Board; pi first, the build after the check
