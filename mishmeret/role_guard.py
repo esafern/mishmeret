@@ -25,8 +25,8 @@ the shell's keywords then, do, else, elif, if, while, until, ! and {, and after 
 `\\git`, "git" or 'git', behind its own options, and its verb quoted or escaped), and never what stands inside quotes
 or a heredoc's body: `grep "git push"` and a commit message saying "never git push --all" are words, not commands
 (the builder's and the verifier's probes). It
-is a guard on the ordinary forms, not a sandbox: `bash -c "..."`'s argument and git behind env, time, command, exec,
-nice, sudo or xargs, or by a path, are read; git hidden in a variable, another interpreter or a deeper script is not.
+is a guard on the ordinary forms, not a sandbox: `bash -c "..."`'s argument and git behind a wrapper of WRAP's list
+(timeout, nohup, env, sudo...), or by a path, are read; git hidden in a variable, behind a wrapper the list does not name, another interpreter or a deeper script is not.
 Anything it cannot judge runs - but a verb it cannot read (`git $V` with V set elsewhere) is not git's own, and is refused.
 
 WHO: the hook input's `agent_type` - the agent a session was started as (`claude --agent girsa-builder`). A SUBAGENT
@@ -97,11 +97,17 @@ NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "
 _NAME = "(?:" + "|".join(NAMES) + ")"
 NAME_WORD = re.compile(r"""(?<![\w"'\\])(?:\\""" + _NAME + r"""|(["'])(?:[\w.~/-]*/)?""" + _NAME + r"""\1)(?![\w"'-])""")
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the patterns that read the original text
-# what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the prefixes env,
-# time, command, exec, nice, sudo and xargs with their options; and git by a path (/usr/bin/git)
-PREFIX = (r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|env(?:\s+-" + WORD + r")*|time|command|exec"
-          r"|nice(?:\s+-n\s*" + WORD + r"|\s+-\d+)?|sudo(?:\s+-[A-Za-z]+(?:\s+(?:[\w.-]+|\"[^\"]*\"|'[^']*'))?)*"
-          r"|xargs(?:\s+-" + WORD + r"(?:\s+" + WORD + r")?)*)\s+)*")
+# what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the WRAPPERS - each
+# a program that runs the rest of its line as a command, with its options (an option's argument too), bare or by a path
+# (/usr/bin/nohup). `timeout 60 git push` is git's push: timeout, nohup, stdbuf and the rest had let it through every
+# rule (mishmeret-operator's message #67, mishmeret-architect's probe; notes/PLAN-GUARD-WRAPPERS.md). timeout, gtimeout
+# and chrt take a number after their options, flock and script a file. One list, for git, tmux, pkill and wezterm alike.
+WRAP_NAMES = ("env", "time", "command", "exec", "nice", "sudo", "doas", "xargs", "nohup", "setsid", "stdbuf",
+              "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic", "watch")
+_OPTS = r"(?:\s+-" + WORD + r"(?:\s+(?!-)" + WORD + r")?)*"
+WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+\d[\w.]*|(?:flock|script)" + _OPTS + r"\s+" + WORD
+        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + r")")
+PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + r")\s+)*"
 # git's own options before the verb: those with a spaced argument, then any other word starting with `-`. THE VERB IS
 # ONE WORD, read as the shell reads it (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 17): as `[a-z][\w-]*` a quoted or escaped
 # one (`git "push"`, `git \push`) matched nothing and every rule let it through; it is on git's line, not the next
@@ -1407,9 +1413,7 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
 # variable itself), into a script too. pkill, killall or taskkill naming wezterm is refused outright: it matches by
 # name, which no socket narrows - a test server is stopped by its pid. wezterm 20240203 has no other kill verb, and
 # takes no prefix of one. Not covered, as tmux's: wezterm behind a variable or a shell function, `kill <pid>`.
-TMUX_PREFIX = (r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|env(?:\s+-u\s*\w+|\s+-" + WORD + r")*|time|command|exec"
-               r"|nice(?:\s+-n\s*" + WORD + r"|\s+-\d+)?|sudo(?:\s+-[A-Za-z]+(?:\s+(?:[\w.-]+|\"[^\"]*\"|'[^']*'))?)*"
-               r"|xargs(?:\s+-" + WORD + r"(?:\s+" + WORD + r")?)*)\s+)*")      # item 1's WORD, as PREFIX
+TMUX_PREFIX = PREFIX      # one list of wrappers (it was a second copy of PREFIX's)
 TMUX_KILL = re.compile(BOUNDARY + "(" + TMUX_PREFIX + r")(?:\S*/)?tmux((?:\s+-(?:[2CDlNuvV]+|[cfLST]\s*" + WORD + r"))*)\s+"
                        r"(kill[\w-]*)(?![\w-])([^;&|\n]*)", re.M)
 KILL_VERBS = ("kill-server", "kill-session", "kill-window", "kill-pane")
@@ -1640,11 +1644,15 @@ LEAD_WORDS = {*KEYWORDS, "(", "time", "command", "exec"}
 # a case's head and an arm's pattern before a statement's program (item 5 of notes/PLAN-KNOWN-GAPS-SEVEN.md: `case x in
 # a) pytest | tail;; esac` had passed both check rules); a pattern's `|` alternatives are split as a pipe, so `b)` too
 CASE_LEAD = re.compile(r"^\s*(?:case\s.*?\sin\s+)?" + CASE_PATTERN)
+# a wrapper (PREFIX's list) before the program, with its options: `nohup pytest | tail` is pytest's (message #67's sweep)
+WRAP_HEAD = re.compile(r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")")
+WRAP_WHOLE = re.compile(WRAP)
 
 
 def _words(stmt):
     """The statement's words with what stands before its program taken off: a case arm's pattern, keywords,
-    assignments, env and its options, `timeout N`; and the keywords so taken, as a set."""
+    assignments, env and its options, a wrapper and its options (`timeout N`, `nohup`); and the keywords so taken, as a
+    set."""
     stmt = CASE_LEAD.sub("", stmt, count=1)
     words, lead = stmt.replace("(", " ( ").replace("{", " { ").split(), set()
     while words:
@@ -1656,8 +1664,14 @@ def _words(stmt):
             words = words[2:]
         elif re.match(r"[A-Za-z_]\w*=", w) or ("env" in lead and w.startswith("-")):
             words = words[1:]
-        elif w == "timeout" and len(words) > 1:
-            words = words[2:]
+        elif WRAP_HEAD.fullmatch(w):
+            # the shortest wrapper whose next word is no option and no number: with no program to anchor it (PREFIX
+            # has git), an option's word argument (`sudo -u NAME`) is read as the program - a known limit
+            k = next((k for k in range(1, len(words)) if WRAP_WHOLE.fullmatch(" ".join(words[:k]))
+                      and not re.match(r"[-\d]", words[k])), None)
+            if k is None:
+                break
+            words = words[k:]
         else:
             break
     return words, lead

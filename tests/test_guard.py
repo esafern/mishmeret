@@ -163,6 +163,41 @@ def test_the_role_guard_keeps_push_and_main_tree_commits_to_the_operator():
     assert no("ex-operator", "git checkout hashorashim-nli-rebuild-and-review") is None
 
 
+def test_a_wrapper_before_a_command_never_hides_it():
+    """mishmeret-operator's message #67 (the reviewer: "Next, before #29"; notes/PLAN-GUARD-WRAPPERS.md): `timeout 60 git
+    push` and `nohup git push ... &` had passed every rule for a builder - a program that runs the rest of its line as a
+    command was read only when it was env, time, command, exec, nice, sudo or xargs. Every wrapper, with its options,
+    bare or by a path, before git, tmux, pkill and a piped check. Placeholder paths."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    main = lambda p: os.path.normpath(p).startswith("/work/book") and "/work/book-" not in os.path.normpath(p)
+    no = lambda cmd, cwd="/work/book": rg.refusal("ex-builder", cmd, cwd, main_tree=main, read=lambda p: None)
+    wrappers = ("timeout 60", "timeout -s KILL 60", "timeout --foreground 60", "timeout -k 5 60", "timeout 60s",
+                "gtimeout 1m", "/usr/bin/timeout 60", "nohup", "/usr/bin/nohup", "stdbuf -oL", "stdbuf -o0 -e0",
+                "caffeinate", "caffeinate -i", "ionice -c3", "taskpolicy -b", "setsid", "flock /tmp/x",
+                "script -q /dev/null", "arch -arm64", "unbuffer", "chronic", "doas", "watch -n 60", "chrt -i 0",
+                "time -p", "/usr/bin/time -l", "nice -n 5 nohup", "sudo timeout 60", "env timeout 60",
+                "timeout 60 env", "command nohup", "x=1 timeout 60")
+    for w in wrappers:
+        assert "operator's" in (no(f"{w} git push origin b", "/work/book-builder") or ""), w
+        assert "main tree" in (no(f"{w} git commit -m x") or ""), w
+        assert rg.tmux_refusal(f"{w} tmux kill-server", "/work/elsewhere", lambda p: None), w
+        assert rg.tmux_refusal(f"{w} pkill tmux", "/work/elsewhere", lambda p: None), w
+    assert "operator's" in no("nohup git push origin main > /dev/null 2>&1 &", "/work/book-builder")
+    for w in ("timeout 600", "timeout -k 5 600", "nohup", "stdbuf -oL", "caffeinate -i", "/usr/bin/time -p",
+              "nice -n 5", "setsid", "chrt -i 0"):
+        why = rg.piped_check_refusal(f"{w} pytest -q | tail -1", "/work/elsewhere", read=lambda p: None)
+        assert why and "reads as a pass" in why, w
+    # what the wrapper runs is still judged as itself: reading git, and words that only name git, run
+    for fine in ("timeout 60 git fetch origin", "nohup git status", "timeout 20 git ls-remote origin",
+                 "timeout 60 echo git push", "nohup sleep 5 &", "/usr/bin/time -p git reset -q"):
+        assert no(fine, "/work/book-builder") is None, fine
+    assert rg.piped_check_refusal("timeout 600 pytest -q > o 2>&1; echo rc=$?; tail o", "/work/elsewhere",
+                                  read=lambda p: None) is None
+
+
 def test_the_role_guard_sees_git_after_a_keyword_behind_its_options_and_quoted():
     """M07 item 1 (notes/PLAN-GUARD-KEYWORDS.md): git after a shell keyword, behind git's own options, or written
     quoted, had gone through; so had the main tree reached by --git-dir / --work-tree / GIT_DIR= from a worktree, a
