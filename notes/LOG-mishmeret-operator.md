@@ -50,6 +50,11 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   the Board's server stopped (69519) and started (13085); worktree and branch removed.
 - The reviewer's "the board is stale": two corners 14-16 h old (this role's, the builder's); documented in
   notes/GAP-BOARD-CORNERS-2026-12-07.md; "With the time rule" - message #70 to mishmeret-builder.
+- Own pin 885d3bf landed 6fc8f42 (V58), the Board's server restarted (85323); girsa-operator told (Girsa's #5359).
+  The finish's summary (#74) in the plan of #68 and #70 (builder-time-corners ab3658a).
+- The builder's orphan files (5, untracked in ~/work/mishmeret-builder, 2026-11-19; no role's): the reviewer's "move
+  them to archive dir" - to ~/work/girsa-archive/claude-usage-2026-11-19/ (cp -c -p, cmp, rm), its ARCHIVE-LOG.md
+  entry written; the builder told.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
