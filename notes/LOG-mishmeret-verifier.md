@@ -3,6 +3,31 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V45.** 2026-12-07 08:41 - mishmeret-operator's message #56: mishmeret-architect run by pi, branch `architect-pi`
+  39cc926, one line (`"runner": "pi"` on its entry), after the pin move landed (d525e0d). Answered READY TO LAND
+  in LOW 1's order, NOTE 1-3, by SendMessage; a copy to mishmeret-builder.
+  - 39cc926's config loads under 8334e4a's reader and 93798aa's (rc 0 each). `--tools` gives rc 0. The suite at
+    39cc926 on a copy: rc 0, 304 passed. R50 on the scratch clone, the switch cherry-picked onto the pin: a worktree on
+    8334e4a without the key and one on 93798aa each committed and landed after it (rc 0 each).
+  - `pi_start.py mishmeret-architect`: the guard extension of 8334e4a alone, `--model opus --thinking xhigh`, the
+    agent file appended, both commands as templates, the seven skills, `--presence <root>/.night/pi-sessions`, the
+    brief's first message. pi 1.8.0, started on that model flag in a private tmux with no prompt sent, shows
+    `(anthropic) claude-opus-5-5 • xhigh`, and exits rc 0 with no session file.
+  - LOW 1, the order: `is_pi` reads the config, so once the switch lands, the architect's Claude Code session is
+    handled as pi's. Its own finish (`--next ... exit`) asks an extension that is not there. Shown on a copy behind
+    the suite's stubs (`tests/test_vswitch.py`): runner pi, "told you: its extension did not answer (?) - not closed;
+    quit it there (/quit), then: bash agents.sh", nothing typed; runner unset, `/clear` and `/exit` typed, "cleared
+    and exited - not started again". Condition 18 then blocks pi's start while that session runs. Meanwhile the
+    watch's ring lists `#26 answered` for it (`board.py rings` with 39cc926's config on the live Board, 08:38): an
+    answer it acted on, sent to no extension, 10 s each minute, not typed. The order that avoids both: the
+    architect's Claude Code session finished with its exit sentence, then the landing, then pi's start.
+  - NOTE 1: pi's screen, under the reviewer's Anthropic login: "Anthropic subscription auth is active. Third-party
+    harness usage draws from extra usage and is billed per token, not your Claude plan limits." NOTE 2: `opus` is a
+    fuzzy pattern; pi's start prefers the provider with credentials (anthropic), while `pi auth check --model opus`
+    alone resolves amazon-bedrock (not ready). NOTE 3: the idle limit "mean" reads Claude Code transcripts alone
+    (`role_usage.request_means`) until piece 2 (the plan's line 146): 1.5 x 2,967 s = 4,450 s, from its Claude Code
+    history, not growing with its pi requests.
+
 - **V44.** 2026-12-07 08:25 - mishmeret-operator's message #55: Mishmeret's own pin 93798aa -> 8334e4a, branch
   `own-pin-8334e4a` 68283f2, one line, on the reviewer's "Both, in order" in the operator's pane. Answered READY TO
   LAND, no findings, NOTE 1-3, by SendMessage; a copy to mishmeret-builder.
