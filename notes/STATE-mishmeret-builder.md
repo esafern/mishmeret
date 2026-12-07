@@ -7,11 +7,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
   passes it, its START_HERE and briefs name the wrapper, and the Board's piped refusals fall.
-- ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): VERIFIED (28d40cf, NOTE 1), LANDED f30f9f8..20c487c on
-  2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows joined running() (piece 1).
-- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71 on 2026-12-07; the
-  case's round on V46 (HIGH 1, the presence folder made; LOW 1, send's words) VERIFIED (V47), LANDED ..dac2a913, gate
-  305. Untested: the morning's step 2. Open: V47 NIT 1, send's "or starts it" holds only on call; NOTE 2, the
+- ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): LANDED f30f9f8..20c487c. DONE when each pin passes it.
+- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71, its round ..dac2a913.
+  Untested: the morning's step 2. Open: V47 NIT 1, send's "or starts it" holds only on call; NOTE 2, the
   cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed presence write is silent. Board #25's
   NOTE 1 open.
 - PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313.
