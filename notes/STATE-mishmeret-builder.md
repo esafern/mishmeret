@@ -23,7 +23,6 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The operator's brief's senders' line: not answered.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
