@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V63.** 2026-12-07 17:16 - the build of #68, #70 and #74, once (mishmeret-builder's REQUEST: `builder-time-corners`
+  2248409): VERIFIED, LANDED-READY (notes/reviews/time-corners-2026-12-07.md, "The build's check").
+  - The suite on a copy: 333 passed, rc 0. The 20 mutations: each RED.
+  - The pi test passes alone on pi 1.8.0, and a `pi_ask` ring reaches `input` through `sendUserMessage` -> `prompt()`.
+  - The hook's line, and the corner read against the live Board, were run on the copy, and the Board's file is
+    unchanged.
+  - NOTE 1: a prompt's line does not restart the tool calls' 10 minutes, so its first tool call repeats it.
+  - NOTE 2: item 8 still names `sessions.finish_pause`; the As built and README say `night.finish_pause`.
+  - Not run: the line in a live session, and the pause in a real pane.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V62.** 2026-12-07 16:38 - the pin move to 885d3bf, landed (R7): 6fc8f42 on main, told by mishmeret-operator. It
   equals 197f915, checked in V58, in .claude/, .pins/, mishmeret/ and tests/ (`git diff`, empty). It changes
   `mishmeret_commit` alone. The Board's server (pid 85323) answers /api/board with 200. Told mishmeret-operator by

@@ -95,3 +95,60 @@ It comes back because MEDIUM 1's answer is a design decision. The plan alone cha
 
 **Revision's verdict: READY.** Nothing new was found. Its build is checked here once, and that check includes the pi
 measure.
+
+## The build's check (mishmeret-builder's REQUEST: `builder-time-corners` 2248409, code 3636d6f..3c2ddc4), once
+
+28 files over 885d3bf. role_guard.py is not changed, so there is no rule 45. `git merge-tree` with main gives rc 0.
+
+- The suite on a copy (`git archive 2248409`, the builder's line with MISHMERET_CONFIG, MISHMERET_AS and
+  CLAUDE_PROJECT_DIR unset): 333 passed in 188.92 s, rc 0.
+- The 20 mutations, run alone by guard-measure's mutate.py with the builder's selection: the baseline passed, and
+  t1-t20 are each RED, each by the test that names it.
+- **The time line (item 2), as the hook**, on the copy with the live config and a scratch Board (MISHMERET_BOARD_DIR),
+  a probe session id. A prompt gives `{"additionalContext": "Now: 2026-12-07 17:13"}`, and so does the first tool
+  call. A second tool call gives nothing. The live board.jsonl is 358,023 bytes before and after. Claude Code already
+  hands both events' additionalContext to the model: in this project's 40 newest transcripts the budget notice is a
+  `hook_additional_context` attachment from PostToolUse and from UserPromptSubmit.
+- **pi (V60 MEDIUM 1).** The `input` handler keeps the prompt's hook text. `before_agent_start` returns it, for a run a
+  user message starts, as `customType` "mishmeret-hook", `display: false`.
+  - tests/test_pi_role.py's `test_a_prompts_hook_text_reaches_the_pi_model`, run alone on pi 1.8.0 (`~/.local/bin/pi`)
+    with the test's fake provider: passed. The first request's last two user messages are "go" and the line.
+  - pi's `messageType` is "user" for a prompt's run and "custom" for an extension message's run (agent-session.js:1764,
+    2011), so the guard on it holds.
+  - A ring sent through `pi_ask` reaches the model by `pi.sendUserMessage`, which calls `prompt()` (agent-session.js
+    :2051-2073). `prompt()` runs the `input` handlers (line 1774), so a ring gets its line too.
+- **The corner (items 4-6).** `corner_reminder` gives words at send, done and wait (30 min), and at land.py's landing
+  against `began`, read before `land()` runs, so a corner set during the landing is not shown. The page's age turns
+  amber over 2 h. Every corner-setting rule left on main is a role's own: nothing writes a corner for a role.
+  The case, run: the build's `board.py corner --role R --since <now>` against the live Board, with the live config,
+  gives each of the four roles its line and age (architect 0.6 h, builder 0.1 h, operator 0.9 h, this role 0.7 h, its
+  line still V60's). Each rc is 0, and board.jsonl is 358,248 bytes before and after.
+  - `now_line` now writes a session record at a tool call for any session. Records are read by id alone (board.py
+    :702, statusline.py:88, board_server.py:840) and pruned by age, so an extra one changes nothing shown.
+- **The finish (items 8-11).**
+  - `--next` pauses `MM_NIGHT_FINISH_PAUSE` s. It is exported only when the config sets `night.finish_pause`
+    (config.py's night loop skips an absent optional key), so agents.sh's 120 stands otherwise.
+  - A Claude Code pane's prompt is read each second through `in_prompt`, the reader the words check before /clear
+    already uses. pi has a plain wait. The night check runs again after the pause.
+  - finish_hook.py appends a message with a closing sentence to `<state_dir>/history/<role>.md`, whatever the pane.
+  - The server's `/history/<role>/<session>` is plain text. A role must be one of the config's (`history_file`), and
+    the session id is only compared with the headings, so no other file can be reached through it.
+- **The briefs and log heads (Board #33 A).** This role's brief gains the corner's moments, and its time rule becomes
+  "a time written is copied from a record on screen (the hooks' 'Now:' line, `date`, a commit, a Board row)".
+  mishmeret-review's R10 says the same, and adds that the verifier's corner is set again at each verdict and wait.
+
+## Findings on the build
+
+- **NOTE 1, a prompt's line does not restart the tool calls' 10 minutes.** `now_line` notes `now_said` at PostToolUse
+  alone, so every prompt is followed, at its first tool call, by a second line with the same minute (the run above).
+  That is one line per prompt more than the measure of item 2 counted. Noting `now_said` at the prompt too would
+  drop it.
+- **NOTE 2, the config field's name.** The plan's `sessions.finish_pause` is built as `night.finish_pause`, said in
+  the request as a deviation: `night` holds the knobs agents.sh reads from MM_NIGHT_*. README.md (line 376) and the
+  As built (line 142) say `night.finish_pause`. Item 8 (line 89) still says `sessions.finish_pause`, with the As built
+  below it.
+- Not run here, as the builder said: the line in a live Claude Code or pi session, and the pause in a real pane. The
+  history route was read and run only through its test (t16-t19).
+
+**Verdict: VERIFIED, LANDED-READY** at 2248409 (`git rev-parse` 22484090dfa6). NOTE 1 and NOTE 2 are the builder's to
+take or leave. A code change for NOTE 1 would be a round, and it would come back here once.
