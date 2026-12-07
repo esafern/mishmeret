@@ -7,13 +7,14 @@ after V67 LOW 1, before ~/Downloads (#66).
 ## The case
 
 THE RECORD (next.log, and every Claude Code transcript searched for the ring's words "the watch (not the reviewer)"):
-- next.log, 2026-12-07: the watch "rang it" to a Claude Code role seven times - mishmeret-operator for #58
-  (11:10:29), #60 (11:27:38), #61 (11:51:51), #65 (12:48:21); mishmeret-architect for #63 (12:31:11);
-  mishmeret-builder for #64 (12:36:13) and #77 (16:37:53).
-- The transcripts: 4 files hold the words. The only entries that are rings arriving are the builder's own two, each
-  a `queued_command`: #64 at 13:14:16 (38 minutes after its ring), #77 at 20:01:12 (3 h 23 min after). The rest are
-  the words in code, plans and briefs. Each of the two reached the session only when its line, standing in the
-  prompt, was sent later by some other key; the operator's four and the architect's one are in no transcript.
+- next.log, 2026-12-07: the watch "rang it" seven times - six to a Claude Code role: mishmeret-operator for #58
+  (11:10:29), #60 (11:27:38), #61 (11:51:51), #65 (12:48:21); mishmeret-builder for #64 (12:36:13) and #77
+  (16:37:53). The seventh, mishmeret-architect's #63 (12:31:11), went to a pi role through its extension (pi_ask)
+  and arrived in its pi session within a second (V69 LOW 1) - the route that works.
+- The transcripts: 4 files held the words when counted. The only entries that are rings arriving are the builder's
+  own two, each a `queued_command`: #64 at 13:14:16 (38 minutes after its ring), #77 at 20:01:12 (3 h 23 min
+  after). The rest are the words in code, plans and briefs. Each of the two reached the session only when its line,
+  standing in the prompt, was sent later by some other key; the operator's four are in no transcript.
 - next.log's 11:47:49 and 11:48:50: "a ring due (message #61), not typed (words)" - the operator's prompt still held
   #60's line, typed 20 minutes before.
 - The watch's finish, `/finish-and-exit`, typed the same way, has been sent (the operator's reading: "its finish
@@ -64,3 +65,19 @@ lines (agents-morning.sh:244, :539). A start typed into zsh is sent either way (
 - tests/test_term.py, tests/test_sessions.py, and any other test whose tmux stand-in the suite shows reading the
   typed line (test_pi_piece.py records send-keys too)
 - notes/PLAN-WATCH-RING.md, notes/LOG.md
+
+## As built
+
+- The plan reviewed by mishmeret-verifier (V69, READY ONCE REVISED): LOW 1 taken - six rings to Claude Code roles;
+  the architect's #63 went through pi_ask and arrived.
+- term.sh's term_send as item 1.
+- Item 2 otherwise than planned: the 14 stub tmux scripts in test_sessions.py and test_pi_piece.py recorded `"$*"`
+  per call; each now records through conftest.py's `TYPED`, which folds the pair (`-t P -l TEXT`, then `-t P Enter`)
+  into the one line they read before, "send-keys -t P TEXT Enter" - their 20 failing tests' assertions unchanged. A
+  send of one call again records its text alone as a line of its own, and they fail (r1 against test_sessions.py
+  alone: RED). The stub that watched for `' /exit '` in a send watches for `' /exit'`, the text call's end.
+- Item 3 in test_term.py's table: term_send's calls under each terminal, a stub `sleep` recorded among them - the
+  text, `sleep 0.5`, then Enter; and a text that is a key's name, `C-c`, typed with `-l`. The WezTerm start test reads
+  each pane's start, then its `\r` as the last of its pane's sends.
+- Mutations: `notes/watch-ring/mutations.json`, r1-r5 (tmux one call, no pause, no `-l`; wezterm one call, no
+  pause), each RED (mutate.py, baseline passed). Suite 334 passed.

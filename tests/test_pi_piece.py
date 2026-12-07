@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from conftest import PKG, project_config
+from conftest import PKG, TYPED, project_config
 
 PI_ROLE = "ex-architect"
 
@@ -351,7 +351,7 @@ def test_next_closes_a_pi_role_through_its_extension(proj, fake_pi, word):
     presence(proj, fake_pi.pid, last="The session is ready to clear and exit.")
     typed = proj / "typed.txt"
     stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
-                     f"send-keys) echo \"$*\" >> '{typed}' ;; esac", "sleep": "exit 0", "osascript": "exit 0"}
+                     f"send-keys) {TYPED} >> '{typed}' ;; esac", "sleep": "exit 0", "osascript": "exit 0"}
     with Responder(proj, answer=word) as ext:
         out = bash(proj, f'bash "{PKG}/agents.sh" --next {PI_ROLE} %1 exit', stubs)
     log = (proj / "state" / "next.log").read_text(encoding="utf-8")
@@ -392,7 +392,7 @@ def test_the_watch_reaches_a_pi_role_through_its_extension(proj, fake_pi, case):
                      f" show-options) case \"$*\" in *%1*@role*) echo {PI_ROLE} ;; *%2*@role*) echo ex-operator ;; esac ;;\n"
                      " display-message) echo node ;;\n"
                      f" capture-pane) printf '{prompt}' ;;\n"
-                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      " has-session) exit 0 ;;\nesac",
              "claude": f"echo '{json.dumps(claude)}'", "sleep": "exit 0", "osascript": "exit 0"}
     with Responder(proj) as ext:
@@ -431,7 +431,7 @@ def test_the_night_run_closes_a_pi_role_through_its_extension(proj, fake_pi):
         fake_pi.kill()
         (proj / "state" / "pi-sessions" / f"{PI_ROLE}.json").unlink()
     stubs = {"tmux": f"case \"$1\" in list-panes) case \"$*\" in *pane_pid*) echo '{os.getpid()} %1' ;; "
-                     f"*) echo '%1 {PI_ROLE} node' ;; esac ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+                     f"*) echo '%1 {PI_ROLE} node' ;; esac ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "claude": "echo '[]'", "sleep": "exit 0", "caffeinate": "exit 0", "osascript": "exit 0",
              "ioreg": "echo '\"HIDIdleTime\" = 99999000000000'"}
     with Responder(proj, then=closed) as ext:
@@ -516,7 +516,7 @@ def test_next_reaches_a_pi_roles_claude_code_session_by_typing(proj, fake_pi):
     prompt = r"\033[39m\342\235\257\302\240\033[2mTry\033[0m\n"
     rows = [live(PI_ROLE, kind="interactive")]
     stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
-                     f"capture-pane) printf '{prompt}' ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+                     f"capture-pane) printf '{prompt}' ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "claude": f"echo '{json.dumps(rows)}'", "sleep": "exit 0", "osascript": "exit 0"}
     with Responder(proj) as ext:
         out = bash(proj, f'bash "{PKG}/agents.sh" --next {PI_ROLE} %1 exit', stubs)

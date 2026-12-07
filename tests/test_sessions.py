@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from conftest import PKG, REPO  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
+from conftest import PKG, REPO, TYPED  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
 
 
 def test_role_sessions_finds_each_roles_latest_session_for_agents_sh_resume(tmp_path, capsys, monkeypatch):
@@ -152,7 +152,7 @@ def test_the_night_run_does_not_take_a_land_answered_by_a_notice_for_a_landing(t
     rows = json.dumps([{"name": "ex-builder", "status": status, "sessionId": "s-1", "pid": os.getpid()}])
     typed, shown = tmp_path / "typed.txt", tmp_path / "shown.txt"
     stubs = {"claude": f"if [ \"$1\" = agents ]; then echo '{rows}'; fi",
-             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "sleep": "exit 0", "caffeinate": "exit 0",
              "osascript": f"for a in \"$@\"; do printf '%s\\n' \"$a\"; done >> '{shown}'"}     # an argument a line
     (tmp_path / "bin").mkdir()
@@ -212,7 +212,7 @@ def test_the_night_run_sends_no_land_while_a_plan_window_is_at_its_limit(tmp_pat
     rows = json.dumps([{"name": "ex-builder", "status": "idle", "sessionId": "s-1", "pid": os.getpid()}])
     typed = tmp_path / "typed.txt"
     stubs = {"claude": f"if [ \"$1\" = agents ]; then echo '{rows}'; fi",
-             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "ioreg": "echo '  \"HIDIdleTime\" = 9000000000000'", "sleep": "exit 0", "caffeinate": "exit 0",
              "osascript": "exit 0"}
     (tmp_path / "bin").mkdir()
@@ -262,7 +262,7 @@ def test_the_night_run_sends_exit_not_land_to_a_pane_holding_only_a_clear(tmp_pa
     rows = json.dumps([{"name": "ex-builder", "status": "idle", "sessionId": "s-1", "pid": os.getpid()}])
     typed = tmp_path / "typed.txt"
     stubs = {"claude": f"if [ \"$1\" = agents ]; then grep -qs /exit '{typed}' && echo '[]' || echo '{rows}'; fi",
-             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "ioreg": "echo '  \"HIDIdleTime\" = 9000000000000'", "sleep": "exit 0", "caffeinate": "exit 0",
              "osascript": "exit 0"}
     (tmp_path / "bin").mkdir()
@@ -355,7 +355,7 @@ def test_a_role_starts_with_no_project_config_inherited(tmp_path):
     stub = tmp_path / "bin"
     stub.mkdir()
     (stub / "tmux").write_text("#!/bin/sh\ncase \"$1\" in has-session) exit 1 ;; new-session|split-window) echo %1 ;;"
-                               f" send-keys) echo \"$*\" >> '{typed}' ;; esac\nexit 0\n", encoding="utf-8")
+                               f" send-keys) {TYPED} >> '{typed}' ;; esac\nexit 0\n", encoding="utf-8")
     (stub / "tmux").chmod(0o755)
     env = dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}", TERM="dumb")
     out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")], env=env, capture_output=True, text=True,
@@ -393,7 +393,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     stub = tmp_path / "bin"
     stub.mkdir()
     (stub / "tmux").write_text("#!/bin/sh\ncase \"$1\" in has-session) exit 1 ;; new-session|split-window) echo %1 ;;"
-                               f" send-keys) echo \"$*\" >> '{typed}' ;; esac\nexit 0\n", encoding="utf-8")
+                               f" send-keys) {TYPED} >> '{typed}' ;; esac\nexit 0\n", encoding="utf-8")
     (stub / "tmux").chmod(0o755)
     root = tmp_path / "p"
     (root / ".claude" / "agents").mkdir(parents=True)
@@ -632,7 +632,7 @@ def test_the_morning_run_types_the_projects_finish_command_and_names_each_role_s
     typed = tmp_path / "typed.txt"
     stubs = {"claude": f"if [ \"$1\" = update ]; then touch '{tmp_path / 'updated'}'; exit 0; fi\n"
                        f"if [ -e '{tmp_path / 'updated'}' ]; then echo '{after}'; else echo '{before}'; fi",
-             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) echo \"$*\" >> '{typed}' ;;\n"
+             "tmux": f"case \"$1\" in list-panes) echo '{os.getppid()} %1' ;; send-keys) {TYPED} >> '{typed}' ;;\n"
                      " capture-pane) printf 'Done.\\n  The session is ready to clear.\\n' ;; esac",
              "sleep": "exit 0"}
     for name, body in stubs.items():
@@ -900,7 +900,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                      f" show-options) case \"$*\" in *@role*) echo '{owner}' ;; *) echo '#0891b2' ;; esac ;;\n"
                      f" display-message) echo '{running}' ;;\n"
                      f" capture-pane) {capture} ;;\n"
-                     f" send-keys) echo \"$*\" >> '{typed}'; case \"$*\" in *' /exit '*) {begun} ;; esac ;;\n"
+                     f" send-keys) {TYPED} >> '{typed}'; case \"$*\" in *' /exit') {begun} ;; esac ;;\n"
                      "esac",
              "sleep": "exit 0", "claude": f"echo \"$*\" >> '{tmp_path / 'claude.txt'}'; echo '[]'",
              "osascript": f"for a in \"$@\"; do printf '%s\\n' \"$a\"; done >> '{shown}'"}     # an argument a line
@@ -1052,7 +1052,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
                      f" display-message) case \"$*\" in {cmd_of} *) echo zsh ;; esac ;;\n"
                      f" capture-pane) printf '{prompt}' ;;\n"
                      f" split-window) echo \"$*\" >> '{made}'; echo '%9' ;;\n"
-                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      "esac",
              "claude": f"echo '{json.dumps(live)}'", "sleep": "exit 0", "osascript": f"echo \"$*\" >> '{alerted}'"}
     if case in ("its session lost at its finish", "its session gone at its finish"):
@@ -1304,7 +1304,7 @@ def test_the_night_run_reads_an_unread_list_as_neither_closed_nor_running_again(
     n, typed = tmp_path / "agents-asked", tmp_path / "typed.txt"
     stubs = {"claude": f"if [ \"$1\" = agents ]; then k=$(cat '{n}' 2>/dev/null || echo 0); echo $((k + 1)) > '{n}'; "
                        f"if [ \"$k\" -lt {roles} ]; then exit 1; fi; echo '[]'; fi",
-             "tmux": f"case \"$1\" in send-keys) echo \"$*\" >> '{typed}' ;; esac",
+             "tmux": f"case \"$1\" in send-keys) {TYPED} >> '{typed}' ;; esac",
              "sleep": "exit 0", "caffeinate": "exit 0", "osascript": "exit 0"}
     (tmp_path / "bin").mkdir()
     for name, body in stubs.items():
@@ -1347,7 +1347,7 @@ def test_a_days_finish_pauses_before_its_close_so_its_message_can_be_read(tmp_pa
                      " show-options) case \"$*\" in *@role*) echo ex-builder ;; *) echo '#0891b2' ;; esac ;;\n"
                      " display-message) echo zsh ;;\n"
                      f" capture-pane) {capture} ;;\n"
-                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      "esac",
              "sleep": f"echo \"$1\" >> '{slept}'; {begin}; exit 0", "claude": "echo '[]'",
              "osascript": f"for a in \"$@\"; do printf '%s\\n' \"$a\"; done >> '{shown}'"}

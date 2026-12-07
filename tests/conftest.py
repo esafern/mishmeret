@@ -64,6 +64,12 @@ def minimal_config(**over):
     return cfg
 
 
+# A STUB TMUX'S SEND-KEYS, ONE LINE A SEND (message #79): term_send types `-t P -l TEXT`, then `-t P Enter` in a call of
+# its own; this records the pair as the one line "send-keys -t P TEXT Enter" the tests read. A send that is one call
+# again records a line of its own text alone, so the tests reading the typed line fail.
+TYPED = 'if [ "$4" = -l ]; then printf "%s" "send-keys -t $3 $5"; else echo " $4"; fi'
+
+
 # the placeholder project's draft check (its `drafts.check`): a draft holding "BAD" fails, with a line naming it
 DRAFT_CHECK = 'import sys\ntext = open(sys.argv[1], encoding="utf-8").read()\nif "BAD" in text:\n' \
               '    print("BAD found in the draft")\n    sys.exit(1)\n'

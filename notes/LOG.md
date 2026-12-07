@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M47. **[2026-12-07, message #79 (notes/PLAN-WATCH-RING.md)]**
+    * Reproduced on a test tmux server with Claude Code 2.1.337: a long line typed with its Enter in one call stands
+      unsent; the text, a pause, then Enter is sent. Plan READY ONCE REVISED (V69 LOW 1 taken). Built: term_send's
+      Enter a call of its own after 0.5 s; the stubs fold the pair through conftest.py's TYPED. r1-r5 RED; suite 334.
+    * V67 LOW 1 LANDED 974933b1..762247a1 (V68). The operator moves the pin once, after #79 lands.
+    * Queued, on the reviewer's turns: #81 (Girsa's --help on usage_tokens.py and role_usage.py), then #83 (a visitor
+      mode, its plan to the architect and the verifier), then #66.
+
 M46. **[2026-12-07, V67 LOW 1 on #70; message #77]**
     * LOW 1, a landing's corner hint naming `.claude/land.py status` (rc 2): land.board now runs board.py with
       MISHMERET_AS the Board's stand-in, `.claude/board/board.py`, restored after (the plan's "As built"). One test;

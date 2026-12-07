@@ -80,6 +80,10 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
           {"pane_id": 4, "workspace": "other", "size": {"cols": 10}, "tty_name": "/dev/ttys-none"}]
     W = "wezterm cli --no-auto-start "
     LIST = C(W + "list --format json")
+    (tmp_path / "bin").mkdir()                              # a stub sleep, recorded in its place among the calls
+    (tmp_path / "bin" / "sleep").write_text('#!/bin/sh\nprintf "sleep\\037%s\\n" "$1" >> "$STUB_DIR/calls"\n',
+                                            encoding="utf-8")
+    (tmp_path / "bin" / "sleep").chmod(0o755)
     cases = [  # script, tmux's calls, WezTerm's calls
         ("term_has ex", [C("tmux has-session -t ex")], [LIST]),
         ("term_panes ex", [C("tmux list-panes -s -t ex -F #{pane_id}")], [LIST]),
@@ -87,8 +91,13 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
          [C(W + "split-pane --pane-id 3 --right --cwd /d")]),
         ("term_split 3 down /d", [C("tmux split-window -v -t 3 -c /d -P -F #{pane_id}")],
          [C(W + "split-pane --pane-id 3 --bottom --cwd /d")]),
-        ("term_send 3 'echo hi'", [C("tmux send-keys -t 3", "echo hi", "Enter")],
-         [C(W + "send-text --pane-id 3 --no-paste", "echo hi\r")]),
+        # message #79: the text, half a second, then Enter in a call of its own - a long line typed with its Enter in
+        # one burst stands unsent in Claude Code's prompt; `-l`, a text that is a key's name typed as its letters
+        ("term_send 3 'echo hi'", [C("tmux send-keys -t 3 -l", "echo hi"), C("sleep 0.5"), C("tmux send-keys -t 3 Enter")],
+         [C(W + "send-text --pane-id 3 --no-paste", "echo hi"), C("sleep 0.5"),
+          C(W + "send-text --pane-id 3 --no-paste", "\r")]),
+        ("term_send 3 C-c", [C("tmux send-keys -t 3 -l C-c"), C("sleep 0.5"), C("tmux send-keys -t 3 Enter")],
+         [C(W + "send-text --pane-id 3 --no-paste C-c"), C("sleep 0.5"), C(W + "send-text --pane-id 3 --no-paste", "\r")]),
         ("term_capture 3 -e", [C("tmux capture-pane -e -p -t 3")], [C(W + "get-text --pane-id 3 --escapes")]),
         ("term_capture 3 200", [C("tmux capture-pane -p -J -S -200 -t 3")],
          [LIST, C(W + "get-text --pane-id 3 --start-line -200")]),
@@ -193,10 +202,11 @@ def test_agents_sh_starts_the_roles_in_a_wezterm_window_as_it_does_in_tmux(tmp_p
     rows = [line.split("\t") for line in (tmp_path / "p" / "scratch" / "state" / "panes-ex.tsv").read_text().splitlines()]
     assert sorted(r for r in rows if r[1] == "role") == sorted([str(i), "role", n] for i, n in enumerate(order)), rows
     assert len([r for r in rows if r[1] == "colour" and r[2].startswith("#")]) == 5, rows
-    typed = [c for c in made if "send-text" in c]           # each its pane, and its start whole, one word
+    typed = [c for c in made if "send-text" in c]           # each its pane, its start whole, one word, then its Enter
     for i, name in enumerate(order):
-        assert [t for t in typed if t[:7] == C(W + f"send-text --pane-id {i} --no-paste") and len(t) == 8
-                and f" claude --agent {name} " in t[7] and t[7].endswith("\r")], (name, typed)
+        mine = [t for t in typed if t[:7] == C(W + f"send-text --pane-id {i} --no-paste") and len(t) == 8]
+        assert [t[7] for t in mine][-1:] == ["\r"] and [t for t in mine if f" claude --agent {name} " in t[7]], \
+            (name, typed)
     assert C(W + "set-tab-title --pane-id 0 ex") in made and made[-1] == C(W + "activate-pane --pane-id 2"), made
     # outside a WezTerm window: said, and nothing spawned
     (tmp_path / "calls").unlink()

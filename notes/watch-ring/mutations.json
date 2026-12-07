@@ -1,0 +1,32 @@
+[
+ [
+  "r1-tmux-one-call",
+  "  else tmux send-keys -t \"$1\" -l \"$2\"; sleep 0.5; tmux send-keys -t \"$1\" Enter; fi\n",
+  "  else tmux send-keys -t \"$1\" \"$2\" Enter; fi\n",
+  "mishmeret/term.sh"
+ ],
+ [
+  "r2-tmux-no-pause",
+  "  else tmux send-keys -t \"$1\" -l \"$2\"; sleep 0.5; tmux send-keys -t \"$1\" Enter; fi\n",
+  "  else tmux send-keys -t \"$1\" -l \"$2\"; tmux send-keys -t \"$1\" Enter; fi\n",
+  "mishmeret/term.sh"
+ ],
+ [
+  "r3-tmux-no-literal",
+  "  else tmux send-keys -t \"$1\" -l \"$2\"; sleep 0.5; tmux send-keys -t \"$1\" Enter; fi\n",
+  "  else tmux send-keys -t \"$1\" \"$2\"; sleep 0.5; tmux send-keys -t \"$1\" Enter; fi\n",
+  "mishmeret/term.sh"
+ ],
+ [
+  "r4-wez-one-call",
+  "    wezterm cli --no-auto-start send-text --pane-id \"$1\" --no-paste \"$2\"; sleep 0.5\n    wezterm cli --no-auto-start send-text --pane-id \"$1\" --no-paste $'\\r'\n",
+  "    wezterm cli --no-auto-start send-text --pane-id \"$1\" --no-paste \"$2\"$'\\r'\n",
+  "mishmeret/term.sh"
+ ],
+ [
+  "r5-wez-no-pause",
+  "    wezterm cli --no-auto-start send-text --pane-id \"$1\" --no-paste \"$2\"; sleep 0.5\n",
+  "    wezterm cli --no-auto-start send-text --pane-id \"$1\" --no-paste \"$2\"\n",
+  "mishmeret/term.sh"
+ ]
+]

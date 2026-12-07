@@ -69,8 +69,12 @@ term_split() {   # pane across|down dir -> a new pane beside it (across) or belo
 }
 
 term_send() {   # pane text -> the text typed into the pane, then Enter
-  if [ "${MM_TERMINAL:-}" = wezterm ]; then wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste "$2"$'\r'
-  else tmux send-keys -t "$1" "$2" Enter; fi
+  # ENTER IN A CALL OF ITS OWN, HALF A SECOND LATER (message #79; notes/PLAN-WATCH-RING.md): Claude Code reads a long
+  # line and its Enter, arriving together, as one paste, and the Enter stays in it - the line stands unsent
+  if [ "${MM_TERMINAL:-}" = wezterm ]; then
+    wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste "$2"; sleep 0.5
+    wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste $'\r'
+  else tmux send-keys -t "$1" -l "$2"; sleep 0.5; tmux send-keys -t "$1" Enter; fi
 }
 
 term_capture() {   # pane -e|lines -> its screen with its colours (-e), or its last LINES lines, each wrapped line joined
