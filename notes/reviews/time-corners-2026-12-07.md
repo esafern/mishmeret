@@ -152,3 +152,25 @@ measure.
 
 **Verdict: VERIFIED, LANDED-READY** at 2248409 (`git rev-parse` 22484090dfa6). NOTE 1 and NOTE 2 are the builder's to
 take or leave. A code change for NOTE 1 would be a round, and it would come back here once.
+
+## After the landing (8c009b0, and the pin 6db90fa at 20fcec9)
+
+Seen live once the pin landed (log V66-V67):
+- The time line reaches this Claude Code session at a prompt, then again at the first tool call in the same minute
+  (NOTE 1).
+- land.py's corner reminder shows at a landing.
+
+- **LOW 1, the reminder at a landing names a command that fails.** This role's landing of 13c2594, from its worktree
+  at 6db90fa, ended:
+  `your corner (0.1 h old): '...' - set it if it moved: python3 .claude/land.py status --role mishmeret-verifier --now
+  '...' [--state ...]`.
+  - That command gives rc 2: "argument verb: invalid choice: 'status'".
+  - `corner_reminder` names the command from `MISHMERET_AS` (board.py:206).
+  - The shim sets `MISHMERET_AS` to the stand-in that ran (mishmeret_shim.py:56).
+  - land.py runs board.py in its own process (`land.board`), so at a landing the name is `.claude/land.py`.
+  - send, done and wait run as board.py itself, so their hint is right.
+  - Test t11 runs land.py without the shim, so `MISHMERET_AS` is unset and the hint reads `board.py`.
+  - The same build check (V63) did not run the reminder through land.py under the shim either. It ran the copy's
+    board.py directly.
+  - The cost: a role that follows the hint at a landing gets an error, and a turn to find the right command. Nothing
+    is written wrongly.

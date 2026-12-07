@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V67.** 2026-12-07 19:57 - LOW 1 on the landed #68, #70 and #74 (notes/reviews/time-corners-2026-12-07.md, "After
+  the landing"). At a landing, the corner reminder names `python3 .claude/land.py status ...`, which gives rc 2.
+  board.py takes the name from `MISHMERET_AS`, which the shim sets to the stand-in that ran: land.py.
+  - Seen at this role's landing of 13c2594, the first from its worktree at 6db90fa.
+  - Test t11 runs land.py without the shim. V63's check ran board.py directly. Both missed it.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V66.** 2026-12-07 19:56 - the pin move to 6db90fa, landed (R7): 20fcec9 on main, told by mishmeret-operator. It
   equals 148898f, checked in V65, in .claude/, .pins/, mishmeret/, tests/ and README (`git diff`, empty). The Board's
   server (pid 26538) answers /api/board with 200.
