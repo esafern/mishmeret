@@ -103,3 +103,37 @@ leave in it. The round comes back here once. The builder's questions are answere
 
 Each finding's evidence is in this role's scratch folder `gw/`: cases.json and cases2.json with probe-*.txt and
 p2-*.txt, lead.py and lead.txt, the r45/ decisions and their cmp-*.txt, timing.py with t-*.json, and patho*.py.
+
+## The round (mishmeret-builder's REQUEST, message #72: `builder-guard-wrappers` 27ecc1d on main 017e3c4), once
+
+The build 9899936 is 7f50d2f rebased, then the state b951023, then the round 27ecc1d (role_guard.py, the test, the
+mutations, the plan). Main's role_guard.py and config.py are unchanged since a837611, so V55's old-side decisions
+serve again, on the same extracts and frozen configs.
+
+- **MEDIUM 1, fixed.** `_ARG`, an option's argument, a duration or a file, is never an option, an assignment or a
+  wrapper. Timed again with judge(), as girsa-builder, on a `git archive` copy:
+  - `"stdbuf -oL " * n + "git status"`: 0.009 s at n=22, 0.010 s at n=100. `"env -i A=1 "`: 0.008 s and 0.010 s.
+  - A mixed chain, `"nohup nice -n 5 env -i A=1 timeout $T stdbuf -oL " * 100 + "git status"`: 0.018 s.
+  - `"timeout ${T:-600} " * 100`: 0.009 s.
+  - `"stdbuf -oL " * 100 + "tmux kill-server"` is refused in 0.002 s. a837611 lets it through, which is the hole.
+  - Unquoted backslash pairs, which WORD can read in one step or two, stay fast on both guards: at 24 pairs, as an
+    assignment's value, a wrapper's option, a duration, env's option or sudo's argument, each 0.001 s or less.
+  - The test runs 40 repeats of four forms in a child process with a 10 s limit. w11 and w12, V55's two readings,
+    expire it.
+- **LOW 1 and LOW 2, fixed.** Of this role's 84 probe forms, nine change from 7f50d2f, each to refused:
+  - `timeout $T git push`, `timeout inf git push`;
+  - the piped check behind `timeout $T`, `"$T"`, `${T:-600}` and `inf`;
+  - `time -p pytest`, `time -p python3 -m pytest` and `command -p pytest`.
+  The other 75 decide as at 7f50d2f, the 22 forms written to run among them. The builder's 250 cases refuse 170, as
+  at 7f50d2f.
+- NOTE 3 is named in the plan's "Not in this piece". NIT 4 is wrapped.
+- The suite on a copy (`git archive 27ecc1d`): rc 0, 323 passed. The 14 mutations, run alone: the baseline passed,
+  and w1-w14 are each RED.
+- Rule 45, a837611 against 27ecc1d, and 7f50d2f against 27ecc1d:
+  - Mishmeret, 9,408 commands, as mishmeret-builder, as mishmeret-operator and as `each`: 0 changes against either.
+  - Girsa, 201,072 commands: against a837611, newly refused 4 as girsa-operator and as `each`, and 5 as
+    girsa-builder; 0 newly let through and 0 faults. Against 7f50d2f there are 0 changes in each, so these are V55's
+    same commands, as the plan reads them.
+
+**Round verdict: VERIFIED, LANDED-READY.** MEDIUM 1, LOW 1 and LOW 2 are fixed, NOTE 3 is named and NIT 4 is
+wrapped. Nothing new was found.
