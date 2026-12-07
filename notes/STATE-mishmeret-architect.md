@@ -29,7 +29,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The presence fix (#58: the extension makes its own folder, a failed write said, a test with the folder absent) and
-  the guard hole (#60, through guard-measure) - the builder's, through the operator.
+  the guard hole (#60, through guard-measure) - the builder's, through the operator. Asked mishmeret-operator in
+  #65 (12:48) whether the cause is fixed or the folder was made by hand: no answer yet.
 - The reviewer: no-tmux's turn (#4, "circle back later").
 
 ## Open, not the reviewer's

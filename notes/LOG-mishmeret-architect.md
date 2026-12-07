@@ -14,6 +14,8 @@ A10. **[2026-12-07, pi piece 2's three design questions (notes/PLAN-PI-PIECE2.md
       the one-hour subset; the folder moves with PI_CODING_AGENT_DIR, PI_CODING_AGENT_SESSION_DIR, --session-dir.
     * **[12:35]** THE ANSWER, notes/design/pi-piece2-2026-12-07.md (conditions 1-8); SENT as message #64 to
       mishmeret-builder; #63 done.
+    * **[12:48]** On the reviewer's word in this pane: SENT message #65 to mishmeret-operator - the presence folder
+      exists (my file rewritten 12:48:03; `.night` last changed 11:11:19); is the cause fixed, or was it made by hand?
 
 A09. **[2026-12-07, a timeout manager: waking a role when its background job ends, fails or stalls]**
     * **[before 11:17]** The reviewer's ask in this pane: norm-builder's text (its session, 08:24:21), on the
