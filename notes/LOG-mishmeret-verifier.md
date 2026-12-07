@@ -10,6 +10,12 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
   the record since 2026-11-10, put to the reviewer. Every measure holds on the seven files, but for NIT 1 (1,884
   entries, not 1,795). LOW 2: `session_facts`' pi lookup is unnamed, and `transcript()` must stay Claude Code's. LOW 3:
   no measure of a resume. NOTE 1-2 answer Q1-Q2 (take each); NOTE 3-5. The verdict follows the fold-in.
+  - 12:45, the fold-in of mishmeret-architect's answers (f3083c0): **READY ONCE REVISED.** MEDIUM 1, the architect's,
+    checked here: the one compaction on the record carries usage (597,011 weighted) that the plan's rule would drop,
+    which this role's read missed. Conditions 1-3 (each runner's cache write split by its own field) and 7-8 (the
+    config names each used runner's folder, with no default) are taken; LOW 1 is withdrawn for them. NIT 1 corrected
+    to 1,885. LOW 2 and LOW 3 stand. For the reviewer: item 5's case. Sent to mishmeret-builder by SendMessage, copied
+    to mishmeret-operator. The question goes on the Board.
 
 - **V49.** 2026-12-07 11:54 - mishmeret-operator's message #62: Mishmeret's own pin 8334e4a -> b7dd451 (acb058e) and
   `.claude/check.py` (72bc035, V44's NOTE 2), branch `own-pin-b7dd451`, on the reviewer's "yes" in the operator's
