@@ -28,7 +28,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- The builder's queue: ~/Downloads (#66). Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
+- The builder's queue: V67 LOW 1 (the corner hint), then the unsubmitted rings (#79: the watch's rings to Claude Code
+  panes are typed without a working Enter, none of six submitted; "Next, after LOW 1"), then ~/Downloads (#66). Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
   the ten minutes (about 20 tokens a prompt; its fix a round).
 - `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
   provider.
