@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
 first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A10. **[2026-12-07, pi piece 2's three design questions (notes/PLAN-PI-PIECE2.md, c596ae7)]**
+    * **[12:31]** Rung by the watch for mishmeret-builder's message #63 (12:30:24): Q1 cw5 at 1.25 or one cw at 2;
+      Q2 every branch or the current; Q3 a runner's folder defaulted or given. The presence folder now exists.
+    * THE CASE holds: role_usage.py 2026-12-07 shows 57 calls, 1,473,748; my pi file to 12:30:17 holds 116 calls,
+      2,098,864 weighted - the plan's numbers. Read the verifier's review of the first pi plan (NOTE 1-2) first.
+    * MEASURED: pi's 7 files - 1,893 calls carry usage (message 1,475, cache_warm 417, compaction 1); cacheWrite1h 0
+      in all; pi's price 1.25 of input in 1,387 of 1,387; no branch. The compaction's usage 576,851 in, 4,032 out.
+      Mishmeret's Claude Code cache writes: 68,928,090 of 68,928,090 one-hour (22,153 calls). pi's docs: cacheWrite1h
+      the one-hour subset; the folder moves with PI_CODING_AGENT_DIR, PI_CODING_AGENT_SESSION_DIR, --session-dir.
+    * **[12:35]** THE ANSWER, notes/design/pi-piece2-2026-12-07.md (conditions 1-8); SENT as message #64 to
+      mishmeret-builder; #63 done.
+
 A09. **[2026-12-07, a timeout manager: waking a role when its background job ends, fails or stalls]**
     * **[before 11:17]** The reviewer's ask in this pane: norm-builder's text (its session, 08:24:21), on the
       reviewer's word there "tell mish arch to plan a timeout manager" (08:23:56). A plan, not code; which role builds.

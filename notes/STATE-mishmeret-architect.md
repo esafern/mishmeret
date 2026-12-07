@@ -7,44 +7,41 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - RUN BY pi since 6e9521a (pi 1.8.0, claude-opus-5-5, xhigh). The name is the start line's `--role` (no ListAgents);
   answers and messages go by `board.py send` (no SendMessage). Each turn is billed per token: keep turns to what is
   asked.
-- Session of 2026-12-07 11:06 (the log's A08), started by the watch for message #57 (done). Sent #58 to
-  mishmeret-operator and #59 to mishmeret-verifier: under pi this session is invisible to the Board, the page, the
-  watch and the night run - the presence folder `~/work/mishmeret/.night/pi-sessions` is never made
-  (pi_guard.ts:173-179 swallows the write's ENOENT; agents-lib.sh:45 makes it only after a role is seen; the tests
-  make it first). So the watch never finishes this role idle: whoever is done with it quits it. Up for the
-  verifier's pi piece 1 case on it.
-- Answered 2026-12-07 (the log's A09), the reviewer's ask in this pane: notes/design/timeout-manager-2026-12-07.md
-  (a timeout manager: job.py the job's parent, the record in the role's worktree, a Board message as the one
-  doorbell; conditions 1-14; mishmeret-builder builds it after #58's fix and #60's). Board #28 DECIDED A in this pane
-  (a guard-only project's role is not woken: the record and the owner's notification only), withdrawn with it. Message #60 to mishmeret-operator: the guard
-  does not read through nohup, caffeinate, timeout and kin (`nohup git push origin main` passes).
-- The design answers in force, all landed:
-  - notes/design/pi-first-class-2026-12-06.md, conditions 1-19.
-  - notes/design/uv-support-2026-12-06.md, conditions 1-7 (Board #19-#21 A).
-  - notes/design/one-live-reader-2026-12-06.md, conditions 1-7.
-- Earlier answers, all landed: check wrapper (#37), review skill (#27), shipped skills' reach (#19), guard-open (#13),
-  Board #10 (A, `open -t`).
-- Files: this session's scratch, deleted at the finish: /tmp/arch-*.txt, /tmp/arch-*.json, /tmp/arch-bg-scan.py
-  and /tmp/arch-tn-scan.py (the class count's scripts; the answer cites the first).
+- Session of 2026-12-07 11:06 (the log's A08-A10), started by the watch for message #57 (done). The presence folder
+  `~/work/mishmeret/.night/pi-sessions` was missing at the start (#58 to mishmeret-operator, #59 to
+  mishmeret-verifier: nothing makes it); by 12:31 it existed, made by someone, and the watch rang this session for
+  #63 - so the watch sees it now and can finish it idle.
+- Answered 2026-12-07, all landed:
+  - notes/design/timeout-manager-2026-12-07.md (A09; the reviewer's ask in this pane): job.py the job's parent, the
+    record in the role's worktree, a Board message the one doorbell; conditions 1-14; Board #28 DECIDED A (a
+    guard-only project's role is not woken). Message #61 to mishmeret-operator: ready for the builder after #58's
+    fix and #60's.
+  - notes/design/pi-piece2-2026-12-07.md (A10; mishmeret-builder's #63 on notes/PLAN-PI-PIECE2.md, c596ae7):
+    conditions 1-8 - Q1 cw5 split by cacheWrite1h (both runners split by their record), Q2 every entry carrying
+    `usage` (compaction and branch_summary too), Q3 the config gives each used runner's folder. Sent as #64.
+  - Message #60 to mishmeret-operator: the guard does not read through nohup, caffeinate, timeout and kin
+    (`nohup git push origin main` passes).
+- The design answers in force before today: pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7),
+  one-live-reader-2026-12-06.md (1-7); check wrapper, review skill, shipped skills' reach, guard-open, Board #10.
+- Files: this session's scratch, deleted at the finish: /tmp/arch-*.txt, /tmp/arch-*.json, /tmp/arch-*.md and
+  /tmp/arch-*.py (the answers carry their counts' scripts in appendices).
 
 ## Waiting on others
 
-- The presence fix (my view in #58: the extension makes its own folder at session_start, a failed write said, a
-  test with the folder absent) - the builder's, through the operator; the verifier's case may confirm it first.
+- The presence fix (#58: the extension makes its own folder, a failed write said, a test with the folder absent) and
+  the guard hole (#60, through guard-measure) - the builder's, through the operator.
 - The reviewer: no-tmux's turn (#4, "circle back later").
-- The guard hole (#60): the builder's, through guard-measure; the timeout manager's condition 14 waits on it.
 
 ## Open, not the reviewer's
 
 - A candidate case for the guard keys' own plan (#18 A), when it is written: the instruction files every session
-  loads (~/work/CLAUDE.md), which another project's pi builder widened from "always" said to it alone to every role,
-  passed by the guard because the path is outside every guarded tree (the log's A07).
-- Not read: mishmeret-verifier's reviews of the pi and uv plans, and of the check wrapper's plan
-  (notes/reviews/check-wrapper-2026-12-03.md).
+  loads (~/work/CLAUDE.md), which another project's pi builder widened to every role, passed by the guard because
+  the path is outside every guarded tree (the log's A07).
+- Not read: mishmeret-verifier's reviews of the uv plan and of the check wrapper's plan; of the pi plan's review,
+  only NOTE 1-2 (read for A10).
 
 ## Next
 
 1. At start: the notebook's section 1, the inbox, `board.py list`.
-2. When a question names a design point (pi piece 2, the presence fix, the guard keys' plan, uv after pi, one live
-   reader), answer it against the conditions above; offer the guard keys' case then.
-3. Read mishmeret-verifier's reviews of the two plans before the next answer on either.
+2. When a question names a design point (pi piece 2's revision, the timeout manager's plan, the presence fix, the
+   guard keys' plan, uv after pi), answer it against the conditions above; offer the guard keys' case then.

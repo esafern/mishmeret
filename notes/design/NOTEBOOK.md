@@ -40,6 +40,8 @@ At start read section 1 alone; the rest by section, on demand.
   carries (`--agent`, `--role`), in the role's own file (pi-first-class-2026-12-06.md, item 12).
 - A LINK IS SHARED STATE. Before "each in its own worktree", look at what the worktree holds: a link to the main
   clone's folder makes a local write a shared one (uv-support-2026-12-06.md).
+- COUNT BY THE FIELD, NOT THE TYPE. A record's cost is wherever the record says it is (`usage`), whatever the
+  entry's type; a list of types misses the next writer (pi's compaction and branch summary) (pi-piece2-2026-12-07.md).
 - A WAKE IS A MESSAGE. Whatever should wake a role (a job's end, another project's word) becomes a Board message,
   and the watch's ring or start delivers it by its own rules. A new event source gets a writer of messages, never a
   new way into a session (timeout-manager-2026-12-07.md).
@@ -116,6 +118,11 @@ At start read section 1 alone; the rest by section, on demand.
   record (the role's worktree, `.mishmeret/jobs/`), one doorbell (a Board message; the watch rings or starts by its
   rules). Conditions 1-14; Board #28 (a guard-only project: notification only, or a second doorbell). Found: the
   guard does not read through nohup, caffeinate, timeout and kin (message #60).
+- notes/design/pi-piece2-2026-12-07.md - mishmeret-builder's Q1-Q3 on notes/PLAN-PI-PIECE2.md (c596ae7, message
+  #63). The case holds (116 pi calls, 2,098,864 weighted, beside the report's 57). Q1 1.25, split by the record's own
+  field (cacheWrite1h the one-hour subset; Claude Code's by ephemeral_5m/1h). Q2 every branch: every entry carrying
+  `usage` (compaction and branch_summary carry it; the record's one compaction ~597,011 weighted). Q3 the config
+  gives each used runner's folder, no default. Conditions 1-8.
 
 ## 3. The reviewer's decisions on its advice
 
