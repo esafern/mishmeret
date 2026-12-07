@@ -61,6 +61,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   20fcec9 (gate 333; the hook's "Now:" line seen in this pane right after), the Board's server restarted (26538),
   worktree and branch removed, the verifier told.
 - The architect's 17:53:05 close (after the watch's finish at 74 min idle): on call, not restarted by design.
+- V66: 20fcec9 matches 148898f. A hook runs the pin of its session's folder (finish_hook.py through
+  $CLAUDE_PROJECT_DIR), so a role's worktree keeps its own pin until rebased: read after the landing, the verifier's
+  worktree at 6db90fa, the builder's and the architect's still at 885d3bf - their finishes pause and write history only
+  after their next landing rebases them. V67 LOW 1 (the corner hint names land.py) is the builder's.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
