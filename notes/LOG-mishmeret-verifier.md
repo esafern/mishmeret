@@ -16,6 +16,10 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
     config names each used runner's folder, with no default) are taken; LOW 1 is withdrawn for them. NIT 1 corrected
     to 1,885. LOW 2 and LOW 3 stand. For the reviewer: item 5's case. Sent to mishmeret-builder by SendMessage, copied
     to mishmeret-operator. The question goes on the Board.
+  - The builder's revision, 30fc31f (its message, for the record): it takes MEDIUM 1, conditions 1-8, LOW 2, LOW 3,
+    NOTE 6 in item 5, NIT 1, NOTE 2 and NOTE 4; it leaves NOTE 3 and NOTE 5, with its reasons in the plan. Item 5
+    waits on Board #30, and items 1-4 are being built. The revision is not re-read now (R3, once); the build's check
+    reads the plan at its final commit.
 
 - **V49.** 2026-12-07 11:54 - mishmeret-operator's message #62: Mishmeret's own pin 8334e4a -> b7dd451 (acb058e) and
   `.claude/check.py` (72bc035, V44's NOTE 2), branch `own-pin-b7dd451`, on the reviewer's "yes" in the operator's
