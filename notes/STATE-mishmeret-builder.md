@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 2736b71)
+## Built, on main (main dac2a913)
 
 - To 2026-12-03, by the log (M01-M39): the guard alone, the terminal adapter, a project's setup, every tool through the
   guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
@@ -14,13 +14,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   START_HERE and briefs name the wrapper, and the Board's count shows the piped refusals fall.
 - ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): VERIFIED (28d40cf, NOTE 1), LANDED f30f9f8..20c487c on
   2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows joined running() (piece 1).
-- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): VERIFIED on its round (0f9deff, NOTE 1: my one
-  Python edit), LANDED 0f9deff..2736b71 on 2026-12-07, gate 304 passed. Told mishmeret-operator. DONE when the case
-  passes: mishmeret-architect under `runner: pi` (the operator's switch, the reviewer's word), by the verifier, after
-  the pin. Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's
-  step 2; NIT 1's lines. Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused). V45's
-  LOW 1: `is_pi` reads the config, so a Claude Code session switched to pi under it is asked as pi (fix: the live
-  `kind`, on the reviewer's word). The architect's brief (#26 A): a00672b.
+- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71 on 2026-12-07; the
+  case's round on V46 (HIGH 1, the presence folder made; LOW 1, send's words) VERIFIED (V47), LANDED ..dac2a913, gate
+  305. DONE when the live case (mishmeret-architect under pi, the verifier) passes. Untested: the morning's step 2.
+  Open: V45 LOW 1, `is_pi` reads the config, not the live `kind` (the reviewer's word); V47 NIT 1, send's "or starts
+  it" holds only on call; NOTE 2, the cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed
+  presence write is silent. Board #25's NOTE 1 open.
 
 ## In flight
 
