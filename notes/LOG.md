@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M48. **[2026-12-07, messages #81 and #83]**
+    * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.
+    * #81 (notes/PLAN-HELP.md): plan READY (V72, NOTE 1 taken - the bad day's test is 2026-13-45). Built; a first
+      `_day` shadowed role_usage.py's own `_day(ts)` (4 reds in test_pi_piece2.py), renamed `_day_arg`. h1-h5 RED;
+      suite 335.
+    * #83 (notes/PLAN-VISITOR.md): the case measured on a clone in the scratch folder; plan 220132e, its questions to
+      mishmeret-architect as message #84.
+
 M47. **[2026-12-07, message #79 (notes/PLAN-WATCH-RING.md)]**
     * Reproduced on a test tmux server with Claude Code 2.1.337: a long line typed with its Enter in one call stands
       unsent; the text, a pause, then Enter is sent. Plan READY ONCE REVISED (V69 LOW 1 taken). Built: term_send's

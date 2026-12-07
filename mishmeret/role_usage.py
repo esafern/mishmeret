@@ -10,6 +10,7 @@ token kinds on one scale at their relative list prices on one model - input 1, c
     python3 role_usage.py [YYYY-MM-DD]      # the table, for that day (default today)
 
 Each transcript is parsed again only when its size or mtime changed. Needs only Python's standard library."""
+import argparse
 import glob
 import json
 import os
@@ -550,20 +551,42 @@ def role_week(day=None, n=7):
                  for role, r in role_usage(d).items()}) for d in days]
 
 
+NIGHT = {"synthetic-after": ("path", "epoch"), "closing": ("path",), "context": ("path",)}   # the night run's commands
+
+
+def _day_arg(text):
+    """A DAY argument: a real date, YYYY-MM-DD, else argparse's one line and exit 2 (message #81; V72 NOTE 1)."""
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a date, YYYY-MM-DD: {text!r}")
+    return text
+
+
 def main(argv=None):
+    # --HELP AND A MISSING ARGUMENT SAID IN ONE LINE, EXIT 2 (message #81, Girsa's #80; notes/PLAN-HELP.md): the table's
+    # parser, and one of its own for each of the night run's commands
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] and argv[0] in NIGHT:
+        night = argparse.ArgumentParser(prog=f"role_usage.py {argv[0]}")
+        for name in NIGHT[argv[0]]:
+            night.add_argument(name, type=float if name == "epoch" else str)
+        a = night.parse_args(argv[1:])
     if argv[:1] == ["synthetic-after"]:      # the night run's: synthetic-after PATH EPOCH - the notice's text, or nothing
-        print(synthetic_after(argv[1], float(argv[2])) or "")
+        print(synthetic_after(a.path, a.epoch) or "")
         return
     if argv[:1] == ["closing"]:              # the night run's: closing PATH - "again" or "exit"; exit 1 when not said
-        said = said_closing(argv[1]) if os.path.exists(argv[1]) else None
+        said = said_closing(a.path) if os.path.exists(a.path) else None
         print(said or "")
         sys.exit(0 if said else 1)
     if argv[:1] == ["context"]:             # the night run's: context PATH - its last call's context, 0 when not read
-        lc = last_call(argv[1]) if os.path.exists(argv[1]) else None
+        lc = last_call(a.path) if os.path.exists(a.path) else None
         print(lc[1] if lc else 0)
         return
-    day = (argv or [None])[0]
+    ap = argparse.ArgumentParser(prog="role_usage.py", description="Tokens per role for a day, and its compactions.",
+                                 epilog="The night run's own: synthetic-after PATH EPOCH, closing PATH, context PATH.")
+    ap.add_argument("day", nargs="?", type=_day_arg, help="the local day, YYYY-MM-DD; today when none")
+    day = ap.parse_args(argv).day
     rows = sorted(role_usage(day).items(), key=lambda kv: -kv[1]["main"]["weighted"])
     print(f"{'role':24} {'sessions':>8} {'calls':>6} {'weighted':>12} {'cache write':>12} {'cache read':>12} {'output':>9} "
           f"{'compactions':>11}  subagents (model: weighted)")

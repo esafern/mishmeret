@@ -45,3 +45,13 @@ state lists "role_usage.py takes `--help` as its day" as open.
 - mishmeret/usage_tokens.py, mishmeret/role_usage.py
 - tests/test_usage_help.py (new)
 - notes/PLAN-HELP.md, notes/LOG.md
+
+## As built
+
+- The plan reviewed by mishmeret-verifier (V72, READY): NOTE 1 taken - the bad day's test is `2026-13-45`, a real
+  date's check (`datetime.strptime`), not a pattern.
+- As planned, with one more row: a bad EPOCH (`synthetic-after p x`), argparse's "invalid float value", exit 2.
+- The day's checker is `_day_arg`: named `_day` first, it shadowed role_usage.py's own `_day(ts)`, and four tests in
+  test_pi_piece2.py failed until renamed.
+- Mutations `notes/help/mutations.json`, h1-h5 (usage_tokens.py's parser; the day's date check; the night parser; the
+  table's parser; EPOCH's float), each RED (mutate.py, baseline passed). Suite 335 passed.

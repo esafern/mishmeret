@@ -1,0 +1,32 @@
+[
+ [
+  "h1-tokens-parser",
+  "a = ap.parse_args()\nf, start, end, mark = a.transcript, a.start, a.end, a.mark\n",
+  "import sys\nf, start, end = sys.argv[1], sys.argv[2], sys.argv[3]\nmark = sys.argv[4] if len(sys.argv) > 4 else None\n",
+  "mishmeret/usage_tokens.py"
+ ],
+ [
+  "h2-day-a-date",
+  "        datetime.strptime(text, \"%Y-%m-%d\")\n",
+  "        pass\n",
+  "mishmeret/role_usage.py"
+ ],
+ [
+  "h3-night-parser",
+  "        a = night.parse_args(argv[1:])\n",
+  "        a = argparse.Namespace(path=argv[1], epoch=float(argv[2]) if argv[0] == 'synthetic-after' else None)\n",
+  "mishmeret/role_usage.py"
+ ],
+ [
+  "h4-table-parser",
+  "    day = ap.parse_args(argv).day\n",
+  "    day = (argv or [None])[0]\n",
+  "mishmeret/role_usage.py"
+ ],
+ [
+  "h5-epoch-float",
+  "            night.add_argument(name, type=float if name == \"epoch\" else str)\n",
+  "            night.add_argument(name)\n",
+  "mishmeret/role_usage.py"
+ ]
+]

@@ -1,7 +1,13 @@
-import sys, json, glob, os
-# usage.py TRANSCRIPT START END [MARK]: tokens of every API call in [START, END) UTC, subagents included, deduped by message id
-f, start, end = sys.argv[1], sys.argv[2], sys.argv[3]
-mark = sys.argv[4] if len(sys.argv) > 4 else None
+import argparse, json, glob, os
+# --help and a missing argument said in one line, exit 2 (message #81, Girsa's #80; notes/PLAN-HELP.md)
+ap = argparse.ArgumentParser(prog="usage_tokens.py", description="Tokens of every API call in [START, END) UTC, "
+                             "subagents included, deduped by message id; MARK's prompts listed.")
+ap.add_argument("transcript", help="a session's transcript, <session>.jsonl")
+ap.add_argument("start", help="UTC, as the transcript writes it: 2026-12-07T10:00")
+ap.add_argument("end", help="UTC, the same form; not included")
+ap.add_argument("mark", nargs="?", help="text whose user prompts are listed with their times")
+a = ap.parse_args()
+f, start, end, mark = a.transcript, a.start, a.end, a.mark
 files = [f] + glob.glob(os.path.join(f[:-6], "subagents", "*.jsonl"))
 seen, tot, marks = set(), dict(inp=0, cw=0, cr=0, out=0, calls=0), []
 for fn in files:
