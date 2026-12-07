@@ -16,27 +16,23 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - O06's watch bug: mishmeret/board.py:711 `_new_work` ignores the session's end (the log's O06); in message #44, its
   turn not set by the reviewer.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Left as is.
-- LANDED: the check wrapper (0478db2), one live reader (20c487c) and the pipe wording (a9f50b3), each told to
-  girsa-operator; pi piece 1 (2736b71). On the reviewer's "Both, in order" (2026-12-07): MISHMERET'S OWN PIN is 8334e4a
-  (landed d525e0d, verifier READY TO LAND; the Board's server restarted, pid 69519); MISHMERET-ARCHITECT RUNS UNDER PI
-  (landed 6e9521a, verifier V45; the reviewer: "Go, billed per token" - pi under the Anthropic login bills per token as
-  extra usage, not the plan). Started by the watch for message #57, 11:06:26, in %5; pi piece 1's case is the
-  verifier's. Seen 11:07: no `.night/pi-sessions/` yet (told the verifier). `bash agents.sh ROLE` from this pane is
-  refused by the guard (wezterm-live, term.sh's kill-pane): start a role by a Board message or the page's Start.
-- MISHMERET'S OWN PIN is 885d3bf (landed 6fc8f42, V58; #29 A, pi piece 2, the push hole closed; the Board's server
-  restarted, pid 85323). .claude/check.py landed f18f854. The live pi case passed all but a night run's close.
-- origin main 885d3bf (pushed on the reviewer's "push now"). Girsa told of #29 and the pi pieces (Girsa's #5293) and
-  of the push hole closed at 885d3bf, its move's commit now (Girsa's #5359).
+- LANDED: the check wrapper (0478db2), one live reader (20c487c), the pipe wording (a9f50b3), pi piece 1 (2736b71),
+  pi piece 2 (a962226), #29 A, the push hole (885d3bf); #68, #70 and #74 (605aacd..8c009b0: the "Now:" line, corner
+  reminders, a 120 s pause before a finish's close, <state_dir>/history/<role>.md linked from the Board).
+- MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; "Go, billed per token": extra usage, not the plan), on call. `bash
+  agents.sh ROLE` from this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
+- MISHMERET'S OWN PIN is 6db90fa (landed 20fcec9, V65, on the reviewer's "Move it now"; the Board's server restarted,
+  pid 26538). A pi role takes pi_guard.ts at its next start.
+- origin main 6db90fa (pushed on the reviewer's "Push now"). Girsa told: #29 and the pi pieces (Girsa's #5293), the push
+  hole (#5359), #68/#70/#74 with 6db90fa as its move's commit (#5489); Girsa's briefs' "a time from date" is theirs.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- The builder's queue (the reviewer, O07): one piece of the time rule at its source (#68), stale Board corners (#70;
-  notes/GAP-BOARD-CORNERS-2026-12-07.md - the role writes its own corner) and the finish's summary (#74: a 120 s
-  pause, a role history file, the Board's link; both runners) - waiting on Board #32, #33; then ~/Downloads (#66).
-- pi piece 2 landed (a962226) with the config's `transcripts` {claude, pi} (#31 A); the own pin's next move after
-  own-pin-b7dd451 brings it. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
-  change its provider.
-- Pins made through 6e9521a. Board: no item of this role open. Messages sent in O07: #44-#51, #55-#57.
+- The builder's queue: ~/Downloads (#66). Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
+  the ten minutes (about 20 tokens a prompt; its fix a round).
+- `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
+  provider.
+- Pins made through 20fcec9. Board: no item of this role open.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 

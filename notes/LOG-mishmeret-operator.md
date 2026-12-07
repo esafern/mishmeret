@@ -55,6 +55,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The builder's orphan files (5, untracked in ~/work/mishmeret-builder, 2026-11-19; no role's): the reviewer's "move
   them to archive dir" - to ~/work/girsa-archive/claude-usage-2026-11-19/ (cp -c -p, cmp, rm), its ARCHIVE-LOG.md
   entry written; the builder told.
+- #68, #70 and #74 landed by the builder (605aacd..8c009b0, V63/V64), pinned. The reviewer: "Move it now" and "Push
+  now". Pushed 885d3bf..6db90fa (lane check PASS, 33 paths; fetched back). girsa-operator told (Girsa's #5489). Own pin
+  6db90fa: worktree commit 148898f (config loads, --tools rc 0, 63 tests), verifier #78 READY TO LAND (V65), landed
+  20fcec9 (gate 333; the hook's "Now:" line seen in this pane right after), the Board's server restarted (26538),
+  worktree and branch removed, the verifier told.
+- The architect's 17:53:05 close (after the watch's finish at 74 min idle): on call, not restarted by design.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
