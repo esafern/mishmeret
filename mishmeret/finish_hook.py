@@ -51,7 +51,7 @@ def keep(role, sid, message):
 def section(role, sid):
     """Every section of session `sid` in the role's history, as text; None when there is none."""
     path = history_file(role)
-    if not path or not re.fullmatch(r"[\w-]+", sid or "") or not os.path.exists(path):
+    if not path or not sid or not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as fh:
         parts = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d \d\d:\d\d - session [\w-]+$)", fh.read())

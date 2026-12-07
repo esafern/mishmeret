@@ -50,7 +50,9 @@ other rule holds in any project.
   patch-id`, a Board number from `board.py send`, a line number from `grep -n` (another's document's too), the commit a
   check ran on from `git rev-parse` in the copy, with the landing confirmed under it (`git merge-base --is-ancestor`) -
   never from `git log`'s order or the commit expected.
-- (R10) A time is read from `date`.
+- (R10) No clock time where order is what matters: a time written is copied from a record on screen (the hooks' "Now:"
+  line, `date`, a commit, a Board row), never an estimate. The verifier's corner is set again at each verdict and each
+  wait begun.
 - (R11) A sentence about what an output, a commit or a check holds names each file read and says "not read" of the
   rest. "Verified through" a commit extends only over checks the verifier can read, and goes out only after its own
   gate on that commit has returned.

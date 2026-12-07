@@ -69,7 +69,13 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 - **Questions and decisions** (`board.py`, `board_server.py`): a role asks, with options, a recommendation and links;
   the reviewer answers with one click; the role waits on its item and is handed the answer. The record is append-only
   and lives outside every repository.
-- **Each role's corner**: its state, what it works on, what just finished, how its last session ended.
+- **Each role's corner**: its state, what it works on, what just finished, how its last session ended - its age beside
+  it, in amber over two hours. The role sets it at each moment it changes (a landing, a verdict, a piece begun or
+  finished, a message that hands work over, a wait begun); land.py, `board.py send`, `done` and `wait` show it to the
+  role when it is old - words, never a write.
+- **The time handed in** (`board_hook.py`): a session has no clock, so each prompt, and a tool call at most once in ten
+  minutes, carries "Now: <date> <HH:MM>" - under pi too, handed in at `before_agent_start`. A time a role writes is
+  copied from a record on screen; the guard's time check stays the backstop.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days
@@ -366,6 +372,12 @@ starts `agents.sh --next` for a role's pane that said either sentence. That scri
 in the pane's prompt, and does not start a role twice in ten minutes; what it did is in `<state_dir>/next.log`.
 While a night run is going it stands down and the run closes the session itself: at night nothing is started again,
 and `bash agents.sh` starts each closed role in its pane when you are back.
+
+By day it first pauses `night.finish_pause` seconds (120 when the config leaves it out, 0 for none), so the closing
+message can be read; words typed in the prompt meanwhile hold the session open. A pi role's pause is a plain wait:
+words in its editor at its end hold it, words sent within it start a turn. The closing message is also kept whole in
+`<state_dir>/history/<role>.md`, not committed; the Board links each finished session to it ("whole message"). A
+session started by hand in a worktree writes its worktree's history, which the Board does not read.
 
 ### Each session's record
 

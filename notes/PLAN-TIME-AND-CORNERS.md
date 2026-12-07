@@ -126,5 +126,27 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
   change), `mishmeret/pi_guard.ts` (a prompt's hook text kept and handed in at `before_agent_start`; tested by
   tests/test_pi_role.py with pi itself), `mishmeret/land.py`, `mishmeret/board.py`,
   `mishmeret/board_server.py`, `mishmeret/agents.sh` (the pause), `mishmeret/finish_hook.py` (the history),
-  `mishmeret/config.py` (`sessions.finish_pause`); the four briefs, the logs' heads, mishmeret-review's and
-  mishmeret-landing's SKILL.md, README.md; tests in tests/test_board.py and tests/test_sessions.py; this plan.
+  `mishmeret/config.py` (`night.finish_pause`, below); the four briefs, the logs' heads, mishmeret-review's and
+  mishmeret-landing's SKILL.md, README.md; tests in tests/test_board.py, tests/test_sessions.py, tests/test_guard.py,
+  tests/test_pi_role.py, tests/test_config.py and tests/conftest.py; this plan; `notes/time-corners/mutations.json`.
+
+## As built
+
+- Item 2: `board_hook.now_line`; the 10 minutes kept as `now_said` in the session's Board record. pi: as revised -
+  the first request pi sends carries the line after the prompt, as a user message (test_pi_role.py, with pi 1.8.0).
+- Item 5: `board.corner_reminder` (CORNER_STALE, 30 minutes); `board.py corner --role R --since T`, a read, is
+  land.py's way to it after a landing. `wait` has no `--role`: it shows the session's own role's corner
+  (config.session_role), none when the session has no role.
+- Item 6: the corner's head already showed "reported N min ago"; what is new is its amber over two hours
+  (OLD_CORNER_H), a running role's alone - a role not running shows how it ended instead.
+- Item 8: the field is `night.finish_pause`, not "sessions.finish_pause": the config's sessions part has no dict of
+  its own, and its knobs (`gap`) are `night`'s. Optional, so the pinned reader takes a config without it. The pause
+  reads the prompt each second; words there are told with /clear's own sentence ("words are standing in its prompt").
+  The night check runs again after the pause.
+- Item 11: the history's heading is "## <date> <HH:MM> - session <id>"; the session id is the one the finished row
+  already carries, so the row needs no new field. The server's route is `/history/<role>/<session>`, served as plain
+  text - safer than escaping, since nothing in it is read as markup; 404 for anything else. A finish is kept at every
+  closing sentence, a role with no pane too.
+- Mutations: `notes/time-corners/mutations.json`, 20 rows (t1-t20) over board_hook.py, pi_guard.ts, board.py,
+  land.py, board_server.py, agents.sh and finish_hook.py, each RED against the piece's seven new tests (mutate.py,
+  baseline passed).

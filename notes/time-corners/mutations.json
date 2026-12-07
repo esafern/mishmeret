@@ -1,0 +1,22 @@
+[
+  ["t1 the ten minutes", "if event == \"PostToolUse\" and now - (rec.get(\"now_said\") or 0) < NOW_EVERY:", "if False:", "mishmeret/board_hook.py"],
+  ["t2 the last line kept", "board.record_session(sid, now_said=int(now))", "pass", "mishmeret/board_hook.py"],
+  ["t3 the line said", "said = [s for s in (now_line(sid, event, rec) if sid else None, board.budget_notice(sid)) if s]", "said = [s for s in (board.budget_notice(sid),) if s]", "mishmeret/board_hook.py"],
+  ["t4 pi: handed in", "return { message: { customType: \"mishmeret-hook\", content: said.join(\"\\n\"), display: false } };", "return;", "mishmeret/pi_guard.ts"],
+  ["t5 pi: kept at input", "promptSaid = run(\"UserPromptSubmit\"", "run(\"UserPromptSubmit\"", "mishmeret/pi_guard.ts"],
+  ["t6 a fresh corner is quiet", "if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):", "if False:", "mishmeret/board.py"],
+  ["t7 an old corner is said", "    if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):\n        return None", "    return None", "mishmeret/board.py"],
+  ["t8 send shows it", "            _say_corner(args.role)\n        elif args.cmd == \"inbox\":", "        elif args.cmd == \"inbox\":", "mishmeret/board.py"],
+  ["t9 done shows it", "            _say_corner(args.role)\n        elif args.cmd == \"corner\":", "        elif args.cmd == \"corner\":", "mishmeret/board.py"],
+  ["t10 wait shows it", "return _say_corner(config.session_role(), 1)", "return 1", "mishmeret/board.py"],
+  ["t11 land.py shows it", "            if rc == 0 and said:\n                print(f\"  {said}\")", "            pass", "mishmeret/land.py"],
+  ["t12 the page's amber", " && r.shown !== \"not-running\" ? \" old\" : \"\"}", " && r.shown !== \"not-running\" ? \"\" : \"\"}", "mishmeret/board_server.py"],
+  ["t13 words within the pause", "      if [ -n \"$has\" ] && [ \"$has\" != \"?\" ]; then", "      if false; then", "mishmeret/agents.sh"],
+  ["t14 the pause's default", "pause=\"${MM_NIGHT_FINISH_PAUSE:-120}\"", "pause=\"${MM_NIGHT_FINISH_PAUSE:-0}\"", "mishmeret/agents.sh"],
+  ["t15 the night after the pause", "  [ \"$pause\" -gt 0 ] && night_going && exit 0", "  :", "mishmeret/agents.sh"],
+  ["t16 the history kept", "            keep(role, data.get(\"session_id\"), message)", "            pass", "mishmeret/finish_hook.py"],
+  ["t17 a session's own sections", "found = [p for p in parts if p.split(\"\\n\", 1)[0].endswith(f\" - session {sid}\")]", "found = [p for p in parts if p.strip()]", "mishmeret/finish_hook.py"],
+  ["t18 none is a 404", "            if text is None:\n                return self._send(404", "            if False:\n                return self._send(404", "mishmeret/board_server.py"],
+  ["t19 the page's link", "${hist(l.role, l.session)}</div>", "</div>", "mishmeret/board_server.py"],
+  ["t20 a closing sentence alone", "        if said:\n            keep(", "        if True:\n            keep(", "mishmeret/finish_hook.py"]
+]

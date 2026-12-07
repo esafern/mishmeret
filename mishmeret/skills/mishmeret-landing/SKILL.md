@@ -35,3 +35,5 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 - Holding main is a flag on the Board (`board.py hold`, `board.py release`), never a message; a hold another role
   holds is waited for.
 - A landing goes to the config's `land.verifier` first; its findings are fixed in one round.
+- A landing is a moment of the role's corner (`board.py status`): land.py shows the corner when it was set before the
+  landing began - set it again then.
