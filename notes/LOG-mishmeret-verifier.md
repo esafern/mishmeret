@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V69.** 2026-12-07 20:10 - the plan of #79, the watch's ring typed but not sent, once (mishmeret-builder's REQUEST,
+  `builder-watch-ring` 2dca4ee): READY ONCE REVISED, LOW 1 (notes/reviews/watch-ring-2026-12-07.md).
+  - The case occurs. next.log's 7 rings and two "not typed (words)" re-counted. The builder's two late
+    `queued_command`s were found at the plan's times.
+  - The probe's two deciding cases re-run on `-L mmverify`: Enter in the text's call leaves the line in the prompt,
+    and Enter 0.5 s later sends it ("Unknown command").
+  - `-l` changes no caller of `term_send`, since each passes a line of text.
+  - LOW 1: the architect's #63 went to a pi role, and arrived in its pi session at once. The case is six rings to
+    Claude Code roles.
+  - The probe left one transcript in ~/work's folder under ~/.claude/projects/, outside Mishmeret, so it is not
+    deleted here.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V68.** 2026-12-07 20:08 - the round on V67 LOW 1, once (`builder-corner-hint` 848c9b8): VERIFIED, LANDED-READY
   (notes/reviews/time-corners-2026-12-07.md, "The round on LOW 1").
   - The suite on a copy: 334 passed, rc 0. t21 and t22: each RED.
