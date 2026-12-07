@@ -27,6 +27,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   refused by the guard (wezterm-live, term.sh's kill-pane): start a role by a Board message or the page's Start.
 - Own pin 8334e4a -> b7dd451 and .claude/check.py: own-pin-b7dd451 72bc035 (~/work/mishmeret-own-pin-b7dd451),
   READY TO LAND (V49); lands after the verifier's live pi case ends (its word), then the Board's server restarted.
+- The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
+  after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
 - At pi piece 2's own-pin move (its plan's condition 8): this config's `claude_projects` becomes `transcripts`
   {claude, pi} in that same commit. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
   change its provider.
