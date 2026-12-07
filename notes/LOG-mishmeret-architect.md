@@ -21,6 +21,8 @@ A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]*
       Q2 step aside; Q3 mishmeret/demo.py (setup_project.py's precedent), the demo writing nothing outside its
       folder, its project written by setup_project.py, the guard shown through its hook; Q4 agreed (no case).
       Conditions 1-10.
+    * **[20:46]** LANDED 4c461fe; SENT as message #85 to mishmeret-builder (board.py send: the watch rings it). #84
+      done. Not read: mishmeret-verifier's review of this plan.
 
 A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's worktree (Board #75)]**
     * **[16:28]** Started by the watch for mishmeret-builder's message #75 (16:28:45), asked for the reviewer: five
