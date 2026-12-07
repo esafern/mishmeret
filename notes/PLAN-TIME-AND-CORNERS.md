@@ -86,7 +86,7 @@ THE CORNER (#70) - the role writes its own corner; nothing writes it for the rol
 7. THE MEASURE, the table above again a week after it lands, and the Board's time refusals (#68's: "near zero").
 
 THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh --next`.
-8. THE PAUSE: `--next` waits `sessions.finish_pause` seconds (a config field, 120 when absent) after the night-run
+8. THE PAUSE: `--next` waits `night.finish_pause` seconds (a config field, 120 when absent) after the night-run
    check and before /clear (a pi role: before its extension's close). It reads the prompt each second meanwhile:
    words typed there stand it down, as words before /clear do now (said, its Board row "words") - so typing in the
    pane holds it open. No key ends the pause early: none is readable without typing into the prompt. 0 is no pause.
@@ -150,3 +150,6 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
 - Mutations: `notes/time-corners/mutations.json`, 20 rows (t1-t20) over board_hook.py, pi_guard.ts, board.py,
   land.py, board_server.py, agents.sh and finish_hook.py, each RED against the piece's seven new tests (mutate.py,
   baseline passed).
+- The build's check (mishmeret-verifier, 605aacd): VERIFIED, LANDED-READY. NOTE 2 taken (item 8's field name). NOTE 1
+  left open: a prompt's line does not restart the ten minutes (now_said is set at PostToolUse alone), so a prompt's
+  first tool call repeats the line - one 20-token line per prompt more than item 2's measure; its fix is a round.

@@ -23,9 +23,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 - THE TIME, THE CORNER AND THE FINISH (messages #68, #70, #74; notes/PLAN-TIME-AND-CORNERS.md; M45),
-  `builder-time-corners`: plan READY (V61); BUILT 3636d6f..3c2ddc4, suite 333, t1-t20 RED. At the verifier's build
-  check. Then land with `--plan`, `--because "A - The builder, all four, in this piece"` (Board #33); mark #68, #70,
-  #74 done; tell mishmeret-operator (the pin; Girsa's too).
+  `builder-time-corners`: BUILT 3636d6f..3c2ddc4, VERIFIED (605aacd); landing. Open: NOTE 1, a prompt's line does
+  not restart the 10 minutes (one extra line per prompt; its fix a round).
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
