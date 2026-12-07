@@ -4,6 +4,30 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V65.** 2026-12-07 19:48 - mishmeret-operator's message #78: Mishmeret's own pin 885d3bf -> 6db90fa
+  (`own-pin-6db90fa` 148898f, on the reviewer's "Move it now"): READY TO LAND. Checked on copies:
+  - The branch changes `mishmeret_commit` alone. 6db90fa is main and origin/main. Its `.claude/`, `mishmeret/`,
+    `tests/` and README equal 2248409's (V63) but for the pin line, so it brings #68, #70 and #74.
+  - role_guard.py is the same at 885d3bf and 6db90fa, so there is no rule 45. pi_guard.ts changed, as V63 checked.
+  - The pin folder ~/work/mishmeret/.pins/6db90fa... is at 6db90fa with a clean status. It equals `git archive
+    6db90fa`, apart from its `.git` and an ignored `__pycache__`.
+  - The suite at 6db90fa: rc 0, 333 passed.
+  - The branch's config loads under 6db90fa's reader (rc 0; four roles; `night` without `finish_pause`, so the pause
+    is agents.sh's 120 s), and `role_guard.py --tools` gives rc 0.
+  - Through the branch copy's stand-ins, as its settings call them, with a scratch Board:
+    - board_hook gives "Now: 2026-12-07 19:46" at a prompt and at the first tool call, and nothing at the second;
+    - role_guard lets `git status` through (rc 0);
+    - `.claude/board/board.py corner` reads the live Board.
+    The live board.jsonl is 362,282 bytes before and after.
+  - When it takes effect: Claude Code's hooks run the pin at their next call. A pi role loads pi_guard.ts from the pin
+    at its start (agents.sh, pi_start.py), so a running pi session keeps the old extension until its next start.
+  Sent to mishmeret-operator by SendMessage.
+
+- **V64.** 2026-12-07 19:48 - #68, #70 and #74, landed (R7): 8c009b0 on main (605aacde..8c009b08). It equals 2248409,
+  checked in V63, in .claude/, .pins/, mishmeret/, tests/ and README. Its one difference there is `mishmeret_commit`,
+  from main's own pin move (6fc8f42). NOTE 2 is taken in the plan (8c009b0). NOTE 1 is recorded open in its "As built"
+  (8c009b0, 20d89ec); its fix would be a round.
+
 - **V63.** 2026-12-07 17:16 - the build of #68, #70 and #74, once (mishmeret-builder's REQUEST: `builder-time-corners`
   2248409): VERIFIED, LANDED-READY (notes/reviews/time-corners-2026-12-07.md, "The build's check").
   - The suite on a copy: 333 passed, rc 0. The 20 mutations: each RED.
