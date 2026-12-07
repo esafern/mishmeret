@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V50.** 2026-12-07 12:35 - the plan of pi piece 2, once (mishmeret-builder's REQUEST, `builder-pi-piece2` c596ae7;
+  notes/reviews/pi-piece2-2026-12-07.md). This role's own read was landed before the architect's answers to #63 were
+  read. The case of items 1-3 re-run exactly: 57 calls and 1,473,748 in the report, and 116 pi entries (107 calls +
+  9 cache_warm), 2,098,864 weighted, left out. Item 4 has no case (LOW 1). Item 5 rests on #18 A alone: 0 resumes on
+  the record since 2026-11-10, put to the reviewer. Every measure holds on the seven files, but for NIT 1 (1,884
+  entries, not 1,795). LOW 2: `session_facts`' pi lookup is unnamed, and `transcript()` must stay Claude Code's. LOW 3:
+  no measure of a resume. NOTE 1-2 answer Q1-Q2 (take each); NOTE 3-5. The verdict follows the fold-in.
+
 - **V49.** 2026-12-07 11:54 - mishmeret-operator's message #62: Mishmeret's own pin 8334e4a -> b7dd451 (acb058e) and
   `.claude/check.py` (72bc035, V44's NOTE 2), branch `own-pin-b7dd451`, on the reviewer's "yes" in the operator's
   pane. Answered READY TO LAND, after the live case ends, as the operator plans, with NOTE 1-2, by SendMessage; a copy
