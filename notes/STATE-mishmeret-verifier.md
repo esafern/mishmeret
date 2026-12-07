@@ -32,8 +32,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
 1. pi piece 2's plan (`builder-pi-piece2` c596ae7): READY ONCE REVISED (V50; notes/reviews/pi-piece2-2026-12-07.md),
-   with MEDIUM 1, the architect's conditions 1-8, LOW 2-3 and NIT 1. Board #30 (item 5's resume, now or later; B
-   recommended) is open and waited on: http://127.0.0.1:8451/. Its build is checked here once.
+   with MEDIUM 1, the architect's conditions 1-8, LOW 2-3 and NIT 1; revised at 30fc31f. Board #30 answered B: item
+   5 (the resume) is left out. Items 1-4 are being built, and the build is checked here once at its final commit.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's

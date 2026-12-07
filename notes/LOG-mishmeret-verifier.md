@@ -20,6 +20,8 @@ Findings, decisions and open work, each the moment it is known; a time from `dat
     NOTE 6 in item 5, NIT 1, NOTE 2 and NOTE 4; it leaves NOTE 3 and NOTE 5, with its reasons in the plan. Item 5
     waits on Board #30, and items 1-4 are being built. The revision is not re-read now (R3, once); the build's check
     reads the plan at its final commit.
+  - 12:49: Board #30 answered B, "Leave it", on the Board. Item 5 is out of piece 2. Sent to mishmeret-builder,
+    copied to mishmeret-operator; the wait on #30 ended with it.
 
 - **V49.** 2026-12-07 11:54 - mishmeret-operator's message #62: Mishmeret's own pin 8334e4a -> b7dd451 (acb058e) and
   `.claude/check.py` (72bc035, V44's NOTE 2), branch `own-pin-b7dd451`, on the reviewer's "yes" in the operator's
