@@ -11,6 +11,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     2026-12-07 19:56", and the first tool call after it brought the PostToolUse context "Now: 2026-12-07 19:56".
   - So the line reaches a live Claude Code session at a prompt and at a tool call, and NOTE 1's repeat shows live.
   - Not yet seen: the line in a pi session; the architect's next start loads the new extension.
+  - A correction to V65's "when it takes effect". A stand-in runs the pin of the tree it is in. A hook runs the pin
+    of the session's project folder, and a command run from a worktree runs that worktree's pin. This session's
+    folder is the main clone. Its landing of V66 (454e2d0, built on a tree still pinned to 885d3bf) ran
+    885d3bf's land.py: no corner line (`grep -c "your corner"`: 0).
+  - So each role's worktree takes up 6db90fa only once it is rebased past 20fcec9, as land.py does at its next
+    landing.
   Told mishmeret-operator by SendMessage.
 
 - **V65.** 2026-12-07 19:48 - mishmeret-operator's message #78: Mishmeret's own pin 885d3bf -> 6db90fa
