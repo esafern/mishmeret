@@ -16,7 +16,13 @@ THE TIME. The guard's own refusals on the record (a tool result that is the hook
 transcripts): Mishmeret 42 time refusals of 113 (27 a minute left as x, 15 a time ahead of the clock), Girsa 193 of
 1,300 (83 and 110), from October to today. Mishmeret's Board, whose refusal rows began today: 8 of 23 (time-x 5,
 time-ahead 3; mishmeret-architect 4, under pi; mishmeret-verifier 2; mishmeret-builder 1; mishmeret-operator 1).
-Girsa's pre-commit time check is not in these counts. Each refusal is a turn rewritten.
+Girsa's pre-commit time check is not in these counts. Each refusal is a turn rewritten. THE COUNTING RULE (V60 NOTE
+5), item 7's too: every transcript line holding "refused by the role guard"; of its tool results (Claude Code's
+tool_result, pi's toolResult), a text that is the hook's refusal - it starts "PreToolUse:", or with "refused by the
+role guard", or names "hook error" in its first 400 characters, the refusal in those 400; a time refusal by its words
+there ("leaves a minute as x", "is later than the clock", "typed ahead of the clock"). A command's output quoting a
+refusal is not one. mishmeret-verifier's own rule (the hook's error results) counts 84 and 32 on Mishmeret: the
+share agrees, 38% against 37%.
 The cause: a session has no clock. It writes the last time it saw - a prompt's, a command's - or an estimate of when
 the work will end. And the notes ask it for a time: every log's head says "a time from `date`" for each item, the four
 briefs carry "a time is read from `date`", mishmeret-review's R10 the same.
@@ -25,10 +31,13 @@ THE CORNER. How old a role's corner was at the moments it should have been curre
 
 | at a ... | Mishmeret: n, median, over 2 h | Girsa: n, median, over 2 h |
 |---|---|---|
-| landing | 22, 2.0 h, 54% | 438, 0.4 h, 11% |
+| landing (land.py's release row) | 41, 0.4 h, 43.9% (18) | 1,188, 0.3 h, 11.0% (131) |
+| finish (`board.py finished`'s row) | 22, 2.0 h, 54% | 438, 0.4 h, 11% |
 | message sent | 62, 0.3 h, 33% | 5,276, 0.2 h, 5% |
 | Board item asked | 31, 0.2 h, 19% | 375, 0.3 h, 10% |
 
+(V60 LOW 1: the first draft's "landing" row was read at the finished rows, which `board.py finished` writes; the
+landing's own row is land.py's release, added above. Over 8 h at a landing: Mishmeret 31%, Girsa 2%.)
 Girsa's briefs name the moments (girsa-operator's: "after EVERY landing checked, finding sent or task finished";
 each role's "A WAIT IS NOT IDLE ... `--state waiting-agent --waiting-for <role>`"); Mishmeret's four ask once, at the
 start. Girsa's record shows the named moments work, unprompted, most of the time - and still 11% over two hours.
@@ -50,10 +59,19 @@ THE TIME (#68)
    skills and README where they ask for a time.
 2. THE TIME HANDED IN: board_hook.py's UserPromptSubmit (which adds the budget notice) adds "Now: <date> <HH:MM>",
    read when the hook runs; a PostToolUse hook adds the same line as additional context at most once per 10 minutes of
-   the session (its last line's time kept in the state folder, per session). A pi role through pi_guard.ts's hooks,
-   which run the same settings. Measured on the last 7 days' main sessions (a 20-token line): after every tool call
-   0.90% of Mishmeret's weighted spend (7,889 lines) and 1.02% of Girsa's; at most one per 10 minutes, 0.033% and
-   0.060%. A line up to 10 minutes old is behind the clock, never ahead of it, so a time copied from it is never refused.
+   the session (its last line's time kept in the state folder, keyed by the session id - which a subagent shares, so
+   a subagent's tool calls share its parent's 10 minutes; V60 NOTE 4). Measured on the last 7 days' main sessions (a
+   20-token line): after every tool call 0.90% of Mishmeret's weighted spend (7,889 lines) and 1.02% of Girsa's; at
+   most one per 10 minutes, 0.033% and 0.060% (mishmeret-verifier's re-run, each line's re-reads counted: 0.038% and
+   0.063%; the 20 tokens are the line alone, Claude Code's framing unmeasured - at 40, under about 0.13%). A line up
+   to 10 minutes old is behind the clock, never ahead of it, so a time copied from it is never refused.
+   PI (V60 MEDIUM 1): pi_guard.ts's `input` handler runs UserPromptSubmit and drops what it returns - today a pi
+   model sees neither this line nor the budget notice at a prompt; only PostToolUse's text reaches it (appended to the
+   tool result). Now the handler keeps that text, and the `before_agent_start` handler (the run the prompt starts)
+   returns it as a message of the extension's own (`customType` "mishmeret-hook", `display: false`). Read in pi
+   1.8.0's code: `before_agent_start` may return a message (BeforeAgentStartEventResult), and convertToLlm
+   (core/messages.js) hands a custom message to the model as a user message, displayed or not. The build measures it
+   on pi 1.8.0: a prompt's run carries the line, in the session file and the request.
 3. The guard stays the backstop, unchanged.
 
 THE CORNER (#70) - the role writes its own corner; nothing writes it for the role.
@@ -72,6 +90,9 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
    check and before /clear (a pi role: before its extension's close). It reads the prompt each second meanwhile:
    words typed there stand it down, as words before /clear do now (said, its Board row "words") - so typing in the
    pane holds it open. No key ends the pause early: none is readable without typing into the prompt. 0 is no pause.
+   A PI ROLE (V60 NOTE 2): no screen read exists for pi, so its pause is a plain wait; words standing in its editor
+   at the pause's end hold it open (its extension answers the close "words", as today) - words typed and sent within
+   the pause start a turn, and the close is answered "busy". Said so in README.
 9. NOT AT NIGHT: the night run closes a finished session itself (agents-morning.sh's close_in), and `--next` stands
    down while one is going - no one reads the pane then, so no pause there. The watch's finish (/done-and-out typed)
    ends in the session's own Stop hook, so it pauses like any finish by day.
@@ -82,7 +103,10 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
    file per role. Size: about 2-4 KB a finish, at Girsa's rate about 36 KB a day for the project, some 13 MB a year;
    no rotation in this piece. The Board's finished row carries the heading's anchor, and the page's Finished
    sessions list and the corner's "Just finished" link the short summary to it (a route of the Board's server that
-   shows that section of the file).
+   shows that section of the file, escaped as the page escapes a summary). ITS HOME (V60 NOTE 3): the hook reads the
+   config of the tree its session started in, so for every role agents.sh starts (in the main clone) it is the main
+   clone's `.night/history/` - ignored by git, served to 127.0.0.1 alone. A session started by hand in a worktree
+   writes its worktree's `.night` instead, which the page does not read: a known limit, said in README.
 
 ## The reviewer's answers (on the Board)
 
@@ -99,7 +123,8 @@ THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh 
 ## Files
 
 - `mishmeret/board_hook.py` (it runs already at UserPromptSubmit and at PostToolUse for every tool: no settings
-  change), `mishmeret/pi_guard.ts` if pi's PostToolUse needs it, `mishmeret/land.py`, `mishmeret/board.py`,
+  change), `mishmeret/pi_guard.ts` (a prompt's hook text kept and handed in at `before_agent_start`; tested by
+  tests/test_pi_role.py with pi itself), `mishmeret/land.py`, `mishmeret/board.py`,
   `mishmeret/board_server.py`, `mishmeret/agents.sh` (the pause), `mishmeret/finish_hook.py` (the history),
   `mishmeret/config.py` (`sessions.finish_pause`); the four briefs, the logs' heads, mishmeret-review's and
   mishmeret-landing's SKILL.md, README.md; tests in tests/test_board.py and tests/test_sessions.py; this plan.
