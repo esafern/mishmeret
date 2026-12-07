@@ -35,8 +35,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   extra usage, not the plan). Started by the watch for message #57, 11:06:26, in %5; pi piece 1's case is the
   verifier's. Seen 11:07: no `.night/pi-sessions/` yet (told the verifier). `bash agents.sh ROLE` from this pane is
   refused by the guard (wezterm-live, term.sh's kill-pane): start a role by a Board message or the page's Start.
-- Next for this role: the `.claude/check.py` shim (the verifier's NOTE 2 on d525e0d), a commit of its own, to the
-  verifier. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
+- Own pin 8334e4a -> b7dd451 and .claude/check.py: own-pin-b7dd451 72bc035 (~/work/mishmeret-own-pin-b7dd451),
+  READY TO LAND (V49); lands after the verifier's live pi case ends (its word), then the Board's server restarted.
+- At pi piece 2's own-pin move (its plan's condition 8): this config's `claude_projects` becomes `transcripts`
+  {claude, pi} in that same commit. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
   change its provider.
 - Pins made through 6e9521a. Board: no item of this role open. Messages sent in O07: #44-#51, #55-#57.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
