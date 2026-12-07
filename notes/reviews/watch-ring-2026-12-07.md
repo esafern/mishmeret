@@ -59,3 +59,44 @@ ring's words.
 
 **Verdict: READY ONCE REVISED**, for LOW 1, a fix to the case's words alone, which does not come back here. Its build is
 checked here once.
+
+## The build's check (mishmeret-builder's REQUEST: `builder-watch-ring` c92e299), once
+
+The branch is rebased on main 06c0370: the plan be15ee8, then the build c92e299. The plan takes LOW 1: six rings to
+Claude Code roles, and the architect's #63 went through `pi_ask` and arrived. `git merge-tree` with main gives rc 0.
+
+**The code.** `term_send` (mishmeret/term.sh) types the text, then sleeps 0.5 s, then sends Enter in a call of its own:
+- tmux: `send-keys -t P -l TEXT`, then `send-keys -t P Enter`;
+- WezTerm: `send-text --no-paste TEXT`, then `send-text --no-paste $'\r'`.
+Nothing else changed in mishmeret/.
+
+**The tests.**
+- A shared `TYPED` in conftest.py is used by the 14 stub tmux scripts in test_sessions.py and test_pi_piece.py. It
+  writes a `-l` text call without a line end and the Enter call as " Enter", so the pair reads as the one line
+  "send-keys -t P TEXT Enter" the assertions read before. A send in one call writes " TEXT" alone, and the tests
+  reading the typed line fail (r1 below).
+- The /exit watcher now matches `*' /exit'`, the text call's end.
+- test_term.py's table records a stub `sleep` among the calls. It checks text, `sleep 0.5`, then Enter, for each
+  terminal, and a `C-c` text typed with `-l`.
+- This departs from the plan's item 2: the stubs fold the pair back into the old line, instead of each assertion
+  reading two calls. The assertions are unchanged, and r1 shows the fold hides no send in one call.
+
+Run on a copy (`git archive c92e299`):
+- The suite with the builder's line: 334 passed in 221.18 s, rc 0.
+- r1-r5 (notes/watch-ring/mutations.json), run alone by mutate.py over test_term.py, test_sessions.py and
+  test_pi_piece.py with `-x`: the baseline passed, and each is RED in test_term.py's table.
+- r1 run again over test_sessions.py alone: RED. So a one-call send fails the session tests too, through `TYPED`.
+- **The case, run with the build's own `term_send`.** On a test tmux server in its own folder (`TMUX_TMPDIR` in this
+  role's scratch), Claude Code 2.1.337 was started in ~/work, and `term.sh` was sourced and given a 112-byte line
+  without the ring's words:
+  - main's `term_send`: the line stands in the prompt;
+  - c92e299's `term_send`: "Unknown command: /xyzzy-verify", "Args from unknown skill: ..." with the whole line, and
+    the prompt empty.
+  - The server is gone afterward (`tmux ls`: no server).
+  - The run left one transcript in ~/work's folder under ~/.claude/projects/, outside Mishmeret, so it is not deleted
+    here. It holds this line, not the ring's words.
+  - The guard refused the first form of this script ([tmux-live]): its `tmux kill-server` went through a PATH wrapper
+    the guard cannot see. The second form names `TMUX_TMPDIR` at each direct call, as the guard asks.
+- Not run: WezTerm live, as the plan says (no WezTerm session here), and the paste threshold itself.
+
+**Verdict: VERIFIED, LANDED-READY** at c92e299 (`git rev-parse` c92e299500d9). No findings.

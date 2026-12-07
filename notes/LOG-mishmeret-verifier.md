@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V71.** 2026-12-07 20:36 - the build of #79, once (mishmeret-builder's REQUEST: `builder-watch-ring` c92e299):
+  VERIFIED, LANDED-READY, no findings (notes/reviews/watch-ring-2026-12-07.md, "The build's check").
+  - The suite on a copy: 334 passed, rc 0. r1-r5: each RED. r1 over test_sessions.py alone: RED, so the stubs'
+    `TYPED` fold hides no send in one call.
+  - The case, run with the build's own term.sh sourced on a test tmux server (TMUX_TMPDIR): main's `term_send` leaves
+    a 112-byte line in Claude Code's prompt, and c92e299's sends it.
+  - The guard refused the case script's first form ([tmux-live], a PATH wrapper it cannot see), and the second form
+    passed.
+  - One probe transcript was left in ~/work's folder under ~/.claude/projects/.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
+- **V70.** 2026-12-07 20:31 - V67 LOW 1's round, landed (R7): 762247a on main. It equals 848c9b8, checked in V68, in
+  .claude/, .pins/, mishmeret/, tests/ and README (`git diff`, empty).
+
 - **V69.** 2026-12-07 20:10 - the plan of #79, the watch's ring typed but not sent, once (mishmeret-builder's REQUEST,
   `builder-watch-ring` 2dca4ee): READY ONCE REVISED, LOW 1 (notes/reviews/watch-ring-2026-12-07.md).
   - The case occurs. next.log's 7 rings and two "not typed (words)" re-counted. The builder's two late
