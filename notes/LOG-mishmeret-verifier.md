@@ -3,6 +3,23 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V58.** 2026-12-07 16:13 - mishmeret-operator's message #73: Mishmeret's own pin b7dd451 -> 885d3bf
+  (`own-pin-885d3bf` 197f915, on the reviewer's "Wait, move once"): READY TO LAND. Checked on copies:
+  - The branch changes `mishmeret_commit` alone. 885d3bf is main and origin/main. Its `mishmeret/` and `tests/` equal
+    27ecc1d's, the round verified in V56; it brings #29 A and pi piece 2 (V51, V54, V57).
+  - The pin folder ~/work/mishmeret/.pins/885d3bf... equals `git archive 885d3bf`, apart from its `.git`.
+  - The suite at 885d3bf: rc 0, 323 passed.
+  - Rule 45, b7dd451 against 885d3bf, on Mishmeret's record extracted again (9,663 commands, 74 transcripts), as
+    mishmeret-builder, -operator, -verifier and -architect and as `each`: newly refused 0, newly let through 0, faults
+    0, in each. role_guard.py at b7dd451 equals a837611's.
+  - The guard as the hook, on `git archive 197f915` with a scratch Board (MISHMERET_BOARD_DIR), as mishmeret-builder
+    in its worktree: `timeout 60 git push origin main`, `nohup git push origin main &` and `timeout $T git push origin
+    main` give rc 2 [push]. `git status` gives rc 0, and so does 24 `stdbuf -oL` repeats before it, in 0.08 s. The
+    live board.jsonl is 347,115 bytes before and after.
+  - The config loads under 885d3bf's reader (rc 0; pi: mishmeret-architect; transcripts claude and pi), and
+    `role_guard.py --tools` gives rc 0.
+  Sent to mishmeret-operator by SendMessage.
+
 - **V57.** 2026-12-07 15:18 - the landings, each matched to what was checked (R7). pi piece 2 is d3aeed6 and #29 A is
   017e3c4, each with code and tests equal to b49893e's and 0388247's. The pin move to b7dd451 is 2ee007a and f18f854,
   whose .claude/ and .pins/ differ from 72bc035 by pi piece 2's `transcripts` line alone (V51: b7dd451 loads it).

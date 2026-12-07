@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V57 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V58 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -24,8 +24,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. pi piece 1's live case on mishmeret-architect: PASSED (V53) on every step but a night run's close, which did not
    occur today. Landed and matched to what was checked: the pin move to b7dd451 (2ee007a, f18f854), pi piece 2
    (d3aeed6) and #29 A (017e3c4).
-   The push hole (`builder-guard-wrappers`): its build 7f50d2f needed a round for MEDIUM 1 (V55); the round 27ecc1d
-   is VERIFIED, LANDED-READY (V56). Files change through the Edit tool only (V56's slip).
+   The push hole: its round 27ecc1d is VERIFIED (V56) and on main (885d3bf). The pin move b7dd451 -> 885d3bf
+   (`own-pin-885d3bf` 197f915): READY TO LAND (V58); once landed, match it to 197f915 (R7). Files change through
+   the Edit tool only (V56's slip).
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
