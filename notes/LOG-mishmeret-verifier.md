@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V77.** 2026-12-08 01:54 - the pin move to b94d53a, landed (R7): 927b8ed on main, told by mishmeret-operator. It
+  equals d677f66, checked in V76, in .claude/, .pins/, mishmeret/, tests/, README, agents.sh, agents-morning.sh and
+  .gitignore (`git diff`, empty). The Board's server answers /api/board with 200. This worktree was fast-forwarded to
+  927b8ed (`git merge --ff-only main`), so its landing of V77 runs b94d53a's land.py.
+
 - **V76.** 2026-12-08 01:43 - mishmeret-operator's message #87: Mishmeret's own pin 6db90fa -> b94d53a
   (`own-pin-b94d53a` d677f66, on the reviewer's "Wait, move once"): READY TO LAND. Checked on copies:
   - The branch changes `mishmeret_commit` alone. b94d53a is main; origin/main is still 6db90fa.
