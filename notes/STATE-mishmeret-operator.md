@@ -21,8 +21,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   reminders, a 120 s pause before a finish's close, <state_dir>/history/<role>.md linked from the Board).
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; "Go, billed per token": extra usage, not the plan), on call. `bash
   agents.sh ROLE` from this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
-- MISHMERET'S OWN PIN is 6db90fa (landed 20fcec9). Its move to b94d53a (LOW 1, #79, #81) is on own-pin-b94d53a
-  d677f66, with the verifier as #87 (the reviewer's "Wait, move once"); then land, restart the Board's server.
+- MISHMERET'S OWN PIN is b94d53a (landed 927b8ed, V76: LOW 1, #79's ring fix, #81; the Board's server restarted,
+  pid 18952). The watch (the main clone's agents.sh) rings with the fix; a role's worktree takes it when rebased.
 - origin main 6db90fa; main ahead (LOW 1, #79, #81, notes) - a push waits on the reviewer. Girsa told of b94d53a's
   three (Girsa's #5785, "not pushed yet"); Girsa's briefs' "a time from date" is theirs.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
@@ -34,7 +34,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart the ten minutes (about 20 tokens a prompt).
 - `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
   provider.
-- Pins made through b94d53a. Board: no item of this role open.
+- Pins made through 927b8ed. Board: no item of this role open.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 

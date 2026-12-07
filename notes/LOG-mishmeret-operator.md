@@ -65,6 +65,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   $CLAUDE_PROJECT_DIR), so a role's worktree keeps its own pin until rebased: read after the landing, the verifier's
   worktree at 6db90fa, the builder's and the architect's still at 885d3bf - their finishes pause and write history only
   after their next landing rebases them. V67 LOW 1 (the corner hint names land.py) is the builder's.
+- The unsubmitted rings (the reviewer: "watch messages are showing up on the builder's pane but w/o hitting enter"):
+  none of six rings to Claude Code panes reached its session; term_send typed the text and Enter in one call. #79 to
+  the builder ("Next, after LOW 1"); measured by the builder and the verifier; landed 7d8ecf0.
+- A fresh clone stops on its missing pin (a visitor's report): notes/GAP-FRESH-CLONE-2026-12-07.md, #83 ("After #81";
+  architect and verifier review); the visitor's interim note on the reviewer's clipboard.
+- Girsa's #80 (--help) -> #81 ("After the ring fix"), landed a37f6f9; Girsa's #82 (the guard's UnicodeDecodeError on
+  -F <a binary>) reproduced on a scratch Board, then live in this pane (a heredoc quoting the command beside
+  board.py send) -> #86; "With #81" answered after #81 had landed, so placed next.
+- V67 LOW 1 landed 762247a. Own pin b94d53a (LOW 1, #79, #81; the reviewer's "Wait, move once"): d677f66, verifier
+  #87 READY TO LAND (V76), landed 927b8ed (gate 335), the Board's server restarted (18952), worktree and branch
+  removed, the verifier told. Girsa told (Girsa's #5785, not yet pushed).
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
