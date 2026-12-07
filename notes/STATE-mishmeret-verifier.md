@@ -4,12 +4,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V43 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V44 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
-- Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. No Board
-  item of this role is open.
+- Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27,
+  this role's (may it add the senders' line to its brief; A recommended), is open: http://127.0.0.1:8451/
 - The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
   main as ed1e149), so a start links the skill.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
@@ -21,24 +21,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Nothing in hand. pi piece 1: the build WITH FINDINGS (V42); its round at `builder-pi-piece1` e922587 VERIFIED,
-   LANDED-READY with NOTE 1 (V43). Its landing is the builder's. Then, once pinned, this role runs the plan's case
-   on the live mishmeret-architect switched to pi (the operator's switch, on the reviewer's word): a real start by the
-   watch for a Board message, its start row, its idle limit and the watch's finish, `--next` closing it, a night run
-   closing it, the page's corner. `p1/real/run.sh` is the placeholder form of it. Board #25's sentence: VERIFIED,
-   LANDED-READY (V41); its landing is the builder's.
+0. The own pin move 93798aa -> 8334e4a (`own-pin-8334e4a` 68283f2, message #55): READY TO LAND, NOTE 1-3 (V44);
+   its landing and the Board's restart are the operator's. Next from it: the architect's `"runner": "pi"` commit,
+   read here once; then pi piece 1's case on the live mishmeret-architect: a real start by the watch for a Board
+   message, its start row, its idle limit and the watch's finish, `--next` closing it, a night run closing it, the
+   page's corner. `p1/real/run.sh` is its placeholder form. Board #27 (this brief's senders' line) is open, waited on.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-1. The check wrapper: the build VERIFIED (V31-V32). Its one round (931e97f, tip 2af4d73) is VERIFIED, LANDED-READY
-   with LOW 1-2 (V35, 30d517e). The builder puts fix-or-land to the reviewer on the Board. Its code round is spent;
-   a notes-only fix does not come back.
-1a. The one live reader: plan READY ONCE REVISED at 072aeb6 (V36); build VERIFIED, LANDED-READY at a21042f with NOTE
-   1 (V38, 28d40cf). The check is done. Its landing is the builder's; a code round on NOTE 1 would come back once.
-1b. pi first-class: plan NOT READY at 0d9c7fa (V34, a3e71ff). Piece 1 (a pi role on call), written again at
-   `builder-pi-plan` 3eb3fc4: READY ONCE REVISED, MEDIUM 1 (which busy the ring reads), LOW 1 (two writers of one
-   request file), NOTE 1-3 (V40, 96218dc). Its build is checked here once, with its case on mishmeret-architect under
-   pi (#23 A); piece 2 comes as its own plan.
+1. pi first-class: piece 2 comes as its own plan, read here once.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -49,7 +40,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 Done and on main (the log has each): V02-V13 (own finish, lane range, live-elsewhere, the favicon); V17-V23 (land.py's
 release, the tab icon's address - done only when the reviewer's tab shows Girsa's icon, not this role's to run - the
-skills' reach, the pin to cdbbcdc); V25-V29 (pins 9e28def and 93798aa, the review skill).
+skills' reach, the pin to cdbbcdc); V25-V29 (pins 9e28def and 93798aa, the review skill). Landed, each checked: the
+check wrapper (V31-V35, 0478db2), one live reader (V36-V38, 20c487c), Board #25's sentence (V41, a9f50b3), pi
+piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
@@ -65,13 +58,13 @@ skills' reach, the pin to cdbbcdc); V25-V29 (pins 9e28def and 93798aa, the revie
   probes), `hw/` (00dac1c's copies, mutations and rule 45), `cw2/`
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
-  `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), plan-*.md, uv-notes.md and the message and
-  land logs. The reviews hold what they showed.
+  `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44's copies, scratch clone and
+  rule 45), plan-*.md, uv-notes.md and the message and land logs. The reviews hold what they showed.
 
 ## How to resume
 
 - The start reads, then the inbox. A plan or build sent by SendMessage reaches the session while it runs. One sent
   while it is down comes as a Board message, which starts it.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox; pi piece 1's round when it comes (Next 0). Then a build or a revision when one comes (Next 0a,
-  1, 1a, 1b).
+- First: the inbox; the runner switch's commit when it comes (Next 0). Then a plan or a revision when one comes
+  (Next 0a, 1, 2).

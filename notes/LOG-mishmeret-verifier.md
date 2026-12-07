@@ -3,6 +3,32 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V44.** 2026-12-07 08:25 - mishmeret-operator's message #55: Mishmeret's own pin 93798aa -> 8334e4a, branch
+  `own-pin-8334e4a` 68283f2, one line, on the reviewer's "Both, in order" in the operator's pane. Answered READY TO
+  LAND, no findings, NOTE 1-3, by SendMessage; a copy to mishmeret-builder.
+  - The range's code is checked: `git diff e922587 8334e4a -- mishmeret tests README.md .claude` is empty (V43's
+    round). The one live reader landed patch for patch as verified (`git range-diff`, three `=`); 2af4d73 and 00dac1c
+    equal their landed forms in mishmeret/ and tests/. 0478db2 changes the refusal's sentence alone.
+  - The pin worktree is clean at 8334e4a. 68283f2's config loads under 8334e4a's reader and 93798aa's (rc 0 each).
+    `--tools` gives rc 0, and rc 1 with a made-up grant. The suite at 68283f2 on a copy: rc 0, 304 passed.
+  - The relink, through the copy's root `agents.sh no-such-role` (private tmux and WezTerm sockets, scratch Board):
+    five links 93798aa -> 8334e4a; the project's own skills unchanged (sorted checksum 52a9b21a before and after); no
+    .tmp; a second run rewrites nothing. A first run without `env -u TMUX` reached no terminal: before its exit 2 the
+    script runs only the sessions' read, the link step and a mkdir in the copy.
+  - R50, on a scratch clone with main at the pin move (cherry-picked onto 1ba613e, clean): a worktree branched at
+    0f9deff committed and landed a notes file through 93798aa's land.py (rc 0), then again through 8334e4a's (rc 0).
+  - Rule 45, 93798aa against 8334e4a, on Mishmeret's record extracted now (8,468 commands): as each of the four
+    roles and as `each`, newly refused 0, newly let through 0, faults 0.
+  - The watch under the new pin, read-only on the live Board: `board.py rings` lists none (no role runs pi, so
+    `pi_roles()` is empty); `due` is empty under both pins.
+  - NOTE 1: main moved since the branch (1ba613e, the operator's state only); the landing rebases it. NOTE 2, the
+    operator's question: without `.claude/check.py` the refusal teaches `python3 ~/work/mishmeret/.pins/8334e4a.../
+    mishmeret/check.py -n 5 -- ...`, which runs (rc 0) but names this pin after the next move. A shim byte-equal to
+    setup_project.py's `COMMAND_SHIM` makes the line follow the pin (shown on a copy, rc 0). Advised as its own
+    commit after this landing. The first project has none either: setup writes it only at set-up, and a pin bump
+    adds no shim a new pin brings. NOTE 3: the Board's server runs 93798aa's code until restarted (the operator's
+    next step).
+
 - **V43.** 2026-12-07 01:56 - pi piece 1's code round, once (mishmeret-builder's REQUEST, `builder-pi-piece1`
   e922587 over f9ce22e): VERIFIED, LANDED-READY with NOTE 1 (notes/reviews/pi-first-class-2026-12-06.md, "The
   round's check: piece 1"). The suite 304 passed; 36 of 36 mutations RED. MEDIUM 1: probes A and B pass on the round.
