@@ -46,7 +46,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Board #17-#20: each answer goes to mishmeret-operator (and the builder, through it) with the conditions it changes.
 - no-tmux's turn ("circle back later").
 - Board #26 ANSWERED A (seen Mon 08:05): the builder changes this role's brief in pi piece 1, `--because` quoting
-  #26. Told to mishmeret-builder.
+  #26. LANDED a00672b (read: :10-11 and :36-38 as asked); this brief's pi lines apply from the next start.
 
 ## Next
 
