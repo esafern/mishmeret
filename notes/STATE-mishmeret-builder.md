@@ -2,33 +2,31 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 8c009b0)
+## Built, on main (main a37f6f9)
 
-- To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
-- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
-  passes it, its START_HERE and briefs name the wrapper, and the Board's piped refusals fall.
-- ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): LANDED f30f9f8..20c487c. DONE when each pin passes it.
-- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71, its round ..dac2a913.
-  Untested: the morning's step 2. Open: V47 NIT 1, send's "or starts it" holds only on call; NOTE 2, the
-  cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed presence write is silent. Board #25's
-  NOTE 1 open.
-- PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313.
-- #29 A, A RUNNING SESSION'S RUNNER (notes/PLAN-LIVE-RUNNER.md): VERIFIED (V54, no findings), LANDED
-  a1ee85a..017e3c4, gate 322; piece 2's NIT 1 in it. Told mishmeret-operator.
-- THE PUSH HOLE (message #67, done; notes/PLAN-GUARD-WRAPPERS.md): one WRAP list before git, tmux, pkill, wezterm
-  and a piped check; V55's round (MEDIUM 1, a parse doubling per repeat) VERIFIED, LANDED ed65f55..885d3bf, gate 323.
-  Told mishmeret-operator, for girsa-operator too (Girsa's pin 93798aa has the hole). Open: V55 NOTE 3's wrappers.
-- THE TIME, THE CORNER AND THE FINISH (#68, #70 done, #74; notes/PLAN-TIME-AND-CORNERS.md; M45): VERIFIED (605aacd),
-  LANDED 605aacde..8c009b08, gate 333. Told mishmeret-operator (pin, Board restart, Girsa). Open: NOTE 1, a prompt's
-  line does not restart the 10 minutes; live runs unmeasured; item 7's week-after measure (about 2026-12-14).
+- To 2026-12-06: the log's M01-M44 (the check wrapper, one live reader and pi piece 1 DONE when each pin passes
+  them). Open from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers.
+- PI PIECE 2, #29 A, THE PUSH HOLE (#67): LANDED (gates 313, 322, 323).
+- THE TIME, THE CORNER AND THE FINISH (#68, #70, #74; notes/PLAN-TIME-AND-CORNERS.md; M45): LANDED
+  605aacde..8c009b08; its V67 LOW 1 round (the landing's hint names .claude/board/board.py) LANDED 974933b1..762247a1
+  (V68, M46). Open: NOTE 1, a prompt's line does not restart the 10 minutes; live runs unmeasured; item 7's
+  week-after measure (about 2026-12-14).
+- #79, THE WATCH'S RING TYPED BUT NOT SENT (notes/PLAN-WATCH-RING.md; M47): term_send's Enter its own call after
+  0.5 s; LANDED 87eccacd..7d8ecf01, gate 334, no findings. Wezterm unmeasured live.
+- #81, --HELP ON usage_tokens.py AND role_usage.py (Girsa's #80; notes/PLAN-HELP.md; M48): LANDED
+  77abaf1c..a37f6f99, gate 335, no findings.
+- Told mishmeret-operator of each: Mishmeret's pin moves once for LOW 1, #79 (and #81); Girsa's notice with it.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
+- #83, A VISITOR MODE (notes/PLAN-VISITOR.md, 220132e on `builder-visitor`; the case in
+  notes/GAP-FRESH-CLONE-2026-12-07.md): four design questions with mishmeret-architect (message #84), then the
+  verifier's plan review. Unmeasured: whether SessionStart's hook input carries `agent_type`.
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
-1. ~/Downloads' rule (message #66; the case and rule 45 first). Its
+1. ~/Downloads' rule (message #66; the case and rule 45 first), after #83. Its
    case, read: Girsa's record has 648 commands naming ~/Downloads - 207 `ln -sf` making a link there (the roles'
    hand-over of a file to the reviewer, a name re-pointed at a revised draft) and 6 `rm` of a role's own file there;
    Mishmeret's 7. #66's rules 2 and 4 as worded would refuse them: the plan's question, a role's own link vs the
@@ -72,7 +70,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The guard-measure skill is the operator's lane. The Board's `--waiting-for` takes this config's roles alone.
   setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`: its
   refusal teaches the pin's path, stale at the next pin move; no pin bump adds it (V44's NOTE 2). At the next touch: mishmeret-landing's SKILL.md line 8 and its `--plan` (a
-  path); role_usage.py :3, :28, role_sessions.py :9 (claude_projects); role_usage.py takes `--help` as its day.
+  path); role_usage.py :3, :28, role_sessions.py :9 (claude_projects).
 - land.py: a stop's signal during the release unmeasured. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`.
 - Not measured: pi, the skills on Windows, Linux; the night and morning runs past stubs. A `!` command bypasses the
   hook. A required config key cannot be added or renamed (M05).
