@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main a9f50b3)
+## Built, on main (main 2736b71)
 
 - To 2026-12-03, by the log (M01-M39): the guard alone, the terminal adapter, a project's setup, every tool through the
   guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
@@ -13,19 +13,18 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   "Yes, land the briefs". Told mishmeret-operator (pin, girsa-operator's bump). DONE when Girsa's pin passes it, its
   START_HERE and briefs name the wrapper, and the Board's count shows the piped refusals fall.
 - ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): VERIFIED (28d40cf, NOTE 1), LANDED f30f9f8..20c487c on
-  2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows join running() in pi's piece.
+  2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows joined running() (piece 1).
+- PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): VERIFIED on its round (0f9deff, NOTE 1: my one
+  Python edit), LANDED 0f9deff..2736b71 on 2026-12-07, gate 304 passed. Told mishmeret-operator. DONE when the case
+  passes: mishmeret-architect under `runner: pi` (the operator's switch, the reviewer's word), by the verifier, after
+  the pin. Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's
+  step 2; NIT 1's lines. Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused).
 
 ## In flight
 
-- PI PIECE 1 (notes/PLAN-PI-FIRST-CLASS.md; review 96218dc, every finding taken; conditions 1-19): BUILT on
-  `builder-pi-piece1` over main a9f50b3. The verifier's check of f9ce22e (1360440): WITH FINDINGS, MEDIUM 1, LOW 1,
-  NIT 1, NOTE 1-3. The code round e922587 (all but NOTE 1-2 taken; suite 304 passed; mutations.json 36 RED) sent
-  back to it once; LANDED-READY only on its answer. Then land with `--plan notes/PLAN-PI-FIRST-CLASS.md`, tell
-  mishmeret-operator; the case on mishmeret-architect under pi follows the landing and the pin, by the verifier.
-  The architect's brief (its three lines, its message): Board #26 - A, I change it with `--because`; B, the
-  reviewer does; `wait 26` running. The verifier put its senders' line to the reviewer.
-  Not measured: Claude Code's answer to a SendMessage naming a pi role (the case's). Untested: the morning's step 2.
-- Board #25: LANDED a9f50b3; its NOTE 1 open ("may pipe" said to a session refused).
+- Board #26, the architect's brief (its three lines, its message): A, I change it with `--because`, a notes commit
+  of its own now the piece is landed; B, the reviewer does. `wait 26` running. The verifier put its senders' line to
+  the reviewer; the operator's not answered.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
