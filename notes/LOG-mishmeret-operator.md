@@ -1,7 +1,7 @@
 # Mishmeret's operator - the log
 
-Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
-first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
+Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
+copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
 ## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
 

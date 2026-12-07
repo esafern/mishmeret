@@ -1,7 +1,7 @@
 # Mishmeret's builder - the log
 
-Findings, decisions and open work, each the moment it is known; a time from `date`. One item per run of work, newest
-first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
+Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
+copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
 M44. **[2026-12-06/07, Board #25's sentence; pi piece 1 (notes/PLAN-PI-FIRST-CLASS.md; #18 A, #23 A)]**
     * Board #25 answered with the sentence to use; LANDED a9f50b3 after mishmeret-verifier's check (306df98, NOTE 1

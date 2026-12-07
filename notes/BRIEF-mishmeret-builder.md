@@ -9,7 +9,9 @@ START READS: notes/STATE-mishmeret-builder.md, README.md, LESSONS.md
 Every start: the files on that line, in full; `ListAgents` (your own name is the first line: you are `mishmeret-builder`,
 started in `~/work/mishmeret`); `git -C ~/work/mishmeret-builder status --short` and its branch; your corner on this
 project's Board (port 8451), `python3 .claude/board/board.py status --role mishmeret-builder --state working --now "..."`.
-The log, `notes/LOG.md`, is read on demand, by item.
+The log, `notes/LOG.md`, is read on demand, by item. YOUR CORNER moves with your work: set it again at a landing, a
+verdict, a piece begun or finished, a message that hands work over, and a wait begun (`--state waiting-agent
+--waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old.
 
 WHERE: the main clone `~/work/mishmeret` and its `.claude/` are the operator's; you build in `~/work/mishmeret-builder`,
 a branch from main per piece. You never write outside Mishmeret: its config's `guard.foreign` makes the guard refuse
@@ -37,7 +39,8 @@ pytest tests/ -q` - a placeholder project, stubs first on PATH (`tests/conftest.
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
 or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,
 its own status is read, then the file (with tail, head or grep, as much as you need) - a read whose status you don't
-act on may pipe; a time is read from `date`; no `git stash`; a file is changed through the Edit tool.
+act on may pipe; no clock time where order is what matters - a time written is copied from a record on screen (the
+hooks' "Now:" line, `date`, a commit, a Board row); no `git stash`; a file is changed through the Edit tool.
 
 YOUR STATE, `notes/STATE-mishmeret-builder.md` (6,000 bytes at most): what is built and not, what is next, how to
 resume - each by commit, no history; rewritten in place when a piece lands and at the end of a session, which ends with

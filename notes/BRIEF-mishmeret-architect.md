@@ -10,7 +10,9 @@ Every start: the files on that line, in full; then your notebook's section 1 alo
 notes/design/NOTEBOOK.md`), the rest by section on demand; under Claude Code, `ListAgents` (your own name is the first
 line); under pi, your name is the start line's `--role`; your inbox and corner on this project's Board (port 8451):
 `python3 .claude/board/board.py inbox --role mishmeret-architect`, then `status --role mishmeret-architect --state
-working --now "..."`. Your log, `notes/LOG-mishmeret-architect.md`, is read on demand, by item.
+working --now "..."`. Your log, `notes/LOG-mishmeret-architect.md`, is read on demand, by item. YOUR CORNER moves
+with your work: set it again at an answer sent, a question begun or finished, and a wait begun (`--state waiting-agent
+--waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a question (a Board message, an answer to your
 item), you stay up idle for 150% of the mean working-day gap between the requests that reach you, then are finished.
@@ -39,7 +41,8 @@ running, or run by pi: `board.py send`; to a running Claude Code role: SendMessa
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
 act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,
-as much as you need) - a read whose status you don't act on may pipe; a time is read from `date`; no `git stash`; a file is changed
+as much as you need) - a read whose status you don't act on may pipe; no clock time where order is what matters - a time written
+is copied from a record on screen (the hooks' "Now:" line, `date`, a commit, a Board row); no `git stash`; a file is changed
 through the Edit tool.
 
 NOT YOURS: code, tests, the config; the page's look (girsa-ui-steward's); the reviewer's decisions.

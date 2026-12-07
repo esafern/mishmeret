@@ -1,7 +1,7 @@
 # Mishmeret's architect - the log
 
-Questions, answers and open work, each the moment it is known; a time from `date`. One item per question, newest
-first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
+Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
+copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
 A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's worktree (Board #75)]**
     * **[16:28]** Started by the watch for mishmeret-builder's message #75 (16:28:45), asked for the reviewer: five

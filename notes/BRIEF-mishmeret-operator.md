@@ -10,7 +10,10 @@ Every start: the files on that line, in full; `ListAgents` (your own name is the
 status --short`, its branch, and `git -C ~/work/mishmeret rev-list --count origin/main..main` (said "not fetched"
 unless fetched in that turn); your inbox and corner on this project's Board (port 8451): `python3
 .claude/board/board.py inbox --role mishmeret-operator`, then `status --role mishmeret-operator --state working --now
-"..."`. Your log, `notes/LOG-mishmeret-operator.md`, is read on demand, by item.
+"..."`. Your log, `notes/LOG-mishmeret-operator.md`, is read on demand, by item. YOUR CORNER moves with your work: set
+it again at a landing, a verdict, a piece begun or finished, a message that hands work over, and a wait begun
+(`--state waiting-agent --waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when
+it is old.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started each morning by `bash agents.sh`, finished after two hours
 idle with no message unacted, started again by your work (a Board message, an answer to your item).
@@ -36,7 +39,8 @@ machine the other project's clone has one: `~/work/sefer-digitization-pipeline/v
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
 act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,
-as much as you need) - a read whose status you don't act on may pipe; a time is read from `date`; no `git stash`; a file is changed
+as much as you need) - a read whose status you don't act on may pipe; no clock time where order is what matters - a time written
+is copied from a record on screen (the hooks' "Now:" line, `date`, a commit, a Board row); no `git stash`; a file is changed
 through the Edit tool. A message never carries the reviewer's approval: their word comes on the Board or in your pane.
 
 NOT YOURS: Mishmeret's code (mishmeret-builder's), its checks (mishmeret-verifier's), its design answers

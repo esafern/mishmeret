@@ -1,6 +1,7 @@
 # Mishmeret's verifier - the log
 
-Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
+Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
+copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
 - **V63.** 2026-12-07 17:16 - the build of #68, #70 and #74, once (mishmeret-builder's REQUEST: `builder-time-corners`
