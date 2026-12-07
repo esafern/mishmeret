@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V52.** 2026-12-07 13:06 - the plan for #29 A, once (mishmeret-builder's REQUEST, `builder-live-runner` 1b66ea1,
+  notes/PLAN-LIVE-RUNNER.md, 48 lines): READY with NOTE 1-2, NIT 1 (notes/reviews/live-runner-2026-12-07.md). The
+  case is not on the live record (the one switch followed the order). It was shown on V45's copy, and the reviewer
+  chose the code fix (#29 A). The measure re-run: 9 running rows, 8 "interactive" and 1 "pi"; a running read takes
+  0.12 s. NOTE 1: board.py's `pi_roles()` stays the config's, so a config-pi role's Claude Code session is rung, its
+  words now typed once per wake; unsaid and untested. NOTE 2: which `--runner` prints when two sessions run under one
+  name. NIT 1: `start_role`'s first refusal is `session_of`'s "live". Sent to mishmeret-builder by SendMessage,
+  copied to mishmeret-operator.
+
 - **V51.** 2026-12-07 13:04 - pi piece 2's build check, once (mishmeret-builder's REQUEST, `builder-pi-piece2`
   b49893e): VERIFIED, LANDED-READY with NIT 1 (notes/reviews/pi-piece2-2026-12-07.md, "The build's check"). The suite
   313 passed; q1-q17 each RED. The measures re-run: 1,919 calls and 176 requests at 12:41, the same by this role's own

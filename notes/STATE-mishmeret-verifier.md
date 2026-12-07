@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V51 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V52 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -32,8 +32,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
 1. pi piece 2 (`builder-pi-piece2` b49893e, items 1-4; item 5 out on #30 B): VERIFIED, LANDED-READY with NIT 1
-   (V51). Its idle-limit step is read at the architect's first start after a means run. Next here: the plan for #29 A,
-   notes/PLAN-LIVE-RUNNER.md (`builder-live-runner` 1b66ea1, V45 LOW 1), reviewed once.
+   (V51). Its idle-limit step is read at the architect's first start after a means run. The plan for #29 A
+   (`builder-live-runner` 1b66ea1, V45 LOW 1): READY with NOTE 1-2, NIT 1 (V52). Its build is checked here once.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
