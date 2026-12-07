@@ -23,6 +23,12 @@ A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]*
       Conditions 1-10.
     * **[20:46]** LANDED 4c461fe; SENT as message #85 to mishmeret-builder (board.py send: the watch rings it). #84
       done. Not read: mishmeret-verifier's review of this plan.
+    * ASKED the reviewer in the pane (the reply after #85): raise the found guard gaps on the Board? No answer by the
+      finish; kept in the state's "Open".
+    * **[22:02]** THE FINISH (the reviewer's finish-and-exit). The inbox 0 open; no background wait or run; no server
+      started. Deleted at the finish, each by its full path: /tmp/arch-inbox.txt, /tmp/arch-status.txt and
+      /tmp/arch-visitor.d0Kx (the clone, the scratch checkout's link to the pin, the probes' inputs and outputs, the
+      two messages, all of this session; what they showed is above and in the answer). None from an earlier day.
 
 A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's worktree (Board #75)]**
     * **[16:28]** Started by the watch for mishmeret-builder's message #75 (16:28:45), asked for the reviewer: five

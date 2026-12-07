@@ -4,7 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Session started 2026-12-07 20:35 by the watch for message #84; on call, idle once #85 was sent (20:46).
+- Finished 2026-12-07 22:02 (`/finish-and-exit`, the reviewer's): nothing in hand; the inbox 0 open; no background
+  wait, run or server. The session began 20:35, started by the watch for message #84.
 - RUN BY pi (pi 1.8.0, claude-opus-5-5, xhigh). The name is the start line's `--role` (no ListAgents); answers and
   messages go by `board.py send` (no SendMessage). Each turn is billed per token: keep turns to what is asked. The
   corner moves with the work; a time written is copied from a record on screen.
@@ -20,8 +21,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     Board #28 DECIDED A); pi-piece2-2026-12-07.md (A10, 1-8, sent as #64).
 - The design answers in force before today: pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7),
   one-live-reader-2026-12-06.md (1-7); check wrapper, review skill, shipped skills' reach, guard-open, Board #10.
-- Files kept: /tmp/arch-visitor.d0Kx (the clone, the probes, the messages) until the session's finish; delete it then
-  by its full path.
+- Files: none kept. Deleted at this finish, each by its full path: /tmp/arch-inbox.txt, /tmp/arch-status.txt and
+  /tmp/arch-visitor.d0Kx (this session's clone, probes and messages; their results are in the log's A12 and the
+  answer). None from an earlier day remained.
 
 ## Waiting on others
 
@@ -31,7 +33,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Open, not the reviewer's
 
-- Found at A12, for the guard's own plan or the reviewer (not raised on the Board yet): the guard lets a role's
+- Found at A12 - the reviewer was asked in the pane whether to raise it on the Board; no answer yet. For the guard's
+  own plan or the reviewer: the guard lets a role's
   `claude -p` through, and in a folder with no project settings (/tmp) it runs with no project hook; `rm -rf
   ~/work/mishmeret/.pins` and `git -C ~/work/mishmeret worktree remove --force <pin>` pass for mishmeret-builder.
 - A candidate case for the guard keys' own plan (#18 A), when it is written: the instruction files every session
@@ -41,6 +44,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-1. At start: the notebook's section 1, the inbox, `board.py list`.
+1. At start: the notebook's section 1, the inbox, `board.py list`; a reply from mishmeret-builder on #85 first.
 2. When a question names a design point (the visitor plan's revision, pi piece 2's, the timeout manager's plan, the
    guard keys' plan, uv after pi), answer it against the conditions above; offer the guard keys' case then.
+
+The session is ready to clear and exit.
