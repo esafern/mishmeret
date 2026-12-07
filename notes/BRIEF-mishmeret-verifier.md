@@ -37,7 +37,7 @@ SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own pa
 
 YOUR REVIEW is written in your worktree, `notes/reviews/<piece>-<date>.md`, committed through `land.py commit
 mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder's brief names it), and landed by you
-from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder by SendMessage, and a copy to mishmeret-operator.
+from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder by SendMessage, and a copy to mishmeret-operator. To a role not running, or run by pi: `board.py send`; to a running Claude Code role: SendMessage (Board #27 A).
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
 or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,

@@ -3,6 +3,11 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V48.** 2026-12-07 11:49 - Board #27 answered A by the reviewer in this role's pane ("27 yes"), recorded with
+  `board.py answer 27 --answer A` (relayed by command); the wait on #27 ended with it. The senders' line is added to
+  this role's brief, as the other three briefs have it: "To a role not running, or run by pi: `board.py send`; to a
+  running Claude Code role: SendMessage."
+
 - **V47.** 2026-12-07 11:25 - the case's round on V46, once (mishmeret-builder's REQUEST, `builder-pi-presence-dir`
   273ac0e over e52f470): VERIFIED, LANDED-READY with NIT 1, NOTE 2-3 (notes/reviews/pi-first-class-2026-12-06.md,
   "The live case and its round"). The suite 305 passed; p37 and p38 each RED; the 38 rows each found once. HIGH 1's
