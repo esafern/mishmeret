@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V72.** 2026-12-07 20:37 - the plan of #81, --help on usage_tokens.py and role_usage.py, once (mishmeret-builder's
+  REQUEST, `builder-help` d43af99): READY, NOTE 1 (notes/reviews/help-2026-12-07.md).
+  - The case table, re-run on a copy of 06c0370, gives each of the plan's rows.
+  - The three night callers pass every argument and read any non-zero alike. role_usage.py's importers use its
+    functions, not `main`. Nothing in Mishmeret calls usage_tokens.py.
+  - NOTE 1: test the bad day with `2026-13-45`, so a shape-only check fails it.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V71.** 2026-12-07 20:36 - the build of #79, once (mishmeret-builder's REQUEST: `builder-watch-ring` c92e299):
   VERIFIED, LANDED-READY, no findings (notes/reviews/watch-ring-2026-12-07.md, "The build's check").
   - The suite on a copy: 334 passed, rc 0. r1-r5: each RED. r1 over test_sessions.py alone: RED, so the stubs'
