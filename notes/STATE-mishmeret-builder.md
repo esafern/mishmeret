@@ -2,16 +2,11 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main dac2a913)
+## Built, on main (main bcf1566)
 
-- To 2026-12-03, by the log (M01-M39): the guard alone, the terminal adapter, a project's setup, every tool through the
-  guard; the relationships plan's steps 1-4 and step 5's first half; the watch; Mishmeret's own finish; the lane
-  check's `--range`/`--plan`; each project's tab icon; land.py's release of main's hold; the skills reach every
-  start; mishmeret-review part 2 (DONE when Girsa's pin passes it and its /review maps to it).
-- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): VERIFIED (2bba018, 30d517e), LANDED 0d0fe56..0478db2
-  on 2026-12-06 - LOW 2 fixed and LOW 1 a known limit on the reviewer's #51; the three other roles' briefs on its
-  "Yes, land the briefs". Told mishmeret-operator (pin, girsa-operator's bump). DONE when Girsa's pin passes it, its
-  START_HERE and briefs name the wrapper, and the Board's count shows the piped refusals fall.
+- To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
+- THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
+  passes it, its START_HERE and briefs name the wrapper, and the Board's piped refusals fall.
 - ONE LIVE READER (notes/PLAN-ONE-LIVE-READER.md; M42-M43): VERIFIED (28d40cf, NOTE 1), LANDED f30f9f8..20c487c on
   2026-12-06. Told mishmeret-operator. DONE when each project's pin passes it; pi's rows joined running() (piece 1).
 - PI PIECE 1, a pi role on call (notes/PLAN-PI-FIRST-CLASS.md; M44): LANDED 0f9deff..2736b71 on 2026-12-07; the
@@ -20,16 +15,21 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   Open: V45 LOW 1, `is_pi` reads the config, not the live `kind` (#29 A: fix it, after piece 2's plan); V47 NIT 1, send's "or starts
   it" holds only on call; NOTE 2, the cross-project send still asks a pi sender for SendMessage; NOTE 3, a failed
   presence write is silent. Board #25's NOTE 1 open.
+- PI PIECE 2 (notes/PLAN-PI-PIECE2.md; #30 B, #31 A): LANDED 396eba9..a962226, gate 313. NIT 1 (the page's legend
+  and role_usage.py:7 name one cache-write weight) folds into #29.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
+- THE PUSH HOLE (message #67; notes/PLAN-GUARD-WRAPPERS.md), `builder-guard-wrappers`: one WRAP list before git,
+  tmux, pkill, wezterm and a piped check; built, suite 314, 10 mutations RED; rule 45 running; then the verifier.
+  Girsa's pin 93798aa has the hole (the same 250 probe decisions as main).
 
-## Next, in order (mishmeret-operator's #49; Board #17-#21, #23)
+## Next, in order (the operator's state bcf1566, on the reviewer's word)
 
-1. PI piece 2 (notes/PLAN-PI-PIECE2.md; items 1-4, item 5 out on #30 B; the config on #31 A): built b49893e, with
-   the verifier for its build check. Then #29 A (`is_pi` by the live kind), then ~/Downloads' rule (message #66, the
-   reviewer's "builder, after pi 2"; no architect reading first; the case and rule 45 first).
+1. #29 A (notes/PLAN-LIVE-RUNNER.md, READY; NOTE 1-2, NIT 1; piece 2's NIT 1). Then the time rule at its source
+   (message #68: no clock time in notes where order matters; "Now:" handed in by the prompt and tool hooks, pi too;
+   its cost per call measured). Then ~/Downloads' rule (message #66; the case and rule 45 first).
 2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
    UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
 3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
@@ -57,7 +57,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   Every git write pays foreign_tree's git calls, unmeasured. It expands a variable the command does not set from its
   own environment. The in-place rule reads no find's -exec or a subshell's cd; `--tools` no user-scope agent file. A
   GIT_INDEX_FILE from a variable taken as temporary. `export GIT_DIR=` and eval not read; the file tools' edits into
-  another role's worktree not refused. PREFIX and TMUX_PREFIX two copies. A branch checked out nowhere is no one's.
+  another role's worktree not refused. A branch checked out nowhere is no one's.
   The piped-check rule misses `echo $(pytest | tail)`. A check's taught line keeps a retry
   loop's `while`/`until`/`{` (9 of 5,205, exit 127). The check-status rule passes `bash -c "<check>"; git commit`.
 - One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable (NOTE 1,
