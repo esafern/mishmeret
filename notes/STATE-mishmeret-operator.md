@@ -2,22 +2,12 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-06 21:59, O07)
+## Now (2026-12-07 12:38, O07)
 
-- THE HOLD IS LIFTED (the reviewer in this pane, 2026-12-06: "hold lifted"). Their answers in O07: the check wrapper's
-  LOW 1 fixed first (one round back to mishmeret-verifier), then it lands; then the two new plans, pi first
-  (notes/PLAN-PI-FIRST-CLASS.md, then notes/PLAN-UV-SUPPORT.md), each reviewed, approved on the Board, built; then the
-  old order (below, 2-5). Sent as message #44 (builder) and #45 (architect: the design reading of both plans now).
-- Committed on the reviewer's word: their README edit and another model's revision of PLAN-PI-FIRST-CLASS.md (0d9c7fa).
-  1419fc6 (2026-12-04, plans and README) is the reviewer's own commit, not through land.py.
-- origin main 1ba613e (pushed in O07: 5a97bb9..0d9c7fa, 0d9c7fa..f30f9f8, f30f9f8..1ba613e, each on the reviewer's
-  "push when ready", by the scanned sha, read back by fetch). main ahead: the own pin d525e0d, the switch 6e9521a,
-  the verifier's notes, not pushed.
-- A push by this role passes Claude Code's permission check when the reviewer has typed "push" in this pane; after a
-  Board answer alone it was refused.
-- Mishmeret's own pin: 93798aa (main ed1e149). The Board's server restarted after it (pid 12581).
-- The check wrapper: VERIFIED, LANDED-READY at builder-check-wrapper 11a7996 (the branch at d2c6ae2); LOW 1 (214 of the
-  first project's 5,202 taught lines do not parse) to be fixed first (notes/reviews/check-wrapper-2026-12-03.md).
+- The hold lifted 2026-12-06. origin main b7dd451 (O07's last push, on the reviewer's "push when ready", by the
+  scanned sha, read back by fetch); main ahead by the roles' notes. A push passes Claude Code's permission check when
+  the reviewer has typed "push" in this pane; after a Board answer alone it was refused.
+- Mishmeret's own pin: 8334e4a (landed d525e0d). The Board's server restarted after it (pid 69519).
 - Girsa pins 93798aa (its config read in O07; moved 2026-12-03 - this state had fb81b3d, wrong). Told of the check
   wrapper's landing 0478db2 and one live reader 20c487c: Girsa's #378 (#377 withdrawn), its move 93798aa -> 20c487c
   answered B (message #54): it moves after Girsa's rc22 cut and its audits, not before.
