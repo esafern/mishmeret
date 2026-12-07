@@ -13,6 +13,11 @@ A11. **[2026-12-07, who made the five orphan usage files in mishmeret-builder's 
     * **[16:36]** SENT as message #77 to mishmeret-builder: not this role's; no agent record writes them; most likely
       the reviewer's own terminal (inferred; their shell history not read). The five were gone from the worktree at
       16:36:14 (there at 16:29); this role only read them. #75 done.
+    * **[17:51]** THE FINISH (the reviewer's finish-and-exit). The inbox 0 open; no answer to #65 yet; no background
+      wait or run. Read at the finish: the brief's two new rules (fb88d70: the corner moves with the work; a time
+      copied from a record on screen) - this session kept both. Not checked: the Trash (its listing printed
+      nothing), the reviewer's shell history (not a role's record). Deleted, each by its full path: this session's 19
+      /tmp/arch-* files (the message is #77 on the Board, the counts above); none from an earlier day remained.
 
 A10. **[2026-12-07, pi piece 2's three design questions (notes/PLAN-PI-PIECE2.md, c596ae7)]**
     * **[12:31]** Rung by the watch for mishmeret-builder's message #63 (12:30:24): Q1 cw5 at 1.25 or one cw at 2;
