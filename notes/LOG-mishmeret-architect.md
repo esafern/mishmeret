@@ -19,6 +19,9 @@ A09. **[2026-12-07, a timeout manager: waking a role when its background job end
       parent), the record in the role's worktree, the doorbell a Board message the watch rings or starts by its rules;
       conditions 1-14; built by mishmeret-builder after #58's fix and #60's. ASKED Board #28 (decision): a guard-only
       project's role - A not woken, notification only (recommended), or B a second doorbell.
+    * **[11:46]** The reviewer in this pane: "28 - A". Board #28 withdrawn with the answer; recorded in the answer
+      (condition 8), the notebook's section 3 and the state. Sent to mishmeret-operator (the builder's order after #58
+      and #60); the relay for norm-builder rewritten for the decision and put on the clipboard.
 
 A08. **[2026-12-07, the first session under pi: what does not work as under Claude Code]**
     * **[11:06]** Started by the watch under pi (pi 1.8.0, claude-opus-5-5, xhigh; pid 40552) for mishmeret-operator's

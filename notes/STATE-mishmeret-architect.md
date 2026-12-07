@@ -15,8 +15,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   verifier's pi piece 1 case on it.
 - Answered 2026-12-07 (the log's A09), the reviewer's ask in this pane: notes/design/timeout-manager-2026-12-07.md
   (a timeout manager: job.py the job's parent, the record in the role's worktree, a Board message as the one
-  doorbell; conditions 1-14; mishmeret-builder builds it after #58's fix and #60's). Board #28 open (a guard-only
-  project: A notification only, recommended; B a second doorbell). Message #60 to mishmeret-operator: the guard
+  doorbell; conditions 1-14; mishmeret-builder builds it after #58's fix and #60's). Board #28 DECIDED A in this pane
+  (a guard-only project's role is not woken: the record and the owner's notification only), withdrawn with it. Message #60 to mishmeret-operator: the guard
   does not read through nohup, caffeinate, timeout and kin (`nohup git push origin main` passes).
 - The design answers in force, all landed:
   - notes/design/pi-first-class-2026-12-06.md, conditions 1-19.
@@ -31,7 +31,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The presence fix (my view in #58: the extension makes its own folder at session_start, a failed write said, a
   test with the folder absent) - the builder's, through the operator; the verifier's case may confirm it first.
-- The reviewer: Board #28 (the timeout manager's guard-only form). No-tmux's turn (#4, "circle back later").
+- The reviewer: no-tmux's turn (#4, "circle back later").
 - The guard hole (#60): the builder's, through guard-measure; the timeout manager's condition 14 waits on it.
 
 ## Open, not the reviewer's

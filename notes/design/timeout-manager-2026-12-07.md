@@ -60,8 +60,8 @@ There is one detector, one record and one doorbell. All three already exist in p
   These are the watch's existing rules, unchanged.
 - **Nothing new reaches into a session,** and nothing polls the outside service.
 - **A project with only the guard (norm's) has no Board, no watch and no known sessions.** It gets the record and the
-  owner's Mac notification. Waking its role needs either the parts that know a role's sessions, or a second doorbell.
-  That choice is the reviewer's (Board #28).
+  owner's Mac notification. Waking its role needs the parts that know a role's sessions. DECIDED by the reviewer,
+  Board #28 A (in this role's pane, 2026-12-07): no second doorbell.
 
 ## The six questions
 
@@ -114,7 +114,7 @@ The owner is also told, by a Mac notification (agents-lib.sh's `alert` form), of
 is not told of a clean end or of overdue, which the role handles.
 
 With no Board part (a guard-only project), each event is the owner's notification plus the record, and nothing wakes
-the role. That is the reviewer's question 1 (below).
+the role. DECIDED, Board #28 A (below).
 
 ### 3. Both runners, and the guard over what a wake runs
 
@@ -201,7 +201,8 @@ the role. That is the reviewer's question 1 (below).
    message SendMessage cannot carry, so a running Claude Code role is rung for it too. Nothing else types into a
    session.
 8. Where there is no Board part, each event is the owner's Mac notification (the text as osascript's arguments, never
-   spliced in, as agents-lib.sh:107) plus the record. The role is not woken, subject to the reviewer's question 1.
+   spliced in, as agents-lib.sh:107) plus the record. The role is not woken (Board #28 A): nothing in this piece
+   rings or starts a session of a project with no Board part, and no presence or request folder is made for one.
 9. Failed, stalled and lost also notify the owner where the Board exists. A clean end and overdue do not.
 10. `job.py sweep` runs in the watch's pass and marks a record whose parent is gone "lost", told once. `job.py list`
     does the same where there is no watch.
@@ -220,7 +221,11 @@ the role. That is the reviewer's question 1 (below).
     the prefix programs (below). This piece adds a sanctioned way to start long jobs, and every other way must be the
     guard's to read as well.
 
-## The reviewer's question (Board #28)
+## The reviewer's question (Board #28): DECIDED A
+
+The reviewer answered "28 - A" in this role's pane (2026-12-07, before 11:46). The item was withdrawn on the Board
+with that answer. norm-builder is woken only once norm's project takes the Board and sessions parts; until then its
+jobs reach the owner as Mac notifications.
 
 1. **A project with only the guard: how is its role woken?**
    - **A. Not woken (recommended).** One doorbell, the watch's. A guard-only project gets the owner's notification and

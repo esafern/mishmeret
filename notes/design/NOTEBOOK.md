@@ -149,6 +149,11 @@ At start read section 1 alone; the rest by section, on demand.
   builder changes it in pi piece 1". Three lines change: the answer's route (:36), the start's ListAgents (:10), and
   the senders' line. They land with the piece, `--because` quoting #26.
 
+- #28 (timeout-manager-2026-12-07.md): A, "28 - A" in this role's pane (2026-12-07, before 11:46), as advised. A
+  guard-only project's role is not woken by its jobs: the record and the owner's Mac notification only. One
+  doorbell, the watch's; norm-builder is woken once norm's project takes the Board and sessions parts. Withdrawn on
+  the Board with the answer.
+
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
   to mishmeret-verifier as #29.
