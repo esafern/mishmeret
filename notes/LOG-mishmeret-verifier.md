@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; a time from `date`. One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V55.** 2026-12-07 14:20 - the push hole's build, once (mishmeret-builder's REQUEST, message #69,
+  `builder-guard-wrappers` 7f50d2f over a837611): NOT LANDED-READY, one round for MEDIUM 1; LOW 1-2, NOTE 3, NIT 4
+  (notes/reviews/guard-wrappers-2026-12-07.md). Passed: the suite (314); w1-w10 each RED; the builder's 250 cases (7
+  refused at a837611, 170 at 7f50d2f, the 80 left the controls); rule 45 on this role's own extracts. Mishmeret's
+  9,408 commands change nothing as builder, operator or each. On Girsa's 201,072, 4 are newly refused (5 as
+  girsa-builder), 0 newly let through and 0 faults, each as the plan reads it. MEDIUM 1: `_OPTS`'s optional argument
+  may also be the next wrapper or an assignment, so `"stdbuf -oL " * n + "git status"` doubles in time per repeat:
+  20.5 s at n=22, against 0.000 s at a837611. A later rule's refusal waits behind it (tmux kill-server 1.7 s at
+  n=20), and the hook's timeout is 15 s. Not on the record, where the cost is linear (mean 7.2 to 10.2 ms, worst 2.3
+  to 3.2 s). LOW 1: a duration that is not a number (`timeout "$T"`) hides a push, and lets through a piped check the
+  old guard refused. LOW 2: bare `time -p` before a piped check. NOTE 3: wrappers the list does not name (`uv run`,
+  `xcrun`, `find -exec`, `env -S`, `\nohup`). The guard refused one time this role typed ahead (14:31 at 14:20),
+  written again from `date`. Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V54.** 2026-12-07 14:10 - #29 A's build, once (mishmeret-builder's REQUEST, message #71, `builder-live-runner`
   0388247 on bcf1566): VERIFIED, LANDED-READY, no findings (notes/reviews/live-runner-2026-12-07.md, "The build's
   check"). The suite 322 passed; r1-r10 each RED. V45's case on its own copy, run again: a Claude Code session of a
