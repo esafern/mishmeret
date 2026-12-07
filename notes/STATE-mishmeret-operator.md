@@ -21,21 +21,20 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   reminders, a 120 s pause before a finish's close, <state_dir>/history/<role>.md linked from the Board).
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; "Go, billed per token": extra usage, not the plan), on call. `bash
   agents.sh ROLE` from this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
-- MISHMERET'S OWN PIN is 6db90fa (landed 20fcec9, V65, on the reviewer's "Move it now"; the Board's server restarted,
-  pid 26538). A pi role takes pi_guard.ts at its next start.
-- origin main 6db90fa (pushed on the reviewer's "Push now"). Girsa told: #29 and the pi pieces (Girsa's #5293), the push
-  hole (#5359), #68/#70/#74 with 6db90fa as its move's commit (#5489); Girsa's briefs' "a time from date" is theirs.
+- MISHMERET'S OWN PIN is 6db90fa (landed 20fcec9). Its move to b94d53a (LOW 1, #79, #81) is on own-pin-b94d53a
+  d677f66, with the verifier as #87 (the reviewer's "Wait, move once"); then land, restart the Board's server.
+- origin main 6db90fa; main ahead (LOW 1, #79, #81, notes) - a push waits on the reviewer. Girsa told of b94d53a's
+  three (Girsa's #5785, "not pushed yet"); Girsa's briefs' "a time from date" is theirs.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- The builder's queue: V67 LOW 1 (the corner hint), then the unsubmitted rings (#79: the watch's rings to Claude Code
-  panes are typed without a working Enter, none of six submitted; "Next, after LOW 1"; its plan READY ONCE REVISED), then Girsa's --help request (#80 -> #81: usage_tokens.py and
-  role_usage.py; "After the ring fix"; Girsa told), then ~/Downloads (#66). V67 LOW 1's fix LANDED 762247a (pinned); the own pin
-  moves once, after #79 lands (the reviewer: "Wait, move once"), then Girsa's notice for both. Open: the verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart
-  the ten minutes (about 20 tokens a prompt; its fix a round).
+- The builder's queue: Girsa's guard fault (#82 -> #86: UnicodeDecodeError on -F <a binary>; "With #81", which had
+  landed, so next; reproduced, once live here - quote such a command only through a file), then visitor mode (#83;
+  notes/GAP-FRESH-CLONE-2026-12-07.md; the architect's design answer #85, notes/design/visitor-2026-12-07.md), then ~/Downloads (#66). Open: the
+  verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart the ten minutes (about 20 tokens a prompt).
 - `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
   provider.
-- Pins made through 20fcec9. Board: no item of this role open.
+- Pins made through b94d53a. Board: no item of this role open.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 
