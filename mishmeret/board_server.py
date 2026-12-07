@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board  # noqa: E402
 import config  # noqa: E402
 import expiring  # noqa: E402
+import finish_hook  # noqa: E402  (the finishes' history: its writer, and its reader here)
 import role_usage  # noqa: E402
 
 PAGE = r"""<!doctype html>
@@ -173,6 +174,9 @@ const ROLE_VAR = r => "var(--" + r.replace(/^girsa-/, "") + ")";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ts; } };
+// A FINISH'S WHOLE CLOSING MESSAGE (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): the server's /history route,
+// plain text; a session finished before the history began has none there
+const hist = (role, sid) => sid ? ` <a class="hist" href="/history/${encodeURIComponent(role)}/${encodeURIComponent(sid)}" target="_blank" rel="noopener">whole message</a>` : "";
 const OLD_CORNER_H = 2;   // the plan's case measures a corner's age against two hours
 const ago = ts => { if (!ts) return "no report yet"; const m = Math.round((Date.now() - new Date(ts)) / 60000);
   return m < 1 ? "reported just now" : m < 60 ? `reported ${m} min ago` : m < 1440 ? `reported ${Math.floor(m / 60)} h ${m % 60} min ago` : "reported " + when(ts); };
@@ -223,7 +227,7 @@ function corner(short) {
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
       ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
-    ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}</div>`
+    ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}${hist(r.name, r.landing.session)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
 }
@@ -331,7 +335,7 @@ function draw() {
     document.getElementById("toggle").textContent = "Back";
     document.getElementById("deftoggle").hidden = true; document.getElementById("qatoggle").hidden = false;
     document.getElementById("qlist").innerHTML = lands.map(l => `<div class="qa landing" style="--role:${ROLE_VAR(l.role)}">
-      <div class="head"><span class="role">${esc(l.role)}</span>${l.gone ? `<span>last seen ${esc(when(l.ts))}</span><span class="nofin">gone, no end recorded</span>` : l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}</div>
+      <div class="head"><span class="role">${esc(l.role)}</span>${l.gone ? `<span>last seen ${esc(when(l.ts))}</span><span class="nofin">gone, no end recorded</span>` : l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}${hist(l.role, l.session)}</div>
       <div class="sum" dir="auto">${l.unfinished && l.summary ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary)}</div></div>`).join("");
     return;
   }
@@ -886,6 +890,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, fh.read(), {".png": "image/png", ".gif": "image/gif", ".webp": "image/webp"}.get(ext, "image/jpeg"))
         if self.path == "/expiring.ics":            # what expires, read now: a feed Calendar subscribes to (PLAN-EXPIRING)
             return self._send(200, expiring.ics(), "text/calendar; charset=utf-8")
+        if self.path.startswith("/history/"):       # a finished session's whole closing message (#74, item 11)
+            parts = self.path.split("?")[0].split("/")
+            text = finish_hook.section(parts[2], parts[3]) if len(parts) == 4 else None
+            if text is None:
+                return self._send(404, "no history for that session", "text/plain; charset=utf-8")
+            return self._send(200, text, "text/plain; charset=utf-8")     # plain text: nothing in it is markup
         if self.path == "/api/items":
             return self._send(200, json.dumps(list(board.items().values()), ensure_ascii=False))
         if self.path == "/api/visitors":             # the host's traffic report, fetched twice a day (Board #96)

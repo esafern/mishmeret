@@ -11,16 +11,52 @@ returns. Every rule about what is then typed is that script's: only the pane age
 a night run is going. A finish with a step undone ends with what is left, not with a sentence, and is left alone.
 
 The message is the hook's own `last_assistant_message`: measured on Claude Code 2.1.322, the transcript does not yet
-hold it when Stop runs. Silent always; never blocks."""
+hold it when Stop runs. Silent always; never blocks.
+
+THE HISTORY (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): every role's finish - a closing sentence, a pane
+or not - appends its whole closing message to `<state_dir>/history/<role>.md` under "## <date> <HH:MM> - session
+<id>", the id the Board's finished row carries; not committed (a hook commits nothing). The Board's server serves a
+session's sections (`section`) as plain text. Its home is the config's root: the main clone for every role agents.sh
+starts; a session started by hand in a worktree writes that worktree's, which the page does not read."""
 import json
 import os
+import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # config.py and role_usage.py are beside it
 import config  # noqa: E402
 import role_usage  # noqa: E402
+
+
+def history_file(role):
+    """The role's history file, or None: no state_dir (no sessions part), or a name that is no config role."""
+    cfg = config.load()
+    if role not in config.role_names() or not cfg.get("state_dir"):
+        return None
+    return os.path.join(config.expand(cfg["state_dir"]), "history", f"{role}.md")
+
+
+def keep(role, sid, message):
+    path = history_file(role)
+    if not path or not sid or not re.fullmatch(r"[\w-]+", sid):
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(f"## {time.strftime('%Y-%m-%d %H:%M')} - session {sid}\n\n{message.strip()}\n\n")
+
+
+def section(role, sid):
+    """Every section of session `sid` in the role's history, as text; None when there is none."""
+    path = history_file(role)
+    if not path or not re.fullmatch(r"[\w-]+", sid or "") or not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        parts = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d \d\d:\d\d - session [\w-]+$)", fh.read())
+    found = [p for p in parts if p.split("\n", 1)[0].endswith(f" - session {sid}")]
+    return "".join(found).strip() + "\n" if found else None
 
 
 def main():
@@ -31,6 +67,11 @@ def main():
     message = data.get("last_assistant_message") if isinstance(data, dict) else None
     said = role_usage.closing(message) if isinstance(message, str) else None
     role = config.session_role()
+    try:
+        if said:
+            keep(role, data.get("session_id"), message)
+    except (config.ConfigError, OSError):
+        pass
     try:
         pane = os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")])    # the pane, by its terminal
         if not said or not pane or role not in config.role_names(tmux=True):

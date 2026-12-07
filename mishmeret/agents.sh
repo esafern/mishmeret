@@ -209,13 +209,30 @@ if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
   [ -n "$role" ] && [ -n "$pane" ] && [ "$(term_tag_of "$pane" role)" = "$role" ] \
     || { say "pane $pane was not given to it by agents.sh - nothing typed"; board_row pane; exit 0; }
-  lock=$(going_run)
-  if [ -n "$lock" ]; then
+  night_going() {
+    lock=$(going_run)
+    [ -n "$lock" ] || return 1
     if [ -e "$(dirname "$lock")/$role.land-sent" ]; then say "the night run ($lock) asked it to finish - left to that run"
     else tell night "finished while a night run is going ($lock) - that run closes it, and it is not started again; bash agents.sh starts it"; fi
-    exit 0
-  fi
+  }
+  night_going && exit 0
   sleep 2
+  # THE FINISH'S PAUSE (message #74; notes/PLAN-TIME-AND-CORNERS.md, items 8-10): the closing message stays on screen
+  # night.finish_pause seconds (120 when absent, 0 none) before the close - none at night, which stood down above. A
+  # Claude Code pane's prompt is read each second: words typed there stand it down, as words before /clear do. pi has
+  # no screen read: a plain wait, its extension's close then answering "words" (in its editor) or "busy" (sent).
+  pause="${MM_NIGHT_FINISH_PAUSE:-120}"; pi=""; is_pi "$role" && pi=1
+  [ "$pause" -gt 0 ] && say "pausing $pause s before its close, so its closing message can be read"
+  i=0; while [ "$i" -lt "$pause" ]; do
+    if [ -z "$pi" ]; then
+      has=$(in_prompt)
+      if [ -n "$has" ] && [ "$has" != "?" ]; then
+        tell words "words are standing in its prompt - /clear not typed over them; type /clear and /exit there, then: bash agents.sh"; exit 0
+      fi
+    fi
+    sleep 1; i=$((i + 1))
+  done
+  [ "$pause" -gt 0 ] && night_going && exit 0     # a night run begun within the pause closes it itself
   if is_pi "$role"; then   # A ROLE RUN BY PI IS CLOSED BY ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): pi's /new
                            # cannot be sent from a script (measured), so a clear is a close and the one start below
     a=$(pi_ask "$role" close)

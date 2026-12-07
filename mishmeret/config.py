@@ -88,7 +88,7 @@ PARTS = {"board": ("board_dir", "board_port", "page_order", "budget"),
 PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
-            "night.finish_command", "night.finish_exit_command", "expiring", "roles.runner", "guard.refs",
+            "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
@@ -105,8 +105,10 @@ SOURCES = {"date": (str, type(None)), "jwt": (list,), "tls": (str,)}
 # tmux has neither run and no such command (Mishmeret's own); the run that finds its command absent stops and says so.
 # `landed_quiet` keeps its name: Mishmeret pins itself, so a required key renamed here could not be committed - the
 # pinned reader refuses the new config, this one the old.
+# `finish_pause` (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 8): seconds a day's finish waits before its /clear,
+# so its closing message can be read; absent, agents.sh's 120; 0, none. Optional, so no pinned reader refuses it.
 NIGHT = {"check_every": int, "you_idle": int, "role_idle": int, "landed_quiet": int, "poll": int,
-         "context_limit": int, "gap": int, "finish_command": str, "finish_exit_command": str}
+         "context_limit": int, "gap": int, "finish_command": str, "finish_exit_command": str, "finish_pause": int}
 # the reports' tables, each key required and no other (as NIGHT); a value is checked by its kind, and `files` (a path:
 # [limit in bytes, where a whole block goes]) and `effort` ({role: [level, why]}) row by row
 SIZES = {"warn_percent": int, "files": dict, "status_file": str, "item_pattern": str, "item_limit": int,

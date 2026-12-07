@@ -1320,3 +1320,100 @@ def test_the_night_run_reads_an_unread_list_as_neither_closed_nor_running_again(
     assert (night / "ex-builder.cleared").exists() and not (night / "ex-builder.outside").exists()
     assert f"{roles} closed ({roles - 1} of them outside this run)" in log, log
     assert not typed.exists(), typed.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("case", ["words typed within it", "the default", "a night run begun within it", "none"])
+def test_a_days_finish_pauses_before_its_close_so_its_message_can_be_read(tmp_path, case):
+    """Message #74; notes/PLAN-TIME-AND-CORNERS.md, items 8-10: `--next` waits night.finish_pause seconds (120 when
+    absent, 0 none) before /clear, reading the pane's prompt each second - words typed there within it stand it down,
+    nothing typed, as words before /clear do; a night run begun within it closes the session itself. Behind stub tmux
+    and sleep: the prompt empty until the second second's read; `sleep` records its seconds."""
+    from conftest import project_config, write_project
+    night = project_config(tmp_path)["night"]
+    night.pop("finish_pause")
+    if case != "the default":
+        night["finish_pause"] = 0 if case == "none" else 5
+    cfg = write_project(tmp_path, night=night)
+    state = tmp_path / "scratch" / "state"
+    lock = state / "night" / "2030-01-01" / ".running"
+    typed, shown, slept, reads = (tmp_path / n for n in ("typed.txt", "shown.txt", "slept.txt", "reads.txt"))
+    empty = r"\033[39m\342\235\257\302\240\033[2mTry something\033[0m\n"
+    words = r"\033[39m\342\235\257\302\240my half typed\n"
+    capture = (f"echo x >> '{reads}'; if [ $(wc -l < '{reads}') -ge 3 ]; then printf '{words}'; else printf '{empty}'; fi"
+               if case == "words typed within it" else f"printf '{empty}'")
+    begin = (f"[ \"$(grep -c '^1$' '{slept}')\" = 2 ] && mkdir -p '{lock}' && echo {os.getpid()} > '{lock}/pid'"
+             if case == "a night run begun within it" else ":")
+    stubs = {"tmux": "case \"$1\" in\n"
+                     " show-options) case \"$*\" in *@role*) echo ex-builder ;; *) echo '#0891b2' ;; esac ;;\n"
+                     " display-message) echo zsh ;;\n"
+                     f" capture-pane) {capture} ;;\n"
+                     f" send-keys) echo \"$*\" >> '{typed}' ;;\n"
+                     "esac",
+             "sleep": f"echo \"$1\" >> '{slept}'; {begin}; exit 0", "claude": "echo '[]'",
+             "osascript": f"for a in \"$@\"; do printf '%s\\n' \"$a\"; done >> '{shown}'"}
+    (tmp_path / "bin").mkdir()
+    for name, body in stubs.items():
+        (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = dict(os.environ, MISHMERET_CONFIG=cfg, CLAUDE_CODE_AGENT="ex-builder",
+               PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    out = subprocess.run(["bash", os.path.join(PKG, "agents.sh"), "--next", "ex-builder", "%3", "exit"],
+                         env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stdout + out.stderr
+    sent = [s.split("send-keys ")[1] for s in typed.read_text().splitlines()] if typed.exists() else []
+    seconds = slept.read_text().splitlines().count("1")
+    said = shown.read_text(encoding="utf-8") if shown.exists() else ""
+    if case == "words typed within it":
+        assert sent == [] and seconds == 2, (sent, seconds)
+        assert "words are standing in its prompt - /clear not typed over them" in said, said
+    elif case == "a night run begun within it":
+        assert sent == [] and seconds == 5 and f"finished while a night run is going ({lock})" in said, (sent, said)
+    else:
+        assert sent == ["-t %3 /clear Enter", "-t %3 /exit Enter"], sent
+        assert seconds == (120 if case == "the default" else 0), seconds
+
+
+def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkeypatch, tmp_path):
+    """Message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11: at a closing sentence, finish_hook.py appends the whole
+    closing message to <state_dir>/history/<role>.md under its session's heading - a role with no pane too; a turn
+    with no sentence adds nothing. The Board's server gives a session's sections back as plain text at
+    /history/<role>/<session>, and nothing for another session, a name no role has, or an id that is no plain word."""
+    import importlib.util
+    import io
+    import threading
+    import urllib.error
+    import urllib.request
+    from conftest import write_project
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path))
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    monkeypatch.delenv("TMUX_PANE", raising=False)
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("finish_hook", os.path.join(PKG, "finish_hook.py"))
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    monkeypatch.setattr(hook.subprocess, "Popen", lambda *a, **kw: None)
+    for sid, message in (("s-1", "- placeholder <b>work</b>\n## not a heading\n" + SHORT), ("s-2", "still working"),
+                         ("s-3", "other work\n" + SHORT), ("s-1", "more work\n" + SHORT)):
+        monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps({"hook_event_name": "Stop", "session_id": sid,
+                                                                  "last_assistant_message": message})))
+        hook.main()
+    kept = (tmp_path / "scratch" / "state" / "history" / "ex-builder.md").read_text(encoding="utf-8")
+    assert kept.count(" - session s-1\n") == 2 and " - session s-3\n" in kept and "still working" not in kept, kept
+    one = hook.section("ex-builder", "s-1")
+    assert "placeholder <b>work</b>" in one and "more work" in one and "other work" not in one, one
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}/history/"
+    try:
+        with urllib.request.urlopen(base + "ex-builder/s-1") as r:
+            assert r.headers["Content-Type"] == "text/plain; charset=utf-8" and r.read().decode() == one
+        for path in ("ex-builder/s-2", "ex-nobody/s-1", "ex-builder/..%2Fx", "..%2F..%2Fetc/s-1", "ex-builder"):
+            with pytest.raises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(base + path)
+            assert e.value.code == 404, path
+    finally:
+        server.shutdown()

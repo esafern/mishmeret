@@ -2080,7 +2080,8 @@ def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monk
 def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkeypatch):
     """Message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6: a corner's age stands beside its line, in amber when over
     two hours - a running role's corner, set long ago, is marked; one set now is not. The real page from a scratch
-    Board, headless; skipped without Playwright."""
+    Board, headless; skipped without Playwright. Item 11 on the same page: a finished role's corner links its session's
+    whole closing message (/history/<role>/<session>); the Finished sessions list each row's."""
     sync_api = pytest.importorskip("playwright.sync_api")
     import importlib.util
     import threading
@@ -2090,12 +2091,13 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
     spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
     bs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bs)
-    old, new = "ex-builder", "ex-verifier"
+    old, new, done = "ex-builder", "ex-verifier", "ex-operator"
     now = bs.board._now
     monkeypatch.setattr(bs.board, "_now", lambda: "2020-01-01T00:00:00+00:00")
     bs.board.set_status(old, now="placeholder old work")
     monkeypatch.setattr(bs.board, "_now", now)
     bs.board.set_status(new, now="placeholder new work")
+    bs.board.landed(done, "- placeholder work done", "s-9")
     monkeypatch.setattr(bs.LIVE, "get", lambda: {r: {"status": "busy", "last_prompt": None, "session_id": None}
                                                  for r in (old, new)})
     server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
@@ -2111,7 +2113,11 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
             assert not errors, errors
             ages = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.corner')].map(c =>
                 [c.querySelector('.rname').textContent, c.querySelector('.age').className]))""")
+            links = page.evaluate("[...document.querySelectorAll('.corner a.hist')].map(a => a.getAttribute('href'))")
+            page.click("#landtoggle")
+            listed = page.evaluate("[...document.querySelectorAll('#qlist a.hist')].map(a => a.getAttribute('href'))")
             browser.close()
     finally:
         server.shutdown()
     assert ages[old] == "age old" and ages[new] == "age", ages
+    assert links == listed == [f"/history/{done}/s-9"], (links, listed)
