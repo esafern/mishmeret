@@ -10,8 +10,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   old order (below, 2-5). Sent as message #44 (builder) and #45 (architect: the design reading of both plans now).
 - Committed on the reviewer's word: their README edit and another model's revision of PLAN-PI-FIRST-CLASS.md (0d9c7fa).
   1419fc6 (2026-12-04, plans and README) is the reviewer's own commit, not through land.py.
-- origin main 0d9c7fa; main ahead with notes only (the architect's designs, this role's log and state). Pushed 5a97bb9..0d9c7fa on the reviewer's "push when ready", by the scanned sha
-  (lane_check --range origin/main..0d9c7fa, 12 paths, PASS), read back by fetch.
+- origin main 1ba613e (pushed in O07: 5a97bb9..0d9c7fa, 0d9c7fa..f30f9f8, f30f9f8..1ba613e, each on the reviewer's
+  "push when ready", by the scanned sha, read back by fetch). main ahead: the own pin d525e0d, the switch 6e9521a,
+  the verifier's notes, not pushed.
 - Why only the operator started: it alone is `morning: true`; the builder, verifier (`with` the builder) and architect
   are on call, started by the watch for new work (a Board message, an answer). None came under the hold.
 - A push by this role passes Claude Code's permission check when the reviewer has typed "push" in this pane; after a
@@ -30,11 +31,16 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   turn not set by the reviewer.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Left as is.
 - LANDED: the check wrapper (0478db2), one live reader (20c487c) and the pipe wording (a9f50b3), each told to
-  girsa-operator; pi piece 1 (2736b71). The reviewer's "Both, in order" (2026-12-07): Mishmeret's own pin 93798aa ->
-  8334e4a, committed 68283f2 on own-pin-8334e4a (~/work/mishmeret-own-pin-8334e4a; config loads, --tools rc 0, 57
-  tests), with mishmeret-verifier (message #55). Then: land it, restart the Board's server, remove the worktree and
-  branch; then the architect's `"runner": "pi"` (a second commit, to the verifier), then the verifier's case.
-- Pins made through 20c487c. Board: no item of this role open. Messages sent in O07: #44, #45, #46-#49.
+  girsa-operator; pi piece 1 (2736b71). On the reviewer's "Both, in order" (2026-12-07): MISHMERET'S OWN PIN is 8334e4a
+  (landed d525e0d, verifier READY TO LAND; the Board's server restarted, pid 69519); MISHMERET-ARCHITECT RUNS UNDER PI
+  (landed 6e9521a, verifier V45; the reviewer: "Go, billed per token" - pi under the Anthropic login bills per token as
+  extra usage, not the plan). Started by the watch for message #57, 11:06:26, in %5; pi piece 1's case is the
+  verifier's. Seen 11:07: no `.night/pi-sessions/` yet (told the verifier). `bash agents.sh ROLE` from this pane is
+  refused by the guard (wezterm-live, term.sh's kill-pane): start a role by a Board message or the page's Start.
+- Next for this role: the `.claude/check.py` shim (the verifier's NOTE 2 on d525e0d), a commit of its own, to the
+  verifier. `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would
+  change its provider.
+- Pins made through 6e9521a. Board: no item of this role open. Messages sent in O07: #44-#51, #55-#57.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 

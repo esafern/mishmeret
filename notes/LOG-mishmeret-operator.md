@@ -32,6 +32,14 @@ first (`O01.`, `O02.` ...); what git records is not repeated here. Each message 
   (4c43362 C, c3bfa53 A, ae37421 A, 84c3f0b A), each pinned. The reviewer here: one live reader "After LOW 1, before
   pi". The revised order sent as message #49 to mishmeret-builder (Board and session). Open: whether #19's "the whole
   plan" overrides uv conditions 1 and 6 (asked by the architect in its pane).
+- 2026-12-07, the reviewer's "Both, in order": the own pin 93798aa -> 8334e4a (68283f2; READY TO LAND, no findings);
+  the first land refused (main moved during the gate), the second LANDED d525e0d; the Board's server stopped (12581)
+  and started (69519). The architect's switch (39cc926; V45 READY TO LAND, its LOW 1 order: the Claude Code session
+  finished first). Its NOTE 1 put to the reviewer: pi under the Anthropic login bills per token as extra usage - "Go,
+  billed per token". The architect had been finished by the watch (09:26); LANDED 6e9521a. `bash agents.sh
+  mishmeret-architect` refused by the guard (wezterm-live: term.sh's kill-pane); message #57 to the architect, and the
+  watch started it under pi at 11:06:26. No `.night/pi-sessions/` at 11:07 (told the verifier).
+- Third time on a brief's rule this session: `sed -i` on the state file, refused; done through Edit.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
