@@ -117,6 +117,9 @@ A07. **[2026-12-06, the pi and uv plans' design reading (notes/PLAN-PI-FIRST-CLA
       - :36, the answer by `board.py send`;
       - :10, the start's `ListAgents`, which pi lacks.
       Plus the senders' line, since this role sends too.
+      ASKED as Board #26 (A: the builder changes it in pi piece 1, recommended; B: the reviewer). Waited on; two
+      waits ran out at 3300 s, then one of 8 h. ANSWERED A, seen Mon 08:05: "The builder changes it in pi piece 1".
+      Told to mishmeret-builder; the notebook's section 3.
 
 A06. **[2026-12-03, the check wrapper's four design questions (notes/PLAN-CHECK-WRAPPER.md)]**
     * **[13:33]** mishmeret-builder's message #37 (13:33:04) on the plan at a544344. Worktree fast-forwarded to main

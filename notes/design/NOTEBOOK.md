@@ -133,6 +133,9 @@ At start read section 1 alone; the rest by section, on demand.
   pass in the main clone only; lock-only writes pass in a role's own worktree. README.md:119 changes with the build.
 - "Both review now" (the reviewer to mishmeret-operator, message #48): mishmeret-verifier checks both plans now; only
   the build waits for the check wrapper's landing.
+- Board #26 (this role's brief under pi; pi-first-class-2026-12-06.md, conditions 15-18): A, as recommended - "The
+  builder changes it in pi piece 1". Three lines change: the answer's route (:36), the start's ListAgents (:10), and
+  the senders' line. They land with the piece, `--because` quoting #26.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
