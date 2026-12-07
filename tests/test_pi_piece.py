@@ -34,6 +34,7 @@ def proj(tmp_path, monkeypatch):
     for r in cfg["roles"]:
         if r["name"] == PI_ROLE:
             r["runner"], r["on_call"] = "pi", {"idle": 60}
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": str(tmp_path / "pi")}   # a folder each runner
     (tmp_path / ".claude").mkdir()
     path = tmp_path / ".claude" / "mishmeret.json"
     path.write_text(json.dumps(cfg), encoding="utf-8")

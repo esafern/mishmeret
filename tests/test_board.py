@@ -1949,9 +1949,10 @@ def test_tokens_per_role_per_day_from_the_transcripts(tmp_path, monkeypatch):
         os.utime(f, (later, later))
     assert ru.role_usage("2030-01-05") == {}
     got = ru.role_usage("2030-01-02")["ex-builder"]
-    assert got["main"] == {"calls": 1, "inp": 10, "cw": 100, "cr": 1000, "out": 20, "weighted": 410}
+    assert got["main"] == {"calls": 1, "inp": 10, "cw": 100, "cw5": 0, "cr": 1000, "out": 20, "weighted": 410}
     assert got["compactions"] == 1 and got["sessions"] == 1
-    assert got["sub"] == {"claude-haiku-5-5": {"calls": 1, "inp": 10, "cw": 100, "cr": 1000, "out": 20, "weighted": 410}}
+    assert got["sub"] == {"claude-haiku-5-5": {"calls": 1, "inp": 10, "cw": 100, "cw5": 0, "cr": 1000, "out": 20,
+                                               "weighted": 410}}
     assert ru.role_usage("2030-01-03")["ex-builder"]["main"]["calls"] == 1
 
 

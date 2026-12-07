@@ -29,8 +29,8 @@ def _state(*parts):
 
 def last_call(session_id):
     """(time, context tokens) of the transcript's last main-chain API call, or None."""
-    path = os.path.join(role_usage.project_dir(), session_id + ".jsonl")
-    return role_usage.last_call(path) if os.path.exists(path) else None
+    path = role_usage.transcript(session_id)
+    return role_usage.last_call(path) if path else None
 
 
 def landed_tonight(role, last):

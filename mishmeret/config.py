@@ -243,9 +243,9 @@ def load(p=None):
         if "transcripts" in cfg:
             raise ConfigError(f"{p}: claude_projects is transcripts' old name - give transcripts alone")
         cfg["transcripts"] = {"claude": cfg.pop("claude_projects")}
-    if "transcripts" in cfg and not ("claude" in cfg["transcripts"] and set(cfg["transcripts"]) <= set(RUNNERS)
+    if "transcripts" in cfg and not (set(cfg["transcripts"]) <= set(RUNNERS)
                                      and all(isinstance(v, str) and v for v in cfg["transcripts"].values())):
-        raise ConfigError(f"{p}: transcripts must give each runner of {', '.join(RUNNERS)} its folder, claude's at least")
+        raise ConfigError(f"{p}: transcripts gives a runner of {', '.join(RUNNERS)} its folder, by the runner's name")
     for part, fields in PARTS.items():
         have = [f for f in fields if f in cfg]
         if have and len(have) != len(fields):
@@ -272,6 +272,11 @@ def load(p=None):
                 _typed(f"roles[{i}].{k}", t, r[k], p)
         if r.get("runner", "claude") not in RUNNERS:
             raise ConfigError(f"{p}: roles[{i}].runner must be one of {', '.join(RUNNERS)}, not {r['runner']!r}")
+        # NO DEFAULT FOLDER (mishmeret-architect's condition 7 on notes/PLAN-PI-PIECE2.md): a folder guessed where the
+        # runner does not write would show the role at nothing, in silence
+        if "transcripts" in cfg and r.get("runner", "claude") not in cfg["transcripts"]:
+            raise ConfigError(f"{p}: transcripts gives no folder for {r.get('runner', 'claude')}, which "
+                              f"{r.get('name', f'roles[{i}]')} runs")
         if not drawn:
             continue
         if any(k not in r for k in DRAWN):
@@ -378,11 +383,16 @@ def expand(p):
     return p if os.path.isabs(p) else os.path.join(root(), p)
 
 
-def transcripts(tree):
-    """Claude Code's folder for the sessions started in `tree`, under the config's transcripts' `claude`: the tree's
-    absolute path with every character but a letter or digit made "-" - the one rule (the audit's item 5: three, which
-    disagreed for a path holding "_" or a transcripts folder of the project's own)."""
-    return os.path.join(expand(load()["transcripts"]["claude"]), re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(tree)))
+def transcripts(tree, runner="claude"):
+    """A runner's folder for the sessions started in `tree`, under the config's transcripts' folder for it. Claude Code's:
+    the tree's absolute path with every character but a letter or digit made "-" - the one rule (the audit's item 5:
+    three, which disagreed for a path holding "_" or a transcripts folder of the project's own). pi's: "--", the path
+    with its leading / dropped and every / \\ : made "-", "--" (pi 1.8.0's session-manager.js:296, its path resolved but
+    no link followed)."""
+    tree = os.path.abspath(tree)
+    name = ("--" + re.sub(r"[/\\:]", "-", re.sub(r"^[/\\]", "", tree)) + "--" if runner == "pi"
+            else re.sub(r"[^A-Za-z0-9]", "-", tree))
+    return os.path.join(expand(load()["transcripts"][runner]), name)
 
 
 def role_names(**only):
@@ -414,7 +424,7 @@ def other_project(name):
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.
 SHELL = (("project", "MM_PROJECT", str), ("tmux_session", "MM_SESSION", str), ("tmux_conf", "MM_TMUX_CONF", expand),
-         ("transcripts", "MM_PROJECTS", lambda t: expand(t["claude"])), ("python", "MM_PYTHON", expand),
+         ("transcripts", "MM_PROJECTS", lambda t: expand(t["claude"]) if "claude" in t else ""), ("python", "MM_PYTHON", expand),
          ("agent_files", "MM_AGENT_FILES", str), ("launchd_prefix", "MM_LAUNCHD_PREFIX", str), ("state_dir", "MM_STATE_DIR", expand),
          ("operator", "MM_OPERATOR_ROLE", str), ("terminal", "MM_TERMINAL", str))
 

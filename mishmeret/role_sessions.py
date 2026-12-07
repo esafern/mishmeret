@@ -222,7 +222,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("roles", nargs="+")
     args = ap.parse_args(argv)
-    found = latest_sessions(role_usage.project_dir(), set(args.roles))
+    found = latest_sessions(role_usage.project_dir() or "", set(args.roles))   # "": no Claude Code folder, none found
     live = live_sessions()
     if live is None:
         print("role_sessions: could not read the running sessions", file=sys.stderr)

@@ -1,0 +1,19 @@
+[
+ ["q1-usage-on-messages-only", "        u = m.get(\"usage\") if e.get(\"type\") == \"message\" else e.get(\"usage\")", "        u = m.get(\"usage\")", "mishmeret/role_usage.py"],
+ ["q2-pi-cache-write-all-one-hour", "        h = u.get(\"cacheWrite1h\") or 0", "        h = u.get(\"cacheWrite\") or 0", "mishmeret/role_usage.py"],
+ ["q3-pi-compaction-uncounted", "        if e.get(\"type\") == \"compaction\":\n            d[\"compactions\"] += 1", "        if False:\n            d[\"compactions\"] += 1", "mishmeret/role_usage.py"],
+ ["q4-pi-api-error-uncounted", "        if m.get(\"role\") == \"assistant\" and m.get(\"stopReason\") == \"error\":", "        if False:", "mishmeret/role_usage.py"],
+ ["q5-pi-refusal-a-tool-failure", "d[\"errors\"][\"refused\" if \"refused by the role guard\" in json.dumps(m.get(\"content\")) else \"tool\"]", "d[\"errors\"][\"tool\"]", "mishmeret/role_usage.py"],
+ ["q6-claude-split-unread", "                       if isinstance(cc, dict) else", "                       if False else", "mishmeret/role_usage.py"],
+ ["q7-report-claude-only", "            [(p, _parse_pi) for p in (glob.glob(os.path.join(pi, \"*.jsonl\")) if pi else ())])", "            [])", "mishmeret/role_usage.py"],
+ ["q8-means-claude-only", "        if role:\n            times.setdefault(role, []).extend(ts)", "        if False:\n            times.setdefault(role, []).extend(ts)", "mishmeret/role_usage.py"],
+ ["q9-request-parent-not-walked", "        while up is not None and up.get(\"type\") != \"message\" and id(up) not in seen:", "        while False:", "mishmeret/role_usage.py"],
+ ["q10-every-user-message-a-request", "        if up is None or um.get(\"role\") == \"system\" or (um.get(\"role\") == \"assistant\" and", "        if True or (um.get(\"role\") == \"assistant\" and", "mishmeret/role_usage.py"],
+ ["q11-transcript-finds-pi-files", "    return path if path and os.path.exists(path) else None", "    return path if path and os.path.exists(path) else _pi_file(session_id)", "mishmeret/role_usage.py"],
+ ["q12-facts-no-pi-lookup", "        path, reader = _pi_file(session_id), _parse_pi", "        path, reader = None, _parse_pi", "mishmeret/role_usage.py"],
+ ["q13-config-a-default-folder", "        if \"transcripts\" in cfg and r.get(\"runner\", \"claude\") not in cfg[\"transcripts\"]:", "        if False:", "mishmeret/config.py"],
+ ["q14-config-claude-required", "    if \"transcripts\" in cfg and not (set(cfg[\"transcripts\"]) <= set(RUNNERS)", "    if \"transcripts\" in cfg and not (\"claude\" in cfg[\"transcripts\"] and set(cfg[\"transcripts\"]) <= set(RUNNERS)", "mishmeret/config.py"],
+ ["q15-pi-folder-claudes-rule", "+ \"--\" if runner == \"pi\"", "+ \"--\" if False", "mishmeret/config.py"],
+ ["q16-no-claude-folder-raises", "    return None if given is not None and \"claude\" not in given else", "    return None if False else", "mishmeret/role_usage.py"],
+ ["q17-shell-needs-claude", "lambda t: expand(t[\"claude\"]) if \"claude\" in t else \"\"", "lambda t: expand(t[\"claude\"])", "mishmeret/config.py"]
+]

@@ -37,7 +37,7 @@ A role runs under Claude Code or under pi (`@earendil-works/pi-coding-agent`), c
 and both runners meet the same guard: Claude Code through its `PreToolUse` hook, pi through `pi_guard.ts`, an extension
 that sends every bash, edit and write call to the same `role_guard.py`. A pi role is guarded, lands through the same
 procedure, uses the Board, gets the same shipped skills, runs the project's session hooks and is on call like a Claude
-Code role; the token report and `--resume` for it are the next piece (A role run by pi, below).
+Code role, and is counted in the token report and the means; `--resume` starts it fresh (A role run by pi, below).
 
 ## What it does
 
@@ -113,8 +113,6 @@ Linux and Windows are not measured. The Python is standard library only.
 
 Not yet on main. The plans are in `notes/`:
 
-- **pi as a first-class runner** (`PLAN-PI-FIRST-CLASS.md`), its second piece: the token report and the means from
-  pi's session files, and `--resume` for a pi role (A role run by pi, below).
 - **uv** (`PLAN-UV-SUPPORT.md`): the guard reads `uv` as it reads `git`. A check run as `uv run pytest | tail` is held
   to the same rules as a bare one; `uv add`, `uv lock` and `uv sync` change only the role's own worktree; and `uvx`,
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
@@ -175,7 +173,8 @@ the server's start, which a named file it cannot read stops; linked as `/favicon
 keeps a tab's icon by its address shows a changed one once the server restarts), the terminal (`terminal`: tmux, absent, or wezterm - below), the tmux session and settings file, each runner's transcripts
 folder (`transcripts`, `{"claude": "~/.claude/projects",
 "pi": "~/.pi/agent/sessions"}`; its old name `claude_projects`, Claude Code's folder alone, read as its `claude` until
-both configs move), the agent files, the project's Python, the launchd
+both configs move; each runner a role uses needs its folder, with no default, so a role is never counted at nothing
+in silence), the agent files, the project's Python, the launchd
 prefix, the state folder and the night run's knobs (with the project's two commands that end a session, below);
 and the reports' tables - the start-up documents' limits and where
 a whole block of each goes (`sizes`), the briefs and the logs never named at start (`start_reads`), the recommended
@@ -392,8 +391,8 @@ carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hand
 
 A role's OPTIONAL `on_call` (notes/PLAN-RELATIONSHIPS.md, step 2) starts it by its work and finishes it idle; absent,
 the role is always on. `idle` is the seconds idle after which it is finished, or `"mean"` - 150% of the mean gap under
-12 hours between the requests that reached it (a work message or a typed prompt), read from the project's transcripts
-once a day into `<state_dir>/means.json`; `morning: true` starts it at `bash agents.sh`; `with` names a role it is
+12 hours between the requests that reached it (a work message or a typed prompt), read from the project's session files,
+Claude Code's and pi's, once a day into `<state_dir>/means.json`; `morning: true` starts it at `bash agents.sh`; `with` names a role it is
 started and finished with. The reviewer's model: `{"idle": 7200, "morning": true}` for the operator, `{"idle": 7200}`
 for the builder, `{"with": "<the builder>", "idle": 7200}` for the verifier, `{"idle": "mean"}` for an architect or a
 UI steward.
@@ -509,8 +508,15 @@ and the script acts on that answer as on words in Claude Code's prompt. A clear 
 cannot carry (one whose sender or receiver runs pi) by the watch's ring, once, in words that name the watch, never
 the reviewer; `board.py send` tells such a message's sender so. `claude update` runs only when some role is run by Claude Code.
 
-What a pi role lacks: the token report and the means (it is absent from them), and `agents.sh --resume`, which
-starts it fresh - the next piece; the status line and the keep-alive (Claude Code's alone); SendMessage, ListAgents,
+The token report, the role week and the means read pi's session files (notes/PLAN-PI-PIECE2.md) beside Claude Code's
+transcripts: a call is every entry carrying usage - an answer, pi's own cache warming, a compaction, a branch summary
+- on every branch of the session's tree, since a call on a branch left by `/tree` was spent all the same; a cache
+write is weighted by its own kind (the one-hour cache's 2, the five-minute's 1.25, as pi's are); a request is a user
+message whose nearest message above it in the tree ended a turn. A landing's session facts find a pi session's file by
+its id; `transcript()`, which the watch's finish and the page read as Claude Code's records, stays Claude Code's.
+
+What a pi role lacks: `agents.sh --resume`, which starts it fresh (the reviewer's #30: until a resume is on the
+record); the status line and the keep-alive (Claude Code's alone); SendMessage, ListAgents,
 Monitor, the Skill tool and the other tools outside bash, edit, write and read; and any MCP tool, which the extension
 refuses as a tool it does not know. A pin older than the commit that brought `runner` refuses a config naming it.
 Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `guard.sensitive_paths` and

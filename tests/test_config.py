@@ -116,9 +116,12 @@ def test_the_sample_loads_and_its_root_is_the_config_files_project(write, tmp_pa
     (lambda c: c.pop("claude_projects"), "the sessions part is all its fields or none"),
     (lambda c: c.update(transcripts={"claude": "~/t"}), "claude_projects is transcripts' old name - give transcripts alone"),
     (lambda c: c.pop("claude_projects") and c.update(transcripts={"claude": "~/t", "gemini": "~/g"}),
-     "transcripts must give each runner of claude, pi its folder, claude's at least"),
-    (lambda c: c.pop("claude_projects") and c.update(transcripts={"pi": "~/p"}), "transcripts must give each runner"),
-    (lambda c: c.pop("claude_projects") and c.update(transcripts={"claude": ""}), "transcripts must give each runner"),
+     "transcripts gives a runner of claude, pi its folder, by the runner's name"),
+    # no default folder (notes/PLAN-PI-PIECE2.md, item 4; mishmeret-architect's condition 7): a runner a role uses
+    (lambda c: c.pop("claude_projects") and c.update(transcripts={"pi": "~/p"}),
+     "transcripts gives no folder for claude, which ex-operator runs"),
+    (lambda c: c["roles"][1].update(runner="pi"), "transcripts gives no folder for pi, which ex-builder runs"),
+    (lambda c: c.pop("claude_projects") and c.update(transcripts={"claude": ""}), "transcripts gives a runner"),
     (lambda c: c.pop("claude_projects") and c.update(transcripts="~/t"), "transcripts must be dict"),
     (lambda c: c["budget"].update(warn_percent="80"), "budget.warn_percent must be int"),
     (lambda c: c["budget"].update(warn_percent=0), "budget.warn_percent must be 1 to 100, not 0"),
@@ -201,6 +204,7 @@ def test_a_role_may_name_its_runner_and_the_shell_form_lists_the_pi_roles(write)
     cfg = sample()
     cfg["roles"][1]["runner"] = "pi"
     cfg["roles"][0]["runner"] = "claude"
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": "~/.pi/agent/sessions"}
     write(cfg)
     loaded = config.load()
     assert [r.get("runner") for r in loaded["roles"]] == ["claude", "pi", None]

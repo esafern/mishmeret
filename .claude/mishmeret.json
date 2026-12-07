@@ -20,7 +20,7 @@
   "board_port": 8451,
   "tmux_session": "mishmeret",
   "tmux_conf": "~/.tmux-agents.conf",
-  "claude_projects": "~/.claude/projects",
+  "transcripts": {"claude": "~/.claude/projects", "pi": "~/.pi/agent/sessions"},
   "agent_files": ".claude/agents/{role}.md",
   "launchd_prefix": "com.mishmeret",
   "state_dir": ".night",

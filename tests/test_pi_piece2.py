@@ -1,0 +1,132 @@
+"""A role run by pi, its reports (notes/PLAN-PI-PIECE2.md, items 1-4; mishmeret-architect's conditions 1-8 and
+mishmeret-verifier's review of the plan): the token report and the role week read pi's session files beside Claude
+Code's transcripts, the means read pi's requests, transcript() stays Claude Code's, and the config gives each used
+runner its folder. pi's file is tests/pi/session-tree.jsonl, made by hand in the format measured on this machine's
+seven (the plan's "What pi's file holds"): one call of each kind, a /tree branch left behind, three requests."""
+import json
+import os
+import shutil
+from datetime import datetime, timezone
+
+import pytest
+
+from test_pi_piece import PI_ROLE, fake_pi, load, presence, proj  # noqa: F401 (fixtures)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TREE = os.path.join(HERE, "pi", "session-tree.jsonl")
+SID = "0000test-sid"
+DAY = "2030-01-02"
+LATER = datetime(2030, 1, 3, 12, tzinfo=timezone.utc).timestamp()   # the files written after the day began
+
+# the fixture's nine calls, by hand: a1 (cacheWrite 10 of which cacheWrite1h 4), a2, w1 (cache_warm), a3, a4 (the API
+# error, all 0), x1 (another kind, no cacheWrite1h), c1 (the compaction), b1 (the branch summary), a5
+TOTALS = {"calls": 9, "inp": 10 + 1 + 2 + 5 + 0 + 1 + 100 + 20 + 3, "out": 20 + 2 + 1 + 5 + 0 + 1 + 10 + 5 + 4,
+          "cr": 100 + 3 + 50 + 5 + 0 + 1 + 0 + 0 + 5, "cw": 4, "cw5": 6 + 4 + 0 + 5 + 0 + 1 + 0 + 0 + 6}
+WEIGHTED = round(142 + 4 * 2 + 22 * 1.25 + 164 * 0.1 + 48 * 5)
+
+
+def pi_file(ru):
+    """The fixture placed in the project's pi folder, as pi names a session's file."""
+    folder = ru.pi_dir()
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, f"2030-01-02T12-00-00-000Z_{SID}.jsonl")
+    shutil.copy(TREE, path)
+    os.utime(path, (LATER, LATER))
+    return path
+
+
+def claude_transcript(proj, name, role, *records):
+    path = proj / "tx" / f"{name}.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in ({"type": "agent-name", "agentName": role}, *records)) + "\n",
+                    encoding="utf-8")
+    os.utime(path, (LATER, LATER))
+
+
+def test_every_entry_carrying_usage_is_one_call_on_every_branch(proj):
+    ru = load("role_usage")
+    role, days = ru._parse_pi(TREE)
+    d = days[datetime(2030, 1, 2, 12, tzinfo=timezone.utc).astimezone().strftime("%Y-%m-%d")]
+    assert role == PI_ROLE
+    assert d["main"] == TOTALS, d["main"]
+    assert TOTALS["inp"] == 142 and TOTALS["out"] == 48 and TOTALS["cr"] == 164 and TOTALS["cw5"] == 22
+    assert ru.weighted(d["main"]) == WEIGHTED == 434         # cw5 at 1.25: 6 x 1.25 + 4 x 2 for a1 (condition 3)
+    assert d["compactions"] == 1
+    assert d["errors"] == {"api": 1, "hook": 0, "refused": 1, "tool": 1}
+
+
+def test_claude_codes_cache_write_is_split_by_its_own_record(proj):
+    """Condition 2: ephemeral_5m as cw5, ephemeral_1h as cw; the whole as cw where the record does not split it."""
+    ru = load("role_usage")
+    ts = "2030-01-02T12:00:00.000Z"
+    call = lambda i, u: {"type": "assistant", "timestamp": ts, "message": {"id": i, "model": "m", "usage": u}}
+    claude_transcript(proj, "c1", "ex-builder",
+                      call("m1", {"input_tokens": 1, "output_tokens": 1, "cache_read_input_tokens": 0,
+                                  "cache_creation_input_tokens": 100,
+                                  "cache_creation": {"ephemeral_5m_input_tokens": 30, "ephemeral_1h_input_tokens": 70}}),
+                      call("m2", {"input_tokens": 1, "output_tokens": 1, "cache_read_input_tokens": 0,
+                                  "cache_creation_input_tokens": 50}))
+    got = ru.role_usage(DAY)["ex-builder"]["main"]
+    assert (got["cw"], got["cw5"], got["weighted"]) == (120, 30, round(2 + 120 * 2 + 30 * 1.25 + 2 * 5)), got
+
+
+def test_the_report_and_the_week_count_a_roles_pi_session_beside_its_claude_code_one(proj):
+    ru = load("role_usage")
+    pi_file(ru)
+    claude_transcript(proj, "c1", PI_ROLE, {"type": "assistant", "timestamp": "2030-01-02T13:00:00.000Z", "message": {
+        "id": "m1", "model": "m", "usage": {"input_tokens": 1000, "output_tokens": 0, "cache_read_input_tokens": 0,
+                                            "cache_creation_input_tokens": 0}}})
+    got = ru.role_usage(DAY)[PI_ROLE]
+    assert (got["sessions"], got["main"]["calls"], got["compactions"]) == (2, 10, 1), got
+    assert got["main"]["weighted"] == WEIGHTED + 1000
+    assert ru.role_week(DAY, n=1) == [(DAY, {PI_ROLE: WEIGHTED + 1000})]
+
+
+def test_the_means_join_a_roles_pi_requests_to_its_claude_code_ones(proj):
+    """Item 3 (V45 NOTE 3): pi's requests are u1, u2 (its parent a cache warming, above it a turn's end) and u4 (its
+    parent a branch summary; in file order a tool's result comes before it, so only the tree says it is a request);
+    u3, typed into a running turn, is none. Gaps 600 and 1800 s; a Claude Code request at 13:20:01 adds 2400."""
+    ru = load("role_usage")
+    pi_file(ru)
+    assert {k: round(v) for k, v in ru.request_means().items()} == {PI_ROLE: 1200}
+    claude_transcript(proj, "c1", PI_ROLE,
+                      {"type": "user", "timestamp": "2030-01-02T13:20:01.000Z", "message": {"content": "a question"}},
+                      {"type": "system", "subtype": "turn_duration", "timestamp": "2030-01-02T13:21:00.000Z"})
+    assert {k: round(v) for k, v in ru.request_means().items()} == {PI_ROLE: (600 + 1800 + 2400) // 3}
+
+
+def test_transcript_stays_claude_codes_and_a_pi_sessions_facts_are_found_by_its_own_lookup(proj, fake_pi):
+    """mishmeret-verifier's LOW 2 on the plan: last_work_end still reads a pi role's presence; session_facts finds its
+    file by the id its name ends with."""
+    ru = load("role_usage")
+    pi_file(ru)
+    presence(proj, fake_pi.pid, sid=SID, idle_min=7)
+    assert ru.transcript(SID) is None
+    end = ru.last_work_end(SID)
+    assert end is not None and 6.5 * 60 < (datetime.now(timezone.utc) - end).total_seconds() < 7.5 * 60, end
+    started = datetime(2030, 1, 2, 12, tzinfo=timezone.utc).astimezone().isoformat(timespec="seconds")
+    assert ru.session_facts(SID) == {"started": started, "nth_today": 1}
+    assert ru.session_facts("no-such-session") == {}
+
+
+def test_each_runner_has_its_own_folder_rule(proj):
+    cfg = load("config")
+    tree = "/Users/x/work/my_project.v2"
+    # pi keeps "_" and "." (session-manager.js:296); Claude Code makes every character but a letter or digit "-"
+    assert cfg.transcripts(tree, "pi") == os.path.join(str(proj / "pi"), "--Users-x-work-my_project.v2--")
+    assert cfg.transcripts(tree) == os.path.join(str(proj / "projects"), "-Users-x-work-my-project-v2")
+
+
+def test_a_project_whose_roles_all_run_pi_needs_no_claude_folder(proj, monkeypatch):
+    """Condition 9: config.py:246 required `claude`; now each used runner's folder alone."""
+    monkeypatch.delenv("MISHMERET_TRANSCRIPTS")        # the fixture's stand-in for Claude Code's folder
+    path = proj / ".claude" / "mishmeret.json"
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    for r in cfg["roles"]:
+        r["runner"] = "pi"
+    cfg["transcripts"] = {"pi": cfg["transcripts"]["pi"]}
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    ru = load("role_usage")
+    assert ru.project_dir() is None and ru.transcript("x") is None
+    pi_file(ru)
+    assert ru.role_usage(DAY)[PI_ROLE]["main"]["calls"] == 9
+    assert "MM_PROJECTS=''\n" in load("config").shell()

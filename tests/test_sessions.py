@@ -399,6 +399,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     (root / ".claude" / "agents").mkdir(parents=True)
     cfg = project_config(root)
     next(r for r in cfg["roles"] if r["name"] == "ex-builder")["runner"] = "pi"
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": str(root / "pi")}
     (root / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
     (root / ".claude" / "agents" / "ex-builder.md").write_text(
         "---\nname: ex-builder\nmodel: opus\neffort: high\ninitialPrompt: \"Read `BRIEF.md` in full: it's the brief.\"\n"

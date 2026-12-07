@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tokens per role per day, and each role's compactions (Q&A #56 ideas 3 and 4; the reviewer, 2026-10-25: "1. 2. 3. 4.
-5. go"). Read from the project's session transcripts (<claude_projects>/<the project tree's path>/*.jsonl): a transcript's
+5. go"). pi's session files are read beside them by `_parse_pi` (notes/PLAN-PI-PIECE2.md). Read from the project's
+session transcripts (<claude_projects>/<the project tree's path>/*.jsonl): a transcript's
 role is its `agent-name` record, its subagents' transcripts sit in <session>/subagents/, an API call counts once (by
 message id) on the local date of its timestamp, and a compaction is a `compact_boundary` record. `weighted` puts the
 token kinds on one scale at their relative list prices on one model - input 1, cache write 2 (one-hour cache), cache read
@@ -19,20 +20,25 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
 
-WEIGHTS = {"inp": 1, "cw": 2, "cr": 0.1, "out": 5}
+WEIGHTS = {"inp": 1, "cw": 2, "cw5": 1.25, "cr": 0.1, "out": 5}   # cw the one-hour cache's write, cw5 the five-minute's
 _CACHE = {}   # path: ((size, mtime), parsed)
 
 
 def project_dir():
     """Claude Code's transcripts folder for the project's tree (the config's root, so each worktree its own), under the
-    config's claude_projects; MISHMERET_TRANSCRIPTS names the folder itself (a test's)."""
-    return os.environ.get("MISHMERET_TRANSCRIPTS") or config.transcripts(config.root())
+    config's claude_projects; MISHMERET_TRANSCRIPTS names the folder itself (a test's). None where the config gives
+    Claude Code no folder (a project whose roles all run pi)."""
+    if os.environ.get("MISHMERET_TRANSCRIPTS"):
+        return os.environ["MISHMERET_TRANSCRIPTS"]
+    given = config.load().get("transcripts")
+    return None if given is not None and "claude" not in given else config.transcripts(config.root())
 
 
 def transcript(session_id):
     """The path of a session's transcript in this project, or None - the one place the Board finds it (girsa-verifier,
     2026-10-26, LOW 3)."""
-    path = os.path.join(project_dir(), f"{os.path.basename(str(session_id))}.jsonl") if session_id else None
+    folder = project_dir()
+    path = os.path.join(folder, f"{os.path.basename(str(session_id))}.jsonl") if session_id and folder else None
     return path if path and os.path.exists(path) else None
 
 
@@ -225,7 +231,36 @@ def last_work_end(session_id, tail=4 * 1024 * 1024):
         return None
 
 
-MEAN_FACTOR, MEAN_DAY = 1.5, 12 * 3600     # the reviewer's 150%, of the gaps under 12 hours (its working-day gaps)
+def _pi_requests(path):
+    """(role, [when]) of a pi session file's requests (notes/PLAN-PI-PIECE2.md, item 3): a user message whose nearest
+    message above it in the tree (by parentId, past the entries that are no message - a cache warming, a compaction) is
+    an assistant's that ended its turn (stopped by "stop", "aborted" or "error") or the system prompt, or that has none.
+    A user message under a tool's result was typed into a running turn: no request."""
+    role, by_id = None, {}
+    for e in _entries(path):
+        if e.get("type") == "session_info":
+            role = role or e.get("name") or None
+        by_id[e.get("id")] = e
+    whens = []
+    for e in by_id.values():
+        m = e.get("message") if isinstance(e.get("message"), dict) else {}
+        if e.get("type") != "message" or m.get("role") != "user" or not e.get("timestamp"):
+            continue
+        up, seen = by_id.get(e.get("parentId")), set()
+        while up is not None and up.get("type") != "message" and id(up) not in seen:
+            seen.add(id(up))
+            up = by_id.get(up.get("parentId"))
+        um = (up or {}).get("message") if isinstance((up or {}).get("message"), dict) else {}
+        if up is None or um.get("role") == "system" or (um.get("role") == "assistant" and
+                                                         um.get("stopReason") in ("stop", "aborted", "error")):
+            try:
+                whens.append(datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")))
+            except ValueError:
+                pass
+    return role, whens
+
+
+MEAN_FACTOR, MEAN_DAY = 1.5, 12 * 3600    # the reviewer's 150%, of the gaps under 12 hours (its working-day gaps)
 
 
 def request_means(folder=None):
@@ -234,7 +269,8 @@ def request_means(folder=None):
     notice (the reviewer's "the mean time between hist. requests to them"; measured, notes/PLAN-RELATIONSHIPS.md: 17 s
     over two projects' folders, so kept once a day, never read per pass). A role with under two gaps is left out."""
     times = {}
-    for path in glob.glob(os.path.join(folder or project_dir(), "*.jsonl")):
+    claude = folder or project_dir()
+    for path in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ()):
         role, ended = None, True
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
@@ -256,6 +292,10 @@ def request_means(folder=None):
                 if ended and role and not is_ping(text) and NOTICE not in text:
                     times.setdefault(role, []).append(datetime.fromisoformat(rec["timestamp"].replace("Z", "+00:00")))
                 ended = False
+    for path in (glob.glob(os.path.join(pi_dir(), "*.jsonl")) if folder is None and pi_dir() else ()):
+        role, ts = _pi_requests(path)
+        if role:
+            times.setdefault(role, []).extend(ts)
     means = {}
     for role, ts in times.items():
         ts.sort()
@@ -270,7 +310,69 @@ def _no_errors():
 
 
 def _blank():
-    return {"calls": 0, "inp": 0, "cw": 0, "cr": 0, "out": 0}
+    return {"calls": 0, "inp": 0, "cw": 0, "cw5": 0, "cr": 0, "out": 0}
+
+
+def _count(t, inp, cw, cw5, cr, out):
+    t["calls"] += 1
+    t["inp"] += inp
+    t["cw"] += cw
+    t["cw5"] += cw5
+    t["cr"] += cr
+    t["out"] += out
+
+
+def _day(ts):
+    """The local date of an ISO timestamp, or None."""
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d")
+    except (AttributeError, ValueError):
+        return None
+
+
+def _entries(path):
+    """A pi session file's entries (dicts), in file order; a line that does not parse is skipped."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(e, dict):
+                yield e
+
+
+def _parse_pi(path):
+    """_parse's shape for one pi session file (notes/PLAN-PI-PIECE2.md, item 1; mishmeret-architect's conditions 1, 4-6):
+    its role the `session_info` entry's name; a call every entry carrying a usage object - an assistant message's, a
+    `usage` entry's of any kind (pi's cache warming), a compaction's, a branch summary's - once per line, on every branch
+    of the tree (a call on a branch left by /tree was spent all the same); its cache write split by its own field,
+    cacheWrite1h the one-hour cache's; an API error an assistant message stopped by "error"; a tool's failure a
+    toolResult message marked isError."""
+    role, days = None, {}
+    for e in _entries(path):
+        if e.get("type") == "session_info":
+            role = role or e.get("name") or None
+            continue
+        day = _day(e.get("timestamp"))
+        if day is None:
+            continue
+        d = days.setdefault(day, {"main": _blank(), "compactions": 0, "models": {}, "errors": _no_errors()})
+        m = e.get("message") if isinstance(e.get("message"), dict) else {}
+        if e.get("type") == "compaction":
+            d["compactions"] += 1
+        if m.get("role") == "assistant" and m.get("stopReason") == "error":
+            d["errors"]["api"] += 1
+        if m.get("role") == "toolResult" and m.get("isError"):
+            d["errors"]["refused" if "refused by the role guard" in json.dumps(m.get("content")) else "tool"] += 1
+        u = m.get("usage") if e.get("type") == "message" else e.get("usage")
+        if not isinstance(u, dict):
+            continue
+        h = u.get("cacheWrite1h") or 0
+        for t in (d["main"], d["models"].setdefault(m.get("model") or e.get("model") or "?", _blank())):
+            _count(t, u.get("input") or 0, h, (u.get("cacheWrite") or 0) - h, u.get("cacheRead") or 0,
+                   u.get("output") or 0)
+    return role, days
 
 
 def _parse(path):
@@ -318,21 +420,44 @@ def _parse(path):
             if not u or m.get("id") in seen:
                 continue
             seen.add(m.get("id"))
+            # the cache write split by its own record (condition 2): the whole as the one-hour's where it is not split
+            cc = u.get("cache_creation")
+            cw, cw5 = ((cc.get("ephemeral_1h_input_tokens") or 0, cc.get("ephemeral_5m_input_tokens") or 0)
+                       if isinstance(cc, dict) else (u.get("cache_creation_input_tokens") or 0, 0))
             for t in (d["main"], d["models"].setdefault(m.get("model") or "?", _blank())):
-                t["calls"] += 1
-                t["inp"] += u.get("input_tokens") or 0
-                t["cw"] += u.get("cache_creation_input_tokens") or 0
-                t["cr"] += u.get("cache_read_input_tokens") or 0
-                t["out"] += u.get("output_tokens") or 0
+                _count(t, u.get("input_tokens") or 0, cw, cw5, u.get("cache_read_input_tokens") or 0,
+                       u.get("output_tokens") or 0)
     return role, days
 
 
-def _parsed(path):
+def _parsed(path, reader=None):
     st = os.stat(path)
     key = (st.st_size, st.st_mtime)
     if path not in _CACHE or _CACHE[path][0] != key:
-        _CACHE[path] = (key, _parse(path))
+        _CACHE[path] = (key, (reader or _parse)(path))
     return _CACHE[path][1]
+
+
+def pi_dir():
+    """pi's session folder for the project's tree (config.transcripts' pi rule), or None where the config gives pi
+    none."""
+    return config.transcripts(config.root(), "pi") if "pi" in config.load().get("transcripts", {}) else None
+
+
+def _pi_file(session_id):
+    """A pi session's file in this project, by its id (a pi file's name ends with it), or None."""
+    folder = pi_dir()
+    if not (folder and session_id):
+        return None
+    found = glob.glob(os.path.join(folder, f"*_{glob.escape(os.path.basename(str(session_id)))}.jsonl"))
+    return found[0] if found else None
+
+
+def _sessions():
+    """[(path, reader)] of the project's session files: Claude Code's transcripts and pi's session files."""
+    pi, claude = pi_dir(), project_dir()
+    return ([(p, _parse) for p in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ())] +
+            [(p, _parse_pi) for p in (glob.glob(os.path.join(pi, "*.jsonl")) if pi else ())])
 
 
 def weighted(t):
@@ -349,10 +474,10 @@ def role_usage(day=None):
     day = day or datetime.now().strftime("%Y-%m-%d")
     since = datetime.strptime(day, "%Y-%m-%d").timestamp()
     out = {}
-    for path in glob.glob(os.path.join(project_dir(), "*.jsonl")):
+    for path, reader in _sessions():
         if os.path.getmtime(path) < since:
             continue
-        role, days = _parsed(path)
+        role, days = _parsed(path, reader)
         subs = [_parsed(p)[1].get(day) for p in glob.glob(os.path.join(path[:-6], "subagents", "*.jsonl"))
                 if os.path.getmtime(p) >= since]
         mine = days.get(day)
@@ -394,20 +519,24 @@ def _start(path, lines=400):
 def session_facts(session_id):
     """For a landing (the reviewer, 2026-10-25: "include session length alongside completion time - and number of
     sessions today - we run through multiple builders against one architect"): {"started": ISO, "nth_today": n} - when
-    the session began, and which of its role's sessions begun that day it was - or {} when its transcript is not found."""
-    path = transcript(session_id)
+    the session began, and which of its role's sessions begun that day it was - or {} when its transcript is not found.
+    A pi session's file is found by its own lookup: transcript() stays Claude Code's (mishmeret-verifier's LOW 2 on
+    notes/PLAN-PI-PIECE2.md - its readers parse what it returns as Claude Code's records)."""
+    path, reader = transcript(session_id), _parse
+    if not path:
+        path, reader = _pi_file(session_id), _parse_pi
     if not path:
         return {}
-    role, start = _parsed(path)[0], _start(path)
+    role, start = _parsed(path, reader)[0], _start(path)
     if not start:
         return {}
     day0 = start.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
     starts = [start]
-    for p in glob.glob(os.path.join(project_dir(), "*.jsonl")):
+    for p, how in _sessions():
         if p == path or os.path.getmtime(p) < day0:      # a file last written before that day began none of its sessions
             continue
         s = _start(p)
-        if s and s.date() == start.date() and _parsed(p)[0] == role:
+        if s and s.date() == start.date() and _parsed(p, how)[0] == role:
             starts.append(s)
     return {"started": start.isoformat(timespec="seconds"), "nth_today": sorted(starts).index(start) + 1}
 
@@ -441,7 +570,7 @@ def main(argv=None):
     for role, r in rows:
         m = r["main"]
         subs = ", ".join(f"{k}: {t['weighted']:,}" for k, t in sorted(r["sub"].items()))
-        print(f"{role:24} {r['sessions']:>8} {m['calls']:>6} {m['weighted']:>12,} {m['cw']:>12,} {m['cr']:>12,} "
+        print(f"{role:24} {r['sessions']:>8} {m['calls']:>6} {m['weighted']:>12,} {m['cw'] + m['cw5']:>12,} {m['cr']:>12,} "
               f"{m['out']:>9,} {r['compactions']:>11}  {subs}")
 
 

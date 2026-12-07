@@ -119,3 +119,20 @@ The suite, then each mutation RED. The case, by mishmeret-verifier after the pin
 shows mishmeret-architect's pi calls (its file's own totals, read by hand); its idle limit reads its pi requests once
 the means are written again (means.json, kept once a day at 06:00, or recomputed by hand for the check - NOTE 4); and,
 if item 5 is built, `agents.sh --resume` resumes its last pi session with its context.
+
+## As built
+
+- ITEM 5 IS OUT: the reviewer's Board #30, B ("Leave it"). README says a pi role's `--resume` starts it fresh.
+- THE CONFIG MOVES IN THIS PIECE, not at the pin (condition 8's timing): `.claude/mishmeret.json` is tracked, and the
+  suite loads it (test_own_project.py), so the new reader refused it here while it gave pi no folder. Its
+  `claude_projects` becomes `transcripts` {claude, pi}; the pins 8334e4a and b7dd451 load the new form (their
+  `transcripts` takes a subset of RUNNERS with `claude`).
+- A PROJECT WITH NO CLAUDE CODE FOLDER: `role_usage.project_dir()` is None there, and its readers - transcript(), the
+  report, the means, keepalive_due's last_call (now through transcript()), role_sessions' latest sessions - find none
+  rather than a folder of the working directory; the shell's MM_PROJECTS is "".
+- CONDITION 2 MEASURED: in this project's Claude Code transcripts, 22,283 lines carry `cache_creation`; in each its two
+  fields sum to `cache_creation_input_tokens`, and the five-minute share is 0 in all.
+- THE READERS ON THE RECORD: `_parse_pi` and `_pi_requests` over the seven files (12:41) count 1,919 calls and 176
+  requests; a separate count by file order gives the same two numbers.
+- Tests: `tests/test_pi_piece2.py` (7), `tests/pi/session-tree.jsonl`; the fixtures of test_pi_piece.py,
+  test_sessions.py and test_config.py give pi its folder. `notes/pi-piece2/mutations.json`: 17 rows, each RED.
