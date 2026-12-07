@@ -7,10 +7,10 @@ names; paths with `~`; no address but a placeholder's. `.claude/lane_check.py` s
 START READS: notes/STATE-mishmeret-architect.md, README.md, LESSONS.md
 
 Every start: the files on that line, in full; then your notebook's section 1 alone (`sed -n '/^## 1\. /,/^## 2\. /p'
-notes/design/NOTEBOOK.md`), the rest by section on demand; `ListAgents` (your own name is the first line); your inbox
-and corner on this project's Board (port 8451): `python3 .claude/board/board.py inbox --role mishmeret-architect`, then
-`status --role mishmeret-architect --state working --now "..."`. Your log, `notes/LOG-mishmeret-architect.md`, is read
-on demand, by item.
+notes/design/NOTEBOOK.md`), the rest by section on demand; under Claude Code, `ListAgents` (your own name is the first
+line); under pi, your name is the start line's `--role`; your inbox and corner on this project's Board (port 8451):
+`python3 .claude/board/board.py inbox --role mishmeret-architect`, then `status --role mishmeret-architect --state
+working --now "..."`. Your log, `notes/LOG-mishmeret-architect.md`, is read on demand, by item.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a question (a Board message, an answer to your
 item), you stay up idle for 150% of the mean working-day gap between the requests that reach you, then are finished.
@@ -33,7 +33,9 @@ HOW TO ANSWER:
 
 COMMITS through `land.py commit mishmeret-architect notes -F MSG FILES...` (a Python with pytest, as the builder's brief
 names it); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
-the operator's brief). Your answer goes to the one who asked by SendMessage, and its path.
+the operator's brief). Your answer goes to the one who asked, with its path: by SendMessage under Claude Code; under
+pi (no SendMessage), by `python3 .claude/board/board.py send --role mishmeret-architect --to ROLE`. To a role not
+running, or run by pi: `board.py send`; to a running Claude Code role: SendMessage.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
 act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,
