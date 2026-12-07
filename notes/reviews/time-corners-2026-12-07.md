@@ -174,3 +174,28 @@ Seen live once the pin landed (log V66-V67):
     board.py directly.
   - The cost: a role that follows the hint at a landing gets an error, and a turn to find the right command. Nothing
     is written wrongly.
+
+## The round on LOW 1 (`builder-corner-hint` 848c9b8), once
+
+One commit on main 24a6260. Its code is land.py's `board()`, 11 lines.
+- For the in-process call, `MISHMERET_AS` is set to `.claude/board/board.py`, beside the stand-in that ran.
+- A `finally` restores it, so a fault or a SystemExit restores it too. Unset stays unset.
+- board.py reads `MISHMERET_AS` inside its functions (lines 206, 1276), never at import, so the set takes effect at
+  every call.
+
+Run on a copy (`git archive 848c9b8`):
+- The suite, with the builder's line: 334 passed in 191.94 s, rc 0.
+- t21 and t22 (notes/time-corners/mutations-v67.json), run alone by mutate.py over the new test: the baseline passed,
+  and each is RED.
+- The case: `land.board(None, "corner", "--role", "mishmeret-verifier", "--since", <now>)`, in one process with
+  `MISHMERET_AS=.claude/land.py` as the shim sets it, the live config, and this role's corner set before `<now>`.
+  - At 848c9b8 the hint is `python3 .claude/board/board.py status --role mishmeret-verifier ...`.
+  - At the landed 6db90fa it is `python3 .claude/land.py status ...`: the bug, shown again on the same input.
+  - In both, `MISHMERET_AS` reads `.claude/land.py` after the call, and board.jsonl is 365,703 bytes before and after.
+  - `.claude/board/board.py` exists in the main clone and in this role's worktree.
+- The builder's limit (a project whose Board stand-in is elsewhere): the first project's main tree tracks no
+  `.claude/mishmeret.json`, `.claude/land.py` or `.claude/board/` (`git ls-files .claude`), so no shim-run land.py
+  there names anything today.
+
+**Round's verdict: VERIFIED, LANDED-READY** at 848c9b8 (`git rev-parse` 848c9b8356ba). LOW 1 is closed by it. NOTE 1
+stays open, as the As built says.

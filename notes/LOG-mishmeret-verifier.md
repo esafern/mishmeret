@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V68.** 2026-12-07 20:08 - the round on V67 LOW 1, once (`builder-corner-hint` 848c9b8): VERIFIED, LANDED-READY
+  (notes/reviews/time-corners-2026-12-07.md, "The round on LOW 1").
+  - The suite on a copy: 334 passed, rc 0. t21 and t22: each RED.
+  - The case: land.board's in-process call with `MISHMERET_AS=.claude/land.py`, as the shim sets it. At 848c9b8 the
+    hint names `.claude/board/board.py`; at the landed 6db90fa, `.claude/land.py`. MISHMERET_AS is restored after the
+    call, and board.jsonl is unchanged.
+  - The first project's main tree tracks no shim-run land.py, so the builder's stated limit has no case today.
+  - NOTE 1 stays open.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V67.** 2026-12-07 19:57 - LOW 1 on the landed #68, #70 and #74 (notes/reviews/time-corners-2026-12-07.md, "After
   the landing"). At a landing, the corner reminder names `python3 .claude/land.py status ...`, which gives rc 2.
   board.py takes the name from `MISHMERET_AS`, which the shim sets to the stand-in that ran: land.py.
