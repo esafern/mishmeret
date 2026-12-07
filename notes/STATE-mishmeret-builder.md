@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 885d3bf)
+## Built, on main (main 8c009b0)
 
 - To 2026-12-03: the log's M01-M39 (mishmeret-review part 2 DONE when Girsa's pin passes it).
 - THE CHECK WRAPPER (notes/PLAN-CHECK-WRAPPER.md; M40-M41, M43): LANDED 0d0fe56..0478db2. DONE when Girsa's pin
@@ -18,13 +18,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - THE PUSH HOLE (message #67, done; notes/PLAN-GUARD-WRAPPERS.md): one WRAP list before git, tmux, pkill, wezterm
   and a piped check; V55's round (MEDIUM 1, a parse doubling per repeat) VERIFIED, LANDED ed65f55..885d3bf, gate 323.
   Told mishmeret-operator, for girsa-operator too (Girsa's pin 93798aa has the hole). Open: V55 NOTE 3's wrappers.
+- THE TIME, THE CORNER AND THE FINISH (#68, #70 done, #74; notes/PLAN-TIME-AND-CORNERS.md; M45): VERIFIED (605aacd),
+  LANDED 605aacde..8c009b08, gate 333. Told mishmeret-operator (pin, Board restart, Girsa). Open: NOTE 1, a prompt's
+  line does not restart the 10 minutes; live runs unmeasured; item 7's week-after measure (about 2026-12-14).
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
-- THE TIME, THE CORNER AND THE FINISH (messages #68, #70, #74; notes/PLAN-TIME-AND-CORNERS.md; M45),
-  `builder-time-corners`: BUILT 3636d6f..3c2ddc4, VERIFIED (605aacd); landing. Open: NOTE 1, a prompt's line does
-  not restart the 10 minutes (one extra line per prompt; its fix a round).
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
