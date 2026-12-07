@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V66.** 2026-12-07 19:56 - the pin move to 6db90fa, landed (R7): 20fcec9 on main, told by mishmeret-operator. It
+  equals 148898f, checked in V65, in .claude/, .pins/, mishmeret/, tests/ and README (`git diff`, empty). The Board's
+  server (pid 26538) answers /api/board with 200.
+  - Live in this session, after the landing: the operator's message came with the UserPromptSubmit context "Now:
+    2026-12-07 19:56", and the first tool call after it brought the PostToolUse context "Now: 2026-12-07 19:56".
+  - So the line reaches a live Claude Code session at a prompt and at a tool call, and NOTE 1's repeat shows live.
+  - Not yet seen: the line in a pi session; the architect's next start loads the new extension.
+  Told mishmeret-operator by SendMessage.
+
 - **V65.** 2026-12-07 19:48 - mishmeret-operator's message #78: Mishmeret's own pin 885d3bf -> 6db90fa
   (`own-pin-6db90fa` 148898f, on the reviewer's "Move it now"): READY TO LAND. Checked on copies:
   - The branch changes `mishmeret_commit` alone. 6db90fa is main and origin/main. Its `.claude/`, `mishmeret/`,
