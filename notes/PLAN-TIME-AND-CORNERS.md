@@ -1,11 +1,14 @@
-# Plan: the time and the corner at their source (messages #68 and #70)
+# Plan: the time, the corner and the finish's summary (messages #68, #70 and #74)
 
 mishmeret-operator's message #68, the reviewer's order in the operator's pane (2026-12-07): "we regularly bump up
 against the guard for estimating time in notes... how can we avoid the re-work? guards are meant to be backstops, not
 primary gates", then "yes go" to the operator's two parts. Its message #70, on the reviewer's "doc the gap ask for a
 plan. it is import[ant] the roles report themselves b/c only they have first-hand knowledge"
 (notes/GAP-BOARD-CORNERS-2026-12-07.md), "planned and built together" with #68. Both are one failure: a rule that holds
-only if the session notices, at the moment, that it applies.
+only if the session notices, at the moment, that it applies. Its message #74, on the reviewer's "when I run finish or
+f+e the session prints a summary message and then clears and exits. add a delay - config, start with 2 min - so I can
+read the summ. also, append the full summary to a role history file and add a link to the short summ on the board",
+then "do the same for pi"; its turn "With #68 + #70".
 
 ## The case
 
@@ -29,6 +32,14 @@ THE CORNER. How old a role's corner was at the moments it should have been curre
 Girsa's briefs name the moments (girsa-operator's: "after EVERY landing checked, finding sent or task finished";
 each role's "A WAIT IS NOT IDLE ... `--state waiting-agent --waiting-for <role>`"); Mishmeret's four ask once, at the
 start. Girsa's record shows the named moments work, unprompted, most of the time - and still 11% over two hours.
+
+THE FINISH'S SUMMARY. A finish today: the session's last message ends with its closing sentence; the Stop hook
+(finish_hook.py; a pi role's through pi_guard.ts, which runs the same hooks) starts `agents.sh --next`, which waits 2 s
+and types /clear (a pi role: its extension closes it). The message is gone from the pane. The Board keeps only the
+short summary the session wrote itself (`board.py finished`). On the record: Mishmeret 22 finishes over 7 days (3.1 a
+day, 8 at most), Girsa 442 over 34 (13.0, 31 at most); the Board's summaries a median 1,069 and 1,665 characters; the
+closing messages themselves (Claude Code's transcripts, ending "ready to clear." or "ready to clear and exit.") a
+median 1,910 bytes on Mishmeret's 35 and 2,762 on Girsa's 606, the 90th percentile 2,883 and 3,680, the largest 6,017.
 
 ## What changes
 
@@ -56,21 +67,40 @@ THE CORNER (#70) - the role writes its own corner; nothing writes it for the rol
 6. THE PAGE shows each corner's age beside its line, so an old line reads as old.
 7. THE MEASURE, the table above again a week after it lands, and the Board's time refusals (#68's: "near zero").
 
+THE FINISH'S SUMMARY (#74) - both runners, since both finish through `agents.sh --next`.
+8. THE PAUSE: `--next` waits `sessions.finish_pause` seconds (a config field, 120 when absent) after the night-run
+   check and before /clear (a pi role: before its extension's close). It reads the prompt each second meanwhile:
+   words typed there stand it down, as words before /clear do now (said, its Board row "words") - so typing in the
+   pane holds it open. No key ends the pause early: none is readable without typing into the prompt. 0 is no pause.
+9. NOT AT NIGHT: the night run closes a finished session itself (agents-morning.sh's close_in), and `--next` stands
+   down while one is going - no one reads the pane then, so no pause there. The watch's finish (/done-and-out typed)
+   ends in the session's own Stop hook, so it pauses like any finish by day.
+10. THE PANE WAITS: the role's restart in that pane comes after the pause (its start_bounded ten minutes count from
+   the start, so they are not touched); no other role's pane waits.
+11. THE HISTORY: finish_hook.py appends the closing message, whole, to `<state_dir>/history/<role>.md` under a
+   heading of its session and the date - not committed (a hook commits nothing, and main is the operator's), one
+   file per role. Size: about 2-4 KB a finish, at Girsa's rate about 36 KB a day for the project, some 13 MB a year;
+   no rotation in this piece. The Board's finished row carries the heading's anchor, and the page's Finished
+   sessions list and the corner's "Just finished" link the short summary to it (a route of the Board's server that
+   shows that section of the file).
+
 ## Questions for the reviewer (on the Board)
 
-- Q1, part 2's PostToolUse line: (A) at most one per 10 minutes, about 0.03-0.06% (recommended); (B) after every tool
-  call, about 1%; (C) none - the prompt's line alone.
-- Q2, the briefs and logs are each role's own lane: the builder changes all four briefs, the log heads and the
-  skills in this piece (on the reviewer's word, given with --because), or each role its own?
+- Q1 (Board #32), part 2's PostToolUse line: (A) at most one per 10 minutes, about 0.03-0.06% (recommended); (B)
+  after every tool call, about 1%; (C) none - the prompt's line alone.
+- Q2 (Board #33), the briefs and logs are each role's own lane: the builder changes all four briefs, the log heads
+  and the skills in this piece (on the reviewer's word, given with --because), or each role its own?
 
 ## Not in this piece
 
 - Writing a corner for a role (from its landing or its message): the reviewer's rule, the role's words.
 - Girsa's briefs and logs: its own roles', at its pin's move; its corners are told through girsa-operator.
+- The history file's rotation or trimming; a history for a session that ends without its closing sentence.
 
 ## Files
 
 - `mishmeret/board_hook.py` (it runs already at UserPromptSubmit and at PostToolUse for every tool: no settings
   change), `mishmeret/pi_guard.ts` if pi's PostToolUse needs it, `mishmeret/land.py`, `mishmeret/board.py`,
-  `mishmeret/board_server.py`; the four briefs, the logs' heads, mishmeret-review's and
+  `mishmeret/board_server.py`, `mishmeret/agents.sh` (the pause), `mishmeret/finish_hook.py` (the history),
+  `mishmeret/config.py` (`sessions.finish_pause`); the four briefs, the logs' heads, mishmeret-review's and
   mishmeret-landing's SKILL.md, README.md; tests in tests/test_board.py and tests/test_sessions.py; this plan.
