@@ -282,6 +282,17 @@ def test_a_pi_roles_message_rings_an_idle_claude_code_role_and_two_claude_code_r
     assert bd.rings(live=[dict(claude, status="busy")]) == []
 
 
+def test_send_asks_for_sendmessage_only_between_two_claude_code_roles(proj, capsys):
+    """mishmeret-verifier's LOW 1 on the live case: pi has no SendMessage, so a message from or to a pi role is told
+    the ring carries it."""
+    bd = load("board")
+    for sender, to, said in (("ex-builder", "ex-operator", True), ("ex-builder", PI_ROLE, False),
+                             (PI_ROLE, "ex-operator", False)):
+        assert bd.main(["send", "--role", sender, "--to", to, "--text", "hi"]) == 0
+        out = capsys.readouterr().out
+        assert ("as well, headed" in out) == said and ("run by pi: send nothing more" in out) != said, out
+
+
 # 4. THE VERBS' pi FORM (item 4; condition 4; the review's LOW 1)
 
 def test_one_request_at_a_time_a_second_writer_waits_and_never_replaces_the_first(proj, fake_pi):

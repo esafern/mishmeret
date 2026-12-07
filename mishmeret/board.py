@@ -46,7 +46,8 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # a follow-up to Q&A #N: the reviewer's next question on it, or more answer
     python3 board.py send --role ROLE --to ROLE (--text "..." | --text-file F)
                                        # a message to another role, kept until it is acted on; then send it to the
-                                       # role's session as well, headed with its number (the doorbell)
+                                       # role's session as well, headed with its number (the doorbell); from or to
+                                       # a role run by pi, the watch's ring is the doorbell
     python3 board.py inbox --role ROLE # the messages to ROLE not yet acted on - read at a role's start
     python3 board.py done N [N ...] --role ROLE    # messages acted on, marked by their receiver
 Needs only Python's standard library."""
@@ -1382,9 +1383,13 @@ def main(argv=None):
                       f"{m['to']}'s session as well, headed \"message #{m['msg']} on {args.to.split('/')[0]}'s Board\"; "
                       f"{m['to']} marks it done there")
             else:
-                print(f"message #{m['msg']} to {m['to']} kept on the Board - now send it to {m['to']}'s session as "
-                      f"well, headed \"message #{m['msg']}\"; {m['to']} marks it done: python3 {me} done {m['msg']} "
-                      f"--role {m['to']}")
+                pi = pi_roles() & {args.role, m["to"]}
+                # pi has no SendMessage: the watch's ring is the doorbell when either end runs pi (conditions 15-19)
+                then = (f"{' and '.join(sorted(pi))} run by pi: send nothing more - the watch rings it into "
+                        f"{m['to']}'s session when idle, or starts {m['to']} by it") if pi else \
+                    f"now send it to {m['to']}'s session as well, headed \"message #{m['msg']}\""
+                print(f"message #{m['msg']} to {m['to']} kept on the Board - {then}; {m['to']} marks it done: "
+                      f"python3 {me} done {m['msg']} --role {m['to']}")
         elif args.cmd == "inbox":
             _check_role(args.role)
             open_ = unacted(args.role)

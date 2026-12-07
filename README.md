@@ -499,7 +499,7 @@ ON CALL LIKE A CLAUDE CODE ROLE (notes/PLAN-PI-FIRST-CLASS.md, piece 1). The ext
 from its `.claude/settings.json` on pi's matching events - SessionStart, UserPromptSubmit, PostToolUse (by its
 matcher), Stop and SessionEnd, with Claude Code's fields and the last assistant message - so the Board records the
 session, the draft check runs, and a hook's added context reaches the model. It writes `<state_dir>/pi-sessions/
-<role>.json` while the session runs (its pid, session, busy or idle, its last line, its context) and removes it at
+<role>.json` (making the folder) while the session runs (its pid, session, busy or idle, its last line, its context) and removes it at
 the end; `role_sessions.running()` reads it beside `claude agents`, taking only a live pi process started before the
 file was written, so the Board, the page, the watch and the night run see a pi role as they see any other. Nothing is
 typed into a pi role's pane: a script writes a request (`close`, or a command) to `<role>.request`, one at a time, and
@@ -507,7 +507,7 @@ the extension answers it once - sent when the session is idle with an empty edit
 and the script acts on that answer as on words in Claude Code's prompt. A clear is a close and a fresh start: pi's
 `/new` cannot be sent from a script (measured). A running role is told of a Board message or answer SendMessage
 cannot carry (one whose sender or receiver runs pi) by the watch's ring, once, in words that name the watch, never
-the reviewer. `claude update` runs only when some role is run by Claude Code.
+the reviewer; `board.py send` tells such a message's sender so. `claude update` runs only when some role is run by Claude Code.
 
 What a pi role lacks: the token report and the means (it is absent from them), and `agents.sh --resume`, which
 starts it fresh - the next piece; the status line and the keep-alive (Claude Code's alone); SendMessage, ListAgents,

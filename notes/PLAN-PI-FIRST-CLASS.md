@@ -182,6 +182,11 @@ pi's version read by the extension; the presence under `/tree` and a fork (piece
   ready check too, and the morning's "Type /clear and /exit" said only of Claude Code; NOTE 3, setup_project.py's
   pi line from pi_start.parts (the project's own skills and --presence), a relative state_dir taken from the tree
   given. NIT 1 has no test; NOTE 3's setup side is checked by its source text, its parts() by a test.
+- THE CASE'S ROUND on mishmeret-verifier's live case (the log's V46): HIGH 1, the extension makes its presence folder
+  (every test had made it first, so a project's first pi start wrote no presence); its test starts with the folder
+  and its parent missing. LOW 1, `board.py send` tells a sender to use SendMessage as well only when neither end runs pi;
+  the ring carries the rest. NOTE 1 (the agent file's front matter in pi's system prompt) left as built: pi reads the
+  file whole, and stripping it needs a copy or the body on the start line.
 - `README.md` ("A role run by pi").
 
 ## Tests and the case

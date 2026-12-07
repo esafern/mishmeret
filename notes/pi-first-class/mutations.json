@@ -34,5 +34,7 @@
  ["p33-any-id-a-file-name", "    if (typeof r?.id !== \"string\" || !/^[\\w.-]{1,64}$/.test(r.id)) { try { unlinkSync(req); } catch {} return; }", "", "mishmeret/pi_guard.ts"],
  ["p34-rung-in-any-session", "                and e.get(\"session\") == sid}", "                and True}", "mishmeret/board.py"],
  ["p35-the-ring-row-a-mark-again", "    after = last_start is None\n    for e in events:", "    marks = [i for i, e in enumerate(events) if e is last_start or (e.get(\"type\") == \"ring\" and e.get(\"role\") == role)]\n    after = last_start is None or bool(marks)\n    for e in events[marks[-1] + 1 if marks else 0:]:", "mishmeret/board.py"],
- ["p36-presence-not-from-the-tree", "    presence = os.path.join(root, os.path.expanduser(sd), \"pi-sessions\") if sd else None", "    presence = os.path.join(os.path.expanduser(sd), \"pi-sessions\") if sd else None", "mishmeret/pi_start.py"]
+ ["p36-presence-not-from-the-tree", "    presence = os.path.join(root, os.path.expanduser(sd), \"pi-sessions\") if sd else None", "    presence = os.path.join(os.path.expanduser(sd), \"pi-sessions\") if sd else None", "mishmeret/pi_start.py"],
+ ["p37-presence-folder-not-made", "      mkdirSync(dir(), { recursive: true });", "", "mishmeret/pi_guard.ts"],
+ ["p38-send-asks-sendmessage-of-pi", "                pi = pi_roles() & {args.role, m[\"to\"]}", "                pi = set()", "mishmeret/board.py"]
 ]

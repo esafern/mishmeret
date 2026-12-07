@@ -152,14 +152,14 @@ if ev["hook_event_name"] == "PostToolUse":
 
 def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(tmp_path):
     proj = project(tmp_path / "proj")
-    rec, log, there = tmp_path / "record.py", tmp_path / "events.jsonl", tmp_path / "pi-sessions"
+    # the presence folder and its parent missing at the start, as a project's first pi start finds them (the live case's HIGH 1)
+    rec, log, there = tmp_path / "record.py", tmp_path / "events.jsonl", tmp_path / ".night" / "pi-sessions"
     rec.write_text(RECORD % str(log), encoding="utf-8")
     hook = lambda: [{"hooks": [{"type": "command", "command": f"{sys.executable} {rec}"}]}]
     hooks = {ev: hook() for ev in ("SessionStart", "UserPromptSubmit", "Stop", "SessionEnd")}
     hooks["PostToolUse"] = [{"matcher": "Bash", "hooks": hook()[0]["hooks"]}, {"matcher": "Write", "hooks": [
         {"type": "command", "command": "echo never >> " + str(tmp_path / "unmatched")}]}]
     (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
-    there.mkdir()
     me, req = there / "ex-builder.json", there / "ex-builder.request"
     ask = lambda rid, sid: ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], "
                             f"\"kind\": \"command\", \"text\": \"hi\"}}, open(sys.argv[3], \"w\"))' {rid} {sid} {req}; "

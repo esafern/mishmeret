@@ -36,7 +36,7 @@
 //   when idle with nothing in the editor (a command sent as typed, a prompt template expanded; a close by
 //   ctx.shutdown()), else "busy" or "words", or "stale" for another session's. Never held: the scripts decide when.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createBashTool } from "@earendil-works/pi-coding-agent";
 
@@ -174,6 +174,7 @@ export default function (pi: any) {
     if (!dir() || !role()) return;
     try {
       const line = last.split("\n").filter((l) => l.trim()).pop() ?? "";
+      mkdirSync(dir(), { recursive: true });   // the writer makes its folder: nothing else does before a role is seen
       writeWhole(presence(), { role: role(), pid: process.pid, sessionId: sid, file, status, idleSince, last: line,
                                context: ctx?.getContextUsage?.()?.tokens ?? null, started, updated: Date.now() });
     } catch {}
