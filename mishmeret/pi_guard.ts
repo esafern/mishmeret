@@ -24,8 +24,8 @@
 //   source pi's reason, `new` as Claude Code's `clear`; its runner "pi <version>"), SessionEnd at `session_shutdown`
 //   and Stop at `agent_settled` - never at `turn_end` or `agent_end`, which come before more work - each with the last
 //   message `agent_end` carried. Each runs with the role's two variables and CLAUDE_PROJECT_DIR over pi's own
-//   environment (its MISHMERET_WOKEN, its pane's TMUX_PANE). A hook's additionalContext (the Board's budget notice) is
-//   added to the tool result the model reads. The extension judges nothing a hook says: the closing sentence is
+//   environment (its MISHMERET_WOKEN, its pane's TMUX_PANE). A hook's additionalContext (the Board's budget notice, the time
+//   line) is added to the tool result the model reads, and a prompt's is handed in at `before_agent_start`. The extension judges nothing a hook says: the closing sentence is
 //   role_usage.closing's alone (condition 3).
 // - ITS PRESENCE (`--presence DIR`, agents.sh's state folder; condition 1): DIR/<role>.json - pid, session id and file,
 //   busy from `agent_start`, idle from `agent_settled` and since when, the last message's last line, the context's
@@ -209,8 +209,19 @@ export default function (pi: any) {
     run("SessionStart", { source: event.reason === "new" ? "clear" : event.reason, runner: `pi ${VERSION}` });
     if (dir() && role()) timer = setInterval(take, TICK);
   });
+  // A PROMPT'S HOOK TEXT REACHES THE MODEL (notes/PLAN-TIME-AND-CORNERS.md, item 2; mishmeret-verifier's V60 MEDIUM
+  // 1): what UserPromptSubmit says (the time line, the budget notice) was dropped here. Kept at `input`, it is handed
+  // in at `before_agent_start` - the run that prompt starts - as the extension's own message, which convertToLlm gives
+  // the model as a user message (pi 1.8.0, core/messages.js), not shown in the pane.
+  let promptSaid: string[] = [];
   pi.on("input", (event: any) => {
-    run("UserPromptSubmit", { prompt: event.text ?? "" });
+    promptSaid = run("UserPromptSubmit", { prompt: event.text ?? "" });
+  });
+  pi.on("before_agent_start", (event: any) => {
+    const said = promptSaid;
+    promptSaid = [];
+    if (event?.messageType !== "user" || !said.length) return;
+    return { message: { customType: "mishmeret-hook", content: said.join("\n"), display: false } };
   });
   pi.on("agent_start", (_event: any, ctx: any) => { status = "busy"; present(ctx); });
   pi.on("agent_end", (event: any) => { last = lastText(event.messages) || last; });

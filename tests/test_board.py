@@ -2001,3 +2001,38 @@ def test_the_refusals_are_counted_per_role_today_and_over_seven_days(tmp_path, m
     assert board.refusal_counts(events, now) == {"ex-builder": (2, 5, "main-tree"), None: (1, 1, "untagged")}
     import board_server as bs
     assert "${refused(r.refused)}" in bs.PAGE and "refused_no_role" in bs.PAGE and "refused today" in bs.PAGE
+
+
+def test_each_prompt_and_at_most_one_tool_call_in_ten_minutes_is_told_the_time(tmp_path, monkeypatch):
+    """Message #68 (the reviewer: "guards are meant to be backstops, not primary gates"), Board #32 A;
+    notes/PLAN-TIME-AND-CORNERS.md, item 2: a session has no clock, so the hook hands it one - at each prompt, and after
+    a tool call when ten minutes have passed since the session's last line. Run as the hook, with the budget notice
+    beside it in one additionalContext. Placeholder board."""
+    import subprocess
+    import time as _time
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    env = dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path / "board"))
+
+    def said(event, sid="s1", **more):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, text=True, capture_output=True,
+                             input=json.dumps(dict(hook_event_name=event, session_id=sid, **more)))
+        assert out.returncode == 0, out.stderr
+        return json.loads(out.stdout)["hookSpecificOutput"]["additionalContext"] if out.stdout.strip() else None
+    now = _time.strftime("%Y-%m-%d %H:", _time.localtime())
+    assert (said("UserPromptSubmit") or "").startswith("Now: " + now[:11])
+    assert (said("UserPromptSubmit") or "").startswith("Now: "), "every prompt"
+    first = said("PostToolUse", tool_name="Bash")
+    assert first and first.startswith("Now: "), first
+    assert said("PostToolUse", tool_name="Bash") is None, "not again within ten minutes"
+    assert said("PostToolUse", sid="s2", tool_name="Bash"), "another session's own ten minutes"
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("board_hook", os.path.join(PKG, "board_hook.py"))
+    bh = importlib.util.module_from_spec(spec)
+    monkeypatch.syspath_prepend(PKG)
+    spec.loader.exec_module(bh)
+    rec = bh.board.session_record("s1")
+    assert bh.now_line("s1", "PostToolUse", rec, now=rec["now_said"] + bh.NOW_EVERY - 1) is None
+    assert bh.now_line("s1", "PostToolUse", rec, now=rec["now_said"] + bh.NOW_EVERY), "ten minutes on, again"
+    bh.board.record_usage({"five_hour": {"used_percentage": 90, "resets_at": int(_time.time()) + 3600}})
+    both = said("UserPromptSubmit", sid="s3")
+    assert both.startswith("Now: ") and "5-hour window is at 90%" in both.split("\n", 1)[1], both

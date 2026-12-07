@@ -187,3 +187,26 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     assert prompt["prompt"] == "go" and (post["tool_name"], post["tool_input"]["command"]) == ("Bash", f"cat {me}")
     assert stop["last_assistant_message"] == "done" and end["last_assistant_message"] == "done", (stop, end)
     assert not (tmp_path / "unmatched").exists() and not me.exists() and not req.exists()   # removed at its end
+
+
+def test_a_prompts_hook_text_reaches_the_pi_model(tmp_path):
+    """notes/PLAN-TIME-AND-CORNERS.md, item 2 (mishmeret-verifier's V60 MEDIUM 1): what UserPromptSubmit says - the time
+    line, the budget notice - was dropped under pi. Now it is in the first request pi sends, after the prompt, as a
+    user message; not when the hook says nothing."""
+    proj = project(tmp_path / "proj")
+    said = tmp_path / "said.py"
+    said.write_text("import json, sys\nev = json.loads(sys.stdin.read())\n"
+                    "if ev['hook_event_name'] == 'UserPromptSubmit':\n"
+                    "    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', "
+                    "'additionalContext': 'Now: 2030-01-01 09:00'}}))\n", encoding="utf-8")
+    settings = tmp_path / "proj" / ".claude" / "settings.json"
+    settings.write_text(json.dumps({"hooks": {"UserPromptSubmit": [{"hooks": [
+        {"type": "command", "command": f"{sys.executable} {said}"}]}]}}), encoding="utf-8")
+    body = json.loads(pi_run(tmp_path, proj, [], first_body=True))
+    users = [m for m in body["messages"] if m.get("role") == "user"]
+    texts = [m["content"] if isinstance(m["content"], str) else " ".join(c.get("text", "") for c in m["content"])
+             for m in users]
+    assert texts[-2:] == ["go", "Now: 2030-01-01 09:00"], texts
+    settings.write_text(json.dumps({"hooks": {}}), encoding="utf-8")
+    body = json.loads(pi_run(tmp_path, proj, [], first_body=True))
+    assert "Now: 2030" not in json.dumps(body["messages"])

@@ -8,6 +8,10 @@ go", then "1. 2. 3. 4. 5. go"). Runs on Notification, PostToolUse and UserPrompt
 - PostToolUse and UserPromptSubmit: once per plan window and reset at board.BUDGET_WARN percent, a sentence telling the
   session to keep its work landable and keep working (board.budget_notice).
 - SessionStart and SessionEnd of a role's session: a row of its record (notes/PLAN-RELATIONSHIPS.md, step 1).
+- THE TIME HANDED IN (notes/PLAN-TIME-AND-CORNERS.md, item 2; message #68, Board #32 A): "Now: <date> <HH:MM>", the
+  clock read when the hook runs - at each UserPromptSubmit, and at PostToolUse when NOW_EVERY seconds have passed since
+  the session's last one (kept in its record; a subagent shares its session's id, so its parent's 10 minutes). A
+  session has no clock: the time it writes was an estimate, and the guard refused it.
 
 Silent otherwise; never blocks."""
 import json
@@ -21,6 +25,17 @@ import role_usage  # noqa: E402
 
 FOR_THE_REVIEWER = ("permission_prompt", "elicitation_dialog")
 EDITS = ("Edit", "Write", "NotebookEdit")
+NOW_EVERY = 600          # seconds between two time lines after tool calls (Board #32 A: at most once per 10 minutes)
+
+
+def now_line(sid, event, rec, now=None):
+    """The time line for this event, or None; a line given at PostToolUse is noted in the session's record."""
+    now = time.time() if now is None else now
+    if event == "PostToolUse" and now - (rec.get("now_said") or 0) < NOW_EVERY:
+        return None
+    if event == "PostToolUse":
+        board.record_session(sid, now_said=int(now))
+    return "Now: " + time.strftime("%Y-%m-%d %H:%M", time.localtime(now))
 
 
 def main():
@@ -41,13 +56,14 @@ def main():
         path = (data.get("tool_input") or {}).get("file_path") or (data.get("tool_input") or {}).get("notebook_path")
         if event == "PostToolUse" and data.get("tool_name") in EDITS and path:
             fields["editing"] = {"path": path, "ts": int(time.time())}
-        if board.session_record(sid).get("prompt") or "editing" in fields:
+        rec = board.session_record(sid)
+        if rec.get("prompt") or "editing" in fields:
             board.record_session(sid, **fields)
-        said = board.budget_notice(sid)
+        said = [s for s in (now_line(sid, event, rec) if sid else None, board.budget_notice(sid)) if s]
     except (OSError, ValueError, KeyError, TypeError):
         return
     if said:
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": said}}))
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": "\n".join(said)}}))
 
 
 def session(data, sid, event):
