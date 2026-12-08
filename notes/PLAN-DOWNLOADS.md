@@ -15,8 +15,8 @@ Today the guard has no rule for ~/Downloads: every role may read, write, link, o
 On the record (both projects' Claude Code and pi transcripts, extracted 2026-12-08 by guard-measure's extract.py;
 a command counted once): 674 distinct commands name ~/Downloads - Mishmeret's 38 (mishmeret-operator 30,
 mishmeret-builder 6, no role 2), Girsa's 636 (girsa-operator 379, girsa-architect 106, girsa-builder 47,
-girsa-demo-operator 40, girsa-verifier 34, girsa-ui-steward 8, no role or another 22). By form, a command counted
-under each form it holds:
+girsa-demo-operator 40, girsa-verifier 34, girsa-ui-steward 8, no role or another 22; 12 of the 636 are the citation
+normalizer's, its pi folders - V87 NIT 1). By form, a command counted under each form it holds:
 
 | form | Mishmeret | Girsa |
 |---|---|---|
@@ -37,11 +37,15 @@ Read, most of the writes are one practice: a role hands a file to the reviewer a
 its own tree (a draft, a review, a release zip under `~/work/<a project or its drafts>`), and when the draft is revised
 it re-points the same name (`ln -sf`). #66's rules 2 and 4 as worded refuse the 158 `ln -sf`.
 
-Read again after the reviewer's answer (each write segment naming ~/Downloads, 2026-12-08; the scratch's seg.py): the
-6 `rm` are of FILES - a `.tar.gz` (3), a `.txt` (2), a `.zip` (1), a role's own export by its name - not of links, as
-the Board's question had said. The 4 `mv` move the reviewer's downloads (a `.jsonl`, two `.json`, two `.zip` in one) out of
-~/Downloads into a project's folder. The 189 `ln` segments, the 6 `rm`, the `cp`/`mv` into it: every name written
-plain (`~/Downloads/<name>` or its full path), none through a variable; 2 `cp` from it through a glob.
+The 6 `rm` remove LINKS: each name was made by a role with `ln -s` or `ln -sf` from its own tree and removed later
+(V87 MEDIUM 1, mishmeret-verifier's probe2.py, each name read in every transcript in time order: a demo archive, a
+text, an email draft, a test zip, two archives; one record line calls its name "a link"). An earlier revision of this
+plan read them as files by their names' endings; that was wrong, and the Board's question was right. The 4 `mv` move
+the reviewer's downloads (a `.jsonl`, two `.json`, two `.zip` in one) out of ~/Downloads into a project's folder.
+After a `cd ~/Downloads` (19 commands; V87 LOW 2), two more write there by bare names: girsa-operator's `mv -n`
+renaming two of the reviewer's downloads in place, and a pi session's `for f in <two names>; do ln -sf <tree>/$f "$f";
+done`, a hand-over through a loop variable. Every other name the writes give is plain (`~/Downloads/<name>` or its
+full path); 2 `cp` from it through a glob.
 
 ## The question for the reviewer (the Board)
 
@@ -57,9 +61,9 @@ What may a role change that is already in ~/Downloads? The guard can tell, at th
 - C: a record of which role made each name; a role changes or removes only its own. A ledger file outside the
   repositories, written by the guard at each new name; more code, and a name made before it has no owner.
 
-The reviewer's answer (Board #34, 2026-12-08): "A - A link may be re-pointed or removed by any role". Its cost, as read
-again above: the 6 `rm` of a role's own file and the 4 `mv` of the reviewer's downloads are refused - a role copies a
-download out (`cp`, the file stays) and leaves a file it put there for the reviewer to remove.
+The reviewer's answer (Board #34, 2026-12-08): "A - A link may be re-pointed or removed by any role". Its cost on the
+record: the 4 `mv` of the reviewer's downloads out and the `mv -n` renaming two in place are refused - a role copies a
+download out (`cp`, the file stays) and renames none. The 158 `ln -sf`, the loop's `ln -sf` and the 6 `rm` pass.
 
 ## What changes (A)
 
@@ -68,34 +72,59 @@ so every form below passes today; no probe is needed to show it.
 
 1. `handover_refusal(command, cwd, folders=HANDOVER)` in role_guard.py, a Bash rule for every role, the operator too
    (the reviewer's "all roles in all projects"), tag `[handover]`. Each simple command (BOUNDARY and PREFIX, as the
-   copy and in-place rules find theirs) names the paths it would change:
-   - `ln`, `cp`, `install`, `rsync`: the destination - the last path word, or `-t DIR`'s; an existing real folder
-     (and `ln` without `-n`) makes it `<folder>/<each source's base name>`;
-   - `mv`: that destination, and each source;
-   - `rm`, `unlink`, `rmdir`, `tee`: each path word;
-   - a redirect anywhere in the command (`>`, `>>`, `>|`, `&>`, `&>>`): its target;
-   - `curl -o`/`--output`, `wget -O`/`--output-document`: its file.
+   copy and in-place rules find theirs) names the paths it would change, each in one of two kinds - a NAME changed
+   (made over, moved, removed) or a file's CONTENT written:
+   - `ln`: the destination, a name - the last path word, or `-t DIR`'s; an existing real folder (without `-n`) makes it
+     `<folder>/<each source's base name>`;
+   - `cp`, `install`, `rsync`: the destination as `ln`'s, its content; a source ending in `/` (BSD `cp -R`, rsync)
+     copies what it holds, so each name in the source is judged in the destination; rsync with any `--delete*` into a
+     hand-over folder is refused outright, since it removes names the source lacks (V87 MEDIUM 2);
+   - `mv`: the destination as `ln`'s and each source, names;
+   - `rm`, `unlink`, `rmdir`: each path word, a name; `tee`: each path word, its content;
+   - a redirect anywhere in the command (`>`, `>>`, `>|`, `&>`, `&>>`): its target's content - a finder of its own, the
+     guard's REDIRECT (:1301) only recognizes one (V87 NOTE 1);
+   - `curl -o`/`--output`, `wget -O`/`--output-document`: the file's content; `curl -O`/`--remote-name`: the URL's last
+     segment in the folder it runs in; with `-J` the server names it, a name the guard cannot read (V87 NOTE 2).
 
-   A path is in a hand-over folder when its parent folder, links followed, is one or is inside one. Refused when such
-   a path, not followed, is now a file or a folder (`os.lstat`; a trailing `/` follows a link, so `rm -r link/` is the
-   folder it points to). A link, a name not there, every read and every other program pass. A glob is expanded and
-   each match judged; a name the guard cannot read (a variable the command does not set, a substitution) whose readable
-   start is a hand-over folder is refused - none on the record. The folder before it is `_dir_before`'s (a `cd`
-   first); `bash -c "..."`'s argument is read as a command.
-2. The file tools: Write, Edit and NotebookEdit of a path in a hand-over folder that is now a file (not a link) are
-   refused, every role; a new name passes. In check()'s file-tool branch, ahead of the pin and main-tree rules.
-3. The config: `guard.handover`, OPTIONAL, a list of folders; absent, no rule. `~/Downloads` in Mishmeret's own
+   A path is in a hand-over folder when its parent folder, links followed, is one or is inside one. A NAME is refused
+   when, not followed (`os.lstat`), it is now a file or a folder, or when it is a hand-over folder or a folder holding
+   one (`rm -rf ~/Downloads`, `mv ~/Downloads <elsewhere>` - V87 MEDIUM 2). A link's name passes: re-pointed or
+   removed, as A grants; a trailing `/` follows a link, so `rm -r link/` is the folder it points to. CONTENT is judged
+   where it lands: a link is followed, and refused when its target, links followed, is a file in a hand-over folder -
+   `cp`, `>` and `tee` onto a link write its target (V87 LOW 1, probed); a link to a role's own tree passes. A name not
+   there, every read and every other program pass.
+
+   The frame is inplace_refusal's (role_guard.py:1370-1400), named so no second copy is written (V87 NOTE 1): the
+   folder before it by `_dir_before` (a `cd ~/Downloads` first, its bare names); a `for` list by `_loop_words` (the
+   loop's `ln -sf ... "$f"`); a variable the command sets by `_expand`; a glob by `glob.glob`, each match judged; a
+   name it cannot read (UNREAD: a variable the command does not set, a substitution) refused when its readable start is
+   in a hand-over folder - none on the record once the loop is read; `bash -c "..."` by `shell_c`/`shell_arg`.
+2. The file tools: Write, Edit and NotebookEdit of a path in a hand-over folder that is now a file, or a link whose
+   target, links followed, is a file in a hand-over folder, are refused, every role; a new name passes. In check()'s
+   file-tool branch, ahead of the pin and main-tree rules. (The Write tool onto a link: probed at the build.)
+3. The config: `guard.handover`, OPTIONAL, a list of folders, read as FOREIGN is (`GUARD.get`, :532); absent, no
+   rule. `~/Downloads` in Mishmeret's own
    config; setup_project.py writes `["~/Downloads"]` for every new project; Girsa's config is girsa-operator's,
    named in the pin notice.
 4. rules.py: `handover_refusal` in RULES, after `inplace_refusal`. It reads the folder as it is at the call, so rule 45
    judges the record against today's ~/Downloads on both sides: a name that was a file then and is gone now passes,
    and a name that is a file now was perhaps a link then. The newly refused are read with that said.
-5. The guard-measure steps: a test per form on a temporary hand-over folder (a file, a link, a folder in it), each
-   rule red with it taken out; rule 45 on both projects' records, every newly refused command read.
+5. The guard-measure steps: a test per form on a temporary hand-over folder (a file, a link, a folder in it, a link
+   to a file there), V87's forms among them, each rule red with it taken out; rule 45 on both projects' records, every
+   newly refused command read; R50, a landing from a worktree branched before `guard.handover`, on a copy.
 
 Not read, said in the rule's comment: `find -delete` and `-exec`, `unzip -o` or `tar -x` into the folder, `xargs`, an
-interpreter's or a script's own writes (`python -c`, `shutil`), `ditto`, `dd of=`. None of them on the record writes
-into ~/Downloads (the scratch's seg.py: its `unzip`s all read a zip there and write elsewhere).
+interpreter's or a script's own writes (`python -c`, `shutil`), `ditto`, `dd of=`, `wget` with no `-O` (it makes a
+new name, `<name>.1`, beside one there). None of them on the record writes into ~/Downloads (the scratch's seg.py and
+V87: the `unzip`s with no `-d` all `cd` elsewhere first).
+
+## Rounds
+
+- V87 (mishmeret-verifier, notes/reviews/downloads-2026-12-08.md): READY ONCE REVISED. Taken, each above: MEDIUM 1 (the
+  6 `rm` are of links - the case and the cost corrected), MEDIUM 2 (the folder itself, rsync `--delete`, a source
+  ending in `/`), LOW 1 (content through a link judged at its target), LOW 2 (the forms after a `cd`; the loop through
+  `_loop_words`), NOTE 1 (inplace_refusal's frame named), NOTE 2 (curl `-O`, `-J`), NIT 1 (12 commands the
+  normalizer's).
 
 ## Not in this piece
 
