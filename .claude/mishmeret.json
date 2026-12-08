@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "11727a20a312f0c1e3d9cbdfb5fdacde20936c59",
+  "mishmeret_commit": "ed3b02062bca4bff8d6f6162c4d623643f889f07",
   "project": "Mishmeret",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
@@ -44,7 +44,7 @@
   },
   "guard": {"fallback_roots": [], "trees": ["~/work/mishmeret"],
     "foreign": ["~/work/sefer-digitization-pipeline", "~/work/hashorashim"],
-    "retired_remotes": [], "checks": ["lane_check.py", "pytest"]},
+    "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"]},
   "land": {"planned": "mishmeret-builder", "verifier": "mishmeret-verifier", "lane_check": ".claude/lane_check.py",
     "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}},
   "budget": {"warn_percent": 80}
