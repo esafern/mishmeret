@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M53. **[2026-12-09, the watch faults (notes/PLAN-WATCH-FAULTS.md; #105, #117, #123-#126); #138, #140, #142]**
+    * The plan: V98 READY ONCE REVISED, V100 READY. Built: W1-W3, L1-L4, F1-F3, the ring for every message and the
+      guard's [urgent-only] SendMessage rule (#124), the briefs' and skills' SENDING words (#125).
+    * FOUND at the build: term_list's at-shell test read tmux's pane_current_command too (W2's second reader, fixed);
+      start_role's echo (code 1) and the read-back's 4 were each said by no caller (all said now, each tested).
+    * 37 mutations RED; rule 45 0 changed (Mishmeret 10,467, Girsa 208,252, six runs); suite 351.
+    * The reviewer's "commit the w-f" (00:30) carried rules.py's LEFT_OUT row: 522a42c. Main split the README
+      (a511b0f, #138/#140): rebased, the words in docs/REFERENCE.md (a67fa4f). NOT DONE: the two history-link
+      clicks (no browser tool here).
+    * #142 (the reviewer's "With the A12 guard gaps"): an interpreter fed inline text that opens a tracked file for
+      writing, refused as [in-place] - into the A12 plan, with its count and rule 45.
+
 M52. **[2026-12-08, message #66 (notes/PLAN-DOWNLOADS.md); the queue (#102, #105, #107, #109, #111)]**
     * #96 LANDED f3169e8e..6c6ac803 (V89; V92 matched); the operator told (#103).
     * #66's plan: V87 READY ONCE REVISED - its MEDIUM 1 corrected my second reading: the 6 `rm` are of links (the

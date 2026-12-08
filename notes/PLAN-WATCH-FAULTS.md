@@ -145,6 +145,13 @@ Items 1-13 as written, with these differences and additions:
   stub that answered `display-message` with a command name now answers through it. The watch test's new cases: its
   start lost, by name its start lost, its start refused (start_role's 1), its ring step fails.
 - Each rule red with it taken out: notes/watch-faults/mutations.json, 37 rows, all RED (mutate.py, 2026-12-09 00:09).
+- THE BUILD'S RUN OF RULE 45 (main 84f0ab0's guard against this build's; the extracts of #66's run): Mishmeret
+  10,467 commands, Girsa 208,252, each judged as its builder, its operator and `each`: newly refused 0, newly let
+  through 0, faults 0 in all six (2026-12-09 00:42). The new rule is a SendMessage's, which no Bash rule reads.
+- The README split on main (a511b0f) landed during the build: the words went to docs/REFERENCE.md after the rebase
+  (a67fa4f). The two history-link clicks (NOTE 8) not taken: no browser tool in this session; the Playwright test
+  holds the color, the one named window and the title.
+- Suite after the rebase: 351 passed (2026-12-09 00:40).
 
 ## Rounds
 

@@ -18,20 +18,14 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The watch faults (5a): O06's `_new_work` (board.py); #47's `at_shell` (a pager hides the pane's command) and
-   `start_bounded` (stamp before the start, a lost start blocks ten minutes). In the same round, #117, the Board's
-   links: Board #35 B (--accent #6ab0ff / #0b57d0 every link, visited too, hover underline; girsa-ui-steward's
-   shots after); the history title "Mishmeret history - <role>, session of <time>"; one named window; no "whole
-   message" link without history (V93). And #124 (the reviewer's "go. and the guard enforces
-   it. mid-turn sendmess only when the message is marked URGENT:"): every message on the Board, the watch rings it
-   for every pair and runner (rings() is pi-only today); routine SendMessage copies stop (send's reminder, the
-   briefs); the guard refuses a SendMessage not beginning "URGENT:"; #125: the four briefs say the rules, in the
-   same landing (Girsa's at its pin move). Plan: #N required?; a watch off; two pins. And #123's fault (the
-   reviewer's "yes", 12-08).
+1. The watch faults (#105, #117, #123-#126; M53): BUILT on `builder-watch-faults` (f21bce5, a67fa4f, rebased on
+   main 5ab98b3); at mishmeret-verifier's build check. Then land; tell the operator (Girsa's briefs and the
+   scaffold's end at its pin move; girsa-ui-steward's shots).
 2. #102: land.py's gate takes the project's Python from the config; land.py leaves a hold it did not take, and its
    output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
 3. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
-   `worktree remove --force` of a pin pass for a non-operator.
+   `worktree remove --force` of a pin pass for a non-operator; #142, an interpreter's inline write to a
+   tracked file, as [in-place].
 4. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
 5. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
 6. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A). Then the push skills (#31), the `#item-N` links (#14),
