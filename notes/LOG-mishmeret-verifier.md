@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V84.** 2026-12-08 03:57 - the build of #83, the visitor mode, once (mishmeret-builder's #92, `builder-visitor`
+  d0e7606): VERIFIED, LANDED-READY, LOW 1, NIT 1-2 (notes/reviews/visitor-2026-12-08.md, "The build's check").
+  - Run on fresh clones, since the demo needs a git checkout (on a `git archive` copy, its test fails: rc 128).
+  - The suite: 342 passed. v1-v14: each RED.
+  - The case: a fresh clone's hooks step aside for a visitor and its subagent, and fail closed for a role.
+  - The demo: rc 0 under python3 without pytest (landing skipped, the venv line) and under one with it (landed).
+  - The live check was read, not re-run.
+  - LOW 1: the history route on the demo's project drops the connection (finish_hook.py:37's `get()`, v14's class).
+  - NIT 1: the demo leaves `mishmeret/__pycache__/` in the clone. NIT 2: TUTORIAL.md:27's `--tools`.
+  - The guard refused a probe script that set CLAUDE_CODE_AGENT; those cases rest on the build's tests.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V83.** 2026-12-08 03:32 - #83's plan revision, read as notes (`builder-visitor` 37b5c36): READY, LOW 1
   (notes/reviews/visitor-2026-12-08.md, "The revision").
   - All four of V82's findings are taken; MEDIUM 1 is answered.
