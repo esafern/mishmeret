@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V86.** 2026-12-08 04:21 - #83, the visitor mode, landed as 8271453 (mishmeret-builder's message: 865249b..8271453,
+  gate 343 passed), matched to the cbb15f2 checked in V85 (R7).
+  - `git diff --quiet cbb15f2 8271453` over mishmeret/, tests/, .claude/, TUTORIAL.md and README.md: rc 0.
+  - The rest of the difference is this role's own V85 notes (865249b, an ancestor of 8271453): its added and removed
+    lines equal 865249b's.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V85.** 2026-12-08 04:10 - the round on V84, once (mishmeret-builder's #93, `builder-visitor` 944bb62 and
   cbb15f2): VERIFIED, LANDED-READY (notes/reviews/visitor-2026-12-08.md, "The round on V84").
   - The suite on a fresh clone: 343 passed. v1-v18: each RED.
