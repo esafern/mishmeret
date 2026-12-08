@@ -27,7 +27,7 @@ Walk through these, each with the file that does it - ask which they want first:
   returns a refusal's sentence or None. `role_guard.py --tools` names each tool an agent file grants
   that the guard does not place (who may use it).
 - THE PIN: a project runs ONE commit of Mishmeret, checked out at `<checkout>/.pins/<sha>`; each hook in the project is
-  a shim (`.claude/mishmeret_shim.py`) that runs that commit's module. README.md's "How a project uses it".
+  a shim (`.claude/mishmeret_shim.py`) that runs that commit's module. docs/REFERENCE.md's "How a project uses it".
 - THE LANDING: `mishmeret/land.py` - `commit`, then `land`: the lane check, the gate (the project's tests), a merge
   `--ff-only` while main is held, the gate again on a copy.
 - THE BOARD: `mishmeret/board.py` (the record, append-only) and `mishmeret/board_server.py` (its page on 127.0.0.1).
@@ -50,8 +50,8 @@ Ask before installing anything. Then read the demo's output with them: each refu
 read, and its rule is in `role_guard.py` by its tag (`[push]`, `[main-tree-edit]` ...). The demo keeps the Board's page
 open until Enter: they can open its URL in a browser. `--keep` keeps the folder to look around in.
 
-A real role's session is not in the demo: it costs a model session. `agents.sh` starts a project's roles (README.md's
-"Reference").
+A real role's session is not in the demo: it costs a model session. `agents.sh` starts a project's roles
+(docs/REFERENCE.md).
 
 ## 4. Ways to explore
 
