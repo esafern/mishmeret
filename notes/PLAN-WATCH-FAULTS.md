@@ -121,7 +121,9 @@ THE COSTS, named (the architect's): `tmux send-keys` into another role's pane ha
 rule: a door beside this one, on the record twice (2026-12-02); a piece of its own. And the keep-alive's pass
 (V100 NOTE A): it checks the sender, the first word and the size, not the receiver's turn or what the text asks. So
 the operator can send any one-line note of up to 200 characters as "KEEPALIVE ..." past the rule, and the receiver's
-finish clock counts that turn as no work. `--still` cannot be required: 61 of Girsa's 973 lack it.
+finish clock counts that turn as no work. `--still` cannot be required: 61 of Girsa's 973 lack it. And a subagent's
+SendMessage passes (V103 NOTE 1): its role, "a subagent of type ...", is none of ROLE_NAMES, as for every rule that
+reads the role; neither record holds one.
 
 ## As built
 
@@ -162,6 +164,12 @@ Items 1-13 as written, with these differences and additions:
   0ba1893: LOW 3, NOTES 1-3.
 - V100 (the same review, "The revision"), on 8888eb2: READY. NOTE A named as a cost, NOTE B and NIT A taken in item
   12. The build is checked once, at its final commit.
+- V103 (the same review, "The build at its final commit", main c1f8c35), on 40ace4f: VERIFIED, LANDED-READY once
+  LOW 1-2 are answered. The code round: LOW 1, a pointer addressed "name [ref]" (ListAgents' form when two sessions
+  share a name) compared by its name; LOW 2, tests for v1 (ringing() from a worktree) and v5 (a `projects` config
+  unread), and v4's strip dropped - the pointer comes first, as taught; NOTE 1 named among THE COSTS; NIT 1,
+  section() on HEADER; NIT 2, "1 line". Seven rows added to the mutations (v103-*, the clean l3 and f3 among them),
+  all RED. NOTES 2 and 4 go to the operator at the landing.
 
 ## Not in this piece
 

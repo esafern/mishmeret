@@ -361,7 +361,9 @@ pins a commit that rings every message. Where nothing rings (no sessions part, t
 and `board.py send` says the copy, headed "message #N", is the doorbell.
 
 Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule.
-The keep-alive's pass checks the sender, the first word and the size, not what the text asks.
+The keep-alive's pass checks the sender, the first word and the size, not what the text asks. A subagent's
+SendMessage passes, its role being none of the config's. A pointer may name its receiver as ListAgents does when two
+sessions share a name, "name [ref]".
 
 A message is a request: the receiver acts on it within its own lane. It never carries the reviewer's approval, which
 comes on the Board or in the receiving role's own pane.

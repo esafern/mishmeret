@@ -317,6 +317,20 @@ def test_sends_words_follow_whether_the_watch_rings(proj, capsys):
     assert not bd.ringing() and "no watch rings here" in said(), "a stale ring file: the watch is down"
 
 
+def test_a_worktree_reads_the_main_clones_ring_file(proj, monkeypatch):
+    """V98 NOTE 7, V103 LOW 2 (v1): a relative state_dir is the main clone's, where the watch writes rings.txt - so a
+    session in a worktree, whose own state folder holds none, reads the watch as ringing."""
+    bd = load("board")
+    cfg = dict(bd.config.load(), state_dir="state")
+    monkeypatch.setattr(bd.config, "load", lambda *a, **k: cfg)
+    main = proj / "main"
+    monkeypatch.setattr(bd.config, "main_clone", lambda repo: str(main))
+    (main / "state").mkdir(parents=True)
+    assert not bd.ringing()
+    (main / "state" / "rings.txt").write_text("", encoding="utf-8")
+    assert bd.ringing() and not os.path.exists(os.path.join(bd.config.root(), "state", "rings.txt"))
+
+
 # 4. THE VERBS' pi FORM (item 4; condition 4; the review's LOW 1)
 
 def test_one_request_at_a_time_a_second_writer_waits_and_never_replaces_the_first(proj, fake_pi):

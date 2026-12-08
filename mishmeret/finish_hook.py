@@ -64,8 +64,10 @@ def section(role, sid):
     """Every section of session `sid` in the role's history, as text; None when there is none."""
     if not sid:
         return None
-    parts = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d \d\d:\d\d - session [\w-]+$)", _read(role))
-    found = [p for p in parts if p.split("\n", 1)[0].endswith(f" - session {sid}")]
+    text = _read(role)
+    heads = list(re.finditer(HEADER, text))
+    found = [text[h.start():(heads[i + 1].start() if i + 1 < len(heads) else len(text))]
+             for i, h in enumerate(heads) if h.group(2) == sid]
     return "".join(found).strip() + "\n" if found else None
 
 

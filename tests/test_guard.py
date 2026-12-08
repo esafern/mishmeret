@@ -2473,7 +2473,9 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     b_cfg.write_text(json.dumps({"project": "Bproj", "board_dir": str(tmp_path / "b" / "board"),
                                  "roles": [{"name": "b-operator"}],
                                  "projects": {"Example": {"config": "x", "accept": ["ex-builder"]}}}), encoding="utf-8")
-    cfg = write_project(tmp_path / "a", projects={"Bproj": {"config": str(b_cfg), "accept": ["b-operator"]}})
+    # Cproj's config cannot be read (V103 LOW 2, v5): every message is still judged, never the guard failing closed
+    cfg = write_project(tmp_path / "a", projects={"Bproj": {"config": str(b_cfg), "accept": ["b-operator"]},
+                                                  "Cproj": {"config": str(tmp_path / "gone.json"), "accept": []}})
     board_dir = tmp_path / "a" / "board"
     board_dir.mkdir()
     rows = [{"type": "message", "msg": 1, "role": "ex-builder", "to": "ex-verifier", "text": "URGENT: stop the landing"},
@@ -2510,6 +2512,11 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         ("uds:/tmp/placeholder.sock", "URGENT: message #1"): "went to ex-verifier, not uds:",
         ("Bproj/b-operator", "a note"): "does not begin",                           # not a role's exact name
         ("b-operat", "a note"): "does not begin",                                   # a prefix
+        ("ex-verifier", "  URGENT: message #1"): "does not begin",                  # the pointer first, as taught (v4)
+        ("ex-verifier [a1] [b2]", "URGENT: message #1"): "went to ex-verifier, not ex-verifier [a1] [b2]",
+        ("ex-operator [a1]", "URGENT: message #1"): "went to ex-verifier, not ex-operator [a1]",
+        ("[a1]", "URGENT: message #1"): "went to ex-verifier, not [a1]",
+        ("b-operator [a1]", "a note"): "does not begin",                            # the scaffold: the exact name alone
     }
     for (to, message), said in refused.items():
         rc, why = run(to, message)
@@ -2517,12 +2524,13 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         assert "board.py send --role ex-builder" in why, why
     for to, message, role in (("ex-verifier", "URGENT: message #1", "ex-builder"),
                               ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
+                              ("ex-verifier [a1]", "URGENT: message #1", "ex-builder"),    # ListAgents' name [ref]
                               ("b-operator", "a note to another project's role", "ex-builder"),
                               ("ex-verifier", "a session with no role", None),
                               ("ex-builder", "KEEPALIVE from ex-operator: answer with board.py status --still",
                                "ex-operator")):
         assert run(to, message, role) == (0, ""), (to, message, role)
-    for message, said in (("KEEPALIVE " + "x" * 191, "at most 200 characters (this one: 201, 1 lines)"),
+    for message, said in (("KEEPALIVE " + "x" * 191, "at most 200 characters (this one: 201, 1 line)"),
                           ("KEEPALIVE\nand a second line", "(this one: 27, 2 lines)")):
         rc, why = run("ex-builder", message, "ex-operator")
         assert rc == 2 and said in why, why

@@ -35,5 +35,12 @@
  ["g-n-marked-urgent", "              else \"message #{n}'s own text does not begin \\\"URGENT:\\\"\" if not msg.get(\"text\", \"\").lstrip().startswith(\"URGENT:\")\n", "", "mishmeret/role_guard.py"],
  ["g-keepalive-operators", "    if role == OPERATOR and role_usage.PING.match(text):", "    if role_usage.PING.match(text):", "mishmeret/role_guard.py"],
  ["g-keepalive-one-line", "        if \"\\n\" not in text.strip() and len(text) <= KEEPALIVE_MAX:", "        if len(text) <= KEEPALIVE_MAX:", "mishmeret/role_guard.py"],
- ["g-keepalive-size", "        if \"\\n\" not in text.strip() and len(text) <= KEEPALIVE_MAX:", "        if \"\\n\" not in text.strip():", "mishmeret/role_guard.py"]
+ ["g-keepalive-size", "        if \"\\n\" not in text.strip() and len(text) <= KEEPALIVE_MAX:", "        if \"\\n\" not in text.strip():", "mishmeret/role_guard.py"],
+ ["v103-low1-ref-stripped", "    name = re.sub(r\" \\[[^\\]]*\\]$\", \"\", to)", "    name = to", "mishmeret/role_guard.py"],
+ ["v103-v1-main-clone-base", "config.expand(cfg[\"state_dir\"], config.main_clone(config.root()))", "config.expand(cfg[\"state_dir\"])", "mishmeret/board.py"],
+ ["v103-v4-pointer-first", "    m = URGENT.match(text)\n", "    m = URGENT.match(text.lstrip())\n", "mishmeret/role_guard.py"],
+ ["v103-v5-unreadable-project", "        except (config.ConfigError, KeyError):\n            continue\n", "        finally:\n            pass\n", "mishmeret/role_guard.py"],
+ ["v103-nit2-one-line", "line{'s' if lines > 1 else ''}", "lines", "mishmeret/role_guard.py"],
+ ["v103-l3-window-clean", "f'target=\"{re.sub(r\"[^A-Za-z0-9]+\", \"-\", cfg[\"project\"]).lower()}-history\"'", "'target=\"_blank\"'", "mishmeret/board_server.py"],
+ ["v103-f3-never-set-clean", "        return f\"your corner is not set - set it: {how}\"\n", "        return f\"your corner (0.0 h old): '' - set it if it moved: {how}\"\n", "mishmeret/board.py"]
 ]

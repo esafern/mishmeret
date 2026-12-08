@@ -2351,21 +2351,23 @@ def message_refusal(role, tool_input):
     if role == OPERATOR and role_usage.PING.match(text):
         if "\n" not in text.strip() and len(text) <= KEEPALIVE_MAX:
             return None
+        lines = text.strip().count("\n") + 1
         return (f"refused by the role guard [urgent-only]: a keep-alive is one line of at most {KEEPALIVE_MAX} "
-                f"characters (this one: {len(text)}, {text.strip().count(chr(10)) + 1} lines) - send it again shorter; "
+                f"characters (this one: {len(text)}, {lines} line{'s' if lines > 1 else ''}) - send it again shorter; "
                 "anything more goes on the Board")
     head = (f"refused by the role guard [urgent-only]: the watch rings this project's roles, so a message goes on the "
             f"Board alone - {send}, and the watch rings it into the receiver's session when it is idle (#124). A "
             "SendMessage cuts into its turn, for what cannot wait: send the Board message with its text beginning "
             "\"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". ")
-    m = URGENT.match(text.lstrip())
+    m = URGENT.match(text)
     if not m:
         return head + "This one does not begin \"URGENT: message #N\"."
     n = int(m.group(1))
     msg = board.messages().get(n)
+    name = re.sub(r" \[[^\]]*\]$", "", to)    # "name [ref]": ListAgents' form when two sessions share a name (V103 LOW 1)
     failed = ("there is no message #{n} on the Board" if msg is None
               else "message #{n} is not this role's" if msg.get("role") != role
-              else "message #{n} went to {to_n}, not {to}" if msg.get("to") != to
+              else "message #{n} went to {to_n}, not {to}" if msg.get("to") != name
               else "message #{n} is already marked done" if msg.get("done")
               else "message #{n}'s own text does not begin \"URGENT:\"" if not msg.get("text", "").lstrip().startswith("URGENT:")
               else None)
