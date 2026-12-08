@@ -33,22 +33,26 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
 - M, ONE TEXT AND ONE DOORBELL (#124, #125): every message goes on the Board, and a Claude Code role is also sent
   a SendMessage copy by hand; nothing checks the two match. The watch rings only a message whose sender or
   receiver runs pi (`rings()` passes `pi` to `_new_work`). On Mishmeret's record (its four transcript folders, read
-  2026-12-08 23:04): 1,443 SendMessage calls - builder 849, verifier 321, operator 228, architect 45; 256 begin
-  "message #N", 89 "COPY", 1,098 neither; none "URGENT:". Under the rule every one is refused: the rule's intended
-  cost.
+  2026-12-08, one per tool_use id - each call is in its transcript twice, the architect's catch; the first count,
+  1,443, was doubled): 706 SendMessage calls - builder 422, verifier 155, operator 108, architect 21; 123 begin
+  "message #N", 42 "COPY", 541 neither (3 of them no text); none "URGENT:". Under the rule every one is refused: the
+  rule's intended cost. The architect's match against the Board: of 345 since the first Board message, 255 resemble
+  no Board message - verdicts, findings, LANDED notes that die with the receiver's session - the rule's main gain.
 
-## Questions for mishmeret-architect
+## The architect's answers (notes/design/watch-faults-2026-12-08.md, main 6117c02; message #129)
 
-- Q1, WHAT AN URGENT MESSAGE CARRIES: "URGENT:" alone (the reviewer's words), or "URGENT: message #N", N a Board message
-  this role sent (the operator's pointer; one text, the urgent one too). Recommended: the pointer, checked against
-  the Board's record (N exists, its sender is this role); the text after it is free.
-- Q2, WHERE NO WATCH RINGS: the rule holds only where the project's watch is installed - its launchd job's file,
-  `~/Library/LaunchAgents/<launchd_prefix>.agents-watch.plist` (agents-morning.sh --install-watch), exists. No
-  sessions part means no watch. Elsewhere SendMessage passes, and `board.py send` says who rings it (F2). Recommended:
-  that file, read at each SendMessage (rare); no new config key.
-- Q3, ANOTHER PROJECT'S ROLE: `board.py send --to Girsa/<role>` keeps it on that project's Board, whose watch may be
-  off (Girsa's is). Recommended: a SendMessage to a name not of this config's roles passes. A `uds:` address (a reply
-  to a session) is judged as this project's, so it is refused unless urgent: an answer goes on the Board.
+- Q1, THE POINTER: `URGENT: message #N`, N on this project's Board, sent by this role to the SendMessage's `to` by
+  that role's exact name, not yet done, its own text beginning "URGENT:" (board.messages(), board.unacted()); the
+  text after the pointer free. Read `message`, never `content`. A bare notify_when_idle call has no pointer: refused.
+  Conditions 1-4.
+- Q2, THE SIGNAL: not the launchd file (installed is not ringing: 11 passes of "board.py due failed" with the job
+  installed; a night run stops the watch). The rule holds while `<state_dir>/rings.txt` was modified within 180 s (a
+  named constant). The watch writes rings.txt only when `board.py rings` succeeds. state_dir read in the main clone.
+  The texts follow the same signal. Conditions 5-8.
+- Q3, THE PASS: Girsa's watch is on (Board #389 A, started girsa-builder at 22:12:51); its pin has no ring. Pass only
+  the exact name of a role of a project in `projects` (config.other_project()); every other address - uds:, a
+  session id, bridge:, a prefix, an unknown name - is this project's. A scaffold: written beside it, it comes down
+  when each project in `projects` pins this piece. Conditions 9-11.
 
 ## What changes
 
@@ -70,19 +74,33 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
    `hist()` shows "whole message" for those alone.
 8. F1: `role_usage.project_dir()` and `pi_dir()` return None when the config has no sessions part. Test: `/api/board`
    on a config with the board part alone answers 200; red without the fix.
-9. F2 and M's wording: `board.py send` prints, for this project's role, "the watch rings it into <role>'s session
-   when idle, or starts it" where the watch is installed, else "no watch here: ask the reviewer to say \"inbox\" to
-   <role>". To another project's role it prints the copy line as now (Q3).
+9. F2 and M's wording (condition 8): `board.py send` prints, for this project's role, "the watch rings it into
+   <role>'s session when idle, or starts it" where the signal (item 12's `ringing()`) holds, else "no watch here: ask
+   the reviewer to say \"inbox\" to <role>". To another project's role, the copy line as now, headed "message #N on
+   P's Board" (condition 11).
 10. F3: a corner never set says "your corner is not set - set it: ...".
 11. M, the ring: `rings()` rings every idle running role for its new work - any message, any answer - not only pi's.
-12. M, the guard: `message_refusal(role, tool_input)` in check() refuses a role's SendMessage, where the watch is
-   installed, unless it is urgent by Q1 and not to another project's role (Q3); its text teaches `board.py send`.
-   It goes in guard-measure's rules.py LEFT_OUT (not a Bash rule): outside the lane, on the reviewer's words.
-13. M, the words (#125): the four briefs' SENDING lines (notes/BRIEF-mishmeret-*.md) say: every message on the
-   Board, the watch rings it; SendMessage only "URGENT:" (Q1's form); an answer on the Board too. agents.sh's ring
-   comment and board.py's usage follow. Girsa's briefs: in the landing notice, for girsa-operator at its pin move.
+   agents.sh writes rings.txt under a temporary name and moves it into place only when `board.py rings` exits 0
+   (condition 6).
+12. M, the guard: `board.ringing()` - the main clone's `<state_dir>/rings.txt` modified within RINGING_WITHIN = 180 s;
+   False with no sessions part (conditions 5, 7). `message_refusal(role, tool_input)` in check(), for a role's
+   session while ringing() holds: a SendMessage passes when `to` is the exact name of a role of a project in
+   `projects` (the scaffold, its removal written beside it), or when `message` begins `URGENT: message #N` and N
+   passes all five checks; else refused, naming the check that failed and teaching the two steps (condition 2). A
+   probe settles which input shape the hook receives, and the tests use it. Each of the five checks, the pass and
+   the signal shown red with it out, and a pointer to a message already done. It goes in guard-measure's rules.py
+   LEFT_OUT (not a Bash rule): outside the lane, on the reviewer's words.
+13. M, the words (#125, condition 3): the four briefs' SENDING lines (notes/BRIEF-mishmeret-*.md) say: every
+   message on the Board, the watch rings it; SendMessage only for an urgent one - `board.py send` with its text
+   beginning "URGENT:", then `URGENT: message #N` to the receiver by name, who reads #N on the Board; a pi role has
+   no SendMessage, so the ring is its only doorbell; an answer on the Board too. agents.sh's ring comment and
+   board.py's usage follow. Girsa's briefs and the scaffold's end: in the landing notice, for girsa-operator.
 
 Each rule is shown red with it taken out (mutations.json). Rule 45: no Bash rule changes; run to show 0 changed.
+
+THE COSTS, named (the architect's): a session started by hand in a worktree reads its own state_dir, which no watch
+writes, so the rule is off there - safe, silent (condition 7). `tmux send-keys` into another role's pane has no guard
+rule: a door beside this one, on the record twice (2026-12-02); a piece of its own.
 
 ## Not in this piece
 
@@ -99,3 +117,4 @@ Each rule is shown red with it taken out (mutations.json). Rule 45: no Bash rule
 - notes/BRIEF-mishmeret-builder.md, notes/BRIEF-mishmeret-verifier.md, notes/BRIEF-mishmeret-operator.md,
   notes/BRIEF-mishmeret-architect.md
 - notes/watch-faults/mutations.json, notes/PLAN-WATCH-FAULTS.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
+- README.md (the guard's rules and the Board's doorbell, where they are described)
