@@ -4,6 +4,26 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V79.** 2026-12-08 03:05 - the build of #86, once (`builder-binary-f` bd5c601; the branch's last commit 054f3ad,
+  notes only): VERIFIED, LANDED-READY (notes/reviews/binary-f-2026-12-08.md, "The build's check").
+  - The suite on a copy: 336 passed, rc 0. b1-b6: each RED in the new test.
+  - The case through the hook: no fault.
+  - Rule 45 on both projects' records (10,562 and 208,366 commands; a builder, the operator and each): no decision
+    changed, no fault.
+  - Sent to mishmeret-builder by SendMessage, with V78, copied to mishmeret-operator.
+
+- **V78.** 2026-12-08 03:05 - the plan of #86, a binary file after `-F` stops the guard, once (mishmeret-builder's
+  REQUEST #88, notes/PLAN-BINARY-F.md, 78ab1a4 and 054f3ad): READY, NOTE 1, NOTE 2, NIT 1
+  (notes/reviews/binary-f-2026-12-08.md).
+  - The case: through the hook, main's guard faults on five `-F <a venv's python>` forms.
+  - The builder's three measures, re-run on its extract, give each of the plan's counts. On a fresh extract, the 14
+    more lost reads are all in commands since then that quote `-F`.
+  - The lost `$PY $LAND commit` reads are Girsa's land.py stand-in, which checks its own message.
+  - NOTE 1: a `-F` after a `\` + newline is not read. On the record, 3 commands, each a `tools/land.py commit`. The
+    suggested pattern gains those 3 and loses none.
+  - NOTE 2: a script that does not decode is now not judged, where it faulted. No case: 0 of 38,353 `.sh` files.
+  - NIT 1: the commit pattern repeats TIME_CHECKED_COMMAND's.
+
 - **V77.** 2026-12-08 01:54 - the pin move to b94d53a, landed (R7): 927b8ed on main, told by mishmeret-operator. It
   equals d677f66, checked in V76, in .claude/, .pins/, mishmeret/, tests/, README, agents.sh, agents-morning.sh and
   .gitignore (`git diff`, empty). The Board's server answers /api/board with 200. This worktree was fast-forwarded to
