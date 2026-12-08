@@ -21,12 +21,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - A command quoting `-F` before a binary beside board.py or a commit crashed the guard until #86 (80fc9a0, in the
   pin now); message texts are written by the Write tool, never a heredoc in the sending command.
 - Status report: Board Q&A #3 (http://127.0.0.1:8451/#qa-3), 2026-12-08.
-- `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Pins made through 63b4e62.
+- `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Pins made through 6c6ac80.
 
 ## The builder's queue (the reviewer's turns; its state's "Next, in order")
 
-1. #96, board.py's --text-file and --summary-file under the time rule: VERIFIED (V89), to land.
-2. #66, ~/Downloads (Board #34 A): plan READY with LOW 1 (V90); build after #96 lands.
+1. #96 LANDED 6c6ac80 (board.py's message files under the time rule), pinned; Girsa told (#5857), not pushed.
+2. #66, ~/Downloads (Board #34 A): plan READY with LOW 1 (V90); its build begun.
 3. land.py's gate Python from the config, and a hold it did not take left alone (#102, from girsa-operator's two
    errors 2026-12-08; "After #66").
 4. UV after pi (plan to be written again, 93b5829 NOT READY); the push rules (#31); the #item-N links (#14); #10
