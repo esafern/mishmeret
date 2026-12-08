@@ -2,76 +2,70 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 8271453)
+## Built, on main (main ed3b020)
 
-- To 2026-12-06: the log's M01-M44 (the check wrapper, one live reader and pi piece 1 DONE when each pin passes
-  them). Open from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers.
-- PI PIECE 2, #29 A, THE PUSH HOLE (#67): LANDED (gates 313, 322, 323).
-- THE TIME, THE CORNER AND THE FINISH (#68, #70, #74; notes/PLAN-TIME-AND-CORNERS.md; M45): LANDED
-  605aacde..8c009b08; its V67 LOW 1 round (the landing's hint names .claude/board/board.py) LANDED 974933b1..762247a1
-  (V68, M46). Open: NOTE 1, a prompt's line does not restart the 10 minutes; live runs unmeasured; item 7's
-  week-after measure (about 2026-12-14).
-- LANDED, each with its plan: #79 the ring's Enter (M47, 7d8ecf01; wezterm unmeasured live); #81 --help (M48,
-  a37f6f99); #86 a binary -F (M49, 80fc9a08; V78 NIT 1 not taken); #83 the visitor mode (M49, 865249bf..82714534,
-  gate 343; V82-V85, all findings taken; live check on 2.1.339).
-- Told mishmeret-operator (#94 the last): the pin moves once, 8271453 carrying LOW 1, #79, #81, #86, #83; Girsa's
-  notice with it.
+- To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
+  from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
+  and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
+- #96 the time check reads every Board message file: LANDED f3169e8e..6c6ac803 (V89, V92 matched; M51).
+- #66 ~/Downloads (`guard.handover`; Board #34 A): LANDED a276aa18..ed3b0206 (V94, round V95; M52). Its key goes
+  into each project's config IN the pin-move commit (an older config.py refuses it): told mishmeret-operator (#120),
+  with Girsa's notice; V94 NOTE 2 checked at that move.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
-## Next, in order (the operator's state, on the reviewer's word)
+## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. ~/Downloads' rule (message #66; the case and rule 45 first), now. Its
-   case, read: Girsa's record has 648 commands naming ~/Downloads - 207 `ln -sf` making a link there (the roles'
-   hand-over of a file to the reviewer, a name re-pointed at a revised draft) and 6 `rm` of a role's own file there;
-   Mishmeret's 7. #66's rules 2 and 4 as worded would refuse them: the plan's question, a role's own link vs the
-   reviewer's file.
-2. UV after pi: the plan written again on #19-#21 (review 93b5829 NOT READY, MEDIUM 1-3); #21 A:
-   UV_PROJECT_ENVIRONMENT in settings.json `env`, a `uv lock --check` project test; README.md:119.
-3. The push skills (#31: the first project's push rules into mishmeret-push-and-pin); the `#item-N` links (#14:
-   goToQA, board_server.py:464-469); #10 open -t (notes/design/board-open-file-2026-12-02.md:58-71); the
-   dangerous-open rule (notes/design/guard-open-2026-12-02.md, conditions 1-9, with 7).
-- Turn not set: the watch faults (O06's `_new_work`, board.py:711; #47's `at_shell` and `start_bounded`);
-  girsa-architect's audit findings 2, 4, 5 (M31).
+1. The watch faults (5a): O06's `_new_work` (board.py); #47's `at_shell` (a pager hides the pane's command) and
+   `start_bounded` (stamp before the start, a lost start blocks ten minutes). In the same round, #117, the Board's
+   links: the reviewer's B on Board #35 - --accent #6ab0ff dark / #0b57d0 light for every link, visited the same,
+   hover an underline (girsa-ui-steward's #5891; it takes the shots after); the history page's title "Mishmeret
+   history - <role>, session of <time>"; one named window for history links; no "whole message" link without a
+   history section (23 of 24 answer 404, V93). #113 withdrawn.
+2. #102: land.py's gate takes the project's Python from the config; land.py leaves a hold it did not take, and its
+   output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
+3. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
+   `worktree remove --force` of a pin pass for a non-operator.
+4. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
+5. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
+6. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A). Then the push skills (#31), the `#item-N` links (#14),
+   #10 open -t, the dangerous-open rule.
+- To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
+  narrower than `*` said, never "as it is"; girsa-architect's audit findings 2, 4, 5 (M31).
 
 ## Waiting on the reviewer's own word
 
-- Each project's `projects` entry (step 4's channel); step 5's second half - the first project's config moving
-  ~/work/mishmeret and the normalizer to `guard.foreign` (198 commands on its record newly refused).
-- The normalizer's steps for the skills (message #22's (3), to mishmeret-operator): its own reviewer's word.
+- Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the normalizer to
+  `guard.foreign` (198 commands newly refused). The normalizer's skill steps (#22's (3)).
 
 ## The scratch
 
-- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE - extracts, decisions, the
-  probes' outputs.
-- The 12-01 session's (`.../-Users-<user>-work-mishmeret-builder/69619e2c-.../scratchpad/`): KEPT se/, gaps/,
-  probe/, mut7/run.py, r45s5/, bg/ (no-tmux's).
+- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE - extracts, decisions, probes.
+  f86/ui-answer-5888.txt holds girsa-ui-steward's answers for #117 (copy into its plan).
+- The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
+- .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
 ## Open
 
-- The guard: `git $c` refused as "an alias or an add-on" (#3780 NOTE 1). READS_OUT's comment holds for archive alone.
-  Every git write pays foreign_tree's git calls, unmeasured. It expands a variable the command does not set from its
-  own environment. The in-place rule reads no find's -exec or a subshell's cd; `--tools` no user-scope agent file. A
-  GIT_INDEX_FILE from a variable taken as temporary. `export GIT_DIR=` and eval not read; the file tools' edits into
-  another role's worktree not refused. A branch checked out nowhere is no one's.
-  The piped-check rule misses `echo $(pytest | tail)`. A check's taught line keeps a retry
-  loop's `while`/`until`/`{` (9 of 5,205, exit 127). The check-status rule passes `bash -c "<check>"; git commit`.
-  The time check reads no `board.py send --text-file` nor `git commit --file`. The architect's (#85): a role's
-  `claude -p` from a folder with no project settings runs unhooked; `rm -rf` of .pins and `worktree remove --force`
-  of a pin pass. guard-measure's mutate.py copies no `.claude/` (#83 used a clone per row). The demo with no `claude`
-  CLI unmeasured.
-- One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable (NOTE 1,
-  28d40cf); its docstring should name them.
-- The ref hook: an operator's subagent has its rights; a tag made on origin elsewhere fails a plain fetch; Linux,
-  Windows and reftable unmeasured.
-- Under launchd the night run's layout start exits 1 (term_attach, agents-morning.sh's exec; #3810 NOTE 1).
-- The page's list times are 12-hour with seconds. A list unreadable at the page's first read shows no states.
-- The guard-measure skill is the operator's lane. The Board's `--waiting-for` takes this config's roles alone.
-  setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`: its
-  refusal teaches the pin's path, stale at the next pin move; no pin bump adds it (V44's NOTE 2). At the next touch: mishmeret-landing's SKILL.md line 8 and its `--plan` (a
-  path); role_usage.py :3, :28, role_sessions.py :9 (claude_projects).
-- land.py: a stop's signal during the release unmeasured. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`.
-- Not measured: pi, the skills on Windows, Linux; the night and morning runs past stubs. A `!` command bypasses the
-  hook. A required config key cannot be added or renamed (M05).
+- The guard: `git $c` refused as "an alias or an add-on". Every git write pays foreign_tree's git calls. A variable
+  the command does not set is expanded from the guard's own environment. The in-place rule reads no find -exec or a
+  subshell's cd. `export GIT_DIR=` and eval not read; the file tools' edits into another role's worktree not refused.
+  The piped-check rule misses `echo $(pytest | tail)`; the check-status rule passes `bash -c "<check>"; git commit`.
+  The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
+  hand-over rule reads no find -delete, unzip -o, tar -x, xargs, an interpreter's writes, ditto, dd.
+  guard-measure's mutate.py copies no `.claude/`. The demo with no `claude` CLI unmeasured. `--tools` reads no
+  user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
+  one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205).
+- One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable.
+- The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
+- Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
+- The page's list times are 12-hour with seconds; a list unreadable at the first read shows no states. The Board's
+  `--waiting-for` takes this config's roles alone. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`. At the next
+  touch: mishmeret-landing's SKILL.md line 8 and its `--plan`; role_usage.py :3, :28, role_sessions.py :9.
+- The guard-measure skill is the operator's lane (rules.py only on the reviewer's words). setup_project.py writes
+  no finish parts. A project set up before the check wrapper has no `.claude/check.py` (V44's NOTE 2).
+- land.py: a stop's signal during the release unmeasured. Not measured: pi, Windows, Linux; the night and morning
+  runs past stubs. A `!` command bypasses the hook. A required config key cannot be added (M05); an optional one
+  reaches a project only in its pin-move commit (#66).
