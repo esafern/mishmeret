@@ -33,10 +33,15 @@ under each form it holds:
 No file tool (Write, Edit, MultiEdit, NotebookEdit) wrote under ~/Downloads: 0 of the 27 transcript folders' tool
 calls.
 
-Read, the forms are one practice: a role hands a file to the reviewer as a link in ~/Downloads to the file in its own
-tree (a draft, a review, a release zip under `~/work/<a project or its drafts>`), and when the draft is revised it
-re-points the same name (`ln -sf`); when a name is finished with, it removes the link (`rm -f ~/Downloads/<name>`, 6).
-#66's rules 2 and 4 as worded refuse those commands (158 with `ln -sf`, 6 with `rm`).
+Read, most of the writes are one practice: a role hands a file to the reviewer as a link in ~/Downloads to the file in
+its own tree (a draft, a review, a release zip under `~/work/<a project or its drafts>`), and when the draft is revised
+it re-points the same name (`ln -sf`). #66's rules 2 and 4 as worded refuse the 158 `ln -sf`.
+
+Read again after the reviewer's answer (each write segment naming ~/Downloads, 2026-12-08; the scratch's seg.py): the
+6 `rm` are of FILES - a `.tar.gz` (3), a `.txt` (2), a `.zip` (1), a role's own export by its name - not of links, as
+the Board's question had said. The 4 `mv` move the reviewer's downloads (a `.jsonl`, two `.json`, two `.zip` in one) out of
+~/Downloads into a project's folder. The 189 `ln` segments, the 6 `rm`, the `cp`/`mv` into it: every name written
+plain (`~/Downloads/<name>` or its full path), none through a variable; 2 `cp` from it through a glob.
 
 ## The question for the reviewer (the Board)
 
@@ -52,16 +57,45 @@ What may a role change that is already in ~/Downloads? The guard can tell, at th
 - C: a record of which role made each name; a role changes or removes only its own. A ledger file outside the
   repositories, written by the guard at each new name; more code, and a name made before it has no owner.
 
-## What changes, once answered (A)
+The reviewer's answer (Board #34, 2026-12-08): "A - A link may be re-pointed or removed by any role". Its cost, as read
+again above: the 6 `rm` of a role's own file and the 4 `mv` of the reviewer's downloads are refused - a role copies a
+download out (`cp`, the file stays) and leaves a file it put there for the reviewer to remove.
 
-1. A rule in role_guard.py, every role, the operator too (the reviewer's "all roles in all projects"): a command that
-   writes, moves, links over or removes a path in a hand-over folder is refused when the path is now a file or a
-   folder - `ln -sf`/`-sfn` onto it, `cp`/`mv`/`rsync` onto it, `>`/`>>`/`tee` into it, `rm`/`unlink`/`mv` of it, a
-   file tool's Write or Edit of it. A new name, a link's re-pointing or removal, and every read pass.
-2. Its folders in the config: `guard.handover`, OPTIONAL, a list of paths (`~/Downloads` in each project's config);
-   absent, no rule. setup_project.py writes it.
-3. The guard-measure steps: the forms probed on placeholder paths first; a test per form, each rule red with it taken
-   out; rule 45 on both projects' records, every newly refused command read.
+## What changes (A)
+
+THE HOLE ON MAIN: no rule names ~/Downloads or a hand-over folder (`grep -n Downloads mishmeret/role_guard.py`: none),
+so every form below passes today; no probe is needed to show it.
+
+1. `handover_refusal(command, cwd, folders=HANDOVER)` in role_guard.py, a Bash rule for every role, the operator too
+   (the reviewer's "all roles in all projects"), tag `[handover]`. Each simple command (BOUNDARY and PREFIX, as the
+   copy and in-place rules find theirs) names the paths it would change:
+   - `ln`, `cp`, `install`, `rsync`: the destination - the last path word, or `-t DIR`'s; an existing real folder
+     (and `ln` without `-n`) makes it `<folder>/<each source's base name>`;
+   - `mv`: that destination, and each source;
+   - `rm`, `unlink`, `rmdir`, `tee`: each path word;
+   - a redirect anywhere in the command (`>`, `>>`, `>|`, `&>`, `&>>`): its target;
+   - `curl -o`/`--output`, `wget -O`/`--output-document`: its file.
+
+   A path is in a hand-over folder when its parent folder, links followed, is one or is inside one. Refused when such
+   a path, not followed, is now a file or a folder (`os.lstat`; a trailing `/` follows a link, so `rm -r link/` is the
+   folder it points to). A link, a name not there, every read and every other program pass. A glob is expanded and
+   each match judged; a name the guard cannot read (a variable the command does not set, a substitution) whose readable
+   start is a hand-over folder is refused - none on the record. The folder before it is `_dir_before`'s (a `cd`
+   first); `bash -c "..."`'s argument is read as a command.
+2. The file tools: Write, Edit and NotebookEdit of a path in a hand-over folder that is now a file (not a link) are
+   refused, every role; a new name passes. In check()'s file-tool branch, ahead of the pin and main-tree rules.
+3. The config: `guard.handover`, OPTIONAL, a list of folders; absent, no rule. `~/Downloads` in Mishmeret's own
+   config; setup_project.py writes `["~/Downloads"]` for every new project; Girsa's config is girsa-operator's,
+   named in the pin notice.
+4. rules.py: `handover_refusal` in RULES, after `inplace_refusal`. It reads the folder as it is at the call, so rule 45
+   judges the record against today's ~/Downloads on both sides: a name that was a file then and is gone now passes,
+   and a name that is a file now was perhaps a link then. The newly refused are read with that said.
+5. The guard-measure steps: a test per form on a temporary hand-over folder (a file, a link, a folder in it), each
+   rule red with it taken out; rule 45 on both projects' records, every newly refused command read.
+
+Not read, said in the rule's comment: `find -delete` and `-exec`, `unzip -o` or `tar -x` into the folder, `xargs`, an
+interpreter's or a script's own writes (`python -c`, `shutil`), `ditto`, `dd of=`. None of them on the record writes
+into ~/Downloads (the scratch's seg.py: its `unzip`s all read a zip there and write elsewhere).
 
 ## Not in this piece
 
@@ -71,5 +105,5 @@ What may a role change that is already in ~/Downloads? The guard can tell, at th
 ## Files
 
 - mishmeret/role_guard.py, mishmeret/config.py, mishmeret/setup_project.py, .claude/mishmeret.json
-- tests/test_guard.py, tests/test_config.py, .claude/skills/guard-measure/rules.py
+- tests/test_guard.py, tests/test_config.py, tests/test_setup_project.py, .claude/skills/guard-measure/rules.py
 - README.md; notes/PLAN-DOWNLOADS.md, notes/LOG.md
