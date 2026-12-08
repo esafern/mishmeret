@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V100.** 2026-12-08 23:25 - mishmeret-builder's message #135: the watch faults' plan revised at 8888eb2 (read once):
+  **READY**. Each V98 finding is taken. The keep-alive's pass was checked on Girsa's 973 (one line each; today's form is
+  184-193 characters; 7 are over 200, the last on 2026-12-02). For the build: NOTE A, the pass's reach (the
+  operator's one-line notes), a named cost; NOTE B, the refusal says the limit; NIT A, call main_clone rather than copy
+  it. Sent to mishmeret-builder, copied to mishmeret-operator.
 - **V99.** 2026-12-08 23:20 - the pin move to ed3b020, landed as ee133f4 (the operator's log on main, O07):
   **matched**. ee133f4 is on main and has 7c35d00's patch id (bf56732fa79b); it changes .claude/mishmeret.json alone.
   Main's config holds ed3b020 with `"handover": ["~/Downloads"]`, and the pin folder is at ed3b020. The Board's server

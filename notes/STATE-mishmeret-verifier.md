@@ -4,14 +4,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V99 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V100 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
 - Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
   answered A (V48): the senders' line is in this role's brief. http://127.0.0.1:8451/
-- The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is 93798aa (V29, on
-  main as ed1e149), so a start links the skill.
+- The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is ed3b020 (V99, on
+  main as ee133f4), so a start links the skill.
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
   #3676, #3780, #3798; and three unnumbered (the terminal adapter's LOW 1, the landing skill's `.claude/land.py`, the
@@ -33,7 +33,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): LOW 1 (V70,
    V77), #79 (V73), #81 (V75), #86 (V81), #83 (8271453, V86), #96 (2174c65, V92). #66, the ~/Downloads rule:
    landed ed3b020, matched to c16848e and 84be5f0 (V94-V96). The watch faults' plan (with #113's links, V93):
-   READY ONCE REVISED at 0ba1893 (V98, MEDIUM 1 the keep-alive); its revision read once, then the build; #113's
+   READY at 8888eb2 (V98, V100); its build is checked once at its final commit, with V100's NOTE A-B and NIT A; #113's
    escape record (R7) with the fix.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did

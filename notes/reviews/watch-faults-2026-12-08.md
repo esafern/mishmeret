@@ -148,3 +148,33 @@ commit on 5e03ac0, the plan alone (+42 -23). It takes conditions 1-11. Each find
 **Verdict on the plan at 0ba1893: READY ONCE REVISED** (MEDIUM 1; LOW 1-2; NOTE 4, 6, 7, 8; NIT 1). MEDIUM 1 is a choice
 for the plan, with its question if the builder wants one: a keep-alive goes to an idle role and cuts into no turn, so
 it can pass on its first word, or move to the watch's ring. Its revision is read here once, before the build.
+
+## The revision (message #135: 8888eb2), read once
+
+`git diff 0ba1893 8888eb2`: the plan alone (+44 -18), with a "Rounds" section naming each finding taken.
+- MEDIUM 1, taken (item 12). A keep-alive passes when it comes from the config's operator, its `message` matches
+  role_usage.PING, and it is one line of at most 200 characters. Another role's keep-alive and a long or many-line one
+  are shown red. ka_full.py and ka_recent.py checked the rule against Girsa's record (973 calls, one per tool_use id).
+  None spans more than one line. The operator is girsa-operator, its config's. The current form is 184-193 characters
+  (the last call to each receiver, the latest at 2026-12-08T21:07:15Z). 7 are over 200, the last at
+  2026-12-02T12:55:27Z (234). The ring is not taken, for the reason given.
+- LOW 1, taken. 709 calls at 23:24; the query `re.match(r"\s*message #\d+", message)` gives 119, the first read's 116
+  plus three of this round's own. The 306/400 split is cited.
+- LOW 2, NOTE 4, NOTE 6 and NIT 1: taken as asked. NOTE 8: `rel="noopener"` is dropped. The window opened is the
+  Board's own page, so nothing is lost. The two clicks are at the build.
+- NOTE 7, taken. L4 reads through finish_hook.history_file and the section headers. `ringing()` takes a relative
+  state_dir from the main clone, and THE COSTS' worktree case is gone.
+
+New, for the build (no re-read of the plan):
+- **NOTE A, the keep-alive pass's reach.** It checks the sender, the first word and the size. It does not check the
+  receiver's turn or the text's ask, so the operator can send any one-line note of up to 200 characters as
+  "KEEPALIVE ..." past the rule. The receiver's finish clock also counts that turn as no work (PING). The six commonest
+  forms on Girsa's record, 798 of 973, are the skill's request. 61 lack `--still`, so that word cannot be required.
+  This is a named cost for the plan's words, not a change.
+- **NOTE B, the 200 characters.** Today's form leaves 7-16 characters of slack. A keep-alive over the limit is refused
+  and sent again shorter, so the refusal says the limit.
+- **NIT A.** Item 12 takes "start_reading_report.main_clone's rule". Call that function, or move it into config.py
+  for both callers, rather than writing the rule a second time (R5).
+
+**Verdict on the revision: READY.** NOTE A, NOTE B and NIT A go into the build. The build is checked once, at its final
+commit.
