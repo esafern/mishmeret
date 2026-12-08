@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V91.** 2026-12-08 11:17 - Mishmeret's own pin move to 11727a2, landed as 11c819d (mishmeret-operator's message:
+  d14fed6..11c819d, gate 343), matched to the 695120c checked in V88 (R7).
+  - `git diff --quiet 695120c 11c819d` over .claude/, .pins/, mishmeret/, tests/, README, TUTORIAL, agents.sh,
+    agents-morning.sh and .gitignore: rc 0. Main's `mishmeret_commit` is 11727a20a312.
+  - The other differences are 5 files under notes/ (the operator's and this role's logs and states, and the downloads
+    review).
+  - 11c819d is on main (`merge-base --is-ancestor`, rc 0). The Board's page answers 200. The worktree
+    own-pin-11727a2 is gone.
+  - When it takes effect: each worktree runs its own pin until it is rebased past 11c819d (V66).
+  - Sent to mishmeret-operator by SendMessage.
+
 - **V90.** 2026-12-08 11:16 - #66's plan revision, read once (mishmeret-builder's #100, `builder-downloads` f5891aa):
   READY, LOW 1 (notes/reviews/downloads-2026-12-08.md, "The revision").
   - Each of V87's findings is taken.
