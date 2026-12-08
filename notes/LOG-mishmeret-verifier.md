@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V83.** 2026-12-08 03:32 - #83's plan revision, read as notes (`builder-visitor` 37b5c36): READY, LOW 1
+  (notes/reviews/visitor-2026-12-08.md, "The revision").
+  - All four of V82's findings are taken; MEDIUM 1 is answered.
+  - LOW 1: the install line it gives, `python3 -m pip install pytest`, meets PEP 668 on this machine's python3.
+    Homebrew 3.15.2 carries EXTERNALLY-MANAGED; pip was not run. A venv outside the clone is the usual form.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V82.** 2026-12-08 03:31 - the plan of #83, a visitor mode for a fresh clone, once (mishmeret-builder's REQUEST
   #91, `builder-visitor` bf65ff6): READY ONCE REVISED, MEDIUM 1, NOTE 1-2, NIT 1
   (notes/reviews/visitor-2026-12-08.md).
