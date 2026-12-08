@@ -37,7 +37,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    for every pair of roles; routine SendMessage copies stop; the guard refuses a SendMessage not marked "URGENT:";
    every role's brief says the rules (#125, "brief tells all roles the rules to follow").
 3. #102, land.py's gate Python from the config and a hold it did not take left alone.
-4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
+4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder; an
+   interpreter heredoc writing a tracked file (#142, norm-operator's case; "With the A12 guard gaps").
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
 6. The guard keys (guard.sensitive_paths, guard.scripts; #18 A; "5b yes", #109).
 7. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
