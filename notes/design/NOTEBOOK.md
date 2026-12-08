@@ -59,6 +59,10 @@ At start read section 1 alone; the rest by section, on demand.
   path delivers, the guard reads that path's own latest act (rings.txt's age), not its installation (the launchd
   file). When unsure, the old path stays open: a refusal with nothing delivering is a wait forever
   (watch-faults-2026-12-08.md, Q2).
+- THE GENERIC PART IS WHERE NOTHING IS DECIDED. Before sharing code with other users, find the points where they want
+  the opposite: which hook judges, what a failure means, which tools run. One module across those points needs a
+  switch, and a switch on the guard is the hole. What is left to share is the part that decides nothing
+  (pi-package-2026-12-09.md).
 
 ## 2. Questions and answers
 
@@ -151,6 +155,13 @@ At start read section 1 alone; the rest by section, on demand.
   exact role name of a `projects` project; every other address is judged. Girsa's watch is on; its pin has no ring.
   The pass is a scaffold. Conditions 1-11. Found: tmux send-keys into another role's pane, a door beside the rule (2
   on the record).
+- notes/design/pi-package-2026-12-09.md - mishmeret-operator's #150 (with #151's correction), for the reviewer, before
+  any plan: publish part of pi_guard.ts as a public pi package? No case: 2 roles run pi (1 of 4, 1 of 2, 0 of 6), both
+  from their pin; 12 pi session files; 0 issues on the public repository. It adds an instance: five npm packages
+  already claim the job (pi-code 15,611 downloads last month), and pi-claude-bridge is taken (254,117). pi_guard.ts
+  differs from a bridge for others at the fixed guard call, block on any non-0 exit (Claude Code runs on exit 1:
+  role_guard.py:2261-2263), and the four-tool pass list. Not Mishmeret's work; if wanted, a project of its own.
+  Conditions 1-4. Found: REFERENCE.md:447-448's "/new cannot be sent from a script" reads as pi's limit.
 
 ## 3. The reviewer's decisions on its advice
 

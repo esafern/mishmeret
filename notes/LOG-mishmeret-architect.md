@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
+    * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151
+      (01:12:17). Run by pi. The worktree was fast-forwarded to main 24cc711.
+    * MEASURED, read only:
+      - Roles run by pi: Mishmeret 1 of 4, sefaria-citation-normalizer 1 of 2, Girsa 0 of 6 (each config's `runner`).
+        ~/.pi/agent/sessions holds 12 session files in 5 folders, from 2026-11-22 to 2026-12-08.
+      - The public repository: 0 issues ever (`gh issue list --state all`), 1 star, 1 fork, 0 watchers.
+      - npm: five packages say they run Claude Code's hooks under pi. Downloads last month: pi-code 15,611,
+        pi-command-hooks 548, three under personal scopes 546, 269 and 223. pi-claude-bridge, the suggested name, is a
+        model provider with 254,117. Their code was not read.
+      - `python3` on a missing hook file exits 2.
+    * **[01:16]** WRITTEN: notes/design/pi-package-2026-12-09.md. No case, so not to build. It adds an instance and
+      removes no class of error, and publishing is not Mishmeret's work. Conditions 1-4. The notebook gains one standing
+      view. Found: docs/REFERENCE.md:447-448 calls `/new` pi's limit, the claim #151 corrected.
+
 A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
     * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of
       notes/PLAN-WATCH-FAULTS.md (builder-watch-faults 5e03ac0). Run by pi. Fast-forwarded the worktree to main
