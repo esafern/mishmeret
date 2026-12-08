@@ -26,7 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    it. mid-turn sendmess only when the message is marked URGENT:"): every message on the Board, the watch rings it
    for every pair and runner (rings() is pi-only today); routine SendMessage copies stop (send's reminder, the
    briefs); the guard refuses a SendMessage not beginning "URGENT:"; #125: the four briefs say the rules, in the
-   same landing (Girsa's at its pin move). Plan: #N required?; a watch off; two pins.
+   same landing (Girsa's at its pin move). Plan: #N required?; a watch off; two pins. And #123's fault (the
+   reviewer's "yes", 12-08).
 2. #102: land.py's gate takes the project's Python from the config; land.py leaves a hold it did not take, and its
    output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
 3. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
@@ -37,9 +38,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
-  part and copies the board.py, board_server.py stand-ins; and a FAULT - a config with a board part and no sessions
-  part fails /api/board (board_server.py:643 last_prompt -> role_usage.project_dir :34 -> Config.get raises), a
-  test red without the fix. girsa-architect's audit findings 2, 4, 5 (M31).
+  part and copies the board.py, board_server.py stand-ins (its fault in item 1). girsa-architect's audit findings 2, 4, 5 (M31).
 
 ## Waiting on the reviewer's own word
 
