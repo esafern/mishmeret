@@ -101,11 +101,15 @@ so every form below passes today; no probe is needed to show it.
    in a hand-over folder - none on the record once the loop is read; `bash -c "..."` by `shell_c`/`shell_arg`.
 2. The file tools: Write, Edit and NotebookEdit of a path in a hand-over folder that is now a file, or a link whose
    target, links followed, is a file in a hand-over folder, are refused, every role; a new name passes. In check()'s
-   file-tool branch, ahead of the pin and main-tree rules. (The Write tool onto a link: probed at the build.)
+   file-tool branch, ahead of the pin and main-tree rules. The Write tool onto a link, probed at the build (Claude
+   Code, this session, a scratch link to a scratch file): Claude Code refuses it itself ("it is a symbolic link. Write
+   to the link's target path instead") - the rule's link case is for another runner (pi).
 3. The config: `guard.handover`, OPTIONAL, a list of folders, read as FOREIGN is (`GUARD.get`, :532); absent, no
-   rule. `~/Downloads` in Mishmeret's own
-   config; setup_project.py writes `["~/Downloads"]` for every new project; Girsa's config is girsa-operator's,
-   named in the pin notice.
+   rule. setup_project.py writes `["~/Downloads"]` for every new project. Mishmeret's own config gains it WITH ITS PIN
+   MOVE, not in this landing (found at the build, R50): config.py refuses a key it does not know, so the pinned
+   11727a2 would refuse a config carrying `guard.handover` ("guard: unknown handover", shown on a copy) and every hook
+   of every Mishmeret role would fail closed until the pin moved. The operator adds it in the pin-move commit; Girsa's
+   config is girsa-operator's, the same at its pin move, named in the notice.
 4. rules.py: `handover_refusal` in RULES, after `inplace_refusal`. It reads the folder as it is at the call, so rule 45
    judges the record against today's ~/Downloads on both sides: a name that was a file then and is gone now passes,
    and a name that is a file now was perhaps a link then. The newly refused are read with that said.
@@ -118,6 +122,24 @@ interpreter's or a script's own writes (`python -c`, `shutil`), `ditto`, `dd of=
 new name, `<name>.1`, beside one there). None of them on the record writes into ~/Downloads (the scratch's seg.py and
 V87: the `unzip`s with no `-d` all `cd` elsewhere first).
 
+## As built
+
+THE BUILD'S RUN OF RULE 45 (guard-measure's decide.py and compare.py; old: main 6c6ac80 by `git archive`, new: a copy
+of this branch's `mishmeret/`; the extracts of 2026-12-08). Each project's config was copied to one scratch root for
+both sides - the old side's without `guard.handover`, the new side's with `["~/Downloads"]` - since the guard takes the
+project's root from its config's place and the real config cannot carry the key before the pin moves (3. above); so
+the main-tree rules judge both sides alike, not as they do live. Each side as the builder, the operator and `each`:
+- Mishmeret, 10,467 judged under each role: 0 newly refused, 0 newly let through, 0 faults.
+- Girsa, 208,252 judged under each role: 4 newly refused, 0 newly let through, 0 faults - the same 4 under all three:
+  a `cp` of a PDF, a `cat >` of a review and a `cp` of a CSV, each a new name in ~/Downloads then and a file there now
+  (run again, each would overwrite it: intended); and girsa-operator's `mv -n` renaming two downloads in place (the
+  cost named above). The 4 `mv` out pass today: their files are gone. The 158 `ln -sf` and the 6 `rm` pass.
+
+Mutations (notes/downloads/mutations.json, guard-measure's mutate.py, `tests/test_guard.py -k hand_over`): h1-h26,
+each rule taken out, all RED. h6 (rsync --delete) was first GREEN - the case's source also put a name over a file, so
+the content rule refused it; a case with new names alone was added. One condition (content landing on the hand-over
+folder itself) was deleted: no command reaches it. The suite: 344 passed.
+
 ## Rounds
 
 - V87 (mishmeret-verifier, notes/reviews/downloads-2026-12-08.md): READY ONCE REVISED. Taken, each above: MEDIUM 1 (the
@@ -125,6 +147,9 @@ V87: the `unzip`s with no `-d` all `cd` elsewhere first).
   ending in `/`), LOW 1 (content through a link judged at its target), LOW 2 (the forms after a `cd`; the loop through
   `_loop_words`), NOTE 1 (inplace_refusal's frame named), NOTE 2 (curl `-O`, `-J`), NIT 1 (12 commands the
   normalizer's).
+- V90: READY, LOW 1 - content into a folder already there (`cp -R` merging into one, `cp` onto a link to one). Taken
+  at the build: CONTENT is judged where each file lands, a destination folder - real or a link to one - taking each
+  source's base name, and content landing on a folder already there (a recursive merge) refused.
 
 ## Not in this piece
 
@@ -133,6 +158,6 @@ V87: the `unzip`s with no `-d` all `cd` elsewhere first).
 
 ## Files
 
-- mishmeret/role_guard.py, mishmeret/config.py, mishmeret/setup_project.py, .claude/mishmeret.json
+- mishmeret/role_guard.py, mishmeret/config.py, mishmeret/setup_project.py (.claude/mishmeret.json at the pin move)
 - tests/test_guard.py, tests/test_config.py, tests/test_setup_project.py, .claude/skills/guard-measure/rules.py
-- README.md; notes/PLAN-DOWNLOADS.md, notes/LOG.md
+- README.md; notes/PLAN-DOWNLOADS.md, notes/downloads/mutations.json, notes/LOG.md

@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M52. **[2026-12-08, message #66 (notes/PLAN-DOWNLOADS.md); the queue (#102, #105, #107, #109, #111)]**
+    * #96 LANDED f3169e8e..6c6ac803 (V89; V92 matched); the operator told (#103).
+    * #66's plan: V87 READY ONCE REVISED - its MEDIUM 1 corrected my second reading: the 6 `rm` are of links (the
+      Board's question had it right). Revised, V90 READY with LOW 1 (content into a folder there), taken at the build.
+    * Built: `handover_refusal` and `content_refusal`. FOUND at the build: config.py refuses an unknown key, so the
+      pinned 11727a2 would refuse this config with `guard.handover` - every hook failing closed. The key goes in with
+      the pin move (the operator told, #106). The Write tool onto a link: Claude Code refuses it itself.
+    * Rule 45: Mishmeret 0 changed; Girsa 4 newly refused (3 re-runs onto a file there now, the `mv -n` renames), 0
+      let through, 0 faults. h1-h26 RED (h6 first GREEN: a case added). Suite 344.
+    * The queue (the operator's #105, #109): #66 -> the watch faults -> #102 -> the A12 guard gaps -> the timeout
+      manager -> the guard keys -> UV after pi -> the rest; #107 and #111 (setup_project.py's briefs and a narrow
+      guard matcher) on the to-do, turn not set.
+
 M51. **[2026-12-08, message #96 (notes/PLAN-TEXT-FILE.md); #66's state]**
     * #66: the reviewer's A (Board #34); the plan revised (100dbdf, builder-downloads) to mishmeret-verifier (#95).
       #96 placed ahead of #66's build by the reviewer, through the operator; told where #66 stands (#97).

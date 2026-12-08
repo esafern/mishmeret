@@ -93,7 +93,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     cfg = json.loads((root / ".mishmeret" / "config.json").read_text())
     assert cfg["roles"] == [{"name": "ex-operator"}, {"name": "ex-builder", "worktrees": ["~/work/placeholder-builder"]},
                             {"name": "ex-pi", "worktrees": ["~/work/placeholder-pi"], "runner": "pi"}], cfg["roles"]
-    assert cfg["guard"] == {"main": "main", "foreign": ["~/work/placeholder-foreign"],
+    assert cfg["guard"] == {"main": "main", "handover": ["~/Downloads"], "foreign": ["~/work/placeholder-foreign"],
                             "refs": {"refs/tags/stage": "ex-operator"}}, cfg["guard"]
     assert cfg["mishmeret_commit"] == checkout(tmp_path)[1] and cfg["repository"] == "https://example.org/mishmeret.git"
     env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}

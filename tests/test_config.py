@@ -39,7 +39,7 @@ def sample():
         "effort": {"ex-operator": ["high", "bookkeeping"]},
         "drafts": {"pattern": r"^draft_.*\.txt$", "check": "tools/check.py", "passed": "passed", "failed": "{path}", "timeout": 20},
         "guard": {"homes": "homes.json", "fallback_roots": ["~/book"], "trees": ["~/checkout"], "foreign": [],
-                  "main": "main", "retired_remotes": [],
+                  "main": "main", "retired_remotes": [], "handover": ["~/Downloads"],
                   "checks": ["pytest"], "precommit": ".claude/hooks/time_check.py",
                   "refs": {"refs/tags/known-good": "ex-operator"},
                   "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]}},

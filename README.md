@@ -197,8 +197,11 @@ there refused to every role, a fetch, a tag, a push and a worktree too, and an i
 reads pass, and the list, show and get forms of branch, tag, worktree, notes, reflog, remote, config and
 symbolic-ref; notes/PLAN-RELATIONSHIPS.md, step 5), the remotes never
 pushed to, the checks whose own status must decide a commit, the pre-commit hook's path, the refs only their owner
-moves (`guard.refs`, `{"refs/<ref glob>": "<role>"}`), main's branch by name (`guard.main`), and a tool's owners
-(`guard.tools`, below); each role's worktrees
+moves (`guard.refs`, `{"refs/<ref glob>": "<role>"}`), main's branch by name (`guard.main`), a tool's owners
+(`guard.tools`, below), and the hand-over folders (`guard.handover`, `["~/Downloads"]`, setup_project.py's default:
+every role reads there, makes a new name, and re-points or removes a link - the roles hand the reviewer a file as a
+link to its draft - but overwrites, moves or removes no file or folder there, nor writes through a link onto one;
+notes/PLAN-DOWNLOADS.md); each role's worktrees
 (`roles[].worktrees`); the role whose code
 landing names its plan, the verifier a round goes back to, the project's lane check (a script run with ROLE,
 `--doc-only`, `--range`, `--because`, `--plan`, read by its exit status), the live rulings file, what a review server
@@ -219,7 +222,7 @@ either. The Bash guard's own role is the hook input's alone (Claude Code's from 
 
 A project may take the guard and nothing else (notes/PLAN-GUARD-ONLY.md). Its config holds six fields - `repository`,
 `mishmeret_commit`, `project`, `roles` (each a name, and a role's `worktrees`), `operator`, `guard` (`foreign`,
-`refs`, `main`, `tools` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
+`refs`, `main`, `tools`, `handover` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
 hook in `.claude/settings.json`, and an agent file for each role, so that a session starts as its role (or pi's
 `--role` with `pi_guard.ts`); for its protected refs, the ref hook's install. With no landing part, `git commit` and a
 landing `git merge` run as git makes them - there is no `land.py`; every other rule stands: the main clone the

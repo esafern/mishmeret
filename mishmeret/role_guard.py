@@ -48,6 +48,7 @@ import json
 import os
 import re
 import shlex
+import stat
 import subprocess
 import sys
 
@@ -1399,6 +1400,190 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
             return why
     return None
 
+
+# THE REVIEWER'S FILES IN A HAND-OVER FOLDER (message #66, the Board #34: "A - A link may be re-pointed or removed by any
+# role"; notes/PLAN-DOWNLOADS.md). The roles hand the reviewer a file as a link in ~/Downloads to a draft in their own
+# tree, and re-point it at each revision (158 `ln -sf` on the record); a file or a folder there is the reviewer's.
+# Refused for every role, the operator too, in a folder of the config's `guard.handover`: a NAME changed - made over,
+# moved or removed (ln, mv, rm, unlink, rmdir) - that is now a file or a folder, not followed, or that is a hand-over
+# folder or a folder holding one; CONTENT written (cp, install, rsync, tee, a redirect, curl -o or -O, wget -O, and the
+# file tools) where it lands, links followed, on a file or a folder already there - a recursive copy merging into a
+# folder there too (V90 LOW 1); rsync --delete into one. A link's name, a new name and every read pass. A name the
+# guard cannot read, its readable start in such a folder, is refused. Not read: find -delete or -exec, unzip -o or tar
+# -x into it, xargs, an interpreter's or a script's own writes, ditto, dd, wget with no -O (it makes `<name>.1`).
+HANDOVER = tuple(os.path.realpath(os.path.expanduser(f)) for f in GUARD.get("handover", ()))  # absent: none
+HANDOVER_PROG = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget)"
+                           r"(?=\s)([^;&|\n]*)", re.M)
+REDIRECT_TO = re.compile(r"(?:&>>?|>>|>\||(?<![<>&=-])>)(?!&)[ \t]*(" + WORD + ")")
+NAMES, CONTENT = "names", "content"
+OPT_ARGS = {"cp": "t", "mv": "t", "ln": "t", "install": "tmogS", "rsync": "eTf", "curl": "oHdXAeburTwFKxEmyYzCQ",
+            "wget": "aoeOPTtUwYQ"}
+
+
+def _within(path, folders):
+    """The hand-over folder `path` (links followed) is, or is in - or None."""
+    return next((f for f in folders if path == f or path.startswith(f + os.sep)), None)
+
+
+def _name_refusal(prog, path, folders):
+    """A NAME `prog` changes: refused when it is now a file or a folder in a hand-over folder, or holds one."""
+    real = os.path.realpath(path)
+    held = next((f for f in folders if os.path.lexists(path) and not os.path.islink(path)     # a link's name is its own
+                 and (f == real or f.startswith(real.rstrip(os.sep) + os.sep))), None)
+    if held:
+        return (f"refused by the role guard [handover]: `{prog}` would remove or move {_home_as_tilde(path)}, which is or "
+                f"holds the hand-over folder {_home_as_tilde(held)} - the reviewer's (the config's `guard.handover`)")
+    folder = _within(os.path.realpath(os.path.dirname(path.rstrip(os.sep)) or os.sep), folders)
+    try:
+        kind = os.lstat(path).st_mode       # a trailing / follows a link: `rm -r link/` is the folder it points to
+    except OSError:
+        return None
+    if folder and not stat.S_ISLNK(kind):
+        return (f"refused by the role guard [handover]: `{prog}` would change {_home_as_tilde(path)}, a "
+                f"{'folder' if stat.S_ISDIR(kind) else 'file'} in {_home_as_tilde(folder)} - a file or folder there is "
+                "the reviewer's (the config's `guard.handover`); a link there may be re-pointed or removed, and a new "
+                "name made; copy "
+                "a download out with `cp`, the file staying")
+    return None
+
+
+def content_refusal(prog, path, folders=None):
+    """CONTENT written at `path`: refused where it lands, links followed, on a file or a folder in a hand-over folder."""
+    folders = HANDOVER if folders is None else folders
+    real = os.path.realpath(path)
+    folder = _within(real, folders)
+    if folder and os.path.exists(real):
+        return (f"refused by the role guard [handover]: `{prog}` would write into {_home_as_tilde(real)}, "
+                f"{'a folder' if os.path.isdir(real) else 'a file'} already in {_home_as_tilde(folder)}"
+                f"{' (through the link ' + _home_as_tilde(path) + ')' if real != os.path.abspath(path) else ''} - a file "
+                "or folder there is the reviewer's (the config's `guard.handover`); write a new name, or re-point a link")
+    return None
+
+
+def _args(prog, words):
+    """(options, path words) of `prog`'s words, an option's argument kept with it, a redirect and its target dropped."""
+    opts, paths, take, ended = [], [], False, False
+    for w in words:
+        if (r := REDIRECT.match(w)) or take == "redirect":
+            take = "redirect" if r and r.end() == len(w) else False
+        elif take:
+            opts[-1] += " " + w
+            take = False
+        elif w == "--" and not ended:
+            ended = True
+        elif w.startswith("-") and len(w) > 1 and not ended:
+            opts.append(w)
+            letters = OPT_ARGS.get(prog, "")
+            take = (not w.startswith("--") and w[-1] in letters) or (w.startswith("--") and "=" not in w and w in (
+                "--target-directory", "--output", "--output-document", "--exclude", "--include", "--rsh", "--mode"))
+        else:
+            paths.append(w)
+    return opts, paths
+
+
+def _opt(opts, short, long):
+    """The argument of `-<short>` or `--<long>` in `opts` (attached, `=`, or the next word), or None."""
+    for o in opts:
+        head, _, rest = o.partition(" ")
+        if long and (head == long or head.startswith(long + "=")):
+            return rest or head.partition("=")[2]
+        if short and not head.startswith("--") and short in head[1:]:
+            after = head[head.index(short, 1) + 1:]
+            return after or rest
+    return None
+
+
+def _landing(prog, opts, paths, here):
+    """[(kind, path)] the copy, link or move changes: its destination's name or content, a folder taking each source's
+    base name; mv's sources too; a source ending in / (BSD cp -R, rsync) judged by each name it holds."""
+    target = _opt(opts, "t", "--target-directory") if prog in ("cp", "mv", "ln", "install") else None
+    srcs = paths if target else paths[:-1]
+    dest = target or (paths[-1] if len(paths) > 1 else ".")
+    if prog == "ln" and len(paths) == 1 and not target:
+        srcs = paths
+    dest = os.path.join(here, dest)
+    kind = CONTENT if prog in ("cp", "install", "rsync") else NAMES
+    plain = prog == "ln" and any(not o.startswith("--") and set(o[1:]) & {"n", "h", "T"} or o == "--no-dereference"
+                                 for o in opts)
+    out = [(NAMES, os.path.join(here, s)) for s in srcs] if prog == "mv" else []
+    into = os.path.isdir(dest) and not (plain and os.path.islink(dest)) or target
+    for s in srcs:
+        base = os.path.basename(s.rstrip("/"))
+        if into:
+            out.append((kind, os.path.join(dest, base)))
+        else:
+            out.append((kind, dest))
+        source = os.path.join(here, s)
+        if kind == CONTENT and s.endswith("/") and os.path.isdir(source):
+            out += [(kind, os.path.join(dest, n)) for n in os.listdir(source)]
+    return out
+
+
+def handover_refusal(command, cwd, folders=None):
+    """None, or the reason to refuse a command that changes a file or a folder in a hand-over folder."""
+    folders = HANDOVER if folders is None else folders
+    if not folders:
+        return None
+    masked = mask(command)
+    for m in HANDOVER_PROG.finditer(masked):
+        prog = m.group(2)
+        here = _dir_before(command, masked, m.start(), cwd)
+        words = []
+        for w in _split(command[m.start(3):m.end(3)]):
+            words += _loop_words(w, command, masked, m.start()) if "$" in w else [w]
+        opts, paths = _args(prog, [_expand(w, command[:m.start(3)]) for w in words])
+        if prog in ("rm", "unlink", "rmdir"):
+            changed = [(NAMES, os.path.join(here, p)) for p in paths]
+        elif prog == "tee":
+            changed = [(CONTENT, os.path.join(here, p)) for p in paths]
+        elif prog == "curl":
+            out = _opt(opts, "o", "--output")
+            urls = [p for p in paths if "://" in p]
+            remote = any(not o.startswith("--") and "O" in o[1:] or o.startswith("--remote-name") for o in opts)
+            header = any(not o.startswith("--") and "J" in o[1:] or o == "--remote-header-name" for o in opts)
+            changed = [(CONTENT, os.path.join(here, out))] if out else []
+            if remote and header:
+                changed.append((CONTENT, os.path.join(here, "$header")))      # the server names it: unreadable
+            elif remote:
+                changed += [(CONTENT, os.path.join(here, os.path.basename(u.split("?")[0].rstrip("/")))) for u in urls]
+        elif prog == "wget":
+            out = _opt(opts, "O", "--output-document")
+            changed = [(CONTENT, os.path.join(here, out))] if out and out != "-" else []
+        else:
+            if prog == "rsync" and any(o.startswith("--delete") or o.startswith("--del ") or o == "--del" for o in opts):
+                dest = os.path.realpath(os.path.join(here, paths[-1])) if paths else ""
+                if _within(dest, folders):
+                    return (f"refused by the role guard [handover]: `rsync --delete` into {_home_as_tilde(dest)} removes "
+                            "the names its source lacks - a file or folder there is the reviewer's (the config's "
+                            "`guard.handover`)")
+            changed = _landing(prog, opts, paths, here)
+        for kind, path in changed:
+            if (u := UNREAD.search(path)):
+                if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):
+                    return (f"refused by the role guard [handover]: `{prog}` names a path in a hand-over folder that the "
+                            f"guard cannot read ({_home_as_tilde(path)}) - write the name plainly")
+                continue
+            for p in glob.glob(path) or [path]:
+                why = (content_refusal(prog, p, folders) if kind == CONTENT else _name_refusal(prog, p, folders))
+                if why:
+                    return why
+    for m in REDIRECT_TO.finditer(masked):
+        name = _expand(_word(command[m.start(1):m.end(1)]), command[:m.start()])
+        path = os.path.join(_dir_before(command, masked, m.start(), cwd), name)
+        if (u := UNREAD.search(path)):
+            if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):
+                return (f"refused by the role guard [handover]: a redirect names a path in a hand-over folder that the "
+                        f"guard cannot read ({_home_as_tilde(path)}) - write the name plainly")
+            continue
+        why = content_refusal("a redirect", path, folders)
+        if why:
+            return why
+    for m in shell_c(command, masked):
+        why = handover_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), folders)
+        if why:
+            return why
+    return None
+
 # THE LIVE TMUX SERVER IS NO ROLE'S TO STOP (the reviewer, 2026-10-11, the Board #14: "A - Add the guard"). Every role
 # runs in a pane of the "girsa" tmux server, so $TMUX is set in its shell, and tmux follows $TMUX ahead of TMUX_TMPDIR:
 # on 2026-10-11 at 17:51 the operator's test of agents.sh ran `TMUX_TMPDIR=<its folder> tmux kill-server`, meant for a
@@ -2153,14 +2338,15 @@ def check(event, argv):
     if tool in FILE_TOOLS:
         path = (event.get("tool_input") or {}).get(FILE_TOOLS[tool]) or ""
         pin = pin_of(path) if path else None
-        why = pin_refusal(pin) if pin else edit_refusal(role, path)
+        why = (path and content_refusal(tool, os.path.expanduser(path))) or (pin_refusal(pin) if pin
+                                                                          else edit_refusal(role, path))
         return refuse(why, event, role) if why else 0
     if tool != "Bash":
         return 0
     command = (event.get("tool_input") or {}).get("command") or ""
     cwd = event.get("cwd") or os.getcwd()
     why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
-           or inplace_refusal(command, cwd) or check_status_refusal(command, cwd)
+           or inplace_refusal(command, cwd) or handover_refusal(command, cwd) or check_status_refusal(command, cwd)
            or piped_check_refusal(command, cwd))
     return refuse(why, event, role) if why else 0
 

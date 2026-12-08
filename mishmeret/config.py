@@ -56,7 +56,8 @@ FIELDS = {
     "guard": dict,              # role_guard, time_precommit: the trees only the operator changes, the repositories no
                                 # role changes in any tree (`foreign`), the remotes never pushed to, the checks whose
                                 # status decides a commit, the pre-commit hook's own path, the refs only their owner
-                                # moves (`refs`, OPTIONAL: {ref glob: role})
+                                # moves (`refs`, OPTIONAL: {ref glob: role}), the hand-over folders whose files and
+                                # folders no role changes (`handover`, OPTIONAL: ["~/Downloads"])
     "land": dict,               # land: the role whose code landing names a plan, the verifier a round goes back to, the
                                 # lane check it runs, the live ledger, what a review server loads, the gate's lists
     "budget": dict,             # board, statusline: the plan window's percent at which each session is told once
@@ -67,7 +68,7 @@ FIELDS = {
                                 # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
-         "precommit": str, "refs": dict, "main": str, "tools": dict}
+         "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list}
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
         "gate_env": dict, "hand_run": dict}
 SERVER = {"entry": str, "folders": list, "page": str}
@@ -90,7 +91,7 @@ DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
-            "guard.trees", "projects", "favicon",
+            "guard.trees", "projects", "favicon", "guard.handover",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -

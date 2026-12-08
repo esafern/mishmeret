@@ -94,7 +94,7 @@ def files(root, project, operator, roles, foreign, protect, commit):
            "roles": [{"name": operator}] + [{"name": r, "worktrees": [tilde(w)], **({"runner": "pi"} if pi else {})}
                                             for r, w, pi in roles],
            "operator": operator,
-           "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"),
+           "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"), "handover": ["~/Downloads"],    # #66, Board #34
                      **({"foreign": [tilde(f) for f in foreign]} if foreign else {}),
                      **({"refs": {g: operator for g in protect}} if protect else {})}}
     with open(os.path.join(HERE, "project_shim.py"), encoding="utf-8") as fh:

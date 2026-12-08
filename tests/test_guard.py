@@ -1267,6 +1267,60 @@ def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as
         assert got == read, (cmd, got)
 
 
+def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_there_anyones(tmp_path):
+    """Message #66, the Board #34: "A - A link may be re-pointed or removed by any role" (notes/PLAN-DOWNLOADS.md). In a
+    hand-over folder (`guard.handover`, ~/Downloads), every role may read, make a new name, and re-point or remove a
+    link; no role overwrites, moves or removes a file or a folder there, nor writes through a link onto one. A
+    temporary folder stands for ~/Downloads."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    root = os.path.realpath(tmp_path)
+    H, own, src, w = (os.path.join(root, n) for n in ("H", "own", "src", "w"))
+    for d in (H, own, src, w, f"{H}/dir", f"{H}/real", f"{src}/dir", f"{own}/sub", f"{root}/fresh"):
+        os.makedirs(d, exist_ok=True)
+    for f in (f"{H}/theirs.txt", f"{H}/dir/notes.txt", f"{H}/real/report.pdf", f"{own}/draft.txt", f"{own}/report.pdf",
+              f"{src}/theirs.txt", f"{src}/dir/notes.txt", f"{root}/fresh/new-name.txt"):
+        open(f, "w").close()
+    os.symlink(f"{own}/draft.txt", f"{H}/link")         # a hand-over: a link to a role's own draft
+    os.symlink(f"{own}/sub", f"{H}/ownlink")            # a link to a role's own folder
+    os.symlink(f"{H}/theirs.txt", f"{H}/tolink")        # a link to the reviewer's file there
+    os.symlink(f"{H}/real", f"{H}/dirlink")             # a link to the reviewer's folder there (V90 LOW 1)
+    os.symlink(H, f"{own}/dl")                          # a role's own link to the hand-over folder
+    url = "https://example.org"
+    refused = [f"ln -sf {own}/draft.txt {H}/theirs.txt", f"cp {own}/draft.txt {H}/theirs.txt", f"cp {src}/theirs.txt {H}/",
+               f"mv {H}/theirs.txt {own}/", f"mv -n {H}/theirs.txt {H}/renamed.txt", f"rm -f {H}/theirs.txt",
+               f"rm -r {H}/dir", f"rmdir {H}/dir", f"unlink {H}/theirs.txt", f"rm -rf {H}", f"mv {H} {own}/x",
+               f"rm -r {H}/ownlink/", f"echo x > {H}/theirs.txt", f"echo x >> {H}/theirs.txt",
+               f"echo x | tee -a {H}/theirs.txt", f"echo x > {H}/tolink", f"cp {own}/draft.txt {H}/tolink",
+               f"curl -sSLo {H}/theirs.txt {url}/a", f"cd {H} && curl -O {url}/theirs.txt", f"cd {H} && curl -OJ {url}/x",
+               f"wget -O {H}/theirs.txt {url}/a", f"rsync -a --delete {src}/ {H}/", f"cp -R {src}/dir {H}/",
+               f"cp {own}/report.pdf {H}/dirlink", f"cd {H} && rm theirs.txt", f"bash -c 'rm {H}/theirs.txt'",
+               f"rm {H}/$UNSET_NAME", f"rm {H}/*.txt", f"cp -R {src}/ {H}", f"timeout 9 rm {H}/theirs.txt",
+               f"cd {H} && for f in theirs.txt; do ln -sf {own}/$f \"$f\"; done", f"cp -t {H} {src}/theirs.txt",
+               f"rsync -a --delete {root}/fresh/ {H}/"]      # new names alone: --delete removes the rest
+    fine = [f"ln -sf {own}/draft.txt {H}/link", f"ln -sfn {own} {H}/ownlink", f"rm -f {H}/link", f"rm {H}/tolink",
+            f"ln -s {own}/draft.txt {H}/new", f"cp {own}/draft.txt {H}/new.txt", f"cp {H}/theirs.txt {own}/",
+            f"cat {H}/theirs.txt", f"echo x > {H}/new.txt", f"echo x > {H}/link", f"mkdir {H}/newdir",
+            f"cd {H} && for f in a b; do ln -sf {own}/$f \"$f\"; done", f"rm {own}/draft.txt", f"rm -rf {own}/sub",
+            f"echo x 2>&1 >/dev/null", f"cd {H} && curl -O {url}/new.txt", f"rsync -a --delete {src}/ {w}/",
+            f"cp -R {src}/ {w}", f"ls {H} > {w}/list.txt", f"git -C {w} rm -q x", f"echo 'rm {H}/theirs.txt'",
+            f"cat <<'EOF' > {w}/n.md\nrm {H}/theirs.txt\nEOF", f"cp {own}/draft.txt {H}/dir",     # a new name in a folder
+            f"ln -sfn {own}/report.pdf {H}/dirlink", f"rm {own}/dl",     # -n: the link itself; a link's name its own
+            f"rsync -a {root}/fresh/ {H}/"]
+    for cmd in refused:
+        assert rg.handover_refusal(cmd, w, (H,)), cmd
+        assert rg.handover_refusal(cmd, w, ()) is None, cmd         # no hand-over folder: no rule
+    for cmd in fine:
+        assert rg.handover_refusal(cmd, w, (H,)) is None, cmd
+    assert rg.content_refusal("Write", f"{H}/theirs.txt", (H,)) and rg.content_refusal("Edit", f"{H}/tolink", (H,))
+    assert rg.content_refusal("Write", f"{H}/new.md", (H,)) is None and rg.content_refusal("Edit", f"{H}/link", (H,)) is None
+    src_text = open(os.path.join(PKG, "role_guard.py"), encoding="utf-8").read()
+    assert "or handover_refusal(command, cwd) or" in src_text, "check() asks it of every command"
+    assert "content_refusal(tool, os.path.expanduser(path))" in src_text, "check() asks it of every file tool"
+
+
 def test_the_commit_check_refuses_a_time_typed_ahead_in_any_commit(tmp_path):
     """The reviewer, 2026-10-13, Board #33: "A". git's pre-commit hook (.claude/hooks/time_precommit.py --install)
     refuses a commit whose added lines in a .md or .txt file carry today's date with a time later than the clock -

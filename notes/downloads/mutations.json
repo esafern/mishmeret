@@ -1,0 +1,132 @@
+[
+ [
+  "h1-held",
+  "    if held:\n",
+  "    if False:\n"
+ ],
+ [
+  "h2-link-name-passes",
+  "if folder and not stat.S_ISLNK(kind):",
+  "if folder:"
+ ],
+ [
+  "h3-name",
+  "if folder and not stat.S_ISLNK(kind):",
+  "if False:"
+ ],
+ [
+  "h4-content",
+  "if folder and os.path.exists(real):",
+  "if False:"
+ ],
+ [
+  "h5-content-follows-links",
+  "real = os.path.realpath(path)\n    folder = _within(real, folders)",
+  "real = os.path.abspath(path)\n    folder = _within(real, folders)"
+ ],
+ [
+  "h6-rsync-delete",
+  "                if _within(dest, folders):",
+  "                if False:"
+ ],
+ [
+  "h7-trailing-slash-source",
+  "if kind == CONTENT and s.endswith(\"/\") and os.path.isdir(source):",
+  "if False:"
+ ],
+ [
+  "h8-into-a-folder",
+  "into = os.path.isdir(dest) and not (plain and os.path.islink(dest)) or target",
+  "into = target"
+ ],
+ [
+  "h9-ln-n",
+  "plain = prog == \"ln\" and",
+  "plain = False and"
+ ],
+ [
+  "h10-mv-sources",
+  "out = [(NAMES, os.path.join(here, s)) for s in srcs] if prog == \"mv\" else []",
+  "out = []"
+ ],
+ [
+  "h11-minus-t",
+  "target = _opt(opts, \"t\", \"--target-directory\") if prog in",
+  "target = None if prog in"
+ ],
+ [
+  "h12-unreadable",
+  "if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):\n                    return (f\"refused by the role guard [handover]: `{prog}` names",
+  "if False:\n                    return (f\"refused by the role guard [handover]: `{prog}` names"
+ ],
+ [
+  "h13-loop-words",
+  "words += _loop_words(w, command, masked, m.start()) if \"$\" in w else [w]",
+  "words += [w]"
+ ],
+ [
+  "h14-curl-O",
+  "            elif remote:\n",
+  "            elif False:\n"
+ ],
+ [
+  "h15-curl-J",
+  "if remote and header:",
+  "if False:"
+ ],
+ [
+  "h16-curl-o",
+  "changed = [(CONTENT, os.path.join(here, out))] if out else []",
+  "changed = []"
+ ],
+ [
+  "h17-wget-O",
+  "changed = [(CONTENT, os.path.join(here, out))] if out and out != \"-\" else []",
+  "changed = []"
+ ],
+ [
+  "h18-tee",
+  "changed = [(CONTENT, os.path.join(here, p)) for p in paths]",
+  "changed = []"
+ ],
+ [
+  "h19-rm",
+  "changed = [(NAMES, os.path.join(here, p)) for p in paths]",
+  "changed = []"
+ ],
+ [
+  "h20-redirect",
+  "why = content_refusal(\"a redirect\", path, folders)",
+  "why = None"
+ ],
+ [
+  "h21-bash-c",
+  "why = handover_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), folders)",
+  "why = None"
+ ],
+ [
+  "h22-glob",
+  "for p in glob.glob(path) or [path]:",
+  "for p in [path]:"
+ ],
+ [
+  "h23-cd-before",
+  "here = _dir_before(command, masked, m.start(), cwd)\n        words = []",
+  "here = cwd\n        words = []"
+ ],
+ [
+  "h24-check-wires-it",
+  "or handover_refusal(command, cwd) or",
+  "or"
+ ],
+ [
+  "h25-file-tools-wired",
+  "(path and content_refusal(tool, os.path.expanduser(path))) or ",
+  ""
+ ],
+ [
+  "h26-held-link-own",
+  "os.path.lexists(path) and not os.path.islink(path)",
+  "os.path.lexists(path)"
+ ]
+]
