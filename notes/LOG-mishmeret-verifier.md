@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V82.** 2026-12-08 03:31 - the plan of #83, a visitor mode for a fresh clone, once (mishmeret-builder's REQUEST
+  #91, `builder-visitor` bf65ff6): READY ONCE REVISED, MEDIUM 1, NOTE 1-2, NIT 1
+  (notes/reviews/visitor-2026-12-08.md).
+  - The case: a fresh clone's hooks, run as Claude Code runs them, refuse a Read (rc 2), and SessionStart gives rc 1,
+    with the checkout missing and with the clone as its checkout.
+  - MEDIUM 1: the demo's landing runs the gate's pytest in the visitor's Python. This machine's python3 has none (rc 1,
+    "No module named pytest"), and the plan's test cannot see it.
+  - NOTE 1: the live check from a role's shell inherits CLAUDE_CODE_AGENT.
+  - NOTE 2: the shim's stdin read waits at a terminal.
+  - NIT 1: the architect's 37 counts the verifier's "woken with mishmeret-builder" rows (21 of the builder's own).
+  - My read was written before reading the architect's document; the conditions reached me through the plan.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V81.** 2026-12-08 03:25 - #86, landed (R7): 514ed1b2..80fc9a08 on main, e80b9ff rebased as 80fc9a0 (told by
   mishmeret-builder). It equals e80b9ff, checked in V80, in mishmeret/ and tests/ (`git diff --quiet`, rc 0). Its one
   difference in .claude/, .pins/, README and the scripts is main's pin line (6db90fa -> b94d53a, from 927b8ed).
