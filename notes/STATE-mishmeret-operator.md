@@ -47,7 +47,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   normalizer's norm-operator never ran) - #107, the reviewer's "add that to to-do"; joined by #111, its "as it is"
   for a kept guard hook narrower than "*" (the normalizer's four-tool matcher); and #123, no Board from setup_project.py
   plus the page's /api/board failing with no sessions part (role_usage.project_dir's get("transcripts"));
-  the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no").
+  the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no"). A Claude Code hooks bridge for
+  pi, published from Mishmeret's tree (an outside suggestion; the reviewer's "yes", 2026-12-09): at the architect
+  for weighing first (#150, Board only - it runs pi).
 - Branches: 45 merged or already-on-main deleted 2026-12-08 (the reviewer's "clean builder branches"); left:
   builder-downloads (#66, landed), builder-no-tmux (HELD, 5 commits not on main).
 - PINS PRUNED (the reviewer's "prune yes", 2026-12-08): 360 removed, 9 kept (30 MB) - those a tree names, the heads
