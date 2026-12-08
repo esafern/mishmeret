@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V79 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V80 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -33,8 +33,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    VERIFIED at 2248409 (V63), landed as 8c009b0 and matched (V64). NOTE 1 is open in its As built. LOW 1 (V67):
    its round 848c9b8 VERIFIED (V68), landed as 762247a and matched (V70), seen live (V77). #79, the watch's ring: c92e299
    VERIFIED (V71), landed as 7d8ecf0 and matched (V73). #81, --help: 921d983 VERIFIED (V74),
-   landed as a37f6f9 and matched (V75). #86, a binary `-F`: plan READY, NOTE 1-2, NIT 1 (V78); build bd5c601
-   VERIFIED, LANDED-READY (V79); once landed, match it to bd5c601 (R7).
+   landed as a37f6f9 and matched (V75). #86, a binary `-F`: plan READY (V78); build bd5c601 VERIFIED (V79);
+   NOTE 1's round e80b9ff VERIFIED, LANDED-READY (V80); once landed, match it to e80b9ff (R7).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's

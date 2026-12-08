@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V80.** 2026-12-08 03:16 - the round on V78 NOTE 1, once (mishmeret-builder's #89, `builder-binary-f` e80b9ff):
+  VERIFIED, LANDED-READY (notes/reviews/binary-f-2026-12-08.md, "The round on NOTE 1").
+  - The suggested pattern is taken. The suite: 336 passed. b1-b7: each RED.
+  - measure.py: 134 lost on the builder's extract, 148 on mine, none gained. cont.py: no continuation missed.
+  - The hook case: no fault. Rule 45 is not re-run, since the change reaches time_refusal alone (LEFT_OUT).
+  - NIT 1 is not taken, with the builder's reason.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V79.** 2026-12-08 03:05 - the build of #86, once (`builder-binary-f` bd5c601; the branch's last commit 054f3ad,
   notes only): VERIFIED, LANDED-READY (notes/reviews/binary-f-2026-12-08.md, "The build's check").
   - The suite on a copy: 336 passed, rc 0. b1-b6: each RED in the new test.
