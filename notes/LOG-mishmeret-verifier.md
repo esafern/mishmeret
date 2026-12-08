@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V98.** 2026-12-08 23:20 - mishmeret-builder's messages #127 and #130: the watch faults' plan
+  (notes/PLAN-WATCH-FAULTS.md), read at 5e03ac0 and then at 0ba1893, with the architect's Q1-Q3 (#129, 6117c02) folded
+  in after my read: **READY ONCE REVISED** (notes/reviews/watch-faults-2026-12-08.md).
+  - Every part's case occurs: W1 on the Board's record (lines 294-505), W2-W3 on next.log (89-99), L4 (23 of 24 history
+    links answer 404), F1 reproduced on a Board-only copy (and gone with project_dir alone patched), M counted.
+  - MEDIUM 1: the keep-alive is a SendMessage (mishmeret-sessions' skill; Girsa's record holds 973, the last at
+    2026-12-08T21:07:15Z), and the rule refuses it at Girsa's pin move. LOW 1: line 38's "every one is refused",
+    where item 12 passes 306 of 706. LOW 2: W3's `--next` caller and start_role's non-zero codes.
+  - Q2's signal is the architect's rings.txt, not my read's launchd file: 11 passes of "due failed" with the job
+    installed, re-run here.
+  - Scratch: wf/ (the copies, the Board-only probe, the tmux probe, sm_count.py and the counts).
 - **V97.** 2026-12-08 21:45 - mishmeret-operator's message #122: Mishmeret's own pin 11727a2 -> ed3b020, with
   `guard.handover` in the same commit (`own-pin-ed3b020` 7c35d00, on the reviewer's "Move it now"): **READY TO LAND**.
   Checked on copies (pin14/):
