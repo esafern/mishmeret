@@ -4,6 +4,34 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V97.** 2026-12-08 21:45 - mishmeret-operator's message #122: Mishmeret's own pin 11727a2 -> ed3b020, with
+  `guard.handover` in the same commit (`own-pin-ed3b020` 7c35d00, on the reviewer's "Move it now"): **READY TO LAND**.
+  Checked on copies (pin14/):
+  - The branch changes .claude/mishmeret.json alone: `mishmeret_commit`, and `"handover": ["~/Downloads"]` in guard.
+    Main moved past its base 6d493a1 to cd20f9a, which changes only the operator's state; the landing rebases it.
+  - Between the pins, the code changes are role_guard.py (#96's `_TEXT_FILE_ARG` and #66), config.py,
+    setup_project.py and guard-measure's rules.py. land.py, board.py, board_server.py, board_hook.py and pi_guard.ts
+    are unchanged. ed3b020's code equals 84be5f0's, whose suite gave 344 passed (V95).
+  - The pin folder is at ed3b020, clean, and equal to `git archive ed3b020` (no `.git` or `__pycache__`).
+  - The branch config loads under ed3b020's reader (rc 0, 4 roles, the key read). 11727a2's reader gives rc 1, "guard:
+    unknown handover", so the key is in the same commit. `--tools` gives rc 0. Girsa's pin 93798aa reads the branch
+    config through `other_project` (raw, not through load()): rc 0, 4 roles.
+  - Rule 45, 11727a2 with the config before against ed3b020 with the config after, on Mishmeret's record extracted
+    now (106 transcripts, 11,562 commands), as builder, operator and each: 0 newly refused, 0 newly let through, 0
+    faults. Girsa's record is V95's: the same code, run on Girsa's config.
+  - R50, on a scratch clone, main the move picked onto cd20f9a. A worktree at ddbdffa (11727a2, no key) committed a
+    reviews file and landed it through 11727a2's land.py (rc 0). It came out on ed3b020 with the key, and a second
+    file landed through ed3b020's land.py (rc 0). A first probe file outside the lane was refused by the lane check,
+    as it should be. The live board.jsonl is 470,248 bytes before and after.
+  - Through the branch's stand-ins, with a scratch Board:
+    - board_hook gives "Now: 2026-12-08 21:45" at a prompt and the first tool call, and nothing at the second;
+    - the guard lets `git status` through, refuses `git push origin main` ([push]) and an `mv` of a file in
+      ~/Downloads ([handover]), and lets `ln -sf` of a new name and `cat` through;
+    - board.py corner reads the live Board.
+  - NOTE 1: the Board server loads its config once, at its start (board_server.py:605). It runs its old pin until the
+    operator restarts it after the landing. I did not read whether a request in the running server reads the config
+    again.
+  Sent to mishmeret-operator by SendMessage, copied to mishmeret-builder.
 - **V96.** 2026-12-08 14:49 - #121, #66 landed a276aa18..ed3b0206: **matched**. 6bcddce has c16848e's patch id
   (66edae30aee4), and 67aa5cc has 84be5f0's (71a03dcdb995), over mishmeret, tests, .claude and README.md. ed3b020
   adds 3 lines to the plan. Main differs from 84be5f0 only in notes: the plan, the builder's log and state, the
