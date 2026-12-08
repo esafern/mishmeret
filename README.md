@@ -1,16 +1,13 @@
 # Mishmeret
 
-Mishmeret (Hebrew משמרת, "a watch, a shift of duty") is a harness for a team of AI coding agents.
+Mishmeret (Hebrew משמרת, "a watch, a shift of duty") is a harness for a team of AI coding agents. To try it, see
+[Getting started](#getting-started).
 
-Explore it: clone it, `cd mishmeret`, and run `claude` - the first session starts a tutorial (TUTORIAL.md). On a
-machine with no Mishmeret set up, its hooks step aside for a session with no role. To see it run with no model:
-`python3 mishmeret/demo.py`.
-
-Claude Code and pi are each a harness for a single session of a specified model. Mishmeret is the outer harness for a team of them. It runs a
-software project with several agent sessions, each in a standing role with its own git worktree, and gives the team
-three things the single-agent tools do not: guardrails on what each role may do, one procedure for how work lands, and
-one person in charge of every decision that is theirs. It is the process around the agents, not the agents
-themselves.
+Claude Code and pi are each a harness for one session of one model. Mishmeret is the outer harness for a team of
+them. It runs a software project with several agent sessions, each in a standing role with its own git worktree, and
+gives the team three things the single-agent tools do not: guardrails on what each role may do, one procedure for how
+work lands, and one person in charge of every decision that is theirs. It is the process around the agents, not the
+agents themselves.
 
 - **Guardrails per role.** The role guard reads every tool call before it runs, shell scripts included, and refuses
   what the session's role may not do: a push, a write to the main tree, landing as another role, a change to another
@@ -156,15 +153,16 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started.
 - **Roles on call**: a role started by its work and finished when idle, by a fixed limit or one learned from its own
   record.
-- **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context.
-- **Keep-alive**: an idle role with a large context is pinged before its prompt cache goes cold, for a fraction of
-  the cost of a cold restart.
+- **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a
+  pi role starts fresh).
+- **Keep-alive** (Claude Code only): an idle role with a large context is pinged before its prompt cache goes cold,
+  for a fraction of the cost of a cold restart.
 
 **Reports**
 
 - Tokens per role per day and each role's compactions; what each role reads at start, with a warning band before a
-  limit; each role's model and effort against the recommended setting; a status line with the plan's usage windows;
-  and a check of every draft the moment it is written.
+  limit; each role's model and effort against the recommended setting; a status line with the plan's usage windows
+  (Claude Code only); and a check of every draft the moment it is written.
 
 **Shipped knowledge**
 
@@ -198,21 +196,28 @@ Not yet on main. The plans are in `notes/`:
   whatever runs either end; a direct cross-session message is kept for one marked `URGENT:`, and the guard holds roles
   to that. With it: the history page's title and one window for its links, readable link colors, no link where no
   history was kept, and a Board that works in a project with no sessions part.
-- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; two guard gaps
-  (an unhooked `claude -p` outside a project, a pin a role could remove); a timeout manager; the guard keys
-  `guard.sensitive_paths` and `guard.scripts`; then uv.
+- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; three guard gaps
+  (an unhooked `claude -p` outside a project, a pin a role could remove, an interpreter's heredoc that writes a
+  tracked file); a timeout manager; the guard keys `guard.sensitive_paths` and `guard.scripts`; then uv.
 
 ## Where it came from
 
 I built Mishmeret to develop Girsa (girsa.net), which turns scanned 19th-century Hebrew books into corrected digital
-editions: 140,000+ lines of code and tests since July 2026, and 22 release candidates from September to December
+editions: 155,000+ lines of code and tests since July 2026, and 22 release candidates from September to December
 2026, written by coding-agent sessions (since October, these roles) and reviewed by me. Mishmeret now develops itself
 the same way, with its own builder, verifier, operator and architect. It names no project of its own: a project
 supplies its roles and rules in one config file.
 
 ## Getting started
 
-To take the guard alone, one command writes what a project needs
+To see it run with no model: `python3 mishmeret/demo.py`. It builds a throwaway project in a temporary folder and shows
+the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board.
+
+To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. On a machine with no Mishmeret set up, its
+hooks step aside for a session with no role, and the first session starts a tutorial (TUTORIAL.md). The tutorial is
+written for Claude Code; it has no pi path.
+
+To take the guard alone in your own project, one command writes what it needs
 ([The guard alone](docs/REFERENCE.md#the-guard-alone)):
 
     python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
