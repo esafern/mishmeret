@@ -4,7 +4,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-08, O08)
 
-- MISHMERET'S OWN PIN is ed3b020 with guard.handover (landed ee133f4, V97; the reviewer's "Move it now",
+- MISHMERET'S OWN PIN is ed3b020 with guard.handover (landed ee133f4, V97, matched V99; the reviewer's "Move it now",
   2026-12-08); worktree and branch own-pin-ed3b020 removed. The Board's server restarted on it (pid 73323).
   Each role's worktree runs its own pin until rebased past a landing (V66).
 - origin main d24da96 (pushed on the reviewer's "push", 2026-12-08 22:14; scan PASS, 5 paths; read back by fetch).
