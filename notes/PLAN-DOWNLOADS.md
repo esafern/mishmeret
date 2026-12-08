@@ -150,6 +150,14 @@ folder itself) was deleted: no command reaches it. The suite: 344 passed.
 - V90: READY, LOW 1 - content into a folder already there (`cp -R` merging into one, `cp` onto a link to one). Taken
   at the build: CONTENT is judged where each file lands, a destination folder - real or a link to one - taking each
   source's base name, and content landing on a folder already there (a recursive merge) refused.
+- V94 (the build check at c16848e): VERIFIED, LANDED-READY once LOW 1 is answered. LOW 1 - `sed -i`, `perl -pi` and
+  `truncate -s 0` onto a file there passed - read, a code round back to the verifier once: sed, gsed, perl and ruby's
+  in-place files (inplace_refusal's `_in_place_files`) and truncate's files are CONTENT. NOTE 1 taken:
+  setup_project.py writes `guard.handover` only where the pin's config.py knows the key (`git show <pin>:
+  mishmeret/config.py`), so a project pinned before it does not fail closed. NOTE 2: R50's landing from a worktree
+  branched before runs at the pin move that adds the key. The round: h27 (in-place) and h28 (truncate) RED, s1 (the
+  setup's pin check, tests/test_setup_project.py) RED; rule 45's new side again under `each` (a fresh copy): Mishmeret
+  10,467 judged, 0 changed; Girsa 208,252 judged, the same 4 newly refused, 0 let through, 0 faults. Suite 344.
 
 ## Not in this piece
 

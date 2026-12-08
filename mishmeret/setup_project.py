@@ -90,11 +90,16 @@ def git(where, *args):
 
 def files(root, project, operator, roles, foreign, protect, commit):
     """{path from the root: its text} - what the guard needs, settings.json merged with the project's own."""
+    # the hand-over folders (#66, the Board #34) only where the pin's config.py knows the key: an older one refuses a
+    # config carrying it, and every hook fails closed (V94 NOTE 1)
+    knows = '"handover"' in subprocess.run(["git", "-C", HERE, "show", f"{commit}:mishmeret/config.py"],
+                                           capture_output=True, text=True).stdout
     cfg = {"repository": git(HERE, "remote", "get-url", "origin"), "mishmeret_commit": commit, "project": project,
            "roles": [{"name": operator}] + [{"name": r, "worktrees": [tilde(w)], **({"runner": "pi"} if pi else {})}
                                             for r, w, pi in roles],
            "operator": operator,
-           "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"), "handover": ["~/Downloads"],    # #66, Board #34
+           "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"),
+                     **({"handover": ["~/Downloads"]} if knows else {}),
                      **({"foreign": [tilde(f) for f in foreign]} if foreign else {}),
                      **({"refs": {g: operator for g in protect}} if protect else {})}}
     with open(os.path.join(HERE, "project_shim.py"), encoding="utf-8") as fh:

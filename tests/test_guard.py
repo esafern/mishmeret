@@ -1299,7 +1299,10 @@ def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_ther
                f"cp {own}/report.pdf {H}/dirlink", f"cd {H} && rm theirs.txt", f"bash -c 'rm {H}/theirs.txt'",
                f"rm {H}/$UNSET_NAME", f"rm {H}/*.txt", f"cp -R {src}/ {H}", f"timeout 9 rm {H}/theirs.txt",
                f"cd {H} && for f in theirs.txt; do ln -sf {own}/$f \"$f\"; done", f"cp -t {H} {src}/theirs.txt",
-               f"rsync -a --delete {root}/fresh/ {H}/"]      # new names alone: --delete removes the rest
+               f"rsync -a --delete {root}/fresh/ {H}/",      # new names alone: --delete removes the rest
+               # V94 LOW 1: an in-place edit and truncate rewrite a file there
+               f"sed -i '' 's/a/b/' {H}/theirs.txt", f"gsed -i 's/a/b/' {H}/tolink", f"perl -pi -e 's/a/b/' {H}/theirs.txt",
+               f"ruby -i -pe 1 {H}/theirs.txt", f"truncate -s 0 {H}/theirs.txt"]
     fine = [f"ln -sf {own}/draft.txt {H}/link", f"ln -sfn {own} {H}/ownlink", f"rm -f {H}/link", f"rm {H}/tolink",
             f"ln -s {own}/draft.txt {H}/new", f"cp {own}/draft.txt {H}/new.txt", f"cp {H}/theirs.txt {own}/",
             f"cat {H}/theirs.txt", f"echo x > {H}/new.txt", f"echo x > {H}/link", f"mkdir {H}/newdir",
@@ -1308,7 +1311,8 @@ def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_ther
             f"cp -R {src}/ {w}", f"ls {H} > {w}/list.txt", f"git -C {w} rm -q x", f"echo 'rm {H}/theirs.txt'",
             f"cat <<'EOF' > {w}/n.md\nrm {H}/theirs.txt\nEOF", f"cp {own}/draft.txt {H}/dir",     # a new name in a folder
             f"ln -sfn {own}/report.pdf {H}/dirlink", f"rm {own}/dl",     # -n: the link itself; a link's name its own
-            f"rsync -a {root}/fresh/ {H}/"]
+            f"rsync -a {root}/fresh/ {H}/", f"sed 's/a/b/' {H}/theirs.txt", f"perl -ne print {H}/theirs.txt",
+            f"sed -i '' 's/a/b/' {H}/link", f"truncate -s 0 {own}/draft.txt"]      # reads; a link to a role's own draft
     for cmd in refused:
         assert rg.handover_refusal(cmd, w, (H,)), cmd
         assert rg.handover_refusal(cmd, w, ()) is None, cmd         # no hand-over folder: no rule

@@ -12,6 +12,11 @@ M52. **[2026-12-08, message #66 (notes/PLAN-DOWNLOADS.md); the queue (#102, #105
       the pin move (the operator told, #106). The Write tool onto a link: Claude Code refuses it itself.
     * Rule 45: Mishmeret 0 changed; Girsa 4 newly refused (3 re-runs onto a file there now, the `mv -n` renames), 0
       let through, 0 faults. h1-h26 RED (h6 first GREEN: a case added). Suite 344.
+    * The reviewer's words for rules.py (outside the lane) at 12:53; committed c16848e. V94 VERIFIED (LOW 1, NOTE 1-2).
+      The round: in-place edits and truncate read; setup_project.py's key only at a pin that knows it. h27, h28, s1
+      RED; rule 45 unchanged (Girsa's same 4); suite 344. Back to the verifier once.
+    * The reviewer's B on Board #35 (the Board's links: the accent raised to #6ab0ff / #0b57d0, girsa-ui-steward's
+      mock-ups), for #117 in the watch faults' round; girsa-operator told (Girsa's Board #5892).
     * The queue (the operator's #105, #109): #66 -> the watch faults -> #102 -> the A12 guard gaps -> the timeout
       manager -> the guard keys -> UV after pi -> the rest; #107 and #111 (setup_project.py's briefs and a narrow
       guard matcher) on the to-do, turn not set.

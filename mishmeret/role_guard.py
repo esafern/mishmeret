@@ -1406,18 +1406,19 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
 # tree, and re-point it at each revision (158 `ln -sf` on the record); a file or a folder there is the reviewer's.
 # Refused for every role, the operator too, in a folder of the config's `guard.handover`: a NAME changed - made over,
 # moved or removed (ln, mv, rm, unlink, rmdir) - that is now a file or a folder, not followed, or that is a hand-over
-# folder or a folder holding one; CONTENT written (cp, install, rsync, tee, a redirect, curl -o or -O, wget -O, and the
-# file tools) where it lands, links followed, on a file or a folder already there - a recursive copy merging into a
+# folder or a folder holding one; CONTENT written (cp, install, rsync, tee, a redirect, curl -o or -O, wget -O, an
+# in-place sed, perl or ruby - _in_place_files' files - and truncate: V94 LOW 1; and the file tools) where it lands,
+# links followed, on a file or a folder already there - a recursive copy merging into a
 # folder there too (V90 LOW 1); rsync --delete into one. A link's name, a new name and every read pass. A name the
 # guard cannot read, its readable start in such a folder, is refused. Not read: find -delete or -exec, unzip -o or tar
 # -x into it, xargs, an interpreter's or a script's own writes, ditto, dd, wget with no -O (it makes `<name>.1`).
 HANDOVER = tuple(os.path.realpath(os.path.expanduser(f)) for f in GUARD.get("handover", ()))  # absent: none
-HANDOVER_PROG = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget)"
-                           r"(?=\s)([^;&|\n]*)", re.M)
+HANDOVER_PROG = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget"
+                           r"|g?sed|perl|ruby|truncate)(?=\s)([^;&|\n]*)", re.M)
 REDIRECT_TO = re.compile(r"(?:&>>?|>>|>\||(?<![<>&=-])>)(?!&)[ \t]*(" + WORD + ")")
 NAMES, CONTENT = "names", "content"
 OPT_ARGS = {"cp": "t", "mv": "t", "ln": "t", "install": "tmogS", "rsync": "eTf", "curl": "oHdXAeburTwFKxEmyYzCQ",
-            "wget": "aoeOPTtUwYQ"}
+            "wget": "aoeOPTtUwYQ", "truncate": "sr"}
 
 
 def _within(path, folders):
@@ -1531,10 +1532,13 @@ def handover_refusal(command, cwd, folders=None):
         words = []
         for w in _split(command[m.start(3):m.end(3)]):
             words += _loop_words(w, command, masked, m.start()) if "$" in w else [w]
-        opts, paths = _args(prog, [_expand(w, command[:m.start(3)]) for w in words])
-        if prog in ("rm", "unlink", "rmdir"):
+        words = [_expand(w, command[:m.start(3)]) for w in words]
+        opts, paths = _args(prog, words)
+        if prog.lstrip("g") in ARG_LETTERS:         # sed, perl, ruby: only the files an in-place edit names
+            changed = [(CONTENT, os.path.join(here, p)) for p in _in_place_files(prog.lstrip("g"), words) or []]
+        elif prog in ("rm", "unlink", "rmdir"):
             changed = [(NAMES, os.path.join(here, p)) for p in paths]
-        elif prog == "tee":
+        elif prog in ("tee", "truncate"):
             changed = [(CONTENT, os.path.join(here, p)) for p in paths]
         elif prog == "curl":
             out = _opt(opts, "o", "--output")

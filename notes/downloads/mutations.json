@@ -128,5 +128,15 @@
   "h26-held-link-own",
   "os.path.lexists(path) and not os.path.islink(path)",
   "os.path.lexists(path)"
+ ],
+ [
+  "h27-in-place",
+  "changed = [(CONTENT, os.path.join(here, p)) for p in _in_place_files(prog.lstrip(\"g\"), words) or []]",
+  "changed = []"
+ ],
+ [
+  "h28-truncate",
+  "elif prog in (\"tee\", \"truncate\"):",
+  "elif prog in (\"tee\",):"
  ]
 ]
