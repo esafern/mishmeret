@@ -13,6 +13,12 @@ M51. **[2026-12-08, message #96 (notes/PLAN-TEXT-FILE.md); #66's state]**
     * V89: plan READY, build VERIFIED, LANDED-READY (NOTE 1-3). NOTE 1 taken in the plan (measure5's 0 covers the
       1,363 files that still exist); NOTE 3, git's `--file=` and attached `-F<f>`, left open.
 
+M50. **[2026-12-08, message #66 (notes/PLAN-DOWNLOADS.md)]**
+    * #83 LANDED 865249bf..82714534 (V85; V86 matched); the operator told (#94).
+    * #66's case on today's extract: 674 commands name ~/Downloads (Mishmeret 38, all reads; Girsa 636 - 158 `ln -sf`
+      and 6 `rm`, the hand-over links); no file tool wrote there. #66 as worded refuses the hand-over practice: the
+      question of what a role may change there, A/B/C with A recommended, to the reviewer on the Board.
+
 M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
     * #85, the architect's answer on #83 (notes/design/visitor-2026-12-07.md): read; its conditions go into the plan
       after #86, which the operator placed before #83's build.
