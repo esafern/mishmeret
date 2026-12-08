@@ -205,10 +205,10 @@ Not yet on main. The plans are in `notes/`:
 ## Where it came from
 
 I built Mishmeret to develop Girsa (girsa.net), which turns scanned 19th-century Hebrew books into corrected digital
-editions: 140,000+ lines of code and tests, and 22 release candidates from July to December 2026, written by
-coding-agent sessions (since October, these roles) and reviewed by me. Mishmeret now develops itself the same way, with its own
-builder, verifier, operator and architect. It names no project of its own: a project supplies its roles and rules in
-one config file.
+editions: 140,000+ lines of code and tests since July 2026, and 22 release candidates from September to December
+2026, written by coding-agent sessions (since October, these roles) and reviewed by me. Mishmeret now develops itself
+the same way, with its own builder, verifier, operator and architect. It names no project of its own: a project
+supplies its roles and rules in one config file.
 
 ## Getting started
 
