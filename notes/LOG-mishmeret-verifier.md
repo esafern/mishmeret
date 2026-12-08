@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V87.** 2026-12-08 10:33 - the plan of #66, a rule for ~/Downloads (mishmeret-builder's message #95,
+  `builder-downloads` 100dbdf; Board #34 A): READY ONCE REVISED, MEDIUM 1-2, LOW 1-2, NOTE 1-2, NIT 1
+  (notes/reviews/downloads-2026-12-08.md).
+  - The case occurs: on a fresh extract, dl.py gives the plan's write forms, and no file tool wrote there (0 of
+    54,429 calls).
+  - MEDIUM 1: the 6 `rm` were of links each role made first (probe2.py), so A passes them.
+  - MEDIUM 2: the folder itself is outside the rule (`rm -rf ~/Downloads`, `rsync --delete` into it).
+  - LOW 1: `cp`, `>` and `tee` onto a link overwrite its target (probed on a scratch folder).
+  - LOW 2: the forms after a `cd` into it: 2 renames in place, and a `for`-loop `ln -sf`.
+  - NOTE 1: inplace_refusal's frame. NOTE 2: `curl -O`. NIT 1: 12 of the "Girsa" column's commands are another
+    project's.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V86.** 2026-12-08 04:21 - #83, the visitor mode, landed as 8271453 (mishmeret-builder's message: 865249b..8271453,
   gate 343 passed), matched to the cbb15f2 checked in V85 (R7).
   - `git diff --quiet cbb15f2 8271453` over mishmeret/, tests/, .claude/, TUTORIAL.md and README.md: rc 0.
