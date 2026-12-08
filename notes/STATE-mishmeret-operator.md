@@ -21,20 +21,20 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   reminders, a 120 s pause before a finish's close, <state_dir>/history/<role>.md linked from the Board).
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; "Go, billed per token": extra usage, not the plan), on call. `bash
   agents.sh ROLE` from this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
-- MISHMERET'S OWN PIN is b94d53a (landed 927b8ed, V76: LOW 1, #79's ring fix, #81; the Board's server restarted,
-  pid 18952). The watch (the main clone's agents.sh) rings with the fix; a role's worktree takes it when rebased.
-- origin main 6db90fa; main ahead (LOW 1, #79, #81, notes) - a push waits on the reviewer. Girsa told of b94d53a's
-  three (Girsa's #5785, "not pushed yet"); Girsa's briefs' "a time from date" is theirs.
+- MISHMERET'S OWN PIN is b94d53a (landed 927b8ed, V76/V77). Its move to 11727a2 (#86, #83's pinned code; the
+  reviewer's "Move it now", asked for 80fc9a0) is on own-pin-11727a2 695120c, with the verifier as #98; then land,
+  restart the Board's server. #83's shim (the visitor) is the project's own file, live since 8271453.
+- origin main 11727a2 (pushed on the reviewer's "Push now", 2026-12-08). Girsa told: 11727a2 the commit for its move
+  (Girsa's #5785, #5837); Girsa's briefs' "a time from date" and its shim's visitor case are theirs.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa"; "girsa" is refused).
 - The reviewer's ~/Downloads rule (read all; links and new files new-name only; no overwrite or retarget): "builder,
   after pi 2" - message #66; the operator's reading of its four parts not yet decided by the reviewer.
-- The builder's queue: Girsa's guard fault (#82 -> #86: UnicodeDecodeError on -F <a binary>; "With #81", which had
-  landed, so next; reproduced, once live here - quote such a command only through a file), then visitor mode (#83;
-  notes/GAP-FRESH-CLONE-2026-12-07.md; the architect's design answer #85, notes/design/visitor-2026-12-07.md), then ~/Downloads (#66). Open: the
-  verifier's NOTE 1 on #68 - a prompt's "Now:" line does not restart the ten minutes (about 20 tokens a prompt).
+- The builder's queue: #86 and #83 landed. Now board.py's --text-file and --summary-file under the time rule (#96;
+  "Yes, after #83"); ~/Downloads (#66, plan READY ONCE REVISED, V87) builds after it. Open: the verifier's NOTE 1 on
+  #68 - a prompt's "Now:" line does not restart the ten minutes (about 20 tokens a prompt).
 - `"opus"` in the architect's agent file is a fuzzy pi pattern (V45 NOTE 2): Bedrock credentials would change its
   provider.
-- Pins made through 927b8ed. Board: no item of this role open.
+- Pins made through 11727a2. Board: no item of this role open.
 - Worktrees besides the pins: the main clone and the three roles' (architect e815cbf, builder d2c6ae2 on
   builder-check-wrapper, verifier 93b77dd).
 
