@@ -20,6 +20,11 @@ M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
     * V82 READY ONCE REVISED; all four taken: MEDIUM 1, the demo looks for pytest (land.py's gate runs it) and without
       it skips the landing with the install line; NOTE 1, the live check's visitor half without the role variables;
       NOTE 2, stdin read only when not a terminal; NIT 1, 21 builder start rows.
+    * V83 READY (LOW 1, the install line a venv outside the clone: taken). #83 built (2a3cfbd, 97a10bb): the demo found
+      role_sessions.presence_dir's get() on an absent part (fixed). v1 first GREEN (a non-JSON ref input refused
+      without the list; empty stdin is where it decides: case added), then v1-v14 RED on fresh clones - mutate.py
+      copies three folders, not `.claude/`. Live, 2.1.339, `env -i`: the visitor's text, Read and subagent Read pass;
+      `--agent mishmeret-builder` refused. Suite 342.
 
 M48. **[2026-12-07, messages #81 and #83]**
     * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.

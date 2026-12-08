@@ -132,3 +132,34 @@ its PreToolUse hook run with a placeholder Read of README.md as the hook's input
 - .claude/mishmeret_shim.py; TUTORIAL.md (new); mishmeret/demo.py (new); README.md
 - tests/test_visitor.py (new)
 - notes/PLAN-VISITOR.md, notes/LOG.md
+
+## As built
+
+Commits 2a3cfbd and 97a10bb on `builder-visitor`. Suite 342 passed; tests/test_visitor.py 6 tests.
+
+- THE SHIM: `_visitor(old)` and VISITOR_HOOKS, called from stand_in's Missing branch alone; tree(), _prepare() and
+  _fail() unchanged. The tutorial's line is added to every Missing sentence stand_in and `--sh` say - hooks' too, not a
+  command's alone: a role meeting it in a fresh clone reads where the tutorial is.
+- THE DEMO runs land.py and board.py from the checkout's own `mishmeret/`, MISHMERET_CONFIG set to the project's, not
+  through project shims (setup_project.py writes none for them). Its pin is a link to the checkout's `mishmeret/`, so
+  it shows the working tree, not a commit. It needs a git clone (setup_project.py reads the checkout's HEAD and
+  origin). Its child processes run with HOME, TMPDIR and the Board inside its folder; `board.py send` runs `claude
+  agents` (the live reader), which writes into that HOME. Its roles are drawn (the Board part needs it), with no tmux
+  pane.
+- FOUND BY THE DEMO, fixed: `role_sessions.presence_dir` read `state_dir` by `cfg.get()`, which raises for an absent
+  part's field (config.Config) - `board.py send` crashed on a project with a Board and no sessions part. Now `in`.
+- V83 LOW 1 taken: the install line is a venv outside the clone, the demo then run with its Python.
+- The lane check's scan refused the demo's first commit address (an `.invalid` domain): the suite's own placeholder
+  address now.
+- MUTATIONS (notes/visitor/mutations.json, v1-v14): guard-measure's mutate.py copies `mishmeret/`, `tests/` and
+  `.claude/skills/` alone, and these tests run the `.claude/` shim and hooks and the demo needs a git clone - so each row
+  ran on a fresh `git clone` of the branch (a runner in the scratch folder, mutclone.py, the same RED rule). First run:
+  v1 GREEN - the ref test's input is not JSON, so it refused without the list; empty stdin reads as `{}`, where the
+  list decides: that case added (97a10bb). Then v1-v14 each RED.
+- THE LIVE CHECK (item 7), Claude Code 2.1.339, a fresh clone of 97a10bb in the scratch folder, MISHMERET_DIR an empty
+  folder, `env -i` with HOME, PATH, USER, TERM, the API key and MISHMERET_DIR alone (the role's shell carries
+  CLAUDE_CODE_AGENT and the session's own CLAUDE_CODE_* variables) - the same environment both halves:
+  - `claude -p --model haiku`: the SessionStart text reached the model word for word; a Read of README.md passed; an
+    Explore subagent's Read of TUTORIAL.md passed.
+  - `claude -p --agent mishmeret-builder --model haiku`: the Read refused, "Mishmeret's pinned commit ... has no
+    worktree at <empty>/.pins/...", the tutorial's line after it; SessionEnd's board_hook failed the same way.
