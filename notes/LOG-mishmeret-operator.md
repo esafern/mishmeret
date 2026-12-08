@@ -76,6 +76,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - V67 LOW 1 landed 762247a. Own pin b94d53a (LOW 1, #79, #81; the reviewer's "Wait, move once"): d677f66, verifier
   #87 READY TO LAND (V76), landed 927b8ed (gate 335), the Board's server restarted (18952), worktree and branch
   removed, the verifier told. Girsa told (Girsa's #5785, not yet pushed).
+- 2026-12-08: #86 landed 80fc9a0, #83 (visitor mode) 8271453. The reviewer: own pin "Move it now" (asked for 80fc9a0;
+  made to 11727a2, main's head, carrying #83 too - flagged), "Push now" - pushed 6db90fa..11727a2 (PASS, 46 paths),
+  "Yes, after #83" for --text-file under the time rule (#96). Own pin 11727a2 at 695120c with the verifier (#98).
+  Girsa told (#5837).
+- Girsa's #101 (a message to an exited role starts nothing): already built - on_call and the watch; Girsa's config
+  gives no role on_call and Girsa has no watch installed (launchctl). Answered on Girsa's Board (#5851) with the
+  steps; no Mishmeret piece.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
