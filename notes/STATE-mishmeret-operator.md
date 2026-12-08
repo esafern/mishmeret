@@ -28,7 +28,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. #66, ~/Downloads (Board #34 A): building. AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
    pin-move commit, not before (11727a2's config.py refuses an unknown key - every hook would fail closed); Girsa's too.
 2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`. (#113, a "missing" history
-   link, WITHDRAWN as #115: the list links at board_server.py:338; the operator misread a cut line - V93.)
+   link, WITHDRAWN as #115: the list links at board_server.py:338; the operator misread a cut line - V93.) In
+   its place, #117 ("With the watch faults"): links readable on the dark page everywhere (girsa-ui-steward's color),
+   the history page's title "<name> - <role>, <session>", one named window for every history link, no link where no
+   history exists ("Yes, hide them").
 3. #102, land.py's gate Python from the config and a hold it did not take left alone.
 4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
