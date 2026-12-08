@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 80fc9a0)
+## Built, on main (main 8271453)
 
 - To 2026-12-06: the log's M01-M44 (the check wrapper, one live reader and pi piece 1 DONE when each pin passes
   them). Open from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers.
@@ -11,26 +11,19 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   605aacde..8c009b08; its V67 LOW 1 round (the landing's hint names .claude/board/board.py) LANDED 974933b1..762247a1
   (V68, M46). Open: NOTE 1, a prompt's line does not restart the 10 minutes; live runs unmeasured; item 7's
   week-after measure (about 2026-12-14).
-- #79, THE WATCH'S RING TYPED BUT NOT SENT (notes/PLAN-WATCH-RING.md; M47): term_send's Enter its own call after
-  0.5 s; LANDED 87eccacd..7d8ecf01, gate 334, no findings. Wezterm unmeasured live.
-- #81, --HELP ON usage_tokens.py AND role_usage.py (Girsa's #80; notes/PLAN-HELP.md; M48): LANDED
-  77abaf1c..a37f6f99, gate 335, no findings.
-- #86, A BINARY FILE AFTER -F STOPS THE GUARD (Girsa's #82; notes/PLAN-BINARY-F.md; M49): LANDED
-  514ed1b2..80fc9a08, gate 336; V78 NOTE 1's round taken (V80); NOTE 2 recorded, NIT 1 not taken.
-- Told mishmeret-operator of each (#90 the last): Mishmeret's pin moves once, 80fc9a0 carries LOW 1, #79, #81, #86;
-  Girsa's notice with it.
+- LANDED, each with its plan: #79 the ring's Enter (M47, 7d8ecf01; wezterm unmeasured live); #81 --help (M48,
+  a37f6f99); #86 a binary -F (M49, 80fc9a08; V78 NIT 1 not taken); #83 the visitor mode (M49, 865249bf..82714534,
+  gate 343; V82-V85, all findings taken; live check on 2.1.339).
+- Told mishmeret-operator (#94 the last): the pin moves once, 8271453 carrying LOW 1, #79, #81, #86, #83; Girsa's
+  notice with it.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
-- #83, A VISITOR MODE (notes/PLAN-VISITOR.md, 93e55d9 on `builder-visitor`; the case in
-  notes/GAP-FRESH-CLONE-2026-12-07.md): the architect's answer #85 (notes/design/visitor-2026-12-07.md, conditions
-  1-10) to fold into the plan, then the verifier's plan review. Unmeasured: whether SessionStart's hook input carries
-  `agent_type`.
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
-1. ~/Downloads' rule (message #66; the case and rule 45 first), after #83. Its
+1. ~/Downloads' rule (message #66; the case and rule 45 first), now. Its
    case, read: Girsa's record has 648 commands naming ~/Downloads - 207 `ln -sf` making a link there (the roles'
    hand-over of a file to the reviewer, a name re-pointed at a revised draft) and 6 `rm` of a role's own file there;
    Mishmeret's 7. #66's rules 2 and 4 as worded would refuse them: the plan's question, a role's own link vs the
@@ -65,7 +58,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   another role's worktree not refused. A branch checked out nowhere is no one's.
   The piped-check rule misses `echo $(pytest | tail)`. A check's taught line keeps a retry
   loop's `while`/`until`/`{` (9 of 5,205, exit 127). The check-status rule passes `bash -c "<check>"; git commit`.
-  The time check reads no `board.py send --text-file` nor `git commit --file`.
+  The time check reads no `board.py send --text-file` nor `git commit --file`. The architect's (#85): a role's
+  `claude -p` from a folder with no project settings runs unhooked; `rm -rf` of .pins and `worktree remove --force`
+  of a pin pass. guard-measure's mutate.py copies no `.claude/` (#83 used a clone per row). The demo with no `claude`
+  CLI unmeasured.
 - One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable (NOTE 1,
   28d40cf); its docstring should name them.
 - The ref hook: an operator's subagent has its rights; a tag made on origin elsewhere fails a plain fetch; Linux,
