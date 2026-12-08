@@ -104,6 +104,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   refuses `mv` of a download and passes `ln -sf` and `cat`); READY TO LAND V97; LANDED ee133f4 (gate 344); the
   Board's server restarted (pid 73323); worktree and branch removed. A code commit on a branch needs `--tests`
   (`none` here).
+- The citation normalizer's Board: instructions dry-run on a clone at its pin (config load rc 0, inbox rc 0, the page's
+  data call failing - #123), but `send` was refused there (this session writes only as itself), so its printed text,
+  promising a watch the project lacks, went unread; norm-operator found it (#126, with #124). LESSON: a step the dry
+  run could not run is named in the instructions as unchecked, with what it prints still to be read.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
