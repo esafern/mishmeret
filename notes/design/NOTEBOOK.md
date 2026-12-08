@@ -52,6 +52,13 @@ At start read section 1 alone; the rest by section, on demand.
   every set-up machine must have (the pins the hooks run from), never a token beside it that an older setup or the
   documented line would lack. Every role signal, the input's or the environment's, keeps the guard: the environment
   may take a step-aside away, never grant one (visitor-2026-12-07.md).
+- THE WAY AROUND IS THE RULE. A mark that lets a call past a refusal is a pointer the guard checks against the
+  record, so the cheapest way around the refusal is what the rule wants: "URGENT: message #N", where N is the
+  sender's open Board message to that receiver (watch-faults-2026-12-08.md, Q1).
+- A RULE THAT TAKES A CHANNEL AWAY READS THE OTHER CHANNEL'S LAST ACT. Where a refusal is safe only because another
+  path delivers, the guard reads that path's own latest act (rings.txt's age), not its installation (the launchd
+  file). When unsure, the old path stays open: a refusal with nothing delivering is a wait forever
+  (watch-faults-2026-12-08.md, Q2).
 
 ## 2. Questions and answers
 
@@ -135,6 +142,15 @@ At start read section 1 alone; the rest by section, on demand.
   never the ref hook. Q2 step aside (measured: the clone's own guard refuses the visitor's Edit and commit and writes
   a Board under ~/work). Q3 mishmeret/demo.py, writing nothing outside its folder, its project written by
   setup_project.py. Q4 agreed, no case. Conditions 1-10. Found: a role's `claude -p` in /tmp runs with no hook.
+- notes/design/watch-faults-2026-12-08.md - mishmeret-builder's Q1-Q3 on part M of notes/PLAN-WATCH-FAULTS.md
+  (5e03ac0, message #128). The case holds, and is stronger than the plan says: since the first Board message, 255 of
+  345 SendMessages to a role resemble no Board message. But its counts are doubled (706 calls, not 1,443: each is in
+  its transcript twice, once as an api-request-blob). Q1: the pointer, where N is this role's open message to the same
+  receiver, by name, and N's text begins "URGENT:". Q2: the watch's own rings.txt, fresh within 180 s, not the
+  plist (11 passes in a row on the record installed and ringing nothing). Q3: let a SendMessage pass only to an
+  exact role name of a `projects` project; every other address is judged. Girsa's watch is on; its pin has no ring.
+  The pass is a scaffold. Conditions 1-11. Found: tmux send-keys into another role's pane, a door beside the rule (2
+  on the record).
 
 ## 3. The reviewer's decisions on its advice
 

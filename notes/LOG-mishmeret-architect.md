@@ -3,6 +3,27 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
+    * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of
+      notes/PLAN-WATCH-FAULTS.md (builder-watch-faults 5e03ac0). Run by pi. Fast-forwarded the worktree to main
+      b9d0914 (`git merge --ff-only main`).
+    * MEASURED, read only:
+      - SendMessage calls on Mishmeret's four Claude Code folders: 706 by tool_use id. The plan counts 1,443 because
+        each call is in its transcript twice (the assistant entry and an api-request-blob).
+      - Since the first Board message (2026-12-01 21:03:33), 345 calls with text went to a Mishmeret role by name.
+        76 carry a Board message of the same sender and receiver whole, 14 resemble one, and 255 resemble none. Also
+        47 calls went to Girsa roles, 20 to uds: addresses and 2 to scratch sessions.
+      - The watch: Mishmeret's rings.txt and due.txt were modified at 23:13:44 (date 23:14:16). Girsa's due.txt was
+        modified at 23:13:16 and it has no rings.txt (its pin 93798aa has no rings()). Girsa's watch is installed
+        (plist 11:35, Board #389 A 11:30:51) and loaded, and it started girsa-builder at 22:12:51 for #5915.
+        next.log has 11 passes in a row of "board.py due failed" (2026-11-30 23:52-00:02).
+      - Reading the Board at each SendMessage: 15 ms on Mishmeret's record and 61 ms on Girsa's.
+      - tmux send-keys into a live pane: 2 calls (mishmeret-operator, 2026-12-02 21:19-21:20, %5). role_guard.py has
+        no send-keys rule.
+    * **[23:18]** WRITTEN: notes/design/watch-faults-2026-12-08.md. Q1 the checked pointer, Q2 rings.txt's age,
+      Q3 a named pass that comes down later. Conditions 1-11. The notebook gains two standing views. Not read:
+      mishmeret-verifier's review of this plan (#127).
+
 A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]**
     * **[20:35]** Started by the watch for mishmeret-builder's message #84 (20:34:49): four design questions on
       notes/PLAN-VISITOR.md (builder-visitor 220132e), the case in notes/GAP-FRESH-CLONE-2026-12-07.md. The worktree
