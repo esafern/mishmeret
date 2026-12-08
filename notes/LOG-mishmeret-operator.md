@@ -97,6 +97,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   showed (V93, c7b6148). Withdrawn as #115. LESSON: an absence is read whole - grep the line for the name, never
   judge it from a cut. What the reviewer saw is asked: Mishmeret's Board shows the link on all 24 rows, 23 of them
   404 (before #74); Girsa's Board (93798aa) has none until its pin move.
+- #117 (the reviewer's four history-link fixes: color, title, one window, no dead link) to the builder, in the watch
+  faults' round. #66 LANDED ed3b020 (V94, V95, V96), pinned; girsa-operator told (Girsa #5912). "Push now": scan
+  PASS (18 paths), pushed 6d493a1, read back by fetch. "Move it now": 7c35d00 in ~/work/mishmeret-ownpin-ed3b020,
+  the pin and guard.handover in one commit (ed3b020's reader rc 0, 11727a2's rc 1, --tools rc 0, the new guard
+  refuses `mv` of a download and passes `ln -sf` and `cat`); READY TO LAND V97; LANDED ee133f4 (gate 344); the
+  Board's server restarted (pid 73323); worktree and branch removed. A code commit on a branch needs `--tests`
+  (`none` here).
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 

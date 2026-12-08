@@ -4,10 +4,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-08, O08)
 
-- OWN PIN MOVE to ed3b020 ("Move it now", 2026-12-08): 7c35d00 on own-pin-ed3b020 (~/work/mishmeret-ownpin-ed3b020)
-  with guard.handover in the same commit; at the verifier (#122); on READY TO LAND: land, restart the Board, remove
-  the worktree and branch.
-- MISHMERET'S OWN PIN is 11727a2 (landed 11c819d, V88; matched V91). The Board's server restarted on it (pid 52100).
+- MISHMERET'S OWN PIN is ed3b020 with guard.handover (landed ee133f4, V97; the reviewer's "Move it now",
+  2026-12-08); worktree and branch own-pin-ed3b020 removed. The Board's server restarted on it (pid 73323).
   Each role's worktree runs its own pin until rebased past a landing (V66).
 - origin main 6d493a1 (pushed on the reviewer's "Push now", 2026-12-08; scan PASS, 18 paths; read back by fetch).
   A push is by the scanned sha, read back by fetch; it passes Claude Code's permission check when the reviewer has
@@ -28,7 +26,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns, message #105; the builder's #106 took it so)
 
-1. #66, ~/Downloads: LANDED ed3b020 (V94, V95, V96), pinned, pushed; girsa-operator told (Girsa #5912): Girsa's
+1. #66, ~/Downloads: LANDED ed3b020 (V94, V95, V96), pinned, pushed, own pin; girsa-operator told (Girsa #5912): Girsa's
    pin move past it adds guard.handover in the same commit; 4 Girsa commands newly refused.
 2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`. (#113, a "missing" history
    link, WITHDRAWN as #115: the list links at board_server.py:338; the operator misread a cut line - V93.) In
