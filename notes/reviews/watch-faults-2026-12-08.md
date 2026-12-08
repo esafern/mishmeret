@@ -178,3 +178,99 @@ New, for the build (no re-read of the plan):
 
 **Verdict on the revision: READY.** NOTE A, NOTE B and NIT A go into the build. The build is checked once, at its final
 commit.
+
+## The build at its final commit (message #146: 40ace4f on builder-watch-faults), checked once
+
+Read: the plan's As built at 40ace4f, `git diff main...40ace4f` of every code file, the docs, the briefs and the two
+skills. Not read: notes/LOG.md's M53 and the builder's state. Copies: `git archive` of 40ace4f and of main 5150c15, and a
+scratch clone at 40ace4f (`git rev-parse HEAD` 40ace4f). Every run below is on those copies.
+- THE SUITE: 351 passed on the clone (rc 0), the As built's count. On a scratch rebase onto main d490645 (clean, 9dd13e4,
+  the README-counts round landed): 356 passed, the 351 and test_readme_counts.py's 5.
+- THE MUTATIONS, each on its own `cp -c -R` of the clone with the six test files run whole, -x (wfb/mutate3.py;
+  guard-measure's mutate.py copies no `.claude/mishmeret.json`, so its baseline failed here): 37 of 37 RED, each read
+  by its failing test and E line. w2-term-cmd-by-tty went red first in a pi test through the stubs' form; alone on
+  tests/test_term.py it is red in its own test. l3-one-named-window went red at `_rendered`'s template count, at import,
+  and f3-corner-never-set by an AttributeError. So I added v7 (the window name substituted as `_blank`) and v6 (main's
+  words restored); both are RED in their own tests. My other five rows aim at decisions none of the 37 touch: v2 (W1's
+  reset at the session's end) and v3 (the history page's escaping) are RED; v1, v4 and v5 are GREEN (LOW 2).
+- RULE 45 (40ace4f's guard-measure, main 5150c15's guard against 40ace4f's, fresh extracts): Mishmeret 12,289
+  commands, the first project 213,100, each judged as its builder, its operator and `each`. Newly refused 0, newly let
+  through 0, faults 0 in all six.
+- THE NEW RULE'S OWN MEASURE (rules.py's LEFT_OUT: "the record's SendMessage calls"; wfb/sm_judge.py, message_refusal
+  with ringing() forced true, against each project's live Board, read only). Mishmeret: 725 calls; 306 pass, all to
+  the first project's roles by exact name; 419 are refused, all for not being a pointer. The first project, under its
+  own config: 12,676 calls. Of its operator's 979 keep-alives, 971 pass. The 8 refused are one line each, 220-354
+  characters, each carrying a note beyond the keep-alive; the latest is 2026-12-08T22:02Z (312), after V100's read.
+- THE CASE, run:
+  - W1, O06 on the live Board's rows before the sixth session's start (wfb/w1.py, one process a side). Main's
+    `_new_work` says "#12 answered"; the build's says None.
+  - W2, on a private tmux server, `git diff | more` in a pane started as plain `zsh -f`, git exited, `more` the tty's
+    `+` row (wfb/w2.sh). Main's term_cmd and term_list say `zsh`; the build's say `more`. After `q`, both say `zsh`.
+    A pane started through `env -i ... zsh` made tmux say `env`, so the fault shows only with a plain shell.
+  - W3 on a real pane: the build's start_bounded and pane_at_shell, start_role stubbed to type a line (wfb/w3.sh).
+    `true` gives 4 after 15 s with its stamp removed; `sleep 30` gives 0 with its stamp kept; a second try gives 3.
+  - L1-L3 and R53, the build's server on copies of the Board and the history (wfb/l.py). Both pages carry the link rule
+    and #0b57d0 / #6ab0ff. The history link's target is `mishmeret-history`, without noopener. /history answers
+    text/html, titled "Mishmeret history - mishmeret-architect, session of 2026-12-07 22:02", the text in a <pre>.
+    Eight odd paths (`..%2F`, `//`, an empty session, `<script>`) all answer 404. /api/board took about 20 ms warm on
+    main's server and the build's alike.
+  - L4 on today's Board: 25 rows carry a session, and the build links 1 of them, the only session with a history
+    section (NOTE 3).
+  - F1-F3, a board-only scratch project (wfb/fcfg.py, f.sh). Main's server drops /api/board (its log: "has no sessions
+    part ... role_usage.py needs it"); the build's answers 200. `send` prints "no watch rings here: send it ... headed
+    "message #2" - to a role run by pi ... say "inbox""; the corner says "your corner is not set - set it".
+  - M, the guard through role_guard.py's main(), as the hook calls it, on a scratch Board, rings.txt fresh (wfb/g.py):
+    - Refused: a routine note, a `notify_when_idle` call alone, a pointer to a routine, another role's, done or absent
+      message or to another receiver, the verifier's KEEPALIVE, the operator's at 201 characters or on two lines (the
+      refusal says the limit: NOTE B taken).
+    - Passed: the pointer, with or without leading spaces; the operator's 150-character keep-alive; a message to
+      `girsa-verifier`; a subagent's message (NOTE 1); a session with no role.
+    - Rings.txt 200 s old or absent: everything passes. `send` prints the URGENT and the routine words as planned.
+    - From this worktree, the build's ringing() reads ~/work/mishmeret/.night/rings.txt and is True while the live
+      watch runs.
+  - Not run: the two history-link clicks in the reviewer's browser (V98 NOTE 8). The builder had no browser either.
+    The Playwright test holds the one window: v7 is RED there.
+- **LOW 1, an URGENT pointer addressed `name [ref]` is refused.** message_refusal compares the Board message's `to` with
+  the whole SendMessage `to` (role_guard.py:2368). "mishmeret-builder [abc123]" is refused: "message #1 went to
+  mishmeret-builder, not mishmeret-builder [abc123]". ListAgents asks for that form when two sessions share a name; the
+  first project's record holds 66 calls addressed so (Mishmeret's none). If never fixed, an urgent message to a role
+  whose name two sessions share cannot cut in: the bare name is ambiguous to SendMessage and the ref is refused, so it
+  waits for the ring. Run on a copy (wfb/fix.out): comparing with `re.sub(r" \[[^\]]*\]$", "", to)` passes the name
+  with one ref and still refuses two refs, another role's name with a ref, a bare ref and another project's role with
+  a ref.
+- **LOW 2, three decisions no test holds (THE MUTATION THAT DID NOT FAIL).** Each is GREEN over the six test files
+  whole; those include all four files that touch `ringing`, `main_clone` or rings.txt. Each was then run on the
+  product's own output:
+  - v1, ringing()'s main-clone base, the architect's condition 7 and V98 NOTE 7: with `config.expand(cfg["state_dir"])`,
+    ringing() from this worktree says False while the live watch rings (the build: True). If never fixed, an edit that
+    drops the base turns the rule and send's words off for every session rooted in a worktree, and no test goes red.
+  - v4, the pointer's `lstrip()`: the build passes "  URGENT: message #1"; the mutant refuses it.
+  - v5, `_other_projects_roles`' `except`: with a `projects` entry whose config cannot be read, the build refuses a
+    routine note and passes the pointer. The mutant fails closed on every SendMessage, the pointer included ("nothing
+    was checked, so nothing runs").
+  Each wants a test, or v4's strip dropped.
+- **NOTE 1, a subagent's SendMessage passes.** role_of names it "a subagent of type ...", which is in no ROLE_NAMES, so
+  message_refusal returns None. Neither record holds one. Either name it among THE COSTS or judge it as its parent's
+  role.
+- **NOTE 2, for girsa-operator's notice at its pin move.** Its keep-alives that carry a note (8 on the record) are
+  refused, and the note goes on the Board.
+- **NOTE 3, L4's one link.** 22 of the 24 unlinked rows predate #74 (0489f91, 2026-12-07 17:17). Two architect sessions
+  finished after it with no section: 2026-12-07 17:52 (01a250e8) and 2026-12-08 23:06 (01a2577a). Why is not measured;
+  not this piece's.
+- **NOTE 4, the window between the landing and the pin move.** This project's hooks, `board.py` and the watch all run
+  the pinned commit (ed3b020; .claude/mishmeret_shim.py:2-3, 42-43; ~/work/mishmeret/agents.sh:5). The briefs change at
+  the landing. Until the operator moves the pin, a role started in between reads "the watch rings it", but the pinned
+  watch rings only a pi role's message, and the pinned `send` prints "now send it to <role>'s session as well". A
+  sender who follows the brief leaves a Claude Code receiver unrung until its next inbox read. The pin move should
+  follow the landing at once. At the pin move, every running session meets the rule with the old SENDING lines; its
+  first refusal teaches the two steps. My own state's resume line (STATE-mishmeret-verifier.md) is mine to update then.
+- **NIT 1.** The As built says "one header pattern, HEADER", but `section()` still splits on its own copy beside it
+  (finish_hook.py, `re.split(r"(?m)^(?=## \d{4}-...`). **NIT 2.** The keep-alive refusal reads "1 lines".
+
+R54: code +236 -85, net 151 (mishmeret/*.py and *.sh, rules.py); tests net 223; notes and docs net 255. R5's search:
+- Used: config.main_clone, moved and called (NIT A taken); board.messages; role_usage.PING; config.other_project; the
+  WezTerm `ps` rule, now term_cmd's for tmux too; `_rendered`'s substitution table for the window name; html.escape.
+- Found: NIT 1's second pattern.
+
+**Verdict on the build: VERIFIED, with LOW 1-2, NOTE 1-4 and NIT 1-2.** LANDED-READY once LOW 1-2 are answered: a code
+round, which comes back once. NOTE 4 is the operator's landing order.

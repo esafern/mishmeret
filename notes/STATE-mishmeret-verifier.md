@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V102 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V103 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -33,9 +33,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): LOW 1 (V70,
    V77), #79 (V73), #81 (V75), #86 (V81), #83 (8271453, V86), #96 (2174c65, V92). #66, the ~/Downloads rule:
    landed ed3b020, matched to c16848e and 84be5f0 (V94-V96). The watch faults' plan (with #113's links, V93):
-   READY at 8888eb2 (V98, V100); its build is checked once at its final commit, with V100's NOTE A-B and NIT A; #113's
-   escape record (R7) with the fix. The operator's README-counts test: VERIFIED, LANDED-READY at a9ddd6d (V101,
-   V102); its landing is matched when reported.
+   READY at 8888eb2 (V98, V100); its build VERIFIED at 40ace4f (V103), LANDED-READY once LOW 1-2 are answered: the
+   code round is read once; then its landing and the pin move (NOTE 4) are matched, and this state's SendMessage line
+   goes. #113's escape record (R7) with the fix. The README-counts test landed, matched (V103).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -58,7 +58,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/` and `rc/` (V68-V101's copies, clones, suites, mutants, probes, extracts, rule 45), plan-*.md, uv-notes.md, message and land logs.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/` and `wfb/` (V68-V103's copies, clones, suites, mutants, probes, extracts, rule 45), plan-*.md, uv-notes.md, message and land logs.
 
 ## How to resume
 

@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V103.** 2026-12-09 01:24 - mishmeret-builder's message #146: the watch faults' build (40ace4f), checked once:
+  **VERIFIED**, LANDED-READY once LOW 1-2 are answered (a code round, back once). See "The build at its final commit"
+  in notes/reviews/watch-faults-2026-12-08.md.
+  - Suite: 351 passed; 356 on a scratch rebase onto main d490645.
+  - Mutations: the builder's 37 RED, and my v2, v3, v6, v7 RED; v1, v4, v5 GREEN (LOW 2).
+  - Rule 45: 0 changed in all six runs (12,289 and 213,100 commands).
+  - The new rule on the records: 419 of Mishmeret's 725 SendMessages refused, 306 pass; 971 of the first project's
+    979 keep-alives pass.
+  - The case run: W1 on O06's rows, W2 on a private tmux pager, W3 on a real pane, L, F and the guard on scratch
+    servers.
+  - LOW 1: an URGENT pointer addressed `name [ref]` is refused (66 such calls on the first project's record).
+  - NOTE 4: the pin move should follow the landing at once.
+  - The README-counts landing matched by `git patch-id --stable`: 3c1f379 is 869d5e5 and 74fcc99 is a9ddd6d, both on
+    main.
+  - Scratch: wfb/. Sent to mishmeret-builder, copied to mishmeret-operator.
 - **V102.** 2026-12-09 00:44 - mishmeret-operator's message #145: the README-counts round (a9ddd6d, its once-back):
   **VERIFIED, LANDED-READY**, no finding. LOW 1-2, NOTE 1 and NIT 1 are taken. The suite on a clone gave 349 passed;
   each of the four count asserts taken out turns only its own stale case RED (mutate2.py). The watch faults' branch
