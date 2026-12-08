@@ -23,18 +23,21 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Status report: Board Q&A #3 (http://127.0.0.1:8451/#qa-3), 2026-12-08.
 - `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Pins made through 6c6ac80.
 
-## The builder's queue (the reviewer's turns; its state's "Next, in order")
+## The builder's queue (the reviewer's turns, message #105; the builder's #106 took it so)
 
-1. #96 LANDED 6c6ac80 (board.py's message files under the time rule), pinned; Girsa told (#5857), not pushed.
-2. #66, ~/Downloads (Board #34 A): plan READY with LOW 1 (V90); its build begun.
-3. land.py's gate Python from the config, and a hold it did not take left alone (#102, from girsa-operator's two
-   errors 2026-12-08; "After #66").
-4. UV after pi (plan to be written again, 93b5829 NOT READY); the push rules (#31); the #item-N links (#14); #10
-   open -t; the dangerous-open rule (notes/design/guard-open-2026-12-02.md). no-tmux (#6): HELD.
-- Turn not set, the reviewer's: the timeout manager (#61, notes/design/timeout-manager-2026-12-07.md, ready, its
-  condition 14 met); the watch faults (O06's `_new_work`, #47's); the guard keys' plan (#18 A); the architect's A12
-  guard gaps (`claude -p` unhooked outside a project; a pin removable by the builder) - a piece, the reviewer's "yes", its turn asked; the verifier's NOTE 1 on #68
-  (a prompt's "Now:" line does not restart the ten minutes). Pi session files: no cleanup (the reviewer's "no").
+1. #66, ~/Downloads (Board #34 A): building. AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
+   pin-move commit, not before (11727a2's config.py refuses an unknown key - every hook would fail closed); Girsa's too.
+2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`.
+3. #102, land.py's gate Python from the config and a hold it did not take left alone.
+4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
+5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
+6. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
+- Turn not set: the guard keys (guard.sensitive_paths, guard.scripts; #18 A) - the operator's recommendation asked;
+  the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no").
+- The citation normalizer's move to eafb678: its instructions on the reviewer's clipboard (2026-12-08) for
+  norm-operator - the pin by hand in its config, setup_project.py after it, the commit, the ref hook.
+- Branches: 45 merged or already-on-main deleted 2026-12-08 (the reviewer's "clean builder branches"); left:
+  builder-downloads (#66), builder-no-tmux (HELD, 5 commits not on main). Pins: 367 (969 MB), 4 named by a tree.
 
 ## Next
 
