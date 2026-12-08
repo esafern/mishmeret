@@ -1,0 +1,32 @@
+[
+ [
+  "b1 _read takes a decode error as unreadable",
+  "except (OSError, UnicodeDecodeError):",
+  "except OSError:"
+ ],
+ [
+  "b2 -F read anywhere, as before",
+  "|(?:git\\s+(?:-C\\s+\\S+\\s+)?(?:commit|tag)|land\\.py\\s+commit)\\b[^;&|\\n]*?\\s-F\\s+",
+  "|(?:^|\\s)-F\\s+"
+ ],
+ [
+  "b3 git tag's -F not read",
+  "(?:commit|tag)|land\\.py",
+  "(?:commit)|land\\.py"
+ ],
+ [
+  "b4 land.py commit's -F not read",
+  "|land\\.py\\s+commit)\\b",
+  ")\\b"
+ ],
+ [
+  "b5 git -C's commit not read",
+  "(?:git\\s+(?:-C\\s+\\S+\\s+)?(?:commit",
+  "(?:git\\s+(?:commit"
+ ],
+ [
+  "b6 -F past the commit's own command",
+  "\\b[^;&|\\n]*?\\s-F\\s+",
+  "\\b.*?\\s-F\\s+"
+ ]
+]

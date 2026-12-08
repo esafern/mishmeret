@@ -633,7 +633,7 @@ def _read(path):
     try:
         with open(path, encoding="utf-8") as fh:
             return fh.read()
-    except OSError:
+    except (OSError, UnicodeDecodeError):       # a binary file is no text to read (#86: a venv's python as `-F`)
         return None
 
 
@@ -1991,7 +1991,11 @@ TIME_CHECKED_FILES = (".md", ".txt")
 TIME_CHECKED_COMMAND = re.compile(r"board\.py|git\s+(?:-C\s+\S+\s+)?(?:commit|tag)\b")
 NAMES_A_DOCUMENT = re.compile(r"\.(?:md|txt)\b")
 WRITES = re.compile(r">|\btee\b|\bsed\s+(?:-\w+\s+)*-i|\.write\(|write_text\(")
-_TEXT_FILE_ARG = re.compile(r"--(?:answer|body)-file[=\s]+(\"[^\"]+\"|'[^']+'|\S+)|(?:^|\s)-F\s+(\"[^\"]+\"|'[^']+'|[^\s-]\S*)")
+# -F only as a message file's flag, after git commit or tag or land.py commit (#86): `git grep -F PATTERN` or text
+# quoting one is no message
+_TEXT_FILE_ARG = re.compile(r"--(?:answer|body)-file[=\s]+(\"[^\"]+\"|'[^']+'|\S+)"
+                            r"|(?:git\s+(?:-C\s+\S+\s+)?(?:commit|tag)|land\.py\s+commit)\b[^;&|\n]*?\s-F\s+"
+                            r"(\"[^\"]+\"|'[^']+'|[^\s-]\S*)")
 
 
 def time_refusal(tool, tool_input, cwd, read=_read):

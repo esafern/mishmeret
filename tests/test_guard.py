@@ -1228,6 +1228,34 @@ def test_the_role_guard_refuses_a_time_typed_ahead_of_the_clock():
     assert 'why = time_refusal(tool, event.get("tool_input") or {}' in src, "main() asks it of every role and tool"
 
 
+def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as_none(tmp_path):
+    """Message #86 (Girsa's #82): a command naming the Board script with `git grep -F <a venv's python>` anywhere, even
+    quoted in a heredoc, stopped the guard - [guard-fault], UnicodeDecodeError - since the time check read every `-F`'s
+    word as a UTF-8 file. Now `-F` is read after git commit or tag or land.py commit alone, and a file not UTF-8 as none."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    binary = tmp_path / "python"
+    binary.write_bytes(b"\xcf\xfa\xed\xfe\x07\x00\x00\x01")
+    assert rg._read(str(binary)) is None
+    board = "python3 .claude/board/board.py"
+    for cmd in (f"git grep -F {binary} && {board} inbox", f"git commit -F {binary}", f"git tag -a v1 -F {binary}",
+                f"{board} send --to r --body-file - <<'EOF'\nrun git grep -F {binary} first\nEOF"):
+        assert rg.time_refusal("Bash", {"command": cmd}, "/w") is None, cmd
+    for cmd, read in (("git commit -q -F m.txt",["/w/m.txt"]), ("git -C /w/b commit -F /s/m.txt", ["/s/m.txt"]),
+                      ("git tag -a v1 -F /s/m.txt", ["/s/m.txt"]),
+                      (f"python3 .claude/land.py commit r code -F /s/m.txt --tests t; {board} inbox", ["/s/m.txt"]),
+                      (f"{board} qa 4 --answer-file /s/a.md", ["/s/a.md"]),
+                      (f"grep -F -f /s/x.md n.md; {board} inbox", []), (f"git grep -F /s/x.md && {board} inbox", []),
+                      (f"tmux list-panes -F '#{{pane_id}}'; {board} inbox", []),
+                      ("awk -F , '{print $1}' /s/x.txt; git commit -m done", []),
+                      ("git commit -m done && git grep -F /s/x.md", [])):
+        got = []
+        rg.time_refusal("Bash", {"command": cmd}, "/w", read=lambda p: got.append(p) or "")
+        assert got == read, (cmd, got)
+
+
 def test_the_commit_check_refuses_a_time_typed_ahead_in_any_commit(tmp_path):
     """The reviewer, 2026-10-13, Board #33: "A". git's pre-commit hook (.claude/hooks/time_precommit.py --install)
     refuses a commit whose added lines in a .md or .txt file carry today's date with a time later than the clock -
