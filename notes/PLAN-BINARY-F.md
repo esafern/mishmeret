@@ -55,7 +55,8 @@ commit), so no message's time goes unchecked.
 
 ## Not in this piece
 
-- `git commit --file=MSG` and `--file MSG` are not read, before or after.
+- `git commit --file=MSG` and `--file MSG` are not read, before or after; nor `board.py send --text-file` (found
+  while writing this piece's request: `_TEXT_FILE_ARG` names `--answer-file` and `--body-file` alone).
 - A message file named by a variable the command does not set is read as `_expand` leaves it, as before.
 - The measure's first run hung on a read of `/dev/stdin`: one command on the record, `land.py commit ... -F
   /dev/stdin`, read by main and the build alike. In the hook, stdin is the event, read to its end before the check,
