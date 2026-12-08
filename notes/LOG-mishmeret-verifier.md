@@ -4,6 +4,32 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V88.** 2026-12-08 11:08 - mishmeret-operator's message #98: Mishmeret's own pin b94d53a -> 11727a2
+  (`own-pin-11727a2` 695120c, on the reviewer's "Move it now"): READY TO LAND. Checked on copies:
+  - The branch changes `mishmeret_commit` alone, on 11727a2. origin/main is 11727a2.
+  - From b94d53a, the code changes in role_guard.py (#86's `_read` and `_TEXT_FILE_ARG`, 8 lines) and in #83's files
+    (demo.py; the `in` reads in finish_hook, pi_start, role_sessions and role_usage). land.py, board.py,
+    board_server.py, board_hook.py, config.py and pi_guard.ts are unchanged (`git diff --quiet`, rc 0), so a pi role's
+    extension is unchanged, and a worktree still on b94d53a lands with the same land.py. No landing from such a
+    worktree was run on a copy (R50); this is said in its place.
+  - Rule 45 (pin13/r45.sh: dl/gm's decide.py and compare.py; the extracts written at 10:27 and 10:28; Girsa's config
+    copied today), b94d53a against 11727a2 as a builder, the operator and each: 10,879 and 210,724 judged, 0 newly
+    refused, 0 newly let through, 0 faults. time_refusal is in LEFT_OUT, so #86's `_TEXT_FILE_ARG` is not in it; V79
+    measured that.
+  - The pin folder ~/work/mishmeret/.pins/11727a2... is at 11727a2 with a clean status. It equals `git archive
+    11727a2`, apart from `.git` and `__pycache__`.
+  - The suite at 11727a2, on a fresh clone: rc 0, 343 passed.
+  - The branch's config loads under 11727a2's reader (rc 0; four roles). `role_guard.py --tools` gives rc 0. Its
+    settings.json is 11727a2's.
+  - Through the branch copy's stand-ins (pin13/hooks.sh), with a scratch Board:
+    - board_hook gives "Now: 2026-12-08 10:36" at a prompt and at the first tool call, and nothing at the second;
+    - role_guard lets `git status` through (rc 0) and refuses `git push origin main` ([push], rc 2);
+    - board.py corner reads the live Board.
+    The live board.jsonl is 409,896 bytes before and after.
+  - The shim's visitor mode (#83) is the project's own file, on main since 8271453. With `.pins/` at the checkout,
+    no session takes it (V84).
+  Sent to mishmeret-operator by SendMessage.
+
 - **V87.** 2026-12-08 10:33 - the plan of #66, a rule for ~/Downloads (mishmeret-builder's message #95,
   `builder-downloads` 100dbdf; Board #34 A): READY ONCE REVISED, MEDIUM 1-2, LOW 1-2, NOTE 1-2, NIT 1
   (notes/reviews/downloads-2026-12-08.md).
