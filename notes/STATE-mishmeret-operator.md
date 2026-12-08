@@ -14,9 +14,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   #5837). Girsa's #101 (a message to an exited role starts nothing): already built - on_call and the watch, off in
   Girsa; answered (#5851); Girsa's Board #389 asks the reviewer to turn them on.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa").
-- The citation normalizer (~/work/sefaria-citation-normalizer) pins 108599f; its three steps - the pin,
-  `setup_project.py --write` with its first setup's arguments, the two new files committed - are norm-operator's on
-  the reviewer's word; its instructions and a first prompt for norm-operator (never run) given to the reviewer.
+- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678 (norm-operator's move; its main 7d8c0a7,
+  pushed). norm-operator and norm-builder (pi) run. It has no Board: instructions for one (board part, page keys,
+  stand-ins; board.py only, no server until #123's fault is fixed) on the reviewer's clipboard, 2026-12-08, dry-run on
+  a clone.
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; billed per token as extra usage), on call. `bash agents.sh ROLE` from
   this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
 - A command quoting `-F` before a binary beside board.py or a commit crashed the guard until #86 (80fc9a0, in the
@@ -40,10 +41,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 7. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: a new project's roles start with no brief (setup_project.py writes only the agent file; the
   normalizer's norm-operator never ran) - #107, the reviewer's "add that to to-do"; joined by #111, its "as it is"
-  for a kept guard hook narrower than "*" (the normalizer's four-tool matcher);
+  for a kept guard hook narrower than "*" (the normalizer's four-tool matcher); and #123, no Board from setup_project.py
+  plus the page's /api/board failing with no sessions part (role_usage.project_dir's get("transcripts"));
   the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no").
-- The citation normalizer's move to eafb678: its instructions on the reviewer's clipboard (2026-12-08) for
-  norm-operator - the pin by hand in its config, setup_project.py after it, the commit, the ref hook.
 - Branches: 45 merged or already-on-main deleted 2026-12-08 (the reviewer's "clean builder branches"); left:
   builder-downloads (#66, landed), builder-no-tmux (HELD, 5 commits not on main).
 - PINS PRUNED (the reviewer's "prune yes", 2026-12-08): 360 removed, 9 kept (30 MB) - those a tree names, the heads
@@ -53,4 +53,4 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. At each landing: the new head's pin at once; girsa-operator told what it brings.
 2. A push on the reviewer's word: scan, then by the scanned sha. Mishmeret's own pin on the reviewer's word.
-3. With the reviewer: the turns above; the normalizer's three steps.
+3. With the reviewer: the turns above.
