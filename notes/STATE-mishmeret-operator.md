@@ -15,13 +15,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa").
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins 108599f; its three steps - the pin,
   `setup_project.py --write` with its first setup's arguments, the two new files committed - are norm-operator's on
-  the reviewer's word. Not sent.
+  the reviewer's word; its instructions and a first prompt for norm-operator (never run) given to the reviewer.
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; billed per token as extra usage), on call. `bash agents.sh ROLE` from
   this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
 - A command quoting `-F` before a binary beside board.py or a commit crashed the guard until #86 (80fc9a0, in the
   pin now); message texts are written by the Write tool, never a heredoc in the sending command.
 - Status report: Board Q&A #3 (http://127.0.0.1:8451/#qa-3), 2026-12-08.
-- `.pins/f26e3e9` is named by a short sha; every other pin by the full sha. Pins made through 6c6ac80.
+- Every pin is named by its full sha (the short-named f26e3e9 pruned).
 
 ## The builder's queue (the reviewer's turns, message #105; the builder's #106 took it so)
 
@@ -31,15 +31,17 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 3. #102, land.py's gate Python from the config and a hold it did not take left alone.
 4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
-6. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
+6. The guard keys (guard.sensitive_paths, guard.scripts; #18 A; "5b yes", #109).
+7. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: a new project's roles start with no brief (setup_project.py writes only the agent file; the
   normalizer's norm-operator never ran) - #107, the reviewer's "add that to to-do";
-  the guard keys (guard.sensitive_paths, guard.scripts; #18 A) - the operator's recommendation asked;
   the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no").
 - The citation normalizer's move to eafb678: its instructions on the reviewer's clipboard (2026-12-08) for
   norm-operator - the pin by hand in its config, setup_project.py after it, the commit, the ref hook.
 - Branches: 45 merged or already-on-main deleted 2026-12-08 (the reviewer's "clean builder branches"); left:
-  builder-downloads (#66), builder-no-tmux (HELD, 5 commits not on main). Pins: 367 (969 MB), 4 named by a tree.
+  builder-downloads (#66), builder-no-tmux (HELD, 5 commits not on main).
+- PINS PRUNED (the reviewer's "prune yes", 2026-12-08): 360 removed, 9 kept (30 MB) - those a tree names, the heads
+  past origin, those named in notices; a new head is still pinned at once; the next prune keeps the same.
 
 ## Next
 
