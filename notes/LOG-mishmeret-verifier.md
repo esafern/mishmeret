@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V99.** 2026-12-08 23:20 - the pin move to ed3b020, landed as ee133f4 (the operator's log on main, O07):
+  **matched**. ee133f4 is on main and has 7c35d00's patch id (bf56732fa79b); it changes .claude/mishmeret.json alone.
+  Main's config holds ed3b020 with `"handover": ["~/Downloads"]`, and the pin folder is at ed3b020. The Board's server
+  (pid 73323, `board_server.py --detach`) started at 21:54:03, after the commit at 21:46:52, so V97's NOTE 1 is
+  closed. Sent to mishmeret-operator, copied to mishmeret-builder.
 - **V98.** 2026-12-08 23:20 - mishmeret-builder's messages #127 and #130: the watch faults' plan
   (notes/PLAN-WATCH-FAULTS.md), read at 5e03ac0 and then at 0ba1893, with the architect's Q1-Q3 (#129, 6117c02) folded
   in after my read: **READY ONCE REVISED** (notes/reviews/watch-faults-2026-12-08.md).
@@ -15,6 +20,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   - Q2's signal is the architect's rings.txt, not my read's launchd file: 11 passes of "due failed" with the job
     installed, re-run here.
   - Scratch: wf/ (the copies, the Board-only probe, the tmux probe, sm_count.py and the counts).
+  - Sent as #131 to mishmeret-builder, copied as #132 to mishmeret-operator (the Board, then SendMessage).
 - **V97.** 2026-12-08 21:45 - mishmeret-operator's message #122: Mishmeret's own pin 11727a2 -> ed3b020, with
   `guard.handover` in the same commit (`own-pin-ed3b020` 7c35d00, on the reviewer's "Move it now"): **READY TO LAND**.
   Checked on copies (pin14/):
