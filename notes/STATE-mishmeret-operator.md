@@ -7,7 +7,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - MISHMERET'S OWN PIN is ed3b020 with guard.handover (landed ee133f4, V97; the reviewer's "Move it now",
   2026-12-08); worktree and branch own-pin-ed3b020 removed. The Board's server restarted on it (pid 73323).
   Each role's worktree runs its own pin until rebased past a landing (V66).
-- origin main 6d493a1 (pushed on the reviewer's "Push now", 2026-12-08; scan PASS, 18 paths; read back by fetch).
+- origin main d24da96 (pushed on the reviewer's "push", 2026-12-08 22:14; scan PASS, 5 paths; read back by fetch).
   A push is by the scanned sha, read back by fetch; it passes Claude Code's permission check when the reviewer has
   typed "push" in this pane or answered it here; after a Board answer alone it was refused.
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B). Told: 11727a2 is the commit to move to (Girsa's
