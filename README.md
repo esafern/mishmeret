@@ -111,7 +111,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   landing as another role, a git alias or add-on verb, writing git's config, any git write in another project's
   repository, an in-place `sed -i` of a tracked file, switching git's hooks off, stopping the live tmux server or
   WezTerm's panes, overwriting, moving or removing a file already in a hand-over folder such as `~/Downloads` (the
-  reviewer's), and a time later than the clock written into a document. It reads the shell scripts a command runs,
+  reviewer's), a time later than the clock written into a document, and, while the watch rings, a role's direct
+  message to another session but an `URGENT:` message's pointer. It reads the shell scripts a command runs,
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
   owners.
 - **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
@@ -191,11 +192,6 @@ Not yet on main. The plans are in `notes/`:
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
   the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
   dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
-- **The watch's faults and one doorbell for every message** (its plan reviewed, on the builder's branch until it
-  lands): every message between roles goes on the Board and the watch rings it into the receiver's pane at idle,
-  whatever runs either end; a direct cross-session message is kept for one marked `URGENT:`, and the guard holds roles
-  to that. With it: the history page's title and one window for its links, readable link colors, no link where no
-  history was kept, and a Board that works in a project with no sessions part.
 - **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; three guard gaps
   (an unhooked `claude -p` outside a project, a pin a role could remove, an interpreter's heredoc that writes a
   tracked file); a timeout manager; the guard keys `guard.sensitive_paths` and `guard.scripts`; then uv.

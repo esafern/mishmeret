@@ -282,8 +282,9 @@ and `bash agents.sh` starts each closed role in its pane when you are back.
 By day it first pauses `night.finish_pause` seconds (120 when the config leaves it out, 0 for none), so the closing
 message can be read; words typed in the prompt meanwhile hold the session open. A pi role's pause is a plain wait:
 words in its editor at its end hold it, words sent within it start a turn. The closing message is also kept whole in
-`<state_dir>/history/<role>.md`, not committed; the Board links each finished session to it ("whole message"). A
-session started by hand in a worktree writes its worktree's history, which the Board does not read.
+`<state_dir>/history/<role>.md`, not committed; the Board links each finished session that has a section there to it
+("whole message"), a page titled "<project> history - <role>, session of <time>", every such link into one named
+window. A session started by hand in a worktree writes its worktree's history, which the Board does not read.
 
 ## Each session's record
 
@@ -341,20 +342,29 @@ waits for it with `board.py inbox --role ROLE`, and waits for an answer with `bo
 as its own role. The page shows each corner's open messages. These commands need only the Board's record, not its
 page's server.
 
-How the receiver hears of a message today depends on who is at each end, and `board.py send` says which:
+ONE TEXT AND ONE DOORBELL (#124, the reviewer: "mid-turn sendmess only when the message is marked URGENT:";
+notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, whatever runs either end:
 
-- **A running Claude Code role, from a Claude Code role**: the sender also sends the same text by Claude Code's
-  SendMessage, headed "message #N", which reaches the session at its next tool call.
-- **A role run by pi at either end**: nothing more is sent. The watch types a ring into the receiver's pane when it is
-  idle (pi has no SendMessage).
+- **A running role**: the watch types a ring naming the message into its pane when it is idle, once, in words that
+  name the watch, never the reviewer.
 - **A role not running**: the watch starts it for its new work, if it is on call (A role on call, above).
+- **An urgent message**, one that cannot wait for the receiver's turn to end: its Board text begins "URGENT:", and
+  the sender then sends the receiver, by its role's name, Claude Code's SendMessage `URGENT: message #N` - a pointer;
+  the receiver reads #N on the Board. A role run by pi has no SendMessage: the ring is its one doorbell.
+
+The role guard holds roles to this while the watch rings - its `<state_dir>/rings.txt` (the main clone's), which it
+moves into place only after `board.py rings` succeeds, younger than 180 seconds. Then a role's SendMessage is refused
+but an urgent message's pointer: N on the Board, the role's own, to that receiver by its name, not done, its text
+beginning "URGENT:". Two pass besides: the operator's keep-alive (one line beginning KEEPALIVE, at most 200
+characters), and a message to another project's role by its exact name - a scaffold, until each project in `projects`
+pins a commit that rings every message. Where nothing rings (no sessions part, the watch down), SendMessage passes,
+and `board.py send` says the copy, headed "message #N", is the doorbell.
+
+Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule.
+The keep-alive's pass checks the sender, the first word and the size, not what the text asks.
 
 A message is a request: the receiver acts on it within its own lane. It never carries the reviewer's approval, which
 comes on the Board or in the receiving role's own pane.
-
-Changing (the README's In progress): one doorbell for every message. The watch rings each message into an idle
-receiver's pane, whatever runs either end, and SendMessage is kept for a message marked `URGENT:`, which the guard
-holds roles to.
 
 ## Messages between projects
 
@@ -445,9 +455,9 @@ file was written, so the Board, the page, the watch and the night run see a pi r
 typed into a pi role's pane: a script writes a request (`close`, or a command) to `<role>.request`, one at a time, and
 the extension answers it once - sent when the session is idle with an empty editor, else busy, words or stale -
 and the script acts on that answer as on words in Claude Code's prompt. A clear is a close and a fresh start: pi's
-`/new` cannot be sent from a script (measured). A running role is told of a Board message or answer SendMessage
-cannot carry (one whose sender or receiver runs pi) by the watch's ring, once, in words that name the watch, never
-the reviewer; `board.py send` tells such a message's sender so. `claude update` runs only when some role is run by Claude Code.
+`/new` cannot be sent from a script (measured). A running, idle role is told of each Board message or answer to it by
+the watch's ring, once, in words that name the watch, never the reviewer, whatever runs either end (Messages between
+roles, above). `claude update` runs only when some role is run by Claude Code.
 
 A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's #29; notes/PLAN-LIVE-RUNNER.md): a role the config switched to
 pi while its Claude Code session still runs is reached as Claude Code - `--next`, the watch's finish and ring, the
