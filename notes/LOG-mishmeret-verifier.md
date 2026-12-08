@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V102.** 2026-12-09 00:44 - mishmeret-operator's message #145: the README-counts round (a9ddd6d, its once-back):
+  **VERIFIED, LANDED-READY**, no finding. LOW 1-2, NOTE 1 and NIT 1 are taken. The suite on a clone gave 349 passed;
+  each of the four count asserts taken out turns only its own stale case RED (mutate2.py). The watch faults' branch
+  changes no counted line. Sent to mishmeret-operator, copied to mishmeret-builder.
 - **V101.** 2026-12-09 00:38 - mishmeret-operator's message #139: the README's counts test (`operator-readme-counts`
   869d5e5): **VERIFIED**, LANDED-READY once LOW 1-2 are answered (notes/reviews/readme-counts-2026-12-09.md). The
   counts (53, 5, 63) were counted apart from the test. The suite gave 348 passed on a clone; the archive copy's one
