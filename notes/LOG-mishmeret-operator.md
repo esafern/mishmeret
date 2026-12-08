@@ -112,6 +112,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   This role did the same all session: notes/STATE-mishmeret-operator.md rewritten through `python3 - <<'EOF'`, against
   the brief's "a file is changed through the Edit tool"; the guard let it through, the rule's intent did not. From
   2026-12-09 the state and the log change through the Edit tool alone.
+- An outside suggestion (a public pi package from pi_guard.ts) weighed for the reviewer, then sent to the architect
+  (#150, "yes"). Its "upstream candidates, all measured" was said from memory, not the record. Read again
+  (measured.md:10-12, #30), none is a pi bug; corrected to the reviewer and in #151. LESSON: a claim about a third
+  party's fault is read from the measured record before it is said.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
