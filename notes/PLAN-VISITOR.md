@@ -163,3 +163,12 @@ Commits 2a3cfbd and 97a10bb on `builder-visitor`. Suite 342 passed; tests/test_v
     Explore subagent's Read of TUTORIAL.md passed.
   - `claude -p --agent mishmeret-builder --model haiku`: the Read refused, "Mishmeret's pinned commit ... has no
     worktree at <empty>/.pins/...", the tutorial's line after it; SessionEnd's board_hook failed the same way.
+- THE ROUND ON V84 (VERIFIED, LANDED-READY with LOW 1, NIT 1, NIT 2), all taken, 93e8d78:
+  - LOW 1: finish_hook.history_file (a history URL dropped the connection on the demo's project), role_usage.pi_dir
+    and pi_start.parts' agent file and state_dir read a sessions-part field by get(), which raises where each
+    docstring says None - presence_dir's bug. Each `in`, an empty value still None. role_usage.project_dir left as it
+    is: with no sessions part it needs the transcripts folder and says the part's sentence. A test on a project with a
+    Board part alone; v14 rewritten, v15-v18 added; v1-v18 each RED on fresh clones. Suite 343.
+  - NIT 1: PYTHONDONTWRITEBYTECODE in the demo's children - a demo from a fresh clone leaves `git status --ignored`
+    empty, HOME and TMPDIR empty.
+  - NIT 2: the tutorial says what `role_guard.py --tools` reports.

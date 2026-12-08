@@ -25,6 +25,8 @@ M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
       without the list; empty stdin is where it decides: case added), then v1-v14 RED on fresh clones - mutate.py
       copies three folders, not `.claude/`. Live, 2.1.339, `env -i`: the visitor's text, Read and subagent Read pass;
       `--agent mishmeret-builder` refused. Suite 342.
+    * V84 VERIFIED (LOW 1, NIT 1, NIT 2), all taken (93e8d78): the get() bug's four siblings; no bytecode from the
+      demo; the tutorial's --tools line. v1-v18 RED; suite 343.
 
 M48. **[2026-12-07, messages #81 and #83]**
     * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.
