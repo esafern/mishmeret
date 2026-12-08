@@ -1,0 +1,6 @@
+[
+  ["t1-no-text-file", "--(?:answer|body|text|summary)-", "--(?:answer|body|summary)-"],
+  ["t2-no-summary-file", "--(?:answer|body|text|summary)-", "--(?:answer|body|text)-"],
+  ["t3-no-prefix", "-(?:f(?:i(?:le?)?)?)?[=\\s]+", "-file[=\\s]+"],
+  ["t4-file-word-optional-gone", "-(?:f(?:i(?:le?)?)?)?[=\\s]+", "-(?:f(?:i(?:le?)?)?)[=\\s]+"]
+]

@@ -1992,8 +1992,9 @@ TIME_CHECKED_COMMAND = re.compile(r"board\.py|git\s+(?:-C\s+\S+\s+)?(?:commit|ta
 NAMES_A_DOCUMENT = re.compile(r"\.(?:md|txt)\b")
 WRITES = re.compile(r">|\btee\b|\bsed\s+(?:-\w+\s+)*-i|\.write\(|write_text\(")
 # -F only as a message file's flag, after git commit or tag or land.py commit (#86): `git grep -F PATTERN` or text
-# quoting one is no message; a backslash-newline continues the command (V78 NOTE 1)
-_TEXT_FILE_ARG = re.compile(r"--(?:answer|body)-file[=\s]+(\"[^\"]+\"|'[^']+'|\S+)"
+# quoting one is no message; a backslash-newline continues the command (V78 NOTE 1). Each of board.py's message
+# files (#96: --text-file and --summary-file had been missed), and a prefix argparse takes for one (`--text-f`)
+_TEXT_FILE_ARG = re.compile(r"--(?:answer|body|text|summary)-(?:f(?:i(?:le?)?)?)?[=\s]+(\"[^\"]+\"|'[^']+'|\S+)"
                             r"|(?:git\s+(?:-C\s+\S+\s+)?(?:commit|tag)|land\.py\s+commit)\b(?:[^;&|\n]|\\\n)*?\s-F\s+"
                             r"(\"[^\"]+\"|'[^']+'|[^\s-]\S*)")
 

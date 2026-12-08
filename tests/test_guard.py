@@ -1231,7 +1231,8 @@ def test_the_role_guard_refuses_a_time_typed_ahead_of_the_clock():
 def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as_none(tmp_path):
     """Message #86 (Girsa's #82): a command naming the Board script with `git grep -F <a venv's python>` anywhere, even
     quoted in a heredoc, stopped the guard - [guard-fault], UnicodeDecodeError - since the time check read every `-F`'s
-    word as a UTF-8 file. Now `-F` is read after git commit or tag or land.py commit alone, and a file not UTF-8 as none."""
+    word as a UTF-8 file. Now `-F` is read after git commit or tag or land.py commit alone, and a file not UTF-8 as none.
+    Message #96: each of board.py's message files is read, --text-file and --summary-file too."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
     rg = importlib.util.module_from_spec(spec)
@@ -1252,7 +1253,15 @@ def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as
                       ("awk -F , '{print $1}' /s/x.txt; git commit -m done", []),
                       ("git commit -m done && git grep -F /s/x.md", []),
                       ("git commit -q \\\n  -F /s/m.txt", ["/s/m.txt"]),             # V78 NOTE 1: two lines, one command
-                      ("git commit -m done \\\n  && git grep -F /s/x.md", [])):
+                      ("git commit -m done \\\n  && git grep -F /s/x.md", []),
+                      # #96: every board.py message file - send's --text-file and finished's --summary-file had been
+                      # missed - and a prefix argparse takes for one; `--text "..."` names no file
+                      (f"{board} send --role r --to s --text-file /s/t.txt", ["/s/t.txt"]),
+                      (f"{board} send --role r --to s --text-file=/s/t.txt", ["/s/t.txt"]),
+                      (f"{board} finished --role r --summary-file /s/f.md", ["/s/f.md"]),
+                      (f"{board} send --role r --to s --text-f /s/t.txt", ["/s/t.txt"]),
+                      (f"{board} finished --role r --summary- /s/f.md", ["/s/f.md"]),
+                      (f"{board} send --role r --to s --text /s/t.txt", [])):
         got = []
         rg.time_refusal("Bash", {"command": cmd}, "/w", read=lambda p: got.append(p) or "")
         assert got == read, (cmd, got)

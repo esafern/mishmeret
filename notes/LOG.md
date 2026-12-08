@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M51. **[2026-12-08, message #96 (notes/PLAN-TEXT-FILE.md); #66's state]**
+    * #66: the reviewer's A (Board #34); the plan revised (100dbdf, builder-downloads) to mishmeret-verifier (#95).
+      #96 placed ahead of #66's build by the reviewer, through the operator; told where #66 stands (#97).
+    * #96: board.py's `send --text-file` and `finished --summary-file` were not read by the time check (#86's finding);
+      `_TEXT_FILE_ARG` reads both, and argparse's prefixes. On the record, 8,559 commands' files newly read, none lost,
+      0 faults; against today's clock 0 newly refused. t1-t4 RED; suite 343. Built before the plan's review (one
+      pattern): both to the verifier together.
+
 M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
     * #85, the architect's answer on #83 (notes/design/visitor-2026-12-07.md): read; its conditions go into the plan
       after #86, which the operator placed before #83's build.
