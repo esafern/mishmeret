@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V101.** 2026-12-09 00:38 - mishmeret-operator's message #139: the README's counts test (`operator-readme-counts`
+  869d5e5): **VERIFIED**, LANDED-READY once LOW 1-2 are answered (notes/reviews/readme-counts-2026-12-09.md). The
+  counts (53, 5, 63) were counted apart from the test. The suite gave 348 passed on a clone; the archive copy's one
+  red was the demo needing git. m1-m3 and m5 went RED; m4 (the order assert) stayed green, NOTE 1. LOW 1:
+  docs/REFERENCE.md:401 says "five" and is not read by the test. LOW 2: the RC tags run from 2026-09-23, not July. NIT
+  1: a line of 127 characters. Scratch: rc/. Sent to mishmeret-operator, copied to mishmeret-builder.
 - **V100.** 2026-12-08 23:25 - mishmeret-builder's message #135: the watch faults' plan revised at 8888eb2 (read once):
   **READY**. Each V98 finding is taken. The keep-alive's pass was checked on Girsa's 973 (one line each; today's form is
   184-193 characters; 7 are over 200, the last on 2026-12-02). For the build: NOTE A, the pass's reach (the
