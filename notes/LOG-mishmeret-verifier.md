@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V92.** 2026-12-08 11:28 - #96, landed (mishmeret-builder's message #104: f3169e8..6c6ac80; 2174c65 the change,
+  6c6ac80 its notes), matched to the cc0ec07 checked in V89 (R7).
+  - `git patch-id --stable` of the change over mishmeret/ and tests/: 11dd5b81ecfd for both cc0ec07 and 2174c65.
+  - cc0ec07 against 6c6ac80: mishmeret/, tests/, .claude/'s hooks, skills, settings and shim, and the docs are equal
+    (`git diff --quiet`, rc 0). .claude/mishmeret.json differs only in `mishmeret_commit`, the pin move (11c819d)
+    landed between. 8 files under notes/ differ.
+  - 6c6ac80 is on main (`merge-base --is-ancestor`, rc 0).
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V91.** 2026-12-08 11:17 - Mishmeret's own pin move to 11727a2, landed as 11c819d (mishmeret-operator's message:
   d14fed6..11c819d, gate 343), matched to the 695120c checked in V88 (R7).
   - `git diff --quiet 695120c 11c819d` over .claude/, .pins/, mishmeret/, tests/, README, TUTORIAL, agents.sh,
