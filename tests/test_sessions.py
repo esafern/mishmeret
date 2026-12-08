@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from conftest import PKG, REPO, TYPED  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
+from conftest import PKG, REPO, TYPED, tty_of  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
 
 
 def test_role_sessions_finds_each_roles_latest_session_for_agents_sh_resume(tmp_path, capsys, monkeypatch):
@@ -854,7 +854,7 @@ def test_the_stop_hook_reads_the_pane_of_the_configs_terminal(monkeypatch, tmp_p
 @pytest.mark.parametrize("case", ["again", "exit", "another's pane", "night run going", "the run asked it",
                                   "a lock left behind", "never at its shell", "a run begun meanwhile",
                                   "words in the prompt", "no prompt found", "finished twice",
-                                  "words typed after /clear"])
+                                  "words typed after /clear", "its start lost"])
 def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(tmp_path, case):
     """`agents.sh --next ROLE PANE [exit]`, the Stop hook's (the reviewer, 2026-11-10; the rules' home here is
     girsa-architect's answer): /clear, /exit, and - the pane back at its shell - the role's fresh start, its config
@@ -898,7 +898,8 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                    r"\033[39m\342\235\257\302\240typed meanwhile\n" + f"'; else {capture}; fi")
     stubs = {"tmux": "case \"$1\" in\n"
                      f" show-options) case \"$*\" in *@role*) echo '{owner}' ;; *) echo '#0891b2' ;; esac ;;\n"
-                     f" display-message) echo '{running}' ;;\n"
+                     # its start lost (#47): typed into a pager in tmux's report, the pane never leaves its shell
+                     f" display-message) {tty_of(running, None if case == 'its start lost' else typed)} ;;\n"
                      f" capture-pane) {capture} ;;\n"
                      f" send-keys) {TYPED} >> '{typed}'; case \"$*\" in *' /exit') {begun} ;; esac ;;\n"
                      "esac",
@@ -925,7 +926,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     rows = [json.loads(x) for x in rows.read_text(encoding="utf-8").splitlines()] if rows.exists() else []
     why = {"words in the prompt": "words", "no prompt found": "prompt", "words typed after /clear": "words",
            "finished twice": "twice", "another's pane": "pane", "night run going": "night",
-           "never at its shell": "shell", "a run begun meanwhile": "night"}.get(case)
+           "never at its shell": "shell", "a run begun meanwhile": "night", "its start lost": "shell"}.get(case)
     assert [(r["type"], r["event"], r["role"], r["why"]) for r in rows] == \
         ([("session", "not-started", "ex-builder", why)] if why else []), (rows, log)
     closes = ["-t %3 /clear Enter", "-t %3 /exit Enter"]
@@ -962,6 +963,10 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
     elif case == "never at its shell":
         assert [s.split("send-keys ")[1] for s in sent] == closes, sent
         assert "its pane is not back at its shell a minute after /exit - not started again" in said, said
+    elif case == "its start lost":      # #47: said, and its stamp gone - the next start is not blocked ten minutes
+        assert [s.split("send-keys ")[1] for s in sent[:2]] == closes and "claude --agent" in sent[2], sent
+        assert "its start was typed, and its pane is still at its shell 15 s on - not started" in said, said
+        assert not (state / "ex-builder.next-started").exists(), "its stamp removed"
     else:
         assert [s.split("send-keys ")[1] for s in sent] == closes, sent
         assert f"a night run began meanwhile ({lock}) - not started again" in said, said
@@ -972,7 +977,9 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                                   "the morning start", "the first start", "no python named", "no session, no TERM",
                                   "its finish typed already", "its session lost at its finish", "outside its pane",
                                   "its pane at its shell", "another session in its pane", "in another role's pane",
-                                  "its session gone at its finish", "the running sessions unreadable"])
+                                  "its session gone at its finish", "the running sessions unreadable",
+                                  "its start lost", "by name, its start lost", "its ring step fails",
+                                  "its start refused"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -990,6 +997,18 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
             r["on_call"] = policy[r["name"]]
     if case == "no python named":     # OPTIONAL: Mishmeret's own config names none - its watch's first pass failed
         del cfg["python"]
+    pkg = PKG
+    if case == "its start refused":    # run by pi, its guard extension missing: start_role types an echo and returns 1
+        import shutil
+        pkg = str(tmp_path / "m")
+        shutil.copytree(PKG, pkg, ignore=shutil.ignore_patterns("pi_guard.ts", "__pycache__"))
+        next(r for r in cfg["roles"] if r["name"] == "ex-architect")["runner"] = "pi"
+        cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": str(tmp_path / "pi")}
+    if case == "its ring step fails":  # `board.py rings` alone exits 1: no rings.txt left fresh (condition 6)
+        (tmp_path / "py").write_text(f'#!/bin/sh\n[ "$2" = rings ] && exit 1\nexec "{sys.executable}" "$@"\n',
+                                     encoding="utf-8")
+        (tmp_path / "py").chmod(0o755)
+        cfg["python"] = str(tmp_path / "py")
     (tmp_path / ".claude").mkdir()
     (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(cfg), encoding="utf-8")
     state, board, tx = tmp_path / "scratch" / "state", tmp_path / "board", tmp_path / "tx"
@@ -999,7 +1018,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     rows = []
     live = []
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
-                "no python named", "no session, no TERM", "the running sessions unreadable"):
+                "no python named", "no session, no TERM", "the running sessions unreadable", "its start lost",
+                "its start refused"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     elsewhere = ("outside its pane", "its pane at its shell", "another session in its pane", "in another role's pane")
     if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
@@ -1023,7 +1043,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         (lock / "pid").write_text(f"{os.getpid()}\n", encoding="utf-8")
     panes = {"%1": ("ex-architect", "zsh"), "%2": ("ex-operator", "node"), "%3": ("ex-builder", "zsh"),
              "%4": ("ex-ui-steward", "zsh"), "%5": ("ex-verifier", "zsh")}
-    if case == "by name":
+    if case in ("by name", "by name, its start lost"):
         del panes["%5"]
     if case == "the morning start":           # every pane back at its shell, as after a night run
         panes["%2"] = ("ex-operator", "zsh")
@@ -1040,7 +1060,8 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     runs_in = "%1" if case == "in another role's pane" else None if case in elsewhere else "%2"
     shells = "".join(f"echo '{os.getppid() if p == runs_in else 1000 + i} {p}'; " for i, p in enumerate(panes))
     role_of = "".join(f"*{p}*@role*) echo '{r}' ;; " for p, (r, c) in panes.items())
-    cmd_of = "".join(f"*{p}*) echo '{c}' ;; " for p, (r, c) in panes.items())
+    lost = case in ("its start lost", "by name, its start lost")
+    cmd_of = "".join(f"*{p}*) {tty_of(c, None if lost else typed)} ;; " for p, (r, c) in panes.items())
     prompt = r"\033[39m\342\235\257\302\240" + ("my half typed" if case == "words in its prompt" else r"\033[2mTry\033[0m") + r"\n"
     stubs = {"tmux": "case \"$1\" in\n"
                      f" has-session) exit {1 if case in ('the first start', 'no session, no TERM') else 0} ;;\n"
@@ -1049,7 +1070,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
                      " ''|*[!0-9]*) echo 'width invalid' >&2; exit 1 ;; esac ;; esac; shift; done; echo '%1' ;;\n"
                      f" list-panes) case \"$*\" in *pane_pid*) {shells};; *) {listing};; esac ;;\n"
                      f" show-options) case \"$*\" in {role_of} *@colour*) echo '#0891b2' ;; esac ;;\n"
-                     f" display-message) case \"$*\" in {cmd_of} *) echo zsh ;; esac ;;\n"
+                     f" display-message) case \"$*\" in {cmd_of} *) {tty_of('zsh', None if lost else typed)} ;; esac ;;\n"
                      f" capture-pane) printf '{prompt}' ;;\n"
                      f" split-window) echo \"$*\" >> '{made}'; echo '%9' ;;\n"
                      f" send-keys) {TYPED} >> '{typed}' ;;\n"
@@ -1073,9 +1094,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     env.pop("MISHMERET_BOARD_DIR", None)
     if case == "no session, no TERM":       # launchd's environment, the roles' session absent: the watch's live pass
         env.pop("TERM", None)
-    args = {"by name": ["ex-verifier"], "the morning start": [], "the first start": []}.get(case, ["--watch"])
+    args = {"by name": ["ex-verifier"], "by name, its start lost": ["ex-verifier"], "the morning start": [],
+            "the first start": []}.get(case, ["--watch"])
     for _ in range(2 if case in elsewhere else 1):   # two passes: said once
-        out = subprocess.run(["bash", os.path.join(PKG, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
+        out = subprocess.run(["bash", os.path.join(pkg, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
                              capture_output=True, text=True, timeout=60)
     sent = [s.split("send-keys ", 1)[1] for s in typed.read_text(encoding="utf-8").splitlines()] if typed.exists() else []
     log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
@@ -1087,6 +1109,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         assert "ex-architect: the watch: started in %1 (message #1)" in log and (state / "ex-architect.next-started").exists()
     elif case == "started ten minutes ago":
         assert sent == [] and "due a start (message #1), but started here in the last ten minutes - not started" in log, log
+    elif case == "its start lost":          # #47: typed, the pane still at its shell - said, its stamp gone
+        assert len(sent) == 1 and start("ex-architect", "message #1") in sent[0], sent
+        assert "due a start (message #1), typed, but its pane is still at its shell 15 s on - the next pass tries " \
+               "again" in log and not (state / "ex-architect.next-started").exists(), log
     elif case == "a night run going":       # a start and a finish due: neither while the run holds the panes
         assert out.returncode == 0 and sent == [] and log == "", (sent, log)
     elif case == "its pane is busy":
@@ -1121,6 +1147,17 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         assert notes.count("ex-operator: due its finish (idle 10 min), but it runs outside its pane") == 1, notes
     elif case == "by name":
         assert out.returncode == 0 and sent == [f"-t %9 cd '{tmp_path}' {start('ex-verifier', 'by hand')}  Enter"], (out, sent)
+    elif case == "by name, its start lost":
+        assert out.returncode == 1 and "ex-verifier: its start was typed in %9, and the pane is still at its shell 15 s " \
+            "on - not started" in out.stderr and not (state / "ex-verifier.next-started").exists(), out.stderr
+    elif case == "its start refused":       # start_role's 1: said in the pane, its stamp kept - the echo once in ten minutes
+        assert len(sent) == 1 and "not started - its runner is pi, and the guard extension" in sent[0], \
+            (sent, log, out.stderr)
+        assert "due a start (message #1), not started - its pane says why" in log and \
+            (state / "ex-architect.next-started").exists(), log
+    elif case == "its ring step fails":     # a failed ring step leaves no rings.txt the guard would read as ringing
+        assert "the watch: board.py rings failed" in log and not (state / "rings.txt").exists() and \
+            not list(state.glob("rings.txt.*")), (log, sorted(p.name for p in state.iterdir()))
     else:
         started = sorted(s.split(" --agent ")[1].split()[0] for s in sent if " --agent " in s)
         assert started == ["ex-builder", "ex-operator", "ex-ui-steward"], (sent, out.stdout)    # architect, verifier: on call
@@ -1345,7 +1382,7 @@ def test_a_days_finish_pauses_before_its_close_so_its_message_can_be_read(tmp_pa
              if case == "a night run begun within it" else ":")
     stubs = {"tmux": "case \"$1\" in\n"
                      " show-options) case \"$*\" in *@role*) echo ex-builder ;; *) echo '#0891b2' ;; esac ;;\n"
-                     " display-message) echo zsh ;;\n"
+                     f" display-message) {tty_of('zsh', typed)} ;;\n"
                      f" capture-pane) {capture} ;;\n"
                      f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      "esac",
@@ -1376,10 +1413,14 @@ def test_a_days_finish_pauses_before_its_close_so_its_message_can_be_read(tmp_pa
 def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkeypatch, tmp_path):
     """Message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11: at a closing sentence, finish_hook.py appends the whole
     closing message to <state_dir>/history/<role>.md under its session's heading - a role with no pane too; a turn
-    with no sentence adds nothing. The Board's server gives a session's sections back as plain text at
-    /history/<role>/<session>, and nothing for another session, a name no role has, or an id that is no plain word."""
+    with no sentence adds nothing. The Board's server gives a session's sections back at /history/<role>/<session> -
+    #117: a page of its own, titled "<project> history - <role>, session of <its time>", the text escaped - and
+    nothing for another session, a name no role has, or an id that is no plain word. `sessions` names those with a
+    section, the page's "whole message" links."""
+    import html
     import importlib.util
     import io
+    import re
     import threading
     import urllib.error
     import urllib.request
@@ -1392,6 +1433,7 @@ def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkey
     spec = importlib.util.spec_from_file_location("finish_hook", os.path.join(PKG, "finish_hook.py"))
     hook = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hook)
+    popen = hook.subprocess.Popen
     monkeypatch.setattr(hook.subprocess, "Popen", lambda *a, **kw: None)
     for sid, message in (("s-1", "- placeholder <b>work</b>\n## not a heading\n" + SHORT), ("s-2", "still working"),
                          ("s-3", "other work\n" + SHORT), ("s-1", "more work\n" + SHORT)):
@@ -1402,6 +1444,8 @@ def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkey
     assert kept.count(" - session s-1\n") == 2 and " - session s-3\n" in kept and "still working" not in kept, kept
     one = hook.section("ex-builder", "s-1")
     assert "placeholder <b>work</b>" in one and "more work" in one and "other work" not in one, one
+    assert hook.sessions("ex-builder") == ["s-1", "s-3"] and hook.sessions("ex-verifier") == []
+    when = re.match(r"## (\S+ \S+) - session s-1", one).group(1)
     spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
     bs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bs)
@@ -1410,7 +1454,14 @@ def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkey
     base = f"http://127.0.0.1:{server.server_address[1]}/history/"
     try:
         with urllib.request.urlopen(base + "ex-builder/s-1") as r:
-            assert r.headers["Content-Type"] == "text/plain; charset=utf-8" and r.read().decode() == one
+            page = r.read().decode()
+            assert r.headers["Content-Type"] == "text/html; charset=utf-8", r.headers["Content-Type"]
+        assert f"<title>Example history - ex-builder, session of {when}</title>" in page, page[:300]
+        assert html.escape(one) in page and "<b>work</b>" not in page, "the text escaped, none of it markup"
+        assert "--accent:#0b57d0" in page and "--accent:#6ab0ff" in page, "the links' color in both themes"
+        monkeypatch.setattr(hook.subprocess, "Popen", popen)
+        monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+        assert bs.board_view()["history"]["ex-builder"] == ["s-1", "s-3"]
         for path in ("ex-builder/s-2", "ex-nobody/s-1", "ex-builder/..%2Fx", "..%2F..%2Fetc/s-1", "ex-builder"):
             with pytest.raises(urllib.error.HTTPError) as e:
                 urllib.request.urlopen(base + path)

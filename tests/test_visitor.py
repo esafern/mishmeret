@@ -166,3 +166,14 @@ def test_a_project_with_a_board_and_no_sessions_part_reads_its_absent_fields_as_
     r = subprocess.run([sys.executable, "-c", script, PKG, str(root)], env=env, capture_output=True, text=True,
                        timeout=60)
     assert r.returncode == 0 and r.stdout.split() == ["None"] * 5, (r.stdout, r.stderr)
+    # #123 (2): the page's data call on that project, a role running - last_prompt reached project_dir, which read
+    # transcripts by Config.get and raised; the citation normalizer's /api/board failed so
+    script = ("import sys, json; sys.path.insert(0, sys.argv[1])\n"
+              "import board, board_server, role_usage\n"
+              "board.live_agents = lambda: [{'name': 'ex-builder', 'sessionId': 'abc', 'status': 'busy'}]\n"
+              "print(role_usage.project_dir(), board.ringing(), json.dumps(board_server.Live._read()))\n"
+              "json.dumps(board_server.board_view())\n")
+    r = subprocess.run([sys.executable, "-c", script, PKG, str(root)], env=env, capture_output=True, text=True,
+                       timeout=60)
+    assert r.returncode == 0 and r.stdout.split(" ", 2)[:2] == ["None", "False"] and '"last_prompt": null' in \
+        r.stdout, (r.stdout, r.stderr)     # and no watch rings there (#126): no state_dir

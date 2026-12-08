@@ -123,6 +123,29 @@ rule: a door beside this one, on the record twice (2026-12-02); a piece of its o
 the operator can send any one-line note of up to 200 characters as "KEEPALIVE ..." past the rule, and the receiver's
 finish clock counts that turn as no work. `--still` cannot be required: 61 of Girsa's 973 lack it.
 
+## As built
+
+Items 1-13 as written, with these differences and additions:
+- W2 reaches a second reader: `term_list`'s third field, the morning start's at-shell test (agents.sh, "a role whose
+  pane is back at its shell"), took tmux's #{pane_current_command} too; it now takes term_cmd's for tmux as for
+  WezTerm, and reads only a pane's id and role from tmux (an extra field ignored).
+- W3: start_bounded's codes are 0 started, 1 not started (start_role's echo, its stamp kept), 2, 3, and 4 typed and
+  the pane still at its shell MM_START_WAIT seconds (15) on, its stamp removed. Each caller says each code.
+- L4's reader is `finish_hook.sessions(role)`, beside `section` (one header pattern, HEADER); board_view's `history`
+  is {role: [session, ...]}, and the page's `hist()` reads it.
+- L3's window is `<project>-history` (the config's project, lowercased, every run of other characters "-").
+- The ring for every message removed `pi_roles` and `_new_work`'s `pi` argument: no caller was left.
+- F2's text where nothing rings is the copy by hand, "to a role run by pi ... ask the reviewer to say \"inbox\"" -
+  both in one line, since send no longer reads who runs pi. An "URGENT:" text where the watch rings prints the
+  pointer's SendMessage.
+- Item 12's input: `to` and `message` are read, which both shapes on the record carry (the architect's finding), so
+  the probe of which shape the hook receives decides nothing here; not run.
+- The tests: tests/test_visitor.py (F1, and ringing() with no sessions part); tests/test_term.py (a pane holding a
+  pager); tests/conftest.py's `tty_of` and `ps` stub - a stub tmux names a pane's tty for its command, and every
+  stub that answered `display-message` with a command name now answers through it. The watch test's new cases: its
+  start lost, by name its start lost, its start refused (start_role's 1), its ring step fails.
+- Each rule red with it taken out: notes/watch-faults/mutations.json, 37 rows, all RED (mutate.py, 2026-12-09 00:09).
+
 ## Rounds
 
 - V98 (notes/reviews/watch-faults-2026-12-08.md, main 7c30f47), on 0ba1893: READY ONCE REVISED. Taken: MEDIUM 1
@@ -143,11 +166,14 @@ finish clock counts that turn as no work. `--still` cannot be required: 61 of Gi
 
 - mishmeret/board.py, mishmeret/agents.sh, mishmeret/term.sh, mishmeret/board_server.py, mishmeret/role_usage.py,
   mishmeret/role_guard.py, mishmeret/config.py and mishmeret/start_reading_report.py (main_clone moved, NIT A)
-- tests/test_board.py, tests/test_sessions.py, tests/test_pi_piece.py, tests/test_guard.py
+- mishmeret/finish_hook.py (sessions, HEADER: L4)
+- tests/test_board.py, tests/test_sessions.py, tests/test_pi_piece.py, tests/test_guard.py, tests/test_term.py,
+  tests/test_visitor.py, tests/conftest.py
 - .claude/skills/guard-measure/rules.py (LEFT_OUT; the reviewer's words)
 - notes/BRIEF-mishmeret-builder.md, notes/BRIEF-mishmeret-verifier.md, notes/BRIEF-mishmeret-operator.md,
   notes/BRIEF-mishmeret-architect.md
 - mishmeret/skills/mishmeret-review/SKILL.md (:11-12, "then the live message"), mishmeret/skills/mishmeret-sessions/
   SKILL.md (:22-24, the keep-alive's pass) - V98 NOTE 6
 - notes/watch-faults/mutations.json, notes/PLAN-WATCH-FAULTS.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
-- README.md (the guard's rules and the Board's doorbell, where they are described)
+- docs/REFERENCE.md (main's a511b0f moved the README's reference there: "Each session's record" and "Messages between
+  roles", rewritten to say what runs), README.md (the piece out of In progress) - after the rebase onto main

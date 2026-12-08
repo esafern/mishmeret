@@ -380,10 +380,18 @@ def _rows(table, kinds, where):
             raise ConfigError(f"{where}: {key} must be [" + ", ".join(t.__name__ for t in kinds) + f"], not {row!r}")
 
 
-def expand(p):
-    """A config path: `~` expanded; a relative one taken from the project's root."""
+def expand(p, base=None):
+    """A config path: `~` expanded; a relative one taken from `base`, else the project's root."""
     p = os.path.expanduser(p)
-    return p if os.path.isabs(p) else os.path.join(root(), p)
+    return p if os.path.isabs(p) else os.path.join(base or root(), p)
+
+
+def main_clone(repo):
+    """The main clone's folder - the parent of git's common dir - since every role starts there, a worktree's report
+    included (girsa-verifier's LOW on 9ccbdf2b: from a worktree the memory index was left out); `repo` when not git."""
+    out = subprocess.run(["git", "-C", repo, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                         capture_output=True, text=True)
+    return os.path.dirname(out.stdout.strip()) if out.returncode == 0 else repo
 
 
 def transcripts(tree, runner="claude"):

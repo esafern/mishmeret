@@ -49,15 +49,29 @@ def keep(role, sid, message):
         fh.write(f"## {time.strftime('%Y-%m-%d %H:%M')} - session {sid}\n\n{message.strip()}\n\n")
 
 
+HEADER = r"(?m)^## (\d{4}-\d\d-\d\d \d\d:\d\d) - session ([\w-]+)$"     # a section's first line, as keep() writes it
+
+
+def _read(role):
+    path = history_file(role)
+    if not path or not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
 def section(role, sid):
     """Every section of session `sid` in the role's history, as text; None when there is none."""
-    path = history_file(role)
-    if not path or not sid or not os.path.exists(path):
+    if not sid:
         return None
-    with open(path, encoding="utf-8") as fh:
-        parts = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d \d\d:\d\d - session [\w-]+$)", fh.read())
+    parts = re.split(r"(?m)^(?=## \d{4}-\d\d-\d\d \d\d:\d\d - session [\w-]+$)", _read(role))
     found = [p for p in parts if p.split("\n", 1)[0].endswith(f" - session {sid}")]
     return "".join(found).strip() + "\n" if found else None
+
+
+def sessions(role):
+    """The sessions the role's history has a section for (the page draws "whole message" for those alone, #117)."""
+    return sorted({sid for _, sid in re.findall(HEADER, _read(role))})
 
 
 def main():

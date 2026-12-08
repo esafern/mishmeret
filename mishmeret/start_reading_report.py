@@ -19,7 +19,6 @@ has not moved yet and is reported so.
 import glob
 import os
 import re
-import subprocess
 import sys
 
 import config  # noqa: E402  (the project's config: mishmeret/config.py)
@@ -31,17 +30,9 @@ LOGS = tuple(config.load()["start_reads"]["logs"])        # the project's logs, 
 LINE = re.compile(r"^START READS:\s*(.+)$", re.M)
 
 
-def main_clone(repo):
-    """The main clone's folder - the parent of git's common dir - since every role starts there, a worktree's report
-    included (girsa-verifier's LOW on 9ccbdf2b: from a worktree the memory index was left out); `repo` when not git."""
-    out = subprocess.run(["git", "-C", repo, "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                         capture_output=True, text=True)
-    return os.path.dirname(out.stdout.strip()) if out.returncode == 0 else repo
-
-
 def auto_loaded(repo, home=os.path.expanduser("~")):
     """[(name, path)] - what Claude Code puts into every session in this repository before its first message."""
-    memory = os.path.join(config.transcripts(main_clone(repo)), "memory", "MEMORY.md")
+    memory = os.path.join(config.transcripts(config.main_clone(repo)), "memory", "MEMORY.md")
     return [("CLAUDE.md", os.path.join(repo, "CLAUDE.md")), ("~/.claude/CLAUDE.md", os.path.join(home, ".claude",
             "CLAUDE.md")), ("the memory index", memory)]
 

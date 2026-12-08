@@ -28,11 +28,12 @@ _CACHE = {}   # path: ((size, mtime), parsed)
 def project_dir():
     """Claude Code's transcripts folder for the project's tree (the config's root, so each worktree its own), under the
     config's claude_projects; MISHMERET_TRANSCRIPTS names the folder itself (a test's). None where the config gives
-    Claude Code no folder (a project whose roles all run pi)."""
+    Claude Code no folder (a project whose roles all run pi, or one with no sessions part: #123)."""
     if os.environ.get("MISHMERET_TRANSCRIPTS"):
         return os.environ["MISHMERET_TRANSCRIPTS"]
-    given = config.load().get("transcripts")
-    return None if given is not None and "claude" not in given else config.transcripts(config.root())
+    cfg = config.load()
+    return config.transcripts(config.root()) if "claude" in (cfg["transcripts"] if "transcripts" in cfg else {}) \
+        else None
 
 
 def transcript(session_id):

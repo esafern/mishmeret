@@ -101,10 +101,11 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
         ("term_capture 3 -e", [C("tmux capture-pane -e -p -t 3")], [C(W + "get-text --pane-id 3 --escapes")]),
         ("term_capture 3 200", [C("tmux capture-pane -p -J -S -200 -t 3")],
          [LIST, C(W + "get-text --pane-id 3 --start-line -200")]),
-        ("term_cmd 3", [C("tmux display-message -p -t 3 #{pane_current_command}")], [LIST]),
+        # #47: the tty's foreground process, for both (tmux's pane_current_command named the shell behind a pager)
+        ("term_cmd 3", [C("tmux display-message -p -t 3 #{pane_tty}")], [LIST]),
         ("term_tag 3 role 'ex builder'", [C("tmux set-option -p -t 3 @role", "ex builder")], []),
         ("term_tag_of 3 role", [C("tmux show-options -pv -t 3 @role")], []),
-        ("term_list ex", [C("tmux list-panes -s -t ex -F", "#{pane_id} #{@role} #{pane_current_command}")], [LIST] * 2),
+        ("term_list ex", [C("tmux list-panes -s -t ex -F", "#{pane_id} #{@role}")], [LIST] * 2),
         ("term_label ex", [C("tmux set-option -w -t ex pane-border-status top"),
                            C("tmux set-option -w -t ex pane-border-format", " #[fg=#{@colour},bold]#{@role}#[default] ")],
          [LIST, C(W + "set-tab-title --pane-id 3 ex")]),
@@ -134,6 +135,23 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
     (tmp_path / "calls").unlink()
     out, made = term(tmp_path, "wezterm", "term_new ex /d", WEZTERM_UNIX_SOCKET="")
     assert out.returncode == 1 and "run this from a WezTerm window" in out.stderr and made == [], out.stderr
+
+
+def test_a_pane_holding_a_pager_is_not_at_its_shell(tmp_path):
+    """#47 (2026-12-06, pane %8): `git diff | more` stood in a pane, git had exited, and tmux's pane_current_command
+    named the shell - so a start line was typed into the pager. term_cmd reads the tty's foreground process for tmux
+    as for WezTerm, and the pager is that process (the verifier's probe on a private server: `less` there). Behind a
+    stub tmux answering as that pane did, and conftest's ps stub answering its tty."""
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "bin" / "tmux").write_text('#!/bin/sh\ncase "$*" in *pane_tty*) echo /dev/stub-more ;; '
+                                           "list-panes*) echo '%8 ex-builder' ;; *) echo zsh ;; esac\n",
+                                           encoding="utf-8")
+    (tmp_path / "bin" / "tmux").chmod(0o755)
+    env = dict(os.environ, PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}", SESSION="ex")
+    env.pop("MM_TERMINAL", None)
+    out = subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; term_cmd %8; term_list ex'], env=env, capture_output=True,
+                         text=True, stdin=subprocess.DEVNULL, timeout=30)
+    assert out.stdout.splitlines() == ["more", "%8 ex-builder more"], (out.stdout, out.stderr)
 
 
 def test_a_new_tmux_session_is_its_terminals_size_or_a_fixed_one_with_no_terminal(tmp_path):

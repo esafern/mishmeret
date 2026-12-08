@@ -2457,6 +2457,82 @@ def test_every_tool_reaches_the_guard_and_one_it_does_not_know_is_refused(tmp_pa
     assert rc == 2 and "ex-operator's alone" in why, why
 
 
+def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone(tmp_path):
+    """#124 (the reviewer: "go. and the guard enforces it. mid-turn sendmess only when the message is marked URGENT:");
+    notes/PLAN-WATCH-FAULTS.md item 12, mishmeret-architect's conditions 1-11, V98 MEDIUM 1. Run as the hook runs, on a
+    placeholder project with a Board and another project in `projects`: while its rings.txt is fresh, a role's
+    SendMessage passes as `URGENT: message #N` alone - N on the Board, this role's, to that receiver by name, not done,
+    its own text marked "URGENT:" - each check refused by name; to another project's role by its exact name it passes
+    (the scaffold), any other address is this project's; the operator's keep-alive passes as one line of at most 200
+    characters. With no fresh rings.txt (no watch ringing) it passes, as does a session with no role."""
+    import subprocess
+    import time as _time
+    from conftest import project_config, write_project
+    b_cfg = tmp_path / "b" / ".mishmeret" / "config.json"
+    b_cfg.parent.mkdir(parents=True)
+    b_cfg.write_text(json.dumps({"project": "Bproj", "board_dir": str(tmp_path / "b" / "board"),
+                                 "roles": [{"name": "b-operator"}],
+                                 "projects": {"Example": {"config": "x", "accept": ["ex-builder"]}}}), encoding="utf-8")
+    cfg = write_project(tmp_path / "a", projects={"Bproj": {"config": str(b_cfg), "accept": ["b-operator"]}})
+    board_dir = tmp_path / "a" / "board"
+    board_dir.mkdir()
+    rows = [{"type": "message", "msg": 1, "role": "ex-builder", "to": "ex-verifier", "text": "URGENT: stop the landing"},
+            {"type": "message", "msg": 2, "role": "ex-builder", "to": "ex-verifier", "text": "a routine note"},
+            {"type": "message", "msg": 3, "role": "ex-operator", "to": "ex-verifier", "text": "URGENT: the operator's"},
+            {"type": "message", "msg": 4, "role": "ex-builder", "to": "ex-verifier", "text": "URGENT: acted on"},
+            {"type": "message-done", "msg": 4, "role": "ex-verifier"}]
+    (board_dir / "board.jsonl").write_text("".join(json.dumps(dict(r, ts="2030-01-01T00:00:00+00:00")) + "\n"
+                                                   for r in rows), encoding="utf-8")
+    rings = tmp_path / "a" / project_config(tmp_path)["state_dir"] / "rings.txt"
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
+    env["MISHMERET_CONFIG"] = cfg
+
+    def run(to, message=None, role="ex-builder"):
+        tool_input = {"to": to, **({"message": message} if message is not None else {"notify_when_idle": True})}
+        event = {"tool_name": "SendMessage", "tool_input": tool_input, "cwd": str(tmp_path)}
+        event.update({"agent_type": role} if role else {})
+        r = subprocess.run([sys.executable, os.path.join(PKG, "role_guard.py")], input=json.dumps(event),
+                           capture_output=True, text=True, env=env)
+        return r.returncode, r.stderr
+
+    assert run("ex-verifier", "a routine note") == (0, ""), "no rings.txt: nothing rings, the copy is the doorbell"
+    rings.parent.mkdir(parents=True)
+    rings.write_text("", encoding="utf-8")
+    refused = {
+        ("ex-verifier", "a routine note"): "does not begin \"URGENT: message #N\"",
+        ("ex-verifier", None): "does not begin",                                    # a bare idle subscription
+        ("ex-verifier", "URGENT: stop the landing"): "does not begin",              # the mark alone, no pointer
+        ("ex-verifier", "URGENT: message #9"): "there is no message #9 on the Board",
+        ("ex-verifier", "URGENT: message #3"): "message #3 is not this role's",
+        ("ex-operator", "URGENT: message #1"): "message #1 went to ex-verifier, not ex-operator",
+        ("ex-verifier", "URGENT: message #4"): "message #4 is already marked done",
+        ("ex-verifier", "URGENT: message #2 a gist"): "message #2's own text does not begin \"URGENT:\"",
+        ("uds:/tmp/placeholder.sock", "URGENT: message #1"): "went to ex-verifier, not uds:",
+        ("Bproj/b-operator", "a note"): "does not begin",                           # not a role's exact name
+        ("b-operat", "a note"): "does not begin",                                   # a prefix
+    }
+    for (to, message), said in refused.items():
+        rc, why = run(to, message)
+        assert rc == 2 and why.startswith("refused by the role guard [urgent-only]:") and said in why, (to, message, why)
+        assert "board.py send --role ex-builder" in why, why
+    for to, message, role in (("ex-verifier", "URGENT: message #1", "ex-builder"),
+                              ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
+                              ("b-operator", "a note to another project's role", "ex-builder"),
+                              ("ex-verifier", "a session with no role", None),
+                              ("ex-builder", "KEEPALIVE from ex-operator: answer with board.py status --still",
+                               "ex-operator")):
+        assert run(to, message, role) == (0, ""), (to, message, role)
+    for message, said in (("KEEPALIVE " + "x" * 191, "at most 200 characters (this one: 201, 1 lines)"),
+                          ("KEEPALIVE\nand a second line", "(this one: 27, 2 lines)")):
+        rc, why = run("ex-builder", message, "ex-operator")
+        assert rc == 2 and said in why, why
+    rc, why = run("ex-operator", "KEEPALIVE from ex-builder")
+    assert rc == 2 and "does not begin" in why, "the operator's alone"
+    old = _time.time() - 181
+    os.utime(rings, (old, old))
+    assert run("ex-verifier", "a routine note") == (0, ""), "a stale rings.txt: the watch is down"
+
+
 def test_the_tools_an_agent_file_grants_are_each_placed_or_named(tmp_path, capsys):
     """girsa-verifier's LOW 1 (PLAN-EVERY-TOOL.md's review): PASSES was drawn from the record, but an agent file grants
     tools too - three the first project's grant were refused as unknown. `role_guard.py --tools` names each granted

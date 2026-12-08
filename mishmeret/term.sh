@@ -96,13 +96,13 @@ if held:
 }
 
 term_cmd() {   # pane -> the command in its foreground: the shell's own name while it is at its prompt
-  if [ "${MM_TERMINAL:-}" = wezterm ]; then
-    local tty; tty=$(term_wez_panes "$SESSION" | awk -v p="$1" '$1 == p {print $3}')
-    [ -n "$tty" ] && [ "$tty" != - ] || return 0
-    ps -o stat=,comm= -t "${tty#/dev/}" 2>/dev/null | awk '$1 ~ /\+/ {n = split($2, a, "/"); print a[n]; exit}'
-  else
-    tmux display-message -p -t "$1" '#{pane_current_command}' 2>/dev/null
-  fi
+  # BY THE TTY'S FOREGROUND PROCESS, for tmux as for WezTerm (#47): tmux's #{pane_current_command} named the shell while
+  # `git diff | more` stood in the pane - git had exited, the pager ran on - and a start line was typed into the pager
+  local tty
+  if [ "${MM_TERMINAL:-}" = wezterm ]; then tty=$(term_wez_panes "$SESSION" | awk -v p="$1" '$1 == p {print $3}')
+  else tty=$(tmux display-message -p -t "$1" '#{pane_tty}' 2>/dev/null); fi
+  [ -n "$tty" ] && [ "$tty" != - ] || return 0
+  ps -o stat=,comm= -t "${tty#/dev/}" 2>/dev/null | awk '$1 ~ /\+/ {n = split($2, a, "/"); print a[n]; exit}'
 }
 
 term_pane_of_pid() {   # session pid -> the pane whose shell is the process's parent (a role's session, started there)
@@ -129,11 +129,11 @@ term_tag_of() {   # pane key -> its tag, the latest given; nothing when it has n
   fi
 }
 
-term_list() {   # session -> "pane role command" for each of its panes
+term_list() {   # session -> "pane role command" for each of its panes (the command term_cmd's, for both: #47)
   if [ "${MM_TERMINAL:-}" = wezterm ]; then
     local p; for p in $(term_panes "$1"); do echo "$p $(term_tag_of "$p" role) $(term_cmd "$p")"; done
   else
-    tmux list-panes -s -t "$1" -F '#{pane_id} #{@role} #{pane_current_command}'
+    local p r _; while read -r p r _; do echo "$p $r $(term_cmd "$p")"; done < <(tmux list-panes -s -t "$1" -F '#{pane_id} #{@role}')
   fi
 }
 

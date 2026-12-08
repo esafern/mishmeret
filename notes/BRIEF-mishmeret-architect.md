@@ -35,9 +35,14 @@ HOW TO ANSWER:
 
 COMMITS through `land.py commit mishmeret-architect notes -F MSG FILES...` (a Python with pytest, as the builder's brief
 names it); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
-the operator's brief). Your answer goes to the one who asked, with its path: by SendMessage under Claude Code; under
-pi (no SendMessage), by `python3 .claude/board/board.py send --role mishmeret-architect --to ROLE`. To a role not
-running, or run by pi: `board.py send`; to a running Claude Code role: SendMessage.
+the operator's brief). Your answer goes to the one who asked, with its path, on the Board.
+SENDING (#124, #125; the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the
+Board alone, `python3 .claude/board/board.py send --role mishmeret-architect --to ROLE --text-file F`; the watch rings
+it into the receiver's session when idle, or starts it. SendMessage only for what cannot wait for the receiver's turn
+to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT:
+message #N"; it reads #N on the Board. Under pi you have no SendMessage, and a role run by pi has none to receive:
+the ring is its one doorbell. Where no watch rings, `board.py send` says what does. To another project's role
+(`--to Girsa/<role>`), the copy send prints, until that project's pin rings.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
 act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,

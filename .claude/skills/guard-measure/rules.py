@@ -9,7 +9,8 @@ RULES = ("refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover
 LEFT_OUT = {"time_refusal": "judged against the clock - the same code on both sides of rule 45",
             "pin_refusal": "the file tools', not a command's", "edit_refusal": "the file tools', not a command's",
             "content_refusal": "the file tools', not a command's (a command's is handover_refusal's)",
-            "tool_refusal": "the tool's name and the role, not a command's - its own measure, every call by tool"}
+            "tool_refusal": "the tool's name and the role, not a command's - its own measure, every call by tool",
+            "message_refusal": "a SendMessage's, not a command's - its own measure, the record's SendMessage calls"}
 
 
 def judge(rg, role, command, cwd, read, fakes=None):

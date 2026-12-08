@@ -9,7 +9,8 @@ name in `LESSONS.md`.
 
 **Only the verifier runs this** - the role the config's `land.verifier` names, else the role the reviewer asks. Typed
 in any other role's pane: send the verifier a REQUEST naming the commit, branch or plan - `board.py send --role <you>
---to <the verifier>` where the project has the Board, then the live message - and stop. A check by the role that built
+--to <the verifier>` where the project has the Board (the watch rings it; `send` says where none rings), else a live
+message - and stop. A check by the role that built
 the thing is the check the verifier exists to be independent of.
 
 Where the project does not land through `land.py`, the parts of R2, R11, R12, R22, R23, R29, R35, R42, R50 and R57 that

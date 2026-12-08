@@ -20,8 +20,10 @@ ends with "The session is ready to clear." (the role is cleared and started agai
 The night run types the second, the morning run the first.
 
 **The keep-alive:** `keepalive_due.py` names each role whose prompt cache is about to go cold; the operator sends each
-named role a keep-alive message whose first word is `KEEPALIVE`, and the role answers with `board.py status --role
-<role> --still`. That word is how an on-call role's finish clock knows the ping's turn is no work.
+named role a keep-alive message whose first word is `KEEPALIVE`, one line of at most 200 characters, and the role
+answers with `board.py status --role <role> --still`. That word is how an on-call role's finish clock knows the
+ping's turn is no work; the role guard lets it pass by SendMessage where the watch rings, from the operator alone
+(#124: else a SendMessage is an URGENT message's pointer, `URGENT: message #N`).
 
 **On call** (the config's `on_call`, notes/PLAN-RELATIONSHIPS.md): such a role is started by its work - a Board message
 or an answer to its item, its `with` role running - and finished idle its limit, by `agents.sh --watch`, which launchd

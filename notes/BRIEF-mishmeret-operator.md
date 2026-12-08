@@ -31,7 +31,13 @@ notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERI
 - THE BOARD: its server (`python3 .claude/board/board_server.py --detach`), restarted after a pin bump.
 A project that pins Mishmeret moves its own pin, by its own operator; you tell its operator what a landing brings.
 
-SENDING: to a role not running, or run by pi: `board.py send`; to a running Claude Code role: SendMessage.
+SENDING (#124, #125; the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the
+Board alone, `python3 .claude/board/board.py send --role mishmeret-operator --to ROLE --text-file F`; the watch rings
+it into the receiver's session when idle, or starts it. SendMessage only for what cannot wait for the receiver's turn
+to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT:
+message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the ring is its one doorbell. Where no
+watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the copy send prints,
+until that project's pin rings. Your keep-alive: one line beginning KEEPALIVE, at most 200 characters.
 
 COMMITS through `<a Python with pytest> .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (on this
 machine the other project's clone has one: `~/work/sefer-digitization-pipeline/venv/bin/python`). Name each file; never

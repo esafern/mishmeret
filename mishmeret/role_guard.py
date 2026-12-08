@@ -2308,6 +2308,70 @@ def tool_refusal(tool, role):
             "role_guard.PASSES, or the project's `guard.tools`)")
 
 
+# ONE TEXT AND ONE DOORBELL (#124; the reviewer: "go. and the guard enforces it. mid-turn sendmess only when the
+# message is marked URGENT:"; notes/PLAN-WATCH-FAULTS.md item 12; mishmeret-architect's conditions 1-11 in
+# notes/design/watch-faults-2026-12-08.md). Where this project's watch rings (board.ringing()), a role's message is a
+# Board message, the ring its doorbell; a SendMessage cuts into the receiver's turn, so it passes only as the pointer
+# `URGENT: message #N` to an open Board message of this role's to that receiver, its own text marked "URGENT:" - the
+# way around the refusal is the rule itself. Read `message`, never Claude Code's shortened `content`. Where nothing
+# rings, it passes: the copy by hand is then the doorbell. Two passes besides:
+# - THE KEEP-ALIVE (V98 MEDIUM 1): the operator's one line beginning KEEPALIVE (role_usage.PING), at most
+#   KEEPALIVE_MAX characters - to an idle role, into no turn. Its cost: any such line passes (V100 NOTE A).
+# - ANOTHER PROJECT'S ROLE, by its exact name in `projects` (condition 9): A SCAFFOLD - its pin rings no Claude Code
+#   role yet (Girsa's 93798aa has no rings()). It comes down, a line and its test, when each project in `projects`
+#   pins this piece; every other address (uds:, a session id, bridge:, a prefix, an unknown name) is this project's.
+URGENT = re.compile(r"URGENT: message #(\d+)\b")
+KEEPALIVE_MAX = 200
+
+
+def _other_projects_roles():
+    names = set()
+    for name in _CFG.get("projects") or {}:
+        try:
+            names |= set(config.other_project(name)["roles"])
+        except (config.ConfigError, KeyError):
+            continue
+    return names
+
+
+def message_refusal(role, tool_input):
+    """None, or why a role's SendMessage is refused (#124): not urgent where the watch rings."""
+    if role not in ROLE_NAMES or not BOARD:
+        return None
+    import board
+    if not board.ringing():
+        return None
+    to, text = str(tool_input.get("to") or ""), tool_input.get("message")
+    text = text if isinstance(text, str) else ""
+    if to in _other_projects_roles():
+        return None
+    send = (f"`python3 {os.environ.get('MISHMERET_AS', '.claude/board/board.py')} send --role {role} --to <role> "
+            "--text-file F`")
+    import role_usage
+    if role == OPERATOR and role_usage.PING.match(text):
+        if "\n" not in text.strip() and len(text) <= KEEPALIVE_MAX:
+            return None
+        return (f"refused by the role guard [urgent-only]: a keep-alive is one line of at most {KEEPALIVE_MAX} "
+                f"characters (this one: {len(text)}, {text.strip().count(chr(10)) + 1} lines) - send it again shorter; "
+                "anything more goes on the Board")
+    head = (f"refused by the role guard [urgent-only]: the watch rings this project's roles, so a message goes on the "
+            f"Board alone - {send}, and the watch rings it into the receiver's session when it is idle (#124). A "
+            "SendMessage cuts into its turn, for what cannot wait: send the Board message with its text beginning "
+            "\"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". ")
+    m = URGENT.match(text.lstrip())
+    if not m:
+        return head + "This one does not begin \"URGENT: message #N\"."
+    n = int(m.group(1))
+    msg = board.messages().get(n)
+    failed = ("there is no message #{n} on the Board" if msg is None
+              else "message #{n} is not this role's" if msg.get("role") != role
+              else "message #{n} went to {to_n}, not {to}" if msg.get("to") != to
+              else "message #{n} is already marked done" if msg.get("done")
+              else "message #{n}'s own text does not begin \"URGENT:\"" if not msg.get("text", "").lstrip().startswith("URGENT:")
+              else None)
+    return head + failed.format(n=n, to=to, to_n=msg.get("to") if msg else "") + "." if failed else None
+
+
 # EACH REFUSAL KEPT, COUNTED PER ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; mishmeret-architect's conditions 3-4,
 # notes/design/check-wrapper-2026-12-03.md): every refusal's text names its rule as a tag at one place, `refused by
 # the role guard [<tag>]:`, written at its site and never renamed; where the config has the Board part, each refusal is
@@ -2344,6 +2408,9 @@ def check(event, argv):
         pin = pin_of(path) if path else None
         why = (path and content_refusal(tool, os.path.expanduser(path))) or (pin_refusal(pin) if pin
                                                                           else edit_refusal(role, path))
+        return refuse(why, event, role) if why else 0
+    if tool == "SendMessage":
+        why = message_refusal(role, event.get("tool_input") or {})
         return refuse(why, event, role) if why else 0
     if tool != "Bash":
         return 0

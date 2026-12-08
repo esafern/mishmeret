@@ -70,6 +70,14 @@ def minimal_config(**over):
 TYPED = 'if [ "$4" = -l ]; then printf "%s" "send-keys -t $3 $5"; else echo " $4"; fi'
 
 
+def tty_of(cmd, typed=None):
+    """A stub tmux's `display-message ... #{pane_tty}` answer (#47: term_cmd reads the tty's foreground process): a
+    tty named for `cmd`, which the `ps` stub below answers as that process - and, given the file TYPED writes to,
+    `node` once a start (`cd '...`) was typed into that pane ($4), as a started session leaves its shell."""
+    started = f"grep -qs -- \"-t $4 cd '\" '{typed}' && echo /dev/stub-node || " if typed else ""
+    return f"{started}echo /dev/stub-{cmd}"
+
+
 # the placeholder project's draft check (its `drafts.check`): a draft holding "BAD" fails, with a line naming it
 DRAFT_CHECK = 'import sys\ntext = open(sys.argv[1], encoding="utf-8").read()\nif "BAD" in text:\n' \
               '    print("BAD found in the draft")\n    sys.exit(1)\n'
@@ -104,4 +112,7 @@ for name in ("tmux", "wezterm", "claude", "osascript", "launchctl"):
     with open(os.path.join(STUBS, name), "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\nexit 0\n" if name != "claude" else "#!/bin/sh\necho '[]'\n")
     os.chmod(os.path.join(STUBS, name), 0o755)
+with open(os.path.join(STUBS, "ps"), "w", encoding="utf-8") as fh:   # tty_of's ttys answered; any other, the real ps
+    fh.write('#!/bin/sh\na="$*"\ncase "$a" in *"-t stub-"*) echo "S+ ${a##*-t stub-}" ;; *) exec /bin/ps "$@" ;; esac\n')
+os.chmod(os.path.join(STUBS, "ps"), 0o755)
 os.environ["PATH"] = STUBS + os.pathsep + os.environ["PATH"]

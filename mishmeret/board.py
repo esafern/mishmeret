@@ -45,9 +45,9 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
     python3 board.py qa-more N --role ROLE [--question "..."] (--answer "..." | --answer-file F)
                                        # a follow-up to Q&A #N: the reviewer's next question on it, or more answer
     python3 board.py send --role ROLE --to ROLE (--text "..." | --text-file F)
-                                       # a message to another role, kept until it is acted on; then send it to the
-                                       # role's session as well, headed with its number (the doorbell); from or to
-                                       # a role run by pi, the watch's ring is the doorbell
+                                       # a message to another role, kept until it is acted on - the one text; the
+                                       # watch's ring is its doorbell (#124), a SendMessage only an URGENT one's
+                                       # pointer; where no watch rings, send prints what rings it
     python3 board.py inbox --role ROLE # the messages to ROLE not yet acted on - read at a role's start
     python3 board.py done N [N ...] --role ROLE    # messages acted on, marked by their receiver
 Needs only Python's standard library."""
@@ -201,9 +201,10 @@ def corner_reminder(role, since=None):
     at, now = _when(st["ts"]), time.time()
     if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):
         return None
-    age = f"{(now - at.timestamp()) / 3600:.1f} h old" if at else "never set"
-    return (f"your corner ({age}): '{(st['now'] or '')[:120]}' - set it if it moved: python3 "
-            f"{os.environ.get('MISHMERET_AS', 'board.py')} status --role {role} --now '...' [--state ...]")
+    how = f"python3 {os.environ.get('MISHMERET_AS', 'board.py')} status --role {role} --now '...' [--state ...]"
+    if not at:      # #126: never set - no line or age to quote
+        return f"your corner is not set - set it: {how}"
+    return f"your corner ({(now - at.timestamp()) / 3600:.1f} h old): '{(st['now'] or '')[:120]}' - set it if it moved: {how}"
 
 
 def shown_state(st, live, open_ids, last_prompt=None):
@@ -751,45 +752,57 @@ def role_limit(role):
     return int(mean * role_usage.MEAN_FACTOR) if mean else None
 
 
-def _new_work(role, events, last_start, pi=None, rung=()):
+def _new_work(role, events, last_start, rung=()):
     """What wakes a role that is not running: a message to it not yet acted on, or an answer to an item it asked, written
     after its last start (the record's order) - "message #N", "#N answered" - or None. Work it was started for and left
     is not work again: it stays on its corner (its open messages), never a start each pass.
-    THE RING'S TOO (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-16): `pi`, the roles run by
-    pi, given, a message counts only when its sender or receiver is one, an answer only when `role` is; `rung`, the
-    wakes this session was rung for (its ring rows' `what`), each skipped - and only those: a ring row is never a mark,
-    so a later wake is still rung and work left unacted still starts the role (mishmeret-verifier's MEDIUM 1 on f9ce22e)."""
+    THE RING'S TOO (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-16; every message since
+    #124): `rung`, the wakes this session was rung for (its ring rows' `what`), each skipped - and only those: a ring row is never a mark,
+    so a later wake is still rung and work left unacted still starts the role (mishmeret-verifier's MEDIUM 1 on f9ce22e).
+    AN ANSWER WRITTEN WHILE THAT SESSION RAN is not work once it has ended (the operator's O06: started again 50 s after
+    its session ended, for an answer that came during it) - an answer counts after the later of the start and that
+    session's end; an unacted message still counts."""
     open_msgs = {m["msg"] for m in unacted(role, events)}
     asked = {i for i, it in items(events).items() if it["role"] == role}
     after = last_start is None
+    ran = last_start is not None and any(e.get("type") == "session" and e.get("event") == "end" and e.get("role") == role
+                                         and e.get("session") == last_start.get("session") for e in events)
     for e in events:
         if e is last_start:
             after = True
             continue
         if not after:
             continue
+        if ran and e.get("type") == "session" and e.get("event") == "end" and e.get("role") == role \
+                and e.get("session") == last_start.get("session"):
+            ran = False         # its session's end: an answer from here on is new
+            continue
         what = None
-        if e.get("type") == "message" and e.get("msg") in open_msgs and (pi is None or role in pi or e.get("role") in pi):
+        if e.get("type") == "message" and e.get("msg") in open_msgs:
             what = f"message #{e['msg']}"
-        elif last_start is not None and e.get("type") == "answer" and e.get("id") in asked and (pi is None or role in pi):
+        elif last_start is not None and not ran and e.get("type") == "answer" and e.get("id") in asked:
             what = f"#{e['id']} answered"
         if what and what not in rung:
             return what
     return None
 
 
-def pi_roles(live=None):
-    """The roles run by pi: the config's, less one whose running session is Claude Code's (Board #29 A, as agents-lib.sh's
-    is_pi; mishmeret-verifier's NOTE 1 on notes/PLAN-LIVE-RUNNER.md - its ring and send's words follow the session the
-    message reaches). `live`, the running rows; None reads them, and the config's word stands when they cannot be read."""
-    import role_sessions
-    if live is None:
-        try:
-            live = live_agents()
-        except role_sessions.Unreadable:
-            live = []
-    return {r["name"] for r in config.load().get("roles", []) if r.get("runner") == "pi"
-            and role_sessions.runner_of(r["name"], live) != "claude"}
+RINGING_WITHIN = 180   # seconds: three of the watch's 60-second passes (mishmeret-architect's condition 5)
+
+
+def ringing(now=None):
+    """True while this project's watch rings: its `<state_dir>/rings.txt`, which the watch moves into place only after
+    `board.py rings` succeeds, modified within RINGING_WITHIN (the architect's Q2: an installed watch is not a ringing
+    one). A relative state_dir is the main clone's, where agents.sh runs the watch, so a session in a worktree reads the
+    same file. False with no sessions part, or the file unread: then nothing rings, and SendMessage is the doorbell."""
+    cfg = config.load()
+    if "state_dir" not in cfg:
+        return False
+    path = os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "rings.txt")
+    try:
+        return (now or time.time()) - os.path.getmtime(path) < RINGING_WITHIN
+    except OSError:
+        return False
 
 
 def ring_event(role, session, what):
@@ -802,13 +815,14 @@ def rings(live=None, events=None):
     """Each running role due a ring now, as (role, what, the words typed) - item 7, conditions 15-17: every running role
     of the config, on call or not; idle by the corrected status (a Claude Code role `claude agents` calls busy while
     only a background task of its own runs, its turn ended: mishmeret-verifier's MEDIUM 1 on the plan); its wake
-    `_new_work`'s, in the ring's form - a message whose sender or receiver runs pi, an answer to a pi role's item. The
-    words name the watch as their sender (the review's NOTE 3): a user's turn is the reviewer's channel. Raises
-    role_sessions.Unreadable when the running sessions cannot be read."""
+    `_new_work`'s, in the ring's form - EVERY message and answer, whatever runs either end (#124, the reviewer: one text
+    and one doorbell; before, a message from or to a pi role alone). The words name the watch as their sender (the
+    review's NOTE 3): a user's turn is the reviewer's channel. Raises role_sessions.Unreadable when the running sessions
+    cannot be read."""
     import role_usage
     events = read_events() if events is None else events
     live = live_agents() if live is None else live
-    pi, out, seen = pi_roles(live), [], set()
+    out, seen = [], set()
     for lv in live:
         role = lv.get("name")
         if role not in ROLES or role in seen:
@@ -823,7 +837,7 @@ def rings(live=None, events=None):
         sid = lv.get("sessionId")
         rung = {e.get("what") for e in events if e.get("type") == "ring" and e.get("role") == role
                 and e.get("session") == sid}
-        what = _new_work(role, events, start, pi=pi, rung=rung)
+        what = _new_work(role, events, start, rung=rung)
         if what:
             how = f"board.py inbox --role {role}" if what.startswith("message") else f"board.py wait {what[1:].split()[0]}"
             out.append((role, what, f"the watch (not the reviewer): {what} for you - {how}"))
@@ -1422,11 +1436,19 @@ def main(argv=None):
                       f"{m['to']}'s session as well, headed \"message #{m['msg']} on {args.to.split('/')[0]}'s Board\"; "
                       f"{m['to']} marks it done there")
             else:
-                pi = pi_roles() & {args.role, m["to"]}
-                # pi has no SendMessage: the watch's ring is the doorbell when either end runs pi (conditions 15-19)
-                then = (f"{' and '.join(sorted(pi))} run by pi: send nothing more - the watch rings it into "
-                        f"{m['to']}'s session when idle, or starts {m['to']} by it") if pi else \
-                    f"now send it to {m['to']}'s session as well, headed \"message #{m['msg']}\""
+                # ONE TEXT AND ONE DOORBELL (#124): where the watch rings (ringing(), the guard's own signal - the
+                # architect's condition 8), the ring is the doorbell and a SendMessage only an urgent message's pointer;
+                # where nothing rings (#126: no sessions part, or the watch down), the copy by hand, pi having none
+                if not ringing():
+                    then = (f"no watch rings here: send it to {m['to']}'s session as well, headed \"message "
+                            f"#{m['msg']}\" - to a role run by pi, which has no SendMessage, ask the reviewer to say "
+                            f"\"inbox\" to it")
+                elif m["text"].lstrip().startswith("URGENT:"):
+                    then = (f"urgent: now SendMessage {m['to']} \"URGENT: message #{m['msg']}\" (a gist after it if "
+                            f"you like) - it cuts into {m['to']}'s turn; else the watch rings it when idle")
+                else:
+                    then = (f"send nothing more - the watch rings it into {m['to']}'s session when idle, or starts "
+                            f"{m['to']} by it")
                 print(f"message #{m['msg']} to {m['to']} kept on the Board - {then}; {m['to']} marks it done: "
                       f"python3 {me} done {m['msg']} --role {m['to']}")
             _say_corner(args.role)

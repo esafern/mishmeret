@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from conftest import PKG, TYPED, project_config
+from conftest import PKG, TYPED, project_config, tty_of
 
 PI_ROLE = "ex-architect"
 
@@ -265,33 +265,56 @@ def test_a_ring_row_never_stops_a_start_for_work_left_unacted(proj):
     assert [d for d in bd.due(live=[]) if d[0] == "ex-operator"] == before
 
 
-def test_a_pi_roles_message_rings_an_idle_claude_code_role_and_two_claude_code_roles_keep_sendmessage(proj):
+def test_every_message_rings_an_idle_role_whatever_runs_either_end(proj):
+    """#124 (the reviewer: one text and one doorbell): a Claude Code role's message to a Claude Code role is rung too -
+    before, only a message from or to a pi role, the rest left to a SendMessage copy by hand."""
     bd = load("board")
     (proj / "tx" / "o1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
                                                       "timestamp": at(2)}) + "\n", encoding="utf-8")
     board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": "ex-operator", "session": "o1"},
                {"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-operator", "text": "cc"})
     claude = live("ex-operator", sid="o1", kind="interactive")
-    assert bd.rings(live=[claude]) == []                                        # Claude Code to Claude Code: not rung
+    assert [w for _, w, _ in bd.rings(live=[claude])] == ["message #1"]        # Claude Code to Claude Code: rung
+    bd.ring_event("ex-operator", "o1", "message #1")
     board_rows(proj, {"type": "message", "msg": 2, "ts": at(4), "role": PI_ROLE, "to": "ex-operator", "text": "pi"})
     assert [w for _, w, _ in bd.rings(live=[claude])] == ["message #2"]
+    n = bd.ask("ex-operator", "A placeholder question", "Body.")["id"]
+    bd.answer(n, "A")
+    bd.ring_event("ex-operator", "o1", "message #2")
+    assert [w for _, w, _ in bd.rings(live=[claude])] == [f"#{n} answered"], "a Claude Code role's answer too"
     # busy only by a background task of its own, its turn ended (the review's MEDIUM 1): rung
-    assert [w for _, w, _ in bd.rings(live=[dict(claude, status="busy")])] == ["message #2"]
+    assert [w for _, w, _ in bd.rings(live=[dict(claude, status="busy")])] == [f"#{n} answered"]
     # truly busy (its transcript in a turn): not rung
     with open(proj / "tx" / "o1.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"type": "user", "message": {"content": "go on"}, "timestamp": at(1)}) + "\n")
     assert bd.rings(live=[dict(claude, status="busy")]) == []
 
 
-def test_send_asks_for_sendmessage_only_between_two_claude_code_roles(proj, capsys):
-    """mishmeret-verifier's LOW 1 on the live case: pi has no SendMessage, so a message from or to a pi role is told
-    the ring carries it."""
+def test_sends_words_follow_whether_the_watch_rings(proj, capsys):
+    """#124, #126 and mishmeret-architect's conditions 5 and 8: where the watch rings (its rings.txt fresh), send says
+    the ring is the doorbell - send nothing more, or for a text beginning "URGENT:" the pointer to SendMessage; where
+    nothing rings (no rings.txt, or one older than RINGING_WITHIN; no sessions part), the copy by hand, a pi role's by
+    the reviewer - never a ring that does not come (the citation normalizer's role waited for ever)."""
+    import time as _time
     bd = load("board")
-    for sender, to, said in (("ex-builder", "ex-operator", True), ("ex-builder", PI_ROLE, False),
-                             (PI_ROLE, "ex-operator", False)):
-        assert bd.main(["send", "--role", sender, "--to", to, "--text", "hi"]) == 0
-        out = capsys.readouterr().out
-        assert ("as well, headed" in out) == said and ("run by pi: send nothing more" in out) != said, out
+    rings = proj / "state" / "rings.txt"
+
+    def said(text="hi"):
+        assert bd.main(["send", "--role", "ex-builder", "--to", PI_ROLE, "--text", text]) == 0
+        return capsys.readouterr().out
+    assert not bd.ringing() and "no watch rings here: send it to" in said() and 'ask the reviewer to say "inbox"' in \
+        said(), "no rings.txt"
+    rings.parent.mkdir(parents=True, exist_ok=True)
+    rings.write_text("", encoding="utf-8")
+    assert bd.ringing()
+    out = said()
+    assert "send nothing more - the watch rings it" in out and "as well" not in out, out
+    out = said("URGENT: stop the landing")
+    n = [e for e in bd.read_events() if e.get("type") == "message"][-1]["msg"]
+    assert f'SendMessage {PI_ROLE} "URGENT: message #{n}"' in out, out
+    old = _time.time() - bd.RINGING_WITHIN - 1
+    os.utime(rings, (old, old))
+    assert not bd.ringing() and "no watch rings here" in said(), "a stale ring file: the watch is down"
 
 
 # 4. THE VERBS' pi FORM (item 4; condition 4; the review's LOW 1)
@@ -350,7 +373,7 @@ def test_next_closes_a_pi_role_through_its_extension(proj, fake_pi, word):
     its Board row written, not closed."""
     presence(proj, fake_pi.pid, last="The session is ready to clear and exit.")
     typed = proj / "typed.txt"
-    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
+    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) {tty_of('zsh', typed)} ;; "
                      f"send-keys) {TYPED} >> '{typed}' ;; esac", "sleep": "exit 0", "osascript": "exit 0"}
     with Responder(proj, answer=word) as ext:
         out = bash(proj, f'bash "{PKG}/agents.sh" --next {PI_ROLE} %1 exit', stubs)
@@ -390,7 +413,7 @@ def test_the_watch_reaches_a_pi_role_through_its_extension(proj, fake_pi, case):
                      f" list-panes) case \"$*\" in *pane_pid*) echo '{os.getpid()} %1'; echo '{os.getppid()} %2' ;;"
                      f" *) echo '%1 {PI_ROLE} node'; echo '%2 ex-operator node' ;; esac ;;\n"
                      f" show-options) case \"$*\" in *%1*@role*) echo {PI_ROLE} ;; *%2*@role*) echo ex-operator ;; esac ;;\n"
-                     " display-message) echo node ;;\n"
+                     f" display-message) {tty_of('node')} ;;\n"
                      f" capture-pane) printf '{prompt}' ;;\n"
                      f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      " has-session) exit 0 ;;\nesac",
@@ -515,7 +538,7 @@ def test_next_reaches_a_pi_roles_claude_code_session_by_typing(proj, fake_pi):
     typed = proj / "typed.txt"
     prompt = r"\033[39m\342\235\257\302\240\033[2mTry\033[0m\n"
     rows = [live(PI_ROLE, kind="interactive")]
-    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) echo zsh ;; "
+    stubs = {"tmux": f"case \"$1\" in show-options) echo {PI_ROLE} ;; display-message) {tty_of('zsh', typed)} ;; "
                      f"capture-pane) printf '{prompt}' ;; send-keys) {TYPED} >> '{typed}' ;; esac",
              "claude": f"echo '{json.dumps(rows)}'", "sleep": "exit 0", "osascript": "exit 0"}
     with Responder(proj) as ext:
@@ -527,21 +550,14 @@ def test_next_reaches_a_pi_roles_claude_code_session_by_typing(proj, fake_pi):
     assert not (proj / "state" / "pi-sessions" / f"{PI_ROLE}.request").exists()
 
 
-def test_the_ring_and_sends_words_follow_a_pi_roles_claude_code_session(proj, monkeypatch, capsys):
-    """NOTE 1: board.py's pi set was the config's, so a Claude Code session of a config-pi role was rung for a Claude
-    Code sender's message - which reaches it by SendMessage, as send then told no one. Now both follow the session."""
+def test_a_pi_roles_claude_code_session_is_rung_as_its_pi_session_is(proj):
+    """NOTE 1 on notes/PLAN-LIVE-RUNNER.md made the ring follow the session a message reaches; since #124 every session
+    is rung, so a config-pi role's Claude Code session is rung as its pi session is."""
     bd = load("board")
     cc = live(PI_ROLE, kind="interactive")
     (proj / "tx" / "s1.jsonl").write_text(json.dumps({"type": "system", "subtype": "turn_duration",
                                                       "timestamp": at(2)}) + "\n", encoding="utf-8")
     board_rows(proj, {"type": "session", "event": "start", "ts": at(30), "role": PI_ROLE, "session": "s1"},
                {"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": PI_ROLE, "text": "q"})
-    assert bd.rings(live=[cc]) == []                                            # Claude Code to Claude Code
+    assert [w for _, w, _ in bd.rings(live=[cc])] == ["message #1"]             # its Claude Code session: rung
     assert [w for _, w, _ in bd.rings(live=[live(PI_ROLE)])] == ["message #1"]  # its pi session: rung
-    assert bd.pi_roles(live=[cc]) == set() and bd.pi_roles(live=[]) == {PI_ROLE}
-    monkeypatch.setattr(bd, "live_agents", lambda: [cc])
-    assert bd.main(["send", "--role", "ex-builder", "--to", PI_ROLE, "--text", "hi"]) == 0
-    assert "as well, headed" in capsys.readouterr().out
-    unreadable = sys.modules["role_sessions"].Unreadable                       # the class board.py's import holds
-    monkeypatch.setattr(bd, "live_agents", lambda: (_ for _ in ()).throw(unreadable("x")))
-    assert bd.pi_roles() == {PI_ROLE}                                           # unreadable: the config's word

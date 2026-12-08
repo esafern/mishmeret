@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -34,12 +35,12 @@ PAGE = r"""<!doctype html>
    colors. the girsa panel looks amateurish and non-prof."; girsa-ui-steward's sheet). One face at few sizes, neutral greys
    and 1px hairlines; colour only in small marks - a role's thin top edge and its name, a state's dot, a plan step's dot.
    No filled pills, no thick stripes, no sentence in colour. */
-:root{--bg:#f5f5f4;--card:#fff;--ink:#24272b;--muted:#6b7075;--line:#e0e0dd;--accent:#3a6596;--ok:#4f8048;
+:root{--bg:#f5f5f4;--card:#fff;--ink:#24272b;--muted:#6b7075;--line:#e0e0dd;--accent:#0b57d0;--ok:#4f8048;
  --operator:#9a7f2e;--builder:#3d8590;--verifier:#4f8048;--ui-steward:#a75a80;--architect:#4a6fa0;
  --st-done:#4f8048;--st-next:#8a8f94;--st-working:#4f8048;--st-background:#4f8048;--st-idle:#8a8f94;--st-waiting-agent:#b07a2a;--st-waiting-reviewer:#b5493f;--st-not-running:#a0a4a8;--st-landed:#4a6f9a;
  --st-ended:var(--st-waiting-reviewer)}
 @media (prefers-color-scheme:dark){:root{--bg:#161719;--card:#1d1e21;--ink:#d6d8db;--muted:#868b92;--line:#2b2d31;
- --accent:#86a8d2;--ok:#8fb487;--operator:#bfa66e;--builder:#73aab2;--verifier:#8fb487;--ui-steward:#c793ab;--architect:#86a2c9;
+ --accent:#6ab0ff;--ok:#8fb487;--operator:#bfa66e;--builder:#73aab2;--verifier:#8fb487;--ui-steward:#c793ab;--architect:#86a2c9;
  --st-done:#8fb487;--st-next:#868b92;--st-working:#8fb487;--st-background:#8fb487;--st-idle:#7b8087;--st-waiting-agent:#cda265;
  --st-waiting-reviewer:#d9857b;--st-not-running:#575c62;--st-landed:#8fb0d6}}
 *{box-sizing:border-box}
@@ -119,7 +120,8 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
 .role{font-weight:600;color:var(--role)}.title{font-size:14px;font-weight:600;margin:3px 0}
 .body{white-space:pre-wrap;margin:0 0 6px}
-.links a{display:inline-block;margin:0 12px 4px 0;color:var(--accent);word-break:break-all}
+a,a:visited{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.links a{display:inline-block;margin:0 12px 4px 0;word-break:break-all}
 .change{font:inherit;font-size:12px;margin:4px 0 0 8px;padding:2px 10px;border-radius:4px;border:1px solid var(--line);
  background:var(--card);color:var(--accent);cursor:pointer;font-weight:400}
 .mock{font:inherit;font-size:12px;margin:0 0 6px;padding:3px 10px;border-radius:4px;border:1px solid var(--line);
@@ -175,8 +177,9 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ts; } };
 // A FINISH'S WHOLE CLOSING MESSAGE (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): the server's /history route,
-// plain text; a session finished before the history began has none there
-const hist = (role, sid) => sid ? ` <a class="hist" href="/history/${encodeURIComponent(role)}/${encodeURIComponent(sid)}" target="_blank" rel="noopener">whole message</a>` : "";
+// a page of its own; drawn only for a session whose section exists (data.history, #117: 23 of 24 answered 404), and
+// every one into one named window, reloaded by the next click (no noopener: a named window is reused)
+const hist = (role, sid) => sid && ((data.history || {})[role] || []).includes(sid) ? ` <a class="hist" href="/history/${encodeURIComponent(role)}/${encodeURIComponent(sid)}" target="board-history">whole message</a>` : "";
 const OLD_CORNER_H = 2;   // the plan's case measures a corner's age against two hours
 const ago = ts => { if (!ts) return "no report yet"; const m = Math.round((Date.now() - new Date(ts)) / 60000);
   return m < 1 ? "reported just now" : m < 60 ? `reported ${m} min ago` : m < 1440 ? `reported ${Math.floor(m / 60)} h ${m % 60} min ago` : "reported " + when(ts); };
@@ -512,8 +515,9 @@ MOCKUPS = r"""<!doctype html>
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
 /* The mock-ups' window in the Board's look (Board #28, "A - Quiet") */
-:root{--bg:#f5f5f4;--card:#fff;--ink:#24272b;--muted:#6b7075;--line:#e0e0dd;--accent:#3a6596}
-@media (prefers-color-scheme:dark){:root{--bg:#161719;--card:#1d1e21;--ink:#d6d8db;--muted:#868b92;--line:#2b2d31;--accent:#86a8d2}}
+:root{--bg:#f5f5f4;--card:#fff;--ink:#24272b;--muted:#6b7075;--line:#e0e0dd;--accent:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--bg:#161719;--card:#1d1e21;--ink:#d6d8db;--muted:#868b92;--line:#2b2d31;--accent:#6ab0ff}}
+a,a:visited{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;display:flex;
  flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -579,6 +583,8 @@ def _rendered(cfg, icon):
     page, mock = PAGE, MOCKUPS
     for old, new, n, which in (
             ("Girsa Board", cfg["project"] + " Board", 3, "page"), ("Girsa Board", cfg["project"] + " Board", 2, "mock"),
+            ('target="board-history"', f'target="{re.sub(r"[^A-Za-z0-9]+", "-", cfg["project"]).lower()}-history"', 1,
+             "page"),
             ("--operator:#9a7f2e;--builder:#3d8590;--verifier:#4f8048;--ui-steward:#a75a80;--architect:#4a6fa0;",
              "".join(f"--{r['short']}:{r['page_light']};" for r in corners), 1, "page"),
             ("--operator:#bfa66e;--builder:#73aab2;--verifier:#8fb487;--ui-steward:#c793ab;--architect:#86a2c9;",
@@ -797,6 +803,23 @@ def unfinished(events, live):
     return out
 
 
+def history_page(role, text):
+    """A finished session's whole closing message as its own page (#117, the reviewer: "a static name first then a
+    dash and the role + session desc"): titled "<project> history - <role>, session of <its first section's time>", the
+    text escaped in a <pre> (nothing in it is markup), in the Board's two themes."""
+    import html
+    when = re.match(finish_hook.HEADER, text)
+    title = f"{config.load()['project']} history - {role}" + (f", session of {when.group(1)}" if when else "")
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
+            '<link rel="icon" type="image/png" href="/favicon.png"><style>'
+            ":root{--bg:#f5f5f4;--ink:#24272b;--accent:#0b57d0}"
+            "@media (prefers-color-scheme:dark){:root{--bg:#161719;--ink:#d6d8db;--accent:#6ab0ff}}"
+            "a,a:visited{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}"
+            "body{background:var(--bg);color:var(--ink);margin:16px;font:13px/1.5 -apple-system,system-ui,sans-serif}"
+            "pre{white-space:pre-wrap;font:inherit}</style></head>"
+            f"<body><pre>{html.escape(text)}</pre></body></html>")
+
+
 def board_view():
     events = board.read_events()
     its = board.items(events)
@@ -849,6 +872,8 @@ def board_view():
             "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False)
                           if roles[r]["unacted"] or roles[r]["refused"]},
             "refused_no_role": refused.get(None),
+            # the sessions each role's history has a section for: "whole message" drawn for those alone (#117)
+            "history": {r: finish_hook.sessions(r) for r in config.role_names()},
             "usage": board.usage(), "budget_warn": board.BUDGET_WARN}
 
 
@@ -895,7 +920,7 @@ class Handler(BaseHTTPRequestHandler):
             text = finish_hook.section(parts[2], parts[3]) if len(parts) == 4 else None
             if text is None:
                 return self._send(404, "no history for that session", "text/plain; charset=utf-8")
-            return self._send(200, text, "text/plain; charset=utf-8")     # plain text: nothing in it is markup
+            return self._send(200, history_page(parts[2], text), "text/html; charset=utf-8")
         if self.path == "/api/items":
             return self._send(200, json.dumps(list(board.items().values()), ensure_ascii=False))
         if self.path == "/api/visitors":             # the host's traffic report, fetched twice a day (Board #96)

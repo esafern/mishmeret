@@ -1535,6 +1535,19 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     assert due({}) == [("ex-architect", "start", "#2 answered")]
     bd.session_event("ex-architect", "start", "a1b", source="startup", woken="#2 answered")
     assert due({}) == []
+    # O06: AN ANSWER WHILE THE SESSION RAN is not work after it ends - the order on the operator's record: start, the
+    # answer, the end with its sentence, then /clear's empty session (left out by session_rows), none running
+    bd.ask("ex-architect", "A placeholder question asked mid-session")
+    bd.answer(3, "no")
+    bd.session_event("ex-architect", "end", "a1b", said="The session is ready to clear.")
+    bd.session_event("ex-architect", "start", "a1c", source="clear")
+    bd.session_event("ex-architect", "end", "a1c")
+    assert due({}) == [], "answered during its session: no start after it"
+    bd.ask("ex-architect", "A placeholder question answered after the session")
+    bd.answer(4, "later")
+    assert due({}) == [("ex-architect", "start", "#4 answered")], "an answer after its end is new work"
+    bd.session_event("ex-architect", "start", "a1d", source="startup", woken="#4 answered")
+    assert due({}) == []
     # START WITH ITS PARTNER: the verifier while the builder runs
     assert ("ex-verifier", "start", "with ex-builder") in due({"ex-builder": {"status": "busy", "sessionId": "b1"}})
     # FINISH BY ITS LIMIT, the KEEPALIVE's turn no work: 3 h since its last work, a ping 10 min ago
@@ -2052,7 +2065,8 @@ def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monk
     bd = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bd)
     a, b = bd.ROLES[0], bd.ROLES[1]
-    assert bd.corner_reminder(a).startswith("your corner (never set)")
+    assert bd.corner_reminder(a).startswith("your corner is not set - set it: python3 ") and "''" not in \
+        bd.corner_reminder(a), "#126: never set, no empty line quoted"
     bd.set_status(a, now="placeholder work")
     assert bd.corner_reminder(a) is None, "a fresh corner says nothing"
     assert bd.corner_reminder(a, since=_time.time() + 1).startswith("your corner (0.0 h old): 'placeholder work'")
@@ -2067,7 +2081,7 @@ def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monk
     assert "your corner (" in sent and "'placeholder old work'" in sent, sent
     msg = [e for e in bd.read_events() if e.get("type") == "message"][-1]["msg"]
     assert bd.main(["done", str(msg), "--role", b]) == 0
-    assert "your corner (never set)" in capsys.readouterr().out, "the marking role's own corner"
+    assert "your corner is not set" in capsys.readouterr().out, "the marking role's own corner"
     assert bd.main(["corner", "--role", a, "--since", "0"]) == 0 and capsys.readouterr().out == "", "set after 0"
     assert bd.main(["corner", "--role", a]) == 0 and "'placeholder old work'" in capsys.readouterr().out
     it = bd.ask(a, "placeholder", "", "question", [], None, [], [])
@@ -2081,10 +2095,14 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
     """Message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6: a corner's age stands beside its line, in amber when over
     two hours - a running role's corner, set long ago, is marked; one set now is not. The real page from a scratch
     Board, headless; skipped without Playwright. Item 11 on the same page: a finished role's corner links its session's
-    whole closing message (/history/<role>/<session>); the Finished sessions list each row's."""
+    whole closing message (/history/<role>/<session>); the Finished sessions list each row's. #117: only a session
+    whose history has its section (s-8 has none: no link); every link in --accent, visited too, underlined on hover
+    alone; two history links open one named window, its title the second's."""
     sync_api = pytest.importorskip("playwright.sync_api")
     import importlib.util
     import threading
+    from conftest import write_project
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path))
     monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
     monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path))
     monkeypatch.syspath_prepend(PKG)
@@ -2097,7 +2115,11 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
     bs.board.set_status(old, now="placeholder old work")
     monkeypatch.setattr(bs.board, "_now", now)
     bs.board.set_status(new, now="placeholder new work")
+    bs.board.landed(done, "- placeholder work done earlier", "s-8")      # before the history: no section
     bs.board.landed(done, "- placeholder work done", "s-9")
+    bs.finish_hook.keep(done, "s-9", "- placeholder work done\nThe session is ready to clear.")
+    bs.board.landed("ex-architect", "- placeholder design done", "s-7")
+    bs.finish_hook.keep("ex-architect", "s-7", "- placeholder design done\nThe session is ready to clear.")
     monkeypatch.setattr(bs.LIVE, "get", lambda: {r: {"status": "busy", "last_prompt": None, "session_id": None}
                                                  for r in (old, new)})
     server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
@@ -2116,8 +2138,26 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
             links = page.evaluate("[...document.querySelectorAll('.corner a.hist')].map(a => a.getAttribute('href'))")
             page.click("#landtoggle")
             listed = page.evaluate("[...document.querySelectorAll('#qlist a.hist')].map(a => a.getAttribute('href'))")
+            look = page.evaluate("""() => { const a = document.querySelector('#qlist a.hist'), s = getComputedStyle(a);
+                return [s.color, s.textDecorationLine, a.target, a.rel]; }""")
+            page.hover("#qlist a.hist")
+            hovered = page.evaluate("getComputedStyle(document.querySelector('#qlist a.hist')).textDecorationLine")
+            for n, href in enumerate(sorted(listed)):
+                if n == 0:
+                    with page.context.expect_page() as opened:
+                        page.click(f'#qlist a.hist[href="{href}"]')
+                    win = opened.value
+                else:
+                    page.click(f'#qlist a.hist[href="{href}"]')
+                win.wait_for_load_state()
+                win.wait_for_function(f"location.pathname === {json.dumps(href)}")
+            windows, title = len(page.context.pages), win.title()
             browser.close()
     finally:
         server.shutdown()
     assert ages[old] == "age old" and ages[new] == "age", ages
-    assert links == listed == [f"/history/{done}/s-9"], (links, listed)
+    assert sorted(links) == ["/history/ex-architect/s-7", f"/history/{done}/s-9"], links
+    assert sorted(listed) == ["/history/ex-architect/s-7", f"/history/{done}/s-9"], "s-8 has no section: no link"
+    assert look == ["rgb(11, 87, 208)", "none", "example-history", ""], look      # --accent #0b57d0, the light theme
+    assert hovered == "underline"
+    assert windows == 2 and title.startswith(f"Example history - {done}, session of "), (windows, title)
