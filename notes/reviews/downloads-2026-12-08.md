@@ -131,3 +131,73 @@ One more, which V87 missed and the revision keeps:
 
 **Verdict on the revision: READY.** LOW 1 is the builder's to take into the build, with a test for each of its two
 forms. The build is checked here once, at its final commit: rule 45, R50, the Write tool onto a link.
+
+## The build's check (c16848e on builder-downloads, message #116)
+
+The base is 30b2fa7; the builder's old side, 6c6ac80, has the same `mishmeret/` and guard-measure. `git merge-tree`
+onto main e0d697c is clean. Every run used copies in the scratchpad's `dlb/`: `git archive` of each side's `mishmeret/`,
+and a fresh clone at c16848e.
+
+- **The suite** on the clone (`pytest tests/ -q`, the venv's Python, no MISHMERET_ or CLAUDE_PROJECT_DIR set): 344
+  passed.
+- **The mutations**, h1-h26 (`mutate.py ... notes/downloads/mutations.json ... -- tests/test_guard.py -q -k hand_over`):
+  each RED. Each failing test's first `E` line names the form the mutation takes out; h24 and h25 fail on the wiring
+  asserts.
+- **Rule 45.** I ran it with guard-measure's decide.py and compare.py at c16848e, old 30b2fa7 against new c16848e.
+  The record was today's extracts (dl/rec, written 10:27 and 10:28). Each project's two configs sit at one scratch root
+  and differ only by `guard.handover`. Each side ran in its own process, as the builder, the operator and `each`:
+  - Mishmeret: 10,879 judged; 0 newly refused, 0 newly let through, 0 faults.
+  - Girsa: 210,724 judged; 4 newly refused, 0 newly let through, 0 faults.
+  The 4 are the builder's 4. Three are a `cp`, a `cat >` and a `cp` to names that were new in ~/Downloads then and are
+  files now. The fourth is girsa-operator's `mv -n` renames. The builder's counts (10,467 and 208,252) came from older
+  extracts; the results are the same.
+- **The case, run** through role_guard.py's `main()` as the hook runs it (dlb/case.py). The scratch hand-over folder H
+  held a file, a folder with a file, a link into a role's tree, a link to H's file and a link to H's folder. 43 forms ran:
+  V87's and V90's, the `cd` and loop forms, curl `-O`/`-J`/`-o`, wget `-O`, tee, `bash -c`, a glob, an unset variable,
+  unlink, rmdir, install, reads, and the file tools. All 43 came out as expected, and H's files were unchanged. With
+  the key absent, the same 43 gave 0 refusals. Nine more forms (case3.txt) also matched the rule:
+  - refused: `mv` onto H's file; `rm -r` of a link to H's folder with a trailing `/`;
+  - passed: a link renamed; a new link; `cp -R` to a new name; `cp` of a new file into H's folder, directly and through
+    a link; `ln -sfn` re-pointing a link to a folder; `rm` of that link.
+- **V90 LOW 1 is taken.** `cp -R T/theirs-dir H/` (a merge into the folder there) and `cp T/notes.txt H/dir-link` (onto
+  a link to a folder) are both refused.
+- **R50.** At the pin 11727a2, config.py raises "guard: unknown handover" on a config holding the key. The build's
+  config.py reads that config. No project config changes in this build; the key goes in with the pin move (#106).
+  Through a project's shim, the old pin fails closed: rc 2, every call refused, the reason shown (NOTE 1).
+- **The Write tool onto a link.** Claude Code refuses it itself ("it is a symbolic link", in the builder's transcript
+  at 09:35:06Z). The guard is ahead of it in any case: Write onto a link to H's file is refused, and onto a link into
+  a tree it passes.
+- **The rules.py edit** is outside the builder's lane. The reviewer's words ("Yes: commit #66 with its edit of
+  .claude/skills/guard-measure/rules.py ...") were typed in the builder's session at 2026-12-08 12:53. The commit's
+  `--because` carries them.
+
+Findings:
+- **LOW 1, three in-place writes are neither read nor named.** `sed -i '' ... H/theirs.pdf`, `perl -pi -e ...
+  H/theirs.pdf` and `truncate -s 0 H/theirs.pdf` each pass (dlb/case2.txt, rc 0). The comment's "Not read" list names
+  find, unzip, tar, xargs, an interpreter's or script's writes, ditto, dd and wget with no `-O`, but not these three.
+  The README says a role "overwrites, moves or removes no file or folder there". `chmod` and `touch` pass too, but they
+  change metadata, not content. None is on the record: the 23 commands that pair these programs (and unzip, tar, dd,
+  ditto) with ~/Downloads read zips from there, plus one `sed -i` of a status file whose text names it. If never
+  fixed, a role's `sed -i`, `perl -i` or `truncate` rewrites a reviewer's file there with no refusal, and the README
+  overstates the guard. There are two fixes:
+  - read them: inplace_refusal's `_in_place_files` already names sed's, perl's and ruby's edited files (R5), and
+    content_refusal judges each; truncate is in no helper;
+  - or name the three in the "Not read" sentence and the plan, and soften the README's sentence.
+- **NOTE 1, setup_project.py with an older `--commit`.** The build's setup_project.py writes `"handover":
+  ["~/Downloads"]` whatever pin it writes. On a scratch project with `--commit 11727a2 --write`, the project's shim
+  exited 2 on a Write with "guard: unknown handover": every call is refused until the pin moves or the key comes out.
+  The run warns that "its config.py may read these fields otherwise", but does not say this field fails. The same
+  `git cat-file -e` test it makes for link_skills.py and check.py could keep the key out for such a pin. It fails
+  closed, so it is not a hole.
+- **NOTE 2, R50's landing at the pin move.** The key reaches a live config only with the pin move. That move's check
+  runs R50 there, on a copy: a landing from a worktree branched before it, with the key in the config.
+
+R54: the build's code is +196 -7 lines (role_guard.py +188 -2, config.py +4 -3, setup_project.py +1 -1, rules.py
++3 -1); the tests are +56 -2. R5's search found these helpers, each reused: `_dir_before`, `_loop_words`, `_expand`,
+UNREAD, glob, `shell_c`/`shell_arg`, `mask`, `_split`, `_word`, REDIRECT, `_home_as_tilde`, BOUNDARY/PREFIX/WORD.
+copy_refusal has no destination parser (a word split), so the new `_args`, `_opt` and `_landing` duplicate nothing.
+`_in_place_files` is the one helper the build could have reused and did not (LOW 1).
+
+**Verdict on the build: VERIFIED.** It is LANDED-READY once LOW 1 is answered. Naming the three forms (in the comment,
+the plan and the README) does not come back here. Reading them is a code round, which comes back here once. NOTE 1
+and NOTE 2 are the builder's and the operator's to take or leave.

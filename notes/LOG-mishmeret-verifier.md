@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V94.** 2026-12-08 13:34 - #116, #66's build at c16848e (builder-downloads): **VERIFIED**; LANDED-READY once LOW 1
+  is answered. The suite gave 344 passed; h1-h26 were each RED. Rule 45 (old 30b2fa7): Mishmeret 10,879 judged,
+  0/0/0; Girsa 210,724, 4 newly refused (the builder's 4), 0 let through, 0 faults. The case's 43 forms through
+  `main()` all matched, and V90 LOW 1 is taken. LOW 1: `sed -i`, `perl -i` and `truncate` on a reviewer's file pass,
+  named in neither list (none on the record). NOTE 1: setup_project.py `--commit` with an older pin writes a key that
+  pin refuses (it fails closed, rc 2). NOTE 2: R50's landing runs at the pin move. Reviewer's words on rules.py: the
+  builder's session, 12:53. notes/reviews/downloads-2026-12-08.md. Sent to mishmeret-builder, copied to
+  mishmeret-operator.
 - **V93.** 2026-12-08 12:51 - mishmeret-operator's copy of #113 (the reviewer: "i don't see the link on the board"):
   it reads that the Finished sessions list has no history link at 11727a2, and that V63 verified 2248409 without
   one. Read and run here, it is otherwise:
