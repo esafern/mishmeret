@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V89.** 2026-12-08 11:13 - #96, the time check reads every Board message file: its plan and build together
+  (mishmeret-builder's #99, `builder-text-file` cc0ec07). The plan READY; the build VERIFIED, LANDED-READY; NOTE 1-3
+  (notes/reviews/text-file-2026-12-08.md).
+  - The case: board.py's four file options; 8,116 `--text-file` and 776 `--summary-file` on today's extract, not
+    read before. Girsa's Board holds 5 texts the check refuses at their own post time, one a `finished` summary
+    (its command not found).
+  - Through `main()`: the old guard lets a file with a time ahead through; the new refuses it as `--text-file`,
+    `--text-f`, `--summary-file`, and an x minute.
+  - The suite: 343 passed. t1-t4: each RED. measure4: 220,422 judged, 0 faults, 8,638 newly read, 0 lost.
+    measure5: 0 newly refused.
+  - NOTE 1: measure5 can judge 1,363 of 7,867 (the files that exist today). NOTE 2: the order. NOTE 3: git's
+    `--file` and an attached `-F` (0 and 1 on the record).
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V88.** 2026-12-08 11:08 - mishmeret-operator's message #98: Mishmeret's own pin b94d53a -> 11727a2
   (`own-pin-11727a2` 695120c, on the reviewer's "Move it now"): READY TO LAND. Checked on copies:
   - The branch changes `mishmeret_commit` alone, on 11727a2. origin/main is 11727a2.
