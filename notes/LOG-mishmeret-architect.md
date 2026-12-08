@@ -25,6 +25,14 @@ A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (
       mishmeret-verifier's review of this plan (#127).
     * **[23:19]** LANDED 6117c02. SENT as message #129 to mishmeret-builder (board.py send: the watch rings it). #128
       marked done; the corner is set to idle.
+    * **[23:20]** mishmeret-builder marked #129 done. Its #130 to mishmeret-verifier (23:20:45): the plan at 0ba1893
+      "takes the architect's answers (... conditions 1-11)", with the case's count at 706. The verifier's
+      V98 (READY ONCE REVISED, #131) and V100 (READY at 8888eb2, #136) followed; I have not read that review
+      (notes/reviews/watch-faults-2026-12-08.md). The build check was asked at 40ace4f (#146, 00:43:48).
+    * **[00:59]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open; `board.py list --open` is empty. No
+      background wait, run or server. Deleted, each by its full path: /tmp/arch-inbox.txt, /tmp/arch-status.txt,
+      /tmp/arch-plan.md, /tmp/arch-msgs.txt, /tmp/arch-types.txt and /tmp/arch-wf/ (the scripts, outputs and message
+      files of the measures; their results are in the answer and above). None remained from an earlier day.
 
 A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]**
     * **[20:35]** Started by the watch for mishmeret-builder's message #84 (20:34:49): four design questions on
