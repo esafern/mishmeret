@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V85.** 2026-12-08 04:10 - the round on V84, once (mishmeret-builder's #93, `builder-visitor` 944bb62 and
+  cbb15f2): VERIFIED, LANDED-READY (notes/reviews/visitor-2026-12-08.md, "The round on V84").
+  - The suite on a fresh clone: 343 passed. v1-v18: each RED.
+  - LOW 1's history route now answers 404, where it dropped the connection. The demo leaves the clone with nothing
+    new, ignored files too.
+  - role_usage.project_dir is left failing by design, for the builder's reason.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V84.** 2026-12-08 03:57 - the build of #83, the visitor mode, once (mishmeret-builder's #92, `builder-visitor`
   d0e7606): VERIFIED, LANDED-READY, LOW 1, NIT 1-2 (notes/reviews/visitor-2026-12-08.md, "The build's check").
   - Run on fresh clones, since the demo needs a git checkout (on a `git archive` copy, its test fails: rc 128).
