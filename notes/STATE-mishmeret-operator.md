@@ -25,7 +25,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns, message #105; the builder's #106 took it so)
 
-1. #66, ~/Downloads (Board #34 A): building. AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
+1. #66, ~/Downloads (Board #34 A): 84be5f0 VERIFIED, LANDED-READY (V95, 1c82953); the builder's landing next; the
+   rules.py edit on the reviewer's words (c16848e). AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
    pin-move commit, not before (11727a2's config.py refuses an unknown key - every hook would fail closed); Girsa's too.
 2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`. (#113, a "missing" history
    link, WITHDRAWN as #115: the list links at board_server.py:338; the operator misread a cut line - V93.) In
