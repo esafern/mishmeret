@@ -17,6 +17,9 @@ M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
     * #83's plan revised on #85: conditions 1-10 whole - the visitor is "no `.pins/` and no role signal" (a visitor's
       subagent steps aside), the Claude Code hooks alone (never the ref hook), the demo's writes inside its folder and
       the guard shown through the hook; SessionStart's text by `source`; the live check once. To the verifier.
+    * V82 READY ONCE REVISED; all four taken: MEDIUM 1, the demo looks for pytest (land.py's gate runs it) and without
+      it skips the landing with the install line; NOTE 1, the live check's visitor half without the role variables;
+      NOTE 2, stdin read only when not a terminal; NIT 1, 21 builder start rows.
 
 M48. **[2026-12-07, messages #81 and #83]**
     * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.
