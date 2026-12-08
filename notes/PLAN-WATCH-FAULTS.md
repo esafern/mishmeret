@@ -92,7 +92,8 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
    agents.sh writes rings.txt under a temporary name and moves it into place only when `board.py rings` exits 0
    (condition 6).
 12. M, the guard: `board.ringing()` - `<state_dir>/rings.txt` modified within RINGING_WITHIN = 180 s, a relative
-   state_dir taken from the main clone (git's common dir's parent, start_reading_report.main_clone's rule), not the
+   state_dir taken from the main clone (start_reading_report.main_clone moved into config.py for both callers, the
+   rule written once: V100 NIT A), not the
    session's root, so a session in a worktree reads the file the watch writes (V98 NOTE 7, the architect's condition
    7); False with no sessions part (condition 5). `message_refusal(role, tool_input)` in check(), for a role's
    session while ringing() holds: a SendMessage passes when `to` is the exact name of a role of a project in
@@ -107,6 +108,7 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
    matching role_usage.PING, one line of at most 200 characters - it goes to an idle role (keepalive_due.py names
    it) and cuts into no turn. Moving it to the ring is not taken: the ring types into the pane, a user's turn, where
    the keep-alive's answer is `board.py status --still`. Shown red: another role's KEEPALIVE, a long or many-line one.
+   Its refusal says the limit, 200 characters (today's form is 184-193: V100 NOTE B).
 13. M, the words (#125, condition 3): the four briefs' SENDING lines (notes/BRIEF-mishmeret-*.md) say: every
    message on the Board, the watch rings it; SendMessage only for an urgent one - `board.py send` with its text
    beginning "URGENT:", then `URGENT: message #N` to the receiver by name, who reads #N on the Board; a pi role has
@@ -116,7 +118,10 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
 Each rule is shown red with it taken out (mutations.json). Rule 45: no Bash rule changes; run to show 0 changed.
 
 THE COSTS, named (the architect's): `tmux send-keys` into another role's pane has no guard
-rule: a door beside this one, on the record twice (2026-12-02); a piece of its own.
+rule: a door beside this one, on the record twice (2026-12-02); a piece of its own. And the keep-alive's pass
+(V100 NOTE A): it checks the sender, the first word and the size, not the receiver's turn or what the text asks. So
+the operator can send any one-line note of up to 200 characters as "KEEPALIVE ..." past the rule, and the receiver's
+finish clock counts that turn as no work. `--still` cannot be required: 61 of Girsa's 973 lack it.
 
 ## Rounds
 
@@ -125,6 +130,8 @@ rule: a door beside this one, on the record twice (2026-12-02); a piece of its o
   NOTE 4 (W1's test), NOTE 6 (the two skills in Files), NOTE 7 (L4's reader; ringing() reads the main clone), NOTE 8
   (no noopener; two clicks at the build), NIT 1 (the project's own name in the history title). Already taken at
   0ba1893: LOW 3, NOTES 1-3.
+- V100 (the same review, "The revision"), on 8888eb2: READY. NOTE A named as a cost, NOTE B and NIT A taken in item
+  12. The build is checked once, at its final commit.
 
 ## Not in this piece
 
@@ -135,7 +142,7 @@ rule: a door beside this one, on the record twice (2026-12-02); a piece of its o
 ## Files
 
 - mishmeret/board.py, mishmeret/agents.sh, mishmeret/term.sh, mishmeret/board_server.py, mishmeret/role_usage.py,
-  mishmeret/role_guard.py
+  mishmeret/role_guard.py, mishmeret/config.py and mishmeret/start_reading_report.py (main_clone moved, NIT A)
 - tests/test_board.py, tests/test_sessions.py, tests/test_pi_piece.py, tests/test_guard.py
 - .claude/skills/guard-measure/rules.py (LEFT_OUT; the reviewer's words)
 - notes/BRIEF-mishmeret-builder.md, notes/BRIEF-mishmeret-verifier.md, notes/BRIEF-mishmeret-operator.md,
