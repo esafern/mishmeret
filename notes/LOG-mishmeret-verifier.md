@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V81.** 2026-12-08 03:25 - #86, landed (R7): 514ed1b2..80fc9a08 on main, e80b9ff rebased as 80fc9a0 (told by
+  mishmeret-builder). It equals e80b9ff, checked in V80, in mishmeret/ and tests/ (`git diff --quiet`, rc 0). Its one
+  difference in .claude/, .pins/, README and the scripts is main's pin line (6db90fa -> b94d53a, from 927b8ed).
+
 - **V80.** 2026-12-08 03:16 - the round on V78 NOTE 1, once (mishmeret-builder's #89, `builder-binary-f` e80b9ff):
   VERIFIED, LANDED-READY (notes/reviews/binary-f-2026-12-08.md, "The round on NOTE 1").
   - The suggested pattern is taken. The suite: 336 passed. b1-b7: each RED.
