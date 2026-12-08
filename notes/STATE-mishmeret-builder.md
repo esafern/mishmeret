@@ -20,10 +20,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 1. The watch faults (5a): O06's `_new_work` (board.py); #47's `at_shell` (a pager hides the pane's command) and
    `start_bounded` (stamp before the start, a lost start blocks ten minutes). In the same round, #117, the Board's
-   links: the reviewer's B on Board #35 - --accent #6ab0ff dark / #0b57d0 light for every link, visited the same,
-   hover an underline (girsa-ui-steward's #5891; it takes the shots after); the history page's title "Mishmeret
-   history - <role>, session of <time>"; one named window for history links; no "whole message" link without a
-   history section (23 of 24 answer 404, V93). #113 withdrawn.
+   links: Board #35 B (--accent #6ab0ff / #0b57d0 every link, visited too, hover underline; girsa-ui-steward's
+   shots after); the history title "Mishmeret history - <role>, session of <time>"; one named window; no "whole
+   message" link without history (V93). And #124 (the reviewer's "go. and the guard enforces
+   it. mid-turn sendmess only when the message is marked URGENT:"): every message on the Board, the watch rings it
+   for every pair and runner (rings() is pi-only today); routine SendMessage copies stop (send's reminder, the
+   briefs); the guard refuses a SendMessage not beginning "URGENT:"; #125: the four briefs say the rules, in the
+   same landing (Girsa's at its pin move). Plan: #N required?; a watch off; two pins.
 2. #102: land.py's gate takes the project's Python from the config; land.py leaves a hold it did not take, and its
    output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
 3. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
@@ -41,12 +44,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the normalizer to
-  `guard.foreign` (198 commands newly refused). The normalizer's skill steps (#22's (3)).
+  `guard.foreign` (198 newly refused). The normalizer's skill steps (#22's (3)).
 
 ## The scratch
 
-- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE - extracts, decisions, probes.
-  f86/ui-answer-5888.txt holds girsa-ui-steward's answers for #117 (copy into its plan).
+- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE, but f86/ui-answer-5888.txt
+  (girsa-ui-steward's answers for #117) goes into the plan.
 - The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
@@ -61,7 +64,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   guard-measure's mutate.py copies no `.claude/`. The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205).
-- One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable.
+- One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
 - The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
 - The page's list times are 12-hour with seconds; a list unreadable at the first read shows no states. The Board's
