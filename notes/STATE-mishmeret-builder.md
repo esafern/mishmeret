@@ -44,7 +44,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the normalizer to
-  `guard.foreign` (198 newly refused). The normalizer's skill steps (#22's (3)).
+  `guard.foreign` (198 refused). The normalizer's skill steps (#22's (3)).
 
 ## The scratch
 
