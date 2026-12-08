@@ -4,8 +4,9 @@ mishmeret-operator's message #83, the reviewer's request in the operator's pane 
 `notes/GAP-FRESH-CLONE-2026-12-07.md`: "how can we package this so it can be explored with c-c turnkey? ... for simply
 exploring how it works against itself - can we set it up so someone can just jump right in with claude code being told
 directly to start in tutorial mode, explaining what mishmeret is, how it works and suggest how to explore it, see it
-run". Its turn, the reviewer's "After #81": after Girsa's --help fix, before ~/Downloads (#66). Reviewed by
-mishmeret-architect and mishmeret-verifier before it is built.
+run". Its turn, the reviewer's "After #81": after Girsa's --help fix (and #86, the operator's), before ~/Downloads
+(#66). Reviewed by mishmeret-architect (message #85: notes/design/visitor-2026-12-07.md, its conditions 1-10 taken
+whole below) and mishmeret-verifier before it is built.
 
 ## The case
 
@@ -16,60 +17,103 @@ its PreToolUse hook run with a placeholder Read of README.md as the hook's input
   refused.
 - The clone as its own checkout (as at ~/work/mishmeret on a visitor's machine): rc 2, "Mishmeret's pinned commit
   6db90fa... has no worktree at <clone>/.pins/6db90fa...: in your own terminal, run git -C ... fetch ...".
+- The architect's own clone gives the same two (rc 2), and SessionStart's board_hook rc 1 on each.
 - This machine: ~/work/mishmeret/.pins holds 312 entries.
-- Who is who: a session started as a role (`claude --agent ROLE`) carries it in its hooks' input as `agent_type`;
-  role_guard.role_of and board_hook read it. A visitor's plain `claude` has none. Not yet measured: that
-  SessionStart's and the status line's input carry it too - the build measures it first.
+- Who is who: a session started as a role (`claude --agent ROLE`) carries it as `agent_type` in its hooks' input,
+  SessionStart's too (the architect: board_hook takes a start row's role from `agent_type` alone, board_hook.py:75;
+  the Board holds 37 such start rows of mishmeret-builder). A subagent carries its own `agent_type` and an `agent_id`;
+  in a role's session the role is in `CLAUDE_CODE_AGENT` in the hook's environment, the subagent's too; pi sets
+  `MISHMERET_ROLE` and `CLAUDE_CODE_AGENT` (both "" with no `--role`) (notes/PLAN-SUBAGENT-ROLE.md:39-45, Claude Code
+  2.1.322; pi_guard.ts:126, :163).
 - Which shim: `.claude/mishmeret_shim.py` is this repository's own. setup_project.py writes a project's shim from
   `mishmeret/project_shim.py`, so a change to the first reaches no other project.
 - No root CLAUDE.md; the README's "Getting started" (README.md:140) is setup_project.py for one's own project.
 
 ## What changes
 
-1. THE VISITOR, IN THE SHIM (`.claude/mishmeret_shim.py`): when `tree()` finds no pin, a hook (never a command) asks
-   whether this is a visitor - BOTH: no `.pins/` folder at the checkout at all (no Mishmeret pin ever made on this
-   machine; no checkout counts as none), AND the hook's input carries no `agent_type` (a session with no role). Then:
-   - SessionStart: prints the hook's JSON with `additionalContext`: "A fresh clone of Mishmeret, with no Mishmeret set
-     up on this machine: its hooks step aside (visitor mode). Start in tutorial mode: read TUTORIAL.md and follow it."
-   - every other hook, and the status line: exit 0, saying nothing - the tool call goes on.
+1. THE VISITOR, IN THE SHIM (`.claude/mishmeret_shim.py`), in one function of its own called from stand_in's Missing
+   branch, so tree(), _prepare() and _fail() stay line for line project_shim.py's. A session is a visitor when BOTH
+   (condition 1):
+   - there is no `.pins/` at the shim's checkout, read as tree() reads it (MISHMERET_DIR, else `~/work/mishmeret`; a
+     missing checkout counts as no `.pins/`);
+   - there is no role signal: no `agent_type` in an input without an `agent_id`, and neither `MISHMERET_ROLE` nor
+     `CLAUDE_CODE_AGENT` non-empty in the hook's environment. A role signal from any source keeps the guard.
+
+   Only the Claude Code hooks may take the visitor path (condition 2): one list in the shim - the hooks
+   `.claude/settings.json` names (role_guard, board_hook, finish_hook) and the status line; a test checks it against
+   settings.json. The ref hook is never on it (its input, git's ref lines, carries no role: with `.pins/` gone it
+   would let every ref move through). A visitor's:
+   - SessionStart prints the hook's JSON with `additionalContext`, worded by `source`: on `startup`, "A fresh clone of
+     Mishmeret, with no Mishmeret set up on this machine: its hooks step aside (visitor mode). Start in tutorial
+     mode: read TUTORIAL.md and follow it."; on resume, clear and compact, that this is visitor mode and where the
+     tutorial is (the architect's note: a compaction must not restart it);
+   - every other listed hook and the status line: exit 0, saying nothing.
+
    Otherwise, as today: a role with no pin, or a machine with `.pins/` and this pin missing, fails closed (rc 2 for the
    guard). A command's Missing sentence gains one line: "Exploring a fresh clone? See TUTORIAL.md."
 2. TUTORIAL.md, at the root (a root CLAUDE.md would reach every role; this file is read only when told to): Claude
    Code's script for the tutorial - what Mishmeret is and is not (from the README's head), how it works (the roles,
    the guard, the landing, the Board, the pin), ways to explore (the README's map, the code by question, the suite),
-   "see it run" (item 3), one's own project (item 4), and what visitor mode leaves off (no guard in this clone).
-3. "SEE IT RUN", `python3 mishmeret/demo.py`: no model, no tmux, no network but localhost. It builds a throwaway
-   project in a new temporary folder (a main clone, a builder's worktree, a placeholder config of an operator and a
-   builder, a one-test gate) and shows, each step said as it runs:
-   - the guard judging commands as the builder: `git status` let through; `git push origin main`, a write to the main
-     tree and `git commit --no-verify` refused, each with its sentence (role_guard.check, as the hook calls it);
+   "see it run" (item 3), one's own project (item 4), and what visitor mode leaves off: nothing of Mishmeret runs in
+   the clone's sessions; Claude Code's own permission prompts still apply.
+3. "SEE IT RUN", `python3 mishmeret/demo.py` (beside setup_project.py, run by path, importing its siblings from its
+   own folder): no model, no tmux, no network but localhost. In a new temporary folder:
+   - nothing at import; the modules it shows imported only after its project's config is set (condition 6);
+   - nothing written outside the folder (condition 7): no `.pins/` in the visitor's checkout, no Board under `~/work`,
+     no worktree recorded in the clone's `.git`. Its own checkout and pin live inside the folder (MISHMERET_DIR),
+     built as test_ref_hook.py:27-28 builds one;
+   - the throwaway project written by setup_project.py (`--write`), the one writer of a project's guard files; the
+     demo adds the Board and landing parts to the config it wrote, read by config.py; no third project template
+     (condition 8).
+
+   Each step said as it runs:
+   - the guard as a session meets it (condition 9): the project's `.claude/hooks/role_guard.py` run with the hook's
+     JSON on stdin as the builder, its exit status and words shown - `git status` let through; `git push origin
+     main`, an Edit in the main tree and `git commit --no-verify` refused;
    - a landing: a change committed in the worktree through land.py, landed through the gate, main moved;
    - the Board: board_server on a free port, a question asked and its row shown; the URL printed, open until Enter
      (`--no-wait` ends at once, for the test).
+
    The folder is removed at its end, or kept with `--keep`. Starting a real role is not in it: the tutorial says what
    it costs (a model session) and points to agents.sh.
 4. ONE'S OWN PROJECT: setup_project.py already writes nothing without `--write`. The tutorial walks it: a dry run,
-   reading what it would write, the `--write` run, then the git steps it prints, one at a time. No new code.
+   reading what it would write, the `--write` run, then the git steps it prints, one at a time. Before its first git
+   step it says (condition 10) that the pin step makes `<checkout>/.pins/<sha>` (setup_project.py:213-216), which ends
+   visitor mode for a clone at that checkout - its sessions fail closed until the clone's own pin is made, then meet
+   the guard as no role - and that the checkout must be at `~/work/mishmeret` or MISHMERET_DIR. No new code.
 5. README's first lines: "Explore it: clone, `cd mishmeret`, `claude` - the first session starts a tutorial (hooks step
    aside on a machine with no Mishmeret set up)." "Getting started" keeps one's own project.
-6. Tests: a visitor's hooks step aside (no `.pins/`, no agent_type) - the guard rc 0, SessionStart's context names
-   TUTORIAL.md; a role with no `.pins/` refused (rc 2); a session with no role, `.pins/` present, the pin missing,
-   refused (rc 2); demo.py runs to its end with `--no-wait`, rc 0, each step's line said. Each red with its rule out.
+6. Tests (tests/test_visitor.py), each red with its rule taken out:
+   - a visitor's hooks step aside (no `.pins/`, no role signal): the guard rc 0; SessionStart's context names
+     TUTORIAL.md, by `source`;
+   - a visitor's subagent (`agent_type` "Explore", an `agent_id`, no role in the environment) steps aside;
+   - a role with no `.pins/` refused (rc 2); a role's subagent (the same, `CLAUDE_CODE_AGENT` set) refused; a pi role
+     (`agent_type` and `MISHMERET_ROLE` set) refused;
+   - no role, `.pins/` present, the pin missing: refused (rc 2);
+   - the ref hook through this shim with no `.pins/`: refuses;
+   - the shim's hook list matches settings.json's hooks and status line;
+   - demo.py with `--no-wait` runs to its end, rc 0, each step's line said, the checkout and HOME unchanged after it;
+     demo.py imported does nothing (test_config.py:401-413's import of every module still passes).
+7. THE LIVE CHECK, once (condition 4), as PLAN-EVERY-TOOL.md's (`claude -p --model haiku`), in a fresh clone with
+   MISHMERET_DIR at an empty folder: the SessionStart text reaches the model; a Read passes, and a subagent's Read;
+   `claude --agent mishmeret-builder` in the same clone is refused with the missing pin's sentence. It re-measures on
+   today's version the inputs and environments item 1 rests on (last measured on 2.1.322).
 
-## Questions for mishmeret-architect
+## Costs
 
-1. The visitor's mark: both no `.pins/` and no `agent_type`. Its open side: deleting `.pins/` on this machine would
-   let a session with no role through unguarded (a role stays guarded). Is a mark of its own better (a file
-   setup or the pin bump writes, e.g. `<checkout>/.pins/.machine`), or is `.pins/` itself enough?
-2. Steps aside, or the clone's own guard: the visitor's clone holds `mishmeret/`; its hooks could run from it, with
-   the visitor as NO_ROLE - refused writes to its own main tree. The reviewer asked for "step aside"; this plan does.
-3. The demo's home: `mishmeret/demo.py` (shipped with the package, reached by the shim's pins), or a root `demo/`.
-4. `mishmeret/project_shim.py` (other projects) unchanged: a fresh clone of another project keeps failing closed.
+- Two ways a session with no role becomes a visitor on a machine set up for Mishmeret: `.pins/` deleted, or
+  MISHMERET_DIR set to a folder without one (condition 5). Each is loud - every role's next call fails closed, of every
+  project pinned here - and each sits beside a door already open: a role's `cd /tmp && claude -p "..."` runs with no
+  project hook (the architect, probed).
+- Nothing of Mishmeret runs in a visitor's sessions; the tutorial says so.
 
 ## Not in this piece
 
 - Starting a real role in the demo; packaging (pip, brew); Windows and Linux (unmeasured, as before).
-- Girsa's shim and its own clone.
+- Girsa's shim and its own clone; `mishmeret/project_shim.py` unchanged (Q4: no case for another project).
+- The architect's found gaps, for the guard's own plan or the reviewer: a role's `claude -p` in a folder with no
+  project settings; `rm -rf ~/work/mishmeret/.pins` passes for every role; `git -C ~/work/mishmeret worktree remove
+  --force <a pin>` passes for mishmeret-builder.
 
 ## Files
 
