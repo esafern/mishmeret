@@ -33,7 +33,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 6. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A). Then the push skills (#31), the `#item-N` links (#14),
    #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
-  narrower than `*` said, never "as it is"; girsa-architect's audit findings 2, 4, 5 (M31).
+  narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
+  part and copies the board.py, board_server.py stand-ins; and a FAULT - a config with a board part and no sessions
+  part fails /api/board (board_server.py:643 last_prompt -> role_usage.project_dir :34 -> Config.get raises), a
+  test red without the fix. girsa-architect's audit findings 2, 4, 5 (M31).
 
 ## Waiting on the reviewer's own word
 
