@@ -27,7 +27,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. #96, board.py's --text-file and --summary-file under the time rule: VERIFIED (V89), to land.
 2. #66, ~/Downloads (Board #34 A): plan READY with LOW 1 (V90); build after #96 lands.
-3. UV after pi (plan to be written again, 93b5829 NOT READY); the push rules (#31); the #item-N links (#14); #10
+3. land.py's gate Python from the config, and a hold it did not take left alone (#102, from girsa-operator's two
+   errors 2026-12-08; "After #66").
+4. UV after pi (plan to be written again, 93b5829 NOT READY); the push rules (#31); the #item-N links (#14); #10
    open -t; the dangerous-open rule (notes/design/guard-open-2026-12-02.md). no-tmux (#6): HELD.
 - Turn not set, the reviewer's: the timeout manager (#61, notes/design/timeout-manager-2026-12-07.md, ready, its
   condition 14 met); the watch faults (O06's `_new_work`, #47's); the guard keys' plan (#18 A); the architect's A12
