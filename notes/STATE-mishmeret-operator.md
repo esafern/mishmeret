@@ -54,7 +54,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - THE README ("you do all 7 now and after land", 2026-12-09): split at a511b0f (README.md, docs/REFERENCE.md,
   docs/board.png; TUTORIAL.md's pointers); the count test 869d5e5 on operator-readme-counts
-  (~/work/mishmeret-readme-counts) at the verifier (#139), then land it and remove the worktree. AFTER THE WATCH
+  (~/work/mishmeret-readme-counts) VERIFIED V101; its round a9ddd6d (LOW 1-2, NOTE 1, NIT 1) at the verifier (#145),
+  then land it and remove the worktree. AFTER THE WATCH
   FAULTS LAND: the builder's branch brings In progress and docs/REFERENCE.md's Messages between roles and Each
   session's record to what runs (#141); the operator reads the landed README and reference whole, and fixes the rest.
 - The reviewer's friend (Windows, a clone of 12-07 pinning 885d3bf, a hand-made pin gone): a fresh clone for visitor
