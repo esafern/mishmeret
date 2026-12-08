@@ -4,11 +4,14 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-08, O08)
 
+- OWN PIN MOVE to ed3b020 ("Move it now", 2026-12-08): 7c35d00 on own-pin-ed3b020 (~/work/mishmeret-ownpin-ed3b020)
+  with guard.handover in the same commit; at the verifier (#122); on READY TO LAND: land, restart the Board, remove
+  the worktree and branch.
 - MISHMERET'S OWN PIN is 11727a2 (landed 11c819d, V88; matched V91). The Board's server restarted on it (pid 52100).
   Each role's worktree runs its own pin until rebased past a landing (V66).
-- origin main eafb678 (pushed on the reviewer's "push", 2026-12-08; scan PASS, 12 paths).
+- origin main 6d493a1 (pushed on the reviewer's "Push now", 2026-12-08; scan PASS, 18 paths; read back by fetch).
   A push is by the scanned sha, read back by fetch; it passes Claude Code's permission check when the reviewer has
-  typed "push" in this pane; after a Board answer alone it was refused.
+  typed "push" in this pane or answered it here; after a Board answer alone it was refused.
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B). Told: 11727a2 is the commit to move to (Girsa's
   #5837). Girsa's #101 (a message to an exited role starts nothing): already built - on_call and the watch, off in
   Girsa; answered (#5851); Girsa's Board #389 asks the reviewer to turn them on.
@@ -25,9 +28,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns, message #105; the builder's #106 took it so)
 
-1. #66, ~/Downloads (Board #34 A): 84be5f0 VERIFIED, LANDED-READY (V95, 1c82953); the builder's landing next; the
-   rules.py edit on the reviewer's words (c16848e). AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
-   pin-move commit, not before (11727a2's config.py refuses an unknown key - every hook would fail closed); Girsa's too.
+1. #66, ~/Downloads: LANDED ed3b020 (V94, V95, V96), pinned, pushed; girsa-operator told (Girsa #5912): Girsa's
+   pin move past it adds guard.handover in the same commit; 4 Girsa commands newly refused.
 2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`. (#113, a "missing" history
    link, WITHDRAWN as #115: the list links at board_server.py:338; the operator misread a cut line - V93.) In
    its place, #117 ("With the watch faults"): links readable on the dark page everywhere (girsa-ui-steward's color),
@@ -45,7 +47,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The citation normalizer's move to eafb678: its instructions on the reviewer's clipboard (2026-12-08) for
   norm-operator - the pin by hand in its config, setup_project.py after it, the commit, the ref hook.
 - Branches: 45 merged or already-on-main deleted 2026-12-08 (the reviewer's "clean builder branches"); left:
-  builder-downloads (#66), builder-no-tmux (HELD, 5 commits not on main).
+  builder-downloads (#66, landed), builder-no-tmux (HELD, 5 commits not on main).
 - PINS PRUNED (the reviewer's "prune yes", 2026-12-08): 360 removed, 9 kept (30 MB) - those a tree names, the heads
   past origin, those named in notices; a new head is still pinned at once; the next prune keeps the same.
 
