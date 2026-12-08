@@ -4,6 +4,23 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V93.** 2026-12-08 12:51 - mishmeret-operator's copy of #113 (the reviewer: "i don't see the link on the board"):
+  it reads that the Finished sessions list has no history link at 11727a2, and that V63 verified 2248409 without
+  one. Read and run here, it is otherwise:
+  - The list has the link. At 2248409 and at 11727a2, board_server.py:338 renders `hist(l.role, l.session)`, a
+    "whole message" link, in each row's head, beside "session <id>". It is not after the summary, as the corner's is
+    (:230). It came in 0489f91, and the live page on port 8451 serves it.
+  - On Mishmeret's live Board (/api/board, hist_probe.py), all 24 rows carry a session id, so each shows the link.
+    23 answer 404 "no history for that session"; one, mishmeret-architect's of 2026-12-07 22:02, answers 200. The
+    sessions before #74 have no history file, and so does one after it (01a250e8, 17:52, a pi session).
+  - Girsa's Board (port 8450) runs Girsa's pin, 93798aa, which predates #74 (0489f91 is not its ancestor). Its page
+    has no history link at all ("whole message": 0).
+  - So what the reviewer saw depends on the Board. Girsa's has no link until Girsa's pin moves past #74, which is
+    girsa-operator's to do. Mishmeret's shows a link on every row, and 23 of 24 lead to a 404.
+  - V63 did not probe the links against the live record. A link shown with no history behind it is a LOW it should
+    have raised (R7: recorded with the fix, when it lands).
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V92.** 2026-12-08 11:28 - #96, landed (mishmeret-builder's message #104: f3169e8..6c6ac80; 2174c65 the change,
   6c6ac80 its notes), matched to the cc0ec07 checked in V89 (R7).
   - `git patch-id --stable` of the change over mishmeret/ and tests/: 11dd5b81ecfd for both cc0ec07 and 2174c65.
