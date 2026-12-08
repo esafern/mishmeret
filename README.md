@@ -24,7 +24,8 @@ themselves.
 - **One place to decide.** The Board, a local web page, is where every role puts its questions and decisions to the
   person in charge, with options and a recommendation, and waits for the answer. Nothing is decided in a scrolling
   terminal.
-- **Transparent messaging and co-ordination.** Every role uses the Board for comms with the other roles.
+- **Messages on the record.** A role's message to another goes on the Board, numbered and kept until its receiver
+  marks it done, so the page shows what each role was asked and has not yet acted on.
 - **Measured, not asserted.** A change to the guard is tested rule by rule (each rule's test must fail with the rule
   taken out) and replayed, old guard against new, on every command any session has ever run.
 
@@ -51,13 +52,16 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   deleting), a git write in the main tree or in another role's worktree, moving a branch or tag another role owns,
   landing as another role, a git alias or add-on verb, writing git's config, any git write in another project's
   repository, an in-place `sed -i` of a tracked file, switching git's hooks off, stopping the live tmux server or
-  WezTerm's panes, and a time later than the clock written into a document. It reads the shell scripts a command runs,
+  WezTerm's panes, overwriting, moving or removing a file already in a hand-over folder such as `~/Downloads` (the
+  reviewer's), and a time later than the clock written into a document. It reads the shell scripts a command runs,
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
   owners.
 - **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
   rule whatever made it, a script or a form the guard cannot read. It fails closed: with its shim or pin missing,
   it refuses.
-- **The lane check**: which paths each role may commit.
+- **The lane check**: which paths each role may commit; and, on every commit, whatever its paths, no added line or
+  message line holding a personal address, a name from the local roster, or the machine's home folder, so a public
+  repository stays free of them.
 - **The time check at commit** (`time_precommit.py`): a commit whose added lines carry a time still ahead of the clock
   is refused.
 
@@ -128,15 +132,19 @@ Not yet on main. The plans are in `notes/`:
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
   the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
   dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
-- **The check wrapper** (built and verified on the branch `builder-check-wrapper`, not yet landed): a check whose
-  output a session pipes into `tail` or `grep` hides its exit status, so a failing run reads as a pass, and the guard
-  refuses it. The wrapper gives the session the right line to run instead, each refusal names its rule, and the
-  Board counts each role's refusals, so a rule that keeps firing is fixed in the brief and not only blocked.
+- **The watch's faults and one doorbell for every message** (its plan reviewed, on the builder's branch until it
+  lands): every message between roles goes on the Board and the watch rings it into the receiver's pane at idle,
+  whatever runs either end; a direct cross-session message is kept for one marked `URGENT:`, and the guard holds roles
+  to that. With it: the history page's title and one window for its links, readable link colors, no link where no
+  history was kept, and a Board that works in a project with no sessions part.
+- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; two guard gaps
+  (an unhooked `claude -p` outside a project, a pin a role could remove); a timeout manager; the guard keys
+  `guard.sensitive_paths` and `guard.scripts`; then uv.
 
 ## Where it came from
 
 I built Mishmeret to develop Girsa (girsa.net), which turns scanned 19th-century Hebrew books into corrected digital
-editions: 140,000+ lines of code and tests, and 19 release candidates since July 2026, written by coding-agent
+editions: 140,000+ lines of code and tests, and 22 release candidates since July 2026, written by coding-agent
 sessions (since October, these roles) and reviewed by me. Mishmeret now develops itself the same way, with its own
 builder, verifier, operator and architect. It names no project of its own: a project supplies its roles and rules in
 one config file.
@@ -156,8 +164,8 @@ reference.
 ### How a project uses it
 
 A project keeps Mishmeret as a sibling checkout (`~/work/mishmeret`, or `MISHMERET_DIR`) and its own configuration in
-`.mishmeret/config.json` - or in its old home, `.claude/mishmeret.json`, read when the new one is absent (Girsa's and
-Mishmeret's own, until both pins pass the move). The config's folder's parent is the project's root, so a config kept
+`.mishmeret/config.json` - or in its old home, `.claude/mishmeret.json`, read when the new one is absent (Mishmeret's
+own, until its config moves; Girsa's has). The config's folder's parent is the project's root, so a config kept
 outside the project's tree guards another folder and leaves the project unguarded. Each file of the process in the
 project is a shim: a few lines that run the same-named module
 of `mishmeret/` with the same arguments, from the ONE commit the config names (`mishmeret_commit`), checked out as its
