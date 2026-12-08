@@ -32,7 +32,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
 6. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
-- Turn not set: the guard keys (guard.sensitive_paths, guard.scripts; #18 A) - the operator's recommendation asked;
+- Turn not set: a new project's roles start with no brief (setup_project.py writes only the agent file; the
+  normalizer's norm-operator never ran) - #107, the reviewer's "add that to to-do";
+  the guard keys (guard.sensitive_paths, guard.scripts; #18 A) - the operator's recommendation asked;
   the verifier's NOTE 1 on #68. Pi session files: no cleanup (the reviewer's "no").
 - The citation normalizer's move to eafb678: its instructions on the reviewer's clipboard (2026-12-08) for
   norm-operator - the pin by hand in its config, setup_project.py after it, the commit, the ref hook.
