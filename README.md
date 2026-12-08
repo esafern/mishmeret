@@ -2,6 +2,10 @@
 
 Mishmeret (Hebrew משמרת, "a watch, a shift of duty") is a harness for a team of AI coding agents.
 
+Explore it: clone it, `cd mishmeret`, and run `claude` - the first session starts a tutorial (TUTORIAL.md). On a
+machine with no Mishmeret set up, its hooks step aside for a session with no role. To see it run with no model:
+`python3 mishmeret/demo.py`.
+
 Claude Code and pi are each a harness for a single session of a specified model. Mishmeret is the outer harness for a team of them. It runs a
 software project with several agent sessions, each in a standing role with its own git worktree, and gives the team
 three things the single-agent tools do not: guardrails on what each role may do, one procedure for how work lands, and
@@ -144,7 +148,8 @@ To take the guard alone, one command writes what a project needs (The guard alon
     python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
         --role ROLE=WORKTREE[:pi] ... [--write]
 
-Without `--write` it says what it would write. The rest of this file is the reference.
+Without `--write` it says what it would write. TUTORIAL.md walks it, a step at a time. The rest of this file is the
+reference.
 
 ## Reference
 

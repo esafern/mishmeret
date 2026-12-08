@@ -67,6 +67,42 @@ def _fail(old, kind, said):
     sys.exit(KINDS[kind])
 
 
+# VISITOR MODE (message #83; notes/PLAN-VISITOR.md, notes/design/visitor-2026-12-07.md): a fresh clone explored with
+# Claude Code on a machine with no Mishmeret set up. These hooks alone step aside - the ones .claude/settings.json
+# names, and its status line; never the ref hook, whose input (git's ref lines) carries no role.
+VISITOR_HOOKS = (".claude/hooks/role_guard.py", ".claude/hooks/board_hook.py", ".claude/hooks/finish_hook.py",
+                 ".claude/hooks/statusline.py")
+VISITOR_START = ("This is a fresh clone of Mishmeret, on a machine with no Mishmeret set up: its hooks step aside "
+                 "(visitor mode), so nothing of Mishmeret guards this session. Start in tutorial mode: read TUTORIAL.md "
+                 "at the repository's root and follow it.")
+VISITOR_AGAIN = ("Visitor mode: this fresh clone's Mishmeret hooks step aside (no Mishmeret is set up on this machine). "
+                 "The tutorial is TUTORIAL.md at the repository's root; go on from where the conversation is.")
+VISITOR_HINT = "\nExploring a fresh clone? See TUTORIAL.md."
+
+
+def _visitor(old):
+    """True, once a SessionStart's context is printed, when the hook `old` runs in a visitor's session: no `.pins/` at
+    the checkout tree() reads (none made on this machine), and no role signal - no `agent_type` in an input without an
+    `agent_id` (a subagent's is its own type), no MISHMERET_ROLE or CLAUDE_CODE_AGENT. Any role signal keeps the guard.
+    stdin is read only when it is not a terminal: a hook run by hand never waits."""
+    if old not in VISITOR_HOOKS:
+        return False
+    checkout = os.path.expanduser(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
+    if os.path.isdir(os.path.join(checkout, ".pins")) or os.environ.get("MISHMERET_ROLE") \
+            or os.environ.get("CLAUDE_CODE_AGENT") or sys.stdin is None or sys.stdin.isatty():
+        return False
+    try:
+        event = json.loads(sys.stdin.read() or "{}")
+    except ValueError:
+        return False
+    if not isinstance(event, dict) or (event.get("agent_type") and not event.get("agent_id")):
+        return False
+    if event.get("hook_event_name") == "SessionStart":
+        text = VISITOR_START if event.get("source", "startup") == "startup" else VISITOR_AGAIN
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
+    return True
+
+
 def stand_in(name, old, module, kind):
     """Run (`name` is "__main__") or stand in for (imported) the moved `module`; `old` is this path, from the root."""
     if kind not in KINDS:
@@ -80,7 +116,9 @@ def stand_in(name, old, module, kind):
     try:
         pkg = _prepare(old, kind)
     except Missing as e:
-        _fail(old, kind, str(e))
+        if _visitor(old):
+            sys.exit(0)
+        _fail(old, kind, str(e) + VISITOR_HINT)
     except Exception:
         _fail(old, kind, "Mishmeret could not be found: " + traceback.format_exc().strip())
     path = os.path.join(pkg, module + ".py")
@@ -105,7 +143,7 @@ def main(argv):
     try:
         pkg = _prepare(old, "command")
     except Missing as e:
-        _fail(old, "command", str(e))
+        _fail(old, "command", str(e) + VISITOR_HINT)
     except Exception:
         _fail(old, "command", "Mishmeret could not be found: " + traceback.format_exc().strip())
     os.execv("/bin/bash", ["/bin/bash", os.path.join(pkg, script)] + argv[3:])

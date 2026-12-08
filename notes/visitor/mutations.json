@@ -1,0 +1,86 @@
+[
+ [
+  "v1 the ref hook (any hook off the list) steps aside too",
+  "    if old not in VISITOR_HOOKS:\n        return False\n",
+  "",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v2 .pins/ present: a no-role session steps aside",
+  "os.path.isdir(os.path.join(checkout, \".pins\")) or ",
+  "",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v3 MISHMERET_ROLE not a role signal",
+  "os.environ.get(\"MISHMERET_ROLE\")",
+  "False",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v4 CLAUDE_CODE_AGENT not a role signal",
+  "os.environ.get(\"CLAUDE_CODE_AGENT\")",
+  "False",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v5 stdin read on a terminal",
+  "sys.stdin.isatty()",
+  "False",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v6 agent_type not a role signal",
+  "(event.get(\"agent_type\") and not event.get(\"agent_id\"))",
+  "False",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v7 a subagent's agent_type read as a role",
+  " and not event.get(\"agent_id\")",
+  "",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v8 the visitor never steps aside",
+  "        if _visitor(old):\n            sys.exit(0)\n",
+  "",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v9 SessionStart's text not by its source",
+  "VISITOR_START if event.get(\"source\", \"startup\") == \"startup\" else VISITOR_AGAIN",
+  "VISITOR_START",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v10 the tutorial's line not said",
+  "_fail(old, kind, str(e) + VISITOR_HINT)",
+  "_fail(old, kind, str(e))",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v11 the list short of settings.json's",
+  "\".claude/hooks/finish_hook.py\",\n",
+  "\n",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v12 the demo's landing tried without pytest",
+  "    if not pytest_found():\n",
+  "    if False:\n",
+  "mishmeret/demo.py"
+ ],
+ [
+  "v13 the demo's pin a worktree's place: its link not made",
+  "    os.symlink(HERE, os.path.join(checkout, \".pins\", sha, \"mishmeret\"))\n",
+  "",
+  "mishmeret/demo.py"
+ ],
+ [
+  "v14 presence_dir reads an absent part by get()",
+  "if \"state_dir\" in cfg else None",
+  "if cfg.get(\"state_dir\") else None",
+  "mishmeret/role_sessions.py"
+ ]
+]
