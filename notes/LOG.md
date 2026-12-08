@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
+    * #85, the architect's answer on #83 (notes/design/visitor-2026-12-07.md): read; its conditions go into the plan
+      after #86, which the operator placed before #83's build.
+    * #86 reproduced on a copy of main (three forms, UnicodeDecodeError). `_read` takes a decode error as unreadable;
+      `-F` read after git commit or tag or land.py commit alone. On the record, 137 reads lost, none gained, the 6
+      faulting reads gone; no message's time left unchecked. b1-b6 RED; suite 336.
+    * The measure's first run hung reading `/dev/stdin`, a `land.py commit -F /dev/stdin` on the record: a measure
+      opens regular files alone, its stdin /dev/null.
+
 M48. **[2026-12-07, messages #81 and #83]**
     * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.
     * #81 (notes/PLAN-HELP.md): plan READY (V72, NOTE 1 taken - the bad day's test is 2026-13-45). Built; a first
