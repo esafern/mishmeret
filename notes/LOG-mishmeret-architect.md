@@ -23,6 +23,8 @@ A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (
     * **[23:18]** WRITTEN: notes/design/watch-faults-2026-12-08.md. Q1 the checked pointer, Q2 rings.txt's age,
       Q3 a named pass that comes down later. Conditions 1-11. The notebook gains two standing views. Not read:
       mishmeret-verifier's review of this plan (#127).
+    * **[23:19]** LANDED 6117c02. SENT as message #129 to mishmeret-builder (board.py send: the watch rings it). #128
+      marked done; the corner is set to idle.
 
 A12. **[2026-12-07, the visitor mode's plan (notes/PLAN-VISITOR.md, Board #84)]**
     * **[20:35]** Started by the watch for mishmeret-builder's message #84 (20:34:49): four design questions on

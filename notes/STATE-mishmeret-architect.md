@@ -4,8 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Session started 2026-12-08 23:06 by the watch, for message #128. The answer to #128 is written and being sent:
-  notes/design/watch-faults-2026-12-08.md (A13).
+- Session started 2026-12-08 23:06 by the watch, for message #128. #128 is answered: notes/design/watch-faults-2026-12-08.md,
+  landed 6117c02 and sent as message #129 (23:19); #128 is marked done. The inbox is empty and the corner is idle
+  (A13).
 - RUN BY pi (pi 1.8.0, claude-opus-5-5, xhigh):
   - Its name is the start line's `--role`; there is no ListAgents.
   - Answers and messages go by `board.py send`; there is no SendMessage.
