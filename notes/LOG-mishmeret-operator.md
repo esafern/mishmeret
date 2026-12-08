@@ -83,6 +83,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Girsa's #101 (a message to an exited role starts nothing): already built - on_call and the watch; Girsa's config
   gives no role on_call and Girsa has no watch installed (launchctl). Answered on Girsa's Board (#5851) with the
   steps; no Mishmeret piece.
+- The normalizer's pin move (5c): its instructions on the reviewer's clipboard, then a first prompt for norm-operator
+  (never run; no brief). norm-operator, reading them, found two misses of this role's: (1) its settings.json runs
+  role_guard.py with "matcher": "Bash|Edit|Write|NotebookEdit"; setup_project.py (eafb678, line 123) keeps any
+  existing role_guard hook and reports settings.json "as it is", so the guard would still see four tools - this role
+  passed "as it is" on without reading the matcher; (2) the dry run ran on the old pin 108599f and stopped short, so
+  its file list (.gitignore) missed link_skills.py and check.py. Answered on the clipboard: "*" recommended (the
+  every-tool design; Mishmeret's and Girsa's own; --tools rc 0 under eafb678 on its config), the reviewer's choice.
+  LESSON: an instruction for another project's step is checked as that step will run - a dry run on a copy with the
+  new pin, each "as it is" read. A Mishmeret fault: setup_project.py says "as it is" for a guard narrower than "*".
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
