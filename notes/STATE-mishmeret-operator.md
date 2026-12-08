@@ -27,7 +27,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. #66, ~/Downloads (Board #34 A): building. AT THE OWN PIN MOVE PAST IT: the config gains guard.handover in the
    pin-move commit, not before (11727a2's config.py refuses an unknown key - every hook would fail closed); Girsa's too.
-2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`.
+2. The watch faults ("5a - next"): O06's `_new_work`; #47's `at_shell` and `start_bounded`. With them (#113, "With
+   the watch faults"): the Finished sessions list's missing "whole message" link (#74 item 11 built for the corner
+   alone, board_server.py:230 vs 337-339).
 3. #102, land.py's gate Python from the config and a hold it did not take left alone.
 4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
