@@ -1250,7 +1250,9 @@ def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as
                       (f"grep -F -f /s/x.md n.md; {board} inbox", []), (f"git grep -F /s/x.md && {board} inbox", []),
                       (f"tmux list-panes -F '#{{pane_id}}'; {board} inbox", []),
                       ("awk -F , '{print $1}' /s/x.txt; git commit -m done", []),
-                      ("git commit -m done && git grep -F /s/x.md", [])):
+                      ("git commit -m done && git grep -F /s/x.md", []),
+                      ("git commit -q \\\n  -F /s/m.txt", ["/s/m.txt"]),             # V78 NOTE 1: two lines, one command
+                      ("git commit -m done \\\n  && git grep -F /s/x.md", [])):
         got = []
         rg.time_refusal("Bash", {"command": cmd}, "/w", read=lambda p: got.append(p) or "")
         assert got == read, (cmd, got)

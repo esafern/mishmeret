@@ -6,7 +6,7 @@
  ],
  [
   "b2 -F read anywhere, as before",
-  "|(?:git\\s+(?:-C\\s+\\S+\\s+)?(?:commit|tag)|land\\.py\\s+commit)\\b[^;&|\\n]*?\\s-F\\s+",
+  "|(?:git\\s+(?:-C\\s+\\S+\\s+)?(?:commit|tag)|land\\.py\\s+commit)\\b(?:[^;&|\\n]|\\\\\\n)*?\\s-F\\s+",
   "|(?:^|\\s)-F\\s+"
  ],
  [
@@ -26,7 +26,12 @@
  ],
  [
   "b6 -F past the commit's own command",
-  "\\b[^;&|\\n]*?\\s-F\\s+",
+  "\\b(?:[^;&|\\n]|\\\\\\n)*?\\s-F\\s+",
   "\\b.*?\\s-F\\s+"
+ ],
+ [
+  "b7 a backslash-newline ends the command (V78 NOTE 1)",
+  "|\\\\\\n)*?\\s-F\\s+",
+  ")*?\\s-F\\s+"
  ]
 ]

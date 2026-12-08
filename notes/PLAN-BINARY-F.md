@@ -66,3 +66,15 @@ commit), so no message's time goes unchecked.
 
 Built before the plan's review, as the fix is two lines: the build is the branch's next commit, the plan's review
 first. b1-b6 each RED (mutate.py, the new test alone); suite 336 passed.
+
+mishmeret-verifier (notes/reviews/binary-f-2026-12-08.md): the plan READY with NOTE 1, NOTE 2, NIT 1 (V78); the build
+bd5c601 VERIFIED, LANDED-READY (V79). The round:
+- NOTE 1, TAKEN: the new pattern stopped at a newline, so a commit's `-F` after a backslash-newline went unread, where
+  main read it - this piece's own regression. Its suggested `(?:[^;&|\n]|\\\n)*?` in place of `[^;&|\n]*?`; two
+  cases (a two-line commit's -F read, a two-line `git commit -m done` then `&& git grep -F` not); b6 rewritten, b7
+  added; b1-b7 each RED; suite 336 passed. measure.py, main against the round's code, on the same 217,544 pairs: 134
+  reads lost (137 before; the 3 two-line `land.py commit`s read again), none gained, the 6 faulting reads gone.
+- NOTE 2, recorded: a script that does not decode is read as missing by the script rules; 0 of 38,353 .sh files
+  under the work and temporary folders fail to decode (the verifier's count).
+- NIT 1, not taken: `_TEXT_FILE_ARG` repeats TIME_CHECKED_COMMAND's `git\s+(?:-C\s+\S+\s+)?(?:commit|tag)`; a shared
+  fragment is a change to a rule beyond this piece's.

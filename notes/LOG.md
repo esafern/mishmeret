@@ -11,6 +11,8 @@ M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
       faulting reads gone; no message's time left unchecked. b1-b6 RED; suite 336.
     * The measure's first run hung reading `/dev/stdin`, a `land.py commit -F /dev/stdin` on the record: a measure
       opens regular files alone, its stdin /dev/null.
+    * V78 READY (NOTE 1, NOTE 2, NIT 1), V79 bd5c601 VERIFIED. NOTE 1 taken - a commit's -F after a backslash-newline,
+      read by main, unread by the build: the round reads it (b7); 134 reads lost on the record, none gained. NIT 1 not.
 
 M48. **[2026-12-07, messages #81 and #83]**
     * #79 LANDED 87eccacd..7d8ecf01 (verified, no findings); the operator told: the one pin move, both pieces.
