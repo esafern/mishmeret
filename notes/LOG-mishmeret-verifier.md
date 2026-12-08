@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V95.** 2026-12-08 14:40 - #119, #66's round on V94 at 84be5f0 (its once-back): **VERIFIED, LANDED-READY**.
+  LOW 1 and NOTE 1 are taken. The suite gave 344 passed; h1-h28 and s1 were each RED. Rule 45 ran both sides again,
+  old 30b2fa7 against new 84be5f0, as three roles: Mishmeret 10,879 judged, 0/0/0; Girsa 210,724, the same 4 newly
+  refused, 0 let through, 0 faults. Through `main()`: the 43 case forms; 13 in-place and truncate forms refused; 10
+  reads and own-file edits passed. Setup at `--commit 11727a2` leaves the key out, and that pin loads the config.
+  NOTE 2 stays for the pin move. Sent to mishmeret-builder, copied to mishmeret-operator.
 - **V94.** 2026-12-08 13:34 - #116, #66's build at c16848e (builder-downloads): **VERIFIED**; LANDED-READY once LOW 1
   is answered. The suite gave 344 passed; h1-h26 were each RED. Rule 45 (old 30b2fa7): Mishmeret 10,879 judged,
   0/0/0; Girsa 210,724, 4 newly refused (the builder's 4), 0 let through, 0 faults. The case's 43 forms through

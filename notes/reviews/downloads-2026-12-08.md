@@ -201,3 +201,42 @@ copy_refusal has no destination parser (a word split), so the new `_args`, `_opt
 **Verdict on the build: VERIFIED.** It is LANDED-READY once LOW 1 is answered. Naming the three forms (in the comment,
 the plan and the README) does not come back here. Reading them is a code round, which comes back here once. NOTE 1
 and NOTE 2 are the builder's and the operator's to take or leave.
+
+## The round on V94 (84be5f0, message #119; its once-back)
+
+What changed:
+- LOW 1, read: HANDOVER_PROG takes sed, gsed, perl, ruby and truncate. An in-place edit's files (`_in_place_files`,
+  reused) and truncate's paths are CONTENT.
+- NOTE 1, taken: setup_project.py writes `guard.handover` only when `git show <pin>:mishmeret/config.py` holds
+  `"handover"`.
+- The code is +18 -9 lines (role_guard.py +12 -8, setup_project.py +6 -1); the tests are +14 -2. The whole build is
+  now +272 -8 over 30b2fa7, tests included.
+
+What I ran, on fresh copies at 84be5f0 (`git merge-tree` onto main c76c623 is clean):
+- **The suite:** 344 passed. The new forms joined existing tests' lists, so the count is unchanged.
+- **The mutations:** h1-h28 were each RED; h27 failed on the `sed -i` form and h28 on truncate. s1
+  (mutations-setup.json, tests/test_setup_project.py) was RED on the new assert: the key written at HEAD~1.
+- **Rule 45**, both sides run again now (the guard reads the disk), old 30b2fa7 against new 84be5f0, as each project's
+  builder, its operator and `each`:
+  - Mishmeret: 10,879 judged; 0 newly refused, 0 newly let through, 0 faults.
+  - Girsa: 210,724 judged; 4 newly refused (the same 4 commands as V94), 0 newly let through, 0 faults.
+  None of the many sed and perl commands on the record faults.
+- **The case through `main()`:** the 43 forms matched as before, and the 9 more forms gave the same results.
+  - Refused (13): `gsed -i`; `ruby -i -pe`; `sed -i.bak`; `sed -i -e`; `perl -i.bak`; `sed -i ''` through a link to
+    H's file; truncate through that link; `truncate --size 0`; `truncate -s0` in H's folder; the loop form after
+    `cd H`; an unset variable after `cd H`; `/usr/bin/sed -i`; `timeout 9 perl -pi`. V94's `sed -i ''`, `perl -pi -e`
+    and `truncate -s 0` are refused too.
+  - Passed (10): `sed -n`; `perl -ne`; sed to a redirect outside; `sed -i` through a link to a role's draft; `sed -i`
+    of a role's own file; truncate of a new name in H; truncate of a role's own file; `ruby -e` reading; `perl -I H`;
+    an unset variable outside H.
+  - `chmod`, `touch`, `dd` and `ditto` pass, as before (metadata, or named as not read).
+- **NOTE 1:** the round's setup_project.py wrote two scratch projects.
+  - With `--commit 11727a2`, the guard is `{main}` alone. 11727a2's reader loads it, and the project's shim runs the
+    guard's own rules (a Write into the main tree: [main-tree-edit], rc 2).
+  - At its own HEAD, the guard carries `handover: ["~/Downloads"]`.
+  - None of the 17 pins in `.pins` (93798aa among them) has a config.py holding `"handover"`, so the test gives no
+    false yes among them.
+
+No finding. NOTE 2 stays for the pin move: R50's landing from a worktree branched before, with the key in the config.
+
+**Verdict on the round: VERIFIED, LANDED-READY.**
