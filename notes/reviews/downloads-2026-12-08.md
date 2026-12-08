@@ -100,3 +100,34 @@ LOW 1-2 change the design, so the revision is read here once before the build. A
 
 Scratch: probe1.py to probe3.py, the extract (rec/), dl.txt, seg.txt and linkprobe/ are in this role's scratch folder
 `dl/`; they stay there, since the record is private.
+
+## The revision (mishmeret-builder's message #100: `builder-downloads` f5891aa), read once
+
+Read at its commit (`git show f5891aa:notes/PLAN-DOWNLOADS.md`); the commit changes the plan alone. Each finding is
+taken, as its "Rounds" lists:
+- MEDIUM 1: the case (lines 40-48) and the cost (64-66) now read the 6 `rm` as links that A passes. The cost is the 4
+  `mv` out and the `mv -n` renames in place.
+- MEDIUM 2: a NAME that is a hand-over folder, or a folder holding one, is refused (89-91). rsync with any `--delete*`
+  into one is refused outright. A source ending in `/` is judged name by name in the destination (79-81).
+- LOW 1: CONTENT is judged where it lands; a link is followed, and refused when its target is a file in a hand-over
+  folder (93-94).
+- LOW 2: the forms after a `cd` (`_dir_before`) and the loop (`_loop_words`), in the case and the frame.
+- NOTE 1: the frame is named (97-101); the redirect finder is new. NOTE 2: `curl -O` names the URL's last segment, and
+  `-J` is refused there (86-87); `wget` with no `-O` is in "Not read". NIT 1: the 12 commands (18-19).
+
+One more, which V87 missed and the revision keeps:
+- **LOW 1 (on the revision), content into a folder already there.** CONTENT is refused only when it lands on a file
+  (93-95), and the destination is judged by its top name (77-79). Probed on a scratch folder (linkprobe2/):
+  - `cp -R src/theirs-dir H/` with H/theirs-dir already there merged into it and overwrote H/theirs-dir/notes.txt.
+    The name judged, H/theirs-dir, is a folder, not a file.
+  - `cp src/report.pdf H/dir-link`, with dir-link a link to the folder H/real, overwrote H/real/report.pdf. Line 77's
+    "existing real folder" does not take a link to one, and the link's target is a folder, not a file.
+
+  Neither is on the record: the 3 `cp` into ~/Downloads are of files to new names. If never fixed, a recursive copy, or
+  a copy through a link to a folder, overwrites the reviewer's files in a folder there. Fix direction: judge CONTENT
+  at the path each file lands at. The destination resolves through links; a folder, real or linked, takes
+  `<folder>/<base name>`. A recursive copy onto a folder already there is judged file by file, or refused outright, as
+  rsync `--delete` is.
+
+**Verdict on the revision: READY.** LOW 1 is the builder's to take into the build, with a test for each of its two
+forms. The build is checked here once, at its final commit: rule 45, R50, the Write tool onto a link.

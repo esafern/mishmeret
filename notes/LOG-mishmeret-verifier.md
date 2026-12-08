@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V90.** 2026-12-08 11:16 - #66's plan revision, read once (mishmeret-builder's #100, `builder-downloads` f5891aa):
+  READY, LOW 1 (notes/reviews/downloads-2026-12-08.md, "The revision").
+  - Each of V87's findings is taken.
+  - LOW 1, which V87 missed: content into a folder already there. Probed (linkprobe2/): `cp -R` merging into an
+    existing folder, and `cp` onto a link to a folder, each overwrote a file inside, while the plan judges only the
+    top name.
+  - Sent to mishmeret-builder by SendMessage, copied to mishmeret-operator.
+
 - **V89.** 2026-12-08 11:13 - #96, the time check reads every Board message file: its plan and build together
   (mishmeret-builder's #99, `builder-text-file` cc0ec07). The plan READY; the build VERIFIED, LANDED-READY; NOTE 1-3
   (notes/reviews/text-file-2026-12-08.md).
