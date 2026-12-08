@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main a37f6f9)
+## Built, on main (main 80fc9a0)
 
 - To 2026-12-06: the log's M01-M44 (the check wrapper, one live reader and pi piece 1 DONE when each pin passes
   them). Open from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers.
@@ -15,14 +15,18 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   0.5 s; LANDED 87eccacd..7d8ecf01, gate 334, no findings. Wezterm unmeasured live.
 - #81, --HELP ON usage_tokens.py AND role_usage.py (Girsa's #80; notes/PLAN-HELP.md; M48): LANDED
   77abaf1c..a37f6f99, gate 335, no findings.
-- Told mishmeret-operator of each: Mishmeret's pin moves once for LOW 1, #79 (and #81); Girsa's notice with it.
+- #86, A BINARY FILE AFTER -F STOPS THE GUARD (Girsa's #82; notes/PLAN-BINARY-F.md; M49): LANDED
+  514ed1b2..80fc9a08, gate 336; V78 NOTE 1's round taken (V80); NOTE 2 recorded, NIT 1 not taken.
+- Told mishmeret-operator of each (#90 the last): Mishmeret's pin moves once, 80fc9a0 carries LOW 1, #79, #81, #86;
+  Girsa's notice with it.
 
 ## In flight
 
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
-- #83, A VISITOR MODE (notes/PLAN-VISITOR.md, 220132e on `builder-visitor`; the case in
-  notes/GAP-FRESH-CLONE-2026-12-07.md): four design questions with mishmeret-architect (message #84), then the
-  verifier's plan review. Unmeasured: whether SessionStart's hook input carries `agent_type`.
+- #83, A VISITOR MODE (notes/PLAN-VISITOR.md, 93e55d9 on `builder-visitor`; the case in
+  notes/GAP-FRESH-CLONE-2026-12-07.md): the architect's answer #85 (notes/design/visitor-2026-12-07.md, conditions
+  1-10) to fold into the plan, then the verifier's plan review. Unmeasured: whether SessionStart's hook input carries
+  `agent_type`.
 
 ## Next, in order (the operator's state, on the reviewer's word)
 
@@ -61,6 +65,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   another role's worktree not refused. A branch checked out nowhere is no one's.
   The piped-check rule misses `echo $(pytest | tail)`. A check's taught line keeps a retry
   loop's `while`/`until`/`{` (9 of 5,205, exit 127). The check-status rule passes `bash -c "<check>"; git commit`.
+  The time check reads no `board.py send --text-file` nor `git commit --file`.
 - One live reader's search test misses `"$CLAUDE" agents`, an f-string command, a command in a variable (NOTE 1,
   28d40cf); its docstring should name them.
 - The ref hook: an operator's subagent has its rights; a tag made on origin elsewhere fails a plain fetch; Linux,
