@@ -34,7 +34,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    its place, #117 ("With the watch faults"): links readable on the dark page everywhere (girsa-ui-steward's color),
    the history page's title "<name> - <role>, <session>", one named window for every history link, no link where no
    history exists ("Yes, hide them"). And #124 ("1. go"): every message on the Board, the watch rings it at idle
-   for every pair of roles; routine SendMessage copies stop; the guard refuses a SendMessage not marked "URGENT:".
+   for every pair of roles; routine SendMessage copies stop; the guard refuses a SendMessage not marked "URGENT:";
+   every role's brief says the rules (#125, "brief tells all roles the rules to follow").
 3. #102, land.py's gate Python from the config and a hold it did not take left alone.
 4. The A12 guard gaps ("g-g before uv"): `claude -p` unhooked outside a project; a pin removable by the builder.
 5. The timeout manager ("t-m right after g-g"; notes/design/timeout-manager-2026-12-07.md).
