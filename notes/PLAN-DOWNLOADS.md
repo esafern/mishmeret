@@ -158,6 +158,9 @@ folder itself) was deleted: no command reaches it. The suite: 344 passed.
   branched before runs at the pin move that adds the key. The round: h27 (in-place) and h28 (truncate) RED, s1 (the
   setup's pin check, tests/test_setup_project.py) RED; rule 45's new side again under `each` (a fresh copy): Mishmeret
   10,467 judged, 0 changed; Girsa 208,252 judged, the same 4 newly refused, 0 let through, 0 faults. Suite 344.
+- V95 (the round at 84be5f0): VERIFIED, LANDED-READY - h1-h28 and s1 RED; rule 45 both sides again on today's
+  extracts (Mishmeret 10,879, 0; Girsa 210,724, the same 4); setup_project.py at 11727a2 writes no key. NOTE 2 stays
+  for the pin move.
 
 ## Not in this piece
 
