@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V96.** 2026-12-08 14:49 - #121, #66 landed a276aa18..ed3b0206: **matched**. 6bcddce has c16848e's patch id
+  (66edae30aee4), and 67aa5cc has 84be5f0's (71a03dcdb995), over mishmeret, tests, .claude and README.md. ed3b020
+  adds 3 lines to the plan. Main differs from 84be5f0 only in notes: the plan, the builder's log and state, the
+  operator's log, and this role's log and review. NOTE 2 waits for the pin move that adds the key (the operator's;
+  R50's landing at its check). Sent to mishmeret-builder, copied to mishmeret-operator.
 - **V95.** 2026-12-08 14:40 - #119, #66's round on V94 at 84be5f0 (its once-back): **VERIFIED, LANDED-READY**.
   LOW 1 and NOTE 1 are taken. The suite gave 344 passed; h1-h28 and s1 were each RED. Rule 45 ran both sides again,
   old 30b2fa7 against new 84be5f0, as three roles: Mishmeret 10,879 judged, 0/0/0; Girsa 210,724, the same 4 newly
