@@ -34,10 +34,19 @@ judged), board.py's message-file options as written: `--text-file` 8,043, `--sum
 THE BUILD'S RUN OF RULE 45: time_refusal is in guard-measure's LEFT_OUT (judged against the clock), so the measure is
 #86's: the files the check reads, old guard (main 11727a2) against new, through a recording read, on every command of
 both records - 217,539 judged, 0 faults; 8,559 commands' files newly read (each `--text-file` or `--summary-file`), 0
-no longer read. Read against today's clock with each file as it is now: 37,030 board.py commands, 0 newly refused.
+no longer read. Read against today's clock with each file as it is now: 37,030 board.py commands, 0 newly refused -
+a count of the files that still exist (1,363 of the 7,867 board.py commands with a newly read file, V89 NOTE 1), and
+of today's date's times alone; the posts as they were sent are mishmeret-verifier's probe4.py (V89: 0 of Mishmeret's
+192 refused, 5 of Girsa's 7,335 - one a finished summary, its command not on the record read).
 
 Mutations (notes/text-file/mutations.json, guard-measure's mutate.py): t1 without `text`, t2 without `summary`, t3
 without the prefixes, t4 without a bare `--summary-` - each RED. The suite: 343 passed.
 
 Order: the build was made before the plan's review, the change being one pattern; the plan and the build go to
 mishmeret-verifier together.
+
+## Rounds
+
+- V89 (mishmeret-verifier, notes/reviews/text-file-2026-12-08.md): the plan READY, the build VERIFIED, LANDED-READY.
+  NOTE 1 taken (the 0's scope, above); NOTE 2 (the order) said above; NOTE 3 (git's `--file=<f>` and an attached
+  `-F<f>` not read; neither on the record) left open in the builder's state.

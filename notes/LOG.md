@@ -10,6 +10,8 @@ M51. **[2026-12-08, message #96 (notes/PLAN-TEXT-FILE.md); #66's state]**
       `_TEXT_FILE_ARG` reads both, and argparse's prefixes. On the record, 8,559 commands' files newly read, none lost,
       0 faults; against today's clock 0 newly refused. t1-t4 RED; suite 343. Built before the plan's review (one
       pattern): both to the verifier together.
+    * V89: plan READY, build VERIFIED, LANDED-READY (NOTE 1-3). NOTE 1 taken in the plan (measure5's 0 covers the
+      1,363 files that still exist); NOTE 3, git's `--file=` and attached `-F<f>`, left open.
 
 M49. **[2026-12-08, message #86 (notes/PLAN-BINARY-F.md); #85]**
     * #85, the architect's answer on #83 (notes/design/visitor-2026-12-07.md): read; its conditions go into the plan
