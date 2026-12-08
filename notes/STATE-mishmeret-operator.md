@@ -6,7 +6,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - MISHMERET'S OWN PIN is 11727a2 (landed 11c819d, V88; matched V91). The Board's server restarted on it (pid 52100).
   Each role's worktree runs its own pin until rebased past a landing (V66).
-- origin main 11727a2 (pushed on the reviewer's "Push now", 2026-12-08); main ahead by the own pin move and notes.
+- origin main eafb678 (pushed on the reviewer's "push", 2026-12-08; scan PASS, 12 paths).
   A push is by the scanned sha, read back by fetch; it passes Claude Code's permission check when the reviewer has
   typed "push" in this pane; after a Board answer alone it was refused.
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B). Told: 11727a2 is the commit to move to (Girsa's
@@ -33,8 +33,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    open -t; the dangerous-open rule (notes/design/guard-open-2026-12-02.md). no-tmux (#6): HELD.
 - Turn not set, the reviewer's: the timeout manager (#61, notes/design/timeout-manager-2026-12-07.md, ready, its
   condition 14 met); the watch faults (O06's `_new_work`, #47's); the guard keys' plan (#18 A); the architect's A12
-  guard gaps (`claude -p` unhooked outside a project; a pin removable by the builder); the verifier's NOTE 1 on #68
-  (a prompt's "Now:" line does not restart the ten minutes); pi session files kept without limit (12 MB, 7 files).
+  guard gaps (`claude -p` unhooked outside a project; a pin removable by the builder) - a piece, the reviewer's "yes", its turn asked; the verifier's NOTE 1 on #68
+  (a prompt's "Now:" line does not restart the ten minutes). Pi session files: no cleanup (the reviewer's "no").
 
 ## Next
 
