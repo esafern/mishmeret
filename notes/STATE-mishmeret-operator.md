@@ -15,9 +15,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   Girsa; answered (#5851); Girsa's Board #389 asks the reviewer to turn them on.
 - To Girsa's Board: `board.py send --to Girsa/<role>` (the config's `projects` key is "Girsa").
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678 (norm-operator's move; its main 7d8c0a7,
-  pushed). norm-operator and norm-builder (pi) run. It has no Board: instructions for one (board part, page keys,
-  stand-ins; board.py only, no server until #123's fault is fixed) on the reviewer's clipboard, 2026-12-08, dry-run on
-  a clone.
+  pushed). norm-operator and norm-builder (pi) run. ITS BOARD (board_dir ~/work/norm-board, port 8452; board.py
+  only, no page or watch - #123): made on the operator's instructions (2026-12-08); its send text promising a watch
+  is #126, with #124.
 - MISHMERET-ARCHITECT RUNS UNDER PI (6e9521a; billed per token as extra usage), on call. `bash agents.sh ROLE` from
   this pane is refused (wezterm-live): start a role by a Board message or the page's Start.
 - A command quoting `-F` before a binary beside board.py or a commit crashed the guard until #86 (80fc9a0, in the
