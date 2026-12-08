@@ -34,9 +34,11 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
   a SendMessage copy by hand; nothing checks the two match. The watch rings only a message whose sender or
   receiver runs pi (`rings()` passes `pi` to `_new_work`). On Mishmeret's record (its four transcript folders, read
   2026-12-08, one per tool_use id - each call is in its transcript twice, the architect's catch; the first count,
-  1,443, was doubled): 706 SendMessage calls - builder 422, verifier 155, operator 108, architect 21; 123 begin
-  "message #N", 42 "COPY", 541 neither (3 of them no text); none "URGENT:". Under the rule every one is refused: the
-  rule's intended cost. The architect's match against the Board: of 345 since the first Board message, 255 resemble
+  1,443, was doubled): 706 SendMessage calls - builder 422, verifier 155, operator 108, architect 21; none begins
+  "URGENT:". Read again at 23:24 (709, three of this round's own since), case-sensitive (`re.match(r"\s*message
+  #\d+", message)`): 119 begin "message #N", 42 "COPY", 548 neither (the architect's and the verifier's 116 at the
+  first read; my first 123 was case-insensitive). The verifier's split (V98 LOW 1): 306 went to Girsa's roles by
+  exact name and pass item 12; the other 400 are refused - the rule's intended cost. The architect's match against the Board: of 345 since the first Board message, 255 resemble
   no Board message - verdicts, findings, LANDED notes that die with the receiver's session - the rule's main gain.
 
 ## The architect's answers (notes/design/watch-faults-2026-12-08.md, main 6117c02; message #129)
@@ -57,23 +59,30 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
 ## What changes
 
 1. W1: `_new_work` counts an answer only after the later of the last start and that session's end row. Messages are
-   unchanged: an unacted message stays work. Test: O06's order (start, answer, end, none running) starts nothing;
-   an answer after the end still starts it.
+   unchanged: an unacted message stays work. Test: O06's order (start, answer, end, the /clear session's start and
+   end left out as empty, none running) starts nothing; an answer after the end still starts it (V98 NOTE 4).
 2. W2: term.sh's `term_cmd` reads, for tmux as for WezTerm, the process in the foreground of the pane's tty
    (`#{pane_tty}`, `ps -o stat=,comm= -t`, the `+` row). A pager behind an exited git is that process. Test: a pane
    whose foreground is a pager is not at its shell (a test tmux server, as tests/test_sessions.py's).
 3. W3: `start_bounded` reads the start back: within 15 s the pane must leave its shell. If it does not, the stamp is
-   removed and it returns 4 ("typed, not started"). The watch logs every return code (2, 3, 4, other), and a role
-   started by name says each.
+   removed and it returns 4 ("typed, not started"). The read-back follows start_role's 0 alone: its 1 (an `echo`
+   typed, nothing started - still running elsewhere, pi's guard missing) keeps the stamp, so the echo is typed every
+   ten minutes, as now. All three callers say each code: the watch (2, 3, 4, other), a role started by name, and
+   --next (agents.sh:254), which today says "started again" for any code but 2 and 3 (V98 LOW 2).
 4. L1: one rule in the Board page and the mock-ups page: `a, a:visited { color: var(--accent) }`,
    `a:hover { text-decoration: underline }`, `--accent` #0b57d0 / #6ab0ff; `.links a` drops its own color.
-5. L2: `/history/...` answers HTML: the text escaped in a `<pre>`, both themes, title "Mishmeret history - <role>,
-   session of <YYYY-MM-DD HH:MM>" (its first section's time; the reviewer's words, in every project).
-6. L3: every history link opens in one named window, `target="mishmeret-history"`.
-7. L4: `board_view` marks each row whose session has a history section (each history file read once per view), and
-   `hist()` shows "whole message" for those alone.
-8. F1: `role_usage.project_dir()` and `pi_dir()` return None when the config has no sessions part. Test: `/api/board`
-   on a config with the board part alone answers 200; red without the fix.
+5. L2: `/history/...` answers HTML: the text escaped in a `<pre>`, both themes, title "<project> history - <role>,
+   session of <YYYY-MM-DD HH:MM>" - the config's `project`, as the Board's own title ("Mishmeret history" here,
+   Girsa's name there: V98 NIT 1); the time its first section's header (finish_hook.py:58's form).
+6. L3: every history link opens in one named window, `target="<project>-history"`, without rel="noopener" (whether a
+   browser reuses a named window under noopener is not measured; dropping it removes the question, and the page is
+   the Board's own, same origin). At the build, two history-link clicks
+   in the reviewer's browser show one window, its title changed (V98 NOTE 8).
+7. L4: `board_view` marks each row whose session has a history section - each role's file read once per view
+   through finish_hook.history_file, its session ids from the section headers - and `hist()` shows "whole message"
+   for those alone (V98 NOTE 7).
+8. F1: `role_usage.project_dir()` returns None when the config has no sessions part (pi_dir() already does,
+   role_usage.py:446). Test: `/api/board` on a config with the board part alone answers 200; red without the fix.
 9. F2 and M's wording (condition 8): `board.py send` prints, for this project's role, "the watch rings it into
    <role>'s session when idle, or starts it" where the signal (item 12's `ringing()`) holds, else "no watch here: ask
    the reviewer to say \"inbox\" to <role>". To another project's role, the copy line as now, headed "message #N on
@@ -82,14 +91,22 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
 11. M, the ring: `rings()` rings every idle running role for its new work - any message, any answer - not only pi's.
    agents.sh writes rings.txt under a temporary name and moves it into place only when `board.py rings` exits 0
    (condition 6).
-12. M, the guard: `board.ringing()` - the main clone's `<state_dir>/rings.txt` modified within RINGING_WITHIN = 180 s;
-   False with no sessions part (conditions 5, 7). `message_refusal(role, tool_input)` in check(), for a role's
+12. M, the guard: `board.ringing()` - `<state_dir>/rings.txt` modified within RINGING_WITHIN = 180 s, a relative
+   state_dir taken from the main clone (git's common dir's parent, start_reading_report.main_clone's rule), not the
+   session's root, so a session in a worktree reads the file the watch writes (V98 NOTE 7, the architect's condition
+   7); False with no sessions part (condition 5). `message_refusal(role, tool_input)` in check(), for a role's
    session while ringing() holds: a SendMessage passes when `to` is the exact name of a role of a project in
    `projects` (the scaffold, its removal written beside it), or when `message` begins `URGENT: message #N` and N
    passes all five checks; else refused, naming the check that failed and teaching the two steps (condition 2). A
    probe settles which input shape the hook receives, and the tests use it. Each of the five checks, the pass and
    the signal shown red with it out, and a pointer to a message already done. It goes in guard-measure's rules.py
    LEFT_OUT (not a Bash rule): outside the lane, on the reviewer's words.
+   THE KEEP-ALIVE (V98 MEDIUM 1): the mishmeret-sessions skill's keep-alive is a SendMessage from the operator whose
+   first word is KEEPALIVE (role_usage.PING); Girsa's record holds 973 by girsa-operator (the verifier's count).
+   Refused, each would be a refusal row and a cache gone cold. It passes: from the config's operator, `message`
+   matching role_usage.PING, one line of at most 200 characters - it goes to an idle role (keepalive_due.py names
+   it) and cuts into no turn. Moving it to the ring is not taken: the ring types into the pane, a user's turn, where
+   the keep-alive's answer is `board.py status --still`. Shown red: another role's KEEPALIVE, a long or many-line one.
 13. M, the words (#125, condition 3): the four briefs' SENDING lines (notes/BRIEF-mishmeret-*.md) say: every
    message on the Board, the watch rings it; SendMessage only for an urgent one - `board.py send` with its text
    beginning "URGENT:", then `URGENT: message #N` to the receiver by name, who reads #N on the Board; a pi role has
@@ -98,9 +115,16 @@ reviewer's "yes", 2026-12-08). Four parts, each with its own tests; a finding on
 
 Each rule is shown red with it taken out (mutations.json). Rule 45: no Bash rule changes; run to show 0 changed.
 
-THE COSTS, named (the architect's): a session started by hand in a worktree reads its own state_dir, which no watch
-writes, so the rule is off there - safe, silent (condition 7). `tmux send-keys` into another role's pane has no guard
+THE COSTS, named (the architect's): `tmux send-keys` into another role's pane has no guard
 rule: a door beside this one, on the record twice (2026-12-02); a piece of its own.
+
+## Rounds
+
+- V98 (notes/reviews/watch-faults-2026-12-08.md, main 7c30f47), on 0ba1893: READY ONCE REVISED. Taken: MEDIUM 1
+  (the keep-alive passes, item 12), LOW 1 (the case's counts and query), LOW 2 (W3's callers and start_role's 1),
+  NOTE 4 (W1's test), NOTE 6 (the two skills in Files), NOTE 7 (L4's reader; ringing() reads the main clone), NOTE 8
+  (no noopener; two clicks at the build), NIT 1 (the project's own name in the history title). Already taken at
+  0ba1893: LOW 3, NOTES 1-3.
 
 ## Not in this piece
 
@@ -116,5 +140,7 @@ rule: a door beside this one, on the record twice (2026-12-02); a piece of its o
 - .claude/skills/guard-measure/rules.py (LEFT_OUT; the reviewer's words)
 - notes/BRIEF-mishmeret-builder.md, notes/BRIEF-mishmeret-verifier.md, notes/BRIEF-mishmeret-operator.md,
   notes/BRIEF-mishmeret-architect.md
+- mishmeret/skills/mishmeret-review/SKILL.md (:11-12, "then the live message"), mishmeret/skills/mishmeret-sessions/
+  SKILL.md (:22-24, the keep-alive's pass) - V98 NOTE 6
 - notes/watch-faults/mutations.json, notes/PLAN-WATCH-FAULTS.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
 - README.md (the guard's rules and the Board's doorbell, where they are described)
