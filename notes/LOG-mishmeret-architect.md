@@ -17,6 +17,8 @@ A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150,
     * **[01:16]** WRITTEN: notes/design/pi-package-2026-12-09.md. No case, so not to build. It adds an instance and
       removes no class of error, and publishing is not Mishmeret's work. Conditions 1-4. The notebook gains one standing
       view. Found: docs/REFERENCE.md:447-448 calls `/new` pi's limit, the claim #151 corrected.
+    * **[01:18]** LANDED ffac782. SENT as message #152 to mishmeret-operator (board.py send: the watch rings it), for
+      the reviewer with the item's turn. #150 and #151 marked done, and the corner set to idle.
 
 A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
     * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of
