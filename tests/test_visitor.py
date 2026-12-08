@@ -85,8 +85,9 @@ def test_a_visitors_session_start_is_told_of_the_tutorial_by_its_source(tmp_path
 
 def test_the_ref_hook_never_steps_aside_and_the_list_is_settings_jsons(tmp_path):
     c, env = clone(tmp_path)
-    rc, out, err = hook(c, env, "ref_hook", "0" * 40 + " " + "1" * 40 + " refs/heads/main\n")
-    assert rc == 2 and "Mishmeret's pinned commit" in err, (rc, err)
+    for stdin in ("0" * 40 + " " + "1" * 40 + " refs/heads/main\n", ""):    # empty stdin reads as {}: the list decides
+        rc, out, err = hook(c, env, "ref_hook", stdin)
+        assert rc == 2 and "Mishmeret's pinned commit" in err, (stdin, rc, err)
     spec = importlib.util.spec_from_file_location("shim_under_test", os.path.join(ROOT, ".claude", "mishmeret_shim.py"))
     shim = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(shim)
