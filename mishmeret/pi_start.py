@@ -74,7 +74,7 @@ def parts(cfg, root, shipped=None):
     skills' folder (this checkout's, or setup_project.py's pin's - one list for both: mishmeret-verifier's NOTE 3 on
     f9ce22e). A relative state_dir is taken from `root`."""
     import link_skills
-    agent = os.path.join(root, cfg["agent_files"]) if cfg.get("agent_files") else None
+    agent = os.path.join(root, cfg["agent_files"]) if "agent_files" in cfg and cfg["agent_files"] else None  # V84 LOW 1
     folder = os.path.join(root, ".claude", "commands")
     commands = sorted(os.path.join(folder, n) for n in (os.listdir(folder) if os.path.isdir(folder) else ())
                       if n.endswith(".md"))
@@ -84,7 +84,7 @@ def parts(cfg, root, shipped=None):
     own = os.path.join(root, ".claude", "skills")
     skills += sorted(os.path.join(own, n) for n in (os.listdir(own) if os.path.isdir(own) else ())
                      if os.path.isdir(os.path.join(own, n)) and not os.path.islink(os.path.join(own, n)))
-    sd = cfg.get("state_dir")
+    sd = cfg["state_dir"] if "state_dir" in cfg else None
     presence = os.path.join(root, os.path.expanduser(sd), "pi-sessions") if sd else None
     return agent, commands, skills, presence
 

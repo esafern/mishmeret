@@ -142,3 +142,27 @@ def test_the_demo_without_pytest_skips_its_landing_and_says_how_to_get_it(monkey
     demo.landing("/nonexistent/main", "/nonexistent/tree", {})
     out = capsys.readouterr().out
     assert "skipped: the gate runs pytest" in out and "python3 -m venv ~/mishmeret-demo-venv" in out, out
+
+
+def test_a_project_with_a_board_and_no_sessions_part_reads_its_absent_fields_as_none(tmp_path):
+    """Found by the demo (#83) and V84 LOW 1: a reader whose docstring says None with no sessions part read the field by
+    config.Config.get(), which raises for an absent part's field - board.py send and a history URL failed on the demo's
+    project. Each such reader, on a placeholder project with a Board part alone."""
+    root = tmp_path / "proj"
+    (root / ".mishmeret").mkdir(parents=True)
+    roles = [{"name": n, "short": n, "colour": "", "page_light": "#9a7f2e", "page_dark": "#bfa66e", "corner": True,
+              "tmux": False} for n in ("ex-operator", "ex-builder")]
+    cfg = {"repository": "https://example.org/mishmeret.git", "mishmeret_commit": "0" * 40, "project": "Example",
+           "roles": roles, "operator": "ex-operator", "guard": {}, "board_dir": str(tmp_path / "board"),
+           "board_port": 8450, "page_order": ["ex-operator", "ex-builder"], "budget": {"warn_percent": 80}}
+    (root / ".mishmeret" / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
+    script = ("import sys; sys.path.insert(0, sys.argv[1])\n"
+              "import config, finish_hook, role_sessions, role_usage, pi_start\n"
+              "parts = pi_start.parts(config.load(), sys.argv[2])\n"
+              "print(finish_hook.history_file('ex-builder'), role_sessions.presence_dir(), role_usage.pi_dir(),\n"
+              "      parts[0], parts[3])\n")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
+    env["MISHMERET_CONFIG"] = str(root / ".mishmeret" / "config.json")
+    r = subprocess.run([sys.executable, "-c", script, PKG, str(root)], env=env, capture_output=True, text=True,
+                       timeout=60)
+    assert r.returncode == 0 and r.stdout.split() == ["None"] * 5, (r.stdout, r.stderr)

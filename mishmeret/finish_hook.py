@@ -34,7 +34,8 @@ import role_usage  # noqa: E402
 def history_file(role):
     """The role's history file, or None: no state_dir (no sessions part), or a name that is no config role."""
     cfg = config.load()
-    if role not in config.role_names() or not cfg.get("state_dir"):
+    if role not in config.role_names() or "state_dir" not in cfg or not cfg["state_dir"]:  # get() raises on an absent part
+        # (V84 LOW 1)
         return None
     return os.path.join(config.expand(cfg["state_dir"]), "history", f"{role}.md")
 

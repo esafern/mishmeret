@@ -442,7 +442,9 @@ def _parsed(path, reader=None):
 def pi_dir():
     """pi's session folder for the project's tree (config.transcripts' pi rule), or None where the config gives pi
     none."""
-    return config.transcripts(config.root(), "pi") if "pi" in config.load().get("transcripts", {}) else None
+    cfg = config.load()
+    return config.transcripts(config.root(), "pi") if "pi" in (cfg["transcripts"] if "transcripts" in cfg else {}) \
+        else None
 
 
 def _pi_file(session_id):

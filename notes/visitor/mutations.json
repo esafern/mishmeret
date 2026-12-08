@@ -79,8 +79,32 @@
  ],
  [
   "v14 presence_dir reads an absent part by get()",
-  "if \"state_dir\" in cfg else None",
+  "if \"state_dir\" in cfg and cfg[\"state_dir\"] \\\n        else None",
   "if cfg.get(\"state_dir\") else None",
   "mishmeret/role_sessions.py"
+ ],
+ [
+  "v15 finish_hook.history_file reads an absent part by get() (V84 LOW 1)",
+  "\"state_dir\" not in cfg or not cfg[\"state_dir\"]",
+  "not cfg.get(\"state_dir\")",
+  "mishmeret/finish_hook.py"
+ ],
+ [
+  "v16 role_usage.pi_dir reads an absent part by get()",
+  "(cfg[\"transcripts\"] if \"transcripts\" in cfg else {})",
+  "cfg.get(\"transcripts\", {})",
+  "mishmeret/role_usage.py"
+ ],
+ [
+  "v17 pi_start.parts' agent file by get()",
+  "if \"agent_files\" in cfg and cfg[\"agent_files\"] else None",
+  "if cfg.get(\"agent_files\") else None",
+  "mishmeret/pi_start.py"
+ ],
+ [
+  "v18 pi_start.parts' state_dir by get()",
+  "sd = cfg[\"state_dir\"] if \"state_dir\" in cfg else None",
+  "sd = cfg.get(\"state_dir\")",
+  "mishmeret/pi_start.py"
  ]
 ]

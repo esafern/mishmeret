@@ -24,7 +24,8 @@ guard is a guard on the ordinary forms, not a sandbox; its session scripts are m
 
 Walk through these, each with the file that does it - ask which they want first:
 - THE GUARD: `mishmeret/role_guard.py`, a PreToolUse hook. `check()` is its entry; each rule is a function that
-  returns a refusal's sentence or None. `role_guard.py --tools` prints the tools it knows.
+  returns a refusal's sentence or None. `role_guard.py --tools` names each tool an agent file grants
+  that the guard does not place (who may use it).
 - THE PIN: a project runs ONE commit of Mishmeret, checked out at `<checkout>/.pins/<sha>`; each hook in the project is
   a shim (`.claude/mishmeret_shim.py`) that runs that commit's module. README.md's "How a project uses it".
 - THE LANDING: `mishmeret/land.py` - `commit`, then `land`: the lane check, the gate (the project's tests), a merge

@@ -83,7 +83,8 @@ def presence_dir():
     except config.ConfigError as e:
         raise Unreadable(f"pi's presence: the config: {e}") from e
     # `in`, not get(): a part's absent field raises on get() (config.Config; #83's demo, a Board with no sessions part)
-    return os.path.join(config.expand(cfg["state_dir"]), "pi-sessions") if "state_dir" in cfg else None
+    return os.path.join(config.expand(cfg["state_dir"]), "pi-sessions") if "state_dir" in cfg and cfg["state_dir"] \
+        else None
 
 
 def _pi_alive(pid, started):
