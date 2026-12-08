@@ -92,6 +92,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   every-tool design; Mishmeret's and Girsa's own; --tools rc 0 under eafb678 on its config), the reviewer's choice.
   LESSON: an instruction for another project's step is checked as that step will run - a dry run on a copy with the
   new pin, each "as it is" read. A Mishmeret fault: setup_project.py says "as it is" for a guard narrower than "*".
+- #113, a "missing" history link in the Finished sessions list, sent to the builder and the verifier, was this role's
+  misread: board_server.py:338 renders hist(l.role, l.session) in the row's head, past the 400 characters `cut`
+  showed (V93, c7b6148). Withdrawn as #115. LESSON: an absence is read whole - grep the line for the name, never
+  judge it from a cut. What the reviewer saw is asked: Mishmeret's Board shows the link on all 24 rows, 23 of them
+  404 (before #74); Girsa's Board (93798aa) has none until its pin move.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
