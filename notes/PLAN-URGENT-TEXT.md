@@ -33,6 +33,15 @@ No Bash rule changes, so rule 45 has nothing to compare: the text is a SendMessa
 The operator asked for the fix ahead of #102, now, during the own pin move. A one-line fix, so the plan and the
 build go to mishmeret-verifier for one check together; the verifier may ask for them apart.
 
+## Rounds
+
+- V106 (notes/reviews/watch-faults-2026-12-08.md, main 0ff9227), on 83b1ce5: VERIFIED, LANDED-READY, with LOW 1: the
+  first project's Board stand-in is `.mishmeret/board.py` (its .claude/board/ holds none), so the fixed text taught a
+  command that fails there, loudly. The code round: the refusal names `.mishmeret/board.py` where the project's root
+  holds it, else `.claude/board/board.py` - the files themselves, as project_shim.py picks the config by what
+  exists. Tested with a `.mishmeret/board.py` in the test's project; v106-layout and v106-exists RED, u160's row
+  moved to the new line and RED.
+
 ## Files
 
 - mishmeret/role_guard.py, tests/test_guard.py, notes/watch-faults/mutations.json, notes/PLAN-URGENT-TEXT.md

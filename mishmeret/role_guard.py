@@ -2345,8 +2345,11 @@ def message_refusal(role, tool_input):
     text = text if isinstance(text, str) else ""
     if to in _other_projects_roles():
         return None
-    # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own (#160)
-    send = f"`python3 .claude/board/board.py send --role {role} --to <role> --text-file F`"
+    # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own (#160);
+    # the project's own layout - .mishmeret/board.py beside .mishmeret/config.json, else .claude/board/ (V106 LOW 1)
+    stand_in = next((p for p in (".mishmeret/board.py", ".claude/board/board.py")
+                     if os.path.exists(os.path.join(config.root(), p))), ".claude/board/board.py")
+    send = f"`python3 {stand_in} send --role {role} --to <role> --text-file F`"
     import role_usage
     if role == OPERATOR and role_usage.PING.match(text):
         if "\n" not in text.strip() and len(text) <= KEEPALIVE_MAX:

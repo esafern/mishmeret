@@ -2537,6 +2537,11 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         assert rc == 2 and said in why, why
     rc, why = run("ex-operator", "KEEPALIVE from ex-builder")
     assert rc == 2 and "does not begin" in why, "the operator's alone"
+    # V106 LOW 1: a project whose Board stand-in is .mishmeret/board.py (the first project's layout) is taught that one
+    (tmp_path / "a" / ".mishmeret").mkdir()
+    (tmp_path / "a" / ".mishmeret" / "board.py").write_text("", encoding="utf-8")
+    rc, why = run("ex-verifier", "a routine note")
+    assert rc == 2 and "`python3 .mishmeret/board.py send --role ex-builder --to <role> --text-file F`" in why, why
     old = _time.time() - 181
     os.utime(rings, (old, old))
     assert run("ex-verifier", "a routine note") == (0, ""), "a stale rings.txt: the watch is down"

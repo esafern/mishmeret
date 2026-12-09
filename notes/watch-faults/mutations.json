@@ -43,5 +43,7 @@
  ["v103-nit2-one-line", "line{'s' if lines > 1 else ''}", "lines", "mishmeret/role_guard.py"],
  ["v103-l3-window-clean", "f'target=\"{re.sub(r\"[^A-Za-z0-9]+\", \"-\", cfg[\"project\"]).lower()}-history\"'", "'target=\"_blank\"'", "mishmeret/board_server.py"],
  ["v103-f3-never-set-clean", "        return f\"your corner is not set - set it: {how}\"\n", "        return f\"your corner (0.0 h old): '' - set it if it moved: {how}\"\n", "mishmeret/board.py"],
- ["u160-stand-in-by-place", "    send = f\"`python3 .claude/board/board.py send", "    send = f\"`python3 {os.environ.get('MISHMERET_AS', '.claude/board/board.py')} send", "mishmeret/role_guard.py"]
+ ["u160-stand-in-by-place", "    send = f\"`python3 {stand_in} send", "    send = f\"`python3 {os.environ.get('MISHMERET_AS', stand_in)} send", "mishmeret/role_guard.py"],
+ ["v106-layout", "    stand_in = next((p for p in (\".mishmeret/board.py\", \".claude/board/board.py\")", "    stand_in = next((p for p in (\".claude/board/board.py\",)", "mishmeret/role_guard.py"],
+ ["v106-exists", "                     if os.path.exists(os.path.join(config.root(), p))), \".claude/board/board.py\")", "                     if False), \".claude/board/board.py\")", "mishmeret/role_guard.py"]
 ]
