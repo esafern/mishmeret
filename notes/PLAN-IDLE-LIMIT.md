@@ -71,12 +71,18 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
 ## Mishmeret's own config: the one step outside the code
 
 .claude/mishmeret.json names `{"idle": "mean"}` for mishmeret-architect, and tests/test_own_project.py loads it with
-the branch's reader, which refuses `"mean"`. A `percentile` key cannot go in before the pin move: the pinned
-config.py refuses a key it does not know, so every hook would fail (#66's lesson). So this piece changes the
-architect's on_call to `{"idle": 7200}`, which both readers take, and the pin-move commit (the operator's) adds each
-role's `percentile` the reviewer chooses. .claude/mishmeret.json is outside the builder's lane: the reviewer's words
-are asked at the commit. Until the pin moves, the live architect is finished at 2 hours idle, not at 1.5 times its
-mean.
+the branch's reader, which refuses `"mean"`. The architect's #210 asks for `{"idle": 7200, "percentile": 95}` in the
+commit that retires `"mean"`. That key cannot land before the pin moves: the live hooks read this config through the
+pinned config.py (5586679), whose ON_CALL is idle, morning and with alone (config.py:127, :328), so it would refuse
+the config in every hook until the move (#66's lesson). So this piece changes the architect's on_call to `{"idle":
+7200}`, which both readers take, and the pin-move commit (the operator's) adds `"percentile": 95` - the reviewer's
+#37 A, as the architect names it. Until then the live architect is finished at 2 hours idle, not at 1.5 times its
+mean. .claude/mishmeret.json and .claude/agents/mishmeret-architect.md are outside the builder's lane: the
+reviewer's words are asked at the commit.
+
+The words that say "150% of the mean" for this role change in the same commit (#210, condition 12; #26 A): the
+architect's agent file (.claude/agents/mishmeret-architect.md:3) and brief (notes/BRIEF-mishmeret-architect.md:18),
+to the limit as it will be: "the smaller of 2 hours and the 95th percentile of its waits".
 
 ## Guard-measure (the procedure; condition 7)
 
@@ -126,6 +132,8 @@ mean.
   (its role_limit call, if its signature moves), mishmeret/keepalive_due.py (removed), mishmeret/agents-morning.sh and
   mishmeret/agents-lib.sh (comments naming keepalive_due.py)
 - tests/test_config.py, tests/test_board.py, tests/test_sessions.py, tests/test_guard.py, tests/test_pi_piece2.py
-- .claude/mishmeret.json (the architect's `"mean"` to `{"idle": 7200}`; the reviewer's words)
-- mishmeret/skills/mishmeret-sessions/SKILL.md, docs/REFERENCE.md, README.md, notes/BRIEF-mishmeret-operator.md
+- .claude/mishmeret.json (the architect's `"mean"` to `{"idle": 7200}`) and .claude/agents/mishmeret-architect.md
+  (its limit's words): the reviewer's words
+- mishmeret/skills/mishmeret-sessions/SKILL.md, docs/REFERENCE.md, README.md, notes/BRIEF-mishmeret-operator.md,
+  notes/BRIEF-mishmeret-architect.md
 - notes/idle-limit/mutations.json, notes/PLAN-IDLE-LIMIT.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
