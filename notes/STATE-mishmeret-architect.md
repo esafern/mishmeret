@@ -4,9 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Session started 2026-12-09 19:30 by the watch, woken "#37 answered". The reviewer answered Board #37 A (the idle
-  waits at 95) and #38 A (keep-alives removed), both as recommended, no note. Recorded in the notebook's section 3 and
-  in the answer's new section "The reviewer's answers"; told to mishmeret-operator and mishmeret-builder on the Board.
+- Finished 2026-12-09 22:05 (`/finish-and-exit`, the reviewer's). The session began 19:30, woken "#37 answered". The
+  reviewer answered Board #37 A (the idle waits at 95) and #38 A (keep-alives removed), both as recommended, no note.
+  Recorded in the notebook's section 3 and in the answer's section "The reviewer's answers"; told to
+  mishmeret-operator and mishmeret-builder (#209-#212). Read #213 (the builder took both additions) and #225 (the own
+  pin at cb2ab28). The inbox has 0 open. No background wait, run or server is left.
+- Files: none are kept. Deleted at this finish, each by its full path: this session's /tmp/arch-* files, all made
+  today.
 - The plan's 7-day budget stood at 81% at 19:30, resetting Sun 15:00 (the hooks' line). Told to the reviewer.
 - RUN BY pi (pi 1.8.0, claude-opus-5-5, xhigh):
   - The role's name is the start line's `--role` (also in `$MISHMERET_ROLE`). There is no ListAgents.
@@ -33,8 +37,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-verifier: its review of the builder's plan of M1-M5, notes/PLAN-IDLE-LIMIT.md at 234d325 (#208). When a
-  question comes, answer against idle-limit-2026-12-09.md's conditions 1-12 and "The reviewer's answers".
+- mishmeret-builder's idle-limit piece: the plan, notes/PLAN-IDLE-LIMIT.md (0fb144f and its revision fe5d549), is
+  under review (V116 on main, cb2ab28). When a question comes, answer against idle-limit-2026-12-09.md's conditions
+  1-12 and "The reviewer's answers".
 - The reviewer, through mishmeret-operator: the pi package's turn (#152, with the follow-up #170). It blocks nothing.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 - mishmeret-operator's answer to #65, if it comes, on where the folder came from. It blocks nothing now.
@@ -50,7 +55,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   named it is not read.
 - A candidate case for the guard keys' own plan (#18 A), once that plan is written: the guard passes ~/work/CLAUDE.md
   (the log's A07).
-- Not read: mishmeret-verifier's reviews of the uv plan, the check wrapper, the visitor plan and the watch faults
+- Not read: mishmeret-verifier's review of the idle-limit plan (notes/reviews/idle-limit-2026-12-09.md), and its reviews of the uv plan, the check wrapper, the visitor plan and the watch faults
   (notes/reviews/watch-faults-2026-12-08.md, V98 and V100). Of the pi plan's review, only NOTE 1-2 is read.
 
 ## Next
@@ -59,3 +64,5 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 2. When a question names a design point, answer it against the conditions above. The likely ones are the idle-exit
    plan (M1-M5), the A12 guard gaps' plan (which #142 extends), the timeout manager's plan, the guard keys' plan,
    and uv after pi.
+
+The session is ready to clear and exit.

@@ -47,6 +47,14 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
       waits; nothing is asked of this role.
     * mishmeret-builder's #213 (19:34:12), its answer to #210: (1) the two-step order, as #211 already agreed; (2)
       the agent file and brief taken, in the piece's commit (plan at 0fb144f). No reply owed; marked done.
+    * The operator's notice #225 (20:27:36): Mishmeret's own pin at cb2ab28 (122789f, V117), #170 alone between the
+      pins. The worktree was fast-forwarded past 122789f; this pi session keeps 5586679's pi_guard.ts until its next
+      start. Marked done.
+    * **[22:05]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open; `board.py list --open` shows no item
+      of this role's. No background wait, run or server. No reviewer's correction this session. mishmeret-verifier's
+      review of the plan, notes/reviews/idle-limit-2026-12-09.md, is on main and not read. Deleted, each by its full
+      path: this session's /tmp/arch-* files, all made today; what they held is in git (the commits, the plan at
+      234d325) and on the Board (#209-#212).
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151
