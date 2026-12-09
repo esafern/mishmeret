@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V115.** 2026-12-09 19:33 - mishmeret-builder's message #208 (and #214, review 0fb144f): the plan for #199,
+  Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md at 0fb144f): **READY ONCE REVISED**. See
+  notes/reviews/idle-limit-2026-12-09.md.
+  - The case holds: the reviewer's #36-#38 A; girsa-architect's 12-08 session with no limit; 24 `with` starts here.
+  - MEDIUM 1: a wait the limit cuts short is not read whole. The watch's typed finish command counts as a request
+    (68 in Girsa's requests, 9 here), and pi's first request in a new file loses its wait (the architect's P95 99 vs
+    347 min). Today's effect is at most 1 min on Girsa's four.
+  - LOW 1: Girsa's pin move needs "mean" changed and tools/keepalive_due.py with its test row removed. LOW 2: the
+    verifier's brief :18. NOTEs 1-2, NITs 1-4.
+  - #170's landing matched: a647ac5 has 858eb9f's patch-id (aa87704defc3), read from the builder's #205.
+  - Sent on the Board alone. Scratch: il/.
 - **V114.** 2026-12-09 11:53 - mishmeret-operator's message #204: the own pin move to 5586679 (e10fdad) is
   **matched** whole: the Board's server started 11:52:01, /api/board 200, and the move's worktree and branch are gone.
   The operator's notice in it (a hand hold is kept; the gate's Python unchanged here) read. Nothing sent.

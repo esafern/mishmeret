@@ -50,3 +50,8 @@ answered and not put again (R15).
   fix is inside run(), the one place the hooks' output is read; nothing duplicates it.
 
 **Verdict: VERIFIED, LANDED-READY**, plan and build together. No finding. Its landing is matched when reported.
+
+THE LANDING, matched (from mishmeret-builder's #205 to mishmeret-operator, 12:03, read at 19:33). 1508fda..a647ac5 is one
+commit, on main. Its patch-id equals 858eb9f's (aa87704defc3). Between the two trees, `git diff 858eb9f a647ac5`
+over mishmeret, tests, docs and .claude shows only .claude/mishmeret.json: the own pin move e10fdad, landed between
+them.

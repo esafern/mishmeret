@@ -1,0 +1,130 @@
+# Review: Girsa's idle-exit rule in Mishmeret (#199) - the plan
+
+notes/PLAN-IDLE-LIMIT.md at 0fb144f on builder-idle-limit (over 34f0605), mishmeret-builder's message #208 (19:32:52)
+and its copy #214 (19:34:12: review 0fb144f, not 234d325). The plan builds mishmeret-architect's
+notes/design/idle-limit-2026-12-09.md (8a8e74f, conditions 1-12; main a2455eb adds "The reviewer's answers") with the
+reviewer's Board #37 A and #38 A.
+
+The plan names no design question. The architect's read of the plan (#211, 19:33:50) came before mine (R59). It
+asked for two more word places, and 0fb144f has them. Everything below is my own read and runs, on an archive of
+0fb144f (scratch il/tree) and the live records.
+
+## The case (R1)
+
+The case holds.
+- The rule is the reviewer's own, in Girsa's pane: "all roles exit on 2 hours or mean ... put in a det guard to
+  perform and enforce rule" (#196). Read on this Board:
+  - #36 A (11:48:38): the turn.
+  - #37 A (19:30:21): "The idle waits, at 95".
+  - #38 A (19:30:36): "Remove them". Its option text includes "the guard refuses a KEEPALIVE in every project".
+- Keep-alives: Girsa's 1,036 are the design's count, not re-run. No Board message on either Board begins KEEPALIVE
+  (il/rows.py: 0 of 214 here, 0 of 6,006 on Girsa's). So the Board half, condition 8, has no case on the record. It
+  enforces what #38 A chose, so it is not put to the reviewer again (R15).
+- Condition 10 (a start row with no limit): girsa-architect's session 3e1f202c started 2026-12-08 10:53:00 with no
+  limit, before Girsa's on_call commit (79cf186f4, 11:35:42). No later row of that role exists. Mishmeret's architect
+  has 4 rows of 12-02 with none; its first row with a limit is 12-03 15:42.
+- Condition 9 (`with` once per partner session): 24 start rows of mishmeret-verifier say "with mishmeret-builder" (4
+  startup, 17 compact, 3 clear). Girsa has none among its 162 start rows. The loop it closes comes from this piece's
+  own removal of the partner-live exemption, so its fix goes with the piece.
+
+## Read
+
+- Each line the plan cites, read at 0fb144f, says what the plan says: board.py:742, :853, :874, :884, :902, :1386;
+  role_usage.py:182, :268; role_guard.py:2354-2359; README.md:160; docs/REFERENCE.md:74, :324-326, :358, :364, :480;
+  BRIEF-mishmeret-operator.md:42; BRIEF-mishmeret-architect.md:18; .claude/agents/mishmeret-architect.md:3.
+- R16, every reader of the changed names in code, tests and live docs (`grep -rnE` over mishmeret, tests, .claude,
+  docs, README.md, TUTORIAL.md, LESSONS.md: 107 lines; il/refs.txt).
+  - Each file is in the plan's list except board_server.py:854, whose finishes_at(role, live, events) call does not
+    change.
+  - Two comments are covered by the plan's lines: config.py:124-125 names request_means, and agents-morning.sh:293
+    names keepalive_due.py.
+- R45, `status --still`: the reviewer's word behind it is "keepalive is a good opp. for a session to report to the
+  board that it is still idle" (board.py:158-160, test_board.py:1666). So it goes with the keep-alive. Girsa's
+  tracked files call it nowhere outside its history (`git grep -- --still`, design-study and the status history set
+  aside).
+- R5:
+  - request_waits replaces request_means, one reader.
+  - session_limit is the one helper for due() and finishes_at().
+  - waits.json takes means.json's place and its daily refresh.
+  - No percentile helper exists (`grep -rn "percentile|math.ceil|quantile|statistics."` over mishmeret/ and
+    .claude/skills: none).
+  - board.send() is _send_out's one caller (NIT 1).
+
+## Findings
+
+**MEDIUM 1 - a wait the limit cuts short is not read whole, so once a limit binds the record stops holding the
+role's long waits.** The plan reads a request as request_means does: "a prompt reaching the role after its turn
+ended, neither a KEEPALIVE nor a background task's notice". It reads pi's wait "from the assistant message that ended
+the turn above it".
+- When the watch finishes a role, it types night.finish_exit_command into the role's prompt (agents.sh:324,
+  `type_to`). That is a prompt after the turn ended, so it is a request, and its turn is a working turn.
+  - Counted on the record with request_means' own rule (il/finreq.py): 68 finish commands among Girsa's requests and
+    9 among Mishmeret's.
+  - Their waits sit at the watch's 2-hour limit: mishmeret-operator 120, 120, 149, 121 min; girsa-builder's last two
+    120, 121.
+- So a wait W longer than the limit L is recorded as the finish command's own wait (about L).
+  - Claude Code: a second "wait" from the finish turn's end to the next request is added.
+  - pi: the next request is the first of a new session file. pi_start.py:53 starts `pi` with no continue, so that
+    request has no assistant message above it, and the plan drops its wait. Mishmeret's architect, the one pi role,
+    has 24 requests in 7 files. The plan's pi reading drops 5 waits of 12, 143, 162, 347 and 409 min. Its P95 is 99
+    min against 347 pooled across files (il/piwaits.py).
+- Seen if never fixed: a limit under the cap follows the role's waits down but not up. Each wait above it is written
+  as about the limit itself, so it rises only by the minutes the watch types late. #37's "1 wait in 20, by
+  construction" then stops being true of the role's real waits.
+- Today the effect is small, because the watch's finishes began on 12-08 (il/fixrun.py, P95 as planned against the
+  fix):
+  - girsa-builder 51/51, girsa-verifier 74/73, girsa-ui-steward 131/131, girsa-architect 275/275 min. These reproduce
+    the design's table.
+  - mishmeret-architect 123/347, the cap either way.
+- The fix, both parts together:
+  - (a) a finish command - the config's night.finish_command or night.finish_exit_command, as typed - is neither a
+    request nor a working turn, as a KEEPALIVE is not.
+  - (b) pi's turn ends join the role's pooled turn ends, so a pi request's wait is read as Claude Code's is.
+  - (a) alone would make every pi wait the limit cuts short vanish, so the pi limit could only fall.
+- Tests: a finish at the limit followed by a request in a new session gives one wait, from the last working turn's end,
+  for Claude Code and for pi.
+- Not measured: how fast the limit drifts. That depends on the share of finishes in a role's record over time.
+
+**LOW 1 - Girsa's pin move past this piece needs three things the plan does not name** (its "Not in this piece"
+names only the percentile). The pin notice should carry them.
+- girsa-ui-steward and girsa-architect are on `{"idle": "mean"}` (Girsa's .mishmeret/config.json). The new reader
+  refuses "mean" at load, so they change in the pin's own commit, or every hook refuses the config.
+- Girsa's stand-in tools/keepalive_due.py runs a module the pin no longer has. Girsa's
+  test_every_shim_names_a_module_the_pinned_tree_has_and_the_config_names_every_lanes_role lists it
+  (tests/test_pipeline_logic.py:36795) and asserts the module exists at the pin (:36811). The stand-in and its row go
+  in the same commit, or that test fails at the pin bump's gate.
+- `board.py status --still` is gone (no live caller there).
+
+**LOW 2 - the verifier's brief is made wrong.** notes/BRIEF-mishmeret-verifier.md:18 reads "started with
+mishmeret-builder and finished with it once you are idle with no message unacted". After conditions 9 and 10, the
+verifier is started with the builder once per builder session and finished at its own limit while the builder runs
+(the plan's own first cost). The plan's word list (step 9, Files) lacks the brief. Seen if never fixed: the verifier
+reads at each start that it stays up while the builder runs.
+
+**NOTE 1 - the architect's words come true only at the pin move.** The plan changes .claude/agents/mishmeret-architect.md
+and BRIEF-mishmeret-architect.md:18 to "the smaller of 2 hours and the 95th percentile of its waits". In the same
+commit, its config becomes `{"idle": 7200}`, 2 hours flat, until the operator's pin move adds `"percentile": 95`.
+Say both ("2 hours; from the pin move, ..."), or note the interval.
+
+**NOTE 2 - the `with` start's two edges, named and tested:**
+- a `with` role with no start row of its own (never started) is started with its partner;
+- a partner whose running session has no start row (board_hook's catch drops a row silently) starts nothing.
+
+**NIT 1** - board.send() is _send_out's one caller (board.py:944), and only send() refuses an empty text
+(board.py:941-942). One PING refusal in send(), beside the empty one, covers both. "as they refuse an empty one" is
+true of send() alone.
+**NIT 2** - the refusal names "Board #38". That is Mishmeret's item; in Girsa, #38 is another item. Say "Mishmeret's
+Board #38".
+**NIT 3** - the sessions skill's description (mishmeret-sessions/SKILL.md:3) names "the keep-alive" too, not only
+its paragraph (:22-24). That line is what Claude Code lists to each project's operator.
+**NIT 4** - build the nearest rank in integers, -(-p * n // 100). The design appendix's ceil(p / 100 * n) picks
+another rank at 247 (p, n) pairs over p 50-99 and n 10-3000, none at 90, 95 or 99 (a one-line run).
+
+## At the build
+
+The guard-measure procedure, rule 45 included, as the plan says. R50 too, because a config key is added: a landing
+from a worktree branched before the piece, on a copy. Then the case run: a role finished at its limit and woken
+again, its waits read back.
+
+**Verdict: READY ONCE REVISED** - MEDIUM 1 into the plan (the request and turn rule, and pi's waits pooled), LOW 1
+into the pin notice's list, LOW 2 and the NOTEs and NITs as the builder takes them.
