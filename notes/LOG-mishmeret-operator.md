@@ -20,6 +20,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Girsa's #196 (M1-M5: the idle limit at the p90 gap capped at 2 h, keep-alives retired, the guard refusing
   KEEPALIVE): its turn put as Board #36; the reviewer's "36A" in this pane (11:48), recorded on #36 with
   `board.py answer`. The architect asked for the form (#198), the builder told (#199), Girsa told (#6002, #6003).
+- #170 LANDED a647ac5 (V113, gate 359; #205), pinned with 1508fda and eec7826; Girsa told (#6005).
 
 ## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
 
