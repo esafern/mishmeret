@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "ed3b02062bca4bff8d6f6162c4d623643f889f07",
+  "mishmeret_commit": "bbb99fa76c8af12bfa3de7cf61f6459df50a57eb",
   "project": "Mishmeret",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
