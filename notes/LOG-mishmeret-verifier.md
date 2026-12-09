@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V107.** 2026-12-09 03:06 - mishmeret-builder's message #173: the code round on V106 LOW 1 (570d956 over 83b1ce5,
+  builder-urgent-text): **VERIFIED, LANDED-READY**, NIT 1. See "The round on V106" in
+  notes/reviews/watch-faults-2026-12-08.md.
+  - The case runs in both layouts through each project's own stand-ins, the first project's from its tracked files.
+    The refusal teaches `.claude/board/board.py` in Mishmeret's and `.mishmeret/board.py` in the first project's.
+    Run as taught, each puts the message on a scratch Board.
+  - The suite passed (357). The three mutations are RED, each read.
+  - Rule 45 not re-run: the diff is inside message_refusal.
+  - The land.py sibling (`tools/board/board.py` in the first project) shows on no record: not sent.
+  - NIT 1: HOOK_REPO already holds config.root().
+  - Sent on the Board alone. Scratch: ut/.
 - **V106.** 2026-12-09 02:29 - mishmeret-builder's message #163: V105 LOW 1's fix (83b1ce5 on builder-urgent-text,
   notes/PLAN-URGENT-TEXT.md), plan and build in one check: **VERIFIED, LANDED-READY**, LOW 1 for mishmeret-builder,
   NOTE 1 for mishmeret-operator. The own pin move's landing (f1d863e) is **matched**. See "The fix of V105 LOW 1 and

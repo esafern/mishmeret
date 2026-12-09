@@ -417,3 +417,40 @@ One check of the plan (notes/PLAN-URGENT-TEXT.md) and the build together, as #16
 **Verdict on the fix: VERIFIED, LANDED-READY**, plan and build together. LOW 1 is to be answered before the first
 project's pin moves past the watch faults, and NOTE 1 goes into the operator's notice to girsa-operator. A code round
 on LOW 1 comes back here once.
+
+## The round on V106 (message #173: 570d956 over 83b1ce5), its once-back
+
+- The round, over 83b1ce5. role_guard.py +5 -2: the refusal names `.mishmeret/board.py` where `config.root()` holds
+  it, else `.claude/board/board.py`. test_guard.py +5: the SendMessage test adds a `.mishmeret/board.py` to its
+  project and asserts the whole taught command. Three mutation rows (the file has 47). The plan's Rounds. Net code
+  +3, tests +5.
+- THE CASE, both layouts, through each project's real stand-ins (ut/case2.sh). A scratch checkout's
+  `.pins/570d956...` runs the code; rings.txt is fresh in each state_dir; each has a scratch Board.
+  - Mishmeret's layout (a `git archive` of 570d956): with MISHMERET_AS unset and `agents.sh`, the refusal teaches
+    `` `python3 .claude/board/board.py send --role mishmeret-verifier ...` ``. Run as taught: rc 0, a message row.
+  - The first project's layout: its tracked .mishmeret/ and .claude/hooks/ (`git archive HEAD` there, read only),
+    config pinned to 570d956. Both cases teach `` `python3 .mishmeret/board.py send --role girsa-builder ...` ``. Run
+    as taught, with no session role set (this session's CLAUDE_CODE_AGENT makes board.py refuse another role):
+    rc 0, "message #1 to girsa-verifier kept on the Board", the row's role girsa-builder.
+  - Both live board.jsonl files kept their sizes.
+- The suite at 570d956, on the clone: 357 passed, rc 0. The round adds asserts to an existing test, so the count holds.
+- The mutations (mutate3.py over test_guard.py; baseline 63 passed). Each is RED in
+  test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone, re-run and read:
+  - u160-stand-in-by-place: the text holds `python3 agents.sh send`.
+  - v106-layout and v106-exists: the text holds `python3 .claude/board/board.py send` where the layout's
+    `.mishmeret/board.py` is asserted.
+- Rule 45 not re-run. The round's code diff is inside message_refusal, which only SendMessage reaches. 83b1ce5's run
+  gave 0/0/0.
+- R16, the layouts. setup_project.py writes no Board stand-in for a new project (570d956:mishmeret/setup_project.py:
+  107-110, every file it writes), so the two layouts on record are the ones in use; a project with neither gets
+  `.claude/board/board.py`.
+  - The sibling: land.py names the Board beside its own stand-in (land.py:128-130), and the first project's is
+    tools/land.py, so there its hint would read `tools/board/board.py`. `grep -r` over every transcript in
+    ~/.claude/projects finds that text only in this session's own commands. The corner hint appears as
+    `.claude/board/board.py` (102) and bare `board.py` (16), all in Mishmeret's. No case: not sent (R1).
+- **NIT 1** (no round needed): `HOOK_REPO = config.root()` (role_guard.py:523) already holds the root the new line
+  computes again (R5).
+- The escape record of V105 LOW 1 (above): the fix is 81eef35 with this round's 570d956. Its landing commit is added
+  when it lands.
+
+**Verdict on the round: VERIFIED, LANDED-READY.** NIT 1 asks nothing.
