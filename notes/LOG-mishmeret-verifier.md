@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V118.** 2026-12-09 20:28 - mishmeret-operator's message #224: the own pin move to cb2ab28 (122789f) is
+  **matched** whole: patch-id f659fea88ca3 = 391e987's; the Board's server started 20:27:25, /api/board 200; the
+  move's worktree and branch are gone. Nothing sent.
 - **V117.** 2026-12-09 20:14 - mishmeret-operator's message #220: Mishmeret's own pin 5586679 -> cb2ab28
   (operator-ownpin-cb2ab28 391e987), on the reviewer's "move pin when ready": **READY TO LAND**. See "The own pin
   move to cb2ab28" in notes/reviews/pi-posttool-2026-12-09.md.

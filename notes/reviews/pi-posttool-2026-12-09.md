@@ -87,3 +87,9 @@ NOTE 1: the Board server runs the old pin until it is restarted, as #220 plans. 
 running at the landing keeps 5586679's pi_guard.ts until its next start, which loads cb2ab28's.
 
 **Verdict on the move: READY TO LAND.** Its landing is matched when reported.
+
+THE MOVE'S LANDING, matched (message #224, read 20:28):
+- 122789f is on main, and its patch-id equals 391e987's (f659fea88ca3). Main's config pins cb2ab28.
+- Mishmeret's Board server (`.claude/board/board_server.py` in ~/work/mishmeret, ps) started 20:27:25, after the
+  move; /api/board answers 200.
+- The move's worktree and branch are gone.

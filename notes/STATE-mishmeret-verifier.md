@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V117 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V118 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -29,11 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). #68, #70 and #74
-   landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): LOW 1, #79, #81,
-   #86, #83, #96, #66 (V70-V96), the watch faults (V93-V105), the pin
-   move to bbb99fa (V106), the urgent-text fix (V106-V108), the own pin move to 1ab848e (417b285, V108, V110), #102 (V109-V112), the own pin move to
-   5586679 (e10fdad, V114), #170 (a647ac5, V113, V115). The own pin move to cb2ab28 (391e987): READY TO LAND (V117); its landing
-   to match.
+   landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): V70-V118,
+   through #170 (a647ac5) and the own pin move to cb2ab28 (122789f, V118).
    #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md): plan READY ONCE REVISED (V115); revision fe5d549 read
    (V116): MEDIUM 1's finish rule matches no record's form. At the build: that rule and its tests on the real forms,
    guard-measure, rule 45, R50, the case.
