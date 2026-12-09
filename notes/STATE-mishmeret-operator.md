@@ -17,14 +17,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns)
 
-1. THE WATCH FAULTS (#117, #123-#126; plan V100): the build 40ace4f VERIFIED (V103), LANDED-READY once LOW 1-2's
-   round returns to the verifier. AT ITS LANDING, AT ONCE, on the reviewer's "Yes, move at landing" (2026-12-09):
-   pin it, move Mishmeret's own pin to it (one commit, whatever config the landing names; the verifier's check; the
-   Board restarted) - the briefs say "Board only, the watch rings" while the pinned watch rings no Claude Code role
-   (V103 NOTE 4). Then read the README and docs/REFERENCE.md whole (the builder brings In progress, Messages between
-   roles and Each session's record, #141) and fix the rest. GIRSA'S NOTICE then: the SendMessage rule (URGENT: only,
-   the keep-alive from the operator in one line of at most 200 characters - 8 of Girsa's are longer, V103 NOTE 2),
-   the briefs' SENDING lines, every message rung by the watch (Girsa's is off).
+1. THE WATCH FAULTS LANDED 4919cc80..82434436 (V103, V104; the builder's #158), pinned. THE OWN PIN MOVE to bbb99fa,
+   on the reviewer's "Yes, move at landing": 59a10c3 on own-pin-bbb99fa (~/work/mishmeret-ownpin-bbb99fa), at the
+   verifier (#159). On its READY: land, restart the Board, GIRSA'S NOTICE - the #158 item 2 list (SENDING paragraph,
+   the scaffold, keep-alive at most 200 characters with 8 of Girsa's longer, #117's links). The README and reference
+   read whole: dc3d3b2, and the architect's /new words (#152). A FAULT to the builder (#160): the [urgent-only]
+   refusal names `agents.sh send` in a session agents.sh started (MISHMERET_AS, role_guard.py:2348).
 2. #102, land.py's gate Python from the config and a hold it did not take left alone.
 3. The A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an interpreter heredoc
    writing a tracked file (#142).
@@ -33,9 +31,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 6. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
   guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. A Claude
-  Code hooks bridge for pi, published from Mishmeret's tree: at the architect first (#150, #151 - nothing to
-  upstream). Pi session files: no cleanup.
-- Branches left: builder-downloads (#66, landed), builder-no-tmux (HELD), builder-watch-faults (building).
+  Code hooks bridge for pi: the architect's answer, NOT TO BUILD (#152; notes/design/pi-package-2026-12-09.md,
+  ffac782) - for the reviewer. Pi session files: no cleanup.
+- Branches left: builder-downloads (#66, landed), builder-no-tmux (HELD), builder-watch-faults (landed),
+  own-pin-bbb99fa.
 - Pins: a new head pinned at once; a prune keeps those a tree names, the heads past origin, those in notices.
 
 ## Done this session (2026-12-09)
