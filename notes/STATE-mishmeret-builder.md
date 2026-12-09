@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main c244ca0)
+## Built, on main (main 5586679)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -14,7 +14,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
   Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots; the keep-alive's pass.
 - #160 / V105 LOW 1, the refusal's taught command (the stand-in by its place, by layout): LANDED 6a6c34b6..c244ca0e
-  (V106, round V107; M54). Until the pin moves to it, each refusal teaches role_guard.py send, which loses the message.
+  (V106, round V107; M54). Pinned at 1ab848e (417b285).
+- #102 the gate on the project's `python`, a hand hold kept: LANDED 7fd9dc4b..5586679d (V109, V111; M55). Girsa
+  takes it at its pin move; its config already names venv/bin/python.
 
 ## In flight
 
@@ -22,15 +24,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. #102: land.py's gate takes the project's Python from the config; land.py leaves a hold it did not take, and its
-   output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
-2. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
+1. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
    `worktree remove --force` of a pin pass for a non-operator; #142, an interpreter's inline write to a
    tracked file, as [in-place]; #178, pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr (the
    architect's #170: append its stderr to the tool result, a test red without it).
-3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
-4. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
-5. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A). Then the push skills (#31), the `#item-N` links (#14),
+2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
+3. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
+4. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at land.py's project_python()). Then the push skills (#31), the `#item-N` links (#14),
    #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board

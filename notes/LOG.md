@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M55. **[2026-12-09, #102 (notes/PLAN-GATE-PYTHON.md); #178, #181, #185]**
+    * The reviewer's "go" (11:00). Plan V109 READY: NOTE 1 (keep this session's hold alone, not a gone session's),
+      NOTE 2 (do not take a kept hold again: its why stays), the lane check out. Built: project_python() from the
+      main clone, own_hold(). 9 rows RED (g4 GREEN first: the tests' placeholder config names `python`). Suite 359.
+      V111 VERIFIED, no finding: the first project's red reproduced at its own pin, green at the build.
+      LANDED 7fd9dc4b..5586679d, gate 359 - the landing itself ran the pinned land.py, so its first line still
+      printed the hand-caller hint.
+    * #178 (the architect's pi_guard.ts PostToolUse exit 2) into the A12 guard gaps; the pi package dropped (the
+      reviewer's "Yes, drop it").
+
 M54. **[2026-12-09, #160 and V105 LOW 1 (notes/PLAN-URGENT-TEXT.md); #165, #168]**
     * FOUND after the landing (the operator probing the pin move; the verifier's V105): the [urgent-only] refusal
       named its command from MISHMERET_AS, which a hook inherits - the shim's own stand-in in every session, so
