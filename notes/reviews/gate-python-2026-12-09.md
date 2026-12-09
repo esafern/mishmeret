@@ -78,3 +78,53 @@ only, gp/case.py and the elided commands).
 - The plan's mutation rows, each read by its failing test.
 
 **Verdict: READY**, with NOTE 1 and NOTE 2 taken in the build (NOTE 1 with its test) and the QUESTION answered out.
+
+## The build at its final commit (message #188: da8e858 on builder-gate-python), checked once
+
+- The build over main 349b3d4. land.py +37 -4: `own_hold`, `project_python`, run_pytest's interpreter, `_held`'s kept
+  hold and its own line. test_check.py +47, test_guard.py +49, 9 mutation rows. The landing skill, docs/REFERENCE.md's
+  `python` row, the plan's As built and Rounds. Net code 33 lines.
+- Read against V109.
+  - NOTE 1 taken: `own_hold` is the hold's role and its session (`board._session()`'s, or none).
+  - NOTE 2 taken: a kept hold is not taken again.
+  - `holder()` is board.held(), as asked; nothing added to board.py.
+  - `project_python()` reads the config through config.load(), which reads the file once per process (config.py:
+    222-233); land.py loads it at import (:54). A landing's rebase cannot change it mid-run.
+- The suite at da8e858, on a clone: 359 passed, rc 0.
+- The builder's mutations, re-run with its own command (guard-measure's mutate.py; baseline passed): all 9 RED.
+  - The E lines read: g1 the gate's Python; g2 refused for the worktree's own path; g3 did not raise; g4 KeyError
+    `python`; h3 did not raise; h4 the hand hint printed; h5 land.py's line lost.
+  - h1 and h2 are RED in test_land_keeps_a_hold_the_role_took_by_hand_and_says_its_own_line. h2, re-run on its own
+    copy (mutate3.py), leaves "a gone session's" hold held after the step: NOTE 1's fault.
+- THE CASE, first half (gb2/case.sh, case-d.sh): an APFS copy of the first project's main clone (`cp -c -R`, as its
+  frozen gate copies it). Each run is `python3 tools/land.py gate` with the PATH's python3, Homebrew's 3.15 with no
+  pytest, as on the record.
+  - A, at its own pin 93798aa: rc 1, "python3.15: No module named pytest" - the record's red, reproduced.
+  - B, the build named by MISHMERET_TREE: the gate ran under venv/bin/python (2250 passed). One red:
+    tests/test_pipeline_logic.py::test_the_mishmeret_shim_runs_the_pinned_module_and_says_what_is_missing. Alone in
+    the copy it passes with no MISHMERET_TREE and fails with the probe's, so the probe's variable caused it, not the
+    build. (That test pops MISHMERET_TREE in one helper and still fails under it: the first project's own.)
+  - C, the copy's config naming `venv/bin/no-such-python`: rc 2, refused before the gate, naming the path.
+  - D, as a pin bump would run it: the copy's config pinned to da8e858, its shim pointed at a scratch checkout's
+    `.pins/da8e858...` (MISHMERET_DIR), no MISHMERET_TREE. rc 0, "exit 0: 2251 passed, 16 xfailed". The red of the
+    case is gone, from the Python that went red.
+  - The live Boards' new rows in the window were other roles' (the operators', girsa-architect's), none this
+    session's. The first project's main clone stayed clean.
+- THE CASE, second half (gb2/hold.sh). R29 keeps this role from the hold's own entries: Mishmeret's lane check gives
+  code commits and code landings, the only ones that hold, to the builder and the operator. So `_held` ran as land.py
+  calls it, in its own process each time, as this session, on a scratch Board, with the hold and release by hand
+  through the build's `board.py`:
+  - a hand hold, then a passing step and a failing one: "main already held by mishmeret-verifier by hand - kept after
+    'a probe landing': release it yourself when done". The hold and its why ("by hand: a probe") stand after both.
+  - the role's release by hand: "main released", rc 0. This is the step that failed in the case.
+  - no hold: "main held by mishmeret-verifier - land.py releases it", then "main released".
+  - a gone session's hold (a row appended: another session, its pid not running): "taken over from session
+    gone-000, whose process is gone - land.py releases it", then released.
+  - The live board.jsonl kept its size.
+- Not run here: `land.py gate --tree <a copy>` from another tree (its Python comes from the config's root, never from
+  `--tree`: run_gate passes the tree alone), and a landing from a worktree with no venv, which the build's test makes
+  with a real `git worktree add` (test_check.py:93). Rule 45: no guard change.
+- R54: net code 33 lines. R5's helpers tried: board.held and board._session (used), config.expand, config.main_clone
+  and config.load (used), check.run_to_log (unchanged). Each was found and used; nothing new duplicates them.
+
+**Verdict on the build: VERIFIED, LANDED-READY.** No finding. Its landing is matched when reported.

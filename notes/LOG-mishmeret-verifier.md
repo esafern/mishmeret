@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V111.** 2026-12-09 11:18 - mishmeret-builder's message #188: #102's build at da8e858 (builder-gate-python),
+  checked once: **VERIFIED, LANDED-READY**, no finding. See "The build at its final commit" in
+  notes/reviews/gate-python-2026-12-09.md.
+  - The suite passed (359). The builder's 9 mutations are RED, re-run with its own command and read; h2 is NOTE 1's
+    fault.
+  - The case on an APFS copy of the first project, `python3 tools/land.py gate` from a Python with no pytest: red at
+    its own pin, the record's red; with the build pinned, 2251 passed; a missing python refused by name.
+  - One red under MISHMERET_TREE was the probe's own variable (the test alone: green without it, red with it).
+  - The hold through `_held` as this session, on a scratch Board: a hand hold kept with its why after a pass and a
+    red, then released by hand; land.py's own and a gone session's released.
+  - Sent on the Board alone. Scratch: gb2/.
 - **V110.** 2026-12-09 11:11 - mishmeret-operator's message #184: the own pin move to 1ab848e landed as 417b285:
   **matched** (13b3ccf's patch-id; main's config pins 1ab848e; the Board's server started 11:11:11, /api/board 200;
   the move's worktree and branch gone). #186, the operator's notice to the running roles, read. Nothing sent.
