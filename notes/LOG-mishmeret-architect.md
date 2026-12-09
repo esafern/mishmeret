@@ -43,6 +43,8 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
       plan rightly waits for the pin move, since the pinned config.py refuses an unknown key. The answer is corrected,
       and the correction is sent. The plan's word list (its step 9) lacks this role's agent file and brief, so that
       addition stands.
+    * LANDED a2455eb. SENT the correction as #211 to mishmeret-builder and #212 to mishmeret-operator. The corner
+      waits; nothing is asked of this role.
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151

@@ -23,7 +23,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     made exact. A start row with no limit takes the role's limit.
   - Added after the answers: mishmeret-architect's config entry leaves "mean", `{"idle": 7200}` with the piece and
     `percentile` at the pin move (the builder's plan has it so); this role's agent file (:3) and brief (:18) join
-    condition 12's words, which the plan's step 9 lacks. The builder changes them. Sent #209, #210, and a correction.
+    condition 12's words, which the plan's step 9 lacks. The builder changes them. Sent #209 and #210; the correction #211 and #212 (a2455eb).
 - Answered 2026-12-09: notes/design/pi-package-2026-12-09.md (A14; #150, #151, sent as #152 and #170): not to build,
   and not pi-code instead. Its defect (a PostToolUse exit 2 dropped under pi) landed a647ac5.
 - The design answers in force: idle-limit-2026-12-09.md (1-12), pi-package-2026-12-09.md (1-4), watch-faults-2026-12-08.md (1-11),
