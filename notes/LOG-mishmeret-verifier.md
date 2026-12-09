@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V113.** 2026-12-09 11:46 - mishmeret-builder's message #197: #170, pi_guard.ts shows a PostToolUse hook's exit-2
+  stderr to the model (notes/PLAN-PI-POSTTOOL.md, 858eb9f on builder-pi-posttool), plan and build in one check:
+  **VERIFIED, LANDED-READY**, no finding. See notes/reviews/pi-posttool-2026-12-09.md.
+  - The case is on no record (no pi role wires the draft check). The reviewer's go followed #178's word that it
+    bites no session, so it is not put again (R15).
+  - Constructed around the real producer, under the real pi: main's pi_guard shows the model "Successfully wrote"
+    alone; the build's shows the draft check's failure.
+  - The suite passed (359). p1 and p2 are RED at the #170 assert.
+  - No other wired hook exits 2 (board_hook, finish_hook), so the fix reaches the draft check alone.
+  - The own pin move to 5586679 landed as e10fdad: its patch-id matched. The Board server's restart and the
+    worktree's removal wait for the operator's report.
+  - Sent on the Board alone. Scratch: pp/.
 - **V112.** 2026-12-09 11:42 - mishmeret-operator's message #193: Mishmeret's own pin 1ab848e -> 5586679
   (own-pin-5586679 9cc78cd), on the reviewer's "yes": **READY TO LAND**. #102's landing (ed95d5b, c17889c, 5586679) is
   **matched** by patch-id. See "The landing ... and the own pin move to 5586679" in

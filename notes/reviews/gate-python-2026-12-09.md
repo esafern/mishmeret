@@ -161,3 +161,7 @@ on main da1e220.
   plans.
 
 **Verdict on the move: READY TO LAND.** Its landing (one config line) is matched when reported.
+
+THE MOVE'S LANDING, matched in part (11:50, before the operator's report): e10fdad is on main, its patch-id equal to
+9cc78cd's (b1b8a16c2350), and main's config pins 5586679. Not yet seen: the Board server's restart (still the one
+started 11:11:11) and the move's worktree and branch removed.
