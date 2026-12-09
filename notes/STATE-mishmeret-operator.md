@@ -31,7 +31,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    idle-limit-2026-12-09.md (a2455eb); the reviewer answered Board #37 A (the waits at 95) and #38 A (keep-alives
    removed). The builder's plan notes/PLAN-IDLE-LIMIT.md (234d325) is with the verifier (#208). Girsa told
    (#6002, #6003, #6006); tell it the commit at the landing. At the own pin move past it: mishmeret-architect's
-   `"percentile": 95` goes into .claude/mishmeret.json (the piece puts `{"idle": 7200}`; #212).
+   `"percentile": 95` goes into .claude/mishmeret.json (the piece puts `{"idle": 7200}`; #212). The plan: READY
+   ONCE REVISED (V115, dfad949). Girsa's notice at the landing carries V115's LOW 1 (#216): girsa-ui-steward and
+   girsa-architect lose "mean" in the pin's own commit (the new reader refuses it at load), and tools/keepalive_due.py
+   goes with its row in Girsa's tests/test_pipeline_logic.py:36795 (its assert at :36811 fails the gate otherwise).
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).

@@ -20,6 +20,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #39 answered A (Push) on the Board (seen 19:41). Main had moved to 8250901 (47e6b10, the architect's notes, between):
   rescanned origin/main..8250901 with its 20 messages - PASS, 19 paths, a fast-forward; pushed 5586679..8250901 by
   the sha, read back by fetch. 47e6b10 pinned.
+- #216 (mishmeret-verifier, a copy): #199's plan READY ONCE REVISED (V115, dfad949, pinned). Its LOW 1, for Girsa's
+  notice at the landing (the two roles' "mean", tools/keepalive_due.py's test row), is in the state's queue item 1.
 
 ## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
 
