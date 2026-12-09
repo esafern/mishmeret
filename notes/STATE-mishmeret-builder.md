@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 8243443)
+## Built, on main (main c244ca0)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -12,8 +12,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   into each project's config IN the pin-move commit (an older config.py refuses it): told mishmeret-operator (#120),
   with Girsa's notice; V94 NOTE 2 checked at that move.
 - The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
-  Its pin move follows at once (V103 NOTE 4: until then the briefs say the watch rings, the pinned watch rings pi
-  alone). Open: the two history-link clicks; girsa-ui-steward's shots; the keep-alive's pass (V100 NOTE A).
+  Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots; the keep-alive's pass.
+- #160 / V105 LOW 1, the refusal's taught command (the stand-in by its place, by layout): LANDED 6a6c34b6..c244ca0e
+  (V106, round V107; M54). Until the pin moves to it, each refusal teaches role_guard.py send, which loses the message.
 
 ## In flight
 

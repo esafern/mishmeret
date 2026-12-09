@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M54. **[2026-12-09, #160 and V105 LOW 1 (notes/PLAN-URGENT-TEXT.md); #165, #168]**
+    * FOUND after the landing (the operator probing the pin move; the verifier's V105): the [urgent-only] refusal
+      named its command from MISHMERET_AS, which a hook inherits - the shim's own stand-in in every session, so
+      "python3 .claude/hooks/role_guard.py send", which exits 0 and writes nothing. No test set the variable; the
+      verifier's probe called role_guard.py without the shim. Seen live here: the guard refused my two copies with it.
+    * Fixed: the Board's stand-in by its place; V106 LOW 1, by the project's layout (.mishmeret/board.py in the first
+      project). u160, v106-layout, v106-exists RED; suite 357. Plan and build checked once together (a one-line fix).
+      V107 VERIFIED, LANDED-READY; LANDED 6a6c34b6..c244ca0e, gate 357.
+    * The pin to it is the operator's next; until then each refusal teaches the wrong command (#165 told every role).
+
 M53. **[2026-12-09, the watch faults (notes/PLAN-WATCH-FAULTS.md; #105, #117, #123-#126); #138, #140, #142]**
     * The plan: V98 READY ONCE REVISED, V100 READY. Built: W1-W3, L1-L4, F1-F3, the ring for every message and the
       guard's [urgent-only] SendMessage rule (#124), the briefs' and skills' SENDING words (#125).
