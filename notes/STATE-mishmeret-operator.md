@@ -13,11 +13,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   Girsa told (#6005; nothing for it, no pi role). The own pin stays 5586679 until the reviewer says.
 - origin main 5586679 (the reviewer's "push 170 go", 2026-12-09 11:22; scan PASS, 15 paths, the 10 messages too;
   read back by fetch). A push is by the scanned sha; it passes Claude Code's permission check on "push" typed or
-  answered in this pane, not on a Board answer. The range scan reads no message: pass them in MISHMERET_COMMIT_MESSAGE.
+  answered in this pane, not on a Board answer. The scan's command is in the brief (THE PUSH).
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
   the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim
   test failing under MISHMERET_TREE, V111).
-  Girsa's Board #389 asks the reviewer to turn on on_call and its watch. To Girsa: `board.py send --to Girsa/<role>`.
+  Girsa's Board #389 asks the reviewer to turn on on_call and its watch. To Girsa: `board.py send --to Girsa/<role>`;
+  Girsa's own Board command is `.mishmeret/board.py` (not tools/).
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; norm-operator and norm-builder (pi) run;
   its Board (~/work/norm-board, port 8452) is board.py only - no page (#123) and no watch (no sessions part).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call: Board messages only. `bash agents.sh ROLE` from this pane is refused.
@@ -26,8 +27,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## The builder's queue (the reviewer's turns)
 
 1. Girsa's idle-exit rule (#196: M1 the p90 limit capped at 2 h, M2 keepalive_due retired, M3 the guard refusing
-   KEEPALIVE, M4 `with` once per partner start, M5 tests; Board #36 A). The architect's form asked (#198), the
-   builder told (#199), Girsa told (#6002, #6003). Whether Mishmeret's own roles drop keep-alives: asked at landing.
+   KEEPALIVE, M4 `with` once per partner start, M5 tests; Board #36 A). The architect's form: notes/design/
+   idle-limit-2026-12-09.md (8a8e74f, #206); the builder plans after the reviewer answers the architect's Board #37
+   (the percentile of the waits, at 95, or of the gaps) and #38 (keep-alives removed whole, or a switch). Girsa told
+   (#6002, #6003); tell it the commit at the landing.
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
@@ -52,7 +55,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Next
 
-1. At each landing: the new head's pin at once; girsa-operator told what it brings.
-2. A push on the reviewer's word: scan, then by the scanned sha.
-3. With the reviewer: the turns above; a push past 5586679 (the own pin move e10fdad, #170 a647ac5);
-   the own pin past a647ac5.
+1. First: the start reads; `git rev-list --count origin/main..main` (12 at the finish, 14:06); the inbox.
+2. At each landing: the new head's pin at once; girsa-operator told what it brings.
+3. WAITING ON THE REVIEWER: a push past 5586679 (the own pin move e10fdad, #170 a647ac5, notes; blocks nothing
+   here - the pins are local - only the public repository lags); the own pin past a647ac5 (changes nothing for
+   Mishmeret's roles: no hook here exits 2 under pi, #205); the architect's Board #37 and #38 (block the builder's
+   plan for Girsa's idle rule).
+
+The session is ready to clear and exit.

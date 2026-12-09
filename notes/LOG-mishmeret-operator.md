@@ -21,6 +21,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   KEEPALIVE): its turn put as Board #36; the reviewer's "36A" in this pane (11:48), recorded on #36 with
   `board.py answer`. The architect asked for the form (#198), the builder told (#199), Girsa told (#6002, #6003).
 - #170 LANDED a647ac5 (V113, gate 359; #205), pinned with 1508fda and eec7826; Girsa told (#6005).
+- The architect's answer to #198 (#206): notes/design/idle-limit-2026-12-09.md (8a8e74f), conditions 1-12; Board
+  #37 (the percentile of the finish clock's waits, at 95, or of the gaps between requests) and #38 (keep-alives
+  removed whole or a per-project switch) wait on the reviewer; the builder plans after them.
+- The pointer sent to girsa-operator with #6001 named `tools/board.py`, which Girsa lacks; its Board command is
+  `.mishmeret/board.py`. Corrected by SendMessage at the finish. LESSON: a path in another project is `ls`-ed before
+  it is named.
+- The reviewer's words this session, in order: "push 170 go" (done: #102's landing pushed, #170 next); "kill that bg
+  session" (done); "yes" to the own pin past 5586679 (done, V114 matched whole); "expl ... summary" and "explain the
+  terminology" (answered in the pane); "36A" (recorded on #36, handed over); /finish-and-exit.
+- FINISH (14:06): inbox 0 open; no background task running; the Board's server 51092 runs pin 5586679, restarted
+  after the move; main 12 past origin (not fetched since 11:38's push). The brief's push rule now names the scan.
+  Scratchpad: only message drafts, each on the Board - disposable. No file of an earlier day was listed disposable.
 
 ## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
 
