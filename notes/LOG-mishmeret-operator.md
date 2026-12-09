@@ -22,6 +22,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the sha, read back by fetch. 47e6b10 pinned.
 - #216 (mishmeret-verifier, a copy): #199's plan READY ONCE REVISED (V115, dfad949, pinned). Its LOW 1, for Girsa's
   notice at the landing (the two roles' "mean", tools/keepalive_due.py's test row), is in the state's queue item 1.
+- #219 (the verifier, a copy): the plan's revision fe5d549 read (V116, cb2ab28, pinned); MEDIUM 1's finish rule is
+  corrected in the build. Nothing for this role.
+- The reviewer (20:12, in this pane): "move pin when ready". 391e987 in ~/work/mishmeret-ownpin-cb2ab28 (branch
+  operator-ownpin-cb2ab28): mishmeret_commit 5586679 -> cb2ab28; the code between is pi_guard.ts alone; config.load
+  rc 0, --tools rc 0. The first sha written there was typed, not copied, and wrong; caught by `git rev-parse` before
+  any check and corrected. To the verifier as #220.
+- The reviewer's friend (Windows, visitor mode): four questions answered for the reviewer to relay (Remove-Item,
+  nothing starts on its own, demo.py and the tests, VS Code's M is "differs from the last commit").
 
 ## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
 

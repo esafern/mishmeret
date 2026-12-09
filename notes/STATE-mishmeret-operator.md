@@ -61,7 +61,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. First: the start reads; `git rev-list --count origin/main..main` (0 after #39's push of 8250901); the inbox.
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. WAITING ON THE REVIEWER: the own pin past a647ac5 (not asked on the Board; changes nothing for Mishmeret's
-   roles: no hook here exits 2 under pi, #205).
+3. THE OWN PIN 5586679 -> cb2ab28 (the reviewer's "move pin when ready", 20:12): 391e987 in
+   ~/work/mishmeret-ownpin-cb2ab28, with the verifier (#220). On READY TO LAND: land.py land, the Board's server
+   restarted, the roles told; the worktree and branch removed.
 
 The session is ready to clear and exit.
