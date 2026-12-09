@@ -456,8 +456,9 @@ the end; `role_sessions.running()` reads it beside `claude agents`, taking only 
 file was written, so the Board, the page, the watch and the night run see a pi role as they see any other. Nothing is
 typed into a pi role's pane: a script writes a request (`close`, or a command) to `<role>.request`, one at a time, and
 the extension answers it once - sent when the session is idle with an empty editor, else busy, words or stale -
-and the script acts on that answer as on words in Claude Code's prompt. A clear is a close and a fresh start: pi's
-`/new` cannot be sent from a script (measured). A running, idle role is told of each Board message or answer to it by
+and the script acts on that answer as on words in Claude Code's prompt. A clear is a close and a fresh start, by
+choice: `/new` sent from the extension reaches the model as text, and a new session through the extension's
+`newSession()` was measured but not taken. A running, idle role is told of each Board message or answer to it by
 the watch's ring, once, in words that name the watch, never the reviewer, whatever runs either end (Messages between
 roles, above). `claude update` runs only when some role is run by Claude Code.
 
