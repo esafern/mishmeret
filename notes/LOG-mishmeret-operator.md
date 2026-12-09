@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
+
+- The reviewer's "push 170 go" (11:22) read two ways; asked, answered "102 is landing now". Taken as: push #102's
+  landing, and #170 next. #102 LANDED 5586679 (V111; hold 11:31:12 to 11:38:24), pinned; scan PASS (15 paths, 10
+  commits' messages passed in MISHMERET_COMMIT_MESSAGE - `--range` alone reads none); pushed 1ab848e..5586679, read
+  back by fetch. #192 to mishmeret-builder: #170 first of the A12 gaps. Girsa #6001 (5586679 or later; V111's note on
+  its shim test under MISHMERET_TREE), with a SendMessage pointer naming `tools/board.py`, a path not checked.
+- A second "mishmeret-operator" in ListAgents (bg, idle): pid 80602, a `--fork-session --resume` of the last operator
+  session (bd773f96), spawned 11:16:20 by a Claude Code daemon for pid 84096, gone. Stopped on the reviewer's "kill
+  that bg session"; the daemon (80261) and its spare left.
+
 ## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
 
 - Started by `bash agents.sh` (the operator alone is `morning: true`; no watch start in next.log). Inbox 0.
