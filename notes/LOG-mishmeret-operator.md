@@ -13,6 +13,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   {"idle": 7200, "percentile": 95}, girsa-operator unchanged; the commit at the landing. `.mishmeret/board.py`
   `ls`-ed in Girsa's clone before naming it. #209 and #212 done.
 - The 7-day budget window at 82% (the hook's line, 19:33), said to the reviewer.
+- The push was never put on the Board (no open item): fetched (origin 5586679), scanned origin/main..ec5e5f7 with
+  the 18 messages - PASS, 19 paths - and asked as Board #39, waited on in the background. The brief's scan line passed
+  the messages' text as MISHMERET_COMMIT_MESSAGE; lane_check.py opens it as a file (OSError, name too long). The brief
+  now says a file (ec5e5f7). The normalizer: no PostToolUse hook in its settings, so #170 brings it nothing.
 
 ## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
 

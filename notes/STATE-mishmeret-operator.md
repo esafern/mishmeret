@@ -58,7 +58,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. First: the start reads; `git rev-list --count origin/main..main` (14 at 19:33, main a2455eb, pinned); the inbox.
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. WAITING ON THE REVIEWER: a push past 5586679 (the own pin move e10fdad, #170 a647ac5, notes; blocks nothing
+3. WAITING ON THE REVIEWER: Board #39, a push 5586679..ec5e5f7 (scan PASS; the own pin move e10fdad, #170 a647ac5, notes; blocks nothing
    here - the pins are local - only the public repository lags); the own pin past a647ac5 (changes nothing for
    Mishmeret's roles: no hook here exits 2 under pi, #205).
 
