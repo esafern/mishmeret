@@ -11,9 +11,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
   Girsa told (#6005; nothing for it, no pi role). The own pin stays 5586679 until the reviewer says.
-- origin main 5586679 (the reviewer's "push 170 go", 2026-12-09 11:22; scan PASS, 15 paths, the 10 messages too;
-  read back by fetch). A push is by the scanned sha; it passes Claude Code's permission check on "push" typed or
-  answered in this pane, not on a Board answer. The scan's command is in the brief (THE PUSH).
+- origin main 8250901 (Board #39 A; scan PASS, 19 paths, the 20 messages from a file; read back by fetch). A push
+  is by the scanned sha; on #39's Board answer it passed Claude Code's permission check (O10). The scan's command is
+  in the brief (THE PUSH).
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
   the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim
   test failing under MISHMERET_TREE, V111).
@@ -52,14 +52,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   (dc3d3b2, the /new sentence). The refusal's fix (c244ca0) landed overnight; pushed at 1ab848e; the own pin moved
   to it (417b285, V108). #102 landed 5586679 and pushed with it (O09); the own pin
   moved to it (e10fdad, V112). A stray background fork of the last operator
-  session (pid 80602) stopped on the reviewer's word.
+  session (pid 80602) stopped on the reviewer's word. O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39).
 
 ## Next
 
-1. First: the start reads; `git rev-list --count origin/main..main` (14 at 19:33, main a2455eb, pinned); the inbox.
+1. First: the start reads; `git rev-list --count origin/main..main` (0 after #39's push of 8250901); the inbox.
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. WAITING ON THE REVIEWER: Board #39, a push 5586679..ec5e5f7 (scan PASS; the own pin move e10fdad, #170 a647ac5, notes; blocks nothing
-   here - the pins are local - only the public repository lags); the own pin past a647ac5 (changes nothing for
-   Mishmeret's roles: no hook here exits 2 under pi, #205).
+3. WAITING ON THE REVIEWER: the own pin past a647ac5 (not asked on the Board; changes nothing for Mishmeret's
+   roles: no hook here exits 2 under pi, #205).
 
 The session is ready to clear and exit.
