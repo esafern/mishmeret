@@ -2345,8 +2345,8 @@ def message_refusal(role, tool_input):
     text = text if isinstance(text, str) else ""
     if to in _other_projects_roles():
         return None
-    send = (f"`python3 {os.environ.get('MISHMERET_AS', '.claude/board/board.py')} send --role {role} --to <role> "
-            "--text-file F`")
+    # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own (#160)
+    send = f"`python3 .claude/board/board.py send --role {role} --to <role> --text-file F`"
     import role_usage
     if role == OPERATOR and role_usage.PING.match(text):
         if "\n" not in text.strip() and len(text) <= KEEPALIVE_MAX:

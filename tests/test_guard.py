@@ -2488,6 +2488,7 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     rings = tmp_path / "a" / project_config(tmp_path)["state_dir"] / "rings.txt"
     env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
     env["MISHMERET_CONFIG"] = cfg
+    env["MISHMERET_AS"] = "agents.sh"       # #160: the session's, as agents.sh sets it - a hook inherits it
 
     def run(to, message=None, role="ex-builder"):
         tool_input = {"to": to, **({"message": message} if message is not None else {"notify_when_idle": True})}
@@ -2521,7 +2522,7 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     for (to, message), said in refused.items():
         rc, why = run(to, message)
         assert rc == 2 and why.startswith("refused by the role guard [urgent-only]:") and said in why, (to, message, why)
-        assert "board.py send --role ex-builder" in why, why
+        assert "`python3 .claude/board/board.py send --role ex-builder --to <role> --text-file F`" in why, why
     for to, message, role in (("ex-verifier", "URGENT: message #1", "ex-builder"),
                               ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
                               ("ex-verifier [a1]", "URGENT: message #1", "ex-builder"),    # ListAgents' name [ref]

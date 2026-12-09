@@ -42,5 +42,6 @@
  ["v103-v5-unreadable-project", "        except (config.ConfigError, KeyError):\n            continue\n", "        finally:\n            pass\n", "mishmeret/role_guard.py"],
  ["v103-nit2-one-line", "line{'s' if lines > 1 else ''}", "lines", "mishmeret/role_guard.py"],
  ["v103-l3-window-clean", "f'target=\"{re.sub(r\"[^A-Za-z0-9]+\", \"-\", cfg[\"project\"]).lower()}-history\"'", "'target=\"_blank\"'", "mishmeret/board_server.py"],
- ["v103-f3-never-set-clean", "        return f\"your corner is not set - set it: {how}\"\n", "        return f\"your corner (0.0 h old): '' - set it if it moved: {how}\"\n", "mishmeret/board.py"]
+ ["v103-f3-never-set-clean", "        return f\"your corner is not set - set it: {how}\"\n", "        return f\"your corner (0.0 h old): '' - set it if it moved: {how}\"\n", "mishmeret/board.py"],
+ ["u160-stand-in-by-place", "    send = f\"`python3 .claude/board/board.py send", "    send = f\"`python3 {os.environ.get('MISHMERET_AS', '.claude/board/board.py')} send", "mishmeret/role_guard.py"]
 ]
