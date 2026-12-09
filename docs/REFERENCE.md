@@ -301,8 +301,8 @@ left out.
 
 Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
 finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
-bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin. Measured on Claude Code 2.1.332 (macOS): every
-end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role's
+bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin.
+Measured on Claude Code 2.1.332 (macOS): every end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role's
 sessions are recorded the same way: its extension runs the project's hooks (A role run by pi, below), the start row
 carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hands the hook.
 

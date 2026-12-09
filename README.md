@@ -22,7 +22,8 @@ agents themselves.
   person in charge, with options and a recommendation, and waits for the answer. Nothing is decided in a scrolling
   terminal.
 - **Messages on the record.** A role's message to another goes on the Board, numbered and kept until its receiver
-  marks it done, so the page shows what each role was asked and has not yet acted on.
+  marks it done, so the page shows what each role was asked and has not yet acted on. The watch tells the receiver
+  when its turn ends; only a message marked `URGENT:` may cut into a turn.
 - **Measured, not asserted.** A change to the guard is tested rule by rule (each rule's test must fail with the rule
   taken out) and replayed, old guard against new, on every command any session has ever run.
 
