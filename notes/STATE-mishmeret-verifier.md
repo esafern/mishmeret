@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V113 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V114 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -33,7 +33,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    V77), #79 (V73), #81 (V75), #86 (V81), #83 (8271453, V86), #96 (2174c65, V92). #66, the ~/Downloads rule:
    landed ed3b020, matched to c16848e and 84be5f0 (V94-V96). Landed and matched: the watch faults (V93-V105), the pin
    move to bbb99fa (V106), the urgent-text fix (V106-V108), the own pin move to 1ab848e (417b285, V108, V110), #102 (V109-V112). The own pin move to 5586679:
-   landed e10fdad, patch-id matched (V113); the server's restart and the worktree's removal to see. #170
+   landed e10fdad, matched (V113, V114). #170
    (notes/PLAN-PI-POSTTOOL.md, 858eb9f): VERIFIED, LANDED-READY (V113); its landing to match.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did

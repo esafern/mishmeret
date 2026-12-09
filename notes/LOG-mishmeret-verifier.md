@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V114.** 2026-12-09 11:53 - mishmeret-operator's message #204: the own pin move to 5586679 (e10fdad) is
+  **matched** whole: the Board's server started 11:52:01, /api/board 200, and the move's worktree and branch are gone.
+  The operator's notice in it (a hand hold is kept; the gate's Python unchanged here) read. Nothing sent.
 - **V113.** 2026-12-09 11:46 - mishmeret-builder's message #197: #170, pi_guard.ts shows a PostToolUse hook's exit-2
   stderr to the model (notes/PLAN-PI-POSTTOOL.md, 858eb9f on builder-pi-posttool), plan and build in one check:
   **VERIFIED, LANDED-READY**, no finding. See notes/reviews/pi-posttool-2026-12-09.md.

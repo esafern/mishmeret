@@ -162,6 +162,8 @@ on main da1e220.
 
 **Verdict on the move: READY TO LAND.** Its landing (one config line) is matched when reported.
 
-THE MOVE'S LANDING, matched in part (11:50, before the operator's report): e10fdad is on main, its patch-id equal to
-9cc78cd's (b1b8a16c2350), and main's config pins 5586679. Not yet seen: the Board server's restart (still the one
-started 11:11:11) and the move's worktree and branch removed.
+THE MOVE'S LANDING, matched (message #204). e10fdad is on main, its patch-id equal to 9cc78cd's (b1b8a16c2350), and
+main's config pins 5586679.
+- Mishmeret's Board server (`.claude/board/board_server.py` in ~/work/mishmeret, ps) started 11:52:01, after the
+  move; at 11:50 it was still the one started 11:11:11. /api/board answers 200.
+- The move's worktree and branch are gone (`git worktree list`, `git branch --list`).
