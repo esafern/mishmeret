@@ -122,6 +122,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   command as `agents.sh send` (#160). The verifier ran it through the shim, which sets MISHMERET_AS to the stand-in, and
   found `role_guard.py send`, which writes nothing and exits 0 (V105 LOW 1); corrected in #168. LESSON: a hook's
   text is probed as the hook runs, through the shim, not by calling the pinned file.
+- Pushed 1ab848e (the reviewer's "push", 2026-12-09 10:57; scan PASS, 40 paths), with the refusal's fix (c244ca0,
+  V106-V107) landed overnight. Girsa's target corrected to c244ca0 or later (#5998). The own pin moved to 1ab848e on
+  "Move it now" (#177, READY V108; LANDED 417b285, gate 357; Board restarted, pid 60568; the roles told #185-#187).
+  Probed through the stand-in this time: the refusal teaches `board.py send`. The pi defect queued with the A12 guard
+  gaps (#178); the pi package dropped.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
