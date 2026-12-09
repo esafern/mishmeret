@@ -27,7 +27,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer (20:12, in this pane): "move pin when ready". 391e987 in ~/work/mishmeret-ownpin-cb2ab28 (branch
   operator-ownpin-cb2ab28): mishmeret_commit 5586679 -> cb2ab28; the code between is pi_guard.ts alone; config.load
   rc 0, --tools rc 0. The first sha written there was typed, not copied, and wrong; caught by `git rev-parse` before
-  any check and corrected. To the verifier as #220.
+  any check and corrected. To the verifier as #220. READY TO LAND V117 (#221, a8aebf9, pinned); LANDED 122789f,
+  rebased on a8aebf9, gates 359 and 359; pinned. The Board's server restarted (51092 -> 56018; Girsa's 26846, in
+  its own clone, left alone; the page 200). The roles told #223-#225; worktree and branch removed. Girsa not told:
+  the move is Mishmeret's config alone.
 - The reviewer's friend (Windows, visitor mode): four questions answered for the reviewer to relay (Remove-Item,
   nothing starts on its own, demo.py and the tests, VS Code's M is "differs from the last commit").
 

@@ -4,13 +4,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-09, O10)
 
-- MISHMERET'S OWN PIN is 5586679, #102: land.py's gate on the config's Python (none named here: as before) and a
-  hand hold kept (LANDED e10fdad, V112; the reviewer's "yes", 2026-12-09 11:40). The Board's server runs it (pid
-  51092, 11:51); the roles told (#202-#204), Girsa (#6004). The one-doorbell rule is live: messages go by
+- MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
+  2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
+  for it: no pi role, #6005 had #170). The one-doorbell rule is live: messages go by
   `board.py send` alone; SendMessage only for an URGENT: pointer, a keep-alive, or another project's role (Girsa's
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
-  Girsa told (#6005; nothing for it, no pi role). The own pin stays 5586679 until the reviewer says.
+  Girsa told (#6005; nothing for it, no pi role).
 - origin main 8250901 (Board #39 A; scan PASS, 19 paths, the 20 messages from a file; read back by fetch). A push
   is by the scanned sha; on #39's Board answer it passed Claude Code's permission check (O10). The scan's command is
   in the brief (THE PUSH).
@@ -61,8 +61,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. First: the start reads; `git rev-list --count origin/main..main` (0 after #39's push of 8250901); the inbox.
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. THE OWN PIN 5586679 -> cb2ab28 (the reviewer's "move pin when ready", 20:12): 391e987 in
-   ~/work/mishmeret-ownpin-cb2ab28, with the verifier (#220). On READY TO LAND: land.py land, the Board's server
-   restarted, the roles told; the worktree and branch removed.
+3. Nothing waits on the reviewer. Main is past origin by notes and the own pin's landing (122789f); a push when
+   the reviewer asks, or with the idle-limit landing.
 
 The session is ready to clear and exit.
