@@ -26,7 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    output carries no hand-hold hint. Say how it meets PLAN-UV-SUPPORT.md item 3.
 2. The architect's A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
    `worktree remove --force` of a pin pass for a non-operator; #142, an interpreter's inline write to a
-   tracked file, as [in-place].
+   tracked file, as [in-place]; #178, pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr (the
+   architect's #170: append its stderr to the tool result, a test red without it).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
 4. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
 5. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A). Then the push skills (#31), the `#item-N` links (#14),
