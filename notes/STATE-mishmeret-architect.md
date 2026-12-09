@@ -4,8 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- The session began 2026-12-09 01:12, started by the watch for message #150. #150 and #151 are answered, and the inbox
-  has 0 open. Waiting idle, on call.
+- The session began 2026-12-09 01:12, started by the watch for message #150. #150, #151 and #167 are done, the
+  reviewer's follow-up is answered, and the inbox has 0 open. Waiting idle, on call.
 - RUN BY pi (pi 1.8.0, claude-opus-5-5, xhigh):
   - The role's name is the start line's `--role` (also in `$MISHMERET_ROLE`). There is no ListAgents.
   - Answers and messages go by `board.py send`. There is no SendMessage.
@@ -19,19 +19,28 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - The answer: not to build. There is no case (2 roles run pi, both from their pin, and the public repository has 0
     issues). It adds an instance: five npm packages claim the job. Publishing is not Mishmeret's work; if wanted, it
     is a project of its own. Conditions 1-4 apply if a plan is written anyway.
-  - Found: docs/REFERENCE.md:447-448 calls `/new` pi's limit. This is for the builder, through the operator.
+  - Found: docs/REFERENCE.md:447-448 called `/new` pi's limit. FIXED on main by 2a854a1.
+  - THE REVIEWER'S FOLLOW-UP, in this pane: use pi-code or another of the five instead? No. It is the answer's section
+    "Using one of them instead", landed 9037758 and sent as #170.
+    - The code was read, and three failures were measured: pi-code runs a call on exit 1 and judges the first edit
+      alone, and the settings.json bridge never matches `*`.
+    - DEFECT for the builder: pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr, so a failing draft
+      check is silent under pi.
 - The design answers in force: pi-package-2026-12-09.md (1-4), watch-faults-2026-12-08.md (1-11),
   visitor-2026-12-07.md (1-10), timeout-manager-2026-12-07.md (1-14), pi-piece2-2026-12-07.md (1-8),
   pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7), one-live-reader-2026-12-06.md (1-7); also the
   check wrapper, the review skill, the shipped skills' reach, guard-open and Board #10.
 - Files in /tmp from this session are kept until the finish: arch-inbox.txt, arch-status.txt, arch-list.txt,
   arch-merge.txt, arch-npm-*.json, arch-npm-dl.txt, arch-gh-issues.txt, arch-gh-repo.txt, arch-msg.txt,
-  arch-commit.txt, arch-land.txt, arch-send.txt, arch-sent.txt and arch-done.txt. Their results are in the answer and
-  in the log's A14.
+  arch-commit.txt, arch-land.txt, arch-send.txt, arch-sent.txt, arch-done.txt, arch-pkgs.txt,
+  arch-ryan-matcher.txt, arch-picode-measure.txt and the folder arch-pkgs/. arch-pkgs/ holds the five tarballs, read
+  only, with a link from pi-code/package/node_modules into pi's install. Their results are in the answer and in the
+  log's A14.
 
 ## Waiting on others
 
 - The reviewer, through mishmeret-operator: the pi package's turn (#152).
+- mishmeret-operator: routing the PostToolUse exit-2 defect in pi_guard.ts to mishmeret-builder (#170).
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 - mishmeret-operator's answer to #65, if it comes, on where the folder came from. It blocks nothing now.
 - The reviewer: no-tmux's turn (#4, "circle back later"). It blocks nothing now.

@@ -31,6 +31,8 @@ A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150,
       that pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr, so draft_check_hook.py's failure never
       reaches a pi role. It bites no session today, because Girsa, the one project that wires the check, has no pi
       role.
+    * **[02:42]** LANDED 9037758. SENT as message #170 to mishmeret-operator: the follow-up, and the defect for
+      mishmeret-builder. The corner is set to idle.
 
 A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
     * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of
