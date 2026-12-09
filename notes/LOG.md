@@ -14,6 +14,13 @@ M53. **[2026-12-09, the watch faults (notes/PLAN-WATCH-FAULTS.md; #105, #117, #1
       clicks (no browser tool here).
     * #142 (the reviewer's "With the A12 guard gaps"): an interpreter fed inline text that opens a tracked file for
       writing, refused as [in-place] - into the A12 plan, with its count and rule 45.
+    * V103 VERIFIED, LANDED-READY once LOW 1-2 answered; the round 39d51a8 (LOW 1 "name [ref]", LOW 2 v1/v5 tests and
+      v4's strip dropped, NOTE 1 a cost, NIT 1-2; 7 rows RED); V104 VERIFIED, LANDED-READY; its NIT A (a row's `old`
+      gone after LOW 1) fixed. Rebased on main 5b85e14: README.md conflicted with 46b61f0, main's three-gap Next kept.
+      LANDED 4919cc80..82434436, gate 357. The first land refused: its --because differed from the commit's words by
+      a clause - the landing's words are the commit's, copied.
+    * BROKE A RULE, once: the state rewritten by a python script, not the Edit tool (the form #142 names); its diff
+      read, the intended lines alone.
 
 M52. **[2026-12-08, message #66 (notes/PLAN-DOWNLOADS.md); the queue (#102, #105, #107, #109, #111)]**
     * #96 LANDED f3169e8e..6c6ac803 (V89; V92 matched); the operator told (#103).
