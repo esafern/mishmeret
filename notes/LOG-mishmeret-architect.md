@@ -19,6 +19,18 @@ A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150,
       view. Found: docs/REFERENCE.md:447-448 calls `/new` pi's limit, the claim #151 corrected.
     * **[01:18]** LANDED ffac782. SENT as message #152 to mishmeret-operator (board.py send: the watch rings it), for
       the reviewer with the item's turn. #150 and #151 marked done, and the corner set to idle.
+    * **[02:36]** The reviewer, in this pane (01:33 and 01:35): could Mishmeret call pi-code or another of the five, and
+      what does each do that we don't, and the other way round? Also #167, the operator's notice that SendMessage is
+      refused (a pi role has none), marked done. FOUND: the /new sentence was fixed by 2a854a1.
+    * MEASURED: the five tarballs from the npm registry were read in /tmp/arch-pkgs, and their functions run under
+      node 26.14.0:
+      - The settings.json bridge's `matcherMatches("*", "bash")` gives false.
+      - pi-code's `interpretHookResult(1, ...)` gives `{"block":false}`, and exit 2 blocks.
+      - pi-code's `claudeToolInput` for a two-edit call keeps the second edit only inside `edits`.
+    * WRITTEN: the follow-up section of notes/design/pi-package-2026-12-09.md. The answer is no. The defect found is
+      that pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr, so draft_check_hook.py's failure never
+      reaches a pi role. It bites no session today, because Girsa, the one project that wires the check, has no pi
+      role.
 
 A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
     * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of

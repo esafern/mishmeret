@@ -56,8 +56,8 @@ hooks"). The counts are each package's downloads in the last month, from api.npm
 - pi-claude-bridge 0.13.2, the suggested name: "Pi extension that uses Claude Code (via Agent SDK) as a model
   provider." 254,117 downloads.
 
-I read their descriptions and counts alone, not their code, so how well each one runs Claude Code's hooks is not known.
-A download is not a user: a CI install counts too. The point holds either way. The job the suggestion's (1) names is
+For this first answer I read their descriptions and counts alone. Their code is read in the follow-up below ("Using one
+of them instead"). A download is not a user: a CI install counts too. The point holds either way. The job the suggestion's (1) names is
 published five times, and pi-code's description claims (1)'s second half as well, `.claude/commands` as commands.
 
 ## Generic and specific, read in pi_guard.ts
@@ -163,6 +163,126 @@ this repository.
 
 ## Not read, and what risk remains
 
-- The five packages' code. Their downloads do not count users.
+- The five packages' code, at the first answer (read in the follow-up below). Their downloads do not count users.
 - Claude Code's JSON hook answers (point 4) are written from its documentation as I know it, not measured.
 - pi's extension API and packages are as documented for pi 1.8.0 on macOS. Nothing else was measured.
+
+## Using one of them instead (the reviewer's follow-up, 2026-12-09 01:33-01:35)
+
+The reviewer asked, in this role's pane: "rather than reinvent the wheel - can we call pi-code or one of the others?
+what does it do that we don't and vice versa". To answer, I downloaded each package's published tarball from the npm
+registry into a scratch folder and read its code. I ran three of its functions under node 26. I installed nothing into
+pi.
+
+### In short
+
+No. Each of the five gets the guard wrong at a point the record says matters, and three were measured getting it wrong:
+
+- pi-code lets a call run when its hook exits 1.
+- pi-code judges only the first edit of a multi-edit call.
+- The settings.json bridge never runs a hook whose matcher is `*`. Mishmeret's guard is wired with `*`, so it never
+  runs at all.
+
+None of the five knows the role, and none has the presence file or the scripts' verbs. So pi_guard.ts would stay
+anyway, and a package would be a second hook runner beside it, from outside the pin.
+
+They do have one answer we lack, and it is a defect in pi_guard.ts. When a PostToolUse hook exits 2, Claude Code shows
+its stderr to the model, and pi_guard.ts drops it. Mishmeret's own draft check reports a failing draft that way. The
+fix is a few lines in our code, not a package.
+
+### What each one is
+
+Lines are counted over each package's .ts and .js files. pi_guard.ts has 245 lines in all, and its hook runner
+(hooksOf, matches, lastText, run) is 45 of them (:84-111, :155-171).
+
+- pi-code 1.10.2 (24,350 lines; its hooks module 2,582). It is Claude Code's experience under pi, in about forty
+  extensions: hooks, CLAUDE.md rules, commands, skills, output styles, MCP servers, subagents, todo, memory, web, plan
+  mode, git checkpoints, a status line, background shells and Monitor. Its hooks follow Claude Code's documented
+  protocol closely: every event, the JSON decisions, matchers and the `if` filter.
+- "Run Claude Code hooks from .claude/ inside pi" (1,396 lines, a personal npm scope). It reads ~/.claude and the
+  project's settings.json and settings.local.json. It is the closest in shape to ours.
+- "Bridge Claude Code hooks (.claude/settings.json) into pi" (799 lines, a personal scope). It reads the project's
+  settings.json alone.
+- pi-command-hooks 0.1.1 (1,248 lines). It reads its own `.pi/hooks.json` and the agent folder's `hooks.json`, never
+  `.claude/settings.json` (its README).
+- "Claude Code-compatible command hooks" (1,715 lines, a personal scope). It reads `.pi/settings.json` and
+  ~/.pi/agent/settings.json (its README and config.ts:81).
+
+The last two would need the project's hooks listed a second time, in pi's files: THE SECOND COPY OF THE TRUTH.
+
+### Where Mishmeret needs what they do not give
+
+1. THE GUARD ALWAYS RUNS, WITH NO SETTING OR PROMPT THAT TURNS IT OFF (condition 5 of the pi answer).
+   - pi-code loads a project's hooks only when the project is approved (project-approval.ts, isProjectApproved; read
+     at index.ts:598). For a project that ships `.claude/` and has no answer stored, it asks "Trust this project?" in
+     a dialog, and with no UI it answers no. A stored "no" leaves every later session in that folder with no guard.
+   - The closest one loads only ~/.claude's hooks when pi does not trust the project (extensions/claude-hooks.ts:35-42).
+     pi trusts Mishmeret's tree today only because it has no `.pi` folder and no `.agents/skills`
+     (trust-manager.js:157, project-trust.js:22). A project that adds either one switches its guard off.
+   - The settings.json bridge, MEASURED: its exported `matcherMatches("*", "bash")` returns false. It builds the regex
+     `^(?:*)$`, which throws ("Nothing to repeat"), and then compares tool names to the text `*`. Mishmeret's
+     settings.json and Girsa's both wire the guard with the matcher `*`, so under that bridge role_guard.py never runs.
+2. A HOOK THAT FAILS BLOCKS THE CALL. All five run the call when a hook exits 1, as Claude Code does. MEASURED in
+   pi-code: `interpretHookResult(1, "", "Traceback ...")` gives `{"block":false}`, and exit 2 gives a block. On the
+   record, an exit 1 let a push through (role_guard.py:2261-2263). pi-code does block on a timeout or a hook that never
+   started (decisions.ts:201-211). The other two that read settings.json treat a timeout as an error and run the call
+   (the closest one's output.ts:63-74; the settings.json bridge's index.ts:484-490 with 424-428).
+3. EVERY EDIT IS JUDGED. role_guard.py's time rule reads `new_string` alone (role_guard.py:2199). pi_guard.ts sends
+   one Edit for each edit, as girsa-verifier's LOW 1 asked.
+   - MEASURED in pi-code: for a two-edit call, `claudeToolInput` gives the first edit as `old_string` and
+     `new_string`, and the second edit only inside `edits`. That second edit held a time in 2099, and no guard rule
+     reads it.
+   - pi-command-hooks maps the first edit too (protocol.js:25-27).
+   - The settings.json bridge keeps pi's shape, so no `new_string` reaches the guard at all.
+   - The closest one joins every edit into one Edit (tools.ts:35-38), which the time rule can read.
+4. THE ROLE. None of the five passes `agent_type` for the main session or sets `MISHMERET_ROLE` or
+   `CLAUDE_CODE_AGENT`. pi-code's hook environment sets `CLAUDECODE=1` and `CLAUDE_PROJECT_DIR` (runners.ts:127-128).
+   Without the role, the guard judges a call with no role, and land.py and board.py cannot tell who is calling.
+5. STOP AT IDLE. pi-code runs Stop at `agent_end`, by choice (index.ts:797-801: a peer extension's dialog would starve
+   `agent_settled`). pi's docs say `agent_end` is not the final idle (pi answer, item 3). The closest one and
+   pi-command-hooks use `agent_before_settle`.
+6. THE PRESENCE FILE AND THE SCRIPTS' VERBS. None has them. The watch, the night run and the Board read them.
+7. THE PIN. Any of the five loaded from npm runs outside the pin. Kept inside the pin, pi-code is 24,350 lines to read
+   and review, against our 245.
+
+### What they do that we don't
+
+1. A POSTTOOLUSE HOOK'S EXIT 2 REACHES THE MODEL. pi-code ("a decision:block reason (or exit-2 stderr) and
+   additionalContext are appended") and the closest one (output.ts:68-70, its FEEDBACK_EVENTS) show it, as Claude Code
+   does. pi_guard.ts's run() reads only stdout's additionalContext (:160-170), and drops the exit code and stderr.
+   - mishmeret/draft_check_hook.py reports a failing draft just that way: exit 2, its words on stderr (:52-54). A
+     passing draft's note goes as additionalContext, which does arrive.
+   - So under pi the draft check runs, but its failure never reaches the model. docs/REFERENCE.md:451-453 ("so ... the
+     draft check runs") is true only for a passing draft.
+   - Today this bites no session. Girsa wires the check (PostToolUse `Edit|Write`) and runs no pi role. Mishmeret's
+     settings.json and norm's do not wire it.
+   - A DEFECT, to fix in pi_guard.ts: on PostToolUse, a hook's exit 2 appends its stderr to the tool result. A test
+     should fail with the fix taken out. This is for the builder, through the operator.
+2. HOOKS RUN WITHOUT STOPPING pi. The packages spawn hooks asynchronously. pi_guard.ts uses spawnSync (:51, :161), so
+   pi's screen and the 500 ms request timer wait while a hook runs: up to 20 s for the guard, and 60 s by default for
+   each other hook. No case on the record: the hooks are fast. Left as it is.
+3. THE USER'S OWN HOOKS. pi-code and the closest one also run ~/.claude/settings.json's hooks, as Claude Code does,
+   while pi_guard.ts runs the project's alone. On this machine that file holds a terminal status hook on every event,
+   so a pi role's pane does not get that status. This is the reviewer's to want or not; it would be a small change in
+   hooksOf.
+4. THE REST OF CLAUDE CODE'S HOOK PROTOCOL. This is the JSON decisions (deny, ask, allow, updatedInput, a Stop block,
+   `continue: false`) and the events Mishmeret does not wire (PreCompact, PostToolUseFailure, SubagentStart and
+   SubagentStop, Notification's idle_prompt). No hook of Mishmeret's or Girsa's uses any of it: board_hook.py prints
+   JSON additionalContext alone (:66), and finish_hook.py never exits 2. Not needed.
+5. BEYOND HOOKS (pi-code alone): subagents, web, Monitor, MCP servers, todo, memory, plan mode and checkpoints. The
+   reference lists Monitor and the tools beyond bash, edit, write and read as what a pi role lacks. The guard would
+   refuse each new tool as unknown until the project names its owners. None is asked for on the record, so each would
+   be a piece of its own, with its own case. pi-code's command runner is not needed either: Mishmeret's two commands
+   use no shell span or `$ARGUMENTS`, and pi's prompt templates carry them.
+
+### The one mixed shape, and why not
+
+One shape mixes the two. pi_guard.ts would keep the guard's call, the role, the presence file and the verbs, and the
+closest package would run the other hooks. It is still not worth it:
+
+- The package would run role_guard.py a second time on every call, since settings.json's PreToolUse names it and no
+  option leaves it out.
+- It makes the Board's hooks and the finish hook depend on pi's trust decision.
+- It swaps our 45 lines for its 1,396, from outside the pin.
+
+What is worth having from them is the PostToolUse exit-2 answer, written into pi_guard.ts.

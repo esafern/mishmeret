@@ -161,7 +161,12 @@ At start read section 1 alone; the rest by section, on demand.
   already claim the job (pi-code 15,611 downloads last month), and pi-claude-bridge is taken (254,117). pi_guard.ts
   differs from a bridge for others at the fixed guard call, block on any non-0 exit (Claude Code runs on exit 1:
   role_guard.py:2261-2263), and the four-tool pass list. Not Mishmeret's work; if wanted, a project of its own.
-  Conditions 1-4. Found: REFERENCE.md:447-448's "/new cannot be sent from a script" reads as pi's limit.
+  Conditions 1-4. Found: REFERENCE.md:447-448's "/new cannot be sent from a script" reads as pi's limit (fixed,
+  2a854a1). FOLLOW-UP, the reviewer's in this pane: use pi-code or another instead? No. Read their code, and measured
+  three failures: pi-code runs a call on exit 1 and judges the first edit alone; the settings.json bridge never matches
+  `*`, so the guard never runs. None knows the role or has the presence file and verbs. Their one answer we lack is a
+  defect in pi_guard.ts: a PostToolUse hook's exit 2 and stderr are dropped, so a failing draft check is silent (to
+  the builder).
 
 ## 3. The reviewer's decisions on its advice
 
