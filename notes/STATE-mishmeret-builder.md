@@ -25,10 +25,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. #199 (Board #36 A): Girsa's idle-exit rule (Girsa/girsa-operator's #196, M1-M5: the p90 limit capped at 2 h,
-   keepalive_due retired, the guard refusing KEEPALIVE - guard-measure, and it ends the [urgent-only] keep-alive
-   pass - the `with` start once per partner start, tests). Plan from mishmeret-architect's answer on its form (the
-   config shape; M2 a switch or a removal). Girsa's plan: its design-study/IDLE-ROLES-NO-KEEPALIVE-PLAN-OPERATOR.md.
+1. #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; M57): BUILT, UNCOMMITTED in the worktree on
+   `builder-idle-limit` (23 paths; suite 359; 24 rows RED; rule 45 0 changed). Waits on Board #40 - the reviewer's
+   words for .claude/mishmeret.json and .claude/agents/mishmeret-architect.md (lane). Then commit (code, those words
+   as --because), the build check (V116 asked its forms of the finish rule), land, and the pin notice's three.
 2. The other A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
    `worktree remove --force` of a pin pass for a non-operator; #142, an interpreter's inline write to a tracked
    file, as [in-place].
