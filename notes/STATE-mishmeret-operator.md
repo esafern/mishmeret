@@ -4,12 +4,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-09, O09)
 
-- MISHMERET'S OWN PIN is 1ab848e, the watch faults and the refusal's taught-command fix (landed 417b285, V108; the
-  reviewer's "Move it now", 2026-12-09 10:57). The Board's server runs it (pid 60568, 11:11); the watch rings on it. The one-doorbell rule is live: messages go by
+- MISHMERET'S OWN PIN is 5586679, #102: land.py's gate on the config's Python (none named here: as before) and a
+  hand hold kept (LANDED e10fdad, V112; the reviewer's "yes", 2026-12-09 11:40). The Board's server runs it (pid
+  51092, 11:51); the roles told (#202-#204), Girsa (#6004). The one-doorbell rule is live: messages go by
   `board.py send` alone; SendMessage only for an URGENT: pointer, a keep-alive, or another project's role (Girsa's
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
-- #102 (land.py's gate on the config's Python, a hand hold kept) LANDED 5586679 (V111), pinned. The own pin is
-  still 1ab848e; its move past 5586679 waits for the reviewer's word.
+- main 17765a4 (#170 VERIFIED, V113, not yet landed), pinned with e10fdad.
 - origin main 5586679 (the reviewer's "push 170 go", 2026-12-09 11:22; scan PASS, 15 paths, the 10 messages too;
   read back by fetch). A push is by the scanned sha; it passes Claude Code's permission check on "push" typed or
   answered in this pane, not on a Board answer. The range scan reads no message: pass them in MISHMERET_COMMIT_MESSAGE.
@@ -25,11 +25,14 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## The builder's queue (the reviewer's turns)
 
 1. #170, pi_guard.ts dropping a hook's exit-2 stderr: first of the A12 gaps (the reviewer's "push 170 go"; #192).
-2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
+2. Girsa's idle-exit rule (#196: M1 the p90 limit capped at 2 h, M2 keepalive_due retired, M3 the guard refusing
+   KEEPALIVE, M4 `with` once per partner start, M5 tests; Board #36 A). The architect's form asked (#198), the
+   builder told (#199), Girsa told (#6002, #6003). Whether Mishmeret's own roles drop keep-alives: asked at landing.
+3. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
-3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
-4. The guard keys (guard.sensitive_paths, guard.scripts; #109).
-5. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
+4. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
+5. The guard keys (guard.sensitive_paths, guard.scripts; #109).
+6. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
   guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. Pi session
   files: no cleanup. DROPPED: a pi package (#152, #170 - neither build one nor use pi-code; "Yes, drop it").
@@ -43,11 +46,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The reviewer's friend (Windows, a clone of 12-07, a hand-made pin gone): a fresh clone for visitor mode.
 - The watch faults landed (82434436) and the own pin moved to it (f1d863e); the README and reference read whole after
   (dc3d3b2, the /new sentence). The refusal's fix (c244ca0) landed overnight; pushed at 1ab848e; the own pin moved
-  to it (417b285, V108). #102 landed 5586679 and pushed with it (O09). A stray background fork of the last operator
+  to it (417b285, V108). #102 landed 5586679 and pushed with it (O09); the own pin
+  moved to it (e10fdad, V112). A stray background fork of the last operator
   session (pid 80602) stopped on the reviewer's word.
 
 ## Next
 
 1. At each landing: the new head's pin at once; girsa-operator told what it brings.
 2. A push on the reviewer's word: scan, then by the scanned sha.
-3. With the reviewer: the own pin past 5586679 (asked in the pane, O09); the turns above.
+3. With the reviewer: the turns above; a push past 5586679 (the own pin move e10fdad, #170 once landed).

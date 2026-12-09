@@ -13,6 +13,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - A second "mishmeret-operator" in ListAgents (bg, idle): pid 80602, a `--fork-session --resume` of the last operator
   session (bd773f96), spawned 11:16:20 by a Claude Code daemon for pid 84096, gone. Stopped on the reviewer's "kill
   that bg session"; the daemon (80261) and its spare left.
+- The own pin to 5586679 on the reviewer's "yes" (11:40): 9cc78cd in ~/work/mishmeret-ownpin-5586679 (the new pin's
+  config.load rc 0, --tools rc 0); #193; READY TO LAND V112 (#194); LANDED e10fdad, rebased on 6f7c88a, gates 359 and
+  359. The Board's server restarted (60568 -> 51092); the roles told #202-#204; Girsa #6004. Worktree and branch
+  removed. Main's next head 17765a4 (V113, #170 VERIFIED) pinned with e10fdad.
+- Girsa's #196 (M1-M5: the idle limit at the p90 gap capped at 2 h, keep-alives retired, the guard refusing
+  KEEPALIVE): its turn put as Board #36; the reviewer's "36A" in this pane (11:48), recorded on #36 with
+  `board.py answer`. The architect asked for the form (#198), the builder told (#199), Girsa told (#6002, #6003).
 
 ## O07. The seventh session, 2026-12-06 from 21:50 (written 21:59)
 
