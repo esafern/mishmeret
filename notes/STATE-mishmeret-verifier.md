@@ -4,14 +4,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V104 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V105 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
 - Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
   answered A (V48): the senders' line is in this role's brief. http://127.0.0.1:8451/
-- The brief points to mishmeret-review as the procedure of each check (V28). Mishmeret's own pin is ed3b020 (V99, on
-  main as ee133f4), so a start links the skill.
+- The brief points to mishmeret-review as the procedure of each check (V28).
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
   #3676, #3780, #3798; and three unnumbered (the terminal adapter's LOW 1, the landing skill's `.claude/land.py`, the
@@ -24,8 +23,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. pi piece 1's live case on mishmeret-architect: PASSED (V53) on every step but a night run's close, which did not
    occur today. Landed and matched to what was checked: the pin move to b7dd451 (2ee007a, f18f854), pi piece 2
    (d3aeed6) and #29 A (017e3c4).
-   Mishmeret's own pin move to ed3b020 with guard.handover: landed ee133f4, matched to 7c35d00 (V97, V99). The time line reaches this live Claude Code session (V66). Not yet
-   seen: the line in a pi session, at the architect's next start. Files change through the Edit tool only.
+   The time line reaches this live Claude Code session (V66). Not yet seen: the line in a pi session, at the
+   architect's next start.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
@@ -34,8 +33,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    V77), #79 (V73), #81 (V75), #86 (V81), #83 (8271453, V86), #96 (2174c65, V92). #66, the ~/Downloads rule:
    landed ed3b020, matched to c16848e and 84be5f0 (V94-V96). The watch faults' plan (with #113's links, V93):
    READY at 8888eb2 (V98, V100); its build VERIFIED at 40ace4f (V103), its round VERIFIED, LANDED-READY at 39d51a8
-   (V104). Its landing, a README conflict resolved (NOTE A), and the pin move (NOTE 4) are matched; then this
-   state's SendMessage line goes. #113's escape record (R7) with the fix. The README-counts test landed, matched (V103).
+   (V104); landed 8243443, matched (V105). The own pin move to bbb99fa (59a10c3): READY TO LAND (V105), LOW 1 (the
+   refusal's send command) to the builder; its landing is matched, then the fix checked once, and this state's
+   SendMessage line goes. #113's escape record (R7) with the fix. The README-counts test landed, matched (V103).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -58,7 +58,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/`, `wfb/` and `wfr/` (V68-V104's copies, clones, suites, mutants, probes, extracts, rule 45), plan-*.md, uv-notes.md, message and land logs.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/`, `wfb/`, `wfr/` and `pin15/` (V68-V105's copies, clones, suites, mutants, probes, extracts, rule 45), plan-*.md, uv-notes.md, message and land logs.
 
 ## How to resume
 

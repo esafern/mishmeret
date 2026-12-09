@@ -307,3 +307,51 @@ Run on a scratch clone at 39d51a8 (`git rev-parse HEAD`):
 
 **Verdict on the round: VERIFIED, LANDED-READY.** NIT A and NOTE A ask nothing of the code. NOTE 4 holds: the own pin
 moves straight after the landing.
+
+## The landing (4919cc80..82434436) and the own pin move (message #159: 59a10c3), checked before it lands
+
+THE LANDING, matched. 34fcf53..8243443 are on main (bbb99fa over them).
+- `git diff 39d51a8 8243443` over mishmeret/, tests/, .claude/ and docs/ gives tests/test_readme_counts.py alone, from
+  main.
+- Against my scratch rebase f3c8e9e (fetched into the clone), the landing differs by my own V104 notes and the NIT A
+  row alone. So its README resolution is the one that gave 357 passed.
+
+THE MOVE, `git diff bbb99fa 59a10c3`: .claude/mishmeret.json's `mishmeret_commit`, ed3b020 -> bbb99fa, alone. Main has
+moved to 693ce52 (docs and the operator's state); the landing rebases the move.
+- Between the pins, the code is the watch faults' alone: `git diff ed3b020 5150c15 -- mishmeret` is empty, and
+  `git diff 39d51a8 bbb99fa -- mishmeret .claude/skills` is empty. So V103-V104's suites, mutations and rule 45 are
+  ed3b020 against bbb99fa. The guard reads `mishmeret_commit` only in [pin]'s text (role_guard.py:591), so rule 45
+  holds under the moved config.
+- The pin folder ~/work/mishmeret/.pins/bbb99fa... is at bbb99fa, clean, and equal to `git archive bbb99fa`. The move's
+  worktree is at 59a10c3, clean.
+- Loads: the moved config under bbb99fa's reader (rc 0, 4 roles); `role_guard.py --tools` (rc 0). The first project's
+  pin 93798aa reads this project through other_project (rc 0, 4 roles); it reads the main clone's file, which differs
+  by that one string.
+- R50 (pin15/setup.sh, land.sh), on a scratch clone with the move picked onto main. A worktree at bbb99fa (pin
+  ed3b020) committed and landed a reviews file through ed3b020's land.py (rc 0) and came out on pin bbb99fa. A second
+  file landed through bbb99fa's land.py (rc 0); its corner line was the new "your corner is not set". The live
+  board.jsonl stayed 544,170 bytes.
+- The stand-ins of a `git archive` of 59a10c3, through the shim and the pin folder, on a scratch Board (pin15/hooks.sh):
+  - board_hook: "Now: 2026-12-09 02:23" at a prompt and the first tool call, nothing at the second.
+  - The guard: `git status` passes; `git push origin main` is refused [push].
+  - `board.py send` of an URGENT text prints the pointer's SendMessage. With rings.txt fresh, a routine SendMessage is
+    refused [urgent-only], and the pointer passes.
+  - `board.py corner` says "your corner is not set".
+- **LOW 1 (for mishmeret-builder), the refusal teaches a command that silently does nothing.** role_guard.py:2348
+  names the send command by MISHMERET_AS, and the shim sets that to the stand-in it runs, every time
+  (.claude/mishmeret_shim.py:56). So through the hook, in every session, the [urgent-only] refusal teaches
+  `python3 .claude/hooks/role_guard.py send --role ...`, with the session's MISHMERET_AS unset or `agents.sh` alike.
+  The operator's "agents.sh send" came from calling role_guard.py without the shim (R27). Run as taught on the scratch
+  Board: rc 0, no output, no row, since main() reads stdin, finds no JSON and returns 0. If never fixed, a role that
+  follows its first refusal believes its message is on the Board, and it is lost. land.py met the same problem
+  (land.py:126-139, V67 LOW 1) and names the Board's stand-in from its own; the guard's tests set no MISHMERET_AS, so
+  none sees it.
+- **NOTE 1, not a hold.** Every running role already sends with `board.py send`; the refusal comes after that step in
+  the old practice. And the window NOTE 4 named grows while the pin waits. With LOW 1 named in the operator's notice
+  to the running roles (the command is `python3 .claude/board/board.py send`; the refusal's is wrong and does nothing),
+  the move can go first and the fix follow, checked once.
+- NOTE 2, as at V97: the Board's server loads its config at its start, so it runs the old pin until the operator
+  restarts it after the landing, as #159 plans.
+
+**Verdict on the move: READY TO LAND**, with LOW 1 for the builder and NOTE 1's words in the operator's notice. Its
+landing (one config line on the rebased main) is matched when reported.

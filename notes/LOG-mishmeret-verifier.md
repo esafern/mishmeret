@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V105.** 2026-12-09 02:24 - mishmeret-operator's message #159: Mishmeret's own pin ed3b020 -> bbb99fa
+  (own-pin-bbb99fa 59a10c3), checked before it lands: **READY TO LAND**, with LOW 1 for mishmeret-builder. The
+  watch faults' landing (34fcf53..8243443) is **matched**. See "The landing ... and the own pin move" in
+  notes/reviews/watch-faults-2026-12-08.md.
+  - The move is one config line. The code between the pins is exactly what V103-V104 checked. The pin folder equals
+    `git archive bbb99fa`. Loads rc 0.
+  - R50: a landing from a pre-move worktree works through both pins' land.py.
+  - The stand-ins through the shim: [push], [urgent-only] and the pointer, the "Now:" line.
+  - LOW 1: through the shim, the [urgent-only] refusal teaches `python3 .claude/hooks/role_guard.py send ...`, which
+    exits 0 and writes nothing. The operator's "agents.sh" was read without the shim.
+  - NOTE 1: not a hold, with the right command in the operator's notice.
+  - Sent by `board.py send` and a SendMessage copy, as the pinned `send` still prints (NOTE 4's window). Scratch:
+    pin15/.
 - **V104.** 2026-12-09 01:52 - mishmeret-builder's message #155: the watch faults' code round on V103 (39d51a8, over
   40ace4f), its once-back: **VERIFIED, LANDED-READY**. See "The round on V103" in the review.
   - LOW 1-2, NOTE 1 and NIT 1-2 taken. Suite 352 passed. The seven new rows RED in their own tests. Rule 45: 0
