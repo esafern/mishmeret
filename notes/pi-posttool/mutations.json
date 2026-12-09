@@ -1,0 +1,4 @@
+[
+ ["p1-exit-2-shown", "      if (ev === \"PostToolUse\" && r.status === 2 && (r.stderr ?? \"\").trim()) said.push(r.stderr.trim());\n", "", "mishmeret/pi_guard.ts"],
+ ["p2-exit-2-alone", "r.status === 2 && (r.stderr", "r.status !== 0 && (r.stderr", "mishmeret/pi_guard.ts"]
+]

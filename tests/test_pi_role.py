@@ -158,7 +158,11 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     hook = lambda: [{"hooks": [{"type": "command", "command": f"{sys.executable} {rec}"}]}]
     hooks = {ev: hook() for ev in ("SessionStart", "UserPromptSubmit", "Stop", "SessionEnd")}
     hooks["PostToolUse"] = [{"matcher": "Bash", "hooks": hook()[0]["hooks"]}, {"matcher": "Write", "hooks": [
-        {"type": "command", "command": "echo never >> " + str(tmp_path / "unmatched")}]}]
+        {"type": "command", "command": "echo never >> " + str(tmp_path / "unmatched")}]},
+        # #170: a PostToolUse hook's exit 2 shows its stderr to the model, as Claude Code does (a failing draft check);
+        # an exit 1's stderr is the user's alone there, so not the model's here
+        {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo 'A FAILING DRAFT' >&2; exit 2"},
+                                      {"type": "command", "command": "echo 'NOT FOR THE MODEL' >&2; exit 1"}]}]
     (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
     me, req = there / "ex-builder.json", there / "ex-builder.request"
     ask = lambda rid, sid: ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], "
@@ -176,6 +180,7 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     assert (seen["role"], seen["status"], seen["pid"] != os.getpid(), seen["sessionId"] != "") == \
         ("ex-builder", "busy", True, True), seen
     assert "A BUDGET NOTE" in shown, shown                          # a PostToolUse hook's additionalContext reaches pi
+    assert "A FAILING DRAFT" in shown and "NOT FOR THE MODEL" not in shown, shown     # #170: exit 2's stderr, alone
     assert json.loads(stale.split("\n")[0]) == {"id": "r1", "answer": "stale"}, stale
     assert json.loads(busy.split("\n")[0]) == {"id": "r2", "answer": "busy"}, busy
     events = [json.loads(line) for line in log.read_text().splitlines()]

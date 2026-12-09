@@ -152,7 +152,9 @@ export default function (pi: any) {
   const dir = () => pi.getFlag("presence") || "";
   const presence = () => join(dir(), `${role()}.json`);
 
-  function run(ev: string, fields: object, tool = ""): string[] {   // each hook of `ev`; their additionalContext
+  // each hook of `ev`: its additionalContext - and on PostToolUse a hook's exit 2, its stderr, which Claude Code shows the
+  // model (a failing draft check reports so; mishmeret-architect's #170, notes/design/pi-package-2026-12-09.md)
+  function run(ev: string, fields: object, tool = ""): string[] {
     const said: string[] = [];
     for (const h of hooks[ev] ?? []) {
       if (ev === "PostToolUse" && !matches(h.matcher, tool)) continue;
@@ -166,6 +168,7 @@ export default function (pi: any) {
         const more = out?.hookSpecificOutput?.additionalContext;
         if (typeof more === "string" && more) said.push(more);
       } catch {}
+      if (ev === "PostToolUse" && r.status === 2 && (r.stderr ?? "").trim()) said.push(r.stderr.trim());
     }
     return said;
   }

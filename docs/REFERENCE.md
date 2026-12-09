@@ -450,7 +450,8 @@ runner, or while the running sessions cannot be read.
 ON CALL LIKE A CLAUDE CODE ROLE (notes/PLAN-PI-FIRST-CLASS.md, piece 1). The extension runs the project's own hooks
 from its `.claude/settings.json` on pi's matching events - SessionStart, UserPromptSubmit, PostToolUse (by its
 matcher), Stop and SessionEnd, with Claude Code's fields and the last assistant message - so the Board records the
-session, the draft check runs, and a hook's added context reaches the model. It writes `<state_dir>/pi-sessions/
+session, the draft check runs, and a hook's added context reaches the model - and, as Claude Code shows it, a
+PostToolUse hook's exit-2 stderr (a failing draft; #170), never an exit 1's. It writes `<state_dir>/pi-sessions/
 <role>.json` (making the folder) while the session runs (its pid, session, busy or idle, its last line, its context) and removes it at
 the end; `role_sessions.running()` reads it beside `claude agents`, taking only a live pi process started before the
 file was written, so the Board, the page, the watch and the night run see a pi role as they see any other. Nothing is
