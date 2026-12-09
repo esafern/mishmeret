@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V106.** 2026-12-09 02:29 - mishmeret-builder's message #163: V105 LOW 1's fix (83b1ce5 on builder-urgent-text,
+  notes/PLAN-URGENT-TEXT.md), plan and build in one check: **VERIFIED, LANDED-READY**, LOW 1 for mishmeret-builder,
+  NOTE 1 for mishmeret-operator. The own pin move's landing (f1d863e) is **matched**. See "The fix of V105 LOW 1 and
+  #160" in notes/reviews/watch-faults-2026-12-08.md.
+  - The case through the real path (the shim running a scratch pin of 83b1ce5): the refusal teaches
+    `python3 .claude/board/board.py send`, with MISHMERET_AS unset or `agents.sh`. Run as taught, it puts the message
+    on a scratch Board.
+  - The suite passed (357). Mutation u160 is RED in its test. Rule 45: no decision changed (0/0/0, both
+    projects).
+  - LOW 1: the first project's Board stand-in is `.mishmeret/board.py`; there the taught path fails, loudly.
+  - NOTE 1: the first project's pin waits for this fix.
+  - R7 records: V105 LOW 1 escaped V103-V104's guard probe, which bypassed the shim. #113's escape, V63's, is fixed by
+    effe427.
+  - Sent on the Board alone, the watch ringing it (the pin moved at f1d863e). Scratch: ut/.
 - **V105.** 2026-12-09 02:24 - mishmeret-operator's message #159: Mishmeret's own pin ed3b020 -> bbb99fa
   (own-pin-bbb99fa 59a10c3), checked before it lands: **READY TO LAND**, with LOW 1 for mishmeret-builder. The
   watch faults' landing (34fcf53..8243443) is **matched**. See "The landing ... and the own pin move" in

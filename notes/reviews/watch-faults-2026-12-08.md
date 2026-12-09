@@ -355,3 +355,65 @@ moved to 693ce52 (docs and the operator's state); the landing rebases the move.
 
 **Verdict on the move: READY TO LAND**, with LOW 1 for the builder and NOTE 1's words in the operator's notice. Its
 landing (one config line on the rebased main) is matched when reported.
+
+THE MOVE'S LANDING, matched: f1d863e on main, its patch-id equal to 59a10c3's (be2c6cc6f81f). The config on main pins
+bbb99fa. The pin folder is at bbb99fa. Mishmeret's Board server (`.claude/board/board_server.py` in ~/work/mishmeret,
+ps) started 2026-12-09 02:34:07, after the move; at 02:30 it was still the one started 2026-12-08 21:54. /api/board
+answers 200. The move's worktree and branch are gone (`git worktree list`, `git branch --list`). The ring file
+(.night/rings.txt) was last written 02:39:59, under the new pin (message #169 reports the landing).
+
+## The fix of V105 LOW 1 and #160 (message #163: 83b1ce5 on builder-urgent-text, plan and build in one check)
+
+One check of the plan (notes/PLAN-URGENT-TEXT.md) and the build together, as #163 asks: a one-line fix (R3).
+- The branch over its base ea68cad: role_guard.py +2 -2 (the line and its comment); test_guard.py +2 -1; one row in
+  notes/watch-faults/mutations.json; the plan. Net code 0, tests +1. Main has moved one commit, to f1d863e (the pin
+  move, one config line), so the landing rebases over it.
+- THE CASE (R1, R2), re-run at 83b1ce5 through the real path (ut/case.sh). The stand-in tree is a `git archive` of
+  83b1ce5 with its config pinned there. Its shim runs a scratch checkout's `.pins/83b1ce5...` (MISHMERET_DIR).
+  rings.txt is fresh, on a scratch Board.
+  - With the session's MISHMERET_AS unset, and as `agents.sh`, a routine SendMessage is refused [urgent-only]. The
+    refusal teaches `` `python3 .claude/board/board.py send --role mishmeret-verifier --to <role> --text-file F` ``.
+  - Run as taught from the stand-in tree: rc 0, "message #1 to mishmeret-builder kept on the Board - send nothing
+    more". The scratch Board went from 2 rows (the two refusals) to 3.
+  - The live board.jsonl did not change during the run.
+- The suite at 83b1ce5, on a clone: 357 passed, rc 0. The mutation u160-stand-in-by-place (mutate3.py over
+  test_guard.py): the baseline is 63 passed; the mutation is RED in
+  test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone. Re-run on the mutated copy, its E line
+  holds `` `python3 agents.sh send --role ex-builder --to <role> --text-file F` ``.
+- Rule 45, run though #163 calls it not needed (ut/r45.sh): main's guard against 83b1ce5's, with 83b1ce5's
+  guard-measure scripts. Main's guard is 39d51a8's: `git diff 39d51a8 main -- mishmeret .claude/skills/guard-measure`
+  is empty. It ran on V103's extracts, as each project's builder, operator and each. 0 newly refused, 0 newly let
+  through, 0 faults in all six runs (12,289 and 213,100 commands).
+- The plan's reads hold. board.py:204 and :1290 name the Board by MISHMERET_AS, which its own stand-in sets for its
+  own process. land.py:126-139 names the Board's stand-in from its own.
+- R5, R16: every place Mishmeret's code names a board.py command or path (`git grep` at 83b1ce5 over mishmeret/ and
+  .claude/, 16 lines).
+  - board.py's own hints read MISHMERET_AS.
+  - The watch's ring names a bare `board.py inbox` (board.py:842).
+  - land.py derives the path from its own stand-in.
+  - The refusal's line is now the one text that writes a project's layout out.
+- **LOW 1 (for mishmeret-builder), the first project's layout.** In the first project the Board's stand-in is
+  `.mishmeret/board.py`, and its skills teach `python3 .mishmeret/board.py send`. Its `.claude/board/` holds no
+  board.py. The taught command, run there (a missing file, nothing runs): rc 2, "can't open file". If never fixed,
+  once that project's pin moves past this fix, each role's first [urgent-only] refusal teaches a command that fails.
+  The failure is loud: no message is lost.
+  - Code that already picks by layout: project_shim.py:24-25 finds `.mishmeret/config.json`, else
+    `.claude/mishmeret.json`.
+  - Not a hold. Before the fix, the same refusal there taught the hook's own path, since that project's shim sets
+    MISHMERET_AS to its stand-in too (its mishmeret_shim.py:85). That path writes nothing.
+- **NOTE 1 (for mishmeret-operator), the first project's pin.** A move of the first project's pin to bbb99fa, or to any
+  commit with the watch faults before this fix, brings V105 LOW 1 there: the refusal teaches a command that silently
+  does nothing. Its pin waits for this fix, and LOW 1 is best answered first.
+- The escapes, recorded with their fixes (R7):
+  - **V105 LOW 1** escaped V103-V104. Their guard probe (wfb/g.py, wfr/g.py) called the build's
+    mishmeret/role_guard.py directly, not the project's stand-in through the shim (R27). It read the refusal by its
+    rule name, and the suite's test set no MISHMERET_AS. Now caught by test_where_the_watch_rings_..., which sets
+    MISHMERET_AS=agents.sh and asserts the whole command. The fix: 81eef35; its landing commit is added when it lands.
+  - **#113** (V93): V63 verified 2248409's history links without fetching them on the live Board, where 23 of 24
+    answered 404. The stage was V63's build check, which should have run the links against the live record. Now
+    caught by tests/test_board.py::test_a_corner_older_than_two_hours_reads_as_old_on_the_page (8243443:2160, "s-8 has
+    no section: no link"). The fix: effe427, landed in 34fcf53..8243443 (on main).
+
+**Verdict on the fix: VERIFIED, LANDED-READY**, plan and build together. LOW 1 is to be answered before the first
+project's pin moves past the watch faults, and NOTE 1 goes into the operator's notice to girsa-operator. A code round
+on LOW 1 comes back here once.
