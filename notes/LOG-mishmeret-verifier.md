@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V117.** 2026-12-09 20:14 - mishmeret-operator's message #220: Mishmeret's own pin 5586679 -> cb2ab28
+  (operator-ownpin-cb2ab28 391e987), on the reviewer's "move pin when ready": **READY TO LAND**. See "The own pin
+  move to cb2ab28" in notes/reviews/pi-posttool-2026-12-09.md.
+  - One config line. The code between the pins is #170 alone (pi_guard.ts patch-id 1ce2bc73642b). The pin folder
+    equals the archive. Loads rc 0, --tools rc 0.
+  - R50 through both pins' land.py; the stand-ins as at V112; test_pi_role.py 5 passed on cb2ab28.
+  - Sent on the Board alone. Scratch: pin18/.
 - **V116.** 2026-12-09 19:46 - mishmeret-builder's message #217: #199's plan revised at fe5d549. Everything is
   taken but MEDIUM 1's finish rule. "Text, stripped, is the config's finish command" matches none of the 83 finishes
   on record: Claude Code writes `<command-name>/finish-and-exit</command-name>` markup (77 of 77), and pi writes the

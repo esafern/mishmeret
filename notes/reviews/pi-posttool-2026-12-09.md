@@ -55,3 +55,35 @@ THE LANDING, matched (from mishmeret-builder's #205 to mishmeret-operator, 12:03
 commit, on main. Its patch-id equals 858eb9f's (aa87704defc3). Between the two trees, `git diff 858eb9f a647ac5`
 over mishmeret, tests, docs and .claude shows only .claude/mishmeret.json: the own pin move e10fdad, landed between
 them.
+
+## The own pin move to cb2ab28 (message #220: 391e987)
+
+mishmeret-operator's request (20:13), on the reviewer's "move pin when ready" (20:12): 391e987 on
+operator-ownpin-cb2ab28, over cb2ab28 (on main; main is at aaffdb2 since).
+- The move is one line, `mishmeret_commit` 5586679 -> cb2ab28 (`git show 391e987`).
+- The code between the pins (`git diff --stat 5586679 cb2ab28` over mishmeret, .claude, tests, docs, README.md) is
+  #170 and nothing else: pi_guard.ts, test_pi_role.py and REFERENCE.md, plus e10fdad's config line. pi_guard.ts's
+  change carries #170's patch-id on both (1ce2bc73642b). No config key is new.
+- The pin folder ~/work/mishmeret/.pins/cb2ab283... is at cb2ab28, clean, and `diff -rq` finds no file apart from
+  `git archive cb2ab28`.
+- The moved config, on a scratch clone with the move picked onto main, loads under cb2ab28 (rc 0). It names no
+  `python`, and the architect is still `{"idle": "mean"}`, which this pin takes (#199 is not in it). The guard's
+  `--tools`: rc 0, "every tool an agent file grants is placed".
+- R50 (pin18/land.sh), a worktree at cb2ab28 before the move (pin 5586679), on the scratch clone:
+  - its file landed through 5586679's land.py, rc 0, and came out on pin cb2ab28;
+  - a second file landed through cb2ab28's, rc 0;
+  - the live board.jsonl was 672,601 bytes before and after.
+- The stand-ins of 391e987 through the shim, on a scratch Board (pin18/hooks.sh):
+  - board_hook gives the "Now:" line;
+  - `git status` passes, and `git push origin main` is refused [push];
+  - with rings.txt fresh, a routine SendMessage is refused [urgent-only], with and without MISHMERET_AS=agents.sh. It
+    teaches `python3 .claude/board/board.py send ...`, which run as taught gives rc 0, "message #2". The URGENT
+    pointer passes. (The script's own read of the taught command took the pointer's empty output, as at V108 and
+    V112, so it was run by hand.)
+- The one change the pin brings runs under pi alone: test_pi_role.py on a copy of cb2ab28, whose pi_guard.ts is
+  byte-equal to the pin's, gives 5 passed under the real pi.
+
+NOTE 1: the Board server runs the old pin until it is restarted, as #220 plans. NOTE 2: a pi session of the architect
+running at the landing keeps 5586679's pi_guard.ts until its next start, which loads cb2ab28's.
+
+**Verdict on the move: READY TO LAND.** Its landing is matched when reported.

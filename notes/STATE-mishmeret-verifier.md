@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V116 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V117 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -32,7 +32,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): LOW 1, #79, #81,
    #86, #83, #96, #66 (V70-V96), the watch faults (V93-V105), the pin
    move to bbb99fa (V106), the urgent-text fix (V106-V108), the own pin move to 1ab848e (417b285, V108, V110), #102 (V109-V112), the own pin move to
-   5586679 (e10fdad, V114), #170 (a647ac5, V113, V115).
+   5586679 (e10fdad, V114), #170 (a647ac5, V113, V115). The own pin move to cb2ab28 (391e987): READY TO LAND (V117); its landing
+   to match.
    #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md): plan READY ONCE REVISED (V115); revision fe5d549 read
    (V116): MEDIUM 1's finish rule matches no record's form. At the build: that rule and its tests on the real forms,
    guard-measure, rule 45, R50, the case.
@@ -58,7 +59,7 @@ piece 1 (V40-V43, 9fe9ef9).
   (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
   probes),
   `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/`, `wfb/`, `wfr/`, `pin15/`, `ut/`, `pin16/`, `gp/`, `gb2/`, `pin17/`, `pp/` and `il/` (V68-V115's copies, clones, suites, mutants, probes, extracts, rule 45; gb2/girsa is an APFS copy of the first project), plan-*.md, uv-notes.md, message and land logs.
+  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/`, `wfb/`, `wfr/`, `pin15/`, `ut/`, `pin16/`, `gp/`, `gb2/`, `pin17/`, `pp/`, `il/` and `pin18/` (V68-V117's copies, clones, suites, mutants, probes, extracts, rule 45; gb2/girsa is an APFS copy of the first project), plan-*.md, uv-notes.md, message and land logs.
 
 ## How to resume
 
