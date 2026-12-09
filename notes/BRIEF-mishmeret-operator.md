@@ -25,8 +25,8 @@ notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERI
   <sha>` (girsa-architect's D5: a project's bump then finds its pin made). Nothing is ever written into a pin.
 - THE PUSH, on the reviewer's word only, never a force or a delete: put it to the reviewer on the Board, with what the
   landing brings and what each pinning project's bump must bring with it. Scan first, then push the scanned sha:
-  `MISHMERET_COMMIT_MESSAGE=<the range's messages, git log --format=%B> python3 .claude/lane_check.py
-  mishmeret-operator --range origin/main..<sha>` (`--range` alone reads no message).
+  `MISHMERET_COMMIT_MESSAGE=<a FILE holding the range's messages, git log --format=%B> python3 .claude/lane_check.py
+  mishmeret-operator --range origin/main..<sha>` (`--range` alone reads no message; the text itself fails, O10).
 - MISHMERET'S OWN PIN, when the reviewer says: one commit made in a worktree of this repository and landed (the
   mishmeret-push-and-pin skill) - `.claude/mishmeret.json`'s `mishmeret_commit` and whatever the landing says the
   project's settings or config must bring in the same commit; `role_guard.py --tools` on that worktree's config.
