@@ -286,3 +286,13 @@ closest package would run the other hooks. It is still not worth it:
 - It swaps our 45 lines for its 1,396, from outside the pin.
 
 What is worth having from them is the PostToolUse exit-2 answer, written into pi_guard.ts.
+
+### Not measured in the follow-up
+
+- That Claude Code shows a PostToolUse hook's exit-2 stderr to the model. Two packages say so: pi-code cites Claude
+  Code's hooks documentation, and the closest one makes it a FEEDBACK_EVENTS rule. draft_check_hook.py's own docstring
+  says it too. It was not run under Claude Code here, so the builder's test should measure it.
+- The packages were read, and three of their functions run under node, but none was loaded into pi. The rest of what
+  is said of their behavior is read from their code.
+- The scratch copies of the tarballs were deleted at this session's finish. The registry still serves each version
+  named above.

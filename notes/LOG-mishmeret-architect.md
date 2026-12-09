@@ -33,6 +33,11 @@ A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150,
       role.
     * **[02:42]** LANDED 9037758. SENT as message #170 to mishmeret-operator: the follow-up, and the defect for
       mishmeret-builder. The corner is set to idle.
+    * **[04:22]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open, and `board.py list --open` is
+      empty. There is no background wait, run or server. The answer gains "Not measured in the follow-up": Claude
+      Code's PostToolUse exit 2 was not run here, so the builder's test should measure it. Deleted, each by its full
+      path: this session's /tmp/arch-* files and the folder /tmp/arch-pkgs. Their results are in the answer and above,
+      and the registry still serves the tarballs. None of the /tmp/arch-* files came from an earlier day.
 
 A13. **[2026-12-08, the watch faults' round, part M: one text and one doorbell (notes/PLAN-WATCH-FAULTS.md, #128)]**
     * **[23:06]** Started by the watch for mishmeret-builder's message #128 (23:06:17): Q1-Q3 on part M of
