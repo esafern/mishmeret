@@ -489,3 +489,9 @@ moved to 1121449 (the operator's state), so the landing rebases the move.
 - NOTE 1, as at V105: the Board's server runs the old pin until it is restarted after the landing, as #177 plans.
 
 **Verdict on the move: READY TO LAND.** Its landing (one config line on the rebased main) is matched when reported.
+
+THE MOVE'S LANDING, matched (message #184). 417b285 is on main, its patch-id equal to 13b3ccf's (2fb3f7f16171).
+- The config on main pins 1ab848e.
+- Mishmeret's Board server (`.claude/board/board_server.py` in ~/work/mishmeret, ps) started 2026-12-09 11:11:11, after
+  the move; at 11:09 it was still the one started at 02:34. /api/board answers 200.
+- The move's worktree and branch are gone (`git worktree list`, `git branch --list`).

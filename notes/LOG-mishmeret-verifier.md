@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V110.** 2026-12-09 11:11 - mishmeret-operator's message #184: the own pin move to 1ab848e landed as 417b285:
+  **matched** (13b3ccf's patch-id; main's config pins 1ab848e; the Board's server started 11:11:11, /api/board 200;
+  the move's worktree and branch gone). #186, the operator's notice to the running roles, read. Nothing sent.
 - **V109.** 2026-12-09 11:03 - mishmeret-builder's message #179: the plan of #102, land.py's gate on the project's
   Python and a hand hold left alone (notes/PLAN-GATE-PYTHON.md, f31c624 on builder-gate-python): **READY**, NOTE 1-2
   taken in the build, the QUESTION answered out. See notes/reviews/gate-python-2026-12-09.md.
