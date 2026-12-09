@@ -140,11 +140,38 @@ def board(repo, *args):
     return rc, out.getvalue().strip()
 
 
+def own_hold(role):
+    """True when ROLE holds main by this session's own hand (or by a hold with no session): land.py keeps it (#102). A
+    hold whose session is another's - its process gone, so `hold` takes it over - is not kept, as before (V109 NOTE 1).
+    A Board that cannot be read: False, so `hold` runs and says why."""
+    try:
+        import board as board_py
+        now = board_py.held()
+        return bool(now and now["role"] == role and now.get("session") in (None, board_py._session()[0]))
+    except Exception:
+        return False
+
+
+def project_python():
+    """The gate's Python (#102, the reviewer: "how can we prevent it from using sys python to start with?"): the config's
+    `python`, from the main clone - a worktree may lack the venv, and the frozen gate runs in a copy - else this
+    process's own. One named but missing is refused: never a silent fall-back to whichever Python started land.py."""
+    cfg = config.load()
+    if "python" not in cfg:
+        return sys.executable
+    path = config.expand(cfg["python"], config.main_clone(config.root()))
+    if not os.access(path, os.X_OK):
+        raise Refused(f"the config's python is {cfg['python']!r}, and {path} is not there to run: make it (the "
+                      f"project's environment), or correct the config")
+    return path
+
+
 def run_pytest(label, tree, args, env=None):
     """pytest with `args` in the folder `tree`, its output to a log (check.run_to_log, the one function that runs a
     command to a log; mishmeret-architect's condition 2, notes/design/check-wrapper-2026-12-03.md): its exit status, its
-    last line printed under `label`, and on a failure its FAILED lines and the log's path (the log removed on a pass)."""
-    rc, log = check.run_to_log([sys.executable, "-m", "pytest", *args, "-q", "-p", "no:cacheprovider"], cwd=tree,
+    last line printed under `label`, and on a failure its FAILED lines and the log's path (the log removed on a pass).
+    Run by the project's Python (project_python), the one place that picks it (PLAN-UV-SUPPORT.md item 3 meets it)."""
+    rc, log = check.run_to_log([project_python(), "-m", "pytest", *args, "-q", "-p", "no:cacheprovider"], cwd=tree,
                                env=env)
     with open(log, encoding="utf-8", errors="replace") as fh:
         lines = fh.read().strip().splitlines()
@@ -317,9 +344,15 @@ def _gated(tree, name="landing"):
 
 def _held(main_tree, role, why, step, finished):
     """`step` run under the Board's hold for ROLE, released on every exit. `finished`: what stands when the step passed
-    and only the release failed - the caller's to say (a landing is on main; a main-tree commit is not made)."""
+    and only the release failed - the caller's to say (a landing is on main; a main-tree commit is not made).
+    A HOLD THE ROLE TOOK BY HAND IS ITS OWN (#102): this session's own hold is neither taken again - its why stays the
+    role's (V109 NOTE 2) - nor released on any exit; the role releases it when done."""
+    if own_hold(role):
+        print(f"  main already held by {role} by hand - kept after {why!r}: release it yourself when done")
+        return step()
     rc, output = board(main_tree, "hold", "--role", role, "--why", why)
-    print(f"  {output}")
+    # land.py's own line, not the hold command's hint for a hand caller (#102: it read as the role's to release)
+    print(f"  {output.split(' - release it after the landing')[0]}" + ("" if rc else " - land.py releases it"))
     if rc:
         raise Refused("the Board refused the hold")
     try:

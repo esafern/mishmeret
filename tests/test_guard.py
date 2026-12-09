@@ -2023,12 +2023,14 @@ def test_land_releases_main_on_the_config_it_started_with_and_says_a_release_tha
 
     def unwritable(role):
         raise OSError("placeholder: the Board's folder is not writable")
+    real_release = bd.release
     monkeypatch.setattr(bd, "release", unwritable)              # a fault in the Board's own code: a status, said
     with pytest.raises(land.Refused, match="main is still held after 'a placeholder landing': placeholder: landed, "
                                            "and only the release failed"):
         land._held(*landing, lambda: "landed", "placeholder: landed")
     out = capsys.readouterr().out
     assert "OSError: placeholder: the Board's folder is not writable" in out and "MAIN IS STILL HELD" in out, out
+    real_release("ex-builder")  # the hold left held is this session's own, which #102 keeps: freed, the next fresh
     monkeypatch.setattr(land, "board", lambda repo, *a: (2 if a[0] == "release" else 0, f"placeholder {a[0]}"))
     with pytest.raises(land.Refused, match=r"main is still held after 'a placeholder landing'.* `board.py release "
                                            r"--role ex-builder`"):
@@ -2053,6 +2055,53 @@ def test_land_releases_main_on_the_config_it_started_with_and_says_a_release_tha
     with pytest.raises(land.Refused, match="the Board refused the hold"):
         land._held(*landing, lambda: "landed", "placeholder: landed")
     assert "board.py needs it" in capsys.readouterr().out
+
+
+def test_land_keeps_a_hold_the_role_took_by_hand_and_says_its_own_line(tmp_path, monkeypatch, capsys):
+    """#102 (girsa-operator's record, 2026-12-08 09:11Z): a role that held main by hand saw land.py take the hold again,
+    print the hold command's "release it after the landing" as its own, and release it - the role's release then
+    failed. Now this session's own hold is kept on every exit, its why unchanged (V109 NOTE 2); a hold whose session's
+    process is gone is taken over and released as before (V109 NOTE 1); a fresh hold's line is land.py's own."""
+    import config
+    import board as bd
+    from conftest import write_project
+    land = _land()
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path / "project"))
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-hand")
+    monkeypatch.delenv("CLAUDE_PID", raising=False)
+    monkeypatch.setattr(config, "_LOADED", {})
+    config.load()
+    landing = (str(tmp_path), "ex-builder", "a placeholder landing")
+    bd.hold("ex-builder", "the role's own")
+    mine = bd.held()
+    assert land._held(*landing, lambda: "landed", "placeholder: landed") == "landed"
+    assert bd.held() == mine, "kept after a pass, its why the role's"
+    assert "main already held by ex-builder by hand - kept after 'a placeholder landing'" in capsys.readouterr().out
+
+    def red():
+        raise land.Red("a placeholder gate is red")
+    with pytest.raises(land.Red):
+        land._held(*landing, red, "placeholder: landed")
+    assert bd.held() == mine, "kept after a red"
+    bd.release("ex-builder")
+    # a fresh hold: land.py's own line, never the hand caller's hint, and released
+    capsys.readouterr()
+    assert land._held(*landing, lambda: "landed", "placeholder: landed") == "landed" and bd.held() is None
+    out = capsys.readouterr().out
+    assert "main held by ex-builder - land.py releases it" in out and "release it after the landing" not in out, out
+    # a hold of another session of this role, its process gone: taken over and released, as before (NOTE 1)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-gone")
+    bd.hold("ex-builder", "a gone session's")
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-hand")
+    assert land._held(*landing, lambda: "landed", "placeholder: landed") == "landed" and bd.held() is None
+    # another role's hold is never this role's to keep: the Board refuses the hold, as before
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
+    bd.hold("ex-operator", "the operator's")
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    with pytest.raises(land.Refused, match="the Board refused the hold"):
+        land._held(*landing, lambda: "landed", "placeholder: landed")
 
 
 def test_a_release_that_fails_says_what_stands_a_landing_on_main_and_a_main_tree_commit_not_made(tmp_path, monkeypatch,

@@ -1,0 +1,11 @@
+[
+ ["g1-gate-on-project-python", "check.run_to_log([project_python(), \"-m\", \"pytest\"", "check.run_to_log([sys.executable, \"-m\", \"pytest\"", "mishmeret/land.py"],
+ ["g2-from-the-main-clone", "config.expand(cfg[\"python\"], config.main_clone(config.root()))", "config.expand(cfg[\"python\"])", "mishmeret/land.py"],
+ ["g3-missing-refused", "    if not os.access(path, os.X_OK):\n        raise Refused(", "    if False:\n        raise Refused(", "mishmeret/land.py"],
+ ["g4-none-named-sys", "    if \"python\" not in cfg:\n        return sys.executable\n", "", "mishmeret/land.py"],
+ ["h1-own-hold-kept", "    if own_hold(role):\n", "    if False:\n", "mishmeret/land.py"],
+ ["h2-this-sessions-alone", "now.get(\"session\") in (None, board_py._session()[0])", "True", "mishmeret/land.py"],
+ ["h3-this-roles-alone", "now[\"role\"] == role and ", "", "mishmeret/land.py"],
+ ["h4-no-hand-hint", "output.split(' - release it after the landing')[0]", "output", "mishmeret/land.py"],
+ ["h5-says-it-releases", "(\"\" if rc else \" - land.py releases it\")", "\"\"", "mishmeret/land.py"]
+]

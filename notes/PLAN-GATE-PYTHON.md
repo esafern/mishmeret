@@ -4,7 +4,7 @@
 
 mishmeret-operator's #102 (2026-12-08), the reviewer's words in its pane: "how can we prevent it from using sys python
 to start with? the guards are fall-backs - best to not do this to start." Its turn: after the watch faults (#105, #109).
-Read by the operator in girsa-operator's record (2026-12-08, about 11:15):
+Read by the operator in girsa-operator's record (2026-12-08 09:11:16Z, 11:11 local - V109's reading):
 
 1. THE GATE'S PYTHON. `python3 tools/land.py commit girsa-operator code ...` ran the landing gate as
    `<homebrew python3.15> -m pytest`: "No module named pytest", exit 1, "RED: the landing gate is red". The same
@@ -30,7 +30,7 @@ Read by the operator in girsa-operator's record (2026-12-08, about 11:15):
    - No new field. The first project's config already names `"python": "venv/bin/python"`.
    - The lane check (land.py:95, `sys.executable` running the project's lane check) stays: #102 names the gate,
      and the lane check is the project's own script; whether any project's needs more than the standard library is
-     not measured. Named, not changed - QUESTION for the verifier: in, or out.
+     not measured. Named, not changed (V109: out).
    - check.py runs no Python of its own (no sys.executable in mishmeret/check.py); its checks are the command a role
      gives it. Nothing there.
 2. PLAN-UV-SUPPORT.md item 3 (its `_frozen_gate` under the worktree's sys.executable) meets this at `project_python()`:
@@ -57,8 +57,29 @@ Read by the operator in girsa-operator's record (2026-12-08, about 11:15):
 
 ## Not in this piece
 
-- The lane check's Python (named above). land.py's hint naming `tools/board/board.py` in the first project (V107
-  R1: no case on record).
+- The lane check's Python (V109: out - check_lane.py is standard library only by its own comment, and it ran under
+  python3.15 and passed in the case) and its sibling, draft_check_hook.py's run of tools/check_draft.py: neither has
+  a case. land.py's hint naming `tools/board/board.py` in the first project (V107 R1: no case on record).
+
+## As built
+
+As written, with V109's two notes:
+- NOTE 1: the hold kept is this session's own (`own_hold`: its role, and its session is board._session()'s or it has
+  none). A hold whose session is another's, its process gone, is taken over and released as before; another
+  role's is refused by the Board, as before.
+- NOTE 2: a kept hold is not taken again, so its why stays the role's. The holder is read with board.held(), as V109
+  said; nothing added to board.py.
+- The tests' placeholder config names `python` (sys.executable), so every land test now runs project_python(); the
+  "none named" case takes the field out of its config.
+- tests/test_guard.py's release test frees the hold its failing release leaves, since that hold is now this
+  session's own and kept.
+- Each rule red with it taken out: notes/gate-python/mutations.json, 9 rows, all RED (g4 was GREEN first: the
+  placeholder's own `python` hid it; the case was fixed).
+
+## Rounds
+
+- V109 (notes/reviews/gate-python-2026-12-09.md, main 0ef3ffc), on f31c624: READY; NOTES 1-2 taken in the build; the
+  QUESTION answered out. The case's time: 09:11Z (11:11 local).
 
 ## Files
 

@@ -56,7 +56,7 @@ has the Board or the sessions part.
 | Field | What it is |
 |---|---|
 | `terminal` | `"tmux"` (absent) or `"wezterm"` (The terminal, below) |
-| `python` | The project's Python, relative to the root, for the roles' panes |
+| `python` | The project's Python, relative to the root, for the roles' panes; land.py's gate and `--tests` run pytest under it, from the main clone (a named one missing is refused); with none, under the Python that started land.py |
 | `drafts` | Which written files are drafts, the check run on each, its two notes and its timeout |
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |

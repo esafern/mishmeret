@@ -33,7 +33,10 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
   then the file read - never through a pipe.
 - A red after a landing is the lander's: read the red against what the main tree holds uncommitted before it is yours.
 - Holding main is a flag on the Board (`board.py hold`, `board.py release`), never a message; a hold another role
-  holds is waited for.
+  holds is waited for. A hold you took by hand before land.py stays yours: land.py neither takes it again nor
+  releases it - release it yourself when done.
+- The gate runs pytest under the config's `python` (from the main clone) where it names one, else under the Python
+  that started land.py.
 - A landing goes to the config's `land.verifier` first; its findings are fixed in one round.
 - A landing is a moment of the role's corner (`board.py status`): land.py shows the corner when it was set before the
   landing began - set it again then.

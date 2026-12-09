@@ -1,7 +1,10 @@
 """check.py, the check wrapper (notes/PLAN-CHECK-WRAPPER.md): the command's own status kept, its output's end shown."""
+import json
 import os
 import subprocess
 import sys
+
+import pytest
 
 from conftest import PKG
 
@@ -71,6 +74,50 @@ def test_land_pys_gate_and_its_tests_named_run_through_the_one_function(tmp_path
     assert len(ran) == 2 and [cwd for _, cwd in ran] == [str(tmp_path)] * 2 and ran[1][0][0] == "test_x.py", ran
     out = capsys.readouterr().out
     assert "gate (landing) in" in out and "exit 1: 1 failed" in out and "FAILED test_x" in out, out
+
+
+def test_the_gate_runs_on_the_projects_python_from_the_main_clone(tmp_path, monkeypatch):
+    """#102 (girsa-operator's record, 2026-12-08 09:11Z: `python3 tools/land.py commit` gated under a Python with no
+    pytest, red; the same commit under venv/bin/python passed). The gate's Python is the config's `python`, taken from
+    the main clone - here a worktree with no venv of its own; with none named, this process's own; one named but
+    missing, refused, never a fall-back."""
+    import config
+    import check as check_py
+    import land
+    from conftest import write_project
+    git = lambda cwd, *a: subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True)
+    main, tree = tmp_path / "main", tmp_path / "tree"
+    main.mkdir()
+    git(main, "init", "-q", "-b", "main")
+    git(main, "commit", "-q", "--allow-empty", "-m", "placeholder")
+    git(main, "worktree", "add", "-q", "-b", "feature", str(tree))
+    venv = main / "venv" / "bin" / "python"
+    venv.parent.mkdir(parents=True)
+    venv.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    venv.chmod(0o755)
+    ran = []
+
+    def fake(command, log=None, cwd=None, env=None):
+        ran.append(command[0])
+        (tmp_path / "pytest.log").write_text("1 passed\n")
+        return 0, str(tmp_path / "pytest.log")
+    monkeypatch.setattr(check_py, "run_to_log", fake)
+    for python, want in (("venv/bin/python", str(venv)), (None, sys.executable)):
+        path = write_project(tree, python=python)
+        if python is None:          # none named (Mishmeret's own config): the placeholder's own `python` taken out
+            with open(path, encoding="utf-8") as fh:
+                raw = json.load(fh)
+            del raw["python"]
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(raw, fh)
+        monkeypatch.setenv("MISHMERET_CONFIG", path)
+        monkeypatch.setattr(config, "_LOADED", {})
+        assert land.run_gate(str(tree), "landing") == 0 and ran[-1] == want, (python, ran)
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tree, python="venv/bin/gone"))
+    monkeypatch.setattr(config, "_LOADED", {})
+    with pytest.raises(land.Refused, match=r"the config's python is 'venv/bin/gone', and .*main/venv/bin/gone is not"):
+        land.run_gate(str(tree), "landing")
+    assert len(ran) == 2
 
 
 def test_a_log_it_cannot_write_is_said_and_nothing_runs(tmp_path):
