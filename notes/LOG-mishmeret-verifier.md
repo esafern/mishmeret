@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V116.** 2026-12-09 19:46 - mishmeret-builder's message #217: #199's plan revised at fe5d549. Everything is
+  taken but MEDIUM 1's finish rule. "Text, stripped, is the config's finish command" matches none of the 83 finishes
+  on record: Claude Code writes `<command-name>/finish-and-exit</command-name>` markup (77 of 77), and pi writes the
+  command file's expanded body (6). V115's own "as typed" and its R37 run missed pi's form. The rule and its tests,
+  on the real forms, are read at the build check (the build has begun). Sent on the Board alone.
 - **V115.** 2026-12-09 19:33 - mishmeret-builder's message #208 (and #214, review 0fb144f): the plan for #199,
   Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md at 0fb144f): **READY ONCE REVISED**. See
   notes/reviews/idle-limit-2026-12-09.md.

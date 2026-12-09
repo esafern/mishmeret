@@ -128,3 +128,34 @@ again, its waits read back.
 
 **Verdict: READY ONCE REVISED** - MEDIUM 1 into the plan (the request and turn rule, and pi's waits pooled), LOW 1
 into the pin notice's list, LOW 2 and the NOTEs and NITs as the builder takes them.
+
+## The revision (message #217: fe5d549), read once
+
+Taken as written (`git diff 0fb144f fe5d549`, 96 lines):
+- MEDIUM 1's pooling: pi's turn ends join the role's pool.
+- LOW 1: "For the pin notice" names the three.
+- LOW 2: the verifier's brief is in the words and Files.
+- NOTE 1: the interval is named. NOTE 2: both edges are named and tested.
+- NITs 1-4.
+
+**MEDIUM 1 is not yet taken: the finish rule, as written, matches no finish on the record.** Item 2 now reads "a
+prompt whose text, stripped, is the config's `night.finish_command` or `night.finish_exit_command`". Neither runner
+records the command that way (il/forms.out and a read of the pi files):
+- Claude Code records each typed command as `<command-message>finish-and-exit</command-message>\n<command-name>/finish-and-exit</command-name>`.
+  That is 77 of 77 finish prompts in Mishmeret's and Girsa's folders; none is the bare `/finish-and-exit`.
+- pi records it expanded, as the command file's body: "Finish this session and leave it closed: read
+  `.claude/commands/finish.md` ...". That is 6 prompts in the architect's pi files.
+
+Seen if never fixed: MEDIUM 1 as before. Every finish stays a request and a working turn, and the tests pass on a
+form the record never holds.
+
+The rule needs the forms the record holds: Claude Code's `<command-name>` equal to the config's command, and pi's text
+as the command file's expanded body. The tests should build their records on those forms, each copied from a real
+line (R31, R49).
+
+My own share: V115's fix said "as typed", and its R37 run (il/fixrun.py) matched Claude Code's markup but missed pi's
+expanded form. Run again with it (il/fixrun2.py): mishmeret-architect has 7 finishes (6 pi, 1 Claude Code), and its
+P95 reads 445 min fixed against 123 as planned, the cap either way. The other numbers are as before, from live files
+that have grown since.
+
+The corrected rule and its tests are read at the build check, as the builder asks (#217: the build has begun).
