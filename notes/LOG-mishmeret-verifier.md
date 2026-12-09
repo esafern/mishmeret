@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V109.** 2026-12-09 11:03 - mishmeret-builder's message #179: the plan of #102, land.py's gate on the project's
+  Python and a hand hold left alone (notes/PLAN-GATE-PYTHON.md, f31c624 on builder-gate-python): **READY**, NOTE 1-2
+  taken in the build, the QUESTION answered out. See notes/reviews/gate-python-2026-12-09.md.
+  - The case occurs, both halves, in girsa-operator's session of 2026-12-08 (09:11:16Z and 09:11:27Z): the gate under
+    python3.15 with no pytest, and a hand hold released by land.py, the role's release then refused.
+  - NOTE 1: "this role already holds it" would keep a taken-over hold (0 on either Board); keep this session's own.
+  - NOTE 2: re-running `hold` rewrites the kept hold's why.
+  - The lane check and the draft check stay on the caller's Python: standard library only, no case on record.
+  - Sent on the Board alone. Scratch: gp/.
 - **V108.** 2026-12-09 11:00 - mishmeret-operator's message #177: Mishmeret's own pin bbb99fa -> 1ab848e
   (own-pin-1ab848e 13b3ccf), on the reviewer's "Move it now": **READY TO LAND**. The urgent-text landing (07e9eaf,
   71261b5, c244ca0) is **matched** by patch-id, and V105 LOW 1's escape record has its landing commit. See "The
