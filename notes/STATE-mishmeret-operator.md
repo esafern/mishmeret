@@ -2,7 +2,7 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-09, O09)
+## Now (2026-12-09, O10)
 
 - MISHMERET'S OWN PIN is 5586679, #102: land.py's gate on the config's Python (none named here: as before) and a
   hand hold kept (LANDED e10fdad, V112; the reviewer's "yes", 2026-12-09 11:40). The Board's server runs it (pid
@@ -28,9 +28,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. Girsa's idle-exit rule (#196: M1 the p90 limit capped at 2 h, M2 keepalive_due retired, M3 the guard refusing
    KEEPALIVE, M4 `with` once per partner start, M5 tests; Board #36 A). The architect's form: notes/design/
-   idle-limit-2026-12-09.md (8a8e74f, #206); the builder plans after the reviewer answers the architect's Board #37
-   (the percentile of the waits, at 95, or of the gaps) and #38 (keep-alives removed whole, or a switch). Girsa told
-   (#6002, #6003); tell it the commit at the landing.
+   idle-limit-2026-12-09.md (a2455eb); the reviewer answered Board #37 A (the waits at 95) and #38 A (keep-alives
+   removed). The builder's plan notes/PLAN-IDLE-LIMIT.md (234d325) is with the verifier (#208). Girsa told
+   (#6002, #6003, #6006); tell it the commit at the landing. At the own pin move past it: mishmeret-architect's
+   `"percentile": 95` goes into .claude/mishmeret.json (the piece puts `{"idle": 7200}`; #212).
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
@@ -55,11 +56,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Next
 
-1. First: the start reads; `git rev-list --count origin/main..main` (12 at the finish, 14:06); the inbox.
+1. First: the start reads; `git rev-list --count origin/main..main` (14 at 19:33, main a2455eb, pinned); the inbox.
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
 3. WAITING ON THE REVIEWER: a push past 5586679 (the own pin move e10fdad, #170 a647ac5, notes; blocks nothing
    here - the pins are local - only the public repository lags); the own pin past a647ac5 (changes nothing for
-   Mishmeret's roles: no hook here exits 2 under pi, #205); the architect's Board #37 and #38 (block the builder's
-   plan for Girsa's idle rule).
+   Mishmeret's roles: no hook here exits 2 under pi, #205).
 
 The session is ready to clear and exit.

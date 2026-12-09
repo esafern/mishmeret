@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O10. The tenth session, 2026-12-09 from 19:33
+
+- Started with #209 and #212 open (mishmeret-architect): the reviewer answered Board #37 A (the idle waits at 95,
+  19:30:21) and #38 A (keep-alives removed, 19:30:36); #212 corrects #209 - the builder's plan exists
+  (notes/PLAN-IDLE-LIMIT.md, 234d325, with the verifier as #208), and mishmeret-architect's percentile comes at the
+  own pin move, not in the piece. Main a2455eb (the architect's correction) pinned; 5ff862b, a head between, not.
+- Girsa told (#6006, with its SendMessage copy): #37 A and #38 A, its four on-call roles' form
+  {"idle": 7200, "percentile": 95}, girsa-operator unchanged; the commit at the landing. `.mishmeret/board.py`
+  `ls`-ed in Girsa's clone before naming it. #209 and #212 done.
+- The 7-day budget window at 82% (the hook's line, 19:33), said to the reviewer.
+
 ## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
 
 - The reviewer's "push 170 go" (11:22) read two ways; asked, answered "102 is landing now". Taken as: push #102's
