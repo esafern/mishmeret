@@ -63,6 +63,10 @@ At start read section 1 alone; the rest by section, on demand.
   the opposite: which hook judges, what a failure means, which tools run. One module across those points needs a
   switch, and a switch on the guard is the hole. What is left to share is the part that decides nothing
   (pi-package-2026-12-09.md).
+- A LIMIT IS TAKEN FROM WHAT ITS CLOCK COUNTS. A limit that a clock is compared against comes from the interval that
+  clock measures: the idle wait from a working turn's end, not the gap between requests, which also holds the work.
+  A proxy's 90th percentile is a different share for each role, 87 to 97 in 100 on Girsa's record
+  (idle-limit-2026-12-09.md).
 
 ## 2. Questions and answers
 
@@ -167,6 +171,18 @@ At start read section 1 alone; the rest by section, on demand.
   `*`, so the guard never runs. None knows the role or has the presence file and verbs. Their one answer we lack is a
   defect in pi_guard.ts: a PostToolUse hook's exit 2 and stderr are dropped, so a failing draft check is silent (to
   the builder).
+- notes/design/idle-limit-2026-12-09.md - mishmeret-operator's #198, on the reviewer's #36 A: the Mishmeret side of
+  Girsa's idle-exit rule (#196; Girsa's IDLE-ROLES-NO-KEEPALIVE-PLAN-OPERATOR.md, 74f9da36f), M1-M5, before
+  mishmeret-builder plans it.
+  - The case holds on R2, not on "a context nobody needs warm": 96 of Girsa's last 14 days' 375 keep-alives were
+    followed within the hour, but only 6 requests fell between 58 minutes and R2's limits.
+  - M1: `{"idle": 7200, "percentile": P}`; "mean" retired; nearest rank; the percentile taken of the WAITS the clock
+    counts, not the gaps (Board #37: A waits at 95, recommended; B waits at 90; C gaps at 90 as approved).
+  - M2: removed whole, not a switch. No Mishmeret or normalizer role ever got one; Girsa sent all 1,036 (Board #38).
+  - M3: the guard's message_refusal for SendMessage; board.send() for the Board, which the guard cannot read through
+    --text-file.
+  - M4: as asked, made exact; the partner-live exemption goes for a work-woken session too.
+  - A start row with no limit takes the role's limit now, which closes the 12-08 case in code. Conditions 1-12.
 
 ## 3. The reviewer's decisions on its advice
 

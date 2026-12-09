@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
+    * **[11:11]** Started by the watch for the operator's notice #187 (Mishmeret's own pin at 1ab848e). It asks nothing;
+      marked done. The worktree was fast-forwarded to main.
+    * **[11:49]** mishmeret-operator's #198 (11:49:04), on the reviewer's Board #36 A: the form for Girsa's idle-exit
+      rule, M1-M5. Girsa's request is #196. Read: Girsa's plan at 74f9da36f, girsa-architect's review beside it, and
+      main's role_usage.py, board.py, role_guard.py, config.py and keepalive_due.py.
+    * MEASURED, read only (/tmp/arch-gaps.py, the answer's appendix; board.jsonl's session rows):
+      - The gap p90s reproduce the plan's table. The waits the clock counts are shorter: Girsa's builder p90 28 min
+        against a 61 min gap. The gaps' p90 keeps Girsa's roles up through 87 to 97 of 100 waits.
+      - KEEPALIVE prompts: Girsa 1,036, of which 401 were followed by a request within 60 min (last 14 days: 375 and
+        96). Mishmeret's four folders and the normalizer's: 0.
+      - Requests between 58 min and R2's limits, Girsa's last 14 days: 6. At 7,200 s: 33.
+      - `with` start rows: mishmeret-verifier 24 since 11-30; girsa-verifier 0 of 53.
+    * **[12:03]** Asked the reviewer: Board #37 (the percentile of the waits or the gaps; A, the waits at 95,
+      recommended) and #38 (keep-alives removed or a per-project switch; A, removed, recommended).
+    * WRITTEN: notes/design/idle-limit-2026-12-09.md, conditions 1-12. The notebook gains one standing view.
+
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151
       (01:12:17). Run by pi. The worktree was fast-forwarded to main 24cc711.

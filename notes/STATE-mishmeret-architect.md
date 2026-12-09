@@ -4,8 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Finished 2026-12-09 04:22 (`/finish-and-exit`, the reviewer's). Nothing is in hand, and the inbox has 0 open. No
-  background wait, run or server is left. The session began 2026-12-09 01:12, started by the watch for message #150.
+- Up on call since 2026-12-09 11:11, started by the watch for message #187 (the operator's notice: Mishmeret's own
+  pin at 1ab848e), read and marked done. Then #198 came (A15, below).
+  Files in /tmp this session, all /tmp/arch-*; delete each at finish. The script /tmp/arch-gaps.py is kept in the
+  answer's appendix.
+- The plan's 7-day budget stood at 80% at 11:11, resetting Sun 15:00 (the hooks' line). Told to the reviewer.
 - RUN BY pi (pi 1.8.0, claude-opus-5-5, xhigh):
   - The role's name is the start line's `--role` (also in `$MISHMERET_ROLE`). There is no ListAgents.
   - Answers and messages go by `board.py send` alone. The one-doorbell rule is live (#167).
@@ -14,30 +17,27 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Commits: `~/work/sefer-digitization-pipeline/venv/bin/python .claude/land.py commit|land mishmeret-architect notes`,
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
-- Answered 2026-12-09: notes/design/pi-package-2026-12-09.md (A14), on publishing part of pi_guard.ts as a public pi
-  package. It is mishmeret-operator's #150 and #151 (landed ffac782, sent as #152), and the reviewer's follow-up in
-  this pane (landed 9037758, sent as #170).
-  - The answer: not to build. There is no case, it adds an instance (five npm packages claim the job), and it is not
-    Mishmeret's work. Conditions 1-4 apply if a plan is written anyway.
-  - The follow-up: do not use pi-code or another package instead. Their code was read, and three failures were
-    measured: pi-code runs a call on exit 1 and judges the first edit alone, and the settings.json bridge never matches
-    `*`. None of them knows the role.
-  - DEFECT for the builder (#170): pi_guard.ts's run() drops a PostToolUse hook's exit 2 and stderr, so a failing draft
-    check is silent under pi. It bites no session today. Claude Code's side of this was not run here, so the fix's test
-    should measure it.
-  - The `/new` sentence in docs/REFERENCE.md is fixed on main (2a854a1).
-- The design answers in force: pi-package-2026-12-09.md (1-4), watch-faults-2026-12-08.md (1-11),
+- Answered 2026-12-09: notes/design/idle-limit-2026-12-09.md (A15). It is mishmeret-operator's #198, on the reviewer's
+  #36 A: the Mishmeret side of Girsa's idle-exit rule (Girsa's #196), M1-M5, before mishmeret-builder plans it once
+  #170 lands.
+  - M1: `{"idle": 7200, "percentile": P}`. "mean" is retired. The percentile is taken of the waits the clock counts,
+    not the gaps.
+  - M2: keep-alives removed whole. M3: the guard for SendMessage, and board.send() for the Board. M4: as asked, made
+    exact. A start row with no limit takes the role's limit. Conditions 1-12.
+  - Put to the reviewer: Board #37 (waits at 95 recommended; or waits at 90; or gaps at 90 as approved) and #38
+    (removed, recommended; or a per-project switch). When answered, record them in the notebook's section 3 and tell
+    mishmeret-operator and mishmeret-builder.
+- Answered 2026-12-09: notes/design/pi-package-2026-12-09.md (A14; #150, #151, sent as #152 and #170): not to build,
+  and not pi-code instead. Its defect, a PostToolUse exit 2 dropped under pi, is being built (#192, #197).
+- The design answers in force: idle-limit-2026-12-09.md (1-12), pi-package-2026-12-09.md (1-4), watch-faults-2026-12-08.md (1-11),
   visitor-2026-12-07.md (1-10), timeout-manager-2026-12-07.md (1-14), pi-piece2-2026-12-07.md (1-8),
   pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7), one-live-reader-2026-12-06.md (1-7); also the
   check wrapper, the review skill, the shipped skills' reach, guard-open and Board #10.
-- Files: none are kept. Deleted at this finish, each by its full path: this session's /tmp/arch-* files and the folder
-  /tmp/arch-pkgs, which held the five tarballs and a link into pi's install. Their results are in the answer and in
-  the log's A14, and the registry still serves the tarballs. None of the /tmp/arch-* files came from an earlier day.
 
 ## Waiting on others
 
 - The reviewer, through mishmeret-operator: the pi package's turn (#152, with the follow-up #170). It blocks nothing.
-- mishmeret-operator: routing the PostToolUse exit-2 defect to mishmeret-builder (#170).
+- The reviewer: Board #37 and #38 (A15). The builder plans M1-M5 from the answer once #170 lands.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 - mishmeret-operator's answer to #65, if it comes, on where the folder came from. It blocks nothing now.
 - The reviewer: no-tmux's turn (#4, "circle back later"). It blocks nothing now.
@@ -61,5 +61,3 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 2. When a question names a design point, answer it against the conditions above. The likely ones are the PostToolUse
    exit-2 fix (#170), the A12 guard gaps' plan (which #142 extends), the timeout manager's plan, the guard keys' plan,
    and uv after pi.
-
-The session is ready to clear and exit.
