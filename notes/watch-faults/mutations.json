@@ -30,7 +30,7 @@
  ["g-pointer-form", "    if not m:\n        return head + \"This one does not begin \\\"URGENT: message #N\\\".\"", "    if not m:\n        return None", "mishmeret/role_guard.py"],
  ["g-n-exists", "    failed = (\"there is no message #{n} on the Board\" if msg is None\n              else ", "    msg = msg or {}\n    failed = (", "mishmeret/role_guard.py"],
  ["g-n-this-roles", "              else \"message #{n} is not this role's\" if msg.get(\"role\") != role\n", "", "mishmeret/role_guard.py"],
- ["g-n-same-receiver", "              else \"message #{n} went to {to_n}, not {to}\" if msg.get(\"to\") != to\n", "", "mishmeret/role_guard.py"],
+ ["g-n-same-receiver", "              else \"message #{n} went to {to_n}, not {to}\" if msg.get(\"to\") != name\n", "", "mishmeret/role_guard.py"],
  ["g-n-not-done", "              else \"message #{n} is already marked done\" if msg.get(\"done\")\n", "", "mishmeret/role_guard.py"],
  ["g-n-marked-urgent", "              else \"message #{n}'s own text does not begin \\\"URGENT:\\\"\" if not msg.get(\"text\", \"\").lstrip().startswith(\"URGENT:\")\n", "", "mishmeret/role_guard.py"],
  ["g-keepalive-operators", "    if role == OPERATOR and role_usage.PING.match(text):", "    if role_usage.PING.match(text):", "mishmeret/role_guard.py"],
