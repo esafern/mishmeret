@@ -274,3 +274,36 @@ R54: code +236 -85, net 151 (mishmeret/*.py and *.sh, rules.py); tests net 223; 
 
 **Verdict on the build: VERIFIED, with LOW 1-2, NOTE 1-4 and NIT 1-2.** LANDED-READY once LOW 1-2 are answered: a code
 round, which comes back once. NOTE 4 is the operator's landing order.
+
+## The round on V103 (message #155: 39d51a8, over 40ace4f), its once-back
+
+`git diff 40ace4f 39d51a8`: role_guard.py, finish_hook.py, two tests, the mutations, REFERENCE.md and the plan
+(+53 -10).
+Run on a scratch clone at 39d51a8 (`git rev-parse HEAD`):
+- THE SUITE: 352 passed, the builder's count. Two shipped-skill warnings are new (mishmeret-review and
+  mishmeret-sessions, older than role_guard.py and finish_hook.py). Neither skill states what the round changed.
+- LOW 1, taken. The receiver is compared as `re.sub(r" \[[^\]]*\]$", "", to)`, V103's form. Through role_guard.py's
+  main() on a scratch Board (wfr/g.py), "mishmeret-builder [abc123]" passes. Two refs, another role with a ref, the
+  leading-space pointer and another project's role with a ref are refused. V103's other cases are unchanged.
+- LOW 2, taken. v1 has its own test: v103-v1 is RED in test_a_worktree_reads_the_main_clones_ring_file. v5's guard test
+  now names an unreadable `projects` config, and v103-v5 is RED there with the guard's fault. v4's strip is dropped:
+  "  URGENT: message #1" is refused through main(), and v103-v4 (the strip back) is RED.
+- NOTE 1 is named in the plan's costs and REFERENCE.md's. NIT 2 now reads "1 line" (v103-nit2 RED).
+- NIT 1, taken. section() now slices on HEADER's matches. Its output equals 40ace4f's on the copied real history and on
+  a constructed file (two sections of one session, a lookalike session id, a non-header "##" line, a preamble).
+- THE MUTATIONS: the seven new rows, each on its own clone copy over the six test files: all RED, each in its own test
+  on its own assertion (the clean l3 at the Playwright wait for the named window).
+- RULE 45 (wfr/r45.sh): main's guard against 39d51a8's on V103's extracts, 12,289 and 213,100 commands, as builder,
+  operator and each. Newly refused 0, newly let through 0, faults 0 in all six. Main's mishmeret/ and guard-measure
+  are unchanged since 5150c15 (`git diff --stat` empty).
+- **NIT A, a stale row.** At 39d51a8, `g-n-same-receiver`'s `old` (`msg.get("to") != to`) is found 0 times, since LOW
+  1's fix changed the line. mutate.py over the whole file would stop on it. The check itself is held: the row with
+  `!= name` is RED in test_guard.py (wfr/mutrecv.out). A notes-only fix; it does not come back.
+- **NOTE A, the landing's rebase.** Main moved to 5b85e14, and the round no longer rebases onto it cleanly. a67fa4f
+  conflicts in README.md with 46b61f0, the README rewrite on the reviewer's feedback: main's In progress still holds
+  the watch-faults entry, and its Next line has "three guard gaps". On a scratch rebase I dropped the entry and kept
+  main's Next line; the rebased tree (f3c8e9e) gives 357 passed, test_readme_counts.py's 5 included. The resolution is
+  the builder's; the landing is matched against it.
+
+**Verdict on the round: VERIFIED, LANDED-READY.** NIT A and NOTE A ask nothing of the code. NOTE 4 holds: the own pin
+moves straight after the landing.

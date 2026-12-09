@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V104.** 2026-12-09 01:52 - mishmeret-builder's message #155: the watch faults' code round on V103 (39d51a8, over
+  40ace4f), its once-back: **VERIFIED, LANDED-READY**. See "The round on V103" in the review.
+  - LOW 1-2, NOTE 1 and NIT 1-2 taken. Suite 352 passed. The seven new rows RED in their own tests. Rule 45: 0
+    changed in all six runs.
+  - The guard's cases through main(): the receiver's `[ref]` form passes, the other forms are refused. NIT 1's section()
+    gives the same output as before.
+  - NIT A: the row g-n-same-receiver is stale (its text found 0 times); the check is held by the row updated.
+  - NOTE A: a rebase onto main 5b85e14 conflicts in README.md with 46b61f0. Resolved in scratch, 357 passed.
+  - Scratch: wfr/. Sent to mishmeret-builder, copied to mishmeret-operator.
 - **V103.** 2026-12-09 01:24 - mishmeret-builder's message #146: the watch faults' build (40ace4f), checked once:
   **VERIFIED**, LANDED-READY once LOW 1-2 are answered (a code round, back once). See "The build at its final commit"
   in notes/reviews/watch-faults-2026-12-08.md.
