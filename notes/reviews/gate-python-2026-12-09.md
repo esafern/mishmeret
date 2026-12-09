@@ -128,3 +128,36 @@ only, gp/case.py and the elided commands).
   and config.load (used), check.run_to_log (unchanged). Each was found and used; nothing new duplicates them.
 
 **Verdict on the build: VERIFIED, LANDED-READY.** No finding. Its landing is matched when reported.
+
+## The landing (7fd9dc4..5586679) and the own pin move to 5586679 (message #193: 9cc78cd)
+
+THE LANDING, matched. ed95d5b, c17889c and 5586679 are on main and carry the patch-ids of 3df33d5, 8db85b1 and da8e858
+(9613641bdb68, 26f1025b8b52, 0a8a89370a73). `git diff da8e858 5586679` over mishmeret/, tests/, .claude/ and docs/ is
+empty.
+
+THE MOVE, `git diff da1e220 9cc78cd`: .claude/mishmeret.json's `mishmeret_commit`, 1ab848e -> 5586679, alone. It sits
+on main da1e220.
+- Between the pins, the code is V111's build alone. `git diff 1ab848e 5586679` over mishmeret/, tests/,
+  .claude/skills, .claude/hooks and .claude/board gives land.py, the landing skill and the two test files. 349b3d4,
+  the build's base, equals 1ab848e there. The guard is unchanged, so rule 45 has nothing to compare.
+- The pin folder ~/work/mishmeret/.pins/5586679... is at 5586679, clean, and equal to `git archive 5586679`. The
+  move's worktree is at 9cc78cd, clean.
+- Loads: the moved config under 5586679's reader (rc 0, 4 roles). It names no `python`, so project_python() is
+  sys.executable, as run_pytest ran before. `role_guard.py --tools` (rc 0).
+- R50 (pin17/setup.sh, land.sh), on a scratch clone with the move on main. land.py itself changes in this move.
+  - A worktree at da1e220 (pin 1ab848e) committed and landed a reviews file through 1ab848e's land.py (rc 0), and
+    came out on pin 5586679.
+  - A second file landed through 5586679's land.py (rc 0).
+  - The live board.jsonl stayed 606,895 bytes.
+- The stand-ins of a `git archive` of 9cc78cd, through the shim and the pin folder, on a scratch Board
+  (pin17/hooks.sh):
+  - board_hook gives "Now: 2026-12-09 11:42" at a prompt and the first tool call, nothing at the second.
+  - The guard lets `git status` through and refuses `git push origin main` [push].
+  - With rings.txt fresh, a routine SendMessage is refused [urgent-only], with MISHMERET_AS unset and `agents.sh`
+    alike. It teaches `.claude/board/board.py send`, which run as taught gives rc 0, "message #2 ... kept on the
+    Board". The URGENT pointer passes.
+  - The corner says "your corner is not set".
+- NOTE 1, as at V105 and V108: the Board's server runs the old pin until it is restarted after the landing, as #193
+  plans.
+
+**Verdict on the move: READY TO LAND.** Its landing (one config line) is matched when reported.

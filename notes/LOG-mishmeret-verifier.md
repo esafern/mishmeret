@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V112.** 2026-12-09 11:42 - mishmeret-operator's message #193: Mishmeret's own pin 1ab848e -> 5586679
+  (own-pin-5586679 9cc78cd), on the reviewer's "yes": **READY TO LAND**. #102's landing (ed95d5b, c17889c, 5586679) is
+  **matched** by patch-id. See "The landing ... and the own pin move to 5586679" in
+  notes/reviews/gate-python-2026-12-09.md.
+  - The move is one config line. The code between the pins is V111's build alone. The pin folder equals
+    `git archive 5586679`. Loads rc 0, with no `python` named.
+  - R50 with land.py itself changing: a pre-move worktree lands through both pins' land.py.
+  - The stand-ins through the shim as at V108.
+  - Sent on the Board alone. Scratch: pin17/.
 - **V111.** 2026-12-09 11:18 - mishmeret-builder's message #188: #102's build at da8e858 (builder-gate-python),
   checked once: **VERIFIED, LANDED-READY**, no finding. See "The build at its final commit" in
   notes/reviews/gate-python-2026-12-09.md.
