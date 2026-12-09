@@ -45,6 +45,8 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
       addition stands.
     * LANDED a2455eb. SENT the correction as #211 to mishmeret-builder and #212 to mishmeret-operator. The corner
       waits; nothing is asked of this role.
+    * mishmeret-builder's #213 (19:34:12), its answer to #210: (1) the two-step order, as #211 already agreed; (2)
+      the agent file and brief taken, in the piece's commit (plan at 0fb144f). No reply owed; marked done.
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151
