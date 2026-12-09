@@ -32,10 +32,16 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
    (a `turn_duration` record after a turn whose request was not a ping) to the next request (a prompt reaching the
    role after its turn ended, neither a KEEPALIVE nor a background task's notice), pooled across all of the role's
    session files: for each request after the first, the latest working turn's end before it and after the request
-   before it - the design's appendix, as measured. pi: `_pi_requests` also gives each request's wait, from the
-   assistant message that ended the turn above it. Waits of 12 hours or more are left out (MEAN_DAY, renamed
-   WAIT_DAY). `percentile_wait(waits, p)`: nearest rank, w at rank ceil(p x n / 100), no interpolation (condition 4).
-   MIN_WAITS = 10: under ten waits, no percentile.
+   before it - the design's appendix, as measured. A FINISH COMMAND IS NO WORK (V115 MEDIUM 1): a prompt whose text,
+   stripped, is the config's `night.finish_command` or `night.finish_exit_command` is neither a request nor a
+   working turn, as a KEEPALIVE is not - so a wait the limit cut short is read whole, from the last working turn's
+   end to the next real request, in the next session. ONE POOL OF TURN ENDS FOR BOTH RUNNERS: `_pi_requests` also
+   gives each pi turn's end (the assistant message that ended it, not under a finish command), and those join the
+   role's turn ends with Claude Code's, so a pi session's first request is read against the last working turn of the
+   session before it (pi_start.py starts a new file each time). Waits of 12 hours or more are left out (MEAN_DAY,
+   renamed WAIT_DAY). `percentile_wait(waits, p)`: nearest rank, in integers: w at rank -(-p x n // 100), no
+   interpolation (condition 4; V115 NIT 4: the float form picks another rank at some (p, n)). MIN_WAITS = 10: under
+   ten waits, no percentile.
    The kept file becomes `<state_dir>/waits.json`, {"date", "waits": {role: sorted whole seconds}}, read again once
    a day after 06:00 as `due` does now (board.py:1386); the percentile is taken at each read, so a changed P is read
    the same day (condition 5). means.json is no longer read or written.
@@ -48,8 +54,9 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
    running role once" is not needed.
 5. THE `with` START (condition 9). due() starts a `with` role that is not running only when its partner's running
    session's first start row is newer than the role's own last start row - from the Board's session rows, no new
-   state. A `with`-woken session is finished when its partner is not running, or by its own limit. _held's
-   partner-live exemption goes for every session; finishes_at follows, since it calls _held.
+   state. Its edges (V115 NOTE 2): a role with no start row of its own is started; a partner whose running session
+   has no start row starts nothing. A `with`-woken session is finished when its partner is not running, or by its
+   own limit. _held's partner-live exemption goes for every session; finishes_at follows, since it calls _held.
 6. KEEP-ALIVES REMOVED (condition 6). Goes: mishmeret/keepalive_due.py and its tests (test_sessions.py's keep-alive
    check test, and keepalive_due's part of the one-reader test); the guard's KEEPALIVE pass and KEEPALIVE_MAX; the
    sessions skill's keep-alive paragraph; README.md:160's bullet; docs/REFERENCE.md's keep-alive sentences (:324-325,
@@ -60,13 +67,17 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
    keepalive_due.py changes).
 7. THE GUARD (condition 7; guard-measure). In message_refusal, a SendMessage whose text matches role_usage.PING is
    refused for every role session, as `[keepalive]`, before the Board and ringing checks and before the
-   other-project pass: "keep-alives are retired (Board #38): an idle role is finished at its limit and started again
-   by its work". A session with no role is unchanged (the rule reads roles, as the rest of message_refusal).
-8. THE BOARD (condition 8). board.send() and _send_out refuse a text matching PING, as they refuse an empty one -
-   every path, `--text-file` included, which the guard cannot read.
+   other-project pass: "keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and
+   started again by its work" - Mishmeret's, since the first project's #38 is another item (V115 NIT 2). A session
+   with no role is unchanged (the rule reads roles, as the rest of message_refusal).
+8. THE BOARD (condition 8). board.send() refuses a text matching PING beside its empty-text refusal - it is
+   _send_out's one caller (board.py:944), so the one check covers every path, `--text-file` included, which the
+   guard cannot read (V115 NIT 1).
 9. THE WORDS (condition 12): docs/REFERENCE.md's "A role on call" (`"mean"`, the keep-alive clause, and :326's "While
    its `with` role runs, its own limit does not finish it") and its config row (:74); config.py's ON_CALL comment;
-   README.md's keep-alive bullet; the sessions skill; the operator's brief.
+   README.md's keep-alive bullet; the sessions skill, its description (SKILL.md:3) too (V115 NIT 3); the operator's
+   brief; the verifier's brief (notes/BRIEF-mishmeret-verifier.md:18, "finished with it once you are idle": started
+   once per builder session, finished by its own limit too; V115 LOW 2).
 
 ## Mishmeret's own config: the one step outside the code
 
@@ -81,8 +92,16 @@ mean. .claude/mishmeret.json and .claude/agents/mishmeret-architect.md are outsi
 reviewer's words are asked at the commit.
 
 The words that say "150% of the mean" for this role change in the same commit (#210, condition 12; #26 A): the
-architect's agent file (.claude/agents/mishmeret-architect.md:3) and brief (notes/BRIEF-mishmeret-architect.md:18),
-to the limit as it will be: "the smaller of 2 hours and the 95th percentile of its waits".
+architect's agent file (.claude/agents/mishmeret-architect.md:3) and brief (notes/BRIEF-mishmeret-architect.md:18).
+They say both, the interval named (V115 NOTE 1): 2 hours idle until the pin move adds the percentile, then the
+smaller of 2 hours and the 95th percentile of its waits.
+
+## For the pin notice (V115 LOW 1)
+
+The first project's pin move past this piece needs, in the same commit: girsa-ui-steward's and girsa-architect's
+`{"idle": "mean"}` moved to the new form (the new reader refuses `"mean"` at load); its stand-in for keepalive_due.py
+and that stand-in's test row removed (the module is gone, so its test fails at the pin bump's gate); and no caller of
+`status --still` left (none live there today). The notice to mishmeret-operator names the three.
 
 ## Guard-measure (the procedure; condition 7)
 
@@ -98,6 +117,9 @@ to the limit as it will be: "the smaller of 2 hours and the 95th percentile of i
 - Nearest rank: 20 waits of 1 to 20 minutes give 18 minutes at P90 and 19 at P95.
 - A wait measured across a keep-alive's turn, and across the end of a session (pooled); pi's wait from its ending
   assistant message.
+- A finish typed at the limit, then a request in a new session: one wait, from the last working turn's end - for
+  Claude Code and for pi, and across the two runners.
+- The `with` start's edges: no start row of its own, started; a partner session with no start row, nothing.
 - Nine waits give the cap, ten the percentile; with `percentile`, the smaller of the two; without it, `idle`.
 - `"mean"` refused at load, naming the new form; `percentile` 49, 100 and true refused.
 - The kept file reads a changed P the same day.
@@ -135,5 +157,5 @@ to the limit as it will be: "the smaller of 2 hours and the 95th percentile of i
 - .claude/mishmeret.json (the architect's `"mean"` to `{"idle": 7200}`) and .claude/agents/mishmeret-architect.md
   (its limit's words): the reviewer's words
 - mishmeret/skills/mishmeret-sessions/SKILL.md, docs/REFERENCE.md, README.md, notes/BRIEF-mishmeret-operator.md,
-  notes/BRIEF-mishmeret-architect.md
+  notes/BRIEF-mishmeret-architect.md, notes/BRIEF-mishmeret-verifier.md
 - notes/idle-limit/mutations.json, notes/PLAN-IDLE-LIMIT.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
