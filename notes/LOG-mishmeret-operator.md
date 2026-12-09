@@ -116,6 +116,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (#150, "yes"). Its "upstream candidates, all measured" was said from memory, not the record. Read again
   (measured.md:10-12, #30), none is a pi bug; corrected to the reviewer and in #151. LESSON: a claim about a third
   party's fault is read from the measured record before it is said.
+- The own pin moved to bbb99fa straight after the watch faults' landing (the reviewer's "Yes, move at landing";
+  #159, READY V105; LANDED f1d863e, gate 357; the Board restarted, pid 23445; Girsa told #5985; the running roles
+  #165-#167). Probing the new [urgent-only] rule, the operator called role_guard.py directly and reported the refusal's
+  command as `agents.sh send` (#160). The verifier ran it through the shim, which sets MISHMERET_AS to the stand-in, and
+  found `role_guard.py send`, which writes nothing and exits 0 (V105 LOW 1); corrected in #168. LESSON: a hook's
+  text is probed as the hook runs, through the shim, not by calling the pinned file.
 
 ## O06. The sixth session, 2026-12-03 15:54 to its finish (written 16:02)
 
