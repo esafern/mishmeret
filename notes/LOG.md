@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M56. **[2026-12-09, #170 (notes/PLAN-PI-POSTTOOL.md; #178, #192); #195, #199]**
+    * The reviewer's "push 170 go": pi_guard.ts's run() adds a PostToolUse hook's exit-2 stderr to the tool result
+      (an exit 1's not). p1, p2 RED; suite 359. Plan and build in one check: V113 VERIFIED, no finding - the real
+      draft check under the real pi shown its failure at the build, "Successfully wrote" alone at main.
+    * The first land refused: main moved while the gate ran; landed again, 1508fda7..a647ac5e, gate 359.
+    * #199 (Board #36 A): Girsa's idle-exit rule next, from the architect's answer on its form; its M3 ends the
+      keep-alive's pass in the [urgent-only] rule.
+
 M55. **[2026-12-09, #102 (notes/PLAN-GATE-PYTHON.md); #178, #181, #185]**
     * The reviewer's "go" (11:00). Plan V109 READY: NOTE 1 (keep this session's hold alone, not a gone session's),
       NOTE 2 (do not take a kept hold again: its why stays), the lane check out. Built: project_python() from the
