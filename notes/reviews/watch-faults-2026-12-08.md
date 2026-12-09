@@ -408,7 +408,7 @@ One check of the plan (notes/PLAN-URGENT-TEXT.md) and the build together, as #16
   - **V105 LOW 1** escaped V103-V104. Their guard probe (wfb/g.py, wfr/g.py) called the build's
     mishmeret/role_guard.py directly, not the project's stand-in through the shim (R27). It read the refusal by its
     rule name, and the suite's test set no MISHMERET_AS. Now caught by test_where_the_watch_rings_..., which sets
-    MISHMERET_AS=agents.sh and asserts the whole command. The fix: 81eef35; its landing commit is added when it lands.
+    MISHMERET_AS=agents.sh and asserts the whole command. The fix: 81eef35, landed as 07e9eaf (with c244ca0, V108).
   - **#113** (V93): V63 verified 2248409's history links without fetching them on the live Board, where 23 of 24
     answered 404. The stage was V63's build check, which should have run the links against the live record. Now
     caught by tests/test_board.py::test_a_corner_older_than_two_hours_reads_as_old_on_the_page (8243443:2160, "s-8 has
@@ -454,3 +454,38 @@ on LOW 1 comes back here once.
   when it lands.
 
 **Verdict on the round: VERIFIED, LANDED-READY.** NIT 1 asks nothing.
+
+## The urgent-text landing (6a6c34b..c244ca0) and the own pin move to 1ab848e (message #177: 13b3ccf)
+
+THE LANDING, matched. 07e9eaf, 71261b5 and c244ca0 are on main and carry the patch-ids of 81eef35, 83b1ce5 and
+570d956 (95616dc86939, 5410a879ebeb, 89723367fbad). `git diff 570d956 c244ca0` over mishmeret/, tests/ and .claude/
+gives main's pin line alone. V105 LOW 1's escape record: the fix landed as 07e9eaf and c244ca0.
+
+THE MOVE, `git diff 1ab848e 13b3ccf`: .claude/mishmeret.json's `mishmeret_commit`, bbb99fa -> 1ab848e, alone. Main has
+moved to 1121449 (the operator's state), so the landing rebases the move.
+- Between the pins, the code is V106-V107's fix alone. `git diff 570d956 1ab848e` over mishmeret/, tests/,
+  .claude/skills, .claude/hooks and .claude/board is empty. 39d51a8 against bbb99fa differs by main's
+  tests/test_readme_counts.py alone. So V106-V107's suites, mutations and rule 45 cover it. The guard reads
+  `mishmeret_commit` only in [pin]'s text (role_guard.py:591).
+- The pin folder ~/work/mishmeret/.pins/1ab848e... is at 1ab848e, clean, and equal to `git archive 1ab848e`. The
+  move's worktree is at 13b3ccf, clean.
+- Loads: the moved config under 1ab848e's reader (rc 0, 4 roles); `role_guard.py --tools` (rc 0). The first project
+  is still pinned at 93798aa. Its other_project reads this config raw for `board_dir`, `projects` and `roles` alone
+  (93798aa:mishmeret/config.py:393-412), never `mishmeret_commit`.
+- R50 (pin16/setup.sh, land.sh), on a scratch clone with the move picked onto main.
+  - A worktree at 1ab848e (pin bbb99fa) committed and landed a reviews file through bbb99fa's land.py (rc 0), and
+    came out on pin 1ab848e.
+  - A second file landed through 1ab848e's land.py (rc 0).
+  - The live board.jsonl stayed 579,139 bytes.
+- The stand-ins of a `git archive` of 13b3ccf, through the shim and the pin folder, on a scratch Board
+  (pin16/hooks.sh):
+  - board_hook gives "Now: 2026-12-09 11:02" at a prompt and the first tool call, nothing at the second.
+  - The guard lets `git status` through and refuses `git push origin main` [push].
+  - With rings.txt fresh, a routine SendMessage is refused [urgent-only], with MISHMERET_AS unset and `agents.sh`
+    alike. It teaches `` `python3 .claude/board/board.py send --role mishmeret-verifier ...` ``. The URGENT pointer
+    passes.
+  - The taught command, run as taught from the stand-in tree: rc 0, "message #2 ... kept on the Board", a message row.
+  - The corner says "your corner is not set".
+- NOTE 1, as at V105: the Board's server runs the old pin until it is restarted after the landing, as #177 plans.
+
+**Verdict on the move: READY TO LAND.** Its landing (one config line on the rebased main) is matched when reported.

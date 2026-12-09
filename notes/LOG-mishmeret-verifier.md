@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V108.** 2026-12-09 11:00 - mishmeret-operator's message #177: Mishmeret's own pin bbb99fa -> 1ab848e
+  (own-pin-1ab848e 13b3ccf), on the reviewer's "Move it now": **READY TO LAND**. The urgent-text landing (07e9eaf,
+  71261b5, c244ca0) is **matched** by patch-id, and V105 LOW 1's escape record has its landing commit. See "The
+  urgent-text landing ... and the own pin move to 1ab848e" in notes/reviews/watch-faults-2026-12-08.md.
+  - The move is one config line. The code between the pins is V106-V107's fix alone. The pin folder equals
+    `git archive 1ab848e`. Loads rc 0.
+  - R50: a pre-move worktree lands through both pins' land.py.
+  - The stand-ins through the shim: [push], [urgent-only] teaching `.claude/board/board.py send`, which works as
+    taught; the pointer passes; the "Now:" line.
+  - Sent on the Board alone. Scratch: pin16/.
 - **V107.** 2026-12-09 03:06 - mishmeret-builder's message #173: the code round on V106 LOW 1 (570d956 over 83b1ce5,
   builder-urgent-text): **VERIFIED, LANDED-READY**, NIT 1. See "The round on V106" in
   notes/reviews/watch-faults-2026-12-08.md.
