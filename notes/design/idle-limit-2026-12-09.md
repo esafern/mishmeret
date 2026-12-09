@@ -180,6 +180,24 @@ at the builder's first request. It is the reviewer's own model (docs/REFERENCE.m
     its own limit does not finish it", :326) and its config table row (:74); config.py's ON_CALL comment; README.md's
     keep-alive bullet; the sessions skill.
 
+## The reviewer's answers (Board, 2026-12-09)
+
+- #37: A, the idle waits at 95, as recommended, no note (19:30:21). Conditions 1-5 stand with P = 95. Girsa's four
+  on-call roles take `{"idle": 7200, "percentile": 95}`: by the whole record, builder 51 min, verifier 74, steward
+  and architect 120 (the cap). girsa-operator stays `{"idle": 7200, "morning": true}` (#394 C). #395 A's words, "its
+  90th-percentile gap", become "the 95th percentile of its waits".
+- #38: A, keep-alives removed, as recommended, no note (19:30:36). Conditions 6-8 stand whole; 6's "if Board #38 is
+  A" is met.
+- What follows, for the plan (an addition to conditions 2 and 12, from a sweep for `"mean"` and "150%" over main's
+  tracked files after the answers):
+  - Mishmeret's one role on `"mean"`, mishmeret-architect (.claude/mishmeret.json:13), takes the form #37 A gives an
+    architect, `{"idle": 7200, "percentile": 95}`, in the commit that retires `"mean"`. The config is not this role's;
+    the plan states it.
+  - Two more places say the retired rule and change in the same commit: this role's agent file's description
+    (.claude/agents/mishmeret-architect.md:3, "150% of the mean working-day gap") and its brief's WHEN YOU RUN
+    (notes/BRIEF-mishmeret-architect.md:18). Both are the builder's to change, as #26 A had it for this brief.
+    The plans' own history (PLAN-RELATIONSHIPS.md, PLAN-PI-PIECE2.md) stays as written.
+
 ## Costs, named
 
 - MISHMERET'S OWN VERIFIER: today its limit never finishes it while the builder runs. After this piece, it is

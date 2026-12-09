@@ -27,6 +27,15 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
       reviewer's, and in the state. No background wait, run or server. No reviewer's correction this session. Deleted,
       each by its full path: this session's /tmp/arch-* files, all made today; the gap script is the answer's
       appendix, and the counts are above and in the answer.
+    * **[19:30]** Started by the watch, woken "#37 answered" (the start row, 19:30:29). The reviewer answered #37 A
+      (19:30:21) and #38 A (19:30:36), both as recommended, no note. The inbox has 0 open; #199 and #207 are open in
+      mishmeret-builder's inbox, so its plan is not begun. The plan's 7-day budget at 81%, resetting Sun 15:00 (the
+      hooks' line); told to the reviewer.
+    * SWEPT main's tracked files for `"mean"` and "150%" (git grep, the logs, reviews and design notes left out):
+      beyond condition 12's list, this role's agent file (:3) and brief (:18) say the retired rule, and the config's
+      mishmeret-architect is the one Mishmeret role on `"mean"`.
+    * WRITTEN: the answer's "The reviewer's answers" section (those two places added to condition 12, the
+      architect's new form for condition 2); the notebook's section 3 gains #37 and #38.
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151

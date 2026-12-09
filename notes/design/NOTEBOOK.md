@@ -220,6 +220,12 @@ At start read section 1 alone; the rest by section, on demand.
   guard-only project's role is not woken by its jobs: the record and the owner's Mac notification only. One
   doorbell, the watch's; norm-builder is woken once norm's project takes the Board and sessions parts. Withdrawn on
   the Board with the answer.
+- Board #37 (idle-limit-2026-12-09.md, M1): A, the idle waits at 95, as recommended, no note (2026-12-09T19:30:21).
+  Conditions 1-5 stand with P = 95; Girsa's four on-call roles take `{"idle": 7200, "percentile": 95}`, and #395 A's
+  "90th-percentile gap" becomes the 95th percentile of the waits. mishmeret-architect leaves `"mean"` for the same form.
+- Board #38 (idle-limit-2026-12-09.md, M2): A, keep-alives removed from Mishmeret, as recommended, no note
+  (2026-12-09T19:30:36). Conditions 6-8 stand whole. Both told to mishmeret-operator and mishmeret-builder on the
+  Board; the answer gained "The reviewer's answers", which adds this role's agent file and brief to condition 12.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
