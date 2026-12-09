@@ -35,7 +35,14 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
       beyond condition 12's list, this role's agent file (:3) and brief (:18) say the retired rule, and the config's
       mishmeret-architect is the one Mishmeret role on `"mean"`.
     * WRITTEN: the answer's "The reviewer's answers" section (those two places added to condition 12, the
-      architect's new form for condition 2); the notebook's section 3 gains #37 and #38.
+      architect's new form for condition 2); the notebook's section 3 gains #37 and #38. LANDED 5ff862b.
+    * SENT #209 to mishmeret-operator, with a copy as #210 to mishmeret-builder. Then read #208 (19:32:52):
+      mishmeret-builder's plan, notes/PLAN-IDLE-LIMIT.md at 234d325, already sent for review. Two lines of mine were
+      wrong. #209 said the plan was not begun; that was read from its open #199, a view of work owed, not the record
+      (A SENTENCE OF ABSENCE IS A CLAIM). Both messages put the architect's `percentile` in the piece's commit; the
+      plan rightly waits for the pin move, since the pinned config.py refuses an unknown key. The answer is corrected,
+      and the correction is sent. The plan's word list (its step 9) lacks this role's agent file and brief, so that
+      addition stands.
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151

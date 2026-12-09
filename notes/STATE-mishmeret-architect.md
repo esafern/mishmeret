@@ -21,8 +21,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - M1: `{"idle": 7200, "percentile": 95}`, the percentile of the waits the clock counts (#37 A); "mean" retired.
   - M2: keep-alives removed whole (#38 A). M3: the guard for SendMessage, board.send() for the Board. M4: as asked,
     made exact. A start row with no limit takes the role's limit.
-  - Added after the answers: mishmeret-architect's config entry leaves "mean" for the same form; this role's agent
-    file (:3) and brief (:18) join condition 12's words. The builder changes them.
+  - Added after the answers: mishmeret-architect's config entry leaves "mean", `{"idle": 7200}` with the piece and
+    `percentile` at the pin move (the builder's plan has it so); this role's agent file (:3) and brief (:18) join
+    condition 12's words, which the plan's step 9 lacks. The builder changes them. Sent #209, #210, and a correction.
 - Answered 2026-12-09: notes/design/pi-package-2026-12-09.md (A14; #150, #151, sent as #152 and #170): not to build,
   and not pi-code instead. Its defect (a PostToolUse exit 2 dropped under pi) landed a647ac5.
 - The design answers in force: idle-limit-2026-12-09.md (1-12), pi-package-2026-12-09.md (1-4), watch-faults-2026-12-08.md (1-11),
@@ -32,8 +33,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: its plan of M1-M5 (#199 and the copy #207 are open in its inbox). When it asks, answer against
-  idle-limit-2026-12-09.md's conditions 1-12 and "The reviewer's answers".
+- mishmeret-verifier: its review of the builder's plan of M1-M5, notes/PLAN-IDLE-LIMIT.md at 234d325 (#208). When a
+  question comes, answer against idle-limit-2026-12-09.md's conditions 1-12 and "The reviewer's answers".
 - The reviewer, through mishmeret-operator: the pi package's turn (#152, with the follow-up #170). It blocks nothing.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 - mishmeret-operator's answer to #65, if it comes, on where the folder came from. It blocks nothing now.

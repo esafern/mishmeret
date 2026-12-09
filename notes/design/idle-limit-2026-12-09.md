@@ -190,9 +190,11 @@ at the builder's first request. It is the reviewer's own model (docs/REFERENCE.m
   A" is met.
 - What follows, for the plan (an addition to conditions 2 and 12, from a sweep for `"mean"` and "150%" over main's
   tracked files after the answers):
-  - Mishmeret's one role on `"mean"`, mishmeret-architect (.claude/mishmeret.json:13), takes the form #37 A gives an
-    architect, `{"idle": 7200, "percentile": 95}`, in the commit that retires `"mean"`. The config is not this role's;
-    the plan states it.
+  - Mishmeret's one role on `"mean"`, mishmeret-architect (.claude/mishmeret.json:13), ends at the form #37 A gives an
+    architect, `{"idle": 7200, "percentile": 95}`, in two steps, as mishmeret-builder's plan has it
+    (notes/PLAN-IDLE-LIMIT.md at 234d325, "Mishmeret's own config"): `{"idle": 7200}` with the piece, and
+    `percentile` at the pin move, since the pinned config.py refuses a key it does not know. The config is not this
+    role's. (Corrected: messages #209 and #210 first put the percentile in the piece's own commit.)
   - Two more places say the retired rule and change in the same commit: this role's agent file's description
     (.claude/agents/mishmeret-architect.md:3, "150% of the mean working-day gap") and its brief's WHEN YOU RUN
     (notes/BRIEF-mishmeret-architect.md:18). Both are the builder's to change, as #26 A had it for this brief.

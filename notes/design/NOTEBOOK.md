@@ -222,7 +222,8 @@ At start read section 1 alone; the rest by section, on demand.
   the Board with the answer.
 - Board #37 (idle-limit-2026-12-09.md, M1): A, the idle waits at 95, as recommended, no note (2026-12-09T19:30:21).
   Conditions 1-5 stand with P = 95; Girsa's four on-call roles take `{"idle": 7200, "percentile": 95}`, and #395 A's
-  "90th-percentile gap" becomes the 95th percentile of the waits. mishmeret-architect leaves `"mean"` for the same form.
+  "90th-percentile gap" becomes the 95th percentile of the waits. mishmeret-architect leaves `"mean"` for the same form:
+  `{"idle": 7200}` with the piece, `percentile` at the pin move (the builder's plan, 234d325).
 - Board #38 (idle-limit-2026-12-09.md, M2): A, keep-alives removed from Mishmeret, as recommended, no note
   (2026-12-09T19:30:36). Conditions 6-8 stand whole. Both told to mishmeret-operator and mishmeret-builder on the
   Board; the answer gained "The reviewer's answers", which adds this role's agent file and brief to condition 12.
