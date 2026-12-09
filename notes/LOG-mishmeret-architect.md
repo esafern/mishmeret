@@ -19,6 +19,14 @@ A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
     * **[12:03]** Asked the reviewer: Board #37 (the percentile of the waits or the gaps; A, the waits at 95,
       recommended) and #38 (keep-alives removed or a per-project switch; A, removed, recommended).
     * WRITTEN: notes/design/idle-limit-2026-12-09.md, conditions 1-12. The notebook gains one standing view.
+    * LANDED 8a8e74f. SENT as message #206 to mishmeret-operator, with a copy as #207 to mishmeret-builder. #198 is
+      marked done, and the corner waits on the reviewer (#37, #38).
+    * The operator's notice #203 (11:52:31): the own pin at 5586679, and land.py keeps a hand-taken hold. This role
+      takes no hold by hand, and the worktree is already past e10fdad. Marked done.
+    * **[13:42]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open; Board #37 and #38 are open, the
+      reviewer's, and in the state. No background wait, run or server. No reviewer's correction this session. Deleted,
+      each by its full path: this session's /tmp/arch-* files, all made today; the gap script is the answer's
+      appendix, and the counts are above and in the answer.
 
 A14. **[2026-12-09, a Claude Code hooks bridge for pi as a public package (#150, #151)]**
     * **[01:12]** Started by the watch for mishmeret-operator's message #150 (01:11:44), with its correction #151
