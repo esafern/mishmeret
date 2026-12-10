@@ -15,6 +15,15 @@ A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
       or more; Mishmeret 21, none of an hour.
     * WRITTEN: notes/design/idle-limit-m4-2026-12-10.md. M4 is unchanged, nothing goes to the Board, and condition 13
       adds a test of the start by work. The notebook gains one standing view and a section-2 entry.
+    * LANDED 0835d5f. SENT as #229 to mishmeret-operator, with a copy as #230 to mishmeret-builder. #227 is marked
+      done. The state was rewritten and landed (de29d93).
+    * **[19:51]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open. Read on main: the idle-limit piece
+      landed (3977cd0, 167da29; V120 at 2b3f4bd) and took condition 13. The test is at tests/test_board.py:1599-1607,
+      and the builder's log names row b10 red; this role did not run it. This role's brief now says the 2-hour limit.
+      Board #41 (the push and the own pin move) is open, the reviewer's. No background wait, run or server. No
+      reviewer's correction this session. Deleted, each by its full path: this session's /tmp/arch-* files and
+      /tmp/arch-m4/, all made today. What they held is in git (the answer and its appendix, the two plans) and on the
+      Board (#229, #230).
 
 A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
     * **[11:11]** Started by the watch for the operator's notice #187 (Mishmeret's own pin at 1ab848e). It asks nothing;
