@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O11. The eleventh session, 2026-12-10 from 17:50
+
+- Started with #226 open: girsa-operator's addendum to #196 M4 ("a `with` role must also be started by a message or
+  a Board answer to it"; Girsa's 12-10 stall, its design-study/IDLE-ROLES-NO-KEEPALIVE-PLAN-OPERATOR.md at
+  4423185e6). Read against the code: the start half already holds - due() falls to _new_work for a `with` role
+  whose partner is not live (board.py:874-875; at Girsa's pin 93798aa, :753-754); what bit is _held's finish of a
+  with-woken session when its partner stops (board.py:847-855), which the design's condition 9 keeps. Sent to
+  mishmeret-architect (#227), the builder copied (#228), girsa-operator answered (#6055, and by SendMessage, its
+  watch not ringing). #226 done. Main 11 past origin at the start (not fetched).
+
 ## O10. The tenth session, 2026-12-09 from 19:33
 
 - Started with #209 and #212 open (mishmeret-architect): the reviewer answered Board #37 A (the idle waits at 95,

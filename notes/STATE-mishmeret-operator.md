@@ -2,7 +2,10 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-10, after O10)
+## Now (2026-12-10, O11)
+
+- Girsa's #226 (M4 addendum: a `with` role started by a message too) with mishmeret-architect (#227; the builder
+  copied #228; Girsa answered #6055). When the architect answers: tell girsa-operator its answer.
 
 - MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
   2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
