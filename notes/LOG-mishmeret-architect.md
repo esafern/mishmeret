@@ -3,6 +3,19 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
+    * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
+      `with` session finished while girsa-ui-steward waited on it 16 hours? The plan's 7-day budget was at 90%,
+      resetting Sun 15:00 (the hooks' line). The worktree was fast-forwarded to main 61a90fe.
+    * READ: Girsa's plan at 4423185e6 and a02652b70; Girsa's Board rows from 12-09 23:00 on; girsa-verifier's
+      transcript 1880498d; main's board.py; mishmeret-builder's uncommitted build (board.py, tests/test_board.py).
+    * MEASURED: the end line fell due at 00:07:59 and was never sent. The "no live session" belief came from
+      ListAgents at 23:56:23, and the steward was started by #6051 at 23:57:56. Its own limit passed at 02:10:09; the
+      `with` finish came at 02:11:48. Mutual waits in the corners (the answer's appendix): Girsa 580, 21 of an hour
+      or more; Mishmeret 21, none of an hour.
+    * WRITTEN: notes/design/idle-limit-m4-2026-12-10.md. M4 is unchanged, nothing goes to the Board, and condition 13
+      adds a test of the start by work. The notebook gains one standing view and a section-2 entry.
+
 A15. **[2026-12-09, Girsa's idle-exit rule in Mishmeret: M1-M5 (#198)]**
     * **[11:11]** Started by the watch for the operator's notice #187 (Mishmeret's own pin at 1ab848e). It asks nothing;
       marked done. The worktree was fast-forwarded to main.

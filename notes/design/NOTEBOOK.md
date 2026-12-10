@@ -67,6 +67,10 @@ At start read section 1 alone; the rest by section, on demand.
   clock measures: the idle wait from a working turn's end, not the gap between requests, which also holds the work.
   A proxy's 90th percentile is a different share for each role, 87 to 97 in 100 on Girsa's record
   (idle-limit-2026-12-09.md).
+- A HOLD KEEPS THE WAIT, NOT THE PROMISE. Before keeping a session up to prevent a stall, find the step where the
+  stall began. A session kept up cannot send a line it has decided not to send. Holding it also takes away its
+  finish, the one turn in which it reads its state again. A stall between two roles ends when the missing message
+  is sent on the Board (idle-limit-m4-2026-12-10.md).
 
 ## 2. Questions and answers
 
@@ -183,6 +187,17 @@ At start read section 1 alone; the rest by section, on demand.
     --text-file.
   - M4: as asked, made exact; the partner-live exemption goes for a work-woken session too.
   - A start row with no limit takes the role's limit now, which closes the 12-08 case in code. Conditions 1-12.
+- notes/design/idle-limit-m4-2026-12-10.md - mishmeret-operator's #227, on Girsa's #226: should M4 change for
+  Girsa's 12-10 stall? girsa-verifier was finished "with girsa-builder" while girsa-ui-steward waited 17.7 h for its
+  end line. No change and no Board item:
+  - The stall began at 00:08:08, when the verifier's end line fell due and was not sent. It had read "no live
+    session" at 23:56:23, and its own #6051 started the steward at 23:57:56. The `with` finish came two hours later.
+  - Its own limit (condition 9) would have finished it 99 s earlier.
+  - A hold while it "has asked" would have kept the same wait open and would hold every sender through its
+    HANDOFF.
+  - The start half is in the code already (`or _new_work`). Condition 13 adds a test that pins it.
+  - Offered to Girsa: send a promised line when it falls due, whatever the receiver's state. Mutual waits in the
+    corners: 21 of an hour or more on Girsa's record, 0 on Mishmeret's; not proposed.
 
 ## 3. The reviewer's decisions on its advice
 
