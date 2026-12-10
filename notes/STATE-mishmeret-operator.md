@@ -7,13 +7,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Girsa's #226 (M4 addendum) answered: the architect's #229 (0835d5f; M4 unchanged, condition 13 a test), sent to
   Girsa (#6060). Pins are named by the full sha (the shim's lookup; O11 fixed four short ones).
 - #199 LANDED 3977cd0..167da29 (V119, #235), pinned; Girsa told (#6094, the three items). Board #41 A:
-  pushed 2b1c430; the own pin move 4098fb8 (~/work/mishmeret-ownpin-167da29, with "percentile": 95) is with the
-  verifier (#237). On READY TO LAND: land.py land, pin, the server restarted, roles told, worktree removed.
+  pushed 2b1c430.
 
-- MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
-  2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
-  for it: no pi role, #6005 had #170). The one-doorbell rule is live: messages go by
-  `board.py send` alone; SendMessage only for an URGENT: pointer, a keep-alive, or another project's role (Girsa's
+- MISHMERET'S OWN PIN is 167da29, past #199 (LANDED 27d4eaf, V121, with the architect's "percentile": 95; Board
+  #41 A). The Board's server runs it (pid 47397); the roles told (#240-#242). The one-doorbell rule is live: messages go by
+  `board.py send` alone; SendMessage only for an URGENT: pointer or another project's role (Girsa's
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
   Girsa told (#6005; nothing for it, no pi role).
@@ -31,13 +29,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns)
 
-1. Girsa's idle-exit rule (#196: M1 the p90 limit capped at 2 h, M2 keepalive_due retired, M3 the guard refusing
-   KEEPALIVE, M4 `with` once per partner start, M5 tests; Board #36 A). The architect's form: notes/design/
-   idle-limit-2026-12-09.md (a2455eb); the reviewer answered Board #37 A (the waits at 95) and #38 A (keep-alives
-   removed). The builder's plan notes/PLAN-IDLE-LIMIT.md (234d325) is with the verifier (#208). Girsa told
-   (#6002, #6003, #6006); tell it the commit at the landing. At the own pin move past it: mishmeret-architect's
-   `"percentile": 95` goes into .claude/mishmeret.json (the piece puts `{"idle": 7200}`; #212). Girsa's notice:
-   #234's three (V115 LOW 1, #216); its keepalive_due row is tests/test_pipeline_logic.py:36795 (assert :36811).
+1. DONE: Girsa's idle-exit rule (#199) landed, pushed, our pin moved (27d4eaf); Girsa's own move (#6094) is its.
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).

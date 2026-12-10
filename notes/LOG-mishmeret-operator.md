@@ -41,6 +41,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   mishmeret_commit cb2ab28 -> 167da29 and the architect's "percentile": 95. config.load at 167da29 rc 0, at cb2ab28
   rc 1 (refuses 'percentile'); `role_guard.py --tools` rc 0; tests/test_config.py 49 passed (land.py commit refused
   a code commit with no --tests, rc 2, first). To the verifier as #237.
+- #238: READY TO LAND (V121, a841512, pinned). LANDED 27d4eaf (rebased onto a841512; gates 359 and 359); pinned;
+  the live config names 167da29. The Board's server restarted (56018 -> 47397; Girsa's 26846 left alone; / and
+  /api/board 200). The roles told #240-#242; worktree and branch removed. Girsa not told: Mishmeret's config alone
+  (its notice was #6094). #238 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
