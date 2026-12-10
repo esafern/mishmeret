@@ -14,7 +14,10 @@ M57. **[2026-12-09, #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; #207
       #226). The case: 998 KEEPALIVE SendMessages in the first project, all its operator's (989 one line of at most
       200 characters, 9 longer); 0 of 747 in Mishmeret's. Rule 45: 0 changed over 212,807 and 13,838 commands.
     * Board #40 asked at 20:50 for the words on the architect's config entry and agent file: open overnight, so
-      the build waits uncommitted.
+      the build waited uncommitted. The architect's condition 13 (#230) added meanwhile: row b10. #40 A at 18:24.
+    * V119 VERIFIED, LANDED-READY at 8ee67ae; its NOTE 1 and NIT 1 (words) in 1fd25aa. LANDED b19a786a..167da297,
+      gate 359 and 359. Pin notice to mishmeret-operator (#235): the architect's percentile at our pin move, and the
+      first project's three in its pin-move commit.
 
 M56. **[2026-12-09, #170 (notes/PLAN-PI-POSTTOOL.md; #178, #192); #195, #199]**
     * The reviewer's "push 170 go": pi_guard.ts's run() adds a PostToolUse hook's exit-2 stderr to the tool result
