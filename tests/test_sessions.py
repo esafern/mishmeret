@@ -664,56 +664,12 @@ def test_the_morning_run_types_the_projects_finish_command_and_names_each_role_s
     assert not typed.exists(), typed.read_text()
 
 
-def test_the_keepalive_check_says_a_crash_and_pings_a_due_role_once(tmp_path):
-    """The Mishmeret audit's item 4: the operator runs `until keepalive_due.py --self <id>; do sleep 300; done`, exit 1
-    meaning none due - and a crash (an empty `claude agents` answer) exited 1 too, so the loop slept on and no role was
-    ever pinged. A crash now prints KEEPALIVE CHECK FAILED and exits 0. And the check itself, its first test: one idle
-    role 50 minutes past its last call with 30k context is due, and not again for the same call. Placeholder project,
-    stub `claude`, placeholder transcripts."""
-    import datetime
-    from conftest import write_project
-    cfg = write_project(tmp_path)
-    (tmp_path / "scratch" / "state").mkdir(parents=True)
-    tx = tmp_path / "tx"
-    tx.mkdir()
-    (tmp_path / "bin").mkdir()
-    claude = tmp_path / "bin" / "claude"
-    env = dict(os.environ, MISHMERET_CONFIG=cfg, MISHMERET_TRANSCRIPTS=str(tx),
-               MISHMERET_BOARD_DIR=str(tmp_path / "board"), PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
-    def run(answer):
-        claude.write_text(f"#!/bin/sh\ncat <<'END'\n{answer}\nEND\n", encoding="utf-8")
-        claude.chmod(0o755)
-        return subprocess.run([sys.executable, os.path.join(PKG, "keepalive_due.py"), "--self", "me"], env=env,
-                              capture_output=True, text=True, encoding="utf-8", timeout=60)
-    out = run("")       # the one reader's Unreadable (notes/design/one-live-reader-2026-12-06.md, condition 3)
-    assert out.returncode == 0 and out.stdout.startswith("KEEPALIVE CHECK FAILED: Unreadable: claude agents: "
-                                                         "JSONDecodeError"), out.stdout + out.stderr
-    # a bad config is said the same way: it was read at import, before main's catch, and exited 1 ("none due")
-    # (Girsa's loose ends E4, Board #131 B)
-    bad = tmp_path / "bad.json"
-    bad.write_text("{ not json", encoding="utf-8")
-    good, env["MISHMERET_CONFIG"] = env["MISHMERET_CONFIG"], str(bad)
-    out = run("[]")
-    assert out.returncode == 0 and out.stdout.startswith("KEEPALIVE CHECK FAILED: ConfigError"), out.stdout + out.stderr
-    env["MISHMERET_CONFIG"] = good
-    when = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=50)).isoformat()
-    (tx / "s-1.jsonl").write_text(json.dumps({"type": "assistant", "timestamp": when, "message": {
-        "usage": {"input_tokens": 10, "cache_read_input_tokens": 30000, "cache_creation_input_tokens": 0}}}) + "\n",
-        encoding="utf-8")
-    rows = json.dumps([{"name": "ex-builder", "kind": "interactive", "sessionId": "s-1", "status": "idle",
-                        "pid": os.getpid()}])
-    out = run(rows)
-    assert out.returncode == 0 and out.stdout.startswith("PING ex-builder s-1 idle 50 min, context 30k, idle"), out.stdout + out.stderr
-    out = run(rows)
-    assert out.returncode == 1 and out.stdout == "", "pinged twice for the same call"
-
-
-def test_one_reader_of_a_transcripts_last_call_passes_over_a_notices_zeros(tmp_path, monkeypatch):
+def test_one_reader_of_a_transcripts_last_call_passes_over_a_notices_zeros(tmp_path):
     """The Mishmeret audit's item 9: the night run, the status line and the keep-alive check each read a transcript's
     last call their own way, and two disagreed with the first - at a usage-limit notice (a `<synthetic>` record whose
     usage is all zeros) the status line lost the corner's "it was Nk at" line and the keep-alive took the notice as the
-    last call, so that role was never pinged. role_usage.last_call is the one reader; each of the three gives the call
-    before the notice. Placeholder transcript."""
+    last call. role_usage.last_call is the one reader; each gives the call before the notice (the keep-alive check is
+    retired: notes/PLAN-IDLE-LIMIT.md item 6). Placeholder transcript."""
     import importlib.util
     path = tmp_path / "s-1.jsonl"
     path.write_text("\n".join(json.dumps(r) for r in (
@@ -735,11 +691,6 @@ def test_one_reader_of_a_transcripts_last_call_passes_over_a_notices_zeros(tmp_p
     sl = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sl)
     assert sl.last_turn(str(path)) == {"context": 40005, "at": int(at.timestamp())}  # the corner's "it was Nk at"
-    spec = importlib.util.spec_from_file_location("keepalive_due", os.path.join(PKG, "keepalive_due.py"))
-    kd = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(kd)
-    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path))     # last_call asks role_usage.project_dir() when called
-    assert kd.last_call("s-1") == (at, 40005)                                        # the keep-alive's
 
 
 SHORT, LONG = "The session is ready to clear.", "The session is ready to clear and exit."

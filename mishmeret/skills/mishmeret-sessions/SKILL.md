@@ -1,6 +1,6 @@
 ---
 name: mishmeret-sessions
-description: Mishmeret's general procedure for the roles' sessions - starting them with agents.sh (and a role run by pi), the night and morning runs and the two finish commands, the keep-alive, and a test tmux server - for the operator of a project run with Mishmeret; the project's own skill, if it has one, holds its particulars.
+description: Mishmeret's general procedure for the roles' sessions - starting them with agents.sh (and a role run by pi), the night and morning runs and the two finish commands, a role on call and its idle limit, and a test tmux server - for the operator of a project run with Mishmeret; the project's own skill, if it has one, holds its particulars.
 ---
 
 Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
@@ -19,16 +19,16 @@ ends with "The session is ready to clear." (the role is cleared and started agai
 `finish_hook.py`), and `night.finish_exit_command` with "The session is ready to clear and exit." (nothing is started).
 The night run types the second, the morning run the first.
 
-**The keep-alive:** `keepalive_due.py` names each role whose prompt cache is about to go cold; the operator sends each
-named role a keep-alive message whose first word is `KEEPALIVE`, one line of at most 200 characters, and the role
-answers with `board.py status --role <role> --still`. That word is how an on-call role's finish clock knows the
-ping's turn is no work; the role guard lets it pass by SendMessage where the watch rings, from the operator alone
-(#124: else a SendMessage is an URGENT message's pointer, `URGENT: message #N`).
+**No keep-alives:** nothing is sent to keep an idle role up. The role guard refuses a SendMessage beginning
+`KEEPALIVE` from any role, and `board.py send` refuses one; an idle role goes cold, is finished at its limit, and is
+started again by its work.
 
-**On call** (the config's `on_call`, notes/PLAN-RELATIONSHIPS.md): such a role is started by its work - a Board message
-or an answer to its item, its `with` role running - and finished idle its limit, by `agents.sh --watch`, which launchd
-runs every minute once `bash agents-morning.sh --install-watch` is run; what it did is in `<state_dir>/next.log`. One
-that is not `morning` is left down at `bash agents.sh`; `bash agents.sh ROLE`, or its corner's Start, starts it.
+**On call** (the config's `on_call`, notes/PLAN-RELATIONSHIPS.md and notes/PLAN-IDLE-LIMIT.md): such a role is started
+by its work - a Board message or an answer to its item - or once per session of its `with` role, and finished idle its
+limit: its `idle` seconds, or with `percentile` the smaller of those and that percentile of its idle waits, once ten
+are on the record. `agents.sh --watch` does both; launchd runs it every minute once `bash agents-morning.sh
+--install-watch` is run; what it did is in `<state_dir>/next.log`. One that is not `morning` is left down at `bash
+agents.sh`; `bash agents.sh ROLE`, or its corner's Start, starts it.
 
 **A test server:** tmux only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S <its own socket>
 ...`; WezTerm only with `WEZTERM_UNIX_SOCKET=<its own socket>` set, a private server stopped by its pid. agents.sh holds

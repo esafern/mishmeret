@@ -95,7 +95,7 @@ role_info() {   # role -> "status sessionId pid", or "absent - -" when it is not
 
 role_state() {   # role -> its status from `claude agents` (idle, busy, ..., or absent), with a busy role whose turn has
                  # ended counted idle: `claude agents` says busy while a background task of its own runs (a watcher
-                 # loop, a `board.py wait`) - role_usage.turn_ended, as the Board and keepalive_due.py read it
+                 # loop, a `board.py wait`) - role_usage.turn_ended, as the Board reads it
   local info st sid
   info=$(role_info "$1"); st=${info%% *}; sid=$(echo "$info" | cut -d' ' -f2)
   if [ "$st" = "busy" ] && "$PY" -c 'import sys; sys.path.insert(0, sys.argv[1]); import role_usage

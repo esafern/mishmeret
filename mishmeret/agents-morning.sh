@@ -290,7 +290,7 @@ if [ "${1:-}" = "--night" ]; then
     [ "$n" -gt 0 ]
   }
   # FINISHED UNDER THE LIMIT (the Board #31): its finish is done, so it is kept running - not cleared - and stays kept
-  # (`landed-kept`) until someone works with it again. The marks' file names are as they were (keepalive_due.py's too).
+  # (`landed-kept`) until someone works with it again. The marks' file names are as they were.
   keep_landed() {
     say "$1: finished, context under ${CONTEXT_LIMIT} - kept running, not cleared"
     rm -f "$NIGHT/$1.land-sent" "$NIGHT/$1.land-only" "$NIGHT/$1.asked"; touch "$NIGHT/$1.kept" "$NIGHT/$1.landed-kept"

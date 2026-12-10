@@ -2314,14 +2314,14 @@ def tool_refusal(tool, role):
 # Board message, the ring its doorbell; a SendMessage cuts into the receiver's turn, so it passes only as the pointer
 # `URGENT: message #N` to an open Board message of this role's to that receiver, its own text marked "URGENT:" - the
 # way around the refusal is the rule itself. Read `message`, never Claude Code's shortened `content`. Where nothing
-# rings, it passes: the copy by hand is then the doorbell. Two passes besides:
-# - THE KEEP-ALIVE (V98 MEDIUM 1): the operator's one line beginning KEEPALIVE (role_usage.PING), at most
-#   KEEPALIVE_MAX characters - to an idle role, into no turn. Its cost: any such line passes (V100 NOTE A).
+# rings, it passes: the copy by hand is then the doorbell.
+# KEEP-ALIVES ARE RETIRED (Mishmeret's Board #38 A; notes/PLAN-IDLE-LIMIT.md, mishmeret-architect's condition 7): a
+# role's message beginning KEEPALIVE (role_usage.PING) is refused first, as [keepalive], for every role, ringing or
+# not, to any address - an idle role is finished at its limit and started again by its work. One pass besides:
 # - ANOTHER PROJECT'S ROLE, by its exact name in `projects` (condition 9): A SCAFFOLD - its pin rings no Claude Code
 #   role yet (Girsa's 93798aa has no rings()). It comes down, a line and its test, when each project in `projects`
 #   pins this piece; every other address (uds:, a session id, bridge:, a prefix, an unknown name) is this project's.
 URGENT = re.compile(r"URGENT: message #(\d+)\b")
-KEEPALIVE_MAX = 200
 
 
 def _other_projects_roles():
@@ -2335,14 +2335,20 @@ def _other_projects_roles():
 
 
 def message_refusal(role, tool_input):
-    """None, or why a role's SendMessage is refused (#124): not urgent where the watch rings."""
-    if role not in ROLE_NAMES or not BOARD:
+    """None, or why a role's SendMessage is refused: a keep-alive (Board #38 A); not urgent where the watch rings (#124)."""
+    if role not in ROLE_NAMES:
+        return None
+    to, text = str(tool_input.get("to") or ""), tool_input.get("message")
+    text = text if isinstance(text, str) else ""
+    import role_usage
+    if role_usage.is_ping(text):
+        return ("refused by the role guard [keepalive]: keep-alives are retired - an idle role is finished at its "
+                "limit and started again by its work; send nothing to keep it up")
+    if not BOARD:
         return None
     import board
     if not board.ringing():
         return None
-    to, text = str(tool_input.get("to") or ""), tool_input.get("message")
-    text = text if isinstance(text, str) else ""
     if to in _other_projects_roles():
         return None
     # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own (#160);
@@ -2350,14 +2356,6 @@ def message_refusal(role, tool_input):
     stand_in = next((p for p in (".mishmeret/board.py", ".claude/board/board.py")
                      if os.path.exists(os.path.join(config.root(), p))), ".claude/board/board.py")
     send = f"`python3 {stand_in} send --role {role} --to <role> --text-file F`"
-    import role_usage
-    if role == OPERATOR and role_usage.PING.match(text):
-        if "\n" not in text.strip() and len(text) <= KEEPALIVE_MAX:
-            return None
-        lines = text.strip().count("\n") + 1
-        return (f"refused by the role guard [urgent-only]: a keep-alive is one line of at most {KEEPALIVE_MAX} "
-                f"characters (this one: {len(text)}, {lines} line{'s' if lines > 1 else ''}) - send it again shorter; "
-                "anything more goes on the Board")
     head = (f"refused by the role guard [urgent-only]: the watch rings this project's roles, so a message goes on the "
             f"Board alone - {send}, and the watch rings it into the receiver's session when it is idle (#124). A "
             "SendMessage cuts into its turn, for what cannot wait: send the Board message with its text beginning "

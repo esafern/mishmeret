@@ -17,8 +17,6 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
     python3 board.py status --role ROLE [--now "..."] [--done "..."] [--next "..."]
             [--state working|idle|waiting-agent|waiting-reviewer] [--waiting-for ROLE]
                                        # the role's corner: what it works on, what just finished, what is next
-    python3 board.py status --role ROLE --still    # the same corner, reported again now: the
-                                       # answer to a KEEPALIVE, so the corner's time says the role is still there
     python3 board.py plan --role ROLE --effort "Step 5 - ..." [--note "..."]
             --step "done=..." --step "now=..." --step "next=..." [--step "next:1=..." (a sub-step)]...
                                        # a multi-day effort's steps, shown while no question waits - the whole list
@@ -153,15 +151,6 @@ def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=No
     if len(event) == 3:
         raise ValueError("nothing to report: give --now, --done, --next or --state")
     return _append(lambda events: event)
-
-
-def still(role):
-    """The role's corner reported again as it stands - its state (idle if it never gave one) and its wait - so its time
-    is now (the reviewer, 2026-10-26: "keepalive is a good opp. for a session to report to the board that it is still
-    idle")."""
-    st = statuses()[role] if role in ROLES else {}
-    state = st.get("state") or "idle"
-    return set_status(role, state, st.get("waiting_for") if state == "waiting-agent" else None)
 
 
 def statuses(events=None):
@@ -714,42 +703,47 @@ def on_call():
     return {r["name"]: r["on_call"] for r in config.load()["roles"] if "on_call" in r}
 
 
-def _means_path():
-    return os.path.join(config.expand(config.load()["state_dir"]), "means.json")
+def _waits_path():
+    return os.path.join(config.expand(config.load()["state_dir"]), "waits.json")
 
 
-def means(refresh=False, now=None):
-    """{role: the mean working-day gap between its requests, seconds}, as kept in <state_dir>/means.json - read again
-    from the transcripts (role_usage.request_means) when `refresh` and the kept one is not today's after 06:00
-    (girsa-verifier's NOTE 4: one read took 17 s)."""
+def waits(refresh=False, now=None):
+    """{role: its idle waits, sorted seconds}, as kept in <state_dir>/waits.json - read again from the transcripts
+    (role_usage.request_waits) when `refresh` and the kept one is not today's after 06:00 (girsa-verifier's NOTE 4: one
+    read took 17 s). The waits are kept, not a percentile, so a changed `percentile` is read the same day (condition 5)."""
     try:
-        with open(_means_path(), encoding="utf-8") as fh:
+        with open(_waits_path(), encoding="utf-8") as fh:
             kept = json.load(fh)
     except (OSError, ValueError):
         kept = {}
     when = datetime.fromtimestamp(now or time.time())
     if refresh and kept.get("date") != when.date().isoformat() and when.hour >= 6:
         import role_usage
-        kept = {"date": when.date().isoformat(), "means": role_usage.request_means()}
-        os.makedirs(os.path.dirname(_means_path()), exist_ok=True)
-        tmp = f"{_means_path()}.{os.getpid()}.tmp"
+        kept = {"date": when.date().isoformat(), "waits": role_usage.request_waits()}
+        os.makedirs(os.path.dirname(_waits_path()), exist_ok=True)
+        tmp = f"{_waits_path()}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(kept, fh)
-        os.replace(tmp, _means_path())
-    return kept.get("means", {})
+        os.replace(tmp, _waits_path())
+    return kept.get("waits", {})
 
 
 def role_limit(role):
-    """The seconds idle after which an on-call role is finished - its `idle`, or for "mean" MEAN_FACTOR times its kept
-    mean - or None: always on, or no mean known (never finished on a guess: A WRONG VALUE IS WORSE THAN A "?")."""
+    """The seconds idle after which an on-call role is finished (notes/PLAN-IDLE-LIMIT.md; Board #37 A): its `idle`, or
+    with `percentile` P the smaller of `idle` and the P-th percentile of its kept waits once it has MIN_WAITS - never
+    None for a role on call; None for one always on."""
     import role_usage
     oc = on_call().get(role)
     if not oc:
         return None
-    if oc["idle"] != "mean":
-        return oc["idle"]
-    mean = means().get(role)
-    return int(mean * role_usage.MEAN_FACTOR) if mean else None
+    p = role_usage.percentile_wait(waits().get(role, []), oc["percentile"]) if "percentile" in oc else None
+    return min(oc["idle"], p) if p is not None else oc["idle"]
+
+
+def session_limit(role, start):
+    """A started session's limit: its start row's, else the role's now while it is on call (condition 10 - a session
+    started before its role was on call is finished too: girsa-architect's of 12-08), else None."""
+    return (start or {}).get("limit") or role_limit(role)
 
 
 def _new_work(role, events, last_start, rung=()):
@@ -845,21 +839,37 @@ def rings(live=None, events=None):
 
 
 def _held(role, oc, lv, start, live):
-    """(finish, why) for a live on-call role: its `with` role's rule first - started for it, finished once that role is
-    not live; else, while that role is live, never by its limit (D6 and girsa-verifier's MEDIUM 2 on the plan)."""
+    """(finish, why) for a live on-call role: started for its `with` role and that role not live, finished; else
+    (None) its limit decides - while that role is live too (condition 9: the partner-live exemption is gone)."""
     partner, woken = oc.get("with"), (start.get("woken") or "")
-    if partner and woken.startswith("with "):
-        return (partner not in live), f"{partner} is not running"
-    if partner and partner in live:
-        return False, ""
+    if partner and woken.startswith("with ") and partner not in live:
+        return True, f"{partner} is not running"
     return None, ""
+
+
+def _with_due(oc, starts, events, live):
+    """True when a role not running is due its `with` start (condition 9): its partner's running session has a start
+    row, and the first is later on the Board than the role's own last start row - once per partner session, so a role
+    its limit finished is not started again until the partner's next session. A role with no start row of its own is
+    due; a partner session with no start row starts nothing (V115 NOTE 2). By the record's order, not `ts`: whole
+    seconds, which two rows can share."""
+    partner = oc.get("with")
+    if partner not in live:
+        return False
+    sid = live[partner].get("sessionId")
+    first = next((e for e in session_rows(partner, events) if e["event"] == "start" and e.get("session") == sid), None)
+    if first is None:
+        return False
+    at = {id(e): i for i, e in enumerate(events)}
+    return not starts or at[id(first)] > at[id(starts[-1])]
 
 
 def due(now=None, live=None, events=None):
     """Each on-call role due a start or its finish now, as (role, "start" | "finish", why). A START: not running, and its
-    `with` role running ("with ROLE"), or new work for it (_new_work). A FINISH, only for a role `claude agents` lists
-    idle (a background task of its own is busy) with no message to it unacted: started for its `with` role, that role
-    not running; or idle its limit (its start row's) since its last turn that was not a KEEPALIVE's answer. When the
+    `with` role's session started since its own last start ("with ROLE", _with_due), or new work for it (_new_work). A
+    FINISH, only for a role `claude agents` lists idle (a background task of its own is busy) with no message to it
+    unacted: started for its `with` role, that role not running; or idle its limit (session_limit) since its last
+    working turn (role_usage.last_work_end). When the
     running sessions cannot be read, role_sessions.Unreadable is raised: `board.py due` exits 1 and the watch starts
     and finishes nothing that pass ("board.py due failed")."""
     import role_usage
@@ -871,7 +881,7 @@ def due(now=None, live=None, events=None):
         starts = [e for e in session_rows(role, events) if e["event"] == "start"]
         lv = live.get(role)
         if lv is None:
-            why = (f"with {oc['with']}" if oc.get("with") in live else None) or \
+            why = (f"with {oc['with']}" if _with_due(oc, starts, events, live) else None) or \
                 _new_work(role, events, starts[-1] if starts else None)
             if why:
                 out.append((role, "start", why))
@@ -881,7 +891,7 @@ def due(now=None, live=None, events=None):
         start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), {})
         finish, why = _held(role, oc, lv, start, live)
         if finish is None:
-            end, limit = role_usage.last_work_end(lv.get("sessionId")), start.get("limit")
+            end, limit = role_usage.last_work_end(lv.get("sessionId")), session_limit(role, start)
             finish = bool(end and limit and now - end.timestamp() >= limit)
             why = f"idle {int((now - end.timestamp()) // 60)} min" if finish else ""
         if finish:
@@ -891,18 +901,19 @@ def due(now=None, live=None, events=None):
 
 def finishes_at(role, live, events=None):
     """When an idle on-call role will be finished by its limit, as an aware datetime, or None (always on, not running,
-    held by its `with` role, no limit known, in a turn) - the page's "Idle · finishes at", from the same start row as
-    due(). `live`: the page's {role: {"session_id", ...}} of the running roles."""
+    due its finish now with its `with` role gone, in a turn) - the page's "Idle · finishes at", from the same limit as
+    due() (session_limit). `live`: the page's {role: {"session_id", ...}} of the running roles."""
     import role_usage
     oc, lv = on_call().get(role), live.get(role)
     if not oc or not lv:
         return None
     starts = [e for e in session_rows(role, events) if e["event"] == "start"]
     start = next((e for e in reversed(starts) if e.get("session") == lv.get("session_id")), {})
-    if _held(role, oc, lv, start, live)[0] is not None or not start.get("limit"):
+    limit = session_limit(role, start)
+    if _held(role, oc, lv, start, live)[0] is not None or not limit:
         return None
     end = role_usage.last_work_end(lv.get("session_id"))
-    return end + timedelta(seconds=start["limit"]) if end else None
+    return end + timedelta(seconds=limit) if end else None
 
 
 def qa_more(number, role, answer_text, question="", links=()):
@@ -937,9 +948,13 @@ def send(role, to, text):
     never saw it. Each is also written here with its receiver, numbered on its own (message #1, #2 ...); the receiver reads
     what is open for it at its start (`inbox`) and marks each one done when acted on. The live message stays the
     doorbell."""
+    import role_usage
     _check_role(role)
     if not text.strip():
         raise ValueError("a message needs its text")
+    if role_usage.is_ping(text):            # condition 8: every path, --text-file and another project's role too
+        raise ValueError("keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and "
+                         "started again by its work - a message to it does that; never begin one with KEEPALIVE")
     if "/" in to:
         return _send_out(role, to, text)
     if to not in ROLES or to == role:
@@ -1221,7 +1236,6 @@ def parser():
     st.add_argument("--now")
     st.add_argument("--done")
     st.add_argument("--next")
-    st.add_argument("--still", action="store_true", help="report the corner again as it stands (a KEEPALIVE's answer)")
     pl = sub.add_parser("plan")
     pl.add_argument("--role", required=True)
     pl.add_argument("--effort", required=True)
@@ -1355,10 +1369,7 @@ def main(argv=None):
             print(f"{args.role}'s finished session is on the Board ({_url()}): its corner says Finished until its "
                   f"next session starts; the page's Finished sessions keep it")
         elif args.cmd == "status":
-            if args.still:
-                still(args.role)
-            else:
-                set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next)
+            set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next)
             print(f"{args.role}'s corner updated ({_url()})")
         elif args.cmd == "plan":
             if args.end:
@@ -1383,7 +1394,7 @@ def main(argv=None):
             defer(args.id)
             print(describe(items()[args.id]))
         elif args.cmd == "due":
-            means(refresh=True)
+            waits(refresh=True)
             import role_sessions
             try:
                 rows = due()

@@ -1,6 +1,6 @@
 """A role run by pi, its reports (notes/PLAN-PI-PIECE2.md, items 1-4; mishmeret-architect's conditions 1-8 and
 mishmeret-verifier's review of the plan): the token report and the role week read pi's session files beside Claude
-Code's transcripts, the means read pi's requests, transcript() stays Claude Code's, and the config gives each used
+Code's transcripts, the waits read pi's requests and turns, transcript() stays Claude Code's, and the config gives each used
 runner its folder. pi's file is tests/pi/session-tree.jsonl, made by hand in the format measured on this machine's
 seven (the plan's "What pi's file holds"): one call of each kind, a /tree branch left behind, three requests."""
 import json
@@ -81,17 +81,50 @@ def test_the_report_and_the_week_count_a_roles_pi_session_beside_its_claude_code
     assert ru.role_week(DAY, n=1) == [(DAY, {PI_ROLE: WEIGHTED + 1000})]
 
 
-def test_the_means_join_a_roles_pi_requests_to_its_claude_code_ones(proj):
-    """Item 3 (V45 NOTE 3): pi's requests are u1, u2 (its parent a cache warming, above it a turn's end) and u4 (its
-    parent a branch summary; in file order a tool's result comes before it, so only the tree says it is a request);
-    u3, typed into a running turn, is none. Gaps 600 and 1800 s; a Claude Code request at 13:20:01 adds 2400."""
+def test_the_waits_pool_a_roles_pi_turns_with_its_claude_code_ones_and_a_finish_is_no_work(proj):
+    """Item 3 (V45 NOTE 3) and notes/PLAN-IDLE-LIMIT.md item 2 (condition 3; V115 MEDIUM 1): pi's requests are u1, u2
+    (its parent a cache warming, above it a turn's end) and u4 (its parent a branch summary; in file order a tool's
+    result comes before it, so only the tree says it is a request); u3, typed into a running turn, is none. pi's
+    turns end at a2 (12:00:09), a4 (12:10:08, its turn u2's, past u3) and a5 (12:40:05): waits 592 and 1793 s. A Claude
+    Code request at 13:20:01 waits from pi's a5: 2396 - one pool of turn ends. A FINISH COMMAND IS NO WORK, in either
+    runner: pi's, its template's text (14:00:01), and Claude Code's, as `<command-name>` (14:40): neither a request nor
+    a working turn, so the next request's wait runs from the last working turn's end, across sessions and runners."""
     ru = load("role_usage")
     pi_file(ru)
-    assert {k: round(v) for k, v in ru.request_means().items()} == {PI_ROLE: 1200}
+    assert ru.request_waits() == {PI_ROLE: [592, 1793]}
     claude_transcript(proj, "c1", PI_ROLE,
                       {"type": "user", "timestamp": "2030-01-02T13:20:01.000Z", "message": {"content": "a question"}},
                       {"type": "system", "subtype": "turn_duration", "timestamp": "2030-01-02T13:21:00.000Z"})
-    assert {k: round(v) for k, v in ru.request_means().items()} == {PI_ROLE: (600 + 1800 + 2400) // 3}
+    assert ru.request_waits() == {PI_ROLE: [592, 1793, 2396]}
+    (proj / ".claude" / "commands").mkdir()
+    (proj / ".claude" / "commands" / "done-and-out.md").write_text(
+        "---\ndescription: a placeholder finish\n---\nFinish this placeholder session and leave it closed.\nIts steps.\n",
+        encoding="utf-8")
+    entries = [{"type": "session", "id": "s2", "timestamp": "2030-01-02T14:00:00.000Z"},
+               {"type": "session_info", "id": "i2", "name": PI_ROLE, "timestamp": "2030-01-02T14:00:00.001Z"},
+               {"type": "message", "id": "u9", "parentId": "i2", "timestamp": "2030-01-02T14:00:01.000Z",
+                "message": {"role": "user", "content": [{"type": "text", "text":
+                            "Finish this placeholder session and leave it closed.\nIts steps."}]}},
+               {"type": "message", "id": "a9", "parentId": "u9", "timestamp": "2030-01-02T14:00:30.000Z",
+                "message": {"role": "assistant", "stopReason": "stop", "content": []}}]
+    open(os.path.join(ru.pi_dir(), "2030-01-02T14-00-00-000Z_s2.jsonl"), "w", encoding="utf-8").write(
+        "".join(json.dumps(e) + "\n" for e in entries))
+    claude_transcript(proj, "c2", PI_ROLE,
+                      {"type": "user", "timestamp": "2030-01-02T14:30:01.000Z", "message": {"content": "more"}},
+                      {"type": "system", "subtype": "turn_duration", "timestamp": "2030-01-02T14:31:00.000Z"},
+                      {"type": "user", "timestamp": "2030-01-02T14:40:00.000Z", "message": {"content":
+                       "<command-message>done-for-now</command-message>\n<command-name>/done-for-now</command-name>"}},
+                      {"type": "system", "subtype": "turn_duration", "timestamp": "2030-01-02T14:41:00.000Z"})
+    claude_transcript(proj, "c3", PI_ROLE,
+                      {"type": "user", "timestamp": "2030-01-02T15:00:01.000Z", "message": {"content": "again"}})
+    assert ru.request_waits() == {PI_ROLE: sorted([592, 1793, 2396, 4141, 1741])}, "14:30:01 - 13:21, 15:00:01 - 14:31"
+    # no wait where the request before never ended its turn (15:00:01: no end since it, so 15:30:01 has none), and a
+    # wait of 12 hours or more is the night's (15:31 to 03:31)
+    claude_transcript(proj, "c4", PI_ROLE,
+                      {"type": "user", "timestamp": "2030-01-02T15:30:01.000Z", "message": {"content": "later"}},
+                      {"type": "system", "subtype": "turn_duration", "timestamp": "2030-01-02T15:31:00.000Z"},
+                      {"type": "user", "timestamp": "2030-01-03T03:31:00.000Z", "message": {"content": "morning"}})
+    assert ru.request_waits() == {PI_ROLE: sorted([592, 1793, 2396, 4141, 1741])}
 
 
 def test_transcript_stays_claude_codes_and_a_pi_sessions_facts_are_found_by_its_own_lookup(proj, fake_pi):

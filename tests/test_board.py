@@ -1473,13 +1473,13 @@ def test_each_role_sessions_start_and_end_is_on_the_board_and_an_unfinished_end_
 
 def _on_call_project(tmp_path, monkeypatch):
     """The placeholder project with the reviewer's model (notes/PLAN-RELATIONSHIPS.md step 2): the operator each morning
-    and 2 hours, the verifier with the builder, the architect its mean; the builder always on. Its board_server, its
-    Board, its transcripts folder."""
+    and 2 hours, the verifier with the builder, the architect the smaller of 2 hours and its waits' 95th percentile; the
+    builder always on. Its board_server, its Board, its transcripts folder."""
     import importlib.util
     from conftest import project_config
     cfg = project_config(tmp_path)
     policy = {"ex-operator": {"idle": 7200, "morning": True}, "ex-verifier": {"idle": 7200, "with": "ex-builder"},
-              "ex-architect": {"idle": "mean"}}
+              "ex-architect": {"idle": 7200, "percentile": 95}}
     for r in cfg["roles"]:
         if r["name"] in policy:
             r["on_call"] = policy[r["name"]]
@@ -1510,11 +1510,12 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     """notes/PLAN-RELATIONSHIPS.md step 2 (the reviewer, 2026-11-30: "spin up other roles when they have work, then spin
     down ... if no further work"; its Q3 for every project). board.due() names each on-call role due a START - not
     running, and new work for it since its last start (a message not acted on, an answer to its item), or its `with`
-    role running - and due its FINISH - listed idle with no message unacted, and idle its start row's limit since its
-    last turn that was not a KEEPALIVE's answer (girsa-verifier's MEDIUM 1); a `with` role by its limit only when woken
-    by its own work with that role down, and by that role's end only when started for it (D6 and MEDIUM 2: one
-    condition). The limit "mean" is 150% of the kept mean, none when none is kept; the start row carries it; the page
-    says "Idle · finishes at" from it. A role with no `on_call` is never due. Placeholder sessions and transcripts."""
+    role's session started since its own last start (notes/PLAN-IDLE-LIMIT.md item 5, condition 9) - and due its
+    FINISH - listed idle with no message unacted, and idle its limit (its start row's, else the role's: condition 10)
+    since its last turn that was not a KEEPALIVE's answer (girsa-verifier's MEDIUM 1); a `with` role by its limit
+    whatever woke it, its partner live or not, and by that role's end when started for it. The limit with
+    `percentile` is the cap under ten waits; the start row carries it; the page says "Idle · finishes at" from it. A
+    role with no `on_call` is never due. Placeholder sessions and transcripts."""
     import subprocess
     import time as _time
     bs = _on_call_project(tmp_path, monkeypatch)
@@ -1548,8 +1549,12 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     assert due({}) == [("ex-architect", "start", "#4 answered")], "an answer after its end is new work"
     bd.session_event("ex-architect", "start", "a1d", source="startup", woken="#4 answered")
     assert due({}) == []
-    # START WITH ITS PARTNER: the verifier while the builder runs
-    assert ("ex-verifier", "start", "with ex-builder") in due({"ex-builder": {"status": "busy", "sessionId": "b1"}})
+    # START WITH ITS PARTNER, once per partner session: none while the builder's session has no start row (V115 NOTE
+    # 2); with one, the verifier, which has no start row of its own, is started
+    builder = {"ex-builder": {"status": "busy", "sessionId": "b1"}}
+    assert not [d for d in due(builder) if d[0] == "ex-verifier"], "a partner session with no start row starts nothing"
+    bd.session_event("ex-builder", "start", "b1", source="startup")
+    assert ("ex-verifier", "start", "with ex-builder") in due(builder)
     # FINISH BY ITS LIMIT, the KEEPALIVE's turn no work: 3 h since its last work, a ping 10 min ago
     bd.session_event("ex-operator", "start", "o1", source="startup", limit=7200)
     _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180),
@@ -1566,53 +1571,101 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     assert due({"ex-operator": idle("o1")}) == [("ex-operator", "finish", "idle 180 min")]
     _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180), ("prompt", 1, "more"))
     assert due({"ex-operator": idle("o1")}) == [], "in a turn"
-    # THE `with` ROLE: started for the builder - held while it runs, however long idle; finished once it is down
+    # A START ROW WITH NO LIMIT (condition 10: a session started before its role was on call) is finished at the
+    # role's limit now - never kept up for want of one
+    bd.session_event("ex-operator", "start", "o2", source="startup")
+    _transcript(tx, "o2", ("prompt", 200, "land it"), ("end", 180))
+    assert due({"ex-operator": idle("o2")}) == [("ex-operator", "finish", "idle 180 min")]
+    at = bd.finishes_at("ex-operator", {"ex-operator": {"session_id": "o2"}})
+    assert at is not None and abs(at.timestamp() - (_time.time() - 180 * 60 + 7200)) < 5, "the page agrees"
+    # THE `with` ROLE: started for the builder - finished by its limit while the builder runs (condition 9), and at
+    # once when the builder is down
     bd.session_event("ex-verifier", "start", "v1", source="startup", woken="with ex-builder", limit=7200)
     _transcript(tx, "v1", ("prompt", 300, "check"), ("end", 280))
-    builder = {"ex-builder": {"status": "busy", "sessionId": "b1"}}
-    assert due({**builder, "ex-verifier": idle("v1")}) == [], "held by its live partner"
+    assert due({**builder, "ex-verifier": idle("v1")}) == [("ex-verifier", "finish", "idle 280 min")]
+    _transcript(tx, "v1", ("prompt", 300, "check"), ("end", 20))
+    assert due({**builder, "ex-verifier": idle("v1")}) == [], "under its limit, its partner live: up"
     assert due({"ex-verifier": idle("v1")}) == [("ex-verifier", "finish", "ex-builder is not running")]
     bd.send("ex-builder", "ex-verifier", "a placeholder HANDOFF")
     assert due({"ex-verifier": idle("v1")}) == [], "never mid-check: a message not acted on"
     bd.done([m["msg"] for m in bd.unacted("ex-verifier")][0], "ex-verifier")
-    # ...woken by its own work: its limit, only with its partner down
+    # ...woken by its own work: its limit, its partner live or not (the partner-live exemption is gone)
     bd.session_event("ex-verifier", "start", "v2", source="startup", woken="message #3", limit=7200)
     _transcript(tx, "v2", ("prompt", 300, "check"), ("end", 280))
-    assert due({**builder, "ex-verifier": idle("v2")}) == [], "its partner live: its limit does not finish it"
+    assert due({**builder, "ex-verifier": idle("v2")}) == [("ex-verifier", "finish", "idle 280 min")]
     assert due({"ex-verifier": idle("v2")}) == [("ex-verifier", "finish", "idle 280 min")]
-    # THE MEAN: 150% of the kept one, none when none is kept; kept once a day after 06:00 from the transcripts
-    assert bd.role_limit("ex-architect") is None
-    # a request two days before (a gap over 12 hours) and a ping (no request) are left out of the mean
-    _transcript(tx, "r1", ("prompt", 3000, "q0"), ("end", 2990), ("prompt", 300, "q1"), ("end", 290),
-                ("prompt", 240, "q2"), ("end", 230), ("prompt", 200, "q3"), ("end", 190),
-                ("prompt", 170, "<cross-session-message from=\"x\">\nKEEPALIVE from ex-operator"), ("end", 169))
-    (tx / "r1.jsonl").write_text('{"type": "agent-name", "agentName": "ex-architect"}\n' +
-                                 (tx / "r1.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    # ...and once finished, not started again by the same builder session; its next session starts it
+    assert not [d for d in due(builder) if d[0] == "ex-verifier"], "the builder's session started before its last"
+    # ...but its own work still starts it, its partner's session live or not (condition 13; the first project's #226):
+    # a message to it, then an answer to its item
+    bd.send("ex-builder", "ex-verifier", "a placeholder second HANDOFF")
+    n = [m["msg"] for m in bd.unacted("ex-verifier")][0]
+    assert due(builder) == due({}) == [("ex-verifier", "start", f"message #{n}")]
+    bd.done(n, "ex-verifier")
+    item = bd.ask("ex-verifier", "A placeholder question of the verifier's")["id"]
+    bd.answer(item, "yes")
+    assert due(builder) == due({}) == [("ex-verifier", "start", f"#{item} answered")]
+    bd.session_event("ex-builder", "start", "b2", source="clear")
+    assert ("ex-verifier", "start", "with ex-builder") in due({"ex-builder": {"status": "busy", "sessionId": "b2"}})
+    # THE PERCENTILE: under ten waits, the cap - never None for a role on call
+    assert bd.role_limit("ex-architect") == 7200
     six = _time.mktime(_time.strptime(_time.strftime("%Y-%m-%d 07:00"), "%Y-%m-%d %H:%M"))
-    assert bd.means(refresh=True, now=six - 3 * 3600) == {}, "before 06:00: not read"
-    assert {k: round(v) for k, v in bd.means(refresh=True, now=six).items()} == {"ex-architect": 50 * 60}, "60, 40 min"
-    assert bd.role_limit("ex-architect") == 75 * 60
+    assert bd.waits(refresh=True, now=six - 3 * 3600) == {}, "before 06:00: not read"
     rows = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], capture_output=True, text=True,
                           input=json.dumps({"session_id": "a2", "hook_event_name": "SessionStart", "source": "startup",
                                             "agent_type": "ex-architect"}), env=dict(os.environ))
-    assert rows.returncode == 0 and [e.get("limit") for e in bd.session_rows("ex-architect")][-1] == 75 * 60
-    # THE PAGE: "Idle · finishes at" from the start row and the last work; held by its partner, none
+    assert rows.returncode == 0 and [e.get("limit") for e in bd.session_rows("ex-architect")][-1] == 7200
+    # THE PAGE: "Idle · finishes at" from the start row and the last work - for a `with` role its partner live too
     _transcript(tx, "a2", ("prompt", 30, "q"), ("end", 20))
     live = {"ex-architect": {"status": "idle", "last_prompt": None, "session_id": "a2"}}
     at = bd.finishes_at("ex-architect", live)
-    assert at is not None and abs(at.timestamp() - (_time.time() - 20 * 60 + 75 * 60)) < 5, at
+    assert at is not None and abs(at.timestamp() - (_time.time() - 20 * 60 + 7200)) < 5, at
     monkeypatch.setattr(bs.LIVE, "get", lambda: live)
     r = bs.board_view()["roles"]["ex-architect"]
     assert r["shown_words"] == "Idle · finishes at " + at.astimezone().strftime("%H:%M") and not r["startable"]
-    assert bd.finishes_at("ex-verifier", {**{k: {"session_id": "b1"} for k in builder}, "ex-verifier": {"session_id": "v1"}}) is None
+    at = bd.finishes_at("ex-verifier", {"ex-builder": {"session_id": "b1"}, "ex-verifier": {"session_id": "v1"}})
+    assert at is not None and abs(at.timestamp() - (_time.time() - 20 * 60 + 7200)) < 5, at
     assert bd.finishes_at("ex-builder", {"ex-builder": {"session_id": "b1"}}) is None, "always on"
     assert bs.board_view()["roles"]["ex-operator"]["startable"] and not bs.board_view()["roles"]["ex-demo-operator"]["startable"]
-    # today's kept means are not read again
-    kept = tmp_path / "scratch" / "state" / "means.json"
-    kept.write_text(json.dumps({"date": _time.strftime("%Y-%m-%d", _time.localtime(six)), "means": {"ex-architect": 600}}),
-                    encoding="utf-8")
-    assert bd.means(refresh=True, now=six) == {"ex-architect": 600} and bd.role_limit("ex-architect") == 900
+    # TODAY'S KEPT WAITS are not read again, and the percentile is taken at each read (condition 5): twelve waits of
+    # 10 min give 600 at P95, below the cap
+    kept = tmp_path / "scratch" / "state" / "waits.json"
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    kept.write_text(json.dumps({"date": _time.strftime("%Y-%m-%d", _time.localtime(six)),
+                                "waits": {"ex-architect": [600] * 12}}), encoding="utf-8")
+    assert bd.waits(refresh=True, now=six) == {"ex-architect": [600] * 12} and bd.role_limit("ex-architect") == 600
     assert bd.main(["due"]) == 0
+
+
+def test_the_limit_is_the_smaller_of_the_cap_and_the_nearest_rank_percentile_and_a_keepalive_is_never_sent(
+        tmp_path, monkeypatch):
+    """notes/PLAN-IDLE-LIMIT.md items 2, 3 and 8 (conditions 1, 4 and 8; Board #37 A, #38 A): the percentile is the
+    nearest rank in integers - of 20 waits of 1 to 20 minutes, 18 at P90 and 19 at P95; none under ten waits. The
+    limit with `percentile` is the smaller of the cap and it once ten waits are kept, else the cap; without
+    `percentile`, the cap whatever is kept. A Board message beginning KEEPALIVE is refused on every path - this
+    project's role, another project's, the command's --text and --text-file - and nothing is written."""
+    bs = _on_call_project(tmp_path, monkeypatch)
+    import role_usage as ru
+    bd = bs.board
+    mins = [m * 60 for m in range(1, 21)]
+    assert (ru.percentile_wait(mins, 90), ru.percentile_wait(mins, 95), ru.percentile_wait(mins, 50)) == \
+        (18 * 60, 19 * 60, 10 * 60)
+    assert ru.percentile_wait(mins[:9], 95) is None and ru.percentile_wait(mins[:10], 95) == 10 * 60
+    kept = tmp_path / "scratch" / "state" / "waits.json"
+    kept.parent.mkdir(parents=True)
+    for waits, architect, operator in (([60] * 9, 7200, 7200), ([60] * 10, 60, 7200), ([9000] * 10, 7200, 7200)):
+        kept.write_text(json.dumps({"date": "2030-01-01", "waits": {"ex-architect": waits, "ex-operator": waits}}),
+                        encoding="utf-8")
+        assert (bd.role_limit("ex-architect"), bd.role_limit("ex-operator")) == (architect, operator), waits
+    before = len(bd.read_events())
+    for to in ("ex-verifier", "Bproj/b-operator"):
+        with pytest.raises(ValueError, match="keep-alives are retired"):
+            bd.send("ex-builder", to, "  KEEPALIVE from ex-builder")
+    text = tmp_path / "ka.txt"
+    text.write_text("KEEPALIVE\nanswer ok", encoding="utf-8")
+    assert bd.main(["send", "--role", "ex-builder", "--to", "ex-verifier", "--text", "KEEPALIVE"]) == 2
+    assert bd.main(["send", "--role", "ex-builder", "--to", "ex-verifier", "--text-file", str(text)]) == 2
+    assert len(bd.read_events()) == before, "nothing written"
 
 
 def test_a_role_is_started_from_its_corner_only_with_a_pane_and_not_running(tmp_path, monkeypatch):
@@ -1659,13 +1712,13 @@ def test_a_role_is_started_from_its_corner_only_with_a_pane_and_not_running(tmp_
     assert ".corner.not-running>.rows,.corner.not-running .chead>:not(.change){opacity:.6}" in page
 
 
-def test_the_board_shows_a_role_idle_once_its_turn_ended_and_a_keepalive_refreshes_its_corner(tmp_path, monkeypatch):
+def test_the_board_shows_a_role_idle_once_its_turn_ended(tmp_path, monkeypatch):
     """The reviewer, 2026-10-26: "ui says working in the title bar but idle in the body" - `claude agents` calls a
     session busy while a background task of its own runs (a `board.py wait`, a watcher loop), so the corner said
     Working over a role whose turn had ended. role_usage.turn_ended reads the transcript: the turn's closing record
-    with nothing after it is idle; a prompt or an answer after it, or no transcript, is not (A WRONG VALUE IS WORSE THAN A "?"). And "keepalive
-    is a good opp. for a session to report to the board that it is still idle": `status --still` reports the corner
-    again as it stands. Placeholder transcripts and sessions."""
+    with nothing after it is idle; a prompt or an answer after it, or no transcript, is not (A WRONG VALUE IS WORSE THAN
+    A "?"). `status --still`, a keep-alive's answer, went with the keep-alives (notes/PLAN-IDLE-LIMIT.md item 6).
+    Placeholder transcripts and sessions."""
     import importlib.util
     import json as _json
     monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
@@ -1694,16 +1747,9 @@ def test_the_board_shows_a_role_idle_once_its_turn_ended_and_a_keepalive_refresh
     live = bs.Live._read()
     assert (live["ex-ui-steward"]["status"], live["ex-builder"]["status"], live["ex-architect"]["status"]) \
         == ("background", "busy", "idle")       # its own task still running: a state of its own (the last #201 item)
-    # status --still: the corner again as it stands, its time now; a role that never gave a state is idle
     bd = bs.board
-    bd.set_status("ex-builder", now="placeholder", state="waiting-agent", waiting_for="ex-verifier")
-    before = bd.statuses()["ex-builder"]
-    bd.still("ex-builder")
-    after = bd.statuses()["ex-builder"]
-    assert (after["now"], after["state"], after["waiting_for"]) == ("placeholder", "waiting-agent", "ex-verifier")
-    assert after["ts"] >= before["ts"] and after["state_ts"] >= before["state_ts"]
-    bd.still("ex-architect")
-    assert bd.statuses()["ex-architect"]["state"] == "idle"
+    with pytest.raises(SystemExit):
+        bd.main(["status", "--role", "ex-builder", "--still"])
     # "ver says Working - but on nothing": a working role's corner reported before its current prompt is marked so
     corner = {"ts": "2026-10-26T21:21:00+02:00"}
     assert bd.behind_its_work(corner, "busy", "2026-10-26T21:30:00+02:00")

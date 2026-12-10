@@ -11,6 +11,7 @@ token kinds on one scale at their relative list prices on one model - input 1, c
 
 Each transcript is parsed again only when its size or mtime changed. Needs only Python's standard library."""
 import argparse
+import bisect
 import glob
 import json
 import os
@@ -72,10 +73,10 @@ USAGE_KEYS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_t
 
 
 def last_call(path, tail=4 * 1024 * 1024):
-    """(time, context tokens) of a transcript's newest main-chain API call, or None - the one reader the status line,
-    the keep-alive check and the night run share (the audit's item 9: three copies, which disagreed). A record whose
-    usage is all zeros is no call - a usage-limit or error notice Claude Code wrote itself - and is passed over: taken
-    as the last call, it hid the corner's context and kept the keep-alive from ever pinging that role."""
+    """(time, context tokens) of a transcript's newest main-chain API call, or None - the one reader the status line
+    and the night run share (the audit's item 9: three copies, which disagreed; the keep-alive check, a third, is
+    retired). A record whose usage is all zeros is no call - a usage-limit or error notice Claude Code wrote itself -
+    and is passed over: taken as the last call, it hid the corner's context."""
     for rec in tail_records(path, tail):
         u = (rec.get("message") or {}).get("usage") if rec.get("type") == "assistant" else None
         ctx = sum(u.get(k) or 0 for k in USAGE_KEYS) if isinstance(u, dict) else 0
@@ -177,8 +178,9 @@ def turn_ended(session_id, tail=256 * 1024):
 
 
 # A PROMPT, AS A ROLE'S POLICY READS IT (notes/PLAN-RELATIONSHIPS.md step 2): another session's message, or typed; a
-# KEEP-ALIVE is a message whose text begins with the word KEEPALIVE (the mishmeret-sessions skill's), and a background
-# task's notice is Claude Code's own - neither is work
+# KEEP-ALIVE is a message whose text begins with the word KEEPALIVE (retired by Board #38 A: the guard and board.send
+# refuse one; the record keeps 1,036, so the readers still skip them), and a background task's notice is Claude Code's
+# own - neither is work
 PING = re.compile(r"\s*KEEPALIVE\b")
 NOTICE = "<task-notification>"
 
@@ -233,47 +235,109 @@ def last_work_end(session_id, tail=4 * 1024 * 1024):
         return None
 
 
-def _pi_requests(path):
-    """(role, [when]) of a pi session file's requests (notes/PLAN-PI-PIECE2.md, item 3): a user message whose nearest
-    message above it in the tree (by parentId, past the entries that are no message - a cache warming, a compaction) is
-    an assistant's that ended its turn (stopped by "stop", "aborted" or "error") or the system prompt, or that has none.
-    A user message under a tool's result was typed into a running turn: no request."""
+def finishes():
+    """(names, first lines): the forms of the config's night.finish_command and finish_exit_command a prompt takes -
+    typed into Claude Code, recorded as `<command-name>/x</command-name>`; and as pi expands it, the text of the
+    project's .claude/commands/x.md, known by its first line (V115 MEDIUM 1)."""
+    night = config.load().get("night") or {}
+    names = {night[k] for k in ("finish_command", "finish_exit_command") if night.get(k)}
+    firsts = set()
+    for name in names:
+        try:
+            with open(os.path.join(config.root(), ".claude", "commands", name.lstrip("/") + ".md"),
+                      encoding="utf-8") as fh:
+                body = re.sub(r"(?s)^---\n.*?\n---\n", "", fh.read()).strip()
+        except OSError:
+            continue
+        if body:
+            firsts.add(body.splitlines()[0])
+    return names, firsts
+
+
+def _kind(text, fin):
+    """A prompt reaching a role whose turn has ended: "ping", "finish" or "notice" - none a request - else "work"."""
+    tag = re.search(r"<command-name>(.*?)</command-name>", text)
+    if is_ping(text):
+        return "ping"
+    if (tag.group(1).strip() if tag else text.strip()) in fin[0] or text.strip().split("\n")[0] in fin[1]:
+        return "finish"
+    return "notice" if NOTICE in text else "work"
+
+
+def _when(ts):
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+
+
+def _pi_requests(path, fin=((), ())):
+    """(role, [request when], [working turn's end when]) of a pi session file (notes/PLAN-PI-PIECE2.md, item 3). A
+    request: a user message whose nearest message above it in the tree (by parentId, past the entries that are no
+    message - a cache warming, a compaction) is an assistant's that ended its turn (stopped by "stop", "aborted" or
+    "error") or the system prompt, or that has none, and not a finish command (_kind). A user message under a tool's
+    result was typed into a running turn: no request. A turn's end: an assistant message that ended it, unless the turn
+    it ends was asked by a finish command - its request the nearest request above it."""
     role, by_id = None, {}
     for e in _entries(path):
         if e.get("type") == "session_info":
             role = role or e.get("name") or None
         by_id[e.get("id")] = e
-    whens = []
-    for e in by_id.values():
-        m = e.get("message") if isinstance(e.get("message"), dict) else {}
-        if e.get("type") != "message" or m.get("role") != "user" or not e.get("timestamp"):
-            continue
+
+    def msg(e):
+        return (e or {}).get("message") if isinstance((e or {}).get("message"), dict) else {}
+
+    def text(e):
+        c = msg(e).get("content")
+        return c if isinstance(c, str) else "\n".join(b.get("text", "") for b in c or () if isinstance(b, dict))
+
+    def above(e):                           # the nearest message above an entry, past the entries that are none
         up, seen = by_id.get(e.get("parentId")), set()
         while up is not None and up.get("type") != "message" and id(up) not in seen:
             seen.add(id(up))
             up = by_id.get(up.get("parentId"))
-        um = (up or {}).get("message") if isinstance((up or {}).get("message"), dict) else {}
-        if up is None or um.get("role") == "system" or (um.get("role") == "assistant" and
-                                                         um.get("stopReason") in ("stop", "aborted", "error")):
-            try:
-                whens.append(datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")))
-            except ValueError:
-                pass
-    return role, whens
+        return up
+
+    def ends_turn(e):
+        return msg(e).get("role") == "assistant" and msg(e).get("stopReason") in ("stop", "aborted", "error")
+
+    asked = {}                              # a request's id: its kind
+    for e in by_id.values():
+        if e.get("type") != "message" or msg(e).get("role") != "user" or not e.get("timestamp"):
+            continue
+        up = above(e)
+        if up is None or msg(up).get("role") == "system" or ends_turn(up):
+            asked[e.get("id")] = _kind(text(e), fin)
+    whens, ends = [], []
+    for e in by_id.values():
+        t = _when(e.get("timestamp"))
+        if t and asked.get(e.get("id")) == "work":
+            whens.append(t)
+        elif t and e.get("type") == "message" and ends_turn(e):
+            up, seen = above(e), set()
+            while up is not None and up.get("id") not in asked and id(up) not in seen:
+                seen.add(id(up))
+                up = above(up)
+            if asked.get((up or {}).get("id")) not in ("finish", "ping"):
+                ends.append(t)
+    return role, whens, ends
 
 
-MEAN_FACTOR, MEAN_DAY = 1.5, 12 * 3600    # the reviewer's 150%, of the gaps under 12 hours (its working-day gaps)
+WAIT_DAY, MIN_WAITS = 12 * 3600, 10     # a wait of 12 hours or more is the night's; under ten waits, no percentile
 
 
-def request_means(folder=None):
-    """{role: the mean working-day gap, in seconds, between the requests to it} over every transcript of the project's
-    folder - a request a prompt reaching the role when its turn has ended, neither a KEEPALIVE nor a background task's
-    notice (the reviewer's "the mean time between hist. requests to them"; measured, notes/PLAN-RELATIONSHIPS.md: 17 s
-    over two projects' folders, so kept once a day, never read per pass). A role with under two gaps is left out."""
-    times = {}
+def request_waits(folder=None):
+    """{role: [its idle waits, whole seconds, sorted]} over every transcript of the project's folder, Claude Code's and
+    pi's pooled (notes/PLAN-IDLE-LIMIT.md; mishmeret-architect's condition 3, Board #37 A): for each request after the
+    role's first, from the latest end of a working turn after the request before it, to it - what the finish clock
+    counts (board.due: now - last_work_end). A request: a prompt reaching the role when its turn has ended, neither a
+    KEEPALIVE, a background task's notice, nor a finish command. A working turn: one not asked by a KEEPALIVE or a finish
+    command, so a wait the limit cut short is read whole, into the next session (V115 MEDIUM 1). Waits of WAIT_DAY or
+    more are left out. Measured, notes/PLAN-RELATIONSHIPS.md: 17 s over two projects' folders, so kept once a day."""
+    reqs, ends, fin = {}, {}, finishes()
     claude = folder or project_dir()
     for path in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ()):
-        role, ended = None, True
+        role, ended, kind = None, True, "work"
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 if '"turn_duration"' not in line and '"user"' not in line and role is not None:
@@ -285,26 +349,42 @@ def request_means(folder=None):
                 role = role or rec.get("agentSetting") or rec.get("agentName")
                 if rec.get("isSidechain"):
                     continue
+                t = _when(rec.get("timestamp"))
                 if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
                     ended = True
+                    if role and t and kind in ("work", "notice"):
+                        ends.setdefault(role, []).append(t)
                     continue
                 text = _prompt(rec)
-                if text is None or not rec.get("timestamp"):
+                if text is None or t is None:
                     continue
-                if ended and role and not is_ping(text) and NOTICE not in text:
-                    times.setdefault(role, []).append(datetime.fromisoformat(rec["timestamp"].replace("Z", "+00:00")))
+                if ended:
+                    kind = _kind(text, fin)
+                    if role and kind == "work":
+                        reqs.setdefault(role, []).append(t)
                 ended = False
     for path in (glob.glob(os.path.join(pi_dir(), "*.jsonl")) if folder is None and pi_dir() else ()):
-        role, ts = _pi_requests(path)
+        role, ts, es = _pi_requests(path, fin)
         if role:
-            times.setdefault(role, []).extend(ts)
-    means = {}
-    for role, ts in times.items():
+            reqs.setdefault(role, []).extend(ts)
+            ends.setdefault(role, []).extend(es)
+    out = {}
+    for role, ts in reqs.items():
         ts.sort()
-        gaps = [g for g in ((b - a).total_seconds() for a, b in zip(ts, ts[1:])) if g < MEAN_DAY]
-        if len(gaps) >= 2:
-            means[role] = sum(gaps) / len(gaps)
-    return means
+        es = sorted(ends.get(role, ()))
+        waits = []
+        for a, b in zip(ts, ts[1:]):
+            i = bisect.bisect_left(es, b) - 1
+            if i >= 0 and es[i] >= a and (b - es[i]).total_seconds() < WAIT_DAY:
+                waits.append(int((b - es[i]).total_seconds()))
+        out[role] = sorted(waits)
+    return out
+
+
+def percentile_wait(waits, p):
+    """The p-th percentile of sorted `waits` by nearest rank, in integers (condition 4; V115 NIT 4), or None under
+    MIN_WAITS."""
+    return waits[-(-p * len(waits) // 100) - 1] if len(waits) >= MIN_WAITS else None
 
 
 def _no_errors():

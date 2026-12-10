@@ -71,7 +71,7 @@ has the Board or the sessions part.
 | `short`, `colour`, `page_light`, `page_dark`, `corner`, `tmux` | Its short name, its tmux pane's color (`""` when it has no pane), its corner's two colors on the page (`""` when it has no corner), and whether it has a corner and a pane |
 | `runner` (optional) | `"claude"` (absent) or `"pi"` (A role run by pi, below) |
 | `worktrees` (optional) | Its worktrees' paths: each, and the branch checked out there, are the role's own |
-| `on_call` (optional) | `{"idle": seconds or "mean", "morning": true, "with": "<role>"}`: started by its work, finished when idle (A role on call, below); absent, always on |
+| `on_call` (optional) | `{"idle": seconds, "percentile": 50-99, "morning": true, "with": "<role>"}`: started by its work, finished when idle (A role on call, below); absent, always on. `"mean"` is retired and refused |
 
 **The guard** (`guard`, every key optional)
 
@@ -309,24 +309,34 @@ carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hand
 ## A role on call
 
 A role's OPTIONAL `on_call` (notes/PLAN-RELATIONSHIPS.md, step 2) starts it by its work and finishes it idle; absent,
-the role is always on. `idle` is the seconds idle after which it is finished, or `"mean"` - 150% of the mean gap under
-12 hours between the requests that reached it (a work message or a typed prompt), read from the project's session files,
-Claude Code's and pi's, once a day into `<state_dir>/means.json`; `morning: true` starts it at `bash agents.sh`; `with` names a role it is
-started and finished with. The reviewer's model: `{"idle": 7200, "morning": true}` for the operator, `{"idle": 7200}`
-for the builder, `{"with": "<the builder>", "idle": 7200}` for the verifier, `{"idle": "mean"}` for an architect or a
-UI steward.
+the role is always on. `idle` is the seconds idle after which it is finished - its cap. With `percentile` P (50-99;
+notes/PLAN-IDLE-LIMIT.md), the limit is the smaller of the cap and the P-th percentile of the role's idle waits, once
+ten are on the record; under ten, the cap. A wait runs from the end of the role's last working turn to the next
+request that reached it (a work message or a typed prompt; neither a keep-alive on the record, a background task's
+notice nor a finish command - so a wait the limit cut short is read whole, into the next session). Waits of 12 hours
+or more are left out. They are read from the project's session files, Claude Code's and pi's pooled, once a day into
+`<state_dir>/waits.json`; the percentile is the nearest rank, taken at each read. `"mean"` is retired and refused at
+load. `morning: true` starts it at `bash agents.sh`; `with` names a role it is started with, once per that role's
+session. The reviewer's model: `{"idle": 7200, "morning": true}` for the operator, `{"idle": 7200, "percentile": 95}`
+for the others, the verifier's with `"with": "<the builder>"`.
 
 `agents.sh --watch`, which launchd runs every minute once `bash agents-morning.sh --install-watch` is run, acts on
 `board.py due`. A role not running is started in its pane when new work has come for it since its last start - a
-Board message not acted on, or an answer to an item it asked - or when its `with` role runs. A running role is
+Board message not acted on, or an answer to an item it asked - or when a session of its `with` role has started since
+its own last start (a session of that role with no start row starts nothing). A running role is
 finished - typed the project's `night.finish_exit_command`, only into an empty prompt and once a session (a finish
 that did not end with its sentence leaves the role up for the reviewer, a next.log line each pass) - when `claude agents` lists it
-idle, no message to it is unacted, and either it has been idle its limit since its last turn that was not a keep-alive's
-answer (a message whose first word is `KEEPALIVE`), or it was started for its `with` role and that role is not running.
-While its `with` role runs, its own limit does not finish it. Every start, the watch's, `--next`'s and `bash agents.sh
+idle, no message to it is unacted, and either it has been idle its limit since its last working turn, or it was
+started for its `with` role and that role is not running. Its limit binds while its `with` role runs too. Every
+start, the watch's, `--next`'s and `bash agents.sh
 ROLE`'s, goes through one function: never while a night run is going, never twice in ten minutes. Its start row
-carries what woke it and its limit, and the page shows an idle one "Idle · finishes at 18:20"; a corner not running has
+carries what woke it and its limit - a row with none, from a session started before its role was on call, takes the
+role's limit now - and the page shows an idle one "Idle · finishes at 18:20"; a corner not running has
 a Start, which runs `agents.sh ROLE` on the server.
+
+No keep-alives: nothing is sent to keep an idle role up (Board #38 A). The role guard refuses a SendMessage whose text
+begins `KEEPALIVE`, from every role, as `[keepalive]`; `board.py send` refuses one on every path. The record's
+keep-alives are still read as no work.
 
 Its costs: a role on call starts afresh when its work comes - its start reads again, its context gone. On the first
 project's record (to 2026-11-30), at the reviewer's limits, 222 work messages and 126 typed prompts reached a role
@@ -355,13 +365,13 @@ notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, wha
 The role guard holds roles to this while the watch rings - its `<state_dir>/rings.txt` (the main clone's), which it
 moves into place only after `board.py rings` succeeds, younger than 180 seconds. Then a role's SendMessage is refused
 but an urgent message's pointer: N on the Board, the role's own, to that receiver by its name, not done, its text
-beginning "URGENT:". Two pass besides: the operator's keep-alive (one line beginning KEEPALIVE, at most 200
-characters), and a message to another project's role by its exact name - a scaffold, until each project in `projects`
-pins a commit that rings every message. Where nothing rings (no sessions part, the watch down), SendMessage passes,
+beginning "URGENT:". One passes besides: a message to another project's role by its exact name - a scaffold, until
+each project in `projects` pins a commit that rings every message. A keep-alive is refused first, ringing or not (A
+role on call, above). Where nothing rings (no sessions part, the watch down), SendMessage passes,
 and `board.py send` says the copy, headed "message #N", is the doorbell.
 
-Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule.
-The keep-alive's pass checks the sender, the first word and the size, not what the text asks. A subagent's
+Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule,
+a keep-alive typed there included. A subagent's
 SendMessage passes, its role being none of the config's. A pointer may name its receiver as ListAgents does when two
 sessions share a name, "name [ref]".
 
@@ -477,7 +487,7 @@ message whose nearest message above it in the tree ended a turn. A landing's ses
 its id; `transcript()`, which the watch's finish and the page read as Claude Code's records, stays Claude Code's.
 
 What a pi role lacks: `agents.sh --resume`, which starts it fresh (the reviewer's #30: until a resume is on the
-record); the status line and the keep-alive (Claude Code's alone); SendMessage, ListAgents,
+record); the status line (Claude Code's alone); SendMessage, ListAgents,
 Monitor, the Skill tool and the other tools outside bash, edit, write and read; and any MCP tool, which the extension
 refuses as a tool it does not know. A pin older than the commit that brought `runner` refuses a config naming it.
 Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `guard.sensitive_paths` and

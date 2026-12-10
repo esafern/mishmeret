@@ -10,7 +10,7 @@
     {"name": "mishmeret-verifier", "short": "verifier", "colour": "#16a34a", "page_light": "#4f8048", "page_dark": "#8fb487", "corner": true, "tmux": true,
      "worktrees": ["~/work/mishmeret-verifier"], "on_call": {"with": "mishmeret-builder", "idle": 7200}},
     {"name": "mishmeret-architect", "short": "architect", "colour": "#6a9bcc", "page_light": "#4a6fa0", "page_dark": "#86a2c9", "corner": true, "tmux": true,
-     "worktrees": ["~/work/mishmeret-architect"], "on_call": {"idle": "mean"}, "runner": "pi"}
+     "worktrees": ["~/work/mishmeret-architect"], "on_call": {"idle": 7200}, "runner": "pi"}
   ],
   "page_order": ["architect", "operator", "verifier", "builder"],
   "operator": "mishmeret-operator",

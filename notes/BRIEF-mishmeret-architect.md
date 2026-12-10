@@ -15,7 +15,8 @@ with your work: set it again at an answer sent, a question begun or finished, an
 --waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a question (a Board message, an answer to your
-item), you stay up idle for 150% of the mean working-day gap between the requests that reach you, then are finished.
+item), you stay up idle 2 hours, then are finished; once the pin move adds your `percentile`, the smaller of 2 hours
+and the 95th percentile of your idle waits (notes/PLAN-IDLE-LIMIT.md).
 An answer is written before you go: the notebook carries you across sessions.
 
 WHERE: your worktree `~/work/mishmeret-architect` (its branch yours). You read every tree; you write only your answers,

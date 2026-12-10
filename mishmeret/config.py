@@ -121,10 +121,11 @@ ROLE_KEYS = {"name": str, "short": str, "colour": str, "page_light": str, "page_
              "tmux": bool, "runner": str, "worktrees": list, "on_call": dict}
 # A ROLE STARTED AND FINISHED BY ITS OWN POLICY (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer, 2026-11-30, for every
 # project): OPTIONAL `on_call` - absent, the role is always on. `idle`, the seconds idle after which it is finished (as
-# the night run's knobs), or "mean" - MEAN_FACTOR times the mean working-day gap between its requests
-# (role_usage.request_means); `morning`, started by the morning start; `with`, another role it is started and finished
-# with (girsa-architect's D6: one object, its keys composing)
-ON_CALL = {"idle": (int, str), "morning": (bool,), "with": (str,)}
+# the night run's knobs) - its cap; `percentile` (OPTIONAL, 50-99), the limit the smaller of the cap and that
+# percentile of the role's idle waits once it has ten (role_usage.request_waits; notes/PLAN-IDLE-LIMIT.md, Board #37 A:
+# "mean" is retired, refused at load); `morning`, started by the morning start; `with`, another role it is started with
+# once per that role's session (girsa-architect's D6: one object, its keys composing)
+ON_CALL = {"idle": (int,), "percentile": (int,), "morning": (bool,), "with": (str,)}
 # WHAT STARTS A ROLE (notes/PLAN-PI-ROLE.md): Claude Code, absent or "claude"; or pi, guarded by mishmeret/pi_guard.ts.
 # A pin older than this commit refuses the key (its role keys are exact): it is named with the pin bump that brings it
 RUNNERS = ("claude", "pi")
@@ -327,10 +328,12 @@ def load(p=None):
         if oc is not None:
             bad = sorted(set(oc) - set(ON_CALL)) or [k for k, ts in ON_CALL.items() if k in oc and (
                 not isinstance(oc[k], ts) or (isinstance(oc[k], bool) and bool not in ts))]
-            idle = oc.get("idle")
-            if bad or not (idle == "mean" or (isinstance(idle, int) and not isinstance(idle, bool) and idle > 0)):
-                raise ConfigError(f"{p}: roles[{i}].on_call is {{\"idle\": seconds or \"mean\"}} with \"morning\": "
-                                  "true|false and \"with\": a role, as it needs" + (f" - not {bad[0]!r}" if bad else ""))
+            idle, pct = oc.get("idle"), oc.get("percentile", 95)
+            if bad or not (isinstance(idle, int) and idle > 0) or not 50 <= pct <= 99:
+                retired = " - \"mean\" is retired: the cap in seconds, and a percentile of the waits" \
+                    if idle == "mean" else (f" - not {bad[0]!r}" if bad else "")
+                raise ConfigError(f"{p}: roles[{i}].on_call is {{\"idle\": seconds}} with \"percentile\": 50-99, "
+                                  "\"morning\": true|false and \"with\": a role, as it needs" + retired)
             if oc.get("with") is not None and oc["with"] not in {x["name"] for x in cfg["roles"]} - {r["name"]}:
                 raise ConfigError(f"{p}: roles[{i}].on_call.with names {oc['with']!r}, not another of the roles")
             if not r.get("tmux"):

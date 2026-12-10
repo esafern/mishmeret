@@ -15,8 +15,9 @@ work: set it again at a verdict, a check begun or finished, a landing, a message
 begun (`--state waiting-agent --waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it
 when it is old.
 
-WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started with mishmeret-builder and finished with it once you are
-idle with no message unacted; started by your own work while it is down. A check you are in is never cut: keep a
+WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2; notes/PLAN-IDLE-LIMIT.md): started once per mishmeret-builder
+session, and by your own work; finished idle your limit with no message unacted, mishmeret-builder running or not, and
+at once when it stops if it started you. A check you are in is never cut: keep a
 `board.py wait` or the check itself running while you wait on an answer.
 
 WHERE: your worktree `~/work/mishmeret-verifier` (its branch yours); every run on a copy in your scratchpad (`cp -c -R`

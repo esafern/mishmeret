@@ -40,7 +40,7 @@ it into the receiver's session when idle, or starts it. SendMessage only for wha
 to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT:
 message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the ring is its one doorbell. Where no
 watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the copy send prints,
-until that project's pin rings. Your keep-alive: one line beginning KEEPALIVE, at most 200 characters.
+until that project's pin rings. No keep-alives: nothing is sent to keep an idle role up, and the guard refuses one.
 
 COMMITS through `<a Python with pytest> .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (on this
 machine the other project's clone has one: `~/work/sefer-digitization-pipeline/venv/bin/python`). Name each file; never

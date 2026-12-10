@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M57. **[2026-12-09, #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; #207, #210, #211, #215)]**
+    * The reviewer's Board #37 A (the waits, at 95) and #38 A (keep-alives removed). Plan 234d325; the architect's
+      #210 asked the architect's percentile in this commit - the pinned config.py refuses the key, so 7200 here and
+      the percentile at the pin move; its #211 agreed. V115 READY ONCE REVISED (MEDIUM 1: a finish command was read
+      as a request and a pi session's first request had no wait), revised fe5d549.
+    * FOUND at the build: a refusal may not cite a Board item (a standing test), so the [keepalive] text names none;
+      the `with` start compares start rows by their order on the Board, since two rows can share a second.
+    * 25 rows RED (notes/idle-limit/mutations.json; b10 the architect's condition 13, #230, on the first project's
+      #226). The case: 998 KEEPALIVE SendMessages in the first project, all its operator's (989 one line of at most
+      200 characters, 9 longer); 0 of 747 in Mishmeret's. Rule 45: 0 changed over 212,807 and 13,838 commands.
+    * Board #40 asked at 20:50 for the words on the architect's config entry and agent file: open overnight, so
+      the build waits uncommitted.
+
 M56. **[2026-12-09, #170 (notes/PLAN-PI-POSTTOOL.md; #178, #192); #195, #199]**
     * The reviewer's "push 170 go": pi_guard.ts's run() adds a PostToolUse hook's exit-2 stderr to the tool result
       (an exit 1's not). p1, p2 RED; suite 359. Plan and build in one check: V113 VERIFIED, no finding - the real

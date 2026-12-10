@@ -2512,8 +2512,9 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     placeholder project with a Board and another project in `projects`: while its rings.txt is fresh, a role's
     SendMessage passes as `URGENT: message #N` alone - N on the Board, this role's, to that receiver by name, not done,
     its own text marked "URGENT:" - each check refused by name; to another project's role by its exact name it passes
-    (the scaffold), any other address is this project's; the operator's keep-alive passes as one line of at most 200
-    characters. With no fresh rings.txt (no watch ringing) it passes, as does a session with no role."""
+    (the scaffold), any other address is this project's. With no fresh rings.txt (no watch ringing) it passes, as does
+    a session with no role. A KEEP-ALIVE is refused first, as [keepalive], from every role, ringing or not, to any
+    address (notes/PLAN-IDLE-LIMIT.md item 7; condition 7, Board #38 A) - a session with no role is unchanged."""
     import subprocess
     import time as _time
     from conftest import project_config, write_project
@@ -2548,8 +2549,21 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         return r.returncode, r.stderr
 
     assert run("ex-verifier", "a routine note") == (0, ""), "no rings.txt: nothing rings, the copy is the doorbell"
+
+    def keepalives():
+        for to, message, role in (("ex-builder", "KEEPALIVE from ex-operator", "ex-operator"),
+                                  ("ex-operator", "  KEEPALIVE: still there?", "ex-builder"),
+                                  ("b-operator", "KEEPALIVE", "ex-builder"),         # another project's role too
+                                  ("ex-verifier", "<cross-session-message from=\"x\">\nKEEPALIVE", "ex-builder")):
+            rc, why = run(to, message, role)
+            assert rc == 2 and why.startswith("refused by the role guard [keepalive]: keep-alives are retired"), \
+                (to, message, role, why)
+        assert run("ex-verifier", "KEEPALIVE", None) == (0, ""), "a session with no role: unchanged"
+        assert run("ex-verifier", "a KEEPALIVE in passing", "ex-builder")[1].find("[keepalive]") < 0, "its first word"
+    keepalives()
     rings.parent.mkdir(parents=True)
     rings.write_text("", encoding="utf-8")
+    keepalives()
     refused = {
         ("ex-verifier", "a routine note"): "does not begin \"URGENT: message #N\"",
         ("ex-verifier", None): "does not begin",                                    # a bare idle subscription
@@ -2576,16 +2590,8 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
                               ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
                               ("ex-verifier [a1]", "URGENT: message #1", "ex-builder"),    # ListAgents' name [ref]
                               ("b-operator", "a note to another project's role", "ex-builder"),
-                              ("ex-verifier", "a session with no role", None),
-                              ("ex-builder", "KEEPALIVE from ex-operator: answer with board.py status --still",
-                               "ex-operator")):
+                              ("ex-verifier", "a session with no role", None)):
         assert run(to, message, role) == (0, ""), (to, message, role)
-    for message, said in (("KEEPALIVE " + "x" * 191, "at most 200 characters (this one: 201, 1 line)"),
-                          ("KEEPALIVE\nand a second line", "(this one: 27, 2 lines)")):
-        rc, why = run("ex-builder", message, "ex-operator")
-        assert rc == 2 and said in why, why
-    rc, why = run("ex-operator", "KEEPALIVE from ex-builder")
-    assert rc == 2 and "does not begin" in why, "the operator's alone"
     # V106 LOW 1: a project whose Board stand-in is .mishmeret/board.py (the first project's layout) is taught that one
     (tmp_path / "a" / ".mishmeret").mkdir()
     (tmp_path / "a" / ".mishmeret" / "board.py").write_text("", encoding="utf-8")

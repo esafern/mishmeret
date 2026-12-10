@@ -32,9 +32,11 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
    (a `turn_duration` record after a turn whose request was not a ping) to the next request (a prompt reaching the
    role after its turn ended, neither a KEEPALIVE nor a background task's notice), pooled across all of the role's
    session files: for each request after the first, the latest working turn's end before it and after the request
-   before it - the design's appendix, as measured. A FINISH COMMAND IS NO WORK (V115 MEDIUM 1): a prompt whose text,
-   stripped, is the config's `night.finish_command` or `night.finish_exit_command` is neither a request nor a
-   working turn, as a KEEPALIVE is not - so a wait the limit cut short is read whole, from the last working turn's
+   before it - the design's appendix, as measured. A FINISH COMMAND IS NO WORK (V115 MEDIUM 1; its forms by V116): a
+   prompt that is the config's `night.finish_command` or `night.finish_exit_command` AS RECORDED - Claude Code's
+   `<command-name>/x</command-name>` (all 77 on the record), pi's the command file's expanded body, known by its
+   first line (.claude/commands/x.md, its front matter left out) - is neither a request nor a working turn, as a
+   KEEPALIVE is not - so a wait the limit cut short is read whole, from the last working turn's
    end to the next real request, in the next session. ONE POOL OF TURN ENDS FOR BOTH RUNNERS: `_pi_requests` also
    gives each pi turn's end (the assistant message that ended it, not under a finish command), and those join the
    role's turn ends with Claude Code's, so a pi session's first request is read against the last working turn of the
@@ -67,9 +69,10 @@ keepalive_due.py names roles to ping; the [urgent-only] rule passes the operator
    keepalive_due.py changes).
 7. THE GUARD (condition 7; guard-measure). In message_refusal, a SendMessage whose text matches role_usage.PING is
    refused for every role session, as `[keepalive]`, before the Board and ringing checks and before the
-   other-project pass: "keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and
-   started again by its work" - Mishmeret's, since the first project's #38 is another item (V115 NIT 2). A session
-   with no role is unchanged (the rule reads roles, as the rest of message_refusal).
+   other-project pass: "keep-alives are retired - an idle role is finished at its limit and started again by its
+   work". AT THE BUILD: no Board item named - a standing test holds that no refusal cites one project's Board items
+   (V115 NIT 2 answered that way); board.send()'s error, no refusal of the guard's, says "Mishmeret's Board #38". A
+   session with no role is unchanged (the rule reads roles, as the rest of message_refusal).
 8. THE BOARD (condition 8). board.send() refuses a text matching PING beside its empty-text refusal - it is
    _send_out's one caller (board.py:944), so the one check covers every path, `--text-file` included, which the
    guard cannot read (V115 NIT 1).
@@ -112,6 +115,18 @@ and that stand-in's test row removed (the module is gone, so its test fails at t
 - Each rule red with it taken out (notes/idle-limit/mutations.json), and rule 45 on the whole record. No Bash rule
   changes, so rule 45 is expected to show 0 changed; it is run, as the condition asks.
 
+THE BUILD'S CASE: SendMessage tool_uses whose message begins KEEPALIVE, once per tool_use id, by the sending
+session's role - the first project's folder 998 of 12,740 SendMessages, all its operator's (989 one line of at most
+200 characters, the pass main's guard gave where the watch rang; 9 longer); Mishmeret's four folders 0 of 747; the
+citation normalizer's folder no SendMessage. The new rule refuses all 998; main's let all 998 pass where nothing
+rang. THE HOLE ON MAIN'S GUARD: mutation g1 (the rule out) is main's behavior - the test's keep-alives from the
+operator and the builder pass with no rings.txt.
+EACH RULE RED: 25 of 25 rows (config 3, role_usage 9, board 10, guard 3).
+THE BUILD'S RUN OF RULE 45: fresh extracts - the first project 212,807 commands, Mishmeret's 13,838 (its four
+folders and pi's) - judged by main (34f0605's mishmeret/) and the build, as a builder, as the operator and `each`:
+newly refused 0, newly let through 0, faults 0 in all six. Its config copies had `"mean"` set to 7200, which the
+new reader requires and no Bash rule reads.
+
 ## Tests (condition 11, and Girsa's plan's M5)
 
 - Nearest rank: 20 waits of 1 to 20 minutes give 18 minutes at P90 and 19 at P95.
@@ -120,6 +135,9 @@ and that stand-in's test row removed (the module is gone, so its test fails at t
 - A finish typed at the limit, then a request in a new session: one wait, from the last working turn's end - for
   Claude Code and for pi, and across the two runners.
 - The `with` start's edges: no start row of its own, started; a partner session with no start row, nothing.
+- CONDITION 13 (mishmeret-architect's #230, notes/design/idle-limit-m4-2026-12-10.md, on the first project's #226):
+  a `with` role finished after its start for the partner's session is started again by a message to it and by an
+  answer to its item, the partner live or not - due()'s fallthrough to _new_work after _with_due (row b10).
 - Nine waits give the cap, ten the percentile; with `percentile`, the smaller of the two; without it, `idle`.
 - `"mean"` refused at load, naming the new form; `percentile` 49, 100 and true refused.
 - The kept file reads a changed P the same day.
