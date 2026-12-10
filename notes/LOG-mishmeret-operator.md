@@ -15,6 +15,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer's "push" in this pane (17:59): fetched, origin/main 8250901, a fast-forward of 12 commits (notes and
   the own pin's landing 122789f); scanned with the range's messages from a file (PASS, 9 paths); pushed 61a90fe by
   the scanned sha, read back by fetch (origin/main 61a90fe).
+- #229, the architect's answer to #227 (notes/design/idle-limit-m4-2026-12-10.md, 0835d5f): M4 unchanged, no Board
+  item; condition 13 a test. Sent to girsa-operator (#6060, and by SendMessage). #229 done.
+- A FAULT OF THIS SESSION, fixed: the four pins made this session (61a90fe, d702d52, 0835d5f, de29d93) were named
+  by the short sha; the shim looks up `.pins/<full sha>` (mishmeret/project_shim.py:45), so a bump to one would not
+  have found it. Each moved to its full sha with `git worktree move`; .pins now holds 128, every name 40
+  characters. The brief's THE PIN line now says the full sha.
+- The reviewer's "open items? status on the board loose ends" (18:00): the status-report skill's report, put on the
+  Board as a qa.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

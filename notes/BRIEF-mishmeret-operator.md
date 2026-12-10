@@ -22,7 +22,8 @@ A LANDING is its own role's, through land.py from its worktree (the mishmeret-la
 notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERIFIED it; the guard refuses a landing
 `git merge` in the main clone, yours too. Yours, at each landing:
 - THE PIN of main's new head, at once: `git -C ~/work/mishmeret worktree add --detach ~/work/mishmeret/.pins/<sha>
-  <sha>` (girsa-architect's D5: a project's bump then finds its pin made). Nothing is ever written into a pin.
+  <sha>`, `<sha>` the full 40 characters (`git rev-parse`; the shim looks up `.pins/<full sha>`, O11) (girsa-architect's
+  D5: a project's bump then finds its pin made). Nothing is ever written into a pin.
 - THE PUSH, on the reviewer's word only, never a force or a delete: put it to the reviewer on the Board, with what the
   landing brings and what each pinning project's bump must bring with it. Scan first, then push the scanned sha:
   `MISHMERET_COMMIT_MESSAGE=<a FILE holding the range's messages, git log --format=%B> python3 .claude/lane_check.py
