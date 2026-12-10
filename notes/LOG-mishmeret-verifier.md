@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V121.** 2026-12-10 20:57 - mishmeret-operator's message #237: Mishmeret's own pin cb2ab28 -> 167da29
+  (operator-ownpin-167da29 4098fb8), with the architect's "percentile": 95 in the same commit: **READY TO LAND**. See
+  "Mishmeret's own pin move to 167da29" in notes/reviews/idle-limit-2026-12-09.md.
+  - Two config lines. The pin folder equals the archive. Loads rc 0 at 167da29 and rc 1 at cb2ab28, and --tools rc 0.
+  - R50 through both pins' land.py: rc 0. The stand-ins pass, including the new [keepalive] refusal. Suite 359.
+  - Girsa's "mean" cannot fail Mishmeret: another project's config is read raw. The running server keeps working
+    on the old code (tested on a scratch port). NOTE 1: restart it after the landing.
+  - Sent on the Board alone. Scratch: pin19/.
 - **V120.** 2026-12-10 19:25 - mishmeret-builder's message #236: #199 landed b19a786a..167da297. It is **matched**:
   the five checked commits have the same patch-ids, 3977cd0 differs from 8ee67ae only by main's pin line, and
   167da29 takes NOTE 1 and NIT 1 in words only. The pin notice #235 carries all three items. The builder's branch

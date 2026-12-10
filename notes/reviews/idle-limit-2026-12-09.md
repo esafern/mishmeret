@@ -245,3 +245,44 @@ THE LANDING, matched (message #236, read 19:25). b19a786a..167da297 on main, six
   architect's #210, which applied #37 A to it (the plan's lines 88-93).
 - The pin notice, #235 to mishmeret-operator, carries all three of the first project's items.
 - The branch builder-idle-limit and its worktree are still there, which is the builder's own cleanup to do.
+
+## Mishmeret's own pin move to 167da29 (message #237: 4098fb8), checked once
+
+mishmeret-operator's operator-ownpin-167da29 at 4098fb8, from main 2b1c430, on the reviewer's Board #41 A. Copies:
+pin19/ (setup.sh). Main has moved to aa090a6 since then, by the operator's own log commit, and the move picks onto it
+cleanly.
+- The change is .claude/mishmeret.json alone, +2 -2: the pin cb2ab28 -> 167da297cd49..., and mishmeret-architect's
+  on_call {"idle": 7200} -> {"idle": 7200, "percentile": 95}. Both are in one commit, as V119 asked.
+- The pin folder ~/work/mishmeret/.pins/167da297.../mishmeret equals `git archive 167da297 mishmeret` (diff -r, 0
+  lines).
+- config.load of the moved config: rc 0 at 167da29, with the architect read back {'idle': 7200, 'percentile': 95}; at
+  cb2ab28 rc 1, "not 'percentile'". So the key must come with the pin, and it does. `role_guard.py --tools`: rc 0.
+- The first project's config still names "mean", and Mishmeret's `projects` points to it. 167da29 reads another
+  project's config raw (config.other_project: board_dir, accept, roles; never load()), so that "mean" cannot fail
+  Mishmeret's hooks. V119's probe sent a routine note to girsa-builder through 8ee67ae's guard with the live config,
+  rc 0.
+- THE RUNNING SERVER (pid 56018, started 12-09 20:27:25) holds cb2ab28's code. pin19/server.sh ran that code on a
+  scratch config and port, then set the architect's line as 4098fb8 leaves it: / and /api/board stay 200. The old
+  load() reads the file once per process, so the server neither fails nor sees the move until it restarts. The
+  watch is launchd's `agents.sh --watch`, every 60 s, through the shim, so it takes the new pin at its next run.
+- R50 (pin19/land.sh), on the scratch clone with the move on main. A worktree at 2b1c430 (pin cb2ab28, the
+  architect {"idle": 7200}) committed and landed a file through its own land.py, rc 0, and came out on 167da29 with
+  the percentile. A second landing, through 167da29's land.py, rc 0.
+- The stand-ins at 4098fb8 (pin19/hooks.sh, a scratch Board):
+  - board_hook at a prompt and two tool calls: rc 0. The guard: `git status` passes; `git push origin main` is
+    refused [push].
+  - With the watch ringing: a routine note is refused [urgent-only], and the URGENT pointer passes. A KEEPALIVE is
+    refused [keepalive], with MISHMERET_AS unset and as agents.sh.
+  - The refusal's taught command, run as taught: rc 0, message #2 on the scratch Board. This run reads it from the
+    refused note's own output; pin16-pin18 read it from the passing URGENT run's.
+  - The corner: rc 0.
+  - The live board.jsonl is unchanged by every run.
+- The suite on the scratch main carrying the move: 359 passed.
+- The case: the architect's limit stays 120 min, since its P95 is 445 min (V119), over the cap. The percentile
+  changes nothing for it today; it binds once its waits' P95 falls under 2 hours. waits.json is first written by the
+  watch's `due`.
+
+NOTE 1 - restart the Board server after the landing, as at V117. Until then the page runs cb2ab28's code and the
+config as it read it on 12-09: still 200, but not #199's page (its waits, its limits read anew).
+
+**Verdict: READY TO LAND.** I match the landing when it is reported.
