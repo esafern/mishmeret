@@ -6,9 +6,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - Girsa's #226 (M4 addendum) answered: the architect's #229 (0835d5f; M4 unchanged, condition 13 a test), sent to
   Girsa (#6060). Pins are named by the full sha (the shim's lookup; O11 fixed four short ones).
-- #199 LANDED 3977cd0..167da29 (V119, #235), pinned; Girsa told (#6094, the three items). WAITS ON THE REVIEWER:
-  Board #41 (A push and own pin move to 167da29 with the architect's "percentile": 95; B push only; C neither).
-  On A: scan, push; the pin move in a worktree, to the verifier (R50), landed, the server restarted, roles told.
+- #199 LANDED 3977cd0..167da29 (V119, #235), pinned; Girsa told (#6094, the three items). Board #41 A:
+  pushed 2b1c430; the own pin move 4098fb8 (~/work/mishmeret-ownpin-167da29, with "percentile": 95) is with the
+  verifier (#237). On READY TO LAND: land.py land, pin, the server restarted, roles told, worktree removed.
 
 - MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
   2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
@@ -17,8 +17,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
   Girsa told (#6005; nothing for it, no pi role).
-- origin main 61a90fe (the reviewer's "push" in this pane, O11; scan PASS, 9 paths, the messages from a file; read
-  back by fetch). A push is by the scanned sha. The scan's command is
+- origin main 2b1c430 (Board #41 A, O11; scan PASS, 33 paths, the messages from a file; read back by fetch). A push is by the scanned sha. The scan's command is
   in the brief (THE PUSH).
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
   the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim

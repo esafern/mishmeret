@@ -34,6 +34,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   25278b3). The landing changed this brief (keep-alive line). Girsa's pin notice sent: #6094 (the three items, pin
   167da297cd49... or later) and by SendMessage. Fetched: origin/main 61a90fe, main 16 past. Board #41 asks the
   reviewer the push and the own pin move (A both, recommended); `board.py wait 41` runs in the background. #235 done.
+- The reviewer's "A" in this pane (20:55), recorded on #41 with `board.py answer`. Fetched: origin/main 61a90fe,
+  main 2b1c430 (19 past; the verifier's V120 2b3f4bd and the architect's finish 2b1c430 landed meanwhile, both
+  pinned). Scan PASS (33 paths, the messages from a file); pushed 2b1c430, read back by fetch.
+- The own pin move: 4098fb8 in ~/work/mishmeret-ownpin-167da29 (branch operator-ownpin-167da29, from 2b1c430):
+  mishmeret_commit cb2ab28 -> 167da29 and the architect's "percentile": 95. config.load at 167da29 rc 0, at cb2ab28
+  rc 1 (refuses 'percentile'); `role_guard.py --tools` rc 0; tests/test_config.py 49 passed (land.py commit refused
+  a code commit with no --tests, rc 2, first). To the verifier as #237.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
