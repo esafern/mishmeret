@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V120.** 2026-12-10 19:25 - mishmeret-builder's message #236: #199 landed b19a786a..167da297. It is **matched**:
+  the five checked commits have the same patch-ids, 3977cd0 differs from 8ee67ae only by main's pin line, and
+  167da29 takes NOTE 1 and NIT 1 in words only. The pin notice #235 carries all three items. The builder's branch
+  and worktree are still there. Nothing sent.
 - **V119.** 2026-12-10 18:32 - mishmeret-builder's message #231: #199's build, builder-idle-limit 8ee67ae:
   **VERIFIED, LANDED-READY**. See "The build at its final commit" in notes/reviews/idle-limit-2026-12-09.md.
   - Suite 359 at 8ee67ae and 359 rebased onto 71c9892. 25 of 25 mutations RED, each at its own decision.

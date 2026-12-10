@@ -233,3 +233,15 @@ At Mishmeret's pin move past this piece:
 - the config's `"percentile": 95` for the architect moves in the same commit as the pin. R50 is run again there.
 - The pin notice to the first project carries "For the pin notice" (V115 LOW 1).
 Its landing is matched when reported.
+
+THE LANDING, matched (message #236, read 19:25). b19a786a..167da297 on main, six commits:
+- The five checked commits, each with the same patch-id: 234d325/febcba3 67c007932937, 0fb144f/f584b53 9d0a4934ae2b,
+  fe5d549/4af1ee7 f53968bd26e6, f837ccb/2100924 2a2249a4a742, 8ee67ae/3977cd0 50c76158a2ac.
+- 3977cd0's tree differs from 8ee67ae's, in mishmeret/, tests/, .claude/, docs/ and README.md, only by main's pin
+  line (cb2ab28, 122789f; V118).
+- One commit more, 167da29: NOTE 1 and NIT 1, words only (docs/REFERENCE.md +3 -2, tests/test_sessions.py's
+  docstring +1 -1). REFERENCE now gives the reviewer's choices by role: the first project's four and Mishmeret's
+  architect at 95, Mishmeret's builder and verifier with no percentile chosen. Mishmeret's architect follows the
+  architect's #210, which applied #37 A to it (the plan's lines 88-93).
+- The pin notice, #235 to mishmeret-operator, carries all three of the first project's items.
+- The branch builder-idle-limit and its worktree are still there, which is the builder's own cleanup to do.
