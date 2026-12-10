@@ -317,8 +317,9 @@ notice nor a finish command - so a wait the limit cut short is read whole, into 
 or more are left out. They are read from the project's session files, Claude Code's and pi's pooled, once a day into
 `<state_dir>/waits.json`; the percentile is the nearest rank, taken at each read. `"mean"` is retired and refused at
 load. `morning: true` starts it at `bash agents.sh`; `with` names a role it is started with, once per that role's
-session. The reviewer's model: `{"idle": 7200, "morning": true}` for the operator, `{"idle": 7200, "percentile": 95}`
-for the others, the verifier's with `"with": "<the builder>"`.
+session. The reviewer's choices so far: `{"idle": 7200, "morning": true}` for an operator; `{"idle": 7200,
+"percentile": 95}` for the first project's four other on-call roles and Mishmeret's architect (Board #37 A); Mishmeret's
+own builder `{"idle": 7200}` and verifier `{"idle": 7200, "with": "<the builder>"}`, no percentile chosen.
 
 `agents.sh --watch`, which launchd runs every minute once `bash agents-morning.sh --install-watch` is run, acts on
 `board.py due`. A role not running is started in its pane when new work has come for it since its last start - a

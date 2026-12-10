@@ -537,7 +537,7 @@ def test_the_agents_scripts_share_one_clone_one_role_list_and_one_pane_lookup():
 def test_the_morning_run_counts_a_role_idle_once_its_turn_has_ended(tmp_path):
     """0NA, 2026-10-26: agents-morning.sh's morning wait counted a role busy while `claude agents` called it busy only
     for a background task of its own (the operator's keep-alive loop, a `board.py wait`), though its turn had ended - so
-    the wait could not end. The Board (1e318c4a) and keepalive_due.py read role_usage.turn_ended; agents-lib.sh's
+    the wait could not end. The Board (1e318c4a) reads role_usage.turn_ended; agents-lib.sh's
     role_state does the same, and the morning's states() reads it. A stub `claude` and placeholder transcripts."""
     import subprocess
     bin_dir, tx = tmp_path / "bin", tmp_path / "tx"
