@@ -16,7 +16,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   - R50: a pre-piece worktree landed onto the piece, rc 0. Board #40 A covers the two files outside the builder's
     lane.
   - NOTE 1 (REFERENCE.md's "reviewer's model" for every role) and NIT 1 (a stale docstring) are words. Sent on the
-    Board alone. Scratch: ib/.
+    Board alone: #232 to mishmeret-builder, the copy #233 to mishmeret-operator. #233 named two of the plan's three
+    pin-notice items, and #234 corrected it with all three (the third: no `status --still` caller left). Scratch: ib/.
 - **V118.** 2026-12-09 20:28 - mishmeret-operator's message #224: the own pin move to cb2ab28 (122789f) is
   **matched** whole: patch-id f659fea88ca3 = 391e987's; the Board's server started 20:27:25, /api/board 200; the
   move's worktree and branch are gone. Nothing sent.
