@@ -2,7 +2,7 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-09, O10)
+## Now (2026-12-10, after O10)
 
 - MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
   2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
@@ -55,13 +55,18 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   (dc3d3b2, the /new sentence). The refusal's fix (c244ca0) landed overnight; pushed at 1ab848e; the own pin moved
   to it (417b285, V108). #102 landed 5586679 and pushed with it (O09); the own pin
   moved to it (e10fdad, V112). A stray background fork of the last operator
-  session (pid 80602) stopped on the reviewer's word. O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39).
+  session (pid 80602) stopped on the reviewer's word. O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39);
+  the own pin moved to cb2ab28 (122789f, V117, matched V118); the brief's scan line fixed (ec5e5f7).
+- Outside Mishmeret: a pi Contribution Proposal (`@path` for --system-prompt) drafted with the reviewer, kept in
+  ~/work/pi-contribution/ (not this repository); posting it is the reviewer's.
+- Disposable: this session's scratchpad (drafts on the Board or in commits). Nothing of an earlier day to delete.
 
 ## Next
 
-1. First: the start reads; `git rev-list --count origin/main..main` (0 after #39's push of 8250901); the inbox.
+1. First: the start reads; `git rev-list --count origin/main..main` (10 at the finish, 02:25, head efc8dee, all
+   pinned; more with this finish); the inbox (0 open at the finish).
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. Nothing waits on the reviewer. Main is past origin by notes and the own pin's landing (122789f); a push when
-   the reviewer asks, or with the idle-limit landing.
+3. Nothing waits on the reviewer. Main is past origin by notes and the own pin's landing (122789f); a push is
+   put on the Board when the reviewer asks, or with the idle-limit landing.
 
 The session is ready to clear and exit.

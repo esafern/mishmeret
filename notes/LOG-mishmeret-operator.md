@@ -33,6 +33,21 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the move is Mishmeret's config alone.
 - The reviewer's friend (Windows, visitor mode): four questions answered for the reviewer to relay (Remove-Item,
   nothing starts on its own, demo.py and the tests, VS Code's M is "differs from the last commit").
+- The verifier matched the own pin's landing (V118, aad8265); the architect finished (efc8dee); both pinned at the
+  finish.
+- Outside Mishmeret, on the reviewer's ask: a first contribution to pi. The four suggested issues (#12762, #12770,
+  #12758, #12807) each have a fix by another contributor; pi's CONTRIBUTING.md wants a maintainer's `lgtm` before a
+  PR. From Mishmeret's pi records, one candidate: `--system-prompt` and `--append-system-prompt` read a file or use
+  the text by whether a file of that name exists (resolvePromptInput), so a mistyped path silently becomes prompt
+  text; the reviewer reproduced it (pi 1.8.0, `-ne`, both flags) and the model's response varied run to run. The
+  reviewer's correction: a warning would guess too; the fix is `@path` (pi's own sigil for message files, which
+  exits on a missing one). A Contribution Proposal drafted with the reviewer, kept outside this repository
+  (~/work/pi-contribution/). This role's slips there: "no different behavior" said of pi alone when the reviewer
+  meant what the user sees; "the whole system prompt replaced" corrected by the reviewer's own run.
+- FINISH (02:25): inbox 0 open; no background task; the Board's server 56018 runs pin cb2ab28 (restarted after its
+  move). Main 10 past origin, notes and the own pin's landing (not fetched since 19:41). Scratchpad: message drafts
+  and command outputs, each on the Board or in a commit, and the pi drafts, copied to ~/work/pi-contribution/ -
+  disposable. No file of an earlier day was listed disposable.
 
 ## O09. The ninth session, 2026-12-09 from 11:21 (written 11:38)
 
