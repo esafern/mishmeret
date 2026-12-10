@@ -12,6 +12,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   with-woken session when its partner stops (board.py:847-855), which the design's condition 9 keeps. Sent to
   mishmeret-architect (#227), the builder copied (#228), girsa-operator answered (#6055, and by SendMessage, its
   watch not ringing). #226 done. Main 11 past origin at the start (not fetched).
+- The reviewer's "push" in this pane (17:59): fetched, origin/main 8250901, a fast-forward of 12 commits (notes and
+  the own pin's landing 122789f); scanned with the range's messages from a file (PASS, 9 paths); pushed 61a90fe by
+  the scanned sha, read back by fetch (origin/main 61a90fe).
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

@@ -14,8 +14,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
   Girsa told (#6005; nothing for it, no pi role).
-- origin main 8250901 (Board #39 A; scan PASS, 19 paths, the 20 messages from a file; read back by fetch). A push
-  is by the scanned sha; on #39's Board answer it passed Claude Code's permission check (O10). The scan's command is
+- origin main 61a90fe (the reviewer's "push" in this pane, O11; scan PASS, 9 paths, the messages from a file; read
+  back by fetch). A push is by the scanned sha. The scan's command is
   in the brief (THE PUSH).
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
   the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim
@@ -69,7 +69,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main` (10 at the finish, 02:25, head efc8dee, all
    pinned; more with this finish); the inbox (0 open at the finish).
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. Nothing waits on the reviewer. Main is past origin by notes and the own pin's landing (122789f); a push is
-   put on the Board when the reviewer asks, or with the idle-limit landing.
+3. Nothing waits on the reviewer. Main is past origin by this role's notes only (pushed 61a90fe); the next push
+   comes when the reviewer asks, or with the idle-limit landing.
 
 The session is ready to clear and exit.
