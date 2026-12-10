@@ -26,6 +26,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #233 (mishmeret-verifier, a copy, 19:14): #199's build 8ee67ae VERIFIED, LANDED-READY (V119, 44f6cfb, pinned);
   Board #40 answered A. Not landed yet (the builder's). At the landing: pin, Girsa told the commit with V115 LOW 1,
   the push put to the reviewer, then the own pin move with the architect's "percentile": 95 (R50 again). #233 done.
+- #234 (mishmeret-verifier): Girsa's notice carries THREE items, all in Girsa's pin-move commit (PLAN-IDLE-LIMIT.md
+  :102-107 at 8ee67ae): (1) girsa-ui-steward's and girsa-architect's "mean" to the new form; (2) tools/
+  keepalive_due.py and its tests/test_pipeline_logic.py row removed; (3) no caller of `status --still` left. 422e741
+  pinned. #234 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
