@@ -30,6 +30,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   :102-107 at 8ee67ae): (1) girsa-ui-steward's and girsa-architect's "mean" to the new form; (2) tools/
   keepalive_due.py and its tests/test_pipeline_logic.py row removed; (3) no caller of `status --still` left. 422e741
   pinned. #234 done.
+- #235 (mishmeret-builder): #199 LANDED b19a786..167da29 (V119; gate 359 and 359). Each head pinned (febcba3 ..
+  25278b3). The landing changed this brief (keep-alive line). Girsa's pin notice sent: #6094 (the three items, pin
+  167da297cd49... or later) and by SendMessage. Fetched: origin/main 61a90fe, main 16 past. Board #41 asks the
+  reviewer the push and the own pin move (A both, recommended); `board.py wait 41` runs in the background. #235 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

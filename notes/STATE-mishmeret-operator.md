@@ -6,8 +6,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - Girsa's #226 (M4 addendum) answered: the architect's #229 (0835d5f; M4 unchanged, condition 13 a test), sent to
   Girsa (#6060). Pins are named by the full sha (the shim's lookup; O11 fixed four short ones).
-- #199 VERIFIED, LANDED-READY (V119, #233; Board #40 A); the builder lands it. Then: queue item 1's landing steps;
-  Girsa's notice carries three items (#234: "mean"; keepalive_due.py and its row; no `status --still` caller).
+- #199 LANDED 3977cd0..167da29 (V119, #235), pinned; Girsa told (#6094, the three items). WAITS ON THE REVIEWER:
+  Board #41 (A push and own pin move to 167da29 with the architect's "percentile": 95; B push only; C neither).
+  On A: scan, push; the pin move in a worktree, to the verifier (R50), landed, the server restarted, roles told.
 
 - MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
   2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing
