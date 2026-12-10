@@ -6,6 +6,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - Girsa's #226 (M4 addendum) answered: the architect's #229 (0835d5f; M4 unchanged, condition 13 a test), sent to
   Girsa (#6060). Pins are named by the full sha (the shim's lookup; O11 fixed four short ones).
+- #199 VERIFIED, LANDED-READY (V119, #233; Board #40 A); the builder lands it. Then: queue item 1's landing steps.
 
 - MISHMERET'S OWN PIN is cb2ab28, past #170 (LANDED 122789f, V117; the reviewer's "move pin when ready",
   2026-12-09 20:12). The Board's server runs it (pid 56018); the roles told (#223-#225); Girsa not told (nothing

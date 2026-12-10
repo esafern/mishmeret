@@ -23,6 +23,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   characters. The brief's THE PIN line now says the full sha.
 - The reviewer's "open items? status on the board loose ends" (18:00): the status-report skill's report, put on the
   Board as a qa.
+- #233 (mishmeret-verifier, a copy, 19:14): #199's build 8ee67ae VERIFIED, LANDED-READY (V119, 44f6cfb, pinned);
+  Board #40 answered A. Not landed yet (the builder's). At the landing: pin, Girsa told the commit with V115 LOW 1,
+  the push put to the reviewer, then the own pin move with the architect's "percentile": 95 (R50 again). #233 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
