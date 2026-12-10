@@ -58,8 +58,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The watch faults landed (82434436) and the own pin moved to it (f1d863e); the README and reference read whole after
   (dc3d3b2, the /new sentence). The refusal's fix (c244ca0) landed overnight; pushed at 1ab848e; the own pin moved
   to it (417b285, V108). #102 landed 5586679 and pushed with it (O09); the own pin
-  moved to it (e10fdad, V112). A stray background fork of the last operator
-  session (pid 80602) stopped on the reviewer's word. O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39);
+  moved to it (e10fdad, V112). O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39);
   the own pin moved to cb2ab28 (122789f, V117, matched V118); the brief's scan line fixed (ec5e5f7).
 - Outside Mishmeret: a pi Contribution Proposal (`@path` for --system-prompt) drafted with the reviewer, kept in
   ~/work/pi-contribution/ (not this repository); posting it is the reviewer's.
