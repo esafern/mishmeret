@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V119.** 2026-12-10 18:32 - mishmeret-builder's message #231: #199's build, builder-idle-limit 8ee67ae:
+  **VERIFIED, LANDED-READY**. See "The build at its final commit" in notes/reviews/idle-limit-2026-12-09.md.
+  - Suite 359 at 8ee67ae and 359 rebased onto 71c9892. 25 of 25 mutations RED, each at its own decision.
+  - Rule 45, my own run on fresh extracts (14,164 and 214,405 commands): 0 changed in all six.
+  - The SendMessage record: 998 refused, all girsa-operator's keep-alives; 0 of Mishmeret's.
+  - The case: the build's request_waits on the live records gives the design's table, and pi's finishes are
+    skipped (the architect 445 min, not 123). due() on the live rows no longer starts this verifier "with" the
+    builder's 12-06 session; it starts it for message #231 (condition 13). Through the guard's entry, main passes
+    a KEEPALIVE where nothing rings, and the build refuses it.
+  - R50: a pre-piece worktree landed onto the piece, rc 0. Board #40 A covers the two files outside the builder's
+    lane.
+  - NOTE 1 (REFERENCE.md's "reviewer's model" for every role) and NIT 1 (a stale docstring) are words. Sent on the
+    Board alone. Scratch: ib/.
 - **V118.** 2026-12-09 20:28 - mishmeret-operator's message #224: the own pin move to cb2ab28 (122789f) is
   **matched** whole: patch-id f659fea88ca3 = 391e987's; the Board's server started 20:27:25, /api/board 200; the
   move's worktree and branch are gone. Nothing sent.

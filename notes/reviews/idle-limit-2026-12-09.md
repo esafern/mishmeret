@@ -159,3 +159,77 @@ P95 reads 445 min fixed against 123 as planned, the cap either way. The other nu
 that have grown since.
 
 The corrected rule and its tests are read at the build check, as the builder asks (#217: the build has begun).
+
+## The build at its final commit (message #231: 8ee67ae)
+
+builder-idle-limit at 8ee67ae, over 34f0605: the plan, its state, and one build commit. Rebased onto today's main
+(71c9892) on a scratch clone, it is clean. Copies: ib/clone (the suite), ib/tree (reads, probes), ib/mut (mutations),
+ib/rb (the rebase and R50), ib/gp (the guard's probe).
+- The other half: mishmeret-architect's condition 13 (#229-#230, notes/design/idle-limit-m4-2026-12-10.md, 0835d5f)
+  came after my plan review. It changes no rule; it pins the start by work for a `with` role. I read it as given.
+- The suite at 8ee67ae: 359 passed, rc 0. Rebased onto 71c9892 (#170 and the pin moves beside it; ib/rb, the
+  code equal to the branch's tip): 359 passed, rc 0.
+- The builder's 25 mutations, re-run with its own command (guard-measure's mutate.py; baseline passed): 25 RED. Each
+  first E line is its own decision's: c1-c3 the config's refusals; r1-r5 the finish and pool test ("14:30:01 -
+  13:21 ..."); r6-r9 the 12 hours, the end after the request before, the rank and the ten waits; b1-b8 the limit, the
+  page, session_limit and the `with` start's rule and edges; b9 send(); g1-g3 the guard; b10 "message #4" no longer
+  starting the `with` role (condition 13).
+- V116's rule, as built: role_usage._kind reads Claude Code's `<command-name>` against the config's two finish
+  commands, and pi's text by the first line of `.claude/commands/<x>.md` (front matter left out, `finishes()`). The
+  test builds both forms as the record holds them: Claude Code's
+  `<command-message>...</command-message>\n<command-name>/...</command-name>`, and pi's expanded body under front
+  matter. The first project's config names the same two commands, and its .claude/commands has both files.
+- THE CASE, run (ib/case.py): 8ee67ae's own request_waits on the live records, only its two folder lookups pointed
+  at the real folders. P95 by the build's percentile_wait, and the limit under the 2-hour cap:
+  - Girsa: builder 1,885 waits, P95 51 min; verifier 1,992, 72; steward 1,478, 131 (the cap); architect 771, 275
+    (the cap); operator 3,248, 23. These are the design's table and my V115 reading (51, 73, 131, 275, 23), from
+    files grown since.
+  - Mishmeret: architect 44 waits, P95 445 min (pi's six finishes skipped: 123 under the plan's first form); builder
+    164; operator 55; verifier 364.
+- THE `with` START on the live Board's rows, read only (ib/withcase.py; the live board.jsonl unchanged). The builder's
+  running session 86e9bbfd started 2026-12-06 22:10:42; my last start row is 2026-12-09 11:53:49, woken "with
+  mishmeret-builder". With the verifier taken as not running:
+  - main's due() starts it "with mishmeret-builder" - again on every pass after a finish by its limit, the loop;
+  - the build's _with_due is False, and its due() starts it for "message #231", open to it (condition 13).
+- THE GUARD through role_guard.py's entry, main's mishmeret/ against the build's (ib/guardcase.sh; a scratch Board):
+  - Where nothing rings, main passes every KEEPALIVE: a role's, the operator's, to another project's role. The build
+    refuses each as [keepalive].
+  - Where the watch rings, main passed the operator's, and one to another project's role by its exact name
+    (girsa-builder). The build refuses both.
+  - A routine note, and a session with no role, are unchanged.
+- The SendMessage record (ib/ka2.py, the build's own is_ping): it refuses 998 of the first project's 12,804
+  SendMessages, all girsa-operator's keep-alives, and none of Mishmeret's 749. It agrees with the plain PING on every
+  one, and with the builder's count. The rule's other paths are the same code, so no SendMessage is newly let through.
+- Rule 45 (ib/r45.sh), with 8ee67ae's guard-measure scripts, run myself: the builder's run of 12-09 judged its
+  uncommitted build, not 8ee67ae.
+  - Main's mishmeret/ (71c9892; role_guard.py equal to 34f0605's) against 8ee67ae's.
+  - Fresh extracts: Mishmeret's 90 transcripts, 14,164 distinct commands; Girsa's 1,306, 214,405.
+  - As each project's builder, operator and each, each side in its own process: 0 newly refused, 0 newly let through,
+    0 faults in all six.
+  - The configs: Mishmeret's at 8ee67ae, and Girsa's copied with its two "mean" set to 7200 (the new reader refuses
+    "mean"; no Bash rule reads on_call). Its root is the copy's folder on both sides.
+  - Rule 45 judges shell commands. The guard change is to SendMessage, measured above.
+- R50 (ib/land50.sh, land50b.sh): on the scratch clone, main moved to the piece rebased. A worktree at 71c9892,
+  before the piece (its config: pin cb2ab28, the architect "mean"), committed and landed one file through its own
+  land.py, rc 0. It came out on `{"idle": 7200}`; the live board.jsonl was unchanged. (The first try was refused for
+  the scratch clone's detached HEAD, the probe's own error. A notes landing runs no code gate, so the rebased
+  tree's suite is its own run, above.)
+- Board #40 A (18:24:50) is the reviewer's word for the two files outside the builder's lane.
+- The words: the briefs, the agent file, README, the sessions skill and REFERENCE.md say the build.
+  - NOTE 1 - REFERENCE.md's "A role on call" now gives `{"idle": 7200, "percentile": 95}` as "the reviewer's model"
+    for every role but the operator. #37 A named the first project's four on-call roles. Mishmeret's own builder and
+    verifier keep `{"idle": 7200}`, and only the architect gains a percentile at the pin move. Seen if never fixed: a
+    reader takes 95 for Mishmeret's builder and verifier as decided. Say whose model it is, or ask.
+  - NIT 1 - tests/test_sessions.py:540's docstring still says "keepalive_due.py read role_usage.turn_ended".
+- R54: mishmeret/ +223 -254, net -31 lines (keepalive_due.py's 123 out); tests +164 -124. R5: request_waits is the one
+  reader; session_limit the one helper; waits.json takes means.json's place; there is no percentile helper to reuse
+  (V115's search); send() holds the one Board check.
+
+**Verdict: VERIFIED, LANDED-READY.** V115's and V116's findings are taken, MEDIUM 1 as the record holds it. NOTE 1
+and NIT 1 are words: in this commit, or at the next touch of docs/REFERENCE.md:316-318 and tests/test_sessions.py:540
+(R60). A words-only fix does not come back.
+
+At Mishmeret's pin move past this piece:
+- the config's `"percentile": 95` for the architect moves in the same commit as the pin. R50 is run again there.
+- The pin notice to the first project carries "For the pin notice" (V115 LOW 1).
+Its landing is matched when reported.
