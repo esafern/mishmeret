@@ -231,6 +231,8 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[01:08]** The finish's landing was refused while mishmeret-builder held main (the second close); run again
       after the release, LANDED 8e28043f. #1188 (LANDED, a copy): the second close on main 1d3f95a..f7c1d497 - my
       item 5 A and conditions 1-3. #1188 done; inbox 0 open.
+    * The finish posted on the Board (`board.py finished`); SENT #1189 to mishmeret-operator: finished, nothing
+      owed, not to be started again.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
