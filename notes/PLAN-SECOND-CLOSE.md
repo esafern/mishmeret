@@ -40,35 +40,41 @@ WHY (main bd5010e):
 
 ## The design
 
-ONE CLOSE FILE PER ROLE, `<state_dir>/<role>.closing`: the close that may act, and the session it closes.
+ONE CLOSE FILE PER PANE, `<state_dir>/closing/<pane>`: the close that may act, and the session it closes. KEYED BY
+THE PANE (mishmeret-architect's condition 1, #1122): a close acts on a pane, and a second session has its role's name
+(config.session_role reads CLAUDE_CODE_AGENT), so a file per role would let a second session's close replace the base
+session's.
 
 1. THE CLOSE CARRIES ITS SESSION (#1110 item 1):
-   - finish_hook.py writes `<session_id> <token>` (a fresh token) to the file, replacing what is there, then starts
-     `agents.sh --next ROLE PANE [exit]` with the token.
+   - finish_hook.py writes `<session_id> <token>` to the pane's file, replacing what is there, then starts
+     `agents.sh --next ROLE PANE [exit]` with the token. WRITTEN WHOLE (the architect's condition 2): a temporary file
+     in the same folder renamed over the old one, the token uuid4().hex - never half a line read, never a token
+     shared.
    - Before each step, `--next` reads the file: each second of its pause, before /clear, and pi's close request. A
      file that no longer holds its own token means it stands down, said in next.log: "a later close or a turn of its
      own took it over - nothing typed". The file is removed when the close ends.
-2. ONE CLOSE PER ROLE (item 2): a second Stop's close replaces the first one's line. The first stands down at its
+2. ONE CLOSE PER PANE (item 2): a second Stop's close replaces the first one's line. The first stands down at its
    next read, and the second pauses its full 120 s, so the newest closing message stays readable. Nothing is killed:
    each close reads the file and stands down on its own.
 3. A TURN AFTER THE CLOSING SENTENCE STANDS IT DOWN (item 3): board_hook.py, at UserPromptSubmit (a ring, or words
-   the reviewer sends), removes the file when it names this session. At SessionStart (a session started in the pane
-   by hand, or a /clear by hand), it removes the file for the role. The close stands down at its next read, within a
+   the reviewer sends), removes its pane's file when the file names this session. At SessionStart (a session started
+   in the pane by hand, or a /clear by hand), it removes its pane's file; another pane's close stands. The pane is the
+   config's terminal's variable (config.TERMINALS), as finish_hook reads it. The close stands down at its next read, within a
    second. A turn that ends with a closing sentence starts a fresh close (2). One that ends without one leaves no
    close, and the session stays, as any idle session does. Under pi, pi_guard.ts already runs both events through
    the same hook, and its close's "busy" stays.
 4. THE TEN-MINUTE RULE (item 4): with 1-3, a close never reaches start_bounded for a session it did not close, so
    its 3 ("finished again") counts only a successor's own finish. No change to the stamp; a test replays the first
    project's sequence: one start, no "twice".
-5. THE WATCH INSIDE A PAUSE (item 5), the architect's question:
-   - A, recommended: ring it as now. The ring is a prompt, so 3 stands the close down. The session reads the message
-     with its context (on record, girsa-builder carried #7727 into its handover), and its next closing sentence
-     starts a fresh close.
-   - B: the watch holds a ring while a fresh close file stands for the role, and the new session reads its inbox at
-     its start. This costs a second rule in the watch and up to 2.5 minutes of delay.
+5. THE WATCH INSIDE A PAUSE (item 5): A, ring as now (mishmeret-architect, #1122; notes/design/
+   second-close-2026-12-16.md). The ring is a prompt, so 3 stands the close down, and the session reads the message
+   with its context (on record, girsa-builder carried #7727 into its handover); its next closing sentence starts a
+   fresh close. One reader decides, and a file left by a killed close holds nothing back: the next prompt or start
+   removes it, the next close replaces it. Not B (the watch holding rings while a file stands).
 
 THE LIMIT: between a close's last read and its /clear there is a gap of one command (the prompt read). A prompt sent
-in that gap is not seen, as today. A Stop with no pane, or a role not in a pane, writes no file (finish_hook's own
+in that gap is not seen, as today: its session is cleared, and the message stays open on the Board for the new
+session's start (none on record). A Stop with no pane, or a role not in a pane, writes no file (finish_hook's own
 rule). The file is the state folder's, and outside every repository.
 
 THE MEASURE, not yet run (the build's first step, its test RED on main before any change): the girsa-builder
@@ -80,17 +86,18 @@ tests/test_sessions.py's `--next` test:
 
 ## Files
 
-- mishmeret/finish_hook.py: the close file and its token; the docstring.
+- mishmeret/finish_hook.py: the pane's close file, written whole, and its token; the docstring.
 - mishmeret/agents.sh: `--next` reads the file before each step and removes it at its end; the header's usage line;
   the NEXT comment's rules.
-- mishmeret/board_hook.py: UserPromptSubmit and SessionStart remove the role's close file; the docstring.
-- mishmeret/agents.sh `--watch`, only if the architect answers B.
+- mishmeret/board_hook.py: UserPromptSubmit and SessionStart remove the pane's close file; the docstring.
 - tests/test_sessions.py:
   - The Stop hook writes the file and passes the token (the existing Popen assertion widened).
   - `--next` stands down on another token, and on the file gone, in its pause and before /clear.
   - The girsa-builder sequence (two Stops, a ring between them, a start): one /clear, one start, no "twice".
   - The girsa-operator sequence: the second close types nothing into the new session.
-- tests/test_board.py: board_hook removes the file at UserPromptSubmit for its own session only, and at SessionStart
-  for the role.
+  - A base session and its second session in two panes, both closing: each close acts on its own pane, and a start
+    in one pane leaves the other's close standing (the architect's condition 1).
+- tests/test_board.py: board_hook removes the pane's file at UserPromptSubmit for its own session only, and at
+  SessionStart; another pane's file stays.
 - Mutation rows in notes/second-close/mutations.json, each RED; their manifest entry (Board #80 A).
 - README (the finish's lines), docs/REFERENCE.md (`--next`, board_hook's events).
