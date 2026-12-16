@@ -728,7 +728,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer (00:41): "push when ready". Scan of 9749475..52a48af FAILED on THE SUITE: pytest_record.py's new
   pytest_collection_finish (the names check, a727ae7). Asked; the reviewer (00:42): "yes, accept the hook and push".
   Rescan with that --because: PASS; secret name, home path, names 0. PUSHED 9749475..52a48af; ls-remote 52a48af.
-  Girsa told. (The new guard refused my piped `lane_check.py --help | grep` - the hole fix at work on me.) #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Girsa told. (The new guard refused my piped `lane_check.py --help | grep` - the hole fix at work on me.)
+- #1179 girsa-operator: the Mac restarts tonight; the reviewer (its words, Girsa #475 and its pane 00:40) wants every
+  role of all three projects finished by 02:30, no auto-start. It ran `launchctl disable` on com.mishmeret.agents-watch
+  (print-disabled confirms; still loaded now). Asked the reviewer in my pane before winding our roles down.
+- #1181 V copy: the second close's build 77d59c4 READY TO LAND (NIT 1, NOTE 1). On main's code the replay typed into
+  the started session; on the build one /clear, one start. Gate 411; 15 RED. I pin when the builder lands. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
