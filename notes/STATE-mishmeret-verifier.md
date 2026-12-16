@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V286 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V287 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,10 +24,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The second close's build (#1171, builder-second-close 77d59c4; code e9ee5a5): its one check, begun. Read and
-   R64-walked: every plan part in it. The measure RED on main's code (sc/onmain: 4 of 5, the first by an IndexError
-   - the two closes' stub lines interleaved; next.log shows the case). Left: the gate (sc/copy), the measure GREEN,
-   the 15 rows (any red only by that IndexError?), the verdict.
+0. The second close: READY TO LAND at 77d59c4 (V287, #1180; NIT 1, NOTE 1). When it lands: the landed range against
+   c37e73b8..77d59c4's code, tests, docs and rows (`git patch-id`); no ESCAPES row.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
@@ -39,7 +37,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V286 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V287 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

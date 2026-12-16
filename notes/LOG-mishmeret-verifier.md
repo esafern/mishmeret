@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V287.** 2026-12-17 - #1171, the second close's build at 77d59c4 (code e9ee5a5): READY TO LAND (#1180, typed; copies
+  #1181, #1182). Gate 411 passed. The measure: on main's code 4 of 5 red, the girsa-builder case's next.log the second
+  close typing into its successor; on the build 7 passed, one close. 15 rows RED, each on its rule. NIT 1: "." and ".."
+  pass close_file (a .part file left; never a real pane). NOTE 1: main's red by the test's own IndexError (interleaved
+  stub lines), the case in next.log.
+
 - **V286.** 2026-12-17 - #1177, the own pin move LANDED b79f9fb..5df8d57 as checked: patch-id 76cc92250844, equal to
   c37e73b..a87a658's; on main, pinning c37e73b. The pin carries the hold fix: held.py retired.
 
