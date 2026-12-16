@@ -53,8 +53,8 @@ session's.
    - Before each step, `--next` reads the file: each second of its pause, before /clear, and pi's close request. A
      file that no longer holds its own token means it stands down, said in next.log: "a later close or a turn of its
      own took it over - nothing typed". It reads no more after /clear: the close's own /clear fires SessionStart,
-     which removes the file (item 3), so a read before /exit would stand it down halfway (#1125). The file is removed
-     when the close ends.
+     which removes the file (item 3), so a read before /exit would stand it down halfway (#1125). The close never
+     removes the file (the architect's condition 3, #1145; "For the build").
 2. ONE CLOSE PER PANE (item 2): a second Stop's close replaces the first one's line. The first stands down at its
    next read, and the second pauses its full 120 s, so the newest closing message stays readable. Nothing is killed:
    each close reads the file and stands down on its own.
@@ -94,7 +94,7 @@ tests/test_sessions.py's `--next` test:
 ## Files
 
 - mishmeret/finish_hook.py: the pane's close file, written whole, and its token; the docstring.
-- mishmeret/agents.sh: `--next` reads the file before each step and removes it at its end; the header's usage line;
+- mishmeret/agents.sh: `--next` reads the file before each step, and removes it never; the header's usage line;
   the NEXT comment's rules.
 - mishmeret/board_hook.py: UserPromptSubmit and SessionStart remove the pane's close file; the docstring.
 - tests/test_sessions.py:
@@ -111,9 +111,12 @@ tests/test_sessions.py's `--next` test:
 
 ## For the build (READY at 5226a36, #1139)
 
-- ONLY THE CLOSE WHOSE TOKEN THE FILE HOLDS REMOVES IT (#1139 NOTE 3): a close standing down on another's token
-  leaves the file; no removal at every end (an EXIT trap would remove the newer close's file, and neither would
-  close). The girsa-builder test holds it.
+- THE CLOSE NEVER REMOVES THE FILE (mishmeret-architect's condition 3, #1145, on #1139 NOTE 3): a removal by the
+  token's own close still reads, then unlinks, and a newer close's line renamed in between would go with it. The
+  file's removers are board_hook alone (a prompt naming its session, a start in its pane - the close's own /clear is
+  one) and the next close, which replaces it. A close ending with `exit` leaves it to the next start in its pane;
+  a file left is read as pending only by a close holding its token, which has ended. Tests: the girsa-builder
+  sequence, and a close standing down leaves the newer close's file as it was.
 - THE WRITER MAKES ITS FOLDER (mishmeret-architect, #1134): finish_hook makes `<state_dir>/closing/` before its first
   write, and a failed write is said in next.log; no test fixture makes the folder first.
 - Where the folder is, said in README or REFERENCE (#1139 NOTE 1; the plan's line says it since b4fd60b).
