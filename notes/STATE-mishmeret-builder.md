@@ -2,7 +2,7 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main bd5010e)
+## Built, on main (main c37e73b)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
@@ -14,12 +14,13 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   statement's head: a quoted script, nohup, X=1); NOTE 3 (main's guard past the hook's 15 s on three long commands,
   #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
 - The names check before the hold, LANDED 5cf40e1..bd5010e (#1097; #1102, Girsa #7714; pinned, #1108).
+- The brief handed back at a compaction, LANDED 3027e4b..c37e73b (#1161; #1164, Girsa #7753). #1108 answered
+  (#1174): nothing changed; three additions offered.
 
 ## In flight
 
-- The brief handed back at a compaction (#1059): `builder-brief-hook`; plan READY e99f73a (#1092), the architect's
-  cond. 10 (#1089); built 971d072 (16/16 RED; suite 400; check_hook.py run), sent (#1105). This state commit
-  conflicts with main's at the rebase: keep this one.
+- The second close (#1110): `builder-second-close`; plan READY (#1139, #1142; conditions 1-3); built e9ee5a5
+  (15/15 RED; suite 411), sent (#1171).
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
@@ -29,9 +30,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The brief hook; then #1110, the second close (`builder-second-close`, plan b4fd60b at the verifier; build:
-   finish_hook makes closing/ itself, a failed write said, no fixture makes it, #1134); then #1108: the shipped
-   status-report skill read against board.py; then B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a
+0. The second close; then B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a
    test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's PLAN (#445,
    #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
@@ -53,7 +52,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- `.../248617224598/scratchpad/`: bh-snap (the brief hook's mutations); close_overlap.py (#1110's count).
+- `.../248617224598/scratchpad/`: sc-snap (the second close's mutations); close_overlap.py (#1110's count).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
