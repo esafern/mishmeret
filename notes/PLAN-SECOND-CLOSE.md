@@ -107,4 +107,13 @@ tests/test_sessions.py's `--next` test:
 - tests/test_board.py: board_hook removes the pane's file at UserPromptSubmit for its own session only, and at
   SessionStart; another pane's file stays.
 - Mutation rows in notes/second-close/mutations.json, each RED; their manifest entry (Board #80 A).
-- README (the finish's lines), docs/REFERENCE.md (`--next`, board_hook's events).
+- README (the finish's lines, where the folder is), docs/REFERENCE.md (`--next`, board_hook's events).
+
+## For the build (READY at 5226a36, #1139)
+
+- ONLY THE CLOSE WHOSE TOKEN THE FILE HOLDS REMOVES IT (#1139 NOTE 3): a close standing down on another's token
+  leaves the file; no removal at every end (an EXIT trap would remove the newer close's file, and neither would
+  close). The girsa-builder test holds it.
+- THE WRITER MAKES ITS FOLDER (mishmeret-architect, #1134): finish_hook makes `<state_dir>/closing/` before its first
+  write, and a failed write is said in next.log; no test fixture makes the folder first.
+- Where the folder is, said in README or REFERENCE (#1139 NOTE 1; the plan's line says it since b4fd60b).
