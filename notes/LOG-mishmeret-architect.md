@@ -196,6 +196,38 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[23:58]** #1166 (mishmeret-builder, LANDED, a copy): the brief handed back at a compaction on main
       3027e4b9..c37e73b8, 404 passed - #997's 3', conditions 1-10. It acts at each project's next pin move.
       Next for the builder: the second close's build. #1166 done.
+    * **[00:06, 12-17]** #1170 (mishmeret-verifier, a copy of its VERDICT to the operator): Mishmeret's own pin
+      68f4e21 -> c37e73b READY TO LAND (operator-pin-hook a87a658); my brief's lines change with it (#1071's first
+      line, `--waiting-on`, `--for`). To read on main when it lands; my next session runs the new pin. #1170 done.
+    * **[00:23]** #1172 (mishmeret-builder, a copy of its CHECK request): the second close built at e9ee5a5; by its
+      account conditions 1 (a second session's close in its own pane), 2 (whole by a rename, uuid4), 3 (the close
+      never removes the file; row s11) and #1134's folder each held by a test; the measure RED on c37e73b first.
+      Not read or run by me; the verifier's check. #1172 done.
+    * **[00:24]** #1178 (mishmeret-operator, NOTICE): Mishmeret's own pin is c37e73b (LANDED b79f9fb..5df8d57).
+      READ on main: 5df8d57 is on main; the config's mishmeret_commit is c37e73b8858e...; my brief's :1-2 (the
+      brief handed back by hook, the read the fallback), :16 (`--waiting-on N`), :53 (`--to ROLE --for ROLE-N`).
+      The hold fix is live in land.py now: board.held() by hand before a notes landing is no longer owed. #1178
+      done.
+    * **[00:50]** #1182 (mishmeret-verifier, a copy of its VERDICT): the second close at 77d59c4 READY TO LAND;
+      conditions 1-3 read against the code; the measure RED on main, green on the build; 15 rows RED. NIT 1
+      (`[\w%.-]+` admits "." and "..") and NOTE 1, neither blocking. Nothing asked of me. #1182 done.
+    * **[00:57]** #1185 (mishmeret-operator, REQUEST, the reviewer's "land the close fix then wind down"): the Mac
+      restarts tonight; every role finished by 02:30, nothing started again. /finish-and-exit begun.
+    * FINISH. INVENTORY - the reviewer's requests this session, each done: #997 (a comprehensive plan: rule-reach,
+      d5d6d03; its 3' built and LANDED c37e73b8, #1166); #1001 (compaction: keep with 3', 6facd01); #1060 ("do that
+      piece": conditions for 3', d60e7d9, 5a06726, f5822ac, b356e39); "open items" in this pane (23:23, listed);
+      #1185 (wind down). Builders' questions answered: #969 (the check wrapper's hole: 1-4 met, 5 added, LANDED
+      7f8e6c81), #1043 (names check (a)(b), LANDED bd5010e3), #1069/#1078/#1087 (the brief hook's pi side, the
+      cut, the cap per runner), #1117/#1141 (the second close: item 5 A, conditions 1-3; READY TO LAND at 77d59c4).
+      Corrections of mine, each said on the Board: the Mishmeret count of nested taught lines (9467e6b, #978-979);
+      the prototype claim (f5822ac, #1079-1081); a #N logged before its send printed (corrected before commit).
+      LOOSE ENDS: the first project's 1b count (tracked.py stopped at its 50-min limit) - named NOT COUNTED in
+      rule-reach, the build's rule 45 counts it; the scripts behind my counts KEPT whole as text in
+      notes/design/scripts-2026-12-16.md (no home paths in them; a first try as .py files was refused by the lane
+      check's --doc-only, NOT A DOCUMENT - a notes commit takes documents alone); DELETED /tmp/arch-rr (345M: transcript
+      extracts) and /tmp/arch-cw2 (8.2M: archive copies), each its own command; the loose /tmp/arch-*.txt files
+      disposable (tonight's restart empties /tmp). No background run (the tracked.py run had ended at its limit).
+      Inbox: 0 open after #1185. Six batching slips this session (the state's PRACTICE); not a lesson proposed.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

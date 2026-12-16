@@ -124,7 +124,7 @@ one command at each step of a bisect (about 45 s a step). Neither blocks this pi
   options (`python3 --check-hash-based-pycs never .claude/check.py -- git push origin main` is let through on
   c67da5c, probed), and B.
 
-## How it was measured (scratch at /tmp/arch-cw2, deleted at this role's finish)
+## How it was measured (full.py and hc.py kept whole in notes/design/scripts-2026-12-16.md; the copies and outputs were scratch; the timing decide.py was the builder's scratch copy of guard-measure's)
 
         git archive 3f7011b mishmeret tests | tar -x -C old;  git archive c67da5c ... new;  git archive fb81b3d mishmeret ... dec02
         python3 -I full.py old|new cases.json        # probe.py with the reason printed whole

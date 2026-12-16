@@ -379,7 +379,7 @@ runner that cuts. One condition:
     itself, so a brief that grows does not leave the claim untested. If pi ever cuts, it gets a measured cap the same
     way.
 
-## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
+## How it was measured (the scripts kept whole in notes/design/scripts-2026-12-16.md; their outputs were scratch)
 
         rg '"type":"tool_use"' <transcripts> | rg '#[0-9]'            # then numbers.py: each #N against
         # bisect over the Board's message and item rows by time; window2.py: the 1-20 window, a Board past 200
