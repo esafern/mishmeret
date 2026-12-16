@@ -9,10 +9,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest c37e73b brief hook, bd5010e names check, 7f8e6c8 hole 1);
+- Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
   notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
 - origin main 52a48af (pushed on the reviewer's word, 12-17 00:42; 53 commits; scan PASS with the pytest hook
-  accepted; read back). Every pin up to 5df8d57 is pushed. Before writing that a push makes something public, grep origin for it.
+  accepted; read back). Every pin up to 5df8d57 is pushed. The push scan's secret-name file lived in the scratchpad
+  (gone at the 12-17 restart): rebuild it there from the first project's own secret list, never in a repo. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (read 12-16 16:28); it moves to 7f8e6c8 on 12-17 (its #460 A; our push done).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
   Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
@@ -33,8 +34,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER (names check landed bd5010e): the brief by hook (3', #1059; build at the verifier); a second
-  close (#1110); the status-report skill's re-read; script hole; second sessions; journal.
+- BUILDER'S ORDER (the brief hook and the second close landed): the status-report skill's three lines (#1175);
+  script hole; second sessions; journal. f7c1d49 not pushed.
 - COMPACTION (the reviewer, 12-16 21:25): the brief handed back by hook (the architect's 3') - to the builder #1059.
   The rest of the rule-reach order (1a, 7, 2, 1b) waits on the reviewer.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.

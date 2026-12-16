@@ -733,7 +733,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   role of all three projects finished by 02:30, no auto-start. It ran `launchctl disable` on com.mishmeret.agents-watch
   (print-disabled confirms; still loaded now). Asked the reviewer in my pane before winding our roles down.
 - #1181 V copy: the second close's build 77d59c4 READY TO LAND (NIT 1, NOTE 1). On main's code the replay typed into
-  the started session; on the build one /clear, one start. Gate 411; 15 RED. I pin when the builder lands. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  the started session; on the build one /clear, one start. Gate 411; 15 RED. I pin when the builder lands.
+- The reviewer (00:57): "yes, land the close fix then wind down". The builder #1183 (land, then finish-and-exit);
+  the verifier and architect #1184, #1185 (finish in hand, copy scratch, finish-and-exit). Girsa answered.
+- The builder LANDED the second close (main f7c1d49; agents.sh, board_hook.py, finish_hook.py); pinned f7c1d497...;
+  Girsa told. Not pushed. The state notes the secret-name file is gone at the restart. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
