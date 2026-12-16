@@ -15,7 +15,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
 - The names check before the hold, LANDED 5cf40e1..bd5010e (#1097; #1102, Girsa #7714; pinned, #1108).
 - The brief handed back at a compaction, LANDED 3027e4b..c37e73b (#1161; #1164, Girsa #7753). #1108 answered
-  (#1174): nothing changed; three additions offered.
+  (#1174): nothing false in the skill.
 
 ## In flight
 
@@ -30,9 +30,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The second close; then B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a
-   test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's PLAN (#445,
-   #948). The rule-reach plan waits.
+0. The second close; then the status-report skill's three additions (#1175: M71's waiting_on, M73's held --for
+   message, M75's hold; a code commit, the verifier once); then B, a script behind a wrapper (SCRIPT reads no
+   PREFIX; #938; a test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's
+   PLAN (#445, #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
