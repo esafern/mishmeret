@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V287 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V288 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,8 +24,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The second close: READY TO LAND at 77d59c4 (V287, #1180; NIT 1, NOTE 1). When it lands: the landed range against
-   c37e73b8..77d59c4's code, tests, docs and rows (`git patch-id`); no ESCAPES row.
+0. Nothing in hand. The second close landed as checked (V288, f7c1d49); its NIT 1 and NOTE 1 are in the builder's
+   state, read again only if it touches them. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
@@ -37,16 +37,16 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V287 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V288 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
-- `/private/tmp/claude-501/s/920405470343/scratchpad/`: js/ (#903, the job-slots case's probes), rd/ (the drill's
-  round, #685). Keep.
-- `/private/tmp/claude-501/s/417927453744/scratchpad/`: cw2/r/ alone.sh, hookrun.py, prof.py, live.py (NOTE 3's
-  probes, keep until the builder takes it); sc/ (the second close's counts and copies) until its landing; the rest
-  (held.py, cw2/, mr/, r64/, comp/, bb/, nb/, bh/, pin2/) disposable, all landed. No private file kept: the transcript extracts and decision files are deleted.
-- `/private/tmp/claude-501/s/867090978369/scratchpad/cw/` (the hole's plan): disposable (landed).
+- /private/tmp is emptied by the 12-17 restart (#1184). Kept, in this worktree's git-ignored
+  `.night/verifier-keep/`: note3/ (alone.sh, hookrun.py, prof.py, live.py - NOTE 3's probes, until the builder takes
+  it) and js/ (#903, the job-slots case's probes). The drill's round (rd/, #685) is not kept: its results are in
+  notes/reviews/mutation-drill/, and a round is run again from main. Deleted at the 12-17 finish: the earlier
+  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's scratchpad (sc/, bb/, pin2/ ...) is
+  disposable, all landed; the restart empties it. No private file kept: the transcript extracts are deleted.
 
 ## How to resume
 

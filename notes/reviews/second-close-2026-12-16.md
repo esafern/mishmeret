@@ -181,7 +181,13 @@ os.replace for the whole write; no second path found.
 THE VERDICT: READY TO LAND - NIT 1, NOTE 1, neither blocking. The case is run: on main's code the second close
 typed into its successor; on the build it stands down and one close acts.
 
+## The landing (#1187)
+
+LANDED 1d3f95a1..f7c1d497: the code, tests, docs, plan and rows over the landed range and over c37e73b8..77d59c4 give
+one `git patch-id --stable`, cec96f994f68 (10 files, +437 -3, both); f7c1d49 is on main (`merge-base --is-ancestor`).
+Checked, no escape, no ESCAPES row. NIT 1 and NOTE 1 stay open, in the builder's state.
+
 ## Scratch
 
-`<scratch>/sc/`: overlap.py, second.py and their outputs; copy/ (77d59c4: gate.out, drill/, runs/), onmain/
+`<scratch>/sc/` (emptied by the 12-17 restart): overlap.py, second.py and their outputs; copy/ (77d59c4: gate.out, drill/, runs/), onmain/
 (c37e73b with the build's tests; measure-main.out), measure-build.out, one.out, bt/, dots.py and dots/.

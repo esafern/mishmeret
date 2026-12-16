@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V288.** 2026-12-17 - #1187, the second close LANDED 1d3f95a1..f7c1d497 as checked: patch-id cec96f994f68, equal to
+  c37e73b8..77d59c4's; on main. #1184 (the reviewer's wind-down before the restart): the kept probes copied into
+  this worktree's `.night/verifier-keep/`; nothing new started; the earlier sessions' rd/, js/ and cw/ deleted; the
+  session finished. A slip of this session: perfile.sh written one folder above the scratchpad (V283), deleted with
+  its empty folder at once; nothing else written there.
+
 - **V287.** 2026-12-17 - #1171, the second close's build at 77d59c4 (code e9ee5a5): READY TO LAND (#1180, typed; copies
   #1181, #1182). Gate 411 passed. The measure: on main's code 4 of 5 red, the girsa-builder case's next.log the second
   close typing into its successor; on the build 7 passed, one close. 15 rows RED, each on its rule. NIT 1: "." and ".."
