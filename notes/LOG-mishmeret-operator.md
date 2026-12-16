@@ -737,7 +737,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer (00:57): "yes, land the close fix then wind down". The builder #1183 (land, then finish-and-exit);
   the verifier and architect #1184, #1185 (finish in hand, copy scratch, finish-and-exit). Girsa answered.
 - The builder LANDED the second close (main f7c1d49; agents.sh, board_hook.py, finish_hook.py); pinned f7c1d497...;
-  Girsa told. Not pushed. The state notes the secret-name file is gone at the restart. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Girsa told. Not pushed. The state notes the secret-name file is gone at the restart.
+- #1186 the builder: LANDED 1d3f95a..f7c1d49 (gates 404/411/411); winding down. #1189 the architect: finished, notes
+  landed (5c9d982), nothing owed; for the reviewer: #997's order (1a, 7, 2, 1b, 4) and the guard's 15 s piece.
+- #1190 the builder finished (notes 7f97c08). #1191 the verifier: the second close landed as checked (V288),
+  finished (notes e3eaae8). All three roles closed for the restart; I finish last. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

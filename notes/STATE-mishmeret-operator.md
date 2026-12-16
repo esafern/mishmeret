@@ -2,11 +2,14 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-14, O14)
+## Now (2026-12-17, O14; every role finished for the Mac's restart, the reviewer 00:57)
 
-- MISHMERET'S OWN PIN is c37e73b (5df8d57, the reviewer 12-16 23:48); the server runs it (pid 59362, 12-17 00:23:50). The main
-  clone's config binds every role's guard at once; a worktree's config governs its land.py - a pin move's own
-  landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
+- AFTER THE RESTART: the watch is disabled at login (girsa-operator, on the reviewer's word): back on with `launchctl
+  enable gui/501/com.mishmeret.agents-watch`, then `launchctl bootstrap gui/501 ~/Library/LaunchAgents/<label>.plist`
+  - only on the reviewer's word. Unpushed: f7c1d49 and notes since 52a48af.
+
+- MISHMERET'S OWN PIN is c37e73b (5df8d57, the reviewer 12-16 23:48); the server ran it (pid 59362, gone at the
+  restart: start it again, `python3 .claude/board/board_server.py --detach`).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
@@ -20,7 +23,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns)
 
-1. The old order (#74 A to the hold fix, showcase 8cd2336 among them): all LANDED.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
@@ -37,7 +39,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - BUILDER'S ORDER (the brief hook and the second close landed): the status-report skill's three lines (#1175);
   script hole; second sessions; journal. f7c1d49 not pushed.
 - COMPACTION (the reviewer, 12-16 21:25): the brief handed back by hook (the architect's 3') - to the builder #1059.
-  The rest of the rule-reach order (1a, 7, 2, 1b) waits on the reviewer.
+  The rest of the rule-reach order (1a, 7, 2, 1b, 4; #997) and the guard past the hook's 15 s (V NOTE 3, #1033)
+  wait on the reviewer, not yet on the Board.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
 
 ## Next
@@ -53,7 +56,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   OWN PIN MOVE to c37e73b LANDED 5df8d57 (pinned), briefs' line, --waiting-on, --for in; roles #1176-#1178, Girsa told. Shims' line 2 (#1004): the builder's list.
+   Shims' line 2 (#1004): the builder's list.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
