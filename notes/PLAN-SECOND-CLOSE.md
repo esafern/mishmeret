@@ -62,8 +62,8 @@ session's.
    the reviewer sends), removes its pane's file when the file names this session. At SessionStart (a session started
    in the pane by hand, or a /clear by hand), it removes its pane's file; another pane's close stands. The pane is the
    config's terminal's variable (config.TERMINALS), as finish_hook reads it. The close stands down at its next read,
-   within a second. A turn that ends with a closing sentence starts a fresh close (2). One that ends without one leaves no
-   close, and the session stays, as any idle session does. Under pi, pi_guard.ts already runs both events through
+   within a second. A turn that ends with a closing sentence starts a fresh close (2). One that ends without one
+   leaves no close, and the session stays, as any idle session does. Under pi, pi_guard.ts already runs both events through
    the same hook, and its close's "busy" stays.
 4. THE TEN-MINUTE RULE (item 4): with 1-3, a close never reaches start_bounded for a session it did not close, so
    its 3 ("finished again") counts only a successor's own finish. No change to the stamp; a test replays the first
