@@ -2,7 +2,7 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main c37e73b)
+## Built, on main (main 5c9d982)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
@@ -16,11 +16,11 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - The names check before the hold, LANDED 5cf40e1..bd5010e (#1097; #1102, Girsa #7714; pinned, #1108).
 - The brief handed back at a compaction, LANDED 3027e4b..c37e73b (#1161; #1164, Girsa #7753). #1108 answered
   (#1174): nothing false in the skill.
+- The second close, LANDED 1d3f95a..f7c1d49 (#1180; #1186, Girsa #7801). Open: #1180 NIT 1 (close_file admits
+  "." and ".."; a failed replace leaves its .part) and NOTE 1 (the test stub's send-keys lines interleave).
 
 ## In flight
 
-- The second close (#1110): `builder-second-close`; plan READY (#1139, #1142; conditions 1-3); built e9ee5a5
-  (15/15 RED; suite 411), sent (#1171).
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
@@ -30,7 +30,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The second close; then the status-report skill's three additions (#1175: M71's waiting_on, M73's held --for
+0. AFTER THE RESTART (#1183): the status-report skill's three additions (#1175: M71's waiting_on, M73's held --for
    message, M75's hold; a code commit, the verifier once); then B, a script behind a wrapper (SCRIPT reads no
    PREFIX; #938; a test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's
    PLAN (#445, #948). The rule-reach plan waits.
@@ -53,7 +53,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- `.../248617224598/scratchpad/`: sc-snap (the second close's mutations); close_overlap.py (#1110's count).
+- None kept: the restart of 12-17 empties /private/tmp; every count is in its plan.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
