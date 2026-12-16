@@ -27,7 +27,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
-- mishmeret-builder: the second close, READY TO LAND at 77d59c4 (#1182), item 5 A and conditions 1-3; landing.
+- LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
 - mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
   me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.

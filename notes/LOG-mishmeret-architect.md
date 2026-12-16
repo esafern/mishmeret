@@ -228,6 +228,9 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       extracts) and /tmp/arch-cw2 (8.2M: archive copies), each its own command; the loose /tmp/arch-*.txt files
       disposable (tonight's restart empties /tmp). No background run (the tracked.py run had ended at its limit).
       Inbox: 0 open after #1185. Six batching slips this session (the state's PRACTICE); not a lesson proposed.
+    * **[01:08]** The finish's landing was refused while mishmeret-builder held main (the second close); run again
+      after the release, LANDED 8e28043f. #1188 (LANDED, a copy): the second close on main 1d3f95a..f7c1d497 - my
+      item 5 A and conditions 1-3. #1188 done; inbox 0 open.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
