@@ -11,8 +11,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest c37e73b brief hook, bd5010e names check, 7f8e6c8 hole 1);
   notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
-- origin main 9749475 (pushed on the reviewer's A in my pane, 12-16 21:24; 54 commits; scan PASS; read back).
-  Every pin up to 7f8e6c8 is pushed. Before writing that a push makes something public, grep origin for it.
+- origin main 52a48af (pushed on the reviewer's word, 12-17 00:42; 53 commits; scan PASS with the pytest hook
+  accepted; read back). Every pin up to 5df8d57 is pushed. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (read 12-16 16:28); it moves to 7f8e6c8 on 12-17 (its #460 A; our push done).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
   Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
