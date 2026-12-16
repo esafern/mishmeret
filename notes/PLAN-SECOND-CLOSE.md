@@ -52,15 +52,17 @@ session's.
      shared.
    - Before each step, `--next` reads the file: each second of its pause, before /clear, and pi's close request. A
      file that no longer holds its own token means it stands down, said in next.log: "a later close or a turn of its
-     own took it over - nothing typed". The file is removed when the close ends.
+     own took it over - nothing typed". It reads no more after /clear: the close's own /clear fires SessionStart,
+     which removes the file (item 3), so a read before /exit would stand it down halfway (#1125). The file is removed
+     when the close ends.
 2. ONE CLOSE PER PANE (item 2): a second Stop's close replaces the first one's line. The first stands down at its
    next read, and the second pauses its full 120 s, so the newest closing message stays readable. Nothing is killed:
    each close reads the file and stands down on its own.
 3. A TURN AFTER THE CLOSING SENTENCE STANDS IT DOWN (item 3): board_hook.py, at UserPromptSubmit (a ring, or words
    the reviewer sends), removes its pane's file when the file names this session. At SessionStart (a session started
    in the pane by hand, or a /clear by hand), it removes its pane's file; another pane's close stands. The pane is the
-   config's terminal's variable (config.TERMINALS), as finish_hook reads it. The close stands down at its next read, within a
-   second. A turn that ends with a closing sentence starts a fresh close (2). One that ends without one leaves no
+   config's terminal's variable (config.TERMINALS), as finish_hook reads it. The close stands down at its next read,
+   within a second. A turn that ends with a closing sentence starts a fresh close (2). One that ends without one leaves no
    close, and the session stays, as any idle session does. Under pi, pi_guard.ts already runs both events through
    the same hook, and its close's "busy" stays.
 4. THE TEN-MINUTE RULE (item 4): with 1-3, a close never reaches start_bounded for a session it did not close, so
@@ -75,7 +77,12 @@ session's.
 THE LIMIT: between a close's last read and its /clear there is a gap of one command (the prompt read). A prompt sent
 in that gap is not seen, as today: its session is cleared, and the message stays open on the Board for the new
 session's start (none on record). A Stop with no pane, or a role not in a pane, writes no file (finish_hook's own
-rule). The file is the state folder's, and outside every repository.
+rule). The file is the state folder's, where finish_hook already writes: inside the project's tree and git-ignored
+(Mishmeret's `.night`, the first project's `scratch/operator`; #1125 NOTE 1).
+
+THE REVIEW: mishmeret-verifier's #1125 on e4682d7, READY ONCE REVISED - LOW 1 (the file keyed by role, a second
+session's close replacing the base's: 31 such closes in the first project's next.log, none inside a base pause) is the
+architect's condition 1, taken above; NOTE 1, the line above; NOTE 2, the measure at the build.
 
 THE MEASURE, not yet run (the build's first step, its test RED on main before any change): the girsa-builder
 sequence replayed behind the stub tmux of
