@@ -14,7 +14,8 @@
 #   bash agents.sh --next ROLE PANE [exit]
 #                              the Stop hook's (finish_hook.py), never typed by hand: ROLE's session in PANE has said
 #                              its closing sentence - /clear, /exit, and ROLE started again in that pane; with `exit`
-#                              (the longer sentence, "... ready to clear and exit.") nothing is started. Below, NEXT.
+#                              (the longer sentence, "... ready to clear and exit.") nothing is started; MM_CLOSE_TOKEN
+#                              the hook's token for PANE's close file. Below, NEXT.
 #   bash agents.sh --watch     launchd's, every minute (agents-morning.sh --install-watch): each on-call role due a start
 #                              is started in its pane, each due its finish is typed the finish-and-exit command. Below.
 #   bash agents.sh ROLE        start that one role in its pane (an on-call role the reviewer wants; the page's Start).
@@ -222,8 +223,21 @@ is_called() { case " $MM_CALLED " in *" $1 "*) return 0 ;; esac; return 1; }   #
 #   own suggestion, not yours (measured, 2.1.322). Words there, or no prompt found: it stands down and says so.
 # - NOT STARTED TWICE IN TEN MINUTES (its MEDIUM 2: nothing else bounds a role that finishes, is started, and finishes
 #   again, with nobody watching): the second time it is cleared and exited, and you are told.
+# - ONE CLOSE PER PANE, AND ONLY WHILE IT IS ITS OWN (notes/PLAN-SECOND-CLOSE.md; #1110: a ring inside the pause, a
+#   second closing sentence, and the second close cleared the session the first had started): the Stop hook wrote
+#   <state_dir>/closing/<pane> with this close's token (MM_CLOSE_TOKEN). It is read each second of the pause and before
+#   the close; holding another close's token (a later closing sentence) or gone (board_hook: a prompt of that session,
+#   a start in the pane), it stands down, said in next.log. Not read after /clear - its own /clear's start removes it -
+#   and never removed here (mishmeret-architect's condition 3). A close with no token (started by hand) acts as before.
 if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
+  own_close() {
+    [ -n "${MM_CLOSE_TOKEN:-}" ] || return 0
+    local line; line=$(cat "$MM_STATE_DIR/closing/$pane" 2>/dev/null) || return 1
+    [ "${line##* }" = "$MM_CLOSE_TOKEN" ]
+  }
+  stood_down() { say "a later close, or a turn of its own after its closing sentence, took it over - nothing typed"
+                 exit 0; }
   [ -n "$role" ] && [ -n "$pane" ] && [ "$(term_tag_of "$pane" role)" = "$role" ] \
     || { say "pane $pane was not given to it by agents.sh - nothing typed"; board_row pane; exit 0; }
   night_going() {
@@ -241,6 +255,7 @@ if [ "$MODE" = "--next" ]; then
   pause="${MM_NIGHT_FINISH_PAUSE:-120}"; pi=""; is_pi "$role" && pi=1
   [ "$pause" -gt 0 ] && say "pausing $pause s before its close, so its closing message can be read"
   i=0; while [ "$i" -lt "$pause" ]; do
+    own_close || stood_down
     if [ -z "$pi" ]; then
       has=$(in_prompt)
       if [ -n "$has" ] && [ "$has" != "?" ]; then
@@ -250,6 +265,7 @@ if [ "$MODE" = "--next" ]; then
     sleep 1; i=$((i + 1))
   done
   [ "$pause" -gt 0 ] && night_going && exit 0     # a night run begun within the pause closes it itself
+  own_close || stood_down                          # the last read: after /clear the file is its own start's to remove
   if is_pi "$role"; then   # A ROLE RUN BY PI IS CLOSED BY ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): pi's /new
                            # cannot be sent from a script (measured), so a clear is a close and the one start below
     a=$(pi_ask "$role" close)

@@ -386,7 +386,15 @@ and `bash agents.sh` starts each closed role in its pane when you are back.
 
 By day it first pauses `night.finish_pause` seconds (120 when the config leaves it out, 0 for none), so the closing
 message can be read; words typed in the prompt meanwhile hold the session open. A pi role's pause is a plain wait:
-words in its editor at its end hold it, words sent within it start a turn. The closing message is also kept whole in
+words in its editor at its end hold it, words sent within it start a turn.
+
+One close per pane (notes/PLAN-SECOND-CLOSE.md): the Stop hook writes `<state_dir>/closing/<pane>` - the session and
+a fresh token, whole - and hands the close its token. The close reads the file each second of its pause and once
+before `/clear`, and stands down, said in next.log, when the file holds another close's token (the session said its
+closing sentence again) or is gone: `board_hook.py` removes it at a prompt of that session (a ring, words sent) and at
+any start in that pane. A ring inside the pause therefore stands the close down, and the session's next closing
+sentence starts a fresh one. The close never removes the file; a file left behind is the next close's to replace. The
+state folder is inside the project's tree and git-ignored (`.night` here). The closing message is also kept whole in
 `<state_dir>/history/<role>.md`, not committed; the Board links each finished session that has a section there to it
 ("whole message"), a page titled "<project> history - <role>, session of <time>", every such link into one named
 window. A session started by hand in a worktree writes its worktree's history, which the Board does not read.

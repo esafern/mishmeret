@@ -2562,6 +2562,39 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
     assert windows == 2 and title.startswith(f"Example history - {done}, session of "), (windows, title)
 
 
+def test_a_prompt_of_its_session_or_a_start_in_its_pane_takes_the_panes_close_away(tmp_path):
+    """notes/PLAN-SECOND-CLOSE.md, item 3 (mishmeret-architect's condition 1): board_hook.py removes the pane's close
+    file at UserPromptSubmit when the file names that session, and at SessionStart in that pane; another session's
+    prompt, another pane's file, a subagent's event: left as they were."""
+    import subprocess
+    from conftest import write_project
+    config = write_project(tmp_path / "proj")
+    closing = tmp_path / "proj" / "scratch" / "state" / "closing"
+
+    def hook(pane, **data):
+        env = dict(os.environ, MISHMERET_CONFIG=config, MISHMERET_BOARD_DIR=str(tmp_path / "board"), TMUX_PANE=pane)
+        env.pop("WEZTERM_PANE", None)
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, capture_output=True,
+                             text=True, input=json.dumps(data))
+        assert out.returncode == 0, out
+
+    def pending():
+        return sorted(os.listdir(closing))
+
+    closing.mkdir(parents=True)
+    for pane, sid in (("%3", "s-1"), ("%4", "s-9")):
+        (closing / pane).write_text(f"{sid} {'a' * 32}\n", encoding="utf-8")
+    hook("%3", hook_event_name="UserPromptSubmit", session_id="s-2", prompt="another session's words")
+    hook("%3", hook_event_name="SessionStart", session_id="s-1", source="startup", agent_id="a1")
+    assert pending() == ["%3", "%4"], "another session's prompt, a subagent's start: the close stands"
+    hook("%3", hook_event_name="UserPromptSubmit", session_id="s-1", prompt="the watch (not the reviewer): message #7")
+    assert pending() == ["%4"], "its own session's prompt"
+    hook("%4", hook_event_name="SessionStart", session_id="s-5", source="clear")
+    assert pending() == [], "a start in its pane"
+    hook("%4", hook_event_name="SessionStart", session_id="s-5", source="startup")      # none pending: quiet
+    assert pending() == []
+
+
 def _brief(n, mark_at=None):
     """A placeholder brief of `n` lines of 66 characters, the owner's mark before line `mark_at` (1-based)."""
     import start_reading_report as srr

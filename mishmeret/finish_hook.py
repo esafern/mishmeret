@@ -13,6 +13,13 @@ a night run is going. A finish with a step undone ends with what is left, not wi
 The message is the hook's own `last_assistant_message`: measured on Claude Code 2.1.322, the transcript does not yet
 hold it when Stop runs. Silent always; never blocks.
 
+ONE CLOSE PER PANE (notes/PLAN-SECOND-CLOSE.md; #1110: a ring inside a close's pause, a second closing sentence, and
+the second close cleared the session the first had started): before it starts the close, the hook writes
+`<state_dir>/closing/<pane>` - "<session> <token>", whole (a temporary file renamed over it), the folder made first -
+and hands the close its token (MM_CLOSE_TOKEN). The close acts only while the file holds its token: a later close's
+line replaces it, and board_hook.py removes it at a prompt of that session or a start in that pane. The close never
+removes it. A write that fails is said in next.log, and no close is started.
+
 THE HISTORY (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): every role's finish - a closing sentence, a pane
 or not - appends its whole closing message to `<state_dir>/history/<role>.md` under "## <date> <HH:MM> - session
 <id>", the id the Board's finished row carries; not committed (a hook commits nothing). The Board's server serves a
@@ -24,6 +31,7 @@ import re
 import subprocess
 import sys
 import time
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # config.py and role_usage.py are beside it
@@ -76,6 +84,40 @@ def sessions(role):
     return sorted({sid for _, sid in re.findall(HEADER, _read(role))})
 
 
+def close_file(pane):
+    """The pane's close file, `<state_dir>/closing/<pane>`; None with no state_dir or a pane name that is no plain
+    word (tmux's %3, WezTerm's 3)."""
+    cfg = config.load()
+    if "state_dir" not in cfg or not cfg["state_dir"] or not re.fullmatch(r"[\w%.-]+", pane or ""):
+        return None
+    return os.path.join(config.expand(cfg["state_dir"]), "closing", pane)
+
+
+def begin_close(pane, sid):
+    """The pane's close is this one: "<sid> <token>" written whole over what was there (renamed over it, so a close
+    reading each second never reads half a line), its folder made first. -> the token."""
+    path = close_file(pane)
+    if not path:
+        raise OSError(f"no close file for pane {pane!r}")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    token = uuid.uuid4().hex
+    part = f"{path}.{token}.part"
+    with open(part, "w", encoding="utf-8") as fh:
+        fh.write(f"{sid or '-'} {token}\n")
+    os.replace(part, path)
+    return token
+
+
+def _logged(role, text):
+    """A line of next.log, as agents.sh's `say` writes it; nothing when it cannot be written."""
+    try:
+        path = os.path.join(config.expand(config.load()["state_dir"]), "next.log")
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {role}: {text}\n")
+    except (config.ConfigError, KeyError, TypeError, OSError):
+        pass
+
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -95,8 +137,15 @@ def main():
             return
     except config.ConfigError:
         return
+    try:
+        token = begin_close(pane, data.get("session_id"))
+    except (config.ConfigError, OSError) as e:
+        _logged(role, f"its close file could not be written ({type(e).__name__}: {e}) - no close started; type /clear "
+                      f"and /exit in its pane, then: bash agents.sh")
+        return
     subprocess.Popen(["bash", os.path.join(HERE, "agents.sh"), "--next", role, pane] + ["exit"] * (said == "exit"),
                      start_new_session=True,    # its own session: it outlives the session it exits
+                     env=dict(os.environ, MM_CLOSE_TOKEN=token),
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

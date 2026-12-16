@@ -1384,6 +1384,140 @@ def test_a_days_finish_pauses_before_its_close_so_its_message_can_be_read(tmp_pa
         assert seconds == (120 if case == "the default" else 0), seconds
 
 
+def test_the_stop_hook_writes_its_panes_close_file_whole_and_hands_the_close_its_token(monkeypatch, tmp_path):
+    """notes/PLAN-SECOND-CLOSE.md, item 1 (mishmeret-architect's conditions 1-2, #1134): at a closing sentence the
+    Stop hook writes <state_dir>/closing/<pane> - "<session> <token>", the folder made by the hook itself, whole (no
+    part file left) - and starts the close with MM_CLOSE_TOKEN; a second Stop replaces the line with a new token. A
+    write that fails is said in next.log, and no close is started."""
+    import importlib.util
+    import io
+    from conftest import write_project
+    spec = importlib.util.spec_from_file_location("finish_hook", os.path.join(PKG, "finish_hook.py"))
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    calls = []
+    monkeypatch.setattr(hook.subprocess, "Popen", lambda args, **kw: calls.append((args, kw.get("env") or {})))
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path))
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    monkeypatch.setenv("TMUX_PANE", "%3")
+    state = tmp_path / "scratch" / "state"
+    closing = state / "closing"
+    assert not closing.exists(), "no fixture makes the folder"
+    stop = json.dumps({"hook_event_name": "Stop", "session_id": "s-1", "last_assistant_message": "Done.\n" + SHORT})
+    tokens = []
+    for _ in range(2):
+        monkeypatch.setattr(sys, "stdin", io.StringIO(stop))
+        hook.main()
+        sid, token = (closing / "%3").read_text(encoding="utf-8").split()
+        assert sid == "s-1" and re.fullmatch(r"[0-9a-f]{32}", token) and calls[-1][1].get("MM_CLOSE_TOKEN") == token
+        tokens.append(token)
+    assert tokens[0] != tokens[1] and os.listdir(closing) == ["%3"], (tokens, os.listdir(closing))
+    assert hook.close_file("../x") is None and hook.close_file("3") == str(closing / "3")    # a plain word alone
+    assert [c[0][2:] for c in calls] == [["--next", "ex-builder", "%3"]] * 2, calls
+    # the folder cannot be made (a file in its place): said, and no close started
+    (closing / "%3").unlink()
+    closing.rmdir()
+    closing.write_text("not a folder", encoding="utf-8")
+    calls.clear()
+    monkeypatch.setattr(sys, "stdin", io.StringIO(stop))
+    hook.main()
+    assert calls == [], calls
+    assert "ex-builder: its close file could not be written (" in (state / "next.log").read_text(encoding="utf-8")
+
+
+def _closes(tmp_path, at_third_second, closes, second=3):
+    """THE SECOND CLOSE (notes/PLAN-SECOND-CLOSE.md): a role's session in pane %3 ends with its closing sentence - the
+    real Stop hook starts the real `--next` - and at its 6-second pause's third second (or `second`; the stub `sleep`
+    as the clock) the shell lines `at_third_second` run, once: hooks run as Claude Code runs them, with the pane's
+    environment. Waits for the `closes` started to end (each ends with one line in next.log).
+    -> (typed lines, next.log, the pause's seconds slept)."""
+    import time
+    from conftest import project_config, write_project
+    night = dict(project_config(tmp_path)["night"], finish_pause=6)
+    cfg = write_project(tmp_path, night=night)
+    state = tmp_path / "scratch" / "state"
+    typed, slept, done = tmp_path / "typed.txt", tmp_path / "slept.txt", tmp_path / "events-done"
+    empty = r"\033[39m\342\235\257\302\240\033[2mTry something\033[0m\n"
+    for name, event in (("stop", {"hook_event_name": "Stop", "session_id": "s-1",
+                                  "last_assistant_message": "All landed.\n" + SHORT}),
+                        ("stop-4", {"hook_event_name": "Stop", "session_id": "s-9",
+                                    "last_assistant_message": "Its part landed.\n" + SHORT}),
+                        ("ring", {"hook_event_name": "UserPromptSubmit", "session_id": "s-1",
+                                  "prompt": "the watch (not the reviewer): message #7 for you"}),
+                        ("start", {"hook_event_name": "SessionStart", "session_id": "s-2", "source": "startup"})):
+        (tmp_path / f"{name}.json").write_text(json.dumps(event), encoding="utf-8")
+    hook = {n: f"'{sys.executable}' '{os.path.join(PKG, n + '_hook.py')}'" for n in ("finish", "board")}
+    events = at_third_second.format(dir=tmp_path, **hook)
+    stubs = {"tmux": "case \"$1\" in\n"           # %3 agents.sh's pane for the role; %4 a second session's, untagged
+                     " show-options) case \"$*\" in *%4*) echo '' ;; *@role*) echo ex-builder ;; *) echo '#0891b2' ;; "
+                     "esac ;;\n"
+                     f" display-message) {tty_of('zsh', typed)} ;;\n"
+                     f" capture-pane) printf '{empty}' ;;\n"
+                     f" send-keys) {TYPED} >> '{typed}' ;;\n"
+                     "esac",
+             "sleep": f"echo \"$1\" >> '{slept}'; if [ \"$(grep -c '^1$' '{slept}')\" -ge {second} ] && mkdir '{done}' "
+                      f"2>/dev/null; then {events}; fi; exit 0",
+             "claude": "echo '[]'", "osascript": "exit 0"}
+    (tmp_path / "bin").mkdir()
+    for name, body in stubs.items():
+        (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = dict(os.environ, MISHMERET_CONFIG=cfg, CLAUDE_CODE_AGENT="ex-builder", TMUX_PANE="%3",
+               MISHMERET_BOARD_DIR=str(tmp_path / "board"), PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    env.pop("WEZTERM_PANE", None)
+    with open(tmp_path / "stop.json", encoding="utf-8") as fh:
+        out = subprocess.run([sys.executable, os.path.join(PKG, "finish_hook.py")], env=env, stdin=fh,
+                             capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    ends = re.compile(r"ex-builder: (cleared, exited and started again|told you:|.*nothing typed|cleared and exited)")
+    log, began = "", time.time()
+    while time.time() - began < 90:
+        log = (state / "next.log").read_text(encoding="utf-8") if (state / "next.log").exists() else ""
+        if len(ends.findall(log)) >= closes:
+            break
+        time.sleep(0.2)
+    time.sleep(0.5)             # a close's last typed line, after its log line
+    sent = [s.split("send-keys ")[1] for s in typed.read_text().splitlines()] if typed.exists() else []
+    return sent, log, slept.read_text().splitlines().count("1")
+
+
+@pytest.mark.parametrize("case", ["a ring and a second closing sentence", "a ring alone", "a start in its pane",
+                                  "a second session's close in its own pane", "a ring at its pause's last second"])
+def test_a_ring_inside_a_finish_pause_and_a_second_closing_sentence_close_the_session_once(tmp_path, case):
+    """#1110 (the first project, 12-16, girsa-builder 22:39-22:44 and girsa-operator 21:45-21:51, the same events): a
+    session ends with its closing sentence; inside its close's pause the watch rings it, it works and ends with its
+    closing sentence again. Before: two closes, the second typing /clear and /exit into the session the first had
+    started, and "finished again within ten minutes". Now (notes/PLAN-SECOND-CLOSE.md, items 1-4): the ring stands the
+    first close down and the second closes it once and starts it once, the first leaving the second's file as it was
+    (the architect's condition 3). A ring with no closing sentence after it, or a session started in the pane: the
+    close stands down within the second, nothing typed - or, at the pause's last second, at its last read before
+    /clear. A second session of the role (its own pane, %4, not agents.sh's) finishing or starting there leaves the
+    base session's close standing (condition 1)."""
+    events = {"a ring and a second closing sentence": "{board} < '{dir}/ring.json' >/dev/null; "
+                                                      "{finish} < '{dir}/stop.json'",
+              "a ring alone": "{board} < '{dir}/ring.json' >/dev/null",
+              "a ring at its pause's last second": "{board} < '{dir}/ring.json' >/dev/null",
+              "a start in its pane": "{board} < '{dir}/start.json' >/dev/null",
+              "a second session's close in its own pane": "TMUX_PANE=%4 {finish} < '{dir}/stop-4.json'; "
+                                                          "TMUX_PANE=%4 {board} < '{dir}/start.json' >/dev/null"}[case]
+    two = case in ("a ring and a second closing sentence", "a second session's close in its own pane")
+    sent, log, seconds = _closes(tmp_path, events, closes=1 + two, second=6 if "last second" in case else 3)
+    closed = ["-t %3 /clear Enter", "-t %3 /exit Enter"]
+    if case == "a ring and a second closing sentence" or case.startswith("a second session"):
+        assert [s for s in sent if " /" in s] == closed, (sent, log)       # once, in %3; nothing typed in %4
+        assert sum("claude --agent ex-builder" in s for s in sent) == 1, (sent, log)
+        assert "finished again within ten minutes" not in log and "cleared, exited and started again in %3" in log, log
+    else:
+        assert sent == [] and log.count("took it over - nothing typed") == 1, (sent, log)
+        assert seconds == (6 if "last second" in case else 3), seconds      # read each second, not only at the end
+    pending = tmp_path / "scratch" / "state" / "closing" / "%3"
+    if case == "a ring and a second closing sentence":      # the first close stood down and left the second's line
+        assert log.count("took it over - nothing typed") == 1, log
+        assert pending.read_text(encoding="utf-8").split()[0] == "s-1", "the second close's file, as it was written"
+    if case.startswith("a second session"):
+        assert "pane %4 was not given to it by agents.sh - nothing typed" in log, log
+
+
 def test_a_finish_keeps_its_whole_closing_message_and_the_board_serves_it(monkeypatch, tmp_path):
     """Message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11: at a closing sentence, finish_hook.py appends the whole
     closing message to <state_dir>/history/<role>.md under its session's heading - a role with no pane too; a turn

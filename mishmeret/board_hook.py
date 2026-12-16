@@ -9,6 +9,8 @@ go", then "1. 2. 3. 4. 5. go"). Runs on Notification, PostToolUse and UserPrompt
   session to keep its work landable and keep working (board.budget_notice).
 - SessionStart and SessionEnd of a role's session: a row of its record (notes/PLAN-RELATIONSHIPS.md, step 1).
 - SessionStart with source `compact`: the role's brief handed back (`compacted`, notes/PLAN-BRIEF-HOOK.md).
+- UserPromptSubmit naming the session in its pane's close file, and SessionStart in that pane: the file removed, so a
+  close waiting in its pause stands down (`stand_down_close`, notes/PLAN-SECOND-CLOSE.md, item 3).
 - THE TIME HANDED IN (notes/PLAN-TIME-AND-CORNERS.md, item 2; message #68, Board #32 A): "Now: <date> <HH:MM>", the
   clock read when the hook runs - at each UserPromptSubmit, and at PostToolUse when NOW_EVERY seconds have passed since
   the session's last one (kept in its record; a subagent shares its session's id, so its parent's 10 minutes). A
@@ -22,6 +24,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # board.py is beside it
 import board  # noqa: E402
+import config  # noqa: E402
+import finish_hook  # noqa: E402
 import role_usage  # noqa: E402
 
 FOR_THE_REVIEWER = ("permission_prompt", "elicitation_dialog")
@@ -45,6 +49,8 @@ def main():
     except ValueError:
         return
     sid, event = data.get("session_id"), data.get("hook_event_name", "PostToolUse")
+    if event in ("UserPromptSubmit", "SessionStart"):
+        stand_down_close(data, event)
     try:
         if event in ("SessionStart", "SessionEnd"):
             back = compacted(data) if event == "SessionStart" else None
@@ -70,6 +76,26 @@ def main():
         return
     if said:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": "\n".join(said)}}))
+
+
+def stand_down_close(data, event):
+    """A TURN AFTER THE CLOSING SENTENCE STANDS ITS CLOSE DOWN (notes/PLAN-SECOND-CLOSE.md, item 3; #1110): the pane's
+    close file (finish_hook.close_file) removed at a prompt of the session it names - a ring, words sent - or at any
+    start in that pane (one started by hand, a /clear, the close's own /clear after its last read). A subagent's
+    event, another pane's file: left alone. Silent; a fault leaves the file, as before this hook."""
+    if data.get("agent_id"):
+        return
+    try:
+        path = finish_hook.close_file(os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")]))
+        if not path:
+            return
+        if event == "UserPromptSubmit":
+            with open(path, encoding="utf-8") as fh:
+                if fh.read().split()[:1] != [data.get("session_id")]:
+                    return
+        os.remove(path)
+    except (config.ConfigError, OSError, KeyError):     # no file (none pending), no config: nothing to stand down
+        return
 
 
 def compacted(data):

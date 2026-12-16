@@ -164,7 +164,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 **Sessions**
 
 - **Start, finish, restart** (`agents.sh`, `agents-morning.sh`, `finish_hook.py`): each role in its own tmux or WezTerm
-  pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started.
+  pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started. One
+  close per pane: a prompt or a second closing sentence within the close's pause stands it down
+  (`<state_dir>/closing/<pane>`, in the project's git-ignored state folder).
 - **Roles on call**: a role started by its work and finished when idle, by a fixed cap or the smaller of the cap and
   a percentile of its own idle waits. Nothing keeps an idle role up: the guard refuses a keep-alive.
 - **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a

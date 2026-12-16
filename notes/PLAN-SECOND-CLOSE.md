@@ -84,12 +84,9 @@ THE REVIEW: mishmeret-verifier's #1125 on e4682d7, READY ONCE REVISED - LOW 1 (t
 session's close replacing the base's: 31 such closes in the first project's next.log, none inside a base pause) is the
 architect's condition 1, taken above; NOTE 1, the line above; NOTE 2, the measure at the build.
 
-THE MEASURE, not yet run (the build's first step, its test RED on main before any change): the girsa-builder
-sequence replayed behind the stub tmux of
-tests/test_sessions.py's `--next` test:
-- On main: two closes, the second typing /clear into the new session (RED).
-- With 1-3: the first stands down, one start (GREEN).
-- The ring as a UserPromptSubmit through board_hook.py, the start as a SessionStart.
+THE MEASURE, run at the build's first step (see "## The build"): the girsa-builder sequence replayed behind the stub
+tmux of tests/test_sessions.py's `--next` test, the real Stop hook and board_hook run as Claude Code runs them, the
+stub `sleep` as the clock.
 
 ## Files
 
@@ -120,3 +117,22 @@ tests/test_sessions.py's `--next` test:
 - THE WRITER MAKES ITS FOLDER (mishmeret-architect, #1134): finish_hook makes `<state_dir>/closing/` before its first
   write, and a failed write is said in next.log; no test fixture makes the folder first.
 - Where the folder is, said in README or REFERENCE (#1139 NOTE 1; the plan's line says it since b4fd60b).
+
+## The build
+
+- THE MEASURE ON MAIN (c37e73b8's code, the test written first): the girsa-builder sequence - a closing sentence, at
+  the 6-second pause's third second a ring (board_hook, UserPromptSubmit) and a second closing sentence (finish_hook,
+  Stop) - typed `/clear` and `/exit` twice, the second close's line "... not started a second time": RED, as on the
+  record. With the build: the first close stands down, one `/clear`, one start.
+- THE TESTS: tests/test_sessions.py - the sequence's five cases (a ring and a second closing sentence; a ring alone; a
+  start in its pane; a second session's close in its own pane, %4; a ring at the pause's last second, which only the
+  read before /clear catches); the ring alone stands the close down at the third second, not at the pause's end; the
+  first close leaves the second's file. The Stop hook: the file whole with a fresh token each time, the folder made
+  by the hook (none before it), MM_CLOSE_TOKEN handed over, a pane name that is no plain word refused, a failed write
+  said and no close started. tests/test_board.py - board_hook's removal by session and by pane; a subagent's event
+  and another session's prompt leave it.
+- The girsa-operator sequence is the same events as girsa-builder's (a ring in the pause, a second closing sentence);
+  one test holds both.
+- A close started with no token (by hand) acts as before: the --next test's thirteen cases run unchanged.
+- THE MUTATIONS, notes/second-close/mutations.json: 15 rows (finish_hook 6, agents.sh 5, board_hook 4), 15 RED on a
+  snapshot; the manifest's entry (Board #80 A).

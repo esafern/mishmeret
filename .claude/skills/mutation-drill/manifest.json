@@ -926,5 +926,16 @@
    "mishmeret/pi_guard.ts": ["tests/test_pi_role.py", "-k", "steers_the_brief"]
   },
   "how": "recorded: notes/PLAN-BRIEF-HOOK.md's run (-- the three files, -k \"hands_the_role_its_brief or over_the_compaction or steers_the_brief\" -q -x); the pi rows need pi"
+ },
+ {
+  "file": "notes/second-close/mutations.json",
+  "default": "mishmeret/finish_hook.py",
+  "selection": {
+   "mishmeret/finish_hook.py": ["tests/test_sessions.py", "-k", "ring_inside_a_finish_pause or close_file_whole"],
+   "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "ring_inside_a_finish_pause or clears_exits_and_starts"],
+   "mishmeret/board_hook.py": ["tests/test_sessions.py", "tests/test_board.py", "-k",
+                               "ring_inside_a_finish_pause or takes_the_panes_close_away"]
+  },
+  "how": "recorded: notes/PLAN-SECOND-CLOSE.md's run (-- tests/test_sessions.py tests/test_board.py -k \"ring_inside_a_finish_pause or close_file_whole or takes_the_panes_close_away or clears_exits_and_starts\" -q -x)"
  }
 ]

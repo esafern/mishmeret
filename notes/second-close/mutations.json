@@ -1,0 +1,17 @@
+[
+ ["s1 the close not handed its token", "                     env=dict(os.environ, MM_CLOSE_TOKEN=token),\n", "                     env=dict(os.environ),\n", "mishmeret/finish_hook.py"],
+ ["s2 the file never renamed into place", "    os.replace(part, path)\n", "\n", "mishmeret/finish_hook.py"],
+ ["s3 the folder not made by the hook", "        raise OSError(f\"no close file for pane {pane!r}\")\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n", "        raise OSError(f\"no close file for pane {pane!r}\")\n", "mishmeret/finish_hook.py"],
+ ["s4 one token for every close", "    token = uuid.uuid4().hex\n", "    token = \"a\" * 32\n", "mishmeret/finish_hook.py"],
+ ["s5 a failed write not said", "        _logged(role, f\"its close file could not be written", "        (role, f\"its close file could not be written", "mishmeret/finish_hook.py"],
+ ["s6 any pane name taken", " or not re.fullmatch(r\"[\\w%.-]+\", pane or \"\"):", " or not pane:", "mishmeret/finish_hook.py"],
+ ["s7 the pause reads no close file", "    own_close || stood_down\n    if [ -z \"$pi\" ]; then", "    if [ -z \"$pi\" ]; then", "mishmeret/agents.sh"],
+ ["s8 no last read before /clear", "  own_close || stood_down                          # the last read", "  :                          # the last read", "mishmeret/agents.sh"],
+ ["s9 any line taken as its own", "    [ \"${line##* }\" = \"$MM_CLOSE_TOKEN\" ]", "    [ -n \"$line\" ]", "mishmeret/agents.sh"],
+ ["s10 a close with no token stands down", "    [ -n \"${MM_CLOSE_TOKEN:-}\" ] || return 0", "    [ -n \"${MM_CLOSE_TOKEN:-}\" ] || return 1", "mishmeret/agents.sh"],
+ ["s11 a close standing down removes the file", "  stood_down() { say", "  stood_down() { rm -f \"$MM_STATE_DIR/closing/$pane\"; say", "mishmeret/agents.sh"],
+ ["s12 any session's prompt takes the close", "                if fh.read().split()[:1] != [data.get(\"session_id\")]:", "                if False:", "mishmeret/board_hook.py"],
+ ["s13 a subagent's event takes the close", "    if data.get(\"agent_id\"):\n        return\n    try:\n        path = finish_hook", "    try:\n        path = finish_hook", "mishmeret/board_hook.py"],
+ ["s14 no prompt or start takes the close", "        stand_down_close(data, event)", "        pass", "mishmeret/board_hook.py"],
+ ["s15 a start does not take the close", "    if event in (\"UserPromptSubmit\", \"SessionStart\"):\n        stand_down_close", "    if event in (\"UserPromptSubmit\",):\n        stand_down_close", "mishmeret/board_hook.py"]
+]
