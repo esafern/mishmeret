@@ -127,3 +127,70 @@ its readers are. The rest are copies.
 The parts that touch Girsa are its own roles' to do: girsa-builder's general rules moved to the core or LANES.md, the
 lessons copy replaced by a pointer, .gemini/rules retired. This file does not count the case. It names the costs: the
 upkeep, the drift measured above, and the compactions that hand back a cut brief.
+
+## Since: Norm, a small project (the reviewer, 2026-12-18 00:20)
+
+The reviewer: "consider also that norm is a small proj, should mostly rely on mish for briefs, and small proj-specific
+pieces, it should not need its own extensive custom brief". Read in Norm's main clone, at its pin 943c99a. sections.py is kept in scripts-2026-12-17.md.
+
+WHAT NORM HAS. It has two roles: norm-operator (Claude Code) and norm-builder (pi). Their briefs are
+docs/notes/BRIEF-norm-operator.md (8,538 bytes) and BRIEF-norm-builder.md (10,276 bytes), larger than any of
+Mishmeret's four (5.5-7.1 KB). Its config has no `land` and no `start_reads`. So no land.py: the builder sends a
+merge request and the operator merges by hand with `git merge --ff-only`. Nothing finds its briefs either, and its pin
+predates the brief hook (c37e73b). setup_project.py writes each role an agent file of three lines (AGENT,
+setup_project.py:64) and no brief. Every project writes its briefs from nothing.
+
+NORM'S BRIEFS ARE A THIRD WORDING OF MISHMERET'S MECHANISM. 2% of the operator brief's 8-word runs and 0% of the
+builder's appear in Mishmeret's briefs, shipped skills, README, REFERENCE or LESSONS. They are written fresh, but by
+my reading of each section, most of what they say is Mishmeret's:
+- how a role is started (agents.sh, pi's line, the presence file, the watch);
+- the Board's commands and its ring;
+- the pin move's steps, which the shipped mishmeret-push-and-pin skill already holds, and the operator links it;
+- pushes only on the reviewer's word;
+- the rules every role keeps: no names in a public repository, a count copied from the screen, a message that stands
+  on its own, no `git stash`, "Waiting on you", a state file of 6,000 bytes with its closing line;
+- a merge-request procedure that stands in for land.py.
+
+What is Norm's own:
+- the project and its outputs (a library, a CLI, a REST API, a demo);
+- its suites, `benchmark.py --strict` and the eval, and polite Sefaria traffic;
+- its tags (docs/RELEASING.md) and `next-work`, frozen;
+- the deploys that are not the roles';
+- `private/` and the blog repository;
+- its start reads.
+
+By section that is about a fifth of the two briefs. This is a reading, not a count.
+
+TWO COPIES IN NORM'S BUILDER BRIEF GO STALE AT EACH PIN MOVE. The brief holds pi_start.py's whole start line, with the
+pin's path in it. It says so itself: "when the pin moves, they change here and in `.claude/agents/norm-builder.md`
+(check against `pi_start.py`)". It also keeps a changelog of the guard ("Since b330abc it also refuses ... Since 943c99a
+it also refuses ..."). The guard says why when it refuses, and README and REFERENCE say what it does. Both are THE
+SECOND COPY OF THE TRUTH, by design.
+
+WHAT THIS CHANGES IN THE RECOMMENDATION. Layer 1 holds more than shared rules. For a small project it holds almost
+the whole brief.
+
+1. A SHIPPED BRIEF FOR EACH KIND OF ROLE: operator, builder, verifier, architect. Each is read from the pin, and is
+   written against the config, never copied from it. The role's name, worktree, runner and operator are read from the
+   config. The start line is whatever pi_start.py or agents.sh prints, and no brief holds a copy. The procedures stay
+   in the shipped skills, and the brief names them.
+2. THE PROJECT'S PARTICULARS IN ONE SHORT FILE: what the project is, its checks, its tags, what is off limits, its
+   start reads. For Norm that is the fifth listed above, about 2-4 KB for both roles together. A project with more of
+   its own (Girsa) keeps its LANES.md and START_HERE.md as that layer.
+3. A ROLE'S OWN FILE ONLY WHERE A ROLE IN THAT PROJECT DIFFERS from its kind, such as Girsa's UI steward. Norm would
+   need none.
+
+TWO OF NORM'S CHOICES DECIDE HOW SHORT ITS PART CAN BE, and both are the reviewer's.
+- Landing through land.py: the merge-request procedure (by section, about 3-5 KB of the two briefs; a reading) would become the shipped
+  landing skill.
+- `start_reads` in its config: the brief hook would hand its briefs back after a compaction, once its pin passes
+  c37e73b.
+
+THE ORDER. Mishmeret is the first user. Its four briefs' copied block becomes the shipped core, and setup_project.py
+names the core in each agent file it writes. Then Norm moves its pin and replaces its two briefs with a particulars
+file. Girsa moves last, its LANES.md becoming its particulars.
+
+THE CASE STANDS AS ABOVE. No miss is counted. The costs are measured: four edits per rule in Mishmeret, a third
+wording in Norm, two copies in Norm's builder brief that go stale at each pin move, and briefs past the hook's cap in
+Girsa. The reviewer has now set the direction. The plan comes after the interview the reviewer asked for on 12-17
+(the rule in #1283).

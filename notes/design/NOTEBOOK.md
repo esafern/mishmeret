@@ -495,7 +495,10 @@ At start read section 1 alone; the rest by section, on demand.
   against ours: Girsa factors what every role keeps into LANES.md, START_HERE.md and WRITING.md (its briefs repeat
   5-13% of each other; ours 32-45%). Splits that do not help: girsa-builder's L-rules holding every role's rules,
   Girsa's copied LESSONS.md, .gemini/rules, CLAUDE.md's own start step; ours, the copied block. Three layers: a
-  shipped core, the project's shared file, the role's brief.
+  shipped core, the project's shared file, the role's brief. Since (12-18 00:20), Norm: its two briefs (8.5 and
+  10.3 KB) are a third wording of Mishmeret's mechanism, about a fifth its own; a shipped brief per kind of role,
+  read against the config, and one short particulars file. Land.py and start_reads are the reviewer's choices for
+  it. The plan after the interview.
 - notes/design/script-and-cd-2026-12-17.md - mishmeret-builder's #1282, #103's plan (bad6649), questions 1-3:
   1. a sourced script cut as a library through _called: yes (its cost a quoted call, named). 2. STDIN_SHELL and
   PIPED_TO_SHELL read PREFIX in this piece (the piece's `builtin` would otherwise split the lists). 3. `builtin` is
