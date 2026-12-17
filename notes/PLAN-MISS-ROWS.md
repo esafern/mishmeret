@@ -10,32 +10,47 @@ whether misses rise with a session's compactions (the architect's "Since: compac
 
 ON THE RECORD (2026-12-17, Mishmeret's Board and logs): the Board holds 830 `refusal` rows - each a miss the guard
 caught, counted per role in its corner - and no row for any other miss. The logs carry them as prose: "correct(ed|ion)"
-27 times in the architect's log, 22 in the operator's, 11 in the verifier's, 20 in the builder's (notes/LOG.md), and
-"my slip", "my miss", "the miss is mine", "mistake" 4, 4, 3 and 27 times - a grep, not a count of misses: some name
-another's, some none.
+29 times in the architect's log (any case; the verifier's NIT 1), 22 in the operator's, 11 in the verifier's, 20
+in the builder's (notes/LOG.md), and "my slip", "my miss", "the miss is mine", "mistake" 4, 4, 3 and 27 times - a
+grep, not a count of misses: some name another's, some none.
 
 ## The design (the architect's, made concrete)
 
 1. THE COMMAND: `board.py miss --role WRITER [--of ROLE] [--reviewers] [--at WHEN] --rule NAME --text-file F`.
-   `--role` is always the writer: the guard's [land-role] refuses a board.py command naming another role as
-   `--role`, so the architect's `--role ROLE --by verifier` could not be typed by the verifier. `--of` names the role
-   that missed (the writer by default); the row's `by` is "self" when they are one, else the writer's role, or
-   "reviewer" with `--reviewers` (the operator's, for the reviewer's catches). THE MISS'S MOMENT (the architect's
-   condition, #1261: a catch comes after the miss, often in a later session, so the live session is the wrong one):
-   `--at` a commit, a Board message `#N` or an ISO time from a record, resolved to a time; the row's own time when a
-   role writes of itself and gives none; REQUIRED when writing of another. The row: `{"type": "miss", "ts", "at",
-   "role": the missing role, "rule", "by", "writer", "text"}` beside the refusal rows - no session in the row: the
-   report finds it from `at` (4). The text: what was missed, in one or two sentences - the record stays outside
-   every repository (board.jsonl in the Board's folder), as a message's does.
+   `--role` is the writer, ENFORCED BY THIS PIECE (the verifier's MEDIUM 1: today nothing would - [land-role] reads
+   `send` and `ask` alone, role_guard.py:1841, and board.py's as_self only its AS_ROLE verbs, board.py:1305; a
+   `board.py miss --role <another>` would pass both): `miss` joins AS_ROLE (a session naming another `--role` is
+   refused by board.py), and [land-role] reads `miss` beside `send` and `ask`, so `env -u` does not open it - a row
+   about a role's conduct is written only as oneself, as a verdict is. Its cost: the record holds no `miss` command
+   (the verifier's probe), so none refused that ran before. `--of` names the role that missed (the writer by
+   default), a role of the config or its second session `ROLE-<n>` (REFERENCE, A SECOND SESSION; the verifier's LOW
+   2); the row's `by` is "self" when they are one, else the writer's role, or "reviewer" with `--reviewers` (the
+   operator's, for the reviewer's catches). THE MISS'S MOMENT (the architect's condition, #1261: a catch comes after
+   the miss, often in a later session, so the live session is the wrong one): `--at` a commit, a Board message `#N`
+   of this project's Board or an ISO time from a record, resolved to a time - a commit by its AUTHOR date (%aI; the
+   verifier's LOW 1: a rebase moves the committer date and keeps the author's - B's build commit, authored 10:51:50,
+   was committed 12:10:24 as e5dbe99 and 13:41:37 as 3206da9); another project's `#N` is out of scope, its time
+   given instead. The row's own time when a role writes of itself and gives none; REQUIRED when writing of another.
+   The row: `{"type": "miss", "ts", "at", "role": the missing role, "rule", "by", "writer", "text"}` beside the
+   refusal rows - no session in the row: the report finds it from `at` (4). The text: what was missed, in one or
+   two sentences - the record stays outside every repository (board.jsonl in the Board's folder), as a message's
+   does.
 2. THE RULE LIST (#1261 Q1), read from the files at the call, never typed in code: LESSONS.md's 55 names; the review
-   skill's ids R1-R64; `BRIEF <HEAD>` of the missing role's own brief (the config's start_reads.briefs; 16 heads
-   across the four briefs - sections, not rules: coarse, and said so; finer keys are item 4's); and `none`. Of 107
+   skill's ids R1-R64; `BRIEF <HEAD>` of the missing role's own brief (the config's start_reads.briefs - sections, not
+   rules: coarse, and said so; finer keys are item 4's); and `none`. THE HEADS' PARSE (the verifier's LOW 3; the
+   architect's #1272): a line's or a bullet's run of capitals ending in `:`, an optional parenthesized source before
+   the colon, `^(?:- )?([A-Z][A-Z0-9' ,()/-]{3,}[A-Z)])(?: \([^)]*\))?:` with re.M - on today's briefs the
+   architect's 8, the builder's 5, the operator's 8, the verifier's 9 (THE CASE FIRST among the architect's; run
+   here). Runs that end in no colon (ROLE-N, READY ONCE REVISED, SKILL) are no heads; a head inside a line (the
+   builder's "SENDING (#124, #125; ...):") is not read, a limit. Of 107
    bullets in the four logs naming a slip, a mistake or a correction (the architect's grep), 79 cite no rule: refusing
    a keyless row forces a guess, and `none` rows show item 4 the rules to write. `--rule` off the list is refused, the
    nearest names printed. ITS REACH'S TEST: every rule name the shipped text cites - a LESSONS-shaped name in the
    briefs, skills, README and REFERENCE, an `R<n>` in a skill or a brief - resolves to a key; a case of each shape
-   shows it can fail (a renamed lesson, a dropped R-id). A named limit: a project's own lessons file is not in its
-   config.
+   shows it can fail (a renamed lesson, a dropped R-id). A named limit: a project's own lessons file, or its own
+   numbered rules, are in no config - "rule 45", cited in the verifier's brief and agent file and three times in
+   guard-measure's SKILL.md, is the first project's numbered rule and neither shape the test reads (the verifier's
+   NOTE 1; the architect's #1272).
 3. THE CORNER (girsa-ui-steward's answer, #1259): ONE item in the corner's head, the refused line's quiet look - "3
    refused, 1 missed today"; "1 missed today" when nothing was refused; as now when nothing was missed; shown only
    when today's count is above 0. No color, no pill, no bold. Its hover: the refused line's words, then "Missed: 1
@@ -52,11 +67,16 @@ another's, some none.
    timeline from the rows it reads - each compaction's time, each counted call's time and model, as epochs (the
    transcript's UTC against the Board's offset). One function answers a role's model and compactions at moment T:
    the session is the missing role's transcript whose timeline spans T (`role_usage._sessions()`, the timeline's
-   first and last times), else "session unknown" and "model unknown", never guessed. The day sums and their tests
+   first and last times) - its transcripts and its second sessions' (`ROLE-<n>`, whose agent-name `_parse` takes as
+   its role: LOW 2) - else "session unknown" and "model unknown", never guessed; two spanning T, "ambiguous", never
+   one picked. The day sums and their tests
    are unchanged. It says its rows are self-reported where `by` is self (THE SAMPLE THAT SELECTED ITSELF).
-5. WHO WRITES A ROW (the architect's): the role, at its own correction; the verifier, beside an escape row (R61); the
-   operator, for the reviewer's catches (`--reviewers`). Each role's brief gains one line naming the command; the
-   briefs are the operator's to change (a REQUEST at the landing).
+5. WHO WRITES A ROW (the architect's): the role, at its own correction; the verifier, beside an escape row (R7,
+   R61); the operator, for the reviewer's catches (`--reviewers`). AN ESCAPE'S RECORD IS notes/reviews/ESCAPES.md
+   (the verifier's NOTE 2, R5): its row stays the record of what escaped, which stage and which test; the miss row
+   is only the count by rule, role and model, its text naming the ESCAPES row's date and `what`, its `--at` the
+   verdict that let the fault through (that READY TO LAND's `#N`), not the fix. Each role's brief gains one line
+   naming the command; the briefs are the operator's to change (a REQUEST at the landing).
 
 THE PROTOTYPE (this session's own transcript, 10.8 MB): one model on 1,236 assistant rows (claude-opus-5-5) and one
 compaction, its time on its `compact_boundary` row - so a miss's model and its compactions before it are one read of
@@ -65,25 +85,32 @@ the model or the compactions at a miss's moment - so it keeps a timeline too (de
 
 ## Files
 
-mishmeret/board.py (the command, the row, MISS_RULES, the counts, the report), mishmeret/board_server.py (the corner's
-item and its hover; the head's wrap), mishmeret/role_usage.py (Question 2), tests/test_board.py, docs/REFERENCE.md,
-README.md; the briefs' line by REQUEST to the operator.
+mishmeret/board.py (the command, the row, AS_ROLE, the rule list, the counts, the report), mishmeret/role_guard.py
+([land-role] reads `miss`), mishmeret/board_server.py (the corner's item and its hover; the head's wrap),
+mishmeret/role_usage.py (the timeline), tests/test_board.py, tests/test_guard.py, tests/test_role_usage.py,
+docs/REFERENCE.md, README.md; the briefs' line by REQUEST to the operator.
 
 ## Tests
 
 - A miss row written with its fields: of itself (`by` self, `at` the row's time or the given one), of another (`by`
   the writer; without `--at` refused), `--reviewers` (the operator's alone; refused to another role); `--at` a
-  commit, a `#N` and a time each resolved; `--of` a name that is no role refused; `--rule` off the list refused with
+  commit (by its author date: a rebased commit, its committer date later, resolves to the author's), a `#N` and a
+  time each resolved; `--of` a name that is no role refused, `--of ROLE-2` taken; `--rule` off the list refused with
   the nearest names; the text from the file.
+- `--role` the writer (MEDIUM 1): `miss` in AS_ROLE - a session naming another `--role` refused by board.py; and
+  through role_guard's main(), `board.py miss --role <another>` refused [land-role], with `env -u` too, `--role` its
+  own let through.
 - The list: LESSONS.md's names, R1-R64, the missing role's `BRIEF <HEAD>`s and `none` read; a name added to
-  LESSONS.md is on the list without a code change. The reach's test, and its two cases that fail it.
+  LESSONS.md is on the list without a code change. The heads' parse on both projects' briefs, the keys pinned, and
+  ROLE-N, READY ONCE REVISED and SKILL its failing cases (LOW 3). The reach's test, and its two cases that fail it.
 - The counts: today's and the 7 days', the catcher, the rule missed most; a role with none absent.
 - The corner (the page's browser tests, both sizes): "3 refused, 1 missed today", "1 missed today", the line as now
   with no miss; the hover's second line; at 1229 wide the head wraps and neither the open pill nor the age is cut.
 - The report: model and compactions joined from a placeholder transcript of each runner (Claude Code's records, pi's
   entries) by `at`; the architect's case - two sessions of one role on two models, a miss written in the second
   about a moment in the first, reported with the first's model and compactions; a moment in neither, "session
-  unknown"; the day sums' tests unchanged.
+  unknown"; a second session's transcript (`ROLE-2`) found as the role's; two transcripts spanning the moment,
+  "ambiguous"; the day sums' tests unchanged.
 - Each rule red with it taken out (guard-measure's mutate.py, its row naming board.py).
 
 ## What it cannot do
@@ -106,3 +133,13 @@ of a project runs one model no comparison is possible.
    7 days', the catchers and the rule missed most - or another place on the page? ANSWERED (#1259; its shots at both
    sizes kept in the first project's ui scratch): one item, "3 refused, 1 missed today" - two spans cut the head at
    1229 wide; and the head made to wrap (design 3, 3b).
+
+## The review
+
+mishmeret-verifier's #1269 on 0c797be: READY ONCE REVISED (notes/reviews/miss-rows-2026-12-17.md) - MEDIUM 1, LOWs
+1-3, NOTEs 1-2, NIT 1; mishmeret-architect took LOWs 1-3 and read NOTE 1 (#1272; notes/design/miss-rows-2026-12-17.md,
+"## Since", 0e0c5ab). Each taken: MEDIUM 1 in design 1, Files and Tests (`miss` in AS_ROLE, and [land-role] reads it
+- my choice, said); LOW 1 in design 1 and Tests (the author date; another project's `#N` out of scope); LOW 2 in
+design 1, 4 and Tests (`ROLE-<n>`, "ambiguous"); LOW 3 in design 2 and Tests (the parse named, run, its failing
+cases); NOTE 1 in design 2 (the limit); NOTE 2 in design 5 (ESCAPES.md the record, the row's `--at` the verdict);
+NIT 1 in The case (29).
