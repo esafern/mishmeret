@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V307.** 2026-12-17 - the evening finish. Inbox 0 open; no background task. beabc29 not landed, the architect's
+  #104 Q1-2 not answered: notes/reviews/guard-timeout-2026-12-17.md stays untracked (R57). The probes later checks
+  re-run copied to `.night/verifier-keep/` sc/, gt/, mr/ (`cmp` equal); the scratchpad deleted (ia/'s private
+  extracts first). A lesson from V306, for my next plan review: a probe's body must be refused only in the wrong
+  folder, or a cd's place cannot show; and a sweep of new heads probes their quoted forms too.
+
 - **V306.** 2026-12-17 - #1296: the architect's answer on #103's plan (9bb1698) folded into
   notes/reviews/script-and-cd-2026-12-17.md after my read. Q1, Q2 agree. Q3 corrects my read: NAMES (the mask's
   give-back) lacks `builtin`, `source` and `.`, so quoted heads are let through; I probed no quoted form. A, which my
