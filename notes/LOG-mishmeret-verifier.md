@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V314.** 2026-12-18 - the operator's #1314 (the reviewer saw the stall): the builder's corner waited on me for
+  #1275, #1296 and #1311, plan revisions I had marked done with no word. My slip: a revision gets an answer the same
+  turn. Sent #1316: no verdict follows a revision; each read once at its build's check (7's against
+  miss-rows-2026-12-17.md, #103's against script-and-cd-2026-12-17.md, #104's against guard-timeout-2026-12-17.md,
+  each with the architect's conditions); build each in its turn. A second slip the guard caught: an in-place `sed`
+  on my state file, refused [in-place]; changed through the Edit tool, as the brief says.
+
 - **V313.** 2026-12-18 - the --tests piece LANDED as checked: f5418f2..15a2e06, its four commits' patch-ids equal in
   order to 70344f2, 1c99571, 6d11631 and 0c24b06 (5a7ee467 the build's). My V312 notes waited out the builder's hold
   and landed 15a2e065..2090283e.
