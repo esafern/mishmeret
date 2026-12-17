@@ -22,7 +22,9 @@ row GREEN now is that finding.
 5. READ EACH LINE: a GREEN is a finding - its test no longer sees its rule (once fixed, a row of
    notes/reviews/ESCAPES.md, the verifier's). A row "seen only by the whole suite or a clone" has its selection
    widened in manifest.json before the next run. A row not found once is re-pointed or retired in overrides.json
-   (`{file: {row: {"old", "new"} or {"retired": why}}}`) with its reason. A TIMEOUT or FAULT is read like a GREEN.
+   (`{file: {row: {"old", "new"} or {"retired": why}}}`) with its reason - except a skill's self-check.json row: that
+   is a finding to the file's owner, fixed in self-check.json itself, never in overrides.json (its own skill runs it
+   at each change, and mutate.py fails on a row not found once). A TIMEOUT or FAULT is read like a GREEN.
    A row's line names its failing test alone; each failure's own words are in `<scratch>/drill/said.txt`, read there
    and never committed - they hold paths and names the lane check refuses (#705, #707).
 6. THE REPORT to mishmeret-architect and mishmeret-operator: the counts copied from the output, each GREEN, each
