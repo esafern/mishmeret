@@ -15,7 +15,7 @@ bash push.sh`, `env -u TMUX bash push.sh`, `nohup bash push.sh`, `timeout 5 bash
 push.sh`, `2>&1 nohup bash push.sh`, `python3 .claude/check.py -- bash push.sh`, `python3 .claude/check.py -n 5 --
 ./push.sh` (15 of 17 wrapped forms); `nohup bash kill.sh` and `X=1 bash kill.sh` REFUSED [tmux-live]. As the operator in
 the main tree: `pytest; bash commit.sh` REFUSED [through-land], `bash check.sh` REFUSED [piped-check]; let through the
-same behind `X=1`, `nohup` and check.py's `--` (5 forms).
+same behind `X=1`, `nohup` and check.py's `--` (6 forms, two scripts behind three prefixes - the verifier's NIT 1).
 
 THE RECORD (extract.py over both projects' Claude Code and pi transcripts, 2026-12-17): Mishmeret 30,427 distinct
 commands, the first project 245,730. Run a script behind a prefix that main's SCRIPT does not read: 64 and 1,517
@@ -30,14 +30,34 @@ daily use and no rule reads those scripts; no recorded command is known to have 
    (`(?![A-Za-z_]\w*=)`): with PREFIX, the pattern otherwise backtracks into the last assignment and reads
    `MISHMERET_AS=agents.sh` as a script (9 commands on the record, 4 and 5, each a role variable's value: the
    counts 68 and 1,522 without the lookahead).
-2. THE ENUMERATION (#938 condition 2): every pattern built on BOUNDARY reads PREFIX or is named in a list of those
-   that need not, with why (CD, KEYWORD_CD: no wrapper runs a builtin; SOURCE likewise), and a test reads
-   role_guard.py's patterns and fails on one in neither list.
-3. README's Limits loses the sentence on `nohup bash push.sh`; REFERENCE.md says what is read.
+2. THE ENUMERATION (#938 condition 2): every pattern built on BOUNDARY reads PREFIX or is named in a list beside
+   PREFIX_READERS, each with its true reason; the test that holds PREFIX_READERS to the file
+   (test_prefix_readers_lists_every_pattern_that_compiles_prefix) also reads every pattern built on BOUNDARY and fails
+   on one in neither list. Named, not reading PREFIX (the verifier's MEDIUM 1, LOWs 2-3):
+   - CD and KEYWORD_CD: NOT because no wrapper runs a builtin - an assignment, a redirection, `command` or `builtin`
+     before cd still moves the shell (bash 3.2 and sh, all five; zsh, all but `command cd`), and neither reads them:
+     `X=1 cd <main> && git reset --hard` passes the hook where `cd <main> && git reset --hard` is refused
+     [main-tree]. Reading cd behind the whole PREFIX would be wrong the other way (`nohup cd`, `env cd` move
+     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #101), named in "What
+     it still cannot read" and README's Limits.
+   - SOURCE: it reads what a script's body sources, never what a command sources; no rule reads a file a command
+     sources, bare or behind anything (`source push.sh`, `. ./push.sh` let through). On the record: Mishmeret 0, the
+     first project 1,238, 1,205 of them a venv's activate. Named in "What it still cannot read" and Limits.
+   - STDIN_SHELL and PIPED_TO_SHELL are not on BOUNDARY and read their own list (assignments, env, exec, command),
+     not PREFIX: `nohup bash <<'EOF'` holding a push is let through, and behind timeout, sudo, time, nice, check.py's
+     `--`, and `| nohup bash`. None on either record. Named in the list and in "What it still cannot read"; not
+     folded into this piece, so its rule 45 stays SCRIPT's alone.
+3. README's Limits loses the sentence on `nohup bash push.sh` and gains the three above; REFERENCE.md says what is
+   read.
+4. ONE READER, NOT DONE HERE (the verifier's NOTE 1): after item 1, SCRIPT and TMUX_SCRIPT differ only in their
+   groups, the lookahead and TMUX_PREFIX. Main refuses `bash -n push.sh` [push] (bash's -n reads and does not run);
+   the prototype also refuses `nohup bash -n push.sh`, the same old false refusal behind a wrapper. Kept as it is,
+   named in "What it still cannot read"; merging the two is a later touch.
 
 ## Measure
 
-THE PROTOTYPE (item 1 on a copy of main 4213100): every form of the case REFUSED with its bare form's tag (26 of 26).
+THE PROTOTYPE (item 1 on a copy of main 4213100): every form of the case REFUSED with its bare form's tag (my 26 cases,
+26 refused; the verifier's re-run, 27 of 27).
 RULE 45 ON THE PROTOTYPE (decide.py `each`, the commands holding `.sh`, which alone SCRIPT can match): Mishmeret
 "judged 2105: newly refused 0, newly let through 0, faults 0". The first project's: "judged 15815: newly refused 5,
 newly let through 0, faults 0". Each of the 5 is a script behind `env -u NAME` or an assignment, now read, refused as
@@ -62,4 +82,14 @@ mishmeret/role_guard.py, tests/test_guard.py, README.md, docs/REFERENCE.md.
 ## What it still cannot read
 
 A script named by a variable (`bash "$S"`), run by an interpreter other than bash, sh or zsh, or more than one level
-deep; and a script a command writes in the same call is read as the file on disk is when judged.
+deep; and a script a command writes in the same call is read as the file on disk is when judged. A cd behind an
+assignment, a redirection, `command` or `builtin` (MEDIUM 1, the reviewer's turn). A file a command sources (LOW 2).
+A shell fed a heredoc or a pipe behind a wrapper (LOW 3). `bash -n` read as running its script (NOTE 1).
+
+## The review
+
+mishmeret-verifier's #1225 on f2aa1c3: READY ONCE REVISED (notes/reviews/script-behind-wrapper-2026-12-17.md). Its
+re-run: the record now 30,730 and 246,236 triples, 64 and 1,522 of the form; the prototype 27 of 27; rule 45 "judged
+2158 ... newly refused 0" and "judged 15870: newly refused 5", the same five. Question 1: the `.sh` filter is sound
+(SCRIPT matches none of the 28,572 and 230,366 commands without `.sh`). Each finding taken: NIT 1 in the case,
+MEDIUM 1 and LOWs 2-3 in item 2, NOTE 1 as item 4. mishmeret-architect's read (#1221) was in progress.
