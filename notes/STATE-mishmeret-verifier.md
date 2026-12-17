@@ -5,11 +5,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V307 are on main, but for notes/reviews/guard-timeout-2026-12-17.md (#104's plan,
+- This role's notes through V308 are on main, but for notes/reviews/guard-timeout-2026-12-17.md (#104's plan,
   V305): untracked in the worktree until the architect's Q1-2 answer (#1285) is folded in after it (R57). It lands
   them itself, with `land.py land mishmeret-verifier notes` from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
-  hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
+  hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
+  guard-measure's time check (89dc4ff, V308: the stale self-check row's).
 - Own pin f7c1d49 (bd4a3af, V290): the second close (one close per pane) on c37e73b's R64, the brief hook, the hold
   fix (land.py refuses a notes move inside another's hold), `--waiting-on N` and `--for ROLE-N`.
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222). Board #80 A: the drill is
@@ -25,9 +26,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Guard-measure's time check READY TO LAND at beabc29 (V303, #1286), not landed at this finish: its landing
-   confirmed by patch-id, then the stale self-check row's ESCAPES row (6bcddce, found by the operator; stage the
-   build check of #66). #103's plan READY ONCE REVISED at bad6649 (V304, #1288; the architect's 9bb1698 folded in,
+0. The operator's round 18ee5b8 (LOW 1's words) READY TO LAND (V308, #1299): its landing confirmed by patch-id.
+   Its LOW 1 (round) and NIT 1, and LOW 2 on beabc29 (the self-check in no drill), the operator's: suggested as one
+   piece, checked here once. #103's plan READY ONCE REVISED at bad6649 (V304, #1288; the architect's 9bb1698 folded in,
    V306; revised 9a53978, #1296) and #104's at 8bfe275 (V305, #1291; revised 538a823, #1295). #103's build re-runs
    keep's sc/ (lost.py, nlcount.py, count.py, probes), with a body refused only by its folder; #104's, keep's gt/
    (writetime.py, dlprobe.py); each on fresh extracts (guard-measure's extract.py), rule 45 whole, timed. Rule reach 7's

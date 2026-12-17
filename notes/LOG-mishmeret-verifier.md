@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V308.** 2026-12-17 - #1298, the operator's round on my #1286 at 18ee5b8 (LOW 1's words; rules.py's comment and
+  SKILL.md, the syntax tree unchanged): READY TO LAND (#1299, typed). Gate "421 passed"; self-check 21 RED (by the config's
+  python: python3 has no pytest, BASELINE EXIT 1 first). LOW 1 (round): the new clause "a time ahead of the clock it
+  never refuses in a replay" false - decide.py refuses a constructed command dated today with a later time
+  [time-ahead]; 3 and 118 recorded commands were ahead when written (ahead.py), 0 and 0 at 22:46. NIT 1 the counts
+  undated, NIT 2 the message's "since beabc29" (since 51bd82b). beabc29 LANDED as checked (patch-id 7d60a6c0 =
+  89dc4ff); the stale self-check row's ESCAPES row written. My slip: a background wait on a `pgrep -f` pattern, against
+  R21 - it matched its own shell; stopped (TaskStop), the gate's own notice waited on instead.
+
 - **V307.** 2026-12-17 - the evening finish. Inbox 0 open; no background task. beabc29 not landed, the architect's
   #104 Q1-2 not answered: notes/reviews/guard-timeout-2026-12-17.md stays untracked (R57). The probes later checks
   re-run copied to `.night/verifier-keep/` sc/, gt/, mr/ (`cmp` equal); the scratchpad deleted (ia/'s private

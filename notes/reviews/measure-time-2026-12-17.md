@@ -91,3 +91,51 @@ counting its comment), decide.py 0 (one line changed), tests +18; three self-che
 search of R5 tried decide.py's own memo loop (`for name in ("_checked_out", "_head")`, now extended, not copied),
 `judge()`'s existing dispatch by rule name (extended by one branch), and `role_guard._once`, the per-call memo, which
 `time_refusal` still calls on top of the run's cache. None is reinvented.
+
+LANDED as checked: beabc29 and main's 89dc4ff have one patch-id (`git patch-id --stable`: 7d60a6c0), and 89dc4ff is
+on main (`git merge-base --is-ancestor`). The stale row's escape is in notes/reviews/ESCAPES.md.
+
+## The round: 18ee5b8 (LOW 1's words), 2026-12-17
+
+mishmeret-operator's REQUEST #1298. Branch `operator-measure-words`, head 18ee5b8f380879d4a854d27124bf47139e758e42,
+one commit on 89dc4ff: rules.py (+6 -3: its comment, and LEFT_OUT's first line rewrapped) and SKILL.md (+3 -1).
+rules.py's syntax tree is the same at both commits (`ast.dump` equal), so no code changed. LOW 1 taken; NIT 1 the message's
+alone; LOW 2 not in this round (a piece of its own, put to the reviewer by the operator). Checked on copies in
+`<scratch>/rd/` (`gate/`, `mut/`, `git clone -s` at the head).
+
+THE SUITE: `land.py gate --tree <scratch>/rd/gate` gave "exit 0: 421 passed, 3 warnings in 319.23s", rc 0.
+
+THE SCRIPTS' OWN CHECK (the SKILL's line, mutate.py on `mut/`, by the config's python): "BASELINE passed", 21 rows,
+21 RED. The comment's new words hold no row's text a second time.
+
+LOW 1's [time-x] half is right: the sentences now name the class and its counts. The new clause beside it is not.
+
+## The round's findings
+
+- LOW 1 (round). rules.py:10, "a time ahead of the clock it never refuses in a replay, since the run's clock is
+  later", is false. The run's clock is later than the moment a command was written, not than the time it wrote: a
+  command that held its own day's date with a time ahead stays ahead in a replay run that day before that time.
+  decide.py at the head, on a constructed status command holding today's date and 23:59 (`date`: 22:45), wrote
+  "refused by the role guard [time-ahead]: '<today> 23:59' is later than the clock (22:45)"; the same with 22:00, and
+  with tomorrow's date at 09:00, let through. On the record (ahead.py: Claude Code's transcripts, each distinct
+  command and cwd judged by the head's `checked_texts` and `future_time_refusal` at its own record's timestamp; a
+  message file read as it stands today): 3 of Mishmeret's 29,994 and 118 of the first project's 245,898 were ahead
+  when written, each refused by a replay on its own day before its time; at 22:46 today, 0 and 0. My LOW 1 on beabc29
+  named this class ("A time of today later than the clock is refused too, if a recorded command wrote one"); the
+  clause says the opposite. SKILL.md:68 names [time-x] alone among the commands to set aside. If it is never fixed, a
+  run on a day a role wrote a time ahead judges those commands by the time check alone, on both sides, while the
+  comment says no such command exists. The fix: name it beside [time-x] (a command holding the run's date with a later
+  time, [time-ahead], alike on both sides), or drop the clause.
+- NIT 1 (round). SKILL.md:68's counts, 6 of 30,730 and 242 of 246,236, carry no date. They are this role's extracts
+  of the morning of 2026-12-17 (V303); the record grows, so a later run's [time-x] count differs from them with no
+  change to the guard. rules.py's comment dates them by "LOW 1 on beabc29". The fix: "on the extracts of 2026-12-17".
+- NIT 2 (round). The message says LEFT_OUT's first line was "123 wide since beabc29". It was 123 wide at a02a8cf too,
+  as the dict's second line, since 51bd82b (2026-12-12) (`git log -S`, awk on each commit's rules.py). rules.py:2, the
+  docstring, 123 wide since 5bccb49, stays. The message's claim only; nothing to change.
+
+## The round's verdict
+
+READY TO LAND at 18ee5b8, with LOW 1 and NITs 1-2, none of which blocks it: the decisions are the hook's, and only
+the words are wrong. Net code lines: 0 (rules.py's syntax tree unchanged). The search of R5: no code, none to search. A change
+to rules.py's comment after this head is a new patch and needs its own typed verdict; LOW 1 and NIT 1 can go into
+LOW 2's piece instead, which touches the same skill and comes here anyway.
