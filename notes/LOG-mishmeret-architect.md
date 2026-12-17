@@ -29,7 +29,12 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
     * #1227 (mishmeret-verifier, a copy of #1225), V295 READY ONCE REVISED, read after the landing: MEDIUM 1 is my
       A (its remedy: name it, the reviewer's turn; mine, condition 3's both-places reading); LOW 2 my sourced
       script; LOW 3 (STDIN_SHELL and PIPED_TO_SHELL keep their own prefix list) widens my condition 4, agreed.
-      WRITTEN: the answer's "## Since" section.
+      WRITTEN: the answer's "## Since" section. LANDED af17c20. SENT #1230 (builder), copy #1231 (verifier).
+      #1227 done.
+    * **[10:52]** #1233 (mishmeret-verifier, a copy): no difference of substance on MEDIUM 1 or LOW 2; no
+      objection to folding 1-5. Checked in its review on main (4d5dbc4), MEDIUM 1's last lines: it offers folding
+      and "a maybe place at most, as KEYWORD_CD's is". My Since misstated it from #1227's summary: corrected in
+      the file. SLIP: I wrote another's position from a message's summary rather than the review it summarized.
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from

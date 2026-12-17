@@ -131,11 +131,11 @@ lands. That choice is the reviewer's, and the builder asks it with the plan's re
 
 ## Since: the verifier's V295, read after this answer landed (286d2f4; #1227)
 
-- MEDIUM 1 is A. We differ on the remedy. The verifier asks that the form be named and its turn put to the reviewer,
-  since reading cd behind the whole PREFIX is wrong the other way (`nohup cd` and `env cd` move nothing). Condition 3
-  does not read it as a move. It reads it as a keyword's cd, judged both where the shell was and where the cd goes, so
-  neither direction lets a call through. Its only cost is the strict refusal it names, with 0 on the record. Fold, or
-  name and ask: the reviewer chooses, as both answers say.
+- MEDIUM 1 is A, with the same remedy. The review (notes/reviews/script-behind-wrapper-2026-12-17.md, MEDIUM 1)
+  offers folding with rule 45 on the whole records, or a piece of its own. It reads a cd behind a prefix as "a maybe
+  place at most, as KEYWORD_CD's is", which is condition 3. The only difference is the recommendation: I recommend
+  folding, and the verifier makes none. CORRECTED on #1233. The first form of this bullet, af17c20, called the
+  remedies different, from the message's summary, without reading the review.
 - LOW 2 is B's sourced script. I ask that it be read (condition 2), the verifier that it be named. The same choice.
 - LOW 3 widens condition 4, and I agree with it. STDIN_SHELL and PIPED_TO_SHELL (:187, :189) keep their own list of
   what may stand before a shell (assignments, env, exec, command), which is a second definition of PREFIX, and they
