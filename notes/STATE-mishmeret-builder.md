@@ -2,14 +2,13 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 5c9d982)
+## Built, on main (main b827844)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
   NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
   REFERENCE.md's 157-wide line (#653). The Board read's NOTE 5 (#786): the answer key's inode untested.
-- The missed ring, LANDED 3229050 (#1027). Open: its NOTE 1 (a typed /compact or `!` leaves a meta record read as
-  a turn; main too) - a piece if asked.
+- The missed ring, LANDED 3229050 (#1027). Open: NOTE 1 (a typed /compact or `!` read as a turn) - if asked.
 - The check wrapper's hole, LANDED 7f8e6c8 (#1039). Open: #1032 NIT 1 (the taught line nests a runner not at the
   statement's head: a quoted script, nohup, X=1); NOTE 3 (main's guard past the hook's 15 s on three long commands,
   #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
@@ -18,8 +17,13 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   (#1174): nothing false in the skill.
 - The second close, LANDED 1d3f95a..f7c1d49 (#1180; #1186, Girsa #7801). Open: #1180 NIT 1 (close_file admits
   "." and ".."; a failed replace leaves its .part) and NOTE 1 (the test stub's send-keys lines interleave).
+- The status-report adds, LANDED 00afffa0..590f6894 (#1206). Open: NOTE 1 (name /api/board).
 
 ## In flight
+
+- The window's title and name, a `nickname` (#1201-#1205; the reviewer in my pane 09:02): plan 55a8001 on
+  `builder-window-title` at the verifier (#1211); prototype in the plan.
+- B (#938): plan drafted (the case: 64 and 1,517 commands); rule 45 on the first project's waits for the CPU.
 
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
@@ -30,10 +34,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. AFTER THE RESTART (#1183): the status-report skill's three additions (#1175: M71's waiting_on, M73's held --for
-   message, M75's hold; a code commit, the verifier once); then B, a script behind a wrapper (SCRIPT reads no
-   PREFIX; #938; a test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's
-   PLAN (#445, #948). The rule-reach plan waits.
+0. The window piece; B; the second sessions; the action journal's PLAN (#445, #948). Rule reach waits.
+   #1203 setup's agent file has no initialPrompt and #1204 the check shim in .mishmeret/: turn not set.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
@@ -53,16 +55,15 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- None kept: the restart of 12-17 empties /private/tmp; every count is in its plan.
+- B's draft and extracts in this session's scratchpad (lost at a restart).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
 
 - The guard: `git $c` refused as "an alias or an add-on". A variable the command does not set is expanded from the
-  guard's own environment. The in-place rule reads no find -exec or a subshell's cd. `export GIT_DIR=` and eval not
-  read; the file tools' edits into another role's worktree not refused. The piped-check rule misses `echo $(pytest |
-  tail)`; the check-status rule passes `bash -c "<check>"; git commit`. The time check reads no `--file=`. The
-  hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61). A runner
+  guard's own environment. Not read: find -exec or a subshell's cd (in-place), `export GIT_DIR=`, eval, the file
+  tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
+  `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
   `.claude/` nor docs/ (M59). `--tools` reads no user-scope agent file; a check's taught line keeps a retry
   loop's `while` (9 of 5,205). [worktree-copy] reads no `bash -c` (V148 NOTE 1).
