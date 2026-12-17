@@ -83,7 +83,7 @@ mishmeret/role_guard.py, tests/test_guard.py, README.md, docs/REFERENCE.md.
 
 A script named by a variable (`bash "$S"`), run by an interpreter other than bash, sh or zsh, or more than one level
 deep; and a script a command writes in the same call is read as the file on disk is when judged. A cd behind an
-assignment, a redirection, `command` or `builtin` (MEDIUM 1, the reviewer's turn). A file a command sources (LOW 2).
+assignment, a redirection, `command`, `builtin` or `time` (MEDIUM 1; Board #102). A file a command sources (LOW 2).
 A shell fed a heredoc or a pipe behind a wrapper (LOW 3). `bash -n` read as running its script (NOTE 1). A quoted
 script path, `bash "push.sh"` (the architect's B: 194 commands on the two records), and a script without `.sh`.
 

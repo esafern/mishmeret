@@ -174,8 +174,8 @@ PREFIX_READERS = ("GIT", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "C
 # item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
 PREFIX_NOT_READ = {
     "STARTS": "where a statement starts, for the word reader (_statements), which reads every word after it",
-    "CD": "A HOLE (Board #102): a cd behind an assignment, a redirection, `command` or `builtin` still moves the shell "
-          "and is not read; behind the whole PREFIX it would be wrong the other way (`nohup cd` moves nothing)",
+    "CD": "A HOLE (Board #102): a cd behind an assignment, a redirection, `command`, `builtin` or `time` still "
+          "moves the shell and is not read; behind the whole PREFIX it would be wrong the other way (`nohup cd` moves nothing)",
     "KEYWORD_CD": "as CD, after a keyword",
     "SOURCE": "what a script's body sources; no rule reads a file a command sources, bare or behind anything",
     "STDIN_SHELL": "its own list (assignments, env, exec, command), on no boundary: a shell fed a heredoc behind "
