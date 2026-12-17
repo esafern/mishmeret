@@ -61,3 +61,69 @@ counted: the misses on Girsa's record, in roles whose brief lacks the rule they 
 with). With no such misses, the cost is upkeep only: a rule kept in four places (Mishmeret) or in two files (Girsa's
 LANES.md and Mishmeret's briefs). That is THE SECOND COPY OF THE TRUTH, but not yet an error. This candidate is the
 reviewer's to take up or leave.
+
+## Since: Girsa's structure against Mishmeret's (the reviewer, 17:23)
+
+The reviewer: "how is girsa's struct diff from mish? ... for girsa some of that is factoring out common cont, which is
+good - other splits are not as useful". Two measures:
+- start_reading_report.py, run on each project's config. It reports what each role reads at start.
+- overlap.py, kept in scripts-2026-12-17.md. For each pair of instruction files, it gives the share of one file's
+  8-word runs that the other repeats.
+
+WHERE A ROLE'S INSTRUCTIONS LIVE, layer by layer:
+
+| Layer | Mishmeret | Girsa |
+|---|---|---|
+| Loaded by the runner | ~/work/CLAUDE.md, 2.9 KB | the same, plus its CLAUDE.md, a 1.3 KB redirect to START_HERE.md |
+| The runner's entry | .claude/agents/ROLE.md, under 1.1 KB | .claude/agents/girsa-ROLE.md, under 2.1 KB |
+| The role's brief | notes/BRIEF-ROLE.md, 5.5-7.1 KB | roles/girsa-ROLE.md, 5.7-29.1 KB |
+| The project, for agents | README.md, written for visitors, 21 KB | START_HERE.md, written for agents, 23.5 KB; README.md for people |
+| Rules every role keeps | copied into each brief | roles/LANES.md, 18.3 KB, on every START READS line |
+| Writing | ~/work/CLAUDE.md | WRITING.md, 11 KB, on every START READS line |
+| Lessons | LESSONS.md, 22 KB, shipped from the pin | LESSONS.md, 9.8 KB, its own copy |
+| Procedures | the shipped skills, plus its own | the same |
+| Lanes, for the lane check | .claude/lanes.txt | roles/LANE-PATHS.md |
+| Another runner | none | .gemini/rules/, 5 files, last changed 2026-10-11 |
+
+A role reads 56-58 KB at start in Mishmeret (about 16k tokens) and 83-106 KB in Girsa (about 23-29k).
+
+WHAT FACTORING SHOWS. Each Mishmeret brief repeats 32-45% of another brief's 8-word runs. Girsa's briefs repeat 5-13%
+of each other's, and under 5% of LANES.md, START_HERE.md or WRITING.md. So Girsa's shared files do hold the shared
+text. Girsa's useful splits are these:
+- the rules every role keeps (LANES.md);
+- the project as agents need it (START_HERE.md), apart from the people's README;
+- the writing rules in one place;
+- each lesson's rule, apart from its history (START_HERE-HISTORY.md);
+- the lane check's patterns (LANE-PATHS.md), apart from the prose.
+
+Mishmeret has no file for the rules every role keeps. They go into each brief. Its roles read the visitors' README as
+their orientation, and it holds no operating rule.
+
+THE SPLITS THAT DO NOT HELP:
+- GIRSA, A ROLE'S FILE HOLDING EVERY ROLE'S RULES. girsa-builder's numbered rules (L1-L68) include rules for every role.
+  L3 (a count, an id or a time copied from a record) and the Edit-tool rule are in no other Girsa brief and not in
+  LANES.md. That brief is 29 KB. start_reading_report names it, girsa-operator's (28 KB) and girsa-ui-steward's
+  (15.8 KB) as over the 9,500 characters that Claude Code's hook can hand back whole, with no mark. After a
+  compaction those roles get back only their briefs' first lines.
+- GIRSA, LESSONS.md, A COPY OF THE SHIPPED LESSONS. Mishmeret's file says a project adds its own lessons in its own
+  file and points to the shipped ones. Girsa's is a copy that drifted instead: 50 of the 55 by name, 5 missing, 36% of
+  its 8-word runs in Mishmeret's file.
+- GIRSA, .gemini/rules/. A third set of standing directives, for a runner no role uses, unchanged since 10-11. Its
+  CLAUDE.md still names it.
+- GIRSA, CLAUDE.md'S OWN START STEP. "Then read `PROJECT-STATUS.md`, every session, before making any claim about
+  corpus quality" is a second start instruction beside each brief's START READS line, which does not name that file.
+- MISHMERET, THE COPIED BLOCK, as the table shows: each rule change is four edits (5672f71, b7099ea).
+
+WHAT I RECOMMEND: three layers, each read from one place. The splits worth keeping are the ones that put a fact where
+its readers are. The rest are copies.
+
+1. A SHIPPED CORE, for what every role keeps in every project: Mishmeret's kept rules, Girsa's L3, the interview rule.
+   It is shipped from the pin as the skills are. The shipped LESSONS.md is part of it. Each project's own lessons file
+   holds only its own lessons and points to the shipped file.
+2. THE PROJECT'S SHARED FILE, for what every role keeps in this project: Girsa's LANES.md and START_HERE.md as they
+   are. In Mishmeret, a new file takes the copied block's particulars, and README goes back to visitors.
+3. THE ROLE'S BRIEF, for this role in this project alone, within the hook's cap.
+
+The parts that touch Girsa are its own roles' to do: girsa-builder's general rules moved to the core or LANES.md, the
+lessons copy replaced by a pointer, .gemini/rules retired. This file does not count the case. It names the costs: the
+upkeep, the drift measured above, and the compactions that hand back a cut brief.

@@ -491,7 +491,11 @@ At start read section 1 alone; the rest by section, on demand.
   keeps role briefs from drifting? No: nothing compares one brief's rules with another's. Measured: Mishmeret's four
   briefs repeat one block by hand; three rules for every role are in all four of Mishmeret's and in 1 or 2 of Girsa's
   six; Girsa's LESSONS.md lacks 5 of Mishmeret's 55. A candidate, its case not counted: a core brief shipped from the
-  pin, as the skills are, every START READS naming it; no checker diffing briefs.
+  pin, as the skills are, every START READS naming it; no checker diffing briefs. Since (17:23), Girsa's structure
+  against ours: Girsa factors what every role keeps into LANES.md, START_HERE.md and WRITING.md (its briefs repeat
+  5-13% of each other; ours 32-45%). Splits that do not help: girsa-builder's L-rules holding every role's rules,
+  Girsa's copied LESSONS.md, .gemini/rules, CLAUDE.md's own start step; ours, the copied block. Three layers: a
+  shipped core, the project's shared file, the role's brief.
 - notes/design/script-and-cd-2026-12-17.md - mishmeret-builder's #1282, #103's plan (bad6649), questions 1-3:
   1. a sourced script cut as a library through _called: yes (its cost a quoted call, named). 2. STDIN_SHELL and
   PIPED_TO_SHELL read PREFIX in this piece (the piece's `builtin` would otherwise split the lists). 3. `builtin` is

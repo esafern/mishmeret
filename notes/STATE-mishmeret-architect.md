@@ -7,7 +7,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - RUNNING under pi since 16:53. Answered #1282 (#103's plan at bad6649, Q1-3): script-and-cd-2026-12-17.md,
   conditions 1-6 (A: my condition 3's maybe cd is read by git alone). The reviewer at 16:56: the interview rule
   (asked of the operator, #1283), Girsa's architect told (#7930), the briefs' drift (brief-drift-2026-12-17.md);
-  at 17:23, Girsa's structure against ours - next. Scratch: /tmp/arch-drift, /tmp/arch-cd.
+  at 17:23, Girsa's structure against ours (its Since). Scratch: /tmp/arch-drift, /tmp/arch-cd.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
