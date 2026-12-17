@@ -4,12 +4,15 @@ reads check()'s own calls and fails when a rule is in neither RULES nor LEFT_OUT
 import inspect
 
 # THE TIME CHECK IS RUN (Board #105 A; mishmeret-verifier's LOW 1 on 1a's build, #1263): since 1a (ff32a9c) it carries
-# the id check, judged against each Board as it is at the run - the replay a change to 1a needs. Its time half is judged
-# against the run's clock, so a recorded command, written in the past, is never refused by it on either side
+# the id check, judged against each Board as it is at the run - the replay a change to 1a needs. Its time half refuses
+# on both sides alike a command leaving a minute as x [time-x] (mishmeret-verifier's LOW 1 on beabc29: 6 of
+# Mishmeret's 30,730 and 242 of the first project's 246,236), so those are judged by the time check alone, ahead of the
+# rules after it; a time ahead of the clock it never refuses in a replay, since the run's clock is later
 RULES = ("time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal",
          "pin_command_refusal", "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
-LEFT_OUT = {"sensitive_tool_refusal": "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",
+LEFT_OUT = {"sensitive_tool_refusal":
+            "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",
             "pin_refusal": "the file tools', not a command's", "edit_refusal": "the file tools', not a command's",
             "content_refusal": "the file tools', not a command's (a command's is handover_refusal's)",
             "tool_refusal": "the tool's name and the role, not a command's - its own measure, every call by tool",

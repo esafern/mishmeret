@@ -64,7 +64,9 @@ thought of; the record shows what sessions actually type.
   in its order. A test reads check()'s own calls and fails on a rule in neither RULES nor LEFT_OUT, so a new rule is
   placed before any measure runs. The time check is among them (Board #105 A): it carries the id check (1a), and a
   run judges each recorded command against the Boards as they stand at the run, not as they stood when it ran - the
-  same for both sides, so a change to the id check shows; its time half never refuses a command written in the past.
+  same for both sides, so a change to the id check shows. Its time half refuses a command leaving a minute as x
+  [time-x] on both sides alike - 6 of Mishmeret's 30,730 recorded commands and 242 of the first project's 246,236 - so
+  those are judged by it alone, never by a rule after it; read a later rule's measure with them set aside.
 - THE SCRIPTS' OWN CHECK: `python3 -I mutate.py <the worktree> .claude/skills/guard-measure/extract.py
   .claude/skills/guard-measure/self-check.json <scratch> -- tests/test_guard_measure.py -q` - each row takes one
   script's key line out; every line must read RED. A change to a script adds its row.
