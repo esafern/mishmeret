@@ -44,25 +44,46 @@ source a virtual environment's `activate`, no `.sh`); a cd, pushd or popd behind
    and defines its functions, which run only when called - so its body goes through `_called`, the guard's reader of
    a sourced library (role_guard.py:2901), with the command as what runs: a function the command calls is read, any
    other cut. A script run by a shell or by its own path is read whole, as now.
-2. CD, KEYWORD_CD AND SOURCE READ PREFIX (condition 3). A cd behind a non-empty PREFIX (`PREFIXED_CD`) is read as a
-   keyword's cd is, at both places - where the shell was and where the cd goes (`_places_before`): `env cd` and
-   `nohup cd` run /usr/bin/cd in a child, and the shell stays. KEYWORD_CD reads PREFIX after its keywords. SOURCE (the
-   libraries a script sources, :2825) reads PREFIX. PREFIXED_CD is built on PREFIX_WORD, PREFIX's one word named
-   (PREFIX = PREFIX_WORD + "*"; the verifier's NIT 1: not PREFIX's last character).
+2. A CD BEHIND A PREFIX IS READ BY BASH'S RULE (the architect's #1294 condition 4, replacing its condition 3's "maybe"
+   reading: only git read both places, `_places_before`; the 20 `_dir_before` readers - a script, a `bash -c` string,
+   land.py, a write - took the first, so `X=1 cd <main> && bash reset.sh` was let through). MOVE_PREFIX, measured in
+   /bin/bash 3.2.57 (notes/script-and-cd/moves.py runs each row there and compares): `time` (with `-p`) first and
+   bare, then assignments and redirections, then `command` (with `-p`) or `builtin`, redirections among them. A cd
+   behind it moves the shell and is a plain cd to every reader (CD and KEYWORD_CD read it). Behind anything else -
+   `env`, `nohup`, `\time`, `"time"`, `X=1 time`, `command time`, `command X=1` - it runs in a child: no cd.
+   `_bare_time` reads `time` from the original text (a quoted or escaped one is /usr/bin/time). Its spaces are `[
+   \t]`: a newline ends the statement, so `\time` + newline + `cd <main>` is a plain cd on its own line (found by the
+   third prototype's probe, closed in it). PREFIXED_CD goes, and with it #103's named cost: `env cd <main> && git
+   reset --hard` from the worktree is let through, as bash runs it (the reviewer told). SOURCE (the libraries a
+   script sources, :2825) reads PREFIX.
 2b. A PREFIX ENDS AT A NEWLINE (the verifier's MEDIUM 2): PREFIX reads a newline as a space (its `\s+`), but the
    shell ends a statement there. On main, `env -u TMUX TMUX_TMPDIR=/tmp/t1` + newline + `tmux kill-server` is let
    through as aimed at a test server, and it kills the inherited (live) one - the verifier ran it on a private
    server. `_prefix_line(prefix)` cuts a prefix at its last unescaped newline: `_own_tmux_env` reads the lines
-   before it as `before` (an `export` or `unset` there still counts), `_own_wez_env` the last line alone; a
-   PREFIXED_CD match whose prefix holds a newline is no prefixed cd (847 recorded commands matched one: each an
-   assignment, a newline, then a plain cd, which CD already reads). This piece rewrites PREFIX's readers, so the fix
-   is here.
+   before it as `before` (an `export` or `unset` there still counts), `_own_wez_env` the last line alone. This piece
+   rewrites PREFIX's readers, so the fix is here.
 3. `builtin` JOINS WRAP_NAMES: it runs a builtin in the shell itself, as `command` does - `builtin cd`, `builtin .`.
-   Every pattern that reads PREFIX reads it (Q3: the verifier found no reader where that is wrong; `builtin git`
-   fails in bash, and no recorded command runs `builtin`).
-4. THE ENUMERATION (condition 4): PREFIX_NOT_READ loses CD, KEYWORD_CD and SOURCE; PREFIX_READERS loses
-   TMUX_SCRIPT and gains PREFIXED_CD. STDIN_SHELL and PIPED_TO_SHELL: read PREFIX here or keep their reason - Q2,
-   the verifier's read "read it here" (0 on the record, leaving STARTS alone on the list), the architect's to come.
+   Every pattern that reads PREFIX reads it (Q3: neither the verifier nor the architect found a reader where that is
+   wrong; `builtin git` fails in bash, and no recorded command runs `builtin`). THE MASK GIVES IT BACK (the
+   architect's condition 3): NAMES, the words `_give_back` returns quoted or escaped, gains `builtin`, `source` and
+   `.` - `"builtin" cd`, `"source" push.sh`, `\source push.sh`, `"." push.sh` had been let through on the prototype.
+   A test holds NAMES to WRAP_NAMES and SCRIPT's heads.
+4. THE ENUMERATION: STDIN_SHELL and PIPED_TO_SHELL READ PREFIX (the architect's condition 2; the verifier's read
+   too): with `builtin` in WRAP_NAMES alone, `command . /dev/stdin <<'EOF'` was refused and `builtin source
+   /dev/stdin <<'EOF'` let through - two lists on the day it lands. A fifth form beyond #103's four (`nohup bash
+   <<'EOF'`, `cat <<'EOF' | nohup bash`), the reviewer told. PREFIX_NOT_READ keeps STARTS alone; PREFIX_READERS
+   loses TMUX_SCRIPT and gains MOVE_PREFIX's readers, STDIN_SHELL and PIPED_TO_SHELL.
+5. `_called` TAKES WHAT RUNS AS AN ARGUMENT (the architect's condition 1): `_called(body, libs, runs=None)`, a
+   sourced script's body cut by the command that sources it, not by a slice taking off what it added.
+
+THE THIRD PROTOTYPE: notes/script-and-cd/patch3.py (the architect's #1294, on patch2). Its probe, probe3.py, serves
+each `.sh` a body by its name and the cd rows one whose refusal depends on the folder (condition 5): reset.sh `git
+reset --hard`, libreset.sh a function holding it; push.sh a push. cases3.json, 64 cases with the decision each should
+get - every row of condition 4's table, each let-through row of the architect's A, the newline forms, Q1's sourced
+library and its cost (`source lib.sh; "f"` let through), Q2's five stdin forms, Q3's five quoted heads, B: 0 wrong on
+patch3; on main 36 wrong, each in the planned direction. moves.py runs the 26 prefix rows in /bin/bash: bash moves
+where the row expects a refusal, stays where it expects none - 0 wrong. tests/test_guard.py on a copy: 3 failed, 86
+passed - the two lists of PREFIX readers and a test reading SCRIPT's old group, the build's rewrites.
 
 THE REVISED PROTOTYPE: notes/script-and-cd/patch2.py (on #1288). On its probe (cases2.json, the cases below and the
 verifier's): both multi-line-quote forms REFUSED [push]; `env -u TMUX TMUX_TMPDIR=/tmp/t1` + newline + `tmux
@@ -83,6 +104,14 @@ from the main tree stays refused (the cd may not move the shell).
 RULE 45 ON THE PROTOTYPE (main a02a8cf against patch.py's copy; decide.py `each`; the commands that hold a `.sh`, a
 cd, pushd, popd, source, builtin or a `.` statement - 20,531 of Mishmeret's 30,427, 153,862 of the first project's
 245,730):
+- THE THIRD PROTOTYPE (patch3.py, the architect's #1294): Mishmeret "judged 20531: newly refused 0, newly let through
+  0, faults 0"; the first project's "judged 153862: newly refused 0, newly let through 4, faults 0" - the same 4 `bash
+  -n <script>` as the first prototype's, each read (why4.py: main's SCRIPT read the `.sh` after `bash -n`, the
+  prototype skips it). And the commands pick.py leaves out that hold a heredoc or a pipe into a shell
+  (notes/script-and-cd/pick_stdin.py, for STDIN_SHELL and PIPED_TO_SHELL reading PREFIX): Mishmeret "judged 954:
+  newly refused 0, newly let through 0, faults 0", the first project's "judged 16068: newly refused 0, newly let
+  through 0, faults 0". A cd behind a prefix: none on the record moved the decision (the architect's 0 of 27,154 and
+  0 of 231,792, confirmed).
 - THE FIRST PROTOTYPE: Mishmeret "judged 20531: newly refused 2, newly let through 0, faults 0"; the first project's
   "judged 153862: newly refused 0, newly let through 4, faults 0". Each read:
   - The 2 newly refused are one command of mine run twice: `bash -c '. mishmeret/term.sh; tmux() { ... }; term_new
@@ -103,16 +132,24 @@ cd, pushd, popd, source, builtin or a `.` statement - 20,531 of Mishmeret's 30,4
 
 ## Files
 
-mishmeret/role_guard.py (SCRIPT, scripts_run, PREFIXED_CD, KEYWORD_CD, SOURCE, WRAP_NAMES, PREFIX_READERS,
-PREFIX_NOT_READ; TMUX_SCRIPT gone); tests/test_guard.py; README.md (Limits); docs/REFERENCE.md; notes/script-and-cd/
-(the probe, its cases, the patch); a mutations file and the drill's manifest entry.
+mishmeret/role_guard.py (SCRIPT, scripts_run, MOVE_PREFIX, `_bare_time`, CD, KEYWORD_CD, SOURCE, STDIN_SHELL,
+PIPED_TO_SHELL, WRAP_NAMES, NAMES, `_called`, `_prefix_line`, PREFIX_READERS, PREFIX_NOT_READ; TMUX_SCRIPT gone);
+tests/test_guard.py; README.md (Limits); docs/REFERENCE.md; notes/script-and-cd/ (the probes, their cases, the
+patches, moves.py, bcount.py); a mutations file and the drill's manifest entry.
 
 ## Tests
 
 - Each form of the case's table refused with its bare form's tag; `bash -n push.sh` let through; the let-through
   forms above stay let through.
-- `env cd <main>` and `nohup cd <main>` then `git reset --hard`, from the worktree: refused (the cd may move the
-  shell); `env cd <own worktree> && git reset --hard` from the main tree: refused (it may not) - the named cost.
+- A cd behind a prefix (condition 4): each row of moves.sh run in /bin/bash and its `pwd` compared with the guard's
+  reading, so a slip in the order is a red test; each let-through row of the architect's A refused with its bare
+  form's tag; `env cd <main> && git reset --hard` from the worktree let through; `\time cd <worktree> && git reset
+  --hard` from the main tree refused; `\time` + newline + `cd <main> && git reset --hard` refused.
+- Every cd row is followed by a script, a string, a sourced library or land.py and served a body whose refusal
+  depends on the folder (condition 5).
+- Q2: the five stdin forms refused [push]. Q3: `"builtin" cd <main> && git reset --hard`, `"source" push.sh`,
+  `\source push.sh`, `"." push.sh`, `"builtin" source push.sh` refused; NAMES held to WRAP_NAMES and SCRIPT's heads.
+- Q1's cost: `source lib.sh; "f"` let through, a test naming it.
 - The tmux rule through the one pattern: `bash "kill.sh"` and `source kill.sh` refused [tmux-live]; its own
   environment read from the captured prefix as before.
 - The enumeration's test: PREFIX_NOT_READ without CD, KEYWORD_CD, SOURCE; each remaining entry's reason a case.
@@ -131,9 +168,17 @@ PREFIX_NOT_READ; TMUX_SCRIPT gone); tests/test_guard.py; README.md (Limits); doc
 A script fed on stdin (`bash < push.sh`, `cat push.sh | bash`), a script whose name does not end in `.sh`, a script
 named by a variable the command does not set, one run by another interpreter, one more than one level deep, one
 behind a shell's long option or an option's argument (`bash --noprofile push.sh`, `bash -o pipefail push.sh`; the
-verifier's NOTE 1: 0 on either record).
+verifier's NOTE 1: 0 on either record). A sourced script's function called by a quoted name, or only from an eval's
+or a trap's string (`source lib.sh; "f"`; condition 1).
 
-## Questions for mishmeret-architect
+OUTSIDE THE PIECE, ON MAIN (the architect's B, condition 6): a cd after a keyword (`if true; then cd <main>; fi;
+bash reset.sh`) before a script, a shell string, land.py or a write target is judged where the shell was - only git
+reads both places. README's Limits name it. Its count (notes/script-and-cd/bcount.py, main's KEYWORD_CD then such a
+reader): Mishmeret 23 of 30,427 (each a write; the cd to a variable 21, to scratch 2), the first project 110 of
+245,730 (write 109, script 7, land.py 4; the cd to a variable 66, to a project's tree 43, to scratch 1) - candidates,
+not refusals: how many a reading at both places would change is its own item's measure.
+
+## Questions for mishmeret-architect (answered, #1294: The review)
 
 1. A sourced script read as a library (`_called`, the command as what runs): its function bodies cut unless the
    command calls them. Your condition 2 read `source` and `.` as a shell's head, which reads the body whole; the
@@ -149,4 +194,10 @@ mishmeret-verifier's #1288 on bad6649: READY ONCE REVISED (notes/reviews/script-
 NOTE 1, NITs 1-2; its read of Q1-3: 1 yes, 2 read PREFIX here, 3 none wrong. Each taken: MEDIUM 1 in design 1 and
 Tests (the statements' starts read too); MEDIUM 2 in design 2b and Tests (`_prefix_line`; PREFIXED_CD without a
 newline); NOTE 1 in What it still cannot read; NIT 1 in design 2 (PREFIX_WORD; TMUX_SCRIPT goes in the build, as
-Files says); NIT 2 in Measure (pick_sourced.py). Q2 waits on the architect's answer.
+Files says); NIT 2 in Measure (pick_sourced.py).
+
+mishmeret-architect's #1294 on bad6649 (notes/design/script-and-cd-2026-12-17.md, main 9bb1698): Q1 yes, its cost
+named (condition 1: design 5, Limits, Tests); Q2 read PREFIX here (condition 2: design 4, a fifth form for the
+reviewer); Q3 right, but the mask must give it back (condition 3: design 3); A its earlier condition 3 wrong - a cd
+behind a prefix by bash's rule (condition 4: design 2, moves.py; #103's named cost gone, for the reviewer); the probe
+sees the place (condition 5: probe3.py's bodies); B named and counted (condition 6: Limits, bcount.py).
