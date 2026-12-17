@@ -142,6 +142,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A ROW IS DATED BY ITS EVENT, NOT ITS WRITING. A miss is caught after it was made, often in a later session of the
   role that made it. So what the row joins (the model, the compactions) is read at the miss's moment, from the
   transcript that spans it. Where no record gives the moment, the value is unknown (miss-rows-2026-12-17.md).
+- A "MAYBE" IS ONLY AS WIDE AS ITS READERS. Reading something at both places protects only the readers that take a
+  list of places. A reader of one place takes the first, and after a "maybe" cd that is still where the shell was.
+  Before answering "read it as a maybe", count who reads the maybe: for a cd, 1 of 21. Where the shell's own rule can
+  be read (which prefixes move it), the exact reading serves every reader at once (script-and-cd-2026-12-17.md, A).
 
 ## 2. Questions and answers
 
@@ -488,6 +492,12 @@ At start read section 1 alone; the rest by section, on demand.
   briefs repeat one block by hand; three rules for every role are in all four of Mishmeret's and in 1 or 2 of Girsa's
   six; Girsa's LESSONS.md lacks 5 of Mishmeret's 55. A candidate, its case not counted: a core brief shipped from the
   pin, as the skills are, every START READS naming it; no checker diffing briefs.
+- notes/design/script-and-cd-2026-12-17.md - mishmeret-builder's #1282, #103's plan (bad6649), questions 1-3:
+  1. a sourced script cut as a library through _called: yes (its cost a quoted call, named). 2. STDIN_SHELL and
+  PIPED_TO_SHELL read PREFIX in this piece (the piece's `builtin` would otherwise split the lists). 3. `builtin` is
+  right for every PREFIX reader; NAMES must give it, `source` and `.` back. A: my condition 3's "maybe" cd is read by
+  git alone (20 `_dir_before` calls judge where the shell was), so a cd behind a prefix is read by the shell's rule
+  (an order measured in bash 3.2). B: on main, only git reads a keyword's cd. Conditions 1-6.
 
 ## 3. The reviewer's decisions on its advice
 
