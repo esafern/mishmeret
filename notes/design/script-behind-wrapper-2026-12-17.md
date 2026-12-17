@@ -129,6 +129,22 @@ into B. B's case was a wrapper, but the quoted path is the larger hole, because 
 would rather keep B to its case, conditions 2 and 3 become a piece of their own, and condition 5 names them until it
 lands. That choice is the reviewer's, and the builder asks it with the plan's revision.
 
+## Since: the verifier's V295, read after this answer landed (286d2f4; #1227)
+
+- MEDIUM 1 is A. We differ on the remedy. The verifier asks that the form be named and its turn put to the reviewer,
+  since reading cd behind the whole PREFIX is wrong the other way (`nohup cd` and `env cd` move nothing). Condition 3
+  does not read it as a move. It reads it as a keyword's cd, judged both where the shell was and where the cd goes, so
+  neither direction lets a call through. Its only cost is the strict refusal it names, with 0 on the record. Fold, or
+  name and ask: the reviewer chooses, as both answers say.
+- LOW 2 is B's sourced script. I ask that it be read (condition 2), the verifier that it be named. The same choice.
+- LOW 3 widens condition 4, and I agree with it. STDIN_SHELL and PIPED_TO_SHELL (:187, :189) keep their own list of
+  what may stand before a shell (assignments, env, exec, command), which is a second definition of PREFIX, and they
+  are not on BOUNDARY. So condition 4's class also takes every pattern that reads what stands before a command, these
+  two included. Probed on f8bd316: `nohup bash <<'EOF'` holding a push and `echo '<a push>' | nohup bash` are let
+  through, and the bare heredoc is REFUSED [push].
+- NOTE 1: `bash -n push.sh` is refused [push] on f8bd316 (probed), though `-n` runs nothing. Condition 1's one
+  pattern settles it once.
+
 ## What risk remains
 
 - After 1-5: what condition 5 names, and a project's own runners. The guard stays a reader of ordinary forms, and the

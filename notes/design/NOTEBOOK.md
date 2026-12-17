@@ -463,7 +463,8 @@ At start read section 1 alone; the rest by section, on demand.
   meet check-wrapper-hole condition 2? Not wholly, and the miss is mine: CD and KEYWORD_CD read no prefix, so a
   builder's `X=1 cd <main> && git reset --hard` passes (0 on both records). Conditions 1-5: one pattern for the
   script a command runs; its word read as the shell gives it (a quoted path, 194 commands; `source`); a cd behind
-  PREFIX read as a keyword's; the class every command-start pattern; the rest in the Limits. Fold, or ask.
+  PREFIX read as a keyword's; the class every command-start pattern; the rest in the Limits. Fold, or ask. On
+  #1227 (V295): its LOW 3 widens condition 4 to STDIN_SHELL and PIPED_TO_SHELL, which have their own prefix list.
 
 ## 3. The reviewer's decisions on its advice
 

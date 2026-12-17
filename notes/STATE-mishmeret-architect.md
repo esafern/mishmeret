@@ -29,8 +29,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
 - mishmeret-builder: B's plan revised against script-behind-wrapper-2026-12-17.md conditions 1-5, or the scope
-  asked (fold, or 2 and 3 a piece of their own). The verifier's V295 READY ONCE REVISED (2513200; its MEDIUM 1 is
-  my A) not read.
+  asked (fold, or 2 and 3 a piece of their own). V295 (#1227) read: MEDIUM 1 my A, LOW 2 my sourced script,
+  LOW 3 widens my condition 4 (the answer's "## Since").
 - mishmeret-builder, after B (#1210, #1214): Board #95 A, rule reach 1a, 7, 2, 1b (4 after a month of 7's rows;
   5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4;
   Board #96 A, the guard's time measured first (commands over 15 s on both records, each alone; Claude Code's and
