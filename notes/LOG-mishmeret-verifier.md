@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V291.** 2026-12-17 - #1199, the status-report skill's three additions at 58eef49: READY TO LAND (#1206, typed;
+  copy #1207; notes/reviews/status-report-adds-2026-12-17.md). Gate 411 passed; the warning gone (4 to 3). The hold
+  sentence equals board.held() at 272 and 3,152 prefixes; the first project's Board holds 112 `for` messages. Two
+  mutations RED on the names test. NOTE 1 (R5): board_view() already gives held, waits_on and unacted. NIT 1: three
+  warnings stay, not two (the message).
+
 - **V290.** 2026-12-17 - the own pin move LANDED 3a8640af..bd4a3afb as checked: patch-id d317002d269f, equal to
   0612347's; on main, pinning f7c1d49. Seen on main before the operator's report reached the inbox.
 
