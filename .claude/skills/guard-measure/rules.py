@@ -5,9 +5,10 @@ import inspect
 
 # THE TIME CHECK IS RUN (Board #105 A; mishmeret-verifier's LOW 1 on 1a's build, #1263): since 1a (ff32a9c) it carries
 # the id check, judged against each Board as it is at the run - the replay a change to 1a needs. Its time half refuses
-# on both sides alike a command leaving a minute as x [time-x] (mishmeret-verifier's LOW 1 on beabc29: 6 of
-# Mishmeret's 30,730 and 242 of the first project's 246,236), so those are judged by the time check alone, ahead of the
-# rules after it; a time ahead of the clock it never refuses in a replay, since the run's clock is later
+# on both sides alike, so those are judged by the time check alone, ahead of the rules after it: a command leaving a
+# minute as x [time-x] (on the extracts of 2026-12-17: 6 of Mishmeret's 30,730 and 242 of the first project's
+# 246,236), and on a run's own date a command holding that date with a later time [time-ahead] (3 and 118 of them
+# were ahead when written; a replay on that day before that time refuses each - mishmeret-verifier's #1299)
 RULES = ("time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal",
          "pin_command_refusal", "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out

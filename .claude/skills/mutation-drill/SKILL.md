@@ -29,8 +29,9 @@ row GREEN now is that finding.
    re-pointed or retired row with its reason.
 
 **The rules:**
-- manifest.json names every tracked `notes/*mutations*` file (tests/test_mutation_drill.py holds it to them): a
-  piece's new mutations file adds its entry, with the selection its own run used.
+- manifest.json names every tracked `notes/*mutations*` file and every skill's `self-check.json` (Board #107 A)
+  (tests/test_mutation_drill.py holds it to them): a piece's new mutations file adds its entry, with the selection
+  its own run used.
 - Never on a tree being edited: the frozen copy only. mutate.py copies it whole less `.git`; the tests that need git
   (drill.py's CLONE) run on a `git clone -s` of it.
 - Every count copied from the output, never typed from memory.

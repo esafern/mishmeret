@@ -156,8 +156,10 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
 
 def test_the_manifest_names_every_stored_mutations_file(tmp_path):
     """Condition 4: an enumeration with a test - every tracked notes/*/mutations* file has an entry, and every entry's
-    file exists; a JSON entry names a selection for each target its rows name."""
-    ls = subprocess.run(["git", "-C", ROOT, "ls-files", "notes/*mutations*"], capture_output=True, text=True)
+    file exists; a JSON entry names a selection for each target its rows name. A skill's self-check.json is one too
+    (Board #107 A: guard-measure's went stale unseen from 6bcddce to beabc29, mishmeret-verifier's LOW 2, #1286)."""
+    ls = subprocess.run(["git", "-C", ROOT, "ls-files", "notes/*mutations*", ".claude/skills/*/self-check.json"],
+                        capture_output=True, text=True)
     listed = ls.stdout.split()
     # without .git an empty list would pass (#656 LOW 2)
     assert ls.returncode == 0 and listed, (ls.returncode, ls.stderr)
