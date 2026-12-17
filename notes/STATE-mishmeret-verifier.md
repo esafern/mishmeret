@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V292 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V293 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,21 +24,22 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Nothing in hand. Landed as checked: the own pin move (V290, bd4a3af); the status-report adds (V292, f316c5a) -
-   its NOTE 1 (board_view() already gives the three) left open, the builder's. The second close's NIT 1 and NOTE 1
-   are in the builder's state. The first project's pin move past f7c1d49 is girsa-operator's.
+0. The window-title plan (#1211): READY ONCE REVISED (V293, #1217); its revision read once, then its build checked
+   once (LOW 1-3's tests, NIT 1-2). Landed as checked: the own pin move (V290); the status-report adds (V292) - its
+   NOTE 1 left open, the builder's. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
-0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
-   the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
+0c. With the builder: NOTE 3 (the guard past the hook's 15 s, #1032, #1035) - Board #96 A: measured first, after B,
+   its own piece (#1213), checked here once; the missed ring's NOTE 1 (a typed /compact or `!` command reads as a
+   turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37); its rewrite on #20 A and #21 A is read here once.
-3. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
-   approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
+3. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); Board #97 A (#1216): HELD,
+   the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V288 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V293 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

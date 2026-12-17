@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V293.** 2026-12-17 - #1211, the window-title plan (55a8001; head 01d8a68, the plan the same): READY ONCE REVISED
+  (#1217, typed; copy #1218; notes/reviews/window-title-2026-12-17.md). Item 3's split the right reading. LOW 1 the
+  tests miss the session's scope (three projects, one tmux server); LOW 2 no test of the four alerts' titles; LOW 3
+  the history page's title and the calendar's name in neither list. NIT 1 `%` is strftime'd (probed, tmux 3.8); NIT 2
+  an empty nickname. NOTE 1 a nickname under an older pin: the guard rc 2 (probed). #1213 (Board #96 A, a copy):
+  NOTE 3 is measured first, after B, as the builder's piece; my probes in .night/verifier-keep/note3/. #1216 (Board
+  #97 A, a copy): the no-tmux piece held, the route asked again with the tmux-servers plan.
+
 - **V292.** 2026-12-17 - the status-report adds LANDED 00afffa0..590f6894 as checked: f316c5a's patch-id
   7c991fffc6e2, equal to 58eef49's; 590f689 the plan alone (notes), true to the check. NOTE 1 left open, the
   builder's.
