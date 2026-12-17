@@ -40,6 +40,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   month of 7's rows. To the builder and the architect.
 - #96 answered A: the guard's time measured first (counts over 15 s; Claude Code at a hook's timeout), after B. To
   the builder, copies to the verifier and the architect; which of it and 1a goes first not said.
+- #97 answered A: no tmux held; the reviewer's 12-02 questions answered when tmux servers is planned. To the builder
+  and the verifier.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 

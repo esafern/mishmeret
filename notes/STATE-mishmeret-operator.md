@@ -7,7 +7,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
   told #1195-#1197. Status report: the Board's Q&A #6.
-- THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 no tmux,
+- THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 A (held; answered with tmux servers),
   #98 a local config file for guard.foreign, #99 docs/board.png (A: commit the image from ~/Downloads). Fresh-clone
   condition 10 was #52 A, landed (M59); the architect told #1198.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
