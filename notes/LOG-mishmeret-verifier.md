@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V303.** 2026-12-17 - #1280, the operator's guard-measure fix at beabc29 (rule 45 runs the time check and 1a's id
+  check; Board #105 A; my LOW 1 on 1a): READY TO LAND (#1286, typed; copy #1287). Gate "421 passed"; self-check 21
+  RED; 55 older guards' time_refusal calls fit. The case run: main 6e66fb9 against 1a by the new scripts, 0 and 6
+  newly refused (the `#495` class), the sides 4 min and 70 min. LOW 1: "the time half never refuses a command written
+  in the past" false - [time-x] 6 and 242, alike on both sides. LOW 2: self-check.json in no drill (its row stale from
+  6bcddce, an escape: its row when this lands). NIT 1: `-k rule_45` selects two tests. 1a LANDED as checked: 999c860
+  ..ef139de, six patch-ids equal in order to 10f72c8..bc4ec50; ff32a9c the builder's state alone; ic/ deleted.
+
 - **V302.** 2026-12-17 - #1274, 1a's code round at bc4ec50 (LOW 2 by the code: the name just before the number,
   the architect's #1267; LOW 1 in the plan): READY TO LAND (#1276, typed; copies #1277, #1278). Gate "420 passed";
   i1-i18 RED; replays 25/90 at each moment (the +1 a true slip, read), 1/4 today (the `Board #495` class, named);
