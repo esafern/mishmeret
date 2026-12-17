@@ -34,12 +34,49 @@ session's permissions allow it: in auto mode, whenever its classifier does.
 pi FAILS CLOSED: mishmeret/pi_guard.ts:54 calls the guard with `timeout: 20000`, and anything but exit 0 - a
 timeout among them - blocks the call ("the guard gave no answer ... - nothing runs").
 
-## Step 1: the commands over 15 s - PENDING
+## Step 1: the commands over 15 s - FIVE, ALL ON THE FIRST PROJECT'S RECORD
 
 The candidates: rule 45's run for B (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md), main's guard (05ffece; role_guard.py is the
-same at c241aae) on both whole records, each command's judging time recorded (a scratch copy of guard-measure's
-decide.py). Four processes ran together, so those times are an upper bound. Each command over 10 s there is then timed
-alone through the guard's own main(), one process at a time (notes/guard-timeout/alone.py).
+same at 7e3851e) on both whole records - Mishmeret's 30,427 commands, the first project's 245,730 - each command's
+judging time recorded (a scratch copy of guard-measure's decide.py, `time.perf_counter()` around judge()). Four
+processes ran together, so those times are high. Mishmeret: none over 5 s (slowest 1.44 s). The first project's: 5
+over 15 s, 11 over 10 s, 56 over 5 s. Each over 10 s there (14) was then timed ALONE through the guard's own main(),
+one process at a time (notes/guard-timeout/alone.py), with Mishmeret's three slowest:
+
+- Over 15 s alone on main's guard: 5 - 26.87, 21.06, 18.27, 17.85 and 17.26 s. Over 10 s: 6 (the sixth 11.17 s).
+  The other nine 7.2 to 9.8 s. Mishmeret's three: 0.74 to 1.27 s.
+- The five: each a heredoc writing a file, 27,029 to 36,502 characters, 387 to 527 lines; three girsa-builder's,
+  two girsa-architect's (Claude Code sessions). All 14 over 10 s in the shared run are heredocs of 17,840 to 36,502
+  characters.
+- The verifier's NOTE 3 found three of these answered live within 6 s under the guard of their day (live.py): the
+  guard grew slower on long commands since; its profile there spreads the time over many rules (write_targets,
+  tmux_refusal, interpreter_texts, sensitive_refusal, ...).
+- A command not over 10 s in the shared run is taken as under 15 s alone: no command timed alone was slower alone
+  than shared (the 14 on main's guard: alone 7.2 to 26.9 s, shared 8.9 to 29.9 s).
+- B (a script behind a wrapper) adds 0.29 to 2.97 s on the 14; the same five pass 15 s under it.
+
+## What the numbers say
+
+A long heredoc - a role writing a big file through Bash - is judged by no rule once the guard passes 15 s: five such
+commands of 276,157 on the two records, of two roles (the verifier dated three: 10-01, 10-26, 12-02). Under pi the
+same command is blocked after 20 s, its write lost. The guard is a guard on the ordinary forms, not a sandbox
+(README's Limits), but here any form passes, padded long enough. The fix is planned next, on these numbers, and put
+to the reviewer.
+
+## The fix: the choice put to the reviewer
+
+A. FAIL CLOSED (recommended): the guard keeps its own deadline under the hook's limit, and refuses a command it has
+   not judged by then, as pi's extension does at 20 s: "too long to judge in time - write the file with the Write
+   tool, or split the command". Its cost on the record: the five commands, each a big file a role wrote through a
+   heredoc, refused; the Write tool's content goes through the guard's write rules instead (their time on 36,502
+   characters to be measured in the plan). How the deadline is kept is the architect's question: an alarm signal may
+   not stop a long regex match, so the judging may need a child process that is killed at the deadline.
+B. A LONGER LIMIT: the hook's `"timeout"` from 15 s to 60 s (.claude/settings.json; setup_project.py writes it for
+   every project). All five judged today, each waiting up to 27 s first; still open past 60 s, and no bound on how
+   slow the guard grows.
+C. A FASTER GUARD on long commands: profile and fix the rules that grow with a command's length (the verifier's
+   profile: a spread over many rules; the architect's bisect, fb81b3d..3f7011b). Open-ended; still open past 15 s
+   until every rule is fast. Worth doing after A or B, as its own piece.
 
 ## Files
 
