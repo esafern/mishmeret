@@ -78,6 +78,32 @@ C. A FASTER GUARD on long commands: profile and fix the rules that grow with a c
    profile: a spread over many rules; the architect's bisect, fb81b3d..3f7011b). Open-ended; still open past 15 s
    until every rule is fast. Worth doing after A or B, as its own piece.
 
+## The reviewer's answer (Board #104 A, 2026-12-17 15:52)
+
+"A and todo faster guard. also - why are we still getting heredocs? all should use edit". So: fail closed, its own
+plan (the next after #103's piece, Board #103 A); C, a faster guard, on the to-do list, its turn not set.
+
+WHY HEREDOCS (a grep of `cat`/`tee` `>` or `>>` a file `<<` a word, over guard-measure's extracts of both records):
+nothing steers a role off them. The guard refuses an in-place edit of a tracked file (`sed -i`, a script writing
+it) and names the Edit tool, but lets a heredoc write any file; and the Edit tool changes only a file that exists -
+a new file is the Write tool's, which no brief names. On the record:
+
+| | commands | a heredoc into a file | into a scratch path | a .md/.txt | code (.py .sh .js .html .json) | other |
+| --- | --- | --- | --- | --- | --- | --- |
+| the first project | 245,730 | 16,092 (6.5%) | 11,368 | 1,947 | 2,187 | 590 |
+| Mishmeret | 30,427 | 1,219 (4.0%) | 996 | 41 | 98 | 84 |
+
+By role, the first project: girsa-builder 5,335, girsa-verifier 4,126, girsa-operator 3,391, girsa-architect 1,285,
+girsa-ui-steward 1,239; Mishmeret: mishmeret-builder 810 (mostly its Board message files in the scratchpad),
+mishmeret-verifier 180, mishmeret-operator 136. The five slow commands are this class: big files written through
+Bash (a design note, a scratch script, a code file appended to with `cat >>`). The extracts carry no time, so how
+many are recent is not measured here.
+
+FOR THE FIX'S PLAN: "all should use edit" as a guard rule - a heredoc that writes a file refused, naming the Write
+tool for a new file and the Edit tool for an existing one, every role, both projects. A heredoc fed to a program's
+stdin (`python3 - <<EOF`, `git commit -F - <<EOF`) writes no file and is not this rule's (it is also slow when
+long: named, its own question). Its cost is the table above, measured again at the build by rule 45.
+
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.
