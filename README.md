@@ -196,11 +196,12 @@ script is read one level in, bare or behind a wrapper or an assignment (`nohup b
 script path (`bash "push.sh"`), a file a command sources (`source push.sh`), a shell fed a heredoc or a pipe behind
 a wrapper (`nohup bash <<'EOF'`, `| nohup bash`), and a cd behind an assignment, a redirection, `command`,
 `builtin` or `time` (`X=1 cd <main>`), which still moves the shell (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md; Board
-#102). Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one, and a path a
-project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's own script that opens
-it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
-it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
-Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
+#102). Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
+one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
+own script that opens it passes, and only the projects that list it close it. A model session a role starts runs
+without the guard unless it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves
+out `project`; `pi` without Mishmeret's extension, anywhere.
+A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
 hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
 them: a statement's assignments, env's and sudo's options and assignments (past `--` too), every word of export,
 declare and their kin (after `command` or `builtin` too), after a wrapper, a group, a keyword, a case arm, a function's
