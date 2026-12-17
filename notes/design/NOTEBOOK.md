@@ -585,6 +585,8 @@ At start read section 1 alone; the rest by section, on demand.
   land.verifier; the reviewer's word per push, not per merge. C: the interview rule in the architect's and the
   builder's sections. Read as the plan's OK (said so in the reply). Its interview before it: goal both, a second
   file fine, done = all three projects, cut Girsa's long briefs and .gemini/rules.
+  Its step 1's turn, Board #109 (the builder's): "a" in my pane, 2026-12-18 01:42 - after #104's fix, before rule
+  reach 7. Passed to the builder as #1322, to record on its item.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
