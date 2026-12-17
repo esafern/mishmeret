@@ -4,9 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-17 16:32 (/finish-and-exit, the watch). Ran on call under pi from 08:42 (A29). Answered: B
-  (#1221, script-behind-wrapper-2026-12-17.md), 1a (#1241, id-ahead-2026-12-17.md), 7 (#1258,
-  miss-rows-2026-12-17.md). /tmp/arch-b deleted; no scratch kept, nothing running.
+- RUNNING under pi since 16:53, woken by #1282 (#103's plan, PLAN-SCRIPT-AND-CD.md at bad6649, questions 1-3):
+  open, read to role_guard's SCRIPT sites. The reviewer at 16:56: the interview rule for my brief (asked of the
+  operator, #1283: the brief is its lane), Girsa's architect told (#7930), and the briefs' drift answered
+  (brief-drift-2026-12-17.md). Scratch: /tmp/arch-drift.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).

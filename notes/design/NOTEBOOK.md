@@ -483,6 +483,11 @@ At start read section 1 alone; the rest by section, on demand.
   bullets naming a miss cite no rule); "cited" means the shipped text's citations resolve. 2. extend role_usage's
   reader with each session's timeline. Condition: the row carries the miss's moment (`--at`), and its session is the
   transcript spanning it, never the live session.
+- notes/design/brief-drift-2026-12-17.md - the reviewer in my pane, 2026-12-17 16:56: is there a mechanism that
+  keeps role briefs from drifting? No: nothing compares one brief's rules with another's. Measured: Mishmeret's four
+  briefs repeat one block by hand; three rules for every role are in all four of Mishmeret's and in 1 or 2 of Girsa's
+  six; Girsa's LESSONS.md lacks 5 of Mishmeret's 55. A candidate, its case not counted: a core brief shipped from the
+  pin, as the skills are, every START READS naming it; no checker diffing briefs.
 
 ## 3. The reviewer's decisions on its advice
 
