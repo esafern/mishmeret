@@ -11,7 +11,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   All pushed.
   Left: #1301 NIT 1 (rules.py:10's base: 29,994 and 245,898 transcript pairs) at rules.py's next touch.
 - BRIEF CORE (the architect's #1318; the reviewer "All three", my pane): 1 the builder's interview rule c29ce76; 2 the
-  lanes row 4669b58 (operator-briefs-lane, ~/work/mishmeret-operator-lane) at the verifier #1319, then land; 3 after
+  lanes row LANDED 18f5bcd, pinned (V #1323; its LOW 1, step 1's placeholders under the row: A/B to the architect
+  #1326, the builder #1327); 3 after
   the builder's step 1 lands: mishmeret/briefs/core.md + four kind sections (notes/design/brief-core-plan-2026-12-18.md).
 - THE REVIEWER'S ITEMS: #95-#99, #105, #107 answered; #98 "explain more", asked again as #100 - open.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the

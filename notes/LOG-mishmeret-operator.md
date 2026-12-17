@@ -80,6 +80,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   three". 1 the builder's interview rule, c29ce76. 2 `mishmeret-builder not mishmeret/briefs/*`, 4669b58 on
   operator-briefs-lane (the lane test red with the row out, at :201), to the verifier #1319. 3 after the builder's
   step 1. Answered #1320.
+- #1323 V READY TO LAND on 4669b58 (gate 423, the red reproduced), LOW 1: the builder's step 1 placeholders under
+  mishmeret/briefs/ would be refused by the row - A (step 1 reads an absent core, mine) or B (I land placeholders)
+  to the architect #1326, copy the builder #1327. LANDED ..18f5bcd (gate 423); pinned; worktree and branch removed.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
