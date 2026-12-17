@@ -113,18 +113,28 @@ long: named, its own question). Its cost is the table above, measured again at t
    Python's steps, and one long regex match is a single step. DEADLINE = 12, under the hook's 15 (setup_project.py
    writes 15; a test ties the two). The child's own fault stays [guard-fault]. EACH KEEPS ITS ROW ON THE BOARD (the
    verifier's LOW 1): [too-long] and [guard-fault] go through refuse(), as every rule's refusal does - how often the
-   deadline refuses is the measure the faster guard's to-do needs. Without fork (Windows, #950) it judges in-process
-   with no deadline, as today - named. pi's extension (20 s) now gets the guard's refusal first.
-2. A HEREDOC THAT WRITES A FILE IS REFUSED (the reviewer: "all should use edit"), [heredoc-write], every role,
-   naming the Write tool for a new file and the Edit tool for an existing one. FIRST AMONG THE BASH RULES (the
-   verifier's NOTE 1), after the tool check and before the time check and every rule that grows with a command's
-   length, so a big heredoc is refused at once, naming Write, not [too-long] after 12 s.
-   - READ: `cat > F <<W`, `cat >> F <<W`, `cat <<W > F`, `cat <<W >> F`, `tee F <<W`, `tee -a F <<W` - behind a
-     prefix, a path to cat (`/bin/cat`), `<<-` and a quoted word.
-   - NOT READ (the verifier's LOW 2; Q2): a program fed a heredoc writing its own output (`python3 - <<EOF > out`:
-     Write is no way around it, and the deadline covers its length); `echo` or `printf` into a file; a here-string
-     (`<<<`); `cat > /dev/null <<W` and a redirection to a descriptor (`>&2`), which write no file; a heredoc inside
-     a quoted string (text, not a command the shell runs).
+   deadline refuses is the measure the faster guard's to-do needs. THE CHILD IN ITS OWN PROCESS GROUP, KILLED AS ONE
+   (the architect's condition 2): `setpgid` from both sides of the fork, `killpg` past the deadline, so no git the
+   judging started outlives it. Without fork (Windows, #950) it judges in-process with no deadline, as today -
+   named. pi's extension (20 s) now gets the guard's refusal first.
+1b. A HOOK ENTRY UNDER THE DEADLINE IS NAMED (the architect's condition 3): setup_project.py, run at a pin move, says
+   so when the project's own role_guard hook entry gives the guard under DEADLINE + 3 s; a test ties DEADLINE to the
+   15 it writes. Both projects' entries give 15 today.
+2. A HEREDOC'S OWN TEXT COPIED INTO A FILE IS REFUSED (the reviewer: "all should use edit"), [heredoc-write], every
+   role. THE CLASS (the architect's condition 4): cat or tee copying a heredoc's or a here-string's own text into a
+   file - `cat > F <<W`, `cat <<W > F`, `cat >> F <<W`, `tee [-a] F <<W`, `cat <<< ... > F`. The refusal names the
+   path, and the Write tool for a path that does not exist, the Edit tool for one that does. READ BY THE GUARD'S OWN
+   READERS (condition 6): each statement `_segments` gives that holds a marker (HEREDOC, or `<<<`) on the masked
+   text, its program past PREFIX, its targets by write_targets - never the heredoc's body. THE SESSION'S OWN WORDS
+   ALONE (condition 5): never a script the command runs - agents-morning.sh writes its plists with `cat > "$PLIST"
+   <<PLIST_END`, and a rule read into scripts would refuse the morning run. FIRST AMONG THE BASH RULES (the
+   verifier's NOTE 1), so a big heredoc is refused at once, naming Write, not [too-long] after 12 s.
+   - READ, behind a prefix (`X=1`, `nohup`, `timeout 60`), a path to cat (`/bin/cat`), `<<-` and a quoted word.
+   - NOT READ: a program's own output (`python3 - <<W > F`: Write cannot stand in; the deadline covers its length);
+     `cat > /dev/null <<W` and a redirection to a descriptor (`>&2`), which write no file; a heredoc inside a quoted
+     string (text, not a command the shell runs). THE OPEN DOOR (condition 7), in README's Limits: printf or echo
+     into a file - the architect's count, 16 and 91 of 500 characters or more, against 1,092 and 14,039 cat/tee
+     heredocs on its pattern.
 3. A FASTER GUARD (C): on the to-do list, its turn not set (the reviewer's "todo faster guard").
 
 THE PROTOTYPE (notes/guard-timeout/deadline-patch.py on a scratch copy of main a02a8cf; alone.py, each command alone
@@ -138,6 +148,24 @@ through the guard's main(), the machine 52 to 70% idle):
   folders): 32 of the 62 ordinary commands faulted [guard-fault] in the child. Renamed `_judged_within`; the build's
   test runs main() on ordinary calls and compares their decisions with check()'s.
 
+THE THIRD PROTOTYPE (notes/guard-timeout/deadline-patch3.py, the architect's #1308 conditions 1-7):
+- THE FORMS (forms.py, judged from a folder holding `old.md`): 19 refused - the six heredoc forms, the three
+  here-string forms, behind `nohup`, `timeout 60` and `X=1`, `/bin/cat`, after `cd` and `mkdir`, between two other
+  statements - each naming Write, and `cat > old.md <<EOF` naming Edit; 20 let through - `python3 - <<EOF > out.txt`,
+  `cat <<EOF >&2`, `/dev/null`, `cat <<< x` to stdout, `echo 'cat > f <<EOF'`, `printf ... > f.md`, the 14 before: 0
+  wrong. patch2's first build let `timeout 60 cat > f <<EOF` through (a walk of its own over the prefix); patch3
+  reads PREFIX.
+- BOTH WAYS (script.py, through main()): a script holding `cat > "$PLIST" <<PLIST_END`, run by `bash` and by
+  `source`, let through; the same lines typed, refused [heredoc-write] (let through on main).
+- THE PROCESS GROUP (pgroup.py): a judge that starts `sleep 30` and hangs, past a 0.5 s deadline - on patch2 the
+  sleep still ran; on patch3 it is gone.
+- THE SIX SLOWEST: each refused [heredoc-write] in 0.12 to 0.17 s, six rows on a scratch Board.
+- ORDINARY COMMANDS (the same 62 and 111): the same 1 and 5 refused as on patch2, no other change; the added time a
+  median of 0.00 and 0.01 s, at most 0.03 and 0.06 s.
+- AGAINST PATCH2 ON THE RECORD (differ.py, every command holding `<<`): Mishmeret 1 differs - `python3 - $(cat
+  files.txt) <<'EOF' > before.txt`, refused by patch2 (the cat inside `$(...)` taken for the heredoc's writer), let
+  through now: a false refusal fixed; the first project 0.
+
 THE REVISED PROTOTYPE (notes/guard-timeout/deadline-patch2.py, on #1291):
 - THE FORMS (forms.py): the 12 forms READ above refused, 14 let through (each NOT READ form, `cat <<EOF` to stdout or
   a pipe, `cat file > out`, `concat > f <<EOF`, `git commit -F - <<EOF`, `board.py send --text-file f <<EOF`): 0
@@ -148,8 +176,10 @@ THE REVISED PROTOTYPE (notes/guard-timeout/deadline-patch2.py, on #1291):
 - ORDINARY COMMANDS (the same 62 and 111): 1 and 5 exit statuses changed, each [heredoc-write] on a cat heredoc
   (read one by one); the added time a median of -0.01 s, at most 0.01 s.
 
-THE COST ON THE RECORD (count.py, the rule itself over guard-measure's extracts - committed, R6): 16,003 of the first
-project's 245,730 commands and 1,215 of Mishmeret's 30,427 refused, every one through cat (tee: 0). By role, the
+THE COST ON THE RECORD (count.py, the rule itself over guard-measure's extracts - committed, R6): on patch3, 16,003
+of the first project's 245,730 commands and 1,214 of Mishmeret's 30,427 refused, every one through cat (tee: 0); 22
+and 13 of them hold a `<<<` somewhere. The rule's time on patch3: 25.1 s over the first project's 245,730, at most
+0.08 s on one command (it reads only a command holding `<<`). On patch2, as below: 16,003 and 1,215. By role, the
 first project: girsa-builder 5,323, girsa-verifier 4,081, girsa-operator 3,365, girsa-architect 1,279,
 girsa-ui-steward 1,235; Mishmeret: mishmeret-builder 810, mishmeret-verifier 177, mishmeret-operator 136. Against the
 grep's 16,092 (the table above): of the 94 the grep counts and the rule does not (missed.py), 31 write /dev/null, 3
@@ -173,14 +203,24 @@ NOTE 1; its read of Q1-2: 1 fork in main() (the guard reaches every project by i
 own file, and a child it ran would add an interpreter's start to every call), 2 cat and tee alone, `cat <<W > F`
 read too. Each taken: LOW 1 in design 1 (refuse() and its row); LOW 2 in design 2 (READ, NOT READ) and the revised
 prototype (forms.py, count.py committed); NOTE 1 in design 2 (first among the Bash rules; the six refused in 0.1 s).
-The architect's answer to Q1-2 to come.
+
+mishmeret-architect's #1308 on 8bfe275 (notes/design/guard-timeout-2026-12-18.md, main 12150ba): Q1 fork in main(),
+as planned (the hook's run 87 ms median against 12 ms for `python3 -c pass`: a second interpreter would cost every
+call); Q2 cat and tee alone, as a class. Its conditions, each taken: 1 every outcome's Board row (design 1, as on
+#1291); 2 the process group (design 1, pgroup.py); 3 a hook entry under the deadline named (design 1b); 4 the class,
+here-strings in it, `python3 - <<W > F` a let-through test, Write or Edit by the path (design 2, forms.py); 5 the
+session's words alone, tests both ways (design 2, script.py); 6 `_segments`, HEREDOC and write_targets before the
+slow rules (design 2); 7 printf/echo in the Limits with the architect's counts (design 2).
 
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.
 - notes/guard-timeout/alone.py - step 1's timer; one.py - one command's exit status and stderr.
 - notes/guard-timeout/deadline-patch.py - the deadline's first prototype; deadline-patch2.py the revised one (the
-  Board rows, the heredoc rule); forms.py the rule's forms; count.py its count on an extract; missed.py the grep's
-  rows the rule lets through.
-- The build: mishmeret/role_guard.py (main's deadline, the heredoc rule), tests/test_guard.py, README.md,
-  docs/REFERENCE.md; the briefs' Write line by REQUEST to the operator.
+  Board rows, the heredoc rule); deadline-patch3.py the third (the process group, the rule on the guard's readers);
+  forms.py the rule's forms; count.py its count on an extract; missed.py the grep's rows the rule lets through;
+  differ.py two prototypes' rules compared on an extract; script.py condition 5 both ways; pgroup.py condition 2.
+- The build: mishmeret/role_guard.py (main's deadline, the heredoc rule), mishmeret/setup_project.py (1b),
+  .claude/skills/guard-measure/rules.py (the rule in RULES), tests/test_guard.py, README.md (Limits),
+  docs/REFERENCE.md; a mutations file and the drill's manifest entry; the briefs' Write line by REQUEST to the
+  operator.
