@@ -15,7 +15,10 @@ commit the project pins. It reads records and runs read-only counts; it changes 
    findings not fixed.
 3. The Board, `board_dir`: `board.py list --open`, and each role's corner, its last `status` record; and how each
    role's last session left - its `"type": "session"` rows in board.jsonl: an end without its finish sentence, a
-   start with no end, a finished role not started again (`not-started`, and why).
+   start with no end, a finished role not started again (`not-started`, and why). In board.jsonl too: a waiting
+   corner's message (its `waiting_on`) and whether it is marked done; who holds main (the last `hold` row with no
+   `release` by its role after it); and each message for a second session (`"for": "ROLE-N"`) not marked done, while
+   that session does not run (`board.py inbox --role ROLE --all` lists them).
 4. The counts, run then: main against origin (`git rev-list --count origin/main..main`, said "not fetched" unless
    fetched in that turn); branches not merged; worktrees and whether a session runs in each; the project's
    `mishmeret_commit` against Mishmeret's main; the suite's size from `pytest --collect-only -q`, never a grep.
@@ -25,9 +28,11 @@ commit the project pins. It reads records and runs read-only counts; it changes 
 2. What is next, and its size: an estimate labeled as the role's, with the pace it rests on and what would make it
    wrong.
 3. Loose ends and technical debt: open lines, review findings left for a later touch, tests red or skipped,
-   housekeeping (commits not pushed, branches merged and not deleted).
-4. Now: each role's piece, and who waits on whom - a role waiting on an idle one, a corner older than its role's
-   last commit, or a role whose last session left without its finish sentence, named first.
+   housekeeping (commits not pushed, branches merged and not deleted), a message held for a second session that
+   does not run.
+4. Now: each role's piece, and who waits on whom and on which message, and who holds main and since when - a role
+   waiting on an idle one or on a message already done, a corner older than its role's last commit, or a role whose
+   last session left without its finish sentence, named first.
 5. What waits on the reviewer: each item, why it is theirs, what happens on their answer, its Board item or path.
 
 **The rules:**
