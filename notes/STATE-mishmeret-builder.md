@@ -10,8 +10,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   REFERENCE.md's 157-wide line (#653). The Board read's NOTE 5 (#786): the answer key's inode untested.
 - The missed ring, LANDED 3229050 (#1027). Open: NOTE 1 (a typed /compact or `!` read as a turn) - if asked.
 - The check wrapper's hole, LANDED 7f8e6c8 (#1039). Open: #1032 NIT 1 (the taught line nests a runner not at the
-  statement's head: a quoted script, nohup, X=1); NOTE 3 (main's guard past the hook's 15 s on three long commands,
-  #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
+  statement's head: a quoted script, nohup, X=1); NOTE 3 (the guard past 15 s, #1035:
+  34.5-51.1 s; the measure in Next).
 - The names check before the hold, LANDED 5cf40e1..bd5010e (#1097; #1102, Girsa #7714; pinned, #1108).
 - The brief handed back at a compaction, LANDED 3027e4b..c37e73b (#1161; #1164, Girsa #7753). #1108 answered
   (#1174): nothing false in the skill.
@@ -34,7 +34,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The window piece; B; rule reach (#1209, Board #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b,
+0. The window piece; B; the 15 s measure (#1212, #96 A: count >15 s commands, a hook's timeout's effect); rule reach (#1209, Board #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b,
    each its own plan to the architect and verifier (4 after a month of 7's rows); the second
    sessions; the action journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
