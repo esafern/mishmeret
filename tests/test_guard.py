@@ -2210,6 +2210,55 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     assert calls["gate"] == [str(main)] and "No test was run" not in git(main, "log", "-1", "--format=%B")
 
 
+def test_land_commit_runs_every_tests_given_or_refuses_what_one_run_cannot_say(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-TESTS-APPEND.md (mishmeret-operator's #1302: `--tests A --tests B` ran B alone, in silence). main()
+    with commit() stubbed: two --tests handed on joined, one --tests with files and an option whole; `none`, an option
+    (named) or an unclosed quote beside a second refused, exit 2, nothing handed on."""
+    land = _land()
+    handed = []
+    monkeypatch.setattr(land, "commit", lambda role, kind, message, names, tests, because: handed.append(tests))
+    c = ["commit", "ex-builder", "code", "-F", "m.txt", "a.py"]
+    for given, want in ((["tests/test_a.py"], "tests/test_a.py"),
+                        (["tests/test_a.py", "tests/test_b.py"], "tests/test_a.py tests/test_b.py"),
+                        (["tests/test_a.py tests/test_b.py -k x"], "tests/test_a.py tests/test_b.py -k x"),
+                        (["none"], "none"), ([], None)):
+        handed.clear()
+        assert land.main(c + [w for t in given for w in ("--tests", t)]) == 0 and handed == [want], given
+    for given, said in ((["none", "tests/test_b.py"], "--tests none runs no test"),
+                        (["none", "none"], "--tests none runs no test"),
+                        (["tests/test_a.py -k x", "tests/test_b.py"], "so -k in one applies to them all"),
+                        (["tests/test_a.py", "tests/test_b.py -q"], "so -q in one applies to them all"),
+                        (["tests/test_a.py -k 'x", "tests/test_b.py"], "--tests: No closing quotation")):
+        handed.clear()
+        with pytest.raises(SystemExit) as stopped:
+            land.main(c + [w for t in given for w in ("--tests", t)])
+        assert stopped.value.code == 2 and said in capsys.readouterr().err and handed == [], given
+
+
+def test_land_commit_with_two_tests_files_runs_both(tmp_path, monkeypatch):
+    """notes/PLAN-TESTS-APPEND.md, the case: a branch commit through main() naming two test files - the record of what
+    ran holds both files' tests (f20fca4's check had counted the second file's alone). Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "lane_check", lambda *a, **kw: (0, "placeholder"))
+    message = tmp_path / "message.txt"
+    message.write_text("Placeholder change\n", encoding="utf-8")
+    (tree / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
+    (tree / "test_one.py").write_text("def test_one():\n    assert True\n", encoding="utf-8")
+    (tree / "test_two.py").write_text("def test_two():\n    assert True\n", encoding="utf-8")
+    ran, run = {}, land.run_pytest
+
+    def recorded(*a, record=None, **kw):
+        rc = run(*a, record=record, **kw)
+        ran.update(record or {})
+        return rc
+    monkeypatch.setattr(land, "run_pytest", recorded)
+    monkeypatch.chdir(tree)
+    assert land.main(["commit", "ex-builder", "code", "-F", str(message), "placeholder.py",
+                      "--tests", "test_one.py", "--tests", "test_two.py"]) == 0
+    assert sorted(ran) == ["test_one.py::test_one", "test_two.py::test_two"] and set(ran.values()) == {"passed"}
+    assert git(tree, "log", "-1", "--format=%s").strip() == "Placeholder change"
+
+
 # A driver for a stopped land.py: the placeholder fixture, land.main (so its own signal handler), the Board's calls
 # written to a file as they happen, and a step that waits ("waiting") - the frozen gate of a landing, whose copy's
 # removal then takes 3 s, or a commit's lane check

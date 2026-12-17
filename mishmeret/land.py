@@ -9,14 +9,15 @@ written in five places and done by hand, or by three scripts each with its own f
 here they are steps, each a git or tool call whose return code is read, and the Board's hold released on every
 exit - a stop's SIGTERM, or SIGHUP, included (M07 item 6; notes/PLAN-LAND-SIGNAL.md).
 
-  PYTHON .claude/land.py commit ROLE notes|code -F MESSAGE NAME... [--tests "PYTEST ARGS"|none] [--because "WORDS"]
+  PYTHON .claude/land.py commit ROLE notes|code -F MESSAGE NAME... [--tests "PYTEST ARGS"...|none] [--because "WORDS"]
   PYTHON .claude/land.py land ROLE notes|code [--plan PLAN] [--accept FILE::NAME...] [--because WORDS]
   PYTHON .claude/land.py check-conflict FILE... [--accept NAME...]
   PYTHON .claude/land.py gate [--set landing|rebuild|after-apply] [--tree DIR]
 
 `commit`: the index empty first; the NAMEs staged and compared; the lane check (`--doc-only` for notes), the message
 handed to it; on a branch, a code commit's tests, `--tests` (required: `none` runs none and the message says so; any
-other must pass a test, read from the record of what ran, pytest_record/); in the main tree (the config's operator
+other must pass a test, read from the record of what ran, pytest_record/; given more than once, every one is run, all
+in one pytest run - so `none`, or an option, beside a second is refused); in the main tree (the config's operator
 alone) a code commit takes the reviewer's words (`land.verdict`) and runs the landing gate under the Board's hold,
 `--tests` not read; the message's times checked by the role guard's own function; HEAD
 unmoved; `git commit -F`.
@@ -1097,8 +1098,9 @@ def main(argv=None):
     c.add_argument("kind", choices=("notes", "code"))
     c.add_argument("-F", dest="message", required=True, help="the commit message's file")
     c.add_argument("names", nargs="+")
-    c.add_argument("--tests", help="a code commit on a branch: the tests the change touches (pytest's arguments), or "
-                                   "`none` where no test can (said in the message); not read in the main tree")
+    c.add_argument("--tests", action="append", help="a code commit on a branch: the tests the change touches (pytest's "
+                   "arguments; each --tests is run, all in one pytest run), or `none` where no test can (said "
+                   "in the message); not read in the main tree")
     c.add_argument("--because", help="the reviewer's words giving this work to ROLE outside its lane")
     lnd = sub.add_parser("land")
     lnd.add_argument("role")
@@ -1115,10 +1117,24 @@ def main(argv=None):
     g.add_argument("--set", dest="name", choices=sorted(GATE_SETS), default="landing")
     g.add_argument("--tree", default=".")
     args = ap.parse_args(argv)
+    tests = getattr(args, "tests", None)
+    if tests and len(tests) > 1:
+        # ONE PYTEST RUN (notes/PLAN-TESTS-APPEND.md; mishmeret-operator's #1302: a second --tests had replaced the
+        # first in silence)
+        if "none" in tests:
+            ap.error("--tests none runs no test: not beside another --tests")
+        try:
+            words = [w for t in tests for w in shlex.split(t)]
+        except ValueError as e:
+            ap.error(f"--tests: {e}")
+        option = next((w for w in words if w.startswith("-")), None)
+        if option:
+            ap.error(f"the --tests are one pytest run, so {option} in one applies to them all: "
+                     f"give the files and the options in one --tests")
     _exit_on_signals()
     try:
         if args.verb == "commit":
-            commit(args.role, args.kind, args.message, args.names, args.tests, args.because)
+            commit(args.role, args.kind, args.message, args.names, tests and " ".join(tests), args.because)
         elif args.verb == "land":
             began = time.time()
             land(args.role, args.kind, accept=args.accept, plan=args.plan, because=args.because)

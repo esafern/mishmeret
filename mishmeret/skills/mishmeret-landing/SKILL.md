@@ -14,7 +14,8 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 **The steps:**
 1. COMMIT, in your worktree: `land.py commit ROLE notes|code -F MESSAGE NAME...`. Name every file; the index must be
    empty first. `notes` is for documents only (the lane check's `--doc-only`); `code` runs the tests the change
-   touches (`--tests`, pytest's own arguments; at least one test must pass), or `none` where no test can, said in
+   touches (`--tests`, pytest's own arguments, files and options in one `--tests`; a second `--tests` adds files to
+   the same run; at least one test must pass), or `none` where no test can, said in
    the message. In the main tree (the config's `operator`
    alone) a code commit runs the landing gate under the hold; if its release fails, `MAIN IS STILL HELD` is said and
    the commit is not made: run `board.py release --role ROLE`, then commit again.

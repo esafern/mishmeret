@@ -980,5 +980,13 @@
    ".claude/skills/guard-measure/rules.py": ["tests/test_guard_measure.py"]
   },
   "how": "recorded: guard-measure's SKILL.md, THE SCRIPTS' OWN CHECK (-- tests/test_guard_measure.py -q); Board #107 A"
+ },
+ {
+  "file": "notes/tests-append/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "runs_every_tests_given or two_tests_files_runs_both"]
+  },
+  "how": "recorded: notes/PLAN-TESTS-APPEND.md's run (-- tests/test_guard.py -k \"runs_every_tests_given or two_tests_files_runs_both\" -q -x)"
  }
 ]

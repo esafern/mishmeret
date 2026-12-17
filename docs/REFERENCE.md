@@ -279,7 +279,9 @@ redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not f
 `land.py`'s gate and `commit --tests` run pytest through the same function, with a time limit (`land.gate_timeout`;
 past it the process group is killed and the status is 124 - a kill macOS refuses with EPERM while the group exits is
 taken as done) and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome.
-`--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). A code landing
+`--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). Given more than
+once, every `--tests` is run, all in one pytest run; `none`, an option (`-k` would narrow them all) or an unclosed
+quote beside a second is refused, exit 2, before anything is staged. A code landing
 runs main's gate beside the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
 included), unless `--because` carries the reviewer's words. Before the hold, it collects the landing set without

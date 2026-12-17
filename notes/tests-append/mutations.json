@@ -1,0 +1,8 @@
+[
+  ["t1 --tests a plain option again", "    c.add_argument(\"--tests\", action=\"append\", help=", "    c.add_argument(\"--tests\", help="],
+  ["t2 the values not joined", "args.names, tests and \" \".join(tests), args.because)", "args.names, tests and tests[-1], args.because)"],
+  ["t3 none beside another let through", "        if \"none\" in tests:\n", "        if False:\n"],
+  ["t4 an option beside a second let through", "        if option:\n", "        if False:\n"],
+  ["t5 an unclosed quote a traceback", "        except ValueError as e:\n            ap.error(f\"--tests: {e}\")\n", "        except KeyError as e:\n            ap.error(f\"--tests: {e}\")\n"],
+  ["t6 the checks on one --tests too", "    if tests and len(tests) > 1:\n", "    if tests:\n"]
+]
