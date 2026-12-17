@@ -156,3 +156,21 @@ def test_both_scripts_judge_by_the_rules_the_hook_runs():
     older = type("OlderGuard", (), {"refusal": staticmethod(lambda role, command, cwd, read=None: None),
                                     "piped_check_refusal": staticmethod(lambda command, cwd, read=None: f"piped {command}")})
     assert rules.judge(older, "ex-builder", "x", "/w", None) == "piped x"
+
+
+def test_rule_45_runs_the_time_check_and_its_id_check_as_the_hook_hands_it_a_command():
+    """Board #105 A (mishmeret-verifier's LOW 1 on 1a's build, #1263): rule 45 left the time check out, and since 1a it
+    carries the id check, so a change to that check passed rule 45 unseen. Now judge() asks it first, as check() does,
+    with the command as the hook hands it in; and decide.py reads each Board once per run, not once per command."""
+    sys.path.insert(0, SKILL)
+    import rules
+    seen = []
+    guard = type("Guard", (), {
+        "time_refusal": staticmethod(lambda tool, tool_input, cwd, read=None: seen.append((tool, tool_input, cwd, read))
+                                     or "refused [id-ahead]"),
+        "refusal": staticmethod(lambda role, command, cwd, read=None: "refused [push]")})
+    assert rules.judge(guard, "ex-builder", "git commit -m 'sent as #5'", "/w", "R") == "refused [id-ahead]"
+    assert seen == [("Bash", {"command": "git commit -m 'sent as #5'"}, "/w", "R")]
+    assert "time_refusal" not in rules.LEFT_OUT
+    text = open(os.path.join(SKILL, "decide.py"), encoding="utf-8").read()
+    assert '"_head", "board_state")' in text, "each Board's state memoized for the run"

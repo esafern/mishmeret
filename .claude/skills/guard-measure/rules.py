@@ -3,11 +3,13 @@ by (girsa-verifier's LOW 1 on 59f84a2 - each had its own, and probe.py asked one
 reads check()'s own calls and fails when a rule is in neither RULES nor LEFT_OUT."""
 import inspect
 
-RULES = ("refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal", "pin_command_refusal",
-         "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
+# THE TIME CHECK IS RUN (Board #105 A; mishmeret-verifier's LOW 1 on 1a's build, #1263): since 1a (ff32a9c) it carries
+# the id check, judged against each Board as it is at the run - the replay a change to 1a needs. Its time half is judged
+# against the run's clock, so a recorded command, written in the past, is never refused by it on either side
+RULES = ("time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal",
+         "pin_command_refusal", "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
-LEFT_OUT = {"time_refusal": "judged against the clock - the same code on both sides of rule 45",
-            "sensitive_tool_refusal": "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",
+LEFT_OUT = {"sensitive_tool_refusal": "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",
             "pin_refusal": "the file tools', not a command's", "edit_refusal": "the file tools', not a command's",
             "content_refusal": "the file tools', not a command's (a command's is handover_refusal's)",
             "tool_refusal": "the tool's name and the role, not a command's - its own measure, every call by tool",
@@ -29,7 +31,12 @@ def judge(rg, role, command, cwd, read, fakes=None):
             more["read"] = read
         if "role" in takes and name != "refusal":       # the guard keys' rules: the role after the command
             more["role"] = role
-        why = rule(role, command, cwd, **more) if name == "refusal" else rule(command, cwd, **more)
+        if name == "refusal":
+            why = rule(role, command, cwd, **more)
+        elif name == "time_refusal":                    # a tool call's: the command as the hook hands it in
+            why = rule("Bash", {"command": command}, cwd, **more)
+        else:
+            why = rule(command, cwd, **more)
         if why:
             return why
     return None

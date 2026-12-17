@@ -62,7 +62,9 @@ thought of; the record shows what sessions actually type.
   under `each`, as a session with no role's, since pi's sessions record none.
 - ONE LIST OF RULES: `decide.py` and `probe.py` judge by `rules.py`'s RULES - every Bash rule `role_guard.check` runs,
   in its order. A test reads check()'s own calls and fails on a rule in neither RULES nor LEFT_OUT, so a new rule is
-  placed before any measure runs.
+  placed before any measure runs. The time check is among them (Board #105 A): it carries the id check (1a), and a
+  run judges each recorded command against the Boards as they stand at the run, not as they stood when it ran - the
+  same for both sides, so a change to the id check shows; its time half never refuses a command written in the past.
 - THE SCRIPTS' OWN CHECK: `python3 -I mutate.py <the worktree> .claude/skills/guard-measure/extract.py
   .claude/skills/guard-measure/self-check.json <scratch> -- tests/test_guard_measure.py -q` - each row takes one
   script's key line out; every line must read RED. A change to a script adds its row.
