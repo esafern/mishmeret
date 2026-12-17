@@ -1,4 +1,4 @@
-# A script run behind a wrapper or an assignment is read (B; #1220): READY ONCE REVISED
+# A script run behind a wrapper is read (B): the plan READY ONCE REVISED (#1220), the build READY TO LAND (#1237)
 
 notes/PLAN-SCRIPT-BEHIND-WRAPPER.md at f2aa1c3773471ace83a91a8c257f3b7ef01e5586 (one notes commit on main b827844),
 read at its commit; rebased since as 65cb150 on main 05ffece, the plan the same (`git diff f2aa1c3 65cb150 -- <the
@@ -103,7 +103,8 @@ already reads each pattern's names, instead of adding a second walk.
 READY ONCE REVISED: MEDIUM 1, LOWs 2-3, NIT 1, NOTE 1. Item 1 and its measure stand as run. The revision corrects
 item 2's list and its reasons, and names in "What it still cannot read" and README's Limits each form the guard still
 does not read. The cd forms' turn (MEDIUM 1) goes to the reviewer with the revision; whether the stdin
-readers fold in (LOW 3) is the builder's choice. This review was written before reading any answer of mishmeret-architect's to the plan (R3).
+readers fold in (LOW 3) is the builder's choice. This review was written before reading any answer of
+mishmeret-architect's to the plan (R3).
 
 ## mishmeret-architect's read, folded in after (R3)
 
@@ -140,3 +141,82 @@ reviewer's.
 
 The verdict stands: READY ONCE REVISED. The revision answers both documents, and its build is checked once against
 them.
+
+## The build, checked once at its final commit (#1237): READY TO LAND
+
+The branch builder-script-wrapper at 43f3b58d91b3cf61995707e440171b57954dcc0b, on main 7e3851e (main has moved since
+by notes alone: ebe5d8b, 9949794). Copies in `<scratch>/bb/`: `gate/` and `mut/` (`git clone -s` at the head), `old/`
+(`git archive` of 7e3851e), `new/` (`git archive` of the head).
+
+THE REVISION, against this review and the architect's conditions. MEDIUM 1 taken: CD's entry in PREFIX_NOT_READ
+names the hole, `time` among the prefixes (the architect's #1235 NIT 1), and "What it still cannot read" and README's
+Limits name it; its turn is Board #103. LOW 2 taken: SOURCE has its true reason, and the Limits name `source
+push.sh`. LOW 3 taken: STDIN_SHELL and PIPED_TO_SHELL are listed with why, and named in the Limits. NIT 1 taken (27
+of 27). NOTE 1: the single reader is left as item 4, with the architect's condition 1 on Board #103. The enumeration
+extends the existing test, as asked, with a second walk inside it. The architect's condition 4 is folded in: each
+entry is a case the test runs. Condition 5 is met but for one form (NIT 2). Conditions 1-3 are asked as Board #103.
+
+THE SUITE: `land.py gate --tree <scratch>/bb/gate` gave "417 passed, 3 warnings in 339.85s", rc 0.
+
+THE MUTATIONS were run with guard-measure's mutate.py, by the main clone's `.venv/bin/python -I`, on `mut/`. It
+printed "BASELINE passed", and s1-s6 were each RED on their own assertions. s1 and s3 failed on PREFIX_READERS' list.
+s2 failed with "['/work/elsewhere/MISHMERET_AS=agents.sh', ...]", s4 with "{'SOURCE'}", s5 on the missing reason and
+s6 with "{'GIT'}". Run alone on the behavior test, s1 is RED: "AssertionError: X=1 bash push.sh".
+
+THE CASE, run through each side's role_guard.py main() (case.py: Mishmeret's config, MISHMERET_BOARD_DIR a scratch
+folder, real scripts in scratch). push.sh is "git push origin main"; check.sh is "pytest -q | tail -1".
+- As mishmeret-builder in its worktree, each of these exits 0 on old and 2 [push] on new: `nohup bash <s>/push.sh`,
+  `X=1 bash`, `env -u TMUX bash`, `timeout 5 bash`, `python3 .claude/check.py -- bash`, and `2>&1 nohup <s>/push.sh`.
+  The bare form exits 2 [push] on both.
+- As mishmeret-operator in the main tree, `nohup bash <s>/check.sh` and `python3 .claude/check.py -n 5 -- bash
+  <s>/check.sh` exit 0 on old and 2 [piped-check] on new. The bare form exits 2 [piped-check] on both.
+- Exit 0 on both, as the Limits name: `bash "<s>/push.sh"` and `X=1 cd <main> && git reset --hard`. `FOO=agents.sh
+  true` also exits 0 on both.
+
+RULE 45 used guard-measure's decide.py `each`, a copy of it that also records each judge() call's time, and
+compare.py. It ran over both whole records (this review's extracts), old 7e3851e against new 43f3b58, four processes
+at once. Mishmeret: "judged 30730: newly refused 0, newly let through 0, faults 0". The first project: "judged 246236:
+newly refused 5, newly let through 0, faults 0". The five are the prototype's five above, each read again: three
+behind `env -u`, refused [piped-check]; one behind an assignment, refused [land-role]; one behind an assignment that
+a heredoc writes in the same call, refused [piped-check] (`| grep`).
+
+THE TIME (#938 condition 4) was read by times.py over the same run's records. The four processes shared the CPU, so
+each time here runs high and noisy. The builder's alone timings are the finer measure, and they were not re-run.
+
+| the first project | over 15 s | over 10 s | over 5 s | slowest | total |
+| --- | --- | --- | --- | --- | --- |
+| main 7e3851e | 5 | 7 | 48 | 27.31 s | 3,984 s |
+| B 43f3b58 | 5, the same five | 11 | 55 | 30.14 s | 4,288 s |
+
+The largest added time is +3.15 s (25.02 s to 28.17 s). Below the five, the slowest under B is 12.23 s. Mishmeret's
+record has no command over 5 s on either side. Its slowest is 1.44 s on main and 1.93 s on B, the latter the command
+the plan names (0.79 s to 1.93 s here, 0.74 s to 1.58 s alone). These agree in shape with the plan's table (main 5, 6,
+26.87 s; B 5, 11, 29.57 s; adds of 0.29 to 2.97 s). No command newly crosses the role guard's 15 s timeout
+(.claude/settings.json). The five over it are over on main already, which is Board #104's measure.
+
+NIT 1 (the test: its last assertion cannot fail). `rg.refusal(... "nohup ls *.sh" ..., read=lambda p: None) is None`
+holds whatever SCRIPT reads, because with no body handed back nothing is refused. vacuous.py ran the build's refusal()
+with SCRIPT swapped in. With the build's SCRIPT, the result is None under both reads. With a SCRIPT that reads any
+`.sh` word, the result is None under the test's read and "REFUSED refused by the role guard [push]" under a read that
+hands back a push. The comment's "a quoted name" has no case. Asked: that line uses the test's own `read`, and the
+comment names only what it runs.
+
+NIT 2 (README's Limits: one form short). The plan's "What it still cannot read" names a script without `.sh` (the
+architect's B, condition 5), and README's Limits do not (grep over README at the head: no hit). Asked: the Limits
+name it.
+
+NIT 3 (the plan's "## The build" names commits on no branch). b9427bd, 4bb509b, 782a95c, 2d84600, e07d9d3, f0ab6dc
+and 4b3dbf6 are on no branch (`git branch -a --contains`: none). The rebase carried each over, patch-id for patch-id,
+as e5dbe99, 7eddcaa, bd8e634, bdfa46a, 2b6e67f, fea9484 and 1eb0076. The plan's suite and rule 45 ran at b9427bd, whose
+role_guard.py differs from the head's only in CD's reason string. Asked: the plan names the branch's commits.
+
+R5 AND THE NET (R54). role_guard.py is +17 −2. What runs is SCRIPT's one line and its entry in PREFIX_READERS; the
+rest is PREFIX_NOT_READ, data read only by the tests, and its comments. tests/test_guard.py is +74, the mutation rows
++8, and the drill's manifest +9. The piece reuses PREFIX and PREFIX_READERS and extends their test. No list of
+patterns that do not read PREFIX existed before (`git grep NOT_READ` on 7e3851e: two unrelated test names). The
+enumeration's walk was swept over the class (sweep_enum.py). No top-level pattern reaches BOUNDARY, BASE_BOUNDARY or
+STARTS through another name. The four re.compile calls inside functions use none of them. So the walk misses no
+pattern in today's file.
+
+READY TO LAND, with NITs 1-3, none of which blocks it. A fix of NIT 1 is test code, so it comes back here once; NITs
+2 and 3 are notes alone.

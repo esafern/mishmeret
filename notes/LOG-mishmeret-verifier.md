@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V297.** 2026-12-17 - #1237, B's build at 43f3b58 (on main 7e3851e): READY TO LAND (#1248, typed; copies #1249
+  operator, #1250 architect; the review's "## The build"). Gate "417 passed"; mutate.py s1-s6 RED, s1 alone on the
+  behavior test; the case through each side's main() (old 0, new 2 for each wrapped form). Rule 45, both whole
+  records: "judged 30730: newly refused 0 ..."; "judged 246236: newly refused 5, newly let through 0, faults 0", the
+  prototype's five. The time, shared CPU: the same 5 over 15 s; over 10 s 7 to 11; slowest 27.31 s to 30.14 s. NIT 1
+  the test's `nohup ls *.sh` line cannot fail (read None); NIT 2 Limits lack a script without `.sh`; NIT 3 the plan
+  cites pre-rebase commits. Each finding of V295 and the architect's conditions answered (1-3 on Board #103).
+
 - **V296.** 2026-12-17 - #1240, rule reach 1a's plan (e291e69; its revision 387f7f8 on the architect's #1242, the
   plan alone): READY ONCE REVISED (#1245, typed; copies #1246, #1247; notes/reviews/id-ahead-2026-12-17.md). The
   replay re-run: 25 and 89 texts refused, each read, one false (a grep). The Board read re-run: 0.06-0.08 s. Q1 no,
