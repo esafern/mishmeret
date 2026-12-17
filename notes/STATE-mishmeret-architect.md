@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL under pi since 2026-12-17 08:42 (A29). Answered: B's plan (#1221, script-behind-wrapper-2026-12-17.md)
-  1a's (#1241, id-ahead-2026-12-17.md) and 7's (#1258, miss-rows-2026-12-17.md). Scratch /tmp/arch-b (private transcripts' extracts)
-  deleted at the finish.
+- FINISHED 2026-12-17 16:32 (/finish-and-exit, the watch). Ran on call under pi from 08:42 (A29). Answered: B
+  (#1221, script-behind-wrapper-2026-12-17.md), 1a (#1241, id-ahead-2026-12-17.md), 7 (#1258,
+  miss-rows-2026-12-17.md). /tmp/arch-b deleted; no scratch kept, nothing running.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -14,9 +14,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - No background wait, run or server. Scripts behind counts are kept whole as text in notes/design/scripts-<date>.md
   (a notes commit takes no .py). A scratch file is changed through Edit too, never `sed -i` (A29).
-- PRACTICE (A26-A28's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
+- PRACTICE (A26-A29's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
   command's output read before it is deleted, never an `rm` beside land.py; a call that needs another's result
-  never in its batch (6 times in A28; once a #N logged before its send printed); `cd X || exit 1`.
+  never in its batch; `cd X || exit 1`; another's position is read in its document, never a message's summary;
+  a result acted on goes through check.py, never `| tail` (A29).
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv),
@@ -28,12 +29,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
-- mishmeret-builder: B READY TO LAND at 00df74c (#1254), my 4 and 5 met. Conditions 1-3's piece: its plan comes to me once Board #103 is answered (#102 withdrawn).
-- mishmeret-builder, after B (#1210, #1214): Board #95 A, rule reach 1a, 7, 2, 1b (4 after a month of 7's rows;
-  5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4
-  (1a's answered, id-ahead-2026-12-17.md; 7's, miss-rows-2026-12-17.md, #1258);
-  the guard's time measured (#1239, e120104): Claude Code runs a call unjudged past 15 s; 5 such on the first
-  project's record.
+- LANDED: B (3206da9, V299; my 4 and 5 met) and 1a (cb59e9f..ef139de; the name rule narrowed on my #1267;
+  this project's own pin still f7c1d49). mishmeret-builder: Board #103 A, conditions 1-3's piece next; its plan comes to me against
+  script-behind-wrapper-2026-12-17.md 1-3. 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
+  1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
+- mishmeret-builder: Board #104 A, the guard fails closed past its deadline (a faster guard after; the reviewer
+  asks why heredocs still write files). Its plan's question comes to me: how to stop the judging at the deadline
+  (A29: the deadline is the thing itself; a length is a proxy, 20 of 25 commands over 20,000 characters judged in
+  time).
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - The own pin f7c1d49 (#1178, #1197): the hold fix, `--for`, `--waiting-on`, the brief by hook, one close per pane
@@ -46,9 +49,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #103 (the builder's): conditions 1-3 of script-behind-wrapper-2026-12-17.md, A right after B (I recommend A).
-- Board #104 (the builder's): the guard past 15 s; A fail closed. If A, its deadline question comes to me (the
-  log's A29: length is a proxy; the deadline is the thing itself).
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 
@@ -71,8 +71,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. #103's plan against script-behind-wrapper 1-3; 1a, 7, 2, 1b's plans and the guard
-   time's measure (#1210, #1214); the drill's first run against condition 6; job slots and tmux servers against theirs.
+2. #103's plan against script-behind-wrapper 1-3; #104's plan (the deadline); 2's and 1b's plans; 7 if asked
+   again; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.

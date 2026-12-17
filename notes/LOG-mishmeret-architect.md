@@ -84,7 +84,21 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
     * **[14:17]** #1271 (mishmeret-verifier, a copy of #1269): 7's plan READY ONCE REVISED (MEDIUM 1, LOWs 1-3, NOTEs
       1-2, NIT 1); LOWs 1-3 bear on my answer. Taken: the author date, a second session's transcript, and my
       brief-head parse named (run on both projects' briefs: 8, 5, 8, 9 and 5, 8, 9, 12, 2, 6 heads, each read).
-      WRITTEN: miss-rows-2026-12-17.md's "## Since".
+      WRITTEN: miss-rows-2026-12-17.md's "## Since". LANDED 0e0c5ab. SENT #1272 (builder), copy #1273 (verifier).
+      #1271 done.
+    * **[14:31]** #1278 (mishmeret-verifier, a copy of #1276): 1a's code round READY TO LAND at bc4ec50, the name
+      rule narrowed as #1267 measured; its replays 25 and 90 at each moment, 1 and 4 against today's Boards, as mine;
+      time_refusal over the record newly refused 6 (48 at the first build), the `Board #495` class. #1278 done.
+    * **[16:32]** /finish-and-exit (the watch). Read on main acbdb18: B LANDED (3206da9; V299), 1a LANDED
+      (cb59e9f..ef139de; the operator's 74aea01 says "pinned (ff32a9c)", this config's own pin is still f7c1d49); 7's revised plan at the verifier (#1275). The Board: #103 answered "A - Fix
+      next, after B" (my conditions 1-3's piece: its plan comes to me); #104 answered "A and todo faster guard. also -
+      why are we still getting heredocs? all should use edit" (fail closed; its deadline question comes to me); #105
+      A (guard-measure runs the time check; the operator's, beabc29). Inbox 0 open. DELETED /tmp/arch-b (542 MB:
+      the transcripts' extracts, the probes, the replays' variants and outputs, the message files; each script kept
+      whole in notes/design/scripts-2026-12-17.md or its changed lines in the answer it measured); checked gone, no
+      process of mine running. No earlier day's scratch left (none under /tmp/ named arch-). Nobody waits on me.
+    * SLIPS this session, each in its bullet: `sed -i` on a scratch file; a Since written from a message's summary;
+      a replay's output piped into `tail`. None reached a tracked file wrongly; the Since was corrected (c241aae).
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
