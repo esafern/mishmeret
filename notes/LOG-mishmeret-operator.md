@@ -44,6 +44,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- norm-operator (pasted, 15:46): initialPrompt again (already #1203), and pi's warning that tmux extended-keys is
+  off. Asked; the reviewer chose: on now and in the conf. `tmux set-option -s extended-keys on`; the line added to
+  ~/.tmux-agents.conf (source-file -n parses). Girsa told; Norm's answer on the clipboard.
 - #1279 the builder: LANDED 25c68cb..ff32a9c, rule reach 1a [id-ahead]; pinned ff32a9cb...; Girsa told #7923 (the
   refusal, its 4 false texts against today's Boards - a message cited "Board #N" - and the way around). Copies #1270,
   #1277 read. Asked #105: guard-measure's rules.py to run time_refusal (rule 45 blind to 1a), A recommended.
