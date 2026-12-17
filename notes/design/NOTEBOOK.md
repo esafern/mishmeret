@@ -580,6 +580,11 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #80 and #81 (mutation-drill-2026-12-15.md, conditions 1 and 8): both A, as recommended (20:44, relayed
   #673). The drill lives in `.claude/skills/mutation-drill/`, the builder committing there under "Board #80 A";
   the verifier runs it monthly on the operator's REQUEST on the 15th, beside this role's audit.
+- The briefs' core (brief-core-plan-2026-12-18.md), in my pane, 2026-12-18 01:32: "a ok b i c both". A: the core
+  kept out of the builder's lane, written by the operator on the reviewer's word. B (i): norm-operator is Norm's
+  land.verifier; the reviewer's word per push, not per merge. C: the interview rule in the architect's and the
+  builder's sections. Read as the plan's OK (said so in the reply). Its interview before it: goal both, a second
+  file fine, done = all three projects, cut Girsa's long briefs and .gemini/rules.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

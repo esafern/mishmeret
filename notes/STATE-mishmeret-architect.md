@@ -30,14 +30,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
 - LANDED: B (3206da9, V299; my 4 and 5 met) and 1a (cb59e9f..ef139de; the name rule narrowed on my #1267;
   this project's own pin still f7c1d49). #103's plan takes script-and-cd 1-6 (9a53978); its build to the
   verifier. Not read: the verifier's guard-timeout review (not on main). 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - mishmeret-builder: #104's plan revised against guard-timeout-2026-12-18.md 1-7.
-- The briefs: brief-core-plan-2026-12-18.md (interview Q1 c, Q2 a, Q3 c, Q4 cut 4,5) waits on the OK, A-C.
+- The briefs: brief-core-plan-2026-12-18.md, OK'd 12-18 01:32 (A ok, B i, C both). Step 1 the builder's
+  (its turn asked by it), step 2 the operator's; Norm and Girsa at their pin moves, by REQUEST.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - The own pin f7c1d49 (#1178, #1197): the hold fix, `--for`, `--waiting-on`, the brief by hook, one close per pane

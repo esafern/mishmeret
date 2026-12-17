@@ -107,6 +107,17 @@ B. NORM'S LANDING THROUGH LAND.PY needs a verifier. land.py reads the READY TO L
 C. THE INTERVIEW RULE: in the architect's section only, as you asked it, or also the builder's? The builders write
    most plans. RECOMMENDED: both, since a plan begins where the reviewer's idea is first written down.
 
+## The reviewer's answers (my pane, 2026-12-18 01:32: "a ok b i c both")
+
+- A: as recommended. A lanes row, `mishmeret-builder not mishmeret/briefs/*`, keeps the core out of the builder's
+  lane, and the operator writes it, each change on the reviewer's word.
+- B (i): norm-operator is Norm's `land.verifier`. It types READY TO LAND on the builder's head, and the builder
+  lands. The reviewer's word is needed for each push, not each merge.
+- C: the interview rule goes in the architect's and the builder's sections. Until the core exists it goes in
+  mishmeret-builder's brief, as it went in mine (add86b4), by the operator.
+- I read the three answers as the plan's OK, and said so in the reply. The builder's turn for step 1, against its
+  queue, is put to the reviewer by the builder, as each piece's is.
+
 ## What it does not do
 
 - It does not make a role follow its brief. The guard stays the backstop for what code can read, and the copy check
