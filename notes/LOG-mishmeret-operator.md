@@ -38,6 +38,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   name 0. PUSHED 2629cc5..82f6e6f; ls-remote reads 82f6e6f. The status-report additions (V READY #1206) not landed yet.
 - #95 answered A: rule reach 1a, 7, 2, 1b after the status-report additions and B, before second sessions; 4 after a
   month of 7's rows. To the builder and the architect.
+- #96 answered A: the guard's time measured first (counts over 15 s; Claude Code at a hook's timeout), after B. To
+  the builder, copies to the verifier and the architect; which of it and 1a goes first not said.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
