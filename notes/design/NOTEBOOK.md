@@ -476,7 +476,8 @@ At start read section 1 alone; the rest by section, on demand.
   questions: 1. a role's name read as its project's Board? No (a message is numbered on its receiver's Board; the
   variant replayed: +1 true, +1 false, nothing else on either record). 2. the one read refused? Leave it (one
   reader; the way around is one call). Conditions 1-3: one gatherer of the checked texts; the refusal names the
-  read's way around; the role-named slip a named let-through case.
+  read's way around; the role-named slip a named let-through case. On #1265 (the build's LOW 2): the name read
+  only directly before the number; against today's Boards 50 false become 4, at each moment 89 become 90 (+1 true).
 - notes/design/miss-rows-2026-12-17.md - mishmeret-builder's #1258, rule reach 7's plan (d27b160), questions 1
   and 2: 1. keys are LESSONS names, R1-R64 and `BRIEF <HEAD>` read from the files, plus `none` (79 of 107 log
   bullets naming a miss cite no rule); "cited" means the shipped text's citations resolve. 2. extend role_usage's

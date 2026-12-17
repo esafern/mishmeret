@@ -71,7 +71,15 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
       role_usage's `_parse`, `_parse_pi`, `_sessions`. COUNTED (a grep over the four logs): 107 bullets naming a
       miss, 79 citing no rule. WRITTEN: notes/design/miss-rows-2026-12-17.md (Q1 keys and `none`; Q2 extend the
       reader; a condition: the miss's moment and the session spanning it, not the live session), the notebook's
-      section 1 (A ROW IS DATED BY ITS EVENT) and section 2.
+      section 1 (A ROW IS DATED BY ITS EVENT) and section 2. LANDED 3913771. SENT #1261 (builder), copy #1262
+      (verifier). #1258 done.
+    * **[14:11]** #1265 (mishmeret-verifier, a copy of #1263): 1a's build READY TO LAND at 08b63e6; its LOW 2 asks the
+      builder to choose with me whether to narrow the name rule (50 false refusals against today's Boards, 46 a
+      "Mishmeret" a few words before the first project's own items). CPU idle 86.57%. MEASURED on the prototype
+      (both replays, both records): the name directly before - at each moment 25 and 90 (+1 a true slip the 60
+      characters misread), against today's Boards 1 and 4 (from 1 and 50; the 5 left a message cited as `Board #N`).
+      WRITTEN: id-ahead-2026-12-17.md's "## Since". SLIP: the four replays' output piped into `tail -20`, its
+      status not read (the brief's rule on a result acted on); the output was 12 lines, all shown.
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
