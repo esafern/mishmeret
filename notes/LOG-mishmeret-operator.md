@@ -55,6 +55,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   ast equal), with LOW 1 (rules.py:10 says a time ahead is never refused in a replay - false, [time-ahead]: 3 and 118
   on the day) and NITs 1-2; LOW 1 and NIT 1 to go with #107's piece, as the verifier suggests. LANDED
   debda5d..a5bc907 (gates 421/421); pinned a5bc907; worktree and branch removed.
+- #107 answered A (now, mine): f20fca4 on operator-measure-drill - the drill's manifest gains guard-measure's
+  self-check.json; its test enumerates .claude/skills/*/self-check.json (red first, naming it); #1299's LOW 1
+  ([time-ahead] named) and NIT 1 (the counts' date). 6 passed; the drill --only it on a frozen clone: 21 RED. To the
+  verifier #1300. FOUND: land.py commit keeps only the last of two --tests, silently - the builder's, after the verdict.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
