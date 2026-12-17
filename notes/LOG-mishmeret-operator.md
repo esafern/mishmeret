@@ -44,6 +44,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #1255 the builder: LANDED e17e606..6e66fb9, B (a script behind a wrapper or an assignment read); pinned 6e66fb94...;
+  Girsa told #7921 (its 5 newly refused: 4 piped-check, 1 land-role). Copies #1226, #1246, #1249, #1253 read, done.
+  Open for the reviewer: #100 mine; #103, #104 the builder's.
 - docs/board.png retaken: c2ce7a5 (a code commit in main, --because #99 A; gate 411). #1223 V copy READY.
 - #1224 the builder: LANDED caad2e2..05ffece, the window's title and name with `nickname`; pinned 05ffece2...;
   Girsa told #7865; Norm's notice on the reviewer's clipboard ("nickname": "Norm" in its pin move's own commit).
