@@ -10,9 +10,10 @@ since, `git diff --quiet` rc 0). Probes in `<scratch>/wt/`.
 
 The reviewer's words (#1201, #1202, #1205; 09:02 in the builder's pane) and today's state, read live (`tmux
 list-windows -a`, `show-options`): girsa:0 "Girsa", mishmeret:0 "Mishmeret (tmux)" (both renamed by hand,
-automatic-rename 0), norm:0 "claude" (automatic-rename 1); each session's set-titles on, its string "Girsa", "Mishmeret", "Norm" (the
-operator's hand fixes, lost when a session is made again); the global set-titles off. The configs: project "Girsa",
-"Mishmeret", "sefaria-citation-normalizer"; tmux_session "girsa", "mishmeret", "norm"; no terminal key (tmux). The
+automatic-rename 0), norm:0 "claude" (automatic-rename 1); each session's set-titles on, its string "Girsa",
+"Mishmeret", "Norm" (the operator's hand fixes, lost when a session is made again); the global set-titles off. The
+configs: project "Girsa", "Mishmeret", "sefaria-citation-normalizer"; tmux_session "girsa", "mishmeret", "norm"; no
+terminal key (tmux). The
 case occurs.
 
 THE MEASURE AS RUN (R6): the plan's prototype used `sleep` in the pane; the live hand fixes are item 2's own settings
@@ -70,7 +71,48 @@ next touch. No design question went to mishmeret-architect, so no answer to fold
 R5 searched: tmux_conf (shared, so per session is right), tmux_session (an identity), term.sh for any other window or
 title setting (none), config.py's FIELDS for a short display name (none).
 
+## The revision at b741938 and the build at 25e2e90a6dd5 (#1219): READY TO LAND
+
+The branch: 3655fa7 (the code, 13 files), 9fbd85c (the drill's manifest), 25e2e90 (the plan's build section) on
+b827844; `git merge-tree --write-tree main 25e2e90` rc 0 (main f8bd316). Every run in `<scratch>/wb/`, on `git clone
+-s` copies checked out at 25e2e90.
+
+- THE REVISION, read once: LOW 1 in item 2 and the tests, LOW 2 in the tests, LOW 3 in item 3 (:825, :196, and
+  role_guard.py:3518 in the identity list), NIT 1 in item 2, NIT 2 in item 1, NOTE 1 in "Not done". Each taken.
+- R64, the plan's parts, each in the diff: item 1 config.py (FIELDS, OPTIONAL, the empty refusal, nickname(),
+  MM_NICKNAME); item 2 term.sh's three lines after the respawn, `-t` each, `#` and `%` doubled; item 3 board_server.py
+  (:598 page and mock-ups, :825), expiring.py :196, the four alerts, the identities unchanged (:599, :193, board.py,
+  role_guard.py untouched); item 4 WezTerm's branch untouched; item 5 REFERENCE.md (the field, the project's row, the
+  terminal section). Files and tests as listed; the alerts held as the build section says (below). Nothing owed.
+- THE GATE: `land.py gate --tree <copy>` from this worktree (f7c1d49's land.py): exit 0, "415 passed, 3 warnings".
+- THE MUTATIONS, re-run: the drill on a frozen clone of 25e2e90, `--only notes/window-title/mutations.json`, 2
+  workers: baselines "selections 8 ... red 0"; "rows 18: RED 18, GREEN 0, apart 0, EXIT 0, faults 0, timeouts 0".
+  Each RED on its own test (the run's json): n1-n3 the nickname config test, n4-n6 the Board and history titles' test,
+  n7 the calendar's, t1-t7 the stub test (test_each_terminal_step_makes_its_terminals_own_call), a1-a4 the source
+  check (test_every_alerts_title_names_the_projects_nickname). LOW 1's real-server half: t3 (the title string `-g`)
+  alone on `tests/test_term.py -k first_pane`, on its own copy: RED, "assert 'project-b' == 'project-a #1 at 100%'" -
+  the second project's title on the first's session, the case LOW 1 named; the same unmutated, 1 passed.
+- THE CASE, RUN as agents.sh runs it (case.sh): 25e2e90's term_new under /bin/bash 3.2 (agents.sh's shebang; the tests
+  run the PATH's bash 5.3), then the roles' tmux_conf sourced (agents.sh:201-202's load_tmux_conf), on a private server
+  (TMUX unset, TMUX_TMPDIR its own, killed by its socket); two sessions; in the first pane a program that sets its pane
+  title and asks a rename (`\ek...\e\\`): norm - set-titles on, title "sefaria-citation-normalizer #1 at 100%" whole,
+  window "Norm (tmux)", automatic-rename 0, the pane's title the program's; mishmeret with MM_NICKNAME empty - window
+  "Mishmeret (tmux)"; the global set-titles off, its string tmux's own, allow-rename off. Both bashes double alike
+  (`An #1 project at 100% & co` to "An ##1 project at 100%% & co", 3.2.57 and 5.3.20).
+- THE GUARD READS THE NEW LINES: role_guard.mask over term.sh at main and at 25e2e90 (f7c1d49's guard), the command
+  words after term_new kept: 21 of 22 at main, 25 of 26 at the build (the 4 new lines read); the one masked, the same
+  `for` inside term_capture's quoted Python, in both.
+- LOW 2's three alerts held by a source check, not run (no test reaches a finished session's alert, the watch's, or
+  the 06:00 reminder): the build section says so. Their mutations a2-a4 RED on it. A fifth alert with $MM_PROJECT
+  fails it (len 4). Accepted: the night run's is run, the others are one variable each.
+
+THE VERDICT: READY TO LAND at 25e2e90a6dd59dc123c9cf0e5edb14c3c64b4ec4 (the branch then c474483, the builder's state
+after it alone). No finding.
+
+R54: mishmeret/ +20 (30 added, 10 removed); tests +104 (111 added, 7 removed). R5: config.nickname() is the one
+reader the three Python places share; the shell's MM_NICKNAME from it.
+
 ## Scratch
 
-`<scratch>/wt/`: proj/ (a config copy with the key, the shim and guard stand-in), board/, tx/ (the private server's
-socket folder, the server killed), the outputs.
+`<scratch>/wt/` (the plan's probes: proj/, board/, tx/) and `<scratch>/wb/` (f/ the frozen clone, g/ the gate's, mu/
+t3's, runs/, drill/, case.sh, tt/ its server's folder - the server killed).

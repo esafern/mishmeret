@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V294.** 2026-12-17 - #1219, the window-title build at 25e2e90 (the revision b741938 read once, each finding
+  taken): READY TO LAND (#1222, typed; copy #1223). Gate 415 passed; the drill on its 18 rows, RED 18, each on its
+  own test; t3 alone RED on the private server ("project-b" on the first session). The case run as agents.sh runs it
+  (/bin/bash 3.2, the tmux_conf sourced after, a program asking a rename): titles and names hold. No finding.
+
 - **V293.** 2026-12-17 - #1211, the window-title plan (55a8001; head 01d8a68, the plan the same): READY ONCE REVISED
   (#1217, typed; copy #1218; notes/reviews/window-title-2026-12-17.md). Item 3's split the right reading. LOW 1 the
   tests miss the session's scope (three projects, one tmux server); LOW 2 no test of the four alerts' titles; LOW 3
