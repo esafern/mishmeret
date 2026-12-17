@@ -38,7 +38,7 @@ daily use and no rule reads those scripts; no recorded command is known to have 
      before cd still moves the shell (bash 3.2 and sh, all five; zsh, all but `command cd`), and neither reads them:
      `X=1 cd <main> && git reset --hard` passes the hook where `cd <main> && git reset --hard` is refused
      [main-tree]. Reading cd behind the whole PREFIX would be wrong the other way (`nohup cd`, `env cd` move
-     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #101), named in "What
+     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #102, which replaced #101), named in "What
      it still cannot read" and README's Limits.
    - SOURCE: it reads what a script's body sources, never what a command sources; no rule reads a file a command
      sources, bare or behind anything (`source push.sh`, `. ./push.sh` let through). On the record: Mishmeret 0, the
@@ -84,7 +84,8 @@ mishmeret/role_guard.py, tests/test_guard.py, README.md, docs/REFERENCE.md.
 A script named by a variable (`bash "$S"`), run by an interpreter other than bash, sh or zsh, or more than one level
 deep; and a script a command writes in the same call is read as the file on disk is when judged. A cd behind an
 assignment, a redirection, `command` or `builtin` (MEDIUM 1, the reviewer's turn). A file a command sources (LOW 2).
-A shell fed a heredoc or a pipe behind a wrapper (LOW 3). `bash -n` read as running its script (NOTE 1).
+A shell fed a heredoc or a pipe behind a wrapper (LOW 3). `bash -n` read as running its script (NOTE 1). A quoted
+script path, `bash "push.sh"` (the architect's B: 194 commands on the two records), and a script without `.sh`.
 
 ## The review
 
@@ -92,4 +93,16 @@ mishmeret-verifier's #1225 on f2aa1c3: READY ONCE REVISED (notes/reviews/script-
 re-run: the record now 30,730 and 246,236 triples, 64 and 1,522 of the form; the prototype 27 of 27; rule 45 "judged
 2158 ... newly refused 0" and "judged 15870: newly refused 5", the same five. Question 1: the `.sh` filter is sound
 (SCRIPT matches none of the 28,572 and 230,366 commands without `.sh`). Each finding taken: NIT 1 in the case,
-MEDIUM 1 and LOWs 2-3 in item 2, NOTE 1 as item 4. mishmeret-architect's read (#1221) was in progress.
+MEDIUM 1 and LOWs 2-3 in item 2, NOTE 1 as item 4.
+
+mishmeret-architect's #1228 (notes/design/script-behind-wrapper-2026-12-17.md): condition 2 not wholly met - CD's
+reason false (its A, the verifier's MEDIUM 1), and the rest of the class unread (its B: a quoted script path, a sourced
+file, a shell fed a script on stdin, a script without `.sh`). Its conditions: 1 one pattern for the script a command
+runs; 2 its word read as the shell gives it, `source` and `.` as a shell's head; 3 CD, KEYWORD_CD and SOURCE read
+PREFIX, a cd behind a prefix read as a keyword's cd (the cost: `env cd <main> && git reset --hard` refused); 4 the
+enumeration's class every pattern that finds a command's start, each reason a case the test runs; 5 "What it still
+cannot read" and Limits name what remains. Its scope: fold 1-4 into B, or keep B to its case and put 2 and 3 to the
+reviewer. TAKEN: B keeps its case - built at b9427bd, reviewed to it, its rule 45 on both whole records running;
+condition 4 folded in (4bb509b: each PREFIX_NOT_READ entry a case run, its bare form refused and its reason's form
+let through; BASE_BOUNDARY's patterns were in the enumeration already); 5 here and in Limits; 1-3 one piece of their
+own, its turn asked of the reviewer as Board #102 (replacing #101, the cd alone).
