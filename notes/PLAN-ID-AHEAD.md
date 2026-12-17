@@ -17,8 +17,12 @@ Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record ha
 
 ## The design
 
-1. `id_ahead_refusal(text)` in role_guard.py, called beside `future_time_refusal` on each text `time_refusal`
-   reads - the time check's own reader, not a second one (condition 1). For each `#N` (numbers.py's pattern:
+0. ONE GATHERER (the architect's #1242, condition 1): `time_refusal`'s branches become one function,
+   `checked_texts(tool, tool_input, cwd, read)`, that yields each text the time check reads - an Edit's or Write's
+   added lines, a Bash command, each message file it names - and `time_refusal` runs both checks on each:
+   `future_time_refusal(text) or id_ahead_refusal(text)`. What it reads is unchanged.
+1. `id_ahead_refusal(text)` in role_guard.py, on each text the gatherer yields - the time check's own reader, not a
+   second one (condition 1). For each `#N` (numbers.py's pattern:
    `(?<![\w&#])#(\d{1,6})(?![\w;])`):
    - ITS BOARD: this project's, unless a name in the config's `projects` stands as a word in the 60 characters
      before it - not inside a path (`.mishmeret/board.py`) nor a role's name (`girsa-builder`): then that project's,
@@ -32,7 +36,9 @@ Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record ha
      the first project's 16.5 MB Board parsed in 0.07 s, Mishmeret's 3.1 MB in 0.01 s; the import of board 0.02 s.
    - WINDOW, FLOOR and the 60 characters named once, as module constants.
 2. The refusal: `refused by the role guard [id-ahead]: #N is ahead of <Board> (its last message #M | item #I) - a
-   number is copied from what board.py printed, never written before it is issued: send first, then write it`.
+   number is copied from what board.py printed, never written before it is issued: send first, then write it; a
+   search for a number goes in a call of its own` (the last clause the architect's condition 2: the read's way
+   around).
 3. Every role, the operator too, as the time check. pi's extension calls the same hook, so both runners.
 
 THE PROTOTYPE: notes/id-ahead/proto1a.py, the rule as above with each Board's state passed in, so a replay can give it
@@ -70,7 +76,11 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
   `girsa-builder #N` judged against this project's.
 - An item word against items: `Board #N` ahead of the last item refused, the same N as a message let through.
 - Each place the time check reads: an Edit's added lines (an old line kept is not judged), a Write, a Bash
-  `board.py status --now`, a `--text-file`, a `git commit -F`.
+  `board.py status --now`, a `--text-file`, a `git commit -F`. The architect's condition 1: an Edit, a `board.py
+  send --text-file` and a `git commit -F`, each holding a future time and an id ahead - both checks see each (each
+  refused by one with the other taken out).
+- The role-named slip (`<other>-operator is told (#N)`, N ahead on the other Board) LET THROUGH, the test naming it
+  the rule's known miss (condition 3).
 - No Board configured (`board_dir` absent), or another project's unreadable: nothing refused, no fault.
 - Each rule red with it taken out (guard-measure's mutate.py); rule 45 on both records whole (decide.py judges Bash
   only: its count is checked against the replay's Bash refusals at the build).
@@ -82,9 +92,17 @@ number on another project's Board written with a role's name and no project's (`
 with none. A number in a file the time check does not read (a .py, a .json) or written by a command it does not read.
 A Board of 200 messages or fewer. A read that names board.py is judged as a write.
 
-## Questions for mishmeret-architect
+## Questions for mishmeret-architect - ANSWERED (#1242; notes/design/id-ahead-2026-12-17.md, ebe5d8b)
 
 1. A role's name before the number (`girsa-operator is told (#N)`): read it as that project's Board? It would catch
    the one true slip and refuse `through girsa-builder, Board #416` - which meant this project's message.
+   NO: board.py numbers a message on its receiver's Board, so a role named before `#N` may be the receiver or the
+   sender, and only the prose says which. Its replay of that variant on both whole records: Mishmeret 27 against 25
+   (the one true, the one false), the first project's the same 89. The slip stays a named miss (Tests).
 2. The one read refused: leave it (the time check's filter, as for times), or skip a `#N` inside a grep's or rg's
-   pattern?
+   pattern? LEAVE IT: 1 of 32,701 texts, the only refused Bash command in either replay that searches with grep or
+   rg; a 1a-only skip would be a second reader (condition 1) and a branch per form. Sparing reads, if ever, narrows
+   the shared filter for both checks by board.py's read-only verbs, measured first, as its own change. The refusal
+   names the way around (design 2).
+Its re-run with notes/id-ahead/ on today's records: "texts 7957 refused 25", "texts 32701 refused 89". Its condition
+1's `_other_projects()`: met by `config.other_project(name)`, which that function itself calls.
