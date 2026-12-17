@@ -220,3 +220,21 @@ pattern in today's file.
 
 READY TO LAND, with NITs 1-3, none of which blocks it. A fix of NIT 1 is test code, so it comes back here once; NITs
 2 and 3 are notes alone.
+
+## The fix round, checked once (#1251): READY TO LAND
+
+00df74c38e8686abd6998e49daf778772f56534a, one commit on 43f3b58. It touches tests/test_guard.py (+5 −2), the mutation
+rows (+1), README.md and the plan; role_guard.py is unchanged. Copies `gate2/` and `mut2/` (`git clone -s` at the head).
+
+- NIT 1 taken. The `nohup ls *.sh` line now reads with a read that hands back a push, and a second line, `nohup bash
+  run.sh` under the same read, must be refused. The new row s7 swaps SCRIPT for one that reads any `.sh` word but an
+  assignment's value. Run alone on the behavior test (`-k behind_a_wrapper_or_an_assignment`), s7 is RED. Its pytest
+  on a copy with s7 applied fails at tests/test_guard.py:4492, the `nohup ls *.sh` line: `assert "refused by the role
+  guard [push]: ... (in the script *.sh)" is None`. Run with the other six on the piece's selection, s7 is RED first on
+  PREFIX_READERS' list, as s1 is. mutate.py printed "BASELINE passed" and s1-s7 RED.
+- NIT 2 taken: README's Limits name "a script whose name does not end in `.sh`".
+- NIT 3 taken: the plan's "## The build" names the rebased commits, each with its old id, which matches the patch-ids
+  above.
+- The gate: `land.py gate --tree <scratch>/bb/gate2` gave "417 passed, 3 warnings in 307.18s", rc 0.
+
+No new finding. Rule 45 is not re-run, since role_guard.py is unchanged.

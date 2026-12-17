@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V298.** 2026-12-17 - #1251, B's fix round at 00df74c (one commit on 43f3b58; role_guard.py unchanged): READY TO
+  LAND (#1252, typed; copies #1253, #1254). Gate "417 passed"; s1-s7 RED, s7 alone RED at tests/test_guard.py:4492
+  (the `nohup ls *.sh` line); NITs 2-3 taken. No new finding.
+
 - **V297.** 2026-12-17 - #1237, B's build at 43f3b58 (on main 7e3851e): READY TO LAND (#1248, typed; copies #1249
   operator, #1250 architect; the review's "## The build"). Gate "417 passed"; mutate.py s1-s6 RED, s1 alone on the
   behavior test; the case through each side's main() (old 0, new 2 for each wrapped form). Rule 45, both whole

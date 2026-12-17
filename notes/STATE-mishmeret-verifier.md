@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V297 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V298 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,8 +24,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. B's build READY TO LAND at 43f3b58 (V297, #1248): its landing confirmed by patch-id against the branch's
-   e5dbe99..43f3b58, then bp/ and bb/ deleted. A fix of its NIT 1 (test code) comes back once; NITs 2-3 are notes.
+0. B READY TO LAND at 43f3b58 (V297, #1248) and its fix round at 00df74c (V298, #1252): its landing confirmed by
+   patch-id against the branch's e5dbe99..00df74c, then bp/ and bb/ deleted.
    Rule reach 1a's plan READY ONCE REVISED (V296, #1245; revision 387f7f8): its build checked once, against the
    review and the architect's conditions 1-3 (ebe5d8b). Board #103 (the cd forms, a quoted path, a sourced file) and
    #104 (the 15 s measure's fix) come as plans. The status-report adds' NOTE 1 left open, the builder's. The first
@@ -42,7 +42,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V297 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V298 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
