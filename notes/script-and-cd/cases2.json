@@ -1,0 +1,192 @@
+[
+ [
+  "builder",
+  "/work/book-builder",
+  "bash push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash \"push.sh\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash 'push.sh'"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash \"./push.sh\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "\"./push.sh\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "source push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  ". push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "command source push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "builtin . push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "nohup bash push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1 bash push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash -n push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "nohup ls *.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "echo push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "S=/x; bash \"$S/push.sh\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash pushx"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash < push.sh"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1 cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "command cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "builtin cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "time cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "2>/dev/null cd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1 pushd /work/book && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "if true; then X=1 cd /work/book; fi; git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1 cd /work/book && bash reset.sh"
+ ],
+ [
+  "builder",
+  "/work/book",
+  "env cd /work/book-builder && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1 cd /work/book-builder && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "python3 -c \"\nprint(1)\"; bash push.sh; echo \"done\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "echo \"a\nb\"; ./push.sh; echo \"x\""
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "env -u TMUX TMUX_TMPDIR=/tmp/t1\ntmux kill-server"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "TMUX= TMUX_TMPDIR=/tmp/t1\ntmux kill-server"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "env -u TMUX TMUX_TMPDIR=/tmp/t1 tmux kill-server"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "export TMUX_TMPDIR=/tmp/t1; unset TMUX\ntmux kill-server"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "WEZTERM_UNIX_SOCKET=/tmp/w1\nwezterm cli kill-pane"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "WEZTERM_UNIX_SOCKET=/tmp/w1 wezterm cli kill-pane"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "X=1\ncd sub && git reset --hard"
+ ],
+ [
+  "builder",
+  "/work/book-builder",
+  "bash --noprofile push.sh"
+ ]
+]
