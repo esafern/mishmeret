@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V310.** 2026-12-18 - #1303, the builder's --tests plan (notes/PLAN-TESTS-APPEND.md at 1c99571; Board #108 A):
+  READY ONCE REVISED (#1304, typed; copy #1305). The case occurs (f20fca4). The record re-run: fresh extracts
+  (32,747 and 247,191 triples), repeats.py: 3,962 and 13,679 calls, one real repeat, f20fca4's `--tests`; none of
+  -F, --because, --plan. argv.py's 14 lines as the plan says, on main and the prototype. LOW 1 item 4 (_Once) no case
+  and outside #108's words, its sweep missing gate's --tree and --set (edges.py); NIT 1 an unbalanced quote raises,
+  the message names -k for any option; NOTE 1 the landing skill's --tests line. f20fca4 LANDED as checked (9e186e2,
+  patch-id 0ffa6ada); the operator's step 5 (f4acb0c) is my LOW 1's fix. My notes waited out the operator's hold
+  (00:07-00:18, board.held() polled) and landed 65b9a048..03c9c20e.
+
 - **V309.** 2026-12-18 - #1300, the operator's f20fca4 (guard-measure's self-check in the drill, Board #107 A, my LOW
   2 on beabc29; #1299's LOW 1 and NIT 1): READY TO LAND (#1301, typed). Gate "421 passed"; the manifest entry out RED
   (naming the file), the pathspec out too green; the sweep 46 of 46; the drill --only "RED 21"; the case run (RULES
