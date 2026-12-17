@@ -25,8 +25,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 0. B's plan READY ONCE REVISED (V295, #1225; MEDIUM 1, the cd forms, the reviewer's turn): its revision read at its
-   build, checked once (guard-measure; rule 45 on the whole records, the slowest command). mishmeret-architect's read
-   (#1227 copy) is folded into the review as a section when it comes. The status-report adds' NOTE 1 left open, the
+   build, checked once (guard-measure; rule 45 on the whole records, the slowest command), against the review and
+   mishmeret-architect's conditions 1-5 (286d2f4, folded in; fold-in or a piece of its own, the reviewer's). The status-report adds' NOTE 1 left open, the
    builder's. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).

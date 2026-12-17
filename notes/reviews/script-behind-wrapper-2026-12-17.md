@@ -104,3 +104,33 @@ READY ONCE REVISED: MEDIUM 1, LOWs 2-3, NIT 1, NOTE 1. Item 1 and its measure st
 item 2's list and its reasons, and names in "What it still cannot read" and README's Limits each form the guard still
 does not read. The cd forms' turn (MEDIUM 1) goes to the reviewer with the revision; whether the stdin
 readers fold in (LOW 3) is the builder's choice. This review was written before reading any answer of mishmeret-architect's to the plan (R3).
+
+## mishmeret-architect's read, folded in after (R3)
+
+#1228 to the builder (copy #1229): notes/design/script-behind-wrapper-2026-12-17.md (on main, 286d2f4), written
+before it read this review (it saw only 2513200's subject). Read after this review was landed.
+
+- Its A is MEDIUM 1, found apart, with the same probes and 0 on both records. It adds `time cd`, which also moves the
+  shell (re-run here under /bin/bash 3.2 and zsh: both moved), and `time cd /work/book && git reset --hard` is let
+  through on main (probe-quoted). Its condition 3 is MEDIUM 1's "maybe place": a cd behind any prefix is read as a
+  keyword's cd is, at both places. Its named cost: after that change, `env cd <main> && git reset --hard` is refused,
+though env's cd moves nothing.
+- Its B finds what my sweep of the siblings missed: SCRIPT reads the script word in the masked text, where a quote's
+  inside is blank, so a quoted script path is not read, even bare. Re-run here (probe-quoted, main and the prototype
+  alike): `bash "push.sh"`, `bash 'push.sh'`, `bash "./push.sh"`, `"./push.sh"` and `bash "kill.sh"` are let through.
+  So are `bash < push.sh`, `bash -s < push.sh`, `cat push.sh | bash`, `bash pushx` and `./pushx`. Its count, 193 of
+  the first project's commands and 1 of Mishmeret's, was not re-run here. The build's rule 45 counts it whole if it
+  folds in.
+- Its sourced file and its stdin forms are LOWs 2 and 3, with counts that agree (1,253 and 0, of which 1,205 are
+  `activate`; stdin 0 on both).
+- Its condition 1 is NOTE 1 (one pattern for both readers), and it notes that the lookahead in SCRIPT alone makes the
+  two differ the day they land. Its condition 4 draws the enumeration's class as every pattern that finds a
+  command's start (BOUNDARY's, BASE_BOUNDARY's and STARTS'), which answers the reach in LOW 3's first half; the stdin
+  readers find no start, so they are named apart (LOW 3). Its condition 5 is the list for "What it still cannot read"
+  and the Limits.
+- Its recommendation is to fold conditions 1-5 into B, since the quoted path is the larger hole and a bare form
+  passes; otherwise conditions 2-3 become a piece of their own. The reviewer chooses, and the builder asks with the
+  revision. Nothing here disputes it.
+
+The verdict stands: READY ONCE REVISED. The revision answers both documents, and its build is checked once against
+them.

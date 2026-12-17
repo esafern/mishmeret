@@ -10,7 +10,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   "no wrapper runs a builtin" is false - `X=1 cd <main> && git reset --hard` exits 0 through main's hook as the
   builder (bare: 2 [main-tree]); 0 on both records, the reviewer's turn. LOW 2 a sourced file is never read; LOW 3
   the stdin readers read no wrapper; NIT 1 the operator's forms are 6; NOTE 1 SCRIPT and TMUX_SCRIPT one reader.
-  The window piece landed: 22e9bf6 and cb3dcc6, patch-ids equal to 3655fa7's and 9fbd85c's.
+  The window piece landed: 22e9bf6 and cb3dcc6, patch-ids equal to 3655fa7's and 9fbd85c's. mishmeret-architect's
+  read (#1228, copy #1229; 286d2f4) folded in after: its A is MEDIUM 1 (adds `time cd`); its B the quoted script
+  path my sweep missed (`bash "push.sh"` let through bare, re-run); fold all into B recommended, the reviewer's.
 
 - **V294.** 2026-12-17 - #1219, the window-title build at 25e2e90 (the revision b741938 read once, each finding
   taken): READY TO LAND (#1222, typed; copy #1223). Gate 415 passed; the drill on its 18 rows, RED 18, each on its
