@@ -38,8 +38,8 @@ daily use and no rule reads those scripts; no recorded command is known to have 
      before cd still moves the shell (bash 3.2 and sh, all five; zsh, all but `command cd`), and neither reads them:
      `X=1 cd <main> && git reset --hard` passes the hook where `cd <main> && git reset --hard` is refused
      [main-tree]. Reading cd behind the whole PREFIX would be wrong the other way (`nohup cd`, `env cd` move
-     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #102, which replaced #101), named in "What
-     it still cannot read" and README's Limits.
+     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #102, which
+     replaced #101), named in "What it still cannot read" and README's Limits.
    - SOURCE: it reads what a script's body sources, never what a command sources; no rule reads a file a command
      sources, bare or behind anything (`source push.sh`, `. ./push.sh` let through). On the record: Mishmeret 0, the
      first project 1,238, 1,205 of them a venv's activate. Named in "What it still cannot read" and Limits.
