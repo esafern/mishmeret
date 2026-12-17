@@ -21,9 +21,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- The window's title and name, a `nickname` (#1201-#1205; the reviewer, my pane 09:02): plan 55a8001 on
-  `builder-window-title` at the verifier (#1211).
-- B (#938): plan drafted (the case: 64 and 1,517 commands); rule 45 on the first project's waits for the CPU.
+- The window's title and a `nickname` (#1201-#1205): built 3655fa7, 9fbd85c on `builder-window-title` (head
+  25e2e90), at the verifier (#1219).
+- B (#938): plan f2aa1c3 on `builder-script-wrapper` at the verifier (#1220), a copy to the architect (#1221).
 
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
@@ -56,7 +56,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- B's draft in this session's scratchpad.
+- B's extracts in this session's scratchpad.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
