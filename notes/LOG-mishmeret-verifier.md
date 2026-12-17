@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V289.** 2026-12-17 - #1193, Mishmeret's own pin move c37e73b -> f7c1d49 (operator-own-pin-f7c1d49 at 0612347):
+  READY TO LAND (#1194, typed; notes/reviews/own-pin-f7c1d49-2026-12-17.md). The three modules equal the checked
+  77d59c4; the guard and config.py unchanged, no rule 45. The case: the shim's tree is the new pin; 13 passed. Gate
+  411 passed on a git checkout (a first run on a `git archive` copy, 2 red on "not a git repository": the copy's
+  error). R50 on a clone, rc 0 through both pins' land.py.
+
 - **V288.** 2026-12-17 - #1187, the second close LANDED 1d3f95a1..f7c1d497 as checked: patch-id cec96f994f68, equal to
   c37e73b8..77d59c4's; on main. #1184 (the reviewer's wind-down before the restart): the kept probes copied into
   this worktree's `.night/verifier-keep/`; nothing new started; the earlier sessions' rd/, js/ and cw/ deleted; the

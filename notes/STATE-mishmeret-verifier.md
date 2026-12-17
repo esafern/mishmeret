@@ -24,8 +24,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Nothing in hand. The second close landed as checked (V288, f7c1d49); its NIT 1 and NOTE 1 are in the builder's
-   state, read again only if it touches them. The first project's pin move past f7c1d49 is girsa-operator's.
+0. The own pin move c37e73b -> f7c1d49 (#1193): READY TO LAND at 0612347 (V289, #1194, typed). Its landing, when
+   the operator reports it: `git patch-id --stable` over the landed range against 2629cc5..0612347's; the new main
+   pins f7c1d49. The second close's NIT 1 and NOTE 1 are in the builder's state. The first project's pin move past
+   f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
@@ -45,8 +47,8 @@ Done and on main through V288 (the log has each). The tab icon (V17-V23) is done
   `.night/verifier-keep/`: note3/ (alone.sh, hookrun.py, prof.py, live.py - NOTE 3's probes, until the builder takes
   it) and js/ (#903, the job-slots case's probes). The drill's round (rd/, #685) is not kept: its results are in
   notes/reviews/mutation-drill/, and a round is run again from main. Deleted at the 12-17 finish: the earlier
-  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's scratchpad (sc/, bb/, pin2/ ...) is
-  disposable, all landed; the restart empties it. No private file kept: the transcript extracts are deleted.
+  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's scratchpad holds pin3/ (#1193's
+  runs: r50.sh, c/, w/, k/, g/), disposable once the move lands. No private file kept.
 
 ## How to resume
 
