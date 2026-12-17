@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V313.** 2026-12-18 - the --tests piece LANDED as checked: f5418f2..15a2e06, its four commits' patch-ids equal in
+  order to 70344f2, 1c99571, 6d11631 and 0c24b06 (5a7ee467 the build's). My V312 notes waited out the builder's hold
+  and landed 15a2e065..2090283e.
+
 - **V312.** 2026-12-18 - #1311 (#104's plan revised at 533518d on the architect's #1308, conditions 1-7): the
   architect's answer folded into my uncommitted review of 8bfe275 (V305), after my read; now committed (R57 met).
   The same answers to Q1-2; its 1 is my LOW 1, 6 my NOTE 1, 4 and 7 my LOW 2's limits; new to my read: 2 (the
