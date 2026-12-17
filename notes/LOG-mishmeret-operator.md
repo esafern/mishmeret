@@ -24,6 +24,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer (08:50): the window named "Mishmeret (tmux)", in agents.sh. Pushed back (Mishmeret's code is the
   builder's); the reviewer chose: the builder builds it, "<project> (tmux)", and I rename the live window now. Renamed
   mishmeret:0 by hand; to the builder #1201 (term.sh's term_new, as I read it).
+- The reviewer (08:53): the OUTER window (iTerm2) still read "Claude Code (tmux)"; "same for girsa", "same for norm".
+  The tmux_conf leaves set-titles off. Set by hand per session: set-titles on, set-titles-string Mishmeret / Girsa /
+  Norm. #1202 corrects #1201 (the title, not the window; Norm's config project is the repository's long name - a
+  display name to ask). Girsa told #7822; Norm not told (no channel from here).
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
