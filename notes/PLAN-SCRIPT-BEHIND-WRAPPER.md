@@ -67,6 +67,35 @@ scratch script holding `pytest ... | tail` or `| grep`), 1 [land-role] (a verifi
 and a role sends as itself. A script decide.py cannot read (a scratch script since deleted) is judged as empty, on
 both sides: the record's newly-refused count is a floor.
 
+## The build
+
+b9427bd (the build), 4bb509b (#1228's condition 4), then wording and pointers alone (782a95c, 2d84600, e07d9d3,
+f0ab6dc, 4b3dbf6: PREFIX_NOT_READ's reasons, README, REFERENCE.md, this plan; no pattern changed).
+- SCRIPT reads PREFIX, its word never an assignment; SCRIPT in PREFIX_READERS; PREFIX_NOT_READ, each entry a reason
+  and a case the test runs.
+- Mutations (notes/script-behind-wrapper/mutations.json, guard-measure's mutate.py): 6 rows, 6 RED; s1 (SCRIPT
+  without PREFIX) also RED on the behavior test alone ("AssertionError: X=1 bash push.sh"). The drill's manifest
+  names the file (Board #80 A).
+- The suite at b9427bd: "416 passed in 342.22s".
+
+THE BUILD'S RUN OF RULE 45 (main 05ffece, role_guard.py the same at c241aae, against b9427bd; decide.py `each`, both
+records whole, four processes at once): Mishmeret "judged 30427: newly refused 0, newly let through 0, faults 0"; the
+first project's "judged 245730: newly refused 5, newly let through 0, faults 0" - the same five as the prototype's
+run above, each refused as its bare form.
+THE TIME (#938 condition 4): each command's judging time recorded (a scratch copy of decide.py). Shared run: the
+total 198 s to 209 s (Mishmeret), 3,860 s to 4,193 s (the first project's). Every command over 10 s there (14, all
+the first project's, 17,840 to 36,502 characters), and Mishmeret's three slowest, then timed ALONE through
+role_guard.py's own main(), one at a time (notes/guard-timeout/alone.py on the 15 s measure's branch):
+
+| | over 15 s | over 10 s | slowest |
+| --- | --- | --- | --- |
+| main | 5 | 6 | 26.87 s |
+| B | 5, the same five | 11 | 29.57 s |
+
+B adds 0.29 to 2.97 s on those 14 commands, 3 to 36% of their time (most 7 to 17%); the five over 15 s are over
+on main already (the 15 s measure's piece). One of Mishmeret's goes 0.74 s to 1.58 s: it runs a script behind `env -u ...
+X=...`, which B now reads (587 lines; refusal() 0.426 s with the file read, 0.001 s with reading stubbed).
+
 ## Files
 
 mishmeret/role_guard.py, tests/test_guard.py, README.md, docs/REFERENCE.md.
