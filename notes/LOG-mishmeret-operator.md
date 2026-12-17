@@ -44,6 +44,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #1283 the architect: a brief rule (interview the reviewer before a new idea's plan), asked of the reviewer in my
+  pane (a relayed word carries no approval): "Add it as written" - add86b4; told #1297.
+- #1286 V READY TO LAND on beabc29 (LOW 1 two false sentences, LOW 2 the self-check in no drill, NIT 1); its rule 45
+  run whole: Mishmeret 0/0/0, the first project 6/0/0 (the #495 class). LANDED add86b4..89dc4ff (gates 421/420/421);
+  pinned 89dc4ff. The reviewer: "push" - scan PASS (54 paths), secret name 0; PUSHED 82f6e6f..89dc4ff; ls-remote
+  89dc4ff. Girsa told #7931. LOW 1's words: 18ee5b8 on operator-measure-words, to the verifier #1298. LOW 2: ask its
+  turn. Copies #1289, #1292 done; MEDIUM 2 in #1289 is a hole on main (an assignment, newline, tmux kill-server).
+- Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
   runs" (pointing at a line gone) fixed; 4 passed, 21 RED; decide on three placeholders: #1284 refused [id-ahead]

@@ -7,8 +7,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
   told #1195-#1197. Newest pins: 590f689 (status-report adds), 05ffece (window title, `nickname`; Norm's needs it in
-  its pin move's commit - told by clipboard), 6e66fb9 (B; Girsa #7921), ff32a9c (1a; #7923). Not pushed past 82f6e6f.
-  #105 A: guard-measure runs time_refusal - beabc29 (operator-measure-time), at the verifier #1280; then land.
+  its pin move's commit - told by clipboard), 6e66fb9 (B; Girsa #7921), ff32a9c (1a; #7923), 89dc4ff (guard-measure's time check, #105 A; LANDED, Girsa #7931).
+  Its round (V LOW 1's words): 18ee5b8 on operator-measure-words (~/work/mishmeret-operator-words), at the verifier
+  #1298; then land. V LOW 2 (the self-check in no drill): ask the reviewer its turn.
 - THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 A (held; answered with tmux servers),
   #98 "explain more" - asked again as #100, #99 A (docs/board.png retaken, c2ce7a5; not pushed). Fresh-clone
   condition 10 was #52 A, landed (M59); the architect told #1198.
@@ -16,7 +17,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
   notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
-- origin main 82f6e6f (pushed on the reviewer's word, 12-17 09:01; scan PASS, secret name 0; read back).
+- origin main 89dc4ff (pushed on the reviewer's word, 12-17 evening; scan PASS 54 paths, secret name 0; read back).
   The secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (every tree, read 12-17 08:12); a move to 7f8e6c8 was planned (its #460 A).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
