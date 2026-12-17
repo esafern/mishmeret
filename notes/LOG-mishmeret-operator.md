@@ -44,6 +44,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #1264 V copy: 1a's build READY TO LAND (08b63e6), LOW 1-2. FOR ME: guard-measure's rules.py:9 LEFT_OUT drops
+  time_refusal from rule 45 ("judged against the clock"), so since 1a runs inside it, rule 45 is blind to 1a; the
+  verifier measured by hand (tr.py). My lane; turn not set - ask the reviewer with 1a's landing. FOR GIRSA at the
+  pin notice: 48 false refusals on its record (its own items cited as "Mishmeret move's Board #114 A" and similar,
+  10-11), the way around: the other project's name not within 60 characters before the number.
 - #1255 the builder: LANDED e17e606..6e66fb9, B (a script behind a wrapper or an assignment read); pinned 6e66fb94...;
   Girsa told #7921 (its 5 newly refused: 4 piped-check, 1 land-role). Copies #1226, #1246, #1249, #1253 read, done.
   Open for the reviewer: #100 mine; #103, #104 the builder's.
