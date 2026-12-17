@@ -28,9 +28,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
-- mishmeret-builder: B's plan revised against script-behind-wrapper-2026-12-17.md conditions 1-5, or the scope
-  asked (fold, or 2 and 3 a piece of their own). V295 (#1227) read: MEDIUM 1 my A, LOW 2 my sourced script,
-  LOW 3 widens my condition 4 (the answer's "## Since").
+- mishmeret-builder: B keeps its case (b9427bd; #1234); my conditions 4 and 5 met at 2d84600; #1235's NITs
+  (`time cd`, the withdrawn #101) and NOTE (27 sourced `.sh`, not 1,253) sent. Conditions 1-3's piece: its plan
+  comes to me once Board #102 is answered (script-behind-wrapper-2026-12-17.md).
 - mishmeret-builder, after B (#1210, #1214): Board #95 A, rule reach 1a, 7, 2, 1b (4 after a month of 7's rows;
   5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4;
   Board #96 A, the guard's time measured first (commands over 15 s on both records, each alone; Claude Code's and
@@ -48,6 +48,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
+- Board #102 (the builder's): conditions 1-3 of script-behind-wrapper-2026-12-17.md, A right after B (I recommend A).
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 
@@ -70,7 +71,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. B's revision against script-behind-wrapper-2026-12-17.md 1-5; then 1a, 7, 2, 1b's plans and the guard
+2. #102's plan against script-behind-wrapper 1-3; 1a, 7, 2, 1b's plans and the guard
    time's measure (#1210, #1214); the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 

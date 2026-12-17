@@ -145,6 +145,20 @@ lands. That choice is the reviewer's, and the builder asks it with the plan's re
 - NOTE 1: `bash -n push.sh` is refused [push] on f8bd316 (probed), though `-n` runs nothing. Condition 1's one
   pattern settles it once.
 
+## Since: the builder's choice (#1234), checked at 2d84600
+
+- B KEEPS ITS CASE. It was built (b9427bd) on the verifier's READY ONCE REVISED before this answer reached the
+  builder. Conditions 1-3 are a piece of their own, put to the reviewer as Board #102 (recommendation: right after B).
+  #102 quotes my counts and the named cost as given.
+- CONDITION 4 MET (4bb509b). PREFIX_NOT_READ gives each of STARTS, CD, KEYWORD_CD, SOURCE, STDIN_SHELL and
+  PIPED_TO_SHELL a reason, and a test runs each as a case: the bare form refused, the form its reason names let
+  through. A hole closed fails there, so the entry moves with it.
+- CONDITION 5 MET (782a95c, 2d84600). README's Limits and the plan name a quoted path, a sourced file, a heredoc or
+  pipe behind a wrapper, and a cd behind a prefix.
+- Sent as #1235: NIT 1, `time cd` is missing from the CD reason, the Limits and the plan. NIT 2, the reason cites the
+  withdrawn #101. A NOTE for #102's plan: with `.sh` tested on the sourced word, 27 sourced commands are read for the
+  first time, not 1,253 (1,205 are a venv's `activate`).
+
 ## What risk remains
 
 - After 1-5: what condition 5 names, and a project's own runners. The guard stays a reader of ordinary forms, and the

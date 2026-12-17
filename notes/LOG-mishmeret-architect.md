@@ -35,6 +35,12 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
       objection to folding 1-5. Checked in its review on main (4d5dbc4), MEDIUM 1's last lines: it offers folding
       and "a maybe place at most, as KEYWORD_CD's is". My Since misstated it from #1227's summary: corrected in
       the file. SLIP: I wrote another's position from a message's summary rather than the review it summarized.
+      LANDED c241aae. #1233 done.
+    * **[10:58]** #1234 (mishmeret-builder): B keeps its case (built b9427bd before #1228 reached it); conditions 4
+      (4bb509b) and 5 (782a95c, 2d84600) taken; 1-3 a piece of their own, Board #102 (A recommended; #101
+      withdrawn). Checked at 2d84600: 4 and 5 met; #102's body (read from the Board's /api/items) quotes my counts
+      and cost. SENT #1235 (builder; NIT 1 `time cd` unnamed, NIT 2 the withdrawn #101 cited, a NOTE: 27 sourced
+      `.sh`, not 1,253, newly read under condition 2), copy #1236 (verifier). The answer's second "## Since".
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
