@@ -45,7 +45,7 @@ with that part's sentence and names itself.
 |---|---|
 | `repository` | Where to clone Mishmeret from; the shim says it when the checkout is missing |
 | `mishmeret_commit` | The pin: the one commit whose tree every hook runs |
-| `project` | The project's name: the Board's title, the morning alert |
+| `project` | The project's name: the terminal's title, and where code or another project matches it (the `projects` keys, a sender's name) |
 | `roles` | Each role, as a table (below) |
 | `operator` | The role that keeps the main clone |
 | `guard` | The guard's rules (below); every key is optional, so `{}` is a guard with only its built-in rules |
@@ -69,6 +69,7 @@ has the Board or the sessions part.
 | Field | What it is |
 |---|---|
 | `terminal` | `"tmux"` (absent) or `"wezterm"` (The terminal, below) |
+| `nickname` | The project as a person reads it, for a long name: the Board's and a history page's titles, the calendar's name, the alerts, the tmux window `"<nickname> (tmux)"`; absent, `project`; never empty. A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `python` | The project's Python, relative to the root, for the roles' panes; land.py's gate and `--tests` run pytest under it, from the main clone (a named one missing is refused); with none, under the Python that started land.py |
 | `drafts` | Which written files are drafts, the check run on each, its two notes and its timeout |
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
@@ -543,6 +544,11 @@ the session - is a function of `term.sh`, in tmux's form and in WezTerm's (notes
 scripts name no terminal themselves. The config's OPTIONAL `terminal` chooses: `"tmux"` (absent) or `"wezterm"`. The
 sessions part keeps tmux's names for both - `tmux_session`, `tmux_conf`, a role's `tmux` - and `tmux_conf` is read by
 nothing under WezTerm; their renaming waits for the next change of a required key.
+
+Under tmux, the session `term_new` makes titles the outer terminal with the project's full name (`set-titles on` and
+`set-titles-string`, `#` and `%` doubled) and names its window `"<nickname> (tmux)"`, which turns automatic-rename off
+for it (notes/PLAN-WINDOW-TITLE.md). Both are the session's own, never global: the projects share one server and one
+`tmux_conf`. A running session keeps its names until it is made again.
 
 Under WezTerm a session is a workspace of the window `bash agents.sh` runs in - run outside a WezTerm window, it stops
 and says so; no script starts one. A pane's role and color are lines of `<state_dir>/panes-<session>.tsv`, begun

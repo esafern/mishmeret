@@ -136,11 +136,17 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
     # its first pane, made before the removal, made again (V144 LOW 1)
     drop = ["MISHMERET_CONFIG", "MISHMERET_CONFIG_BY_SHIM", "MISHMERET_AS", "CLAUDE_CODE_AGENT", "MISHMERET_ROLE",
             "MISHMERET_WOKEN"]
-    out, made = term(tmp_path, "tmux", "term_new ex /d", **{n: "other" for n in drop})
-    assert out.stdout.strip() == "%7" and made[-8][:6] == C("tmux new-session -d -s ex -x") and \
-        made[-8][-5:] == C("-c /d -P -F #{pane_id}"), made
-    assert made[-7:] == [C(f"tmux set-environment -t ex -r {n}") for n in drop] + [
-        C("tmux respawn-pane -k -c /d -t %7")], made
+    out, made = term(tmp_path, "tmux", "term_new ex /d", MM_PROJECT="An #1 project at 100%", MM_NICKNAME="Ex 1",
+                     **{n: "other" for n in drop})
+    assert out.stdout.strip() == "%7" and made[-11][:6] == C("tmux new-session -d -s ex -x") and \
+        made[-11][-5:] == C("-c /d -P -F #{pane_id}"), made
+    # then the terminal's title, the project's full name, and the window's, its nickname (notes/PLAN-WINDOW-TITLE.md
+    # item 2) - each of this session alone, `-t`, never `-g`: the projects share one server (the verifier's LOW 1);
+    # tmux reads `#` as a format and `%` as strftime's, so each is doubled (NIT 1)
+    assert made[-10:] == [C(f"tmux set-environment -t ex -r {n}") for n in drop] + [
+        C("tmux respawn-pane -k -c /d -t %7"), C("tmux set-option -t ex set-titles on"),
+        ["tmux", "set-option", "-t", "ex", "set-titles-string", "An ##1 project at 100%%"],
+        ["tmux", "rename-window", "-t", "%7", "Ex 1 (tmux)"]], made
     held = (tmp_path / "new-env").read_text().split()           # the names new-session's own environment held
     assert not set(held) & set(drop), held
     (tmp_path / "calls").unlink()
@@ -299,6 +305,33 @@ def test_the_first_pane_holds_no_project_config_on_a_server_another_started(tmp_
                 time.sleep(0.25)
             names = {line.split("=", 1)[0] for line in written.read_text().splitlines()}
             assert not names & set(drop), (pane, sorted(names & set(drop)))
+        _each_projects_session_titles_the_terminal_and_names_its_window(env, tmp_path)   # the same private server
     finally:
         tmux("kill-server")
         shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def _each_projects_session_titles_the_terminal_and_names_its_window(env, tmp_path):
+    """notes/PLAN-WINDOW-TITLE.md item 2, on the private tmux server of the test above (its skip when no tmux):
+    term_new's session titles the terminal with its project's full name (tmux's set-titles, `#` and `%` read
+    literally) and names its window "<nickname> (tmux)", kept while a program runs in it. Two projects share one
+    server, as ours do (the verifier's LOW 1): each session keeps its own, and the server's global set-titles stays
+    off, its string not either project's."""
+    tmux = lambda *a: subprocess.run(["tmux", *a], env=env, capture_output=True, text=True, timeout=20,
+                                     stdin=subprocess.DEVNULL).stdout.strip()
+    made = {}
+    for session, project, nickname in (("a", "project-a #1 at 100%", "A"), ("b", "project-b", "B")):
+        out = subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; term_new {session} "{tmp_path}"'],
+                             env=dict(env, MM_PROJECT=project, MM_NICKNAME=nickname), capture_output=True,
+                             text=True, timeout=30, stdin=subprocess.DEVNULL)
+        assert out.returncode == 0 and out.stdout.strip().startswith("%"), (out.returncode, out.stderr)
+        made[session] = (out.stdout.strip(), project, nickname)
+    tmux("send-keys", "-t", made["a"][0], "-l", "sleep 5")
+    tmux("send-keys", "-t", made["a"][0], "Enter")
+    time.sleep(1)
+    for session, (pane, project, nickname) in made.items():
+        assert tmux("show-options", "-v", "-t", session, "set-titles") == "on", session
+        assert tmux("display-message", "-p", "-t", pane, "#{T:set-titles-string}") == project, session
+        assert tmux("display-message", "-p", "-t", pane, "#W|#{automatic-rename}") == f"{nickname} (tmux)|0", session
+    assert tmux("show-options", "-gv", "set-titles") == "off"
+    assert tmux("show-options", "-gv", "set-titles-string") not in {p for _, p, _ in made.values()}

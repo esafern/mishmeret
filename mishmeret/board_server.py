@@ -595,7 +595,8 @@ def _rendered(cfg, icon):
     wide = order[-1] if len(order) % 2 else ""
     page, mock = PAGE, MOCKUPS
     for old, new, n, which in (
-            ("Girsa Board", cfg["project"] + " Board", 3, "page"), ("Girsa Board", cfg["project"] + " Board", 2, "mock"),
+            ("Girsa Board", config.nickname(cfg) + " Board", 3, "page"),
+            ("Girsa Board", config.nickname(cfg) + " Board", 2, "mock"),
             ('target="board-history"', f'target="{re.sub(r"[^A-Za-z0-9]+", "-", cfg["project"]).lower()}-history"', 1,
              "page"),
             ("--operator:#9a7f2e;--builder:#3d8590;--verifier:#4f8048;--ui-steward:#a75a80;--architect:#4a6fa0;",
@@ -818,11 +819,11 @@ def unfinished(events, live):
 
 def history_page(role, text):
     """A finished session's whole closing message as its own page (#117, the reviewer: "a static name first then a
-    dash and the role + session desc"): titled "<project> history - <role>, session of <its first section's time>", the
+    dash and the role + session desc"): titled "<nickname> history - <role>, session of <its first section's time>", the
     text escaped in a <pre> (nothing in it is markup), in the Board's two themes."""
     import html
     when = re.match(finish_hook.HEADER, text)
-    title = f"{config.load()['project']} history - {role}" + (f", session of {when.group(1)}" if when else "")
+    title = f"{config.nickname(config.load())} history - {role}" + (f", session of {when.group(1)}" if when else "")
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
             '<link rel="icon" type="image/png" href="/favicon.png"><style>'
             ":root{--bg:#f5f5f4;--ink:#24272b;--accent:#0b57d0}"

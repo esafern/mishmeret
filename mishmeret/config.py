@@ -29,7 +29,10 @@ import sys
 FIELDS = {
     "repository": str,          # the shim: where to clone Mishmeret from, said in its refusal
     "mishmeret_commit": str,    # the shim: the commit whose pinned tree every hook runs
-    "project": str,             # board_server (the page's title), agents-morning (the morning alert)
+    "project": str,             # board (a sender's), board_server (the history tab's target), expiring (the UIDs'
+                                # host), term.sh (the terminal's title): the project's identity and full name
+    "nickname": str,            # board_server, expiring, agents, agents-morning, term.sh (OPTIONAL): the project as a
+                                # person reads it - titles, alerts, the window; absent, `project` (nickname(), below)
     "roles": list,              # board, board_server, agents-lib, agents: [{name, short, colour, page_light, page_dark,
                                 # corner, tmux, runner (OPTIONAL: "claude", absent, or "pi"), worktrees (OPTIONAL: its
                                 # worktrees' paths - each, and the branch checked out there, the role's own), on_call
@@ -95,7 +98,8 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "land.gate_timeout", "land.verdict", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
-            "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
+            "guard.retired_remotes", "guard.checks", "terminal", "nickname",
+            *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
 # expiring.READERS reads one each (a test holds the two to one list); a name given twice is refused (girsa-architect:
@@ -269,6 +273,8 @@ def load(p=None):
         cfg["night"] = night
     if cfg.get("terminal", "tmux") not in TERMINALS:
         raise ConfigError(f"{p}: terminal must be one of {', '.join(TERMINALS)}, not {cfg['terminal']!r}")
+    if cfg.get("nickname") == "":
+        raise ConfigError(f"{p}: nickname must not be empty - leave it out for the project's own name")
     drawn = "board_dir" in cfg or "tmux_session" in cfg
     for i, r in enumerate(cfg["roles"]):
         if not isinstance(r, dict):
@@ -460,6 +466,11 @@ SHELL = (("project", "MM_PROJECT", str), ("tmux_session", "MM_SESSION", str), ("
          ("operator", "MM_OPERATOR_ROLE", str), ("terminal", "MM_TERMINAL", str))
 
 
+def nickname(cfg):
+    """The project as a person reads it (notes/PLAN-WINDOW-TITLE.md): the config's `nickname`, else its `project`."""
+    return cfg.get("nickname") or cfg["project"]
+
+
 def shell():
     """The fields the shell scripts read, as `NAME=value` lines (each value quoted for the shell): SHELL's, the root,
     the roles tmux starts in the config's order (MM_ROLES) and in the page's (MM_LAYOUT: tmux tiles its panes in the
@@ -470,6 +481,7 @@ def shell():
     tmux = [r for r in cfg["roles"] if r["tmux"]]
     by_short = {r["short"]: r for r in tmux}
     pairs = [("MM_ROOT", root())] + [(var, how(cfg[field]) if field in cfg else "") for field, var, how in SHELL]
+    pairs.append(("MM_NICKNAME", nickname(cfg)))
     pairs.append(("MM_ROLES", " ".join(r["name"] for r in tmux)))
     order = cfg["page_order"] if "page_order" in cfg else list(by_short)    # no Board: the config's own order
     pairs.append(("MM_LAYOUT", " ".join(by_short[s]["name"] for s in order if s in by_short)))

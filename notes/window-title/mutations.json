@@ -1,0 +1,20 @@
+[
+  ["n1 an empty nickname let through", "    if cfg.get(\"nickname\") == \"\":", "    if False:", "mishmeret/config.py"],
+  ["n2 nickname() the project always", "    return cfg.get(\"nickname\") or cfg[\"project\"]", "    return cfg[\"project\"]", "mishmeret/config.py"],
+  ["n3 no MM_NICKNAME", "    pairs.append((\"MM_NICKNAME\", nickname(cfg)))\n", "", "mishmeret/config.py"],
+  ["n4 the Board page's title the project", "(\"Girsa Board\", config.nickname(cfg) + \" Board\", 3, \"page\")", "(\"Girsa Board\", cfg[\"project\"] + \" Board\", 3, \"page\")", "mishmeret/board_server.py"],
+  ["n5 the mock-ups' title the project", "(\"Girsa Board\", config.nickname(cfg) + \" Board\", 2, \"mock\")", "(\"Girsa Board\", cfg[\"project\"] + \" Board\", 2, \"mock\")", "mishmeret/board_server.py"],
+  ["n6 the history page's title the project", "{config.nickname(config.load())} history", "{config.load()['project']} history", "mishmeret/board_server.py"],
+  ["n7 the calendar's name the project", "X-WR-CALNAME:{_text(config.nickname(config.load()))}", "X-WR-CALNAME:{_text(config.load()['project'])}", "mishmeret/expiring.py"],
+  ["t1 no set-titles", "    tmux set-option -t \"$1\" set-titles on\n", "", "mishmeret/term.sh"],
+  ["t2 set-titles global", "    tmux set-option -t \"$1\" set-titles on\n", "    tmux set-option -g set-titles on\n", "mishmeret/term.sh"],
+  ["t3 the title string global", "    tmux set-option -t \"$1\" set-titles-string", "    tmux set-option -g set-titles-string", "mishmeret/term.sh"],
+  ["t4 # not doubled", "    local title=\"${MM_PROJECT//\\#/##}\"", "    local title=\"$MM_PROJECT\"", "mishmeret/term.sh"],
+  ["t5 % not doubled", "\"${title//\\%/%%}\"", "\"$title\"", "mishmeret/term.sh"],
+  ["t6 no rename-window", "    tmux rename-window -t \"$pane\" \"${MM_NICKNAME:-$MM_PROJECT} (tmux)\"\n", "", "mishmeret/term.sh"],
+  ["t7 the window the project", "\"${MM_NICKNAME:-$MM_PROJECT} (tmux)\"", "\"$MM_PROJECT (tmux)\"", "mishmeret/term.sh"],
+  ["a1 the night run's alert the project", "\"$MM_NICKNAME: the night run\"", "\"$MM_PROJECT: the night run\"", "mishmeret/agents-morning.sh"],
+  ["a2 the reminder the project", "display alert \"$MM_NICKNAME: the agents' morning restart\"", "display alert \"$MM_PROJECT: the agents' morning restart\"", "mishmeret/agents-morning.sh"],
+  ["a3 a finished session's alert the project", "\"$MM_NICKNAME: a finished session\"", "\"$MM_PROJECT: a finished session\"", "mishmeret/agents.sh"],
+  ["a4 the watch's alert the project", "\"$MM_NICKNAME: the watch\"", "\"$MM_PROJECT: the watch\"", "mishmeret/agents.sh"]
+]

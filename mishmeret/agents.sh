@@ -147,7 +147,7 @@ say() { echo "$(date '+%F %H:%M:%S') $role: $*" >> "$MM_STATE_DIR/next.log"; }
 # again since 2026-11-10, each a log line and a notification at most): why, one of board.py's NOT_STARTED
 board_row() { [ -n "$role" ] && "$PY" "$HERE/board.py" not-started --role "$role" --why "$1" >/dev/null 2>&1 \
   || say "its Board row ($1) could not be written"; }
-tell() { local why="$1"; shift; say "told you: $*"; alert "$role: $*" "$MM_PROJECT: a finished session"; board_row "$why"; }   # agents-lib.sh
+tell() { local why="$1"; shift; say "told you: $*"; alert "$role: $*" "$MM_NICKNAME: a finished session"; board_row "$why"; }   # agents-lib.sh
 at_shell() { pane_at_shell "$pane"; }
 pane_at_shell() { case "$(term_cmd "$1")" in zsh|-zsh|bash|-bash|sh|-sh) return 0 ;; esac; return 1; }
 in_prompt() {   # -> what stands in the pane's prompt, typed and not sent: nothing when it is empty, "?" when no prompt is found
@@ -319,7 +319,7 @@ if [ "$MODE" = "--watch" ]; then
         [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
         echo "$sid" > "$MM_STATE_DIR/$role.elsewhere-said"
         say "the watch: due its finish ($why), but it runs outside the pane agents.sh gave it - nothing typed; finish it where it runs"
-        alert "$role: due its finish ($why), but it runs outside its pane - finish it where it runs" "$MM_PROJECT: the watch"
+        alert "$role: due its finish ($why), but it runs outside its pane - finish it where it runs" "$MM_NICKNAME: the watch"
         continue
       fi
     else

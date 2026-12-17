@@ -179,3 +179,18 @@ def test_the_board_serves_the_feed_to_its_own_host_alone(tmp_path, monkeypatch):
         assert get("elsewhere.example")[0] == 403
     finally:
         srv.shutdown()
+
+
+def test_the_calendar_is_named_by_the_projects_nickname_and_its_uids_by_the_project(tmp_path, monkeypatch):
+    """notes/PLAN-WINDOW-TITLE.md item 3 (the verifier's LOW 3 on it): the calendar's name, which a person reads, is
+    the config's `nickname`, else the project's; the events' UIDs' host, an identity, stays the project's."""
+    items = [_item("the placeholder domain", {"date": "2029-12-25"})]
+    for over, shown in (({}, "Example"), ({"project": "example-long-project-name", "nickname": "Ex"}, "Ex")):
+        monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path / shown, expiring=items, **over))
+        import config
+        import expiring
+        importlib.reload(config)
+        feed = importlib.reload(expiring).ics(now=datetime(2029, 12, 1, tzinfo=timezone.utc))
+        assert f"\r\nX-WR-CALNAME:{shown}: what expires\r\n" in feed, feed[:300]
+        host = "example" if shown == "Example" else "example-long-project-name"
+        assert f"@{host}.mishmeret\r\n" in feed, feed

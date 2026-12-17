@@ -2665,3 +2665,22 @@ def test_a_compaction_hands_the_role_its_brief_back(tmp_path, monkeypatch):
     (roles / "ex-builder.md").write_bytes(b"\xff\xfe not text\n")             # a fault is said, never silent
     assert hook(source="compact", agent_type="ex-builder").startswith(
         "No brief handed back after the compaction (UnicodeDecodeError: "), "a fault"
+
+
+def test_the_board_and_a_sessions_history_page_are_titled_by_the_projects_nickname(tmp_path, monkeypatch):
+    """notes/PLAN-WINDOW-TITLE.md item 3 (the reviewer, 2026-12-17: "use Norm everywhere except the outer top title"):
+    the Board page's title and a finished session's history page's title read the config's `nickname`, else the
+    project's name; the history tab's target, an identity, keeps the project's."""
+    import importlib.util
+    from conftest import write_project
+    monkeypatch.syspath_prepend(PKG)
+    for over, shown in (({}, "Example"), ({"project": "example-long-project-name", "nickname": "Ex"}, "Ex")):
+        monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path / shown, **over))
+        spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+        bs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bs)
+        page, mock = bs.PAGE, bs.MOCKUPS                        # rendered from the config at the server's load
+        assert f"<title>{shown} Board</title>" in page and f"{shown} Board" in mock, shown
+        target = "example-history" if shown == "Example" else "example-long-project-name-history"
+        assert f'target="{target}"' in page, shown
+        assert f"<title>{shown} history - ex-builder</title>" in bs.history_page("ex-builder", "placeholder"), shown

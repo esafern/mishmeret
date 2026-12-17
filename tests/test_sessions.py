@@ -84,6 +84,19 @@ def test_the_night_run_does_not_land_a_role_waiting_for_another_roles_work(tmp_p
         assert marker in check, marker
 
 
+def test_every_alerts_title_names_the_projects_nickname():
+    """notes/PLAN-WINDOW-TITLE.md item 3 (the verifier's LOW 2): each alert the session scripts show is titled by the
+    project as a person reads it, $MM_NICKNAME, never its full name - the four of agents.sh and agents-morning.sh. Read
+    in the scripts: no test reaches three of them (a finished session told, a role outside its pane, the 06:00
+    reminder); the night run's is run, in the test below."""
+    titles = {}
+    for name in ("agents.sh", "agents-morning.sh", "agents-lib.sh"):
+        for n, line in enumerate(open(os.path.join(PKG, name), encoding="utf-8"), 1):
+            if re.search(r"\balert\b", line) and re.search(r'"\$MM_\w+: ', line):
+                titles[f"{name}:{n}"] = re.findall(r'"\$(MM_\w+): ', line)
+    assert len(titles) == 4 and all(t == ["MM_NICKNAME"] for t in titles.values()), titles
+
+
 def test_the_night_run_lands_a_role_under_the_limit_and_keeps_it_uncleared():
     """The reviewer, the Board #31, 2026-10-13: "c lower the limit to 200k so most times roles will be closed. if less
     than that - just land but not clear" (at 500,000 the operator was kept at 486,593 tokens, unlanded). Read from
@@ -124,7 +137,7 @@ def test_the_night_run_does_not_take_a_land_answered_by_a_notice_for_a_landing(t
     import datetime
     import time
     from conftest import write_project
-    cfg = write_project(tmp_path)
+    cfg = write_project(tmp_path, project="example-long-project-name", nickname="Ex")
     now = time.time()
     night = tmp_path / "scratch" / "state" / "night" / datetime.date.today().isoformat()
     night.mkdir(parents=True)
@@ -184,6 +197,9 @@ def test_the_night_run_does_not_take_a_land_answered_by_a_notice_for_a_landing(t
     # the alert's text is osascript's argument, whole, never spliced into its script (notes/PLAN-AUDIT-FIXES.md, item
     # 4: agents-lib.sh's `alert`, the night run's and agents.sh's one form)
     assert (named in said.splitlines()) == kind.startswith("notice"), said
+    # its title the project's nickname, as a person reads it (notes/PLAN-WINDOW-TITLE.md item 3; the verifier's LOW 2)
+    shown_alerts = said.count("display notification (item 1 of a) with title (item 2 of a)")
+    assert shown_alerts and said.splitlines().count("Ex: the night run") == shown_alerts, said
     assert "display notification (item 1 of a) with title (item 2 of a)" in said or not said, said
     assert not (night / ".running").exists(), "the lock, with the run's process id in it, goes with the run"
 

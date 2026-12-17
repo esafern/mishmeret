@@ -18,6 +18,7 @@ import config  # noqa: E402
 def sample():
     return {
         "repository": "https://example.org/mishmeret.git", "mishmeret_commit": "0" * 40, "project": "Example",
+        "nickname": "Ex",
         "roles": [
             {"name": "ex-operator", "short": "operator", "colour": "#111111", "page_light": "#222222",
              "page_dark": "#333333", "corner": True, "tmux": True},
@@ -280,6 +281,26 @@ def test_the_projects_this_one_talks_to_are_each_a_config_and_its_accept_list(wr
         config.load()
 
 
+def test_a_nickname_is_the_project_as_shown_and_the_shell_form_names_it(write):
+    """notes/PLAN-WINDOW-TITLE.md item 1 (the reviewer, 2026-12-17: "create a nickname for projects that are too long"):
+    an OPTIONAL `nickname` - the project's name where a person reads it; absent, the project's. Text, never empty (the
+    verifier's NIT 2: a window " (tmux)"). The shell form gives MM_NICKNAME, the nickname or else the project."""
+    shell = lambda: subprocess.run(["bash", "-c", 'eval "$1"; printf "[%s|%s]" "$MM_NICKNAME" "$MM_PROJECT"', "-",
+                                    subprocess.run([sys.executable, os.path.join(PKG, "config.py"), "--shell"],
+                                                   capture_output=True, text=True, env=os.environ).stdout],
+                                   capture_output=True, text=True).stdout
+    cfg = sample()
+    del cfg["nickname"]
+    write(cfg)
+    assert config.nickname(config.load()) == "Example" and shell() == "[Example|Example]"
+    write(dict(sample(), project="example-long-project-name"))
+    assert config.nickname(config.load()) == "Ex" and shell() == "[Ex|example-long-project-name]"
+    for bad in ("", 1):
+        write(dict(sample(), nickname=bad))
+        with pytest.raises(config.ConfigError, match="nickname"):
+            config.load()
+
+
 def test_the_terminal_is_tmux_or_wezterm_and_the_shell_form_names_it(write):
     """notes/PLAN-TERMINAL-ADAPTER.md, item 2 (girsa-architect's Q1): an OPTIONAL top-level `terminal` - absent (tmux),
     "tmux" or "wezterm"; any other refused by name. term.sh reads it as MM_TERMINAL, empty when absent."""
@@ -360,7 +381,7 @@ def test_every_field_is_read_by_some_module_or_the_projects_shim():
     by_shell.update(roles="MM_ROLES", night="MM_NIGHT_")
     # a field config.py's own function reads for a module (girsa-architect's D4 on notes/PLAN-RELATIONSHIPS.md: another
     # project's config read raw, in one function there) is read where that function is called
-    through = {"projects": "config.other_project("}
+    through = {"projects": "config.other_project(", "nickname": "config.nickname("}
     unread = [f for f in config.FIELDS if f not in shim and f'"{f}"' not in py and f"'{f}'" not in py
               and not (f in by_shell and by_shell[f] in sh) and not (f in through and through[f] in py)]
     assert unread == []

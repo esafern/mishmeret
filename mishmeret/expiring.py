@@ -193,7 +193,7 @@ def ics(items=None, now=None):
     host = re.sub(r"[^a-z0-9]+", "-", config.load()["project"].lower())
     stamp = now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mishmeret//what expires//EN", "CALSCALE:GREGORIAN",
-             f"X-WR-CALNAME:{_text(config.load()['project'])}: what expires"]
+             f"X-WR-CALNAME:{_text(config.nickname(config.load()))}: what expires"]
     for e in events(items, now):
         lines += ["BEGIN:VEVENT", f"UID:{e['uid']}@{host}.mishmeret", f"DTSTAMP:{stamp}"]
         if "start" in e:

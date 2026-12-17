@@ -90,7 +90,7 @@ if [ "${1:-}" = "--install-reminder" ]; then
   <key>ProgramArguments</key><array>
     <string>/usr/bin/osascript</string><string>-e</string>
     <string>beep</string><string>-e</string>
-    <string>display alert "$MM_PROJECT: the agents' morning restart" message "Run, from a window outside tmux:  bash ${DIR/#$HOME/~}/agents-morning.sh" buttons {"OK"} default button "OK"</string>
+    <string>display alert "$MM_NICKNAME: the agents' morning restart" message "Run, from a window outside tmux:  bash ${DIR/#$HOME/~}/agents-morning.sh" buttons {"OK"} default button "OK"</string>
   </array>
   <key>StartCalendarInterval</key><array>$days</array>
   <key>StandardErrorPath</key><string>$MM_STATE_DIR/morning-reminder.err</string>
@@ -238,7 +238,7 @@ if [ "${1:-}" = "--night" ]; then
   say() { echo "$(date '+%F %H:%M:%S') $*" >> "$NIGHT/log.txt"; [ -z "$DRY" ] || echo "$*"; }
   notify() {
     say "told you: $*"
-    [ -n "$DRY" ] || alert "$*" "$MM_PROJECT: the night run"     # agents-lib.sh
+    [ -n "$DRY" ] || alert "$*" "$MM_NICKNAME: the night run"     # agents-lib.sh
   }
   type_in() {   # pane text
     if [ -n "$DRY" ]; then say "(dry run) would type $2 into $1"; else term_send "$1" "$2"; fi

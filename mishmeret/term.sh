@@ -62,6 +62,13 @@ term_new() {   # session dir -> its first pane, made in dir; its id
       -y "$(tput lines || echo 50)" -c "$2" -P -F '#{pane_id}') || return 1
     for x in $TERM_DROP; do tmux set-environment -t "$1" -r "$x"; done
     tmux respawn-pane -k -c "$2" -t "$pane"
+    # THE PROJECT'S NAME ON THE WINDOW (notes/PLAN-WINDOW-TITLE.md; the reviewer, 2026-12-17): the terminal's title the
+    # project's full name, the window "<nickname> (tmux)" (rename-window also stops automatic-rename). This session's
+    # alone, never -g: the projects share one server. tmux reads `#` as a format and `%` as strftime's: each doubled
+    local title="${MM_PROJECT//\#/##}"
+    tmux set-option -t "$1" set-titles on
+    tmux set-option -t "$1" set-titles-string "${title//\%/%%}"
+    tmux rename-window -t "$pane" "${MM_NICKNAME:-$MM_PROJECT} (tmux)"
     echo "$pane"
   fi
 }
