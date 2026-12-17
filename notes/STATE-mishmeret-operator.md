@@ -14,7 +14,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
   notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
-- origin main 2629cc5 (pushed on the reviewer's A, 12-17 08:11; 21 commits; scan PASS, secret name 0; read back).
+- origin main 82f6e6f (pushed on the reviewer's word, 12-17 09:01; scan PASS, secret name 0; read back).
   The secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (every tree, read 12-17 08:12); a move to 7f8e6c8 was planned (its #460 A).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
