@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V301.** 2026-12-17 - #1257 (with #1260, #1266; the architect's copy #1262), rule reach 7's plan, miss rows
+  (0c797be): READY ONCE REVISED (#1269, typed; copies #1270, #1271; notes/reviews/miss-rows-2026-12-17.md). The case
+  re-run: 830 refusal rows, no other miss type. MEDIUM 1 [land-role] reads send and ask alone and as_self only
+  AS_ROLE: as the verifier `board.py miss --role mishmeret-builder ...` exits 0 through main()'s guard (old and 1a).
+  LOW 1 `--at` a commit by its author date (a rebase moves the committer's); LOW 2 a second session (ROLE-<n>);
+  LOW 3 `BRIEF <HEAD>` has no parse (two reads, two key sets). NOTEs: "rule 45" unkeyed; ESCAPES written twice.
+
 - **V300.** 2026-12-17 - #1256, rule reach 1a's build at 08b63e6 (on main 6e66fb9): READY TO LAND (#1263, typed;
   copies #1264, #1265; the review's "## The build"). Gate "420 passed"; i1-i15 RED, my v1 (time check dropped) RED;
   the built replay 25 and 89, the prototype's texts in order; the case through main() on both projects. LOW 1 rule
