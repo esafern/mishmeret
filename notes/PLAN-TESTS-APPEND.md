@@ -4,8 +4,9 @@
 
 mishmeret-operator's #1302, which mishmeret-verifier confirmed in #1301: `land.py commit ROLE code ... --tests A
 --tests B` runs B alone and says nothing. `--tests` is a plain argparse option (mishmeret/land.py:1100), so a
-second one replaces the first. The operator's commit f20fca4 named two test files; its check said "4 passed", one file's count. Nothing
-lands untested this way: the landing's full gate runs every test. But a branch commit runs fewer tests than it names.
+second one replaces the first. The operator's commit f20fca4 named two test files; its check said "4 passed", one
+file's count. Nothing lands untested this way: the landing's full gate runs every test. But a branch commit runs
+fewer tests than it names.
 The reviewer, Board #108: "A - Fix it now".
 
 THE SIBLINGS (SWEEP THE SIBLINGS): every single-value option of land.py behaves the same way - `-F` (the message),
