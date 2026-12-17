@@ -27,10 +27,14 @@ Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record ha
    with each Board's state at each write's moment, as proto1a's (the verifier's LOW 1: decide.py judges Bash alone,
    and Edits and Writes are 15 of Mishmeret's 25 refusals and 55 of the first project's 89). For each `#N`
    (numbers.py's pattern: `(?<![\w&#])#(\d{1,6})(?![\w;])`):
-   - ITS BOARD: this project's, unless a name in the config's `projects` stands as a word in the 60 characters
-     before it - not inside a path (`.mishmeret/board.py`) nor a role's name (`girsa-builder`): then that project's,
-     read through `config.other_project(name)["board_dir"]`. Of two names there, THE NEAREST to the number (the
-     verifier's NIT 1; the prototype took the config's first - moot with one other project, pinned by a test).
+   - ITS BOARD: this project's, unless a name in the config's `projects` stands JUST BEFORE it - `Girsa #N`,
+     `Girsa's #N`, `Girsa: #N`, `Girsa Board #N` (or item, message, decision, question), a `(` allowed before the
+     `#` (mishmeret-architect's #1267; notes/design/id-ahead-2026-12-17.md, "## Since"), the name not inside a path
+     (`.mishmeret/board.py`) nor a role's (`girsa-builder`): then that project's, read through
+     `config.other_project(name)["board_dir"]`. NARROWED AT THE BUILD'S REVIEW (the verifier's LOW 2 on 08b63e6): the
+     first build read a name anywhere in the 60 characters before (of two, the nearest: its NIT 1 on the plan), and
+     against today's Boards refused 46 of the first project's old texts naming its own items #112-#120 after
+     "Mishmeret" ("move to Mishmeret at the move's step 4 (Board #114 A)"). Measured below (THE NARROWING).
    - ITEM OR MESSAGE: an item when `Board`, `item`, `decision` or `question` ends the text before it; else a message.
    - REFUSED when its Board has more than FLOOR (200) messages, and N is above the last item (an item) or above both
      the last message and the last item (a message) by 1 to WINDOW (20). Further ahead is no id of that Board: a
@@ -42,7 +46,9 @@ Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record ha
 2. The refusal: `refused by the role guard [id-ahead]: #N is ahead of <Board> (its last message #M | item #I) - a
    number is copied from what board.py printed, never written before it is issued: send first, then write it; a
    search for a number goes in a call of its own` (the last clause the architect's condition 2: the read's way
-   around).
+   around), then how it reads (the verifier's LOW 2: the refusal names its way around): `Read as: a message `#N`;
+   an item when Board, item, decision or question stands before it; another project's `<its name> #N` with its name
+   just before it` (no `Board #` in a refusal: test_no_refusal_cites_one_projects_documents_board_items_...).
 3. Every role, the operator too, as the time check. pi's extension calls the same hook, so both runners.
 
 THE PROTOTYPE: notes/id-ahead/proto1a.py, the rule as above with each Board's state passed in, so a replay can give it
@@ -85,11 +91,26 @@ kept), then this section.
 - THE BUILD'S REPLAY (notes/id-ahead/replay.py with GUARD_DIR, the built role_guard on a copy of 3b281e9): Mishmeret
   "texts 7945 refused 25", the first project's "texts 32568 refused 89" - the same texts as the prototype's, one by
   one. A Write judged whole (NOTE 1): 2 and 10 of them. Bash: 10 and 34.
-- RULE 45 (main 9949794 against 3b281e9, decide.py `each`, both records whole): "judged 30427: newly refused 0,
-  newly let through 0, faults 0" and "judged 245730: newly refused 0, newly let through 0, faults 0" - decide.py
-  judges against today's Boards, behind which every recorded number now is: the run shows the gatherer changed no
-  decision. Time: 241 s to 243 s and 3,931 s to 3,937 s in all; the most added to one command 0.36 s; the same five
-  over 15 s.
+- RULE 45 IS BLIND TO 1a (the verifier's LOW 1 on 08b63e6): guard-measure's rules.py leaves `time_refusal` out
+  ("judged against the clock"), so decide.py never ran checked_texts, id_ahead_refusal or board_state. Its run (main
+  9949794 against 3b281e9: "judged 30427: newly refused 0, ..." and "judged 245730: newly refused 0, ...", 241 s to
+  243 s and 3,931 s to 3,937 s, at most +0.36 s on one command) measured the rest of the guard, not this piece. THE
+  MEASURE THAT RAN, the verifier's own: time_refusal itself on every recorded Bash command, old against new, every
+  Board (0, 0, 0) - "judged 30730: newly refused 0, newly let through 0, faults 0" and "judged 246236: newly refused
+  0, newly let through 0, faults 0": the gatherer changed no time decision; the id check's time at most +0.096 s on
+  one command. The id check's decisions are the replay's (above and THE NARROWING).
+- THE NARROWING (the verifier's LOW 2 on 08b63e6): against today's Boards (replay.py with STATE_NOW=1), the first
+  build refused 1 of Mishmeret's 7,945 texts and 50 of the first project's 32,568, all false, all from 2026-10-30 to
+  2026-11-13 - 46 the first project's own items #112-#120 read as Mishmeret's by "Mishmeret" further back; 5 a
+  message cited as `Board #495`, read as an item. With the name read just before the number: today, "texts 7945
+  refused 1" and "texts 32568 refused 4" - the 5 `Board #495` texts, the class named in REFERENCE.md and What it
+  still cannot read; at each moment, "texts 7945 refused 25" (the same 25) and "texts 32568 refused 90": the same
+  89 and one more, read - `..., Girsa 239fe8901, LANDED #3799)` in the first project's state, its own message
+  written before it was issued (the wide rule gave it to "Mishmeret" 50 characters back). The built rule (GUARD_DIR,
+  the fix's tree) gives the same texts in the same order on all four runs, before and after the architect's `(` and
+  `message` (#1267, its own measure the same: 25 and 90, 1 and 4). Mutations: 18 rows, 18 RED (i8-i11 and i14
+  rewritten for the new code; i16 the word between a name and its number, i17 a path ending in a name, i18 the `(`).
+  ID_NAME_BEFORE stays only as the bound of the text read before each number.
 - The suite at 3b281e9: "418 passed in 299.74s". At b136165: tests/test_guard.py, test_mutation_drill.py,
   test_guard_measure.py, test_readme_counts.py "100 passed".
 
@@ -105,7 +126,9 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
 - Another project's prefixed number judged against that Board (`Girsa #N`, `Girsa's #N`); `.girsa/board.py #N` and
   `girsa-builder #N` judged against this project's.
 - An item word against items: `Board #N` ahead of the last item refused, the same N as a message let through.
-- Two projects' names before one number: the nearest names its Board (two other projects in the test's config).
+- Two projects' names before one number: the one just before it names its Board (two other projects in the test's
+  config); a name further back names none (`the move to <other> at step 4 (Board #N A)`, `<other> main <sha>,
+  LANDED #N`), and `<other> Board #N` and `<other>'s item #N` are judged against the other's items (LOW 2).
 - Each place the time check reads: an Edit's added lines (an old line kept is not judged), a Write, a Bash
   `board.py status --now`, a `--text-file`, a `git commit -F`. The architect's condition 1: an Edit, a `board.py
   send --text-file` and a `git commit -F`, each holding a future time and an id ahead - both checks see each (each
@@ -120,9 +143,11 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
 ## What it still cannot read
 
 A number behind the record (1a', not built: the architect's "only on its own count"). A number more than 20 ahead. A
-number on another project's Board written with a role's name and no project's (`girsa-operator is told (#7208)`), or
-with none. A number in a file the time check does not read (a .py, a .json) or written by a command it does not read.
-A Board of 200 messages or fewer. A read that names board.py is judged as a write.
+number on another project's Board written with a role's name and no project's (`girsa-operator is told (#7208)`),
+with its project's name further back than just before it, or with none. A number in a file the time check does not
+read (a .py, a .json) or written by a command it does not read. A Board of 200 messages or fewer. A read that names
+board.py is judged as a write. FALSE REFUSALS: a message cited as `Board #N` is read as an item - against today's
+Boards 4 of the first project's old texts and 1 of Mishmeret's (its message #495), the way around `#N` alone.
 
 ## Questions for mishmeret-architect - ANSWERED (#1242; notes/design/id-ahead-2026-12-17.md, ebe5d8b)
 
@@ -147,3 +172,8 @@ the one read; two of Mishmeret's (`Girsa #7111`, `Girsa #7136`) wrong guesses, i
 the first project's own roles. The cost re-run holds (0.062 to 0.078 s). Q1 and Q2 as the architect's. Each taken:
 LOW 1 in design 1 and Tests (the built function takes `state`; the build's replay calls it); NIT 1 in design 1 and
 Tests (the nearest name); NOTE 1 in Measure (a Write judged whole, 2 and 10 of the refusals).
+
+mishmeret-verifier's #1263 on the build at 08b63e6: READY TO LAND, LOWs 1-2 (notes/reviews/id-ahead-2026-12-17.md).
+LOW 1 (rule 45 blind to 1a) in The build, its own measure named; LOW 2 (false refusals against today's Boards) by
+the code - the name read just before the number, the refusal naming how it reads - and THE NARROWING in The build,
+REFERENCE.md and What it still cannot read. The code fix goes back to the verifier once.

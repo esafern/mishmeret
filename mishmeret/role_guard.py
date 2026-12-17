@@ -3397,13 +3397,15 @@ def time_refusal(tool, tool_input, cwd, read=_read, now=None, state=None, others
 # THE ID CHECK (rule reach 1a: notes/PLAN-ID-AHEAD.md; mishmeret-architect's notes/design/rule-reach-2026-12-16.md and
 # id-ahead-2026-12-17.md): a `#N` written ahead of its Board's record - guessed, or written before the send that
 # issues it - is refused; a reader would follow it to another message, or none. Its Board is this project's, or
-# another's when that project's name stands as a word in the ID_NAME_BEFORE characters before it (the nearest of two;
-# a path's part or a role's name is no project's: a role named may be the message's receiver or its sender, #1242 Q1).
-# An item after one of ID_ITEM_WORD's words. Ahead by 1 to ID_WINDOW, on a Board past ID_FLOOR messages: further
-# ahead, or on a smaller Board, a number is as likely a count, an issue or a color.
+# another's when that project's name stands just before it, ID_NAME_TO_NUMBER apart (`Girsa #N`, `Girsa's Board
+# (#N`; mishmeret-verifier's LOW 2 on 08b63e6, mishmeret-architect's #1267) - a path's part or a role's name is no
+# project's: a role named may be the message's receiver or its sender, #1242 Q1. ID_NAME_BEFORE bounds the text read
+# before each number. An item after one of ID_ITEM_WORD's words. Ahead by 1 to ID_WINDOW, on a Board past ID_FLOOR
+# messages: further ahead, or on a smaller Board, a number is as likely a count, an issue or a color.
 ID = re.compile(r"(?<![\w&#])#(\d{1,6})(?![\w;])")
 ID_ITEM_WORD = re.compile(r"(?:Board|item|decision|question)\s*$")
 ID_NAME_BEFORE = 60
+ID_NAME_TO_NUMBER = r"(?:'s|:)?\s+(?:(?:Board|item|message|decision|question)\s+)?\(?$"
 ID_WINDOW = 20
 ID_FLOOR = 200
 
@@ -3442,9 +3444,11 @@ def id_ahead_refusal(text, state=None, others=None):
     others = list(_CFG.get("projects") or {}) if others is None else others
     for m in found:
         n, before = int(m.group(1)), text[max(0, m.start() - ID_NAME_BEFORE):m.start()]
-        named = [(w.end(), o) for o in others
-                 for w in re.finditer(r"(?i)(?<![\w./-])" + re.escape(o) + r"(?![\w/-])", before)]
-        name = max(named)[1] if named else None
+        # ANOTHER PROJECT'S NUMBER HAS ITS NAME JUST BEFORE IT (`Girsa #N`, `Girsa's Board #N`; mishmeret-verifier's
+        # LOW 2 on 08b63e6: a name anywhere in the characters before - "move to Mishmeret at step 4 (Board #114 A)" -
+        # read 46 of the first project's own items as Mishmeret's). A path's part or a role's name is none (#1242 Q1)
+        name = next((o for o in others if re.search(r"(?i)(?<![\w./-])" + re.escape(o) + ID_NAME_TO_NUMBER, before)),
+                    None)
         last_message, last_item, count = state(name)
         if count <= ID_FLOOR:
             continue
@@ -3454,7 +3458,9 @@ def id_ahead_refusal(text, state=None, others=None):
             last = f"item #{last_item}" if item else f"message #{last_message}"
             return (f"refused by the role guard [id-ahead]: #{n} is ahead of {where} (its last {last}) - a number is "
                     "copied from what board.py printed, never written before it is issued: send first, then write it; "
-                    "a search for a number goes in a call of its own")
+                    "a search for a number goes in a call of its own. Read as: a message `#N`; an item when Board, "
+                    "item, decision or question stands before it; another project's `<its name> #N` with its name "
+                    "just before it")
     return None
 
 

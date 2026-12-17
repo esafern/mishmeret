@@ -4,7 +4,9 @@ time check reads (an Edit's or Write's added lines in a .md or .txt; a Bash comm
 or a .md/.txt with a write), once, judged by id_ahead_refusal with each Board's state at that moment - proto1a's, or,
 with GUARD_DIR set to a copy of mishmeret/ (and MISHMERET_CONFIG to its project's config), the built role_guard's
 (mishmeret-verifier's LOW 1 on the plan). A Write is judged whole: the file before it is not on the record (its NOTE
-1). Input: JSONL lines prefiltered by rg (`rg -N --no-filename '#[0-9]' -g '*.jsonl' FOLDERS | rg '"type":
+1). STATE_NOW=1 judges each text against today's Boards instead, as the hook would now (the verifier's LOW 2 on
+08b63e6: false refusals the replay at each moment cannot see).
+Input: JSONL lines prefiltered by rg (`rg -N --no-filename '#[0-9]' -g '*.jsonl' FOLDERS | rg '"type":
 ?"(tool_use|toolCall)"'`) from Claude Code transcripts or pi sessions. Run from this folder (proto1a.py beside it),
 without -I.
 
@@ -117,7 +119,7 @@ for f in files:
                 continue
             seen.add(key)
             texts_n += 1
-            def state(name, t=t):
+            def state(name, t=(float("inf") if os.environ.get("STATE_NOW") else t)):
                 if name:
                     return issued(OTH, t), issued(OTH_I, t), bisect.bisect_right(OTH_C, t)
                 return issued(OWN, t), issued(OWN_I, t), bisect.bisect_right(OWN_C, t)

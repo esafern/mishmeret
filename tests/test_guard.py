@@ -1341,9 +1341,18 @@ def test_an_id_written_ahead_of_its_boards_record_is_refused():
         assert no(fine) is None, fine
     # ITS BOARD BY A NAME AS A WORD: not a path's part, nor a role's - a role named may be the receiver or the sender
     # (#1242 Q1). THE RULE'S KNOWN MISS (condition 3): a role-named slip on another Board is let through
-    for own in (".ex2/board.py list #5001", "ex2/x #5001", "ex2-builder #5001", "through ex2-builder, Board #301"):
+    for own in (".ex2/board.py list #5001", "ex2/x #5001", "ex2-builder #5001", "through ex2-builder, Board #301",
+                "notes/ex2 #5001"):
         assert no(own) is None, own
     assert no("ex2-operator is told (#5001)") is None, "the known miss: a role's name does not name its Board"
+    # THE NAME JUST BEFORE THE NUMBER (mishmeret-verifier's LOW 2 on 08b63e6): a name further back names no Board -
+    # this project's own item #301 is not Ex2's, whose last item is #300
+    for own in ("the move to Ex2 at step 4 (Board #301 A)", "Ex2 is told, #5001", "Ex2 main abc1234, LANDED #5001"):
+        assert no(own) is None, own
+    for other in ("Ex2 Board #301", "Ex2's Board #301", "Ex2's item #301"):
+        assert no(other) and "Ex2's Board (its last item #300)" in no(other), other
+    for other in ("Ex2 (#5001)", "Ex2 message #5001", "Ex2's message (#5001)"):     # mishmeret-architect's #1267
+        assert no(other) and "Ex2's Board (its last message #5000)" in no(other), other
     # THE FLOOR: a Board of 200 messages refuses nothing; of 201, its slips
     assert no("Tiny #191", Tiny=(190, 9, 200)) is None
     assert no("Tiny #191", Tiny=(190, 9, 201))
@@ -1354,6 +1363,7 @@ def test_an_id_written_ahead_of_its_boards_record_is_refused():
     why = no("sent as #1001")
     assert "[id-ahead]" in why and "this project's Board (its last message #1000)" in why, why
     assert "send first" in why and "a search for a number goes in a call of its own" in why, why   # condition 2
+    assert "another project's `<its name> #N` with its name just before it" in why, why   # LOW 2: the way around
     assert "item #50" in no("Board #51")
     # no Board, or one that cannot be read: nothing refused
     assert rg.id_ahead_refusal("sent as #1001", lambda name: (0, 0, 0), others) is None

@@ -6,12 +6,15 @@
   ["i5 no floor", "        if count <= ID_FLOOR:\n            continue\n", ""],
   ["i6 no item word", "        item = bool(ID_ITEM_WORD.search(before))", "        item = False"],
   ["i7 an item judged by messages", "(last_item if item else max(last_message, last_item))", "max(last_message, last_item)"],
-  ["i8 no other project's Board", "        name = max(named)[1] if named else None", "        name = None"],
-  ["i9 the first name, not the nearest", "        name = max(named)[1] if named else None", "        name = named[0][1] if named else None"],
-  ["i10 a role's name names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + r\"(?![\\w/-])\"", "r\"(?i)(?<![\\w./])\" + re.escape(o) + r\"(?![\\w/])\""],
-  ["i11 a path's part names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + r\"(?![\\w/-])\"", "r\"(?i)(?<![\\w-])\" + re.escape(o) + r\"(?![\\w-])\""],
+  ["i8 no other project's Board", "        name = next((o for o in others if", "        name = next((o for o in [] if"],
+  ["i9 a name anywhere before names its Board (LOW 2)", "re.escape(o) + ID_NAME_TO_NUMBER, before)", "re.escape(o) + r\"(?![\\w/-])\", before)"],
+  ["i10 a role's name names its Board", "ID_NAME_TO_NUMBER = r\"(?:'s|:)?\\s+", "ID_NAME_TO_NUMBER = r\"(?:'s|:|-\\w+,?)?\\s+"],
+  ["i11 a path's part names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + ID_NAME_TO_NUMBER", "r\"(?i)\" + re.escape(o) + ID_NAME_TO_NUMBER"],
   ["i12 the live Board not read", "        elif BOARD:\n            events = board.read_events()", "        elif False:\n            events = board.read_events()"],
   ["i13 an unreadable Board faults", "    except (config.ConfigError, KeyError, OSError, ValueError):\n        return 0, 0, 0\n    return max(messages", "    except OSError:\n        return 0, 0, 0\n    return max(messages"],
-  ["i14 the refusal's way around unnamed", "\"a search for a number goes in a call of its own\")", "\"\")"],
-  ["i15 an Edit's kept line judged", "        yield \"\\n\".join(line for line in (new or \"\").splitlines() if line not in kept)", "        yield new or \"\""]
+  ["i14 the refusal's way around unnamed", "\"a search for a number goes in a call of its own. Read as: a message `#N`; an item when Board, \"", "\"\""],
+  ["i15 an Edit's kept line judged", "        yield \"\\n\".join(line for line in (new or \"\").splitlines() if line not in kept)", "        yield new or \"\""],
+  ["i16 an item word between a name and its number not read", "(?:(?:Board|item|message|decision|question)\\s+)?\\(?$\"", "\\(?$\""],
+  ["i18 a parenthesis before the number not read", "decision|question)\\s+)?\\(?$\"", "decision|question)\\s+)?$\""],
+  ["i17 a path ending in a name names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + ID_NAME_TO_NUMBER", "r\"(?i)(?<![\\w.-])\" + re.escape(o) + ID_NAME_TO_NUMBER"]
 ]

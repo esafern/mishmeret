@@ -15,7 +15,9 @@ def id_ahead_refusal(text, state, others):
     for m in NUM.finditer(text or ""):
         n, before = int(m.group(1)), text[max(0, m.start() - BEFORE):m.start()]
         # the project's name as a word: not a path's part (`.mishmeret/board.py`), nor a role's (`girsa-builder`)
-        name = next((o for o in others if re.search(r"(?i)(?<![\w./-])" + re.escape(o) + r"(?![\w/-])", before)), None)
+        # the name just before the number (mishmeret-verifier's LOW 2 on 08b63e6), as role_guard's ID_NAME_TO_NUMBER
+        to_number = r"(?:'s|:)?\s+(?:(?:Board|item|message|decision|question)\s+)?\(?$"
+        name = next((o for o in others if re.search(r"(?i)(?<![\w./-])" + re.escape(o) + to_number, before)), None)
         last_msg, last_item, count = state(name)
         if count <= FLOOR:
             continue

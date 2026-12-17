@@ -305,11 +305,13 @@ to a .md or .txt, a command naming board.py or git commit or tag (or writing a .
 names. The time check refuses a time of today later than the clock, or a minute left as x ([time-ahead], [time-x]).
 The id check refuses a `#N` ahead of its Board's record by 1 to 20, on a Board past 200 messages ([id-ahead];
 notes/PLAN-ID-AHEAD.md): a message on this project's Board, or on another project's when that project's name stands
-as a word in the 60 characters before it (not a path's part, not a role's name), an item after `Board`, `item`,
-`decision` or `question`. It reads each Board a checked `#N` names once a call - about 0.07 s for a 16 MB record. Not
-caught: a number behind the record, one more than 20 ahead, one on another project's Board written with a role's name
-alone. A command that searches for a number and names board.py is judged as a write: the search goes in a call of
-its own.
+just before it (`Girsa #N`, `Girsa's #N`, `Girsa: #N`, `Girsa Board #N`; not a path's part, not a role's name), an
+item after `Board`, `item`, `decision` or `question`. It reads each Board a checked `#N` names once a call - about
+0.07 s for a 16 MB record. Not caught: a number behind the record, one more than 20 ahead, one on another project's
+Board written with a role's name alone or with its project's name further back. A command that searches for a number
+and names board.py is judged as a write: the search goes in a call of its own. A message cited as `Board #N` is read
+as an item: against today's Boards the first project's records hold 4 such old texts and Mishmeret's 1 (#495, the
+first project's message), the way around `#N` alone.
 
 Every refusal's text names its rule as a tag, `refused by the role guard [<tag>]: ...`, never renamed once written.
 Where the config has the Board part, each refusal is a row of the Board's record - its time, the role (none for a
