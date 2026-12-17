@@ -104,8 +104,47 @@ tool for a new file and the Edit tool for an existing one, every role, both proj
 stdin (`python3 - <<EOF`, `git commit -F - <<EOF`) writes no file and is not this rule's (it is also slow when
 long: named, its own question). Its cost is the table above, measured again at the build by rule 45.
 
+## The fix (Board #104 A): its design
+
+1. THE GUARD KEEPS ITS OWN DEADLINE. main() judges in a forked child (`_judged_within(DEADLINE, judge)`) and waits
+   for it at most DEADLINE seconds; past it the child is killed and the call refused: `refused by the role guard
+   [too-long]: the guard could not judge this call in 12 s, and past the hook's limit it would run unjudged - write a
+   big file with the Write tool, or split the command`. A child, not a signal: a signal's handler runs between
+   Python's steps, and one long regex match is a single step. DEADLINE = 12, under the hook's 15 (setup_project.py
+   writes 15; a test ties the two). The child's own fault stays [guard-fault], as now. Without fork (Windows, #950)
+   it judges in-process with no deadline, as today - named. pi's extension (20 s) now gets the guard's refusal first.
+2. A HEREDOC THAT WRITES A FILE IS REFUSED (the reviewer: "all should use edit"): `cat` or `tee` writing a file
+   (`>`, `>>`, `tee F`) from a heredoc, refused [heredoc-write] for every role, naming the Write tool for a new
+   file and the Edit tool for an existing one. A heredoc fed to a program's stdin is not this rule's.
+3. A FASTER GUARD (C): on the to-do list, its turn not set (the reviewer's "todo faster guard").
+
+THE PROTOTYPE (notes/guard-timeout/deadline-patch.py on a scratch copy of main a02a8cf; alone.py, each command alone
+through the guard's main(), the machine 52 to 70% idle):
+- The six slowest commands on the record, 14.7 to 33.0 s on main in this run (11.2 to 26.9 s in step 1's - the time
+  is the wall's, so a busy machine pushes a command past the deadline): each refused [too-long] at 12.10 to 12.13 s.
+- Ordinary commands, every 97th of Mishmeret's from 3,000 (62) and every 1,999th of the first project's from 20,000
+  (111): no exit status changed; the added time a median of 0.00 s, at most 0.03 s and 0.06 s on one command (the
+  fork; the child's judging the same).
+- The first build of the prototype named its function `_within`, which role_guard.py already defines (a path inside
+  folders): 32 of the 62 ordinary commands faulted [guard-fault] in the child. Renamed `_judged_within`; the build's
+  test runs main() on ordinary calls and compares their decisions with check()'s.
+
+THE COST ON THE RECORD: the five commands over 15 s alone and any over 12 s on the machine of the moment (step 1:
+one more alone at 11.17 s; in this run 14.73 s). The heredoc rule: 16,092 of the first project's commands and 1,219
+of Mishmeret's would be refused had it stood (the table above); every role writes a file with the Write tool
+instead, which the briefs name (a REQUEST to the operator at the landing).
+
+## Questions for mishmeret-architect
+
+1. The deadline by fork in main() - or the hook's own wrapper (`.claude/hooks/role_guard.py`, the shim) running the
+   guard as a child with a timeout, the guard itself untouched?
+2. The heredoc rule: only `cat`/`tee` into a file, or every command whose stdin is a heredoc and whose stdout goes
+   to a file (`python3 - <<EOF > f`)? A heredoc into a program with no file (`python3 - <<EOF`) is left alone.
+
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.
-- notes/guard-timeout/alone.py - step 1's timer.
-- This plan. No code changes: the fix is planned on these numbers and put to the reviewer.
+- notes/guard-timeout/alone.py - step 1's timer; one.py - one command's exit status and stderr.
+- notes/guard-timeout/deadline-patch.py - the deadline's prototype.
+- The build: mishmeret/role_guard.py (main's deadline, the heredoc rule), tests/test_guard.py, README.md,
+  docs/REFERENCE.md; the briefs' Write line by REQUEST to the operator.
