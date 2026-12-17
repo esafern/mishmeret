@@ -93,8 +93,8 @@ role_guard.py's own main(), one at a time (notes/guard-timeout/alone.py on the 1
 | B | 5, the same five | 11 | 29.57 s |
 
 B adds 0.29 to 2.97 s on those 14 commands, 3 to 36% of their time (most 7 to 17%); the five over 15 s are over
-on main already (the 15 s measure's piece). One of Mishmeret's goes 0.74 s to 1.58 s: it runs a script behind `env -u ...
-X=...`, which B now reads (587 lines; refusal() 0.426 s with the file read, 0.001 s with reading stubbed).
+on main already (the 15 s measure's piece). One of Mishmeret's goes 0.74 s to 1.58 s: it runs a script behind
+`env -u ... X=...`, which B now reads (587 lines; refusal() 0.426 s with the file read, 0.001 s with reading stubbed).
 
 ## Files
 
