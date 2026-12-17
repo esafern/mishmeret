@@ -69,11 +69,13 @@ both sides: the record's newly-refused count is a floor.
 
 ## The build
 
-b9427bd (the build), 4bb509b (#1228's condition 4), then wording and pointers alone (782a95c, 2d84600, e07d9d3,
-f0ab6dc, 4b3dbf6: PREFIX_NOT_READ's reasons, README, REFERENCE.md, this plan; no pattern changed).
+e5dbe99 (the build; b9427bd before the rebase on 7e3851e), 7eddcaa (#1228's condition 4; was 4bb509b), then wording
+and pointers alone (bd8e634, bdfa46a, 2b6e67f, fea9484, 1eb0076; were 782a95c, 2d84600, e07d9d3, f0ab6dc, 4b3dbf6:
+PREFIX_NOT_READ's reasons, README, REFERENCE.md, this plan; no pattern changed). The verifier's NIT 3 on 43f3b58.
 - SCRIPT reads PREFIX, its word never an assignment; SCRIPT in PREFIX_READERS; PREFIX_NOT_READ, each entry a reason
   and a case the test runs.
-- Mutations (notes/script-behind-wrapper/mutations.json, guard-measure's mutate.py): 6 rows, 6 RED; s1 (SCRIPT
+- Mutations (notes/script-behind-wrapper/mutations.json, guard-measure's mutate.py): 7 rows, 7 RED (s7, SCRIPT
+  reading any `.sh` word, added with the verifier's NIT 1: RED on the `nohup ls *.sh` line alone); s1 (SCRIPT
   without PREFIX) also RED on the behavior test alone ("AssertionError: X=1 bash push.sh"). The drill's manifest
   names the file (Board #80 A).
 - The suite at b9427bd: "416 passed in 342.22s".
@@ -137,3 +139,9 @@ let through; BASE_BOUNDARY's patterns were in the enumeration already); 5 here a
 own, its turn asked of the reviewer as Board #103 (replacing #101, the cd alone, and #102, whose count of sourced
 commands was too high: mishmeret-architect's #1235 - 27 sourced `.sh`, not 1,253, would be read). #1235's NIT 1
 (`time` before a cd) taken in e07d9d3; its NIT 2 had been 782a95c's.
+
+mishmeret-verifier's #1248 on the build at 43f3b58: READY TO LAND, NITs 1-3 (the review's "## The build, checked once
+at its final commit"). Its gate "417 passed"; s1-s6 RED; the case through each side's main(); rule 45 "judged 30730:
+newly refused 0 ..." and "judged 246236: newly refused 5 ...", the prototype's five; no command newly past 15 s.
+Each NIT taken: 1 the `nohup ls *.sh` assertion reads a body that pushes, so it can fail (s7); 2 README's Limits
+name a script without `.sh`; 3 the build's commits named as rebased. The test fix goes back to the verifier once.

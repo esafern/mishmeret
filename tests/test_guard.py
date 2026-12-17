@@ -4486,8 +4486,11 @@ def test_a_script_run_behind_a_wrapper_or_an_assignment_is_read_as_a_bare_one():
     assert rg.piped_check_refusal(cmd, "/work/elsewhere", read=read) is None
     assert not [p for p in asked if "=" in p], asked
     assert [m.group(1) for m in rg.SCRIPT.finditer(rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
-    # what is no script is not read: a word before `.sh` that is not one, a quoted name
-    assert rg.refusal("ex-builder", "nohup ls *.sh", "/work/elsewhere", main_tree=never, read=lambda p: None) is None
+    # a word ending in `.sh` that the command does not run is no script, though a body is there to read
+    # (mishmeret-verifier's NIT 1 on 43f3b58: with no body read, this held whatever SCRIPT read)
+    push = lambda p: "git push origin main\n"
+    assert rg.refusal("ex-builder", "nohup ls *.sh", "/work/elsewhere", main_tree=never, read=push) is None
+    assert rg.refusal("ex-builder", "nohup bash run.sh", "/work/elsewhere", main_tree=never, read=push)
 
 
 def test_each_pattern_that_does_not_read_prefix_has_its_reason_run():
