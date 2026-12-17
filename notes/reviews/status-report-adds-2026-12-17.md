@@ -65,7 +65,13 @@ THE VERDICT: READY TO LAND at 58eef49 - NOTE 1 and NIT 1, neither blocking.
 R54: net code +0; the skill's prose +5 lines. R5: board_server.board_view() (found: NOTE 1), board.py's corner,
 waiting-for, quiet and inbox commands (only inbox prints one of the three; the skill names it).
 
+## The landing
+
+LANDED 00afffa0..590f6894: f316c5a and 58eef49 give one `git patch-id --stable`, 7c991fffc6e2; f316c5a is on main
+(`merge-base --is-ancestor` rc 0). After it, 590f689, notes/PLAN-STATUS-REPORT-ADDS.md alone (34 lines, the plan
+written at the landing): its account of this check read, true to it; NOTE 1 named there as left. Checked, no escape.
+
 ## Scratch
 
 `<scratch>/sr/`: lastrow.py, holdrule.py, mutate.py and their outputs; g/, m/, mu/ (the copies); b73/ (the scratch
-Board).
+Board). Deleted at this check's end.

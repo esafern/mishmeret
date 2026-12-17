@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V291 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V292 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,10 +24,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The status-report adds (#1199): READY TO LAND at 58eef49 (V291, #1206). Its landing, when the builder reports
-   it: `git patch-id --stable` against 4213100..58eef49's. The own pin move landed as checked (V290, bd4a3af). The
-   second close's NIT 1 and NOTE 1 are in the builder's state. The first project's pin move past f7c1d49 is
-   girsa-operator's.
+0. Nothing in hand. Landed as checked: the own pin move (V290, bd4a3af); the status-report adds (V292, f316c5a) -
+   its NOTE 1 (board_view() already gives the three) left open, the builder's. The second close's NIT 1 and NOTE 1
+   are in the builder's state. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
@@ -47,8 +46,8 @@ Done and on main through V288 (the log has each). The tab icon (V17-V23) is done
   `.night/verifier-keep/`: note3/ (alone.sh, hookrun.py, prof.py, live.py - NOTE 3's probes, until the builder takes
   it) and js/ (#903, the job-slots case's probes). The drill's round (rd/, #685) is not kept: its results are in
   notes/reviews/mutation-drill/, and a round is run again from main. Deleted at the 12-17 finish: the earlier
-  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's pin3/ (#1193's runs) is
-  deleted, the move landed; sr/ (#1199's copies and probes) is deleted once the adds land. No private file kept.
+  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's pin3/ and sr/
+  (#1193's and #1199's runs) are deleted, both landed. No private file kept.
 
 ## How to resume
 

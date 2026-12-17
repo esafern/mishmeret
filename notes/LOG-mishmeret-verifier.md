@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V292.** 2026-12-17 - the status-report adds LANDED 00afffa0..590f6894 as checked: f316c5a's patch-id
+  7c991fffc6e2, equal to 58eef49's; 590f689 the plan alone (notes), true to the check. NOTE 1 left open, the
+  builder's.
+
 - **V291.** 2026-12-17 - #1199, the status-report skill's three additions at 58eef49: READY TO LAND (#1206, typed;
   copy #1207; notes/reviews/status-report-adds-2026-12-17.md). Gate 411 passed; the warning gone (4 to 3). The hold
   sentence equals board.held() at 272 and 3,152 prefixes; the first project's Board holds 112 `for` messages. Two
