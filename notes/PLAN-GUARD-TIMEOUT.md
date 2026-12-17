@@ -111,11 +111,20 @@ long: named, its own question). Its cost is the table above, measured again at t
    [too-long]: the guard could not judge this call in 12 s, and past the hook's limit it would run unjudged - write a
    big file with the Write tool, or split the command`. A child, not a signal: a signal's handler runs between
    Python's steps, and one long regex match is a single step. DEADLINE = 12, under the hook's 15 (setup_project.py
-   writes 15; a test ties the two). The child's own fault stays [guard-fault], as now. Without fork (Windows, #950)
-   it judges in-process with no deadline, as today - named. pi's extension (20 s) now gets the guard's refusal first.
-2. A HEREDOC THAT WRITES A FILE IS REFUSED (the reviewer: "all should use edit"): `cat` or `tee` writing a file
-   (`>`, `>>`, `tee F`) from a heredoc, refused [heredoc-write] for every role, naming the Write tool for a new
-   file and the Edit tool for an existing one. A heredoc fed to a program's stdin is not this rule's.
+   writes 15; a test ties the two). The child's own fault stays [guard-fault]. EACH KEEPS ITS ROW ON THE BOARD (the
+   verifier's LOW 1): [too-long] and [guard-fault] go through refuse(), as every rule's refusal does - how often the
+   deadline refuses is the measure the faster guard's to-do needs. Without fork (Windows, #950) it judges in-process
+   with no deadline, as today - named. pi's extension (20 s) now gets the guard's refusal first.
+2. A HEREDOC THAT WRITES A FILE IS REFUSED (the reviewer: "all should use edit"), [heredoc-write], every role,
+   naming the Write tool for a new file and the Edit tool for an existing one. FIRST AMONG THE BASH RULES (the
+   verifier's NOTE 1), after the tool check and before the time check and every rule that grows with a command's
+   length, so a big heredoc is refused at once, naming Write, not [too-long] after 12 s.
+   - READ: `cat > F <<W`, `cat >> F <<W`, `cat <<W > F`, `cat <<W >> F`, `tee F <<W`, `tee -a F <<W` - behind a
+     prefix, a path to cat (`/bin/cat`), `<<-` and a quoted word.
+   - NOT READ (the verifier's LOW 2; Q2): a program fed a heredoc writing its own output (`python3 - <<EOF > out`:
+     Write is no way around it, and the deadline covers its length); `echo` or `printf` into a file; a here-string
+     (`<<<`); `cat > /dev/null <<W` and a redirection to a descriptor (`>&2`), which write no file; a heredoc inside
+     a quoted string (text, not a command the shell runs).
 3. A FASTER GUARD (C): on the to-do list, its turn not set (the reviewer's "todo faster guard").
 
 THE PROTOTYPE (notes/guard-timeout/deadline-patch.py on a scratch copy of main a02a8cf; alone.py, each command alone
@@ -129,10 +138,26 @@ through the guard's main(), the machine 52 to 70% idle):
   folders): 32 of the 62 ordinary commands faulted [guard-fault] in the child. Renamed `_judged_within`; the build's
   test runs main() on ordinary calls and compares their decisions with check()'s.
 
-THE COST ON THE RECORD: the five commands over 15 s alone and any over 12 s on the machine of the moment (step 1:
-one more alone at 11.17 s; in this run 14.73 s). The heredoc rule: 16,092 of the first project's commands and 1,219
-of Mishmeret's would be refused had it stood (the table above); every role writes a file with the Write tool
-instead, which the briefs name (a REQUEST to the operator at the landing).
+THE REVISED PROTOTYPE (notes/guard-timeout/deadline-patch2.py, on #1291):
+- THE FORMS (forms.py): the 12 forms READ above refused, 14 let through (each NOT READ form, `cat <<EOF` to stdout or
+  a pipe, `cat file > out`, `concat > f <<EOF`, `git commit -F - <<EOF`, `board.py send --text-file f <<EOF`): 0
+  wrong.
+- THE SIX SLOWEST (alone.py through main()): each refused [heredoc-write] in 0.09 to 0.10 s - each is a cat heredoc.
+- THE BOARD ROWS (a scratch Board; a copy with DEADLINE = 0.0001 s): 6 [heredoc-write] rows for the six, and 3
+  [too-long] rows for three ordinary commands refused by the tiny deadline - one row each (LOW 1).
+- ORDINARY COMMANDS (the same 62 and 111): 1 and 5 exit statuses changed, each [heredoc-write] on a cat heredoc
+  (read one by one); the added time a median of -0.01 s, at most 0.01 s.
+
+THE COST ON THE RECORD (count.py, the rule itself over guard-measure's extracts - committed, R6): 16,003 of the first
+project's 245,730 commands and 1,215 of Mishmeret's 30,427 refused, every one through cat (tee: 0). By role, the
+first project: girsa-builder 5,323, girsa-verifier 4,081, girsa-operator 3,365, girsa-architect 1,279,
+girsa-ui-steward 1,235; Mishmeret: mishmeret-builder 810, mishmeret-verifier 177, mishmeret-operator 136. Against the
+grep's 16,092 (the table above): of the 94 the grep counts and the rule does not (missed.py), 31 write /dev/null, 3
+a descriptor, 2 are a heredoc inside a quoted string, the rest the grep's false matches (a cat in a pipeline beside
+another statement's heredoc). The rule's time: 109.6 s over the first project's 245,730 (0.45 ms a command), at most
+0.57 s on one of 20,068 characters (its mask). The deadline's cost: any command over 12 s on the machine of the
+moment that is not a heredoc write (step 1: none over 12 s alone that is not one). Every role writes a file with the
+Write tool instead, which the briefs name (a REQUEST to the operator at the landing).
 
 ## Questions for mishmeret-architect
 
@@ -141,10 +166,21 @@ instead, which the briefs name (a REQUEST to the operator at the landing).
 2. The heredoc rule: only `cat`/`tee` into a file, or every command whose stdin is a heredoc and whose stdout goes
    to a file (`python3 - <<EOF > f`)? A heredoc into a program with no file (`python3 - <<EOF`) is left alone.
 
+## The review
+
+mishmeret-verifier's #1291 on 8bfe275: READY ONCE REVISED (notes/reviews/guard-timeout-2026-12-17.md) - LOWs 1-2,
+NOTE 1; its read of Q1-2: 1 fork in main() (the guard reaches every project by its pin; the shim is each project's
+own file, and a child it ran would add an interpreter's start to every call), 2 cat and tee alone, `cat <<W > F`
+read too. Each taken: LOW 1 in design 1 (refuse() and its row); LOW 2 in design 2 (READ, NOT READ) and the revised
+prototype (forms.py, count.py committed); NOTE 1 in design 2 (first among the Bash rules; the six refused in 0.1 s).
+The architect's answer to Q1-2 to come.
+
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.
 - notes/guard-timeout/alone.py - step 1's timer; one.py - one command's exit status and stderr.
-- notes/guard-timeout/deadline-patch.py - the deadline's prototype.
+- notes/guard-timeout/deadline-patch.py - the deadline's first prototype; deadline-patch2.py the revised one (the
+  Board rows, the heredoc rule); forms.py the rule's forms; count.py its count on an extract; missed.py the grep's
+  rows the rule lets through.
 - The build: mishmeret/role_guard.py (main's deadline, the heredoc rule), tests/test_guard.py, README.md,
   docs/REFERENCE.md; the briefs' Write line by REQUEST to the operator.
