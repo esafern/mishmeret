@@ -937,5 +937,18 @@
                                "ring_inside_a_finish_pause or takes_the_panes_close_away"]
   },
   "how": "recorded: notes/PLAN-SECOND-CLOSE.md's run (-- tests/test_sessions.py tests/test_board.py -k \"ring_inside_a_finish_pause or close_file_whole or takes_the_panes_close_away or clears_exits_and_starts\" -q -x)"
+ },
+ {
+  "file": "notes/window-title/mutations.json",
+  "default": "mishmeret/config.py",
+  "selection": {
+   "mishmeret/config.py": ["tests/test_config.py", "-k", "nickname"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "nickname"],
+   "mishmeret/expiring.py": ["tests/test_expiring.py", "-k", "nickname"],
+   "mishmeret/term.sh": ["tests/test_term.py", "-k", "each_terminal_step or first_pane"],
+   "mishmeret/agents-morning.sh": ["tests/test_sessions.py", "-k", "every_alerts_title or answered_by_a_notice"],
+   "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "every_alerts_title"]
+  },
+  "how": "recorded: notes/PLAN-WINDOW-TITLE.md's run (-- tests/test_config.py tests/test_board.py tests/test_expiring.py tests/test_term.py tests/test_sessions.py -k \"nickname or each_terminal_step or first_pane or every_alerts_title or answered_by_a_notice\" -q)"
  }
 ]
