@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V295.** 2026-12-17 - #1220, B's plan (f2aa1c3, the same at 65cb150; head b156436): READY ONCE REVISED (#1225,
+  typed; copies #1226 operator, #1227 architect; notes/reviews/script-behind-wrapper-2026-12-17.md). The case, the
+  record (64 and 1,522 triples), the prototype (27 of 27) and its rule 45 (0, and the same 5) re-run. MEDIUM 1: CD's
+  "no wrapper runs a builtin" is false - `X=1 cd <main> && git reset --hard` exits 0 through main's hook as the
+  builder (bare: 2 [main-tree]); 0 on both records, the reviewer's turn. LOW 2 a sourced file is never read; LOW 3
+  the stdin readers read no wrapper; NIT 1 the operator's forms are 6; NOTE 1 SCRIPT and TMUX_SCRIPT one reader.
+  The window piece landed: 22e9bf6 and cb3dcc6, patch-ids equal to 3655fa7's and 9fbd85c's.
+
 - **V294.** 2026-12-17 - #1219, the window-title build at 25e2e90 (the revision b741938 read once, each finding
   taken): READY TO LAND (#1222, typed; copy #1223). Gate 415 passed; the drill on its 18 rows, RED 18, each on its
   own test; t3 alone RED on the private server ("project-b" on the first session). The case run as agents.sh runs it

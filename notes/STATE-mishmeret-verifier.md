@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V294 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V295 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,10 +24,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. B's plan (#1220, notes/PLAN-SCRIPT-BEHIND-WRAPPER.md at f2aa1c3): reviewed once, a guard change (guard-measure;
-   rule 45 at its build). The window-title build READY TO LAND at 25e2e90 (V294, #1222): its landing by patch-id
-   against b827844..25e2e90's code. The status-report adds' NOTE 1 left open, the builder's. The first project's pin
-   move past f7c1d49 is girsa-operator's.
+0. B's plan READY ONCE REVISED (V295, #1225; MEDIUM 1, the cd forms, the reviewer's turn): its revision read at its
+   build, checked once (guard-measure; rule 45 on the whole records, the slowest command). mishmeret-architect's read
+   (#1227 copy) is folded into the review as a section when it comes. The status-report adds' NOTE 1 left open, the
+   builder's. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder: NOTE 3 (the guard past the hook's 15 s, #1032, #1035) - Board #96 A: measured first, after B,
@@ -40,7 +40,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V293 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V294 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -48,8 +48,8 @@ Done and on main through V293 (the log has each). The tab icon (V17-V23) is done
   `.night/verifier-keep/`: note3/ (alone.sh, hookrun.py, prof.py, live.py - NOTE 3's probes, until the builder takes
   it) and js/ (#903, the job-slots case's probes). The drill's round (rd/, #685) is not kept: its results are in
   notes/reviews/mutation-drill/, and a round is run again from main. Deleted at the 12-17 finish: the earlier
-  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's pin3/ and sr/
-  are deleted, both landed; wt/ and wb/ (the window piece's probes and copies) go once it lands. No private file kept.
+  sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's pin3/, sr/, wt/
+  and wb/ are deleted, each piece landed. bp/ (B's probes, its prototype, the extracts - private) goes after B's build.
 
 ## How to resume
 

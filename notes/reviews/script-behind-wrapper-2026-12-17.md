@@ -1,0 +1,106 @@
+# A script run behind a wrapper or an assignment is read (B; #1220): READY ONCE REVISED
+
+notes/PLAN-SCRIPT-BEHIND-WRAPPER.md at f2aa1c3773471ace83a91a8c257f3b7ef01e5586 (one notes commit on main b827844),
+read at its commit; rebased since as 65cb150 on main 05ffece, the plan the same (`git diff f2aa1c3 65cb150 -- <the
+plan>` empty). The branch's head at the verdict, b1564363bda0566fd2deac740a6bf0635a7369f6, adds the builder's state
+alone. Code read at main caad2e2. Its role_guard.py is the same as at the plan's 4213100, and at f7c1d49, which both
+projects pin (`git diff --stat` empty for each). Probes and counts were run on a `git archive` of main, in
+`<scratch>/bp/`.
+
+## The case (R1)
+
+THE HOLE re-run (probe_b.py: guard-measure's probe.py `judge` with a read that hands back a script's body by name,
+the plan's form). As the builder in its worktree, the plan's 17 forms were decided as it says. `bash push.sh` and its
+keyword form were REFUSED [push], and the other 15 were let through. `nohup bash kill.sh` and `X=1 bash kill.sh` were
+REFUSED [tmux-live]. As the operator in the main tree, `pytest; bash commit.sh` was REFUSED [through-land] and `bash
+check.sh` REFUSED [piped-check]. Let through: the same two behind `X=1`, behind `nohup`, and behind check.py's `--`,
+6 forms (NIT 1).
+
+THE RECORD re-run. extract.py ran over the same folders, now 30,730 and 246,236 triples. A count script on main's
+mask and patterns compared SCRIPT with PREFIX and the plan's lookahead against main's SCRIPT. 64 and 1,522 triples run
+a script that main's SCRIPT does not read; the plan has 64 and 1,517 over 30,427 and 245,730. Without the lookahead
+the counts are 68 and 1,527 (the plan's 68 and 1,522). By role, Mishmeret's are verifier 36, builder 26, operator 2.
+The case occurs.
+
+THE PROTOTYPE re-run. Item 1 was written into a copy of main: SCRIPT on `BOUNDARY + PREFIX` with the lookahead, and
+joined to PREFIX_READERS. All 27 forms above were REFUSED, each with its bare form's tag.
+
+RULE 45 ON THE PROTOTYPE, re-run as the plan ran it (decide.py `each` on the commands holding `.sh`, compare.py,
+each side its own process): Mishmeret "judged 2158: newly refused 0, newly let through 0, faults 0"; the first
+project "judged 15870: newly refused 5, newly let through 0, faults 0". Each of the five was read. Three are the
+ui-steward's, a scratch script behind `env -u NAME`, refused [piped-check] for a `pytest` piped into `tail` inside the
+script. Two are the verifier's, a script behind an assignment. One is refused [piped-check] (`| grep`), a script the
+same command writes by a heredoc. The other is refused [land-role] for a `board.py send` naming another role. All five
+are the plan's named cost, each refused as its bare `bash <script>` is. The judged counts exceed the plan's 2105 and
+15815 because the record has grown.
+
+## The design read
+
+- Item 1 is one pattern joining the eleven that already define a command's head by PREFIX (:166, :171), which is the
+  one definition #938 asked for. TMUX_SCRIPT already reads PREFIX (:2780); see NOTE 1.
+- The lookahead is needed. Without it, 4 and 5 commands read an assignment's value as the script (the counts above),
+  as the plan says.
+- THE BUILDER'S FIRST QUESTION, the `.sh` filter for the prototype's rule 45: it is sound. SCRIPT runs at depth 0 only,
+  on the command's own masked text (refusal :1688, check_status_refusal :3093, piped_check_refusal :3184), and its
+  script word ends in `.sh`. On either mask (`mask(c)`, `mask(c, runs=False)`), the prototype's SCRIPT matches none
+  of the 28,572 and 230,366 commands without `.sh`. The build runs the whole records, as the plan says. If MEDIUM 1's
+  fix is folded in, the filter no longer covers it.
+- THE BUILDER'S SECOND QUESTION, what the enumeration should name: see MEDIUM 1 and LOWs 2-3.
+
+## Findings
+
+MEDIUM 1 (item 2: CD's "no wrapper runs a builtin" is false, and the hole it covers is open). PREFIX holds more than
+wrappers. An assignment or a redirection can stand before a builtin, and two wrappers run one: `command` (WRAP_NAMES,
+:138) and `builtin`. Each form moves the shell. `X=1 cd`, `command cd`, `builtin cd`, `2>/dev/null cd` and `X=1
+pushd` all moved under /bin/bash 3.2 and /bin/sh; under zsh all moved but `command cd`. CD and KEYWORD_CD are built on
+BASE_BOUNDARY (:91, :258-259) with no PREFIX. So `_places_before` (:1189) does not see such a cd, and a rule that
+judges where a command runs judges it where the session stands. The probe went through main's own hook entry:
+role_guard.py's main() from a git archive of main, with the project's config and MISHMERET_BOARD_DIR a scratch folder.
+As mishmeret-builder in its worktree, `cd <main> && git reset --hard` exited 2 [main-tree]. `X=1 cd <main> && git
+reset --hard` exited 0, and so did the `command cd`, `builtin cd` and `2>/dev/null cd` forms. The hole is live on both
+projects. On the record, 0 of 30,730 and 0 of 246,236 triples hold such a cd that CD and KEYWORD_CD do not read
+(count3.py, after its self-check rows passed). So it is a case for the reviewer, not a reason to build here. But as
+planned, the enumeration would write the false reason into role_guard.py, and its test would then hide the hole for
+good. Asked: CD and KEYWORD_CD are not listed as needing no PREFIX. The plan's "What it still cannot read" and README's
+Limits name a cd behind an assignment, a redirection, `command` or `builtin`. The revision puts its turn to the
+reviewer, as #938 put B's: folded in here with rule 45 on the whole records, or a piece of its own. A wrapper that
+execs a program (`nohup cd`, `env cd`) does not move the shell. So reading CD behind the whole PREFIX would be wrong
+the other way, and such a cd is a maybe place at most, as KEYWORD_CD's is.
+
+LOW 2 (item 2: SOURCE is no reader of this class, and a sourced file is not read at all). SOURCE (:2810) has one use,
+in `_script` (:2838), for the files a script's body sources, for the tmux rule. refusal() and both check rules read no
+file that a command sources, bare or not. As the builder, `source push.sh`, `. ./push.sh`, `X=1 source push.sh`,
+`command source push.sh` and `builtin . push.sh` were all let through, on main and on the prototype (probe_cd.py). A
+sourced file runs in the shell itself, as `bash push.sh` runs it in a child. On the record (count2.py), none of
+Mishmeret's commands source a file. 1,238 of the first project's do: 1,205 a virtual environment's `activate`, 27 an
+`env.sh`, 11 a secrets file. Asked: the plan's "What it still cannot read" and README's Limits name a script run by
+`source` or `.`, and SOURCE is listed with its true reason (it reads what a script's body sources, never a command).
+
+LOW 3 (the enumeration's reach: two readers of a command's head are not on BOUNDARY). STDIN_SHELL (:187) and
+PIPED_TO_SHELL (:189) decide when a heredoc or a pipe feeds a shell its script (in mask, :911-912). Each has its own
+list of what may stand before the shell: assignments, env, exec and command, not PREFIX's wrappers. Probed as the
+builder in its worktree (probe.py on main) with a heredoc holding a push: `bash <<'EOF'`, the same behind `X=1` and
+`env X=1`, and `cat <<'EOF' | bash` were REFUSED [push]. Let through: behind `nohup`, `timeout 5`, `sudo`, `time`,
+`nice -n 5` and check.py's `-n 5 --`, and `cat <<'EOF' | nohup bash`. No such form appears on the record (count.py).
+Mishmeret's has none; the first project's has 1 span, `| xargs -0 -n50 sh`, which runs its first argument, not its
+input. An enumeration that reads only patterns built on BOUNDARY cannot see these two. Asked: the enumeration names
+them, either reading PREFIX or listed with why (folding them in is the builder's choice, and rule 45 covers it), and
+"What it still cannot read" says so while they read no wrapper.
+
+NIT 1 (the case's operator forms). The same two scripts behind three prefixes make 6 forms, not 5, so the prototype's
+"26 of 26" is 27 of 27 with the sixth (probe_b.py on the prototype: 27 refused).
+
+NOTE 1 (R5: one reader of the script, one test). After item 1, SCRIPT and TMUX_SCRIPT (:2780) are both BOUNDARY +
+PREFIX + an optional shell with its flags + a `.sh` word. One pattern with TMUX_SCRIPT's groups would serve both, and
+would settle `-n` in one place. TMUX_SCRIPT skips `bash -n x.sh`, which runs nothing, but refusal() does not: on main,
+`bash -n push.sh` is REFUSED [push]. `nohup bash -n push.sh` is let through on main and refused on the prototype, a
+false refusal widened (not counted on the record). TMUX_SCRIPT also lacks the lookahead. The enumeration's test can
+extend `test_prefix_readers_lists_every_pattern_that_compiles_prefix` (tests/test_guard.py:4427), whose AST walk
+already reads each pattern's names, instead of adding a second walk.
+
+## The verdict
+
+READY ONCE REVISED: MEDIUM 1, LOWs 2-3, NIT 1, NOTE 1. Item 1 and its measure stand as run. The revision corrects
+item 2's list and its reasons, and names in "What it still cannot read" and README's Limits each form the guard still
+does not read. The cd forms' turn (MEDIUM 1) goes to the reviewer with the revision; whether the stdin
+readers fold in (LOW 3) is the builder's choice. This review was written before reading any answer of mishmeret-architect's to the plan (R3).
