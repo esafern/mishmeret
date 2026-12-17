@@ -36,6 +36,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Girsa #7823 (the title, not the window, #1202).
 - The reviewer (09:01): "push". Fetched; 10 commits, one code (bd4a3af, the own pin); scan PASS (7 paths), secret
   name 0. PUSHED 2629cc5..82f6e6f; ls-remote reads 82f6e6f. The status-report additions (V READY #1206) not landed yet.
+- #95 answered A: rule reach 1a, 7, 2, 1b after the status-report additions and B, before second sessions; 4 after a
+  month of 7's rows. To the builder and the architect.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
