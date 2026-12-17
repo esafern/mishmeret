@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V310 are on main, but for notes/reviews/guard-timeout-2026-12-17.md (#104's plan,
+- This role's notes through V311 are on main, but for notes/reviews/guard-timeout-2026-12-17.md (#104's plan,
   V305): untracked in the worktree until the architect's Q1-2 answer (#1285) is folded in after it (R57). It lands
   them itself, with `land.py land mishmeret-verifier notes` from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
@@ -26,8 +26,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The --tests plan READY ONCE REVISED at 1c99571 (V310, #1304); its build checked once, before #103's (#108 A):
-   argv.py and keep's mt/edges.py re-run, two --tests through commit() on a copy. #103's plan READY ONCE REVISED
+0. The --tests build READY TO LAND at 0c24b06 (V311, #1309): its landing confirmed by patch-id; its item 4 (land.py's
+   other single-value options) owed, the reviewer's when its turn comes. #103's plan READY ONCE REVISED
    at bad6649 (V304; the architect's 9bb1698 folded in, V306; revised 9a53978, #1296) and #104's at 8bfe275 (V305;
    revised 538a823, #1295). #103's build re-runs keep's sc/ (lost.py, nlcount.py, count.py, probes), with a body
    refused only by its folder; #104's, keep's gt/ (writetime.py, dlprobe.py); each on fresh extracts, rule 45

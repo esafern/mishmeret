@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V311.** 2026-12-18 - #1307, the --tests build at 0c24b06 (plan revised 6d11631, #1306, each of #1304's taken):
+  READY TO LAND (#1309, typed; copy #1310), no findings. Gate "423 passed"; 6 of 6 mutations RED, each read; the case
+  test green on the build, red on main's land.py (only test_two ran, as at f20fca4); argv.py's 15 lines as the plan;
+  edges.py's gate --tree as on main (out of the piece). Item 4 owed by record (the plan's "What it does not do").
+
 - **V310.** 2026-12-18 - #1303, the builder's --tests plan (notes/PLAN-TESTS-APPEND.md at 1c99571; Board #108 A):
   READY ONCE REVISED (#1304, typed; copy #1305). The case occurs (f20fca4). The record re-run: fresh extracts
   (32,747 and 247,191 triples), repeats.py: 3,962 and 13,679 calls, one real repeat, f20fca4's `--tests`; none of
