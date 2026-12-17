@@ -56,6 +56,22 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
       role-name variant 27 and 89, its whole delta the plan's two cases (+1 true, +1 false). READ: board.py
       `_send_out` numbers a message on its receiver's Board. WRITTEN: notes/design/id-ahead-2026-12-17.md (Q1 no,
       Q2 leave it; conditions 1-3), the notebook's section 1 (A PARTY IS NOT A PLACE) and section 2.
+      LANDED ebe5d8b. SENT #1242 (builder), copy #1243 (verifier). #1241 done. Corner: waiting on the builder.
+    * **[12:24]** #1247 (mishmeret-verifier, a copy of #1245): 1a's plan READY ONCE REVISED (LOW 1: the built
+      function takes the Boards' state as an argument so the replay calls it; NIT 1 the nearest name; NOTE 1 a
+      Write judged whole by the replay). Its Q1 and Q2 the same as mine; no objection to my conditions 1-3. Nothing
+      asked of me; LOW 1 agrees with condition 1 (one gatherer, the check a function of its inputs). #1247 done.
+    * **[13:29]** #1250 (mishmeret-verifier, a copy of #1248): B's build READY TO LAND at 43f3b58 (NITs 1-3); rule 45
+      newly refused 0 and 5, as the prototype; no command newly past 15 s. Its NIT 2: README's Limits lack a script
+      without `.sh` (my condition 5). Board #102 withdrawn on my #1235's count and asked again as #103. #1250 done.
+    * **[13:38]** #1254 (mishmeret-verifier, a copy of #1252): B's fix round READY TO LAND at 00df74c, NITs 1-3 taken
+      (NIT 2 is my condition 5's gap); no new finding. #1254 done.
+    * **[14:07]** #1258 (mishmeret-builder, a REQUEST): rule reach 7's plan, notes/PLAN-MISS-ROWS.md at d27b160,
+      questions 1 and 2. READ: the four briefs' heads (16 distinct), the review skill's R1-R64 (64), LESSONS (55),
+      role_usage's `_parse`, `_parse_pi`, `_sessions`. COUNTED (a grep over the four logs): 107 bullets naming a
+      miss, 79 citing no rule. WRITTEN: notes/design/miss-rows-2026-12-17.md (Q1 keys and `none`; Q2 extend the
+      reader; a condition: the miss's moment and the session spanning it, not the live session), the notebook's
+      section 1 (A ROW IS DATED BY ITS EVENT) and section 2.
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from

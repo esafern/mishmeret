@@ -139,6 +139,9 @@ At start read section 1 alone; the rest by section, on demand.
 - A PARTY IS NOT A PLACE. A role's name beside a message number names the message's sender or receiver, and the
   number is the receiver's Board's. Only the prose says which, so the name points both ways. On the record, reading
   it caught one slip and refused one right number, and no wording rule separates the two (id-ahead-2026-12-17.md).
+- A ROW IS DATED BY ITS EVENT, NOT ITS WRITING. A miss is caught after it was made, often in a later session of the
+  role that made it. So what the row joins (the model, the compactions) is read at the miss's moment, from the
+  transcript that spans it. Where no record gives the moment, the value is unknown (miss-rows-2026-12-17.md).
 
 ## 2. Questions and answers
 
@@ -474,6 +477,11 @@ At start read section 1 alone; the rest by section, on demand.
   variant replayed: +1 true, +1 false, nothing else on either record). 2. the one read refused? Leave it (one
   reader; the way around is one call). Conditions 1-3: one gatherer of the checked texts; the refusal names the
   read's way around; the role-named slip a named let-through case.
+- notes/design/miss-rows-2026-12-17.md - mishmeret-builder's #1258, rule reach 7's plan (d27b160), questions 1
+  and 2: 1. keys are LESSONS names, R1-R64 and `BRIEF <HEAD>` read from the files, plus `none` (79 of 107 log
+  bullets naming a miss cite no rule); "cited" means the shipped text's citations resolve. 2. extend role_usage's
+  reader with each session's timeline. Condition: the row carries the miss's moment (`--at`), and its session is the
+  transcript spanning it, never the live session.
 
 ## 3. The reviewer's decisions on its advice
 

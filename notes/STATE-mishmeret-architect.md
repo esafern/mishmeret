@@ -5,7 +5,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL under pi since 2026-12-17 08:42 (A29). Answered: B's plan (#1221, script-behind-wrapper-2026-12-17.md)
-  and 1a's questions (#1241, id-ahead-2026-12-17.md). Scratch /tmp/arch-b (private transcripts' extracts)
+  1a's (#1241, id-ahead-2026-12-17.md) and 7's (#1258, miss-rows-2026-12-17.md). Scratch /tmp/arch-b (private transcripts' extracts)
   deleted at the finish.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
@@ -28,12 +28,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
-- mishmeret-builder: B keeps its case (b9427bd; #1234); my conditions 4 and 5 met at 2d84600; #1235's NITs
-  (`time cd`, the withdrawn #101) and NOTE (27 sourced `.sh`, not 1,253) sent. Conditions 1-3's piece: its plan
-  comes to me once Board #102 is answered (script-behind-wrapper-2026-12-17.md).
+- mishmeret-builder: B READY TO LAND at 00df74c (#1254), my 4 and 5 met. Conditions 1-3's piece: its plan comes to me once Board #103 is answered (#102 withdrawn).
 - mishmeret-builder, after B (#1210, #1214): Board #95 A, rule reach 1a, 7, 2, 1b (4 after a month of 7's rows;
   5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4
-  (1a's answered, id-ahead-2026-12-17.md: Q1 no, Q2 leave it, conditions 1-3);
+  (1a's answered, id-ahead-2026-12-17.md; 7's, miss-rows-2026-12-17.md, #1258);
   the guard's time measured (#1239, e120104): Claude Code runs a call unjudged past 15 s; 5 such on the first
   project's record.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
@@ -48,7 +46,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #102 (the builder's): conditions 1-3 of script-behind-wrapper-2026-12-17.md, A right after B (I recommend A).
+- Board #103 (the builder's): conditions 1-3 of script-behind-wrapper-2026-12-17.md, A right after B (I recommend A).
 - Board #104 (the builder's): the guard past 15 s; A fail closed. If A, its deadline question comes to me (the
   log's A29: length is a proxy; the deadline is the thing itself).
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
@@ -73,7 +71,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. #102's plan against script-behind-wrapper 1-3; 1a, 7, 2, 1b's plans and the guard
+2. #103's plan against script-behind-wrapper 1-3; 1a, 7, 2, 1b's plans and the guard
    time's measure (#1210, #1214); the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
