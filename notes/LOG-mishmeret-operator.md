@@ -15,6 +15,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer: "status report" - the Board's Q&A #6 (status-report skill).
 - Own pin move: 0612347 on operator-own-pin-f7c1d49 (~/work/mishmeret-operator-pin); --tools rc 0; a code commit
   on a branch needs `--tests` (tests/test_config.py, 49 passed). To the verifier #1193.
+- #1194 V READY TO LAND. LANDED 3a8640a..bd4a3af (three gates 411); pinned bd4a3af; server 79466 stopped, 38902
+  started, page 200; worktree and branch removed; roles #1195-#1197.
+- The reviewer: "put the items for me on the board, with details" - #95 to #99 from the states' reviewer lines. Read
+  today, not put: fresh-clone condition 10 (Board #52 A, landed M59; the architect's state stale, told #1198); the
+  "projects entries" line half done (Mishmeret and Girsa name each other; Girsa's guard.foreign holds ~/work/mishmeret;
+  the normalizer in its guard.trees; Norm names none) - in #98's body.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 

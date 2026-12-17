@@ -5,11 +5,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Now (2026-12-17, O15, after the Mac's restart)
 
 - The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
-- OWN PIN MOVE c37e73b -> f7c1d49 (the reviewer's A, 08:11): 0612347 on operator-own-pin-f7c1d49
-  (~/work/mishmeret-operator-pin; --tools rc 0; test_config 49 passed); the verifier asked #1193. On READY TO LAND:
-  land, restart the server, tell the roles and Girsa, remove the worktree and branch.
-- MISHMERET'S OWN PIN is c37e73b until then; the server started on it after the restart (pid 79466).
-- Status report: the Board's Q&A #6.
+- MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
+  told #1195-#1197. Status report: the Board's Q&A #6.
+- THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 rule reach's order, #96 the guard past 15 s, #97 no tmux,
+  #98 a local config file for guard.foreign, #99 docs/board.png (A: commit the image from ~/Downloads). Fresh-clone
+  condition 10 was #52 A, landed (M59); the architect told #1198.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
