@@ -955,8 +955,9 @@
   "file": "notes/script-behind-wrapper/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
-   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "prefix_readers_lists or behind_a_wrapper_or_an_assignment"]
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k",
+                               "prefix_readers_lists or behind_a_wrapper_or_an_assignment or reason_run"]
   },
-  "how": "recorded: notes/PLAN-SCRIPT-BEHIND-WRAPPER.md's run (-- tests/test_guard.py -k \"prefix_readers_lists or behind_a_wrapper_or_an_assignment\" -q)"
+  "how": "recorded: notes/PLAN-SCRIPT-BEHIND-WRAPPER.md's run (-- tests/test_guard.py -k \"prefix_readers_lists or behind_a_wrapper_or_an_assignment or reason_run\" -q)"
  }
 ]

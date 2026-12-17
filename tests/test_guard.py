@@ -4488,3 +4488,29 @@ def test_a_script_run_behind_a_wrapper_or_an_assignment_is_read_as_a_bare_one():
     assert [m.group(1) for m in rg.SCRIPT.finditer(rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
     # what is no script is not read: a word before `.sh` that is not one, a quoted name
     assert rg.refusal("ex-builder", "nohup ls *.sh", "/work/elsewhere", main_tree=never, read=lambda p: None) is None
+
+
+def test_each_pattern_that_does_not_read_prefix_has_its_reason_run():
+    """mishmeret-architect's condition 4 on notes/PLAN-SCRIPT-BEHIND-WRAPPER.md (notes/design/
+    script-behind-wrapper-2026-12-17.md): each entry of PREFIX_NOT_READ is a case run here - its bare form refused,
+    and what its reason says is not read let through. A hole closed fails here: its entry and its case move then.
+    As the builder in its worktree; placeholder paths and bodies."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    main = lambda p: os.path.normpath(p).startswith("/work/book") and "/work/book-" not in os.path.normpath(p)
+    read = lambda p: {"push.sh": "git push origin main\n"}.get(os.path.basename(p))
+    heredoc = "git push origin main\nEOF\n"
+    cases = {"STARTS": ("X=1 nohup git push origin main", None),          # the statement read from its start
+             "CD": ("cd /work/book && git commit -m x", "X=1 cd /work/book && git commit -m x"),
+             "KEYWORD_CD": ("if true; then cd /work/book; fi; git commit -m x",
+                            "if true; then X=1 cd /work/book; fi; git commit -m x"),
+             "SOURCE": ("bash push.sh", "source push.sh"),
+             "STDIN_SHELL": ("bash <<'EOF'\n" + heredoc, "nohup bash <<'EOF'\n" + heredoc),
+             "PIPED_TO_SHELL": ("cat <<'EOF' | bash\n" + heredoc, "cat <<'EOF' | nohup bash\n" + heredoc)}
+    assert set(cases) == set(rg.PREFIX_NOT_READ), set(cases) ^ set(rg.PREFIX_NOT_READ)
+    no = lambda cmd: rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)
+    for name, (bare, unread) in cases.items():
+        assert no(bare), (name, bare)
+        assert unread is None or no(unread) is None, (name, unread)

@@ -3,5 +3,6 @@
   ["s2 an assignment's .sh read as a script", "(?:(?:bash|sh|zsh)\\s+(?:-\\w+\\s+)*)?(?![A-Za-z_]\\w*=)(\\S+\\.sh)(?![\\w.])\", re.M)", "(?:(?:bash|sh|zsh)\\s+(?:-\\w+\\s+)*)?(\\S+\\.sh)(?![\\w.])\", re.M)"],
   ["s3 SCRIPT not listed a PREFIX reader", "\"WEZ_KILL\", \"TMUX_SCRIPT\", \"SCRIPT\")", "\"WEZ_KILL\", \"TMUX_SCRIPT\")"],
   ["s4 SOURCE unnamed", "    \"SOURCE\": \"what a script's body sources; no rule reads a file a command sources, bare or behind anything\",\n", ""],
-  ["s5 a name without its reason", "    \"KEYWORD_CD\": \"as CD, after a keyword\",", "    \"KEYWORD_CD\": \"\","]
+  ["s5 a name without its reason", "    \"KEYWORD_CD\": \"as CD, after a keyword\",", "    \"KEYWORD_CD\": \"\","],
+  ["s6 a name with no case run", "PREFIX_NOT_READ = {\n", "PREFIX_NOT_READ = {\n    \"GIT\": \"a name with no case\",\n"]
 ]
