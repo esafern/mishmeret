@@ -1,0 +1,90 @@
+# An id written ahead of its Board's record is refused (rule reach 1a)
+
+## The case
+
+mishmeret-architect's plan, notes/design/rule-reach-2026-12-16.md, item 1a, on the reviewer's order (#1209, Board
+#95 A: 1a, 7, 2, 1b, each its own plan to the architect and the verifier). A role writes `#N` - a message or an item
+on a Board - before the Board has issued it: guessed ("#401?", "#349?"), or written in a corner, a notebook or a
+commit just before the send that makes it ("SENT #1133 (builder), #1134 (verifier)"). The guessed number is often
+wrong, and nothing catches it: a reader follows it to another message, or none.
+
+ON THE RECORD (the architect's numbers.py, notes/design/scripts-2026-12-16.md, re-run 2026-12-17 on every text the
+time check reads - an Edit's or Write's added lines in a .md or .txt, a Bash command naming board.py or git
+commit/tag, or one writing a .md/.txt - against each Board's last message and item at that moment; Claude Code's and
+pi's records of both projects, prefiltered by rg): with the architect's window and floor (ahead by 1 to 20, on a
+Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record has grown) and the first project's 91
+(the architect: 91). I read Mishmeret's 28: every one the class.
+
+## The design
+
+1. `id_ahead_refusal(text)` in role_guard.py, called beside `future_time_refusal` on each text `time_refusal`
+   reads - the time check's own reader, not a second one (condition 1). For each `#N` (numbers.py's pattern:
+   `(?<![\w&#])#(\d{1,6})(?![\w;])`):
+   - ITS BOARD: this project's, unless a name in the config's `projects` stands as a word in the 60 characters
+     before it - not inside a path (`.mishmeret/board.py`) nor a role's name (`girsa-builder`): then that project's,
+     read through `config.other_project(name)["board_dir"]`.
+   - ITEM OR MESSAGE: an item when `Board`, `item`, `decision` or `question` ends the text before it; else a message.
+   - REFUSED when its Board has more than FLOOR (200) messages, and N is above the last item (an item) or above both
+     the last message and the last item (a message) by 1 to WINDOW (20). Further ahead is no id of that Board: a
+     count, an issue number, a color.
+   - THE BOARDS are read through `board.read_events` (its folder for another project's), `board.messages` and
+     `board.items` (condition 1), only when a checked text holds a `#N`, once per call. Measured on today's records:
+     the first project's 16.5 MB Board parsed in 0.07 s, Mishmeret's 3.1 MB in 0.01 s; the import of board 0.02 s.
+   - WINDOW, FLOOR and the 60 characters named once, as module constants.
+2. The refusal: `refused by the role guard [id-ahead]: #N is ahead of <Board> (its last message #M | item #I) - a
+   number is copied from what board.py printed, never written before it is issued: send first, then write it`.
+3. Every role, the operator too, as the time check. pi's extension calls the same hook, so both runners.
+
+THE PROTOTYPE: notes/id-ahead/proto1a.py, the rule as above with each Board's state passed in, so a replay can give it
+the state at each write's moment; notes/id-ahead/replay.py, numbers.py's reader and timelines with its count replaced
+by the prototype, each text judged once.
+
+## Measure
+
+The replay of the prototype, every text the time check reads on both records:
+
+- Mishmeret: "texts 7945 refused 25". The first project's: "texts 32568 refused 89".
+- AGAINST THE ARCHITECT'S COUNT: numbers.py takes only a number above this project's last message, so two forms were
+  never counted - an item (`Board #37`, written before it was asked: Mishmeret 1, the first project's 8, each read,
+  each the class) and a number on the smaller Board written with its project's name. Each text is counted once here
+  (`#464-#466` is one text, two numbers).
+- FALSE, READ ONE BY ONE: a first prototype read a name anywhere and refused two more - `through girsa-builder, Board
+  #416` (Mishmeret's message #416: a role's name and "Board") and a `grep '#311'` after `.mishmeret/board.py list` (a
+  path's part). The name read as a word alone (design 1) let both through. It also lets through one true slip:
+  `girsa-operator is told (#7208)`, a message on the first project's Board written two before it was issued - a role
+  name no longer names its project's Board (What it still cannot read).
+- ONE FALSE REFUSAL LEFT: the first project's - a read naming board.py, `board.py list | grep -E ...; grep -n
+  '...#2806...' <a status file>`. The time check reads every command naming board.py (the architect's "one a read").
+- THE COST: one parse of each Board a checked text's `#N` names (0.01 to 0.07 s on today's records).
+
+## Files
+
+mishmeret/role_guard.py; tests/test_guard.py; README.md (the guard's rules); docs/REFERENCE.md (the time check's
+section); notes/id-ahead/ (the prototype and its replay); a mutations file and the drill's manifest entry.
+
+## Tests (condition 1's forms, placeholder Boards written by the test)
+
+- Ahead by 1 and by 20 refused; by 21 let through; at or below the last let through.
+- A Board of 200 messages: nothing refused; 201: refused.
+- Another project's prefixed number judged against that Board (`Girsa #N`, `Girsa's #N`); `.girsa/board.py #N` and
+  `girsa-builder #N` judged against this project's.
+- An item word against items: `Board #N` ahead of the last item refused, the same N as a message let through.
+- Each place the time check reads: an Edit's added lines (an old line kept is not judged), a Write, a Bash
+  `board.py status --now`, a `--text-file`, a `git commit -F`.
+- No Board configured (`board_dir` absent), or another project's unreadable: nothing refused, no fault.
+- Each rule red with it taken out (guard-measure's mutate.py); rule 45 on both records whole (decide.py judges Bash
+  only: its count is checked against the replay's Bash refusals at the build).
+
+## What it still cannot read
+
+A number behind the record (1a', not built: the architect's "only on its own count"). A number more than 20 ahead. A
+number on another project's Board written with a role's name and no project's (`girsa-operator is told (#7208)`), or
+with none. A number in a file the time check does not read (a .py, a .json) or written by a command it does not read.
+A Board of 200 messages or fewer. A read that names board.py is judged as a write.
+
+## Questions for mishmeret-architect
+
+1. A role's name before the number (`girsa-operator is told (#N)`): read it as that project's Board? It would catch
+   the one true slip and refuse `through girsa-builder, Board #416` - which meant this project's message.
+2. The one read refused: leave it (the time check's filter, as for times), or skip a `#N` inside a grep's or rg's
+   pattern?
