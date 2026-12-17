@@ -44,6 +44,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
+  rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
+  runs" (pointing at a line gone) fixed; 4 passed, 21 RED; decide on three placeholders: #1284 refused [id-ahead]
+  under ff32a9c. To the verifier #1280. (A heredoc naming `git commit` was refused [through-land]: a file instead.)
 - norm-operator (pasted, 15:46): initialPrompt again (already #1203), and pi's warning that tmux extended-keys is
   off. Asked; the reviewer chose: on now and in the conf. `tmux set-option -s extended-keys on`; the line added to
   ~/.tmux-agents.conf (source-file -n parses). Girsa told; Norm's answer on the clipboard.
