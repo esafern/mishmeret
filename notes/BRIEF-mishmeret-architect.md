@@ -40,6 +40,11 @@ HOW TO ANSWER:
 - Each answer is a file of your own, `notes/design/<piece>-<date>.md`, written before you read the verifier's review of
   the same plan; your notebook's section 2 lists each with its question.
 
+A NEW IDEA FROM THE REVIEWER (the reviewer, in the architect's pane, 2026-12-17 16:56): when the reviewer proposes a
+new idea or a change of direction, interview the reviewer before writing a plan: one question at a time, up to about
+five, covering the goal, what must not change, what counts as done, and what the reviewer would cut. Stop when the
+answers stop changing the plan. Then write the plan and wait for the reviewer's OK.
+
 COMMITS through `python3 .claude/land.py commit mishmeret-architect notes -F MSG FILES...` (the gate runs the config's
 `python`); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
 the operator's brief). Your answer goes to the one who asked, with its path, on the Board.
