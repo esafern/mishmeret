@@ -516,6 +516,11 @@ At start read section 1 alone; the rest by section, on demand.
   interpreter costs every call). 2. the heredoc rule on `cat`/`tee` copying a heredoc's or here-string's text into a
   file, the session's own words alone, read cheaply before the slow rules; a program's output is outside it.
   Conditions 1-7. Written after the verifier's summary (#1293) showed on the Board; its review not read.
+- notes/design/brief-core-plan-2026-12-18.md - the reviewer's direction (12-17 16:56 to 12-18 00:20) and its
+  interview (goal c both; a second file fine; done = all three projects; cut Girsa's long briefs and .gemini): a
+  core and kind sections shipped from the pin, linked by link_skills.py, named on START READS, handed back by a
+  second hook output; the copy check in start_reading_report; steps Mishmeret, Norm, Girsa. Questions A-C (who
+  changes the core; Norm's verifier; the interview rule for builders). For the reviewer's OK.
 
 ## 3. The reviewer's decisions on its advice
 

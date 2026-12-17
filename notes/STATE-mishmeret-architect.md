@@ -37,7 +37,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   verifier. Not read: the verifier's guard-timeout review (not on main). 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - mishmeret-builder: #104's plan revised against guard-timeout-2026-12-18.md 1-7.
-- The reviewer: the briefs' interview, question 1 put (12-18 00:20); the plan after it (brief-drift's Since).
+- The briefs: brief-core-plan-2026-12-18.md (interview Q1 c, Q2 a, Q3 c, Q4 cut 4,5) waits on the OK, A-C.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - The own pin f7c1d49 (#1178, #1197): the hold fix, `--for`, `--waiting-on`, the brief by hook, one close per pane
