@@ -192,8 +192,10 @@ def test_the_lane_check_keeps_claude_from_the_builder_and_takes_the_reviewers_wo
     for refused in (("--range",), ("--plan",), ("--because",), ()):      # an option with no value
         assert check(*(("mishmeret-builder",) if refused else ()) + refused)[0] == 2, refused
     subprocess.run(["git", "-C", str(staged[2]), "rm", "-q", "--cached", ".claude/settings.json"], check=True)
-    # the procedure that checks the builder is not its own (the test methodology audit, item 7)
-    for path in ("notes/BRIEF-mishmeret-verifier.md", "mishmeret/skills/mishmeret-review/SKILL.md"):
+    # the procedure that checks the builder is not its own (the test methodology audit, item 7), nor the brief core
+    # that binds it (the brief-core plan's A, #1318)
+    for path in ("notes/BRIEF-mishmeret-verifier.md", "mishmeret/skills/mishmeret-review/SKILL.md",
+                 "mishmeret/briefs/core.md"):
         stage(path)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"OUTSIDE THE LANE: {path}" in out, out

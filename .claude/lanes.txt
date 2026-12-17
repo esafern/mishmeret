@@ -8,6 +8,9 @@ mishmeret-builder not .claude/*
 # 2026-12-13, item 7; the first project keeps them in its verifier's lane): its edit there needs the reviewer's words
 mishmeret-builder not notes/BRIEF-mishmeret-verifier.md
 mishmeret-builder not mishmeret/skills/mishmeret-review/*
+# the shared brief core binds the builder too, so it does not change it alone (the architect's brief-core plan,
+# notes/design/brief-core-plan-2026-12-18.md, A; #1318): each change on the reviewer's word, written by the operator
+mishmeret-builder not mishmeret/briefs/*
 # Mishmeret's own operator, verifier and architect (notes/PLAN-RELATIONSHIPS.md, step 3): the operator's the whole tree;
 # the verifier its reviews, the architect its answers and notebook, each its own state and log
 mishmeret-operator may *
