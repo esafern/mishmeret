@@ -40,6 +40,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   month of 7's rows. To the builder and the architect.
 - #96 answered A: the guard's time measured first (counts over 15 s; Claude Code at a hook's timeout), after B. To
   the builder, copies to the verifier and the architect; which of it and 1a goes first not said.
+- #1208 the builder: LANDED 00afffa..590f689, the status-report skill's three additions; pinned 590f6894...; Girsa
+  told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
+  title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
+  Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
 - #97 answered A: no tmux held; the reviewer's 12-02 questions answered when tmux servers is planned. To the builder
   and the verifier.
 
