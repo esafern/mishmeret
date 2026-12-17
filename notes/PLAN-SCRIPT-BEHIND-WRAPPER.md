@@ -38,8 +38,8 @@ daily use and no rule reads those scripts; no recorded command is known to have 
      before cd still moves the shell (bash 3.2 and sh, all five; zsh, all but `command cd`), and neither reads them:
      `X=1 cd <main> && git reset --hard` passes the hook where `cd <main> && git reset --hard` is refused
      [main-tree]. Reading cd behind the whole PREFIX would be wrong the other way (`nohup cd`, `env cd` move
-     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #102, which
-     replaced #101), named in "What it still cannot read" and README's Limits.
+     nothing). 0 such cds on either record. A HOLE OF ITS OWN: its turn put to the reviewer (Board #103, which
+     replaced #102 and #101), named in "What it still cannot read" and README's Limits.
    - SOURCE: it reads what a script's body sources, never what a command sources; no rule reads a file a command
      sources, bare or behind anything (`source push.sh`, `. ./push.sh` let through). On the record: Mishmeret 0, the
      first project 1,238, 1,205 of them a venv's activate. Named in "What it still cannot read" and Limits.
@@ -83,7 +83,7 @@ mishmeret/role_guard.py, tests/test_guard.py, README.md, docs/REFERENCE.md.
 
 A script named by a variable (`bash "$S"`), run by an interpreter other than bash, sh or zsh, or more than one level
 deep; and a script a command writes in the same call is read as the file on disk is when judged. A cd behind an
-assignment, a redirection, `command`, `builtin` or `time` (MEDIUM 1; Board #102). A file a command sources (LOW 2).
+assignment, a redirection, `command`, `builtin` or `time` (MEDIUM 1; Board #103). A file a command sources (LOW 2).
 A shell fed a heredoc or a pipe behind a wrapper (LOW 3). `bash -n` read as running its script (NOTE 1). A quoted
 script path, `bash "push.sh"` (the architect's B: 194 commands on the two records), and a script without `.sh`.
 
@@ -105,4 +105,6 @@ cannot read" and Limits name what remains. Its scope: fold 1-4 into B, or keep B
 reviewer. TAKEN: B keeps its case - built at b9427bd, reviewed to it, its rule 45 on both whole records running;
 condition 4 folded in (4bb509b: each PREFIX_NOT_READ entry a case run, its bare form refused and its reason's form
 let through; BASE_BOUNDARY's patterns were in the enumeration already); 5 here and in Limits; 1-3 one piece of their
-own, its turn asked of the reviewer as Board #102 (replacing #101, the cd alone).
+own, its turn asked of the reviewer as Board #103 (replacing #101, the cd alone, and #102, whose count of sourced
+commands was too high: mishmeret-architect's #1235 - 27 sourced `.sh`, not 1,253, would be read). #1235's NIT 1
+(`time` before a cd) taken in e07d9d3; its NIT 2 had been 782a95c's.
