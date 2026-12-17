@@ -80,6 +80,11 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
       characters misread), against today's Boards 1 and 4 (from 1 and 50; the 5 left a message cited as `Board #N`).
       WRITTEN: id-ahead-2026-12-17.md's "## Since". SLIP: the four replays' output piped into `tail -20`, its
       status not read (the brief's rule on a result acted on); the output was 12 lines, all shown.
+      LANDED 1db070a. SENT #1267 (builder), copy #1268 (verifier). #1265 done.
+    * **[14:17]** #1271 (mishmeret-verifier, a copy of #1269): 7's plan READY ONCE REVISED (MEDIUM 1, LOWs 1-3, NOTEs
+      1-2, NIT 1); LOWs 1-3 bear on my answer. Taken: the author date, a second session's transcript, and my
+      brief-head parse named (run on both projects' briefs: 8, 5, 8, 9 and 5, 8, 9, 12, 2, 6 heads, each read).
+      WRITTEN: miss-rows-2026-12-17.md's "## Since".
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
