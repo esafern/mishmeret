@@ -8,15 +8,16 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
   told #1195-#1197. Newest pins: 590f689 (status-report adds), 05ffece (window title, `nickname`; Norm's needs it in
   its pin move's commit - told by clipboard), 6e66fb9 (B; Girsa #7921), ff32a9c (1a; #7923), 89dc4ff (guard-measure's time check, #105 A; LANDED, Girsa #7931).
-  a5bc907 (its round), f4acb0c (#107 A: the self-check in the drill; V #1301). Pushed.
+  a5bc907 (its round), f4acb0c (#107 A: the self-check in the drill; V #1301), 15a2e06 (the builder's: every
+  --tests run; Girsa #7933). Not pushed past 03c9c20.
   Left: #1301 NIT 1 (rules.py:10's 3 and 118 are over 29,994 and 245,898 transcripts' pairs) at rules.py's next touch.
 - THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 A (held; answered with tmux servers),
   #98 "explain more" - asked again as #100, #99 A (docs/board.png retaken, c2ce7a5; not pushed). Fresh-clone
   condition 10 was #52 A, landed (M59); the architect told #1198.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
-  notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
+- Pins by the full sha; every code landing pinned; notes-only heads are not; a prune keeps every pin a config names
+  (#282). Girsa told of each.
 - origin main 03c9c20 (pushed on the reviewer's word, 12-18 00:19; scan PASS 12 paths, secret name 0; read back).
   The secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (every tree, read 12-17 08:12); a move to 7f8e6c8 was planned (its #460 A).
