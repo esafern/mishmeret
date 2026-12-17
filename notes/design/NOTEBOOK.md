@@ -146,6 +146,12 @@ At start read section 1 alone; the rest by section, on demand.
   list of places. A reader of one place takes the first, and after a "maybe" cd that is still where the shell was.
   Before answering "read it as a maybe", count who reads the maybe: for a cd, 1 of 21. Where the shell's own rule can
   be read (which prefixes move it), the exact reading serves every reader at once (script-and-cd-2026-12-17.md, A).
+- A RULE ON WHICH TOOL A ROLE USES READS THE ROLE'S OWN WORDS. A script the command runs is code written once, not a
+  choice of tool. Read one level in, the heredoc rule would refuse Mishmeret's own morning run, whose plists are
+  `cat > "$PLIST" <<PLIST_END` (guard-timeout-2026-12-18.md, Q2).
+- WHAT MAY BE KILLED DECIDES, AND WHAT OUTLIVES IT WRITES. A worker stopped at a deadline keeps no record row; it
+  hands its decision back, and the parent prints and keeps every outcome, the kill's included. Otherwise the kill can
+  cut a row, and the refusal the deadline makes is counted nowhere (guard-timeout-2026-12-18.md, Q1).
 
 ## 2. Questions and answers
 
@@ -505,6 +511,11 @@ At start read section 1 alone; the rest by section, on demand.
   right for every PREFIX reader; NAMES must give it, `source` and `.` back. A: my condition 3's "maybe" cd is read by
   git alone (20 `_dir_before` calls judge where the shell was), so a cd behind a prefix is read by the shell's rule
   (an order measured in bash 3.2). B: on main, only git reads a keyword's cd. Conditions 1-6.
+- notes/design/guard-timeout-2026-12-18.md - mishmeret-builder's #1285, #104's plan (8bfe275), questions 1-2:
+  1. the deadline by fork in main() (it is part of judging, and the pin carries it; the shim decides nothing; a second
+  interpreter costs every call). 2. the heredoc rule on `cat`/`tee` copying a heredoc's or here-string's text into a
+  file, the session's own words alone, read cheaply before the slow rules; a program's output is outside it.
+  Conditions 1-7. Written after the verifier's summary (#1293) showed on the Board; its review not read.
 
 ## 3. The reviewer's decisions on its advice
 

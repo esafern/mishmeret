@@ -8,7 +8,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   conditions 1-6 (A: my condition 3's maybe cd is read by git alone). The reviewer at 16:56: the interview rule
   (asked of the operator, #1283), Girsa's architect told (#7930), the briefs' drift (brief-drift-2026-12-17.md);
   at 17:23, Girsa's structure (its Since); 12-18 00:20, Norm (Since; the interview's question 1 put).
-  Open: #1285 (#104's Q1-2), #1290/#1293 (the verifier's reads). Scratch: /tmp/arch-drift, /tmp/arch-cd.
+  #1285 answered: guard-timeout-2026-12-18.md, conditions 1-7. Open: #1290/#1293 (the verifier's reviews, read
+  against my two answers). Scratch: /tmp/arch-drift, /tmp/arch-cd (all.jsonl: the record's extract).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -35,10 +36,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   this project's own pin still f7c1d49). mishmeret-builder: #103's plan revised against script-and-cd 1-6;
   the verifier's review of it not read. 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
-- mishmeret-builder: Board #104 A, the guard fails closed past its deadline (a faster guard after; the reviewer
-  asks why heredocs still write files). Its plan's question comes to me: how to stop the judging at the deadline
-  (A29: the deadline is the thing itself; a length is a proxy, 20 of 25 commands over 20,000 characters judged in
-  time).
+- mishmeret-builder: #104's plan revised against guard-timeout-2026-12-18.md 1-7.
+- The reviewer: the briefs' interview, question 1 put (12-18 00:20); the plan after it (brief-drift's Since).
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - The own pin f7c1d49 (#1178, #1197): the hold fix, `--for`, `--waiting-on`, the brief by hook, one close per pane
@@ -73,7 +72,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. #103's revision against script-and-cd 1-6; #104's plan (the deadline); 2's and 1b's plans; 7 if asked
+2. #103's and #104's revisions against my answers; 2's and 1b's plans; 7 if asked
    again; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
