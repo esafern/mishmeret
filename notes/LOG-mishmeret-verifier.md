@@ -4,6 +4,29 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V306.** 2026-12-17 - #1296: the architect's answer on #103's plan (9bb1698) folded into
+  notes/reviews/script-and-cd-2026-12-17.md after my read. Q1, Q2 agree. Q3 corrects my read: NAMES (the mask's
+  give-back) lacks `builtin`, `source` and `.`, so quoted heads are let through; I probed no quoted form. A, which my
+  read missed: only git reads a "maybe" cd's two places, so `X=1 cd <main> && bash reset.sh` passes; my probes served
+  a body refused in any folder. The plan was revised at 9a53978 on both; its build is checked once against both.
+
+- **V305.** 2026-12-17 - #1284, #104's plan at 8bfe275 (the guard's 12 s deadline by fork; a heredoc writing a file
+  refused): READY ONCE REVISED (#1291, typed; copies #1292, #1293). Step 1 re-run in part: the eight longest heredoc
+  writes alone on a02a8cf, 4 distinct over 15 s, 6 over 12 s; the same contents as Write calls 0.09-0.12 s. No
+  transcript records a real hook_no_verdict. The prototype through main(): ordinary 0.09 s, [too-long] at 12.09 s.
+  LOW 1: [too-long] (and main's [guard-fault]) keep no Board row (+0 against [push]'s +1). LOW 2: design 2 has no
+  prototype, an uncommitted grep, no limits. NOTE 1: the heredoc rule before the slow rules. The review waits
+  uncommitted for the architect's Q1-2 answer (R57).
+
+- **V304.** 2026-12-17 - #1281, #103's plan at bad6649 (the rest of the script-and-cd gap): READY ONCE REVISED
+  (#1288, typed; copies #1289, #1290). The case re-run (probe2.py); count.py 0 and 261 newly read; rule 45 on
+  Mishmeret's picked 20,728 0/0/0, slowest 1.54 s to 2.54 s. MEDIUM 1: the one SCRIPT, a WORD at every start, swallows
+  past a multi-line quote - `python3 -c "\n..."; bash push.sh; echo "x"` refused on main, let through on the
+  prototype; 1 and 18 recorded script reads lost (lost.py), unseen by rule 45. MEDIUM 2: PREFIX's `\s+` takes a
+  newline - on main the two-line `env -u TMUX TMUX_TMPDIR=<x>` + kill exits 0 through main() (the kill reached the
+  inherited server on a private run); PREFIXED_CD misreads 15 and 832; a fix run (fixnl.py). NOTE 1 long options;
+  NITs 1-2. Q1-3 read before the architect's answer; the review waits uncommitted for it (R57).
+
 - **V303.** 2026-12-17 - #1280, the operator's guard-measure fix at beabc29 (rule 45 runs the time check and 1a's id
   check; Board #105 A; my LOW 1 on 1a): READY TO LAND (#1286, typed; copy #1287). Gate "421 passed"; self-check 21
   RED; 55 older guards' time_refusal calls fit. The case run: main 6e66fb9 against 1a by the new scripts, 0 and 6
