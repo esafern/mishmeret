@@ -29,8 +29,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
   session's finished takes the role's corner (test first); #988 a --for message not rung (#995's cause?).
-- Lines over 120 (#712, #727, #728). #754: conftest.py:96's mkdtemp kept. Tmux servers (#424, #426):
-  `builder-tmux-servers` (d4c6d87), after job slots; `builder-no-tmux` HELD.
+- Lines over 120 (#712, #727, #728). #754 kept. Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87),
+  after job slots; `builder-no-tmux` HELD (#1215: #6 answered in that plan).
 
 ## Next, in order (#1016, the reviewer)
 
