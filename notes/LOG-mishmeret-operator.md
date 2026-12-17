@@ -70,6 +70,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the Board's instruction). Main 2090283 (the verifier's notes on top); origin 03c9c20.
 - #1312 the builder's notice of 15a2e06, done. The reviewer: "push" (12-18 01:19) - main 499cb0d, 13 commits; scan
   PASS 25 paths, secret name 0; PUSHED 03c9c20..499cb0d; ls-remote 499cb0d.
+- The reviewer: "build waits for ver" (01:22). The builder's corner waited on the verifier for #1275, #1296, #1311;
+  the verifier had marked each done with no verdict, idle, its state reading each revision as taken (the build
+  checked once). A stall neither side saw: told the builder #1313 (build next, 7 first per #95 A), the verifier #1314.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
