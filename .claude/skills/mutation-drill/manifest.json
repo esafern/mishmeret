@@ -950,5 +950,13 @@
    "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "every_alerts_title"]
   },
   "how": "recorded: notes/PLAN-WINDOW-TITLE.md's run (-- tests/test_config.py tests/test_board.py tests/test_expiring.py tests/test_term.py tests/test_sessions.py -k \"nickname or each_terminal_step or first_pane or every_alerts_title or answered_by_a_notice\" -q)"
+ },
+ {
+  "file": "notes/script-behind-wrapper/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "prefix_readers_lists or behind_a_wrapper_or_an_assignment"]
+  },
+  "how": "recorded: notes/PLAN-SCRIPT-BEHIND-WRAPPER.md's run (-- tests/test_guard.py -k \"prefix_readers_lists or behind_a_wrapper_or_an_assignment\" -q)"
  }
 ]

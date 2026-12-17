@@ -169,7 +169,18 @@ PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
 # (_wrapped, through shell_c), a role variable set (_sets), and board.py's and land.py's calls (_calls).
 PREFIX_READERS = ("GIT", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS", "TMUX_KILL", "PKILL",
-                  "WEZ_KILL", "TMUX_SCRIPT")
+                  "WEZ_KILL", "TMUX_SCRIPT", "SCRIPT")
+# THE PATTERNS ON A COMMAND'S START THAT DO NOT READ PREFIX, each with its reason (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md
+# item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
+PREFIX_NOT_READ = {
+    "STARTS": "where a statement starts, for the word reader (_statements), which reads every word after it",
+    "CD": "A HOLE (Board #101): a cd behind an assignment, a redirection, `command` or `builtin` still moves the shell "
+          "and is not read; behind the whole PREFIX it would be wrong the other way (`nohup cd` moves nothing)",
+    "KEYWORD_CD": "as CD, after a keyword",
+    "SOURCE": "what a script's body sources; no rule reads a file a command sources, bare or behind anything",
+    "STDIN_SHELL": "its own list (assignments, env, exec, command), on no boundary: a shell fed a heredoc behind "
+                   "another wrapper is not read",
+    "PIPED_TO_SHELL": "a shell after a pipe, on no boundary: `| nohup bash` is not read"}
 # git's own options before the verb: those with a spaced argument, then any other word starting with `-`. THE VERB IS
 # ONE WORD, read as the shell reads it (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 17): as `[a-z][\w-]*` a quoted or escaped
 # one (`git "push"`, `git \push`) matched nothing and every rule let it through; it is on git's line, not the next
@@ -258,7 +269,10 @@ CD_TO = r"""(cd|pushd|popd)(?![\w.-])(?:\s+(?:-[LPe@]+|--))*(?:\s+((?:"[^"]*"|'[
 CD = re.compile(BASE_BOUNDARY + CD_TO, re.M)
 KEYWORD_CD = re.compile(r"(?:" + BASE_BOUNDARY + KEYWORD + "+|(?:" + CASE_ARM + "|" + FUNC + ")" + KEYWORD + "*)" + CD_TO,
                         re.M)
-SCRIPT = re.compile(BOUNDARY + r"(?:(?:bash|sh|zsh)\s+(?:-\w+\s+)*)?(\S+\.sh)(?![\w.])", re.M)
+# THE SCRIPT A COMMAND RUNS, read one level in by refusal() and the two check rules - behind an assignment, a wrapper, a
+# redirection or a runner's `--` as bare (PREFIX; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md, #938 B: `nohup bash push.sh` had
+# gone unread). Its word is never an assignment: PREFIX would otherwise give back the last one, `MISHMERET_AS=agents.sh`
+SCRIPT = re.compile(BOUNDARY + PREFIX + r"(?:(?:bash|sh|zsh)\s+(?:-\w+\s+)*)?(?![A-Za-z_]\w*=)(\S+\.sh)(?![\w.])", re.M)
 ASSIGN = re.compile(r"(?<![\w$])([A-Za-z_]\w*)=(\"[^\"]*\"|'[^']*'|[^\s;&|]+)")
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # what a role other than the operator may not run against the main tree, and the forms of them that change nothing

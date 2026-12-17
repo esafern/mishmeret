@@ -194,7 +194,10 @@ exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
 A command's words are read as the shell gives them (notes/PLAN-WRAPPER-HOLE.md). The mask a rule reads keeps quotes
 around blanks, and gives back a quoted or escaped word standing in command text - a name it reads (git, tmux, every
 wrapper and runner; `g"it"`, `\nohup`, `".claude/check.py"`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
-git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way). The word reader
+git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way, the script a command
+runs among them: `nohup bash push.sh` is read as `bash push.sh`; `role_guard.PREFIX_NOT_READ` names each that does
+not, with why - a cd behind an assignment, a redirection, `command` or `builtin`, a sourced file, a shell fed a heredoc
+or a pipe behind a wrapper; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md). The word reader
 reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd for the command after them, a role
 variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
 trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them), or

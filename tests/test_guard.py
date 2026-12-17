@@ -4440,3 +4440,51 @@ def test_prefix_readers_lists_every_pattern_that_compiles_prefix():
             if names & {"PREFIX", "TMUX_PREFIX"}:
                 compiles += [t.id for t in node.targets if isinstance(t, ast.Name)]
     assert compiles and sorted(compiles) == sorted(rg.PREFIX_READERS), (compiles, rg.PREFIX_READERS)
+    # notes/PLAN-SCRIPT-BEHIND-WRAPPER.md item 2 (#938 condition 2): every pattern built on a command's start reads
+    # PREFIX or is named in PREFIX_NOT_READ with its reason - this list cannot see one that should read it and does not
+    on_start = []
+    for node in ast.parse(open(path, encoding="utf-8").read()).body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+            names = {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)}
+            if names & {"BOUNDARY", "BASE_BOUNDARY"}:
+                on_start += [t.id for t in node.targets if isinstance(t, ast.Name)]
+    unnamed = set(on_start) - set(rg.PREFIX_READERS) - set(rg.PREFIX_NOT_READ)
+    assert on_start and not unnamed, unnamed
+    assert all(isinstance(getattr(rg, n, None), re.Pattern) and why for n, why in rg.PREFIX_NOT_READ.items()), \
+        rg.PREFIX_NOT_READ
+
+
+def test_a_script_run_behind_a_wrapper_or_an_assignment_is_read_as_a_bare_one():
+    """notes/PLAN-SCRIPT-BEHIND-WRAPPER.md (mishmeret-architect's #938 B): SCRIPT reads PREFIX, so the three rules that
+    read one level into a script - refusal(), the check-status rule and the piped-check rule - read it behind an
+    assignment, a wrapper, a redirection or check.py's `--` as they read it bare. An assignment whose value ends in
+    `.sh` is no script. Placeholder paths and bodies."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    bodies = {"push.sh": "git push origin main\n", "land.sh": "pytest -q | tail -1\ngit merge --ff-only b\n",
+              "check.sh": "pytest -q | tail -1\n"}
+    asked = []
+    read = lambda p: asked.append(p) or bodies.get(os.path.basename(p))
+    never = lambda p: False
+    for prefix in ("", "X=1 ", "env X=1 ", "env -u TMUX ", "nohup ", "timeout 5 ", "sudo ", "time ", "command ",
+                   "exec ", "nice -n 5 ", "2>&1 nohup ", "python3 .claude/check.py -- ",
+                   "python3 .claude/check.py -n 5 -- ", "if true; then nohup "):
+        tail = "; fi" if prefix.startswith("if") else ""
+        for run in ("bash push.sh", "./push.sh", "sh -e push.sh"):
+            why = rg.refusal("ex-builder", prefix + run + tail, "/work/elsewhere", main_tree=never, read=read)
+            assert why and "operator's" in why and "(in the script" in why, prefix + run
+        why = rg.check_status_refusal(prefix + "bash land.sh" + tail, "/work/elsewhere", read=read)
+        assert why and "cannot stop" in why and "(in the script land.sh)" in why, prefix
+        why = rg.piped_check_refusal(prefix + "bash check.sh" + tail, "/work/elsewhere", read=read)
+        assert why and "reads as a pass" in why and "(in the script check.sh)" in why, prefix
+    # an assignment's `.sh` value is no script: nothing read by its name, the command judged as before
+    del asked[:]
+    cmd = "MISHMERET_BOARD_DIR=/tmp/b MISHMERET_AS=agents.sh python3 tools/x.py"
+    assert rg.refusal("ex-builder", cmd, "/work/elsewhere", main_tree=never, read=read) is None
+    assert rg.piped_check_refusal(cmd, "/work/elsewhere", read=read) is None
+    assert not [p for p in asked if "=" in p], asked
+    assert [m.group(1) for m in rg.SCRIPT.finditer(rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
+    # what is no script is not read: a word before `.sh` that is not one, a quoted name
+    assert rg.refusal("ex-builder", "nohup ls *.sh", "/work/elsewhere", main_tree=never, read=lambda p: None) is None
