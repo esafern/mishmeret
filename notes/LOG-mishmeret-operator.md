@@ -73,6 +73,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer: "build waits for ver" (01:22). The builder's corner waited on the verifier for #1275, #1296, #1311;
   the verifier had marked each done with no verdict, idle, its state reading each revision as taken (the build
   checked once). A stall neither side saw: told the builder #1313 (build next, 7 first per #95 A), the verifier #1314.
+  My order was wrong: #103 A (15:53, "Fix next, after B") puts #103 first, then #104, then 7, 2, 1b - the builder's
+  #1315, read on the Board; it builds #103 now. The state's order line corrected.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook

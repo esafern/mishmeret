@@ -38,7 +38,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Mine: operator-verdict-words (held).
 - Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER (#95, #96): rule reach 7, 2, 1b (4 after a month); then second sessions, journal.
+- BUILDER'S ORDER (#103 A, #104 A, #95, #96): #103 script-and-cd, #104 the guard's deadline, rule reach 7, 2, 1b (4
+  after a month); then second sessions, journal.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
 
 ## Next
