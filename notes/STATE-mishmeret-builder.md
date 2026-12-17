@@ -34,9 +34,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The window piece; B; the 15 s measure (#1212, #96 A: count >15 s commands, a hook's timeout's effect); rule reach (#1209, Board #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b,
-   each its own plan to the architect and verifier (4 after a month of 7's rows); the second
-   sessions; the action journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
+0. The window piece; B; the 15 s measure (#1212, #96 A: count >15 s commands, a hook's timeout's effect); rule
+   reach (#1209, #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b, each its own plan to the architect
+   and verifier (4 after a month of 7's rows); the second sessions; the action journal's PLAN (#445, #948).
+   Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
    project_dir too). #924 land.py commit and a non-ASCII name (`-z`; :339, :636, :685, :802). #949 demo.py:92's
