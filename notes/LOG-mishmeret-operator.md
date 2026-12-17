@@ -63,6 +63,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   LOW 1 (step 5's overrides.json wrong for a self-check row) fixed doc-only, 32a455b; NIT 1 (rules.py:10's base) at
   the next touch; NOTE 1 nothing to build. The land.py --tests finding confirmed, to the builder #1302. LANDED
   4b6e42e..f4acb0c (gate 421); pinned f4acb0c; worktree and branch removed.
+- The reviewer: "push" (12-18 00:19) - main 03c9c20 (the verifier's notes on top of 65b9a04); scan PASS 12 paths,
+  secret name 0; PUSHED 89dc4ff..03c9c20; ls-remote 03c9c20.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
