@@ -44,6 +44,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- docs/board.png retaken: c2ce7a5 (a code commit in main, --because #99 A; gate 411). #1223 V copy READY.
+- #1224 the builder: LANDED caad2e2..05ffece, the window's title and name with `nickname`; pinned 05ffece2...;
+  Girsa told #7865; Norm's notice on the reviewer's clipboard ("nickname": "Norm" in its pin move's own commit).
+  Our own pin stays f7c1d49 (no word to move it).
 - #1218 V copy: the window-title plan READY ONCE REVISED (LOW 1-3). For Norm's notice at the landing (NOTE 1): its
   "nickname" goes in its pin move's own commit - an older pin refuses every call on the unknown key.
 - #99 A: the reviewer takes docs/board.png; a background find watches ~/Downloads, Monosnap, the Desktop.

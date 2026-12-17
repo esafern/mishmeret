@@ -6,7 +6,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
-  told #1195-#1197. Status report: the Board's Q&A #6.
+  told #1195-#1197. Newest pins: 590f689 (status-report adds), 05ffece (window title, `nickname`; Norm's needs it in
+  its pin move's commit - told by clipboard). Not pushed past 82f6e6f.
 - THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 A (held; answered with tmux servers),
   #98 "explain more" - asked again as #100, #99 A (docs/board.png retaken, c2ce7a5; not pushed). Fresh-clone
   condition 10 was #52 A, landed (M59); the architect told #1198.
@@ -32,8 +33,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   in the pinned code: the reviewer's A (#56, 12-14), to the architect #382 and the builder #383; turn not set. Its FOUND file names: mine removed (O14), the builder's #359, the verifier's #358.
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
-- Branches: not merged builder-audit-b, builder-job-slots, builder-tmux-servers, builder-no-tmux (HELD); the builder's merged ones not
-  deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
+- Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Mine: operator-verdict-words (held).
 - Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
 - BUILDER'S ORDER (the brief hook and the second close landed): the status-report skill's three lines (#1175);
   script hole; second sessions; journal.
