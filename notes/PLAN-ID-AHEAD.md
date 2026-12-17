@@ -70,6 +70,29 @@ The replay of the prototype, every text the time check reads on both records:
   replay has no file before the write, so it judges a Write whole - 2 of Mishmeret's refusals and 10 of the first
   project's are Writes, a ceiling for those. The build's replay says the same of its count.
 
+## The build
+
+b136165 (3b281e9 before its rebase on B's landing, 6e66fb9; the drill's manifest the one conflict, both entries
+kept), then this section.
+- role_guard.py: `checked_texts` (the gatherer), `time_refusal` running `future_time_refusal(text, now) or
+  id_ahead_refusal(text, state, others)` on each, `board_state` (the live read), `_once` (each Board read once a
+  call), `id_ahead_refusal`; ID_WINDOW, ID_FLOOR, ID_NAME_BEFORE named once.
+- Tests: three, each form of Tests above - test_an_id_written_ahead_of_its_boards_record_is_refused,
+  test_the_time_check_and_the_id_check_read_the_same_texts,
+  test_the_id_check_reads_the_live_boards_and_stays_quiet_without_one.
+- Mutations (notes/id-ahead/mutations.json): 15 rows, 15 RED, at 3b281e9 and again at b136165. A first run showed
+  six GREEN: its -k missed the first test's name; selected, each RED.
+- THE BUILD'S REPLAY (notes/id-ahead/replay.py with GUARD_DIR, the built role_guard on a copy of 3b281e9): Mishmeret
+  "texts 7945 refused 25", the first project's "texts 32568 refused 89" - the same texts as the prototype's, one by
+  one. A Write judged whole (NOTE 1): 2 and 10 of them. Bash: 10 and 34.
+- RULE 45 (main 9949794 against 3b281e9, decide.py `each`, both records whole): "judged 30427: newly refused 0,
+  newly let through 0, faults 0" and "judged 245730: newly refused 0, newly let through 0, faults 0" - decide.py
+  judges against today's Boards, behind which every recorded number now is: the run shows the gatherer changed no
+  decision. Time: 241 s to 243 s and 3,931 s to 3,937 s in all; the most added to one command 0.36 s; the same five
+  over 15 s.
+- The suite at 3b281e9: "418 passed in 299.74s". At b136165: tests/test_guard.py, test_mutation_drill.py,
+  test_guard_measure.py, test_readme_counts.py "100 passed".
+
 ## Files
 
 mishmeret/role_guard.py; tests/test_guard.py; README.md (the guard's rules); docs/REFERENCE.md (the time check's
