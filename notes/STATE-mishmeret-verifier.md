@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V301 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V302 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
@@ -24,13 +24,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Rule reach 1a's build READY TO LAND at 08b63e6 (V300, #1263; LOWs 1-2): a code round on LOW 2 (the refusal's way
-   around, or a narrower name rule) comes back once, re-run by ib/'s tr.py and replay_today.py; its landing
-   confirmed by patch-id against 10f72c8..08b63e6, then ia/ and ib/ deleted. Rule reach 7's plan READY ONCE REVISED
-   (V301, #1269; MEDIUM 1 the writer unenforced): its build checked once against the review and the architect's
-   3913771; probe_miss.py in mr/ re-run on it. Board #103 (the cd forms, a quoted
-   path, a sourced file) and #104 (the 15 s measure's fix) come as plans. The status-report adds' NOTE 1 left open,
-   the builder's. The first project's pin move past f7c1d49 is girsa-operator's.
+0. Rule reach 1a READY TO LAND at 08b63e6 (V300) and its round at bc4ec50 (V302, #1276): its landing confirmed by
+   patch-id against 10f72c8..bc4ec50, then ia/, ib/ and ic/ deleted. Rule reach 7's plan READY ONCE REVISED (V301,
+   #1269; MEDIUM 1 the writer unenforced), revised at 06de41a (#1275, plan alone): its build checked once against
+   the review, the architect's 3913771 and 0e0c5ab (the heads' parse); probe_miss.py in mr/ re-run on it. Board
+   #103 (the cd forms, a quoted path, a sourced file) and #104 (the 15 s measure's fix) come as plans. The
+   status-report adds' NOTE 1 left open, the builder's. The first project's pin move past f7c1d49 is girsa-operator's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder: NOTE 3 (the guard past the hook's 15 s, #1032, #1035) - Board #96 A: measured first, after B,
@@ -43,7 +42,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V301 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V302 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,8 +51,8 @@ Done and on main through V301 (the log has each). The tab icon (V17-V23) is done
   it) and js/ (#903, the job-slots case's probes). The drill's round (rd/, #685) is not kept: its results are in
   notes/reviews/mutation-drill/, and a round is run again from main. Deleted at the 12-17 finish: the earlier
   sessions' rd/, js/ (copied first, `diff -rq` equal) and cw/. This session's pin3/, sr/, wt/,
-  wb/, bp/ and bb/ are deleted, each piece landed. ia/ (1a's plan check; the extracts, private) and ib/ (its build
-  check: tr.py, replay_today.py) go when 1a lands; mr/ (7's probes) after 7's build.
+  wb/, bp/ and bb/ are deleted, each piece landed. ia/ (1a's plan check; the extracts, private), ib/ (its
+  build check: tr.py, replay_today.py) and ic/ (its round) go when 1a lands; mr/ (7's probes) after 7's build.
 
 ## How to resume
 
