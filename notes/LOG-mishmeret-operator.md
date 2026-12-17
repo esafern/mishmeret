@@ -31,6 +31,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - norm-operator's finding, pasted by the reviewer: setup_project.py's AGENT template writes no initialPrompt, so a
   setup-made project's roles never read their briefs. Checked on 49d77be (0 in setup_project.py; agents.sh:136 relies
   on it). To the builder #1203, turn not set (beside #107/#111/#123). Norm's reply: via the reviewer's clipboard.
+- #1200 girsa-operator: the window name (the reviewer's same words in its pane) and CHECK_SHIM looks in .claude/ only
+  (role_guard.py:3238; Girsa's shims are in .mishmeret/, no check.py there yet). Shim to the builder #1204; answered
+  Girsa #7823 (the title, not the window, #1202).
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
