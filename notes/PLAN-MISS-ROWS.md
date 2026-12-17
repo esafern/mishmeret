@@ -30,9 +30,16 @@ another's, some none.
 2. THE RULE LIST: one list in code, `board.MISS_RULES` - LESSONS.md's 55 bold names (`- **NAME** - ...`), read from
    the file at the call, and the briefs' rule keys (Question 1). `--rule` not on the list is refused, the list's
    nearest names printed. Its test fails on a rule cited that the list lacks (Question 1: cited where).
-3. THE CORNER: "N missed today" beside "N refused today", its hover the 7 days' count, who caught them and the rule
-   missed most - as `refusal_counts` and the refused line (board_server.py:217) do. A look on the page:
-   girsa-ui-steward's, asked before it is built (Question 3).
+3. THE CORNER (girsa-ui-steward's answer, #1259): ONE item in the corner's head, the refused line's quiet look - "3
+   refused, 1 missed today"; "1 missed today" when nothing was refused; as now when nothing was missed; shown only
+   when today's count is above 0. No color, no pill, no bold. Its hover: the refused line's words, then "Missed: 1
+   today, 4 in the last 7 days; caught by the role itself 2, the verifier 1, the reviewer 1; most often <rule>".
+   From `miss_counts`, as `refusal_counts` feeds the refused line (board_server.py:217).
+3b. THE HEAD WRAPS (a fault on the page before this plan, found by girsa-ui-steward at 1229 wide; the count would
+   make it worse): the corner's head is one line that does not wrap, so what passes the corner's edge is cut - the
+   open-messages pill to a sliver of its number, the age to "rep". `.chead{flex-wrap:wrap}` and the open pill
+   `flex:none`, landed with the count. girsa-ui-steward reads the built page at both sizes, with a miss row in the
+   fixture, before the landing.
 4. THE REPORT: `board.py misses [--days N]` - per rule, per role, per model, per catcher, and for each miss the
    compactions its session had before it. The model and the compactions are read from the session's transcript
    (`role_usage.transcript`, pi's `_pi_file`), never typed (the architect's condition 2). It says its rows are
@@ -49,7 +56,7 @@ the model or the compactions at a miss's moment (Question 2).
 ## Files
 
 mishmeret/board.py (the command, the row, MISS_RULES, the counts, the report), mishmeret/board_server.py (the corner's
-line, after girsa-ui-steward's word), mishmeret/role_usage.py (Question 2), tests/test_board.py, docs/REFERENCE.md,
+item and its hover; the head's wrap), mishmeret/role_usage.py (Question 2), tests/test_board.py, docs/REFERENCE.md,
 README.md; the briefs' line by REQUEST to the operator.
 
 ## Tests
@@ -60,6 +67,8 @@ README.md; the briefs' line by REQUEST to the operator.
   the file.
 - The list: LESSONS.md's names read; a name added to LESSONS.md is on the list without a code change; the citing test.
 - The counts: today's and the 7 days', the catcher, the rule missed most; a role with none absent.
+- The corner (the page's browser tests, both sizes): "3 refused, 1 missed today", "1 missed today", the line as now
+  with no miss; the hover's second line; at 1229 wide the head wraps and neither the open pill nor the age is cut.
 - The report: model and compactions joined from a placeholder transcript of each runner (Claude Code's records, pi's
   entries); a session whose transcript is gone reported as "model unknown", never guessed.
 - Each rule red with it taken out (guard-measure's mutate.py, its row naming board.py).
@@ -79,4 +88,6 @@ of a project runs one model no comparison is possible.
    compaction's time and each model's span per session (one reader, a richer result), or a small by-time read of the
    one session's transcript beside it?
 3. For girsa-ui-steward: the corner's "N missed today" beside "N refused today", the same line's look, its hover the
-   7 days', the catchers and the rule missed most - or another place on the page?
+   7 days', the catchers and the rule missed most - or another place on the page? ANSWERED (#1259; its shots at both
+   sizes kept in the first project's ui scratch): one item, "3 refused, 1 missed today" - two spans cut the head at
+   1229 wide; and the head made to wrap (design 3, 3b).
