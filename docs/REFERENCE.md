@@ -300,6 +300,17 @@ to whether a command is a check: when you act on a command's result, write its o
 then read the file (with tail, head or grep, as much as you need); a read whose status you don't act on may pipe. The
 guard itself still refuses only a check or a script so piped.
 
+What a call writes is read twice, from one gatherer (`role_guard.checked_texts`): the lines an Edit or a Write adds
+to a .md or .txt, a command naming board.py or git commit or tag (or writing a .md or .txt), and each message file it
+names. The time check refuses a time of today later than the clock, or a minute left as x ([time-ahead], [time-x]).
+The id check refuses a `#N` ahead of its Board's record by 1 to 20, on a Board past 200 messages ([id-ahead];
+notes/PLAN-ID-AHEAD.md): a message on this project's Board, or on another project's when that project's name stands
+as a word in the 60 characters before it (not a path's part, not a role's name), an item after `Board`, `item`,
+`decision` or `question`. It reads each Board a checked `#N` names once a call - about 0.07 s for a 16 MB record. Not
+caught: a number behind the record, one more than 20 ahead, one on another project's Board written with a role's name
+alone. A command that searches for a number and names board.py is judged as a write: the search goes in a call of
+its own.
+
 Every refusal's text names its rule as a tag, `refused by the role guard [<tag>]: ...`, never renamed once written.
 Where the config has the Board part, each refusal is a row of the Board's record - its time, the role (none for a
 session with no role), the tag and the session's id, never a word of the command - and the page shows each role's

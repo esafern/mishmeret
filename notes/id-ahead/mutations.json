@@ -1,0 +1,17 @@
+[
+  ["i1 the id check not run", "future_time_refusal(text, now) or id_ahead_refusal(text, state, others)", "future_time_refusal(text, now)"],
+  ["i2 a message file not gathered", "            yield read(name if os.path.isabs(name) else os.path.join(cwd, name)) or \"\"", "            pass"],
+  ["i3 no window's top", "        if 1 <= n - (last_item if item else max(last_message, last_item)) <= ID_WINDOW:", "        if 1 <= n - (last_item if item else max(last_message, last_item)):"],
+  ["i4 at the last refused", "        if 1 <= n - (last_item if item else max(last_message, last_item)) <= ID_WINDOW:", "        if 0 <= n - (last_item if item else max(last_message, last_item)) <= ID_WINDOW:"],
+  ["i5 no floor", "        if count <= ID_FLOOR:\n            continue\n", ""],
+  ["i6 no item word", "        item = bool(ID_ITEM_WORD.search(before))", "        item = False"],
+  ["i7 an item judged by messages", "(last_item if item else max(last_message, last_item))", "max(last_message, last_item)"],
+  ["i8 no other project's Board", "        name = max(named)[1] if named else None", "        name = None"],
+  ["i9 the first name, not the nearest", "        name = max(named)[1] if named else None", "        name = named[0][1] if named else None"],
+  ["i10 a role's name names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + r\"(?![\\w/-])\"", "r\"(?i)(?<![\\w./])\" + re.escape(o) + r\"(?![\\w/])\""],
+  ["i11 a path's part names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + r\"(?![\\w/-])\"", "r\"(?i)(?<![\\w-])\" + re.escape(o) + r\"(?![\\w-])\""],
+  ["i12 the live Board not read", "        elif BOARD:\n            events = board.read_events()", "        elif False:\n            events = board.read_events()"],
+  ["i13 an unreadable Board faults", "    except (config.ConfigError, KeyError, OSError, ValueError):\n        return 0, 0, 0\n    return max(messages", "    except OSError:\n        return 0, 0, 0\n    return max(messages"],
+  ["i14 the refusal's way around unnamed", "\"a search for a number goes in a call of its own\")", "\"\")"],
+  ["i15 an Edit's kept line judged", "        yield \"\\n\".join(line for line in (new or \"\").splitlines() if line not in kept)", "        yield new or \"\""]
+]

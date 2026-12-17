@@ -3359,28 +3359,102 @@ _TEXT_FILE_ARG = re.compile(r"--(?:answer|body|text|summary)-(?:f(?:i(?:le?)?)?)
                             r"(\"[^\"]+\"|'[^']+'|[^\s-]\S*)")
 
 
-def time_refusal(tool, tool_input, cwd, read=_read):
-    """The time check for one tool call (every role, the operator too)."""
+def checked_texts(tool, tool_input, cwd, read=_read):
+    """Each text one tool call writes that the time check and the id check read, in order, each read only when
+    reached - ONE GATHERER for both (mishmeret-architect's condition 1 on notes/PLAN-ID-AHEAD.md, #1242)."""
     if tool in ("Edit", "Write"):
         path = tool_input.get("file_path") or ""
         if not path.endswith(TIME_CHECKED_FILES):
-            return None
+            return
         # ONLY THE LINES THE CALL ADDS (Board #51 A): a notebook rewritten whole, or an edit around an old line, carries
         # lines written before a check judged them (an x minute in the history) - not this call's to answer for
         new = tool_input.get("new_string") if tool == "Edit" else tool_input.get("content")
         old = tool_input.get("old_string") if tool == "Edit" else read(path)
         kept = set((old or "").splitlines())
-        return future_time_refusal("\n".join(line for line in (new or "").splitlines() if line not in kept))
-    if tool == "Bash":
+        yield "\n".join(line for line in (new or "").splitlines() if line not in kept)
+    elif tool == "Bash":
         command = tool_input.get("command") or ""
         if not (TIME_CHECKED_COMMAND.search(command)
                 or (NAMES_A_DOCUMENT.search(command) and WRITES.search(command))):
-            return None
-        why = future_time_refusal(command)
+            return
+        yield command
         for m in _TEXT_FILE_ARG.finditer(command):
             name = _expand((m.group(1) or m.group(2)).strip("\"'"), command)
-            why = why or future_time_refusal(read(name if os.path.isabs(name) else os.path.join(cwd, name)) or "")
-        return why
+            yield read(name if os.path.isabs(name) else os.path.join(cwd, name)) or ""
+
+
+def time_refusal(tool, tool_input, cwd, read=_read, now=None, state=None, others=None):
+    """The time check and the id check for one tool call (every role, the operator too); `state` and `others` as
+    id_ahead_refusal's, each Board read once per call."""
+    state = state or _once(board_state)
+    for text in checked_texts(tool, tool_input, cwd, read):
+        why = future_time_refusal(text, now) or id_ahead_refusal(text, state, others)
+        if why:
+            return why
+    return None
+
+
+# THE ID CHECK (rule reach 1a: notes/PLAN-ID-AHEAD.md; mishmeret-architect's notes/design/rule-reach-2026-12-16.md and
+# id-ahead-2026-12-17.md): a `#N` written ahead of its Board's record - guessed, or written before the send that
+# issues it - is refused; a reader would follow it to another message, or none. Its Board is this project's, or
+# another's when that project's name stands as a word in the ID_NAME_BEFORE characters before it (the nearest of two;
+# a path's part or a role's name is no project's: a role named may be the message's receiver or its sender, #1242 Q1).
+# An item after one of ID_ITEM_WORD's words. Ahead by 1 to ID_WINDOW, on a Board past ID_FLOOR messages: further
+# ahead, or on a smaller Board, a number is as likely a count, an issue or a color.
+ID = re.compile(r"(?<![\w&#])#(\d{1,6})(?![\w;])")
+ID_ITEM_WORD = re.compile(r"(?:Board|item|decision|question)\s*$")
+ID_NAME_BEFORE = 60
+ID_WINDOW = 20
+ID_FLOOR = 200
+
+
+def board_state(name=None):
+    """(its last message, its last item, its messages) of this project's Board, or of `name`'s in the config's
+    `projects`; (0, 0, 0) for a Board that is none or cannot be read."""
+    import board
+    try:
+        if name:
+            events = board.read_events(config.other_project(name)["board_dir"])
+        elif BOARD:
+            events = board.read_events()
+        else:
+            return 0, 0, 0
+        messages, items = board.messages(events), board.items(events)
+    except (config.ConfigError, KeyError, OSError, ValueError):
+        return 0, 0, 0
+    return max(messages, default=0), max(items, default=0), len(messages)
+
+
+def _once(state):
+    """`state`, each name's answer kept for the call."""
+    kept = {}
+    return lambda name: kept[name] if name in kept else kept.setdefault(name, state(name))
+
+
+def id_ahead_refusal(text, state=None, others=None):
+    """None, or the reason to refuse `text`: it holds a `#N` ahead of its Board's record. `state(name)` gives a Board's
+    (last message, last item, messages), its default the live Boards (the build's replay passes each Board's state at
+    a write's moment: mishmeret-verifier's LOW 1 on the plan); `others` the projects' names, the config's by default."""
+    found = list(ID.finditer(text or ""))
+    if not found:
+        return None
+    state = state or _once(board_state)
+    others = list(_CFG.get("projects") or {}) if others is None else others
+    for m in found:
+        n, before = int(m.group(1)), text[max(0, m.start() - ID_NAME_BEFORE):m.start()]
+        named = [(w.end(), o) for o in others
+                 for w in re.finditer(r"(?i)(?<![\w./-])" + re.escape(o) + r"(?![\w/-])", before)]
+        name = max(named)[1] if named else None
+        last_message, last_item, count = state(name)
+        if count <= ID_FLOOR:
+            continue
+        item = bool(ID_ITEM_WORD.search(before))
+        if 1 <= n - (last_item if item else max(last_message, last_item)) <= ID_WINDOW:
+            where = f"{name}'s Board" if name else "this project's Board"
+            last = f"item #{last_item}" if item else f"message #{last_message}"
+            return (f"refused by the role guard [id-ahead]: #{n} is ahead of {where} (its last {last}) - a number is "
+                    "copied from what board.py printed, never written before it is issued: send first, then write it; "
+                    "a search for a number goes in a call of its own")
     return None
 
 

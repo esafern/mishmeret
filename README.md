@@ -114,8 +114,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   landing as another role, a git alias or add-on verb, writing git's config, any git write in another project's
   repository, an in-place `sed -i` of a tracked file, switching git's hooks off, stopping the live tmux server or
   WezTerm's panes, overwriting, moving or removing a file already in a hand-over folder such as `~/Downloads` (the
-  reviewer's), a time later than the clock written into a document, and, while the watch rings, a role's direct
-  message to another session but an `URGENT:` message's pointer. It reads the shell scripts a command runs,
+  reviewer's), a time later than the clock written into a document, a `#N` written ahead of its Board's record
+  (a message or item number guessed or written before the send that issues it), and, while the watch rings, a role's
+  direct message to another session but an `URGENT:` message's pointer. It reads the shell scripts a command runs,
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
   owners. A project's secrets (`guard.sensitive_paths`) no session reads, under either runner; its gated scripts
   (`guard.scripts`) only their listed roles run.

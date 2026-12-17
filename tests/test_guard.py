@@ -1312,6 +1312,121 @@ def test_the_time_check_reads_a_message_files_minus_f_alone_and_a_binary_file_as
         assert got == read, (cmd, got)
 
 
+def _boards(**over):
+    """A placeholder Boards' state for id_ahead_refusal: name -> (last message, last item, messages); None is this
+    project's. Ex2 and Tiny are two other projects."""
+    boards = {None: (1000, 50, 1000), "Ex2": (5000, 300, 5000), "Tiny": (190, 9, 190)}
+    boards.update(over)
+    return lambda name: boards[name]
+
+
+def test_an_id_written_ahead_of_its_boards_record_is_refused():
+    """Rule reach 1a (notes/PLAN-ID-AHEAD.md; mishmeret-architect's notes/design/rule-reach-2026-12-16.md and #1242;
+    mishmeret-verifier's #1245): a `#N` written ahead of its Board's record - by 1 to 20, on a Board past 200 messages -
+    is refused. Its Board is this project's, or another project's when that project's name stands as a word just
+    before it (the nearest of two); an item after `Board`, `item`, `decision` or `question`. Placeholder Boards."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    others = ["Ex2", "Tiny"]
+
+    def no(text, **over):
+        return rg.id_ahead_refusal(text, _boards(**over), others)
+    for refused in ("sent as #1001", "#1020 to the verifier", "told (#1001?)", "Board #51", "the decision #70",
+                    "Ex2 #5001", "Ex2's #5020", "ex2: #5003", "SENT #999 and #1001"):
+        assert no(refused), refused
+    for fine in ("#1000", "#999", "#1021", "#5001", "Board #71", "Board #50", "#51", "Ex2 #5021", "Ex2 #4999",
+                 "issue#1001", "&#1001;", "##1001", "#1001a", "1001"):
+        assert no(fine) is None, fine
+    # ITS BOARD BY A NAME AS A WORD: not a path's part, nor a role's - a role named may be the receiver or the sender
+    # (#1242 Q1). THE RULE'S KNOWN MISS (condition 3): a role-named slip on another Board is let through
+    for own in (".ex2/board.py list #5001", "ex2/x #5001", "ex2-builder #5001", "through ex2-builder, Board #301"):
+        assert no(own) is None, own
+    assert no("ex2-operator is told (#5001)") is None, "the known miss: a role's name does not name its Board"
+    # THE FLOOR: a Board of 200 messages refuses nothing; of 201, its slips
+    assert no("Tiny #191", Tiny=(190, 9, 200)) is None
+    assert no("Tiny #191", Tiny=(190, 9, 201))
+    # THE NEAREST NAME (mishmeret-verifier's NIT 1): Ex2's #191 is far behind, Tiny's ahead by one
+    tiny = {"Tiny": (190, 9, 201)}
+    assert no("Ex2, not Tiny #191", **tiny) and "Tiny's Board" in no("Ex2, not Tiny #191", **tiny)
+    assert no("Tiny, not Ex2 #191", **tiny) is None
+    why = no("sent as #1001")
+    assert "[id-ahead]" in why and "this project's Board (its last message #1000)" in why, why
+    assert "send first" in why and "a search for a number goes in a call of its own" in why, why   # condition 2
+    assert "item #50" in no("Board #51")
+    # no Board, or one that cannot be read: nothing refused
+    assert rg.id_ahead_refusal("sent as #1001", lambda name: (0, 0, 0), others) is None
+
+
+def test_the_time_check_and_the_id_check_read_the_same_texts(tmp_path):
+    """mishmeret-architect's condition 1 on notes/PLAN-ID-AHEAD.md (#1242): one gatherer of the texts the time check
+    reads, both checks run on each - an Edit's added lines, a `board.py send --text-file`, a `git commit -F`, each with
+    a time ahead of the clock and an id ahead of the Board, each refused by either alone. Placeholder Boards."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    slip = "19:1" + "x"                 # a minute left as x: the time check's, at any hour of the test's clock
+    texts = {"time": f"done at {slip}", "id": "sent as #1001", "both": f"sent as #1001 at {slip}"}
+    msg = tmp_path / "m.txt"
+    board = "python3 .claude/board/board.py"
+    for name, text in texts.items():
+        msg.write_text(text + "\n", encoding="utf-8")
+        calls = (("Edit", {"file_path": "x/NOTES.md", "old_string": "a", "new_string": "a\n" + text}),
+                 ("Bash", {"command": f"{board} send --role r --to s --text-file {msg}"}),
+                 ("Bash", {"command": f"git commit -F {msg}"}))
+        for tool, given in calls:
+            why = rg.time_refusal(tool, given, str(tmp_path), state=_boards(), others=["Ex2"])
+            tag = {"time": "[time-x]", "id": "[id-ahead]", "both": "refused by the role guard ["}[name]
+            assert why and tag in why, (name, tool, given, why)
+    # an old line kept by an Edit is not this call's (Board #51 A): neither check judges it
+    kept = {"file_path": "x/NOTES.md", "old_string": "sent as #1001", "new_string": "sent as #1001\nmore"}
+    assert rg.time_refusal("Edit", kept, "/w", state=_boards(), others=["Ex2"]) is None
+    # a Write judged by the lines the file did not hold
+    assert rg.time_refusal("Write", {"file_path": "x/N.md", "content": "sent as #1001\nmore"}, "/w",
+                           read=lambda p: "sent as #1001\n", state=_boards(), others=["Ex2"]) is None
+    assert rg.time_refusal("Write", {"file_path": "x/N.md", "content": "more\nsent as #1001"}, "/w",
+                           read=lambda p: "more\n", state=_boards(), others=["Ex2"])
+    src = open(os.path.join(PKG, "role_guard.py"), encoding="utf-8").read()
+    assert "future_time_refusal(text, now) or id_ahead_refusal(text, state, others)" in src, "one gatherer, both checks"
+
+
+def test_the_id_check_reads_the_live_boards_and_stays_quiet_without_one(tmp_path, monkeypatch):
+    """The id check's default state reads this project's Board through board.read_events (and another project's through
+    config.other_project); with no Board, or another project's unreadable, nothing is refused and nothing faults. A
+    placeholder project and Board of 201 messages and 3 items."""
+    import importlib.util
+    import config
+    from conftest import write_project
+    board_dir = tmp_path / "board"
+    board_dir.mkdir()
+    rows = [{"type": "message", "msg": n, "ts": "2026-01-01T00:00:00+00:00", "role": "ex-builder", "to": "ex-verifier",
+             "text": "x"} for n in range(1, 202)]
+    rows += [{"type": "item", "id": n, "ts": "2026-01-01T00:00:00+00:00", "role": "ex-builder", "title": "x"}
+             for n in range(1, 4)]
+    (board_dir / "board.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    cfg = write_project(tmp_path / "project")
+    monkeypatch.setenv("MISHMERET_CONFIG", cfg)
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(board_dir))
+    monkeypatch.setattr(config, "_LOADED", {})
+
+    def guard():
+        spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+        rg = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rg)
+        return rg
+    rg = guard()
+    assert rg.id_ahead_refusal("sent as #202") and "message #201" in rg.id_ahead_refusal("sent as #202")
+    assert rg.id_ahead_refusal("Board #4") and rg.id_ahead_refusal("sent as #201") is None
+    assert rg.time_refusal("Bash", {"command": "git commit -m 'sent as #202'"}, "/w")
+    # another project's Board that cannot be read: nothing refused, nothing faults
+    assert rg.id_ahead_refusal("sent as #5", others=["Nowhere"]) is None
+    assert rg.id_ahead_refusal("Nowhere #5", others=["Nowhere"]) is None
+    (board_dir / "board.jsonl").unlink()
+    assert guard().id_ahead_refusal("sent as #202") is None
+
+
 def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_there_anyones(tmp_path):
     """Message #66, the Board #34: "A - A link may be re-pointed or removed by any role" (notes/PLAN-DOWNLOADS.md). In a
     hand-over folder (`guard.handover`, ~/Downloads), every role may read, make a new name, and re-point or remove a

@@ -959,5 +959,13 @@
                                "prefix_readers_lists or behind_a_wrapper_or_an_assignment or reason_run"]
   },
   "how": "recorded: notes/PLAN-SCRIPT-BEHIND-WRAPPER.md's run (-- tests/test_guard.py -k \"prefix_readers_lists or behind_a_wrapper_or_an_assignment or reason_run\" -q)"
+ },
+ {
+  "file": "notes/id-ahead/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "id_written_ahead or id_check or same_texts"]
+  },
+  "how": "recorded: notes/PLAN-ID-AHEAD.md's run (-- tests/test_guard.py -k \"id_written_ahead or id_check or same_texts\" -q)"
  }
 ]

@@ -1,11 +1,15 @@
 """Rule reach 1a's prototype replayed (notes/PLAN-ID-AHEAD.md): mishmeret-architect's numbers.py
 (notes/design/scripts-2026-12-16.md) with its reader and Board timelines kept, and its count replaced - every text the
 time check reads (an Edit's or Write's added lines in a .md or .txt; a Bash command naming board.py or git commit/tag,
-or a .md/.txt with a write), once, judged by proto1a.id_ahead_refusal with each Board's state at that moment. Input:
-JSONL lines prefiltered by rg (`rg -N --no-filename '#[0-9]' -g '*.jsonl' FOLDERS | rg '"type": ?"(tool_use|toolCall)"'`)
-from Claude Code transcripts or pi sessions. Run from this folder (proto1a.py beside it), without -I.
+or a .md/.txt with a write), once, judged by id_ahead_refusal with each Board's state at that moment - proto1a's, or,
+with GUARD_DIR set to a copy of mishmeret/ (and MISHMERET_CONFIG to its project's config), the built role_guard's
+(mishmeret-verifier's LOW 1 on the plan). A Write is judged whole: the file before it is not on the record (its NOTE
+1). Input: JSONL lines prefiltered by rg (`rg -N --no-filename '#[0-9]' -g '*.jsonl' FOLDERS | rg '"type":
+?"(tool_use|toolCall)"'`) from Claude Code transcripts or pi sessions. Run from this folder (proto1a.py beside it),
+without -I.
 
-    python3 replay.py OWN_BOARD OTHER_BOARD OTHER_NAME OUT.json FILE...
+    [GUARD_DIR=<copy>/mishmeret MISHMERET_CONFIG=<config>] \
+        python3 replay.py OWN_BOARD OTHER_BOARD OTHER_NAME OUT.json FILE...
 """
 import bisect
 import json
@@ -15,7 +19,11 @@ import sys
 from datetime import datetime, timezone
 
 own_dir, other_dir, other_name, out_path, files = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
-import proto1a
+if os.environ.get("GUARD_DIR"):
+    sys.path.insert(0, os.environ["GUARD_DIR"])
+    from role_guard import id_ahead_refusal
+else:
+    from proto1a import id_ahead_refusal
 NUM = re.compile(r"(?<![\w&#])#(\d{1,6})(?![\w;])")
 CMD = re.compile(r"board\.py|git\s+(?:-C\s+\S+\s+)?(?:commit|tag)\b")
 DOC = re.compile(r"\.(?:md|txt)\b")
@@ -113,7 +121,7 @@ for f in files:
                 if name:
                     return issued(OTH, t), issued(OTH_I, t), bisect.bisect_right(OTH_C, t)
                 return issued(OWN, t), issued(OWN_I, t), bisect.bisect_right(OWN_C, t)
-            why = proto1a.id_ahead_refusal(text, state, [other_name])
+            why = id_ahead_refusal(text, state, [other_name])
             if why:
                 n = re.search(r"#(\d+)", why).group(0); i = text.find(n)
                 refused.append({"t": datetime.fromtimestamp(t, timezone.utc).isoformat()[:19], "tool": tool, "why": why,
