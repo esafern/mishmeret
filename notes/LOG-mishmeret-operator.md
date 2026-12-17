@@ -44,6 +44,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #99 A: the reviewer takes docs/board.png; a background find watches ~/Downloads, Monosnap, the Desktop.
+- #98 answered "why do you rec A? explain more clearly in detail": asked again as #100 - each list's job, what is
+  public (names, not contents; already in history), why the secrets' list stays committed, the one question (does a
+  private folder's name matter). A first try was refused [sensitive]: a body naming a secret path goes by a file.
 - #97 answered A: no tmux held; the reviewer's 12-02 questions answered when tmux servers is planned. To the builder
   and the verifier.
 
