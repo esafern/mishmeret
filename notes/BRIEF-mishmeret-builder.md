@@ -37,6 +37,11 @@ own operator (the first project's girsa-operator). A look on the Board's page is
 project's): ask it before building one. Until Mishmeret's own roles run, the first project's girsa-verifier,
 girsa-architect and girsa-operator do their parts. When one piece lands, take the next.
 
+A NEW IDEA FROM THE REVIEWER (the reviewer, 2026-12-18 01:32, for the builder as for the architect): when the reviewer
+proposes a new idea or a change of direction, interview the reviewer before writing a plan: one question at a time, up
+to about five, covering the goal, what must not change, what counts as done, and what the reviewer would cut. Stop
+when the answers stop changing the plan. Then write the plan and wait for the reviewer's OK.
+
 COMMITS: through `land.py commit` - the guard refuses a plain `git commit` here:
 `python3 .claude/land.py commit mishmeret-builder code|notes -F MSG FILES... --tests "tests/..."` (the gate runs the
 config's `python`: the main clone's `.venv/bin/python`, Mishmeret's own, pytest and playwright - README, Getting
