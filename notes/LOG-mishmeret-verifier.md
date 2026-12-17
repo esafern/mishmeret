@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V290.** 2026-12-17 - the own pin move LANDED 3a8640af..bd4a3afb as checked: patch-id d317002d269f, equal to
+  0612347's; on main, pinning f7c1d49. Seen on main before the operator's report reached the inbox.
+
 - **V289.** 2026-12-17 - #1193, Mishmeret's own pin move c37e73b -> f7c1d49 (operator-own-pin-f7c1d49 at 0612347):
   READY TO LAND (#1194, typed; notes/reviews/own-pin-f7c1d49-2026-12-17.md). The three modules equal the checked
   77d59c4; the guard and config.py unchanged, no rule 45. The case: the shim's tree is the new pin; 13 passed. Gate
