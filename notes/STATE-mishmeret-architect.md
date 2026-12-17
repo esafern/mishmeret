@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL under pi since 2026-12-17 08:42 (A29, woken by #1197). B's plan (#1221) answered:
-  script-behind-wrapper-2026-12-17.md, conditions 1-5. Scratch /tmp/arch-b (all.jsonl: private transcripts)
-  deleted at the finish; its scripts kept in notes/design/scripts-2026-12-17.md.
+- ON CALL under pi since 2026-12-17 08:42 (A29). Answered: B's plan (#1221, script-behind-wrapper-2026-12-17.md)
+  and 1a's questions (#1241, id-ahead-2026-12-17.md). Scratch /tmp/arch-b (private transcripts' extracts)
+  deleted at the finish.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -18,9 +18,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   command's output read before it is deleted, never an `rm` beside land.py; a call that needs another's result
   never in its batch (6 times in A28; once a #N logged before its send printed); `cd X || exit 1`.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
-  `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
-- Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,
-  8370090, #602), from `~/work/mishmeret-architect`, main merged first (`git merge --ff-only main`). land.py
+  `board.py send`; a tracked file changed through Edit, never `cat >>` (A17).
+- Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv),
+  from `~/work/mishmeret-architect`, main merged first (`git merge --ff-only main`). land.py
   refuses a notes landing while main is held (live at c37e73b); run it again after the release. Logs batched.
 - THE DESIGN ANSWERS IN FORCE: notes/design/, listed in the notebook's section 2.
 
@@ -32,14 +32,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   (`time cd`, the withdrawn #101) and NOTE (27 sourced `.sh`, not 1,253) sent. Conditions 1-3's piece: its plan
   comes to me once Board #102 is answered (script-behind-wrapper-2026-12-17.md).
 - mishmeret-builder, after B (#1210, #1214): Board #95 A, rule reach 1a, 7, 2, 1b (4 after a month of 7's rows;
-  5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4;
-  Board #96 A, the guard's time measured first (commands over 15 s on both records, each alone; Claude Code's and
-  pi's answer to a hook past its timeout), then a fix planned. Which goes first after B: the builder's to ask.
+  5, 6 not now; 1a' on its own count), each its own plan to me against rule-reach-2026-12-16.md conditions 1-4
+  (1a's answered, id-ahead-2026-12-17.md: Q1 no, Q2 leave it, conditions 1-3);
+  the guard's time measured (#1239, e120104): Claude Code runs a call unjudged past 15 s; 5 such on the first
+  project's record.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
-- #1178 and #1197, the own pin's moves (12-17 00:24; then to f7c1d49, the second close): the hold fix, `--for`,
-  `--waiting-on`, the brief by hook, one close per pane live. #521
-  (land.py's transient refusal, 9 times; #683, #725, #726): the builder's queue.
+- The own pin f7c1d49 (#1178, #1197): the hold fix, `--for`, `--waiting-on`, the brief by hook, one close per pane
+  live. #521 (land.py's transient refusal, 9 times): the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - LANDED: the fresh-clone lockout (the builder's M59; Board #52 A was condition 10's A; #1198). Whether the build
@@ -49,6 +49,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## The reviewer's
 
 - Board #102 (the builder's): conditions 1-3 of script-behind-wrapper-2026-12-17.md, A right after B (I recommend A).
+- Board #104 (the builder's): the guard past 15 s; A fail closed. If A, its deadline question comes to me (the
+  log's A29: length is a proxy; the deadline is the thing itself).
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 

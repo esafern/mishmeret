@@ -136,6 +136,9 @@ At start read section 1 alone; the rest by section, on demand.
   case its test runs. Mine for CD, "no wrapper runs a builtin", was checked against the wrappers alone. But an
   assignment, a redirection, `command`, `builtin` and `time` run cd in the shell itself, and the plan took the
   reason whole (script-behind-wrapper-2026-12-17.md).
+- A PARTY IS NOT A PLACE. A role's name beside a message number names the message's sender or receiver, and the
+  number is the receiver's Board's. Only the prose says which, so the name points both ways. On the record, reading
+  it caught one slip and refused one right number, and no wording rule separates the two (id-ahead-2026-12-17.md).
 
 ## 2. Questions and answers
 
@@ -466,6 +469,11 @@ At start read section 1 alone; the rest by section, on demand.
   PREFIX read as a keyword's; the class every command-start pattern; the rest in the Limits. Fold, or ask. On
   #1227 (V295): its LOW 3 widens condition 4 to STDIN_SHELL and PIPED_TO_SHELL, which have their own prefix list.
   On #1234: B kept its case; 4 and 5 taken and met (2d84600); 1-3 asked as Board #102.
+- notes/design/id-ahead-2026-12-17.md - mishmeret-builder's #1241, rule reach 1a's plan (e291e69), its two
+  questions: 1. a role's name read as its project's Board? No (a message is numbered on its receiver's Board; the
+  variant replayed: +1 true, +1 false, nothing else on either record). 2. the one read refused? Leave it (one
+  reader; the way around is one call). Conditions 1-3: one gatherer of the checked texts; the refusal names the
+  read's way around; the role-named slip a named let-through case.
 
 ## 3. The reviewer's decisions on its advice
 

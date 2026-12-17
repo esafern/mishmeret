@@ -41,6 +41,21 @@ A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
       withdrawn). Checked at 2d84600: 4 and 5 met; #102's body (read from the Board's /api/items) quotes my counts
       and cost. SENT #1235 (builder; NIT 1 `time cd` unnamed, NIT 2 the withdrawn #101 cited, a NOTE: 27 sourced
       `.sh`, not 1,253, newly read under condition 2), copy #1236 (verifier). The answer's second "## Since".
+      LANDED 7e3851e. #1234 done. Corner: waiting on the reviewer (#102).
+    * **[12:14]** #1239 (mishmeret-builder, a copy): the 15 s measure done (notes/PLAN-GUARD-TIMEOUT.md, e120104 on
+      builder-guard-timeout-measure); Claude Code runs a call unjudged past the hook's timeout; the first
+      project's 5 over 15 s, each a heredoc of 27,029-36,502 characters. Board #104 (A fail closed, recommended;
+      B 60 s; C a faster guard) read from /api/items: clear, nothing to add before the reviewer. If A, the plan's
+      question comes to me (how to stop the judging at the deadline). MEASURED for it (all.jsonl, distinct
+      commands): over 20,000 characters, 25 on the first project, 0 on Mishmeret's (max 8,215); over 27,000, 7. So
+      length is a proxy for "not judged in time" (20 of the 25 judged under 15 s): the deadline is the thing
+      itself (THE GUARD THAT TESTS A PROXY). #1239 done.
+    * **[12:18]** #1241 (mishmeret-builder, a REQUEST): rule reach 1a's plan, notes/PLAN-ID-AHEAD.md at e291e69, its
+      two questions. CPU idle 75.52% (top). MEASURED with the plan's own proto1a.py and replay.py on today's records
+      (rg -j 4 prefilter, 22 and 32 folders): as built "texts 7957 refused 25" and "texts 32701 refused 89"; the
+      role-name variant 27 and 89, its whole delta the plan's two cases (+1 true, +1 false). READ: board.py
+      `_send_out` numbers a message on its receiver's Board. WRITTEN: notes/design/id-ahead-2026-12-17.md (Q1 no,
+      Q2 leave it; conditions 1-3), the notebook's section 1 (A PARTY IS NOT A PLACE) and section 2.
 
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
