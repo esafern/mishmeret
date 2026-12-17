@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V300.** 2026-12-17 - #1256, rule reach 1a's build at 08b63e6 (on main 6e66fb9): READY TO LAND (#1263, typed;
+  copies #1264, #1265; the review's "## The build"). Gate "420 passed"; i1-i15 RED, my v1 (time check dropped) RED;
+  the built replay 25 and 89, the prototype's texts in order; the case through main() on both projects. LOW 1 rule
+  45 never runs time_refusal (rules.py LEFT_OUT), so its 0/0/0 and time say nothing of 1a; tr.py's run of
+  time_refusal over every Bash command, old against new with no Board: 0/0/0 both. LOW 2 against today's Boards, 1
+  and 50 texts falsely refused (the first project's items #112-#120 beside "Mishmeret"; a message as "Board #495"),
+  none since 11-13; the at-moment replay blind (Mishmeret past 200 messages only 12-09). My plan review's "never
+  within 20" and "rule 45 covers its Bash side" were wrong.
+
+- **V299.** 2026-12-17 - B LANDED e17e606..6e66fb9 as checked: 13 patch-ids equal in order to 7e3851e..00df74c's;
+  6e66fb9 the builder's state alone; code paths equal to 00df74c's. bp/ and bb/ deleted (the extracts and tdecide
+  moved to ia/ first).
+
 - **V298.** 2026-12-17 - #1251, B's fix round at 00df74c (one commit on 43f3b58; role_guard.py unchanged): READY TO
   LAND (#1252, typed; copies #1253, #1254). Gate "417 passed"; s1-s7 RED, s7 alone RED at tests/test_guard.py:4492
   (the `nohup ls *.sh` line); NITs 2-3 taken. No new finding.
