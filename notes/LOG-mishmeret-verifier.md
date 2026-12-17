@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V296.** 2026-12-17 - #1240, rule reach 1a's plan (e291e69; its revision 387f7f8 on the architect's #1242, the
+  plan alone): READY ONCE REVISED (#1245, typed; copies #1246, #1247; notes/reviews/id-ahead-2026-12-17.md). The
+  replay re-run: 25 and 89 texts refused, each read, one false (a grep). The Board read re-run: 0.06-0.08 s. Q1 no,
+  Q2 leave it, as the architect. LOW 1 the Edits and Writes measured only on the prototype (the built function to
+  take the Boards' state); NIT 1 the first name, not the nearest; NOTE 1 a Write judged whole in the replay.
+
 - **V295.** 2026-12-17 - #1220, B's plan (f2aa1c3, the same at 65cb150; head b156436): READY ONCE REVISED (#1225,
   typed; copies #1226 operator, #1227 architect; notes/reviews/script-behind-wrapper-2026-12-17.md). The case, the
   record (64 and 1,522 triples), the prototype (27 of 27) and its rule 45 (0, and the same 5) re-run. MEDIUM 1: CD's
