@@ -73,6 +73,21 @@ the Board's and the calendar's title tests where they are.
   move's own commit, never before (its operator's): an older pin's config.py refuses the unknown key, and with it
   every tool call (the verifier's NOTE 1; push-and-pin step 3).
 
+## The build
+
+BUILT 3655fa7, as items 1-5. Two places the plan left open: the private-server checks are a helper the V144 test
+calls on its own server, under its skip - a new test's own `pytest.skip` was refused by the lane check, which takes
+an added skip only on the reviewer's words; and three of the four alerts are held by a source check (every alert
+title in agents.sh, agents-morning.sh and agents-lib.sh names $MM_NICKNAME, four of them), since no test reaches
+them; the night run's is run (tests/test_sessions.py, its osascript capture: each alert shown titled "Ex: the night
+run"). MUTATIONS (notes/window-title/mutations.json, guard-measure's mutate.py on copies; the selection `-k "nickname
+or each_terminal_step or first_pane or every_alerts_title or answered_by_a_notice"` over tests/test_config.py,
+test_board.py, test_expiring.py, test_term.py, test_sessions.py): the baseline passed, 18 rows, each RED. The `-g`
+rows (t2, t3) are RED on the private server's test alone too, and a1 on the night run's alone. The suite at 3655fa7:
+"1 failed, 414 passed" - the drill's manifest did not name the new file; 9fbd85c adds its entry (`--because "Board #80
+A"`), and the drill run on it alone from a frozen clone of 9fbd85c: "rows 18: RED 18, GREEN 0, apart 0". The suite at
+9fbd85c: "415 passed in 331.43s".
+
 ## The review
 
 mishmeret-verifier's #1217 on 55a8001: READY ONCE REVISED (notes/reviews/window-title-2026-12-17.md). Its two
