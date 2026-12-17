@@ -4,14 +4,24 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V309.** 2026-12-18 - #1300, the operator's f20fca4 (guard-measure's self-check in the drill, Board #107 A, my LOW
+  2 on beabc29; #1299's LOW 1 and NIT 1): READY TO LAND (#1301, typed). Gate "421 passed"; the manifest entry out RED
+  (naming the file), the pathspec out too green; the sweep 46 of 46; the drill --only "RED 21"; the case run (RULES
+  rewrapped, committed in a copy): "apart 1 ... not found once (found 0)", "RED -> APART". LOW 1 step 5 sends a stale
+  self-check row to overrides.json, leaving self-check.json stale; NIT 1 rules.py:10's 3 and 118 on another base;
+  NOTE 1 shipped skills' self-checks unlisted (none exist). The operator's FOUND true (land.py keeps the last
+  --tests; one case on the record, f20fca4's own). 18ee5b8 LANDED as checked (a5bc907, patch-id ae98a56a). My slip:
+  the --tests probe first named the builder's role for land.py, against R29 (commit() stubbed, nothing ran); re-run
+  as this role, and that run is the one cited.
+
 - **V308.** 2026-12-17 - #1298, the operator's round on my #1286 at 18ee5b8 (LOW 1's words; rules.py's comment and
-  SKILL.md, the syntax tree unchanged): READY TO LAND (#1299, typed). Gate "421 passed"; self-check 21 RED (by the config's
-  python: python3 has no pytest, BASELINE EXIT 1 first). LOW 1 (round): the new clause "a time ahead of the clock it
-  never refuses in a replay" false - decide.py refuses a constructed command dated today with a later time
-  [time-ahead]; 3 and 118 recorded commands were ahead when written (ahead.py), 0 and 0 at 22:46. NIT 1 the counts
-  undated, NIT 2 the message's "since beabc29" (since 51bd82b). beabc29 LANDED as checked (patch-id 7d60a6c0 =
-  89dc4ff); the stale self-check row's ESCAPES row written. My slip: a background wait on a `pgrep -f` pattern, against
-  R21 - it matched its own shell; stopped (TaskStop), the gate's own notice waited on instead.
+  SKILL.md, the syntax tree unchanged): READY TO LAND (#1299, typed). Gate "421 passed"; self-check 21 RED (by the
+  config's python: python3 has no pytest, BASELINE EXIT 1 first). LOW 1 (round): the new clause "a time ahead of
+  the clock it never refuses in a replay" false - decide.py refuses a constructed command dated today with a later
+  time [time-ahead]; 3 and 118 recorded commands were ahead when written (ahead.py), 0 and 0 at 22:46. NIT 1 the
+  counts undated, NIT 2 the message's "since beabc29" (since 51bd82b). beabc29 LANDED as checked (patch-id 7d60a6c0
+  = 89dc4ff); the stale self-check row's ESCAPES row written. My slip: a background wait on a `pgrep -f` pattern,
+  against R21 - it matched its own shell; stopped (TaskStop), the gate's own notice waited on instead.
 
 - **V307.** 2026-12-17 - the evening finish. Inbox 0 open; no background task. beabc29 not landed, the architect's
   #104 Q1-2 not answered: notes/reviews/guard-timeout-2026-12-17.md stays untracked (R57). The probes later checks
