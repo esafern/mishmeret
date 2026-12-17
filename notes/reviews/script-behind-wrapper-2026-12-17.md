@@ -132,5 +132,11 @@ though env's cd moves nothing.
   passes; otherwise conditions 2-3 become a piece of their own. The reviewer chooses, and the builder asks with the
   revision. Nothing here disputes it.
 
+Its "## Since" (af17c20; #1230, copy #1231), on this review, reads LOW 3 into condition 4 and calls the remedies for
+MEDIUM 1 and LOW 2 different: fold, against name and ask. They differ only in what each recommends. MEDIUM 1 offered
+folding in with rule 45 on the whole records, and condition 3's reading, a keyword's cd judged at both places, is
+the one MEDIUM 1 called right. This role has no objection to folding conditions 1-5 into B, and the choice stays the
+reviewer's.
+
 The verdict stands: READY ONCE REVISED. The revision answers both documents, and its build is checked once against
 them.
