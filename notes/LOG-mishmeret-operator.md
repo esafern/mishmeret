@@ -28,6 +28,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   The tmux_conf leaves set-titles off. Set by hand per session: set-titles on, set-titles-string Mishmeret / Girsa /
   Norm. #1202 corrects #1201 (the title, not the window; Norm's config project is the repository's long name - a
   display name to ask). Girsa told #7822; Norm not told (no channel from here).
+- norm-operator's finding, pasted by the reviewer: setup_project.py's AGENT template writes no initialPrompt, so a
+  setup-made project's roles never read their briefs. Checked on 49d77be (0 in setup_project.py; agents.sh:136 relies
+  on it). To the builder #1203, turn not set (beside #107/#111/#123). Norm's reply: via the reviewer's clipboard.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
