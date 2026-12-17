@@ -132,6 +132,10 @@ At start read section 1 alone; the rest by section, on demand.
   once. A number written before its send is a time written ahead of the clock: 117 such writes on the two records,
   one false. What no code can read (a claim without its source read) stays a sentence, counted
   (rule-reach-2026-12-16.md).
+- AN EXCEPTION'S REASON IS PROBED, NOT ARGUED. In a list of what need not follow a rule, each entry's reason is a
+  case its test runs. Mine for CD, "no wrapper runs a builtin", was checked against the wrappers alone. But an
+  assignment, a redirection, `command`, `builtin` and `time` run cd in the shell itself, and the plan took the
+  reason whole (script-behind-wrapper-2026-12-17.md).
 
 ## 2. Questions and answers
 
@@ -455,6 +459,11 @@ At start read section 1 alone; the rest by section, on demand.
   its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
   the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the
   early refusal is a subset of the gate's.
+- notes/design/script-behind-wrapper-2026-12-17.md - mishmeret-builder's #1221 (a copy), does B's plan (f2aa1c3)
+  meet check-wrapper-hole condition 2? Not wholly, and the miss is mine: CD and KEYWORD_CD read no prefix, so a
+  builder's `X=1 cd <main> && git reset --hard` passes (0 on both records). Conditions 1-5: one pattern for the
+  script a command runs; its word read as the shell gives it (a quoted path, 194 commands; `source`); a cd behind
+  PREFIX read as a keyword's; the class every command-start pattern; the rest in the Limits. Fold, or ask.
 
 ## 3. The reviewer's decisions on its advice
 

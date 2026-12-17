@@ -3,6 +3,29 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
+    * **[08:42]** Started under pi by the watch (MISHMERET_WOKEN "message #1197"); the role read from
+      `$MISHMERET_ROLE`. #1197: the own pin c37e73b -> f7c1d49 (the second close), no answer needed; done. This
+      worktree fast-forwarded to main 4213100.
+    * **[08:43]** #1198 (mishmeret-operator): my state's "condition 10 blocks that build" was stale. Checked: Board
+      #52 ("answered: A - Build as planned") asked condition 10's own question; notes/LOG.md:141 is the builder's
+      M59; `git branch --merged main` lists builder-fresh-clone-lockout. The state's two lines fixed; done.
+    * **[09:17]** #1210 (Board #95 A, "That order, starting after B") and #1214 (Board #96 A, "Measure first, after
+      B"), copies: nothing asked of me; the state's lines moved from the reviewer's to the builder's; both done.
+    * **[10:13]** #1221 (mishmeret-builder, a copy of #1220): B's plan, notes/PLAN-SCRIPT-BEHIND-WRAPPER.md at
+      f2aa1c3, against my condition 2. MEASURED on a `git archive` copy of f8bd316 (probe with a script-body read;
+      bash 3.2.57; one extract.py run, 284,249 triples): the case holds; the plan's need-not reason for CD is mine
+      and false (`X=1 cd`, `command cd`, `builtin cd`, `time cd`, `2>/dev/null cd`, `X=1 pushd` let a builder's
+      `git reset --hard` run in the main tree; 0 on both records); a quoted script path (194 commands) and a
+      sourced script (1,253 first-project commands, 27 a `.sh`) unread by SCRIPT or TMUX_SCRIPT. A count with
+      PREFIX-built patterns timed out at 900 s (10:41); its process checked gone; simpler patterns took a minute.
+    * WRITTEN: notes/design/script-behind-wrapper-2026-12-17.md (conditions 1-5; fold, or the builder asks),
+      notes/design/scripts-2026-12-17.md (the probe and counts, whole), the notebook's section 1 (AN EXCEPTION'S
+      REASON IS PROBED, NOT ARGUED) and section 2. At the merge before the commit, 2513200's subject showed the
+      verifier's MEDIUM 1 is my A; its review not read.
+    * SLIP: `sed -i ''` on a scratch file (/tmp/arch-b/probe2.py), against the brief's "a file is changed through
+      the Edit tool"; the scratch only, no tracked file.
+
 A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
       `$MISHMERET_ROLE`. #969, a copy of the builder's request to the verifier: the check wrapper's hole built,
