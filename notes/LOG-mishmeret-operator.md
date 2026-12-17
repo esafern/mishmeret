@@ -51,6 +51,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pinned 89dc4ff. The reviewer: "push" - scan PASS (54 paths), secret name 0; PUSHED 82f6e6f..89dc4ff; ls-remote
   89dc4ff. Girsa told #7931. LOW 1's words: 18ee5b8 on operator-measure-words, to the verifier #1298. LOW 2: ask its
   turn. Copies #1289, #1292 done; MEDIUM 2 in #1289 is a hole on main (an assignment, newline, tmux kill-server).
+- LOW 2's turn asked as #107 (A: now, mine, recommended). #1299 V READY TO LAND on 18ee5b8 (gate 421, 21/21 RED,
+  ast equal), with LOW 1 (rules.py:10 says a time ahead is never refused in a replay - false, [time-ahead]: 3 and 118
+  on the day) and NITs 1-2; LOW 1 and NIT 1 to go with #107's piece, as the verifier suggests. LANDED
+  debda5d..a5bc907 (gates 421/421); pinned a5bc907; worktree and branch removed.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
