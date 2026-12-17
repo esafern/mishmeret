@@ -5,9 +5,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V311 are on main, but for notes/reviews/guard-timeout-2026-12-17.md (#104's plan,
-  V305): untracked in the worktree until the architect's Q1-2 answer (#1285) is folded in after it (R57). It lands
-  them itself, with `land.py land mishmeret-verifier notes` from its worktree `~/work/mishmeret-verifier`.
+- This role's notes through V312 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+  from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
   guard-measure's time check (89dc4ff, V308: the stale self-check row's).
@@ -29,11 +28,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. The --tests build READY TO LAND at 0c24b06 (V311, #1309): its landing confirmed by patch-id; its item 4 (land.py's
    other single-value options) owed, the reviewer's when its turn comes. #103's plan READY ONCE REVISED
    at bad6649 (V304; the architect's 9bb1698 folded in, V306; revised 9a53978, #1296) and #104's at 8bfe275 (V305;
-   revised 538a823, #1295). #103's build re-runs keep's sc/ (lost.py, nlcount.py, count.py, probes), with a body
-   refused only by its folder; #104's, keep's gt/ (writetime.py, dlprobe.py); each on fresh extracts, rule 45
-   whole, timed. Rule reach 7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once
-   against the review, the architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin
-   move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
+   the architect's 1-7, #1308, folded in, V312; revised 533518d, #1311). #103's build re-runs keep's sc/ (lost.py,
+   nlcount.py, count.py, probes), with a body refused only by its folder; #104's, keep's gt/ (writetime.py,
+   dlprobe.py, morning.py) and the architect's 1-7; each on fresh extracts, rule 45 whole, timed. Rule reach 7's
+   plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the
+   architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past f7c1d49 is
+   girsa-operator's; the status-report adds' NOTE 1 the builder's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder: NOTE 3 (the guard past the hook's 15 s, #1032, #1035) - Board #96 A: measured first, after B,
