@@ -44,6 +44,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. The reviewer in the builder's pane (09:02): a config `nickname` (Norm), the window "<nickname> (tmux)", the
   title bar the full project name; the builder plans it before B. Norm's config then needs "nickname": "Norm".
   Norm's live title set again by hand to its config's project, sefaria-citation-normalizer.
+- #1218 V copy: the window-title plan READY ONCE REVISED (LOW 1-3). For Norm's notice at the landing (NOTE 1): its
+  "nickname" goes in its pin move's own commit - an older pin refuses every call on the unknown key.
 - #99 A: the reviewer takes docs/board.png; a background find watches ~/Downloads, Monosnap, the Desktop.
 - #98 answered "why do you rec A? explain more clearly in detail": asked again as #100 - each list's job, what is
   public (names, not contents; already in history), why the secrets' list stays committed, the one question (does a
