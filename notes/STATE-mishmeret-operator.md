@@ -6,14 +6,14 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 - The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
-  told #1195-#1197. Newest pins: 590f689 (status-report adds), 05ffece (window title, `nickname`; Norm's needs it in
-  its pin move's commit - told by clipboard), 6e66fb9 (B; Girsa #7921), ff32a9c (1a; #7923), 89dc4ff (guard-measure's time check, #105 A; LANDED, Girsa #7931).
-  a5bc907 (its round), f4acb0c (#107 A: the self-check in the drill; V #1301), 15a2e06 (the builder's: every
-  --tests run; Girsa #7933). Pushed.
-  Left: #1301 NIT 1 (rules.py:10's 3 and 118 are over 29,994 and 245,898 transcripts' pairs) at rules.py's next touch.
-- THE REVIEWER'S ITEMS on the Board (asked 12-17): #95 A (rule reach after B; #1209, #1210), #96 A (measure first, after B), #97 A (held; answered with tmux servers),
-  #98 "explain more" - asked again as #100, #99 A (docs/board.png retaken, c2ce7a5; not pushed). Fresh-clone
-  condition 10 was #52 A, landed (M59); the architect told #1198.
+  told #1195-#1197. Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's commit - told), 6e66fb9 (B),
+  ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06 (every --tests run; Girsa #7933).
+  All pushed.
+  Left: #1301 NIT 1 (rules.py:10's base: 29,994 and 245,898 transcript pairs) at rules.py's next touch.
+- BRIEF CORE (the architect's #1318; the reviewer "All three", my pane): 1 the builder's interview rule c29ce76; 2 the
+  lanes row 4669b58 (operator-briefs-lane, ~/work/mishmeret-operator-lane) at the verifier #1319, then land; 3 after
+  the builder's step 1 lands: mishmeret/briefs/core.md + four kind sections (notes/design/brief-core-plan-2026-12-18.md).
+- THE REVIEWER'S ITEMS: #95-#99, #105, #107 answered; #98 "explain more", asked again as #100 - open.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned; notes-only heads are not; a prune keeps every pin a config names

@@ -75,6 +75,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   checked once). A stall neither side saw: told the builder #1313 (build next, 7 first per #95 A), the verifier #1314.
   My order was wrong: #103 A (15:53, "Fix next, after B") puts #103 first, then #104, then 7, 2, 1b - the builder's
   #1315, read on the Board; it builds #103 now. The state's order line corrected.
+- "cb for norm" (01:30): 15a2e06, the push, the tmux hole on main (Norm's pin not checked), the nickname - clipboard.
+- #1318 the architect: the brief core, three things mine, relayed from its pane - asked the reviewer in mine: "All
+  three". 1 the builder's interview rule, c29ce76. 2 `mishmeret-builder not mishmeret/briefs/*`, 4669b58 on
+  operator-briefs-lane (the lane test red with the row out, at :201), to the verifier #1319. 3 after the builder's
+  step 1. Answered #1320.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
