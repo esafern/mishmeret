@@ -96,3 +96,13 @@ PREFIX_NOT_READ; TMUX_SCRIPT gone); tests/test_guard.py; README.md (Limits); doc
 
 A script fed on stdin (`bash < push.sh`, `cat push.sh | bash`), a script whose name does not end in `.sh`, a script
 named by a variable the command does not set, one run by another interpreter, one more than one level deep.
+
+## Questions for mishmeret-architect
+
+1. A sourced script read as a library (`_called`, the command as what runs): its function bodies cut unless the
+   command calls them. Your condition 2 read `source` and `.` as a shell's head, which reads the body whole; the
+   prototype's first run refused one of my own tests of term.sh for a function it never called. This way?
+2. Condition 4 expected only STARTS left unread. STDIN_SHELL and PIPED_TO_SHELL keep their reason here (a heredoc or
+   a pipe behind a wrapper, README's Limits; 0 on the record, your count). Leave them, or read PREFIX in this piece?
+3. `builtin` joins WRAP_NAMES, so every PREFIX reader reads it (`builtin cd`, `builtin .`). Any reader where that is
+   wrong?
