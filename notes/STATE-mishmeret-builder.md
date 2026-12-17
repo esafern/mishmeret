@@ -2,7 +2,7 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main b827844)
+## Built, on main (main 05ffece)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
@@ -18,12 +18,11 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - The second close, LANDED 1d3f95a..f7c1d49 (#1180; #1186, Girsa #7801). Open: #1180 NIT 1 (close_file admits
   "." and ".."; a failed replace leaves its .part) and NOTE 1 (the test stub's send-keys lines interleave).
 - The status-report adds, LANDED 00afffa0..590f6894 (#1206). Open: NOTE 1 (name /api/board).
+- The window's title and a `nickname`, LANDED caad2e23..05ffece2 (#1222; #1224: Norm's nickname at its pin move).
 
 ## In flight
 
-- The window's title and a `nickname` (#1201-#1205): built 3655fa7, 9fbd85c on `builder-window-title` (head
-  25e2e90), at the verifier (#1219).
-- B (#938): plan f2aa1c3 on `builder-script-wrapper` at the verifier (#1220), a copy to the architect (#1221).
+- B (#938): plan 65cb150 (f2aa1c3 rebased) on `builder-script-wrapper` at the verifier (#1220); the architect #1221.
 
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
@@ -34,7 +33,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The window piece; B; the 15 s measure (#1212, #96 A: count >15 s commands, a hook's timeout's effect); rule
+0. B; the 15 s measure (#1212, #96 A: count >15 s commands, a hook's timeout's effect); rule
    reach (#1209, #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b, each its own plan to the architect
    and verifier (4 after a month of 7's rows); the second sessions; the action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
