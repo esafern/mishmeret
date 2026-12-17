@@ -2,22 +2,21 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-17, O14; every role finished for the Mac's restart, the reviewer 00:57)
+## Now (2026-12-17, O15, after the Mac's restart)
 
-- AFTER THE RESTART: the watch is disabled at login (girsa-operator, on the reviewer's word): back on with `launchctl
-  enable gui/501/com.mishmeret.agents-watch`, then `launchctl bootstrap gui/501 ~/Library/LaunchAgents/<label>.plist`
-  - only on the reviewer's word. Unpushed: f7c1d49 and notes since 52a48af.
-
-- MISHMERET'S OWN PIN is c37e73b (5df8d57, the reviewer 12-16 23:48); the server ran it (pid 59362, gone at the
-  restart: start it again, `python3 .claude/board/board_server.py --detach`).
+- The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
+- OWN PIN MOVE c37e73b -> f7c1d49 (the reviewer's A, 08:11): 0612347 on operator-own-pin-f7c1d49
+  (~/work/mishmeret-operator-pin; --tools rc 0; test_config 49 passed); the verifier asked #1193. On READY TO LAND:
+  land, restart the server, tell the roles and Girsa, remove the worktree and branch.
+- MISHMERET'S OWN PIN is c37e73b until then; the server started on it after the restart (pid 79466).
+- Status report: the Board's Q&A #6.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest f7c1d49 second close, c37e73b brief hook, bd5010e names check);
   notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
-- origin main 52a48af (pushed on the reviewer's word, 12-17 00:42; 53 commits; scan PASS with the pytest hook
-  accepted; read back). Every pin up to 5df8d57 is pushed. The push scan's secret-name file lived in the scratchpad
-  (gone at the 12-17 restart): rebuild it there from the first project's own secret list, never in a repo. Before writing that a push makes something public, grep origin for it.
-- Girsa pins 5f8c0e4 (read 12-16 16:28); it moves to 7f8e6c8 on 12-17 (its #460 A; our push done).
+- origin main 2629cc5 (pushed on the reviewer's A, 12-17 08:11; 21 commits; scan PASS, secret name 0; read back).
+  The secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo. Before writing that a push makes something public, grep origin for it.
+- Girsa pins 5f8c0e4 (every tree, read 12-17 08:12); a move to 7f8e6c8 was planned (its #460 A).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
   Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
 
@@ -33,11 +32,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   in the pinned code: the reviewer's A (#56, 12-14), to the architect #382 and the builder #383; turn not set. Its FOUND file names: mine removed (O14), the builder's #359, the verifier's #358.
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
-- Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
+- Branches: not merged builder-audit-b, builder-job-slots, builder-tmux-servers, builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
 - BUILDER'S ORDER (the brief hook and the second close landed): the status-report skill's three lines (#1175);
-  script hole; second sessions; journal. f7c1d49 not pushed.
+  script hole; second sessions; journal.
 - COMPACTION (the reviewer, 12-16 21:25): the brief handed back by hook (the architect's 3') - to the builder #1059.
   The rest of the rule-reach order (1a, 7, 2, 1b, 4; #997) and the guard past the hook's 15 s (V NOTE 3, #1033)
   wait on the reviewer, not yet on the Board.

@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O15. The fifteenth session, 2026-12-17 from 07:58 (the hooks' "Now:"), after the Mac's restart
+
+- START: inbox 0 open; main 21 past origin 52a48af (not fetched); the Board server down: started (pid 79466, page
+  200). The watch read "disabled" (launchctl print-disabled).
+- Scan of 52a48af..2629cc5 with its messages: PASS, 23 paths; the first project's secret file name 0 in the range.
+  Asked #93 (push and the own pin, A recommended) and #94 (the watch on). The reviewer answered "a" in my pane;
+  asked which, "A on both" (08:11); both withdrawn naming the pane answer.
+- Fetched; PUSHED 52a48af..2629cc5 by the full sha; ls-remote reads 2629cc5. `launchctl enable` the watch (still
+  loaded; no bootstrap): "enabled", runs 2, last exit 0; it started Girsa's roles. Girsa told #7811.
+- The reviewer: "status report" - the Board's Q&A #6 (status-report skill).
+- Own pin move: 0612347 on operator-own-pin-f7c1d49 (~/work/mishmeret-operator-pin); --tools rc 0; a code commit
+  on a branch needs `--tests` (tests/test_config.py, 49 passed). To the verifier #1193.
+
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
 - START: inbox 0 open; main 7 past origin e75143f (not fetched). The architect's pi still runs from my scratch
