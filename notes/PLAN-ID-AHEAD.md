@@ -21,12 +21,16 @@ Board past 200 messages), Mishmeret 28 numbers (the architect: 26, the record ha
    `checked_texts(tool, tool_input, cwd, read)`, that yields each text the time check reads - an Edit's or Write's
    added lines, a Bash command, each message file it names - and `time_refusal` runs both checks on each:
    `future_time_refusal(text) or id_ahead_refusal(text)`. What it reads is unchanged.
-1. `id_ahead_refusal(text)` in role_guard.py, on each text the gatherer yields - the time check's own reader, not a
-   second one (condition 1). For each `#N` (numbers.py's pattern:
-   `(?<![\w&#])#(\d{1,6})(?![\w;])`):
+1. `id_ahead_refusal(text, state=None)` in role_guard.py, on each text the gatherer yields - the time check's own
+   reader, not a second one (condition 1). `state(name)` gives a Board's (last message, last item, messages), `name`
+   None for this project's; its default reads the Boards live (below). THE BUILD'S REPLAY CALLS THE BUILT FUNCTION
+   with each Board's state at each write's moment, as proto1a's (the verifier's LOW 1: decide.py judges Bash alone,
+   and Edits and Writes are 15 of Mishmeret's 25 refusals and 55 of the first project's 89). For each `#N`
+   (numbers.py's pattern: `(?<![\w&#])#(\d{1,6})(?![\w;])`):
    - ITS BOARD: this project's, unless a name in the config's `projects` stands as a word in the 60 characters
      before it - not inside a path (`.mishmeret/board.py`) nor a role's name (`girsa-builder`): then that project's,
-     read through `config.other_project(name)["board_dir"]`.
+     read through `config.other_project(name)["board_dir"]`. Of two names there, THE NEAREST to the number (the
+     verifier's NIT 1; the prototype took the config's first - moot with one other project, pinned by a test).
    - ITEM OR MESSAGE: an item when `Board`, `item`, `decision` or `question` ends the text before it; else a message.
    - REFUSED when its Board has more than FLOOR (200) messages, and N is above the last item (an item) or above both
      the last message and the last item (a message) by 1 to WINDOW (20). Further ahead is no id of that Board: a
@@ -62,6 +66,9 @@ The replay of the prototype, every text the time check reads on both records:
 - ONE FALSE REFUSAL LEFT: the first project's - a read naming board.py, `board.py list | grep -E ...; grep -n
   '...#2806...' <a status file>`. The time check reads every command naming board.py (the architect's "one a read").
 - THE COST: one parse of each Board a checked text's `#N` names (0.01 to 0.07 s on today's records).
+- A WRITE WHOLE (the verifier's NOTE 1): time_refusal judges a Write by the lines the file did not already hold; the
+  replay has no file before the write, so it judges a Write whole - 2 of Mishmeret's refusals and 10 of the first
+  project's are Writes, a ceiling for those. The build's replay says the same of its count.
 
 ## Files
 
@@ -75,6 +82,7 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
 - Another project's prefixed number judged against that Board (`Girsa #N`, `Girsa's #N`); `.girsa/board.py #N` and
   `girsa-builder #N` judged against this project's.
 - An item word against items: `Board #N` ahead of the last item refused, the same N as a message let through.
+- Two projects' names before one number: the nearest names its Board (two other projects in the test's config).
 - Each place the time check reads: an Edit's added lines (an old line kept is not judged), a Write, a Bash
   `board.py status --now`, a `--text-file`, a `git commit -F`. The architect's condition 1: an Edit, a `board.py
   send --text-file` and a `git commit -F`, each holding a future time and an id ahead - both checks see each (each
@@ -83,7 +91,8 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
   the rule's known miss (condition 3).
 - No Board configured (`board_dir` absent), or another project's unreadable: nothing refused, no fault.
 - Each rule red with it taken out (guard-measure's mutate.py); rule 45 on both records whole (decide.py judges Bash
-  only: its count is checked against the replay's Bash refusals at the build).
+  only: its count is checked against the replay's Bash refusals at the build); the replay (notes/id-ahead/replay.py,
+  moved to call role_guard.id_ahead_refusal with its `state`) on both records, its count against the prototype's.
 
 ## What it still cannot read
 
@@ -106,3 +115,12 @@ A Board of 200 messages or fewer. A read that names board.py is judged as a writ
    names the way around (design 2).
 Its re-run with notes/id-ahead/ on today's records: "texts 7957 refused 25", "texts 32701 refused 89". Its condition
 1's `_other_projects()`: met by `config.other_project(name)`, which that function itself calls.
+
+## The review
+
+mishmeret-verifier's #1245 on e291e69 and 387f7f8: READY ONCE REVISED (notes/reviews/id-ahead-2026-12-17.md). Its
+re-run on an archive of e291e69: "texts 7957 refused 25", "texts 32571 refused 89", each refusal read - the class but
+the one read; two of Mishmeret's (`Girsa #7111`, `Girsa #7136`) wrong guesses, issued 6 and 10 minutes later between
+the first project's own roles. The cost re-run holds (0.062 to 0.078 s). Q1 and Q2 as the architect's. Each taken:
+LOW 1 in design 1 and Tests (the built function takes `state`; the build's replay calls it); NIT 1 in design 1 and
+Tests (the nearest name); NOTE 1 in Measure (a Write judged whole, 2 and 10 of the refusals).
