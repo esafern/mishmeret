@@ -21,8 +21,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- The window's title and name, a `nickname` (#1201-#1205; the reviewer in my pane 09:02): plan 55a8001 on
-  `builder-window-title` at the verifier (#1211); prototype in the plan.
+- The window's title and name, a `nickname` (#1201-#1205; the reviewer, my pane 09:02): plan 55a8001 on
+  `builder-window-title` at the verifier (#1211).
 - B (#938): plan drafted (the case: 64 and 1,517 commands); rule 45 on the first project's waits for the CPU.
 
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
@@ -34,10 +34,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The window piece; B; the second sessions; the action journal's PLAN (#445, #948). Rule reach waits.
-   #1203 setup's agent file has no initialPrompt and #1204 the check shim in .mishmeret/: turn not set.
-   Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
-   NOT TO BUILD: the verdict's patch-id without context (#824).
+0. The window piece; B; rule reach (#1209, Board #95 A; notes/design/rule-reach-2026-12-16.md) 1a, 7, 2, 1b,
+   each its own plan to the architect and verifier (4 after a month of 7's rows); the second
+   sessions; the action journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
+   Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
    project_dir too). #924 land.py commit and a non-ASCII name (`-z`; :339, :636, :685, :802). #949 demo.py:92's
    SYSTEMROOT; :253's input(). #998/#1005: the pin's home named old in config.py:8, :173, role_guard.py:64,
@@ -55,7 +55,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- B's draft and extracts in this session's scratchpad (lost at a restart).
+- B's draft in this session's scratchpad.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
