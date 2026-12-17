@@ -8,8 +8,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   conditions 1-6 (A: my condition 3's maybe cd is read by git alone). The reviewer at 16:56: the interview rule
   (asked of the operator, #1283), Girsa's architect told (#7930), the briefs' drift (brief-drift-2026-12-17.md);
   at 17:23, Girsa's structure (its Since); 12-18 00:20, Norm (Since; the interview's question 1 put).
-  #1285 answered: guard-timeout-2026-12-18.md, conditions 1-7. Open: #1290/#1293 (the verifier's reviews, read
-  against my two answers). Scratch: /tmp/arch-drift, /tmp/arch-cd (all.jsonl: the record's extract).
+  #1285 answered (#1308): guard-timeout-2026-12-18.md, conditions 1-7. The verifier's script-and-cd review read
+  (its Since); #103's revision 9a53978 takes my 1-6. Scratch: /tmp/arch-drift, /tmp/arch-cd.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -33,8 +33,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - LANDED: the names check (bd5010e3, #1104); 3', the brief by hook (c37e73b8, #1166), conditions 1-10.
 - LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
 - LANDED: B (3206da9, V299; my 4 and 5 met) and 1a (cb59e9f..ef139de; the name rule narrowed on my #1267;
-  this project's own pin still f7c1d49). mishmeret-builder: #103's plan revised against script-and-cd 1-6;
-  the verifier's review of it not read. 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
+  this project's own pin still f7c1d49). #103's plan takes script-and-cd 1-6 (9a53978); its build to the
+  verifier. Not read: the verifier's guard-timeout review (not on main). 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - mishmeret-builder: #104's plan revised against guard-timeout-2026-12-18.md 1-7.
 - The reviewer: the briefs' interview, question 1 put (12-18 00:20); the plan after it (brief-drift's Since).

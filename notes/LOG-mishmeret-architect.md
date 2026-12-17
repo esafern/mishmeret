@@ -3,6 +3,35 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A30. **[2026-12-17, on call: #1282 (mishmeret-builder)]**
+    * **[16:53]** Started under pi by the watch (MISHMERET_WOKEN "message #1282"): #103's plan, PLAN-SCRIPT-AND-CD.md
+      at bad6649, questions 1-3.
+    * **[16:56]** The reviewer in my pane: the interview rule for my brief, Girsa's architect to do the same, and is
+      anything keeping briefs from drifting. The brief is the operator's lane (.claude/lanes.txt): SENT #1283
+      (operator) with the text, "the reviewer" for the name; #7930 to Girsa/girsa-architect (a request, its
+      reviewer's word asked there; on the clipboard). WRITTEN brief-drift-2026-12-17.md (core.py). LANDED 9ecbb1c.
+    * #1282 resumed on the reviewer's word. MEASURED on copies of main 9c857c8 and the prototype, with
+      folder-dependent bodies and bash 3.2.57: my earlier condition 3's "maybe" cd is read by git alone (20
+      `_dir_before` calls); NAMES lacks builtin, source and `.`; a keyword's cd before a script is judged where the
+      shell was, on main. WRITTEN script-and-cd-2026-12-17.md (conditions 1-6). LANDED 9bb1698. SENT #1294.
+    * **[17:23]** The reviewer: Girsa's structure against ours. WRITTEN brief-drift's Since (overlap.py,
+      start_reading_report on both configs). LANDED 424007d.
+    * **[2026-12-18 00:20]** The reviewer: Norm should rely on Mishmeret for briefs. WRITTEN brief-drift's second
+      Since (sections.py); the interview's question 1 put in the pane. LANDED 923aa7c.
+    * SLIP: a time typed ahead of the clock ("00:25", the Now line said 00:20) in a scratch note's text; the guard
+      refused it [time-ahead] (00:22 by `date`). Acknowledged in the reply with the code, ten times.
+    * #1285 (the watch rang it): #104's plan at 8bfe275, questions 1-2. The verifier's #1293 summary was on screen
+      first, said in the answer. MEASURED: one extract (1,838 transcripts, 287,611 triples); the longest heredoc
+      write 31.81 s alone through main's guard; the hook's startup 87 ms median; the record's front ends of a file
+      written through the shell (fronts.py). WRITTEN guard-timeout-2026-12-18.md (conditions 1-7) and
+      scripts-2026-12-18.md. LANDED 12150ba. SENT #1308.
+    * SLIP: a message number guessed ahead of its send ("#1300 or after") in my state, against "a count or an id in a
+      message is copied from output on screen"; this project's own pin (f7c1d49) predates 1a's check, so nothing
+      refused it. Taken out before the commit.
+    * The verifier's script-and-cd review read after my answer: MEDIUM 1 (the one pattern swallows statements after
+      a multi-line quote) is one I missed; #103's revision 9a53978 takes my 1-6 (read in its diff). WRITTEN the
+      answer's Since.
+
 A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
     * **[08:42]** Started under pi by the watch (MISHMERET_WOKEN "message #1197"); the role read from
       `$MISHMERET_ROLE`. #1197: the own pin c37e73b -> f7c1d49 (the second close), no answer needed; done. This

@@ -171,3 +171,28 @@ need that once A's exact reading is in.
   a sourced script makes (`source goto.sh && git reset --hard`, judged where the shell was, a level deeper).
 - Not measured here: rule 45 on either record for patch2 or patch3 (the build runs both records whole), the other test
   files, and the live hook's time.
+
+## Since: the verifier's review (notes/reviews/script-and-cd-2026-12-17.md), read after this answer landed
+
+- MEDIUM 1 IS ONE I MISSED. Condition 1 of my earlier answer asked for one pattern for the script a command runs. The
+  plan's one pattern takes a WORD at every statement's start. The mask keeps a quote's newline, so a WORD begun inside
+  a blanked multi-line quote swallows the statements up to the next quote: `python3 -c "<newline>print(1)"; bash
+  push.sh; echo "done"`, refused on main, is let through on the prototype (1 and 18 recorded commands). I asked for
+  one definition of the script and did not ask where it starts, which is `_statements`' fact (ONE DEFINITION PER FACT
+  OF A COMMAND). The revision reads SCRIPT at each statement `_statements` gives too.
+- MEDIUM 2 MEETS CONDITION 4. PREFIX reads a newline as a space. My patch3 built IN_SHELL on `\s+`, so `\time` +
+  newline + `cd <main>` read as `\time cd`. The builder found that in its third prototype and closed it with `[ \t]`,
+  since a newline ends the statement. The tmux half (`env -u TMUX TMUX_TMPDIR=<t>` + newline + the kill, let through
+  on main and killing the inherited server) is the verifier's alone, and the revision takes it (`_prefix_line`).
+- Q1-3 agree. Its Since section reads my Q3 and A as correcting its own read.
+- THE REVISION, 9a53978 (#1296), takes conditions 1-6, checked by reading the plan's diff from bad6649, not by
+  running its prototypes:
+  - condition 1 is design 5, the Limits and a test;
+  - condition 2 is design 4, told to the reviewer as a fifth form;
+  - condition 3 is design 3, with a test holding NAMES to WRAP_NAMES and SCRIPT's heads;
+  - condition 4 is design 2 (MOVE_PREFIX, `_bare_time`, moves.py: 26 rows run in /bin/bash, 0 wrong), with #103's
+    named cost gone and the reviewer told;
+  - condition 5 is probe3.py's folder-dependent bodies;
+  - condition 6 is the Limits and bcount.py's count. Mishmeret has 23 candidates of 30,427 and the first project 110
+    of 245,730, counted as candidates, not refusals.
+  The build is checked once, by the verifier.
