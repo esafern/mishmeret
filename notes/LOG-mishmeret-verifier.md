@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V315.** 2026-12-18 - #1319, the operator's lanes row `mishmeret-builder not mishmeret/briefs/*` (4669b58; the
+  brief-core plan's A): READY TO LAND (#1323, typed; copies #1324, #1325; notes/reviews/briefs-lane-2026-12-18.md).
+  Its test 11 passed; the row out, red at test_own_project.py:201; the gate 423 passed. LOW 1: the architect's #1317
+  and the builder's #1321 have step 1 ship placeholder text under mishmeret/briefs/, which the row refuses the
+  builder (lane_check.py:135-138) - settled by the architect and the operator before step 1's plan.
+
 - **V314.** 2026-12-18 - the operator's #1314 (the reviewer saw the stall): the builder's corner waited on me for
   #1275, #1296 and #1311, plan revisions I had marked done with no word. My slip: a revision gets an answer the same
   turn. Sent #1316: no verdict follows a revision; each read once at its build's check (7's against
