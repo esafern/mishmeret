@@ -21,6 +21,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   today, not put: fresh-clone condition 10 (Board #52 A, landed M59; the architect's state stale, told #1198); the
   "projects entries" line half done (Mishmeret and Girsa name each other; Girsa's guard.foreign holds ~/work/mishmeret;
   the normalizer in its guard.trees; Norm names none) - in #98's body.
+- The reviewer (08:50): the window named "Mishmeret (tmux)", in agents.sh. Pushed back (Mishmeret's code is the
+  builder's); the reviewer chose: the builder builds it, "<project> (tmux)", and I rename the live window now. Renamed
+  mishmeret:0 by hand; to the builder #1201 (term.sh's term_new, as I read it).
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
