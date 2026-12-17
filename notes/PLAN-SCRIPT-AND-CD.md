@@ -201,3 +201,5 @@ named (condition 1: design 5, Limits, Tests); Q2 read PREFIX here (condition 2: 
 reviewer); Q3 right, but the mask must give it back (condition 3: design 3); A its earlier condition 3 wrong - a cd
 behind a prefix by bash's rule (condition 4: design 2, moves.py; #103's named cost gone, for the reviewer); the probe
 sees the place (condition 5: probe3.py's bodies); B named and counted (condition 6: Limits, bcount.py).
+
+The reviewer, Board #106 (a fifth form, and #103's env-cd cost gone): "A - Take the fifth form". Design 4 stands.
