@@ -42,6 +42,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * mishmeret-architect's #1422: my count stands (its three a day averaged over calendar days); 48 of 84 commits
       re-add standing values, so about 9 refusals once, then about 5 a day. Refuse or warn asked of the reviewer,
       Board #114 (A refuse, recommended); plan be481d1; the verifier told (#1424).
+    * SLIP, the third: baa6cb7 committed a state line over 120 while the width check, run in the same batch of
+      calls, showed 1. Fixed in the next commit. The width check runs alone, and the commit only after it reads 0.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
