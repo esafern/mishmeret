@@ -27,8 +27,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 1b (Board #95 A): plan's case c28f01b (notes/PLAN-TRACKED-WRITES.md, `builder-rule-reach-1b`); both
-  records counted; questions A-C to the architect (#1434). Next: its design, then rule 45.
+- Rule reach 1b (Board #95 A): plan cab8b57 (notes/PLAN-TRACKED-WRITES.md, `builder-rule-reach-1b`), its design
+  on the architect's #1435; plan review asked (#1436). Next: the build, its mutations, rule 45.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.

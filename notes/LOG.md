@@ -61,6 +61,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * Step 2 with the architect's tracked.py: Mishmeret 98 (i) + 77 (ii); the first project 5,149 + 2,168, most of
       its samples evidence kept in design-study. Questions A-C to mishmeret-architect (#1434): whose rule, a
       binary's copy, a generated file.
+    * The architect's #1435 (design tracked-writes-2026-12-18.md): A, a part under guard, absent off; B, binary by
+      `git ls-files --eol`; C, a pass list of generated paths. The design written at cab8b57; plan review asked of
+      mishmeret-verifier (#1436).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
