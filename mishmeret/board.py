@@ -385,7 +385,8 @@ def _session():
     """(session id, its claude process id, that process's start) of the command's session - Nones outside one."""
     pid = os.environ.get("CLAUDE_PID", "")
     pid = int(pid) if pid.isdigit() else None
-    return os.environ.get("CLAUDE_CODE_SESSION_ID") or None, pid, _started(pid) if pid else None
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("PI_SESSION_ID") or None     # either runner
+    return sid, pid, _started(pid) if pid else None
 
 
 def _theirs(now, session):
@@ -1778,7 +1779,10 @@ def main(argv=None):
             if bool(args.summary) == bool(args.summary_file):
                 raise ValueError("give the summary as --summary or --summary-file")
             text = args.summary or open(args.summary_file, encoding="utf-8").read()
-            landed(args.role, text, args.session or session_of_role(args.role), args.at)
+            # THE SESSION THAT RAN IT (notes/PLAN-SESSION-REQUESTS.md design 1, #980): the caller's own when it is the
+            # role's; the session NAMED the role is the role's own, not a second session's that finished
+            own = _session()[0] if config.session_role() == args.role else None
+            landed(args.role, text, args.session or own or session_of_role(args.role), args.at)
             print(f"{args.role}'s finished session is on the Board ({_url()}): its corner says Finished until its "
                   f"next session starts; the page's Finished sessions keep it")
         elif args.cmd == "status":

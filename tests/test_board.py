@@ -922,6 +922,38 @@ def test_a_second_session_has_its_own_address_messages_and_ring(tmp_path, monkey
     assert [d[:2] for d in bd.due(live=live)] == [("ex-verifier", "finish")]
 
 
+def test_a_finish_records_the_session_that_ran_it_under_either_runner(tmp_path, monkeypatch):
+    """notes/PLAN-SESSION-REQUESTS.md design 1 (#980; the architect's #1460, condition 1): `board.py finished` posts
+    the caller's own session - CLAUDE_CODE_SESSION_ID, or pi's PI_SESSION_ID - when the caller is the role it names,
+    never the running session NAMED the role (`session_of_role`), which for a second session is the role's own. A
+    caller with no role (the reviewer's terminal, the night run) still gets `session_of_role`. Placeholder roles."""
+    import importlib.util
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    for v in ("CLAUDE_CODE_SESSION_ID", "PI_SESSION_ID", "MISHMERET_ROLE", "CLAUDE_CODE_AGENT"):
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    live = [{"name": "ex-verifier", "status": "busy", "sessionId": "own", "kind": "claude"},
+            {"name": "ex-verifier-4", "status": "busy", "sessionId": "four", "kind": "claude"}]
+    monkeypatch.setattr(bd, "live_agents", lambda: live)
+
+    def finish(summary, **env):
+        for k, v in env.items():
+            monkeypatch.setenv(k, v)
+        assert bd.main(["finished", "--role", "ex-verifier", "--summary", summary]) == 0
+        for k in env:
+            monkeypatch.delenv(k)
+        return {l["summary"]: l["session"] for l in bd.landings()}[summary]
+    assert finish("- the fourth", CLAUDE_CODE_AGENT="ex-verifier", CLAUDE_CODE_SESSION_ID="four") == "four"
+    assert finish("- by pi", MISHMERET_ROLE="ex-verifier", PI_SESSION_ID="p9") == "p9"
+    assert finish("- no role", CLAUDE_CODE_SESSION_ID="reviewer-terminal") == "own"      # session_of_role, as before
+    assert finish("- given", CLAUDE_CODE_AGENT="ex-verifier", CLAUDE_CODE_SESSION_ID="four") == "four"
+    assert bd.main(["finished", "--role", "ex-verifier", "--summary", "- named", "--session", "x1"]) == 0
+    assert {l["summary"]: l["session"] for l in bd.landings()}["- named"] == "x1"      # --session over both
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the
