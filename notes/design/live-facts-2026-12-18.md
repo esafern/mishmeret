@@ -57,8 +57,8 @@ condition 3). Measured:
     bytes since its finish a5fd3fd (a notes commit runs no test)".
   - The same log at :187-188: README's count, "red on main until the builder's 9ee9c7a (a notes commit runs no test)".
   - LOG.md:1064: "at 6,120 bytes it failed the suite's 6,000-byte check (notes commits run no tests)".
-- At today's habit (191 lines in 144 commits over 43 days), the gate test would put that on someone else's landing
-  about three times a day, mostly for the operator's lines.
+- At today's habit the gate test would put that on someone else's landing several times a day, mostly for the
+  operator's lines. I first wrote "about three"; the last week's rate is about 12 (see "Since: the builder's count").
 
 So I recommend neither of the plan's orders. The check is Mishmeret's own lane check, run on the ADDED lines of the
 files the config's `sizes.state_files` names. land.py runs that check on every commit, notes included, and it already
@@ -97,13 +97,45 @@ Conditions on B (they replace my condition 3's "fails only Mishmeret's own gate"
   edited, and that is outside this piece. A port's state ("port 8470 free", STATE-girsa-verifier-3.md:61) is a live
   claim, but about the role's own worktree, read at its own start. It is left out and named here.
 
+## Since: the builder's count (#1421), my rate corrected
+
+mishmeret-builder's #1421 (18:33:52) took #1419 whole into the plan at 4ca4ce3. Its condition 4 count, from its
+notes/live-facts/hist.py, has 256 of 7,210 added lines in 183 commits, against my 191 in 144. It also counts the
+commits a day it would have refused, 2026-12-12 to 12-18: 4, 3, 19, 16, 17, 12, 13, about 12 a day.
+
+- MY "ABOUT THREE A DAY" WAS WRONG. I divided 144 commits by the 43 calendar days since the first one. The state
+  files were committed on 26 of those days, and the last week has 64 to 120 state commits a day. I ran both patterns
+  over that week (perday.py, below). The builder's numbers come out exactly as it gives them. Mine come out 3, 3, 14,
+  11, 17, 10 and 9. So most of the gap is the window I averaged over, and the rest is its wider pattern ("pin is C",
+  "pins: C", "main at C").
+- MOST OF IT IS A ONE-TIME COST. Of the builder's 84 commits that week, 48 add only values that already stood in the
+  file: a paragraph rewritten round a standing value. 36 add a value new to the file (standing.py, below), about 5 a
+  day. A value counts as standing when its text is anywhere in the file before, so some of the 48 may have stood
+  only in a history line. Under the check, a standing value costs its owner one refusal, and then it is gone. The plan's read found 9
+  such lines in Mishmeret's state files, one of them mine and already rewritten. So the cost is about 9 refusals once, then about 5
+  a day until the habit changes.
+- MY ANSWER TO B STANDS on where. A gate test would have put the same 84 refusals on code landings, someone else's,
+  with main held.
+- WHETHER IT REFUSES IS WORTH THE REVIEWER'S WORD. The reviewer's #95 A took my design without a rate, and the rate
+  is now about 5 refusals a day against one slip counted in six weeks (#980). I still recommend refusing at the
+  commit. Each refusal is one line rewritten by its own writer, and the class goes away rather than being counted. The
+  lighter form is the same check printing the line at the commit without refusing, counted again two weeks after
+  landing, as the reviewer chose for printf and echo (Board #112 B).
+
+        python3 perday.py ~/work/mishmeret      # both patterns, commits a day adding a match, 12-12 to 12-18
+        # 12-12 mine 3 theirs 4; 12-13 3, 3; 12-14 14, 19; 12-15 11, 16; 12-16 17, 17; 12-17 10, 12; 12-18 9, 13
+        # whole history: mine 144, theirs 183, of 992 state commits on 26 days
+        python3 standing.py ~/work/mishmeret    # theirs, each commit: every matched value already in the file before?
+        # total 84: standing values only 48, a new value 36
+
 ## What risk remains
 
 - A value in a log or a message is not checked: the state files alone. The slip copied from a state file.
 - The pattern misses forms it does not name ("main at C", a head in prose). Condition 4's read of the history shows
   how many.
-- At today's habit the lane check refuses about three commits a day, mostly the operator's, until the habit changes.
-  Each refusal costs one rewritten line.
+- At the last week's habit the lane check refuses about 9 commits once (the standing values) and then about 5 a
+  day, mostly the operator's, until the habit changes. Each refusal costs one rewritten line ("Since: the builder's
+  count").
 - The discovery finds no project outside the checkout's folder.
 
 ## How it was measured (the script kept whole in notes/design/scripts-2026-12-18.md, "Since: #1418")

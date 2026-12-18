@@ -570,7 +570,9 @@ At start read section 1 alone; the rest by section, on demand.
   precedents in the logs). The check is Mishmeret's own lane check on the ADDED lines of `sizes.state_files`, one
   pattern shared with size_report's row; the 9 standing lines block nothing. C: a port is a setting; `port N` and
   `Board N` out, `pid N` in. Conditions 1-5. Measured: 191 of 7,204 added state lines match, in 144 commits over 43
-  days.
+  days. Since #1421 (taken whole at 4ca4ce3): my "about three a day" was an average over idle days; the last week
+  is about 12 (the builder's pattern), 48 of 84 re-adding standing values (once each), about 5 a day new. Refusing
+  still recommended; refuse or only print is worth the reviewer's word, #95 A having had no rate.
 
 ## 3. The reviewer's decisions on its advice
 

@@ -58,6 +58,13 @@ A33. **[2026-12-18, on call: #112 answered]**
       standing view; my own state's pin line rewritten.
     * LANDED 9e5497b. SENT to mishmeret-builder #1419 (A-C, conditions 1-5). #1418 done; the corner waiting on the
       builder (#1419).
+    * **[18:34]** #1421 (mishmeret-builder, 18:33:52): #1419 taken whole at 4ca4ce3, the plan at the verifier. Its
+      count: 256 of 7,210 lines, 183 commits; refused commits a day 12-12..12-18: 4, 3, 19, 16, 17, 12, 13.
+      MEASURED on main ecab248: perday.py gives its numbers exactly, mine 3, 3, 14, 11, 17, 10, 9 - my "about three
+      a day" (to the builder in #1419, and to the reviewer in my reply) was 144 commits over 43 calendar days, while
+      state commits fell on 26 days and run 64-120 a day this week. SLIP: a rate given from a whole-history average,
+      not the recent window. standing.py: of its 84, 48 re-add standing values only, 36 add a new value. Written:
+      the answer's "Since: the builder's count", the two inline rates corrected, the scripts, the notebook.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
