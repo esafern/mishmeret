@@ -28,8 +28,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1, its round at 9bb8e43 (#1378) at the verifier's check (its NOT YET
-  #1372). My conditions and #1368 taken; the pin-move check reads the pin's core (--pin-core). Then step 2 the
+- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379; a rebase on #104 is a new head).
+  My conditions and #1368 taken; the pin-move check reads the pin's core (--pin-core). Then step 2 the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
   Offered, not a condition: refuse
   land.planned == land.verifier in config.
