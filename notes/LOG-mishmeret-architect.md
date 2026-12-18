@@ -90,7 +90,8 @@ A33. **[2026-12-18, on call: #112 answered]**
       passed as a condition, unmeasured. Read role_guard.py:2055-2060 (the shell's UNREAD branch). Settled: the
       verifier's measured reading (12 refused, 65 through), a path with no readable start let through; reading argv
       declined (all 37 scratch, a second reader, no case). Written: the answer's Since, condition 4, a NOTE on its
-      NOTE 4; the inline (ii) marked false; the notebook.
+      NOTE 4; the inline (ii) marked false; the notebook. LANDED c2895ea. SENT to mishmeret-builder #1441, a copy to
+      mishmeret-verifier #1442. #1439 done; the corner waiting on the builder (#1441).
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
