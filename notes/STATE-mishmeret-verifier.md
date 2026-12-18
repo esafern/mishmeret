@@ -25,9 +25,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. The brief core's step 1 plan: READY ONCE REVISED at 3aede2b (V325, #1359); its build checked once against
-   notes/reviews/brief-core-plan-2026-12-18.md (MEDIUM 3, LOW 2-3, NOTE 1-5, NIT 1-3 open) and 2f826b7's
-   conditions 1-8, read as overriding the plan's items 1-5; keep's bc/ probes re-run there.
+00. The brief core's step 1 plan: READY ONCE REVISED at 3aede2b (V325, #1359), revised at 1538119 (#1362); its
+   build, after #104, checked once against notes/reviews/brief-core-plan-2026-12-18.md and the architect's
+   conditions as revised at 867d3d0 (#1364: 3, 5, 8); keep's bc/ probes re-run there.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
    #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
    (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
