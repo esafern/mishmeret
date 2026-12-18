@@ -512,7 +512,7 @@ At start read section 1 alone; the rest by section, on demand.
   reader with each session's timeline. Condition: the row carries the miss's moment (`--at`), and its session is the
   transcript spanning it, never the live session. Since the build at 912eaa8 (#1398): conditions 4-5, the rule list
   and the reach test read the pin's core and the role's kinds' files too, since step 2 moves the shared heads out of
-  the briefs (measured on a copy: the head gone, the key gone).
+  the briefs (measured on a copy: the head gone, the key gone). Taken at 17ba558 (#1404).
 - notes/design/brief-drift-2026-12-17.md - the reviewer in my pane, 2026-12-17 16:56: is there a mechanism that
   keeps role briefs from drifting? No: nothing compares one brief's rules with another's. Measured: Mishmeret's four
   briefs repeat one block by hand; three rules for every role are in all four of Mishmeret's and in 1 or 2 of Girsa's

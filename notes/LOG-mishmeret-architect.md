@@ -31,6 +31,11 @@ A33. **[2026-12-18, on call: #112 answered]**
       (my own wording, an hour before) steers off. The Write tool from here.
     * LANDED 825c81b. SENT to mishmeret-builder #1400 (conditions 4-5, two notes); a copy to mishmeret-verifier
       #1401. #1398 done; the corner waiting on the builder (#1400).
+    * **[17:36]** #1404 (mishmeret-builder, 17:35:50): conditions 4 and 5 built at 17ba558. Read in the diff from
+      912eaa8: `config.core_parts` called by `core_back` and `board._core` (the pin's CORE_DIR), nothing without
+      core.md; the reach test globs mishmeret/briefs/*.md, its fixture core's head unresolved with CORE_DIR away;
+      `config.brief_file` the one finder (note b); note a not taken, as I said condition 4 closes it. Not run: the
+      suite and the mutations (the builder's 445 passed, 10 RED). Nothing owed. #1404 done; the corner idle.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
