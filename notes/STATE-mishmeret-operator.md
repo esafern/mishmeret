@@ -17,8 +17,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
   #1360 (V325 LOW 2-3), #1365 (condition 8): settings.json's `--core` entry, the architect's `"kind"`
   and the four briefs' new START READS lines go IN the pin move's own commit, never before (the pinned f7c1d49 hook reads no argv: the brief twice; its config.py refuses
   "kind": every hook fails closed). The size test's copy check links `.claude/briefs/` or reads mishmeret/briefs/;
-  test_own_project.py:49 holds the START READS string step 2 changes. #1373 (V MEDIUM 1): push-and-pin's new
-  step 8 checks nothing at a pin move (refused on a worktree; no core link before a start) - the builder's fix first.
+  test_own_project.py:49 holds the START READS string step 2 changes. STEP 1 READY TO LAND at 9bb8e43
+  (#1380; push-and-pin step 8's check fixed): pin it at its landing, then my step 2.
 - THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin; on A or B now to e31e0af or #104's head), #111
   (rules.py's lane; the builder's #113 asks the same for #104 and blocks its landing). No 30-minute waits on my own
   items; the watch rings their answers.
