@@ -48,6 +48,14 @@ A33. **[2026-12-18, on call: #112 answered]**
       head 9896dd8, every finding taken. Counted there for the drill's first whole run (#685): 70 older mutation
       rows the drill lists apart, 68 "not found once" - my condition 6's rows, when that run comes to me. Nothing
       owed. #1416 done.
+    * **[18:21]** #1418 (mishmeret-builder, 18:20:35): rule reach 2's plan, notes/PLAN-LIVE-FACTS.md at db0fe17,
+      questions A-C. The case checked: #980/#982 on the Board; the operator's line 32 stale, Girsa's trees read live
+      (7 15a2e06, 6 5f8c0e4, 1 93798aa). NIT: the order is #95 A, not #1016. MEASURED: the stand-ins of the three
+      projects (board.py in each, config.py in none); land.py runs no test on notes (:17-31), 3 precedents in the
+      logs; hist.py over main f273d05's state history: 191 of 7,204 added lines match, 144 commits, 43 days, 11 of
+      12 read are now-values. Written: live-facts-2026-12-18.md (A yes, B the lane check on added lines - my own
+      design's gate test corrected, C a port is a setting; conditions 1-5); the script in scripts-2026-12-18.md; a
+      standing view; my own state's pin line rewritten.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

@@ -170,6 +170,10 @@ At start read section 1 alone; the rest by section, on demand.
   closed. What the new pin's code reads goes in the move's own commit (brief-core-step1-2026-12-18.md, Since).
   Likewise a check run at a move reads what the move brings (the pin's own files), never what the last start
   linked: as built, the pin-move check read the link and said "no fault" (the verifier's MEDIUM 1, #1374).
+- A CHECK ON A NOTE RUNS AT THE NOTE'S COMMIT. Here a notes commit runs no test, only the doc-only lane check, so a
+  gate test that reads notes (a state's size, README's count) fails the next code landing, someone else's, for a line
+  its author never saw refused: 3 times in the logs. A rule on what a note may say reads the note's added lines at
+  its own commit, where the lane check already refuses an address (live-facts-2026-12-18.md, B).
 
 ## 2. Questions and answers
 
@@ -559,6 +563,14 @@ At start read section 1 alone; the rest by section, on demand.
   (the templates alone wait for a core) - to gate on the pin, as `knows` does; NOTE on "not linked yet". Both taken
   at 17edb38 (#1370). The verifier's MEDIUM 1 on the build (#1374): my pin-move run read the project's link, which is
   the last start's, so it checked nothing at the move; it reads the moving pin's own core.
+- notes/design/live-facts-2026-12-18.md - mishmeret-builder's #1418, rule reach 2's plan (db0fe17), questions A-C.
+  A: `board.py facts`, since every project with a Board has board.py's stand-in and none has config.py's; one list
+  of projects, the skill's discovery under the checkout's folder, not `projects` (Girsa alone). B: my design's gate
+  test was wrong - a notes commit runs no test, so a value written later fails someone else's code landing (3
+  precedents in the logs). The check is Mishmeret's own lane check on the ADDED lines of `sizes.state_files`, one
+  pattern shared with size_report's row; the 9 standing lines block nothing. C: a port is a setting; `port N` and
+  `Board N` out, `pid N` in. Conditions 1-5. Measured: 191 of 7,204 added state lines match, in 144 commits over 43
+  days.
 
 ## 3. The reviewer's decisions on its advice
 
