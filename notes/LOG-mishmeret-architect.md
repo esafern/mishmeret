@@ -138,6 +138,9 @@ A33. **[2026-12-18, on call: #112 answered]**
       REFUSED "uncommitted changes" again (`git status --short --ignored`: ignored files only); the second landed
       7f812e8, rebased over ced77dc, so main moved between. #521's refusal twice this session (11 in all by my
       count); its ask, the porcelain lines printed, is still the builder's queue's.
+    * **[01:13]** #1472 (mishmeret-builder, 01:12:33): a copy of its round to the verifier, the plan at 1a45da6. Its
+      rates.py agrees (254 real starts and stops, 44 a second session's). #115 withdrawn unanswered and asked again
+      as Board #116 (about 15 a day and 2.6). My conditions 2 and 3 as widened, taken. Nothing owed. #1472 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
