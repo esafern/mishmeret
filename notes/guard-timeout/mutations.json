@@ -1,0 +1,22 @@
+[
+  ["t1 no fork: judged here, no deadline", "    if not hasattr(os, \"fork\"):\n        return judge()\n", "    if True:\n        return judge()\n"],
+  ["t2 the deadline not waited on", "    waiter.join(deadline)\n", "    waiter.join()\n"],
+  ["t3 the child alone killed, not its group", "        os.killpg(pid, 9)\n", "        os.kill(pid, 9)\n"],
+  ["t4 the child's status dropped", "            os._exit(code if isinstance(code, int) else 0)\n", "            os._exit(0)\n"],
+  ["t5 too-long without its Board row", "    if code is None:\n        return refuse(", "    if code is None:\n        return 2 or refuse("],
+  ["t6 guard-fault without its Board row", "            return refuse(f\"refused by the role guard [guard-fault]", "            return 2 or refuse(f\"refused by the role guard [guard-fault]"],
+  ["t7 DEADLINE not the setup's", "\nDEADLINE = 12\n", "\nDEADLINE = 13\n"],
+  ["h1 the heredoc rule not run", "        why = heredoc_write_refusal((event", "        why = None and heredoc_write_refusal((event"],
+  ["h2 the prefix not read", "        rest = masked[PREFIX_AT.match(masked, at).end():end].split()", "        rest = masked[at:end].split()"],
+  ["h3 a path to cat not read", "        prog = os.path.basename(rest[0]) if rest else \"\"", "        prog = rest[0] if rest else \"\""],
+  ["h4 tee not a writer", "HEREDOC_WRITERS = (\"cat\", \"tee\")", "HEREDOC_WRITERS = (\"cat\",)"],
+  ["h5 a here-string not read", " or \"<<<\" in masked[start:end]):", "):"],
+  ["h6 /dev/ refused", "            if not path.startswith(\"/dev/\"):", "            if True:"],
+  ["h8 Edit never named", "                tool = (\"change it with the Edit tool\" if os.path.exists(path)", "                tool = (\"change it with the Edit tool\" if False"],
+  ["h9 the path not the cd's", "        here = _dir_before(command, masked, start, cwd)\n        for _, _, path in write_targets", "        here = cwd\n        for _, _, path in write_targets"],
+  ["s1 the setup's deadline not the guard's", "\nGUARD_DEADLINE = 12\n", "\nGUARD_DEADLINE = 13\n", "mishmeret/setup_project.py"],
+  ["s2 the 3 s margin dropped", "h.get(\"timeout\", 60) < GUARD_DEADLINE + 3]", "h.get(\"timeout\", 60) < GUARD_DEADLINE]", "mishmeret/setup_project.py"],
+  ["s3 an unset entry read as short", "h.get(\"timeout\", 60) < GUARD_DEADLINE + 3]", "h.get(\"timeout\", 0) < GUARD_DEADLINE + 3]", "mishmeret/setup_project.py"],
+  ["s4 a short entry not said", "    for limit in short_hooks(settings):", "    for limit in []:", "mishmeret/setup_project.py"],
+  ["r1 the heredoc rule not first in RULES", "RULES = (\"heredoc_write_refusal\", \"time_refusal\", ", "RULES = (\"time_refusal\", \"heredoc_write_refusal\", ", ".claude/skills/guard-measure/rules.py"]
+]

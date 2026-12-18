@@ -145,8 +145,10 @@ def test_both_scripts_judge_by_the_rules_the_hook_runs():
     import rules
     tree = ast.parse(open(os.path.join(PKG, "role_guard.py"), encoding="utf-8").read())
     check = next(f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "check")
-    called = [n.func.id for n in ast.walk(check) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
-              and n.func.id.endswith("refusal")]
+    # in the source's order: ast.walk goes breadth first, so a call inside an `if` came after the top level's
+    called = [n.func.id for n in sorted((n for n in ast.walk(check) if isinstance(n, ast.Call)),
+                                        key=lambda n: (n.lineno, n.col_offset))
+              if isinstance(n.func, ast.Name) and n.func.id.endswith("refusal")]
     assert set(called) == set(rules.RULES) | set(rules.LEFT_OUT), called
     assert [n for n in called if n in rules.RULES] == list(rules.RULES), called
     for script in ("decide.py", "probe.py"):

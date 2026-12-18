@@ -221,6 +221,13 @@ bash`) are not read as wrappers, so git and a role variable pass through them. A
 path in a variable the command sets too; a variable it does not set is read from the guard's own environment. A word
 before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
+The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long], since past
+the hook's 15 s Claude Code runs it unjudged; the time is the wall's, so a busy machine refuses a long command sooner.
+Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
+heredoc's or a here-string's own text into a file is refused [heredoc-write], from the session's own words, never a
+script it runs (notes/PLAN-GUARD-TIMEOUT.md, Board #104 A). Not read: a program's own output (`python3 - <<W > F`),
+echo or printf into a file (16 and 91 of 500 characters or more on the two projects' records, against 1,092 and
+14,039 cat or tee heredocs), and a heredoc piped into tee (`cat <<W | tee F`: none on either record).
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session

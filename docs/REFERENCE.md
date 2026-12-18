@@ -158,7 +158,8 @@ operator, in their own terminal:
         [--write]
 
 It writes the six-field config (checked by its own tree's config.py first), the shim's helper (`project_shim.py`'s
-text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds, the
+text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds (its
+`"timeout"` the guard's deadline and 3 s, 15; a project's own role_guard entry under that is said, kept), the
 shipped skills' line in `.gitignore` (Skills shipped to every project, below), and an agent file for each Claude Code
 role, naming the start line it prints (the link step first); without `--write` it says what it would. With
 `--sessions` (notes/PLAN-NORM-FIX.md) the config gains the sessions part agents.sh reads - its tmux session the
@@ -324,7 +325,11 @@ Every refusal's text names its rule as a tag, `refused by the role guard [<tag>]
 Where the config has the Board part, each refusal is a row of the Board's record - its time, the role (none for a
 session with no role), the tag and the session's id, never a word of the command - and the page shows each role's
 count in its corner's head, "3 refused today", the week's and its most frequent rule on hover. A project with no Board
-keeps no record. A fault writing the row is said and the refusal stands. Its costs: the shim is written by
+keeps no record. A fault writing the row is said and the refusal stands. The guard judges in a forked child in its
+own process group (`role_guard._judged_within`): past `role_guard.DEADLINE` (12 s, under the hook's 15) the group is
+killed and the call refused [too-long], its own fault [guard-fault], each a row like any rule's (notes/PLAN-GUARD-
+TIMEOUT.md). The first Bash rule, [heredoc-write], refuses cat or tee copying a heredoc's or a here-string's own text
+into a file, naming the Write tool for a new path and Edit for one that exists. Its costs: the shim is written by
 `setup_project.py` at a pin that has `check.py`, and a project with its own shims may add it at its pin bump (until
 then the refusal names the pin's own `check.py`); a refusal's write reads the whole record under its lock, about 40-50
 ms a refusal on the first project's (11 MB), measured; a call let

@@ -4819,3 +4819,109 @@ def test_a_prefix_ends_at_a_newline_for_the_own_environment_tests():
                 "TMUX= TMUX_TMPDIR=/tmp/t1 \\\ntmux kill-server",
                 "WEZTERM_UNIX_SOCKET=/tmp/w1 \\\nwezterm cli kill-pane"):
         assert tmux(cmd) is None, cmd
+
+
+def _hook(rg, monkeypatch, event):
+    """main() as the hook runs it: the event on stdin, its exit status."""
+    import io
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(event)))
+    return rg.main(["role_guard.py"])
+
+
+def test_the_guard_refuses_a_call_it_has_not_judged_by_its_deadline_and_kills_what_it_started(tmp_path, monkeypatch,
+                                                                                               capfd):
+    """notes/PLAN-GUARD-TIMEOUT.md, design 1 (Board #104 A, fail closed; mishmeret-architect's conditions 1-2): main()
+    judges in a forked child in its own process group; past DEADLINE the group is killed - a process the judging
+    started is gone - and the call refused [too-long]; the child's own fault refused [guard-fault]; each a Board row
+    (mishmeret-verifier's LOW 1). Ordinary calls: main()'s status is check()'s. Without fork it judges here."""
+    import signal
+    import subprocess
+    import time
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rg = _fresh_guard()
+    import board
+    rows = lambda: [e["rule"] for e in board.read_events() if e.get("type") == "refusal"]
+    ev = lambda cmd, sid: {"tool_name": "Bash", "agent_type": "ex-builder", "cwd": str(tmp_path), "session_id": sid,
+                           "tool_input": {"command": cmd}}
+    for cmd in ("ls", "pytest -q | tail -1", "git status --short"):
+        assert _hook(rg, monkeypatch, ev(cmd, "o")) == rg.check(ev(cmd, "o"), [""]), cmd
+    capfd.readouterr()
+    note = tmp_path / "pid"
+    real = rg.check
+
+    def hangs(event, argv):
+        note.write_text(str(subprocess.Popen(["sleep", "30"]).pid))
+        time.sleep(60)
+        return 0
+    monkeypatch.setattr(rg, "DEADLINE", 0.5)
+    monkeypatch.setattr(rg, "check", hangs)
+    began = time.time()
+    assert _hook(rg, monkeypatch, ev("ls", "t1")) == 2 and time.time() - began < 5
+    assert "refused by the role guard [too-long]" in capfd.readouterr().err
+    time.sleep(0.3)
+    pid = int(note.read_text())
+    alive = subprocess.run(["ps", "-p", str(pid)], capture_output=True).returncode == 0
+    if alive:
+        os.kill(pid, signal.SIGKILL)
+    assert not alive, "the sleep the judging started outlived the deadline"
+    monkeypatch.setattr(rg, "DEADLINE", 12)
+    monkeypatch.setattr(rg, "check", lambda event, argv: 1 / 0)
+    assert _hook(rg, monkeypatch, ev("ls", "f1")) == 2
+    assert "refused by the role guard [guard-fault]" in capfd.readouterr().err
+    assert rows()[-2:] == ["too-long", "guard-fault"], rows()
+    monkeypatch.setattr(rg, "check", real)
+    monkeypatch.delattr(os, "fork")
+    here = os.getpid()
+    assert rg._judged_within(0.01, lambda: (time.sleep(0.05), os.getpid() == here)[1]) is True
+
+
+def test_a_heredocs_own_text_copied_into_a_file_by_cat_or_tee_is_refused_first_naming_write_or_edit(tmp_path,
+                                                                                                    monkeypatch):
+    """notes/PLAN-GUARD-TIMEOUT.md, design 2 (the reviewer's Board #104 A, "all should use edit"; mishmeret-architect's
+    conditions 4-6): cat or tee copying a heredoc's or a here-string's own text into a file, read behind a prefix and
+    after other statements - the Write tool named for a new path, Edit for one that exists; a program's own output,
+    /dev/, a descriptor, a quoted heredoc and echo or printf let through. First among the Bash rules: a heredoc that
+    another rule refuses too is refused as [heredoc-write]. notes/guard-timeout/forms.py's forms."""
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rg = _fresh_guard()
+    cwd = str(tmp_path)
+    (tmp_path / "old.md").write_text("x\n")
+    b = "\nline one\nline two\nEOF"
+    refused = ["cat > f.md <<'EOF'" + b, "cat >> f.md <<EOF" + b, "cat <<EOF > f.md" + b, "cat <<'EOF' >> f.md" + b,
+               "tee f.md <<EOF" + b, "tee -a f.md <<EOF" + b, "/bin/cat > f <<EOF" + b, "X=1 cat > f <<-EOF" + b,
+               "S=/x; cat > \"$S/msg.txt\" <<'EOF'" + b, "cd /x && cat > a.py <<'PY'\nprint(1)\nPY",
+               "mkdir -p d && cat > d/f <<EOF" + b, "cat >f <<EOF" + b, "cat <<< \"x\" > f", "cat <<<x >> f",
+               "tee f <<< \"x\"", "cat <<< \"$V\" > f", "cat <<< 42 > f",
+               "nohup cat > f <<EOF" + b, "timeout 60 cat > f <<EOF" + b,
+               "echo a; cat > f <<EOF" + b + "\necho b"]
+    passed = ["cat <<EOF" + b, "cat <<EOF | python3" + b, "python3 - <<EOF" + b, "cat > /dev/null <<EOF" + b,
+              "cat file > out", "git commit -F - <<EOF" + b, "cat <<EOF 2>/dev/null" + b, "cat 2>&1 <<EOF" + b,
+              "tee <<EOF" + b, "echo x > f.md", "concat > f <<EOF" + b, "python3 - <<EOF > out.txt" + b,
+              "board.py send --text-file f <<EOF" + b, "cat <<< x", "echo 'cat > f <<EOF'", "cat <<EOF >&2" + b,
+              "python3 - <<'EOF'\nopen('f','w')\nEOF", "cat > f.md", "printf '%s' x > f.md",
+              "python3 - $(cat files.txt) <<'EOF' > before.txt" + b]
+    for cmd in refused:
+        why = rg.heredoc_write_refusal(cmd, cwd)
+        assert why and why.startswith("refused by the role guard [heredoc-write]:") and "Write tool" in why, cmd
+    assert "Edit tool" in rg.heredoc_write_refusal("cat > old.md <<EOF" + b, cwd)
+    (tmp_path / "sub").mkdir()                  # the path is the cd's: sub/old.md is new
+    assert "Write tool" in rg.heredoc_write_refusal("cd sub && cat > old.md <<EOF" + b, cwd)
+    for cmd in passed:
+        assert rg.heredoc_write_refusal(cmd, cwd) is None, cmd
+    ev = {"tool_name": "Bash", "agent_type": "ex-builder", "cwd": cwd, "session_id": "h",
+          "tool_input": {"command": "cat > f.md <<'EOF'\npytest -q | tail -1, at 15:0x\nEOF"}}
+    import board
+    assert rg.check(ev, [""]) == 2
+    assert [e["rule"] for e in board.read_events() if e.get("type") == "refusal"] == ["heredoc-write"]
+
+
+def test_the_heredoc_rule_reads_the_sessions_own_words_never_a_script_it_runs(tmp_path):
+    """notes/PLAN-GUARD-TIMEOUT.md (mishmeret-architect's condition 5): a script writing its file with `cat >
+    "$PLIST" <<PLIST_END` (agents-morning.sh's way), run or sourced, is let through; the same lines typed are
+    refused."""
+    rg = _fresh_guard()
+    lines = 'PLIST="$HOME/x.plist"\ncat > "$PLIST" <<PLIST_END\n<plist/>\nPLIST_END\n'
+    (tmp_path / "morning.sh").write_text("#!/bin/bash\n" + lines)
+    for cmd in (f"bash {tmp_path}/morning.sh", f"source {tmp_path}/morning.sh", "bash morning.sh"):
+        assert rg.heredoc_write_refusal(cmd, str(tmp_path)) is None, cmd
+    assert rg.heredoc_write_refusal(lines, str(tmp_path))

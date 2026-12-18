@@ -362,3 +362,37 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
                 "--write")
     assert f"&& claude --agent ex-builder --name ex-builder`" in (bare / ".claude/agents/ex-builder.md").read_text(), \
         out.stdout
+
+
+def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_said(tmp_path):
+    """notes/PLAN-GUARD-TIMEOUT.md, design 1b (mishmeret-architect's condition 3): the hook entry written gives the
+    guard role_guard.DEADLINE + 3 s - past the entry's limit Claude Code runs the call unjudged; a project's own entry
+    under it is kept and said, one at the limit or unset (60) is not."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard_deadline", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    path, modules = list(sys.path), dict(sys.modules)
+    try:
+        spec = importlib.util.spec_from_file_location("setup_project_deadline", os.path.join(PKG, "setup_project.py"))
+        sp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sp)
+    finally:
+        sys.path[:] = path
+        for name in set(sys.modules) - set(modules):
+            del sys.modules[name]
+        sys.modules.update(modules)
+    assert sp.GUARD_DEADLINE == rg.DEADLINE and sp.HOOK["hooks"][0]["timeout"] == rg.DEADLINE + 3
+    entry = lambda t: {"hooks": {"PreToolUse": [{"matcher": "*", "hooks": [dict(
+        {"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"'}, **t)]}]}}
+    assert sp.short_hooks(entry({"timeout": 10})) == [10] and sp.short_hooks(entry({"timeout": 14})) == [14]
+    assert sp.short_hooks(entry({"timeout": 15})) == [] and sp.short_hooks(entry({})) == []
+    root = clone(tmp_path)
+    (root / ".claude").mkdir()
+    (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 10})))
+    args = (root, "--project", "Placeholder", "--operator", "ex-operator")
+    out = setup(tmp_path, *args)
+    said = "role_guard hook entry in .claude/settings.json gives the guard 10 s"
+    assert out.returncode == 0 and said in out.stdout, out.stdout + out.stderr
+    (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 15})))
+    assert "gives the guard" not in setup(tmp_path, *args).stdout

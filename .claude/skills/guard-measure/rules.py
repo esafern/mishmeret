@@ -9,7 +9,10 @@ import inspect
 # minute as x [time-x] (on the extracts of 2026-12-17: 6 of Mishmeret's 30,730 and 242 of the first project's
 # 246,236), and on a run's own date a command holding that date with a later time [time-ahead] (3 and 118 of them
 # were ahead when written; a replay on that day before that time refuses each - mishmeret-verifier's #1299)
-RULES = ("time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal",
+# THE HEREDOC WRITE, FIRST (notes/PLAN-GUARD-TIMEOUT.md, design 2; mishmeret-verifier's NOTE 1): cat or tee copying a
+# heredoc's own text into a file, every role, ahead of the time check as in check()
+RULES = ("heredoc_write_refusal", "time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal",
+         "handover_refusal",
          "pin_command_refusal", "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
 LEFT_OUT = {"sensitive_tool_refusal":

@@ -30,9 +30,20 @@ import config  # noqa: E402  (this tree's: the config written is the one it load
 import link_skills  # noqa: E402  (the skills each start links, and pi's --skill for them)
 import pi_start  # noqa: E402  (a pi role's start line, the one agents.sh types)
 
+# THE GUARD'S DEADLINE AND THE HOOK'S LIMIT (notes/PLAN-GUARD-TIMEOUT.md, design 1b): the guard refuses a call it has
+# not judged in role_guard.DEADLINE seconds, so the hook gives it 3 s more; a test holds the two equal (role_guard is
+# not imported here: it loads the project's config)
+GUARD_DEADLINE = 12
 HOOK = {"matcher": "*",                 # every tool (notes/PLAN-EVERY-TOOL.md): a tool it does not know is refused
         "hooks": [{"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"',
-                   "timeout": 15}]}
+                   "timeout": GUARD_DEADLINE + 3}]}
+
+
+def short_hooks(settings):
+    """The timeouts of settings' role_guard hook entries that give the guard under its deadline and 3 s (Claude Code's
+    default, unset, is 60): past the entry's limit Claude Code runs the call unjudged."""
+    return [h.get("timeout") for e in settings.get("hooks", {}).get("PreToolUse", []) for h in e.get("hooks", ())
+            if "role_guard.py" in h.get("command", "") and h.get("timeout", 60) < GUARD_DEADLINE + 3]
 COMMAND_SHIM = '''#!/usr/bin/env python3
 """mishmeret/{module}.py, run from the commit the project's Mishmeret config pins (.claude/mishmeret_shim.py), with the
 same arguments, or stood in for when imported. A missing checkout or pin is said, and the command exits 1."""
@@ -171,6 +182,10 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
     if not any("role_guard.py" in h.get("command", "") for e in pre for h in e.get("hooks", ())):
         pre.append(HOOK)
+    for limit in short_hooks(settings):         # the project's own entry, kept: said, never changed
+        print(f"the project's role_guard hook entry in .claude/settings.json gives the guard {limit} s, under its "
+              f"deadline ({GUARD_DEADLINE} s) and 3 s: a call it is still judging runs unjudged - give it "
+              f"\"timeout\": {GUARD_DEADLINE + 3}")
     out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
     return out
 

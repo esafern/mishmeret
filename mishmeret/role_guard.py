@@ -172,7 +172,7 @@ PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
 # (_wrapped, through shell_c), a role variable set (_sets), and board.py's and land.py's calls (_calls).
 PREFIX_READERS = ("GIT", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS", "TMUX_KILL", "PKILL",
-                  "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL")
+                  "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL", "PREFIX_AT")
 # THE PATTERNS ON A COMMAND'S START THAT DO NOT READ PREFIX, each with its reason (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md
 # item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
 PREFIX_NOT_READ = {
@@ -3558,6 +3558,48 @@ def role_of(event, argv):
     return event.get("agent_type") or NO_ROLE
 
 
+# THE GUARD KEEPS ITS OWN DEADLINE (notes/PLAN-GUARD-TIMEOUT.md; Board #104 A, fail closed): past the hook's
+# `"timeout": 15` Claude Code runs the call unjudged, so the guard judges in a child process and refuses a call it
+# has not judged in DEADLINE seconds - a child, since a signal does not stop a long regex match.
+DEADLINE = 12
+
+
+def _judged_within(deadline, judge):
+    """`judge()`'s exit status, run in a forked child; None when it has not answered in `deadline` seconds (the
+    child killed). Without fork (Windows) it runs here, with no deadline."""
+    if not hasattr(os, "fork"):
+        return judge()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    pid = os.fork()
+    if pid == 0:
+        code = 2
+        try:
+            os.setpgid(0, 0)        # its own group, killed as one: no git it started outlives it
+            code = judge()
+        finally:
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os._exit(code if isinstance(code, int) else 0)
+    try:
+        os.setpgid(pid, pid)        # set from both sides: whichever runs first, the group is there
+    except OSError:
+        pass
+    import threading
+    done = []
+    waiter = threading.Thread(target=lambda: done.append(os.waitpid(pid, 0)[1]), daemon=True)
+    waiter.start()
+    waiter.join(deadline)
+    if done:
+        return os.waitstatus_to_exitcode(done[0])
+    try:
+        os.killpg(pid, 9)
+    except (ProcessLookupError, PermissionError):  # the group gone, or not yet made: the child alone
+        os.kill(pid, 9)
+    waiter.join()
+    return None
+
+
 def main(argv):
     if argv[1:2] == ["--tools"]:
         return tools_report()
@@ -3569,11 +3611,23 @@ def main(argv):
     # rule left Python with exit 1, which Claude Code reads as a non-blocking error, so the command ran - a push whose
     # tool_input was a string went through. Now the fault is printed and the command refused.
     try:
-        return check(event, argv)
-    except Exception as e:
-        print(f"refused by the role guard [guard-fault]: the guard itself failed ({type(e).__name__}: {e}) - nothing was checked, so "
-              f"nothing runs; tell {OPERATOR}, which owns the hooks", file=sys.stderr)
-        return 2
+        role = role_of(event, argv)
+    except Exception:
+        role = NO_ROLE
+
+    def judge():
+        try:
+            return check(event, argv)
+        except Exception as e:
+            return refuse(f"refused by the role guard [guard-fault]: the guard itself failed "
+                          f"({type(e).__name__}: {e}) - nothing was checked, so nothing runs; tell {OPERATOR}, "
+                          "which owns the hooks", event, role)
+    code = _judged_within(DEADLINE, judge)
+    if code is None:
+        return refuse(f"refused by the role guard [too-long]: the guard could not judge this call in {DEADLINE} s, and "
+                      "past the hook's limit it would run unjudged - write a big file with the Write tool, or "
+                      "split the command", event, role)
+    return code
 
 
 # EVERY TOOL THROUGH THE GUARD (notes/PLAN-EVERY-TOOL.md; the reviewer's Q1-Q3, 2026-11-27; girsa-architect's Q-A and
@@ -3723,6 +3777,38 @@ def refuse(why, event, role):
     return 2
 
 
+# A FILE IS WRITTEN WITH THE WRITE OR EDIT TOOL, NOT A HEREDOC (notes/PLAN-GUARD-TIMEOUT.md; the reviewer's word;
+# mishmeret-architect's conditions 4-7): a heredoc's or a here-string's own text copied into a file by cat or tee -
+# `cat > F <<W`, `cat <<W >> F`, `tee [-a] F <<W`, `cat <<< ... > F`. Read on the statement holding the marker,
+# by the guard's own readers (_segments, HEREDOC, write_targets), never its body; the session's own words alone,
+# never a script it runs. Not read: a program's own output (`python3 - <<W > F`: Write cannot stand in),
+# echo or printf into a file (README's Limits).
+HEREDOC_WRITERS = ("cat", "tee")
+PREFIX_AT = re.compile(PREFIX)
+
+
+def heredoc_write_refusal(command, cwd):
+    """None, or the reason to refuse `command`: cat or tee copies a heredoc's or here-string's text into a file."""
+    if "<<" not in command:
+        return None
+    masked = mask(command)
+    for start, at, end, _, _, _ in _segments(command, masked):
+        if not (HEREDOC.search(masked, start, end) or "<<<" in masked[start:end]):
+            continue
+        rest = masked[PREFIX_AT.match(masked, at).end():end].split()     # past PREFIX: the program
+        prog = os.path.basename(rest[0]) if rest else ""
+        if prog not in HEREDOC_WRITERS:
+            continue
+        here = _dir_before(command, masked, start, cwd)
+        for _, _, path in write_targets(command[start:end], here):     # a cat or tee statement's: content alone
+            if not path.startswith("/dev/"):
+                tool = ("change it with the Edit tool" if os.path.exists(path)
+                        else "write it with the Write tool")
+                return (f"refused by the role guard [heredoc-write]: `{prog}` copies a heredoc into {path} - "
+                        f"{tool} (a big heredoc can also outrun the guard's time limit)")
+    return None
+
+
 def check(event, argv):
     tool, role = event.get("tool_name") or "", role_of(event, argv)
     why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
@@ -3732,6 +3818,11 @@ def check(event, argv):
     if why:
         return refuse(why, event, role)
     tool = "Bash" if tool in SHELL_TOOLS else tool
+    if tool == "Bash":
+        why = heredoc_write_refusal((event.get("tool_input") or {}).get("command") or "",
+                                    event.get("cwd") or os.getcwd())
+        if why:
+            return refuse(why, event, role)
     why = time_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:
         return refuse(why, event, role)

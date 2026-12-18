@@ -212,6 +212,29 @@ here-strings in it, `python3 - <<W > F` a let-through test, Write or Edit by the
 session's words alone, tests both ways (design 2, script.py); 6 `_segments`, HEREDOC and write_targets before the
 slow rules (design 2); 7 printf/echo in the Limits with the architect's counts (design 2).
 
+## The build
+
+On #103's final commit f2c968a (notes/PLAN-SCRIPT-AND-CD.md; it lands first), deadline-patch3.py applied as written,
+and beyond it:
+- THE KIND TEST DELETED. Mutation h7 (`kind == CONTENT` taken out) stayed GREEN: a cat or tee statement's targets are
+  content alone (NAMES comes from mv, find -delete and git worktree), so the test was dead.
+- A HERE-STRING ON A NON-WORD. Mutation h5 (the `<<<` test taken out) stayed GREEN: HEREDOC itself matches `<<< x`
+  (`<< x` inside it). The test is needed for `cat <<< "$V" > f` and `cat <<< 42 > f`, now cases.
+- SETUP_PROJECT.GUARD_DEADLINE (design 1b): the hook entry's timeout is it and 3 s; `short_hooks` names a project's
+  own role_guard entry under that, said and kept; role_guard is not imported there (it loads the project's config),
+  so a test holds the two equal.
+- RULES' ORDER READ IN THE SOURCE'S ORDER: tests/test_guard_measure.py walked check() breadth first, so the heredoc
+  rule, inside an `if`, read as after the time check. It sorts by position now.
+- PREFIX_AT joins PREFIX_READERS (#103's enumeration test found it).
+- `cat <<W | tee F` is not read: none on either record (a count over both extracts); in README's Limits.
+
+Tests: tests/test_guard.py - the deadline (a judge that starts `sleep 30` and hangs, past 0.5 s: refused [too-long],
+the sleep gone), [guard-fault], each a Board row, main()'s status equal to check()'s on ordinary calls, no fork; the
+forms (20 refused naming Write; Edit for an existing path, Write after a cd to a folder without it; 20 let through); first among the Bash rules (a heredoc the time check refuses too is [heredoc-write]); the session's words
+alone. tests/test_setup_project.py - the deadline tie and a short entry said. Mutations:
+notes/guard-timeout/mutations.json, 20 rows over role_guard.py, setup_project.py and rules.py, each RED; the drill's
+manifest names it (Board #80 A).
+
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.
