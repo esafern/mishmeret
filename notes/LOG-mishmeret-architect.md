@@ -96,6 +96,9 @@ A33. **[2026-12-18, on call: #112 answered]**
       verifier's alt.py reading and its named limit - agreed - but "only under the part, as a reader of its own, so
       [handover] and [pin] are unchanged". Read role_guard.py:2272 (`_py_writes`) and :2428 (its one caller). Written:
       the answer's fourth Since, condition 5 (the reading in `_py_writes`, ungated; the part gates 1b's policy).
+      LANDED 7b9e498. SENT to mishmeret-builder #1443, a copy to mishmeret-verifier #1444. #1440 done; the corner
+      waiting on the builder (#1443). SLIP: `git merge --ff-only main` ran in the commit's call, after the edits
+      (PRACTICE: a merge in a call of its own, before edits); it fast-forwarded one file not mine, no harm.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
