@@ -25,9 +25,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. IN HAND (V325): #1356, the brief core's step 1 plan at 4f3f2ea - my read in
-   notes/reviews/brief-core-plan-2026-12-18.md (READY ONCE REVISED as it stands); waits on the architect's answers
-   to #1355, then folded in (R3), the verdict sent typed to the builder, a copy to the operator, then landed.
+00. The brief core's step 1 plan: READY ONCE REVISED at 3aede2b (V325, #1359); its build checked once against
+   notes/reviews/brief-core-plan-2026-12-18.md (MEDIUM 3, LOW 2-3, NOTE 1-5, NIT 1-3 open) and 2f826b7's
+   conditions 1-8, read as overriding the plan's items 1-5; keep's bc/ probes re-run there.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
    #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
    (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
@@ -46,17 +46,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V324 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V325 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (each a probe a later check re-runs; r45.sh's paths
-  name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py: rule
-  45 timed), gt/ (#104's probes, sigprobe.py and echocount.py among them, until its landing is confirmed), mr/ (7's,
-  until its build); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Deleted at the 2026-12-18 morning finish (V322), each its own command: keep's note3/; the scratchpad whole - s104/,
-  s103/, tb/, dr/, pa/, rd/, br/ (copies, outputs, drafts; the private extracts deleted after each check). At the
-  V324 finish: the scratchpad's three V323 files (a commit message, two land.py logs).
+  and bc's name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
+  rule 45 timed), gt/ (#104's probes, until its landing is confirmed), mr/ (7's, until its build); mt/ (#1299's
+  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325's probes, the brief core's, until its build).
+- The scratchpad's bc/ (a main copy, outputs, message drafts) is deleted at the finish; the log has each deletion.
 
 ## How to resume
 

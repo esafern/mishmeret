@@ -4,12 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
-- **V325.** 2026-12-18 - #1356, the brief core's step 1 plan (notes/PLAN-BRIEF-CORE.md, 4f3f2ea on
-  builder-brief-core): my own read written (notes/reviews/brief-core-plan-2026-12-18.md) before the architect's
-  answers to the plan's three questions (#1355, not yet answered), the verdict after they are folded in (R3). The
-  case re-run: overlap.py, 31-41% today. Probes in `<scratchpad>/bc/`: probe_imports.sh (board_hook.py and
-  start_reading_report.py on a config as setup writes one: rc 1 at import), kindprobe.py (the pin f7c1d49 refuses a
-  role's "kind"). The briefs lanes row's LOW 1 (ac4da99): settled in the plan.
+- **V325.** 2026-12-18 - #1356 and #1358, the brief core's step 1 plan (notes/PLAN-BRIEF-CORE.md on
+  builder-brief-core): READY ONCE REVISED at 3aede2b (#1359, typed; copies #1360 operator, #1361 architect;
+  notes/reviews/brief-core-plan-2026-12-18.md). My own read at 4f3f2ea committed (cf7bcaf) before the architect's
+  #1357 (2f826b7) was read; the two agree apart on MEDIUM 1 (condition 1), MEDIUM 2 (condition 6), NOTE 1 (Q2).
+  Settled at 3aede2b: MEDIUM 1, MEDIUM 2, LOW 1. Open: MEDIUM 3 (setup writes no start_reads, so no template,
+  `--core` or `--brief` for a new project), LOW 2 (wider: the pinned board_hook.py reads no argv - a `--core` entry
+  before the pin move hands the brief back twice, 2 session rows; it and "kind" go in the pin move's commit), LOW 3,
+  NOTE 1-5, NIT 1-3. The case re-run: overlap.py, 31-41% today. Probes in `<scratchpad>/bc/`: probe_imports.sh,
+  kindprobe.py, probe_oldpin_core.sh (scratch Board folder, no pane variables). The briefs lanes row's LOW 1
+  (ac4da99): settled in the plan.
 
 - **V324.** 2026-12-18 - the finish (finish-and-exit), the session of #1354 (V323): inbox 0 open, no message sent,
   no background task. #104 still not on main (62271a5): its patch-id check is the next session's, on the builder's

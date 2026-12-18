@@ -115,6 +115,55 @@ THE MEASURE runs at the build (#1356); the part it rests on, one cap per hook ou
 (notes/PLAN-BRIEF-HOOK.md:14-19: another hook's context beside it did not count). The build's transcript check adds
 the `compact` matcher and the second entry.
 
+## The architect's answer, folded in (#1357; the plan revised at 3aede2b)
+
+Everything above was my own read, committed at cf7bcaf before #1357 or #1358 was read; the architect's
+notes/design/brief-core-step1-2026-12-18.md (main 2f826b7) says it was written before reading any review of mine.
+The builder's #1358 asks the review be of 3aede2b3f5f5c417d0b26b1839c1b7b0555523f3 (one commit on 4f3f2ea, +31 -1 in
+the plan alone, `git diff --stat`): its new section takes conditions 1-8.
+
+THE TWO READS AGREE, found apart: MEDIUM 1 is condition 1 (the architect measured the same exit 1 at board.py:1170);
+MEDIUM 2 is condition 6 (`config.kinds`, Norm's operator as `operator` and `land.verifier`); NOTE 1 is its answer to
+Q2 (agents.sh links the main clone alone). Each finding at 3aede2b:
+
+- MEDIUM 1: settled by conditions 1-3 - `--core` imports no Board, its shim reports, its entry only with start_reads.
+- MEDIUM 2: settled by condition 6. The size test for a two-kind role is left to step 2, the hook's fit saying a
+  part (the architect's "What this does not settle").
+- MEDIUM 3: OPEN, and wider. Condition 3 adds the `--core` entry (and condition 7 the `--brief` one) to what needs a
+  `start_reads` part, and setup still writes none. A project set up from nothing gets no template, no `--core`, no
+  `--brief`. setup_project.py already prints a part to paste for a kept config and "then run this again" (:199, the
+  sessions part): the same for `start_reads`, and the part written in a config setup writes itself, or the plan
+  says the design's item 5 is reached only by hand. The plan's condition 3 also drops the architect's "and says so
+  where it has none": setup says it.
+- LOW 1: settled by condition 8 (the `.gitignore` line the builder's, here).
+- LOW 2: OPEN, and wider by condition 8. Condition 8 has the operator add Mishmeret's `--core` entry in step 2,
+  "before Mishmeret's own pin moves" (2f826b7). The pinned board_hook.py reads no argument (f7c1d49's `main()`, no
+  argv), so until the pin moves the entry runs the plain hook a second time. `<scratchpad>/bc/probe_oldpin_core.sh`,
+  the pin's board_hook.py on a `compact` input for mishmeret-architect, Mishmeret's config, a scratch Board folder,
+  no pane variables: with no argument, rc 0, the brief back (6,281 characters) and 1 session row; with `--core`, rc
+  0, the same brief again and 2 rows. Under pi, which runs every SessionStart entry at every start (condition 4), the
+  architect would write a second start row at each start too. Seen if never fixed: between step 2's landing and the
+  pin move, each compaction hands a role its brief twice and the Board records two starts. What reads the doubled
+  rows (the watch, the means) is not probed. So both Mishmeret pieces - the `--core` entry and mishmeret-architect's
+  `"kind": "architect"` (refused by the pinned config.py, above) - go in the pin move's own commit, the operator's,
+  as README has it ("the code every hook runs and the config it reads change together, in one commit"); and a
+  project whose setup writes the entries writes them with its own pin move. The plan to name both, and the order.
+- LOW 3: OPEN. Neither the pin move's run nor the own test's unlinked copy is in the conditions.
+- NOTE 1: the plan's item 1 still says "agents.sh links a worktree" (3aede2b :22); the architect's Q2 reads it as I do.
+- NOTE 2, NOTE 3, NOTE 4 (now the core and each kind under one heading), NOTE 5 (condition 5 checks the kind's file
+  is named, not copied from): OPEN, as written.
+- NIT 1, NIT 2: OPEN.
+
+NIT 3 (new). Items 1-5 stand unrevised under the conditions: item 3's body still gives `config.kind` and "one answer,
+never two" (:42-46) beside condition 6, item 2 "its kind's file" beside condition 6's each kind. I read conditions 1-8
+as overriding the items where they differ, and the build is checked against that; striking or rewriting those
+items keeps one rule in the plan.
+
+Offered by the architect, not a condition: a ConfigError for `land.planned` equal to `land.verifier`, to the reviewer
+with this piece. Not read further here; no finding.
+
 ## The verdict
 
-READY ONCE REVISED at 4f3f2eaf39ea0244ca1970bd1462c8002059b87f: MEDIUM 1-3, LOW 1-3, NOTE 1-5, NIT 1-2.
+READY ONCE REVISED at 3aede2b3f5f5c417d0b26b1839c1b7b0555523f3: MEDIUM 3, LOW 2 (wider), LOW 3, NOTE 1-5, NIT 1-3
+open; MEDIUM 1, MEDIUM 2 and LOW 1 settled by the architect's conditions, taken in 3aede2b. The revision is read at
+the build's check (my brief), against this review, 2f826b7's conditions and the plan at its final commit.
