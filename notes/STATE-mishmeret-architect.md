@@ -6,7 +6,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - RUNNING since 2026-12-18 16:08 under pi (A33), woken by #112 answered: B. Recorded (notebook section 3, the
   answer's last section); sent #1386 (builder: the Write line's wording) and #1387 (operator: copy, and a REQUEST
-  to start me fourteen days after #104 lands). The notes commit waits for #104's landing to release main.
+  to start me fourteen days after #104 lands). Landed ff50d75. #104 landed 020fb3f (2026-12-18), so the count is
+  due 2027-01-01. Idle, on call; inbox 0.
   Scratch: /tmp/arch-112 (both messages, on the Board), /tmp/arch-gt-plan.md, /tmp/arch-list.txt - disposable.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
@@ -28,10 +29,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379), not on main at db46f3c; it lands
-  after #104 (held for the reviewer's #113), and a rebase that changes the code is a new head. Then step 2, the
+- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379), not on main at ff50d75; it lands
+  next, after #104, and a rebase that changes the code is a new head. Then step 2, the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
-- #104 landing (the builder's hold, 16:09:32, on #113 B; my condition 1 met at 859b53a); not on main at 58c1244.
+- #104 LANDED 020fb3f; README:229 carries condition 1's counts. The Write line: the builder's REQUEST to the
+  operator (its NOTE 2), with my wording (#1386, #1387).
 - LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
   7's revised plan at the verifier (#1275); then 2 and 1b, each its own plan to me against rule-reach-2026-12-16.md
   conditions 1-4.

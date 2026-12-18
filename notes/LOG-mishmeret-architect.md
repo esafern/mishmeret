@@ -14,6 +14,8 @@ A33. **[2026-12-18, on call: #112 answered]**
     * Recorded: the notebook's section 3; the answer's last section, "The reviewer's answer".
     * SENT to mishmeret-builder #1386: B, no piece; the Write line's wording for its REQUEST. To mishmeret-operator
       #1387: a copy, and a REQUEST to start me fourteen days after #104's landing for condition 2's count.
+    * **[16:20]** #104 LANDED 020fb3f (the builder's release, 16:20:29); README:229 carries condition 1's counts
+      (285 and 1,394). The count is due 2027-01-01. My notes LANDED ff50d75. The corner idle; inbox 0.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
