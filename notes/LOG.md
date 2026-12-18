@@ -64,6 +64,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * The architect's #1435 (design tracked-writes-2026-12-18.md): A, a part under guard, absent off; B, binary by
       `git ls-files --eol`; C, a pass list of generated paths. The design written at cab8b57; plan review asked of
       mishmeret-verifier (#1436).
+    * The verifier's #1437, READY ONCE REVISED: MEDIUM 1, the design's (ii) refused 75 of 77; its alt.py reading
+      taken (3e68032), the architect told (#1440). The architect's #1441 and #1443 (condition 5): the reading in
+      `_py_writes`, every project's; the part gates the policy alone. Built twice before that settled; the runs on the
+      older code stopped, never read.
+    * Built at 71995d6: suite 449; 26 rows RED; a12-gaps a7/a12/a23 rewritten, a8 deleted. Rule 45: Mishmeret 8
+      (part absent), 41 + 6 let through (listed); the first project 858 [in-place], against 6,608 of the class the old
+      guard refuses - kept ungated. R50: old config.py refuses the key - it goes in with the pin move. My slip: one
+      shell line set its variables in the first background group only; five sides ran on empty paths - wrote nothing.
+    * Plan as built 5384a19. The check asked (#1445); the architect told of condition 5's result (#1446).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
