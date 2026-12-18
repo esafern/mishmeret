@@ -4,19 +4,18 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-17, O15, after the Mac's restart)
 
-- The watch enabled again (the reviewer's A in my pane, 08:11; it was still loaded, so no bootstrap); Girsa told #7811.
 - MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
   told #1195-#1197. Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's commit - told), 6e66fb9 (B),
   ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06 (every --tests run; Girsa #7933).
-  All pushed.
+  18f5bcd (lanes row), e31e0af (#103 script-and-cd; Girsa #7938). Origin 499cb0d: 18f5bcd, e31e0af not pushed.
   Left: #1301 NIT 1 (rules.py:10's base, 29,994 and 245,898 pairs) at rules.py's next touch.
 - BRIEF CORE (the architect's #1318; the reviewer "All three", my pane): 1 the builder's interview rule c29ce76; 2 the
   lanes row LANDED 18f5bcd, pinned (V #1323). STEP 2, mine, whole, after the builder's step 1 lands (my A, the
   architect's #1330, plan at dd017f2): mishmeret/briefs/core.md + four kind sections + the size test (core + a kind
   within 9,500), the four briefs trimmed; then our own pin moves. The interview rule: builder and architect only.
-- THE REVIEWER'S ITEMS: #95-#99, #105, #107 answered; #98 "explain more", asked again as #100 - open.
-- THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
-  recovery line are in the brief (THE REF HOOK). guard.main is "main".
+- THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin f7c1d49 on; now to e31e0af on A or B), #111
+  (rules.py's lane). No 30-minute waits on my own items (budget); the watch rings their answers.
+- THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Pins by the full sha; every code landing pinned; notes-only heads are not; a prune keeps every pin a config names
   (#282). Girsa told of each.
 - origin main 499cb0d (pushed on the reviewer's word, 12-18 01:19; scan PASS 25 paths, secret name 0; read back).

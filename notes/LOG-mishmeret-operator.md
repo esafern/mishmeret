@@ -86,6 +86,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1328 the architect: 2a first (my core text before step 1) - crossed my #1326; its #1330 took my A instead
   (dd017f2): step 1 reads an absent core, step 2 mine and whole after it. A drafting worktree I had begun removed
   unused. Told the builder #1332.
+- #1334 the builder: our own pin f7c1d49 lacks 15a2e06 (its #103 commit gated one --tests of two) - asked #110 (A now
+  to 18f5bcd, B after #103). #1336, #1339 copies: #103 READY TO LAND, its round too; #1339's question (476b193 edits
+  rules.py under "Board #80 A") asked #111. Re-arming 30-minute waits on my own items stopped (the budget at 80%);
+  the watch rings their answers. The builder LANDED #103 (..e31e0af); pinned e31e0af; Girsa told #7938.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
