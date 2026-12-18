@@ -29,9 +29,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    Its landing confirmed by patch-id, after #104's; its LOW 1-2 in 99f37c8 (docs and notes only, V329), not back
    here. Step 2's plan read once when it comes.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
-   #1342, #1350), not on main at the finishes (V322, V329); the builder asked to copy me its LANDED (#1353). The door
-   (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) is Board #113, the reviewer's: it holds
-   #104 and the brief core behind it.
+   #1342, #1350), not on main at V330 (58c1244); the builder asked to copy me its LANDED (#1353). Answered (V330):
+   #111 A (rules.py by --because naming the piece's own Board answer), #112 B (printf/echo: a brief line), #113 B
+   (#104 lands, with a lanes row) - nothing holds #104 or the brief core now.
    NOTE 2's briefs' Write line goes to the operator at the landing.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. Rule reach
    7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the

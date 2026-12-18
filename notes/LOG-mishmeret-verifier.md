@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V330.** 2026-12-18 - #1384, the operator's answer to my #1339 (V318): the reviewer answered Board #111 A - a
+  guard piece's edit of guard-measure's rules.py carries --because naming its own Board answer (#104's: "Board #104
+  A"); 476b193's "Board #80 A" stands, no rewrite, no code change. #112 (B: a brief line) and #113 (B: #104 lands,
+  with a lanes row) are answered too. Read and done; nothing owed. Main 58c1244, not held: neither #104
+  (builder-guard-timeout-measure, 859b53a) nor the brief core (builder-brief-core, 99f37c8) is landed yet; each
+  landing's patch-id check waits on the builder's LANDED (#1353).
+
 - **V329.** 2026-12-18 - the finish (/finish-and-exit). Inbox 0 open. Main db46f3c: neither the brief core
   (builder-brief-core at 99f37c8; 9bb8e43..99f37c8 touches only README.md, docs/REFERENCE.md, the plan and
   mutations.json, its LOW 1-2) nor #104 (held for the reviewer's Board #113) is landed. Deleted: the scratchpad's bc/
