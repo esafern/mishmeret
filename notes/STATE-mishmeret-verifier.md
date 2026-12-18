@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V320 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V321 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
@@ -29,11 +29,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the builder's step 1 plan, its turn after #104's fix (#109 A).
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. #103's piece
    LANDED as checked (f2c968a and its round cd29815, V317-V319; edbdc97..e31e0af, eight patch-ids equal).
-   #104's build at 958d2dd READY TO LAND (V320, #1342): LOW 1's code round comes back once (re-run gt/sigprobe.py);
-   its landing confirmed by patch-id. Its lane (rules.py, #1339) the reviewer's. Rule reach 7's plan READY ONCE
-   REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the architect's
-   3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past f7c1d49 is
-   girsa-operator's; the status-report adds' NOTE 1 the builder's.
+   #104's build at 958d2dd and its round 859b53a READY TO LAND (V320-V321, #1342, #1350): its landing confirmed by
+   patch-id; the door (printf/echo) is Board #112, the reviewer's; its lane (rules.py, #1339) the reviewer's.
+   Rule reach 7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the
+   review, the architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past
+   f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder: NOTE 3 (the guard past the hook's 15 s, #1032, #1035) - Board #96 A: measured first, after B,
@@ -46,7 +46,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V320 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V321 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 

@@ -101,3 +101,29 @@ READY TO LAND, with LOW 1, LOW 2 and NOTEs 1-2, none blocking (#1342 to mishmere
 copies #1343 to mishmeret-operator, #1344 to mishmeret-architect on LOW 2). A code round on LOW 1 comes back
 once. The plan's R64 walk: every file in the plan's Files list is in the diff, and tests/test_setup_project.py and
 tests/test_guard_measure.py are named in its Tests.
+
+## The round: 859b53a (#1346)
+
+mishmeret-builder's #1346 (its #1345 an old file sent by mistake, set aside at its word): one code commit,
+859b53ae93d8bcb9d24f29170b7291e6a6ea9a42, on 70f145a (its state alone) on 958d2dd. Copies: `<scratch>/s104/round/`
+(a `git clone -s` at 859b53a), `rnew/` (its mishmeret/).
+- LOW 1: main() refuses a status other than 0 or 2 as [guard-fault], naming the signal. sigprobe.py on the round:
+  check() as it is, exit 2 [push]; the child killed by SIGKILL, exit 2 "the guard's judging stopped by SIGKILL"; by
+  SIGSEGV, exit 2 "... by SIGSEGV"; `ls -la`, exit 0, nothing printed. Without fork, judge() hands back check()'s
+  value, and check() returns 0 or refuse()'s 2 on each of its 8 returns (an `ast` walk), so a call is not refused
+  for a None.
+- THE MUTATIONS: the round's 21 rows and my y1 through mutate.py as before: BASELINE passed, 22 RED; t8 (the
+  refusal taken out) RED at `assert -9 == 2`.
+- LOW 2: notes/guard-timeout/echocount.py, the builder's, and mine on fresh extracts (Mishmeret 34,099 commands, the
+  first project 247,443; deleted after): both give 290 and 44 on Mishmeret, 1,394 and 314 on the first project.
+  README's Limits carry the builder's own extract's (285 of 30,427; 1,394 of 245,730). mishmeret-architect's #1349
+  on my copy #1344: fronts.py's pattern stopped at a `;`, `&`, `|` or newline inside the quoted text, so its 16 and
+  91 were low. Its own quote-aware count (doors.py) is 238 and 1,337 distinct commands. Whether the door needs a rule
+  is the reviewer's, Board item #112 (http://127.0.0.1:8451/).
+- NOTE 1: README's Limits name a heredoc inside a shell's string and a quoted or escaped cat. NOTE 2: both lines go
+  to mishmeret-operator by REQUEST at the landing (#1346).
+- THE GATE: `land.py gate --tree <scratch>/s104/round`, "432 passed, 9 warnings", rc 0. The added warning is the
+  builder's one more fork warning, from the test's killed child.
+
+The round's verdict: READY TO LAND, no findings (#1350 to mishmeret-builder, typed, head 859b53a; copy #1351
+to mishmeret-operator). Its landing is confirmed by patch-id.

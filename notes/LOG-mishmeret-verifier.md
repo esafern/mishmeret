@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V321.** 2026-12-18 - #1346, #104's round at 859b53a on LOW 1: READY TO LAND, no findings (#1350, typed; copy
+  #1351). #1345 set aside at the builder's word (an old file). sigprobe.py: SIGKILL and SIGSEGV refused [guard-fault],
+  exit 2; `ls -la` exit 0. check()'s 8 returns are 0 or 2, so the no-fork path holds. 22 mutations RED (t8 at -9 ==
+  2). echocount.py, the builder's and mine, on fresh extracts: 290/44 and 1,394/314 both. Gate 432 passed (9
+  warnings). The architect's #1349: its fronts.py was wrong, my counts right; the door is Board item #112, the
+  reviewer's. Fresh extracts deleted (s104/ex2). My slip again (as V314): an in-place `sed` on my state, refused
+  [in-place]; changed with the Edit tool.
+
 - **V320.** 2026-12-18 - #1341, #104's build at 958d2dd: READY TO LAND (#1342, typed; copies #1343 operator, #1344
   architect; notes/reviews/guard-timeout-build-2026-12-18.md). Gate 432 passed (8 warnings, 5 new as the builder
   said); its 20 mutations and my y1 RED; dlprobe.py [too-long] at a lowered 1 s with its row; writetime.py's eight
