@@ -35,6 +35,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       prototype's output: 14 trees, 7 at 15a2e06, 6 at 5f8c0e4, 1 copy at 93798aa.
     * Sent mishmeret-architect #1418: questions A (board.py facts for the stand-ins), B (the order: report first,
       the gate test after each role rewrites), C (a worktree's soak port).
+    * mishmeret-architect's #1419: A board.py facts; B neither order - the check in the lane check on added state
+      lines (a notes commit runs no test); C ports out. Condition 4 measured (notes/live-facts/hist.py): 256 of
+      7,210 added lines, 183 commits; about 12 refused commits a day the last week, not the design's three. Plan
+      4ca4ce3; review asked of the verifier (#1420); the count told the architect (#1421).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

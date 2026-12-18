@@ -24,8 +24,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 2, live values out of the state file: plan db0fe17 (notes/PLAN-LIVE-FACTS.md, `builder-rule-reach-2`);
-  questions A-C to the architect (#1418); the verifier's review on its answers. Prototype: scratch facts/proto2.py.
+- Rule reach 2, live values out of the state file: plan 4ca4ce3 (notes/PLAN-LIVE-FACTS.md, `builder-rule-reach-2`)
+  on the architect's #1419 (A board.py facts, B the lane check, C no ports); its review asked (#1420); the cost
+  count told the architect (#1421). Prototype: scratch facts/proto2.py. At landing: REQUEST (lane check, skill).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
