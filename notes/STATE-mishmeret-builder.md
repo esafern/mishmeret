@@ -13,15 +13,15 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   land.py's other single-value options (-F, --because, --plan, gate --tree/--set) keep their last.
 - #103's piece, script-and-cd (Board #103 A, #106 A), LANDED 9d2483e..e31e0af (#1335, #1338; operator told
   #1340). Open: B, a keyword's cd before the place readers; `cat <<W | tee F`.
+- #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f on Board #113 B (operator told #1388: the briefs'
+  Write line, guard-measure's worktree line). Open: #111 A (no lanes row) and #113 B (a row) differ - the
+  reviewer's; a faster guard, to-do; the architect recounts printf/echo two weeks on (#1386).
+- The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
+  the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
+  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
 
 ## In flight
 
-- #104's fix (Board #104 A): built 958d2dd on `builder-guard-timeout-measure` (notes/PLAN-GUARD-TIMEOUT.md), at the
-  verifier (#1341). Open: rules.py (the operator's lane) passed under --because "Board #80 A", not its word (#1338:
-  the operator's and the reviewer's). At its landing: REQUEST the operator for the briefs' Write line. A faster
-  guard: to-do, no turn.
-- The brief core's step 1 (#109 A: after #104, before rule reach 7): notes/design/brief-core-plan-2026-12-18.md
-  (main dd017f2, the operator's #1326 A) - no file under mishmeret/briefs/, an absent core said, never a stop.
 - Rule reach 7, each miss a row (#1209): plan 06de41a on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md), revised on
   the verifier's #1269 (READY ONCE REVISED), the architect's #1261/#1272, girsa-ui-steward's #1259 (one corner item;
   the head wraps - it reads the built page before landing). READY ONCE REVISED (#1316): build in its turn.
@@ -33,7 +33,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. #104's fix; the brief core's step 1; rule reach 7 (READY ONCE REVISED), 2, 1b (each its
+0. Rule reach 7 (READY ONCE REVISED: rebase, then build), 2, 1b (each its
    own plan to the architect and verifier; 4 after a month of 7's rows); the second sessions; the action
    journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
@@ -53,8 +53,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- The scratchpad: the records' extracts (cmds-*.jsonl); p103/ (#103's rule 45: the picked extracts, r45-build-*),
-  p104/ (#104's). Rule 45 for a piece adding a rule runs its worktree's guard-measure (p104/gm).
+- The scratchpad: the records' extracts (cmds-*.jsonl); p103/, p104/ (rule 45), pcore/ (the brief core's
+  mutation runs, mut.sh). Rule 45 for a piece adding a rule runs its worktree's guard-measure (p104/gm).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
