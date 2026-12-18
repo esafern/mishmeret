@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V338 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V339 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -29,6 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. Rule reach 2 READY TO LAND at d0f96f8 (V338, #1429, the builder's), by patch-id when it lands. Owed (R64): the
    builder's REQUEST (the lane check's call, its test and row - their own piece, checked when they land; the skill's
    line; Board #114's word) and condition 5's messages.
+0d. Rule reach 1b's plan READY ONCE REVISED at cab8b57 (V339): its build checked once, the revision read then
+   (MEDIUM 1's reading of (ii), the builder's and the architect's; NOTE 1-5). Probes: `.night/verifier-keep/tw/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -44,7 +46,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V338 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V339 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 

@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V339.** 2026-12-18 - #1436, rule reach 1b's plan (a tracked file changed by the file tools) at cab8b57: READY
+  ONCE REVISED (#1437, typed; copies #1438, #1439); notes/reviews/tracked-writes-2026-12-18.md (main 4316ce4).
+  The case occurs: #997's rewrap, the operator's command at 2026-12-16T14:29:48Z, (ii)'s row 0. Re-run by the
+  builder's own commands: probe.py 21 cases, 4 refused, byte-equal; tracked.py 98 + 77 on its extract and on a
+  fresh one (36,334); the first project's 5,149 + 2,168, its output line equal (954 s); 8 of (ii)'s under a session
+  label, not a role.
+  MEDIUM 1: Design 4's catch-all refuses 63 scratch writes (75 of 77 stay unread under the new reading, which
+  resolves 2, none of the 12 tree rewrites); the reading measured instead (alt.py): every value a name is given, a
+  readable start by its folder, no readable start let through - 12 refused, exactly the tree rewrites. The
+  architect's (ii) (tracked-writes:71-72) holds the same prediction: the reading is the builder's and the
+  architect's to settle. NOTE 1-5 (the sort's 12 not 14; `.patch` has no case, `_glob_names`; Design 3's unread
+  half, 3 more; the reach into [handover] and [pin]; R50 at the build). Probes: `.night/verifier-keep/tw/`.
+
 - **V338.** 2026-12-18 - #1428, rule reach 2's build at d0f96f8: READY TO LAND (#1429, typed; copies #1430, #1431),
   NIT 1 (docs/REFERENCE.md:365's parentheses rule read as every form's). The revision (400bd31) took MEDIUM 1, LOW
   1-2, NOTE 1-3. Run: live_values equal to hist.py on every added state line (256 of 7,219; 213 of 28,573; 0
