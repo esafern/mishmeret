@@ -362,8 +362,9 @@ checkout and each project beside it whose config names a `mishmeret_commit` (gro
 holding the checkout this board.py belongs to, `config.main_clone`), each tree's pin, main and origin/main (the last
 fetch's) and the Board's pid on its `board_port` (by lsof: "not running", or "pid unknown" where lsof cannot run).
 `size_report.live_values(line)` is the one pattern of a value stated as now: `pin`, `pins`, `pinned`, `own pin` with a
-commit; `origin main` with one; `head is/at` and `main is/at` with one; `pid N` - not right after "(" or "-", not
-"since the pin", not a pid "stopped", nothing in a URL, no port (a setting with a home). The size report lists each
+commit, unless the pin word stands right after "(" or "-" or after "since the"; `origin main` with one; `head is/at`
+and `main is/at` with one; `pid N`, unless "stopped" follows. Parentheses pass nothing else: "(pid 21466)" and "(main
+is f273d05)" are found. Nothing in a URL; no port (a setting with a home). The size report lists each
 state line holding one in a LIVE VALUE line, never a failure of `--check`. Mishmeret's own lane check is to call it
 on each added state line: the operator's file, asked by REQUEST at the landing; refuse or warn is Board #114.
 
