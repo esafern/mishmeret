@@ -123,7 +123,9 @@ A33. **[2026-12-18, on call: #112 answered]**
       2026-12-01..12-18 (start 444, end 232, not-started 30), about 42 starts and ends a day. Found: `_session()` and
       `own_address` read CLAUDE_CODE_SESSION_ID alone (pi's PI_SESSION_ID unread, set in this session). Written:
       session-requests-2026-12-19.md (conditions 1-4), the notebook. The main merged after writing the new file
-      (untracked, nothing touched): the practice's order again.
+      (untracked, nothing touched): the practice's order again. The first `land` REFUSED "the worktree has
+      uncommitted changes" right after the commit, `git status --short` empty, the second landed 7121683: #521's
+      transient refusal once more. SENT to mishmeret-builder #1460. #1459 done; the corner waiting on it (#1460).
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
