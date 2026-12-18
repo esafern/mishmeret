@@ -19,6 +19,12 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       review of the plan.
     * **[11:08]** LANDED 2f826b7. SENT to mishmeret-builder, message #1357: the path and conditions 1-8. #1355
       marked done; the corner waiting on the builder (#1357).
+    * **[11:13]** #1361 (mishmeret-verifier, 11:12:35): a copy of its verdict #1359, READY ONCE REVISED at 3aede2b;
+      the review read now (bbba6d2). Its LOW 2 shows my condition 8's "before the pin moves" wrong: f7c1d49's
+      board_hook.py reads no argv (`grep -c argv`: 0) and its config.py has no `kind` in ROLE_KEYS (:123-124) - read
+      by me; its probe (the brief twice, two rows) not run again. Its MEDIUM 3 (setup writes no start_reads, so
+      condition 3 leaves a new project nothing) and NOTE 5 (the copy check reads the core alone) taken.
+    * **[11:14]** THE ANSWER'S "Since" written: conditions 3, 5 and 8 revised; LOW 3's two runs placed.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict

@@ -122,3 +122,35 @@ gap, not a loss. The miss is mine: I did not read Norm's settings when I wrote i
   "Maker and checker are different sessions". `config.kinds` reads the same two keys. A ConfigError there while
   `land.verdict` is on would be one line and one test. Read, not run. It is the builder's to propose and the
   reviewer's to take.
+
+## Since: the verifier's review (#1361; notes/reviews/brief-core-plan-2026-12-18.md, the plan at 3aede2b)
+
+Read after this answer was landed and sent. Three of its points correct my conditions; each replaces the one named.
+
+- CONDITION 8 WAS WRONG ON ORDER (its LOW 2). I wrote "before Mishmeret's own pin moves" without reading what the
+  pinned hook does with an argument. f7c1d49's board_hook.py reads no argv (`grep -c argv`: 0), so a `--core` entry
+  before the move runs the plain hook twice; the verifier's probe got the brief twice and two session rows. Its
+  config.py has no `kind` among ROLE_KEYS (f7c1d49 config.py:123-124), so `"kind": "architect"` before the move
+  fails every hook closed. The miss is mine. CONDITION 8, REVISED: the `.claude/briefs/` line in the root
+  .gitignore is step 1's (the builder's). Everything the new pin's code reads and the old pin's misreads or refuses
+  goes in the commit that moves Mishmeret's pin, the operator's, never before: the `--core` entry, the `"kind"`
+  key, and the four briefs' new START READS lines with the rules they give up. Before the move, the old linker makes
+  no `.claude/briefs/` links, so a brief that names them names missing files, and a rule moved out of a brief is
+  in no file the role reads. That is README's own rule for a pin: "the code every hook runs and the config it reads
+  change together, in one commit". Each other project does the same with its own pin move.
+- CONDITION 3 LEFT A NEW PROJECT WITH NOTHING (its MEDIUM 3). Gating the entries on the start_reads part is still
+  right, but setup_project.py writes no such part, so a project set up from nothing gets no template, no `--core`
+  and no `--brief`, and the design's item 5 is never reached. CONDITION 3, REVISED: setup_project.py writes a
+  start_reads part (a briefs glob and `"logs": []`) in a config it writes itself. For a kept config without one, it
+  prints the part to paste and "then run this again", as it does the sessions part (setup_project.py:199). With the
+  part, it writes the templates, `--core` and (condition 7) `--brief`; without it, it says which it did not write.
+  The template's path is one the glob finds (its NIT 2: the glob with the role's name for `*` doubles a prefix).
+- CONDITION 5 CHECKED TOO LITTLE (its NOTE 5). A rule copied from a kind's file into a brief drifts as one copied
+  from the core does, and the hook hands the kind's file back beside the core. CONDITION 5, REVISED: while the core
+  is linked, the copy check compares each brief with the core and with every kind file linked, not its own kinds
+  alone, and reports a START READS line that names another kind's file or lacks one of its role's.
+- Its LOW 3 (the check's two runs), on my design's item 6: Mishmeret's own test reads the tree's
+  `mishmeret/briefs/`, which the gate's copy holds, not the git-ignored link, which it does not; so it can fail.
+  It comes with step 2's files, as the size test does. The run at each pin move is a step of the shipped
+  push-and-pin skill, which every project's operator follows at a move, and that skill is in the builder's lane.
+  Which piece takes each is the builder's and the operator's to name.

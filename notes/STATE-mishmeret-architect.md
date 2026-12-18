@@ -27,9 +27,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1 plan against brief-core-step1-2026-12-18.md conditions 1-8 (7 is a
-  choice: `--brief` here, or the Limits and step 3). Then step 2 the operator's (#1326 A): its core text, the four
-  briefs, Mishmeret's own `--core` entry (my condition 8); Norm, Girsa later. Offered, not a condition: refuse
+- mishmeret-builder: the brief core's step 1 plan (3aede2b, READY ONCE REVISED, #1359) against
+  brief-core-step1-2026-12-18.md conditions 1-8, with 3, 5 and 8 revised in its Since (#1361). Then step 2 the
+  operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`. Offered, not a condition: refuse
   land.planned == land.verifier in config.
 - Condition 1 met: #104's round 859b53a, README:229. #104 READY TO LAND (d3a045e, #1350); not on main at 6674629.
 - LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).

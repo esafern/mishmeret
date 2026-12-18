@@ -164,6 +164,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A ROLE CAN HOLD TWO JOBS. Where a value is derived from several keys that each name a role (`operator`,
   `land.verifier`), one role may be named by two. A first-key-wins order drops the second job without a word; read
   it as a set, and refuse only a hand-written copy of what the keys say (brief-core-step1-2026-12-18.md, Q3).
+- AN ORDER AROUND A PIN MOVE IS READ IN THE OLD PIN. Before saying a project's file changes before or after its pin
+  moves, read what the pinned code does with the change. f7c1d49's board_hook.py ignores an argument and its
+  config.py refuses a new key, so my "before the pin moves" would have doubled the brief and failed every hook
+  closed. What the new pin's code reads goes in the move's own commit (brief-core-step1-2026-12-18.md, Since).
 
 ## 2. Questions and answers
 
@@ -544,7 +548,9 @@ At start read section 1 alone; the rest by section, on demand.
   output, at board.py:1170 in a config without it) and its shim reports. 2. every kind linked, yes; the copy check
   then names the wrong kind. 3. a written kind beside a key is an error, equal or not; two keys on one role are two
   kinds (Norm's operator is its verifier, B (i)). Found: setup_project.py writes no entry that hands the project's own
-  brief back (Norm has none) - my design's gap; `--brief` recommended. Conditions 1-8.
+  brief back (Norm has none) - my design's gap; `--brief` recommended. Conditions 1-8. Since, the verifier's review
+  (#1361): 8 revised (the entry, `kind` and the briefs' lines in the pin move's commit; my "before" was wrong), 3
+  revised (setup writes or prints a start_reads part), 5 revised (the copy check reads every kind file too).
 
 ## 3. The reviewer's decisions on its advice
 
