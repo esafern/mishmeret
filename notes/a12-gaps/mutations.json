@@ -5,7 +5,7 @@
  ["a4 item 3: no heredoc read", "            codes.append(_heredoc_body(command, here.start()))", "            pass"],
  ["a5 item 3: perl's cluster takes no code", "            if not python and (w in CODE_FLAGS[prog] or (prog == \"perl\" and short and w[-1] in \"eE\")):", "            if not python and w in CODE_FLAGS[prog]:"],
  ["a6 item 3: a script file stops nothing", "                script = True                   # a script file: its own writes are not read\n                break", "                pass"],
- ["a7 item 3: a bound name not read", "        for v in given.get(node.id, ()):", "        for v in ():"],
+ ["a7 item 3: a bound name not read", "        values = given.get(node.id, ())", "        values = ()"],
  ["a9 item 3: every mode a write", "        if path is not None and isinstance(mode, str) and set(mode) & set(\"wax+\"):", "        if path is not None:"],
  ["a10 item 3: write_text not read", "        if isinstance(f, ast.Attribute) and f.attr in (\"write_text\", \"write_bytes\"):", "        if False:"],
  ["a11 item 3: Path(p).open not read", "        elif isinstance(f, ast.Attribute) and f.attr == \"open\":                     # Path(p).open('w')", "        elif False:"],
