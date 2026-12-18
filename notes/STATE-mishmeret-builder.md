@@ -21,13 +21,13 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
 - Rule reach 7, each miss a row, LANDED f144f86..a9bcf92 (#1414; V336). Operator told #1417: pin, the briefs'
   `board.py miss` line (R64). Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
+- Rule reach 2, live values read, not kept, LANDED 5583f9e..870ea23 (#1429). Operator told #1432 (pin, its 6
+  lines); REQUEST #1433: the lane check's call as a patch, e519836 on `builder-live-lane`, and the skill line.
+  Open: Board #114 (refuse or warn); the verifier checks the call when it lands.
 
 ## In flight
 
-- Rule reach 2, live values read, not kept: BUILT d0f96f8 (notes/PLAN-LIVE-FACTS.md, `builder-rule-reach-2`; plan
-  READY ONCE REVISED #1425); its check asked (#1428). Refuse or warn: Board #114. After landing: the lane
-  check's call, test and row, run on a copy of main, to the operator by REQUEST (LOW 2).
-  Prototype: scratch facts/proto2.py. At landing: REQUEST (lane check, skill).
+- Rule reach 1b, next (Board #95 A): its plan, rule 45 first (notes/design/rule-reach-2026-12-16.md, 1b).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
@@ -36,7 +36,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. Rule reach 2, then 1b (each its
+0. Rule reach 1b (its
    own plan to the architect and verifier; 4 after a month of 7's rows); the second sessions; the action
    journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.

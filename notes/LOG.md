@@ -48,6 +48,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       hist.py's rule; LOW 2 the lane check's test; NOTES 1-3). Revised 400bd31; built d0f96f8 (34 rows RED). The
       suite: 447 passed, 1 failed - my "(LIVE VALUE" read as a rule citation by the shipped-text test; rephrased,
       that test green, the whole suite not run again. Check asked (#1428).
+    * mishmeret-verifier's #1429: READY TO LAND at d0f96f8 (its gate 448: the suite passes after the rephrasing);
+      NIT 1 (REFERENCE: the "(" exception is the pin word's alone) fixed at 870ea23. LANDED 5583f9e..870ea23, gates
+      448. Operator told #1432 (pin; its 6 standing lines, the only ones left). The lane check's call, its test and
+      7 rows (g4 GREEN at first: every staged file new, so the hunk's start went unread; a committed file then a
+      line added - RED) as a patch, e519836 on builder-live-lane, applied to 870ea23 in a clone equal to the tested
+      files, 14 passed; refuses a9d661f's line on real history. REQUEST #1433 (the call, the skill line).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
