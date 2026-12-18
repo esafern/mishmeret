@@ -109,6 +109,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       role; the test RED on main ('own' for the fourth's finish); s1-s3 RED. `_session()` now reads PI_SESSION_ID
       too: a pi hold records its id (no pid, so `_theirs` refuses nothing new; `own_hold` compares the same id).
       Next: design 2's measure (agent-name at SessionStart and SessionEnd, under each runner), then 3 and 4.
+    * The architect's #1467: its 42 a day was mine too; #115 already withdrawn for #116. Condition 2 widened (the
+      start's message at the first UserPromptSubmit or PostToolUse that reads the address) - into the plan.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

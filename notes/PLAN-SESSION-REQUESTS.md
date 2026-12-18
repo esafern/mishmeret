@@ -114,8 +114,8 @@ recommended A). #115 asked first with rates about 2.5 times these (676 rows, 42 
 empty sessions counted) and was withdrawn before an answer.
 UNDER (a) OR (b), THE START'S NAME (the verifier's LOW 2): the transcript is written after the SessionStart hooks
 (user entries follow the hook entries on the record), so the address may not be readable at the start. The build
-measures it first (item 2); where it is not, the start's message is written at the session's first
-UserPromptSubmit, naming it then. #116 says so.
+measures it first (item 2); where it is not, the start's message is written once, at the first of board_hook's
+UserPromptSubmit or PostToolUse runs that can read it (the architect's #1467, condition 2 widened). #116 says so.
 
 Not built: `wait --session ROLE-N` (the architect: a second path no reader of a wait reads); a ring per row (a third
 kind of wake, which would also start roles). Remaining risk, as the architect lists it: a second session that crashes
