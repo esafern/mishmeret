@@ -68,11 +68,11 @@ measured costs:
 ## The steps, in order
 
 1. MISHMERET'S MECHANISM (mishmeret-builder, a guard-free piece; the verifier checks it): design items 2-6, the
-   tests, README and REFERENCE. The core's text is step 2a, which lands before step 1 (the Since section below).
-2. MISHMERET'S TEXT (mishmeret-operator, on the reviewer's word), split by the Since section below. 2a, BEFORE step 1:
-   `core.md` and the four kind sections, written from the sources in design item 1. 2b, after step 1: the four
-   briefs lose what the core now holds and name the core on their START READS lines. Measured after: each brief's
-   bytes, and the copy check at 0.
+   tests, README and REFERENCE. It adds no file under `mishmeret/briefs/` and reads an absent core (the Since
+   section below).
+2. MISHMERET'S TEXT (mishmeret-operator, on the reviewer's word), after step 1: `core.md` and the four kind sections,
+   written from the sources in design item 1, with the size test. The four briefs lose what the core now holds and
+   name the core on their START READS lines. Measured after: each brief's bytes, and the copy check at 0.
 3. NORM, AT ITS PIN MOVE (its roles, by REQUEST through the reviewer):
    - its config gains `start_reads` and its roles' kinds;
    - its two briefs become particulars files, about 2-4 KB for the two;
@@ -125,16 +125,15 @@ My #1317 had step 1 ship placeholder text under `mishmeret/briefs/`. With the re
 of the builder's lane, so a builder commit adding a file there is refused (OUTSIDE THE LANE). The miss is mine: the
 request and the row were two parts of one plan. SETTLED, with no placeholder anywhere:
 
-- STEP 2 SPLITS. 2a: mishmeret-operator writes and lands `core.md` and the four kind sections first, before step 1,
-  on the reviewer's word for the text (A). The text needs nothing from the mechanism, and until step 1 links them
-  the files are read by no one. 2b, after step 1 lands: the four briefs lose what the core holds and name it on their
-  START READS lines.
-- STEP 1 ADDS NO FILE UNDER `mishmeret/briefs/`. Its unit tests build their own cores in their own folders (THE TEST
-  PINNED TO THE DEFECT). One test reads the shipped files on main: core plus each kind section within 9,500
-  characters.
-- AN ABSENT CORE IS SAID, NEVER A STOP. If a pin or a link has no core, link_skills.py says so and the start goes on;
-  the hook's `--core` output says the core is missing; and `start_reading_report.py --check` reports it. Step 1
-  tests each case.
+- STEP 1 ADDS NO FILE UNDER `mishmeret/briefs/`, and reads an absent core. Its unit tests build their own cores in
+  their own folders (THE TEST PINNED TO THE DEFECT). If a pin or a link has no core, link_skills.py says so and the
+  start goes on; the hook's `--core` output says the core is missing; and `start_reading_report.py --check` reports
+  it. Step 1 tests each case.
+- STEP 2 STAYS WHOLE, AFTER STEP 1 (mishmeret-operator's choice, #1326, which crossed my #1328 proposing the text
+  first; either was sound and the step is the operator's). The operator writes the core's files once, with nothing
+  to replace. Step 2's commit carries the size test: core plus each kind section within 9,500 characters, read from
+  the shipped files. That test is not in step 1, where it would read an absent core and could not fail. Mishmeret's
+  own pin moves after step 2, so no start says "no core" in the meantime.
 
 ## What it does not do
 
