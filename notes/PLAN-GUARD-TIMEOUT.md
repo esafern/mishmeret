@@ -246,6 +246,19 @@ count a command another rule already refuses). The first
 run said 0 changed: it ran main's guard-measure, whose rules.py lacks the new rule - a piece that adds a rule runs
 its own worktree's rules.py.
 
+THE ROUND on mishmeret-verifier's #1342 (READY TO LAND at 958d2dd; notes/reviews/guard-timeout-build-2026-12-18.md):
+- LOW 1, a child killed by a signal let the call run (its negative status passed on; Claude Code reads 247 or 245 as
+  non-blocking): main() refuses any status but 0 and 2 [guard-fault], naming the signal, with its row; the deadline
+  test kills the child (SIGKILL); mutation t8 takes the refusal out: RED.
+- LOW 2, condition 7's count beside rule 45, by the guard's own readers (notes/guard-timeout/echocount.py: each
+  statement of _segments, the program past PREFIX_AT echo or printf, a write_targets path not /dev/, the text before
+  its first redirection): "cmds-mishmeret.jsonl: 30427 commands; echo or printf into a file with 500 characters or
+  more: 285, 1,000 or more: 44"; "cmds-girsa.jsonl: 245730 commands; ... 1394, 1,000 or more: 314". README's Limits
+  carry these, in place of the architect's fronts.py counts.
+- NOTE 1, in the Limits: a heredoc write inside a shell's string and a quoted or escaped cat, 0 on both records.
+- NOTE 2: the briefs' Write line and the guard-measure skill's line (a rule-adding piece runs its worktree's
+  rules.py) go to mishmeret-operator by REQUEST at the landing.
+
 ## Files
 
 - notes/guard-timeout/hook-timeout.sh - step 2's probe.

@@ -226,8 +226,10 @@ the hook's 15 s Claude Code runs it unjudged; the time is the wall's, so a busy 
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
 heredoc's or a here-string's own text into a file is refused [heredoc-write], from the session's own words, never a
 script it runs (notes/PLAN-GUARD-TIMEOUT.md, Board #104 A). Not read: a program's own output (`python3 - <<W > F`),
-echo or printf into a file (16 and 91 of 500 characters or more on the two projects' records, against 1,092 and
-14,039 cat or tee heredocs), and a heredoc piped into tee (`cat <<W | tee F`: none on either record).
+echo or printf into a file (285 of Mishmeret's 30,427 recorded commands and 1,394 of the first project's 245,730
+write 500 characters or more that way, 44 and 314 of them 1,000 or more: notes/guard-timeout/echocount.py), a heredoc
+piped into tee (`cat <<W | tee F`), one inside a shell's string (`bash -c`, `eval`) and a quoted or escaped cat
+(`\cat`, `"cat"`) - the last three none on either record.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session

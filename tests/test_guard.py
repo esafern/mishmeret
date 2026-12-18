@@ -4868,7 +4868,11 @@ def test_the_guard_refuses_a_call_it_has_not_judged_by_its_deadline_and_kills_wh
     monkeypatch.setattr(rg, "check", lambda event, argv: 1 / 0)
     assert _hook(rg, monkeypatch, ev("ls", "f1")) == 2
     assert "refused by the role guard [guard-fault]" in capfd.readouterr().err
-    assert rows()[-2:] == ["too-long", "guard-fault"], rows()
+    # the child killed by a signal: refused, not its status passed on (mishmeret-verifier's LOW 1 on 958d2dd)
+    monkeypatch.setattr(rg, "check", lambda event, argv: os.kill(os.getpid(), signal.SIGKILL))
+    assert _hook(rg, monkeypatch, ev("ls", "k1")) == 2
+    assert "refused by the role guard [guard-fault]: the guard's judging stopped by SIGKILL" in capfd.readouterr().err
+    assert rows()[-3:] == ["too-long", "guard-fault", "guard-fault"], rows()
     monkeypatch.setattr(rg, "check", real)
     monkeypatch.delattr(os, "fork")
     here = os.getpid()

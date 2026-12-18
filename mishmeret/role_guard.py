@@ -3627,6 +3627,11 @@ def main(argv):
         return refuse(f"refused by the role guard [too-long]: the guard could not judge this call in {DEADLINE} s, and "
                       "past the hook's limit it would run unjudged - write a big file with the Write tool, or "
                       "split the command", event, role)
+    if code not in (0, 2):                      # the child killed (a signal: negative) - any other exit lets it run
+        import signal
+        how = f"by {signal.Signals(-code).name}" if code < 0 and -code in signal.valid_signals() else f"with {code}"
+        return refuse(f"refused by the role guard [guard-fault]: the guard's judging stopped {how} - nothing was "
+                      f"checked, so nothing runs; tell {OPERATOR}, which owns the hooks", event, role)
     return code
 
 

@@ -5,6 +5,7 @@
   ["t4 the child's status dropped", "            os._exit(code if isinstance(code, int) else 0)\n", "            os._exit(0)\n"],
   ["t5 too-long without its Board row", "    if code is None:\n        return refuse(", "    if code is None:\n        return 2 or refuse("],
   ["t6 guard-fault without its Board row", "            return refuse(f\"refused by the role guard [guard-fault]", "            return 2 or refuse(f\"refused by the role guard [guard-fault]"],
+  ["t8 a killed child's status passed on", "    if code not in (0, 2):", "    if False:"],
   ["t7 DEADLINE not the setup's", "\nDEADLINE = 12\n", "\nDEADLINE = 13\n"],
   ["h1 the heredoc rule not run", "        why = heredoc_write_refusal((event", "        why = None and heredoc_write_refusal((event"],
   ["h2 the prefix not read", "        rest = masked[PREFIX_AT.match(masked, at).end():end].split()", "        rest = masked[at:end].split()"],
