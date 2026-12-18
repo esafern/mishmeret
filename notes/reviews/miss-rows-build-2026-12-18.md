@@ -187,6 +187,44 @@ THE VERDICT ON THE ROUND: READY TO LAND at 17ba5586c83a11113e10981c81c7d01bd8f3a
 LOW 2, NIT 1 and LOW 3 open, none blocking. Net code lines of the round (`git diff --numstat 4646c2e 17ba558`):
 config.py +22, start_reading_report.py +5 -10, board.py +13 -10; tests +27 -2.
 
+## The code round on #1406, 4646c2e..014bbc3 (#1412)
+
+#1412 (17:46:59) is the code round on #1406, back once: 17ba558 (checked above) and
+014bbc3b1e338a81ea5178c44d244a06eb52bc52; 567b9c9, b676b5a and 39ca030 between them, and 339db9a after, are the
+builder's state and log alone (`git diff --stat`). It crossed #1409: LOW 3 is not in it.
+- Read, 39ca030..014bbc3: LOW 2 taken - `.chead>[data-msgs]{flex:none}` out of board_server.py:97, its text
+  assertion out of test_board.py, m45 out of the rows, and the browser test's unwrapped style no longer undoes it.
+  NIT 1 taken - board.py:852 says "miss" for one row, "misses" for more (no row returns earlier, "no miss row"); the
+  report test gains the one-row case and m58 its row.
+- The page, measured (`probe/pill3.py`, pill.py's head and widths, 014bbc3's CSS as it stands): the seven lines equal
+  4646c2e's with the rule in and with it out (`diff`, rc 0 both) - the look unchanged, as the rule was inert.
+- THE CASE, run: the build's `board.py misses` at 014bbc3 on the case's scratch Board (its one row, my own slip):
+  "1 miss in the last 7 days; 1 self-reported".
+- The gate at 014bbc3, frozen form, a fresh clone (`b4/`): exit 0, "445 passed, 14 warnings"; its status empty.
+- The mutations, through the drill (`--only` miss-rows and brief-hook, a fresh frozen clone `f4/`, 372 s): "rows 76:
+  RED 75, GREEN 0, apart 1, EXIT 0, faults 0, timeouts 0" - miss-rows 58 RED (m44 and m58 among them; m45 gone),
+  brief-hook 17 RED, b7 apart (LOW 3, below). The rows file holds 58 (`json.load`), not #1412's 57.
+
+#1413 (17:48:48) joined LOW 3 to the round: 9896dd813982ba0a9986918c290e9605055b49e1, the final head - b7's fourth
+element `mishmeret/config.py`, nothing else but the builder's state and log (339db9a before it, a8a1fbe after it).
+- The gate at 9896dd8, frozen form, a fresh clone (`b5/`) - tests/test_mutation_drill.py reads the rows files:
+  exit 0, "445 passed, 14 warnings"; its status empty.
+- brief-hook through the drill at 9896dd8 (a fresh frozen clone `f5/`, 322 s): "rows 18: RED 18, GREEN 0, apart 0,
+  EXIT 0, faults 0, timeouts 0" - b7 RED at test_board.py::test_a_compaction_hands_the_role_its_brief_back, the test
+  my re-pointed run found. LOW 3 taken.
+- #1413's "about 45 rows" in older files, apart: drill.py's own `planned()` on `f5/`, nothing run
+  (`probe/apart.py`): "rows to run 860, apart 70" - 68 "not found once", 2 the demo's, not run here; by file:
+  watch-faults 13, visitor 10, downloads 9, test-audit 9, script-behind-wrapper 6, guard-wrappers 5, pi-first-class
+  5, live-runner 3, pi-piece2 3, check-wrapper's guard-mutations 2, cross-send 1, norm-fix 1, one-live-reader 1,
+  time-corners 1, guard-measure's self-check 1. Not this piece's: the drill's first whole run (the operator's word,
+  #685) lists them; which are taken up, and when, is not mine to order.
+
+THE VERDICT ON THE CODE ROUND: READY TO LAND at 9896dd813982ba0a9986918c290e9605055b49e1 - every finding of the
+build's check taken (LOW 1, LOW 2, LOW 3, NOTE 1, NIT 1), none open; the round has come back its once. Net code
+lines of 4646c2e..9896dd8 (`git diff --numstat`): board.py +15 -12, config.py +22, start_reading_report.py +5 -10,
+board_server.py +1 -1; tests +31 -5. Owed (R64): the briefs' `board.py miss` line, the builder's REQUEST to
+mishmeret-operator at the landing.
+
 R54: net code +257 -15, tests +349 -5 (`git diff --numstat 57d3229 912eaa8`). R5: `grep -n "^def "` over board.py,
 role_usage.py and start_reading_report.py, and the LESSONS and R-id parses over mishmeret/, tests/ and .claude/: the
 brief lookup is LOW 1; the lessons' and R-ids' parses have twins only in tests (test_readme_counts.py:22, :25;
