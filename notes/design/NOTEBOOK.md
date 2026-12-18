@@ -135,7 +135,9 @@ At start read section 1 alone; the rest by section, on demand.
 - AN EXCEPTION'S REASON IS PROBED, NOT ARGUED. In a list of what need not follow a rule, each entry's reason is a
   case its test runs. Mine for CD, "no wrapper runs a builtin", was checked against the wrappers alone. But an
   assignment, a redirection, `command`, `builtin` and `time` run cd in the shell itself, and the plan took the
-  reason whole (script-behind-wrapper-2026-12-17.md).
+  reason whole (script-behind-wrapper-2026-12-17.md). Again in 1b's (ii): "so the 63 scratch writes resolve to
+  scratch" was predicted from a mix I had not separated, and the verifier measured 2 of 77 (#1439). A reader's
+  predicted reach is counted on the record before it becomes a condition.
 - A PARTY IS NOT A PLACE. A role's name beside a message number names the message's sender or receiver, and the
   number is the receiver's Board's. Only the prose says which, so the name points both ways. On the record, reading
   it caught one slip and refused one right number, and no wording rule separates the two (id-ahead-2026-12-17.md).
@@ -579,7 +581,10 @@ At start read section 1 alone; the rest by section, on demand.
   A: the projects that list it - a part under `guard`, absent off, as `guard.handover`; the first project's own L58
   permits a script's write, and its evidence is written by programs (5,149 + 2,168). B: a binary by git's own
   judgment, `git ls-files --eol` (`i/-text`) in the call `_tracked` makes. C: by path, not writer - a pass list of
-  generated paths in the part; "a program's output" was the harm's own form. Conditions 1-3.
+  generated paths in the part; "a program's output" was the harm's own form. Conditions 1-3. Since #1439: my (ii)
+  ("the 63 resolve to scratch") was a prediction, measured false (2 of 77 resolved). Condition 4: the verifier's
+  alt.py reading, a path with no readable start let through (sys.argv's 37 all scratch; reading argv a second reader
+  for no case); 12 refused, the rewrap among them. NOTE: the rows reaching [handover] and [pin] are one reader at work.
 
 ## 3. The reviewer's decisions on its advice
 

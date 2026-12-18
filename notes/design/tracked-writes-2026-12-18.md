@@ -70,6 +70,47 @@ the part absent, rule 45 shows 0 newly refused.
 
 (ii) as in my design: `_py_literal` reads f-strings and joins of names bound to literals, so the 63 scratch writes
 resolve to scratch and stay let through. The 14 tracked rewrites, the rewrap's form, are the rule's to refuse.
+(MEASURED FALSE by the verifier: the reading resolves 2 of the 77. Condition 4, in the Since below, replaces this.)
+
+## Since: the verifier's review (#1439, READY ONCE REVISED at cab8b57), read after the above
+
+mishmeret-verifier's #1439 (20:16:51) copies its verdict #1437 (notes/reviews/tracked-writes-2026-12-18.md). It
+agrees with A, B and C. Its MEDIUM 1 measures my (ii) false.
+
+- MY (ii) WAS A PREDICTION, NOT A MEASURE. I wrote "so the 63 scratch writes resolve to scratch" (above, and
+  rule-reach-2026-12-16.md:143-145) without separating the mix, which my design itself called "not yet separated".
+  Measured by the verifier, the f-string and join reading resolves 2 of the 77. The unread write calls are
+  `sys.argv[N]` 37, a name stored more than once 32, a name bound to a non-literal 13, `+` 8, and an f-string with an
+  unread part 5. My design's rule, "judged by the folder it runs in", would then refuse all 63 scratch writes that
+  run from a tree. This is AN EXCEPTION'S REASON IS PROBED, NOT ARGUED, broken by me again.
+- THE READING I TAKE is the verifier's measured one (its alt.py):
+  - every value a name is given (each assignment);
+  - a readable start (an f-string's, `+`'s, `%`'s or `os.path.join`'s) read with its bound names and `$NAME`, as
+    `_py_literal` and `_expand` read them today;
+  - a complete path judged as the in-place rule judges one, and a readable start judged by its folder, as the shell's
+    UNREAD branch does (role_guard.py:2055-2060);
+  - a path with NO readable start (`sys.argv[N]`, `os.environ[...]`, a call's result) let through, as today.
+  On the 77 it refuses exactly the 12 tree rewrites, the rewrap among them, and lets 65 through with no scratch write
+  refused.
+- WHY LET THROUGH, NOT READ sys.argv FURTHER (the other way #1439 names). I counted the class rather than choosing by
+  example. On the record a path with no readable start is the probe habit: every `sys.argv` write's argument is a
+  `$S`-style scratch path or a `mkdtemp()`, and none of them writes a tracked file. Reading argv would add a second
+  reader of Python's argument positions (`-c CODE a b`, `- a b <<EOF`, `-I -`) for a form with no case. It would also
+  leave `os.environ[...]` and a call's result needing the same choice. The same write is already open through a
+  script file, which is the named limit beside it.
+- THE ASYMMETRY, NAMED. The shell's `sed -i "$f"` in a tree stays refused, while Python's `open(sys.argv[1], "w")`
+  passes. An in-place editor only ever edits files that exist. A Python write with no readable start is, on the
+  record, an output written to scratch.
+
+Condition 4 (it replaces my (ii) above). (ii) reads a Python write's path as the verifier's alt.py does, and lets a
+path with no readable start through as a named limit: `open(sys.argv[1], "w")` given a tracked file passes (none on
+the record). The tests pin both sides: a readable start in a guarded tree refused, and a `sys.argv` path from a tree
+let through. Rule 45 expects the 12.
+
+NOTE (on its NOTE 4, the reach into [handover] and [pin]): ONE READER, MANY TESTS. `write_targets` is the one reader,
+and each rule tests what it returns. So the new rows reaching [handover] and [pin] are the design working, not a leak.
+Name them, and test a Python write into a hand-over folder and into a pin, rather than keeping the rows to the
+in-place rule.
 
 ## What risk remains
 

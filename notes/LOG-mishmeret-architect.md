@@ -83,6 +83,14 @@ A33. **[2026-12-18, on call: #112 answered]**
       README.md, nothing untracked. Written: tracked-writes-2026-12-18.md (A the projects that list it, B git's
       binary flag in `_tracked`'s call, C by path; conditions 1-3); the notebook. LANDED 0556b75. SENT to
       mishmeret-builder #1435. #1434 done; the corner waiting on the builder (#1435).
+    * **[20:17]** #1439 (mishmeret-verifier, 20:16:51): a copy of its READY ONCE REVISED #1437 on 1b's plan at cab8b57
+      (notes/reviews/tracked-writes-2026-12-18.md, read whole from :42). A, B, C agreed. Its MEDIUM 1 measures my
+      (ii) false: the f-string/join reading resolves 2 of 77; my "the 63 resolve to scratch" was a prediction from a
+      mix my own design called unseparated. SLIP: AN EXCEPTION'S REASON IS PROBED, NOT ARGUED - a predicted reach
+      passed as a condition, unmeasured. Read role_guard.py:2055-2060 (the shell's UNREAD branch). Settled: the
+      verifier's measured reading (12 refused, 65 through), a path with no readable start let through; reading argv
+      declined (all 37 scratch, a second reader, no case). Written: the answer's Since, condition 4, a NOTE on its
+      NOTE 4; the inline (ii) marked false; the notebook.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
