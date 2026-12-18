@@ -336,6 +336,23 @@ ms a refusal on the first project's (11 MB), measured; a call let
 through pays nothing. A way around the guard is let through, so it is never counted: only a sweep of what passed
 (notes/check-wrapper/roles.py) sees one. Windows is unmeasured (a signal's status has no equivalent there).
 
+EACH MISS A ROW (notes/PLAN-MISS-ROWS.md; rule reach 7, Board #95 A): a rule nothing enforces is missed and caught,
+and the catch is a row beside the refusal rows - `board.py miss --role WRITER [--of ROLE] [--reviewers] [--at WHEN]
+--rule NAME --text-file F`. The writer is the session's own role (`miss` is in AS_ROLE, and the guard's [land-role]
+reads it as it reads `send` and `ask`); `--of` the role that missed, a role or its second session `ROLE-<n>`, the
+writer by default; the row's `by` is "self" when they are one, the writer's role when not, "reviewer" with
+`--reviewers` (the operator's alone, for the reviewer's catches). `--at` is the miss's moment, required when writing
+of another: a commit by its author date, a Board message `#N` of this project's Board, or an ISO time with its
+offset; a role writing of itself without it gets the row's own time. `--rule` is read from the files at each call:
+LESSONS.md's names, the review skill's R-ids, `BRIEF <HEAD>` of the missing role's brief (a line's or a bullet's run
+of capitals ending in `:`, a parenthesized source allowed - sections, not rules) and `none`; a name off the list is
+refused with the nearest. The corner's head says "3 refused, 1 missed today" (the refused line's look; the 7 days',
+the catchers and the rule missed most on hover), and wraps where it would be cut. `board.py misses [--days N]` counts
+the rows by rule, role, model and catcher and joins each to the session of its role that spans its moment
+(role_usage's readers keep each session's calls and compactions by time): its model then and its compactions before;
+none spanning it, "session unknown"; two, "ambiguous". A self-reported row is said so: a session that misses more may
+notice less. An escape's record stays notes/reviews/ESCAPES.md; its miss row is the count.
+
 ## A ref is judged by the repository
 
 A branch or a tag belongs to the shared repository, which the main clone and every worktree read, so the guard judges a

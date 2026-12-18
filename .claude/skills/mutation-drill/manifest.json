@@ -1019,5 +1019,16 @@
    ".claude/skills/guard-measure/rules.py": ["tests/test_guard.py", "tests/test_setup_project.py", "tests/test_guard_measure.py", "-k", "deadline or heredocs_own_text or sessions_own_words or rules_the_hook"]
   },
   "how": "recorded: notes/PLAN-GUARD-TIMEOUT.md's run (-- tests/test_guard.py tests/test_setup_project.py tests/test_guard_measure.py -k \"deadline or heredocs_own_text or sessions_own_words or rules_the_hook\" -q -x)"
+ },
+ {
+  "file": "notes/miss-rows/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
+   "mishmeret/role_guard.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
+   "mishmeret/role_usage.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"]
+  },
+  "how": "recorded: notes/PLAN-MISS-ROWS.md's run (-- tests/test_board.py tests/test_guard.py -q -x -k \"miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted\")"
  }
 ]

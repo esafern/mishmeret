@@ -93,7 +93,7 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .tokens{border-collapse:collapse;font-size:12.5px}.tokens th,.tokens td{padding:3px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .tokens th:first-child,.tokens td:first-child,.tokens td:last-child{text-align:left}
 .tokens.visits td:last-child{text-align:right}
-.chead{display:flex;align-items:center;gap:10px;min-width:0}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}.chead>[data-msgs]{flex:none}
 .rname{flex:none;white-space:nowrap;font-weight:600;color:var(--role)}.age{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 /* AN OLD CORNER READS AS OLD (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6): over OLD_CORNER_H hours, its age
    in the stall's amber */
@@ -214,10 +214,20 @@ const msgCard = m => `<div class="qa msg" style="--role:${ROLE_VAR(m.role)}"><di
 const REFUSED_WORDS = {"piped-check": "a check's exit status read through a pipe",
   "check-status": "a check that could not stop the commit after it", "main-tree": "a write in the main tree",
   "push": "a push that is the operator's", "time-ahead": "a time later than the clock"};
-const refused = f => f && f[0] ? `<div class="tele refused"><span title="Refused by the role guard: ${f[0]} today, ${f[1]} in the last 7 days; most often ${esc(REFUSED_WORDS[f[2]] ? REFUSED_WORDS[f[2]] + " (" + f[2] + ")" : f[2])}">${f[0]} refused today</span></div>` : "";
+// A RULE MISSED AND CAUGHT (notes/PLAN-MISS-ROWS.md design 3; girsa-ui-steward's #1259): one item with the refusals,
+// their look - "3 refused, 1 missed today" - its hover the 7 days', the catchers and the rule missed most
+const CATCHER = b => b === "self" ? "the role itself" : b === "reviewer" ? "the reviewer" : b;
+const refusedWords = f => `Refused by the role guard: ${f[0]} today, ${f[1]} in the last 7 days; most often ${
+  REFUSED_WORDS[f[2]] ? REFUSED_WORDS[f[2]] + " (" + f[2] + ")" : f[2]}`;
+const missedWords = m => `Missed: ${m[0]} today, ${m[1]} in the last 7 days; caught by ${
+  Object.entries(m[2]).map(([b, n]) => `${CATCHER(b)} ${n}`).join(", ")}; most often ${m[3]}`;
+const refused = (f, m) => (f && f[0]) || (m && m[0]) ? `<div class="tele refused"><span title="${esc(
+  [f && refusedWords(f), m && missedWords(m)].filter(Boolean).join("\n"))}">${
+  [f && f[0] && `${f[0]} refused`, m && m[0] && `${m[0]} missed`].filter(Boolean).join(", ")} today</span></div>` : "";
 function drawNoCorner() {
   document.getElementById("cornerless").innerHTML = Object.entries(data.no_corner || {})
-    .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}${refused((data.roles[role] || {}).refused)}</div>`).join("")
+    .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}${
+      refused((data.roles[role] || {}).refused, (data.roles[role] || {}).missed)}</div>`).join("")
     + (refused(data.refused_no_role) && `<div><span class="rname">a session with no role</span>${refused(data.refused_no_role)}</div>`);
 }
 // A FINISHED ROLE NOT STARTED AGAIN (notes/PLAN-RELATIONSHIPS.md step 1; girsa-ui-steward's look): why, muted where
@@ -242,7 +252,7 @@ function corner(short) {
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>${waitsOn(r)}
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused, r.missed)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>${waitsOn(r)}
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}${hist(r.name, r.landing.session)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
@@ -845,6 +855,7 @@ def board_view():
     live = LIVE.get()
     panes = set(config.role_names(tmux=True))       # a role with a pane can be started from its corner
     refused = board.refusal_counts(events, board.datetime.now().astimezone())
+    missed = board.miss_counts(events, board.datetime.now().astimezone())
     msgs = board.messages(events)
     roles = {}
     for role, st in board.statuses(events).items():
@@ -879,6 +890,7 @@ def board_view():
                            startable=lv is None and role in panes,
                            stall=stalled(st, lv, shown, also_words),
                            also_words=also_words, unacted=board.unacted(role, events), refused=refused.get(role),
+                           missed=missed.get(role),
                            # THE MESSAGE THE WAIT IS ON (notes/PLAN-CORNER-WORD.md): its state as a plain fact, or
                            # None where the wait names none - shown on a waiting corner alone
                            waits_on=(waits_on(msgs.get(st.get("waiting_on"))) if shown == "waiting-agent" else None),
@@ -893,7 +905,7 @@ def board_view():
             # a role with no corner shows its open messages elsewhere on the page (message #14, the reviewer: "give
             # demo op a mailbox counter")
             "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False)
-                          if roles[r]["unacted"] or roles[r]["refused"]},
+                          if roles[r]["unacted"] or roles[r]["refused"] or roles[r]["missed"]},
             "refused_no_role": refused.get(None),
             # the sessions each role's history has a section for: "whole message" drawn for those alone (#117)
             "history": {r: finish_hook.sessions(r) for r in config.role_names()},

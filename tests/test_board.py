@@ -116,7 +116,8 @@ def test_a_roles_session_writes_to_the_board_only_as_itself(tmp_path, monkeypatc
                 "send": ["send", "--role", role, "--to", other if role == me else me, "--text-file", str(msg)],
                 "done": ["done", str(n - 1), "--role", role],
                 "not-started": ["not-started", "--role", role, "--why", "twice"],
-                "ring": ["ring", "--role", role, "--what", "message #1"]}
+                "ring": ["ring", "--role", role, "--what", "message #1"],
+                "miss": ["miss", "--role", role, "--rule", "none", "--text-file", str(msg)]}
     assert set(forms(me)) == set(bd.AS_ROLE), "one form per writing command"
     choices = bd.parser()._subparsers._group_actions[0].choices
     assert sorted(choices) == sorted(bd.AS_ROLE + bd.READS + bd.NO_ROLE) and \
@@ -682,7 +683,7 @@ def test_a_message_between_roles_is_kept_until_its_receiver_marks_it_done(tmp_pa
         {"ex-demo-operator": ["REQUEST placeholder two"]}, "only the role with no corner, and only while one is open"
     assert "\">${ms.length} open message${ms.length > 1 ? \"s\" : \"\"}</button>" in bs.PAGE
     assert 'title="${esc(ms.map(' in bs.PAGE, "a role's text escaped in the title (the browser test reads it)"
-    assert "openPill(r.unacted || [])" in bs.PAGE and "${openPill(ms)}${refused(" in bs.PAGE, "one pill, two places"
+    assert "openPill(r.unacted || [])" in bs.PAGE and "${openPill(ms)}${\n      refused(" in bs.PAGE, "one pill, two places"
 
 
 def test_a_verdict_is_typed_on_its_message_from_a_closed_set_with_its_head(tmp_path, monkeypatch, capsys):
@@ -2412,7 +2413,328 @@ def test_the_refusals_are_counted_per_role_today_and_over_seven_days(tmp_path, m
               row(at(0), None, "untagged"), row(at(9), "ex-verifier", "push"), {"type": "status", "ts": at(0)}]
     assert board.refusal_counts(events, now) == {"ex-builder": (2, 5, "main-tree"), None: (1, 1, "untagged")}
     import board_server as bs
-    assert "${refused(r.refused)}" in bs.PAGE and "refused_no_role" in bs.PAGE and "refused today" in bs.PAGE
+    assert "${refused(r.refused, r.missed)}" in bs.PAGE and "refused_no_role" in bs.PAGE and " today</span>" in bs.PAGE
+
+
+def _miss_project(tmp_path, monkeypatch):
+    """A scratch Board, and a project root at tmp_path with a git repository and ex-builder's brief (the config's
+    start_reads.briefs, .claude/roles/ex-*.md)."""
+    import subprocess
+    bd = _scratch_board(tmp_path, monkeypatch)
+    monkeypatch.setattr(bd.config, "root", lambda *a, **k: str(tmp_path))
+    roles = tmp_path / ".claude" / "roles"
+    roles.mkdir(parents=True)
+    (roles / "ex-builder.md").write_text("START READS: a.md\n\nWHERE: here.\n- A PIECE (#12): a plan.\n"
+                                         "The ROLE-N names. READY ONCE REVISED, SKILL\nin a line SENDING (#1): no\n",
+                                         encoding="utf-8")
+    git = lambda *a, **env: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True,
+                                           text=True, env=dict(os.environ, **env)).stdout.strip()
+    git("init", "-q")
+    (tmp_path / "f").write_text("x", encoding="utf-8")
+    git("add", "f")
+    git("-c", "user.name=ex", "-c", "user.email=ex@example.org", "commit", "-qm", "x",
+        GIT_AUTHOR_DATE="2030-01-02T10:51:50+02:00", GIT_COMMITTER_DATE="2030-01-02T13:41:37+02:00")
+    return bd, git("rev-parse", "HEAD")
+
+
+def test_a_miss_is_a_row_of_its_rule_its_role_its_catcher_and_its_moment(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-MISS-ROWS.md design 1 (rule reach 7, Board #95 A): `board.py miss` writes a row beside the refusal
+    rows - of itself (`by` self, `at` its own time or the one given), of another (`by` the writer, refused without
+    --at), --reviewers the operator's alone; --at a commit by its AUTHOR date (the verifier's LOW 1: a rebase moves the
+    committer date), a Board message #N, an ISO time; --of a second session taken, a name no role's refused; --rule off
+    the list refused with the nearest names; the text from the file. Placeholder Board, brief and repository."""
+    bd, sha = _miss_project(tmp_path, monkeypatch)
+    text = tmp_path / "miss.txt"
+    text.write_text("  the plan's case was written after its design.\n", encoding="utf-8")
+    run = lambda *a: bd.main(["miss", *a, "--text-file", str(text)])
+    assert run("--role", "ex-builder", "--rule", "THE UNRUN CHECK") == 0
+    assert run("--role", "ex-builder", "--rule", "BRIEF A PIECE", "--at", "2030-01-02T09:00:00+02:00") == 0
+    now, bd._now = bd._now, lambda: "2030-01-02T11:00:00+02:00"      # the verdict before the catch (this test's copy)
+    bd.send("ex-verifier", "ex-builder", "placeholder verdict")
+    bd._now = now
+    assert run("--role", "ex-verifier", "--of", "ex-builder", "--rule", "R5", "--at", "#1") == 0
+    assert run("--role", "ex-verifier", "--of", "ex-builder-2", "--rule", "none", "--at", sha[:9]) == 0
+    assert run("--role", "ex-operator", "--reviewers", "--of", "ex-builder", "--rule", "none", "--at", sha) == 0
+    rows = [e for e in bd.read_events() if e.get("type") == "miss"]
+    msg_ts = bd.messages()[1]["ts"]
+    assert [(r["role"], r["rule"], r["by"], r["writer"]) for r in rows] == [
+        ("ex-builder", "THE UNRUN CHECK", "self", "ex-builder"), ("ex-builder", "BRIEF A PIECE", "self", "ex-builder"),
+        ("ex-builder", "R5", "ex-verifier", "ex-verifier"), ("ex-builder-2", "none", "ex-verifier", "ex-verifier"),
+        ("ex-builder", "none", "reviewer", "ex-operator")]
+    assert rows[0]["at"] == rows[0]["ts"] and rows[1]["at"] == "2030-01-02T09:00:00+02:00"
+    assert rows[2]["at"] == msg_ts == "2030-01-02T11:00:00+02:00", "#N its message's time"
+    assert rows[3]["at"] == rows[4]["at"] == "2030-01-02T10:51:50+02:00", "the author's date, not the committer's"
+    assert rows[0]["text"] == "the plan's case was written after its design." and "session" not in rows[0]
+    capsys.readouterr()
+    for args, why in ((("--role", "ex-verifier", "--of", "ex-builder", "--rule", "none"), "gives --at"),
+                      (("--role", "ex-verifier", "--reviewers", "--of", "ex-builder", "--rule", "none", "--at", "#1"),
+                       "--reviewers is the operator's (ex-operator)"),
+                      (("--role", "ex-verifier", "--of", "ex-nobody", "--rule", "none", "--at", "#1"),
+                       "--of is a role or its second session"),
+                      (("--role", "ex-verifier", "--of", "ex-builder-x", "--rule", "none", "--at", "#1"),
+                       "--of is a role or its second session"),
+                      (("--role", "ex-builder", "--rule", "THE UNRUN CHEK"), "the nearest: THE UNRUN CHECK"),
+                      (("--role", "ex-builder", "--rule", "BRIEF SENDING"), "no lesson, review rule"),
+                      (("--role", "ex-builder", "--rule", "none", "--at", "#99"), "no message #99"),
+                      (("--role", "ex-builder", "--rule", "none", "--at", "2030-01-02T09:00:00"), "with its offset"),
+                      (("--role", "ex-builder", "--rule", "none", "--at", "0123abc"), "with its offset")):
+        before = len(bd.read_events())
+        assert run(*args) == 2, args
+        assert why in capsys.readouterr().err, args
+        assert len(bd.read_events()) == before, args
+    text.write_text(" \n", encoding="utf-8")
+    assert run("--role", "ex-builder", "--rule", "none") == 2 and "says what was missed" in capsys.readouterr().err
+
+
+def test_the_rule_list_is_read_from_the_files_at_each_call(tmp_path, monkeypatch):
+    """notes/PLAN-MISS-ROWS.md design 2 (the architect's #1261 Q1; the verifier's LOW 3): LESSONS.md's names, the
+    review skill's R-ids, the missing role's brief's heads as `BRIEF <HEAD>`, and `none` - read at each call, so a
+    lesson added is on the list without a code change. The heads' parse: a line's or a bullet's run of capitals ending
+    in `:`, a parenthesized source allowed; ROLE-N, READY ONCE REVISED and SKILL (no colon) and a head inside a line
+    are no heads."""
+    bd, _ = _miss_project(tmp_path, monkeypatch)
+    rules = bd.miss_rules("ex-builder")
+    lessons = open(bd.LESSONS_FILE, encoding="utf-8").read().count("\n- **")
+    ids = open(bd.REVIEW_SKILL, encoding="utf-8").read().count("\n- (R")
+    assert lessons >= 50 and ids >= 60
+    assert rules[0] == "DON'T FORGET MY LESSONS" and rules[lessons] == "R1" and rules[lessons + ids - 1] == f"R{ids}"
+    assert rules[lessons + ids:] == ["BRIEF START READS", "BRIEF WHERE", "BRIEF A PIECE", "none"]
+    assert [r for r in bd.miss_rules("ex-verifier") if r.startswith("BRIEF ")] == [], "a role with no brief: none"
+    added = tmp_path / "LESSONS.md"
+    added.write_text(open(bd.LESSONS_FILE, encoding="utf-8").read() + "- **A PLACEHOLDER LESSON** - x.\n",
+                     encoding="utf-8")
+    monkeypatch.setattr(bd, "LESSONS_FILE", str(added))
+    assert "A PLACEHOLDER LESSON" in bd.miss_rules("ex-builder")
+    # the heads' shapes on both projects' briefs, copied as placeholders: an apostrophe, a comma, a source
+    assert bd.brief_heads("THE BUILD'S CHECK, ONCE, AT ITS FINAL COMMIT: x\n- THE DRILL (#12, the reviewer): y\n"
+                          "A VERDICT IS SENT TYPED (#1): z\nNOT YOURS: w\nSTART READS: v\nNOT YOURS: again\n") == [
+        "BRIEF THE BUILD'S CHECK, ONCE, AT ITS FINAL COMMIT", "BRIEF THE DRILL", "BRIEF A VERDICT IS SENT TYPED",
+        "BRIEF NOT YOURS", "BRIEF START READS"]
+    assert bd.brief_heads("ROLE-N names a second session\nREADY ONCE REVISED\nSKILL\nAB: z\nthe SENDING: w\n"
+                          "RULE 45: v\n") == []
+    # Mishmeret's own four briefs: each read, START READS and SENDING-like heads among them
+    import glob
+    for path in glob.glob(os.path.join(os.path.dirname(PKG), "notes", "BRIEF-*.md")):
+        heads = bd.brief_heads(open(path, encoding="utf-8").read())
+        assert heads[0] == "BRIEF START READS" and len(heads) >= 5, (path, heads)
+
+
+def _unresolved(bd, files, roles):
+    """Each rule name the shipped `files` cite that no key resolves: a parenthesized run of capitals - a lesson's
+    name, or a head of one of `roles`' briefs - and an R<n> in a skill or a brief."""
+    import re
+    keys = {r for role in roles for r in bd.miss_rules(role)}
+    out = []
+    for path in files:
+        text = open(path, encoding="utf-8").read()
+        for name in re.findall(r"\(([A-Z][A-Z0-9' ,-]{5,}[A-Z])[;),]", text):
+            if name not in keys and f"BRIEF {name}" not in keys:
+                out.append((os.path.basename(path), name))
+        if path.endswith("SKILL.md") or os.path.basename(path).startswith("BRIEF-"):
+            out += [(os.path.basename(path), f"R{n}") for n in re.findall(r"\bR(\d+)\b", text) if f"R{n}" not in keys]
+    return out
+
+
+def test_every_rule_the_shipped_text_cites_resolves_to_a_key(tmp_path, monkeypatch):
+    """notes/PLAN-MISS-ROWS.md design 2, ITS REACH'S TEST: every rule name the briefs, the skills, README and REFERENCE
+    cite - a lesson's NAME in parentheses, a brief's head so cited, an R<n> in a skill or a brief - is on the list; a
+    renamed lesson and a dropped R-id each fail it. A named limit: a lesson cited outside parentheses, and a project's
+    own numbered rules ("rule 45"), are not read."""
+    import glob
+    bd = _scratch_board(tmp_path, monkeypatch)
+    top = os.path.dirname(PKG)
+    roles = [os.path.basename(p)[len("BRIEF-"):-3] for p in glob.glob(os.path.join(top, "notes", "BRIEF-*.md"))]
+    cfg = dict(bd.config.load(), start_reads={"briefs": "notes/BRIEF-*.md", "logs": []})
+    monkeypatch.setattr(bd.config, "load", lambda *a, **k: cfg)
+    monkeypatch.setattr(bd.config, "root", lambda *a, **k: top)
+    monkeypatch.setattr(bd, "ROLES", tuple(roles))
+    files = (glob.glob(os.path.join(top, "notes", "BRIEF-*.md"))
+             + glob.glob(os.path.join(PKG, "skills", "*", "SKILL.md"))
+             + glob.glob(os.path.join(top, ".claude", "skills", "*", "SKILL.md"))
+             + [os.path.join(top, "README.md"), os.path.join(top, "docs", "REFERENCE.md")])
+    assert len(roles) == 4 and _unresolved(bd, files, roles) == []
+    lessons, review = bd.LESSONS_FILE, bd.REVIEW_SKILL
+    renamed, dropped = tmp_path / "LESSONS.md", tmp_path / "SKILL.md"
+    renamed.write_text(open(lessons, encoding="utf-8").read().replace("**SWEEP THE SIBLINGS**", "**SIBLINGS**"),
+                       encoding="utf-8")
+    dropped.write_text(open(review, encoding="utf-8").read().replace("- (R1) ", "- (Rx) "), encoding="utf-8")
+    monkeypatch.setattr(bd, "LESSONS_FILE", str(renamed))
+    assert [name for _, name in _unresolved(bd, files, roles)] == ["SWEEP THE SIBLINGS"], "a renamed lesson"
+    monkeypatch.setattr(bd, "LESSONS_FILE", lessons)
+    monkeypatch.setattr(bd, "REVIEW_SKILL", str(dropped))
+    assert "R1" in [name for _, name in _unresolved(bd, files, roles)], "a dropped R-id"
+
+
+def test_the_misses_are_counted_per_role_today_and_over_seven_days(tmp_path, monkeypatch):
+    """notes/PLAN-MISS-ROWS.md design 3: {role: (today, the 7 days, {catcher: n}, the rule missed most)} by each row's
+    `at`, a second session's under its role; older than 7 days not counted, a role with none absent; the page's corner
+    shows them with the refusals, one item (girsa-ui-steward's #1259)."""
+    from datetime import datetime, timedelta, timezone
+    import board
+    tz = timezone(timedelta(hours=2))
+    now = datetime(2026, 12, 3, 13, 0, tzinfo=tz)
+    at = lambda days, hour=9: (now - timedelta(days=days)).replace(hour=hour).isoformat()
+    row = lambda ts, role, rule, by: {"type": "miss", "ts": now.isoformat(), "at": ts, "role": role, "rule": rule,
+                                      "by": by, "writer": role, "text": "x"}
+    events = [row(at(0), "ex-builder", "none", "self"), row(at(0, 1), "ex-builder-2", "R5", "ex-verifier"),
+              row(at(3), "ex-builder", "R5", "reviewer"), row(at(5), "ex-builder", "R5", "self"),
+              row(at(8), "ex-builder", "none", "self"), row(at(9), "ex-verifier", "R7", "self"),
+              row(at(2), "ex-architect", "none", "self"), {"type": "refusal", "ts": at(0), "role": "ex-operator"}]
+    assert board.miss_counts(events, now) == {
+        "ex-builder": (2, 4, {"self": 2, "ex-verifier": 1, "reviewer": 1}, "R5"),
+        "ex-architect": (0, 1, {"self": 1}, "none")}
+    import board_server as bs
+    assert "missed=missed.get(role)" in open(bs.__file__, encoding="utf-8").read()
+    for words in ('`${m[0]} missed`', "Missed: ${m[0]} today, ${m[1]} in the last 7 days; caught by",
+                  '"the role itself"', '"the reviewer"', ".chead{display:flex;flex-wrap:wrap;",
+                  ".chead>[data-msgs]{flex:none}"):
+        assert words in bs.PAGE, words
+
+
+HEADS = """() => Object.fromEntries([...document.querySelectorAll('.corner')].map(c => {
+    const h = c.querySelector('.chead'), box = h.getBoundingClientRect(), kids = [...h.children];
+    const out = el => { const r = el.getBoundingClientRect();
+      return r.right > box.right + 0.5 || r.left < box.left - 0.5 || el.scrollWidth > el.clientWidth; };
+    const span = c.querySelector('.tele.refused span');
+    return [c.querySelector('.rname').textContent, {
+      said: span ? span.textContent : null, hover: span ? span.title : null,
+      pill: kids.filter(k => k.matches('[data-msgs]')).map(out), age: out(c.querySelector('.age')),
+      cut: kids.filter(out).map(k => k.className),
+      wrapped: kids.some(k => k.getBoundingClientRect().top >= kids[0].getBoundingClientRect().bottom)}];
+  }))"""
+
+
+@pytest.mark.parametrize("size", [(1229, 673), (1864, 1033)])
+def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path, monkeypatch, size):
+    """notes/PLAN-MISS-ROWS.md design 3 and 3b (girsa-ui-steward's #1259): one item in the corner's head, the refused
+    line's look - "3 refused, 1 missed today", "1 missed today" with nothing refused, the line as before with no miss;
+    its hover the refusals' words, then the misses' 7 days, catchers and the rule missed most. And the head wraps: at
+    1229 wide a crowded head - Not restarted, the open pill, the count, Start, the age - goes to a second line where it
+    was cut, neither the open pill nor the age cut; without the wrap the same head is cut (the fixture's own check).
+    The real page from a scratch Board, headless; Playwright is the gate's (README, Getting started): without it this
+    fails, never skips."""
+    from playwright import sync_api
+    import threading
+    bs = _on_call_project(tmp_path, monkeypatch)
+    bd = bs.board
+    full, missing, refusing = "ex-ui-steward", "ex-verifier", "ex-operator"
+    bd.session_event(full, "not-started", why="pane")
+    for n in range(4):
+        bd.send("ex-builder", full, f"placeholder message {n}")
+    for role, n in ((full, 3), (refusing, 2)):
+        for _ in range(n):
+            bd.refusal_event(role, "piped-check", "s")
+    bd.miss_event(full, "none", "a placeholder miss")
+    bd.miss_event("ex-builder", "none", "a placeholder miss", of=missing, at=bd._now())
+    bd.miss_event("ex-demo-operator", "none", "a placeholder miss")      # a role with no corner: its own line
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": size[0], "height": size[1]})
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
+            page.locator(".tele.refused").first.wait_for()
+            got = page.evaluate(HEADS)
+            cornerless = page.evaluate("document.getElementById('cornerless').textContent")
+            page.add_style_tag(content=".chead{flex-wrap:nowrap !important}.chead>[data-msgs]{flex:initial !important}")
+            unwrapped = page.evaluate(HEADS)
+            browser.close()
+    finally:
+        server.shutdown()
+    assert got[full]["said"] == "3 refused, 1 missed today", got[full]
+    assert got[missing]["said"] == "1 missed today" and got[refusing]["said"] == "2 refused today", got
+    assert got["ex-builder"]["said"] is None, "nothing refused or missed: no item"
+    assert cornerless == "ex-demo-operator1 missed today", cornerless
+    assert got[full]["hover"].split("\n") == [
+        "Refused by the role guard: 3 today, 3 in the last 7 days; most often a check's exit status read through a "
+        "pipe (piped-check)", "Missed: 1 today, 1 in the last 7 days; caught by the role itself 1; most often none"]
+    assert got[missing]["hover"] == "Missed: 1 today, 1 in the last 7 days; caught by ex-builder 1; most often none"
+    for role, h in got.items():
+        assert h["pill"] in ([], [False]) and not h["age"] and h["cut"] == [], (role, h)
+    if size[0] == 1229:
+        assert got[full]["wrapped"], f"the crowded head wraps: {got[full]}"
+        assert not got["ex-builder"]["wrapped"], "a head with room stays one line"
+        assert unwrapped[full]["cut"], f"without the wrap the fixture's head is cut: {unwrapped[full]}"
+
+
+def test_the_miss_report_joins_each_miss_to_its_sessions_model_and_compactions(tmp_path, monkeypatch):
+    """notes/PLAN-MISS-ROWS.md design 4 (the architect's #1261 Q2 and condition): role_usage's readers keep each
+    session's timeline beside the day sums; a miss is joined, by its `at`, to the one session of its role that spans it
+    - Claude Code's transcript or pi's session file, a second session's (ROLE-2) the role's - its model then and its
+    compactions before; two sessions of one role on two models, a miss written in the second about the first; a moment
+    in none "session unknown", in two "ambiguous"; self-reported rows said. Placeholder transcripts."""
+    from datetime import datetime, timedelta, timezone
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_usage", os.path.join(PKG, "role_usage.py"))
+    ru = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ru)
+    bd = _scratch_board(tmp_path, monkeypatch)
+    t0 = datetime(2030, 1, 2, 8, 0, tzinfo=timezone.utc)
+    iso = lambda minutes: (t0 + timedelta(minutes=minutes)).isoformat().replace("+00:00", "Z")
+
+    def claude(name, role, calls, compactions):
+        rows = [{"type": "agent-name", "agentName": role}]
+        rows += [{"type": "assistant", "timestamp": iso(m), "message": {"id": f"{name}{m}", "model": model,
+                  "usage": {"input_tokens": 1}}} for m, model in calls]
+        rows += [{"type": "system", "subtype": "compact_boundary", "timestamp": iso(m)} for m in compactions]
+        (tmp_path / name).write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        return str(tmp_path / name), ru._parse
+
+    def pi(name, role, calls, compactions):
+        rows = [{"type": "session_info", "name": role}]
+        rows += [{"type": "message", "timestamp": iso(m), "message": {"role": "assistant", "model": model,
+                  "usage": {"input": 1}}} for m, model in calls]
+        rows += [{"type": "compaction", "timestamp": iso(m)} for m in compactions]
+        (tmp_path / name).write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        return str(tmp_path / name), ru._parse_pi
+
+    files = [claude("a.jsonl", "ex-builder", [(0, "model-a"), (30, "model-a"), (60, "model-a")], [20, 40]),
+             claude("b.jsonl", "ex-builder", [(100, "model-b"), (160, "model-b")], [120]),
+             pi("c.jsonl", "ex-verifier", [(0, "model-p"), (50, "model-q"), (90, "model-q")], [40]),
+             claude("d.jsonl", "ex-architect-2", [(0, "model-a"), (60, "model-a")], [10]),
+             claude("e.jsonl", "ex-operator", [(0, "model-a"), (60, "model-a")], []),
+             claude("f.jsonl", "ex-operator", [(30, "model-b"), (90, "model-b")], []),
+             claude("g.jsonl", "ex-ui-steward", [(30, "model-z")], [0])]
+    monkeypatch.setattr(ru, "_sessions", lambda: files)
+    monkeypatch.setitem(sys.modules, "role_usage", ru)
+    epoch = lambda minutes: (t0 + timedelta(minutes=minutes)).timestamp()
+    assert ru.at_moment("ex-builder", epoch(50)) == {"model": "model-a", "compactions": 2, "session": "a.jsonl"}
+    assert ru.at_moment("ex-builder", epoch(130)) == {"model": "model-b", "compactions": 1, "session": "b.jsonl"}
+    assert ru.at_moment("ex-verifier", epoch(60)) == {"model": "model-q", "compactions": 1, "session": "c.jsonl"}
+    assert ru.at_moment("ex-verifier", epoch(30)) == {"model": "model-p", "compactions": 0, "session": "c.jsonl"}, \
+        "the model then, not the session's last; the compactions before it alone"
+    assert ru.at_moment("ex-ui-steward", epoch(10)) == {"model": "model-z", "compactions": 1, "session": "g.jsonl"}, \
+        "a moment before the first call: the first call's model"
+    assert ru.at_moment("ex-architect", epoch(30))["session"] == "d.jsonl", "a second session's is its role's"
+    assert ru.at_moment("ex-architect-2", epoch(30))["session"] == "d.jsonl"
+    assert ru.at_moment("ex-builder", epoch(80)) == {"model": "model unknown", "compactions": None,
+                                                     "session": "session unknown"}
+    assert ru.at_moment("ex-operator", epoch(45)) == {"model": "ambiguous", "compactions": None,
+                                                      "session": "ambiguous"}
+    # the day sums unchanged by the timeline: the same (role, days) unpacked
+    role, days = ru._parse(files[0][0])
+    assert role == "ex-builder" and days[ru._day(iso(0))]["compactions"] == 2
+    # the report: a miss written in b's time about a moment in a, reported with a's model and compactions
+    t = lambda minutes: (t0 + timedelta(minutes=minutes)).astimezone().isoformat(timespec="seconds")
+    events = [{"type": "miss", "ts": t(150), "at": t(50), "role": "ex-builder", "rule": "R5", "by": "ex-verifier",
+               "writer": "ex-verifier", "text": "a placeholder escape"},
+              {"type": "miss", "ts": t(150), "at": t(140), "role": "ex-builder", "rule": "none", "by": "self",
+               "writer": "ex-builder", "text": "a placeholder slip"},
+              {"type": "miss", "ts": t(150), "at": t(80), "role": "ex-builder", "rule": "none", "by": "self",
+               "writer": "ex-builder", "text": "between sessions"},
+              {"type": "miss", "ts": t(150), "at": t(-8 * 24 * 60), "role": "ex-builder", "rule": "R7", "by": "self",
+               "writer": "ex-builder", "text": "older than the days asked"}]
+    out = bd.miss_report(7, events, now=t0 + timedelta(minutes=200))
+    assert out[0] == ("3 misses in the last 7 days; 2 self-reported (a role's own catch: a session that misses more "
+                      "may notice less)")
+    assert out[1:5] == ["by rule: none 2, R5 1", "by role: ex-builder 3",
+                        "by model: model unknown 1, model-a 1, model-b 1", "by catcher: self 2, ex-verifier 1"]
+    assert "missed R5 (caught by ex-verifier): model-a, 2 compactions before it - a placeholder escape" in out[5]
+    assert "(caught by self, self-reported): model unknown, session unknown - between sessions" in out[6]
+    assert "missed none (caught by self, self-reported): model-b, 1 compactions before it" in out[7]
+    assert bd.miss_report(7, [], now=t0) == ["no miss row in the last 7 days"]
 
 
 def test_each_prompt_and_at_most_one_tool_call_in_ten_minutes_is_told_the_time(tmp_path, monkeypatch):

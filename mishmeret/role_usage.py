@@ -434,6 +434,23 @@ def _entries(path):
                 yield e
 
 
+class _Read(tuple):
+    """A session file's (role, days), unpacked as before - the day sums' callers and tests unchanged - and its
+    `timeline` beside it (notes/PLAN-MISS-ROWS.md design 4): {"compactions": [epoch], "calls": [(epoch, model)]}, each
+    counted call and compaction as the day sums count it."""
+    def __new__(cls, role, days, timeline):
+        read = super().__new__(cls, (role, days))
+        read.timeline = timeline
+        return read
+
+
+def _epoch(ts):
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+    except (AttributeError, ValueError):
+        return None
+
+
 def _parse_pi(path):
     """_parse's shape for one pi session file (notes/PLAN-PI-PIECE2.md, item 1; mishmeret-architect's conditions 1, 4-6):
     its role the `session_info` entry's name; a call every entry carrying a usage object - an assistant message's, a
@@ -441,7 +458,7 @@ def _parse_pi(path):
     of the tree (a call on a branch left by /tree was spent all the same); its cache write split by its own field,
     cacheWrite1h the one-hour cache's; an API error an assistant message stopped by "error"; a tool's failure a
     toolResult message marked isError."""
-    role, days = None, {}
+    role, days, timeline = None, {}, {"compactions": [], "calls": []}
     for e in _entries(path):
         if e.get("type") == "session_info":
             role = role or e.get("name") or None
@@ -453,6 +470,7 @@ def _parse_pi(path):
         m = e.get("message") if isinstance(e.get("message"), dict) else {}
         if e.get("type") == "compaction":
             d["compactions"] += 1
+            timeline["compactions"].append(_epoch(e.get("timestamp")))
         if m.get("role") == "assistant" and m.get("stopReason") == "error":
             d["errors"]["api"] += 1
         if m.get("role") == "toolResult" and m.get("isError"):
@@ -461,15 +479,16 @@ def _parse_pi(path):
         if not isinstance(u, dict):
             continue
         h = u.get("cacheWrite1h") or 0
+        timeline["calls"].append((_epoch(e.get("timestamp")), m.get("model") or e.get("model") or "?"))
         for t in (d["main"], d["models"].setdefault(m.get("model") or e.get("model") or "?", _blank())):
             _count(t, u.get("input") or 0, h, (u.get("cacheWrite") or 0) - h, u.get("cacheRead") or 0,
                    u.get("output") or 0)
-    return role, days
+    return _Read(role, days, timeline)
 
 
 def _parse(path):
     """(role or None, {date: {"main": totals, "compactions": n}}, {date: {model: totals}}) for one transcript file."""
-    role, days, seen = None, {}, set()
+    role, days, seen, timeline = None, {}, set(), {"compactions": [], "calls": []}
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             if '"agent-name"' in line and role is None:
@@ -492,6 +511,7 @@ def _parse(path):
             d = days.setdefault(day, {"main": _blank(), "compactions": 0, "models": {}, "errors": _no_errors()})
             if r.get("type") == "system" and r.get("subtype") == "compact_boundary":
                 d["compactions"] += 1
+                timeline["compactions"].append(_epoch(r["timestamp"]))
                 continue
             # ERRORS (Q&A #56 idea 2): a hook that failed, a call the API answered with an error, a tool call the role
             # guard refused, and any other tool call that failed
@@ -512,6 +532,7 @@ def _parse(path):
             if not u or m.get("id") in seen:
                 continue
             seen.add(m.get("id"))
+            timeline["calls"].append((_epoch(r["timestamp"]), m.get("model") or "?"))
             # the cache write split by its own record (condition 2): the whole as the one-hour's where it is not split
             cc = u.get("cache_creation")
             cw, cw5 = ((cc.get("ephemeral_1h_input_tokens") or 0, cc.get("ephemeral_5m_input_tokens") or 0)
@@ -519,7 +540,7 @@ def _parse(path):
             for t in (d["main"], d["models"].setdefault(m.get("model") or "?", _blank())):
                 _count(t, u.get("input_tokens") or 0, cw, cw5, u.get("cache_read_input_tokens") or 0,
                        u.get("output_tokens") or 0)
-    return role, days
+    return _Read(role, days, timeline)
 
 
 def _parsed(path, reader=None):
@@ -552,6 +573,33 @@ def _sessions():
     pi, claude = pi_dir(), project_dir()
     return ([(p, _parse) for p in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ())] +
             [(p, _parse_pi) for p in (glob.glob(os.path.join(pi, "*.jsonl")) if pi else ())])
+
+
+def at_moment(role, t):
+    """{"model", "compactions", "session"} of the session of `role` that was running at epoch `t`
+    (notes/PLAN-MISS-ROWS.md design 4): the one session file of the role - for a role's own name its transcripts and
+    its second sessions' (ROLE-<n>), for ROLE-<n> that session's alone - whose timeline's first and last times span
+    `t`; its model the last counted call's at or before `t` (else the first after it), its compactions those before
+    `t`. None spanning `t`: "session unknown" and "model unknown"; two: "ambiguous" - never guessed, never one
+    picked."""
+    spans = []
+    for path, reader in _sessions():
+        read = _parsed(path, reader)
+        if not (read[0] == role or read[0] and re.fullmatch(re.escape(role) + r"-\d+", read[0])):
+            continue
+        tl = getattr(read, "timeline", None) or {"compactions": [], "calls": []}
+        times = [x for x in tl["compactions"] + [c for c, _ in tl["calls"]] if x is not None]
+        if times and min(times) <= t <= max(times):
+            spans.append((path, tl))
+    if len(spans) != 1:
+        word = "ambiguous" if spans else "session unknown"
+        return {"model": "ambiguous" if spans else "model unknown", "compactions": None, "session": word}
+    path, tl = spans[0]
+    calls = sorted((c, m) for c, m in tl["calls"] if c is not None)
+    before = [m for c, m in calls if c <= t]
+    return {"model": before[-1] if before else calls[0][1] if calls else "model unknown",
+            "compactions": sum(1 for c in tl["compactions"] if c is not None and c < t),
+            "session": os.path.basename(path)}
 
 
 def weighted(t):

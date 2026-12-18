@@ -1012,10 +1012,16 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                   "R=--role; board.py send $R ex-verifier --text x",
                   # #453 MEDIUM 1: board.py's path quoted is the shell's board.py
                   'python3 ".claude/board/board.py" send --role ex-verifier --to ex-builder --text x',
-                  "python3 '.claude/board/board.py' ask --role ex-operator --question x"):
+                  "python3 '.claude/board/board.py' ask --role ex-operator --question x",
+                  # notes/PLAN-MISS-ROWS.md (the verifier's MEDIUM 1): a miss row is written only as oneself
+                  "python3 .claude/board/board.py miss --role ex-verifier --of ex-builder --at #3 --rule none "
+                  "--text-file m.txt", "env -u CLAUDE_CODE_AGENT python3 .claude/board/board.py miss --role "
+                  "ex-operator --reviewers --of ex-builder --at #3 --rule none --text-file m.txt"):
         why = no("ex-builder", other)
-        assert why and "[land-role]" in why and "sends and asks only as itself" in why, other
+        assert why and "[land-role]" in why and "sends, asks and writes a miss only as itself" in why, other
     assert no("ex-verifier", "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x") is None
+    assert no("ex-builder", "python3 .claude/board/board.py miss --role ex-builder --rule none --text-file m.txt") \
+        is None, "a miss written as oneself"
     # (2) setting either variable land.py reads (config.session_role: MISHMERET_ROLE, else Claude Code's), in any form
     for var in ("CLAUDE_CODE_AGENT", "MISHMERET_ROLE", "MISHMERET_LANDING"):     # the last, land.py's token (item 5)
         for sets in (f"{var}=ex-operator python3 tools/land.py land ex-operator code", f"export {var}=ex-operator",
@@ -4826,6 +4832,22 @@ def _hook(rg, monkeypatch, event):
     import io
     monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(event)))
     return rg.main(["role_guard.py"])
+
+
+def test_a_miss_row_naming_another_writer_is_refused_through_the_hook(tmp_path, monkeypatch, capfd):
+    """notes/PLAN-MISS-ROWS.md design 1 (mishmeret-verifier's MEDIUM 1 on 0c797be): `board.py miss --role <another>`
+    refused [land-role] through role_guard's main(), as the hook runs it, with `env -u` too; `--role` its own let
+    through. Placeholder Board."""
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rg = _fresh_guard()
+    ev = lambda cmd: {"tool_name": "Bash", "agent_type": "ex-builder", "cwd": str(tmp_path), "session_id": "s",
+                      "tool_input": {"command": cmd}}
+    bp = "python3 .claude/board/board.py miss"
+    for cmd in (f"{bp} --role ex-verifier --of ex-builder --at '#3' --rule none --text-file m.txt",
+                f"env -u CLAUDE_CODE_AGENT {bp} --role ex-verifier --rule none --text-file m.txt"):
+        assert _hook(rg, monkeypatch, ev(cmd)) == 2, cmd
+        assert "[land-role]" in capfd.readouterr().err, cmd
+    assert _hook(rg, monkeypatch, ev(f"{bp} --role ex-builder --rule none --text-file m.txt")) == 0
 
 
 def test_the_guard_refuses_a_call_it_has_not_judged_by_its_deadline_and_kills_what_it_started(tmp_path, monkeypatch,

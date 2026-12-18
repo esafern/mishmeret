@@ -49,6 +49,11 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
     python3 board.py inbox --role ROLE [--all]     # the messages to ROLE not yet acted on, this session's - read at
                                        # a role's start; --all: the role's other sessions' too
     python3 board.py done N [N ...] --role ROLE    # messages acted on, marked by their receiver
+    python3 board.py miss --role ROLE [--of ROLE] [--reviewers] [--at WHEN] --rule NAME --text-file F
+                                       # a rule missed and caught, as a row: --of the role that missed (yourself by
+                                       # default), --at its moment (a commit, #N, an ISO time; required of another),
+                                       # --rule a lesson's NAME, R<n>, 'BRIEF <HEAD>' of its brief, or none
+    python3 board.py misses [--days N] # the misses by rule, role, model and catcher, each with its compactions
 Needs only Python's standard library."""
 import argparse
 import fcntl
@@ -702,6 +707,165 @@ def refusal_counts(events, now):
     return counts
 
 
+# EACH MISS A ROW (notes/PLAN-MISS-ROWS.md; rule reach 7, Board #95 A): a rule nothing enforces is missed and caught -
+# by the role itself, the verifier or the reviewer - and the catch is a row beside the refusal rows, so the misses can
+# be counted by rule, role and model. The rule list is read from the files at each call, never typed here: Mishmeret's
+# lessons by name, the review skill's ids, the missing role's brief's heads (sections, not rules: coarse), and `none`.
+HERE = os.path.dirname(os.path.abspath(__file__))
+LESSONS_FILE = os.path.join(os.path.dirname(HERE), "LESSONS.md")
+REVIEW_SKILL = os.path.join(HERE, "skills", "mishmeret-review", "SKILL.md")
+MISS_NONE = "none"
+_LESSON = re.compile(r"^- \*\*([A-Z][^*]*?)\*\*", re.M)
+_RULE_ID = re.compile(r"^- \(R(\d+)\)", re.M)
+# a line's or a bullet's run of capitals ending in `:`, a parenthesized source allowed before the colon (the verifier's
+# LOW 3; the architect's #1272) - a head inside a line is not read, a limit
+_HEAD = re.compile(r"^(?:- )?([A-Z][A-Z0-9' ,()/-]{3,}[A-Z)])(?: \([^)]*\))?:", re.M)
+
+
+def _text(path):
+    try:
+        return open(path, encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+def brief_heads(text):
+    """The `BRIEF <HEAD>` keys of a brief's text, in order, each once."""
+    return [f"BRIEF {h}" for h in dict.fromkeys(_HEAD.findall(text))]
+
+
+def _base(name):
+    """A role's name for itself or its second session's address (ROLE-<n>), else None."""
+    base = re.sub(r"-\d+$", "", str(name))
+    return base if base in ROLES else None
+
+
+def _brief(role):
+    """The role's brief's text by the config's start_reads.briefs (the one file named the role or ending `-<role>`),
+    else ""."""
+    import glob
+    cfg = config.load()
+    if "start_reads" not in cfg:
+        return ""
+    found = [p for p in glob.glob(os.path.join(config.root(), cfg["start_reads"]["briefs"]))
+             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith("-" + role)]
+    return _text(found[0]) if len(found) == 1 else ""
+
+
+def miss_rules(role):
+    """Every `--rule` a miss of `role` may name, read now: the lessons' names, R<n>, its brief's heads, `none`."""
+    return list(dict.fromkeys(_LESSON.findall(_text(LESSONS_FILE)) + [f"R{n}" for n in _RULE_ID.findall(
+        _text(REVIEW_SKILL))] + brief_heads(_brief(role)) + [MISS_NONE]))
+
+
+def moment(at, events=None):
+    """`--at` as an aware datetime: a Board message `#N` of this project's Board by its time, a commit by its AUTHOR
+    date (the verifier's LOW 1: a rebase moves the committer date), or an ISO time with its offset."""
+    import subprocess
+    m = re.fullmatch(r"#(\d+)", at)
+    if m:
+        msg = messages(events).get(int(m[1]))
+        if msg is None:
+            raise ValueError(f"--at #{m[1]}: no message #{m[1]} on this project's Board (another project's: give its "
+                             "time)")
+        return datetime.fromisoformat(msg["ts"])
+    if re.fullmatch(r"[0-9a-f]{7,40}", at):
+        r = subprocess.run(["git", "-C", config.root(), "log", "-1", "--format=%aI", at, "--"], capture_output=True,
+                           text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            return datetime.fromisoformat(r.stdout.strip())
+    try:
+        when = datetime.fromisoformat(at)
+    except ValueError:
+        when = None
+    if when is None or when.tzinfo is None:
+        raise ValueError(f"--at is a commit, a Board message #N or an ISO time with its offset, not {at!r}")
+    return when
+
+
+def miss_event(writer, rule, text, of=None, at=None, reviewers=False):
+    """A miss row: `writer` the role writing it, `of` the role that missed (the writer by default; a role of the config
+    or its second session ROLE-<n>), `by` "self" when they are one, the writer's role when not, "reviewer" with
+    `reviewers` (the operator's alone, for the reviewer's catches); `at` the miss's moment (moment()), required when
+    writing of another, else the row's own time; `text` what was missed."""
+    _check_role(writer)
+    of = of or writer
+    role = _base(of)
+    if role is None:
+        raise ValueError(f"--of is a role or its second session (ROLE-<n>), not {of!r}")
+    if reviewers and writer != config.load()["operator"]:
+        raise ValueError(f"--reviewers is the operator's ({config.load()['operator']}), for the reviewer's catches")
+    by = "reviewer" if reviewers else "self" if role == writer else writer
+    if by != "self" and not at:
+        raise ValueError("a miss of another, or the reviewer's catch, gives --at: the miss's moment (a commit, a Board "
+                         "message #N or an ISO time) - the catch comes after it")
+    if not (text or "").strip():
+        raise ValueError("a miss row says what was missed, in a sentence or two")
+    rules = miss_rules(role)
+    if rule not in rules:
+        import difflib
+        near = difflib.get_close_matches(rule, rules, n=3, cutoff=0.4)
+        raise ValueError(f"--rule {rule!r} is no lesson, review rule (R<n>) or head of {role}'s brief"
+                         + (f" - the nearest: {'; '.join(near)}" if near else "") + f"; `{MISS_NONE}` for no rule")
+
+    def row(events):
+        when = moment(at, events).isoformat(timespec="seconds") if at else _now()
+        return {"type": "miss", "ts": _now(), "at": when, "role": of, "rule": rule, "by": by, "writer": writer,
+                "text": text.strip()}
+    return _append(row)
+
+
+def miss_counts(events, now):
+    """{role: (missed today, missed in the 7 days to `now`, {catcher: n} - "self", "reviewer" or a role - the rule
+    missed most in those 7 days)}, by each row's `at`, a second session's under its role; a role with none absent."""
+    week, rows = now - timedelta(days=7), {}
+    for e in events:
+        if e.get("type") == "miss":
+            at = datetime.fromisoformat(e["at"])
+            if week < at <= now:
+                rows.setdefault(_base(e.get("role")) or e.get("role"), []).append((at, e.get("rule"), e.get("by")))
+    counts = {}
+    for role, r in rows.items():
+        rules = [rule for _, rule, _ in r]
+        by = {}
+        for _, _, b in r:
+            by[b] = by.get(b, 0) + 1
+        counts[role] = (sum(at.astimezone(now.tzinfo).date() == now.date() for at, _, _ in r), len(r), by,
+                        max(sorted(set(rules)), key=rules.count))
+    return counts
+
+
+def miss_report(days=7, events=None, now=None):
+    """`board.py misses`'s lines: the misses of the last `days` by rule, role, model and catcher, then each with its
+    session's model and compactions before it (role_usage.at_moment) - self-reported rows said so."""
+    import role_usage
+    now = now or datetime.now().astimezone()
+    rows = sorted((e for e in (events if events is not None else read_events()) if e.get("type") == "miss"
+                   and now - timedelta(days=days) < datetime.fromisoformat(e["at"]) <= now), key=lambda e: e["at"])
+    if not rows:
+        return [f"no miss row in the last {days} days"]
+    found = [(e, role_usage.at_moment(e["role"], datetime.fromisoformat(e["at"]).timestamp())) for e in rows]
+    self_n = sum(e["by"] == "self" for e in rows)
+    out = [f"{len(rows)} misses in the last {days} days; {self_n} self-reported (a role's own catch: a session that "
+           "misses more may notice less)"]
+
+    def tally(title, keys):
+        c = {}
+        for k in keys:
+            c[k] = c.get(k, 0) + 1
+        out.append(f"by {title}: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))))
+    tally("rule", [e["rule"] for e in rows])
+    tally("role", [_base(e["role"]) or e["role"] for e in rows])
+    tally("model", [m["model"] for _, m in found])
+    tally("catcher", [e["by"] for e in rows])
+    for e, m in found:
+        out.append(f"  {e['at']} {e['role']} missed {e['rule']} (caught by {e['by']}"
+                   + (", self-reported" if e["by"] == "self" else "") + f"): {m['model']}, "
+                   + (f"{m['compactions']} compactions before it" if m["compactions"] is not None else m["session"])
+                   + f" - {e['text']}")
+    return out
+
+
 def session_rows(role, events=None):
     """The role's session rows, oldest first, an EMPTY SESSION'S left out: one whose end says it said nothing (no
     sentence, no last words) - as the session /clear leaves between a finish and its /exit, which is the finish's own
@@ -1302,8 +1466,9 @@ def prune_sessions(now=None):
 # write as `--role`, which a role's session runs only as itself; the reads; and those with no `--role`. A test fails on
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
-AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started", "ring")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner")
+AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started",
+           "ring", "miss")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1427,6 +1592,15 @@ def parser():
     ns = sub.add_parser("not-started", help="agents.sh --next's: a finished role it did not start again, and why")
     ns.add_argument("--role", required=True)
     ns.add_argument("--why", required=True, choices=sorted(NOT_STARTED))
+    mi = sub.add_parser("miss", allow_abbrev=False, help="a rule missed and caught, as a row (notes/PLAN-MISS-ROWS.md)")
+    mi.add_argument("--role", required=True, help="the role writing the row: this session's own")
+    mi.add_argument("--of", help="the role that missed (ROLE or ROLE-<n>); the writer by default")
+    mi.add_argument("--reviewers", action="store_true", help="the operator's, for the reviewer's catches")
+    mi.add_argument("--at", help="the miss's moment: a commit, a Board message #N or an ISO time with its offset")
+    mi.add_argument("--rule", required=True, help=f"a lesson's NAME, R<n>, 'BRIEF <HEAD>' or {MISS_NONE}")
+    mi.add_argument("--text-file", required=True)
+    ms = sub.add_parser("misses", help="the miss rows by rule, role, model and catcher, each with its compactions")
+    ms.add_argument("--days", type=int, default=7)
     return ap
 
 
@@ -1635,6 +1809,13 @@ def main(argv=None):
             _say_corner(args.role, since=args.since)
         elif args.cmd == "not-started":
             session_event(args.role, "not-started", why=args.why)
+        elif args.cmd == "miss":
+            e = miss_event(args.role, args.rule, open(args.text_file, encoding="utf-8").read(), args.of, args.at,
+                           args.reviewers)
+            print(f"{e['role']}'s miss of {e['rule']} at {e['at']} is on the Board (caught by {e['by']}); "
+                  f"the counts: python3 {me} misses")
+        elif args.cmd == "misses":
+            print("\n".join(miss_report(args.days)))
     except ValueError as e:
         print(f"board: {e}", file=sys.stderr)
         return 2

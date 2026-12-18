@@ -143,3 +143,36 @@ mishmeret-verifier's #1269 on 0c797be: READY ONCE REVISED (notes/reviews/miss-ro
 design 1, 4 and Tests (`ROLE-<n>`, "ambiguous"); LOW 3 in design 2 and Tests (the parse named, run, its failing
 cases); NOTE 1 in design 2 (the limit); NOTE 2 in design 5 (ESCAPES.md the record, the row's `--at` the verdict);
 NIT 1 in The case (29).
+
+## The build
+
+As designed, on main 57d3229. Where it differs from the plan or makes it concrete:
+
+- THE ROW: `board.miss_event`; `--of ROLE-<n>` is any `-<digits>` of a config role (no check that such a session
+  ran: a second session's address is a name, not a record). `--at` an ISO time must carry its offset (one without is
+  refused: the Board's times are aware). A blank text refused; the text trimmed.
+- THE LIST: `board.miss_rules(role)`; the brief is the one `start_reads.briefs` file named the role or ending
+  `-<role>`, else none. The heads today: the architect's 9, the builder's 6, the operator's 8, the verifier's 9 - the
+  architect's and the builder's each gained A NEW IDEA FROM THE REVIEWER since the plan's count (8, 5). 126 keys for
+  mishmeret-builder: 55 lessons, R1-R64, 6 heads, `none`.
+- THE REACH'S TEST (`test_every_rule_the_shipped_text_cites_resolves_to_a_key`): the shape read is a parenthesized run
+  of capitals - measured on the briefs, the skills (shipped and .claude's), README and REFERENCE: 13 such citations,
+  11 lesson names and 2 brief heads (START READS, SENDING), every one resolved; every `R<n>` in a skill or a brief an
+  id. A lesson cited outside parentheses is not read, a limit beside "rule 45". Its two failing cases: a lesson renamed
+  (SWEEP THE SIBLINGS) and R1 dropped.
+- THE TIMELINE: `_parse` and `_parse_pi` return a tuple subclass, (role, days) unpacked as before - the day sums'
+  callers and their tests unchanged - with `.timeline` beside it: each counted call's time and model, each
+  compaction's time, as epochs. `role_usage.at_moment(role, t)`: the session's model is its last counted call's at
+  or before `t`, else its first after (a moment between a compaction and the first call).
+- THE CORNER: the catchers on hover by their role's name ("ex-verifier 1"), "the role itself" and "the reviewer" for
+  self and reviewer. A cornerless role's misses on its line under the corners, as its refusals are.
+- TESTS: all in tests/test_board.py and tests/test_guard.py - the plan's tests/test_role_usage.py does not exist; the
+  role_usage tests live in test_board.py. The browser test runs at 1229x673 and 1864x1033 and checks its own fixture:
+  without the wrap, the crowded head (Not restarted, 4 open messages, the count, Start, the age) is cut at 1229.
+- MUTATIONS: notes/miss-rows/mutations.json, 50 rows, through guard-measure's mutate.py on board.py, role_guard.py,
+  role_usage.py and board_server.py (`-- tests/test_board.py tests/test_guard.py -q -x -k "miss or only_as_itself or
+  rule_list or cites_resolves or refusals_are_counted"`; the drill's manifest has the entry): all 50 RED - 49 in one
+  run, m1 alone after AS_ROLE was rewrapped. Answered on the way: m11 GREEN (the test's message and its miss in one
+  second; the message now dated earlier), and two rules deleted, not tested - `_base`'s second-session check and
+  `at_moment`'s split by a `-<n>` name, each the same as the line beside it. m45 (the open pill's `flex:none`) is RED
+  by the page's text alone: with the head wrapping, no fixture squeezes the pill - girsa-ui-steward's, kept as asked.

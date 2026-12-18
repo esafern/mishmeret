@@ -1877,19 +1877,20 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     # A VERDICT ON THE BOARD LETS CODE LAND (notes/PLAN-TEST-AUDIT-CODE.md item 7; mishmeret-architect's condition 6):
     # board.py's as_self reads the environment, which `env -u` empties, so `send` and `ask` naming another role than
     # the session's - from the hook input - are refused here, as land.py's are; its other verbs are not (an inbox read
-    # or a hold as another role is common, the architect measured)
+    # or a hold as another role is common, the architect measured). `miss` too (notes/PLAN-MISS-ROWS.md, the verifier's
+    # MEDIUM 1): a row about a role's conduct is written only as oneself, as a verdict is
     for at, verb, words in _calls(command, masked, "board.py"):
         # the words as the shell gives them (mishmeret-verifier's #442 MEDIUM 1: "--role", --ro\le, $R found in the
         # mask were none), so a quoted text stays one word and its `--role X` is no option (V172 NIT 1); $'--role' too
-        if verb not in ("send", "ask"):
+        if verb not in ("send", "ask", "miss"):
             continue
         named = [w[len("--role="):] if w.startswith("--role=") else nxt
                  for w, nxt in zip(words, words[1:] + [""]) if w == "--role" or w.startswith("--role=")]
         other = next((n for n in named if n != role), None)
         if other is not None:
             return (f"refused by the role guard [land-role]: `board.py {verb}` names the role {other or '(none)'}, "
-                    f"and this session is {role} - a role sends and asks only as itself (a verifier's verdict on the "
-                    f"Board lets code land)" + no_role)
+                    f"and this session is {role} - a role sends, asks and writes a miss only as itself (a verifier's "
+                    f"verdict on the Board lets code land)" + no_role)
     return None
 
 

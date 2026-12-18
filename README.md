@@ -163,6 +163,11 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   keeps only its own. `start_reading_report.py --check` faults a brief that does not name the core or its kinds'
   sections, names another kind's, or copies the core back in; at a pin move, `setup_project.py` runs it with
   `--pin-core`, against the new pin's core before any start links it.
+- **Each miss a row** (notes/PLAN-MISS-ROWS.md): a rule nothing enforces, missed and caught - by the role itself, the
+  verifier or the reviewer - is written as a row, `board.py miss`, by its rule (a lesson's name, a review rule's
+  R<n>, a head of the role's brief, or `none`), the role that missed, who caught it and the miss's moment. The corner
+  says "1 missed today" beside its refusals; `board.py misses` counts them by rule, role, model and catcher, each
+  with its session's model and compactions before it.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days
