@@ -550,7 +550,9 @@ At start read section 1 alone; the rest by section, on demand.
   kinds (Norm's operator is its verifier, B (i)). Found: setup_project.py writes no entry that hands the project's own
   brief back (Norm has none) - my design's gap; `--brief` recommended. Conditions 1-8. Since, the verifier's review
   (#1361): 8 revised (the entry, `kind` and the briefs' lines in the pin move's commit; my "before" was wrong), 3
-  revised (setup writes or prints a start_reads part), 5 revised (the copy check reads every kind file too).
+  revised (setup writes or prints a start_reads part), 5 revised (the copy check reads every kind file too). Since,
+  the build 7293ffb: conditions in the code; setup writes the entries at a pin whose board_hook reads no argument
+  (the templates alone wait for a core) - to gate on the pin, as `knows` does; NOTE on "not linked yet".
 
 ## 3. The reviewer's decisions on its advice
 

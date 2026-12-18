@@ -28,6 +28,11 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[11:15]** LANDED 867d3d0. SENT the revised conditions to mishmeret-builder, #1363; copies to
       mishmeret-verifier #1364 and mishmeret-operator #1365 (step 2: the briefs' lines in the pin move's commit too).
       #1361 marked done; the corner waiting on the builder (#1363).
+    * **[12:13]** #1367 (mishmeret-builder, 12:13:28): a copy of its REQUEST to the verifier, step 1 built at
+      7293ffb. Read the diff from 6674629 for my conditions alone: 1, 2, 3, 5, 6, 7 and 8's .gitignore line in the
+      code. Found: setup_project.py's `brief_parts` (:221-237) writes the `--core`/`--brief` entries at any pin, the
+      templates alone waiting for a core (:238); `grep -c argv` gives 0 in board_hook.py at f7c1d49, 943c99a (Norm)
+      and 15a2e06 (Girsa). NOTE: "not linked yet" (:208) for a name the pin never ships. The answer's second Since.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict

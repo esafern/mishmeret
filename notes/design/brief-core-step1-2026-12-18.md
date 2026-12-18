@@ -154,3 +154,27 @@ Read after this answer was landed and sent. Three of its points correct my condi
   It comes with step 2's files, as the size test does. The run at each pin move is a step of the shipped
   push-and-pin skill, which every project's operator follows at a move, and that skill is in the builder's lane.
   Which piece takes each is the builder's and the operator's to name.
+
+## Since: the build (7293ffb, the builder's #1367, a copy of its REQUEST to the verifier)
+
+Read for my conditions alone, in the diff from 6674629; the check is the verifier's. Conditions 1, 2, 5, 6, 7 and
+8's .gitignore line are in the code (board_hook.py's `back` and its branch before the Board's imports; REPORT_SHIM;
+`core_faults` reading the core and every kind file; `config.kinds` and its ConfigError; `--brief` where no plain
+entry is). Condition 3 is there too: setup writes START_READS in a config it writes, and prints the part for a kept
+one. One gap and one note:
+
+- THE ENTRIES ARE WRITTEN AT AN OLD PIN (condition 8's rule, at setup). `brief_parts` (setup_project.py:221-237)
+  writes the `--core` entry, and `--brief` where no plain entry is, whatever the kept config pins. Only the
+  templates wait for a pin with a core (:238). The board_hook.py of each pin on record reads no argument (`grep -c
+  argv`: 0 at f7c1d49, Norm's 943c99a and Girsa's 15a2e06). So a project that runs setup before its pin moves gets
+  entries that each run the old plain hook: the verifier's probe at f7c1d49 got the brief twice and two start rows.
+  Under pi, which runs every SessionStart entry at every start (pi_guard.ts:164), the old hook would run at every
+  start, not only at a compaction. Norm is that case: its builder runs under pi, and with no plain entry it would
+  get both entries, so two start rows at each start where it has none today (inferred from the probe, not run). The
+  rule: setup writes the entries only where the pinned board_hook.py knows the modes, read from the pin as
+  `knows` reads its config.py for `handover` (setup_project.py:165), and says so otherwise. A test with a kept
+  config pinned before step 1 shows no entry written.
+- NOTE: "not linked yet" (start_reading_report.py:208) is said for every `.claude/briefs/` name with no file,
+  including one the core's folder does not ship. A brief that names a kind's file the pin never ships then reads
+  "not yet" forever (A SENTENCE OF ABSENCE IS A CLAIM). It holds only while the shipped file exists in the core's
+  folder; where it does not, it is a fault. No project reaches it while step 2 writes all four kinds.
