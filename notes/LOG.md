@@ -44,6 +44,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       Board #114 (A refuse, recommended); plan be481d1; the verifier told (#1424).
     * SLIP, the third: baa6cb7 committed a state line over 120 while the width check, run in the same batch of
       calls, showed 1. Fixed in the next commit. The width check runs alone, and the commit only after it reads 0.
+    * mishmeret-verifier's #1425: READY ONCE REVISED (MEDIUM 1 the root by config.main_clone; LOW 1 Design 3 to
+      hist.py's rule; LOW 2 the lane check's test; NOTES 1-3). Revised 400bd31; built d0f96f8 (34 rows RED). The
+      suite: 447 passed, 1 failed - my "(LIVE VALUE" read as a rule citation by the shipped-text test; rephrased,
+      that test green, the whole suite not run again. Check asked (#1428).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
