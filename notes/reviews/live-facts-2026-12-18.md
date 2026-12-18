@@ -124,3 +124,9 @@ READY ONCE REVISED at 4ca4ce349e4074a0f2c4776ce388ba0fced9ef58: MEDIUM 1 (the se
 checkout, `config.main_clone(HERE)`), LOW 1 (Design 3 says the rule measured), LOW 2 (the refusal's test and row);
 NOTE 1-3 for the text; and the reviewer's word on refuse or print (the architect's e365a1d), open. The revision is
 read at the build's check; no second plan review.
+
+After the verdict (#1425): #1424 (18:38:00) moved the plan to be481d12caa8d56e8ef9e75cedc59527e6a19fc6, notes only
+(`git diff --stat 4ca4ce3 be481d1`: the plan, the builder's state and log). Its one change, "FOR THE REVIEWER" under
+"## Questions", carries the architect's split and the choice (A refuse, B print and count again) as Board #114,
+open; the build goes on, the call's one word waiting on it. The verdict's open question is so carried; the findings
+stand.
