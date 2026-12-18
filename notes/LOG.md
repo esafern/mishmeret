@@ -25,6 +25,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (I moved six rows and missed the seventh: a moved line's rows are found by grepping every mutations file for its
       text, not recalled) - fixed at 9896dd8, RED; sent #1413. FOUND: about 45 older rows no longer find their text
       once (the drill lists them apart); offered to the verifier as their own piece.
+    * #1414: READY TO LAND at 9896dd8; my #1412 said 57 rows, the file held 58 (the verifier's count; a count is
+      copied from output, not worked out). LANDED f144f86..a9bcf92, gate 445; V336 confirmed by patch-id. Operator
+      told #1417 (pin; the briefs' line, R64). The drill's apart rows: 70, not "about 45" (#1414).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

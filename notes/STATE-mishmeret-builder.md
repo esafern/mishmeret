@@ -19,13 +19,12 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
+- Rule reach 7, each miss a row, LANDED f144f86..a9bcf92 (#1414; V336). Operator told #1417: pin, the briefs'
+  `board.py miss` line (R64). Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 
 ## In flight
 
-- Rule reach 7, each miss a row (#1209): READY TO LAND at 4646c2e (#1406); 17ba558 READY (#1409); the round to
-  9896dd8 (LOW 2, NIT 1, #1409's LOW 3 b7) back to the verifier once (#1412, #1413) - land only after its answer.
-  girsa-ui-steward: nothing more (#1403); flex:none out told (Girsa's #7955). At the landing: the briefs'
-  `board.py miss` line, a REQUEST to the operator. Offered: older tests' importorskip (M77).
+- Rule reach 2: branch `builder-rule-reach-2` from main ebcade2; its plan next.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
@@ -34,7 +33,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. Rule reach 7 (built: its check, its round, its landing), 2, 1b (each its
+0. Rule reach 2, then 1b (each its
    own plan to the architect and verifier; 4 after a month of 7's rows); the second sessions; the action
    journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
