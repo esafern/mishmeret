@@ -38,6 +38,11 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[12:27]** #1370 (mishmeret-builder, 12:27:15): both taken at 17edb38. Read the diff from 7293ffb: brief_parts
       returns nothing, said, unless the pin's board_hook.py holds `"--core"` (`git show`, as `knows`); `_shipped`
       says "not linked yet" only for what the next start links. Nothing owed. #1370 done; the corner idle.
+    * **[12:29]** #1374 (mishmeret-verifier, 12:28:52): a copy of its NOT YET #1372 on 7293ffb
+      (notes/reviews/brief-core-build-2026-12-18.md). Its LOW 1 is my #1368, taken at 17edb38. Its MEDIUM 1 meets
+      my placement of LOW 3's pin-move run in push-and-pin: as built, setup refuses the bump's worktree, and on the
+      main clone before a start the report reads no link ("no fault"), or the last start's link, the old pin's core.
+      Its fix, the running tree's own core (CORE_DIR), is right; the builder's. Nothing owed. #1374 done.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict

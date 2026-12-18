@@ -168,6 +168,8 @@ At start read section 1 alone; the rest by section, on demand.
   moves, read what the pinned code does with the change. f7c1d49's board_hook.py ignores an argument and its
   config.py refuses a new key, so my "before the pin moves" would have doubled the brief and failed every hook
   closed. What the new pin's code reads goes in the move's own commit (brief-core-step1-2026-12-18.md, Since).
+  Likewise a check run at a move reads what the move brings (the pin's own files), never what the last start
+  linked: as built, the pin-move check read the link and said "no fault" (the verifier's MEDIUM 1, #1374).
 
 ## 2. Questions and answers
 
@@ -552,7 +554,9 @@ At start read section 1 alone; the rest by section, on demand.
   (#1361): 8 revised (the entry, `kind` and the briefs' lines in the pin move's commit; my "before" was wrong), 3
   revised (setup writes or prints a start_reads part), 5 revised (the copy check reads every kind file too). Since,
   the build 7293ffb: conditions in the code; setup writes the entries at a pin whose board_hook reads no argument
-  (the templates alone wait for a core) - to gate on the pin, as `knows` does; NOTE on "not linked yet".
+  (the templates alone wait for a core) - to gate on the pin, as `knows` does; NOTE on "not linked yet". Both taken
+  at 17edb38 (#1370). The verifier's MEDIUM 1 on the build (#1374): my pin-move run read the project's link, which is
+  the last start's, so it checked nothing at the move; it reads the moving pin's own core.
 
 ## 3. The reviewer's decisions on its advice
 
