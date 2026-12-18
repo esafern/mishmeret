@@ -12,7 +12,7 @@
  ["c11 the kind sections' words not read", "(name == \"core.md\" or name[:-3] in config.KINDS)", "name == \"core.md\"", "mishmeret/start_reading_report.py"],
  ["c12 a copied run: no fault", "    if copied:", "    if False:", "mishmeret/start_reading_report.py"],
  ["c13 the tree's own core not read", "    return resolve(repo, CORE_LINK) or resolve(repo, os.path.join(\"mishmeret\", \"briefs\", \"core.md\"))", "    return resolve(repo, CORE_LINK)", "mishmeret/start_reading_report.py"],
- ["c14 a link not made yet a fault", "            if path is None and linked:", "            if False:", "mishmeret/start_reading_report.py"],
+ ["c14 a link not made yet a fault", "            if path is None and linked and _shipped(repo, core, os.path.basename(name)):", "            if False:", "mishmeret/start_reading_report.py"],
  ["c15 a name Mishmeret never links: no fault", "            if linked and os.path.basename(name) not in LINKED:", "            if False:", "mishmeret/start_reading_report.py"],
  ["c16 the briefs not checked against the core", "        if core:\n            who =", "        if False:\n            who =", "mishmeret/start_reading_report.py"],
  ["c17 a role's own kind not read", "    return _keyed_kinds(cfg, role) or own", "    return _keyed_kinds(cfg, role)", "mishmeret/config.py"],
@@ -32,5 +32,8 @@
  ["c31 the briefs not linked", "    if os.path.isfile(os.path.join(BRIEFS, \"core.md\")):\n        want =", "    if False:\n        want =", "mishmeret/link_skills.py"],
  ["c32 a link the pin lacks kept", "        if name.endswith(\".md\") and os.path.islink(t) and name not in want:", "        if False:", "mishmeret/link_skills.py"],
  ["c33 a project's own file replaced", "        if os.path.lexists(t) and not os.path.islink(t):\n            print(f\"briefs:", "        if False:\n            print(f\"briefs:", "mishmeret/link_skills.py"],
- ["c34 the lessons not linked", "            want[\"LESSONS.md\"] = LESSONS", "            pass", "mishmeret/link_skills.py"]
+ ["c34 the lessons not linked", "            want[\"LESSONS.md\"] = LESSONS", "            pass", "mishmeret/link_skills.py"],
+ ["c35 the entries at a pin before the modes", "    if '\"--core\"' not in hook:", "    if False:", "mishmeret/setup_project.py"],
+ ["c36 with no core, a link-folder name a fault", "    if core is None:\n        return True", "    if core is None:\n        return False", "mishmeret/start_reading_report.py"],
+ ["c37 beside the tree's core, anything 'not linked yet'", "    return os.path.isfile(os.path.join(os.path.dirname(core), name)) or (", "    return True or (", "mishmeret/start_reading_report.py"]
 ]

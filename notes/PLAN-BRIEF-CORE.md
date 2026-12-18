@@ -168,9 +168,17 @@ As planned, with the conditions and the review's revisions; where the build diff
 - DIFFERS 2, setup_project.py: templates are written only when the pin has `mishmeret/briefs/core.md`, else said - a
   template at a pin with no core would name files never linked. The check at its end runs only with the sessions part
   (Limits); its exit read, so a check that could not run is said so, never "no fault".
+- THE ARCHITECT'S FINDING ON 7293ffb (#1368; condition 8's rule at setup): the entries were written whatever the pin,
+  and no pinned board_hook.py on record reads an argument - each entry would run the plain hook (the brief twice; under
+  pi a start row at every start). Now setup_project.py writes the entries, the shim and the templates only where the
+  pin's board_hook.py has `"--core"` (read from the pin, as `knows` reads its config.py), and says so otherwise;
+  tested with a pin before the modes and one with the modes and no core. Its NOTE: a `.claude/briefs/` name is "not
+  linked yet" only where the next start links it (`_shipped`: with no core any of LINKED; else a file beside the core
+  - none when the core is the link - or the tree's LESSONS.md); a kind file the pin never ships is a fault.
 - The brief hook's mutations b1, b3, b8, b10 rewritten for the moved gate and `_fit`'s new argument (b2, b5 match as
   they were).
-- THE BUILD'S MEASURES: the suite 433 passed. notes/brief-core/mutations.json 34 rows, all RED (`mutate.py`, --
+- THE BUILD'S MEASURES: the suite 433 passed (and after the finding's fix). notes/brief-core/mutations.json 34 rows,
+  all RED, 37 after the finding's fix, all RED (`mutate.py`, --
   `tests/test_board.py::<the core test>` and test_reports, test_config, test_setup_project, test_shipped_skills);
   notes/brief-hook/mutations.json 18 rows, all RED, the pi rows run. THE HOOK'S OUTPUT, BY TRANSCRIPT: under Claude
   Code, notes/brief-core/check_core.py (haiku, a real `/compact`, matcher `compact`): at the start 0 of the 6 texts in

@@ -143,6 +143,16 @@ def core_of(repo):
     return resolve(repo, CORE_LINK) or resolve(repo, os.path.join("mishmeret", "briefs", "core.md"))
 
 
+def _shipped(repo, core, name):
+    """Whether a `.claude/briefs/` name not there yet is one the next start links (mishmeret-architect's NOTE on
+    7293ffb): with no core, any of LINKED; else a file beside the core - none when it is the link, since the start
+    that linked it linked all the pin ships - or the tree's LESSONS.md."""
+    if core is None:
+        return True
+    return os.path.isfile(os.path.join(os.path.dirname(core), name)) or (
+        name == "LESSONS.md" and os.path.isfile(os.path.join(repo, "LESSONS.md")))
+
+
 def _runs(text):
     words = re.findall(r"\w+", text.lower())
     return [tuple(words[i:i + RUN]) for i in range(len(words) - RUN + 1)]
@@ -204,8 +214,8 @@ def report(repo=REPO, home=os.path.expanduser("~")):
             linked = os.path.dirname(name) == os.path.dirname(CORE_LINK)
             if linked and os.path.basename(name) not in LINKED:
                 faults.append(f"{role}: {name} is not a file Mishmeret links (core.md, a kind's, LESSONS.md)")
-            if path is None and linked:          # a link each start makes, ignored by git: not yet there, not a fault
-                parts.append(f"{name} not linked yet")
+            if path is None and linked and _shipped(repo, core, os.path.basename(name)):
+                parts.append(f"{name} not linked yet")      # a link each start makes, ignored by git: not a fault
                 continue
             if path is None:
                 faults.append(f"{role}: {name} names no file")

@@ -21,7 +21,7 @@ def checkout(tmp_path):
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
         for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py",
-                     "agents.sh", "agents-morning.sh", "start_reading_report.py"):
+                     "agents.sh", "agents-morning.sh", "start_reading_report.py", "board_hook.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         (t / "mishmeret" / "briefs").mkdir()                     # a placeholder shared core (step 2 ships the real one)
         (t / "mishmeret" / "briefs" / "core.md").write_text("# A placeholder core\n")
@@ -103,12 +103,24 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # the briefs checked at the run's end (item 5) only with the sessions part the report reads: said
     assert "the briefs against the shared core: not checked - start_reading_report.py reads the config's sessions " \
            "part" in out.stdout, out.stdout
-    older = subprocess.run(["git", "-C", str(tmp_path / "mishmeret-checkout"), "rev-parse", "HEAD~1"],
-                           capture_output=True, text=True).stdout.strip()
-    bare = clone(tmp_path / "bare")                        # a pin with no core: no template, said
-    said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", older).stdout
-    assert f"the pin {older[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
+    git = lambda *a: subprocess.run(["git", "-C", str(tmp_path / "mishmeret-checkout"), *a], capture_output=True,
+                                    text=True, check=True).stdout.strip()
+    # a pin before the modes (the architect's finding on 7293ffb): no entry, no shim, no template - said
+    older = git("rev-parse", "HEAD~1")
+    bare = clone(tmp_path / "bare")
+    said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", older, "--write").stdout
+    assert f"the pin {older[:9]}'s board_hook.py has no --core or --brief: no entry, shim or brief template" in said
+    assert "SessionStart" not in (bare / ".claude" / "settings.json").read_text(), said
+    assert ".claude/hooks/board_hook.py" not in said and not (bare / ".claude" / "hooks" / "board_hook.py").exists()
+    git("rm", "-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
+    nocore = git(*ID, "commit-tree", git("write-tree"), "-p", "HEAD", "-m", "the modes, no core")
+    git("reset", "-q")
+    bare = clone(tmp_path / "bare-2")
+    said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", nocore, "--write").stdout
+    assert f"the pin {nocore[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
         said and "BRIEF-" not in said, said
+    starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
+    assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
     plain = clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
     (plain / ".claude").mkdir()
     hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'

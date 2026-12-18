@@ -460,14 +460,17 @@ removes them when the pin has none. `board_hook.py --core` hands back, at a comp
 kinds' sections, each under its own heading and fitted like the brief within one cap, a section that cannot fit named
 to be read; `--brief` hands back the brief alone. Both branch before `board.py` is imported, so they run in a project
 with no Board part. `setup_project.py` writes the config's `start_reads` (`notes/BRIEF-*.md`) - or, for a kept config
-without it, prints it to paste - and with it the board_hook shim, the `--core` entry and, where no plain board_hook
-entry is, the `--brief` one (each SessionStart, matcher `compact`), and a brief template per role at the glob's path
-where none is, only when the pin has a core. At its end it runs `start_reading_report.py --check` where the config has
-the sessions part the report reads, and prints its faults, never a stop. The report reads the core through its link,
-else the tree's own `mishmeret/briefs/core.md`; with neither it says so and checks nothing against it. Its faults: a
+without it, prints it to paste - and with it, only where the pin's board_hook.py knows the two modes (an older one
+reads no argument, and each entry would run the plain hook), the board_hook shim, the `--core` entry and, where no
+plain board_hook entry is, the `--brief` one (each SessionStart, matcher `compact`), and a brief template per role at
+the glob's path where none is, only when the pin has a core. At its end it runs `start_reading_report.py --check`
+where the config has the sessions part the report reads, and prints its faults, never a stop. The report reads the
+core through its link, else the tree's own `mishmeret/briefs/core.md`; with neither it says so and checks nothing
+against it. Its faults: a
 START READS line not naming `.claude/briefs/core.md`, naming another kind's section, lacking its own, or naming a
 `.claude/briefs/` file Mishmeret does not link; a brief sharing runs of 8 words with the core or a kind section. A
-`.claude/briefs/` name not linked yet (each start links them) is no fault.
+`.claude/briefs/` name the next start links (any, with no core; else one beside the core) is "not linked yet", no
+fault; a kind file the pin never ships names no file.
 
 Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
 finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin

@@ -157,10 +157,16 @@ def test_each_brief_names_the_shared_core_and_its_own_kinds_and_copies_none_of_i
                                             + line(core), encoding="utf-8")       # a kind file's words count too
     assert any(f.startswith("ex-ui-steward: .claude/roles/ex-ui-steward.md shares")
                for f in sr.report(str(tmp_path), home=str(tmp_path / "home"))[1])
+    (roles / "ex-verifier.md").write_text(line(core, ".claude/briefs/architect.md"), encoding="utf-8")
+    assert "ex-verifier: .claude/briefs/architect.md names no file" in sr.report(      # the core linked, it not:
+        str(tmp_path), home=str(tmp_path / "home"))[1]                                   # this pin does not ship it
     for name in ("core.md", "operator.md", "builder.md"):                          # no link: the tree's own is read
         (links / name).unlink()
-    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" in sr.report(
-        str(tmp_path), home=str(tmp_path / "home"))[1]
+    lines, faults = sr.report(str(tmp_path), home=str(tmp_path / "home"))
+    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" in faults
+    assert "ex-verifier: .claude/briefs/architect.md names no file" in faults           # not beside the tree's core
+    assert not any(f.startswith("ex-operator") for f in faults), faults        # its two: beside it, linked next
+    assert any(x.startswith("ex-operator") and ".claude/briefs/operator.md not linked yet" in x for x in lines)
 
 
 def test_the_effort_report_reads_the_configs_roles_and_flags_a_file_that_differs(tmp_path):

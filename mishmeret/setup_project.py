@@ -241,6 +241,15 @@ def brief_parts(root, project, cfg, made, has):
               "written; add this to .mishmeret/config.json, then run this again:\n  \"start_reads\": "
               + json.dumps(START_READS))
         return {}
+    # ONLY WHERE THE PIN'S board_hook.py KNOWS THE MODES (mishmeret-architect's finding on 7293ffb): an older one reads
+    # no argument, so each entry would run the plain hook - the brief twice, and under pi a start row at every start
+    pin = cfg["mishmeret_commit"]
+    hook = subprocess.run(["git", "-C", HERE, "show", f"{pin}:mishmeret/board_hook.py"], capture_output=True,
+                          text=True).stdout
+    if '"--core"' not in hook:
+        print(f"the pin {pin[:9]}'s board_hook.py has no --core or --brief: no entry, shim or brief template for "
+              "them is written - move the project's pin to a commit that has them, then run this again")
+        return {}
     out = {".claude/hooks/board_hook.py": REPORT_SHIM}
     settings = json.loads(made[".claude/settings.json"])
     start = settings.setdefault("hooks", {}).setdefault("SessionStart", [])
