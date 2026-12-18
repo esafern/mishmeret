@@ -6,6 +6,43 @@ notes/design/rule-reach-2026-12-16.md, "1b. A TRACKED FILE IS CHANGED BY THE FIL
 before the rule lands). The case below is the guard-measure skill's steps 1 and 2; the design follows the architect's
 answer (#1435). For mishmeret-verifier's plan review; steps 3-5 (the build, the mutations, rule 45) are not run.
 
+THE BUILD'S RUN OF RULE 45 (guard-measure's decide.py and compare.py from main at 325fd6b; old = main at 325fd6b,
+new = the build; Mishmeret's part written into a scratch copy of the new guard, as the config cannot carry a key the
+old config.py refuses; scripts and decision files in the session's scratch, 1b/r45.sh):
+
+- Mishmeret's record, 36,229 commands, each as the role that ran it:
+  - The part absent: 8 newly refused, 0 newly let through, 0 faults. All 8 [in-place], the reader alone: my own
+    `p = "X"; s = open(p).read(); ...; open(p, "w").write(...)` rewrites of tracked files (role_guard.py 4,
+    guard-measure's extract.py 2 and decide.py 1, my state 1) - the in-place rule's own class.
+  - The part listed: 41 newly refused, 6 newly let through, 0 faults; as the builder and as the operator, the same
+    41 and 6. The 41: those 8, and 33 [tracked-write] - (i)'s 98 less the 41 heredocs, the 5 binaries and the 19
+    generated files: each a `cp` of a hand-written file from scratch into a tree (plans, patch and probe scripts,
+    LESSONS.md, mishmeret/project_shim.py, the architect's design file), one of them a brace list judged by its
+    folder. The 6 let through: mutation files under `notes/*/mutations*.json` rewritten by inline Python, now a
+    generated file's any writer, as C intends.
+  - A LIMIT of the replay: a file is judged as git tracks it today. Some of the 33 were a new file's first copy,
+    tracked only after - let through at the time: plainly LESSONS.md's three (`test ! -e LESSONS.md && cp ...`) and
+    the architect's (`test -e X && echo EXISTS || cp ...`); a plan's first copy likely too. The count is an upper
+    bound.
+- The first project's record, 247,948 commands, the part absent (its config does not list it): as each role, 858
+  newly refused, 0 newly let through, 0 faults; as girsa-builder 619, as girsa-operator 827. Every one [in-place],
+  the reader alone; none [handover] or [pin]. Each is inline Python reading a tracked file and writing it back,
+  `p = ...; s = open(p).read(); ...; open(p, "w").write(...)`, its `p` naming more than one file in turn, which the
+  old reader left unread: PROJECT-STATUS-OPEN.md 277, design-study/ 247 (the roles' states and README), pipeline/
+  123, tests/ 65, review_frontend/ 58. By role: the operator 304, the builder 251, the ui-steward 106, the architect
+  86, the demo operator 32, the verifier 29, no role 48, a session label extract.py took for a role 2.
+  - CONDITION 5'S TEST (practice, or the rules' own class?): the old guard already refuses 6,608 inline Python writes
+    on this record by the same rule, `p` bound once (the builder 2,837, the operator 1,664, no role 797, ...). The 858
+    are that write with `p` re-bound - 13% more of the class the in-place rule already refuses in every project, not a
+    practice of its own; the reading stays ungated. The first project meets it at its pin move: 858 refusals' worth
+    of rewrites go through the Edit tool, as the 6,608 already must.
+
+R50 (the verifier's NOTE 5; the review skill's: a config key added): main's config.py at 325fd6b loading a config with
+the part stops - "guard: unknown tracked_writes" - and the build's loads it. Hooks and land.py run from the commit
+the config pins, so the key goes into Mishmeret's config in the same commit as the pin's move past this landing,
+never before: before, every hook fails closed. A worktree branched before carries its own config and pin, and meets
+the key with the new pin at its rebase. Not run: a whole landing rehearsed on a copy.
+
 ## The case
 
 STEP 1, THE HOLE ON MAIN'S GUARD (325fd6b, guard-measure's probe.py; placeholder paths, a builder in its worktree and
@@ -91,9 +128,16 @@ counted above were not read for harm: they are the habit's size, not its damage.
    refused, exactly the tree rewrites (the builder 11, the operator's rewrap 1, `f"notes/BRIEF-mishmeret-{f}.md"`
    read to `notes/BRIEF-mishmeret-`), 65 let through. The architect's (ii) predicted the same split; the reading is
    the verifier's, measured, and goes to the architect with this revision.
-   - It is a reader of its own, `_py_write_starts`, called by the (ii) check alone under the part: `_py_writes` and
-     write_targets do not change, so [handover] and [pin] read no new rows (the verifier's NOTE 4), and absent the
-     part nothing moves (its answer to question 1: the gate is right).
+   - AS BUILT, on the architect's condition 5 (#1443, after #1441; notes/design/tracked-writes-2026-12-18.md, "Since:
+     the builder's #1440"): ONE READER, MANY RULES. The reading is `_py_write_starts`; its whole paths are
+     `_py_writes`' (the old literal reader, `_py_literal`, deleted), every project's, so the in-place rule, [handover]
+     and [pin] judge each value a name is given, an f-string, `+`, `/` or `os.path.join` of literals, ungated. The
+     part gates 1b's policy alone: CONTENT of a tracked text file, and a readable start judged by its folder
+     (write_targets' `starts`, asked by tracked_write_refusal alone, CONTENT ending `$unread`). So a whole Python
+     path is [in-place]'s; a readable start is [tracked-write]'s. My first build kept the reading under the part
+     (#1440); the architect objected, and the verifier's NOTE 4 is answered by tests of a Python write into a
+     hand-over folder and into a pin. Two cases an older test pinned as let through are refused now, in every
+     project: `open(os.path.join('notes', 'STATE.md'), 'w')`, and a name bound twice ending on a tracked file.
 5. NO PASS FOR A PROGRAM'S OUTPUT (C): the generated paths are listed instead, matched by the guard's own
    `_glob_names` (role_guard.py, whose `*` stops at `/`; not fnmatch). Mishmeret's list, from the 19 generated
    writes, each path read: `notes/*/mutations*.json`, `notes/*/*.out`, `notes/*/*.diff`,
@@ -116,12 +160,17 @@ config key, on a copy.
 
 ## Files
 
-- mishmeret/role_guard.py: TRACKED_WRITES, `_tracked` by `--eol`, (i) in inplace_refusal, (ii) by
-  `_py_write_starts` under the part.
+- mishmeret/role_guard.py: TRACKED_WRITES; `_tracked` by `--eol --full-name`; tracked_write_refusal, called at the
+  end of inplace_refusal (no new rule in check(), so guard-measure's RULES list stays whole); `_py_write_starts`
+  and `_py_values`, `_py_writes` from them; write_targets' `starts`; a `generated` file takes the in-place rule's
+  writers too.
 - mishmeret/config.py: GUARD's `tracked_writes`, OPTIONAL.
-- tests/test_guard.py: each refused and let-through form above on real repositories (a text and a binary file, each
-  tracked and untracked; a generated glob; the part absent); tests/test_config.py if the field's test needs it.
-- notes/tracked-writes/mutations.json and the drill's manifest (`--because "Board #80 A"`).
+- tests/test_guard.py: test_a_tracked_text_file_is_changed_by_the_file_tools_under_the_part (real repositories: a
+  text and a binary file, tracked and not; a generated glob; the part absent; `~` by HOME); Python forms added to the
+  pin and hand-over tests; the in-place test's two cases moved. tests/test_config.py: the sample's part.
+- notes/tracked-writes/mutations.json, 26 rows, all RED, and the drill's manifest (`--because "Board #80 A"`).
+  notes/a12-gaps/mutations.json: a7, a12, a23 rewritten to the new code (RED); a8 ("a name bound twice read as
+  once") deleted - condition 5 reads a name bound twice on purpose, and t18 pins every value read.
 - README.md, docs/REFERENCE.md; the briefs' line on the Write tool is already there (#104).
 - At the landing, to the operator (REQUEST): Mishmeret's config part with its list.
 
