@@ -144,3 +144,65 @@ The builder's #1371 (12:27:15 on the Board), sent before #1372 and read after it
 nothing run): step 8's text and `core_of` (:141, the link first) unchanged - MEDIUM 1 stands; `core_back`'s filter
 (:119) unchanged - LOW 2's core_back half likely stands, y2 not re-run; LOW 1 and LOW 2's report half taken. No second
 verdict: the round's check reads 7293ffb..<its head> once, 17edb38 within it (#1375; copy #1376).
+
+## The round, checked once at 9bb8e43
+
+mishmeret-builder's #1377: head 9bb8e435eba577882b9e305a38f9ccf92a17953a (`git rev-parse`; still on 6674629), the
+plan's "## The round". Read: `git diff 7293ffb 9bb8e43`, 10 files, the code and tests whole. Copies: `<scratchpad>/bc/r`
+(`git clone -s`, detached at 9bb8e43), `q` and `q2` (`git archive 9bb8e43` given the first check's scratch briefs),
+`s2` (a clone of 9bb8e43 with a scratch core and operator section committed, 47d0498, a new pin).
+
+RUN. The suite on r: 433 passed, 4 warnings (the four skills' age notices), rc 0. notes/brief-core/mutations.json
+41 rows, BASELINE passed, 41 RED; notes/brief-hook/mutations.json 18 rows, 18 RED, the pi rows run; each red read by
+its first `E` line - c41's on its own copy (`r41`): test_setup_project.py:347, the stripped brief's fault. My rows
+(ymut.json, ymut2.json): y1-y6 and y8 RED, y7 GREEN (NOTE 1 below); y2 is the round's c40, RED by FileNotFoundError
+at `core_back`'s read, the rule's own failure.
+
+THE FINDINGS ON 7293ffb, each by its case:
+- MEDIUM 1, FIXED. `<scratchpad>/bc/probe_pinmove_round.sh`, setup from s2 on a placeholder project's main clone, as
+  step 8 now says: fresh templates "no fault", no `.claude/briefs/` made; the operator's brief stripped of the core,
+  setup again without `--write`: "FAULT demo-operator: ... does not name the shared core" with no link made; the
+  project linked by an old pin's start (p's link_skills.py, p's core): a brief copying s2's core line faults ("shares
+  7 runs"), one copying p's core line does not - the new pin's core read, not the link (the old pin's own report,
+  through the link, does not fault the first); from r (no core): "(the shared core: this pin ships none ...)".
+- LOW 1, FIXED (17edb38). The same probe: a fresh project pinned at f7c1d49 (a real pin), `--write`: "the pin
+  f7c1d4974's board_hook.py has no --core or --brief: no entry, shim or brief template ...", SessionStart entries [].
+- LOW 2, FIXED. `probe_build_core_round.sh` (q's hook): demo-operator and demo-architect get the core and "Your
+  operator section: none at this pin (mishmeret/briefs/operator.md)." (the architect's likewise); startup and clear
+  silent; rc 0. The report: "names no file" for a kind the pin never ships (the round's test; c37 RED).
+- NOTE 1 (R5), TAKEN in part: link()'s and link_briefs's move-over is one `_place`; `probe_link_starts_round.sh` (q,
+  q2, q) re-points the links as before. REPORT_SHIM kept beside HOOK_SHIM, for the byte-for-byte reason given: fair.
+- NIT 1 taken (REFERENCE's "Its costs" back by the session record). NIT 2: 4 warnings here, 5 in #1377 - no matter.
+
+NEW, NONE BLOCKING:
+
+LOW 1. c5 RED FOR ANOTHER REASON. Its old text, `room = None if cap is None else cap - len(out) - named`, is now a
+prefix of the round's line (`... - named - len(absent)`), so the row leaves `room = None - len(absent)`: "TypeError:
+unsupported operand type(s) for -: 'NoneType' and 'int'", not the cap's assertion. The whole line as y8: RED,
+"AssertionError: The shared core, .claude/briefs/core.md, handed back whole" - the cap's test holds. The fix: c5's
+old text the whole line, in notes/brief-core/mutations.json - notes, not code.
+
+LOW 2. THE DOCS SAY SETUP'S CHECK READS THE LINK. docs/REFERENCE.md:468-471: "At its end it runs
+`start_reading_report.py --check` ... The report reads the core through its link, else the tree's own" - since the
+round, setup runs `--check --pin-core`, the running pin's core and never the link; `--pin-core` is named in the skill
+and the plan only (`git show 9bb8e43:<file> | grep -c -e --pin-core`: REFERENCE 0, README 0, SKILL.md 1, plan 1).
+
+NOTE 1. y7 GREEN: `- len(absent)` in core_back's room (:128) is held by no test. Measured (`<scratchpad>/bc/y7len.py`,
+a 2,000-line core and a role whose kind has no section, on r's code): 9,387 characters with the term, 9,457 without,
+the cap 9,500 - the room kept to name the core covers one absent line, and Claude Code's limit is 10,000. A test, or
+leave it.
+
+NIT 1. `_shipped`'s LESSONS.md, the core linked: `resolve` gives the link's own path (:55-56), so `dirname` three
+times of `<repo>/.claude/briefs/core.md` is `<repo>`, the project's own LESSONS.md, not the pin's that link_briefs
+links (the plan's round: "the core's own tree's (the pin's)"). Reached only where a start linked the core and not
+LESSONS.md. Read, not run.
+
+THE VERDICT ON THE ROUND: READY TO LAND at 9bb8e435eba577882b9e305a38f9ccf92a17953a. LOW 1 and LOW 2 are notes and
+docs, fixed before the landing or with it, not back to me; NOTE 1 and NIT 1 the builder's to take or leave. Owed as
+before (R64): step 2, the operator's pin move commit, the builder's REQUEST at landing. A rebase on #104 that changes
+the code's patch is a new head: land.py's patch-id match says so. Net lines (`git diff --numstat`): the round
+(7293ffb..9bb8e43) code +58 -27, tests +55 -15; the piece (6674629..9bb8e43) code +328 -39, tests +329 -8. R5 (`grep -n "^def "` of the
+three files at 9bb8e43): `_place` is the shared helper; `--pin-core` and the absent lines reuse CORE_DIR and core_back's
+loop; `_shipped` (start_reading_report.py:150) restates link_briefs's rule - each `.md` beside core.md, and the
+tree's LESSONS.md - in the report's own terms, rather than sharing it with link_skills.py: small, and NIT 1 is where
+the two part.
