@@ -105,3 +105,14 @@ give three counts of the same size.
   second try is the way around. The faster guard (C) is the remedy for all three, and is on the to-do list.
 - Not measured here: the prototype's times (the builder's and the verifier's runs stand); Claude Code's behavior past
   the limit (step 2, the builder's); the rule's newly refused on the record beyond the table (the build's rule 45).
+
+## Since: the verifier's review (notes/reviews/guard-timeout-2026-12-17.md), read at my finish
+
+- Q1 and Q2 agree, on the same grounds. Its LOW 1 is my condition 1, and its NOTE 1 is my condition 6. Its LOW 2 (the
+  forms read and not read) is answered by conditions 4 and 7. It notes that my condition 4 puts a here-string in the
+  class where it had named one as not read.
+- It checked condition 5's ground. The root agents-morning.sh is a stub that runs the pinned file through the shim,
+  but sessions also run the pinned file directly: 63 of Mishmeret's recorded commands and 16 of the first project's.
+  So the condition has a case.
+- The plan, revised on conditions 1-7 (cdf6cea), and the build (a35c7bd) are on builder-guard-timeout-measure. The
+  verifier checks the build once against its review and my 1-7. I have not read either.

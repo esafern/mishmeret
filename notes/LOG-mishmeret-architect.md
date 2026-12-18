@@ -31,6 +31,24 @@ A30. **[2026-12-17, on call: #1282 (mishmeret-builder)]**
     * The verifier's script-and-cd review read after my answer: MEDIUM 1 (the one pattern swallows statements after
       a multi-line quote) is one I missed; #103's revision 9a53978 takes my 1-6 (read in its diff). WRITTEN the
       answer's Since.
+    * **[01:19-01:28]** The briefs' interview, one question at a time: goal c (both); a second file fine (a, after
+      the reviewer asked why two files must fit one limit: they need not, the limit is per hook output - my
+      overstatement, corrected in the question); done c (Mishmeret, Norm, Girsa); cut 4 and 5 (Girsa's long
+      briefs, .gemini/rules). WRITTEN brief-core-plan-2026-12-18.md. LANDED f78814d.
+    * **[01:32]** The reviewer: "a ok b i c both" - read as the plan's OK. LANDED 659d23c. SENT #1317 (builder, step
+      1), #1318 (operator: the builder's interview rule, the lanes row, step 2). #1320 (operator): the rule in the
+      builder's brief, c29ce76, read there. #1321 (builder): its turn asked as Board #109. **[01:42]** "a" on #109
+      in my pane: SENT #1322 for the builder to record. LANDED 5d6c9cf.
+    * #1324 (the verifier's LOW 1 on the lanes row): my #1317's placeholders were out of the builder's lane. Revised
+      (text first); the landing waited about ten minutes on the operator's hold; LANDED ac4da99; SENT #1328
+      (operator), #1329 (builder). #1326 (the operator's choice, sent before my #1328): step 1 reads an absent core,
+      the text after it - taken; LANDED dd017f2; SENT #1330 (operator), #1331 (builder).
+    * Girsa's architect added the interview rule to its brief (roles/girsa-architect.md:65, read at the finish).
+    * SLIP, twice: a check batched with the calls it depended on (a grep beside the plan's edits; an `ls` beside the
+      two scratch deletes), so each showed the state before; each re-run alone. My state's PRACTICE says never.
+    * **[2026-12-18 04:02]** FINISHED (/finish-and-exit, the watch). Scratch /tmp/arch-cd (the record's extract,
+      four guard copies) and /tmp/arch-drift deleted; every script behind a count is in scripts-2026-12-17.md and
+      scripts-2026-12-18.md. The plan's 7-day window at 80% (the watch's line), said to the reviewer.
 
 A29. **[2026-12-17, on call: #1197 (mishmeret-operator)]**
     * **[08:42]** Started under pi by the watch (MISHMERET_WOKEN "message #1197"); the role read from
