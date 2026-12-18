@@ -230,10 +230,21 @@ and beyond it:
 
 Tests: tests/test_guard.py - the deadline (a judge that starts `sleep 30` and hangs, past 0.5 s: refused [too-long],
 the sleep gone), [guard-fault], each a Board row, main()'s status equal to check()'s on ordinary calls, no fork; the
-forms (20 refused naming Write; Edit for an existing path, Write after a cd to a folder without it; 20 let through); first among the Bash rules (a heredoc the time check refuses too is [heredoc-write]); the session's words
+forms (20 refused naming Write; Edit for an existing path, Write after a cd to a folder without it; 20 let
+through); first among the Bash rules (a heredoc the time check refuses too is [heredoc-write]); the session's words
 alone. tests/test_setup_project.py - the deadline tie and a short entry said. Mutations:
 notes/guard-timeout/mutations.json, 20 rows over role_guard.py, setup_project.py and rules.py, each RED; the drill's
 manifest names it (Board #80 A).
+
+THE BUILD'S RUN OF RULE 45 (decide.py `each`; the old side #103's f2c968a, its decisions from #103's run on the same
+extracts, 20,531 of Mishmeret's commands and 153,862 of the first project's; the commands that changed judged again
+on both sides at once, notes/script-and-cd/changed.py): Mishmeret "judged 710: newly refused 710, newly let through
+0, faults 0", the first project "judged 7526: newly refused 7526, newly let through 0, faults 0" - every one
+[heredoc-write], and each holds cat or tee on a line with its heredoc (a count over the 710 and 7,526: 0 without).
+The plan's named cost (count.py's 1,214 and 16,003 are over the whole extracts, 30,427 and 245,730 commands, and
+count a command another rule already refuses). The first
+run said 0 changed: it ran main's guard-measure, whose rules.py lacks the new rule - a piece that adds a rule runs
+its own worktree's rules.py.
 
 ## Files
 
