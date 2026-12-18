@@ -11,6 +11,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND: the lane check reads `pytest.importorskip` as a skip, and the other browser tests carry one; 44ccad7's
       browser test passed it under the drill's words (Board #80). Mine imports Playwright directly instead (the gate's
       venv has it): it fails without it, never skips. Not changed in the older tests - offered, not done.
+    * girsa-ui-steward's #1399: the head item kept; the hidden NEXT row not acceptable, and "most often none" read
+      like a catcher. Both done at 4646c2e (the corner and its row grow; "no rule named"); the 1229 shot sent again
+      (Girsa's #7954); the verifier told the final commit moved (#1402). FOUND: with fixed grid rows, a grown row takes
+      its space from the others - m53 GREEN until the test checked their share.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
       by a `-<n>` name), shown by mutation rows that could not go RED; deleted. m11 GREEN was a same-second fixture.
 

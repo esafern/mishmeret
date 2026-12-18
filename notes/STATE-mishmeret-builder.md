@@ -22,10 +22,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 7, each miss a row (#1209): BUILT at 912eaa8 on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md, "## The
-  build"; 50 mutation rows RED). Its check asked of the verifier (#1397; architect copied #1398); the built page of
-  girsa-ui-steward (Girsa's #7953: at 1229 a wrapped head hides the corner's NEXT row). At the landing: the briefs'
-  `board.py miss` line, a REQUEST to the operator. Offered: the older browser tests' importorskip (M77).
+- Rule reach 7, each miss a row (#1209): BUILT, final 4646c2e on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md, "## The
+  build", "## The built page"; 55 mutation rows RED). Its check asked of the verifier (#1397, final moved #1402;
+  architect copied #1398). girsa-ui-steward's #1399 done (the corner grows; Girsa's #7954 the shot again). At the
+  landing: the briefs' `board.py miss` line, a REQUEST to the operator. Offered: older tests' importorskip (M77).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
