@@ -111,6 +111,12 @@ A33. **[2026-12-18, on call: #112 answered]**
       My view, not sent (the builder's choice, no verdict on it): "every value a name is given" reads a name
       without its order, so this is the reading's named cost, a comment and a REFERENCE line enough. Nothing owed.
       #1450 done.
+    * **[00:37, 12-19]** #1454 (mishmeret-verifier, 00:37:13): a copy of its READY TO LAND #1452 on 1b's round at
+      50afe78. The builder took NOTE 1 further than my view: a name also stored by a loop, `+=`, an unpacking, with,
+      := or a comprehension is read as readable starts alone, never whole (a parameter stays whole). The first
+      project, part absent: 843 newly refused (858 before); the 15 back to let through are loop names beside real
+      tracked rewrites main also lets through, which the part's folder rule refuses. A WRONG VALUE IS WORSE THAN A
+      "?" - a better answer than mine. Nothing owed. #1454 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
