@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V322.** 2026-12-18 - the morning finish (finish-and-exit), the session from #1298 (V308) to #1346 (V321): every
+  message acted on and done, inbox 0 open; no background task left. #104 not yet landed (main d3a045e and after;
+  the branch at 859b53a): its patch-id check is the next session's, the builder asked to copy me its LANDED (#1353).
+  NOTE 2's skill line landed by the operator (c370ac2); its briefs' Write line at the landing. #1314's rule (a plan
+  revision answered the same turn) had only session memory: REQUEST #1352 to the operator for a line in this brief.
+  Deleted, each its own command: keep's note3/ (NOTE 3's probes, now #104's, built and checked); the scratchpad's
+  s104/, s103/, tb/, dr/, pa/, rd/, br/ (copies, outputs, drafts; no extract left in them).
+
 - **V321.** 2026-12-18 - #1346, #104's round at 859b53a on LOW 1: READY TO LAND, no findings (#1350, typed; copy
   #1351). #1345 set aside at the builder's word (an old file). sigprobe.py: SIGKILL and SIGSEGV refused [guard-fault],
   exit 2; `ls -la` exit 0. check()'s 8 returns are 0 or 2, so the no-fork path holds. 22 mutations RED (t8 at -9 ==
