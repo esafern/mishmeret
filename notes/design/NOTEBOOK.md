@@ -157,6 +157,13 @@ At start read section 1 alone; the rest by section, on demand.
   inside a quoted message, where those are text. Mine found 16 long printf writes for 238, and the build put my 16
   in README. A count that goes into a document is made with a reader that knows quotes, and a second reader that
   shares no code with the first checks it (guard-timeout-printf-2026-12-18.md).
+- A FLAG RUNS ITS MODULE'S IMPORTS. A new job put behind a flag of a module serves only the projects that can import
+  that module. board_hook.py imports board.py, which reads the Board part at import (board.py:1170), so `--core`
+  there exits 1 with no output in a project without a Board, and neither runner tells the model. Before choosing a
+  module for a job, read what it needs at import (brief-core-step1-2026-12-18.md, Q1).
+- A ROLE CAN HOLD TWO JOBS. Where a value is derived from several keys that each name a role (`operator`,
+  `land.verifier`), one role may be named by two. A first-key-wins order drops the second job without a word; read
+  it as a set, and refuse only a hand-written copy of what the keys say (brief-core-step1-2026-12-18.md, Q3).
 
 ## 2. Questions and answers
 
@@ -532,6 +539,12 @@ At start read section 1 alone; the rest by section, on demand.
   same command; nothing counted goes wrong through them). Whether it needs a rule: for the reviewer, B recommended
   (no guard rule; the briefs' Write line names message files; counted again two weeks after #104 lands).
   Conditions 1-3. Written before the verifier's build review was read.
+- notes/design/brief-core-step1-2026-12-18.md - mishmeret-builder's #1355, the brief core's step 1 plan (4f3f2ea),
+  questions 1-3: 1. board_hook.py `--core`, as recommended, if the mode imports no Board (measured: exit 1, no
+  output, at board.py:1170 in a config without it) and its shim reports. 2. every kind linked, yes; the copy check
+  then names the wrong kind. 3. a written kind beside a key is an error, equal or not; two keys on one role are two
+  kinds (Norm's operator is its verifier, B (i)). Found: setup_project.py writes no entry that hands the project's own
+  brief back (Norm has none) - my design's gap; `--brief` recommended. Conditions 1-8.
 
 ## 3. The reviewer's decisions on its advice
 

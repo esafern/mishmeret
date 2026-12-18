@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
+    * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
+      three questions on the brief core's step 1 plan, notes/PLAN-BRIEF-CORE.md at 4f3f2ea. This worktree
+      fast-forwarded to main 6674629. /tmp/arch-finish deleted, as the state said. The 7-day window at 83%.
+    * MEASURED on /tmp/arch-core (a config with start_reads and no Board part): main's board_hook.py exits 1 with no
+      output at board.py:1170 (`budget` read at import); start_reading_report.handed_back gives the brief whole.
+      Norm's builder brief holds `.pins/943c99a4...` four times. Read: Norm's settings.json holds PreToolUse alone;
+      setup_project.py's HOOK_SHIM is "refuses", board_hook's shims "reports"; pi runs SessionStart entries
+      whatever their matcher.
+    * **[11:08]** THE ANSWER written, notes/design/brief-core-step1-2026-12-18.md: Q1 board_hook.py `--core` with no
+      Board import, its shim reporting; Q2 every kind linked, the check names a wrong kind; Q3 a written kind beside
+      a key an error, two keys two kinds (norm-operator after B (i)). Found, my design's gap: nothing setup_project
+      writes hands the project's own brief back; `--brief` recommended. Conditions 1-8. Not read: the verifier's
+      review of the plan.
+
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
       #1342 on #104's build (958d2dd), its LOW 2 on my condition 7. My printf/echo counts in README (16 and 91) were
