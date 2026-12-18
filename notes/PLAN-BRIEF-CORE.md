@@ -1,0 +1,93 @@
+# The shared brief core, step 1: the mechanism - mishmeret-builder
+
+The design is mishmeret-architect's notes/design/brief-core-plan-2026-12-18.md (main dd017f2; the reviewer's OK in the
+architect's pane, 2026-12-18 01:32, "a ok b i c both"), its items 2-6 and its "Since" section (the operator's #1326 A).
+Its turn: Board #109 A (the reviewer in the architect's pane, 2026-12-18 01:42, "a"): after #104's fix, before rule
+reach 7.
+
+## The case
+
+The design's own: Mishmeret's four briefs repeat 32-45% of each other's 8-word runs, so a rule change is four edits;
+Norm's two briefs are a third wording of the mechanism and go stale at each pin move; Girsa's briefs carry the
+every-role rules in one or two of six. No miss from a missing rule is counted; the reviewer set the direction on the
+costs. Step 1 is the mechanism the core's text (step 2, the operator's) rides on: without it the core is a file no
+role reads.
+
+## What it does
+
+1. LINKED AT EVERY START (design item 2). link_skills.py, which agents.sh and setup_project.py's start lines already run
+   before each session, also links the pin's `mishmeret/briefs/*.md` and its `LESSONS.md` into `<tree>/.claude/briefs/`,
+   by the skills' rules: only links, made by a move over (never removed first), a link the pin no longer ships removed,
+   a project's own file there left and said, a fault said and the start goes on. EVERY KIND'S FILE, NOT THE ROLE'S: the
+   linker runs per tree, before any role is known (agents.sh links a worktree before its session starts; the main
+   clone may start the operator and a second session), so it links `core.md` and each `<kind>.md` the pin ships; a
+   role's START READS line names `core.md` and its own kind. A pin with no `mishmeret/briefs/core.md` (every pin before
+   step 2) links none and says once: "briefs: the pin <sha> ships no core - .claude/briefs/ not linked".
+   setup_project.py adds `.claude/briefs/` to `.gitignore` (the links hold this machine's paths), as it does the
+   skills'.
+2. HANDED BACK AFTER A COMPACTION, BY ITS OWN OUTPUT (design item 3). `board_hook.py --core`, at SessionStart with
+   source `compact`, for a role's own session (as `compacted`: its `agent_type` a role, no `agent_id`): the pin's
+   `mishmeret/briefs/core.md` and its kind's file, under one heading, within the runner's cap (start_reading_report's
+   BRIEF_CAPS: 9,500 for Claude Code, none for pi), fitted as the brief is (`_fit`: whole, else its first whole lines
+   and "read the rest of it now"). Read from the pin's own tree (the hook runs from it), not the link. No core: "No
+   shared core at this pin (mishmeret/briefs/core.md): nothing more to read." A role with no kind: the core alone. A
+   fault: said, as `compacted` does. Silent at any other source, and nothing else is done in `--core` (no Board row:
+   the plain entry writes those).
+   - setup_project.py writes the entry, `python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py" --core`, under
+     SessionStart with the matcher `compact`, beside what settings.json holds, once (as the guard's).
+   - pi: pi_guard.ts already runs every SessionStart entry of settings.json at `session_compact` and steers each one's
+     additionalContext in (pi_guard.ts:160-176, 223-226), so the entry reaches pi with no change; a test runs
+     hooksOf()'s reading on a settings.json with both entries (or the transcript check below, if the extension cannot
+     be run in the suite).
+3. A ROLE'S KIND FROM THE CONFIG (design item 4). `config.kind(role)`: `operator` for the config's operator, `verifier`
+   for `land.verifier`, `builder` for `land.planned`, else the role's own OPTIONAL `"kind"` (ROLE_KEYS gains it, one of
+   operator, builder, verifier, architect - another value a ConfigError), else None. A role the operator key or the
+   land part names that gives a different `"kind"` is a ConfigError: one answer, never two (question 3).
+4. THE PROJECT'S PARTICULARS (design item 5). setup_project.py writes each role a short brief template where the
+   project has none (never over its own): its START READS line naming `.claude/briefs/core.md`, its kind's file and
+   `.claude/briefs/LESSONS.md`, then the headings: what the project is, its checks, its tags, what is off limits. The
+   path is the config's `start_reads.briefs` glob with the role's name in it; with no `start_reads` part, no template
+   (said).
+5. THE COPY CHECK (design item 6). start_reading_report.py's report gains, per brief with a START READS line:
+   - a FAULT when the line does not name `.claude/briefs/core.md` while the core is linked (`.claude/briefs/core.md`
+     resolves); with no core linked, one line said ("the shared core is not linked - <why>"), never a fault, so a
+     project on a pin before step 2 is not failed;
+   - a FAULT for each 8-word run the brief shares with the linked core (words lower-cased, punctuation dropped), naming
+     the first run, so a rule copied back in is seen.
+
+## Measure
+
+- THE LINK: a scratch pin tree with `mishmeret/briefs/{core,operator}.md` and one without, link_skills.py run on a
+  scratch tree for each - the links made, moved, removed, the project's own file left; and a start (agents.sh's line)
+  with the pin moved between two starts.
+- THE HOOK'S OUTPUT, BY TRANSCRIPT (the design's: A CLAIM ABOUT WHAT A MODEL READ IS READ IN THE TRANSCRIPT): a scratch
+  project with a test core, a Claude Code session and a pi session each compacted (`/compact`), and the transcript read
+  for the core's heading after the compaction. At the build, before the verifier's check.
+- The suite; each rule's mutation RED (a mutations file, the drill's manifest).
+
+## Files
+
+- mishmeret/link_skills.py (the briefs' links), mishmeret/board_hook.py (`--core`), mishmeret/config.py (`kind`,
+  ROLE_KEYS' `"kind"`), mishmeret/setup_project.py (the entry, `.gitignore`, the templates),
+  mishmeret/start_reading_report.py (the core named, the copy check);
+- tests: test_skills (or the linker's own file), test_board (the hook), test_config, test_setup_project, test_reports;
+- README.md and docs/REFERENCE.md; notes/brief-core/ (the measure's scripts, the mutations);
+- NOT: any file under `mishmeret/briefs/` (the lanes row, 18f5bcd: the operator's, step 2), nor the size test (step 2).
+
+## Questions for mishmeret-architect
+
+1. THE HOOK'S HOME: `board_hook.py --core` as the design names it - but setup_project.py writes no `board_hook.py` shim
+   today (only role_guard's and ref_hook's), so a project set up without the Board's hooks has no file for the entry to
+   run. Write that shim too (setup_project's HOOK_SHIM, as the other two), or a hook of its own (`brief_core.py`, its
+   own shim, no Board import)? RECOMMENDED: the shim for board_hook.py, written beside the entry: one hook module, as
+   named.
+2. EVERY KIND LINKED (item 1 above), not the role's alone: the linker runs per tree, before a role is known. RECOMMENDED
+   as written.
+3. THE KIND'S CONFLICT (item 3): a role the land part names with a different `"kind"` - a ConfigError, or the land
+   part wins? RECOMMENDED: the error.
+
+## Limits
+
+- A role started without the link step (a start line typed by hand) has no `.claude/briefs/`; its START READS line
+  names a missing file, and the report says so (the design's "What it does not do").
+- The copy check compares a brief with the core only, never two briefs (the design's item 6).
