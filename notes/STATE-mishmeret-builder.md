@@ -32,7 +32,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions' request (#953, #955, #957, #980): plan READY ONCE REVISED (#1464), revised (the architect's
   #1460, girsa-ui-steward's look B; notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). Waits: the
-  reviewer's Board #116 (what is pushed). Built: 1 (5e84b66). Next: 2's measure, 3, 4.
+  reviewer's Board #116 (what is pushed). Built: 1, 2, 4 (..5bb9abf). Next: 3, then the push.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
