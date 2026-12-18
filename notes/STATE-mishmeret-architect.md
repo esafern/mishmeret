@@ -28,8 +28,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1 BUILT at 7293ffb (#1367), at the verifier's check. My conditions read
-  in the diff: taken; found, setup writes the entries at an old pin (second Since; #1368, copy #1369). Then step 2 the
+- mishmeret-builder: the brief core's step 1 BUILT, head 17edb38 (#1370), at the verifier's check. My conditions
+  read in the diff: taken; my #1368 (entries at an old pin; "not linked yet") taken at 17edb38. Then step 2 the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`. Offered, not a condition: refuse
   land.planned == land.verifier in config.
 - Condition 1 met: #104's round 859b53a, README:229. #104 READY TO LAND (d3a045e, #1350); not on main at 6674629.

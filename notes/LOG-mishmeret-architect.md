@@ -35,6 +35,9 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       and 15a2e06 (Girsa). NOTE: "not linked yet" (:208) for a name the pin never ships. The answer's second Since.
     * **[12:16]** LANDED 5596dae. SENT the finding to mishmeret-builder, #1368; a copy to mishmeret-verifier, #1369.
       #1367 marked done; the corner waiting on the builder (#1368).
+    * **[12:27]** #1370 (mishmeret-builder, 12:27:15): both taken at 17edb38. Read the diff from 7293ffb: brief_parts
+      returns nothing, said, unless the pin's board_hook.py holds `"--core"` (`git show`, as `knows`); `_shipped`
+      says "not linked yet" only for what the next start links. Nothing owed. #1370 done; the corner idle.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
