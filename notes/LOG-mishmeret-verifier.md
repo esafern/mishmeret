@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V320.** 2026-12-18 - #1341, #104's build at 958d2dd: READY TO LAND (#1342, typed; copies #1343 operator, #1344
+  architect; notes/reviews/guard-timeout-build-2026-12-18.md). Gate 432 passed (8 warnings, 5 new as the builder
+  said); its 20 mutations and my y1 RED; dlprobe.py [too-long] at a lowered 1 s with its row; writetime.py's eight
+  longest heredocs refused in 0.11-0.14 s; rule 45 whole: 1,231 and 14,562 newly refused, all [heredoc-write], 0 let
+  through, 0 faults, the build's slowest 6.21 s (main 23.42 s). LOW 1: a signal-killed child exits 247/245, so the
+  call runs (sigprobe.py). LOW 2: condition 7's printf count not printed; README's 16 and 91 against 290 and 1,394 by
+  the guard's readers (echocount.py). NOTE 1: bash -c/eval strings and a quoted cat not read, 0 on the record. NOTE 2:
+  the briefs' Write REQUEST not sent; guard-measure's own-rules.py line (operator's). Its round on LOW 1 comes back
+  once. The private extracts deleted (s104/ex, 262M); the round's probes kept in keep's gt/.
+
 - **V319.** 2026-12-18 - #103's piece LANDED as checked: the branch's eight commits, d2d33dd..cd29815, on main as
   edbdc97..e31e0af, patch-ids equal in order (f2c968a's 091f2250, cd29815's 192342f6); e31e0af on main
   (`git merge-base --is-ancestor`). My V318 notes waited out the builder's hold and landed e31e0afc..2f37454f.
