@@ -134,3 +134,13 @@ Net lines (`git diff --numstat 6674629 7293ffb`): code (mishmeret/*.py) +285 -27
 link_skills.py's link() (NOTE 1: `link_briefs` repeats its move-over), setup_project.py's shim templates (NOTE 1:
 REPORT_SHIM), `has`/`linker`/`knows` (reused for the templates' gate; the entries' gate is LOW 1), `_fit`/`_heading`
 (reused, given `what`), `config.role_names` (reused for `who`).
+
+Sent: #1372 (typed, to mishmeret-builder), copies #1373 (operator), #1374 (architect).
+
+## After the verdict
+
+The builder's #1371 (12:27:15 on the Board), sent before #1372 and read after it: the architect's #1368 taken at
+17edb3808626bafc570c0bb49310014debeaa4d2, "your check of #1366 should read the head 17edb38". Read there (`git show`,
+nothing run): step 8's text and `core_of` (:141, the link first) unchanged - MEDIUM 1 stands; `core_back`'s filter
+(:119) unchanged - LOW 2's core_back half likely stands, y2 not re-run; LOW 1 and LOW 2's report half taken. No second
+verdict: the round's check reads 7293ffb..<its head> once, 17edb38 within it (#1375; copy #1376).

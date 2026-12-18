@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V327.** 2026-12-18 - #1366 and #1369, the brief core's step 1 build at 7293ffb: NOT YET (#1372, typed; copies
+  #1373, #1374; notes/reviews/brief-core-build-2026-12-18.md, main 4f302cf). On clones: the suite 433 passed; 34 +
+  18 recorded rows RED; my y1-y5, y2 GREEN (LOW 2); the case run (probe_build_core.sh, probe_link_starts.sh,
+  check_core.py). MEDIUM 1, found by probe_pinmove_check.sh: setup refuses the bump's worktree that step 8 names, and
+  on the main clone it finds no core before a start. LOW 1 is the architect's #1369, checked. #1371 (the head moved to
+  17edb38) crossed #1372; read after it, then answered: no second verdict, the round's check covers 17edb38 (#1375,
+  copy #1376). #1366, #1369, #1371 done. Probes kept in keep's bc/.
+
 - **V326.** 2026-12-18 - #1362 and #1364, read and done, no answer asked: the builder's revision of the brief
   core's plan at 1538119 (6595657, then a wrap), mapping each of #1359's findings; the architect's conditions 3, 5
   and 8 revised at 867d3d0 (on main) on my #1361 - MEDIUM 3, NOTE 5 and LOW 2 taken; the four briefs' START READS
