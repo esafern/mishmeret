@@ -954,6 +954,42 @@ def test_a_finish_records_the_session_that_ran_it_under_either_runner(tmp_path, 
     assert {l["summary"]: l["session"] for l in bd.landings()}["- named"] == "x1"      # --session over both
 
 
+def test_a_sessions_start_and_end_rows_carry_its_name_where_it_can_be_read(tmp_path):
+    """notes/PLAN-SESSION-REQUESTS.md design 2 (#955; the architect's condition 2): board_hook's start and end rows
+    carry the session's address by the one reader (`role_sessions.address_of`) - a second session's ROLE-N, the role's
+    own its role. Where its transcript is not there yet (a startup's, measured: Claude Code writes it after the first
+    prompt) the row has no name - never the role's in its place. Placeholder roles and transcripts."""
+    import subprocess
+    env = dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path / "board"))
+    for v in ("CLAUDE_CODE_SESSION_ID", "MISHMERET_ROLE", "CLAUDE_CODE_AGENT", "MISHMERET_WOKEN"):
+        env.pop(v, None)
+
+    def transcript(sid, role, name):
+        p = tmp_path / f"{sid}.jsonl"
+        p.write_text(json.dumps({"type": "agent-name", "agentName": name}) + "\n" +
+                     json.dumps({"type": "agent-setting", "agentSetting": role}) + "\n", encoding="utf-8")
+        return str(p)
+
+    def hook(**data):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, capture_output=True,
+                             text=True, input=json.dumps(data))
+        assert out.returncode == 0, out
+        rows = [json.loads(line) for line in open(tmp_path / "board" / "board.jsonl", encoding="utf-8")]
+        return [r for r in rows if r.get("type") == "session"][-1]
+    start = hook(session_id="b3", hook_event_name="SessionStart", source="startup", agent_type="ex-builder",
+                 transcript_path=str(tmp_path / "b3.jsonl"))                  # not written yet
+    assert (start["event"], start["session"], "name" in start) == ("start", "b3", False), start
+    end = hook(session_id="b3", hook_event_name="SessionEnd", reason="other", agent_type="ex-builder",
+               transcript_path=transcript("b3", "ex-builder", "ex-builder-3"))
+    assert (end["event"], end["name"]) == ("end", "ex-builder-3"), end
+    resumed = hook(session_id="b0", hook_event_name="SessionStart", source="resume", agent_type="ex-builder",
+                   transcript_path=transcript("b0", "ex-builder", "ex-builder"))
+    assert resumed["name"] == "ex-builder", resumed
+    stray = hook(session_id="b9", hook_event_name="SessionStart", source="resume", agent_type="ex-builder",
+                 transcript_path=transcript("b9", "ex-builder", "ex-verifier-2"))   # another role's part: the role
+    assert stray["name"] == "ex-builder", stray
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the

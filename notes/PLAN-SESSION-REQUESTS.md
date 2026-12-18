@@ -68,6 +68,14 @@ D. #957: the script, project-neutral, from the config: (a) `board.py sessions --
 2. ROWS NAME THE SESSION (B, condition 2). board_hook's start and end rows gain `name`, the session's address by
    `own_address` / `address_of` (the one reader). Unreadable - THE BUILD MEASURES whether `agent-name` is in the
    transcript at SessionStart and SessionEnd, under each runner - the row says `"name": null`, never the role's.
+   MEASURED (2026-12-19, Claude Code; scratch sr/probe-name/: a placeholder agent run `--agent ex-prober --name
+   ex-prober-2`, a hook at each event recording the transcript's state; print mode and an interactive session on a
+   test tmux server, the same): at SessionStart (startup) and the first UserPromptSubmit the transcript does not
+   exist yet; at the first PostToolUse and at SessionEnd it holds `agent-name` "ex-prober-2". So a startup's row is
+   written with `"name": null`; the end row names it; `sessions` names a row without one by its transcript when it
+   lists (the transcript exists by then: the one reader, `address_of`); the start's message, under #116's A or B, is
+   written at the first PostToolUse. Not measured: a resumed session's start (its transcript exists before), pi (no
+   second pi session runs; its presence rows name the role alone).
 3. A SECOND SESSION'S OWN CORNER (C, condition 3; session-addresses' condition 4, left by the first piece).
    - `board.py status` from a second session writes its corner, keyed by its address; the role's corner is not
      touched. `--waiting-for` takes an address (ROLE-N), checked by the one reader as `send --for` is.

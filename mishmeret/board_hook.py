@@ -62,6 +62,7 @@ if __name__ == "__main__" and sys.argv[1:] in (["--core"], ["--brief"]):
 import board  # noqa: E402
 import config  # noqa: E402
 import finish_hook  # noqa: E402
+import role_sessions  # noqa: E402
 import role_usage  # noqa: E402
 
 FOR_THE_REVIEWER = ("permission_prompt", "elicitation_dialog")
@@ -146,15 +147,20 @@ def session(data, sid, event):
     keeps that silent). At an end, the closing sentence its transcript's last message holds, and its last words when
     it holds none (measured on Claude Code 2.1.332: each end but a killed process runs this hook)."""
     role = data.get("agent_type")
+    path = data.get("transcript_path")
+    # THE SESSION'S NAME (notes/PLAN-SESSION-REQUESTS.md design 2, #955): its address by the one reader; left out
+    # where its transcript is not there yet - a startup's, measured - never the role's in its place
+    name = role_sessions.address_of(path) if path else None
     if event == "SessionStart":
         board.session_event(role, "start", sid, source=data.get("source"), woken=os.environ.get("MISHMERET_WOKEN") or None,
                             limit=board.role_limit(role),    # step 2: the watch and the page read this one number
-                            runner=data.get("runner"))       # a role run by pi: "pi <version>" (pi_guard.ts)
+                            runner=data.get("runner"),       # a role run by pi: "pi <version>" (pi_guard.ts)
+                            name=name)
         return
     # A ROLE RUN BY PI HANDS OVER ITS LAST MESSAGE (pi_guard.ts; mishmeret-verifier's MEDIUM 4 on the pi plan: its
     # session file is not Claude Code's, and read as one it gave "no sentence, no words" for every end) - judged by the
     # same rule; Claude Code's end is read from its transcript, as before
-    path, message = data.get("transcript_path"), data.get("last_assistant_message")
+    message = data.get("last_assistant_message")
     if isinstance(message, str):
         said = role_usage.closing(message)
         words = "" if said else message.strip()
@@ -168,7 +174,7 @@ def session(data, sid, event):
             and len(last.split(None, 1)) > 1:
         last = last.split(None, 1)[1]
     last = last.lstrip()
-    board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=None if said else last)
+    board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=None if said else last, name=name)
 
 
 if __name__ == "__main__":
