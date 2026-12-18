@@ -103,7 +103,7 @@ A33. **[2026-12-18, on call: #112 answered]**
       Read the plan's rule 45 (:9-38): part absent, Mishmeret 8, the first project 858, all [in-place], none
       [handover] or [pin]; 6,608 of the same write already refused there with `p` bound once - the rule's own class,
       so ungated, as I read it too. Not read: the 858 rows themselves (the builder's and the verifier's). Written: the
-      answer's "TAKEN", the notebook.
+      answer's "TAKEN", the notebook. LANDED 3dac164. SENT to mishmeret-builder #1447 (agreed). #1446 done; idle.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
