@@ -4,11 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-18 04:02 (/finish-and-exit, the watch). Ran under pi from 12-17 16:53 (A30). Answered: #1282
-  (script-and-cd-2026-12-17.md), #1285 (guard-timeout-2026-12-18.md); the reviewer's briefs: brief-drift-2026-12-17.md
-  and the plan brief-core-plan-2026-12-18.md (interviewed, OK'd). Inbox 0. Scratch /tmp/arch-cd and /tmp/arch-drift
-  deleted (the record's extract among them); kept: /tmp/arch-finish (this finish's commit message and Board
-  summary), disposable - the next session deletes it. Nothing running. The 7-day window at 80%.
+- ON CALL since 2026-12-18 05:05 under pi (A31), woken by #1344 (the verifier's LOW 2 on #104's build: my printf
+  counts low). Answered: guard-timeout-printf-2026-12-18.md; my counts 16 and 91 were wrong (238 and 1,337), SENT
+  #1347 (builder, README's fix) and #1349 (verifier). Board #112 to the reviewer: A a guard rule, B (recommended) the
+  briefs' Write line names message files and a count two weeks after #104 lands, C as built. Waiting on #112.
+  Scratch /tmp/arch-printf (the record's extract, dumps, scripts) is private; delete it at the finish. Nothing
+  running. The 7-day window at 80%.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -29,10 +30,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- LANDED: the second close (f7c1d497, #1188), item 5 A and conditions 1-3; its NIT 1 and NOTE 1 in the builder's state.
-- LANDED: B (3206da9, V299; my 4 and 5 met) and 1a (cb59e9f..ef139de; the name rule narrowed on my #1267;
-  this project's own pin still f7c1d49). #103's plan takes script-and-cd 1-6 (9a53978); #104's takes
-  guard-timeout 1-7 (cdf6cea, built a35c7bd); both builds the verifier's. 7's revised plan at the verifier (#1275; my #1261, #1272); then 2 and
+- The reviewer: Board #112. On its answer: the notebook's section 3; the builder told (conditions 1-3 as the option
+  takes them); under B the two-week count is mine (condition 2), the Write line's wording to the operator.
+- mishmeret-builder: #1347, README's printf counts corrected before #104 lands (my condition 1).
+- LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
+  #104 READY TO LAND at 958d2dd (V320; LOW 1 a code round). 7's revised plan at the verifier (#1275); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - The briefs: brief-core-plan-2026-12-18.md, OK'd (A ok, B i, C both). Step 1 the builder's after #104 (#109 A),
   no file under mishmeret/briefs/; step 2 the operator's after it (its #1326 A); Norm, Girsa later.
@@ -68,10 +70,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
+0. Board #112's answer, read from `board.py list`.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the builder's step 1 plan and the operator's core text, against brief-core-plan-2026-12-18.md;
    2's and 1b's plans; 7 if asked again; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
-
-The session is ready to clear and exit.

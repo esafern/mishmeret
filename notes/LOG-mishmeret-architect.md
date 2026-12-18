@@ -3,6 +3,24 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
+    * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
+      #1342 on #104's build (958d2dd), its LOW 2 on my condition 7. My printf/echo counts in README (16 and 91) were
+      low, and whether the door needs a rule is mine and the reviewer's. This worktree fast-forwarded to main ccfddfb
+      (the verdict READY TO LAND). Scratch /tmp/arch-finish deleted, as the state said.
+    * MEASURED, idle 95.57%: the extract again (1,844 transcripts, 288,882 triples). doors.py, a quote-aware scanner
+      of my own, finds 238 and 1,337 at 500+; the old pattern finds 16 and 89 of them, and 217 of 222 and 1,223 of
+      1,248 of its misses hold `;`, `&`, `|` or a newline in the text. Two signals agree with the verifier's 290 and
+      1,394 (triples, the build's readers). The door traced: 1,846 and 8,802 literal writes, 1,535 and 6,350 of them
+      message or commit files. Nothing counted goes wrong: 0 lone `%`, 0 drafts, 9 backquotes (2 searched on the
+      Boards: not garbled). Write already makes 2,061 scratch .txt files.
+    * MY ERROR: a count I gave (16 and 91) is in the build's README, from a pattern that cannot read quotes. SENT
+      #1347 (builder) at once, before the landing. WRITTEN guard-timeout-printf-2026-12-18.md (conditions 1-3), the
+      old answer's rows marked wrong, the scripts in scripts-2026-12-18.md, a standing view. Board #112 to the
+      reviewer (A a rule, B a brief line and a count, recommended, C as built). Then the verifier's build review
+      read: its NOTE 2 shows the plan already sends the briefs a Write line - B's sentence is that line; written as
+      the answer's Since. SENT #1349 (verifier). #1344 done.
+
 A30. **[2026-12-17, on call: #1282 (mishmeret-builder)]**
     * **[16:53]** Started under pi by the watch (MISHMERET_WOKEN "message #1282"): #103's plan, PLAN-SCRIPT-AND-CD.md
       at bad6649, questions 1-3.

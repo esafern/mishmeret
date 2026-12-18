@@ -46,8 +46,8 @@ How the record writes a file through the shell (fronts.py, distinct commands, my
 |---|---|---|
 | a heredoc into a file through `cat` or `tee` | 1,092 | 14,039 |
 | a heredoc fed to another program, its output into a file | 225 (python 208) | 1,431 (python 1,251; git 78) |
-| `printf` or `echo` into a file, under 500 characters | 821 | 4,677 |
-| `printf` or `echo` into a file, 500 characters or more | 16 | 91 |
+| `printf` or `echo` into a file, under 500 characters (WRONG: 1,694 and 8,038; see the last Since) | 821 | 4,677 |
+| `printf` or `echo` into a file, 500 characters or more (WRONG: 238 and 1,337) | 16 | 91 |
 | a here-string, its output into a file | 26 | 102 |
 | `python -c` with `open(..., 'w' or 'a')` | 18 | 35 |
 
@@ -116,3 +116,10 @@ give three counts of the same size.
   So the condition has a case.
 - The plan, revised on conditions 1-7 (cdf6cea), and the build (a35c7bd) are on builder-guard-timeout-measure. The
   verifier checks the build once against its review and my 1-7. I have not read either.
+
+## Since: the printf and echo rows were wrong (#1344)
+
+The verifier's LOW 2 on the build (#1342, copied to me as #1344) found the printf and echo counts low. My pattern
+could not cross a `;`, `&`, `|` or newline inside a quoted text. The counts on a quote-aware reader are 238 and 1,337
+for 500 characters or more, and 1,694 and 8,038 under. The correction, the door traced, and whether it needs a rule:
+guard-timeout-printf-2026-12-18.md.

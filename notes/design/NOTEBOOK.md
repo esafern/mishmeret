@@ -153,6 +153,11 @@ At start read section 1 alone; the rest by section, on demand.
   hands its decision back, and the parent prints and keeps every outcome, the kill's included. Otherwise the kill can
   cut a row, and the refusal the deadline makes is counted nowhere (guard-timeout-2026-12-18.md, Q1).
 
+- A COUNT OF A SHELL FORM IS READ THROUGH ITS QUOTES. A pattern that stops at `;`, `&`, `|` or a newline stops
+  inside a quoted message, where those are text. Mine found 16 long printf writes for 238, and the build put my 16
+  in README. A count that goes into a document is made with a reader that knows quotes, and a second reader that
+  shares no code with the first checks it (guard-timeout-printf-2026-12-18.md).
+
 ## 2. Questions and answers
 
 - The relationships plan's D1-D6 were answered by the first project's girsa-architect, before this role existed:
@@ -521,6 +526,12 @@ At start read section 1 alone; the rest by section, on demand.
   core and kind sections shipped from the pin, linked by link_skills.py, named on START READS, handed back by a
   second hook output; the copy check in start_reading_report; steps Mishmeret, Norm, Girsa. Questions A-C (who
   changes the core; Norm's verifier; the interview rule for builders). For the reviewer's OK.
+- notes/design/guard-timeout-printf-2026-12-18.md - mishmeret-verifier's #1344 (its LOW 2 on #104's build, 958d2dd):
+  my printf/echo counts were wrong (16 and 91 at 500+; a quote-aware reader finds 238 and 1,337, the verifier's
+  290 and 1,394 on triples); the door traced (1,846 and 8,802 literal writes, most of them message files sent in the
+  same command; nothing counted goes wrong through them). Whether it needs a rule: for the reviewer, B recommended
+  (no guard rule; the briefs' Write line names message files; counted again two weeks after #104 lands).
+  Conditions 1-3. Written before the verifier's build review was read.
 
 ## 3. The reviewer's decisions on its advice
 
