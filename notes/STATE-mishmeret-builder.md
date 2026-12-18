@@ -9,7 +9,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
-- --tests appends (#108 A), LANDED 15a2e06. Open: Mishmeret's own pin f7c1d49 lacks it (operator told #1334);
+- --tests appends (#108 A), LANDED 15a2e06. Open: Mishmeret's own pin lacks it until past 15a2e06 (#1334);
   land.py's other single-value options (-F, --because, --plan, gate --tree/--set) keep their last.
 - #103's piece, script-and-cd (Board #103 A, #106 A), LANDED 9d2483e..e31e0af (#1335, #1338; operator told
   #1340). Open: B, a keyword's cd before the place readers; `cat <<W | tee F`.
@@ -24,7 +24,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 2: branch `builder-rule-reach-2` from main ebcade2; its plan next.
+- Rule reach 2, live values out of the state file: plan db0fe17 (notes/PLAN-LIVE-FACTS.md, `builder-rule-reach-2`);
+  questions A-C to the architect (#1418); the verifier's review on its answers. Prototype: scratch facts/proto2.py.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.

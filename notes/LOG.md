@@ -28,6 +28,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * #1414: READY TO LAND at 9896dd8; my #1412 said 57 rows, the file held 58 (the verifier's count; a count is
       copied from output, not worked out). LANDED f144f86..a9bcf92, gate 445; V336 confirmed by patch-id. Operator
       told #1417 (pin; the briefs' line, R64). The drill's apart rows: 70, not "about 45" (#1414).
+
+- M78, rule reach 2 (live values out of the state file), 2026-12-18: plan db0fe17 (notes/PLAN-LIVE-FACTS.md).
+    * The case: 18 state lines matched wide, 9 stating a value as now; the operator's line 32 (Girsa's pin) stale.
+      My first reading of Girsa's trees ("9 of 13") was wrong, said in the chat only; counted again from the
+      prototype's output: 14 trees, 7 at 15a2e06, 6 at 5f8c0e4, 1 copy at 93798aa.
+    * Sent mishmeret-architect #1418: questions A (board.py facts for the stand-ins), B (the order: report first,
+      the gate test after each role rewrites), C (a worktree's soak port).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
