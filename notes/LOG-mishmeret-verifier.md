@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V334.** 2026-12-18 - #1397, rule reach 7's build (each miss a row), checked once at its final commit, which moved
+  twice during the check: READY TO LAND at 4646c2e (#1406, typed; copies #1407, #1408), then its round 17ba558
+  (#1405, crossing #1406) READY TO LAND (#1409, typed; copies #1410, #1411); notes/reviews/miss-rows-build-2026-12-18.md
+  (main 0b665c6, 727454e). Gate 445 passed at 912eaa8, 4646c2e, 17ba558; mutations 50, 55 RED; the drill on the
+  round's three files 116 RED, 0 GREEN, 1 apart; rule 45 whole, "judged 35349" and "judged 247874", 0, 0, 0 (the
+  signal: 3 of 4 newly refused). The case run on my own [in-place] slip: the row, the join to this session. LOW 1
+  (_brief = brief_of) and NOTE 1 (the core's heads) taken at 17ba558; LOW 2 (m45's flex:none inert, measured in
+  Chromium), NIT 1, LOW 3 (b7 not moved, apart; RED re-pointed) open. The architect's #1401 read after my findings
+  (R59). #1402 (the page round) and #1405 done. Keep's mr/ and both extracts deleted.
+
 - **V333.** 2026-12-18 - #1395, the brief core's step 1 LANDED as checked, c0aa1ce2..b7bf13a8: nine patch-ids equal
   in order to 4f3f2ea..99f37c8's (99f37c8's 02a5f656 is b7bf13a's); 99f37c8 to b7bf13a over mishmeret/, tests/,
   .claude/ is main's own 6674629 to c0aa1ce (one patch-id, ea66f915a776); b7bf13a on main. No escape. Owed (R64),
