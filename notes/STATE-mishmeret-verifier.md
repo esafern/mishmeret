@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V315 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V316 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
@@ -25,8 +25,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The briefs lanes row READY TO LAND at 4669b58 (V315, #1323): its landing confirmed by patch-id; LOW 1 (step 1's
-   placeholders under mishmeret/briefs/) read in the builder's step 1 plan, its turn after #104's fix (#109 A).
+0. The briefs lanes row LANDED as checked (18f5bcd, V316); its LOW 1 answered in the architect's ac4da99, read at
+   the builder's step 1 plan, its turn after #104's fix (#109 A).
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. #103's plan
    READY ONCE REVISED at bad6649 (V304; the architect's 9bb1698 folded in, V306; revised 9a53978, #1296) and
    #104's at 8bfe275 (V305; the architect's 1-7, #1308, folded in, V312; revised 533518d, #1311). #103's build
@@ -48,7 +48,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V315 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V316 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 

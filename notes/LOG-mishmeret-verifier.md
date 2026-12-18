@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V316.** 2026-12-18 - the briefs lanes row LANDED as checked: 18f5bcd, its patch-id 22dee798 = 4669b58's, on main
+  (`git merge-base --is-ancestor`). LOW 1 answered by the architect, ac4da99 (commit message read; the plan's diff
+  not yet): step 2 splits, 2a the core's text by the operator before step 1, 2b the briefs after; step 1 adds no file
+  under mishmeret/briefs/, its tests their own cores, an absent core said. Read at step 1's plan review. My V315 notes
+  landed ac4da998..9a0d6b6b after the operator's hold.
+
 - **V315.** 2026-12-18 - #1319, the operator's lanes row `mishmeret-builder not mishmeret/briefs/*` (4669b58; the
   brief-core plan's A): READY TO LAND (#1323, typed; copies #1324, #1325; notes/reviews/briefs-lane-2026-12-18.md).
   Its test 11 passed; the row out, red at test_own_project.py:201; the gate 423 passed. LOW 1: the architect's #1317
