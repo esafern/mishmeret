@@ -94,6 +94,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   newly refused, all [heredoc-write]). Two for me: the briefs' Write line, by the builder's REQUEST still to come; and
   guard-measure's SKILL.md - rule 45 runs the worktree's own scripts (#1341: main's rules.py said 0 changed) - written,
   LANDED 12cd3fb..c370ac2 (doc only, notes).
+- #1351 copy: #104's round READY TO LAND, no findings. #1352 the verifier: a brief line (a revision gets a same-turn
+  Board line, never a silent done) - asked the reviewer in my pane: "Add it now"; 5ecda81; answered #1354.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
