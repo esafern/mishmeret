@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V340.** 2026-12-18 - rule reach 2 LANDED as checked: main 5583f9e..323edc3, a rebase; 9 patch-ids equal in
+  order to f273d05..d0f96f8 (pids.sh). At 870ea23 the code (mishmeret/, tests/, .claude/) is d0f96f8's; only
+  docs/REFERENCE.md differs, NIT 1's fix, read against it: the "(" and "-" exception the pin word's alone,
+  "(pid N)" and "(main is C)" found. Owed (R64): the lane check's call, test and row, #1433 to the operator (not on
+  main: lane_check.py has no live_values); the skill's line; #114's word. Scratch lf2/ deleted.
+
 - **V339.** 2026-12-18 - #1436, rule reach 1b's plan (a tracked file changed by the file tools) at cab8b57: READY
   ONCE REVISED (#1437, typed; copies #1438, #1439); notes/reviews/tracked-writes-2026-12-18.md (main 4316ce4).
   The case occurs: #997's rewrap, the operator's command at 2026-12-16T14:29:48Z, (ii)'s row 0. Re-run by the
