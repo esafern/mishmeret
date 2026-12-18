@@ -25,10 +25,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
+00. IN HAND (V325): #1356, the brief core's step 1 plan at 4f3f2ea - my read in
+   notes/reviews/brief-core-plan-2026-12-18.md (READY ONCE REVISED as it stands); waits on the architect's answers
+   to #1355, then folded in (R3), the verdict sent typed to the builder, a copy to the operator, then landed.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
    #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
    (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
-   NOTE 2's briefs' Write line goes to the operator at the landing. The briefs lanes row's LOW 1 (ac4da99) read at the builder's step 1 plan, after #104 (#109 A).
+   NOTE 2's briefs' Write line goes to the operator at the landing.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. Rule reach
    7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the
    architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past

@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V325.** 2026-12-18 - #1356, the brief core's step 1 plan (notes/PLAN-BRIEF-CORE.md, 4f3f2ea on
+  builder-brief-core): my own read written (notes/reviews/brief-core-plan-2026-12-18.md) before the architect's
+  answers to the plan's three questions (#1355, not yet answered), the verdict after they are folded in (R3). The
+  case re-run: overlap.py, 31-41% today. Probes in `<scratchpad>/bc/`: probe_imports.sh (board_hook.py and
+  start_reading_report.py on a config as setup writes one: rc 1 at import), kindprobe.py (the pin f7c1d49 refuses a
+  role's "kind"). The briefs lanes row's LOW 1 (ac4da99): settled in the plan.
+
 - **V324.** 2026-12-18 - the finish (finish-and-exit), the session of #1354 (V323): inbox 0 open, no message sent,
   no background task. #104 still not on main (62271a5): its patch-id check is the next session's, on the builder's
   LANDED (#1353). Deleted: the scratchpad's three files (V323's message and its two land.py logs; 62271a5 holds
