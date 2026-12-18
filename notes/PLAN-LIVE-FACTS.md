@@ -1,7 +1,8 @@
 # Rule reach 2: live values out of the state file - a plan (mishmeret-builder)
 
-The reviewer's order (#1016): rule reach 7 (LANDED a9bcf92), then 2, then 1b. The design:
-notes/design/rule-reach-2026-12-16.md, "2. LIVE VALUES OUT OF THE STATE FILE", and its condition 3.
+The reviewer's order (Board #95 A: 1a, 7, 2, 1b, 4): rule reach 7 LANDED a9bcf92, this is 2. The design:
+notes/design/rule-reach-2026-12-16.md, "2. LIVE VALUES OUT OF THE STATE FILE"; the architect's answers to this plan's
+questions, notes/design/live-facts-2026-12-18.md (#1419, main 9e5497b), conditions 1-5, which replace its condition 3.
 
 ## The case
 
@@ -17,11 +18,26 @@ TODAY'S STATE FILES (read 2026-12-18 18:20 by a scratch script; each matched lin
   pinned", "(pinned b330abc)", "from main ebcade2", a branch `operator-own-pin-e31e0af`.
 - One of the 9 is stale now: the operator's line 32, "Girsa pins 5f8c0e4 (every tree, read 12-17 08:12)". Girsa's 14
   trees pin, read live: 7 at 15a2e06 (the main clone among them), 6 at 5f8c0e4, 1 copy at 93798aa.
-- The narrow pattern (Design 3) matches exactly the 9 and none of the 9 references.
-- The first project, 12 state files (its config's `sizes.state_files`): the narrow pattern matches 12 lines. 4 state a
-  value as now, 3 a worktree's soak port, and 5 are history: "since the pin 5f8c0e4" (4) and "since the pin 93798aa".
-  Design 3 takes "since the pin" out; the rest are the project's to judge, a report, never a failure there.
+- The narrow pattern (Design 3) matches exactly the 9 and none of the 9 references. Ports out (the architect's C),
+  it matches 8 on main now: the architect rewrote its line 42 (9e5497b), and this branch rewrites mine (line 12).
+- The first project, 12 state files (its config's `sizes.state_files`): the first narrow form matched 12 lines, 5 of
+  them history ("since the pin 5f8c0e4" four times, "since the pin 93798aa") and 3 a soak port. Design 3's pattern
+  matches 4, each a value stated as now.
 - Norm's config names no `sizes`: no state files of its own are read.
+
+THE HISTORY (condition 4; scratch hist.py: `git log -p -U0 main` over the state files, each added line). Mishmeret:
+7,210 added lines since 2026-11-05, 256 matched in 183 commits - the operator 170, the builder 40, the verifier 25,
+the architect 21; by form: own pin 92, origin main 58, pins 44, pid 33, pin 20, pinned 11, main 5, others 7.
+Read, before the "stopped" form was left out (277 matches in 263 lines): every third match with its context, and every
+match holding a past-tense word (stopped, killed, was, moved from, pinned at, then, before, old) - not all 277 one by
+one. One form was history, "pid 47796 stopped" and "(pid 80602) stopped" (7 lines, two events); the pattern now
+leaves a pid followed by "stopped". "Pinned at 03df5cf (#295)" and "killing pid 47796" state
+a value as now and stay. The first project: 28,573 added lines, 213 matched in 174 commits.
+
+THE COST, read from the same run: the commits it would have refused by day, the last week 12-12 to 12-18: 4, 3, 19,
+16, 17, 12, 13 - 84, about 12 a day, not the design's "about three". One cause is the rewrite: a paragraph rewritten
+round a standing value adds that line again, so today's 8 block the first commit that touches them, not before. Each
+refusal costs one line rewritten, and the count falls as the values leave.
 
 THE PROTOTYPE (scratch, read only): every tree under `~/work` whose config names a `mishmeret_commit` - the
 status-report skill's own discovery - grouped by git dir, each worktree's pin, Mishmeret's own row first. It reads
@@ -40,49 +56,56 @@ from the process listening on the config's `board_port` (`lsof -nP -iTCP:PORT -s
 
 ## Design
 
-1. ONE READ, `facts()`: for Mishmeret and each pinning project - its config's path, its shim, main and origin/main
-   (short ids, never fetched: origin/main is the last fetch's), each tree's pin, the Board's port and pid (none when
-   nothing listens). Printed one project to a block; `--json` for a script. The status-report skill's inline `pin(tree)`
-   is replaced by a call to it (condition 3).
-2. WHERE IT RUNS - question A. The design names `config.py --facts`. But config.py has no stand-in in a pinning
-   project: Girsa's `.mishmeret/` holds board.py, check.py, size_report.py and five others, girsa-operator's to add to.
-   Recommended: `board.py facts`, in READS (any role, no `--role`), since every project already has board.py's
-   stand-in and every role runs it.
-3. THE STATE CHECK, a row of size_report's reader: each state line that states a value as now is listed, `LIVE VALUE
-   notes/STATE-x.md:N: pin f7c1d49 - write the read's line, not its value`. The pattern, named once:
-   `pin C`, `pins C`, `own pin C`, `pinned C` (not in parentheses, not after "since the"), `origin main C`, `main is C`,
-   `pid N`, `port N`, `Board N`; never `pin move to/past/after C` or a branch `pin-C`; a URL's port is left out (the
-   Board link with every mention is a rule). Report only, every project. Mishmeret's own gate test
-   (tests/test_own_project.py) fails on one in Mishmeret's state files.
-4. THE SKILLS: the shipped `mishmeret/skills/mishmeret-status-report/SKILL.md` (mine) calls the read; Mishmeret's
-   `.claude/skills/status-report/SKILL.md` holds the inline `pin(tree)` and is outside my lane (`.claude/*`) - a REQUEST
-   to the operator with the text, or the reviewer's word for me to change it.
-5. TODAY'S 9 LINES - question B. The gate test fails on main the moment it lands unless the 9 lines are rewritten
-   first, and they are four roles' files. Recommended: the check lands report-only with the read; each role rewrites
-   its lines on the report (the operator 6, the architect, the verifier and I one each); the gate test lands after, as
-   its own small commit, when the report shows none.
+1. ONE READ, `board.py facts` (the architect's A; a READS verb, any role, no `--role`): board.py has a stand-in in
+   all three projects, config.py in none. For Mishmeret and each pinning project: its config's path, its shim, main
+   and origin/main (short ids, never fetched: origin/main is the last fetch's), each tree's pin, the Board's port and
+   pid (none when nothing listens). One project to a block; `--json` for a script.
+2. ONE LIST OF PROJECTS, FOUND (condition 1): the status-report skill's discovery whole - trees whose config names a
+   `mishmeret_commit`, grouped by git dir, Mishmeret's own trees and `.pins/` left out, each project's config read in
+   its main clone. The search root is the folder holding Mishmeret's checkout as the shim resolves it
+   (project_shim.py:40: `MISHMERET_DIR`, else `~/work/mishmeret`), read through one function both call; never a second
+   `~/work` in shipped code, never the config's `projects`. Named limit: a project with no tree beside the checkout
+   is not found.
+3. ONE PATTERN, TWO CALLERS (condition 2), defined once in size_report.py: `live_values(line)` returns each value
+   stated as now - `pin C`, `pins C`, `own pin C`, `pinned C`, `pin is C`, `origin main C`, `main is/at C`, `pid N`;
+   never inside parentheses or after "since the", never `pin move to/past/after C` or a branch `pin-C`, never a pid
+   followed by "stopped", never in a URL. No port and no Board number (the architect's C: a setting with a home).
+   - The row: size_report lists each standing one, `LIVE VALUE notes/STATE-x.md:N: pin f7c1d49`, in every project; a
+     report.
+   - The refusal: Mishmeret's own lane check calls it on the ADDED lines of the files `sizes.state_files` names, on
+     every commit, notes included (land.py runs the lane check on both; a notes commit runs no test - the architect's
+     B, three precedents). Its text (condition 3): "LIVE VALUE in notes/STATE-x.md, line N: `pin f7c1d49` - the
+     value goes in the log with its time; the state names the read: `board.py facts`".
+   - `.claude/lane_check.py` is the operator's: the call goes as a REQUEST with its text, at the landing.
+4. THE SKILLS: the shipped `mishmeret/skills/mishmeret-status-report/SKILL.md` (mine) calls `board.py facts`;
+   Mishmeret's `.claude/skills/status-report/SKILL.md` (the inline `pin(tree)`) is the operator's: the same REQUEST.
+5. TODAY'S LINES (condition 5): at the landing each role is sent its own lines by file and line, one message each. No
+   landing waits on them. Mine is rewritten on this branch.
 
 ## Questions
 
-- A (the architect): `board.py facts` instead of `config.py --facts`, for the stand-ins?
-- B (the architect): the order in Design 5, or each role asked to rewrite before the piece lands?
-- C (the architect): a worktree's own soak port ("port 8490") - a value to read, or the worktree's setting? The plan
-  flags it; Girsa sees it only in its report.
+Answered by the architect (#1419): A `board.py facts`; B the lane check on added lines, no gate test; C ports out.
+None open.
 
 ## Files
 
-- mishmeret/board.py (or config.py, by A): `facts()`, the verb, its usage line.
-- mishmeret/size_report.py: the LIVE VALUE row and its pattern.
-- mishmeret/skills/mishmeret-status-report/SKILL.md: the read instead of the inline one.
-- tests/test_board.py (or test_config.py): the read on placeholder trees - git repos in tmp_path, a stub `lsof` on
-  PATH (tests/conftest.py's stubs) - each field, `.pins/` left out, the main clone's config, a Board not running.
-- tests/test_reports.py: the row's matches and non-matches, each form of Design 3.
-- tests/test_own_project.py: the gate test (by B, its own commit).
+- mishmeret/board.py: `facts()`, the `facts` verb in READS, its usage line.
+- mishmeret/size_report.py: `live_values()` and the LIVE VALUE row.
+- mishmeret/project_shim.py: the checkout's folder as a function, if `tree()`'s line is not one already.
+- mishmeret/skills/mishmeret-status-report/SKILL.md: `board.py facts` instead of the inline read.
+- tests/test_board.py: the read on placeholder trees (git repos in tmp_path, `MISHMERET_DIR` set there, a stub `lsof`
+  on PATH as tests/conftest.py's stubs are): each field; `.pins/` left out; the main clone's config, not the first
+  tree's; a Board not running; a tree pinning nothing left out.
+- tests/test_reports.py: `live_values()` on each form above and each form it leaves; the row.
 - notes/live-facts/mutations.json and the mutation drill's manifest (`--because "Board #80 A"`).
 - README.md and docs/REFERENCE.md: the read and the check.
+- notes/STATE-mishmeret-builder.md: my line rewritten (done, 0ba9c96).
+- At the landing, to the operator (REQUEST): the lane check's call and the Mishmeret skill's line, each with its text.
 
 ## Not in this piece
 
 - A read before a sentence is not forced: the brief's rule on copying from the screen stays.
+- A value in a log or a message is not checked: the state files alone.
+- The pattern misses forms it does not name (a head in prose).
 - pid by lsof: macOS and Linux; Windows is #950's.
 - Rule 45 does not apply: no guard rule changes.
