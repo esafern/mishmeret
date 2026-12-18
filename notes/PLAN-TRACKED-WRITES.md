@@ -3,7 +3,8 @@
 The reviewer's order (Board #95 A: 1a, 7, 2, 1b, 4): 1a, 7 and 2 have landed; this is 1b. The design:
 notes/design/rule-reach-2026-12-16.md, "1b. A TRACKED FILE IS CHANGED BY THE FILE TOOLS", and its condition 4 (rule
 45 on both records for (i) and (ii), every newly refused command read; a writer of generated tracked files named
-before the rule lands). In progress: the case below is step 1 of the guard-measure skill; steps 2 onward are not run.
+before the rule lands). The case below is the guard-measure skill's steps 1 and 2; the design follows the architect's
+answer (#1435). For mishmeret-verifier's plan review; steps 3-5 (the build, the mutations, rule 45) are not run.
 
 ## The case
 
@@ -57,7 +58,54 @@ distinct commands; tracked.py with main's guard and its config, 965 s (one proce
   `design-study/step5-verification/...`). There the writes are the project's way of keeping its evidence, not a slip:
   the rule would refuse them by the thousand.
 
-## Questions (for mishmeret-architect, before the plan's design)
+THE HARM ON THE RECORD (the architect's #1435): the operator's #997 (2026-12-16 16:53, to the architect), among its
+slips: "tracked files changed by a script, not the Edit tool (the briefs' rewrap, 16:29; restored)". The other writes
+counted above were not read for harm: they are the habit's size, not its damage.
+
+## Design (on the architect's answers, #1435, notes/design/tracked-writes-2026-12-18.md)
+
+1. ONE PART, OFF WHEN ABSENT (A; condition 1): `guard.tracked_writes`, OPTIONAL, `{"generated": [globs]}`, each glob
+   a path from the repository's top. Read in role_guard.py where HANDOVER is read (`TRACKED_WRITES`, None when
+   absent). Absent, the guard judges as today, (i) and (ii) both: the first project and Norm do not list it.
+   config.py's GUARD gains the key and its OPTIONAL entry. Mishmeret's `.claude/mishmeret.json` gains the part at
+   the landing - the operator's file, by REQUEST with its text.
+2. ONE READER OF TRACKED AND BINARY (B; condition 2): `_tracked(path)` reads `git ls-files --eol -- NAME` (the one
+   call it makes today, with `--eol`): None for a file git does not track, "binary" for `i/-text`, else "text". The
+   in-place rule keeps treating any tracked file as tracked; (i) refuses a text file alone, so `cp board.png
+   docs/board.png` passes.
+3. (i) [tracked-write], in inplace_refusal's loop, when the part is listed: write_targets' CONTENT (a redirect,
+   `tee`, `cp`, `install`, `rsync`, `truncate`, `dd of=`, `curl -o`, `wget -O`) on an existing file in a guarded
+   tree that git tracks as text, unless its path from the top matches a `generated` glob. A name it cannot read is
+   judged by its readable start's folder, as EDITS' are. Its text: "`PROG` writes PATH, a text file git tracks in a
+   guarded tree - change it through the Write or Edit tool; a generated file is listed in guard.tracked_writes".
+   A new file is not tracked, so creating one by `cp` or `>` passes.
+4. (ii), when the part is listed: `_py_literal` reads an f-string whose every part is a literal or a name bound once
+   to one, and `os.path.join` of such parts (`S = "/scratch"; open(f"{S}/x.txt", "w")` resolves to scratch). A
+   Python write whose path it still cannot read is judged by the folder the code runs in, as the shell's unreadable
+   names are: in a guarded tree, refused. So the 63 scratch writes pass and the 14 tracked rewrites are refused (the
+   rewrap's `f"notes/BRIEF-mishmeret-{f}.md"` names a loop variable: unread, in the tree). Absent the part, the old
+   reading - so the in-place rule, which runs for every project, does not move for the first project.
+5. NO PASS FOR A PROGRAM'S OUTPUT (C): the generated paths are listed instead. Mishmeret's list, from the 19
+   generated writes, each path read: `notes/*/mutations*.json`, `notes/*/*.out`, `notes/*/*.diff`,
+   `notes/*/*.patch`, `notes/check-wrapper/mutations.sh`. A script file that opens its own output stays a named
+   limit (the rule reads the session's words, as #104's does).
+
+The measure (condition 3): rule 45, main's guard against the build's, on both records by the role that ran each
+command - Mishmeret's with the part and its list (a config copy), every newly refused command read; the first
+project's with the part absent, expecting 0 changed.
+
+## Files
+
+- mishmeret/role_guard.py: TRACKED_WRITES, `_tracked` by `--eol`, (i) in inplace_refusal, (ii) in `_py_literal` and
+  `_py_writes`' caller.
+- mishmeret/config.py: GUARD's `tracked_writes`, OPTIONAL.
+- tests/test_guard.py: each refused and let-through form above on real repositories (a text and a binary file, each
+  tracked and untracked; a generated glob; the part absent); tests/test_config.py if the field's test needs it.
+- notes/tracked-writes/mutations.json and the drill's manifest (`--because "Board #80 A"`).
+- README.md, docs/REFERENCE.md; the briefs' line on the Write tool is already there (#104).
+- At the landing, to the operator (REQUEST): Mishmeret's config part with its list.
+
+## Questions (for mishmeret-architect, before the plan's design) - answered, #1435
 
 - A. Whose rule: every project the guard runs for, or Mishmeret's alone (a config switch under `guard`)? The first
   project's record has 5,149 + 2,168 such commands against Mishmeret's 98 + 77, most of them its evidence files.
