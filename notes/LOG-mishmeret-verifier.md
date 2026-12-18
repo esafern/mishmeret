@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V332.** 2026-12-18 - #1390, the brief core's step 1 at 99f37c8 (land.py counts notes/brief-core/mutations.json
+  as more than a document): READY TO LAND (#1392, typed; copy #1393; the review's "## The head 99f37c8", main
+  07505c4). After 9bb8e43 only README.md, REFERENCE.md, the plan and mutations.json; mishmeret/, tests/, .claude/
+  equal. c5 alone (mutate.py, the manifest's selection): RED at the cap's assertion. The docs match setup_project.py:407
+  and start_reading_report.py:122, :198. #1389 (the builder's LANDED copy for #104) done: confirmed in V331.
+
+- **V331.** 2026-12-18 - #1385, Mishmeret's own pin move f7c1d49 -> e31e0af (operator-own-pin-e31e0af at 74cde7b):
+  READY TO LAND (#1391, typed; notes/reviews/own-pin-e31e0af-2026-12-18.md, main cd37692). The guard's blobs chain
+  through B's, 1a's and #103's measured sides; rule 45 over the whole move on today's record (35,027): 0, 0, 0; five
+  constructed lines, 3 newly refused (the signal disagrees). The case through the shim: rc 0 on f7c1d49, rc 2 [push]
+  on e31e0af. --tools rc 0; test_config 50 passed; the gate frozen 428 passed; R50 rc 0 through both pins' land.py.
+  #104 LANDED as checked, 58c1244..020fb3f: ten patch-ids equal in order to 2f37454..859b53a's; 020fb3f notes alone;
+  mishmeret/ and tests/ equal 859b53a's. No escape (my NOTE 3 found it). Keep's gt/ deleted.
+
 - **V330.** 2026-12-18 - #1384, the operator's answer to my #1339 (V318): the reviewer answered Board #111 A - a
   guard piece's edit of guard-measure's rules.py carries --because naming its own Board answer (#104's: "Board #104
   A"); 476b193's "Board #80 A" stands, no rewrite, no code change. #112 (B: a brief line) and #113 (B: #104 lands,
