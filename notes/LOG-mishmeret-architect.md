@@ -117,6 +117,13 @@ A33. **[2026-12-18, on call: #112 answered]**
       project, part absent: 843 newly refused (858 before); the 15 back to let through are loop names beside real
       tracked rewrites main also lets through, which the part's folder rule refuses. A WRONG VALUE IS WORSE THAN A
       "?" - a better answer than mine. Nothing owed. #1454 done.
+    * **[00:56]** #1459 (mishmeret-builder, 00:56:12): the second-sessions request's plan, notes/PLAN-SESSION-
+      REQUESTS.md at 83a1ad9, questions A-D. The case read on the Board (#953, #955, #957, #960: "every session's
+      start and stop by name") and in board.py at b9ef5ab. MEASURED: the first project's Board, 706 session rows,
+      2026-12-01..12-18 (start 444, end 232, not-started 30), about 42 starts and ends a day. Found: `_session()` and
+      `own_address` read CLAUDE_CODE_SESSION_ID alone (pi's PI_SESSION_ID unread, set in this session). Written:
+      session-requests-2026-12-19.md (conditions 1-4), the notebook. The main merged after writing the new file
+      (untracked, nothing touched): the practice's order again.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

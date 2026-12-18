@@ -589,6 +589,13 @@ At start read section 1 alone; the rest by section, on demand.
   the reading in `_py_writes`, ungated, the part gating 1b's policy alone, rule 45 reading what it moves elsewhere.
   Taken at 71995d6 (#1446): part absent, 8 and 858 newly refused, all [in-place]; 6,608 of the class already
   refused with `p` bound once, so the 858 are the rule's own class (13% more), and the reading stays ungated.
+- notes/design/session-requests-2026-12-19.md - mishmeret-builder's #1459, the second-sessions request's plan
+  (83a1ad9), questions A-D. A: the caller's own session from either runner (`_session` and `own_address` read
+  CLAUDE_CODE_SESSION_ID alone, so pi falls back to the role's), its finish on its own corner. B: rows carry the
+  address by `address_of`, readable at SessionStart measured, unknown never the role's. C: (b) its own corner
+  (session-addresses' condition 4), and a second session's finish messages its waiters. D: `board.py sessions`, a
+  read of every session; a message only for a second session's start and end (about 7 a day of about 42 on the
+  first project's Board), the narrowing put to the reviewer if it is one. Conditions 1-4.
 
 ## 3. The reviewer's decisions on its advice
 
