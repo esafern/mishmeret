@@ -48,6 +48,12 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       check passes. Nothing owed. #1378 done; the corner idle.
     * **[12:52]** #1381 (mishmeret-verifier, 12:51:53): a copy of its READY TO LAND #1379 on step 1's round,
       9bb8e43 (review main 905fb91). Nothing owed. #1381 done.
+    * **[14:53]** FINISH (/finish-and-exit, the reviewer's). The reviewer's requests this session: the brief
+      followed, and the budget (the 7-day window at 83%, resetting Sun 15:00) said in each reply - done. Every
+      other turn was the watch's ring (#1355, #1361, #1367, #1370, #1374, #1378, #1381), each acted on and done;
+      inbox 0. No correction from the reviewer. Open for the reviewer: #112 (B recommended). Nothing waits on me:
+      step 1 is READY TO LAND (#1379), step 2 the operator's. Scratch /tmp/arch-core and /tmp/arch-finish kept,
+      disposable; /tmp/arch-finish of 07:24 deleted at the start. No background run.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict

@@ -4,10 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL from 2026-12-18 10:58 under pi (A32), woken by #1355. Answered: brief-core-step1-2026-12-18.md (the
-  brief core's step 1 plan; Q1-3, conditions 1-8), sent #1357; 3, 5, 8 revised on #1361, sent #1363 (copies #1364,
-  #1365). Scratch /tmp/arch-core (the measure's config, brief, input and messages): disposable, the next session
-  deletes it. Nothing running.
+- FINISHED 2026-12-18 14:53 (/finish-and-exit). Ran under pi from 10:58 (A32), woken by #1355. Answered:
+  brief-core-step1-2026-12-18.md (the brief core's step 1; Q1-3, conditions 1-8 #1357; 3, 5, 8 revised #1363; the
+  build's gap #1368, taken at 17edb38). Inbox 0. Deleted: /tmp/arch-finish (07:24's). Kept, disposable (all saved
+  on the Board or in git): /tmp/arch-core, /tmp/arch-finish; the next session deletes them. Nothing running.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -28,26 +28,24 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379; a rebase on #104 is a new head).
-  My conditions and #1368 taken; the pin-move check reads the pin's core (--pin-core). Then step 2 the
+- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379), not on main at db46f3c; it lands
+  after #104 (held for the reviewer's #113), and a rebase that changes the code is a new head. Then step 2, the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
-  Offered, not a condition: refuse
-  land.planned == land.verifier in config.
-- Condition 1 met: #104's round 859b53a, README:229. #104 READY TO LAND (d3a045e, #1350); not on main at 6674629.
+- #104 READY TO LAND (d3a045e, #1350; my condition 1 met at 859b53a); not on main at db46f3c.
 - LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
   7's revised plan at the verifier (#1275); then 2 and 1b, each its own plan to me against rule-reach-2026-12-16.md
   conditions 1-4.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - The own pin f7c1d49 (#1178, #1197). #521 (land.py's transient refusal, 9 times): the builder's queue.
-- mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
-  and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
+- mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A). The
+  verifier's review (#446) is unread.
 - LANDED: the fresh-clone lockout (the builder's M59; #1198). Whether the build took conditions 1-11: not read.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
 
-- Board #112 (printf/echo beside the heredoc rule; B recommended), open at 11:08. It blocks: a printf rule piece (A),
+- Board #112 (printf/echo beside the heredoc rule; B recommended), open at 14:53. It blocks: a printf rule piece (A),
   or the briefs' Write line naming message files and my two-week count (B, condition 2). On its answer: the
   notebook's section 3, the builder told, the Write line's wording to the operator.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
@@ -63,16 +61,19 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - `tmux send-keys`, `wezterm cli send-text` into another role's pane, and `tmux respawn-pane -k` on any target: pass
   the guard (a named cost; not proposed).
 - #424's second half (not in the tmux plan): [wezterm-live] refuses `bash agents.sh ROLE` in tmux projects.
+- Offered (brief-core-step1): config refusing land.planned == land.verifier.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred; the build probes it).
 - Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, check wrapper, visitor,
-  pi, watch faults, brief core step 1; whether A12's and the guard keys' builds (pinned b330abc) took 1-12 and 1-7.
+  pi, watch faults; whether A12's and the guard keys' builds (pinned b330abc) took 1-12 and 1-7.
 
 ## Next
 
-0. Board #112's answer, read from `board.py list`.
+0. Board #112's answer, read from `board.py list`. Delete /tmp/arch-core and /tmp/arch-finish.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The brief core: the builder's step 1 plan revised against brief-core-step1's conditions, and the operator's core
-   text against brief-core-plan-2026-12-18.md; 2's and 1b's plans; 7 if asked again; the drill's first run against
-   condition 6; job slots and tmux servers against theirs.
+2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against
+   brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; 2's and 1b's plans; 7 if asked
+   again; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
+
+The session is ready to clear and exit.
