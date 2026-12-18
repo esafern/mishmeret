@@ -20,6 +20,15 @@ A33. **[2026-12-18, on call: #112 answered]**
       c0aa1ce2..b7bf13a8 (b7bf13a an ancestor of main 57d3229). `kind` refused on a role the operator,
       land.verifier or land.planned names (my Q3); the REQUESTS 1-3 the operator's, in its pin move with step 2's
       files (my condition 8 and #1363). Nothing owed. #1396 done.
+    * **[17:04]** #1398 (mishmeret-builder, 17:03:48): a copy of its REQUEST #1397, rule reach 7 built at 912eaa8.
+      Read the diff from 57d3229 for my conditions: Q2 and 1-3 as asked. Found, a gap in my own Q1 (answered before
+      the brief core): `miss_rules` reads the brief alone; step 2 moves the shared heads (7 in two or more briefs)
+      into the pin's core. MEASURED on a copy (git archive 912eaa8, its config, a scratch Board): a placeholder
+      core.md with SENDING and the head out of the architect's brief - `BRIEF SENDING` gone; the builder's list has
+      6 heads, no SENDING, while its brief cites "(SENDING, below)". Written: miss-rows' "Since: the build at
+      912eaa8", conditions 4-5, two NOTES; the notebook's section 2.
+    * SLIP: the placeholder core.md was written with `printf ... >` into the scratch copy, the form #112 B's line
+      (my own wording, an hour before) steers off. The Write tool from here.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
