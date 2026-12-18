@@ -9,6 +9,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   idle 05:49Z-08:26Z after girsa-builder-4's 04:57Z finish); the measure re-run, equal. MEDIUM 1: #115's rates count
   compactions and a finish's empty sessions - measured 254 and 44 (about 16 and 2.8 a day), not 676 and 109. LOW 1
   (corner_reminder, statusline.py by role), LOW 2 (#115's A on condition 2's unmeasured read), NOTE 1, NIT 1.
+  #1463 crossed it: the head moved to c1491b1 (design item 3's look, girsa-ui-steward's #1462, alone); the same
+  verdict typed there (#1469; copy #1470).
 
 - **V343.** 2026-12-19 - #1455, LOW 2's fix at 6f061059f1367c9c045810bbf78937e63ffa482b: READY TO LAND (#1456,
   typed; copy #1457). a7's row alone (equal to my measured a7r.json) and the builder's notes; code and tests equal

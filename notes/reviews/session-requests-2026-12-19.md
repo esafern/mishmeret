@@ -76,3 +76,8 @@ own name (board.py:1064-1070), so #953's waiter, a second session, is rung. No s
 READY ONCE REVISED at 6e9650848b666a979aae64c1ccf0cf46f483a18f: MEDIUM 1 (the rates, and which rows are starts and
 stops, before the reviewer answers #115), LOW 1, LOW 2; NOTE 1 and NIT 1 need nothing but the words. The case
 occurs, the measure re-runs, and the architect's design answers each request; the build is checked once.
+
+The head moved (#1463, crossing #1464): c1491b158d11cd8fbe81ad5b833e197aec4e34c6. `git diff 6e96508 c1491b1` changes
+design item 3 alone - girsa-ui-steward's look (#1462, B: a second session's corner drawn as a line inside its role's
+corner; the corner still the session's own, keyed by its address) - and the builder's log and state. The findings
+stand unchanged: READY ONCE REVISED at c1491b1 (#1469, typed).
