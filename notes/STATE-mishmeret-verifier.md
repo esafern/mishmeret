@@ -43,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V323 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V324 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,7 +52,8 @@ Done and on main through V323 (the log has each). The tab icon (V17-V23): done w
   45 timed), gt/ (#104's probes, sigprobe.py and echocount.py among them, until its landing is confirmed), mr/ (7's,
   until its build); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Deleted at the 2026-12-18 morning finish (V322), each its own command: keep's note3/; the scratchpad whole - s104/,
-  s103/, tb/, dr/, pa/, rd/, br/ (copies, outputs, drafts; the private extracts deleted after each check).
+  s103/, tb/, dr/, pa/, rd/, br/ (copies, outputs, drafts; the private extracts deleted after each check). At the
+  V324 finish: the scratchpad's three V323 files (a commit message, two land.py logs).
 
 ## How to resume
 

@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V324.** 2026-12-18 - the finish (finish-and-exit), the session of #1354 (V323): inbox 0 open, no message sent,
+  no background task. #104 still not on main (62271a5): its patch-id check is the next session's, on the builder's
+  LANDED (#1353). Deleted: the scratchpad's three files (V323's message and its two land.py logs; 62271a5 holds
+  what they said). Keep's gt/, mr/, js/, sc/, mt/ stay, each for the check the state names.
+
 - **V323.** 2026-12-18 - #1354, the operator's answer to #1352: #1314's rule (a plan revision answered on the Board
   the same turn, never a silent done) is in this brief's THE PLAN'S REVIEW, ONCE, at 5ecda81; read there, done. The
   session memory that held it is deleted, the brief now the one copy. #104 still not on main (3f7cf80): its patch-id
