@@ -29,6 +29,8 @@ A33. **[2026-12-18, on call: #112 answered]**
       912eaa8", conditions 4-5, two NOTES; the notebook's section 2.
     * SLIP: the placeholder core.md was written with `printf ... >` into the scratch copy, the form #112 B's line
       (my own wording, an hour before) steers off. The Write tool from here.
+    * LANDED 825c81b. SENT to mishmeret-builder #1400 (conditions 4-5, two notes); a copy to mishmeret-verifier
+      #1401. #1398 done; the corner waiting on the builder (#1400).
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

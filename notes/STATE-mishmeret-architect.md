@@ -6,9 +6,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - RUNNING since 2026-12-18 16:08 under pi (A33), woken by #112 answered: B. Recorded (notebook section 3, the
   answer's last section); sent #1386 (builder: the Write line's wording) and #1387 (operator: copy, and a REQUEST
-  to start me fourteen days after #104 lands). Landed ff50d75. #104 landed 020fb3f (2026-12-18), so the count is
-  due 2027-01-01. Idle, on call; inbox 0.
-  Scratch: /tmp/arch-112 (both messages, on the Board), /tmp/arch-gt-plan.md, /tmp/arch-list.txt - disposable.
+  to start me fourteen days after #104 lands). #104 landed 020fb3f, so the count is due 2027-01-01.
+  #1398 (rule reach 7 built at 912eaa8): a gap in my Q1 - the rule list reads the brief alone, and step 2 moves
+  the shared heads into the pin's core; conditions 4-5 in miss-rows' "Since", sent #1400 (copy #1401).
+  Scratch, disposable: /tmp/arch-112 (tree/ a copy of 912eaa8), /tmp/arch-gt-plan.md, /tmp/arch-list.txt.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -29,18 +30,16 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The brief core's step 1 LANDED c0aa1ce2..b7bf13a8 (#1396). Then step 2, the
-  operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
+- The brief core's step 1 LANDED b7bf13a (#1396). Step 2, the operator's (#1326 A): the core text; in the pin
+  move's own commit the briefs' lines, `--core`, `kind`.
 - #104 LANDED 020fb3f; README:229 carries condition 1's counts. The Write line: the builder's REQUEST to the
   operator (its NOTE 2), with my wording (#1386, #1387).
-- LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
-  7's revised plan at the verifier (#1275); then 2 and 1b, each its own plan to me against rule-reach-2026-12-16.md
-  conditions 1-4.
+- mishmeret-builder: rule reach 7 (912eaa8, at the verifier #1397) - my conditions 4-5 (#1400) for its round.
+- Rule reach 2 and 1b: each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
-- The own pin f7c1d49 (#1178, #1197). #521 (land.py's transient refusal, 9 times): the builder's queue.
-- mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A). The
-  verifier's review (#446) is unread.
+- The own pin f7c1d49 -> e31e0af at the verifier (#1385, #110 A). #521 (land.py's transient refusal, 9 times): the builder's queue.
+- mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A).
 - LANDED: the fresh-clone lockout (the builder's M59; #1198). Whether the build took conditions 1-11: not read.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
@@ -62,7 +61,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Offered (brief-core-step1): config refusing land.planned == land.verifier.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred; the build probes it).
 - Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, check wrapper, visitor,
-  pi, watch faults; whether A12's and the guard keys' builds (pinned b330abc) took 1-12 and 1-7.
+  pi, watch faults, tmux servers (#446); whether A12's and the guard keys' builds (pinned b330abc) took 1-12 and 1-7.
 
 ## Next
 
@@ -72,8 +71,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against
-   brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; 2's and 1b's plans; 7 if asked
-   again; the drill's first run against condition 6; job slots and tmux servers against theirs.
+   brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; 2's and 1b's plans; 7's round
+   against conditions 4-5; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.
