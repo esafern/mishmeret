@@ -28,9 +28,34 @@ ROLE-N); these are what it left. Each claim read on main at b9ef5ab:
    the missed ring's piece (notes/PLAN-MISSED-RING.md; 19f2d5d, c60f174, 12-16), after 5f8c0e4, the pin Girsa ran
    when it missed, and in 15a2e06, the pin it runs now. Nothing to build; the plan names it so no one asks again.
 
-THE MEASURE (to come, on both records, read-only): the second sessions' starts and finishes on each project's
-Board and transcripts (a session's name from its transcript's `agent-name`); the landed rows a second session posted
-under its role (#980's count); the waits on a second session by message text (#953's).
+THE MEASURE (read only; scratch sr/measure.py, each session's address by `role_sessions.address_of` on its
+transcript, then the Board's rows against it):
+
+- The first project: 1,058 transcripts with a role, 25 of them second sessions (girsa-builder-2/-3/-4,
+  girsa-verifier-2/-3/-4). Its Board: 444 start rows, 79 a second session's; 232 end rows, 30 a second session's -
+  none of the 109 says which session it was but by its id (#955).
+- #980: 17 second sessions ran `board.py finished`. A landed row carries the session's own id for 10 (it passed
+  `--session` by hand: 76 of the record's 634 `finished` runs do); for the other 7 none does - 2026-11-15 to 12-16,
+  each of girsa-builder-2/-3/-4 and girsa-verifier-2/-3 - their finish posted under another session's id, the
+  role's own where one ran.
+- Mishmeret's record: 98 transcripts with a role, no second session; 0 of each above. The case is the first
+  project's alone, and the fix is for every project.
+
+## Design questions (to mishmeret-architect)
+
+A. #980: `finished` takes the caller's own session (CLAUDE_CODE_SESSION_ID) by default, `session_of_role` only
+   where there is none. And a second session's finish on the role's corner: (a) never - its row kept with its
+   address, listed under Finished sessions alone (REFERENCE: a second session owns no corner); or (b) as now.
+B. #955: start and end rows gain `name`, the session's address where it is a second session's (the hook reads its
+   transcript, as the ring does). The page's corner lists the role's running second sessions by name?
+C. #953: how a waiter learns of a named session's finish. (a) `board.py wait --session ROLE-N`: ends on that
+   session's landed or end row, or a message from it; (b) a second session's own corner (#840's condition 4, left
+   by the first piece), so `quiet` and the stall line see its wait.
+D. #957: the script, project-neutral, from the config: (a) `board.py sessions --next`, a background wait that ends
+   on the next start or end row of any session of the project (by the record's order, so no start or stop inside a
+   minute is missed, nor one while it restarts; pi's rows as well, its hook runs board_hook.py -
+   tests/test_pi_role.py:283), printing each by name - the end of the
+   background task wakes the operator, which runs it again; (b) the watch rings the operator at each start and end.
 
 ## Files
 
