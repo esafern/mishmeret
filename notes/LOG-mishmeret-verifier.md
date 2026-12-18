@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V338.** 2026-12-18 - #1428, rule reach 2's build at d0f96f8: READY TO LAND (#1429, typed; copies #1430, #1431),
+  NIT 1 (docs/REFERENCE.md:365's parentheses rule read as every form's). The revision (400bd31) took MEDIUM 1, LOW
+  1-2, NOTE 1-3. Run: live_values equal to hist.py on every added state line (256 of 7,219; 213 of 28,573; 0
+  differing); facts on this machine equal to my own read; MEDIUM 1's case (a pin of a clone outside ~/work) roots at
+  the clone; the row 7 lines, `over` []; gate 448 passed; 34 rows RED. Owed: the builder's REQUEST (the lane check's
+  call, test and row; the skill's line; #114's word) and condition 5's messages. Review: main 38119ee.
+
 - **V337.** 2026-12-18 - #1420, rule reach 2's plan (live values out of the state file) at 4ca4ce3: READY ONCE
   REVISED (#1425, typed; copies #1426, #1427); notes/reviews/live-facts-2026-12-18.md (main 8a43a18). The case
   occurs (a7235e8:16 held the 00c958e #980 copied; the operator's line 30 stale today); hist.py re-run gives the
