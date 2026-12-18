@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V342.** 2026-12-19 - #1451, rule reach 1b's round on #1448 at 50afe78a5f880c85397c2f4062710cf9e8028aa8: READY
+  TO LAND (#1452, typed; copies #1453, #1454); the review's "The round (#1451)". NOTE 1 fixed (forms.py, case.py):
+  a loop's, +='s, an unpacking's store reads its name's assignments as readable starts; a parameter stays whole.
+  Gate 449; drill "rows 70: RED 68, GREEN 1, apart 1" - a2 as before, a7 APART (LOW 2, its rewrite measured RED;
+  notes-only, not back). Rule 45: Mishmeret's decision files byte-equal to 5384a19's; the first project's 843 as
+  each role, 607 as the builder, 812 as the operator, 0 let through, 0 faults; the 15 moved, loop stores all, back
+  to main's decision.
+
 - **V341.** 2026-12-18 - #1445, rule reach 1b's build at 5384a19927acafe488f3b0f656d65925436ba1d6 (code 71995d6):
   READY TO LAND (#1448, typed; copies #1449, #1450); notes/reviews/tracked-writes-build-2026-12-18.md. The case
   refused [tracked-write] with the part listed (case.py, on a clone; the harm's tree gone). Gate 449 passed; drill
