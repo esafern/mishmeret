@@ -177,6 +177,25 @@ As designed, on main 57d3229. Where it differs from the plan or makes it concret
   `at_moment`'s split by a `-<n>` name, each the same as the line beside it. m45 (the open pill's `flex:none`) is RED
   by the page's text alone: with the head wrapping, no fixture squeezes the pill - girsa-ui-steward's, kept as asked.
 
+## The shared core's heads (mishmeret-architect, #1400, on 912eaa8)
+
+The brief core's step 2 moves every role's text out of the briefs into the pin's mishmeret/briefs/, and its copy
+check faults a brief that keeps it, so heads that stand in two or more briefs today (START READS, SENDING, NOT YOURS
+...) would leave the list. Its conditions, built:
+- 4: `config.core_parts(role, core_dir)` names the parts a role is handed: core.md and its kinds' files, and the kinds
+  with none. `start_reading_report.core_back` and board.py's rule list both call it. The list adds the heads of those
+  parts, read from the pin's own tree (board.py's CORE_DIR, never the .claude/briefs/ link); with no core at the pin it
+  is as built. In config.py, beside kinds(), because start_reading_report reads start_reads at import. The architect's
+  offer (b) taken too: `config.brief_file` is the one brief finder, start_reading_report.brief_of and board.py's
+  `_brief` both its callers.
+- 5: the reach test's files gain mishmeret/briefs/*.md (none at this pin yet), and its failing cases a fixture core
+  whose head is cited and found there alone: resolved with the core read, unresolved with the list reading the briefs
+  alone.
+- Not taken: offer (a), checking each citation against its own brief's role's keys; the architect says condition 4
+  closes it at step 2.
+- Rows: brief-core's c3, c4 and c40, brief-hook's b6, and miss-rows' m18 and m19 moved with their lines (config.py;
+  the drill's selections for config.py added or widened); m55-m57 added. All 10 RED.
+
 ## The built page (girsa-ui-steward, Mishmeret #1399, on 912eaa8's shots)
 
 The head item and its wrap kept. Two changes:

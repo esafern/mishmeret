@@ -4,7 +4,7 @@
  ["b3 a name no role has handed a line", "        if role not in config.role_names():", "        if not role:", "mishmeret/board_hook.py"],
  ["b4 the brief not printed", "                if back:", "                if False:", "mishmeret/board_hook.py"],
  ["b5 a fault not said", "    except Exception as e:      # a hook never blocks", "    except OSError as e:      # a hook never blocks", "mishmeret/board_hook.py"],
- ["b6 the role's name alone, no prefix", "\n             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "\n             if os.path.basename(p)[:-3] == role]", "mishmeret/start_reading_report.py"],
+ ["b6 the role's name alone, no prefix", "\n             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "\n             if os.path.basename(p)[:-3] == role]", "mishmeret/config.py"],
  ["b7 two briefs: the first taken", "    return found[0] if len(found) == 1 else None", "    return found[0] if found else None", "mishmeret/start_reading_report.py"],
  ["b8 no cap", "    if cap is None or len(_heading(rel, lines, None, what)) + len(\"\".join(lines)) <= cap:", "    if True:", "mishmeret/start_reading_report.py"],
  ["b9 the owner's mark not read", "    if marks and len(", "    if False and len(", "mishmeret/start_reading_report.py"],

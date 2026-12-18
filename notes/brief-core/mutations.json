@@ -1,8 +1,8 @@
 [
  ["c1 --core and --brief after the Board's import", "if __name__ == \"__main__\" and sys.argv[1:] in ([\"--core\"], [\"--brief\"]):", "if False:", "mishmeret/board_hook.py"],
  ["c2 --core hands back the brief", "start_reading_report.core_back(role, data.get(\"runner\")) if mode == \"--core\" else", "start_reading_report.core_back(role, data.get(\"runner\")) if False else", "mishmeret/board_hook.py"],
- ["c3 no core not said", "    if not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return \"No shared core", "    if False:\n        return \"No shared core", "mishmeret/start_reading_report.py"],
- ["c4 the role's kinds not handed back", "    kinds = config.kinds(role)", "    kinds = []", "mishmeret/start_reading_report.py"],
+ ["c3 no core not said", "    if not parts:\n        return \"No shared core", "    if False:\n        return \"No shared core", "mishmeret/start_reading_report.py"],
+ ["c4 the role's kinds not handed back", "    ks = kinds(role, cfg)", "    ks = []", "mishmeret/config.py"],
  ["c5 the core uncapped", "        room = None if cap is None else cap - len(out) - named - len(absent)", "        room = None", "mishmeret/start_reading_report.py"],
  ["c6 no room kept to name the parts after", "for w, n in parts[i:])", "for w, n in parts[i:i])", "mishmeret/start_reading_report.py"],
  ["c7 pi given Claude Code's cap for the core", "    cap = BRIEF_CAPS[\"pi\" if str(runner or \"\").startswith(\"pi \") else \"claude\"]\n    out = \"\"", "    cap = BRIEF_CAPS[\"claude\"]\n    out = \"\"", "mishmeret/start_reading_report.py"],
@@ -38,6 +38,6 @@
  ["c37 beside the tree's core, anything 'not linked yet'", "    return os.path.isfile(os.path.join(os.path.dirname(core), name)) or (", "    return True or (", "mishmeret/start_reading_report.py"],
  ["c38 the project's link read at a pin move", "        if pin_core else core_of(repo)", "        if False else core_of(repo)", "mishmeret/start_reading_report.py"],
  ["c39 a kind with no section at the pin unsaid", "    return out + absent", "    return out", "mishmeret/start_reading_report.py"],
- ["c40 a kind with no section at the pin handed back", "                                                if os.path.isfile(os.path.join(core_dir, f\"{k}.md\"))]", "                                                ]", "mishmeret/start_reading_report.py"],
+ ["c40 a kind with no section at the pin handed back", "    has = [k for k in ks if os.path.isfile(os.path.join(core_dir, f\"{k}.md\"))]", "    has = ks", "mishmeret/config.py"],
  ["c41 setup's check reads the project's link", "\"--check\", \"--pin-core\"]", "\"--check\"]", "mishmeret/setup_project.py"]
 ]

@@ -455,6 +455,28 @@ def kinds(role, cfg=None):
     return _keyed_kinds(cfg, role) or own
 
 
+def core_parts(role, core_dir, cfg=None):
+    """The shared core's parts `role` is handed (notes/PLAN-BRIEF-CORE.md; mishmeret-architect's condition 4 on rule
+    reach 7, #1400): ([(what, file name)] of core.md and each of its kinds' files `core_dir` holds, [its kinds with no
+    file there]); ([], []) where `core_dir` has no core.md. board_hook's --core hands them back and the miss rows' rule
+    list reads their heads - one list for both."""
+    if not os.path.isfile(os.path.join(core_dir, "core.md")):
+        return [], []
+    ks = kinds(role, cfg)
+    has = [k for k in ks if os.path.isfile(os.path.join(core_dir, f"{k}.md"))]
+    return [("The shared core", "core.md")] + [(f"Your {k} section", f"{k}.md") for k in has], \
+        [k for k in ks if k not in has]
+
+
+def brief_file(pattern, role, root):
+    """`role`'s brief: of the files the briefs' glob `pattern` finds under `root`, the one named the role or ending
+    `-<role>` (a second session's `agent_type` is its role); None for none or two."""
+    import glob
+    found = [p for p in glob.glob(os.path.join(root, pattern))
+             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith("-" + role)]
+    return found[0] if len(found) == 1 else None
+
+
 def role_names(**only):
     """The roles' names in the config's order; `tmux=True` or `corner=True` keeps those alone."""
     return [r["name"] for r in load()["roles"] if all(r.get(k) == v for k, v in only.items())]

@@ -2505,6 +2505,18 @@ def test_the_rule_list_is_read_from_the_files_at_each_call(tmp_path, monkeypatch
                      encoding="utf-8")
     monkeypatch.setattr(bd, "LESSONS_FILE", str(added))
     assert "A PLACEHOLDER LESSON" in bd.miss_rules("ex-builder")
+    # the shared core's parts the role is handed back, from the pin's own tree (mishmeret-architect's condition 4,
+    # #1400): core.md and its kinds' files - ex-builder's kind is builder, by the config's keys - not another kind's
+    core = tmp_path / "pin-briefs"
+    core.mkdir()
+    (core / "builder.md").write_text("A BUILDER HEAD: z\n", encoding="utf-8")
+    monkeypatch.setattr(bd, "CORE_DIR", str(core))
+    assert not [r for r in bd.miss_rules("ex-builder") if "BUILDER HEAD" in r], "no core.md: the brief's heads alone"
+    (core / "core.md").write_text("SENDING (#124): x\nTHE CORE HEAD: y\n", encoding="utf-8")
+    (core / "verifier.md").write_text("A VERIFIER HEAD: w\n", encoding="utf-8")
+    heads = [r for r in bd.miss_rules("ex-builder") if r.startswith("BRIEF ")]
+    assert heads == ["BRIEF START READS", "BRIEF WHERE", "BRIEF A PIECE", "BRIEF SENDING", "BRIEF THE CORE HEAD",
+                     "BRIEF A BUILDER HEAD"], heads
     # the heads' shapes on both projects' briefs, copied as placeholders: an apostrophe, a comma, a source
     assert bd.brief_heads("THE BUILD'S CHECK, ONCE, AT ITS FINAL COMMIT: x\n- THE DRILL (#12, the reviewer): y\n"
                           "A VERDICT IS SENT TYPED (#1): z\nNOT YOURS: w\nSTART READS: v\nNOT YOURS: again\n") == [
@@ -2538,8 +2550,10 @@ def _unresolved(bd, files, roles):
 def test_every_rule_the_shipped_text_cites_resolves_to_a_key(tmp_path, monkeypatch):
     """notes/PLAN-MISS-ROWS.md design 2, ITS REACH'S TEST: every rule name the briefs, the skills, README and REFERENCE
     cite - a lesson's NAME in parentheses, a brief's head so cited, an R<n> in a skill or a brief - is on the list; a
-    renamed lesson and a dropped R-id each fail it. A named limit: a lesson cited outside parentheses, and a project's
-    own numbered rules ("rule 45"), are not read."""
+    renamed lesson and a dropped R-id each fail it. The pin's shared core and kinds' files (mishmeret/briefs/) are read
+    and are keys (mishmeret-architect's condition 5, #1400): a head cited and found in a fixture core alone resolves,
+    and is unresolved with the list reading the briefs alone. A named limit: a lesson cited outside parentheses, and a
+    project's own numbered rules ("rule 45"), are not read."""
     import glob
     bd = _scratch_board(tmp_path, monkeypatch)
     top = os.path.dirname(PKG)
@@ -2551,8 +2565,19 @@ def test_every_rule_the_shipped_text_cites_resolves_to_a_key(tmp_path, monkeypat
     files = (glob.glob(os.path.join(top, "notes", "BRIEF-*.md"))
              + glob.glob(os.path.join(PKG, "skills", "*", "SKILL.md"))
              + glob.glob(os.path.join(top, ".claude", "skills", "*", "SKILL.md"))
+             + glob.glob(os.path.join(PKG, "briefs", "*.md"))
              + [os.path.join(top, "README.md"), os.path.join(top, "docs", "REFERENCE.md")])
     assert len(roles) == 4 and _unresolved(bd, files, roles) == []
+    core, cites = tmp_path / "pin-briefs", tmp_path / "BRIEF-cites.md"
+    core.mkdir()
+    (core / "core.md").write_text("THE PLACEHOLDER CORE HEAD (#1): x\n", encoding="utf-8")
+    cites.write_text("Read it (THE PLACEHOLDER CORE HEAD) first.\n", encoding="utf-8")
+    monkeypatch.setattr(bd, "CORE_DIR", str(core))
+    assert _unresolved(bd, files + [str(cites)], roles) == [], "a head found in the core alone resolves"
+    monkeypatch.setattr(bd, "CORE_DIR", str(tmp_path))
+    assert _unresolved(bd, files + [str(cites)], roles) == [("BRIEF-cites.md", "THE PLACEHOLDER CORE HEAD")], \
+        "the list reading the briefs alone"
+    monkeypatch.setattr(bd, "CORE_DIR", str(core))
     lessons, review = bd.LESSONS_FILE, bd.REVIEW_SKILL
     renamed, dropped = tmp_path / "LESSONS.md", tmp_path / "SKILL.md"
     renamed.write_text(open(lessons, encoding="utf-8").read().replace("**SWEEP THE SIBLINGS**", "**SIBLINGS**"),

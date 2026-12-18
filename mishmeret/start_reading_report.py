@@ -59,9 +59,7 @@ def resolve(repo, name):
 def brief_of(role, repo=REPO):
     """The role's brief: of the files the config's glob finds, the one named the role or ending `-<role>` (a second
     session's `agent_type` is its role); None for none or two."""
-    found = [p for p in glob.glob(os.path.join(repo, BRIEFS))
-             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith("-" + role)]
-    return found[0] if len(found) == 1 else None
+    return config.brief_file(BRIEFS, role, repo)
 
 
 def _heading(rel, lines, n=None, what="Your brief"):
@@ -112,15 +110,12 @@ NAMED = "{what}, .claude/briefs/{name}, did not fit in what is handed back after
 
 def core_back(role, runner=None, core_dir=None):
     """What `board_hook.py --core` hands the role after a compaction: the shared core and its kinds' sections."""
-    core_dir = core_dir or CORE_DIR
-    if not os.path.isfile(os.path.join(core_dir, "core.md")):
+    parts, missing = config.core_parts(role, core_dir or CORE_DIR)
+    if not parts:
         return "No shared core at this pin (mishmeret/briefs/core.md): nothing more to read."
-    kinds = config.kinds(role)
-    parts = [("The shared core", "core.md")] + [(f"Your {k} section", f"{k}.md") for k in kinds
-                                                if os.path.isfile(os.path.join(core_dir, f"{k}.md"))]
+    core_dir = core_dir or CORE_DIR
     # a kind this pin ships no section for, said (mishmeret-verifier's LOW 2 on 7293ffb), within the cap
-    absent = "".join(f"Your {k} section: none at this pin (mishmeret/briefs/{k}.md).\n" for k in kinds
-                     if not os.path.isfile(os.path.join(core_dir, f"{k}.md")))
+    absent = "".join(f"Your {k} section: none at this pin (mishmeret/briefs/{k}.md).\n" for k in missing)
     cap = BRIEF_CAPS["pi" if str(runner or "").startswith("pi ") else "claude"]
     out = ""
     for i, (what, name) in enumerate(parts):

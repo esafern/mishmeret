@@ -714,6 +714,7 @@ def refusal_counts(events, now):
 HERE = os.path.dirname(os.path.abspath(__file__))
 LESSONS_FILE = os.path.join(os.path.dirname(HERE), "LESSONS.md")
 REVIEW_SKILL = os.path.join(HERE, "skills", "mishmeret-review", "SKILL.md")
+CORE_DIR = os.path.join(HERE, "briefs")         # the pin's shared core and its kinds' files (notes/PLAN-BRIEF-CORE.md)
 MISS_NONE = "none"
 _LESSON = re.compile(r"^- \*\*([A-Z][^*]*?)\*\*", re.M)
 _RULE_ID = re.compile(r"^- \(R(\d+)\)", re.M)
@@ -741,21 +742,23 @@ def _base(name):
 
 
 def _brief(role):
-    """The role's brief's text by the config's start_reads.briefs (the one file named the role or ending `-<role>`),
-    else ""."""
-    import glob
+    """The role's brief's text by the config's start_reads.briefs, else ""."""
     cfg = config.load()
-    if "start_reads" not in cfg:
-        return ""
-    found = [p for p in glob.glob(os.path.join(config.root(), cfg["start_reads"]["briefs"]))
-             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith("-" + role)]
-    return _text(found[0]) if len(found) == 1 else ""
+    path = config.brief_file(cfg["start_reads"]["briefs"], role, config.root()) if "start_reads" in cfg else None
+    return _text(path) if path else ""
+
+
+def _core(role):
+    """The text of the shared core's parts `role` is handed back, from this pin's own tree (never the project's
+    .claude/briefs/ link; mishmeret-architect's condition 4, #1400): its heads leave the briefs at the core's step 2."""
+    return "".join(_text(os.path.join(CORE_DIR, name)) for _, name in config.core_parts(role, CORE_DIR)[0])
 
 
 def miss_rules(role):
-    """Every `--rule` a miss of `role` may name, read now: the lessons' names, R<n>, its brief's heads, `none`."""
+    """Every `--rule` a miss of `role` may name, read now: the lessons' names, R<n>, the heads of its brief and of the
+    shared core's parts it is handed, `none`."""
     return list(dict.fromkeys(_LESSON.findall(_text(LESSONS_FILE)) + [f"R{n}" for n in _RULE_ID.findall(
-        _text(REVIEW_SKILL))] + brief_heads(_brief(role)) + [MISS_NONE]))
+        _text(REVIEW_SKILL))] + brief_heads(_brief(role)) + brief_heads(_core(role)) + [MISS_NONE]))
 
 
 def moment(at, events=None):

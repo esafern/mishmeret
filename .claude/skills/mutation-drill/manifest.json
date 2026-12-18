@@ -923,6 +923,8 @@
    "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "hands_the_role_its_brief"],
    "mishmeret/start_reading_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
                                          "hands_the_role_its_brief or over_the_compaction"],
+   "mishmeret/config.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
+                           "hands_the_role_its_brief or over_the_compaction"],
    "mishmeret/pi_guard.ts": ["tests/test_pi_role.py", "-k", "steers_the_brief"]
   },
   "how": "recorded: notes/PLAN-BRIEF-HOOK.md's run (-- the three files, -k \"hands_the_role_its_brief or over_the_compaction or steers_the_brief\" -q -x); the pi rows need pi"
@@ -934,7 +936,8 @@
    "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "shared_core_and_the_brief_come_back"],
    "mishmeret/start_reading_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
                                          "shared_core_and_the_brief_come_back or names_the_shared_core"],
-   "mishmeret/config.py": ["tests/test_config.py", "-k", "kinds_come_from_the_keys"],
+   "mishmeret/config.py": ["tests/test_config.py", "tests/test_board.py", "-k",
+                           "kinds_come_from_the_keys or shared_core_and_the_brief_come_back"],
    "mishmeret/setup_project.py": ["tests/test_setup_project.py"],
    "mishmeret/link_skills.py": ["tests/test_shipped_skills.py", "-k", "brief_core_is_linked"]
   },
@@ -1027,7 +1030,8 @@
    "mishmeret/board.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
    "mishmeret/role_guard.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
    "mishmeret/role_usage.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
-   "mishmeret/board_server.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"]
+   "mishmeret/board_server.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"],
+   "mishmeret/config.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"]
   },
   "how": "recorded: notes/PLAN-MISS-ROWS.md's run (-- tests/test_board.py tests/test_guard.py -q -x -k \"miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted\")"
  }

@@ -16,8 +16,8 @@
  ["m15 the text not trimmed", "\"text\": text.strip()}", "\"text\": text}"],
  ["m16 no brief heads on the list", " + brief_heads(_brief(role)) + ", " + "],
  ["m17 no R-ids on the list", "_RULE_ID.findall(\n        _text(REVIEW_SKILL))]", "_RULE_ID.findall(\n        \"\")]"],
- ["m18 another role's brief read", "             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "             ]"],
- ["m19 a BRIEF-<role>.md not read", " or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "]"],
+ ["m18 another role's brief read", "             if os.path.basename(p)[:-3] == role or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "             ]", "mishmeret/config.py"],
+ ["m19 a BRIEF-<role>.md not read", " or os.path.basename(p)[:-3].endswith(\"-\" + role)]", "]", "mishmeret/config.py"],
  ["m20 a head's source not allowed", "[A-Z)])(?: \\([^)]*\\))?:\", re.M)", "[A-Z)]):\", re.M)"],
  ["m21 a bullet's head not read", "_HEAD = re.compile(r\"^(?:- )?(", "_HEAD = re.compile(r\"^("],
  ["m22 a head twice listed twice", "dict.fromkeys(_HEAD.findall(text))", "_HEAD.findall(text)"],
@@ -53,5 +53,8 @@
  ["m51b its padding not added back", " + parseFloat(getComputedStyle(c).paddingBottom)}px`;", "}px`;", "mishmeret/board_server.py"],
  ["m52 a corner's content sizes its row", "min-height:0;contain:size;overflow:hidden;", "min-height:0;overflow:hidden;", "mishmeret/board_server.py"],
  ["m53 the rows fixed again", "grid-template-rows:repeat(3,minmax(calc((54vh - 20px) / 3),auto));", "grid-template-rows:1fr 1fr 1fr;height:54vh;", "mishmeret/board_server.py"],
+ ["m55 no core.md: its kinds' files still read", "    if not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return [], []", "    if False:\n        return [], []", "mishmeret/config.py"],
+ ["m56 the core's heads not on the list", " + brief_heads(_core(role)) + ", " + "],
+ ["m57 the kinds' files not read", "for _, name in config.core_parts(role, CORE_DIR)[0])", "for name in (\"core.md\",))"],
  ["m54 the rule none said as a name", "m[3] === \"none\" ? \"no rule named\" : m[3]}`;", "m[3]}`;", "mishmeret/board_server.py"]
 ]

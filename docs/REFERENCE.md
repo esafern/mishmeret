@@ -344,8 +344,10 @@ writer by default; the row's `by` is "self" when they are one, the writer's role
 `--reviewers` (the operator's alone, for the reviewer's catches). `--at` is the miss's moment, required when writing
 of another: a commit by its author date, a Board message `#N` of this project's Board, or an ISO time with its
 offset; a role writing of itself without it gets the row's own time. `--rule` is read from the files at each call:
-LESSONS.md's names, the review skill's R-ids, `BRIEF <HEAD>` of the missing role's brief (a line's or a bullet's run
-of capitals ending in `:`, a parenthesized source allowed - sections, not rules) and `none`; a name off the list is
+LESSONS.md's names, the review skill's R-ids, `BRIEF <HEAD>` of the missing role's brief and of the shared core's
+parts it is handed back, read from the pin's own mishmeret/briefs/ (`config.core_parts`, which `board_hook.py --core`
+uses too; a line's or a bullet's run of capitals ending in `:`, a parenthesized source allowed - sections, not rules)
+and `none`; a name off the list is
 refused with the nearest. The corner's head says "3 refused, 1 missed today" (the refused line's look; the 7 days',
 the catchers and the rule missed most on hover), and wraps where it would be cut. `board.py misses [--days N]` counts
 the rows by rule, role, model and catcher and joins each to the session of its role that spans its moment
