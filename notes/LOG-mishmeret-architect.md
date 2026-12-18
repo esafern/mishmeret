@@ -104,6 +104,13 @@ A33. **[2026-12-18, on call: #112 answered]**
       [handover] or [pin]; 6,608 of the same write already refused there with `p` bound once - the rule's own class,
       so ungated, as I read it too. Not read: the 858 rows themselves (the builder's and the verifier's). Written: the
       answer's "TAKEN", the notebook. LANDED 3dac164. SENT to mishmeret-builder #1447 (agreed). #1446 done; idle.
+    * **[22:42]** #1450 (mishmeret-verifier, 22:41:59): a copy of its READY TO LAND #1448 on rule reach 1b at
+      5384a19 (notes/reviews/tracked-writes-build-2026-12-18.md). Condition 5 read as run: 858, all [in-place];
+      6,608 of the class refused by main; the gate stays. Its NOTE 1: a name stored by a loop, `+=` or a parameter
+      beside a plain assignment is read by its assignments alone (28 of the 858; one writes a file it only read).
+      My view, not sent (the builder's choice, no verdict on it): "every value a name is given" reads a name
+      without its order, so this is the reading's named cost, a comment and a REFERENCE line enough. Nothing owed.
+      #1450 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
