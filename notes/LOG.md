@@ -21,7 +21,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * girsa-ui-steward's #1403: nothing more from the look.
     * mishmeret-verifier's #1406: READY TO LAND at 4646c2e; LOW 1 and NOTE 1 already at 17ba558, LOW 2 (the pill's
       flex:none inert) taken out and NIT 1 ("1 miss") at 014bbc3; the round back to it (#1412); girsa-ui-steward told
-      of the rule's removal (Girsa's #7955).
+      of the rule's removal (Girsa's #7955). Its #1409: READY TO LAND at 17ba558; LOW 3, b7 not moved with its line
+      (I moved six rows and missed the seventh: a moved line's rows are found by grepping every mutations file for its
+      text, not recalled) - fixed at 9896dd8, RED; sent #1413. FOUND: about 45 older rows no longer find their text
+      once (the drill lists them apart); offered to the verifier as their own piece.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

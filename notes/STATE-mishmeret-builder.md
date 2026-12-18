@@ -22,9 +22,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 7, each miss a row (#1209): READY TO LAND at 4646c2e (#1406); its code round 4646c2e..014bbc3 (the
-  architect's #1400 conditions 4-5, LOW 2, NIT 1) back to the verifier once (#1412) - LANDED-READY only after its
-  answer. girsa-ui-steward: nothing more (#1403); flex:none out told (Girsa's #7955). At the landing: the briefs'
+- Rule reach 7, each miss a row (#1209): READY TO LAND at 4646c2e (#1406); 17ba558 READY (#1409); the round to
+  9896dd8 (LOW 2, NIT 1, #1409's LOW 3 b7) back to the verifier once (#1412, #1413) - land only after its answer.
+  girsa-ui-steward: nothing more (#1403); flex:none out told (Girsa's #7955). At the landing: the briefs'
   `board.py miss` line, a REQUEST to the operator. Offered: older tests' importorskip (M77).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
