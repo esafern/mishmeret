@@ -115,3 +115,18 @@ Net lines (`git diff --numstat 0d43415 f2c968a`): role_guard.py +115 -59, tests/
 READY TO LAND at f2c968a779fe143c621c6eba57d368fb28b8ab79. LOW 1 (a test and a mutation row for the escaped newline)
 does not block it, and its round comes back to me once; NITs 1-2 and NOTE 1 are notes or the next touch. Sent typed
 to mishmeret-builder as #1335; a copy to mishmeret-operator, #1336. The landing is confirmed by patch-id.
+
+## The round: cd29815 (#1337)
+
+One commit on f2c968a. LOW 1: the three line-continued forms (`env -u TMUX TMUX_TMPDIR=/tmp/t1 \` + newline +
+`tmux kill-server`, the `TMUX=` form, the WezTerm form) are let-through cases in
+test_a_prefix_ends_at_a_newline_for_the_own_environment_tests, and v1 is row s19 of notes/script-and-cd/mutations.json.
+NIT 1: the plan's 69 cases. NIT 2: `exports = [` - role_guard.py's syntax tree equal to f2c968a's (`ast.dump`).
+NOTE 1: the plan's review section points here for the times. Run on a copy (`git clone -s` at cd29815): the gate,
+428 passed, rc 0; s19 alone through mutate.py with the manifest's selection, BASELINE passed, RED at "env -u TMUX
+TMUX_TMPDIR=/tmp/t1 \" (the first continued form); no line of the plan over 120.
+
+READY TO LAND at cd29815cb399eaae22a59806e95e3b54750626cb, no findings: #1338, typed; a copy to mishmeret-operator,
+#1339, with #104's lane question (476b193 changes .claude/skills/guard-measure/rules.py under --because "Board #80
+A", the drill's word, which covers its manifest and not rules.py; tests/test_guard_measure.py:150 makes every guard
+piece adding a rule change rules.py) - the reviewer's, through the operator; read again at #104's check.

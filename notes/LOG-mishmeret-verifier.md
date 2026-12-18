@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V318.** 2026-12-18 - #1337, #103's round at cd29815 on LOW 1: READY TO LAND, no findings (#1338, typed; copy
+  #1339). Gate 428 passed; s19 (my v1) RED at the first continued form; role_guard.py's syntax tree unchanged (NIT 2
+  a space). #104's lane: 476b193 put guard-measure's rules.py through --because "Board #80 A", the drill's word;
+  every rule-adding guard piece must change rules.py (test_guard_measure.py:150) - the reviewer's, via the operator
+  (#1339); read again at #104's check. The private extracts deleted (s103/ex, 250M).
+
 - **V317.** 2026-12-18 - #1333, #103's build at f2c968a: READY TO LAND (#1335, typed; copy #1336;
   notes/reviews/script-and-cd-build-2026-12-18.md). Gate 428 passed; the builder's 18 mutations RED (s13-s15 RED at a
   behavior test too, the enumeration test left out); probe3.py 0 wrong (69 cases, NIT 1), moves.py 0 wrong; my
