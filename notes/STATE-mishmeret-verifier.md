@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V322 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V329 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
@@ -26,11 +26,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 00. The brief core's step 1: READY TO LAND at 9bb8e43 (V328, #1379; notes/reviews/brief-core-build-2026-12-18.md).
-   Its landing confirmed by patch-id, after #104's; its LOW 1-2 (c5's row, REFERENCE.md:468) with it, not back here.
-   Step 2's plan read once when it comes.
+   Its landing confirmed by patch-id, after #104's; its LOW 1-2 in 99f37c8 (docs and notes only, V329), not back
+   here. Step 2's plan read once when it comes.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
-   #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
-   (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
+   #1342, #1350), not on main at the finishes (V322, V329); the builder asked to copy me its LANDED (#1353). The door
+   (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) is Board #113, the reviewer's: it holds
+   #104 and the brief core behind it.
    NOTE 2's briefs' Write line goes to the operator at the landing.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. Rule reach
    7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the
@@ -46,15 +47,16 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V328 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V329 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (each a probe a later check re-runs; r45.sh's paths
   and bc's name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed), gt/ (#104's probes, until its landing is confirmed), mr/ (7's, until its build); mt/ (#1299's
-  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, until its landing).
-- The scratchpad's bc/ (a main copy, outputs, message drafts) is deleted at the finish; the log has each deletion.
+  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, and their fixture
+  gonly2/, until its landing; each runs in `<scratchpad>/bc`: copy it there, rebuild the clones first).
+- The scratchpad's bc/ was deleted at the 12-18 finish (V329). Nothing in it is owed.
 
 ## How to resume
 

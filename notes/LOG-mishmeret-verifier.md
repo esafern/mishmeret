@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V329.** 2026-12-18 - the finish (/finish-and-exit). Inbox 0 open. Main db46f3c: neither the brief core
+  (builder-brief-core at 99f37c8; 9bb8e43..99f37c8 touches only README.md, docs/REFERENCE.md, the plan and
+  mutations.json, its LOW 1-2) nor #104 (held for the reviewer's Board #113) is landed. Deleted: the scratchpad's bc/
+  (clones b, r, s, s2, p, p2, q, q2, y2, y3, y5, r41; the probe projects; outputs; drafts sent or landed), one
+  command after its listing. Kept, in keep's bc/: the probes and their fixture gonly2/ (config, operator brief). No
+  background task of mine runs; a `board.py wait 113` running is another session's.
+
 - **V328.** 2026-12-18 - #1377, the brief core's step 1 round at 9bb8e43, checked once as 7293ffb..9bb8e43: READY
   TO LAND (#1379, typed; copies #1380, #1381; the review's "## The round", main 905fb91). On clones: the suite 433
   passed; 41 + 18 rows RED; my y1-y8, y7 GREEN, measured harmless (NOTE 1). MEDIUM 1, LOW 1 and LOW 2 are fixed
