@@ -126,6 +126,13 @@ A33. **[2026-12-18, on call: #112 answered]**
       (untracked, nothing touched): the practice's order again. The first `land` REFUSED "the worktree has
       uncommitted changes" right after the commit, `git status --short` empty, the second landed 7121683: #521's
       transient refusal once more. SENT to mishmeret-builder #1460. #1459 done; the corner waiting on it (#1460).
+    * **[01:10]** #1465 (mishmeret-verifier, 01:10:12): a copy of its READY ONCE REVISED #1464 on the plan at
+      6e96508. MEDIUM 1: my D rates counted every session row - compactions and a finish's empty /clear sessions -
+      SLIP: a count of rows taken for a count of events, its kinds not read (COUNT, DON'T CHOOSE BY EXAMPLE; THE
+      FILTER THAT HIDES the other way). Recount: starts by source compact 215, startup 117, clear 106, resume 7; ends
+      prompt_input_exit without words 109. Its figures taken: about 16 a day, second sessions about 2.8. Board #115
+      (the builder's, unanswered) carries my 42 and 7. LOW 1 (corner readers by role) and LOW 2 (the address at
+      start: board_hook runs at UserPromptSubmit and PostToolUse too, read in .claude/settings.json) taken.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

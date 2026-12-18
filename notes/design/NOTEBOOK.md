@@ -595,7 +595,9 @@ At start read section 1 alone; the rest by section, on demand.
   address by `address_of`, readable at SessionStart measured, unknown never the role's. C: (b) its own corner
   (session-addresses' condition 4), and a second session's finish messages its waiters. D: `board.py sessions`, a
   read of every session; a message only for a second session's start and end (about 7 a day of about 42 on the
-  first project's Board), the narrowing put to the reviewer if it is one. Conditions 1-4.
+  first project's Board), the narrowing put to the reviewer if it is one. Conditions 1-4. Since #1465: the rates
+  counted compactions (215) and a finish's empty /clear sessions; real starts and stops are about 16 a day, second
+  sessions about 2.8 (the verifier's sources.py). Board #115 carries my old 42 and 7. Conditions 2 and 3 widened.
 
 ## 3. The reviewer's decisions on its advice
 

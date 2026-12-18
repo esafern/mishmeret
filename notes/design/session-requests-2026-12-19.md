@@ -76,7 +76,8 @@ first session nothing changes: the watch starts it for the open message the wait
   seen).
 - WHO IS WOKEN, AND HOW OFTEN. The reviewer's word is every session. The first project's Board holds 676 start and
   end rows over the 16 days from 12-01 to 12-18: about 42 a day, and 124 on 12-16. Of them, 109 are second sessions'
-  (79 start, 30 end): about 7 a day.
+  (79 start, 30 end): about 7 a day. (WRONG: those rows count compactions and empty /clear sessions. The real rates
+  are about 16 and about 2.8 a day; see "Since".)
   - A Board message for each would be about 42 done marks a day, plus a start of an on-call operator for each.
   - A background `sessions --next` (the plan's (a)) wakes the operator as often. It is a second way into a session,
     beside the ring (A WAKE IS A MESSAGE). It runs only while the operator runs, and its notice under pi is not
@@ -93,6 +94,29 @@ event, time and id. The hook that writes a second session's start or end row wri
 the operator. The plan states the reviewer's scope ("every session"), the rates above, and what it pushes and what it
 only lists. It does not reinterpret: if pushing only second sessions narrows the reviewer's word, the plan puts that
 to the reviewer as a decision, with the rates and the three ways weighed (A QUESTION THE REVIEWER CAN DECIDE).
+
+## Since: the verifier's review (#1465, READY ONCE REVISED at 6e96508), read after the above
+
+mishmeret-verifier's #1465 (01:10:12) copies #1464 (notes/reviews/session-requests-2026-12-19.md). Three findings
+touch this answer, and I take all three.
+
+- MEDIUM 1: MY D RATES WERE WRONG. I counted every session row. The 444 start rows hold 215 compactions (source
+  `compact`) and 106 starts made by a finish's /clear (source `clear`). Those leave an empty session that /exit ends:
+  109 end rows with reason `prompt_input_exit` and no words. `session_rows` already drops them. My recount on the
+  first project's Board gives starts by source: compact 215, startup 117, clear 106, resume 7. The verifier's
+  sources.py takes a start from startup or resume and an end with words: 254 rows, about 16 a day, 44 of them a
+  second session's, about 2.8 a day. I take its figures; my recount agrees on the starts (124). So pushing every
+  session costs about 16 messages a day, not 42, and second sessions about 3, not 7. The gap between Board #115's
+  options is smaller than I said. I still recommend A: the watch's own starts and stops ask nothing of the
+  operator. B now costs much less than #115 says. #115 carries my old figures (42 and 7) and is unanswered.
+- LOW 1: condition 3 is wider than I wrote. Every reader of a session's own corner reads it by the caller's role:
+  `corner_reminder` (board.py:230, run by send, done, wait and land.py:1143) and statusline.py:58. Condition 3 gains:
+  each reads the corner by the caller's address (`own_address`, condition 1), the one reader.
+- LOW 2: #115's A needs the second session known when it starts, and my condition 2 left that to the build. It is a
+  question of when, not whether. board_hook.py runs at SessionStart, UserPromptSubmit and PostToolUse
+  (.claude/settings.json). So the start message can be written once, at the first of those where the address reads.
+  Condition 2 gains: where SessionStart cannot read it, the message waits for the first hook that can, and is
+  written once.
 
 ## What risk remains
 
