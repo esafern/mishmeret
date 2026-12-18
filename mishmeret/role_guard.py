@@ -2343,9 +2343,10 @@ def _py_values(node, given, depth=0):
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return [(node.value, True)]
     if isinstance(node, ast.Name):
-        out = []
-        for v in given.get(node.id, ()):
-            out += _py_values(v, given, depth + 1) or []
+        values = given.get(node.id, ())
+        out = [v for x in values if x is not None for v in (_py_values(x, given, depth + 1) or [])]
+        if None in values:      # also stored by a loop, `+=`, a parameter: its assignments are readable starts alone
+            out = [(t, False) for t, _ in out]
         return out or None
     if isinstance(node, ast.JoinedStr):
         return _py_concat([p if isinstance(p, ast.Constant) else p.value for p in node.values], given, depth)
@@ -2399,10 +2400,14 @@ def _py_write_starts(text):
     tree = _py_parse(text)
     if tree is None:
         return []
-    given = {}                          # a loop's, an augmented or an unpacked store gives no value: unread
+    given, plain = {}, set()
     for n in ast.walk(tree):
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             given.setdefault(n.targets[0].id, []).append(n.value)
+            plain.add(id(n.targets[0]))
+    for n in ast.walk(tree):            # a loop's, `+=`'s or an unpacked store: a value it cannot read (a parameter is
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and id(n) not in plain:     # its function's own)
+            given.setdefault(n.id, []).append(None)
     return [v for node in _py_write_nodes(tree) for v in (_py_values(node, given) or [])]
 
 

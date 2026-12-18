@@ -37,6 +37,28 @@ old config.py refuses; scripts and decision files in the session's scratch, 1b/r
     practice of its own; the reading stays ungated. The first project meets it at its pin move: 858 refusals' worth
     of rewrites go through the Edit tool, as the 6,608 already must.
 
+THE ROUND ON THE VERIFIER'S #1448 (READY TO LAND at 5384a19; LOW 1, NOTES 1-3, NIT 1, none blocking):
+
+- NOTE 1, fixed: a name also stored by a loop, `+=` or an unpacking is read by its assignments as readable starts
+  alone, never whole - `p = "README.md"; p += ".bak"; open(p, "w")` was refused as README.md's edit. So the in-place
+  rule (every project) lets it through, as main did; under the part its start's folder judges it.
+  - A first fix marked a function's parameter too; rule 45 on the first project then showed 35 newly LET THROUGH -
+    `def edit(p, pairs): ...open(p, "w")` beside a top-level `p = FILE`, real rewrites main refuses. A parameter is
+    its function's own: unmarked, and a test pins it (t26).
+  - Rule 45 on the final code: Mishmeret's record unchanged (8; 41 and 6, the same decisions). The first project's,
+    as each role, the commands whose decision differed among the three runs (893) judged again by main and the final
+    guard: 843 newly refused, 0 let through, 0 faults - the 858 less 15, each a loop or `+=` shape, record index
+    93145 (reviewers.json, only read) among them. As girsa-builder and girsa-operator not run again (619 and 827
+    before the fix).
+  - Tests: three mixed shapes, let through with the part absent and judged by their folder under it; the parameter
+    case refused. Rows t24-t26; the file's 29 rows all RED.
+- NOTE 3, NOT fixed in this round: a12-gaps' a2 (bash's double quotes unescaped in shell_arg) stays GREEN. Probed: the
+  outer command's own reader reads through the double quotes (`\"README.md\"` and `READ\\ME.md` both resolve there
+  with a2's line taken out), so for the write rules the unescape changes no decision; whether another rule reading
+  `bash -c` needs it is an older piece's question (A12). An open item, the drill's.
+- LOW 1, NOTE 2, NIT 1: the plan's text (Files: the key with the own pin's move, never before; the briefs' Write-tool
+  line owed by #1389 item 1; the measure paragraph).
+
 R50 (the verifier's NOTE 5; the review skill's: a config key added): main's config.py at 325fd6b loading a config with
 the part stops - "guard: unknown tracked_writes" - and the build's loads it. Hooks and land.py run from the commit
 the config pins, so the key goes into Mishmeret's config in the same commit as the pin's move past this landing,
@@ -154,9 +176,10 @@ files, `$S/build/` with S set in an earlier command, `$2` in a heredoc's body - 
 them.
 
 The measure (condition 3): rule 45, main's guard against the build's, on both records by the role that ran each
-command - Mishmeret's with the part and its list (a config copy), every newly refused command read; the first
-project's with the part absent, expecting 0 changed. And R50 (NOTE 5): a landing from a worktree branched before the
-config key, on a copy.
+command - Mishmeret's with the part and its list (a copy of the guard with it written in), every newly refused
+command read; the first project's with the part absent, every change listed and read (condition 5 put the reader in
+every project, so 0 was no longer the expectation - the verifier's NIT 1, #1448). And R50 (NOTE 5): a landing from
+a worktree branched before the config key, on a copy.
 
 ## Files
 
@@ -171,8 +194,12 @@ config key, on a copy.
 - notes/tracked-writes/mutations.json, 26 rows, all RED, and the drill's manifest (`--because "Board #80 A"`).
   notes/a12-gaps/mutations.json: a7, a12, a23 rewritten to the new code (RED); a8 ("a name bound twice read as
   once") deleted - condition 5 reads a name bound twice on purpose, and t18 pins every value read.
-- README.md, docs/REFERENCE.md; the briefs' line on the Write tool is already there (#104).
-- At the landing, to the operator (REQUEST): Mishmeret's config part with its list.
+- README.md, docs/REFERENCE.md. The briefs' line on the Write tool is NOT there yet: on main the four briefs name
+  the Edit tool alone; that line is #1389's item 1, the operator's, owed (the verifier's NOTE 2, #1448).
+- To the operator (REQUEST), after the landing: Mishmeret's own pin moved to a commit holding 71995d6, and the config
+  part with its list IN THAT SAME COMMIT, never before - the own pin f7c1d49 and the pending move's e31e0af both
+  refuse the key ("guard: unknown tracked_writes"), so the key ahead of the pin fails every hook closed (the
+  verifier's LOW 1, #1448). R50's landing rehearsal is owed at that move, on a copy.
 
 ## Questions (for mishmeret-architect, before the plan's design) - answered, #1435
 

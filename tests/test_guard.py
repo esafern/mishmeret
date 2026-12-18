@@ -3646,14 +3646,24 @@ def test_a_tracked_text_file_is_changed_by_the_file_tools_under_the_part(tmp_pat
              py("from pathlib import Path\n(Path('notes') / 'PLAN-X.md').write_text('b')"),
              py("import os\nopen(os.path.join('notes', 'PLAN-X.md'), 'w')"), py("open(f'notes/{\"PLAN-X\"}.md', 'w')"),
              py("from pathlib import Path\n(Path('notes') / 'PLAN-X.md').expanduser().write_text('b')"),
-             py("for p in []:\n    pass\np = 'README.md'\nopen(p, 'w')"),
              py(f"p = 'notes/PLAN-X.md'\nopen(p, 'a')\np = '{scratch}/x.txt'\nopen(p, 'w')"),   # each value read
              py("import os\nopen(os.path.expanduser('~/tree/README.md'), 'w')"),     # ~ as HOME, below
-             py("from pathlib import Path\nPath('~/tree/' + 'README.md').expanduser().write_text('b')")]
+             py("from pathlib import Path\nPath('~/tree/' + 'README.md').expanduser().write_text('b')"),
+             # a parameter is its function's own: `def edit(p, ...)` beside `p = FILE` stays read (35 on the first
+             # project's record, refused by main, had been let through by a first fix of NOTE 1)
+             py("def edit(p, pairs):\n    open(p, 'w')\np = 'README.md'\nedit(p, [])")]
     monkeypatch.setenv("HOME", str(tmp_path))
     for command in whole:
         assert "[in-place]" in (judge(command) or ""), command
         assert "[in-place]" in (judge(command, listed=None) or ""), command
+    # a name also stored by `+=`, a loop or a parameter is never read whole - its assignments are readable starts
+    # (the verifier's NOTE 1, #1448: `p += ".bak"` had been refused as README.md's edit)
+    mixed = [py("p = 'README.md'\np += '.bak'\nopen(p, 'w')"),
+             py("p = 'README.md'\nfor p in ['out1.txt']:\n    open(p, 'w')"),
+             py("for p in []:\n    pass\np = 'README.md'\nopen(p, 'w')")]
+    for command in mixed:
+        assert judge(command, listed=None) is None, command
+        assert "cannot read whole" in (judge(command) or ""), command
     assert "README.md, a text file git tracks" in judge("echo b > README.md")
     let_through = ["echo b > loose.md", "echo b > notes/new.md", f"cp {scratch}/x.txt notes/new-plan.md",
                    f"cp {scratch}/new.png docs/board.png", "python3 count.py > notes/m/count.out",

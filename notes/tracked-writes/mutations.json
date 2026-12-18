@@ -24,5 +24,8 @@
   ["t20 a readable start is marked unread where it stops", " + \"$unread\"", ""],
   ["t21 a tracked text file in a guarded tree is refused", "if guarded(os.path.dirname(p)) and _text_tracked", "if False and _text_tracked"],
   ["t22 expanduser(...) expands ~", "os.path.expanduser(t) if name == \"expanduser\" else t", "t"],
-  ["t23 .expanduser() expands ~", "[(os.path.expanduser(t), c) for t, c in vs]", "vs"]
+  ["t23 .expanduser() expands ~", "[(os.path.expanduser(t), c) for t, c in vs]", "vs"],
+  ["t24 a name also stored otherwise is a readable start alone", "        if None in values:", "        if False:"],
+  ["t25 a loop's, +='s or an unpacked store is marked", "isinstance(n.ctx, ast.Store) and id(n) not in plain:", "isinstance(n.ctx, ast.Store) and False:"],
+  ["t26 a parameter is not marked", "for n in ast.walk(tree):            # a loop's, `+=`'s or an unpacked store", "for n in [*ast.walk(tree), *(ast.Name(a.arg, ast.Store()) for a in ast.walk(tree) if isinstance(a, ast.arg))]:            # a loop's, `+=`'s or an unpacked store"]
 ]

@@ -218,8 +218,9 @@ which the guard and the file's own checks see. So is an interpreter's inline wri
 perl, ruby or node fed `-c`/`-e` or a heredoc, whose text opens such a file for writing - `open(p, 'w')` and its
 modes, `Path(p).write_text`, perl's `open` with `>`, ruby's `File.write`, node's `writeFileSync` - with `p` a literal
 or a name bound once to one; Python's `p` read whole, too, from each value a name is given and an f-string, `+`, `/`
-or `os.path.join` of such (rule reach 1b's reader, every project's). A scratch file, or one git does not track, is
-not refused; a name the guard cannot read whole (xargs, a `while read` loop, `$(...)`) is judged by the folder its
+or `os.path.join` of such (rule reach 1b's reader, every project's) - a name also stored by a loop, `+=` or an
+unpacking never whole (a function's parameter is its own). A scratch file, or one git does not track, is not
+refused; a name the guard cannot read whole (xargs, a `while read` loop, `$(...)`) is judged by the folder its
 readable start names, and `bash -c "..."`'s argument is read as a command. A command's words are shell words: a
 subshell's `)` or a backquote ends them, and a quoted script runs over its newlines to the file after it. Not read: a
 whole-file write (a redirect, tee, cp, `cat >`), find's -exec, a script file's own write, a path built from what it
