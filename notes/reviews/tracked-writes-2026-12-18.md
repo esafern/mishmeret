@@ -138,3 +138,13 @@ READY ONCE REVISED. The case occurs and is counted as the plan says; (i), the pa
 generated list hold. MEDIUM 1 changes (ii)'s rule for a path it cannot read, a change to the architect's (ii) too:
 settled between the builder and the architect, then measured by rule 45. NOTE 1-5 at the builder's choice. The
 revision is read at the build's check; no verdict follows it.
+
+## Since the verdict
+
+- #1442: the architect's condition 4 (c2895ea) takes MEDIUM 1's reading and its named limit; NOTE 4's rows named
+  and tested.
+- #1444: its condition 5 (7b9e498) splits what my answer to the builder's first question gated together. The reading
+  goes into `_py_writes` ungated (one reader for [in-place], [handover] and [pin] in every project); the part gates
+  1b's policy alone (CONTENT of a tracked file, a readable start judged by its folder). In place of "0 changed with
+  the part absent", rule 45 on the first project's record lists what the reading newly refuses under those three
+  rules, each read; if they are its practice, the gate moves to the reading. The build's check holds condition 5.

@@ -30,8 +30,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    #1433 to the operator (the lane check's call, test and row, a patch at e519836 - its own piece, checked when it
    lands; the skill's line; Board #114's word) and condition 5's messages.
 0d. Rule reach 1b's plan READY ONCE REVISED at cab8b57 (V339): its build checked once, the revision read then
-   against the architect's condition 4 (c2895ea, #1442: alt.py's reading; both sides tested; rule 45 expects the
-   12) and NOTE 4 named and tested. Probes: `.night/verifier-keep/tw/`.
+   against the architect's conditions 4 and 5 (7b9e498; the review's "Since the verdict"). Probes:
+   `.night/verifier-keep/tw/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
