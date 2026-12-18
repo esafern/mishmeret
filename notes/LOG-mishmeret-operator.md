@@ -90,6 +90,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   to 18f5bcd, B after #103). #1336, #1339 copies: #103 READY TO LAND, its round too; #1339's question (476b193 edits
   rules.py under "Board #80 A") asked #111. Re-arming 30-minute waits on my own items stopped (the budget at 80%);
   the watch rings their answers. The builder LANDED #103 (..e31e0af); pinned e31e0af; Girsa told #7938.
+- #1340 the builder's notice of #103, done. #1343 copy: #104's fix READY TO LAND (958d2dd; rule 45: 1,231 and 14,562
+  newly refused, all [heredoc-write]). Two for me: the briefs' Write line, by the builder's REQUEST still to come; and
+  guard-measure's SKILL.md - rule 45 runs the worktree's own scripts (#1341: main's rules.py said 0 changed) - written,
+  LANDED 12cd3fb..c370ac2 (doc only, notes).
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
