@@ -131,6 +131,25 @@ Asked as Board #114.
 - At the landing, to the operator (REQUEST): the lane check's call, its test in tests/test_own_project.py and its
   mutation row, and the Mishmeret skill's line, each with its text; the refusal word by Board #114.
 
+## The build
+
+- size_report.py: `LIVE`, the one pattern (hist.py's, unchanged), `live_values(line)`, `LIVE_ADVICE`, and the LIVE
+  VALUE row after the size lines, never in `over`. Run on this branch's state files it lists 7 standing lines (mine
+  rewritten; the architect's line 42 still there, rewritten on main after the branch began).
+- board.py: `facts(mine=None)` (the root `config.main_clone(HERE)`), `facts_report(rows)`, `board_pid(port)`, the
+  `facts [--json]` verb in READS, its usage line. Run live: Mishmeret, Norm (its Board not running) and Girsa, each
+  tree's pin grouped by commit, in the time of the prototype.
+- Tests: tests/test_reports.py, `test_a_value_stated_as_now_is_found_and_history_is_not` (16 stated forms, the five
+  history forms among them; 10 left) and
+  `test_the_size_report_lists_each_live_value_in_a_state_file_and_fails_no_check`;
+  tests/test_board.py, `test_the_facts_are_each_projects_pins_heads_and_board_pid_read_now` (placeholder trees: the
+  `.pins` worktree, a worktree pinning nothing, another clone of Mishmeret, a broken config, a config outside git, a
+  project's worktree met first, a stub lsof answering a listener alone, no lsof).
+- notes/live-facts/mutations.json: 34 rows, l1-l19 (size_report.py) and f1-f15 (board.py), all RED (mutate.py,
+  `-- tests/test_board.py tests/test_reports.py -k "facts or writes_to_the_board_only_as_itself or value_stated or
+  size_report" -q -x`); the drill's manifest entry.
+- The shipped status-report skill names `board.py facts`; README and docs/REFERENCE.md, "LIVE VALUES READ, NOT KEPT".
+
 ## The review
 
 mishmeret-verifier's #1425 (notes/reviews/live-facts-2026-12-18.md): READY ONCE REVISED at 4ca4ce3, the revision read

@@ -3131,3 +3131,83 @@ def test_the_board_and_a_sessions_history_page_are_titled_by_the_projects_nickna
         target = "example-history" if shown == "Example" else "example-long-project-name-history"
         assert f'target="{target}"' in page, shown
         assert f"<title>{shown} history - ex-builder</title>" in bs.history_page("ex-builder", "placeholder"), shown
+
+
+def test_the_facts_are_each_projects_pins_heads_and_board_pid_read_now(tmp_path, monkeypatch, capsys):
+    """Rule reach 2 (notes/PLAN-LIVE-FACTS.md): `board.py facts` reads what a state file must not hold - each tree's
+    pin, main, origin/main, the Board's pid. Placeholder trees beside a placeholder checkout: Mishmeret's own row first
+    (its `.pins/` worktree left out), a project found by its config (its worktree's other pin listed; its name, Board
+    and origin/main from its main clone, not the worktree the folder order meets first), a project whose Board is not
+    running, and a tree pinning nothing, a broken config and a config outside git, each left out."""
+    import importlib.util
+    import subprocess
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    work = tmp_path / "work"
+
+    def repo(name, rel, cfg):
+        tree = work / name
+        (tree / os.path.dirname(rel)).mkdir(parents=True)
+        (tree / rel).write_text(json.dumps(cfg), encoding="utf-8")
+        g = lambda *a: subprocess.run(["git", "-C", str(tree), *a], check=True, capture_output=True, text=True)
+        g("init", "-q", "-b", "main")
+        g("add", rel)
+        g("-c", "user.name=ex", "-c", "user.email=ex@example.org", "commit", "-qm", "x")
+        return tree, g
+
+    mine, g = repo("mish", ".claude/mishmeret.json", {"project": "Mish", "mishmeret_commit": "a" * 40})
+    (mine / "mishmeret").mkdir()
+    g("worktree", "add", "-q", "--detach", str(mine / ".pins" / ("a" * 40)))
+    g("worktree", "add", "-q", "-b", "b1", str(work / "mish-builder"))
+    proj, g = repo("proj", ".mishmeret/config.json",
+                   {"project": "Proj", "nickname": "P", "mishmeret_commit": "b" * 40, "board_port": 8462})
+    g("update-ref", "refs/remotes/origin/main", "HEAD")
+    g("worktree", "add", "-q", "-b", "ui", str(work / "proj-ui"))      # "proj-ui/" sorts before "proj/"
+    (work / "proj-ui" / ".mishmeret" / "config.json").write_text(json.dumps(
+        {"project": "Wrong", "mishmeret_commit": "c" * 40, "board_port": 9999}), encoding="utf-8")
+    idle, g = repo("idle", ".mishmeret/config.json",
+                   {"project": "Idle", "mishmeret_commit": "d" * 40, "board_port": 8463})
+    g("worktree", "add", "-q", "-b", "x", str(work / "idle-x"))
+    (work / "idle-x" / ".mishmeret" / "config.json").unlink()          # a worktree that pins nothing
+    clone, _ = repo("mish-clone", ".claude/mishmeret.json", {"project": "Mish", "mishmeret_commit": "f" * 40})
+    (clone / "mishmeret").mkdir()                                       # another clone of Mishmeret: not a project
+    repo("plain", "README", {})
+    repo("broken", ".mishmeret/config.json", {})
+    (work / "broken" / ".mishmeret" / "config.json").write_text("{not json", encoding="utf-8")
+    (work / "loose" / ".mishmeret").mkdir(parents=True)
+    (work / "loose" / ".mishmeret" / "config.json").write_text(json.dumps({"mishmeret_commit": "e" * 40}),
+                                                               encoding="utf-8")
+    stubs = tmp_path / "bin"
+    stubs.mkdir()
+    (stubs / "lsof").write_text('#!/bin/sh\ncase "$*" in *"-iTCP:8462 -sTCP:LISTEN "*) echo 4242 ;; esac\n',
+                                encoding="utf-8")
+    (stubs / "lsof").chmod(0o755)
+    with_stub = str(stubs) + os.pathsep + os.environ["PATH"]
+    monkeypatch.setenv("PATH", with_stub)
+
+    rows = bd.facts(str(mine))
+    head = lambda tree: subprocess.run(["git", "-C", str(tree), "rev-parse", "main"], capture_output=True,
+                                       text=True).stdout.strip()[:7]
+    assert [r["project"] for r in rows] == ["Mish", "Idle", "P"], rows
+    m, idle, p = rows
+    assert m["pins"] == {"a" * 7: [str(mine), str(work / "mish-builder")]}, "the .pins worktree left out"
+    assert (m["main"], m["origin/main"], m["board_port"], m["board_pid"]) == (head(mine), None, None, None), m
+    assert p["pins"] == {"b" * 7: [str(proj)], "c" * 7: [str(work / "proj-ui")]}, p
+    assert (p["config"], p["board_port"], p["board_pid"]) == (str(proj / ".mishmeret" / "config.json"), 8462,
+                                                              ["4242"]), p
+    assert p["main"] == p["origin/main"] == head(proj) and p["shim"] is None and not p["unreadable"], p
+    assert (idle["board_port"], idle["board_pid"], idle["pins"]) == (8463, [], {"d" * 7: [str(work / "idle")]}), idle
+    text = "\n".join(bd.facts_report(rows))
+    assert "  Board 8462: pid 4242" in text and "  Board 8463: not running" in text and "  no Board" in text, text
+    assert f"  pin {'c' * 7}: 1 tree ({work / 'proj-ui'})" in text and "origin/main none (the last fetch's)" in text
+    monkeypatch.setenv("PATH", str(tmp_path / "nothing"))        # no lsof (and no git): said, never a crash
+    assert bd.board_pid(8462) is None
+    home = os.path.expanduser("~")
+    shown = bd.facts_report([dict(m, config=os.path.join(home, "x", "c.json"), board_port=8461, board_pid=None)])
+    assert shown[0].startswith("Mish  ~/x/c.json; shim none"), shown
+    assert shown[2] == "  Board 8461: pid unknown (lsof did not run)", shown
+    monkeypatch.setattr(bd.config, "main_clone", lambda here: str(mine) if here == bd.HERE else None)
+    monkeypatch.setenv("PATH", with_stub)
+    assert bd.main(["facts", "--json"]) == 0 and [r["project"] for r in json.loads(capsys.readouterr().out)] == \
+        ["Mish", "Idle", "P"], "the verb roots at the checkout this board.py belongs to"

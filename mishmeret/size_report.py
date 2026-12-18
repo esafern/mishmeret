@@ -32,6 +32,23 @@ ITEM = re.compile(_SIZES["item_pattern"])
 STATE_GLOB, STATE_LIMIT = _SIZES["state_files"], _SIZES["state_limit"]
 STATE_HOME = _SIZES["state_home"]
 
+# A VALUE THAT MOVES WITHOUT THE STATE FILE KNOWING - a pin, a head, a pid - stated as now (notes/PLAN-LIVE-FACTS.md,
+# Design 3; measured by notes/live-facts/hist.py). One pattern, two callers: the LIVE VALUE row below, and Mishmeret's
+# lane check on a commit's added state lines. No port: a setting with a home (the architect's C).
+LIVE = re.compile(r"""(?ix)
+    (?<![(-])(?<!since\sthe\s)\b(?:own\s+)?pin(?:s|ned)?:?\s+(?:is\s+|at\s+)?(?:Mishmeret\s+)?[0-9a-f]{7,40}\b
+  | \borigin[\s/]main\s+(?:is\s+|at\s+)?[0-9a-f]{7,40}\b
+  | \b(?:head|main)\s+(?:is|at)\s+[0-9a-f]{7,40}\b
+  | \bpid\s*[0-9]{2,}\b(?![^.;]{0,3}stopped)
+""")
+_URL = re.compile(r"https?://\S+")     # a Board link names its port and path by rule: never a stated value
+LIVE_ADVICE = "the value goes in the log with its time; the state names the read: board.py facts"
+
+
+def live_values(line):
+    """Each value `line` states as now - a pin, a head or a pid - in order; [] for none."""
+    return [m.group(0) for m in LIVE.finditer(_URL.sub(" ", line))]
+
 
 def open_items(path):
     """[(id, bytes)] of the items in the open status file's first section (it opens with "## Open items"); an item
@@ -53,12 +70,13 @@ def open_items(path):
 
 
 def report(repo=REPO):
-    """(lines, over): one line per file or item at WARN of its limit or above; the names over the limit."""
+    """(lines, over): one line per file or item at WARN of its limit or above, then one LIVE VALUE line per state line
+    that states a value as now (live_values); the names over the limit."""
     lines, over = [], []
     rows = [(p, os.path.getsize(os.path.join(repo, p)), lim, home) for p, (lim, home) in FILES.items()
             if os.path.exists(os.path.join(repo, p))]
-    rows += [(os.path.relpath(p, repo), os.path.getsize(p), STATE_LIMIT, STATE_HOME)
-             for p in sorted(glob.glob(os.path.join(repo, STATE_GLOB)))]
+    states = sorted(glob.glob(os.path.join(repo, STATE_GLOB)))
+    rows += [(os.path.relpath(p, repo), os.path.getsize(p), STATE_LIMIT, STATE_HOME) for p in states]
     status_open = os.path.join(repo, STATUS_FILE)
     if os.path.exists(status_open):
         rows += [(f"status item {i}", n, ITEM_LIMIT, ITEM_HOME) for i, n in open_items(status_open)]
@@ -71,6 +89,12 @@ def report(repo=REPO):
                 over.append(name)
     if not lines:
         lines.append(f"every start-up document is under {WARN:.0%} of its limit")
+    for p in states:        # a report in every project, never in `over`: --check is each project's gate
+        with open(p, encoding="utf-8") as fh:
+            for n, line in enumerate(fh, 1):
+                if live_values(line):
+                    lines.append(f"LIVE VALUE {os.path.relpath(p, repo)}:{n}: {', '.join(live_values(line))} - "
+                                 f"{LIVE_ADVICE}")
     return lines, over
 
 

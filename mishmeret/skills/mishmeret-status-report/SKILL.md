@@ -20,8 +20,10 @@ commit the project pins. It reads records and runs read-only counts; it changes 
    `release` by its role after it); and each message for a second session (`"for": "ROLE-N"`) not marked done, while
    that session does not run (`board.py inbox --role ROLE --all` lists them).
 4. The counts, run then: main against origin (`git rev-list --count origin/main..main`, said "not fetched" unless
-   fetched in that turn); branches not merged; worktrees and whether a session runs in each; the project's
-   `mishmeret_commit` against Mishmeret's main; the suite's size from `pytest --collect-only -q`, never a grep.
+   fetched in that turn); branches not merged; worktrees and whether a session runs in each; each tree's pin,
+   main, origin/main and the Board's pid from `board.py facts` (every project pinning Mishmeret, read now), the pins
+   against Mishmeret's main; the suite's size from `pytest --collect-only -q`, never a grep. A state file's pin, head
+   or pid is not a count: it is stale by the time it is read (notes/PLAN-LIVE-FACTS.md in Mishmeret).
 
 **The report, the reviewer's questions first:**
 1. Each piece in flight: how much is left to land it - plan, review, build, check, merge, push - each by its record.

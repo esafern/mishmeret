@@ -168,6 +168,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   R<n>, a head of the role's brief, or `none`), the role that missed, who caught it and the miss's moment. The corner
   says "1 missed today" beside its refusals; `board.py misses` counts them by rule, role, model and catcher, each
   with its session's model and compactions before it.
+- **Live values read, not kept** (notes/PLAN-LIVE-FACTS.md): a pin, a head or a pid in a state file goes stale
+  without the file knowing. `board.py facts` reads them now - each project pinning Mishmeret, each tree's pin, main,
+  origin/main and the Board's pid - and the size report lists each state line that states one, a LIVE VALUE line.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days

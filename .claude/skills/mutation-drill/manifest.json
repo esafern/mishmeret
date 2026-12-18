@@ -1034,5 +1034,14 @@
    "mishmeret/config.py": ["tests/test_board.py", "tests/test_guard.py", "-k", "miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted"]
   },
   "how": "recorded: notes/PLAN-MISS-ROWS.md's run (-- tests/test_board.py tests/test_guard.py -q -x -k \"miss or only_as_itself or rule_list or cites_resolves or refusals_are_counted\")"
+ },
+ {
+  "file": "notes/live-facts/mutations.json",
+  "default": "mishmeret/size_report.py",
+  "selection": {
+   "mishmeret/size_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k", "facts or writes_to_the_board_only_as_itself or value_stated or size_report"],
+   "mishmeret/board.py": ["tests/test_board.py", "tests/test_reports.py", "-k", "facts or writes_to_the_board_only_as_itself or value_stated or size_report"]
+  },
+  "how": "recorded: notes/PLAN-LIVE-FACTS.md's run (-- tests/test_board.py tests/test_reports.py -q -x -k \"facts or writes_to_the_board_only_as_itself or value_stated or size_report\")"
  }
 ]

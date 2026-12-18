@@ -54,9 +54,12 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # default), --at its moment (a commit, #N, an ISO time; required of another),
                                        # --rule a lesson's NAME, R<n>, 'BRIEF <HEAD>' of its brief, or none
     python3 board.py misses [--days N] # the misses by rule, role, model and catcher, each with its compactions
+    python3 board.py facts [--json]    # each project's pins by tree, main, origin/main and Board pid, read now: a
+                                       # state file names this read, never its values (notes/PLAN-LIVE-FACTS.md)
 Needs only Python's standard library."""
 import argparse
 import fcntl
+import glob
 import json
 import os
 import re
@@ -1465,13 +1468,113 @@ def prune_sessions(now=None):
     return gone
 
 
+# EACH PROJECT'S LIVE VALUES, READ NOW (rule reach 2, notes/PLAN-LIVE-FACTS.md): a pin, a head or a pid copied from a
+# state file goes stale without the file knowing (#980), so a state names this read, never its value. One list of
+# projects, found as the status-report skill finds them: every tree beside this checkout whose config names a
+# `mishmeret_commit`, grouped by git dir - never the config's `projects`, never a `~/work` literal.
+FACT_CONFIGS = (os.path.join(".mishmeret", "config.json"), os.path.join(".claude", "mishmeret.json"))
+FACT_SHIMS = (os.path.join(".mishmeret", "mishmeret_shim.py"), os.path.join(".claude", "mishmeret_shim.py"))
+
+
+def _git_out(tree, *args):
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", tree, *args], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def _fact_config(tree):
+    """(its config's path, the config) - (None, {}) where the tree has none; the config None where it is not JSON."""
+    path = next((os.path.join(tree, p) for p in FACT_CONFIGS if os.path.isfile(os.path.join(tree, p))), None)
+    if not path:
+        return None, {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return path, json.load(fh)
+    except (OSError, ValueError):
+        return path, None
+
+
+def board_pid(port):
+    """The pids listening on `port` ([] for none), by lsof; None where lsof cannot run."""
+    import subprocess
+    try:
+        r = subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"], capture_output=True, text=True,
+                           timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.split()
+
+
+def _fact_row(name, tree, path, cfg):
+    pins = {}
+    listing = _git_out(tree, "worktree", "list", "--porcelain") or ""
+    for wt in sorted(l[len("worktree "):] for l in listing.splitlines() if l.startswith("worktree ")):
+        if os.sep + ".pins" + os.sep in wt + os.sep:
+            continue        # Mishmeret's pinned commits, the code the hooks run: not a project's tree
+        wt_cfg = _fact_config(wt)[1] or {}
+        if wt_cfg.get("mishmeret_commit"):
+            pins.setdefault(wt_cfg["mishmeret_commit"][:7], []).append(wt)
+    port = (cfg or {}).get("board_port")
+    return {"project": name, "tree": tree, "config": path, "unreadable": cfg is None,
+            "shim": next((p for p in FACT_SHIMS if os.path.isfile(os.path.join(tree, p))), None),
+            "main": (_git_out(tree, "rev-parse", "main") or "")[:7] or None,
+            "origin/main": (_git_out(tree, "rev-parse", "origin/main") or "")[:7] or None,
+            "pins": pins, "board_port": port, "board_pid": board_pid(port) if port else None}
+
+
+def facts(mine=None):
+    """[a row per project]: Mishmeret's own (this checkout: config.main_clone of this file's folder, a pin being a
+    worktree of the checkout the shim chose), then each project pinning Mishmeret beside it."""
+    mine = mine or config.main_clone(HERE)
+    path, cfg = _fact_config(mine)
+    rows = [_fact_row((cfg or {}).get("project", os.path.basename(mine)), mine, path, cfg)]
+    seen = {_git_out(mine, "rev-parse", "--path-format=absolute", "--git-common-dir")}
+    for tree in sorted(glob.glob(os.path.join(os.path.dirname(mine), "*", ""))):
+        path, cfg = _fact_config(tree)
+        if not (cfg or {}).get("mishmeret_commit") or os.path.isdir(os.path.join(tree, "mishmeret")):
+            continue        # pins nothing, or a Mishmeret tree of its own
+        gd = _git_out(tree, "rev-parse", "--path-format=absolute", "--git-common-dir")
+        if not gd or gd in seen:
+            continue
+        seen.add(gd)
+        main_tree = os.path.dirname(gd)     # the project's config as its main clone holds it, not a worktree's
+        path, cfg = _fact_config(main_tree)
+        rows.append(_fact_row((cfg or {}).get("nickname") or (cfg or {}).get("project") or os.path.basename(main_tree),
+                              main_tree, path, cfg))
+    return rows
+
+
+def facts_report(rows):
+    """`board.py facts`'s lines: a block per project, its home folder written `~`."""
+    home = os.path.expanduser("~")
+    short = lambda p: ("~" + p[len(home):]) if p and (p == home or p.startswith(home + os.sep)) else p
+    out = []
+    for r in rows:
+        out.append(f"{r['project']}  {short(r['config']) or 'no config'}{' (NOT READABLE)' * r['unreadable']}; "
+                   f"shim {r['shim'] or 'none'}")
+        out.append(f"  main {r['main'] or 'none'}, origin/main {r['origin/main'] or 'none'} (the last fetch's)")
+        pid = r["board_pid"]
+        if not r["board_port"]:
+            out.append("  no Board")
+        elif pid is None:
+            out.append(f"  Board {r['board_port']}: pid unknown (lsof did not run)")
+        else:
+            out.append(f"  Board {r['board_port']}: " + (f"pid {', '.join(pid)}" if pid else "not running"))
+        out += [f"  pin {sha}: {len(trees)} tree{'s' * (len(trees) != 1)} ({', '.join(short(t) for t in trees)})"
+                for sha, trees in r["pins"].items()] or ["  no tree pins"]
+    return out
+
+
 # EVERY COMMAND, CLASSED (notes/PLAN-AUDIT-FIXES.md, item 3; girsa-verifier: WRITE THE ENUMERATION DOWN): those that
 # write as `--role`, which a role's session runs only as itself; the reads; and those with no `--role`. A test fails on
 # a command in none of the three. The check stops a mistaken `--role`, not a chosen one: `env -u CLAUDE_CODE_AGENT`
 # passes the role guard.
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started",
            "ring", "miss")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses", "facts")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1604,6 +1707,8 @@ def parser():
     mi.add_argument("--text-file", required=True)
     ms = sub.add_parser("misses", help="the miss rows by rule, role, model and catcher, each with its compactions")
     ms.add_argument("--days", type=int, default=7)
+    fa = sub.add_parser("facts", help="each project's pins, main, origin/main and Board pid, read now")
+    fa.add_argument("--json", action="store_true")
     return ap
 
 
@@ -1819,6 +1924,9 @@ def main(argv=None):
                   f"the counts: python3 {me} misses")
         elif args.cmd == "misses":
             print("\n".join(miss_report(args.days)))
+        elif args.cmd == "facts":
+            rows = facts()
+            print(json.dumps(rows, indent=1) if args.json else "\n".join(facts_report(rows)))
     except ValueError as e:
         print(f"board: {e}", file=sys.stderr)
         return 2

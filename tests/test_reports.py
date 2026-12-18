@@ -44,6 +44,65 @@ def test_the_size_report_warns_before_a_limit_and_names_where_a_whole_block_goes
     assert sr.report(str(tmp_path / "docs"))[0] == ["every start-up document is under 80% of its limit"]
 
 
+LIVE_STATED = [   # (a state line, the values live_values finds): each form of notes/PLAN-LIVE-FACTS.md, Design 3
+    ("- Girsa pins 5f8c0e4 (every tree, read 12-17 08:12)", ["pins 5f8c0e4"]),
+    ("- MISHMERET'S OWN PIN is c37e73b (5df8d57)", ["OWN PIN is c37e73b"]),
+    ("told #1195. Newest pins: 05ffece (`nickname`)", ["pins: 05ffece"]),
+    ("never before (the pinned f7c1d49 hook reads no argv", ["pinned f7c1d49"]),
+    ("4. THE PIN is Mishmeret 15a2e06 since 87145ab9d", ["PIN is Mishmeret 15a2e06"]),
+    ("on the pin at 15a2e06", ["pin at 15a2e06"]),
+    ("- origin main 499cb0d (the reviewer's word)", ["origin main 499cb0d"]),
+    ("(main b8b5d2d; origin/main at 9d2ee4f, the push waits)", ["origin/main at 9d2ee4f"]),
+    ("the branch's main is f273d05, its head at ab12cd3", ["main is f273d05", "head at ab12cd3"]),
+    ("the Board's server runs it (pid 21466, 12-14 19:30:05)", ["pid 21466"]),
+    ("WAITS ON THE REVIEWER: killing pid 47796", ["pid 47796"]),
+    # five history forms the verifier found in all 270 hits (#1425): refused, and the advice fits them
+    ("Open: --sh. LANDED+PINNED b7f87cd, 37e5567 (mutate.py)", ["PINNED b7f87cd"]),
+    ("LANDED 9678bd77..4b1de9f6 (V12); pinned 4b1de9f", ["pinned 4b1de9f"]),
+    ("pushed: origin main 9d2ee4f..7986a14", ["origin main 9d2ee4f"]),
+    ("main ahead: the own pin d525e0d", ["own pin d525e0d"]),
+    ("through the hold fix (5f8c0e4) and own pin 68f4e21", ["own pin 68f4e21"]),
+]
+LIVE_LEFT = [    # each form Design 3 leaves: history, a branch, a setting, a link
+    "whether the guard keys' builds (pinned b330abc) took 1-12",
+    "74cde7b on operator-own-pin-e31e0af (its worktree)",
+    "its messages are its own since the pin 5f8c0e4 (LANES.md)",
+    "FIRST, by patch-id: the own pin move to e31e0af, READY",
+    "The watch runs again (pid 47796 stopped on the reviewer's yes)",
+    "session (pid 80602) stopped on the reviewer's word",
+    "Worktree verifier4, port 8490; Board 8452",
+    "a Board link http://127.0.0.1:8451/pid4242 and http://example.org/main%20is%20f273d05",
+    "lanes row LANDED 18f5bcd, pinned (V #1323); branch from main ebcade2",
+    "a pid 7 of one digit; a pin 5f8c0e of six",
+]
+
+
+def test_a_value_stated_as_now_is_found_and_history_is_not():
+    """Rule reach 2 (notes/PLAN-LIVE-FACTS.md): live_values() is the one pattern the LIVE VALUE row and Mishmeret's lane
+    check call. Each form it finds, the five history forms it refuses on purpose, and each form it leaves."""
+    for line, values in LIVE_STATED:
+        assert size_report.live_values(line) == values, line
+    for line in LIVE_LEFT:
+        assert size_report.live_values(line) == [], line
+
+
+def test_the_size_report_lists_each_live_value_in_a_state_file_and_fails_no_check(tmp_path):
+    """The LIVE VALUE row: each state line stating a value as now, by file and line, with the advice; a report in every
+    project, never in `over` (`--check` is each project's gate). A value outside a state file is not read."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "STATE-ex-builder.md").write_text(
+        "# state\n- Girsa pins 5f8c0e4; origin main 499cb0d\n- since the pin 5f8c0e4\n", encoding="utf-8")
+    (tmp_path / "docs" / "STATE-ex-operator.md").write_text("- server (pid 21466)\n", encoding="utf-8")
+    (tmp_path / "docs" / "NOTES.md").write_text("- Girsa pins 5f8c0e4\n", encoding="utf-8")
+    lines, over = size_report.report(str(tmp_path))
+    live = [l for l in lines if l.startswith("LIVE VALUE")]
+    advice = size_report.LIVE_ADVICE
+    assert live == [f"LIVE VALUE docs/STATE-ex-builder.md:2: pins 5f8c0e4, origin main 499cb0d - {advice}",
+                    f"LIVE VALUE docs/STATE-ex-operator.md:1: pid 21466 - {advice}"], lines
+    assert over == [] and lines[0] == "every start-up document is under 80% of its limit", lines
+    assert "board.py facts" in size_report.LIVE_ADVICE and "log" in size_report.LIVE_ADVICE
+
+
 def test_each_reports_check_exits_1_on_what_it_finds_and_0_without_it(tmp_path, monkeypatch):
     """`--check` is what the project's gate and lane check run: exit 1 when a document is over its limit, a START READS
     line is faulty, or an agent file's effort differs from the recommendation; 0 with nothing found, and 0 without

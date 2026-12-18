@@ -355,6 +355,18 @@ the rows by rule, role, model and catcher and joins each to the session of its r
 none spanning it, "session unknown"; two, "ambiguous". A self-reported row is said so: a session that misses more may
 notice less. An escape's record stays notes/reviews/ESCAPES.md; its miss row is the count.
 
+LIVE VALUES READ, NOT KEPT (notes/PLAN-LIVE-FACTS.md; rule reach 2, Board #95 A): a value that moves without a state
+file knowing - a pin moved in another tree, a head moved by a landing, a pid changed at a restart - is read when it is
+said, never copied from a state (#980: a pin told from a state was stale). `board.py facts [--json]` reads, for this
+checkout and each project beside it whose config names a `mishmeret_commit` (grouped by git dir; the folder is the one
+holding the checkout this board.py belongs to, `config.main_clone`), each tree's pin, main and origin/main (the last
+fetch's) and the Board's pid on its `board_port` (by lsof: "not running", or "pid unknown" where lsof cannot run).
+`size_report.live_values(line)` is the one pattern of a value stated as now: `pin`, `pins`, `pinned`, `own pin` with a
+commit; `origin main` with one; `head is/at` and `main is/at` with one; `pid N` - not right after "(" or "-", not
+"since the pin", not a pid "stopped", nothing in a URL, no port (a setting with a home). The size report lists each
+state line holding one in a LIVE VALUE line, never a failure of `--check`. Mishmeret's own lane check is to call it
+on each added state line: the operator's file, asked by REQUEST at the landing; refuse or warn is Board #114.
+
 ## A ref is judged by the repository
 
 A branch or a tag belongs to the shared repository, which the main clone and every worktree read, so the guard judges a
