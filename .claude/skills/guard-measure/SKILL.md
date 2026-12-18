@@ -38,6 +38,9 @@ thought of; the record shows what sessions actually type.
    - For each project, for a non-operator role and for the operator, one process per side:
      `python3 -I decide.py <scratch>/old/mishmeret <its config> <its cmds> <role> <scratch>/r45-old-<side>.jsonl`, and
      the same for new. They are independent: run them in the background, together.
+   - Both sides run the worktree's own scripts (`<worktree>/.claude/skills/guard-measure/decide.py`), never main's: a
+     piece that adds a rule adds it to rules.py's RULES, and main's rules.py, lacking it, never asks it - the run says
+     0 changed (#104's first run, mishmeret-builder's #1341).
    - And as the role that ran each command, `each` for ROLE (extract.py records each command's role, from its
      transcript's agentSetting): a fixed role judges an operator's command as a builder's, so a rule about who may
      run what shows its true cost only this way (notes/PLAN-PROTECTED-REFS.md).
