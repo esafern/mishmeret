@@ -79,25 +79,45 @@ counted above were not read for harm: they are the habit's size, not its damage.
    judged by its readable start's folder, as EDITS' are. Its text: "`PROG` writes PATH, a text file git tracks in a
    guarded tree - change it through the Write or Edit tool; a generated file is listed in guard.tracked_writes".
    A new file is not tracked, so creating one by `cp` or `>` passes.
-4. (ii), when the part is listed: `_py_literal` reads an f-string whose every part is a literal or a name bound once
-   to one, and `os.path.join` of such parts (`S = "/scratch"; open(f"{S}/x.txt", "w")` resolves to scratch). A
-   Python write whose path it still cannot read is judged by the folder the code runs in, as the shell's unreadable
-   names are: in a guarded tree, refused. So the 63 scratch writes pass and the 14 tracked rewrites are refused (the
-   rewrap's `f"notes/BRIEF-mishmeret-{f}.md"` names a loop variable: unread, in the tree). Absent the part, the old
-   reading - so the in-place rule, which runs for every project, does not move for the first project.
-5. NO PASS FOR A PROGRAM'S OUTPUT (C): the generated paths are listed instead. Mishmeret's list, from the 19
-   generated writes, each path read: `notes/*/mutations*.json`, `notes/*/*.out`, `notes/*/*.diff`,
-   `notes/*/*.patch`, `notes/check-wrapper/mutations.sh`. A script file that opens its own output stays a named
-   limit (the rule reads the session's words, as #104's does).
+4. (ii), when the part is listed - REVISED on the verifier's MEDIUM 1 (#1437), its measured reading (alt.py, in
+   ~/work/mishmeret-verifier/.night/verifier-keep/tw/). The first design (f-strings of literals and names bound once,
+   the rest judged by the folder the code runs in) resolved 2 of the 77 and refused 75, the scratch writes with them:
+   the probe habit `open(sys.argv[2], "w")` run from a tree. The reading built instead: each write path read as every
+   value its name is given (a name stored more than once: each assignment; a loop variable: unread); an f-string,
+   `+`, `%` or `os.path.join` read to its readable start; `$NAME` expanded as `_expand` does. A complete path is
+   judged as the in-place rule judges one (a tracked text file in a guarded tree: refused, unless generated); a
+   readable start by its folder (in a guarded tree: refused, as inplace_refusal's UNREAD branch); no readable start
+   at all (`sys.argv[N]`, `os.environ[...]`, a call's value) let through as today - a named limit. On the 77: 12
+   refused, exactly the tree rewrites (the builder 11, the operator's rewrap 1, `f"notes/BRIEF-mishmeret-{f}.md"`
+   read to `notes/BRIEF-mishmeret-`), 65 let through. The architect's (ii) predicted the same split; the reading is
+   the verifier's, measured, and goes to the architect with this revision.
+   - It is a reader of its own, `_py_write_starts`, called by the (ii) check alone under the part: `_py_writes` and
+     write_targets do not change, so [handover] and [pin] read no new rows (the verifier's NOTE 4), and absent the
+     part nothing moves (its answer to question 1: the gate is right).
+5. NO PASS FOR A PROGRAM'S OUTPUT (C): the generated paths are listed instead, matched by the guard's own
+   `_glob_names` (role_guard.py, whose `*` stops at `/`; not fnmatch). Mishmeret's list, from the 19 generated
+   writes, each path read: `notes/*/mutations*.json`, `notes/*/*.out`, `notes/*/*.diff`,
+   `notes/check-wrapper/mutations.sh` (the verifier's count by `_glob_names`: 48, 2, 1, 1). `*.patch` dropped: no
+   (i) write on the record names one (NOTE 2). Narrower than the class - `notes/check-wrapper/guard-mutations.json`
+   and `notes/review-skill/mutations.sh` stay out, by C. A script file that opens its own output stays a named limit
+   (the rule reads the session's words, as #104's does).
+
+COUNTS CORRECTED (the verifier's NOTE 1): (ii)'s tree rewrites are 12 (the builder 11, the operator 1) and its
+scratch writes 65 - my first sort put two scratch writes, a `p` stored twice with scratch values, among the 14.
+(ii)'s first-project line also holds 8 under a session label extract.py took for a role (its seven roles sum to
+2,160). (i)'s unread half was uncounted (tracked.py skips unread paths): 3 more, each my `cp` (a brace list of new
+files, `$S/build/` with S set in an earlier command, `$2` in a heredoc's body - NOTE 3); the build's rule 45 reads
+them.
 
 The measure (condition 3): rule 45, main's guard against the build's, on both records by the role that ran each
 command - Mishmeret's with the part and its list (a config copy), every newly refused command read; the first
-project's with the part absent, expecting 0 changed.
+project's with the part absent, expecting 0 changed. And R50 (NOTE 5): a landing from a worktree branched before the
+config key, on a copy.
 
 ## Files
 
-- mishmeret/role_guard.py: TRACKED_WRITES, `_tracked` by `--eol`, (i) in inplace_refusal, (ii) in `_py_literal` and
-  `_py_writes`' caller.
+- mishmeret/role_guard.py: TRACKED_WRITES, `_tracked` by `--eol`, (i) in inplace_refusal, (ii) by
+  `_py_write_starts` under the part.
 - mishmeret/config.py: GUARD's `tracked_writes`, OPTIONAL.
 - tests/test_guard.py: each refused and let-through form above on real repositories (a text and a binary file, each
   tracked and untracked; a generated glob; the part absent); tests/test_config.py if the field's test needs it.
