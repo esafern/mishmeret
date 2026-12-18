@@ -23,6 +23,42 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # board.py is beside it
+
+
+def back(mode, data):
+    """THE BRIEF OR THE SHARED CORE HANDED BACK AT A COMPACTION (notes/PLAN-BRIEF-HOOK.md, notes/PLAN-BRIEF-CORE.md item
+    2; mishmeret-architect's conditions 1, 7): at SessionStart with source `compact` - Claude Code's, and pi's
+    `session_compact` through pi_guard.ts - a role's own session (its `agent_type` one of the config's roles; a
+    subagent carries an `agent_id`) is handed its brief (`--brief`, and the plain entry's `compacted`) or the shared
+    core and its kinds' sections (`--core`), by start_reading_report. None otherwise: a start or a clear reads them
+    through START READS, a resume keeps its context. A fault is said, never silent. Imports no Board."""
+    if data.get("source") != "compact" or data.get("agent_id"):
+        return None
+    what = "shared core" if mode == "--core" else "brief"
+    try:
+        import config
+        role = data.get("agent_type")
+        if role not in config.role_names():
+            return None
+        import start_reading_report
+        return (start_reading_report.core_back(role, data.get("runner")) if mode == "--core" else
+                start_reading_report.handed_back(role, data.get("runner")))
+    except Exception as e:      # a hook never blocks; the role is told what did not come back
+        return f"No {what} handed back after the compaction ({type(e).__name__}: {e}): read your {what} again now."
+
+
+# `--core` AND `--brief` BRANCH HERE, BEFORE THE BOARD'S IMPORTS (mishmeret-architect's condition 1): board.py reads
+# the Board part at import, so a project without it stops there, and neither runner tells the model
+if __name__ == "__main__" and sys.argv[1:] in (["--core"], ["--brief"]):
+    try:
+        _event = json.load(sys.stdin)
+    except ValueError:
+        sys.exit(0)
+    _said = back(sys.argv[1], _event) if _event.get("hook_event_name") == "SessionStart" else None
+    if _said:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": _said}}))
+    sys.exit(0)
+
 import board  # noqa: E402
 import config  # noqa: E402
 import finish_hook  # noqa: E402
@@ -99,19 +135,8 @@ def stand_down_close(data, event):
 
 
 def compacted(data):
-    """THE BRIEF HANDED BACK AT A COMPACTION (notes/PLAN-BRIEF-HOOK.md; the reviewer's order, #1059): at SessionStart
-    with source `compact` - Claude Code's, and pi's `session_compact` through pi_guard.ts - a role's own session (its
-    `agent_type` one of the config's roles; a subagent carries an `agent_id`) is handed its brief by
-    start_reading_report.handed_back: whole within the runner's cap, else a part that says so. None otherwise: a start
-    or a clear reads the brief through START READS, a resume keeps its context. A fault is said, never silent."""
-    role = data.get("agent_type")
-    if data.get("source") != "compact" or role not in board.ROLES or data.get("agent_id"):
-        return None
-    try:
-        import start_reading_report
-        return start_reading_report.handed_back(role, data.get("runner"))
-    except Exception as e:      # a hook never blocks; the role is told its brief did not come back
-        return f"No brief handed back after the compaction ({type(e).__name__}: {e}): read your brief again now."
+    """The plain entry's brief at a compaction (the reviewer's order, #1059): `back`'s, one gate for both."""
+    return back("--brief", data)
 
 
 def session(data, sid, event):

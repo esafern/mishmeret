@@ -81,6 +81,40 @@ You are {project}'s {role}. You work in {place}, started there with `{start}`. M
 is not this role's, and says why.
 """
 SHIM = ".claude/mishmeret_shim.py"
+# THE SHARED BRIEF CORE'S PARTS (notes/PLAN-BRIEF-CORE.md items 1, 2, 4; mishmeret-architect's conditions 2, 3, 7):
+# the linked core git-ignored; where the config has start_reads, board_hook.py's shim - it reports, it refuses nothing -
+# its `--core` entry at a compaction and, with no plain board_hook entry there, its `--brief`; and each role's brief
+# template where the project has none. Without start_reads, the part to paste is printed and none of these written.
+BRIEFS_IGNORED = ".claude/briefs/"
+START_READS = {"briefs": "notes/BRIEF-*.md", "logs": []}
+BOARD_HOOK = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
+REPORT_SHIM = '''#!/usr/bin/env python3
+"""mishmeret/board_hook.py, run from the commit the project's Mishmeret config pins (.claude/mishmeret_shim.py), with
+the same arguments, or stood in for when imported. A missing checkout or pin is said, and the hook exits 1: it
+reports, it refuses nothing."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import mishmeret_shim  # noqa: E402
+
+mishmeret_shim.stand_in(__name__, ".claude/hooks/board_hook.py", "board_hook", "reports")
+'''
+TEMPLATE = """# {project}'s {role}
+
+START READS: {reads}
+
+The shared core and your kind's section are Mishmeret's, read from .claude/briefs/ (linked at each start). This brief
+holds only what they do not: {project}'s own.
+
+## What the project is
+
+## Its checks
+
+## Its tags
+
+## What is off limits
+"""
 # THE ROOT'S SCRIPTS (notes/PLAN-NORM-FIX.md, #580): the pin's agents.sh and agents-morning.sh through the shim's --sh,
 # as Mishmeret's own root scripts run theirs - the watch runs `<root>/agents.sh --watch`
 ROOT_SCRIPTS = ("agents.sh", "agents-morning.sh")
@@ -144,7 +178,7 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     cfg = {"repository": git(HERE, "remote", "get-url", "origin"), "mishmeret_commit": commit, "project": project,
            "roles": [{"name": operator}] + [{"name": r, "worktrees": [tilde(w)], **({"runner": "pi"} if pi else {})}
                                             for r, w, pi in roles],
-           "operator": operator,
+           "operator": operator, "start_reads": START_READS,
            "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"),
                      **({"handover": ["~/Downloads"]} if knows else {}),
                      **({"foreign": [tilde(f) for f in foreign]} if foreign else {}),
@@ -164,7 +198,7 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     ignore = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     # the night run's state folder too (the verifier's LOW 2 on notes/PLAN-NORM-FIX.md: agents.sh writes its logs and
     # start scripts there, in the main clone)
-    for line in [IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
+    for line in [IGNORED, BRIEFS_IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
         if line not in ignore.splitlines():
             ignore += ("" if not ignore or ignore.endswith("\n") else "\n") + line + "\n"
     out[".gitignore"] = ignore
@@ -187,6 +221,45 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
               f"deadline ({GUARD_DEADLINE} s) and 3 s: a call it is still judging runs unjudged - give it "
               f"\"timeout\": {GUARD_DEADLINE + 3}")
     out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
+    return out
+
+
+def brief_path(glob_, role):
+    """The brief the glob finds for `role`: its `*` the role's name less what the glob's own text before `*` already
+    holds (`notes/BRIEF-mishmeret-*.md` and `mishmeret-builder`: `notes/BRIEF-mishmeret-builder.md`)."""
+    head, tail = glob_.split("*", 1)
+    base = os.path.basename(head)
+    cut = next((n for n in range(len(base), 0, -1) if role.startswith(base[-n:])), 0)
+    return head + role[cut:] + tail
+
+
+def brief_parts(root, project, cfg, made, has):
+    """{path: text} of the brief core's parts (BRIEFS_IGNORED's note), settings.json in `made` gaining the entries;
+    `cfg` the config the project keeps after this run. Without start_reads: the part to paste, and nothing else."""
+    if "start_reads" not in cfg:
+        print("the config has no start_reads part, so no brief template, no `--core` and no `--brief` entry are "
+              "written; add this to .mishmeret/config.json, then run this again:\n  \"start_reads\": "
+              + json.dumps(START_READS))
+        return {}
+    out = {".claude/hooks/board_hook.py": REPORT_SHIM}
+    settings = json.loads(made[".claude/settings.json"])
+    start = settings.setdefault("hooks", {}).setdefault("SessionStart", [])
+    commands = [h.get("command", "") for e in start for h in e.get("hooks", ())]
+    for mode, needed in (("--core", True), ("--brief", not any(c == BOARD_HOOK for c in commands))):
+        if needed and BOARD_HOOK + " " + mode not in commands:
+            start.append({"matcher": "compact", "hooks": [{"type": "command", "command": BOARD_HOOK + " " + mode,
+                                                           "timeout": 10}]})
+    out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
+    if not has(cfg["mishmeret_commit"], "mishmeret/briefs/core.md"):     # a template would name files never linked
+        print(f"the pin {cfg['mishmeret_commit'][:9]} has no shared core (mishmeret/briefs/core.md): no brief template "
+              "is written - move the project's pin to a commit that has it, then run this again")
+        return out
+    for r in cfg["roles"]:
+        reads = [".claude/briefs/core.md"] + [f".claude/briefs/{k}.md" for k in config.kinds(r["name"], cfg)] + \
+            [".claude/briefs/LESSONS.md"]
+        rel = brief_path(cfg["start_reads"]["briefs"], r["name"])
+        if not os.path.exists(os.path.join(root, rel)):                  # never over the project's own
+            out[rel] = TEMPLATE.format(project=project, role=r["name"], reads=", ".join(reads))
     return out
 
 
@@ -308,6 +381,7 @@ def main(argv):
         del made[".claude/check.py"]
     if a.sessions:
         made.update(root_scripts(root, a.project, cfg, made, has))
+    made.update(brief_parts(root, a.project, cfg, made, has))
     for rel, text in made.items():
         if rel == ".mishmeret/config.json":
             why = refused(text)
@@ -330,6 +404,19 @@ def main(argv):
                 fh.write(text)
             if rel.endswith((".py", ".sh")):
                 os.chmod(path, 0o755)
+    # THE BRIEFS AGAINST THE CORE AT EACH PIN MOVE (notes/PLAN-BRIEF-CORE.md item 5; mishmeret-verifier's LOW 3): this
+    # tree's report on the project's briefs, its faults said - never a stop
+    if "start_reads" in cfg and os.path.exists(kept) and "transcripts" not in cfg:
+        print("\nthe briefs against the shared core: not checked - start_reading_report.py reads the config's sessions "
+              "part (--sessions writes it), which this config has not")
+    elif "start_reads" in cfg and os.path.exists(kept):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "start_reading_report.py"), "--check"], cwd=root,
+                           env=dict(os.environ, MISHMERET_CONFIG=kept), capture_output=True, text=True)
+        found = [x for x in r.stdout.splitlines() if x.startswith(("FAULT ", "(the shared core"))]
+        said = "no fault" if r.returncode == 0 else "its faults" if r.returncode == 1 and not r.stderr else \
+            f"it did not run (exit {r.returncode}): {r.stderr.strip()}"
+        print(f"\nthe briefs against the shared core (start_reading_report.py --check): {said}"
+              + "".join("\n  " + x for x in found))
     checkout = full(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
     pin = os.path.join(checkout, ".pins", commit)
     steps = [] if os.path.isdir(os.path.join(pin, "mishmeret")) else [

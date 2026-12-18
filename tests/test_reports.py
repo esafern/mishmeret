@@ -109,6 +109,60 @@ def test_the_start_reading_report_names_a_brief_over_the_compaction_hooks_cap(tm
     assert not any("over the hook" in f for f in faults), faults
 
 
+def test_each_brief_names_the_shared_core_and_its_own_kinds_and_copies_none_of_it(tmp_path):
+    """notes/PLAN-BRIEF-CORE.md item 5 (mishmeret-architect's conditions 5, 6): where the tree has a core, a START READS
+    line that does not name it, names another kind's section or lacks its own, and a brief sharing runs of 8 words
+    with the core or a kind file (one fault, its count) are faults; a clean brief none. With no core, one line and no
+    fault. The core read through its link, else the tree's own mishmeret/briefs/. Placeholder briefs and core."""
+    sr = start_reading_report
+    roles = tmp_path / ".claude" / "roles"
+    roles.mkdir(parents=True)
+    rule = "a count or an id in a message is copied from output on screen"
+    line = lambda *names: "START READS: " + ", ".join(names) + "\n"
+    core, op, bd = ".claude/briefs/core.md", ".claude/briefs/operator.md", ".claude/briefs/builder.md"
+    (roles / "ex-operator.md").write_text("Its own words.\n" + line(core, op), encoding="utf-8")
+    (roles / "ex-builder.md").write_text(line(core, op), encoding="utf-8")         # another kind's, its own lacking
+    (roles / "ex-verifier.md").write_text(line("RULES.md"), encoding="utf-8")      # no core; verifier.md not shipped
+    (roles / "ex-ui-steward.md").write_text(f"Rule: {rule}, always.\n" + line(core), encoding="utf-8")
+    (tmp_path / "RULES.md").write_text("rules\n", encoding="utf-8")
+    lines, faults = sr.report(str(tmp_path), home=str(tmp_path / "home"))
+    assert any(x.startswith("(the shared core is not linked") for x in lines), lines
+    assert not any("shared core" in f or "kind" in f or "section" in f for f in faults), faults
+    assert not any(".claude/briefs/" in f for f in faults), faults            # links each start makes: not yet there
+    assert any(x.startswith("ex-operator") and ".claude/briefs/core.md not linked yet" in x for x in lines), lines
+    (roles / "ex-verifier.md").write_text(line("RULES.md", ".claude/briefs/cor.md"), encoding="utf-8")
+    assert "ex-verifier: .claude/briefs/cor.md is not a file Mishmeret links (core.md, a kind's, LESSONS.md)" in \
+        sr.report(str(tmp_path), home=str(tmp_path / "home"))[1]
+    (roles / "ex-verifier.md").write_text(line("RULES.md"), encoding="utf-8")
+    shipped = tmp_path / "mishmeret" / "briefs"                                  # the tree's own: Mishmeret itself
+    shipped.mkdir(parents=True)
+    (shipped / "core.md").write_text(f"# The core\n\n- {rule}.\n", encoding="utf-8")
+    (shipped / "operator.md").write_text("# The operator\n\n- the pin moves on the reviewer's word alone, never "
+                                         "before it is asked.\n", encoding="utf-8")
+    (shipped / "builder.md").write_text("# The builder\n", encoding="utf-8")
+    links = tmp_path / ".claude" / "briefs"
+    links.mkdir()
+    for name in ("core.md", "operator.md", "builder.md"):
+        os.symlink(shipped / name, links / name)
+    lines, faults = sr.report(str(tmp_path), home=str(tmp_path / "home"))
+    assert not any(f.startswith("ex-operator") for f in faults), faults
+    assert "ex-builder: its START READS line names .claude/briefs/operator.md, another kind's section" in faults
+    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" in faults
+    assert "ex-verifier: its START READS line does not name the shared core, .claude/briefs/core.md" in faults
+    assert not any(f.startswith("ex-verifier") and "section" in f for f in faults), faults
+    copied = [f for f in faults if f.startswith("ex-ui-steward")]
+    assert copied == ["ex-ui-steward: .claude/roles/ex-ui-steward.md shares 7 runs of 8 words with the shared core - "
+                      "name the core instead of copying it (the first: \"a count or an id in a message\")"], copied
+    (roles / "ex-ui-steward.md").write_text("Rule: the pin moves on the reviewer's word alone, never before it.\n"
+                                            + line(core), encoding="utf-8")       # a kind file's words count too
+    assert any(f.startswith("ex-ui-steward: .claude/roles/ex-ui-steward.md shares")
+               for f in sr.report(str(tmp_path), home=str(tmp_path / "home"))[1])
+    for name in ("core.md", "operator.md", "builder.md"):                          # no link: the tree's own is read
+        (links / name).unlink()
+    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" in sr.report(
+        str(tmp_path), home=str(tmp_path / "home"))[1]
+
+
 def test_the_effort_report_reads_the_configs_roles_and_flags_a_file_that_differs(tmp_path):
     """The reviewer in Girsa, 2026-10-06: "can you add a gate that checks effort and informs me how each agent is set
     and if you recommend a change?". effort_report lists the model and effort of each agent file of a role the config

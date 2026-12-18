@@ -2667,6 +2667,78 @@ def test_a_compaction_hands_the_role_its_brief_back(tmp_path, monkeypatch):
         "No brief handed back after the compaction (UnicodeDecodeError: "), "a fault"
 
 
+def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_board_part(tmp_path, monkeypatch):
+    """notes/PLAN-BRIEF-CORE.md item 2 (mishmeret-architect's conditions 1, 4, 6, 7): `--core` hands a role's own
+    session the shared core and each of its kinds' sections at a compaction - a role of two kinds both (Norm's
+    operator is its verifier), a role of none the core alone - each under its own heading, fitted within the runner's
+    cap, a section that cannot fit named to be read; no core at the pin, said. `--brief` hands back the brief alone.
+    Both in a project with no Board part (board.py is never imported), silent at startup, resume and clear (pi runs
+    every SessionStart entry at each) and for a subagent. A scratch core; no shipped one (step 2's)."""
+    import subprocess
+    monkeypatch.syspath_prepend(PKG)
+    import start_reading_report as srr
+    from conftest import project_config
+    proj = tmp_path / "proj"
+    (proj / ".claude" / "roles").mkdir(parents=True)
+    cfg = project_config(proj)
+    for k in ("board_dir", "board_port", "page_order", "budget"):        # no Board part
+        cfg.pop(k)
+    cfg["land"]["verifier"] = "ex-operator"
+    path = proj / ".claude" / "mishmeret.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+    core = tmp_path / "briefs"
+    core.mkdir()
+    (core / "core.md").write_text(_brief(20), encoding="utf-8")
+    (core / "operator.md").write_text("an operator's rule\n", encoding="utf-8")
+    (core / "verifier.md").write_text("a verifier's rule\n", encoding="utf-8")
+    whole = lambda what, name, text: (f"{what}, .claude/briefs/{name}, handed back whole after the compaction:\n\n"
+                                      + text)
+    assert srr.core_back("ex-operator", None, str(core)) == (whole("The shared core", "core.md", _brief(20))
+                                                             + whole("Your operator section", "operator.md",
+                                                                     "an operator's rule\n")
+                                                             + whole("Your verifier section", "verifier.md",
+                                                                     "a verifier's rule\n"))
+    assert srr.core_back("ex-ui-steward", None, str(core)) == whole("The shared core", "core.md", _brief(20))
+    (core / "core.md").write_text(_brief(200), encoding="utf-8")       # 13,200: over Claude Code's cap
+    cut = srr.core_back("ex-operator", None, str(core))
+    assert len(cut) <= srr.BRIEF_CAPS["claude"] and cut.startswith("The shared core's first part"), cut[:120]
+    assert cut.endswith(whole("Your verifier section", "verifier.md", "a verifier's rule\n")), cut[-300:]  # room kept
+    for name in ("operator.md", "verifier.md"):                        # sections too big to fit after the core: named
+        (core / name).write_text(_brief(200), encoding="utf-8")
+    cut = srr.core_back("ex-operator", None, str(core))
+    assert len(cut) <= srr.BRIEF_CAPS["claude"] and cut.endswith(
+        "Your verifier section, .claude/briefs/verifier.md, did not fit in what is handed back after the compaction: "
+        "read it now.\n"), cut[-300:]
+    assert ".claude/briefs/operator.md" in cut
+    assert srr.core_back("ex-operator", "pi 1.10.0", str(core)).startswith(whole("The shared core", "core.md",
+                                                                                 _brief(200)))
+    assert srr.core_back("ex-operator", None, str(tmp_path / "none")) == ("No shared core at this pin "
+                                                                          "(mishmeret/briefs/core.md): nothing more "
+                                                                          "to read.")
+    (proj / ".claude" / "roles" / "ex-builder.md").write_text(_brief(3), encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if k != "MISHMERET_BOARD_DIR"}
+
+    def hook(mode, **data):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py"), mode], env=env, cwd=str(proj),
+                             capture_output=True, text=True, input=json.dumps(dict(hook_event_name="SessionStart",
+                                                                                   session_id="s1", **data)))
+        assert out.returncode == 0 and out.stderr == "", out
+        return json.loads(out.stdout)["hookSpecificOutput"]["additionalContext"] if out.stdout else None
+    assert hook("--brief", source="compact", agent_type="ex-builder") == srr.handed_back("ex-builder", None,
+                                                                                         repo=str(proj))
+    assert hook("--core", source="compact", agent_type="ex-builder").startswith("No shared core at this pin")
+    for mode in ("--core", "--brief"):
+        for quiet in (dict(source="startup", agent_type="ex-builder"), dict(source="resume", agent_type="ex-builder"),
+                      dict(source="clear", agent_type="ex-builder"), dict(source="compact", agent_type="Explore"),
+                      dict(source="compact", agent_type="ex-builder", agent_id="a1")):
+            assert hook(mode, **quiet) is None, (mode, quiet)
+    plain = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, cwd=str(proj), text=True,
+                           capture_output=True, input=json.dumps(dict(hook_event_name="SessionStart", source="compact",
+                                                                      agent_type="ex-builder", session_id="s1")))
+    assert plain.returncode != 0, "the plain entry still needs the Board part: the reason --brief exists"
+
+
 def test_the_board_and_a_sessions_history_page_are_titled_by_the_projects_nickname(tmp_path, monkeypatch):
     """notes/PLAN-WINDOW-TITLE.md item 3 (the reviewer, 2026-12-17: "use Norm everywhere except the outer top title"):
     the Board page's title and a finished session's history page's title read the config's `nickname`, else the

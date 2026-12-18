@@ -225,6 +225,27 @@ def test_a_role_may_name_its_runner_and_the_shell_form_lists_the_pi_roles(write)
             config.load()
 
 
+def test_a_roles_kinds_come_from_the_keys_else_its_own_kind_and_never_both(write):
+    """notes/PLAN-BRIEF-CORE.md item 3 (mishmeret-architect's condition 6): config.kinds - the operator, land.verifier,
+    land.planned, in that order, so a role two name is both; a role none names, its OPTIONAL `kind`, one of KINDS;
+    another value refused, and a `kind` on a role a key names refused even when it agrees."""
+    cfg = sample()
+    assert cfg["operator"] == cfg["land"]["verifier"] == "ex-operator" and cfg["land"]["planned"] == "ex-builder"
+    other = next(r for r in cfg["roles"] if r["name"] not in ("ex-operator", "ex-builder"))
+    other["kind"] = "architect"
+    write(cfg)
+    assert config.kinds("ex-operator") == ["operator", "verifier"] and config.kinds("ex-builder") == ["builder"]
+    assert config.kinds(other["name"]) == ["architect"] and config.kinds("ex-nobody") == []
+    assert config.KINDS == ("operator", "verifier", "builder", "architect")
+    for bad, said in (("x", "kind must be one of operator, verifier, builder, architect, not 'x'"), ("builder", None)):
+        cfg = sample()
+        next(r for r in cfg["roles"] if r["name"] == ("ex-builder" if said is None else other["name"]))["kind"] = bad
+        write(cfg)
+        with pytest.raises(config.ConfigError) as e:
+            config.load()
+        assert (said or "ex-builder is builder by the config's keys") in str(e.value), e.value
+
+
 def test_a_roles_on_call_policy_is_checked_and_the_shell_form_lists_the_roles_left_to_their_work(write):
     """notes/PLAN-RELATIONSHIPS.md step 2 (the reviewer, 2026-11-30, for every project; girsa-architect's D6): a role
     entry's OPTIONAL `on_call` - `idle` seconds, `percentile` 50-99 (notes/PLAN-IDLE-LIMIT.md item 1), `morning` true or

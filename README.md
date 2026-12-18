@@ -157,6 +157,11 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   `start_reads.briefs`) is handed back - whole within the runner's cap (Claude Code keeps a hook's text whole to 10,000
   characters, so 9,500; pi none), else its owner's marked part or its first lines, saying which and asking for the
   rest. Under pi it is steered in before the next model call. `start_reading_report.py` names a brief over the cap.
+- **The shared brief core** (notes/PLAN-BRIEF-CORE.md): a pin that ships `mishmeret/briefs/core.md` and a section per
+  kind of role (operator, verifier, builder, architect) has them linked into `.claude/briefs/` at each start, read
+  through each brief's START READS line and handed back after a compaction by `board_hook.py --core`; a project's brief
+  keeps only its own. `start_reading_report.py --check` faults a brief that does not name the core or its kinds'
+  sections, names another kind's, or copies the core back in.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days

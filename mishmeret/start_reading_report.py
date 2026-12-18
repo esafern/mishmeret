@@ -64,23 +64,23 @@ def brief_of(role, repo=REPO):
     return found[0] if len(found) == 1 else None
 
 
-def _heading(rel, lines, n=None):
+def _heading(rel, lines, n=None, what="Your brief"):
     if n is None:
-        return f"Your brief, {rel}, handed back whole after the compaction:\n\n"
-    return (f"Your brief's first part, {rel}, lines 1-{n} of {len(lines)}, handed back after the compaction; read the "
+        return f"{what}, {rel}, handed back whole after the compaction:\n\n"
+    return (f"{what}'s first part, {rel}, lines 1-{n} of {len(lines)}, handed back after the compaction; read the "
             f"rest of it now, from line {n + 1}:\n\n")
 
 
-def _fit(rel, lines, cap):
-    """(how, n): the brief whole ("whole", all its lines), its owner's kept part ("marked", the lines before KEPT), or
+def _fit(rel, lines, cap, what="Your brief"):
+    """(how, n): the text whole ("whole", all its lines), its owner's kept part ("marked", the lines before KEPT), or
     its first whole lines ("first") - each with its heading within `cap` characters (None: no cap)."""
-    if cap is None or len(_heading(rel, lines)) + len("".join(lines)) <= cap:
+    if cap is None or len(_heading(rel, lines, None, what)) + len("".join(lines)) <= cap:
         return "whole", len(lines)
     marks = [i for i, line in enumerate(lines) if line.strip() == KEPT]
-    if marks and len(_heading(rel, lines, marks[0])) + len("".join(lines[:marks[0]])) <= cap:
+    if marks and len(_heading(rel, lines, marks[0], what)) + len("".join(lines[:marks[0]])) <= cap:
         return "marked", marks[0]
     n, size = 0, 0
-    while n < len(lines) and len(_heading(rel, lines, n + 1)) + size + len(lines[n]) <= cap:
+    while n < len(lines) and len(_heading(rel, lines, n + 1, what)) + size + len(lines[n]) <= cap:
         size += len(lines[n])
         n += 1
     return "first", n
@@ -103,9 +103,81 @@ def handed_back(role, runner=None, repo=REPO):
     return _heading(rel, lines, None if how == "whole" else n) + "".join(lines[:n])
 
 
+# THE SHARED CORE HANDED BACK (notes/PLAN-BRIEF-CORE.md item 2; mishmeret-architect's conditions 1, 6): the core and
+# each of the role's kind sections, from the pin's own mishmeret/briefs/ (this file's tree), each under its own heading
+# and fitted as the brief is, within one cap; a part that cannot fit is named, to be read. No core: said.
+CORE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "briefs")
+NAMED = "{what}, .claude/briefs/{name}, did not fit in what is handed back after the compaction: read it now.\n"
+
+
+def core_back(role, runner=None, core_dir=None):
+    """What `board_hook.py --core` hands the role after a compaction: the shared core and its kinds' sections."""
+    core_dir = core_dir or CORE_DIR
+    if not os.path.isfile(os.path.join(core_dir, "core.md")):
+        return "No shared core at this pin (mishmeret/briefs/core.md): nothing more to read."
+    parts = [("The shared core", "core.md")] + [(f"Your {k} section", f"{k}.md") for k in config.kinds(role)
+                                                if os.path.isfile(os.path.join(core_dir, f"{k}.md"))]
+    cap = BRIEF_CAPS["pi" if str(runner or "").startswith("pi ") else "claude"]
+    out = ""
+    for i, (what, name) in enumerate(parts):
+        named = sum(len(NAMED.format(what=w, name=n)) for w, n in parts[i:])   # room to name this one and each after
+        room = None if cap is None else cap - len(out) - named
+        lines, rel = _lines(os.path.join(core_dir, name)), f".claude/briefs/{name}"
+        how, n = _fit(rel, lines, room, what) if room is None or room > 0 else ("first", 0)
+        out += (_heading(rel, lines, None if how == "whole" else n, what) + "".join(lines[:n]) if n
+                else NAMED.format(what=what, name=name))
+    return out
+
+
+# THE CORE ON EACH LINE AND NOT COPIED BACK (notes/PLAN-BRIEF-CORE.md item 5; mishmeret-architect's conditions 5, 6):
+# where the tree has a core - its link, else its own mishmeret/briefs/ (Mishmeret itself, the gate's copy) - each
+# brief's START READS line names the core and its own kinds' files and no other kind's, and shares no run of RUN words
+# with the core or a kind file. With no core, one line says so, never a fault: a pin before the core fails no project.
+RUN = 8
+CORE_LINK = ".claude/briefs/core.md"
+LINKED = ("core.md", "LESSONS.md") + tuple(f"{k}.md" for k in config.KINDS)     # link_skills.link_briefs's names
+
+
+def core_of(repo):
+    """The tree's core: its link, else its own mishmeret/briefs/core.md; None for neither."""
+    return resolve(repo, CORE_LINK) or resolve(repo, os.path.join("mishmeret", "briefs", "core.md"))
+
+
+def _runs(text):
+    words = re.findall(r"\w+", text.lower())
+    return [tuple(words[i:i + RUN]) for i in range(len(words) - RUN + 1)]
+
+
+def core_faults(role, rel, text, names, core):
+    """The faults of one brief against the core at `core`: the core or a kind not named right, a run copied back."""
+    faults, folder = [], os.path.dirname(core)
+    if CORE_LINK not in names:
+        faults.append(f"{role}: its START READS line does not name the shared core, {CORE_LINK}")
+    own = set(config.kinds(role)) if role in config.role_names() else set()
+    for k in config.KINDS:
+        named, shipped = f".claude/briefs/{k}.md" in names, os.path.isfile(os.path.join(folder, f"{k}.md"))
+        if named and k not in own:
+            faults.append(f"{role}: its START READS line names .claude/briefs/{k}.md, another kind's section")
+        elif shipped and k in own and not named:
+            faults.append(f"{role}: its START READS line lacks its own section, .claude/briefs/{k}.md")
+    shipped = set()
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".md") and (name == "core.md" or name[:-3] in config.KINDS):
+            shipped.update(_runs(open(os.path.join(folder, name), encoding="utf-8").read()))
+    copied = [r for r in dict.fromkeys(_runs(text)) if r in shipped]
+    if copied:
+        faults.append(f"{role}: {rel} shares {len(copied)} runs of {RUN} words with the shared core - name the core "
+                      f"instead of copying it (the first: \"{' '.join(copied[0])}\")")
+    return faults
+
+
 def report(repo=REPO, home=os.path.expanduser("~")):
     """(lines, faults): one line per role; each fault a sentence naming the brief and the entry."""
     lines, faults = [], []
+    core = core_of(repo)
+    if core is None:
+        lines.append(f"(the shared core is not linked - no {CORE_LINK} and no mishmeret/briefs/core.md in this tree: "
+                     "the START READS lines are not checked against it)")
     auto = sum(os.path.getsize(p) for _, p in auto_loaded(repo, home) if os.path.isfile(p))
     lines += [f"(not counted - {name} not found at {p})" for name, p in auto_loaded(repo, home) if not os.path.isfile(p)]
     for brief in sorted(glob.glob(os.path.join(repo, BRIEFS))):
@@ -120,11 +192,21 @@ def report(repo=REPO, home=os.path.expanduser("~")):
             continue
         if len(found) > 1:
             faults.append(f"{role}: {len(found)} START READS lines - one only")
+        if core:
+            who = next((r for r in config.role_names() if role == r or role.endswith("-" + r)), role)
+            faults += core_faults(who, rel, open(brief, encoding="utf-8").read(),
+                                  [n.strip() for n in found[0].split(",") if n.strip()], core)
         total, parts = auto + os.path.getsize(brief), []
         for name in (n.strip() for n in found[0].split(",") if n.strip()):
             if os.path.basename(name) in LOGS:
                 faults.append(f"{role}: {name} is a log - read it on demand, by item id, never at start")
             path = resolve(repo, name)
+            linked = os.path.dirname(name) == os.path.dirname(CORE_LINK)
+            if linked and os.path.basename(name) not in LINKED:
+                faults.append(f"{role}: {name} is not a file Mishmeret links (core.md, a kind's, LESSONS.md)")
+            if path is None and linked:          # a link each start makes, ignored by git: not yet there, not a fault
+                parts.append(f"{name} not linked yet")
+                continue
             if path is None:
                 faults.append(f"{role}: {name} names no file")
                 continue

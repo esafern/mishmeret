@@ -928,6 +928,19 @@
   "how": "recorded: notes/PLAN-BRIEF-HOOK.md's run (-- the three files, -k \"hands_the_role_its_brief or over_the_compaction or steers_the_brief\" -q -x); the pi rows need pi"
  },
  {
+  "file": "notes/brief-core/mutations.json",
+  "default": "mishmeret/start_reading_report.py",
+  "selection": {
+   "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "shared_core_and_the_brief_come_back"],
+   "mishmeret/start_reading_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
+                                         "shared_core_and_the_brief_come_back or names_the_shared_core"],
+   "mishmeret/config.py": ["tests/test_config.py", "-k", "kinds_come_from_the_keys"],
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py"],
+   "mishmeret/link_skills.py": ["tests/test_shipped_skills.py", "-k", "brief_core_is_linked"]
+  },
+  "how": "recorded: notes/PLAN-BRIEF-CORE.md's run (-- tests/test_board.py::<the core test> tests/test_reports.py tests/test_config.py tests/test_setup_project.py tests/test_shipped_skills.py -q -x)"
+ },
+ {
   "file": "notes/second-close/mutations.json",
   "default": "mishmeret/finish_hook.py",
   "selection": {

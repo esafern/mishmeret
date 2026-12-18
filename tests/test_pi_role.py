@@ -276,6 +276,41 @@ def test_a_compaction_in_a_pi_run_steers_the_brief_in_whole_before_the_next_call
     assert calls[1].index("BRIEF-LAST-LINE") < calls[1].rindex('"go"'), calls[1][-300:]
 
 
+def test_a_compaction_in_a_pi_run_steers_in_the_shared_core_and_the_brief(tmp_path, monkeypatch):
+    """notes/PLAN-BRIEF-CORE.md's measure (THE HOOK'S OUTPUT): the two entries setup_project.py writes, `--core` and
+    `--brief`, run by pi at a compaction inside a run - pi runs every SessionStart entry, its matcher unread - steer
+    the core, the role's kind section and its brief into the next request, each under its own heading; at the start,
+    nothing. Real pi, a fake provider, this tree's board_hook.py in a copy with a placeholder core."""
+    import shutil
+    pkg = tmp_path / "mishmeret"
+    shutil.copytree(PKG, pkg, ignore=shutil.ignore_patterns("__pycache__", "skills"))
+    (pkg / "briefs").mkdir()
+    (pkg / "briefs" / "core.md").write_text("CORE-FIRST-LINE: a placeholder core rule.\n", encoding="utf-8")
+    (pkg / "briefs" / "builder.md").write_text("BUILDER-LINE: a placeholder builder rule.\n", encoding="utf-8")
+    proj = project(tmp_path / "proj")
+    (tmp_path / "proj" / ".claude" / "roles").mkdir()
+    (tmp_path / "proj" / ".claude" / "roles" / "ex-builder.md").write_text("BRIEF-LINE: the builder's own.\n",
+                                                                           encoding="utf-8")
+    hook = f"{sys.executable} {pkg / 'board_hook.py'}"
+    (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": {"SessionStart": [
+        {"matcher": "compact", "hooks": [{"type": "command", "command": f"{hook} {mode}"}]}
+        for mode in ("--core", "--brief")]}}), encoding="utf-8")
+    monkeypatch.setenv("FAKE_PROMPT_TOKENS", "99000")
+    (tmp_path / "agent").mkdir()
+    (tmp_path / "agent" / "settings.json").write_text(json.dumps({"compaction": {"keepRecentTokens": 1}}),
+                                                      encoding="utf-8")
+    monkeypatch.setenv("PI_CODING_AGENT_DIR", str(tmp_path / "agent"))
+    pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]])
+    bodies = [json.loads(json.loads(line)["body"]) for line in (tmp_path / "server.log").read_text().splitlines()]
+    texts = [json.dumps(b["messages"]) for b in bodies if "tools" in b]
+    assert len(texts) == 3 and "CORE-FIRST-LINE" not in texts[0] and "BRIEF-LINE" not in texts[0], len(texts)
+    for said in ("The shared core, .claude/briefs/core.md, handed back whole after the compaction:",
+                 "CORE-FIRST-LINE", "Your builder section, .claude/briefs/builder.md, handed back whole",
+                 "BUILDER-LINE",
+                 "Your brief, .claude/roles/ex-builder.md, handed back whole", "BRIEF-LINE"):
+        assert said in texts[1], (said, texts[1][-600:])
+
+
 def test_a_prompts_hook_text_reaches_the_pi_model(tmp_path):
     """notes/PLAN-TIME-AND-CORNERS.md, item 2 (mishmeret-verifier's V60 MEDIUM 1): what UserPromptSubmit says - the time
     line, the budget notice - was dropped under pi. Now it is in the first request pi sends, after the prompt, as a

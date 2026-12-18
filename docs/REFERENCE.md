@@ -452,6 +452,23 @@ part, <path>, lines 1-N of M ...; read the rest of it now". None at startup, res
 line when no one brief is found. `start_reading_report.py`'s report names each brief over Claude Code's cap with no
 mark that fits (notes/PLAN-BRIEF-HOOK.md).
 
+THE SHARED BRIEF CORE (notes/PLAN-BRIEF-CORE.md). A role's kinds are `config.kinds`: the operator, `land.verifier` and
+`land.planned` name theirs (one role may be two: operator and verifier), a role none names may carry `"kind"`, one of
+`config.KINDS`, and a `kind` on a keyed role is refused. `link_skills.py` links the pin's `mishmeret/briefs/*.md` and
+`LESSONS.md` into `.claude/briefs/` (git-ignored) only where the pin has `core.md`; the links there are its own, and it
+removes them when the pin has none. `board_hook.py --core` hands back, at a compaction, the core and each of the role's
+kinds' sections, each under its own heading and fitted like the brief within one cap, a section that cannot fit named
+to be read; `--brief` hands back the brief alone. Both branch before `board.py` is imported, so they run in a project
+with no Board part. `setup_project.py` writes the config's `start_reads` (`notes/BRIEF-*.md`) - or, for a kept config
+without it, prints it to paste - and with it the board_hook shim, the `--core` entry and, where no plain board_hook
+entry is, the `--brief` one (each SessionStart, matcher `compact`), and a brief template per role at the glob's path
+where none is, only when the pin has a core. At its end it runs `start_reading_report.py --check` where the config has
+the sessions part the report reads, and prints its faults, never a stop. The report reads the core through its link,
+else the tree's own `mishmeret/briefs/core.md`; with neither it says so and checks nothing against it. Its faults: a
+START READS line not naming `.claude/briefs/core.md`, naming another kind's section, lacking its own, or naming a
+`.claude/briefs/` file Mishmeret does not link; a brief sharing runs of 8 words with the core or a kind section. A
+`.claude/briefs/` name not linked yet (each start links them) is no fault.
+
 Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
 finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
 bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin.

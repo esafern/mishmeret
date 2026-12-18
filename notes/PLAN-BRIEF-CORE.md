@@ -149,5 +149,32 @@ mishmeret-verifier's #1359 on 3aede2b: READY ONCE REVISED (notes/reviews/brief-c
 ## Limits
 
 - A role started without the link step (a start line typed by hand) has no `.claude/briefs/`; its START READS line
-  names a missing file, and the report says so (the design's "What it does not do").
+  names a missing file, and the report says "not linked yet" on the role's line - no fault, since each start makes
+  the links and setup_project.py's own check runs before the first (the design's "What it does not do").
+- setup_project.py's check runs only where the config has the sessions part (start_reading_report.py reads the
+  transcripts folder from it); without it, said.
+
+## The build (branch builder-brief-core)
+
+As planned, with the conditions and the review's revisions; where the build differs, said here.
+- config.py: `kinds`, `KINDS`, `roles.kind` checked (one of KINDS; none on a keyed role). `_keyed_kinds` reads `land`
+  through `in`, since a loaded config's `get` raises on an absent part (found by setup's run on a config without one).
+- link_skills.py `link_briefs`; board_hook.py `back(mode, data)` - the one gate, `compacted` its `--brief` - and the
+  `--core`/`--brief` branch before `import board`; start_reading_report.py `core_back` (each part `_fit` with its own
+  heading, `what`; room kept to name each later part), `core_of`, `core_faults`.
+- DIFFERS 1, the report: a `.claude/briefs/` name with no file is no fault ("not linked yet": each start links them,
+  and a template naming them was written before any start), and a `.claude/briefs/` name Mishmeret never links
+  (`LINKED`) is one. Without it, every fresh template faulted "names no file".
+- DIFFERS 2, setup_project.py: templates are written only when the pin has `mishmeret/briefs/core.md`, else said - a
+  template at a pin with no core would name files never linked. The check at its end runs only with the sessions part
+  (Limits); its exit read, so a check that could not run is said so, never "no fault".
+- The brief hook's mutations b1, b3, b8, b10 rewritten for the moved gate and `_fit`'s new argument (b2, b5 match as
+  they were).
+- THE BUILD'S MEASURES: the suite 433 passed. notes/brief-core/mutations.json 34 rows, all RED (`mutate.py`, --
+  `tests/test_board.py::<the core test>` and test_reports, test_config, test_setup_project, test_shipped_skills);
+  notes/brief-hook/mutations.json 18 rows, all RED, the pi rows run. THE HOOK'S OUTPUT, BY TRANSCRIPT: under Claude
+  Code, notes/brief-core/check_core.py (haiku, a real `/compact`, matcher `compact`): at the start 0 of the 6 texts in
+  the recorded hook contexts, after the compaction 6 of 6 - the core's, the builder section's and the brief's headings
+  and lines. Under pi, tests/test_pi_role.py's new test (real pi, the fake provider): nothing at the start, all three
+  steered into the request after the compaction.
 - The copy check compares a brief with the core only, never two briefs (the design's item 6).

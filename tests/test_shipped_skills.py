@@ -183,3 +183,46 @@ def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_
     r = subprocess.run(["python3", os.path.join(PKG, "link_skills.py"), str(tmp_path)], capture_output=True, text=True,
                        env=dict(os.environ, MISHMERET_CONFIG=str(tmp_path / "no-such-config.json")))
     assert r.returncode == 0 and "skills: not linked - ConfigError" in r.stderr and r.stdout == "", (r.stderr, r.stdout)
+
+
+def test_the_pins_brief_core_is_linked_into_each_tree_and_a_pin_without_one_links_nothing(tmp_path, monkeypatch,
+                                                                                          capsys):
+    """notes/PLAN-BRIEF-CORE.md item 1: every `.md` of the pin's mishmeret/briefs/ and its LESSONS.md linked into
+    .claude/briefs/ - only where the pin ships core.md; a project's own file left and said; a link the pin no longer
+    ships removed and said, a pin move re-pointing the rest; another run's `.tmp` left; a pin with no core silent and
+    making no folder. Scratch pins, no shipped core (step 2's)."""
+    import link_skills
+    top = tmp_path / "tree"
+    top.mkdir()
+    into = top / ".claude" / "briefs"
+
+    def pin(name, files):
+        (tmp_path / name / "mishmeret" / "briefs").mkdir(parents=True)
+        for f in files:
+            (tmp_path / name / "mishmeret" / "briefs" / f).write_text(f"# {f} of {name}\n")
+        (tmp_path / name / "LESSONS.md").write_text("# lessons\n")
+        monkeypatch.setattr(link_skills, "BRIEFS", str(tmp_path / name / "mishmeret" / "briefs"))
+        monkeypatch.setattr(link_skills, "LESSONS", str(tmp_path / name / "LESSONS.md"))
+        return tmp_path / name
+    pin("old", ["builder.md"])                                     # no core: nothing linked, nothing said
+    link_skills.link_briefs(str(top))
+    assert not into.exists() and capsys.readouterr().out == ""
+    a = pin("a", ["core.md", "operator.md", "builder.md"])
+    link_skills.link_briefs(str(top))
+    assert sorted(os.listdir(into)) == ["LESSONS.md", "builder.md", "core.md", "operator.md"]
+    assert os.readlink(into / "core.md") == str(a / "mishmeret" / "briefs" / "core.md")
+    assert os.readlink(into / "LESSONS.md") == str(a / "LESSONS.md")
+    (into / "operator.md").unlink()
+    (into / "operator.md").write_text("the project's own\n")
+    os.symlink("/nowhere", into / ".core.md.1.tmp")                # another run's, mid-move
+    capsys.readouterr()
+    b = pin("b", ["core.md", "operator.md"])                       # the pin moved: builder.md no longer shipped
+    link_skills.link_briefs(str(top))
+    out = capsys.readouterr().out
+    assert "builder.md is not shipped at this pin - its link removed" in out and "operator.md not linked" in out, out
+    assert os.readlink(into / "core.md") == str(b / "mishmeret" / "briefs" / "core.md")
+    assert (into / "operator.md").read_text() == "the project's own\n" and os.path.islink(into / ".core.md.1.tmp")
+    pin("c", [])                                                   # back to a pin with no core: the links go, said
+    link_skills.link_briefs(str(top))
+    assert sorted(os.listdir(into)) == [".core.md.1.tmp", "operator.md"], os.listdir(into)
+    assert "core.md is not shipped" in capsys.readouterr().out

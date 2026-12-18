@@ -36,7 +36,8 @@ FIELDS = {
     "roles": list,              # board, board_server, agents-lib, agents: [{name, short, colour, page_light, page_dark,
                                 # corner, tmux, runner (OPTIONAL: "claude", absent, or "pi"), worktrees (OPTIONAL: its
                                 # worktrees' paths - each, and the branch checked out there, the role's own), on_call
-                                # (OPTIONAL: ON_CALL - started by its work and finished idle; absent, always on)}]
+                                # (OPTIONAL: ON_CALL - started by its work and finished idle; absent, always on),
+                                # kind (OPTIONAL: one of KINDS, for a role no key names - kinds(), below)}]
     "page_order": list,         # board_server: the corners' order on the page, by short name
     "operator": str,            # agents (the pane selected last), and the guard and the landing tool when they move
     "board_dir": str,           # board: the Board's record and its files
@@ -96,7 +97,8 @@ PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "land.gate_timeout", "land.verdict", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
-            "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
+            "roles.worktrees", "roles.on_call", "roles.kind",
+            "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.retired_remotes", "guard.checks", "terminal", "nickname",
             *(f for fields in PARTS.values() for f in fields),
@@ -125,7 +127,11 @@ START_READS = {"briefs": str, "logs": list}
 BUDGET = {"warn_percent": int}
 DRAFTS = {"pattern": str, "check": str, "passed": str, "failed": str, "timeout": int}
 ROLE_KEYS = {"name": str, "short": str, "colour": str, "page_light": str, "page_dark": str, "corner": bool,
-             "tmux": bool, "runner": str, "worktrees": list, "on_call": dict}
+             "tmux": bool, "runner": str, "worktrees": list, "on_call": dict, "kind": str}
+# A ROLE'S KINDS (notes/PLAN-BRIEF-CORE.md item 3; mishmeret-architect's condition 6): the shared core's sections, one
+# file each under mishmeret/briefs/. The keys give them - the operator, land.verifier, land.planned, in this order, so a
+# role two name is both (Norm's operator is its verifier) - and a role they do not name may write its OPTIONAL `kind`
+KINDS = ("operator", "verifier", "builder", "architect")
 # A ROLE STARTED AND FINISHED BY ITS OWN POLICY (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer, 2026-11-30, for every
 # project): OPTIONAL `on_call` - absent, the role is always on. `idle`, the seconds idle after which it is finished (as
 # the night run's knobs) - its cap; `percentile` (OPTIONAL, 50-99), the limit the smaller of the cap and that
@@ -362,6 +368,14 @@ def load(p=None):
     if "land" in cfg and ("landing" not in cfg["land"]["gate_sets"]
                           or not set(cfg["land"]["gate_env"]) <= set(cfg["land"]["gate_sets"])):
         raise ConfigError(f"{p}: land.gate_sets must hold `landing`, and land.gate_env name only its sets")
+    for i, r in enumerate(cfg["roles"]):
+        if "kind" not in r:
+            continue
+        if r["kind"] not in KINDS:
+            raise ConfigError(f"{p}: roles[{i}].kind must be one of {', '.join(KINDS)}, not {r['kind']!r}")
+        if _keyed_kinds(cfg, r["name"]):        # one answer, never two: the keys' kind is not written again
+            raise ConfigError(f"{p}: roles[{i}].kind - {r['name']} is {' and '.join(_keyed_kinds(cfg, r['name']))} "
+                              "by the config's keys (operator, land.verifier, land.planned); leave `kind` out")
     if "budget" in cfg and not 0 < cfg["budget"]["warn_percent"] <= 100:
         raise ConfigError(f"{p}: budget.warn_percent must be 1 to 100, not {cfg['budget']['warn_percent']}")
     if "sizes" in cfg:
@@ -425,6 +439,20 @@ def transcripts(tree, runner="claude"):
     name = ("--" + re.sub(r"[/\\:]", "-", re.sub(r"^[/\\]", "", tree)) + "--" if runner == "pi"
             else re.sub(r"[^A-Za-z0-9]", "-", tree))
     return os.path.join(expand(load()["transcripts"][runner]), name)
+
+
+def _keyed_kinds(cfg, role):
+    """The kinds the config's keys give `role`, in KINDS' order."""
+    land = cfg["land"] if "land" in cfg else {}       # a part's absence is no fault here (Config.get raises on it)
+    return [k for k, named in (("operator", cfg.get("operator")), ("verifier", land.get("verifier")),
+                               ("builder", land.get("planned"))) if named == role]
+
+
+def kinds(role, cfg=None):
+    """`role`'s kinds: those the keys give it, else its own `kind`, else none."""
+    cfg = load() if cfg is None else cfg
+    own = [r.get("kind") for r in cfg["roles"] if r["name"] == role and r.get("kind")]
+    return _keyed_kinds(cfg, role) or own
 
 
 def role_names(**only):

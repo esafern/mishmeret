@@ -5,6 +5,8 @@ __pycache__/
 .claude/roster.local.json
 # the shipped skills agents.sh links in at each start (this machine's paths), and the sessions' state folder
 .claude/skills/mishmeret-*
+# the shared brief core and its kinds' sections link_skills.py links in at each start (notes/PLAN-BRIEF-CORE.md)
+.claude/briefs/
 .night/
 .DS_Store
 # Mishmeret's own Python for its gate, pytest alone (the config's `python`; README, Getting started)

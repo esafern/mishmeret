@@ -1,6 +1,7 @@
 """setup_project.py (notes/PLAN-PROJECT-SETUP.md): a project set up to take the guard alone, by one command - on a
 placeholder main clone in tmp_path, never a real project; the pin a link to this tree, so the hook the project's files
 run is this tree's guard."""
+import importlib.util
 import json
 import os
 import shutil
@@ -20,8 +21,10 @@ def checkout(tmp_path):
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
         for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py",
-                     "agents.sh", "agents-morning.sh"):
+                     "agents.sh", "agents-morning.sh", "start_reading_report.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
+        (t / "mishmeret" / "briefs").mkdir()                     # a placeholder shared core (step 2 ships the real one)
+        (t / "mishmeret" / "briefs" / "core.md").write_text("# A placeholder core\n")
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
         subprocess.run(["git", "-C", str(t), *ID, "commit", "-q", "--allow-empty", "-m", "an older commit"], check=True)
@@ -77,16 +80,56 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     out = setup(tmp_path, *args, "--write")
     assert out.returncode == 0, out.stderr
     assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/agents/ex-pi.md",
-                             ".claude/check.py",
+                             ".claude/check.py", ".claude/hooks/board_hook.py",
                              ".claude/hooks/ref_hook.py", ".claude/hooks/role_guard.py", ".claude/link_skills.py",
-                             ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore", ".mishmeret/config.json"], \
+                             ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore",
+                             ".mishmeret/config.json", "notes/BRIEF-ex-builder.md", "notes/BRIEF-ex-operator.md",
+                             "notes/BRIEF-ex-pi.md"], \
         written(root)
+    # the brief core's parts (notes/PLAN-BRIEF-CORE.md items 2, 4): the config's start_reads, a template per role at
+    # the glob's path naming the core, its kinds' sections and the lessons, the two compaction entries, the shim
+    assert json.loads((root / ".mishmeret" / "config.json").read_text())["start_reads"] == {
+        "briefs": "notes/BRIEF-*.md", "logs": []}
+    assert "START READS: .claude/briefs/core.md, .claude/briefs/operator.md, .claude/briefs/LESSONS.md\n" in \
+        (root / "notes" / "BRIEF-ex-operator.md").read_text()
+    for role in ("ex-builder", "ex-pi"):                  # no land part written: no key names them, no kind
+        assert "START READS: .claude/briefs/core.md, .claude/briefs/LESSONS.md\n" in \
+            (root / "notes" / f"BRIEF-{role}.md").read_text()
+    starts = json.loads((root / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
+    assert [(e["matcher"], e["hooks"][0]["command"]) for e in starts] == [
+        ("compact", 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py" --core'),
+        ("compact", 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py" --brief')], starts
+    assert '"board_hook", "reports")' in (root / ".claude" / "hooks" / "board_hook.py").read_text()
+    # the briefs checked at the run's end (item 5) only with the sessions part the report reads: said
+    assert "the briefs against the shared core: not checked - start_reading_report.py reads the config's sessions " \
+           "part" in out.stdout, out.stdout
+    older = subprocess.run(["git", "-C", str(tmp_path / "mishmeret-checkout"), "rev-parse", "HEAD~1"],
+                           capture_output=True, text=True).stdout.strip()
+    bare = clone(tmp_path / "bare")                        # a pin with no core: no template, said
+    said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", older).stdout
+    assert f"the pin {older[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
+        said and "BRIEF-" not in said, said
+    plain = clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
+    (plain / ".claude").mkdir()
+    hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
+    (plain / ".claude" / "settings.json").write_text(json.dumps({"hooks": {"SessionStart": [
+        {"hooks": [{"type": "command", "command": hook}]}]}}))
+    assert setup(tmp_path, plain, "--project", "P", "--operator", "ex-operator", "--write").returncode == 0
+    starts = json.loads((plain / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
+    assert [e["hooks"][0]["command"] for e in starts] == [hook, hook + " --core"], starts
+    # the template at the glob's path, a prefix the glob already holds not doubled
+    spec = importlib.util.spec_from_file_location("setup_project", os.path.join(PKG, "setup_project.py"))
+    sp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sp)
+    assert sp.brief_path("notes/BRIEF-mishmeret-*.md", "mishmeret-builder") == "notes/BRIEF-mishmeret-builder.md"
+    assert sp.brief_path("notes/BRIEF-*.md", "ex-builder") == "notes/BRIEF-ex-builder.md"
+    assert sp.brief_path(".claude/roles/*.md", "ex-builder") == ".claude/roles/ex-builder.md"
     # the check wrapper's shim, which the guard's refusal names (notes/PLAN-CHECK-WRAPPER.md)
     assert "stand_in(__name__, \".claude/check.py\", \"check\", \"command\")" in (root / ".claude" / "check.py").read_text()
     # an agent file for the pi role too, pi's line appending it (mishmeret-architect's condition 14); the shipped
     # skills' links never committed (notes/PLAN-SKILLS-REACH.md)
     assert "~/work/placeholder-pi && pi --role ex-pi" in (root / ".claude/agents/ex-pi.md").read_text()
-    assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n"
+    assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n.claude/briefs/\n"
     assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
         (root / ".claude" / "link_skills.py").read_text()
     for rel in written(root):
@@ -114,7 +157,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
-    assert out.returncode == 0 and out.stdout.count("as it is") == 11 and "wrote" not in out.stdout, out.stdout
+    assert out.returncode == 0 and out.stdout.count("as it is") == 12 and "wrote" not in out.stdout, out.stdout
     (root / ".claude" / "mishmeret_shim.py").write_text("# the project's own\n")
     out = setup(tmp_path, *args, "--write")
     assert "KEPT       .claude/mishmeret_shim.py - the project's own, not replaced: it differs from " \
@@ -140,7 +183,9 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     assert lines[0] == f"git -C {tmp_path / 'mm'} worktree add --detach {pin} {head}", lines
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
                         ".claude/link_skills.py .claude/check.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
-                        ".claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json"), lines   # the add alone
+                        ".claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json "
+                        ".claude/hooks/board_hook.py notes/BRIEF-ex-operator.md notes/BRIEF-ex-builder.md "
+                        "notes/BRIEF-ex-pi.md"), lines   # the add alone
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
@@ -275,7 +320,18 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     for name in ("agents.sh", "agents-morning.sh"):
         assert f"wrote      {name}" in out.stdout and os.access(root / name, os.X_OK), out.stdout
     assert "the config has no Board part" in out.stdout and "--install-watch" in out.stdout, out.stdout     # LOW 1
-    assert (root / ".gitignore").read_text() == ".claude/skills/mishmeret-*\n.night/\n"                    # LOW 2
+    assert (root / ".gitignore").read_text() == ".claude/skills/mishmeret-*\n.claude/briefs/\n.night/\n"   # LOW 2
+    # the briefs checked at the run's end (notes/PLAN-BRIEF-CORE.md item 5): no core yet, said; a linked core a brief
+    # does not name, its fault printed, never a stop
+    assert "the briefs against the shared core (start_reading_report.py --check): no fault\n  (the shared core is " \
+           "not linked" in out.stdout, out.stdout
+    (tmp_path / "core.md").write_text("# a placeholder core\n")
+    (root / ".claude" / "briefs").mkdir()
+    os.symlink(tmp_path / "core.md", root / ".claude" / "briefs" / "core.md")
+    (root / "notes" / "BRIEF-book-builder.md").write_text("START READS: .gitignore\n")
+    out = setup(tmp_path, *args, "--sessions", "--write")
+    assert out.returncode == 0 and "start_reading_report.py --check): its faults\n  FAULT book-builder: its START " \
+        "READS line does not name the shared core, .claude/briefs/core.md" in out.stdout, out.stdout
     cfg = root / ".mishmeret" / "config.json"
     read = shell(cfg)
     assert read.returncode == 0, read.stderr

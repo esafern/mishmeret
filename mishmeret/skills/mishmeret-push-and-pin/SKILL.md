@@ -37,6 +37,10 @@ a remote is the reviewer's own `!` command.
    (`ref_hook.py --install`): its text is written by the pin, and a newer pin's rule may need what the older text does
    not pass. The hook's VERSION 2 (the test audit's item 5) passes land.py's landing token; until the install runs,
    any role's fast-forward of main still passes, and the hook's note says so at each one.
+8. The briefs checked against the shared core, on the bump's worktree (2): `setup_project.py` run again from the new
+   pin ends with `start_reading_report.py --check`'s faults - a brief whose START READS line does not name
+   `.claude/briefs/core.md` or its own kinds' sections, names another kind's, or copies runs of the core back in. They
+   are fixed in the bump's commit, or said with it (5); never a stop. A pin before the core says it is not linked.
 
 **The rules:**
 - What was pushed and what a project pins are read from git and the config in the same turn, never from a message.

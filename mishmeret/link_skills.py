@@ -57,12 +57,48 @@ def link(top, cfg):
             os.replace(tmp, t)
 
 
+# THE SHARED BRIEF CORE (notes/PLAN-BRIEF-CORE.md item 1): the pin's mishmeret/briefs/*.md - the core and each kind's
+# section - and its LESSONS.md, linked into `top`/.claude/briefs/ by the skills' rules. Every kind's file, not one
+# role's: a tree is linked before any role starts in it. The folder is the linker's (git-ignored): each `.md` link there
+# is its own, a file the project's, left and said. A pin with no core links nothing, silent unless a link goes.
+BRIEFS = os.path.join(HERE, "briefs")
+LESSONS = os.path.join(os.path.dirname(HERE), "LESSONS.md")
+
+
+def link_briefs(top):
+    """Link the pin's core, kind sections and lessons into `top`/.claude/briefs/; remove each `.md` link it lacks."""
+    into = os.path.join(top, ".claude", "briefs")
+    want = {}
+    if os.path.isfile(os.path.join(BRIEFS, "core.md")):
+        want = {n: os.path.join(BRIEFS, n) for n in sorted(os.listdir(BRIEFS)) if n.endswith(".md")}
+        if os.path.isfile(LESSONS):
+            want["LESSONS.md"] = LESSONS
+    if not want and not os.path.isdir(into):
+        return
+    os.makedirs(into, exist_ok=True)
+    for name in sorted(os.listdir(into)):
+        t = os.path.join(into, name)
+        if name.endswith(".md") and os.path.islink(t) and name not in want:     # never another run's `.tmp`
+            os.unlink(t)
+            print(f"briefs: {name} is not shipped at this pin - its link removed")
+    for name, src in want.items():
+        t = os.path.join(into, name)
+        if os.path.lexists(t) and not os.path.islink(t):
+            print(f"briefs: {t} is the project's own - left as it is, the shipped {name} not linked")
+        elif not (os.path.islink(t) and os.readlink(t) == src):
+            tmp = os.path.join(into, f".{name}.{os.getpid()}.tmp")
+            os.symlink(src, tmp)
+            os.replace(tmp, t)
+
+
 def main(argv):
     try:
         if argv[1:] == ["--pi"]:
             print(" ".join(f"--skill {shlex.quote(os.path.join(SKILLS, n))}" for n in taken(config.load())))
         else:
-            link(os.path.abspath(argv[1] if len(argv) > 1 else "."), config.load())
+            top = os.path.abspath(argv[1] if len(argv) > 1 else ".")
+            link(top, config.load())
+            link_briefs(top)
     except Exception as e:          # never stops a start (the architect's condition 3)
         print(f"skills: not linked - {type(e).__name__}: {e}", file=sys.stderr)
     return 0
