@@ -3,7 +3,7 @@
  ["c2 --core hands back the brief", "start_reading_report.core_back(role, data.get(\"runner\")) if mode == \"--core\" else", "start_reading_report.core_back(role, data.get(\"runner\")) if False else", "mishmeret/board_hook.py"],
  ["c3 no core not said", "    if not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return \"No shared core", "    if False:\n        return \"No shared core", "mishmeret/start_reading_report.py"],
  ["c4 the role's kinds not handed back", "    kinds = config.kinds(role)", "    kinds = []", "mishmeret/start_reading_report.py"],
- ["c5 the core uncapped", "        room = None if cap is None else cap - len(out) - named", "        room = None", "mishmeret/start_reading_report.py"],
+ ["c5 the core uncapped", "        room = None if cap is None else cap - len(out) - named - len(absent)", "        room = None", "mishmeret/start_reading_report.py"],
  ["c6 no room kept to name the parts after", "for w, n in parts[i:])", "for w, n in parts[i:i])", "mishmeret/start_reading_report.py"],
  ["c7 pi given Claude Code's cap for the core", "    cap = BRIEF_CAPS[\"pi\" if str(runner or \"\").startswith(\"pi \") else \"claude\"]\n    out = \"\"", "    cap = BRIEF_CAPS[\"claude\"]\n    out = \"\"", "mishmeret/start_reading_report.py"],
  ["c8 the core not named: no fault", "    if CORE_LINK not in names:", "    if False:", "mishmeret/start_reading_report.py"],

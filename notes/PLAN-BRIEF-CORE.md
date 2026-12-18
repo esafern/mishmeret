@@ -203,3 +203,13 @@ As planned, with the conditions and the review's revisions; where the build diff
   as the mode. NIT 1: REFERENCE's "Its costs" moved back beside the session record it is about. NIT 2: the suite's
   warnings are the skills' age notices, 3 or 4 as the tree's dates fall.
 - notes/brief-core/mutations.json: c4, c14, c33 rewritten for moved text, c38-c41 added; 41 rows, all RED.
+
+## The verdict (#1379): READY TO LAND at 9bb8e43
+
+Checked once as 7293ffb..9bb8e43 (notes/reviews/brief-core-build-2026-12-18.md). Its LOWs, fixed in notes and docs
+before the landing: LOW 1, c5's old text the whole line (it had become a prefix of the round's, and went red by a
+TypeError) - now red at the cap's assertion; LOW 2, README and REFERENCE name `--pin-core` and "none at this pin".
+OPEN, not built (each a code change, offered for a later piece): NOTE 1, the verifier's y7 (`- len(absent)` taken out
+of core_back) is GREEN - the room kept to name the core covers one absent line; a role of two absent kinds would pin
+it. NIT 1, with the core linked `_shipped` takes the project's own LESSONS.md, not the pin's - reached only where a
+start linked the core and not LESSONS.md.

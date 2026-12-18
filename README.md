@@ -161,7 +161,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   kind of role (operator, verifier, builder, architect) has them linked into `.claude/briefs/` at each start, read
   through each brief's START READS line and handed back after a compaction by `board_hook.py --core`; a project's brief
   keeps only its own. `start_reading_report.py --check` faults a brief that does not name the core or its kinds'
-  sections, names another kind's, or copies the core back in.
+  sections, names another kind's, or copies the core back in; at a pin move, `setup_project.py` runs it with
+  `--pin-core`, against the new pin's core before any start links it.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days
