@@ -193,11 +193,16 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
 another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. A
-script is read one level in, bare or behind a wrapper or an assignment (`nohup bash push.sh`); not read: a quoted
-script path (`bash "push.sh"`), a script whose name does not end in `.sh`, a file a command sources (`source
-push.sh`), a shell fed a heredoc or a pipe behind a wrapper (`nohup bash <<'EOF'`, `| nohup bash`), and a cd
-behind an assignment, a redirection, `command`, `builtin` or `time` (`X=1 cd <main>`), which still moves the shell
-(notes/PLAN-SCRIPT-BEHIND-WRAPPER.md; Board #103).
+script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
+one as a library - its top level and the functions the command calls (`source lib.sh; f`); a shell fed a heredoc or
+a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a prefix as bash moves the shell (`X=1
+cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a script fed on stdin (`bash <
+push.sh`), one whose name does not end in `.sh`, one named by a variable the command does not set, one run by
+another interpreter or more than one level deep, one behind a shell's long option or an option's argument (`bash
+--noprofile push.sh`); a sourced script's function called by a quoted name or only from an eval's or a trap's string
+(`source lib.sh; "f"`); and a cd after a keyword before a script, a shell string, land.py or a write target, which is
+judged where the shell was - only git reads both places (`if true; then cd <main>; fi; bash reset.sh`;
+notes/PLAN-SCRIPT-AND-CD.md, Board #103).
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it close it. A model session a role starts runs

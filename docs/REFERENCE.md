@@ -195,9 +195,14 @@ A command's words are read as the shell gives them (notes/PLAN-WRAPPER-HOLE.md).
 around blanks, and gives back a quoted or escaped word standing in command text - a name it reads (git, tmux, every
 wrapper and runner; `g"it"`, `\nohup`, `".claude/check.py"`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
 git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way, the script a command
-runs among them: `nohup bash push.sh` is read as `bash push.sh`; `role_guard.PREFIX_NOT_READ` names each that does
-not, with why - a cd behind an assignment, a redirection, `command`, `builtin` or `time`, a sourced file, a shell
-fed a heredoc or a pipe behind a wrapper; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md). The word reader
+runs among them: `nohup bash push.sh` is read as `bash push.sh`, a sourced file and a shell fed a heredoc or a pipe
+behind a wrapper as bare ones; `role_guard.PREFIX_NOT_READ` names each that does not, with why - a statement's start,
+and a cd, which reads MOVE_PREFIX, bash's own rule: behind `time` first and bare, assignments, redirections,
+`command` or `builtin` it moves the shell and every reader takes it as a plain cd; behind `env`, `nohup`, `\time` or
+the rest it moves nothing; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md, notes/PLAN-SCRIPT-AND-CD.md). The script a command runs
+is one pattern, `role_guard.SCRIPT`, its word the guard's shell word (a quoted path is read), matched at each
+statement's start too (`scripts_run`); a sourced one is read as a library (`_called`, the command as what runs). The
+word reader
 reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd for the command after them, a role
 variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
 trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them), or

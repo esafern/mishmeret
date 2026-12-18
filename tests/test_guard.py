@@ -4607,11 +4607,18 @@ def test_prefix_readers_lists_every_pattern_that_compiles_prefix():
     spec = importlib.util.spec_from_file_location("role_guard", path)
     rg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rg)
+    # PREFIX reached through a string built on it, too (SCRIPT_RUN: notes/PLAN-SCRIPT-AND-CD.md)
+    tree = ast.parse(open(path, encoding="utf-8").read()).body
+    holds = {"PREFIX", "TMUX_PREFIX"}
+    for node in tree:
+        if isinstance(node, ast.Assign) and not isinstance(node.value, ast.Call):
+            if {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)} & holds:
+                holds |= {t.id for t in node.targets if isinstance(t, ast.Name)}
     compiles = []
-    for node in ast.parse(open(path, encoding="utf-8").read()).body:
+    for node in tree:
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
             names = {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)}
-            if names & {"PREFIX", "TMUX_PREFIX"}:
+            if names & holds:
                 compiles += [t.id for t in node.targets if isinstance(t, ast.Name)]
     assert compiles and sorted(compiles) == sorted(rg.PREFIX_READERS), (compiles, rg.PREFIX_READERS)
     # notes/PLAN-SCRIPT-BEHIND-WRAPPER.md item 2 (#938 condition 2): every pattern built on a command's start reads
@@ -4659,7 +4666,7 @@ def test_a_script_run_behind_a_wrapper_or_an_assignment_is_read_as_a_bare_one():
     assert rg.refusal("ex-builder", cmd, "/work/elsewhere", main_tree=never, read=read) is None
     assert rg.piped_check_refusal(cmd, "/work/elsewhere", read=read) is None
     assert not [p for p in asked if "=" in p], asked
-    assert [m.group(1) for m in rg.SCRIPT.finditer(rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
+    assert [path for _, path, _ in rg.scripts_run("X=a.sh bash push.sh", rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
     # a word ending in `.sh` that the command does not run is no script, though a body is there to read
     # (mishmeret-verifier's NIT 1 on 43f3b58: with no body read, this held whatever SCRIPT read)
     push = lambda p: "git push origin main\n"
@@ -4678,16 +4685,133 @@ def test_each_pattern_that_does_not_read_prefix_has_its_reason_run():
     spec.loader.exec_module(rg)
     main = lambda p: os.path.normpath(p).startswith("/work/book") and "/work/book-" not in os.path.normpath(p)
     read = lambda p: {"push.sh": "git push origin main\n"}.get(os.path.basename(p))
-    heredoc = "git push origin main\nEOF\n"
+    # CD and KEYWORD_CD read MOVE_PREFIX, bash's rule: a cd behind the rest of PREFIX moves nothing
+    # (notes/PLAN-SCRIPT-AND-CD.md); SOURCE, STDIN_SHELL and PIPED_TO_SHELL read PREFIX now
     cases = {"STARTS": ("X=1 nohup git push origin main", None),          # the statement read from its start
-             "CD": ("cd /work/book && git commit -m x", "X=1 cd /work/book && git commit -m x"),
+             "CD": ("cd /work/book && git commit -m x", "env cd /work/book && git commit -m x"),
              "KEYWORD_CD": ("if true; then cd /work/book; fi; git commit -m x",
-                            "if true; then X=1 cd /work/book; fi; git commit -m x"),
-             "SOURCE": ("bash push.sh", "source push.sh"),
-             "STDIN_SHELL": ("bash <<'EOF'\n" + heredoc, "nohup bash <<'EOF'\n" + heredoc),
-             "PIPED_TO_SHELL": ("cat <<'EOF' | bash\n" + heredoc, "cat <<'EOF' | nohup bash\n" + heredoc)}
+                            "if true; then nohup cd /work/book; fi; git commit -m x")}
     assert set(cases) == set(rg.PREFIX_NOT_READ), set(cases) ^ set(rg.PREFIX_NOT_READ)
     no = lambda cmd: rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)
     for name, (bare, unread) in cases.items():
         assert no(bare), (name, bare)
         assert unread is None or no(unread) is None, (name, unread)
+
+
+def _script_and_cd():
+    """role_guard, a main-tree test (the placeholder main `/work/book`, the builder's worktree `/work/book-builder`)
+    and a read serving each script a body by its name - for the cd rows a body whose refusal depends on the folder
+    (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's #1294 condition 5)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    main = lambda p: os.path.normpath(p).startswith("/work/book") and "/work/book-" not in os.path.normpath(p)
+    bodies = {"reset.sh": "git reset --hard\n", "libreset.sh": "r() { git reset --hard; }\n",
+              "push.sh": "git push origin main\n", "lib.sh": "f() { tmux kill-server; }\n",
+              "libg.sh": "g() { git push origin main; }\n", "kill.sh": "tmux kill-server\n",
+              "wrap.sh": "builtin source kill.sh\n"}
+    read = lambda p: bodies.get(os.path.basename(p))
+    return rg, main, read
+
+
+def test_a_cd_behind_a_prefix_is_read_as_bash_moves_the_shell():
+    """notes/PLAN-SCRIPT-AND-CD.md (mishmeret-architect's #1294 condition 4): each form run in /bin/bash from `/`, its
+    `pwd` read - the guard reads a cd where bash moves the shell and none where it stays, so a slip in MOVE_PREFIX's
+    order is red here. Then, from the worktree, `<form>cd <main> && git reset --hard`: refused where bash moves."""
+    import shutil
+    import subprocess
+    rg, main, read = _script_and_cd()
+    moves = ("X=1 ", "2>/dev/null ", "command ", "command -p ", "builtin ", '"command" ', '"builtin" ', "time ",
+             "time -p ", "time X=1 ", "time command ", "command builtin ", "X=1 command ", "")
+    stays = ("env ", "nohup ", "\\time ", '"time" ', "X=1 time ", "2>/dev/null time ", "command time ",
+             "command X=1 ")
+    bash = shutil.which("bash") or "/bin/bash"
+    for form in moves + stays:
+        for verb in ("cd", "pushd"):
+            line = f"cd /; {form}{verb} /tmp >/dev/null 2>&1; pwd"
+            moved = subprocess.run([bash, "-c", line], capture_output=True, text=True).stdout.strip() != "/"
+            assert moved == (form in moves), (form, verb, "bash")
+            why = rg.refusal("ex-builder", f"{form}{verb} /work/book && git reset --hard", "/work/book-builder",
+                             main_tree=main, read=read)
+            assert bool(why) == moved, (form, verb, why)
+    # a newline ends the prefix: the cd on the next line is a plain one (bash runs `\time` alone, then moves)
+    for head in ("\\time\n", '"time"\n', "\\time \n", "env X=1\n", "nohup true\n"):
+        assert rg.refusal("ex-builder", head + "cd /work/book && git reset --hard", "/work/book-builder",
+                          main_tree=main, read=read), head
+    # after a keyword, the same rule: a moving form may move, `env` and `\time` do not
+    for form, refused in (("", True), ("X=1 ", True), ("time ", True), ("env ", False), ("\\time ", False)):
+        cmd = f"if true; then {form}cd /work/book; fi; git reset --hard"
+        assert bool(rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)) == refused, cmd
+    # from the main tree: a moving cd into the worktree leaves the main tree; one that stays does not
+    assert rg.refusal("ex-builder", "X=1 cd /work/book-builder && git reset --hard", "/work/book", main_tree=main,
+                      read=read) is None
+    for form in ("env ", "\\time ", '"time" '):
+        assert rg.refusal("ex-builder", form + "cd /work/book-builder && git reset --hard", "/work/book",
+                          main_tree=main, read=read), form
+
+
+def test_a_cd_behind_a_prefix_moves_every_reader_of_the_place():
+    """notes/PLAN-SCRIPT-AND-CD.md (mishmeret-architect's #1294 A, condition 5): a cd behind a moving prefix is a plain
+    cd to every reader - a script run, a shell string, a sourced library's function, land.py - not git's alone; each
+    served a body refused only in the main tree. From the worktree."""
+    rg, main, read = _script_and_cd()
+    no = lambda cmd: rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)
+    assert no("bash reset.sh") is None and no("git reset --hard") is None          # the worktree's own: fine
+    for prefix in ("", "X=1 ", "command ", "time "):
+        for then in ("bash reset.sh", "bash -c 'git reset --hard'", "source libreset.sh && r",
+                     "python3 .claude/land.py commit ex-builder notes -F m"):
+            assert no(f"{prefix}cd /work/book && {then}"), (prefix, then)
+    for prefix in ("env ", "nohup "):
+        assert no(prefix + "cd /work/book && bash reset.sh") is None, prefix
+    assert no("cd /work/book && source libreset.sh") is None          # sourced, never called: nothing runs
+
+
+def test_a_script_is_read_by_its_word_after_any_head_and_a_sourced_one_as_a_library():
+    """notes/PLAN-SCRIPT-AND-CD.md: one pattern for the script a command runs (SCRIPT), its word the guard's shell
+    word - quoted, after `source` or `.`, behind `builtin` or a quoted head (the mask gives back `"source"`, `\\source`,
+    `"."`: mishmeret-architect's #1294 condition 3). A sourced script is read as a library: its top level, and a
+    function the command calls (condition 1); `source lib.sh; "f"` let through - the named cost. `bash -n` runs
+    nothing. Read at each statement's start too (mishmeret-verifier's MEDIUM 1): a WORD begun inside a blanked
+    multi-line quote does not swallow the script after it."""
+    rg, main, read = _script_and_cd()
+    no = lambda cmd: rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)
+    tmux = lambda cmd: rg.tmux_refusal(cmd, "/work/book-builder", read=read)
+    for cmd in ('bash "push.sh"', "bash 'push.sh'", '"./push.sh"', "source push.sh", ". push.sh", '"source" push.sh',
+                "\\source push.sh", '"." push.sh', '"builtin" source push.sh', "builtin source push.sh",
+                "builtin git push origin main", "nohup bash push.sh", "source libg.sh; g",
+                'python3 -c "\nprint(1)"; bash push.sh; echo "done"', 'echo "a\nb"; ./push.sh; echo "x"'):
+        assert no(cmd) and "[push]" in no(cmd), cmd
+    for cmd in ("bash -n push.sh", "source libg.sh", 'source libg.sh; "g"', "nohup ls *.sh", "echo push.sh"):
+        assert no(cmd) is None, cmd
+    for cmd in ("source kill.sh", "source lib.sh; f", "source lib.sh && f", 'bash "kill.sh"',
+                "bash wrap.sh"):                # a script's body sourcing behind a wrapper (SOURCE reads PREFIX)
+        assert tmux(cmd), cmd
+    assert tmux("source lib.sh") is None and tmux('source lib.sh; "f"') is None
+    # the mask gives back every wrapper and SCRIPT's heads (RUN_NAMES: NAMES as read at run time)
+    assert set(rg.WRAP_NAMES) | {"source", "."} <= rg.RUN_NAMES, set(rg.WRAP_NAMES) - rg.RUN_NAMES
+
+
+def test_a_shell_fed_a_heredoc_or_a_pipe_behind_a_wrapper_is_read_as_a_bare_one():
+    """notes/PLAN-SCRIPT-AND-CD.md (mishmeret-architect's #1294 condition 2; the reviewer's Board #106 A, the fifth
+    form): STDIN_SHELL and PIPED_TO_SHELL read PREFIX, so a heredoc's body is read as commands behind a wrapper too."""
+    rg, main, read = _script_and_cd()
+    no = lambda cmd: rg.refusal("ex-builder", cmd, "/work/book-builder", main_tree=main, read=read)
+    body = "\ngit push origin main\nEOF"
+    for head in ("bash <<'EOF'", "nohup bash <<'EOF'", "timeout 60 bash <<'EOF'", "cat <<'EOF' | nohup bash",
+                 "builtin source /dev/stdin <<'EOF'", "command . /dev/stdin <<'EOF'"):
+        assert no(head + body), head
+    assert no("nohup python3 - <<'EOF'\nprint('git push origin main')\nEOF") is None
+
+
+def test_a_prefix_ends_at_a_newline_for_the_own_environment_tests():
+    """notes/PLAN-SCRIPT-AND-CD.md (mishmeret-verifier's MEDIUM 2): an assignment on its own line is the shell's
+    variable, not the next command's environment - `TMUX_TMPDIR=<t>` + newline + the kill reaches the live server."""
+    rg, main, read = _script_and_cd()
+    tmux = lambda cmd: rg.tmux_refusal(cmd, "/work/book-builder", read=read)
+    for cmd in ("env -u TMUX TMUX_TMPDIR=/tmp/t1\ntmux kill-server", "TMUX= TMUX_TMPDIR=/tmp/t1\ntmux kill-server",
+                "WEZTERM_UNIX_SOCKET=/tmp/w1\nwezterm cli kill-pane"):
+        assert tmux(cmd), cmd
+    for cmd in ("env -u TMUX TMUX_TMPDIR=/tmp/t1 tmux kill-server", "export TMUX_TMPDIR=/tmp/t1; unset TMUX\n"
+                "tmux kill-server", "WEZTERM_UNIX_SOCKET=/tmp/w1 wezterm cli kill-pane"):
+        assert tmux(cmd) is None, cmd

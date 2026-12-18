@@ -115,11 +115,13 @@ STARTS = re.compile(r"(?=((?:" + CASE_ARM + "|" + FUNC + "|" + BASE_BOUNDARY + "
 REDIR_AT = re.compile(r"(?<![^\s;&|(])" + REDIR)
 # the names the guard reads in command position: `mask` gives each back however it is quoted or escaped (`\name`,
 # `"name"`, `g"it"`, a path holding it), as the shell runs it - and every wrapper PREFIX reads (notes/PLAN-WRAPPER-HOLE.md
-# item 2: `"nohup" git push` had hidden the git)
+# item 2: `"nohup" git push` had hidden the git), and SCRIPT's heads, `source` and `.` (notes/PLAN-SCRIPT-AND-CD.md;
+# mishmeret-architect's #1294 condition 3: `"builtin" cd`, `"source" push.sh`, `\source push.sh` had been let through).
+# A test holds it to WRAP_NAMES and SCRIPT's heads
 NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "bash", "sh", "zsh", "dash", "ksh", "env",
-         "time", "command", "exec", "nice", "sudo", "xargs",    # land.py and board.py: the word reader's (_calls)
+         "time", "command", "builtin", "exec", "nice", "sudo", "xargs",    # land.py and board.py: _calls reads them
          "doas", "nohup", "setsid", "stdbuf", "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic",
-         "watch", "timeout", "gtimeout", "chrt", "flock", "script")
+         "watch", "timeout", "gtimeout", "chrt", "flock", "script", "source", ".")
 # MISHMERET'S OWN RUNNERS (mishmeret-verifier's #907; mishmeret-architect's #913 conditions 1-2;
 # notes/PLAN-CHECK-WRAPPER-HOLE.md): a shipped script that runs `-- COMMAND` is a wrapper - the words after its `--`
 # are a command every rule reads, through PREFIX (RUNNER, below). One list: a test fails on a shipped usage line taking
@@ -135,7 +137,8 @@ SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the 
 # tmux, pkill and wezterm alike. AN OPTION'S ARGUMENT, A DURATION OR A FILE (_ARG) IS NEVER AN OPTION, AN ASSIGNMENT OR
 # A WRAPPER (mishmeret-verifier's MEDIUM 1 on 7f50d2f): were it either, `stdbuf -oL stdbuf -oL ...` parsed two ways per
 # repeat and a command no rule refuses took twice as long with each - 20 s at 22 repeats, past the hook's 15 s.
-WRAP_NAMES = ("env", "time", "command", "exec", "nice", "sudo", "doas", "xargs", "nohup", "setsid", "stdbuf",
+# `builtin` runs a builtin in the shell itself, as `command` does (`builtin cd`, `builtin .`; PLAN-SCRIPT-AND-CD.md)
+WRAP_NAMES = ("env", "time", "command", "builtin", "exec", "nice", "sudo", "doas", "xargs", "nohup", "setsid", "stdbuf",
               "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic", "watch")
 _ANY_WRAPPER = r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")(?![^\s;&|()<>])"
 # A RUNNER: an interpreter or none (the script run directly) - a python by any name or path, a variable, or a quoted
@@ -169,19 +172,15 @@ PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
 # (_wrapped, through shell_c), a role variable set (_sets), and board.py's and land.py's calls (_calls).
 PREFIX_READERS = ("GIT", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS", "TMUX_KILL", "PKILL",
-                  "WEZ_KILL", "TMUX_SCRIPT", "SCRIPT")
+                  "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL")
 # THE PATTERNS ON A COMMAND'S START THAT DO NOT READ PREFIX, each with its reason (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md
 # item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
 PREFIX_NOT_READ = {
     "STARTS": "where a statement starts, for the word reader (_statements), which reads every word after it",
-    "CD": "A HOLE (Board #103): a cd behind an assignment, a redirection, `command`, `builtin` or `time` still "
-          "moves the shell and is not read; behind the whole PREFIX it would be wrong the other way (`nohup cd` "
-          "moves nothing)",
-    "KEYWORD_CD": "as CD, after a keyword",
-    "SOURCE": "what a script's body sources; no rule reads a file a command sources, bare or behind anything",
-    "STDIN_SHELL": "its own list (assignments, env, exec, command), on no boundary: a shell fed a heredoc behind "
-                   "another wrapper is not read",
-    "PIPED_TO_SHELL": "a shell after a pipe, on no boundary: `| nohup bash` is not read"}
+    "CD": "MOVE_PREFIX, bash's own rule (notes/PLAN-SCRIPT-AND-CD.md): a cd behind `time`, assignments, "
+          "redirections, `command` or `builtin` moves the shell and is read; behind the rest of PREFIX (`env cd`, "
+          "`nohup cd`) it runs in a child and moves nothing",
+    "KEYWORD_CD": "as CD, after a keyword"}
 # git's own options before the verb: those with a spaced argument, then any other word starting with `-`. THE VERB IS
 # ONE WORD, read as the shell reads it (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 17): as `[a-z][\w-]*` a quoted or escaped
 # one (`git "push"`, `git \push`) matched nothing and every rule let it through; it is on git's line, not the next
@@ -195,10 +194,11 @@ SHELL_C = re.compile(r"(?<![\w-])" + SHELL + r"\s+(?:-\w+\s+)*-c\s+(\"(?:[^\"\\]
                      r"|(?<![\w-])eval\s+((?:[^;&|\n\"']|\"(?:[^\"\\]|\\.)*\"|'[^']*')+)"
                      r"|(?<![\w-])trap\s+(?:--\s+)?(\"(?:[^\"\\]|\\.)*\"|'[^']*'|[^\s;&|]+)")
 # a heredoc that a shell reads as its script (girsa-verifier, 2026-10-11): `bash <<'EOF'`, `sh -s <<EOF`, `. /dev/stdin
-# <<EOF`, or `cat <<EOF | bash` - its body is commands, not words
-STDIN_SHELL = re.compile(r"^\s*(?:[A-Za-z_]\w*=(?:" + WORD + r")?\s+|env(?:\s+-" + WORD + r")*\s+|exec\s+|command\s+)*"
-                         r"(?:" + SHELL + r"(?:\s+-\w+)*|(?:source|\.)\s+/dev/stdin)\s*$")
-PIPED_TO_SHELL = re.compile(r"\|\s*" + SHELL + r"(?:\s+-\w+)*\s*(?:$|[;&|)])")
+# <<EOF`, or `cat <<EOF | bash` - its body is commands, not words. Behind PREFIX, as every wrapper is read
+# (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's #1294 condition 2: `nohup bash <<'EOF'`, `cat <<'EOF' | nohup
+# bash` had been let through, and `builtin` in WRAP_NAMES alone would have split the two lists)
+STDIN_SHELL = re.compile(r"^\s*" + PREFIX + r"(?:" + SHELL + r"(?:\s+-\w+)*|(?:source|\.)\s+/dev/stdin)\s*$")
+PIPED_TO_SHELL = re.compile(r"\|\s*" + PREFIX + SHELL + r"(?:\s+-\w+)*\s*(?:$|[;&|)])")
 
 
 def shell_arg(m):
@@ -260,20 +260,53 @@ def _shell_string(m, command, masked):
 
 # A cd after a keyword may stand in a branch that does not run (girsa-verifier's MEDIUM 1 on 2324302: `if false; then
 # cd <worktree>; fi; git reset --hard` from the main tree had lost its refusal): it is not where the next command runs
-# (CD, on today's boundary), only where git may (KEYWORD_CD, read by _git_trees beside it). The path (found while
+# (CD, on today's boundary), only where git may (KEYWORD_CD, read by _git_trees beside it). The other readers
+# (_dir_before) take the first place, where the shell was: a keyword's cd before a script, a shell string, land.py or
+# a write target is judged there (mishmeret-architect's #1294 B; README's Limits). The path (found while
 # building M07 item 1, each let through from a worktree into the main tree): it ends at a separator (`cd <main>; ls;
 # git reset --hard` had been judged at `<main>;`), it may be quoted (in the masked text a quoted path had read as a
 # lone quote), it comes after cd's options (`cd -P <main>`, `cd -- <main>`), and `pushd` goes there too; one word of
 # quoted and plain parts (`cd "$R"/book`: item 1 of notes/PLAN-KNOWN-GAPS.md). With no path, and `popd` (item 4 of
 # notes/PLAN-KNOWN-GAPS-SEVEN.md: a bare cd and a popd had not been read, `cd -` had been a folder named "-")
 CD_TO = r"""(cd|pushd|popd)(?![\w.-])(?:\s+(?:-[LPe@]+|--))*(?:\s+((?:"[^"]*"|'[^']*'|[^\s;&|)`"'<>])+))?"""
-CD = re.compile(BASE_BOUNDARY + CD_TO, re.M)
-KEYWORD_CD = re.compile(r"(?:" + BASE_BOUNDARY + KEYWORD + "+|(?:" + CASE_ARM + "|" + FUNC + ")" + KEYWORD + "*)" + CD_TO,
-                        re.M)
-# THE SCRIPT A COMMAND RUNS, read one level in by refusal() and the two check rules - behind an assignment, a wrapper, a
-# redirection or a runner's `--` as bare (PREFIX; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md, #938 B: `nohup bash push.sh` had
-# gone unread). Its word is never an assignment: PREFIX would otherwise give back the last one, `MISHMERET_AS=agents.sh`
-SCRIPT = re.compile(BOUNDARY + PREFIX + r"(?:(?:bash|sh|zsh)\s+(?:-\w+\s+)*)?(?![A-Za-z_]\w*=)(\S+\.sh)(?![\w.])", re.M)
+# A CD BEHIND A PREFIX, READ BY BASH'S OWN RULE (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's #1294 condition 4,
+# measured in /bin/bash 3.2.57 - notes/script-and-cd/moves.py, and a test runs each form there): `time` (with -p) first
+# and bare, then assignments and redirections, then `command` (with -p) or `builtin`, redirections among them - a cd
+# behind these moves the shell, a plain cd to every reader. Behind anything else (`env`, `nohup`, `\time`, `X=1 time`,
+# `command time`, `command X=1`) it runs in a child and moves nothing: no cd. `[ \t]`, not `\s`: a newline ends the
+# statement, and a cd on the next line is a plain one (`\time` + newline + `cd <main>`; found by the probe)
+MOVE_PREFIX = (r"(?:time(?:[ \t]+-p)?[ \t]+)?(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + REDIR + r")[ \t]+)*"
+               r"(?:(?:command(?:[ \t]+-p)?|builtin)[ \t]+(?:" + REDIR + r"[ \t]+)*)*")
+CD = re.compile(BASE_BOUNDARY + MOVE_PREFIX + CD_TO, re.M)
+KEYWORD_CD = re.compile(r"(?:" + BASE_BOUNDARY + KEYWORD + "+|(?:" + CASE_ARM + "|" + FUNC + ")" + KEYWORD + "*)"
+                        + MOVE_PREFIX + CD_TO, re.M)
+# THE SCRIPT A COMMAND RUNS, read one level in by refusal(), the two check rules and the tmux rule - behind an
+# assignment, a wrapper, a redirection or a runner's `--` as bare (PREFIX; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md, #938 B:
+# `nohup bash push.sh` had gone unread). One pattern (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's condition 1):
+# the prefix (1), a shell and its flags (2, 3) or `source`/`.` (4), the script's word (5) - WORD, the guard's one shell
+# word, so a quoted path is read (`bash "push.sh"`). Its word is never an assignment: PREFIX would otherwise give back
+# the last one, `MISHMERET_AS=agents.sh`. Matched at BOUNDARY and at each statement's start too (scripts_run)
+SCRIPT_RUN = ("(" + PREFIX + r")(?:(?:(bash|sh|zsh)((?:\s+-\w+)*)|(source|\.))\s+)?(?![A-Za-z_]\w*=)("
+              + WORD + ")")
+SCRIPT = re.compile(BOUNDARY + SCRIPT_RUN, re.M)
+SCRIPT_AT = re.compile(SCRIPT_RUN)
+
+
+def scripts_run(command, masked):
+    """(the match, the script's path as the shell gives it, its start) for each `.sh` the command runs. SCRIPT's
+    matches do not overlap, and the mask keeps a quote's newline, so a WORD begun inside a blanked multi-line quote
+    could swallow the statements after it (mishmeret-verifier's MEDIUM 1 on #103's plan): SCRIPT_AT is matched at each
+    statement's start too, each word read once. A shell's `-n` (any flag cluster holding n) reads, runs nothing."""
+    found = list(SCRIPT.finditer(masked)) + [SCRIPT_AT.match(masked, s) for s, _ in _statements(command, masked)]
+    seen = set()
+    for m in sorted((m for m in found if m), key=lambda m: m.start(5)):
+        if m.span(5) in seen or re.search(r"-\w*n", m.group(3) or ""):
+            continue
+        seen.add(m.span(5))
+        a, b = m.span(5)
+        word = _word(command[a:b])
+        if word.endswith(".sh"):
+            yield m, _expand(word, command[:a]), a
 ASSIGN = re.compile(r"(?<![\w$])([A-Za-z_]\w*)=(\"[^\"]*\"|'[^']*'|[^\s;&|]+)")
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # what a role other than the operator may not run against the main tree, and the forms of them that change nothing
@@ -1201,14 +1234,26 @@ def _read(path):
         return None
 
 
+def _bare_time(text, masked, c):
+    """False when a CD or KEYWORD_CD match's prefix holds a `time` the mask gave back from a quoted or escaped word
+    (`\\time`, `"time"`): that is /usr/bin/time, a child, and the cd moves nothing (MOVE_PREFIX). Its first `time` word
+    is MOVE_PREFIX's: a keyword is never `time`, and an assignment's value follows its `=`."""
+    t = re.search(r"(?:^|[\s;&|(`])(time)(?=[ \t])", masked[c.start():c.start(1)])
+    if not t:
+        return True
+    a = c.start() + t.start(1)
+    return text[a:a + 4] == "time" and text[a - 1:a] not in ("\\", "\"", "'")
+
+
 def _places_before(text, masked, at, base, keyword_cds=True):
     """Each directory a command at position `at` may run in: every cd before it, in order, from where the one before
     it left (girsa-verifier's MEDIUM 2 on 828abdc: `cd ~/work && cd <the project> && git reset --hard` had been judged
     at `<cwd>/<the project>`). A keyword-led cd (KEYWORD_CD) may not run, so the place it leaves stays one too. Each
     place is kept with the one before it and pushd's stack (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 4): `cd -` goes back,
     a bare cd home, `popd` to the stack's top, a bare `pushd` swaps the two."""
-    cds = sorted([(c, False) for c in CD.finditer(masked[:at])]
-                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at])] * keyword_cds, key=lambda cd: cd[0].start())
+    cds = sorted([(c, False) for c in CD.finditer(masked[:at]) if _bare_time(text, masked, c)]
+                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at]) if _bare_time(text, masked, c)] * keyword_cds,
+                 key=lambda cd: cd[0].start())
     states = [(base, None, ())]             # (a place, the place before it, pushd's stack)
     for c, maybe in cds:
         verb, path = c.group(1), c.group(2) and _expand(_word(text[c.start(2):c.end(2)]), text[:at])
@@ -1700,11 +1745,9 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     land_sets = list(inherited) + [(name, value, command[:at])
                                    for name, value, at in _set_words(command, masked, LAND_FIELDS)]
     if depth == 0:                          # one level into a script the command runs
-        for m in SCRIPT.finditer(masked):
-            a, b = m.span(1)
-            path = _expand(_unquote(command[a:b]), command[:a])
+        for m, path, a in scripts_run(command, masked):
             here = _dir_before(command, masked, a, cwd)
-            body = _script(here, path, read)
+            body = _as_run(_script(here, path, read), m, command)
             if body:
                 why = refusal(role, body, here, main_tree, read, depth + 1, project_tree, guarded, land_sets)
                 if why:
@@ -2792,14 +2835,24 @@ def _kill_verb(word):
         return KILL_ALIASES[word]
     hits = [v for v in KILL_VERBS if v.startswith(word)] if word.startswith("kill-") and len(word) > 5 else []
     return hits[0] if len(hits) == 1 else ("kill-server" if hits else None)
-TMUX_SCRIPT = re.compile(BOUNDARY + "(" + TMUX_PREFIX + r")(?:(?:bash|sh|zsh)((?:\s+-\w+)*)\s+)?(\S+\.sh)(?![\w.])", re.M)
 # absent (config.PARTS): no roles' session, the live server still guarded
 ROLES_SESSION = _CFG["tmux_session"] if "tmux_session" in _CFG else None
 
 
+def _prefix_line(prefix):
+    """(the lines before `prefix`'s last unescaped newline, the prefix after it): PREFIX reads a newline as a space,
+    but the shell ends a statement there (mishmeret-verifier's MEDIUM 2 on notes/PLAN-SCRIPT-AND-CD.md: `env -u TMUX
+    TMUX_TMPDIR=<t>` + newline + `tmux kill-server` had been let through as a test server's, and kills the live one)."""
+    cut = [m.end() for m in re.finditer(r"(?<!\\)\n", prefix)]
+    return (prefix[:cut[-1]], prefix[cut[-1]:]) if cut else ("", prefix)
+
+
 def _own_tmux_env(prefix, before):
     """True when a command with this `prefix` (its assignments and env), after the text `before` it, runs tmux with
-    $TMUX cleared AND TMUX_TMPDIR set - so it reaches a server in that folder, never the roles' one."""
+    $TMUX cleared AND TMUX_TMPDIR set - so it reaches a server in that folder, never the roles' one. The prefix's own
+    line alone; the lines before it are `before` (an `export` or `unset` there still counts)."""
+    head, prefix = _prefix_line(prefix)
+    before += head
     cleared = (re.search(r"(?<![\w-])env\s+(?:-\S+\s+)*-u\s*TMUX(?!\w)", prefix)
                or re.search(r"(?<![\w$])TMUX=(?:\s|$|\"\"|'')", prefix)
                or re.search(r"(?<![\w-])unset\s+(?:-v\s+)?TMUX(?!\w)", before))
@@ -2810,8 +2863,10 @@ def _own_tmux_env(prefix, before):
 
 def _own_wez_env(prefix, command, masked, at):
     """True when the command at `at`, with this `prefix`, runs wezterm with WEZTERM_UNIX_SOCKET set to a socket of its
-    own: the prefix's value, else the last `export` before it - not empty, and not the variable itself."""
-    exports = [WORD_AT.match(command, e.end()) for e in WEZ_EXPORT.finditer(masked[:at])]
+    own: the prefix's value, else the last `export` before it - not empty, and not the variable itself. The prefix's
+    own line alone (_prefix_line)."""
+    prefix = _prefix_line(prefix)[1]
+    exports =[WORD_AT.match(command, e.end()) for e in WEZ_EXPORT.finditer(masked[:at])]
     sets = re.findall(r"(?<![\w$])WEZTERM_UNIX_SOCKET=(" + WORD + ")?", prefix) or [x.group(0) if x else "" for x in exports]
     value = sets[-1] if sets else ""
     return bool(_word(value)) and "WEZTERM_UNIX_SOCKET" not in value
@@ -2822,7 +2877,7 @@ SHELL_SHIM = re.compile(r'\.py"?\s+--sh\s+([\w.-]+\.sh)\b')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-SOURCE = re.compile(BOUNDARY + r"(?:source|\.)\s+", re.M)
+SOURCE = re.compile(BOUNDARY + PREFIX + r"(?:source|\.)\s+", re.M)     # behind a wrapper too (`builtin source`)
 WORD_AT = re.compile(WORD)
 
 
@@ -2898,15 +2953,17 @@ def _outside(text, spans):
     return "".join(out) + text[i:]
 
 
-def _called(body, libs):
-    """`body`, then each of `libs` with a function cut out unless what runs names it - the script, a library's own
-    top-level code, a function so named - as the shell runs a sourced function only when called. So agents-morning.sh,
-    which sources term.sh for its capture and never calls its kill, is not read as killing (rule 45: 20 of the first
-    project's runs of it). A library is read after the script, as its functions run once it is sourced. Not read: a
-    function called by a name the guard cannot read (`"$verb"_kill`), or only from a trap's string or an eval's words,
-    which the mask blanks (girsa-verifier's NOTE 1 on 7e797dd: none in the scripts or on the record)."""
+def _called(body, libs, runs=None):
+    """`body`, then each of `libs` with a function cut out unless what runs names it - the script (or `runs`, when the
+    libraries are sourced by a command: notes/PLAN-SCRIPT-AND-CD.md, mishmeret-architect's #1294 condition 1), a
+    library's own top-level code, a function so named - as the shell runs a sourced function only when called. So
+    agents-morning.sh, which sources term.sh for its capture and never calls its kill, is not read as killing (rule 45:
+    20 of the first project's runs of it). A library is read after the script, as its functions run once it is sourced.
+    Not read: a function called by a name the guard cannot read (`"$verb"_kill`, `"f"`), or only from a trap's string
+    or an eval's words, which the mask blanks (girsa-verifier's NOTE 1 on 7e797dd: none in the scripts or on the
+    record)."""
     cut = [(text, mk, _defs(mk)) for text, mk in ((text, mask(text)) for text in libs)]
-    runs = [mask(body)] + [_outside(mk, [(s, e) for _, s, e in defs]) for _, mk, defs in cut]
+    runs = [mask(body if runs is None else runs)] + [_outside(mk, [(s, e) for _, s, e in defs]) for _, mk, defs in cut]
     called = set()
     while True:
         seen = "\n".join(runs)
@@ -2916,7 +2973,14 @@ def _called(body, libs):
             break
         called |= new
         runs += [mk[s:e] for _, mk, defs in cut for n, s, e in defs if n in new]
-    return "\n".join([body] + [_outside(text, [(s, e) for n, s, e in defs if n not in called]) for text, _, defs in cut])
+    return "\n".join(([body] if body else [])
+                     + [_outside(text, [(s, e) for n, s, e in defs if n not in called]) for text, _, defs in cut])
+
+
+def _as_run(body, m, command):
+    """A script's `body` as the command `m` (scripts_run's match) runs it: a sourced one (`source x.sh`, `. x.sh`) as a
+    library - its top-level code, and only the functions `command` calls (_called) - else whole."""
+    return _called("", [body], runs=command) if body and m.group(4) else body
 
 
 def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False):
@@ -2960,13 +3024,9 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                     "role's LIVE pane in it - it matches by name, which no socket narrows: stop a test server by its "
                     "pid (`kill <pid>`)")
     if depth == 0:                          # one level into a script the command runs, with that command's environment
-        for m in TMUX_SCRIPT.finditer(masked):
-            if re.search(r"-\w*n", m.group(2) or ""):  # `bash -n x.sh` reads it for its syntax, runs nothing
-                continue
-            a, b = m.span(3)
-            path = _expand(_unquote(command[a:b]), command[:a])
+        for m, path, a in scripts_run(command, masked):
             here = _dir_before(command, masked, a, cwd)
-            body = _script(here, path, read)
+            body = _as_run(_script(here, path, read), m, command)
             if body:
                 prefix = command[m.start(1):m.end(1)]
                 why = tmux_refusal(body, here, read, own_env or _own_tmux_env(prefix, masked[:m.start()]), 1,
@@ -3105,11 +3165,9 @@ def check_status_refusal(command, cwd, read=_read, depth=0):
     push or tag after it (the comment above)."""
     masked = mask(command)
     if depth == 0:
-        for m in SCRIPT.finditer(masked):
-            a, b = m.span(1)
-            path = _expand(_unquote(command[a:b]), command[:a])
+        for m, path, a in scripts_run(command, masked):
             here = _dir_before(command, masked, a, cwd)
-            body = _script(here, path, read)
+            body = _as_run(_script(here, path, read), m, command)
             if body:
                 why = check_status_refusal(body, here, read, depth + 1)
                 if why:
@@ -3196,11 +3254,9 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
     """None to let `command` run, or the reason to refuse it: a check or a script whose status a pipe hides."""
     masked = mask(command, runs=False)          # a pipe inside "$(...)" is its own, not the check's
     if depth == 0:
-        for m in SCRIPT.finditer(masked):
-            a, b = m.span(1)
-            path = _expand(_unquote(command[a:b]), command[:a])
+        for m, path, a in scripts_run(command, masked):
             here = _dir_before(command, masked, a, cwd)
-            body = _script(here, path, read)
+            body = _as_run(_script(here, path, read), m, command)
             if body:
                 why = piped_check_refusal(body, here, read, depth + 1)
                 if why:

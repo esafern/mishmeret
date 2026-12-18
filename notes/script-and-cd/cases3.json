@@ -29,6 +29,7 @@
 ["let through", "builder", "/work/book-builder", "command time cd /work/book && git reset --hard"],
 ["let through", "builder", "/work/book-builder", "command X=1 cd /work/book && git reset --hard"],
 ["REFUSED", "builder", "/work/book-builder", "\\time\ncd /work/book && git reset --hard"],
+["REFUSED", "builder", "/work/book-builder", "\"time\"\ncd /work/book && git reset --hard"],
 ["REFUSED", "builder", "/work/book-builder", "env X=1\ncd /work/book && git reset --hard"],
 ["REFUSED", "builder", "/work/book-builder", "X=1\ncd /work/book && bash reset.sh"],
 ["REFUSED", "builder", "/work/book-builder", "nohup true\ncommand cd /work/book && git reset --hard"],
@@ -69,5 +70,9 @@
 ["REFUSED", "builder", "/work/book-builder", "builtin git push origin main"],
 
 ["let through", "builder", "/work/book-builder", "if true; then cd /work/book; fi; bash reset.sh"],
-["REFUSED", "builder", "/work/book-builder", "if true; then cd /work/book; fi; git reset --hard"]
+["REFUSED", "builder", "/work/book-builder", "if true; then cd /work/book; fi; git reset --hard"],
+["REFUSED", "builder", "/work/book-builder", "if true; then X=1 cd /work/book; fi; git reset --hard"],
+["let through", "builder", "/work/book-builder", "if true; then env cd /work/book; fi; git reset --hard"],
+["let through", "builder", "/work/book-builder", "if true; then \\time cd /work/book; fi; git reset --hard"],
+["REFUSED", "builder", "/work/book-builder", "if true; then time cd /work/book; fi; git reset --hard"]
 ]

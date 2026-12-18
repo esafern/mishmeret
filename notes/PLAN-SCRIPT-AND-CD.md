@@ -104,6 +104,14 @@ from the main tree stays refused (the cd may not move the shell).
 RULE 45 ON THE PROTOTYPE (main a02a8cf against patch.py's copy; decide.py `each`; the commands that hold a `.sh`, a
 cd, pushd, popd, source, builtin or a `.` statement - 20,531 of Mishmeret's 30,427, 153,862 of the first project's
 245,730):
+- THE BUILD'S RUN OF RULE 45 (main 15a2e06 against the build; decide.py `each`). Against yesterday's old decisions:
+  Mishmeret "judged 20531: newly refused 5", the first project "judged 153862: newly refused 71, newly let through
+  4", the heredoc/pipe picks "newly refused 1" and "38" - every newly refused [time-x] or [id-ahead]. guard-measure's
+  rule 45 runs the time and id checks since 89dc4ff, which read the clock and the Boards, and the old decisions
+  predate it. So the old side again, at the moment: main's guard now on the heredoc/pipe picks against the build,
+  "judged 954: newly refused 0, newly let through 0, faults 0" and "judged 16068: newly refused 0, newly let through
+  0, faults 0"; on the 5 and 75 commands that changed (notes/script-and-cd/changed.py), "judged 5: newly refused 0,
+  newly let through 0" and "judged 75: newly refused 0, newly let through 4" - the four `bash -n <script>` below.
 - THE THIRD PROTOTYPE (patch3.py, the architect's #1294): Mishmeret "judged 20531: newly refused 0, newly let through
   0, faults 0"; the first project's "judged 153862: newly refused 0, newly let through 4, faults 0" - the same 4 `bash
   -n <script>` as the first prototype's, each read (why4.py: main's SCRIPT read the `.sh` after `bash -n`, the
@@ -187,6 +195,31 @@ not refusals: how many a reading at both places would change is its own item's m
    a pipe behind a wrapper, README's Limits; 0 on the record, your count). Leave them, or read PREFIX in this piece?
 3. `builtin` joins WRAP_NAMES, so every PREFIX reader reads it (`builtin cd`, `builtin .`). Any reader where that is
    wrong?
+
+## The build
+
+On main 15a2e06 (role_guard.py unchanged since a02a8cf, where the prototypes were measured), patch3's changes made by
+hand, and beyond them:
+- `_bare_time` READS KEYWORD_CD TOO. patch3 held CD alone to it, and its match began at the start: after a keyword it
+  found no `time`, so `if true; then \time cd <main>; fi; git reset --hard` from the worktree was refused - a false
+  refusal (the probe's new row, wrong on patch3). It now finds the prefix's first `time` word.
+- A QUOTED `time` BEFORE A NEWLINE: `"time"` + newline + `cd <main>` - bash runs /usr/bin/time, then the cd on its
+  own line moves the shell. A test row, found when mutation s3 (MOVE_PREFIX's `time` across a newline) stayed GREEN:
+  `\time` + newline was refused by the mutant too, by `_bare_time`'s own `[ \t]`.
+- `_as_run(body, m, command)`, one helper for the four readers' sourced cut (patch3 had it four times). Named so:
+  role_guard.py already has `_sourced` (a script's own sources).
+- TMUX_SCRIPT goes (it was SCRIPT on TMUX_PREFIX, which is PREFIX). CD and KEYWORD_CD stay in PREFIX_NOT_READ with
+  a true reason - they read MOVE_PREFIX, bash's narrower rule (the architect's condition 2 expected STARTS alone,
+  before its condition 4); SOURCE, STDIN_SHELL and PIPED_TO_SHELL join PREFIX_READERS, with SCRIPT_AT. The
+  enumeration test follows PREFIX through a string built on it (SCRIPT_RUN).
+- NAMES gains `builtin`, `source`, `.`; a test holds RUN_NAMES (NAMES as read at run time) to WRAP_NAMES and
+  SCRIPT's heads.
+
+Tests (tests/test_guard.py): the cd behind a prefix against /bin/bash (28 forms, cd and pushd), the newline heads,
+the keyword forms, the main tree's; every reader of the place; the script's word, the sourced library and its named
+cost, `bash -n`, the statements' starts; the five stdin forms; the newline prefixes for tmux and wezterm; the three
+enumeration tests rewritten. Mutations: notes/script-and-cd/mutations.json, 18 rows, each RED; the drill's manifest
+names it (Board #80 A). probe3.py: 70 cases, 0 wrong. The suite: 428 passed.
 
 ## The review
 

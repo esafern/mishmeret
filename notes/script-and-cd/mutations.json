@@ -1,0 +1,20 @@
+[
+  ["s1 CD without MOVE_PREFIX", "CD = re.compile(BASE_BOUNDARY + MOVE_PREFIX + CD_TO, re.M)", "CD = re.compile(BASE_BOUNDARY + CD_TO, re.M)"],
+  ["s2 KEYWORD_CD without MOVE_PREFIX", "                        + MOVE_PREFIX + CD_TO, re.M)", "                        + CD_TO, re.M)"],
+  ["s3 MOVE_PREFIX's time across a newline", "MOVE_PREFIX = (r\"(?:time(?:[ \\t]+-p)?[ \\t]+)?", "MOVE_PREFIX = (r\"(?:time(?:\\s+-p)?\\s+)?"],
+  ["s4 no command or builtin in MOVE_PREFIX", "               r\"(?:(?:command(?:[ \\t]+-p)?|builtin)[ \\t]+(?:\" + REDIR + r\"[ \\t]+)*)*\")", "               r\"\")"],
+  ["s5 a quoted time read as bare", "    t = re.search(r\"(?:^|[\\s;&|(`])(time)(?=[ \\t])\", masked[c.start():c.start(1)])", "    t = None"],
+  ["s6 the keyword's cd not held to bash's time", "                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at]) if _bare_time(text, masked, c)] * keyword_cds,", "                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at])] * keyword_cds,"],
+  ["s7 no statement starts", "    found = list(SCRIPT.finditer(masked)) + [SCRIPT_AT.match(masked, s) for s, _ in _statements(command, masked)]", "    found = list(SCRIPT.finditer(masked))"],
+  ["s8 bash -n read", "        if m.span(5) in seen or re.search(r\"-\\w*n\", m.group(3) or \"\"):", "        if m.span(5) in seen:"],
+  ["s9 a sourced script read whole", "    return _called(\"\", [body], runs=command) if body and m.group(4) else body", "    return body"],
+  ["s10 _called blind to the command", "    runs = [mask(body if runs is None else runs)]", "    runs = [mask(body)]"],
+  ["s11 the mask keeps a quoted source", "\"script\", \"source\", \".\")", "\"script\")"],
+  ["s12 builtin no wrapper", "WRAP_NAMES = (\"env\", \"time\", \"command\", \"builtin\", ", "WRAP_NAMES = (\"env\", \"time\", \"command\", "],
+  ["s13 STDIN_SHELL without PREFIX", "STDIN_SHELL = re.compile(r\"^\\s*\" + PREFIX + r\"(?:\"", "STDIN_SHELL = re.compile(r\"^\\s*\" + r\"(?:\""],
+  ["s14 PIPED_TO_SHELL without PREFIX", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + PREFIX + SHELL", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + SHELL"],
+  ["s15 SOURCE without PREFIX", "SOURCE = re.compile(BOUNDARY + PREFIX + r\"(?:source|\\.)\\s+\", re.M)", "SOURCE = re.compile(BOUNDARY + r\"(?:source|\\.)\\s+\", re.M)"],
+  ["s16 the tmux prefix past its newline", "    head, prefix = _prefix_line(prefix)\n    before += head\n", ""],
+  ["s17 the wezterm prefix past its newline", "    prefix = _prefix_line(prefix)[1]\n", ""],
+  ["s18 the script's word not the shell's", "(?![A-Za-z_]\\w*=)(\"\n              + WORD + \")\")", "(?![A-Za-z_]\\w*=)(\"\n              + r\"\\S+\\.sh)\")"]
+]
