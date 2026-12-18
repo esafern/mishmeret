@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O16, 2026-12-18 11:13)
+## Now (O16 finished 2026-12-18 14:53)
 
 - MISHMERET'S OWN PIN f7c1d49. Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's
   commit - told), 6e66fb9 (B), ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06
@@ -50,7 +50,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox; #110, #111, #113 answered? - then
-   the pin move, or #104's pin at its landing.
+   the pin move; step 1 (9bb8e43) or #104 landed? - its pin at once. Scratch: none kept, none to delete.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.

@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
+
+- START: inbox 1 open (#1360); main 46 past origin (not fetched); the reviewer's #100, #110, #111 and the builder's
+  #113 still open. Budget: the 7-day window 84%, resetting Sun 15:00 (said to the reviewer).
+- Read and done, each noted in the state, nothing sent: #1360 (V325 LOW 2-3: the `--core` entry and the architect's
+  "kind" in the pin move's own commit; the copy check; test_own_project.py:49) bbba6d2; #1365 (the architect's
+  condition 8: the four briefs' new START READS lines in that commit too) d779b3b; #1373 (V NOT YET on step 1's
+  build 7293ffb, MEDIUM 1: push-and-pin step 8 checked nothing at a pin move) 929a34d; #1376 (the same, at 17edb38);
+  #1380 (V READY TO LAND on step 1's round 9bb8e43, MEDIUM 1 fixed) 6cf1571.
+- At the finish: 9bb8e43 not on main (merge-base); no code landed this session, so no pin made. c370ac2 (12-18
+  05:05, guard-measure's SKILL.md alone) has no pin: a doc-only head (O15 line "LANDED 12cd3fb..c370ac2").
+- Slip: one empty `python3 - <<'EOF'` run (wrote nothing) - against the no-heredoc rule's spirit; no file touched.
+
 ## O15. The fifteenth session, 2026-12-17 from 07:58 (the hooks' "Now:"), after the Mac's restart
 
 - START: inbox 0 open; main 21 past origin 52a48af (not fetched); the Board server down: started (pid 79466, page
