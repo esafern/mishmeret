@@ -72,7 +72,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (part absent), 41 + 6 let through (listed); the first project 858 [in-place], against 6,608 of the class the old
       guard refuses - kept ungated. R50: old config.py refuses the key - it goes in with the pin move. My slip: one
       shell line set its variables in the first background group only; five sides ran on empty paths - wrote nothing.
-    * Plan as built 5384a19. The check asked (#1445); the architect told of condition 5's result (#1446).
+    * Plan as built 5384a19. The check asked (#1445); the architect told of condition 5's result (#1446). Its #1447:
+      read the same way, the gate stays; the pin notice to girsa-operator names the 858 (it read none of the rows).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
