@@ -9,11 +9,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   told #1195-#1197. Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's commit - told), 6e66fb9 (B),
   ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06 (every --tests run; Girsa #7933).
   All pushed.
-  Left: #1301 NIT 1 (rules.py:10's base: 29,994 and 245,898 transcript pairs) at rules.py's next touch.
+  Left: #1301 NIT 1 (rules.py:10's base, 29,994 and 245,898 pairs) at rules.py's next touch.
 - BRIEF CORE (the architect's #1318; the reviewer "All three", my pane): 1 the builder's interview rule c29ce76; 2 the
-  lanes row LANDED 18f5bcd, pinned (V #1323; its LOW 1, step 1's placeholders under the row: A/B to the architect
-  #1326, the builder #1327); 3 after
-  the builder's step 1 lands: mishmeret/briefs/core.md + four kind sections (notes/design/brief-core-plan-2026-12-18.md).
+  lanes row LANDED 18f5bcd, pinned (V #1323). STEP 2, mine, whole, after the builder's step 1 lands (my A, the
+  architect's #1330, plan at dd017f2): mishmeret/briefs/core.md + four kind sections + the size test (core + a kind
+  within 9,500), the four briefs trimmed; then our own pin moves. The interview rule: builder and architect only.
 - THE REVIEWER'S ITEMS: #95-#99, #105, #107 answered; #98 "explain more", asked again as #100 - open.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".

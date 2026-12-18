@@ -83,6 +83,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1323 V READY TO LAND on 4669b58 (gate 423, the red reproduced), LOW 1: the builder's step 1 placeholders under
   mishmeret/briefs/ would be refused by the row - A (step 1 reads an absent core, mine) or B (I land placeholders)
   to the architect #1326, copy the builder #1327. LANDED ..18f5bcd (gate 423); pinned; worktree and branch removed.
+- #1328 the architect: 2a first (my core text before step 1) - crossed my #1326; its #1330 took my A instead
+  (dd017f2): step 1 reads an absent core, step 2 mine and whole after it. A drafting worktree I had begun removed
+  unused. Told the builder #1332.
 - Norm's answer put on the clipboard again (22:40), with item 3: the nickname at its pin move, B and 1a.
 - #105 answered A (now, before 7 lands): beabc29 on operator-measure-time (~/work/mishmeret-operator-measure) -
   rules.py runs time_refusal first, decide.py memoizes board_state; the self-check's stale row "every rule the hook
