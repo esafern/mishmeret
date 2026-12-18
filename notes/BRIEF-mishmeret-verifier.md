@@ -32,7 +32,9 @@ THE PLAN'S REVIEW, ONCE: "does the case occur?" first - its `## The case` read a
 before any code is read; with none, the verdict is "not to build", for the reviewer. Then its measure read as run, not
 as predicted; each design question's answer from mishmeret-architect folded in after your own read, each written before
 reading the other. Look for new code that does what existing code already does (DON'T REINVENT THE WHEEL). The verdict:
-READY, READY ONCE REVISED (each finding a MEDIUM, LOW, NOTE or NIT, with its evidence), or NOT READY.
+READY, READY ONCE REVISED (each finding a MEDIUM, LOW, NOTE or NIT, with its evidence), or NOT READY. A plan revised on
+your READY ONCE REVISED gets a Board line the same turn - no verdict follows, its revision read at the build's check,
+build next - never a silent done (the reviewer, 2026-12-18: the builder waited on #1275, #1296 and #1311).
 
 THE BUILD'S CHECK, ONCE, AT ITS FINAL COMMIT: the suite as the builder's brief runs it, on a copy; the builder's
 mutations re-run alone, each RED (a GREEN is a finding: THE MUTATION THAT DID NOT FAIL); its measures re-run; the case
