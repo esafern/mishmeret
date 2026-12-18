@@ -990,6 +990,45 @@ def test_a_sessions_start_and_end_rows_carry_its_name_where_it_can_be_read(tmp_p
     assert stray["name"] == "ex-builder", stray
 
 
+def test_board_sessions_lists_every_start_and_end_by_name_in_the_records_order(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-SESSION-REQUESTS.md design 4 (#957; the architect's condition 4): `board.py sessions [--since]`, a
+    read - every session's start and end by name, its source or reason, in the record's order; a finish's empty
+    session left out (session_rows); a row with no name named by its transcript now, a pi session by its role, else
+    "?". Placeholder roles, sessions and transcripts."""
+    import importlib.util
+    folder = tmp_path / "t"
+    folder.mkdir()
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(folder))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    (folder / "b3.jsonl").write_text(json.dumps({"type": "agent-name", "agentName": "ex-builder-3"}) + "\n" +
+                                     json.dumps({"type": "agent-setting", "agentSetting": "ex-builder"}) + "\n",
+                                     encoding="utf-8")
+    bd.session_event("ex-builder", "start", "b3", source="startup")             # written before its transcript
+    bd.session_event("ex-architect", "start", "p1", source="startup", runner="pi 1.10.0")
+    bd.session_event("ex-builder", "start", "b3", source="compact", name="ex-builder-3")
+    bd.session_event("ex-verifier", "start", "e1", source="clear")              # a finish's empty session
+    bd.session_event("ex-verifier", "end", "e1", reason="prompt_input_exit")
+    bd.session_event("ex-architect", "end", "p1", reason="quit", last="placeholder words")
+    bd.session_event("ex-builder", "end", "b3", reason="clear", said="I have finished.", name="ex-builder-3")
+    bd.session_event("ex-operator", "start", "o1", source="resume")            # no transcript, not pi
+    bd.session_event("ex-builder", "end", "b5", reason="other", last="placeholder", name="ex-builder-5")  # the row's
+    capsys.readouterr()
+    assert bd.main(["sessions"]) == 0
+    got = [line.split()[1:] for line in capsys.readouterr().out.splitlines()]
+    assert got == [["start", "ex-builder-3", "(startup)", "b3"], ["start", "ex-architect", "(startup)", "p1"],
+                   ["start", "ex-builder-3", "(compact)", "b3"], ["end", "ex-architect", "(quit)", "p1"],
+                   ["end", "ex-builder-3", "(clear)", "b3"], ["start", "?", "(resume)", "o1"],
+                   ["end", "ex-builder-5", "(other)", "b5"]], got
+    assert len(bd.session_lines(since="2000-01-01T00:00:00+00:00")) == 7
+    assert bd.session_lines(since="2999-01-01T00:00:00+00:00") == []
+    with pytest.raises(ValueError, match="--since is an ISO time with its UTC offset"):
+        bd.session_lines(since="2030-01-01T00:00:00")
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the

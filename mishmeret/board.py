@@ -54,6 +54,9 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # default), --at its moment (a commit, #N, an ISO time; required of another),
                                        # --rule a lesson's NAME, R<n>, 'BRIEF <HEAD>' of its brief, or none
     python3 board.py misses [--days N] # the misses by rule, role, model and catcher, each with its compactions
+    python3 board.py sessions [--since ISO]    # every session's start and end by name, its source or reason, in the
+                                       # record's order - a finish's empty session left out
+                                       # (notes/PLAN-SESSION-REQUESTS.md)
     python3 board.py facts [--json]    # each project's pins by tree, main, origin/main and Board pid, read now: a
                                        # state file names this read, never its values (notes/PLAN-LIVE-FACTS.md)
 Needs only Python's standard library."""
@@ -883,6 +886,34 @@ def session_rows(role, events=None):
     return [e for e in rows if e.get("session") not in empty]
 
 
+def session_lines(since=None, events=None):
+    """`board.py sessions`' lines (notes/PLAN-SESSION-REQUESTS.md design 4, #957): every session's start and end, by
+    name, in the record's order - each role's through session_rows, so a finish's empty session is left out - with its
+    source or reason (a compaction's and a /clear's start are listed as such). The name: the row's own, else its
+    transcript's address now (a startup's row is written before its transcript, measured), else a pi session's role -
+    one whose start row's runner is pi's (no second pi session runs) - else "?". `since`: an ISO time with its
+    offset."""
+    import role_sessions
+    import role_usage
+    events = read_events() if events is None else events
+    after = _when(since) if since else None
+    if since and (after is None or after.tzinfo is None):
+        raise ValueError(f"--since is an ISO time with its UTC offset, not {since!r}")
+    roles = {e.get("role") for e in events if e.get("type") == "session"} - {None}
+    kept = {id(e) for r in roles for e in session_rows(r, events) if e["event"] in ("start", "end")}
+    pi = {e.get("session") for e in events if e.get("type") == "session" and str(e.get("runner", "")).startswith("pi ")}
+    out = []
+    for e in events:
+        if id(e) not in kept or (after and (_when(e["ts"]) or after) < after):
+            continue
+        sid = e.get("session") or ""
+        path = role_usage.transcript(sid) if sid else None
+        name = e.get("name") or (role_sessions.address_of(path) if path else None) or \
+            (e["role"] if sid in pi else "?")
+        out.append(f"{e['ts']}  {e['event']:5}  {name}  ({e.get('source') or e.get('reason') or '-'})  {sid[:8]}")
+    return out
+
+
 GONE_AFTER = 60     # seconds: a start row younger than this may be a session `claude agents` does not list yet
 
 
@@ -1575,7 +1606,8 @@ def facts_report(rows):
 # passes the role guard.
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started",
            "ring", "miss")
-READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses", "facts")
+READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses", "facts",
+         "sessions")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1708,6 +1740,8 @@ def parser():
     mi.add_argument("--text-file", required=True)
     ms = sub.add_parser("misses", help="the miss rows by rule, role, model and catcher, each with its compactions")
     ms.add_argument("--days", type=int, default=7)
+    ss = sub.add_parser("sessions", help="every session's start and end by name, in the record's order")
+    ss.add_argument("--since", help="an ISO time with its UTC offset")
     fa = sub.add_parser("facts", help="each project's pins, main, origin/main and Board pid, read now")
     fa.add_argument("--json", action="store_true")
     return ap
@@ -1928,6 +1962,8 @@ def main(argv=None):
                   f"the counts: python3 {me} misses")
         elif args.cmd == "misses":
             print("\n".join(miss_report(args.days)))
+        elif args.cmd == "sessions":
+            print("\n".join(session_lines(args.since)))
         elif args.cmd == "facts":
             rows = facts()
             print(json.dumps(rows, indent=1) if args.json else "\n".join(facts_report(rows)))

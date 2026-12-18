@@ -4,5 +4,10 @@
   ["s3 only when the caller is the role", "own = _session()[0] if config.session_role() == args.role else None", "own = _session()[0]"],
   ["s4 a start row carries the name", "                            name=name)", "                            )", "mishmeret/board_hook.py"],
   ["s5 an end row carries the name", "last=None if said else last, name=name)", "last=None if said else last)", "mishmeret/board_hook.py"],
-  ["s6 never the role's name in place of an unread one", "name = role_sessions.address_of(path) if path else None", "name = role_sessions.address_of(path) or role if path else role", "mishmeret/board_hook.py"]
+  ["s6 never the role's name in place of an unread one", "name = role_sessions.address_of(path) if path else None", "name = role_sessions.address_of(path) or role if path else role", "mishmeret/board_hook.py"],
+  ["s7 the list goes through session_rows", "kept = {id(e) for r in roles for e in session_rows(r, events) if e[\"event\"] in (\"start\", \"end\")}", "kept = {id(e) for e in events if e.get(\"type\") == \"session\" and e[\"event\"] in (\"start\", \"end\")}"],
+  ["s8 a row's own name first", "name = e.get(\"name\") or (role_sessions.address_of(path) if path else None) or \\", "name = (role_sessions.address_of(path) if path else None) or \\"],
+  ["s9 an unnamed row named by its transcript", "name = e.get(\"name\") or (role_sessions.address_of(path) if path else None) or \\", "name = e.get(\"name\") or \\"],
+  ["s10 a pi session by its role", "(e[\"role\"] if sid in pi else \"?\")", "\"?\""],
+  ["s11 --since", "if id(e) not in kept or (after and (_when(e[\"ts\"]) or after) < after):", "if id(e) not in kept:"]
 ]
