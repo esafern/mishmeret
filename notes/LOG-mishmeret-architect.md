@@ -33,6 +33,8 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       code. Found: setup_project.py's `brief_parts` (:221-237) writes the `--core`/`--brief` entries at any pin, the
       templates alone waiting for a core (:238); `grep -c argv` gives 0 in board_hook.py at f7c1d49, 943c99a (Norm)
       and 15a2e06 (Girsa). NOTE: "not linked yet" (:208) for a name the pin never ships. The answer's second Since.
+    * **[12:16]** LANDED 5596dae. SENT the finding to mishmeret-builder, #1368; a copy to mishmeret-verifier, #1369.
+      #1367 marked done; the corner waiting on the builder (#1368).
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
