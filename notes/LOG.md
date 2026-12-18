@@ -104,6 +104,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       sr/rates.py the same). #115 WITHDRAWN before an answer, asked again as Board #116. LOW 1 the corner's readers
       by role (corner_reminder, land.py, statusline.py) into the design; LOW 2 the start's name at SessionStart in
       #116 and the plan; NOTE 1, NIT 1 into the measure. SLIP: a rate given the reviewer from raw rows, unfiltered.
+      Revised at 1a45da6; the line SENT mishmeret-verifier #1471, a copy to mishmeret-architect #1472.
+    * BUILD, design 1 at 5e84b66: `finished` posts the caller's own session (either runner) when the caller is the
+      role; the test RED on main ('own' for the fourth's finish); s1-s3 RED. `_session()` now reads PI_SESSION_ID
+      too: a pi hold records its id (no pid, so `_theirs` refuses nothing new; `own_hold` compares the same id).
+      Next: design 2's measure (agent-name at SessionStart and SessionEnd, under each runner), then 3 and 4.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
