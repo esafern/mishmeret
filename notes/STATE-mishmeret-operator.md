@@ -2,19 +2,21 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-17, O15, after the Mac's restart)
+## Now (O15 finished 2026-12-18 11:07)
 
-- MISHMERET'S OWN PIN f7c1d49: LANDED 3a8640a..bd4a3af (V289, V290), pinned, the server restarted on it; roles
-  told #1195-#1197. Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's commit - told), 6e66fb9 (B),
-  ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06 (every --tests run; Girsa #7933).
-  18f5bcd (lanes row), e31e0af (#103 script-and-cd; Girsa #7938). Origin 499cb0d: 18f5bcd, e31e0af not pushed.
-  Left: #1301 NIT 1 (rules.py:10's base, 29,994 and 245,898 pairs) at rules.py's next touch.
+- MISHMERET'S OWN PIN f7c1d49 (read at the finish). Newest pins: 05ffece (`nickname`; Norm's goes in its pin move's
+  commit - told), 6e66fb9 (B), ff32a9c (1a), 89dc4ff, a5bc907, f4acb0c (guard-measure, #105 A, #107 A), 15a2e06
+  (every --tests run; Girsa #7933), 18f5bcd (lanes row), e31e0af (#103 script-and-cd; Girsa #7938). Origin 499cb0d:
+  18f5bcd, e31e0af and later notes not pushed. #104 READY TO LAND (859b53a, V #1350), held by the builder for #113.
+  Left: #1301 NIT 1 (rules.py:10's base, 29,994 and 245,898 pairs) at rules.py's next touch. The briefs' Write line
+  (#104's NOTE 2) comes by the builder's REQUEST at #104's landing.
 - BRIEF CORE (the architect's #1318; the reviewer "All three", my pane): 1 the builder's interview rule c29ce76; 2 the
   lanes row LANDED 18f5bcd, pinned (V #1323). STEP 2, mine, whole, after the builder's step 1 lands (my A, the
   architect's #1330, plan at dd017f2): mishmeret/briefs/core.md + four kind sections + the size test (core + a kind
   within 9,500), the four briefs trimmed; then our own pin moves. The interview rule: builder and architect only.
-- THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin f7c1d49 on; now to e31e0af on A or B), #111
-  (rules.py's lane). No 30-minute waits on my own items (budget); the watch rings their answers.
+- THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin; on A or B now to e31e0af or #104's head), #111
+  (rules.py's lane; the builder's #113 asks the same for #104 and blocks its landing). No 30-minute waits on my own
+  items (budget); the watch rings their answers.
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Pins by the full sha; every code landing pinned; notes-only heads are not; a prune keeps every pin a config names
   (#282). Girsa told of each.
@@ -31,20 +33,20 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - SECRETS (the reviewer, 12-13): a project's secrets in its own repo; a note names a secret by its folder (LESSONS.md,
   A SECRET IS NAMED BY ITS FOLDER). Ours: the folder's two globs, LANDED 22d16d5 (V151; NOTE 1: a subfolder's file
-  not covered). Girsa lists them with its pin move past 51bd82b. ANSWERED #357, notes/design/secrets-homes-2026-12-14.md
-  (e736403): a folder entry; each guard adds the lists of its `projects`; condition 7, the runners' login files
-  in the pinned code: the reviewer's A (#56, 12-14), to the architect #382 and the builder #383; turn not set. Its FOUND file names: mine removed (O14), the builder's #359, the verifier's #358.
+  not covered). Girsa lists them with its pin move past 51bd82b. Condition 7, the runners' login files in the pinned
+  code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
+- Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Mine: operator-verdict-words (held).
-- Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER (#103 A, #104 A, #95, #96): #103 script-and-cd, #104 the guard's deadline, rule reach 7, 2, 1b (4
-  after a month); then second sessions, journal.
-- WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
+- BUILDER'S ORDER: #103 LANDED; #104 the guard's deadline (held for #113); rule reach 7, 2, 1b (4 after a month);
+  the brief core's step 1 (then my step 2); second sessions, journal.
+- WINDOWS (#950, #951): waits for the tester's report (sent 12-16); then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
+1. First: the start reads; `git rev-list --count origin/main..main`; the inbox; #110, #111, #113 answered? - then
+   the pin move, or #104's pin at its landing.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one. A pane answer: withdraw its Board item at once (#67's slip).
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
@@ -62,6 +64,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   12-16 08:29:56 (33.84%; #932, #933, #7297). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   12-16 (#932). Written in ~/work/CLAUDE.md "Machine load".
 
 The session is ready to clear and exit.

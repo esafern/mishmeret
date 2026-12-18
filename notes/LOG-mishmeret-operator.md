@@ -127,6 +127,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   private folder's name matter). A first try was refused [sensitive]: a body naming a secret path goes by a file.
 - #97 answered A: no tmux held; the reviewer's 12-02 questions answered when tmux servers is planned. To the builder
   and the verifier.
+- THE FINISH (12-18 11:07, /finish-and-exit). The reviewer's requests, in order: "a" (A on #93, #94: push, own pin
+  f7c1d49, the watch) - done, verified (ls-remote, LANDED bd4a3af); status report - Q&A #6; the items on the Board -
+  #95-#99; the window name and outer title for Mishmeret, Girsa, Norm - live, the builder's 05ffece; norm-operator's
+  initialPrompt - to the builder #1203, Norm by clipboard; "push" x4 (82f6e6f, 89dc4ff, 03c9c20, 499cb0d) - each
+  scanned and read back; the screenshot's steps - c2ce7a5; extended-keys - live and in ~/.tmux-agents.conf (outside
+  any repo); #105 A, #107 A - landed 89dc4ff, a5bc907, f4acb0c; the architect's brief rule (add86b4); "cb for norm"
+  x2; "build waits for ver" - the stall found and told (#1313, my order corrected by #1315); the brief core's three
+  - c29ce76, 18f5bcd, step 2 after the builder's step 1; the verifier's brief line - 5ecda81.
+  NOT DONE: #104 not landed (the builder holds it for #113); our own pin not moved (#110); main 41 past the local
+  origin ref (not fetched at the finish). Corrections adopted: my builder's order (#1315), the Norm note's unchecked
+  claim (fixed before it was copied), the budget (no more 30-minute re-arms; memory updated). Scratchpad: messages,
+  scan copies and probe outputs, each on the Board or in a commit - disposable, deleted.
 
 ## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
 
