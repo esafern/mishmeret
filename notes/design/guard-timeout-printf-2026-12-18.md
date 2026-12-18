@@ -117,3 +117,7 @@ printf or echo with its standard output sent to a file, other than /dev/ (distin
 - Its NOTE 2 shows that the plan (958d2dd:notes/PLAN-GUARD-TIMEOUT.md:190, :259) already gives every brief a Write
   line, by a REQUEST to the operator at the landing, and that no such REQUEST is on the Board yet. Option B's
   sentence is that line saying "a message's file too": nothing new to send, and the shared core takes it over later.
+- Condition 1 is met in #104's round, 859b53a (mishmeret-builder's #1348, read in the files). README:229 gives 285
+  and 1,394 of 500 characters or more and 44 and 314 of 1,000 or more, over the builder's extracts' commands, by
+  notes/guard-timeout/echocount.py on the guard's readers. The plan's round (:253-257) keeps the same lines beside
+  rule 45.
