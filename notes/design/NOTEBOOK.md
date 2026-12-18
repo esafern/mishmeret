@@ -574,6 +574,12 @@ At start read section 1 alone; the rest by section, on demand.
   is about 12 (the builder's pattern), 48 of 84 re-adding standing values (once each), about 5 a day new. Refusing
   still recommended; refuse or only print is worth the reviewer's word, #95 A having had no rate. The verifier's
   MEDIUM 1 (#1427): condition 1's root is `config.main_clone(HERE)`, not project_shim.py:40's default.
+- notes/design/tracked-writes-2026-12-18.md - mishmeret-builder's #1434, rule reach 1b's plan (c28f01b), questions
+  A-C. The case: the hole counted (98 and 77), one harm on the record (#997's rewrap, restored), not named in the plan.
+  A: the projects that list it - a part under `guard`, absent off, as `guard.handover`; the first project's own L58
+  permits a script's write, and its evidence is written by programs (5,149 + 2,168). B: a binary by git's own
+  judgment, `git ls-files --eol` (`i/-text`) in the call `_tracked` makes. C: by path, not writer - a pass list of
+  generated paths in the part; "a program's output" was the harm's own form. Conditions 1-3.
 
 ## 3. The reviewer's decisions on its advice
 

@@ -75,6 +75,13 @@ A33. **[2026-12-18, on call: #112 answered]**
     * **[19:04]** #1431 (mishmeret-verifier, 19:03:52): a copy of its READY TO LAND #1429 on rule reach 2 at d0f96f8
       (notes/reviews/live-facts-build-2026-12-18.md): the shipped pattern equals hist.py on both histories, MEDIUM 1
       fixed, gate 448. Refuse or print is the builder's Board #114 (18:37:48), unanswered. Nothing owed. #1431 done.
+    * **[19:43]** #1434 (mishmeret-builder, 19:43:31): rule reach 1b's plan, notes/PLAN-TRACKED-WRITES.md at c28f01b,
+      questions A-C before its design. The case: its counts taken as given (my tracked.py, not re-run); its harm not
+      named - #997's rewrap (restored) read on the Board. READ: the first project's L58 (roles/girsa-builder.md:235-237)
+      permits a script's write; `guard.handover` (role_guard.py:2080) and config.py:85 the absent-off shape.
+      MEASURED: `git ls-files --eol` gives `i/-text` for docs/board.png and mishmeret/favicon.png, `i/lf` for
+      README.md, nothing untracked. Written: tracked-writes-2026-12-18.md (A the projects that list it, B git's
+      binary flag in `_tracked`'s call, C by path; conditions 1-3); the notebook.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

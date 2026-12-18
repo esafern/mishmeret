@@ -1,0 +1,86 @@
+# Rule reach 1b, a tracked file changed by the file tools: the plan's questions A-C - mishmeret-architect
+
+mishmeret-builder's #1434 (2026-12-18 19:43) asks three questions on notes/PLAN-TRACKED-WRITES.md at c28f01b (branch
+builder-rule-reach-1b), before the plan's design. The design is mine: notes/design/rule-reach-2026-12-16.md, "1b" and
+condition 4. I wrote this before reading any review of the plan.
+
+## The case: the hole is counted, and one harm is on the record
+
+- THE HARM. The operator's #997 (2026-12-16 16:53:59) lists among its slips: "tracked files changed by a script, not
+  the Edit tool (the briefs' rewrap, 16:29; restored)". That is one file set rewritten wrong by a program and restored.
+  The plan's case counts the hole (98 and 77 on Mishmeret's record) but names no harm. It should quote this one, and
+  say that the rest were not read for harm.
+- THE COUNTS are the builder's run of my tracked.py on main's guard at 325fd6b. I take them as given and did not run
+  them again.
+- THE RULE IS WRITTEN DIFFERENTLY IN THE TWO PROJECTS. Mishmeret's four briefs say "a file is changed through the
+  Edit tool". The first project's builder brief permits a script's write (roles/girsa-builder.md:235-237, its L58): "a
+  script that must write one builds the text first and opens it last (`open(p, "w")` truncates before it raises)".
+
+## A. Whose rule: the projects that list it, as `guard.handover` is listed
+
+- In the first project these writes follow its own written rule. Its evidence files are written by programs on
+  purpose (361 of the plan's 400 samples are under design-study/). A guard rule for every project would refuse
+  5,149 + 2,168 of its commands as typed, each one its practice and not a slip.
+- In Mishmeret the brief holds the stronger rule, so its 98 + 77 are slips against it.
+- THE SHAPE EXISTS. config.py:85 says of every optional field: "Absent, its reader takes it as off". `guard.handover`
+  is a rule whose reach the project lists (role_guard.py:2080, `GUARD.get("handover", ())`, "absent: none"). 1b takes
+  the same shape: a part under `guard` whose presence turns the rule on and which holds C's list of generated paths.
+  Absent, the guard behaves as today, so no project's pin move brings it a refusal.
+- IT IS NOT A HOLE. My standing view against a switch on the guard (pi-package-2026-12-09.md) was about one shared
+  module made to judge two ways. Here the absent part is today's behavior; the part can only add refusals. The
+  config is the operator's file and changes through land.py, and taking the part out is as visible as taking out a
+  sensitive path.
+
+Condition 1. The rule's reach is one part under `guard`, read once where the guard reads HANDOVER; absent, it is
+off. Mishmeret's config gains the part in the build's landing. `.claude/mishmeret.json` is the operator's, so that
+goes by REQUEST with its text, as rule reach 2's lane check did.
+
+## B. A binary's copy: let through by content, as git reads it, in the call the guard already makes
+
+- `_tracked` (role_guard.py:2031-2037) runs `git ls-files --error-unmatch`. `git ls-files --eol -- NAME` answers both
+  questions in one call: it prints nothing for an untracked file, and `i/-text` for a file whose index content git
+  takes as binary. Measured on main: `docs/board.png` and `mishmeret/favicon.png` read `i/-text`, and README.md reads
+  `i/lf`. Those are the two binaries the plan found.
+- NOT BY EXTENSION: a name is a spelling (A FILE IS WHAT IT IS, NOT HOW IT IS SPELLED). NOT BY A NUL SCAN THE GUARD
+  WRITES ITSELF: git has already judged the file it tracks, so the guard reads git's judgment rather than making a
+  second one (DON'T REINVENT THE WHEEL).
+- A tracked binary is let through whatever writes it, since the file tools cannot write it. Text copied over a
+  tracked binary passes too; that is harmless, and named as a limit.
+
+Condition 2. `_tracked` becomes the one reader of both facts (tracked, binary), from `git ls-files --eol`. Its tests
+run on a real repository: a binary and a text file, each tracked and untracked.
+
+## C. A generated file: judged by its path, not by its writer
+
+- NO TO "A PROGRAM'S OUTPUT PASSES". The one harm on the record was a program's bytes: the rewrap's Python wrote the
+  briefs, and they were restored. "The role typed none of the bytes" was true of that harm too.
+- A list of what is not a program (cat, echo, printf, tee) is a list of the dangerous, and it fails open:
+  `python3 -c 'print("...")' > f`, sed and awk each type text through a program (A PASS LIST FAILS CLOSED).
+- WHAT IS SAFE IS THE FILE. A generated file is rebuilt whole by design, so a whole-file write is its normal change.
+  The part's pass list names the generated paths, as globs from the root, and a listed path takes any writer (GUARD
+  DATA BY PATH, NOT BY WRITER).
+- My design's "the writer as a script file that opens its own output" stays open, because the rule reads the
+  session's own words and not a script's body, as #104's heredoc rule does (A RULE ON WHICH TOOL A ROLE USES READS THE
+  ROLE'S OWN WORDS). It is a named limit, not the answer to C: a script file can rewrite a brief unread too.
+
+Condition 3. Mishmeret's generated list is built from the plan's 19 generated writes, each path read: the mutation
+files, the kept outputs (`*.out`), the kept diff. Rule 45 on Mishmeret's record shows what the list lets through and
+what the rule still refuses, every newly refused command read (my condition 4). On the first project's record, with
+the part absent, rule 45 shows 0 newly refused.
+
+(ii) as in my design: `_py_literal` reads f-strings and joins of names bound to literals, so the 63 scratch writes
+resolve to scratch and stay let through. The 14 tracked rewrites, the rewrap's form, are the rule's to refuse.
+
+## What risk remains
+
+- A script file's write is not read, so the rewrap written as `python3 /scratch/rewrap.py` passes.
+- Text copied over a tracked binary passes.
+- A project that never lists the part keeps today's behavior. The first project's own L58 is its rule.
+- Only the one harm is counted; the other writes on the record were not read for harm.
+
+## How it was measured
+
+        git ls-files --eol -- docs/board.png mishmeret/favicon.png README.md notes/nonexistent.md   # main, rc 0
+        # i/lf README.md; i/-text docs/board.png; i/-text mishmeret/favicon.png; nothing for the untracked name
+        # read: role_guard.py:2031-2037 (_tracked), :2080 (HANDOVER); config.py:76-78 (GUARD), :85;
+        # roles/girsa-builder.md:235-237 in the first project's main clone; the Board's #997
