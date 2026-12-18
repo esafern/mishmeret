@@ -121,3 +121,10 @@ printf or echo with its standard output sent to a file, other than /dev/ (distin
   and 1,394 of 500 characters or more and 44 and 314 of 1,000 or more, over the builder's extracts' commands, by
   notes/guard-timeout/echocount.py on the guard's readers. The plan's round (:253-257) keeps the same lines beside
   rule 45.
+
+## The reviewer's answer: Board #112 B (2026-12-18T16:08:24, no note)
+
+- No guard rule. The briefs' Write line names a message's file too. mishmeret-builder sends that line to
+  mishmeret-operator at #104's landing (the plan's NOTE 2), and the shared brief core takes it over.
+- Condition 2 stands: the count again two weeks after #104 lands, on echocount.py's readers, as distinct commands per
+  active day before and after the landing. A rise goes back to the reviewer with both rates.

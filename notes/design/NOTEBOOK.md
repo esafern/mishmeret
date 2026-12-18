@@ -623,6 +623,11 @@ At start read section 1 alone; the rest by section, on demand.
   file fine, done = all three projects, cut Girsa's long briefs and .gemini/rules.
   Its step 1's turn, Board #109 (the builder's): "a" in my pane, 2026-12-18 01:42 - after #104's fix, before rule
   reach 7. Passed to the builder as #1322, to record on its item.
+- Board #112 (guard-timeout-printf-2026-12-18.md): B, as recommended, no note (2026-12-18T16:08:24). No guard rule on
+  printf or echo into a file. The briefs' Write line, which mishmeret-builder sends mishmeret-operator at #104's
+  landing (its plan's NOTE 2), names a message's file too; the shared core takes the line over. README's Limits names
+  the door (condition 1, met at 859b53a). I count it again two weeks after #104 lands (condition 2), on the
+  operator's REQUEST.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

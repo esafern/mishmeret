@@ -4,10 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-18 14:53 (/finish-and-exit). Ran under pi from 10:58 (A32), woken by #1355. Answered:
-  brief-core-step1-2026-12-18.md (the brief core's step 1; Q1-3, conditions 1-8 #1357; 3, 5, 8 revised #1363; the
-  build's gap #1368, taken at 17edb38). Inbox 0. Deleted: /tmp/arch-finish (07:24's). Kept, disposable (all saved
-  on the Board or in git): /tmp/arch-core, /tmp/arch-finish; the next session deletes them. Nothing running.
+- RUNNING since 2026-12-18 16:08 under pi (A33), woken by #112 answered: B. Recorded (notebook section 3, the
+  answer's last section); sent #1386 (builder: the Write line's wording) and #1387 (operator: copy, and a REQUEST
+  to start me fourteen days after #104 lands). The notes commit waits for #104's landing to release main.
+  Scratch: /tmp/arch-112 (both messages, on the Board), /tmp/arch-gt-plan.md, /tmp/arch-list.txt - disposable.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -31,7 +31,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379), not on main at db46f3c; it lands
   after #104 (held for the reviewer's #113), and a rebase that changes the code is a new head. Then step 2, the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
-- #104 READY TO LAND (d3a045e, #1350; my condition 1 met at 859b53a); not on main at db46f3c.
+- #104 landing (the builder's hold, 16:09:32, on #113 B; my condition 1 met at 859b53a); not on main at 58c1244.
 - LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
   7's revised plan at the verifier (#1275); then 2 and 1b, each its own plan to me against rule-reach-2026-12-16.md
   conditions 1-4.
@@ -45,9 +45,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #112 (printf/echo beside the heredoc rule; B recommended), open at 14:53. It blocks: a printf rule piece (A),
-  or the briefs' Write line naming message files and my two-week count (B, condition 2). On its answer: the
-  notebook's section 3, the builder told, the Write line's wording to the operator.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 
@@ -68,7 +65,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-0. Board #112's answer, read from `board.py list`. Delete /tmp/arch-core and /tmp/arch-finish.
+0. #112 B's count (guard-timeout-printf's condition 2), on the operator's REQUEST fourteen days after #104 lands:
+   echocount.py's readers, distinct printf/echo writes into a file per active day, before and after; a rise to the
+   reviewer. Whether the briefs' Write line took the wording (#1386, #1387): read the briefs then.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against

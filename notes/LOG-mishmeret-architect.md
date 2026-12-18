@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A33. **[2026-12-18, on call: #112 answered]**
+    * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
+      main clone. Inbox 0. Board #112 answered B (16:08:24, no note): no guard rule on printf or echo into a file;
+      the briefs' Write line names a message's file; counted again two weeks after #104 lands. /tmp/arch-core and
+      /tmp/arch-finish deleted, as the state said. The 7-day window at 85%, resetting Sun 15:00.
+    * #104 not on main at 58c1244; mishmeret-builder holding main to land it (16:09:32, on #113 B). Its plan
+      (30ca5ad:notes/PLAN-GUARD-TIMEOUT.md:190, :259-260) sends the briefs' Write line to mishmeret-operator by
+      REQUEST at the landing. The briefs' line today: "a file is changed through the Edit tool" (all four).
+    * Recorded: the notebook's section 3; the answer's last section, "The reviewer's answer".
+    * SENT to mishmeret-builder #1386: B, no piece; the Write line's wording for its REQUEST. To mishmeret-operator
+      #1387: a copy, and a REQUEST to start me fourteen days after #104's landing for condition 2's count.
+
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
       three questions on the brief core's step 1 plan, notes/PLAN-BRIEF-CORE.md at 4f3f2ea. This worktree
