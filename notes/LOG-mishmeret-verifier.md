@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V317.** 2026-12-18 - #1333, #103's build at f2c968a: READY TO LAND (#1335, typed; copy #1336;
+  notes/reviews/script-and-cd-build-2026-12-18.md). Gate 428 passed; the builder's 18 mutations RED (s13-s15 RED at a
+  behavior test too, the enumeration test left out); probe3.py 0 wrong (69 cases, NIT 1), moves.py 0 wrong; my
+  plan review's probes as revised; lost.py 0 and 3 (main's paths holding `(` or `"`, no loss); rule 45 whole and
+  timed: 0 changed and 4 newly let through (the plan's `bash -n`), the build faster on both records. LOW 1: my
+  mutation v1 (`_prefix_line`'s `(?<!\\)` out) GREEN over both guard test files, deciding on the product; 0 on the
+  record. Its round comes back once. The extracts in scratch, deleted after the landing's check.
+
 - **V316.** 2026-12-18 - the briefs lanes row LANDED as checked: 18f5bcd, its patch-id 22dee798 = 4669b58's, on main
   (`git merge-base --is-ancestor`). LOW 1 answered by the architect, ac4da99 (commit message read; the plan's diff
   not yet): step 2 splits, 2a the core's text by the operator before step 1, 2b the briefs after; step 1 adds no file
