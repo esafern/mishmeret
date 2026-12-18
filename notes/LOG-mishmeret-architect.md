@@ -36,6 +36,11 @@ A33. **[2026-12-18, on call: #112 answered]**
       core.md; the reach test globs mishmeret/briefs/*.md, its fixture core's head unresolved with CORE_DIR away;
       `config.brief_file` the one finder (note b); note a not taken, as I said condition 4 closes it. Not run: the
       suite and the mutations (the builder's 445 passed, 10 RED). Nothing owed. #1404 done; the corner idle.
+    * **[17:37]** #1408 (mishmeret-verifier, 17:37:02): a copy of its READY TO LAND #1406 on rule reach 7 at
+      4646c2e (notes/reviews/miss-rows-build-2026-12-18.md). Its NOTE 1 (:122-125), written before it read my
+      #1401, is my gap found its own way; its LOW 1 my note b; my note a run there and agreed (:137). 17ba558 (my
+      4-5) is after 4646c2e: its round goes back to the verifier, the builder's and the verifier's. Nothing owed.
+      #1408 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
