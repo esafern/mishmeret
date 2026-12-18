@@ -24,14 +24,15 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Rule reach 2, live values read, not kept, LANDED 5583f9e..870ea23 (#1429). Operator told #1432 (pin, its 6
   lines); REQUEST #1433: the lane check's call as a patch, e519836 on `builder-live-lane`, and the skill line.
   Open: Board #114 (refuse or warn); the verifier checks the call when it lands.
-- Rule reach 1b, tracked writes (#95 A), LANDED ..d4233f7 (#1456). Operator told #1458 (REQUEST: the key IN the own
-  pin's move, R50 there); girsa-operator Girsa #7956 (843 / 607 / 812). Open: a12-gaps' a2 GREEN (A12's).
+- Rule reach 1b (#95 A), LANDED ..d4233f7. Operator told #1458 (the key IN the own pin's move, R50 there);
+  girsa-operator Girsa #7956. Open: a12-gaps' a2 GREEN (A12's).
 
 ## In flight
 
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
-- Second sessions' request (#953, #955, #957, #980): plan 83a1ad9 (notes/PLAN-SESSION-REQUESTS.md,
-  `builder-session-requests`); questions A-D to the architect (#1459). #988 fixed by the missed ring.
+- Second sessions' request (#953, #955, #957, #980): plan 6e96508 on the architect's #1460
+  (notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). Waits: verifier #1461, girsa-ui-steward Girsa
+  #7957 (the corners' look), the reviewer Board #115 (what is pushed). #988 fixed by the missed ring.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
