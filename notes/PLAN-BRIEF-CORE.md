@@ -39,7 +39,8 @@ role reads.
      additionalContext in (pi_guard.ts:160-176, 223-226), so the entry reaches pi with no change; a test runs
      hooksOf()'s reading on a settings.json with both entries (or the transcript check below, if the extension cannot
      be run in the suite).
-3. A ROLE'S KIND FROM THE CONFIG (design item 4). `config.kind(role)`: `operator` for the config's operator, `verifier`
+3. A ROLE'S KIND FROM THE CONFIG (design item 4; as built, the architect's condition 6 below: `config.kinds`, a role
+   may have two). `config.kind(role)`: `operator` for the config's operator, `verifier`
    for `land.verifier`, `builder` for `land.planned`, else the role's own OPTIONAL `"kind"` (ROLE_KEYS gains it, one of
    operator, builder, verifier, architect - another value a ConfigError), else None. A role the operator key or the
    land part names that gives a different `"kind"` is a ConfigError: one answer, never two (question 3).
@@ -85,6 +86,35 @@ role reads.
    as written.
 3. THE KIND'S CONFLICT (item 3): a role the land part names with a different `"kind"` - a ConfigError, or the land
    part wins? RECOMMENDED: the error.
+
+## The architect's answer (#1357; notes/design/brief-core-step1-2026-12-18.md, main 2f826b7) - conditions 1-8, taken
+
+1. `--core` IMPORTS NO BOARD: as board_hook.py stands, a project without the Board part exits 1 at its import (board.py
+   reads `budget` at import; measured by the architect, neither runner tells the model). So nothing on `--core`'s path
+   imports board, finish_hook or role_usage: board_hook.py's main() branches on `--core` before them (those imports
+   move into the paths that use them), and `compacted` and `--core` share one gate, a role's own session by
+   config.role_names(). A test runs `--core` on a config with start_reads and no Board part.
+2. ITS SHIM REPORTS, NOT REFUSES: setup_project.py writes `.claude/hooks/board_hook.py` with the shim's mode "reports"
+   (Mishmeret's and Girsa's), not HOOK_SHIM's "refuses".
+3. THE ENTRY ONLY WITH start_reads: setup_project.py writes the `--core` entry only where the config has the
+   start_reads part.
+4. pi RUNS EVERY SessionStart ENTRY WHATEVER ITS MATCHER (pi_guard.ts:164): the source test covers pi's startup, clear
+   and resume - `--core` silent at each.
+5. THE KIND'S FILE CHECKED: with every kind linked, another kind's file resolves, so start_reading_report.py reports a
+   START READS line naming another kind's file, or lacking its own.
+6. A ROLE OF TWO KINDS: `config.kinds(role)`, every kind the keys give it (operator, land.verifier, land.planned), in
+   one fixed order, else the role's `"kind"`; a written `"kind"` on a role a key names is a ConfigError, even when it
+   agrees. The hook hands back each kind's section, fitted; a test of a two-kind role (Norm's operator, by the
+   reviewer's B (i), is `operator` and `land.verifier`).
+7. THE PROJECT'S OWN BRIEF BACK: nothing setup_project.py writes hands it back (`compacted` is in the plain SessionStart
+   entry, which a project like Norm lacks). This piece adds `board_hook.py --brief` (the brief alone, as `compacted`,
+   with no Board import) and setup_project.py writes it where the project has no plain board_hook SessionStart entry.
+8. MISHMERET'S OWN PIECES: the `.gitignore` line for `.claude/briefs/` is mine, in this piece; the `--core` entry in
+   Mishmeret's `.claude/settings.json` is the operator's, in step 2.
+
+Offered, not a condition: nothing refuses `land.planned` equal to `land.verifier` (config.py:359-361), so a builder
+named its own verifier lands on its own verdict. A ConfigError for it is one line beside config.kinds - proposed to
+the reviewer with this piece, not built without the word.
 
 ## Limits
 
