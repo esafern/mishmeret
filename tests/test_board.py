@@ -1350,7 +1350,7 @@ def test_the_boards_corners_and_mockup_pages(tmp_path, monkeypatch):
     # a corner's line boxes are never squeezed; a corner whose two-line entries do not fit shows one line each (the
     # reviewer, 2026-10-12: "on the architect corner of the board, second lines are cut off")
     for needed in ("grid-auto-rows:max-content", "fitCorners();", 'addEventListener("resize", fitCorners)',
-                   'if (c.scrollHeight > c.clientHeight + 1) c.style.setProperty("--clamp", 1)'):
+                   '&& c.scrollHeight > c.clientHeight + 1) c.style.setProperty("--clamp", 1)'):
         assert needed in page, needed
     assert page.count("fitCorners();") == 2, "both places that draw the corners fit them"
 
@@ -2600,7 +2600,10 @@ HEADS = """() => Object.fromEntries([...document.querySelectorAll('.corner')].ma
       said: span ? span.textContent : null, hover: span ? span.title : null,
       pill: kids.filter(k => k.matches('[data-msgs]')).map(out), age: out(c.querySelector('.age')),
       cut: kids.filter(out).map(k => k.className),
-      wrapped: kids.some(k => k.getBoundingClientRect().top >= kids[0].getBoundingClientRect().bottom)}];
+      wrapped: kids.some(k => k.getBoundingClientRect().top >= kids[0].getBoundingClientRect().bottom),
+      last: [...c.querySelectorAll('.rows > *')].pop().getBoundingClientRect().bottom
+        - c.getBoundingClientRect().bottom,
+      height: Math.round(c.getBoundingClientRect().height), grown: c.style.minHeight !== ""}];
   }))"""
 
 
@@ -2611,7 +2614,10 @@ def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path,
     its hover the refusals' words, then the misses' 7 days, catchers and the rule missed most. And the head wraps: at
     1229 wide a crowded head - Not restarted, the open pill, the count, Start, the age - goes to a second line where it
     was cut, neither the open pill nor the age cut; without the wrap the same head is cut (the fixture's own check).
-    The real page from a scratch Board, headless; Playwright is the gate's (README, Getting started): without it this
+    And the corner that wraps grows, its row with it, its last row in view (girsa-ui-steward's #1399: a row pushed
+    out says nothing is there); its neighbor in the row level with it, the other rows and the wide window unmoved;
+    the rule `none` said on hover as "no rule named", never like a catcher. The real page from a scratch Board,
+    headless; Playwright is the gate's (README, Getting started): without it this
     fails, never skips."""
     from playwright import sync_api
     import threading
@@ -2625,7 +2631,7 @@ def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path,
         for _ in range(n):
             bd.refusal_event(role, "piped-check", "s")
     bd.miss_event(full, "none", "a placeholder miss")
-    bd.miss_event("ex-builder", "none", "a placeholder miss", of=missing, at=bd._now())
+    bd.miss_event("ex-builder", "R5", "a placeholder miss", of=missing, at=bd._now())
     bd.miss_event("ex-demo-operator", "none", "a placeholder miss")      # a role with no corner: its own line
     monkeypatch.setattr(bs.LIVE, "get", lambda: {})
     server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
@@ -2638,6 +2644,9 @@ def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path,
             page.locator(".tele.refused").first.wait_for()
             got = page.evaluate(HEADS)
             cornerless = page.evaluate("document.getElementById('cornerless').textContent")
+            below = page.evaluate("""() => document.getElementById('cornerless').getBoundingClientRect().top -
+                Math.max(...[...document.querySelectorAll('#roles .corner')]
+                         .map(c => c.getBoundingClientRect().bottom))""")
             page.add_style_tag(content=".chead{flex-wrap:nowrap !important}.chead>[data-msgs]{flex:initial !important}")
             unwrapped = page.evaluate(HEADS)
             browser.close()
@@ -2649,14 +2658,25 @@ def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path,
     assert cornerless == "ex-demo-operator1 missed today", cornerless
     assert got[full]["hover"].split("\n") == [
         "Refused by the role guard: 3 today, 3 in the last 7 days; most often a check's exit status read through a "
-        "pipe (piped-check)", "Missed: 1 today, 1 in the last 7 days; caught by the role itself 1; most often none"]
-    assert got[missing]["hover"] == "Missed: 1 today, 1 in the last 7 days; caught by ex-builder 1; most often none"
+        "pipe (piped-check)",
+        "Missed: 1 today, 1 in the last 7 days; caught by the role itself 1; most often no rule named"]
+    assert got[missing]["hover"] == "Missed: 1 today, 1 in the last 7 days; caught by ex-builder 1; most often R5"
     for role, h in got.items():
         assert h["pill"] in ([], [False]) and not h["age"] and h["cut"] == [], (role, h)
+        assert h["last"] <= -9, f"{role}'s last row in view, the corner's 9px padding under it: {h}"
+    small = {r: h["height"] for r, h in got.items() if r != "ex-builder"}
+    assert below >= 0, f"the line under the corners starts below the last corner, not over it: {below}"
+    share = (size[1] * 0.54 - 20) / 3           # a row's share of 54vh, as before the wrap
+    assert abs(small[refusing] - share) <= 1 and abs(got["ex-builder"]["height"] - share) <= 1, \
+        f"the other rows keep their share ({share:.0f}): {small}, {got['ex-builder']['height']}"
     if size[0] == 1229:
         assert got[full]["wrapped"], f"the crowded head wraps: {got[full]}"
         assert not got["ex-builder"]["wrapped"], "a head with room stays one line"
         assert unwrapped[full]["cut"], f"without the wrap the fixture's head is cut: {unwrapped[full]}"
+        assert [r for r, h in got.items() if h["grown"]] == [full], got
+        assert small[full] == small["ex-architect"] > small[refusing] == small[missing], f"its row alone: {small}"
+    else:
+        assert not any(h["grown"] for h in got.values()) and len(set(small.values())) == 1, f"nothing moves: {small}"
 
 
 def test_the_miss_report_joins_each_miss_to_its_sessions_model_and_compactions(tmp_path, monkeypatch):

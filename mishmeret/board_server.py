@@ -58,9 +58,10 @@ h1{font-size:14px;font-weight:600;margin:0;white-space:nowrap}
 .corner.background .badge::before,.key span.bg::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sc,var(--c))}
 /* THE CORNERS, laid out as the role panes in agents.sh's tmux window: steward and architect on top, operator and
    verifier in the middle, the builder along the bottom */
-#roles{flex:none;height:54vh;display:grid;gap:10px;padding:0 14px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;
+#roles{flex:none;display:grid;gap:10px;padding:0 14px;grid-template-columns:1fr 1fr;
+ grid-template-rows:repeat(3,minmax(calc((54vh - 20px) / 3),auto));
  grid-template-areas:"ui-steward architect" "operator verifier" "builder builder"}
-.corner{grid-area:var(--area);min-height:0;overflow:hidden;background:var(--card);border:1px solid var(--line);
+.corner{grid-area:var(--area);min-height:0;contain:size;overflow:hidden;background:var(--card);border:1px solid var(--line);
  box-shadow:inset 0 2px 0 var(--role);border-radius:4px;padding:9px 12px;display:flex;flex-direction:column;gap:6px}
 /* a corner not running is faded, but not its Start (girsa-ui-steward, notes/PLAN-RELATIONSHIPS.md step 2); the Start
    as tall as the .stall beside it, so a head with one keeps its 20px and the rows below stay inside the corner at
@@ -220,7 +221,8 @@ const CATCHER = b => b === "self" ? "the role itself" : b === "reviewer" ? "the 
 const refusedWords = f => `Refused by the role guard: ${f[0]} today, ${f[1]} in the last 7 days; most often ${
   REFUSED_WORDS[f[2]] ? REFUSED_WORDS[f[2]] + " (" + f[2] + ")" : f[2]}`;
 const missedWords = m => `Missed: ${m[0]} today, ${m[1]} in the last 7 days; caught by ${
-  Object.entries(m[2]).map(([b, n]) => `${CATCHER(b)} ${n}`).join(", ")}; most often ${m[3]}`;
+  Object.entries(m[2]).map(([b, n]) => `${CATCHER(b)} ${n}`).join(", ")}; most often ${
+  m[3] === "none" ? "no rule named" : m[3]}`;     // `none`, the rule key, not a catcher (girsa-ui-steward, #1399)
 const refused = (f, m) => (f && f[0]) || (m && m[0]) ? `<div class="tele refused"><span title="${esc(
   [f && refusedWords(f), m && missedWords(m)].filter(Boolean).join("\n"))}">${
   [f && f[0] && `${f[0]} refused`, m && m[0] && `${m[0]} missed`].filter(Boolean).join(", ")} today</span></div>` : "";
@@ -298,10 +300,17 @@ function qaCard(q) {
     <div class="head"><span class="role">${esc(q.role)}</span><span>Q&amp;A #${q.qa}</span><span>${esc(when(q.ts))}</span></div>
     ${part(q, true)}${(q.more || []).map(m => `<div class="more" style="--role:${ROLE_VAR(m.role)}">${part(m, false)}</div>`).join("")}</div>`;
 }
-function fitCorners() {   // two lines each where they fit, else one line each (the rest on hover), corner by corner
-  document.querySelectorAll("#roles .corner:not(.wide)").forEach(c => {
+// Two lines each where they fit, else one line each (the rest on hover), corner by corner, in its row's share of 54vh
+// (.corner's contain:size: its content never sizes the row). A corner still cut at one line - a head that wrapped -
+// grows, and its row with it, rather than hide its last row (girsa-ui-steward, Mishmeret #1399: NEXT is the row read)
+function fitCorners() {
+  document.querySelectorAll("#roles .corner").forEach(c => {
     c.style.removeProperty("--clamp");
-    if (c.scrollHeight > c.clientHeight + 1) c.style.setProperty("--clamp", 1);
+    c.style.removeProperty("min-height");
+    if (!c.matches(".wide") && c.scrollHeight > c.clientHeight + 1) c.style.setProperty("--clamp", 1);
+    if (c.scrollHeight > c.clientHeight + 1)     // scrollHeight leaves out the padding under the last row: added back
+      c.style.minHeight =
+        `${c.scrollHeight + c.offsetHeight - c.clientHeight + parseFloat(getComputedStyle(c).paddingBottom)}px`;
   });
 }
 addEventListener("resize", fitCorners);

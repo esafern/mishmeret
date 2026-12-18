@@ -176,3 +176,19 @@ As designed, on main 57d3229. Where it differs from the plan or makes it concret
   second; the message now dated earlier), and two rules deleted, not tested - `_base`'s second-session check and
   `at_moment`'s split by a `-<n>` name, each the same as the line beside it. m45 (the open pill's `flex:none`) is RED
   by the page's text alone: with the head wrapping, no fixture squeezes the pill - girsa-ui-steward's, kept as asked.
+
+## The built page (girsa-ui-steward, Mishmeret #1399, on 912eaa8's shots)
+
+The head item and its wrap kept. Two changes:
+- At 1229, the wrapped head pushed the corner's NEXT row out of view in its fixed-height corner ("a row pushed out of
+  view says nothing is there"). Now the corner grows instead:
+  - The rows are each `minmax(<their share of 54vh>, auto)`, and `.corner{contain:size}`, so a corner's content never
+    sizes its row and `fitCorners()` still clamps against the share.
+  - A corner still cut at one line gets a `min-height` that fits it, padding included, so only its row grows. Its
+    neighbor stays level with it; the other rows keep their share, and the 1864 window does not move.
+  - The browser test checks all of it: the last row inside the 9px padding, only the wrapped corner grown, the other
+    rows at their share, and the line under the corners below the last corner.
+- The hover's "most often none" read like a catcher's name. The rule key `none` now reads "most often no rule named".
+Rows m51-m54 added (m51b, the padding): 55 in all. m53 (the fixed rows back) was GREEN until the test checked the
+other rows' share, because with a fixed height the grown row takes its space from them. All 12 board_server.py rows
+were RED on the round's code; the suite passed, 445.
