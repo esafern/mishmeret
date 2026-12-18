@@ -15,6 +15,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       like a catcher. Both done at 4646c2e (the corner and its row grow; "no rule named"); the 1229 shot sent again
       (Girsa's #7954); the verifier told the final commit moved (#1402). FOUND: with fixed grid rows, a grown row takes
       its space from the others - m53 GREEN until the test checked their share.
+    * mishmeret-architect's #1400: at the core's step 2 the shared heads leave the briefs and so the list. Conditions
+      4-5 done at 17ba558 (config.core_parts shared by core_back and the list; the reach test reads mishmeret/briefs/);
+      offer (b) taken (config.brief_file), (a) not. Answered #1404; the verifier told #1405.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
       by a `-<n>` name), shown by mutation rows that could not go RED; deleted. m11 GREEN was a same-second fixture.
 
