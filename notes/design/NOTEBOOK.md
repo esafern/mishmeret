@@ -572,7 +572,8 @@ At start read section 1 alone; the rest by section, on demand.
   `Board N` out, `pid N` in. Conditions 1-5. Measured: 191 of 7,204 added state lines match, in 144 commits over 43
   days. Since #1421 (taken whole at 4ca4ce3): my "about three a day" was an average over idle days; the last week
   is about 12 (the builder's pattern), 48 of 84 re-adding standing values (once each), about 5 a day new. Refusing
-  still recommended; refuse or only print is worth the reviewer's word, #95 A having had no rate.
+  still recommended; refuse or only print is worth the reviewer's word, #95 A having had no rate. The verifier's
+  MEDIUM 1 (#1427): condition 1's root is `config.main_clone(HERE)`, not project_shim.py:40's default.
 
 ## 3. The reviewer's decisions on its advice
 

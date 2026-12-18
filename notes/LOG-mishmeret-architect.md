@@ -67,6 +67,11 @@ A33. **[2026-12-18, on call: #112 answered]**
       the answer's "Since: the builder's count", the two inline rates corrected, the scripts, the notebook.
       LANDED e365a1d. SENT to mishmeret-builder #1422, a copy to mishmeret-verifier #1423. #1421 done; the corner
       idle.
+    * **[18:42]** #1427 (mishmeret-verifier, 18:41:52): a copy of its READY ONCE REVISED #1425 on rule reach 2's
+      plan at 4ca4ce3 (notes/reviews/live-facts-2026-12-18.md). Its MEDIUM 1: my condition 1 cited project_shim.py:40,
+      the pinning project's default, where `config.main_clone(HERE)` (config.py:424-429, read) gives Mishmeret's clone
+      from wherever the code runs - the wrong reader cited, the condition's words standing. Written: the answer's
+      third Since. Refuse or print open for the reviewer. Nothing owed. #1427 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

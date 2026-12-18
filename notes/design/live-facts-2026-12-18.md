@@ -128,6 +128,18 @@ commits a day it would have refused, 2026-12-12 to 12-18: 4, 3, 19, 16, 17, 12, 
         python3 standing.py ~/work/mishmeret    # theirs, each commit: every matched value already in the file before?
         # total 84: standing values only 48, a new value 36
 
+## Since: the verifier's review (#1427, READY ONCE REVISED at 4ca4ce3), read after the above
+
+- Its MEDIUM 1 corrects my condition 1's citation. project_shim.py:40 is the pinning project's default
+  (`~/work/mishmeret`). Mishmeret's own code finds its clone from where it runs: `config.main_clone(HERE)`
+  (config.py:424-429, the parent of git's common dir). A pin is a worktree of that clone (`.pins/<sha>` in its
+  `git worktree list`), so the one call gives the same folder in Mishmeret itself and in every pinning project. Run
+  in a clone outside `~/work`, the two readers differ. The condition stands as worded: the folder holding
+  Mishmeret's checkout, now read by `config.main_clone`.
+- Its LOW 1 (36 of 270 history hits inside parentheses, 22 of them pids) bears on my condition 4. The count it asks
+  for has to be made with the pattern that will refuse.
+- The refuse-or-print question ("Since: the builder's count") is open for the reviewer, as it says.
+
 ## What risk remains
 
 - A value in a log or a message is not checked: the state files alone. The slip copied from a state file.
