@@ -17,7 +17,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
   #1360 (V325 LOW 2-3), #1365 (condition 8): settings.json's `--core` entry, the architect's `"kind"`
   and the four briefs' new START READS lines go IN the pin move's own commit, never before (the pinned f7c1d49 hook reads no argv: the brief twice; its config.py refuses
   "kind": every hook fails closed). The size test's copy check links `.claude/briefs/` or reads mishmeret/briefs/;
-  test_own_project.py:49 holds the START READS string step 2 changes.
+  test_own_project.py:49 holds the START READS string step 2 changes. #1373 (V MEDIUM 1): push-and-pin's new
+  step 8 checks nothing at a pin move (refused on a worktree; no core link before a start) - the builder's fix first.
 - THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin; on A or B now to e31e0af or #104's head), #111
   (rules.py's lane; the builder's #113 asks the same for #104 and blocks its landing). No 30-minute waits on my own
   items; the watch rings their answers.
@@ -35,9 +36,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
-- SECRETS (the reviewer, 12-13): a project's secrets in its own repo; a note names a secret by its folder (LESSONS.md,
-  A SECRET IS NAMED BY ITS FOLDER). Ours: the folder's two globs, LANDED 22d16d5 (V151; NOTE 1: a subfolder's file
-  not covered). Girsa lists them with its pin move past 51bd82b. Condition 7, the runners' login files in the pinned
+- SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
+  subfolder's file not covered). Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
 - Norm not told R7 starts notes/reviews/ there (V160 NOTE 2).
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
@@ -52,8 +52,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox; #110, #111, #113 answered? - then
    the pin move, or #104's pin at its landing.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
-   turn not set. The push-and-pin skill's retired values: the builder's, #432.
+3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
+   retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
