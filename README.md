@@ -119,7 +119,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   direct message to another session but an `URGENT:` message's pointer. It reads the shell scripts a command runs,
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
   owners. A project's secrets (`guard.sensitive_paths`) no session reads, under either runner; its gated scripts
-  (`guard.scripts`) only their listed roles run.
+  (`guard.scripts`) only their listed roles run. Where a project lists `guard.tracked_writes`, a tracked text file is
+  changed by the file tools alone: a redirect, tee, cp or inline Python rewriting one is refused, its generated files
+  excepted.
 - **The check wrapper** (`check.py`): a check piped into `tail` shows `tail`'s exit status, so the guard refuses it.
   The roles run a check as `python3 .claude/check.py -n N -- <command>` instead: its own status, the full output in a
   log, and the last N lines, in one step.

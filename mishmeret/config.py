@@ -63,7 +63,9 @@ FIELDS = {
                                 # moves (`refs`, OPTIONAL: {ref glob: role}), the hand-over folders whose files and
                                 # folders no role changes (`handover`, OPTIONAL: ["~/Downloads"]), the paths no session
                                 # reads (`sensitive_paths`, OPTIONAL: ["~/.config/x/token.json"]), the scripts only
-                                # their roles run (`scripts`, OPTIONAL: {"tools/x.py": [role, ...]})
+                                # their roles run (`scripts`, OPTIONAL: {"tools/x.py": [role, ...]}), a tracked text
+                                # file changed by the file tools alone (`tracked_writes`, OPTIONAL: {"generated":
+                                # [globs from the repository's top, the files a program writes on purpose]})
     "land": dict,               # land: the role whose code landing names a plan, the verifier a round goes back to, the
                                 # lane check it runs, the live ledger, what a review server loads, the gate's lists
     "budget": dict,             # board, statusline: the plan window's percent at which each session is told once
@@ -75,7 +77,7 @@ FIELDS = {
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
-         "scripts": dict}
+         "scripts": dict, "tracked_writes": dict}
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
         "gate_env": dict, "hand_run": dict, "gate_timeout": int, "verdict": bool}
 SERVER = {"entry": str, "folders": list, "page": str}
@@ -100,6 +102,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "roles.worktrees", "roles.on_call", "roles.kind",
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
+            "guard.tracked_writes",
             "guard.retired_remotes", "guard.checks", "terminal", "nickname",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}

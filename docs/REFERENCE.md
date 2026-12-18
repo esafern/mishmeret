@@ -99,6 +99,7 @@ has the Board or the sessions part.
 | `handover` | Hand-over folders, `["~/Downloads"]` (setup_project.py's default). Every role may read there, make a new name, and re-point or remove a link (the roles hand the reviewer a file as a link to its draft), but may not overwrite, move or remove a file or folder already there, edit one in place, or write through a link onto one (notes/PLAN-DOWNLOADS.md) |
 | `sensitive_paths` | `["~/.config/<project>/token.json", ...]`: files no session reads or writes, a glob allowed (The project's secrets and its gated scripts, below) |
 | `scripts` | `{"<path from the repository's root>": ["<role>", ...]}`: a script its roles alone run, no `..` in its path |
+| `tracked_writes` | `{"generated": ["<glob from the repository's top>", ...]}`: a tracked text file is changed by the file tools alone; the globs, the files a program writes (A tracked file is changed by the file tools, below) |
 | `retired_remotes` | Remotes never pushed to |
 | `checks` | The checks whose own exit status must decide a commit |
 | `homes`, `fallback_roots` | The project's corpus roots, with a fallback |
@@ -138,7 +139,7 @@ either. The Bash guard's own role is the hook input's alone (Claude Code's from 
 
 A project may take the guard and nothing else (notes/PLAN-GUARD-ONLY.md). Its config holds six fields - `repository`,
 `mishmeret_commit`, `project`, `roles` (each a name, and a role's `worktrees`), `operator`, `guard` (`foreign`,
-`refs`, `main`, `tools`, `handover`, `sensitive_paths`, `scripts` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
+`refs`, `main`, `tools`, `handover`, `sensitive_paths`, `scripts`, `tracked_writes` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
 hook in `.claude/settings.json`, and an agent file for each role, so that a session starts as its role (or pi's
 `--role` with `pi_guard.ts`); for its protected refs, the ref hook's install. With no landing part, `git commit` and a
 landing `git merge` run as git makes them - there is no `land.py`; every other rule stands: the main clone the
@@ -216,12 +217,30 @@ git tracks in a guarded tree is refused to every role, the operator too: such a 
 which the guard and the file's own checks see. So is an interpreter's inline write (notes/PLAN-A12-GAPS.md): python,
 perl, ruby or node fed `-c`/`-e` or a heredoc, whose text opens such a file for writing - `open(p, 'w')` and its
 modes, `Path(p).write_text`, perl's `open` with `>`, ruby's `File.write`, node's `writeFileSync` - with `p` a literal
-or a name bound once to one. A scratch file, or one git does not track, is not refused; a name the guard cannot read
-whole (xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names, and `bash -c "..."`'s
-argument is read as a command. A command's words are shell words: a subshell's `)` or a backquote ends them, and a
-quoted script runs over its newlines to the file after it. Not read: a whole-file write (a redirect, tee, cp, `cat
->`), find's -exec, a script file's own write, a path built in code or a name bound twice; a subshell's `(cd DIR; sed
--i ...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+or a name bound once to one; Python's `p` read whole, too, from each value a name is given and an f-string, `+`, `/`
+or `os.path.join` of such (rule reach 1b's reader, every project's). A scratch file, or one git does not track, is
+not refused; a name the guard cannot read whole (xargs, a `while read` loop, `$(...)`) is judged by the folder its
+readable start names, and `bash -c "..."`'s argument is read as a command. A command's words are shell words: a
+subshell's `)` or a backquote ends them, and a quoted script runs over its newlines to the file after it. Not read: a
+whole-file write (a redirect, tee, cp, `cat >`), find's -exec, a script file's own write, a path built from what it
+cannot read (a loop's name, `sys.argv`), a name perl, ruby or node binds twice; a subshell's `(cd DIR; sed -i ...)`
+is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+
+A TRACKED FILE IS CHANGED BY THE FILE TOOLS where the config lists `guard.tracked_writes` (notes/PLAN-TRACKED-WRITES.md;
+absent, the guard judges as above). Then a whole-file write of a text file git tracks in a guarded tree - a redirect,
+tee, cp, install, rsync, truncate, `dd of=`, `curl -o`, `wget -O` - is refused [tracked-write], and so is inline
+Python whose write path has a readable start in a guarded tree: an f-string, `+`, `/`, `%` or `os.path.join` read up
+to its first part the guard cannot read (`p = f"notes/BRIEF-{f}.md"` in a loop is judged by `notes/`). Let
+through: a file git takes as binary (`git ls-files --eol` reads `i/-text`; the file tools cannot write an image), a
+new or untracked file, scratch, a Python path with no readable start (`sys.argv[N]`, `os.environ[...]`, a call's
+value), and a file under one of the part's `generated` globs (paths from the repository's top, `*` within one
+folder), which any writer may change, an in-place edit too: the files a program writes on purpose (a mutation file,
+a script's kept output). Not read: a script file's own write;
+`open(sys.argv[1], "w")` given a tracked file passes (none on the record). The first project does not list it: its
+evidence files are written by programs on purpose. Python's paths read whole are the one write reader's
+(`write_targets`), so in every project, the part listed or not, the in-place rule, [handover] and [pin] judge them:
+a Python write by any value its name is given into a tracked file, a hand-over folder's file or a pin is refused. A
+readable start is judged by its folder under the part alone.
 
 A pin is the code every hook runs, so a command is judged by the paths it writes, as the file tools are ([pin]). The
 pins are those in the `.pins/` of the config's `guard.trees`, and the `.pins/` the guard itself runs from. A command

@@ -2029,12 +2029,53 @@ def _loop_words(name, text, masked, at):
 
 
 def _tracked(path):
-    """True when git tracks `path` (a file) in the repository its folder is in."""
+    """None when git does not track `path` (a file) in the repository its folder is in, else (its path from the
+    repository's top, True when git takes it as binary) - one `git ls-files --eol` (rule reach 1b's condition 2:
+    `i/-text` is git's own judgment of a binary)."""
     try:
-        return subprocess.run(["git", "-C", os.path.dirname(path), "ls-files", "--error-unmatch", "--",
-                               os.path.basename(path)], capture_output=True, timeout=10).returncode == 0
+        r = subprocess.run(["git", "-C", os.path.dirname(path), "ls-files", "--eol", "--full-name", "--",
+                            os.path.basename(path)], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError):
-        return False
+        return None
+    info, tab, name = r.stdout.partition("\n")[0].partition("\t")
+    return (name, info.startswith("i/-text")) if r.returncode == 0 and tab else None
+
+
+# RULE REACH 1b, A TRACKED FILE IS CHANGED BY THE FILE TOOLS (notes/PLAN-TRACKED-WRITES.md; the architect's design,
+# notes/design/tracked-writes-2026-12-18.md): under the config's `guard.tracked_writes` alone (absent: off, as
+# today), a text file git tracks in a guarded tree is not rewritten by a redirect, tee, cp and the rest, nor by inline
+# Python - the harm on the record is a script's rewrap of four briefs (#997). Its `generated` globs, paths from the
+# repository's top, are the files a program writes on purpose: any writer.
+TRACKED_WRITES = GUARD.get("tracked_writes")       # absent (config.OPTIONAL): off
+
+
+def _text_tracked(path, tracked, generated):
+    """True when `path` is a file git tracks as text, not under a `generated` glob."""
+    known = os.path.isfile(path) and tracked(path)
+    return bool(known) and not known[1] and not any(_glob_names(known[0], g) for g in generated)
+
+
+def tracked_write_refusal(command, cwd, guarded, tracked, generated):
+    """None, or the reason to refuse a write of a text file git tracks in a guarded tree by anything but the file
+    tools: write_targets' CONTENT, inline Python's readable starts among them (`starts`; its whole paths are the
+    in-place rule's EDITS). A name it cannot read is judged by the folder its readable start names; Python's with no
+    readable start is let through."""
+    how = ("change a tracked file through the Write or Edit tool, which the guard and the file's checks see; a file a "
+           "program writes on purpose is listed in the config's `guard.tracked_writes.generated`")
+    for prog, kind, path in write_targets(command, cwd, starts=True):
+        if kind != CONTENT:
+            continue
+        if (u := UNREAD.search(path)):
+            folder = os.path.dirname(path[:u.start()])
+            if guarded(folder):
+                return (f"refused by the role guard [tracked-write]: {_said(prog)} writes a file whose name this guard "
+                        f"cannot read whole ({_home_as_tilde(path)}), in a guarded tree - {how}")
+            continue
+        for p in ([path] if prog == A_REDIRECT else glob.glob(path) or [path]):
+            if guarded(os.path.dirname(p)) and _text_tracked(p, tracked, generated):
+                return (f"refused by the role guard [tracked-write]: {_said(prog)} writes {_home_as_tilde(p)}, a text "
+                        f"file git tracks in a guarded tree - {how}")
+    return None
 
 
 def in_guarded_or_foreign(path):
@@ -2044,9 +2085,13 @@ def in_guarded_or_foreign(path):
     return in_guarded_repo(path) or bool(foreign_tree(path))
 
 
-def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracked):
+def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracked, listed=None):
     """None, or the reason to refuse an in-place edit of a file git tracks in a guarded tree: an in-place editor's (sed,
-    perl or ruby -i) or an interpreter's inline write (notes/PLAN-A12-GAPS.md item 3) - write_targets' EDITS."""
+    perl or ruby -i) or an interpreter's inline write (notes/PLAN-A12-GAPS.md item 3) - write_targets' EDITS; and,
+    under `guard.tracked_writes` (`listed`, else the config's), tracked_write_refusal - its `generated` files take any
+    writer, an in-place one too."""
+    listed = TRACKED_WRITES if listed is None else listed
+    generated = tuple((listed or {}).get("generated", ()))
     for prog, kind, path in write_targets(command, cwd):
         if kind != EDITS:
             continue
@@ -2059,11 +2104,12 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
                         "the file's checks see; a scratch copy may be edited by any means")
             continue
         for p in glob.glob(path) or [path]:
-            if os.path.isfile(p) and guarded(os.path.dirname(p)) and tracked(p):
+            if os.path.isfile(p) and guarded(os.path.dirname(p)) and (known := tracked(p)) \
+                    and not any(_glob_names(known[0], g) for g in generated):
                 return (f"refused by the role guard [in-place]: `{prog}` edits {_home_as_tilde(p)} in place, a file "
                         "git tracks in a guarded tree - change it through the Edit tool, which the guard and the "
                         "file's checks see; a scratch copy may be edited by any means")
-    return None
+    return tracked_write_refusal(command, cwd, guarded, tracked, generated) if listed is not None else None
 
 
 # THE REVIEWER'S FILES IN A HAND-OVER FOLDER (message #66, the Board #34: "A - A link may be re-pointed or removed by any
@@ -2247,69 +2293,117 @@ def interpreter_texts(command, masked):
 PY_OPENERS = ("io", "codecs", "builtins", "os")
 
 
-def _py_literal(node, bound):
-    """The path a Python expression names, when it is a literal - a string, expanduser of one, Path of one, or a name
-    bound once to one (`bound`) - else None."""
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        return node.value
-    if isinstance(node, ast.Name):
-        return bound.get(node.id)
-    if isinstance(node, ast.Call) and len(node.args) == 1 and not node.keywords:
-        f = node.func
-        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else None
-        inner = _py_literal(node.args[0], bound)
-        if inner is not None and name in ("Path", "PurePath", "PosixPath", "str", "abspath", "realpath"):
-            return inner
-        if inner is not None and name == "expanduser":
-            return os.path.expanduser(inner)
-    if isinstance(node, ast.Call) and not node.args and isinstance(node.func, ast.Attribute) and \
-            node.func.attr == "expanduser":     # Path('~/x').expanduser()
-        inner = _py_literal(node.func.value, bound)
-        return os.path.expanduser(inner) if inner is not None else None
-    return None
-
-
-def _py_writes(text):
-    """The literal paths Python `text` opens for writing: open(p, 'w'|'a'|'x'|'+' ...), Path(p).open('w'),
-    .write_text, .write_bytes - p a literal, or a name bound once to one."""
+def _py_parse(text):
+    """Python `text`'s tree, or None when it does not parse."""
     try:
         with warnings.catch_warnings():         # a text's own escapes warn on stderr, which the hook keeps clean
             warnings.simplefilter("ignore")
-            tree = ast.parse(text)
+            return ast.parse(text)
     except (SyntaxError, ValueError):
-        return []
-    stores = {}
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
-            stores[n.id] = stores.get(n.id, 0) + 1
-    bound = {}
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) \
-                and stores.get(n.targets[0].id) == 1:
-            value = _py_literal(n.value, {})
-            if value is not None:
-                bound[n.targets[0].id] = value
-    out = []
+        return None
+
+
+def _py_write_nodes(tree):
+    """The path expression of each call in `tree` that opens a file for writing: open(p, 'w'|'a'|'x'|'+' ...),
+    Path(p).open('w'), .write_text, .write_bytes."""
     for n in ast.walk(tree):
         if not isinstance(n, ast.Call):
             continue
         f, mode, path = n.func, None, None
         kw = {k.arg: k.value for k in n.keywords}
         if isinstance(f, ast.Attribute) and f.attr in ("write_text", "write_bytes"):
-            path, mode = _py_literal(f.value, bound), "w"
+            path, mode = f.value, "w"
         elif (isinstance(f, ast.Name) and f.id == "open") or (
                 isinstance(f, ast.Attribute) and f.attr == "open"
                 and isinstance(f.value, ast.Name) and f.value.id in PY_OPENERS):
-            path = _py_literal(n.args[0], bound) if n.args else _py_literal(kw["file"], bound) if "file" in kw else None
+            path = n.args[0] if n.args else kw.get("file")
             mode = n.args[1] if len(n.args) > 1 else kw.get("mode")
         elif isinstance(f, ast.Attribute) and f.attr == "open":                     # Path(p).open('w')
-            path = _py_literal(f.value, bound)
+            path = f.value
             mode = n.args[0] if n.args else kw.get("mode")
         if isinstance(mode, ast.Constant) and isinstance(mode.value, str):
             mode = mode.value
         if path is not None and isinstance(mode, str) and set(mode) & set("wax+"):
-            out.append(path)
-    return out
+            yield path
+
+
+def _py_writes(text):
+    """The paths Python `text` opens for writing (_py_write_nodes) that it reads whole (_py_write_starts' complete
+    ones): a literal, each value a name is given, an f-string, `+`, `/` or os.path.join of such - every project's
+    (the architect's condition 5, #1443: one reader, many rules)."""
+    return [t for t, complete in _py_write_starts(text) if complete]
+
+
+def _py_values(node, given, depth=0):
+    """[(text, complete)] a Python path expression can name - each value a name is given, an f-string's, `+`'s, `/`'s,
+    `%`'s or os.path.join's parts read in turn up to the first it cannot read (complete False) - or None when it has
+    no readable start (sys.argv[N], os.environ[...], a call's value, a loop's variable)."""
+    if depth > 6:
+        return None
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [(node.value, True)]
+    if isinstance(node, ast.Name):
+        out = []
+        for v in given.get(node.id, ()):
+            out += _py_values(v, given, depth + 1) or []
+        return out or None
+    if isinstance(node, ast.JoinedStr):
+        return _py_concat([p if isinstance(p, ast.Constant) else p.value for p in node.values], given, depth)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        return _py_concat([node.left, node.right], given, depth)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):                  # Path("notes") / "x.md"
+        return _py_concat([node.left, ast.Constant("/"), node.right], given, depth)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod) and isinstance(node.left, ast.Constant) \
+            and isinstance(node.left.value, str):
+        return [(node.left.value.split("%")[0], False)]
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        f = node.func
+        if f.attr == "join" and isinstance(f.value, ast.Attribute) and f.value.attr == "path":
+            parts = []
+            for i, a in enumerate(node.args):
+                parts += ([ast.Constant("/")] if i else []) + [a]
+            return _py_concat(parts, given, depth)
+        if f.attr == "expanduser" and not node.args:                                   # Path('~/x').expanduser()
+            vs = _py_values(f.value, given, depth + 1)
+            return [(os.path.expanduser(t), c) for t, c in vs] if vs else None
+    if isinstance(node, ast.Call) and len(node.args) == 1 and not node.keywords:
+        f = node.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else None
+        if name in ("Path", "PurePath", "PosixPath", "str", "abspath", "realpath", "expanduser"):
+            vs = _py_values(node.args[0], given, depth + 1)
+            return [(os.path.expanduser(t) if name == "expanduser" else t, c) for t, c in vs] if vs else None
+    return None
+
+
+def _py_concat(parts, given, depth):
+    outs = [("", True)]
+    for p in parts:
+        vs = _py_values(p, given, depth + 1)
+        nxt = []
+        for t, c in outs:
+            if not c:
+                nxt.append((t, c))
+            elif vs is None:
+                nxt.append((t, False))
+            else:
+                nxt += [(t + u, cu) for u, cu in vs]
+        outs = nxt[:16]
+    return outs if any(t for t, _ in outs) or all(c for _, c in outs) else None
+
+
+def _py_write_starts(text):
+    """[(text, complete)] each path Python `text` opens for writing can name (_py_values), each name read as every
+    value it is given (rule reach 1b's (ii), the verifier's measured reading in #1437): the complete ones are
+    `_py_writes`', every project's; a readable start (complete False) is judged by its folder under
+    `guard.tracked_writes` alone (write_targets' `starts`)."""
+    tree = _py_parse(text)
+    if tree is None:
+        return []
+    given = {}                          # a loop's, an augmented or an unpacked store gives no value: unread
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            given.setdefault(n.targets[0].id, []).append(n.value)
+    return [v for node in _py_write_nodes(tree) for v in (_py_values(node, given) or [])]
 
 
 QUOTED_PATH = r"""(?:'([^']*)'|"([^"]*)"|\$?(\w+))"""
@@ -2365,9 +2459,10 @@ def _check_logs(command, masked):
                 yield start, head[0]
 
 
-def write_targets(command, cwd):
+def write_targets(command, cwd, starts=False):
     """Each (program, kind, path) `command` writes, from `cwd`: the reader every write rule judges (the comment
-    above)."""
+    above). `starts`: with inline Python's readable starts too, CONTENT ending `$unread` - the tracked-write rule's
+    alone (rule reach 1b's policy, the architect's condition 5)."""
     masked = mask(command)
     for m in HANDOVER_PROG.finditer(masked):
         prog = m.group(2)
@@ -2427,6 +2522,9 @@ def write_targets(command, cwd):
         here = _dir_before(command, masked, at, cwd)
         for path in (_py_writes(code) if prog.startswith("python") else _other_writes(prog, code)):
             yield prog, EDITS, os.path.join(here, _expand(path, command[:at]) if "$" in path else path)
+        for t, complete in (_py_write_starts(code) if starts and prog.startswith("python") else ()):
+            if not complete:
+                yield prog, CONTENT, os.path.join(here, _expand(t, command[:at]) if "$" in t else t) + "$unread"
     for m in GIT.finditer(masked):              # `git worktree remove|move <path>`: the worktree's name
         verb = _word(command[m.start(2):m.end(2)])
         if verb != "worktree":
@@ -2442,7 +2540,7 @@ def write_targets(command, cwd):
     for at, log in _check_logs(command, masked):
         yield "check.py", CONTENT, os.path.join(_dir_before(command, masked, at, cwd), _expand(log, command[:at]))
     for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command
-        yield from write_targets(shell_arg(m), _dir_before(command, masked, m.start(), cwd))
+        yield from write_targets(shell_arg(m), _dir_before(command, masked, m.start(), cwd), starts)
 
 
 def _said(prog):

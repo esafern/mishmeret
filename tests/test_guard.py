@@ -1478,7 +1478,10 @@ def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_ther
                f"rsync -a --delete {root}/fresh/ {H}/",      # new names alone: --delete removes the rest
                # V94 LOW 1: an in-place edit and truncate rewrite a file there
                f"sed -i '' 's/a/b/' {H}/theirs.txt", f"gsed -i 's/a/b/' {H}/tolink", f"perl -pi -e 's/a/b/' {H}/theirs.txt",
-               f"ruby -i -pe 1 {H}/theirs.txt", f"truncate -s 0 {H}/theirs.txt"]
+               f"ruby -i -pe 1 {H}/theirs.txt", f"truncate -s 0 {H}/theirs.txt",
+               # rule reach 1b (the architect's #1441): Python's writes, each value and its readable start
+               f"python3 - <<'EOF'\np = '{own}/x'\np = '{H}/theirs.txt'\nopen(p, 'w')\nEOF",
+               f"python3 - <<'EOF'\nopen(f'{H}/{{\"theirs\"}}.txt', 'w')\nEOF"]
     fine = [f"ln -sf {own}/draft.txt {H}/link", f"ln -sfn {own} {H}/ownlink", f"rm -f {H}/link", f"rm {H}/tolink",
             f"ln -s {own}/draft.txt {H}/new", f"cp {own}/draft.txt {H}/new.txt", f"cp {H}/theirs.txt {own}/",
             f"cat {H}/theirs.txt", f"echo x > {H}/new.txt", f"echo x > {H}/link", f"mkdir {H}/newdir",
@@ -1488,7 +1491,10 @@ def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_ther
             f"cat <<'EOF' > {w}/n.md\nrm {H}/theirs.txt\nEOF", f"cp {own}/draft.txt {H}/dir",     # a new name in a folder
             f"ln -sfn {own}/report.pdf {H}/dirlink", f"rm {own}/dl",     # -n: the link itself; a link's name its own
             f"rsync -a {root}/fresh/ {H}/", f"sed 's/a/b/' {H}/theirs.txt", f"perl -ne print {H}/theirs.txt",
-            f"sed -i '' 's/a/b/' {H}/link", f"truncate -s 0 {own}/draft.txt"]      # reads; a link to a role's own draft
+            f"sed -i '' 's/a/b/' {H}/link", f"truncate -s 0 {own}/draft.txt",      # reads; a link to a role's own draft
+            f"python3 - <<'EOF'\nopen('{H}/new.txt', 'w')\nEOF",
+            f"python3 - <<'EOF'\nimport sys\nopen(sys.argv[1], 'w')\nEOF",
+            f"python3 - <<'EOF'\nopen(f'{H}/{{n}}.txt', 'w')\nEOF"]      # a readable start: 1b's policy, its part's
     for cmd in refused:
         assert rg.handover_refusal(cmd, w, (H,)), cmd
         assert rg.handover_refusal(cmd, w, ()) is None, cmd         # no hand-over folder: no rule
@@ -3591,6 +3597,84 @@ def test_an_in_place_shell_edit_of_a_tracked_file_in_a_guarded_tree_is_refused(t
         shutil.rmtree(checkout, ignore_errors=True)
 
 
+def test_a_tracked_text_file_is_changed_by_the_file_tools_under_the_part(tmp_path, monkeypatch):
+    """Rule reach 1b (notes/PLAN-TRACKED-WRITES.md; the architect's #1435, #1443; the verifier's #1437): under the
+    config's `guard.tracked_writes`, a text file git tracks in a guarded tree is refused to a redirect, tee, cp and the
+    rest, and inline Python whose write path has a readable start in the tree is judged by its folder. Inline Python
+    whose path reads whole to a tracked file - each value a name is given, an f-string, `/`, os.path.join - is the
+    in-place rule's, in every project. Let through: a binary git tracks (`git ls-files --eol`'s i/-text), an untracked
+    or new file, a `generated` glob, scratch, Python with no readable start (sys.argv), and the policy with the part
+    absent. Placeholder repositories."""
+    import importlib.util
+    import subprocess
+    spec = importlib.util.spec_from_file_location("role_guard_tw", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    tree, scratch = tmp_path / "tree", tmp_path / "scratch"
+    (tree / "notes" / "m").mkdir(parents=True)
+    (tree / "docs").mkdir()
+    scratch.mkdir()
+    for name in ("README.md", "notes/PLAN-X.md", "notes/BRIEF-a.md", "notes/m/mutations.json", "notes/m/count.out"):
+        (tree / name).write_text("a\n", encoding="utf-8")
+    (tree / "docs" / "board.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00")
+    (tree / "loose.md").write_text("a\n", encoding="utf-8")                     # in the tree, not tracked
+    (scratch / "x.txt").write_text("a\n", encoding="utf-8")
+    (scratch / "new.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x01")
+    subprocess.run(["git", "init", "-q", str(tree)], check=True)
+    subprocess.run(["git", "-C", str(tree), "add", "README.md", "notes", "docs"], check=True)
+    assert rg._tracked(str(tree / "notes" / "PLAN-X.md")) == ("notes/PLAN-X.md", False)
+    assert rg._tracked(str(tree / "docs" / "board.png")) == ("docs/board.png", True)
+    assert rg._tracked(str(tree / "loose.md")) is None
+    guarded = lambda p: os.path.realpath(p).startswith(os.path.realpath(tree))
+    part = {"generated": ["notes/*/mutations*.json", "notes/*/*.out"]}
+    judge = lambda command, cwd=tree, listed=part: rg.inplace_refusal(command, str(cwd), guarded, listed=listed)
+    py = lambda code: "python3 - <<'EOF'\n" + code + "\nEOF"
+    refused = ["echo b > README.md", "printf 'b' >> notes/PLAN-X.md", "python3 x.py > README.md",
+               "date | tee notes/PLAN-X.md", "tee -a README.md < /dev/null", f"cp {scratch}/x.txt notes/PLAN-X.md",
+               f"cp {scratch}/x.txt README.md && git status", f"cd {scratch} && cp x.txt {tree}/README.md",
+               f"install -m 644 {scratch}/x.txt README.md", "truncate -s 0 README.md",
+               "sort README.md > notes/m/../PLAN-X.md", "f=README.md; echo b > $f",
+               "for f in notes/*.md; do echo b > $f; done",
+               py("for f in ['a']:\n    p = f'notes/BRIEF-{f}.md'\n    open(p, 'w').write('b')"),    # #997's form
+               py("open('notes/BRIEF-%s.md' % 'a', 'w')"), py("open('notes/' + name, 'w')")]
+    for command in refused:
+        why = judge(command)
+        assert why and "[tracked-write]" in why and "Write or Edit tool" in why, command
+    assert "cannot read whole" in judge(py("open(f'notes/BRIEF-{x}.md', 'w')"))
+    whole = ["python3 -c \"open('README.md', 'w').write('b')\"",                   # read whole: every project's
+             py("p = 'notes/PLAN-X.md'\ns = open(p).read()\np = 'notes/PLAN-X.md'\nopen(p, 'w').write(s)"),
+             py("from pathlib import Path\n(Path('notes') / 'PLAN-X.md').write_text('b')"),
+             py("import os\nopen(os.path.join('notes', 'PLAN-X.md'), 'w')"), py("open(f'notes/{\"PLAN-X\"}.md', 'w')"),
+             py("from pathlib import Path\n(Path('notes') / 'PLAN-X.md').expanduser().write_text('b')"),
+             py("for p in []:\n    pass\np = 'README.md'\nopen(p, 'w')"),
+             py(f"p = 'notes/PLAN-X.md'\nopen(p, 'a')\np = '{scratch}/x.txt'\nopen(p, 'w')"),   # each value read
+             py("import os\nopen(os.path.expanduser('~/tree/README.md'), 'w')"),     # ~ as HOME, below
+             py("from pathlib import Path\nPath('~/tree/' + 'README.md').expanduser().write_text('b')")]
+    monkeypatch.setenv("HOME", str(tmp_path))
+    for command in whole:
+        assert "[in-place]" in (judge(command) or ""), command
+        assert "[in-place]" in (judge(command, listed=None) or ""), command
+    assert "README.md, a text file git tracks" in judge("echo b > README.md")
+    let_through = ["echo b > loose.md", "echo b > notes/new.md", f"cp {scratch}/x.txt notes/new-plan.md",
+                   f"cp {scratch}/new.png docs/board.png", "python3 count.py > notes/m/count.out",
+                   "python3 -I - > notes/m/mutations.json", f"echo b > {scratch}/x.txt", "cat README.md > /dev/null",
+                   "git diff > /dev/null 2>&1", "echo b >&2", "cat README.md",
+                   f"S={scratch}; echo b > $S/x.txt", f"cp README.md {scratch}/x.txt",
+                   py(f"S = '{scratch}'\nopen(f'{{S}}/x.txt', 'w')"),
+                   py(f"import os\nopen(os.path.join('{scratch}', 'x.txt'), 'w')"),
+                   py("import sys\nopen(sys.argv[2], 'w').write('b')"), py("import os\nopen(os.environ['OUT'], 'w')"),
+                   py("p = 'notes/new.md'\nopen(p, 'w')"), py("s = open('README.md').read()"),
+                   py("p = 'notes/m/mutations.json'\nopen(p, 'w')"), "sed -i '' 's/a/b/' notes/m/count.out"]
+    for command in let_through:
+        assert judge(command) is None, command
+    for command in let_through[-2:]:                # a generated file takes any writer: the in-place rule's too
+        assert "[in-place]" in judge(command, listed=None), command
+    assert judge(f"cp x.txt {tree}/README.md", scratch) and judge("echo b > x.txt", scratch) is None
+    for command in refused:                         # the part absent: as today
+        assert judge(command, listed=None) is None, command
+    assert rg.TRACKED_WRITES is None                # the placeholder config does not list it
+
+
 def test_the_role_guard_keeps_the_file_tools_out_of_the_main_tree(tmp_path):
     """The reviewer, 2026-10-09: "A" (girsa-verifier's finding: the role guard ran on Bash only, so a role's Edit, Write and
     NotebookEdit changed the main tree's files unguarded). The hook now runs on the file tools too (.claude/settings.json's
@@ -4267,7 +4351,13 @@ def test_a_pin_is_kept_from_every_command_that_writes_into_it_or_removes_it(tmp_
              f"python3 -c \"open('{guard}', 'w')\"", f"rm {guard}", f"bash -c 'rm {guard}'",
              f"dd if=/dev/null of={guard}",
              f"truncate -s 0 {guard}", f"echo x > {scratch}/plink/mishmeret/role_guard.py", f"mv {scratch}/x {guard}",
-             f"cd {pin} && rm mishmeret/role_guard.py"] + [f.format(f"rm {guard}") for f in SUBSHELL_FORMS]
+             f"cd {pin} && rm mishmeret/role_guard.py",
+             # rule reach 1b (the architect's #1441): Python's writes read to each value and its readable start
+             f"python3 - <<'EOF'\np = '{scratch}/x'\np = '{guard}'\nopen(p, 'w')\nEOF"] + \
+        [f.format(f"rm {guard}") for f in SUBSHELL_FORMS]
+    # a readable start is rule reach 1b's policy alone, under its part (the architect's condition 5); no start at all
+    assert no(f"python3 - <<'EOF'\nopen(f'{pin}/mishmeret/{{n}}.py', 'w')\nEOF") is None
+    assert no(f"python3 - <<'EOF'\nimport sys\nopen(sys.argv[1], 'w')\nEOF", "ex-builder", pin) is None
     for cmd in every:
         for role in ("ex-builder", "ex-operator"):
             why = no(cmd, role)
@@ -4370,14 +4460,15 @@ def test_a_commands_words_end_at_its_closer_and_an_interpreters_inline_write_is_
                     "(python3 -c \"open('README.md', 'w')\")",
                     "bash -c \"python3 -c 'open(\\\"README.md\\\", \\\"w\\\")'\"",
                     "gawk -i inplace '{print}' README.md", "awk -v x=1 -i inplace -f p.awk notes/STATE.md",
-                    "gawk -iinplace 1 README.md"):                       # item 4: awk -i inplace, 0 on the record
+                    "gawk -iinplace 1 README.md",                        # item 4: awk -i inplace, 0 on the record
+                    # rule reach 1b's reader (the architect's condition 5): each value a name is given, a join
+                    "python3 -c \"import os; open(os.path.join('notes', 'STATE.md'), 'w')\"",
+                    "python3 -c \"p = 'loose.md'; p = 'README.md'; open(p, 'w')\""):
         why = inplace(command)
         assert why and "in place" in why and "[in-place]" in why, command
     for command in ("python3 -c \"print(open('README.md').read())\"", "python3 -c \"open('README.md', 'r')\"",
                     "python3 tool.py README.md", "python3 -c \"open('loose.md', 'w')\"",
                     f"python3 -c \"open('{scratch}/x.txt', 'w')\"",
-                    "python3 -c \"import os; open(os.path.join('notes', 'STATE.md'), 'w')\"",
-                    "python3 -c \"p = 'loose.md'; p = 'README.md'; open(p, 'w')\"",       # bound twice: unread
                     "python3 -c \"open(name, 'w')\"", "perl -ne 'print' README.md",
                     "perl -e 'open(my $f, \"<\", \"README.md\")'", "ruby -e 'puts File.read(\"README.md\")'",
                     "node -e \"require('fs').readFileSync('README.md')\"", "echo \"python3 -c open('README.md','w')\"",

@@ -44,7 +44,8 @@ def sample():
                   "checks": ["pytest"], "precommit": ".claude/hooks/time_check.py",
                   "refs": {"refs/tags/known-good": "ex-operator"},
                   "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]},
-                  "sensitive_paths": ["~/.config/ex/token.json"], "scripts": {"tools/ex_cli.py": ["ex-operator"]}},
+                  "sensitive_paths": ["~/.config/ex/token.json"], "scripts": {"tools/ex_cli.py": ["ex-operator"]},
+                  "tracked_writes": {"generated": ["notes/*/mutations*.json"]}},
         "land": {"planned": "ex-builder", "verifier": "ex-operator", "lane_check": "tools/lanes.py",
                  "ledger": "rulings.jsonl", "server": {"entry": "app/server.py", "folders": ["app"], "page": "page/"},
                  "gate_sets": {"landing": ["tests/test_a.py"]}, "gate_env": {}, "hand_run": {}, "gate_timeout": 1800,
@@ -351,6 +352,7 @@ def test_the_refs_owners_and_the_roles_worktrees_are_checked(write):
     assert [r.get("worktrees") for r in loaded["roles"]] == [None, ["~/book-builder"], None]
     assert loaded["guard"]["sensitive_paths"] == ["~/.config/ex/token.json"]       # the guard keys, OPTIONAL
     assert loaded["guard"]["scripts"] == {"tools/ex_cli.py": ["ex-operator"]}     # (notes/PLAN-GUARD-KEYS.md)
+    assert loaded["guard"]["tracked_writes"] == {"generated": ["notes/*/mutations*.json"]}  # PLAN-TRACKED-WRITES.md
     probe = "import role_guard as rg, os; print(rg.REFS, rg.WORKTREES == {os.path.realpath(os.path.expanduser('~/book-builder')): 'ex-builder'}, rg.MAIN_REF)"
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, env=os.environ, cwd=PKG)
     assert out.stdout.split("\n")[0] == "{'refs/tags/known-good': 'ex-operator'} True refs/heads/main", (out.stdout,

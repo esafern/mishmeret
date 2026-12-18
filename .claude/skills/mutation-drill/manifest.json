@@ -1043,5 +1043,13 @@
    "mishmeret/board.py": ["tests/test_board.py", "tests/test_reports.py", "-k", "facts or writes_to_the_board_only_as_itself or value_stated or size_report"]
   },
   "how": "recorded: notes/PLAN-LIVE-FACTS.md's run (-- tests/test_board.py tests/test_reports.py -q -x -k \"facts or writes_to_the_board_only_as_itself or value_stated or size_report\")"
+ },
+ {
+  "file": "notes/tracked-writes/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "tracked_text_file or in_place_shell_edit or pin_is_kept or hand_over_folder"]
+  },
+  "how": "recorded: notes/PLAN-TRACKED-WRITES.md's run (-- tests/test_guard.py -k \"tracked_text_file or in_place_shell_edit or pin_is_kept or hand_over_folder\" -q -x)"
  }
 ]
