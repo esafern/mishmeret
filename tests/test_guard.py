@@ -4813,5 +4813,9 @@ def test_a_prefix_ends_at_a_newline_for_the_own_environment_tests():
                 "WEZTERM_UNIX_SOCKET=/tmp/w1\nwezterm cli kill-pane"):
         assert tmux(cmd), cmd
     for cmd in ("env -u TMUX TMUX_TMPDIR=/tmp/t1 tmux kill-server", "export TMUX_TMPDIR=/tmp/t1; unset TMUX\n"
-                "tmux kill-server", "WEZTERM_UNIX_SOCKET=/tmp/w1 wezterm cli kill-pane"):
+                "tmux kill-server", "WEZTERM_UNIX_SOCKET=/tmp/w1 wezterm cli kill-pane",
+                # a line continued by `\` is one line to the shell (mishmeret-verifier's LOW 1 on f2c968a)
+                "env -u TMUX TMUX_TMPDIR=/tmp/t1 \\\ntmux kill-server",
+                "TMUX= TMUX_TMPDIR=/tmp/t1 \\\ntmux kill-server",
+                "WEZTERM_UNIX_SOCKET=/tmp/w1 \\\nwezterm cli kill-pane"):
         assert tmux(cmd) is None, cmd

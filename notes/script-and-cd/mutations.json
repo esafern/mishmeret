@@ -15,6 +15,7 @@
   ["s14 PIPED_TO_SHELL without PREFIX", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + PREFIX + SHELL", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + SHELL"],
   ["s15 SOURCE without PREFIX", "SOURCE = re.compile(BOUNDARY + PREFIX + r\"(?:source|\\.)\\s+\", re.M)", "SOURCE = re.compile(BOUNDARY + r\"(?:source|\\.)\\s+\", re.M)"],
   ["s16 the tmux prefix past its newline", "    head, prefix = _prefix_line(prefix)\n    before += head\n", ""],
+  ["s19 a continued line read as two", "    cut = [m.end() for m in re.finditer(r\"(?<!\\\\)\\n\", prefix)]", "    cut = [m.end() for m in re.finditer(r\"\\n\", prefix)]"],
   ["s17 the wezterm prefix past its newline", "    prefix = _prefix_line(prefix)[1]\n", ""],
   ["s18 the script's word not the shell's", "(?![A-Za-z_]\\w*=)(\"\n              + WORD + \")\")", "(?![A-Za-z_]\\w*=)(\"\n              + r\"\\S+\\.sh)\")"]
 ]

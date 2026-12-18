@@ -2866,7 +2866,7 @@ def _own_wez_env(prefix, command, masked, at):
     own: the prefix's value, else the last `export` before it - not empty, and not the variable itself. The prefix's
     own line alone (_prefix_line)."""
     prefix = _prefix_line(prefix)[1]
-    exports =[WORD_AT.match(command, e.end()) for e in WEZ_EXPORT.finditer(masked[:at])]
+    exports = [WORD_AT.match(command, e.end()) for e in WEZ_EXPORT.finditer(masked[:at])]
     sets = re.findall(r"(?<![\w$])WEZTERM_UNIX_SOCKET=(" + WORD + ")?", prefix) or [x.group(0) if x else "" for x in exports]
     value = sets[-1] if sets else ""
     return bool(_word(value)) and "WEZTERM_UNIX_SOCKET" not in value

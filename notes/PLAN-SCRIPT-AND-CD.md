@@ -218,8 +218,8 @@ hand, and beyond them:
 Tests (tests/test_guard.py): the cd behind a prefix against /bin/bash (28 forms, cd and pushd), the newline heads,
 the keyword forms, the main tree's; every reader of the place; the script's word, the sourced library and its named
 cost, `bash -n`, the statements' starts; the five stdin forms; the newline prefixes for tmux and wezterm; the three
-enumeration tests rewritten. Mutations: notes/script-and-cd/mutations.json, 18 rows, each RED; the drill's manifest
-names it (Board #80 A). probe3.py: 70 cases, 0 wrong. The suite: 428 passed.
+enumeration tests rewritten. Mutations: notes/script-and-cd/mutations.json, 18 rows, each RED (19 after the
+round); the drill's manifest names it (Board #80 A). probe3.py: 69 cases, 0 wrong. The suite: 428 passed.
 
 ## The review
 
@@ -236,3 +236,8 @@ behind a prefix by bash's rule (condition 4: design 2, moves.py; #103's named co
 sees the place (condition 5: probe3.py's bodies); B named and counted (condition 6: Limits, bcount.py).
 
 The reviewer, Board #106 (a fifth form, and #103's env-cd cost gone): "A - Take the fifth form". Design 4 stands.
+
+mishmeret-verifier's #1335 on the build f2c968a: READY TO LAND, LOW 1 (notes/reviews/script-and-cd-build-2026-12-18.md).
+The round: LOW 1 - `_prefix_line`'s `(?<!\\)` had no test; the continued forms (`env -u TMUX TMUX_TMPDIR=<t> \` +
+newline + the kill, the `TMUX=` and WezTerm ones) are let-through cases, and s19 takes the lookbehind out: RED. NIT 1
+- 69 cases, not 70. NIT 2 - `exports = [`. NOTE 1 - the build's rule 45 times are the verifier's review's.
