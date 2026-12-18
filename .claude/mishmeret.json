@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "f7c1d497489284c9bda0f6a69f1e3d4ef7f6e1c2",
+  "mishmeret_commit": "e31e0afc9b8e419281e3ab2e4d7f65a3ea0b4a7e",
   "project": "Mishmeret",
   "python": ".venv/bin/python",
   "roles": [
