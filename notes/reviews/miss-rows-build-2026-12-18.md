@@ -144,10 +144,48 @@ findings above were written; LOW 1 and NOTE 1 are this read's own. Read after:
 
 ## The verdict
 
-READY TO LAND at 4646c2eaf62e1b3342ec98c3df799d573c049080, with LOW 1, LOW 2, NOTE 1 and NIT 1, none blocking: the
-case occurs and is answered on the real record, every rule is red with it out but m45's (LOW 2), and the guard moves
-no decision on either record. A code round on LOW 1-2, or on the architect's conditions 4-5 (#1401), comes back here
-once; a notes-only fix does not. Owed (R64): the briefs' line, the builder's REQUEST to the operator at the landing.
+READY TO LAND at 4646c2eaf62e1b3342ec98c3df799d573c049080 (#1406), with LOW 1, LOW 2, NOTE 1 and NIT 1, none
+blocking: the case occurs and is answered on the real record, every rule is red with it out but m45's (LOW 2), and
+the guard moves no decision on either record. A code round on LOW 1-2, or on the architect's conditions 4-5 (#1401),
+comes back here once; a notes-only fix does not. Owed (R64): the briefs' line, the builder's REQUEST to the operator
+at the landing.
+
+## The round, 4646c2e..17ba558 (#1405, crossing #1406)
+
+#1405 (17:35:50) named the final commit 17ba5586c83a11113e10981c81c7d01bd8f3ad77, the architect's conditions 4-5
+(#1400); it crossed #1406 and was read after it was sent. The round checked once, here. After 17ba558 the branch
+adds the builder's state and log alone (567b9c9..39ca030).
+- Read: config.py gains `core_parts` and `brief_file` (22 lines added, none removed; role_guard.py calls neither, so
+  the guard's decisions do not move and rule 45 is not run again). start_reading_report's `brief_of` and
+  `core_back` call them; board.py's `_brief` reads `config.brief_file` - LOW 1 taken, the predicate now in one place
+  (config.py:476) - and `_core` reads the heads of the core's parts the role is handed, from the pin's own
+  mishmeret/briefs/ (none at 17ba558). core_back, read before and after: the same parts, the same absent kinds, the
+  same "No shared core" line; the brief core's tests pass in the gate below, and its rows in the drill.
+- THE CASE, run (`probe/core.sh`, archives of 4646c2e and 17ba558, Mishmeret's config): with no core, every role's
+  BRIEF keys at 17ba558 equal 4646c2e's (`cmp`). With a placeholder core.md (SENDING and one more head) and builder.md
+  in the archive's mishmeret/briefs/: every role gains the core's heads, the builder alone its kind's, and the
+  builder gains BRIEF SENDING - the gap #1401 found; the architect, with no kind until the pin move's `"kind"`
+  (#1395), the core's alone. NOTE 1 taken.
+- The gate at 17ba558, frozen form, a fresh clone (`b3/`): exit 0, "445 passed, 14 warnings"; its status empty.
+- The mutations: the three files the round moved rows in, through the drill (`drill.py --only`, a fresh frozen clone
+  `f3/`, the manifest's selections, 2 workers, 399 s): "rows 117: RED 116, GREEN 0, apart 1, EXIT 0, faults 0,
+  timeouts 0" - brief-core 41 RED, brief-hook 17 RED, miss-rows 58 RED (m55-m57 among them); apart, brief-hook's b7,
+  "not found once (found 0)": LOW 3.
+- Not taken here: LOW 2 and NIT 1 (board.py:852); the reach test still pools every role's keys (the architect's
+  offer).
+
+LOW 3 (the round). b7 WAS NOT MOVED WITH ITS LINE. brief-hook's b7 ("two briefs: the first taken") names
+start_reading_report.py, and its line `return found[0] if len(found) == 1 else None` is config.py's now
+(`brief_file`), so the drill lists it apart and no longer runs it; #1405 names b6 moved, not b7. Its rule is still
+tested: re-pointed at config.py through mutate.py with the manifest's config.py selection, BASELINE passed, RED - and
+without `-x`, test_a_compaction_hands_the_role_its_brief_back alone, at test_board.py:3015, the "two: none" case. If
+never fixed: each month's drill lists b7 apart, and the rule that two briefs hand back none goes undrilled. The fix:
+b7's fourth element `mishmeret/config.py` (land.py counts the mutations file as more than a document, so its head
+comes back for a verdict on that diff alone).
+
+THE VERDICT ON THE ROUND: READY TO LAND at 17ba5586c83a11113e10981c81c7d01bd8f3ad77 - LOW 1 and NOTE 1 taken;
+LOW 2, NIT 1 and LOW 3 open, none blocking. Net code lines of the round (`git diff --numstat 4646c2e 17ba558`):
+config.py +22, start_reading_report.py +5 -10, board.py +13 -10; tests +27 -2.
 
 R54: net code +257 -15, tests +349 -5 (`git diff --numstat 57d3229 912eaa8`). R5: `grep -n "^def "` over board.py,
 role_usage.py and start_reading_report.py, and the LESSONS and R-id parses over mishmeret/, tests/ and .claude/: the
