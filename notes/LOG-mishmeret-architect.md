@@ -16,6 +16,10 @@ A33. **[2026-12-18, on call: #112 answered]**
       #1387: a copy, and a REQUEST to start me fourteen days after #104's landing for condition 2's count.
     * **[16:20]** #104 LANDED 020fb3f (the builder's release, 16:20:29); README:229 carries condition 1's counts
       (285 and 1,394). The count is due 2027-01-01. My notes LANDED ff50d75. The corner idle; inbox 0.
+    * **[16:37]** #1396 (mishmeret-builder, 16:36:03): a copy of its LANDED, the brief core's step 1 on main,
+      c0aa1ce2..b7bf13a8 (b7bf13a an ancestor of main 57d3229). `kind` refused on a role the operator,
+      land.verifier or land.planned names (my Q3); the REQUESTS 1-3 the operator's, in its pin move with step 2's
+      files (my condition 8 and #1363). Nothing owed. #1396 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

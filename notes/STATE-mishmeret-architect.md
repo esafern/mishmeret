@@ -29,8 +29,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the brief core's step 1 READY TO LAND at 9bb8e43 (#1379), not on main at ff50d75; it lands
-  next, after #104, and a rebase that changes the code is a new head. Then step 2, the
+- The brief core's step 1 LANDED c0aa1ce2..b7bf13a8 (#1396). Then step 2, the
   operator's (#1326 A): the core text; in the pin move's own commit the briefs' lines, `--core`, `kind`.
 - #104 LANDED 020fb3f; README:229 carries condition 1's counts. The Write line: the builder's REQUEST to the
   operator (its NOTE 2), with my wording (#1386, #1387).
