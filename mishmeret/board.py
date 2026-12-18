@@ -164,22 +164,30 @@ STATUS_TEXT = ("now", "done", "next")
 WATCH_TIMEOUT = 55 * 60   # seconds: `wait` and `quiet` end within the prompt cache's hour (main's parser says why)
 
 
-def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=None, waiting_on=None):
+def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=None, waiting_on=None, address=None):
     """A role's corner (the reviewer, 2026-10-10: "each agent has it's own corner to report status - what it is working on,
     what just finished and what is next"). Only the fields given change; the rest keep their last value.
     `waiting_on`: the message a wait is on (notes/PLAN-CORNER-WORD.md; the audit's Should fix 4) - one on this Board TO
     the waited-for role, from any role: work is handed over by a message to it, and its done is that role's mark (the
-    verifier's MEDIUM 2, #775; the architect's #777)."""
+    verifier's MEDIUM 2, #775; the architect's #777).
+    A SECOND SESSION'S OWN CORNER (notes/PLAN-SESSION-REQUESTS.md design 3): `address`, its ROLE-<n>, keys the row -
+    the role's own corner untouched - and `waiting_for` may be a second session's address: the wait is then on a
+    message for it."""
     _check_role(role)
+    address = None if address in (None, role) else address
+    if address is not None and address_role(address) != role:
+        raise ValueError(f"a corner's address is {role} or a second session of it, not {address!r}")
     if state is not None and state not in STATES:
         raise ValueError(f"a state is one of {', '.join(STATES)}, not {state!r}")
     if (state == "waiting-agent") != (waiting_for is not None):
         raise ValueError("--waiting-for goes with --state waiting-agent, and only with it")
-    if waiting_for is not None and (waiting_for not in ROLES or waiting_for == role):
-        raise ValueError(f"--waiting-for is another role, not {waiting_for!r}")
+    if waiting_for is not None and (address_role(waiting_for) is None or waiting_for == (address or role)):
+        raise ValueError(f"--waiting-for is another role or session, not {waiting_for!r}")
     if waiting_on is not None and waiting_for is None:
         raise ValueError("--waiting-on goes with --waiting-for: the message the wait on that role is on")
     event = {"type": "status", "ts": _now(), "role": role}
+    if address is not None:
+        event["address"] = address
     for key, value in (("now", now), ("done", done), ("next", next_)):
         if value is not None:
             event[key] = value.strip()
@@ -187,7 +195,7 @@ def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=No
         event["state"], event["waiting_for"] = state, waiting_for
     if waiting_on is not None:
         event["waiting_on"] = waiting_on
-    if len(event) == 3:
+    if len(event) == 3 + (address is not None):
         raise ValueError("nothing to report: give --now, --done, --next or --state")
 
     def make(events):
@@ -195,21 +203,41 @@ def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=No
             m = messages(events).get(waiting_on)
             if m is None:
                 raise ValueError(f"--waiting-on {waiting_on}: no message #{waiting_on} on this Board")
-            if m["to"] != waiting_for:
-                raise ValueError(f"--waiting-on {waiting_on}: message #{waiting_on} is to {m['to']}, not "
-                                 f"{waiting_for} - a wait is on a message to the role waited for")
+            if (m.get("for") or m["to"]) != waiting_for:
+                raise ValueError(f"--waiting-on {waiting_on}: message #{waiting_on} is to {m.get('for') or m['to']}, "
+                                 f"not {waiting_for} - a wait is on a message to the role or session waited for")
         return event
     return _append(make)
 
 
 def statuses(events=None):
-    """{role: its corner} - the last value of each field; `state_ts` is when the state was last reported."""
-    out = {r: {"now": "", "done": "", "next": "", "state": None, "waiting_for": None, "waiting_on": None, "ts": None,
-               "state_ts": None} for r in ROLES}
+    """{role: its corner} - the last value of each field; `state_ts` is when the state was last reported. The roles'
+    own corners alone: a second session's is corners()'."""
+    every = corners(events)
+    return {r: every[r] for r in ROLES}
+
+
+def address_role(address):
+    """The role an address is of - a role's own name, or a second session's ROLE-<n> (role_sessions.address) - or
+    None."""
+    if address in ROLES:
+        return address
+    m = re.fullmatch(r"(.+)-\d+", address or "")
+    return m.group(1) if m and m.group(1) in ROLES else None
+
+
+def corners(events=None):
+    """{address: its corner} - each role's own, and each second session's that has set one, keyed by its address
+    (notes/PLAN-SESSION-REQUESTS.md design 3; session-addresses' condition 4): a status row's `address`, else its
+    role."""
+    def blank():
+        return {"now": "", "done": "", "next": "", "state": None, "waiting_for": None, "waiting_on": None, "ts": None,
+                "state_ts": None}
+    out = {r: blank() for r in ROLES}
     for e in events if events is not None else read_events():
-        if e.get("type") != "status" or e.get("role") not in out:
+        if e.get("type") != "status" or e.get("role") not in ROLES:
             continue
-        st = out[e["role"]]
+        st = out.setdefault(e.get("address") or e["role"], blank())
         for key in STATUS_TEXT:
             if key in e:
                 st[key] = e[key]
@@ -230,13 +258,15 @@ def _when(ts):
 CORNER_STALE = 30 * 60   # seconds: at send, done and wait, a corner older than this is shown to its role
 
 
-def corner_reminder(role, since=None):
+def corner_reminder(role, since=None, address=None):
     """THE CORNER AT ITS MOMENTS (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5): the role's corner line and its
     age, when it was set before `since` (epoch seconds; CORNER_STALE ago when None) - words to the role, never a write.
-    None when it is newer, or when `role` is none of the config's."""
+    None when it is newer, or when `role` is none of the config's. `address`: a second session's, whose own corner is
+    read (notes/PLAN-SESSION-REQUESTS.md design 3; the verifier's LOW 1, #1464)."""
     if role not in ROLES:
         return None
-    st = statuses()[role]
+    key = address if address and address_role(address) == role else role
+    st = corners().get(key) or {"ts": None, "now": ""}     # a second session that has set none: its own, unset
     at, now = _when(st["ts"]), time.time()
     if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):
         return None
@@ -585,7 +615,7 @@ def qa(role, question, answer_text, links=()):
                                    "answer": answer_text.strip(), "links": links})
 
 
-def landed(role, summary, session=None, at=None):
+def landed(role, summary, session=None, at=None, address=None):
     """A session's finish, with its summary - `board.py finished`; "landed" was the word until 2026-11-10 and stays
     this function's name, the record's `"type"` (append-only: its old rows are read as they are) and the names behind
     the page. Bullet points of what it accomplished (the reviewer, 2026-10-25: "when a
@@ -603,8 +633,11 @@ def landed(role, summary, session=None, at=None):
         if when is None or when.tzinfo is None:
             raise ValueError(f"--at is an ISO time with its UTC offset, not {at!r}")
         at = when.astimezone().isoformat(timespec="seconds")     # the form _now() writes, so landings sort by it
+    # `address`: a second session's (notes/PLAN-SESSION-REQUESTS.md design 3) - its finish is its own corner's, never
+    # its role's (#980)
+    extra = {"address": address} if address not in (None, role) else {}
     return _append(lambda events: {"type": "landed", "ts": at or _now(), "posted": _now(), "role": role,
-                                   "session": session, "summary": summary.strip()})
+                                   "session": session, "summary": summary.strip(), **extra})
 
 
 def landings(events=None):
@@ -615,7 +648,25 @@ def landings(events=None):
 
 
 def last_landing(role, events=None):
-    return next((e for e in reversed(landings(events)) if e["role"] == role), None)
+    """The role's own sessions' last finish - a second session's (its `address`) is its own corner's (design 3)."""
+    return next((e for e in reversed(landings(events)) if e["role"] == role and e.get("address") in (None, role)),
+                None)
+
+
+def tell_waiters(role, address, summary, events=None):
+    """A SECOND SESSION'S FINISH ENDS EVERY WAIT ON IT (notes/PLAN-SESSION-REQUESTS.md design 3; the architect's
+    condition 3; #953): nothing starts a second session again, so each corner - a role's or a session's - waiting for
+    `address` is sent a message, for its own session; the watch rings or starts it by its rules. [(its address, the
+    message's number)]."""
+    first = next((line.strip(" -*") for line in summary.splitlines() if line.strip(" -*")), "")[:200]
+    told = []
+    for key, st in corners(events).items():
+        if st["state"] == "waiting-agent" and st["waiting_for"] == address:
+            to = address_role(key)
+            m = send(role, to, f"{address} has finished: {first} - your wait on it is over.",
+                     for_=None if key == to else key, sender=address)
+            told.append((key, m["msg"]))
+    return told
 
 
 def live_agents():
@@ -1612,8 +1663,9 @@ NO_ROLE = ("withdraw", "defer", "answer")
 
 
 def _say_corner(role, rc=0, since=None):
-    """Print corner_reminder's words, if any; `rc` back, so a command can end with it."""
-    said = corner_reminder(role, since)
+    """Print corner_reminder's words, if any - for the caller's own corner, a second session's its own; `rc` back, so
+    a command can end with it."""
+    said = corner_reminder(role, since, _address_of_caller(role))
     if said:
         print(said)
     return rc
@@ -1816,12 +1868,16 @@ def main(argv=None):
             # THE SESSION THAT RAN IT (notes/PLAN-SESSION-REQUESTS.md design 1, #980): the caller's own when it is the
             # role's; the session NAMED the role is the role's own, not a second session's that finished
             own = _session()[0] if config.session_role() == args.role else None
-            landed(args.role, text, args.session or own or session_of_role(args.role), args.at)
+            me_at = _address_of_caller(args.role) if own else args.role     # a second session's (design 3)
+            landed(args.role, text, args.session or own or session_of_role(args.role), args.at, me_at)
+            for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():
+                print(f"{key} waited for {me_at}: told, message #{n}")
             print(f"{args.role}'s finished session is on the Board ({_url()}): its corner says Finished until its "
                   f"next session starts; the page's Finished sessions keep it")
         elif args.cmd == "status":
-            set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next, args.waiting_on)
-            print(f"{args.role}'s corner updated ({_url()})")
+            me_at = _address_of_caller(args.role)        # a second session's own corner (design 3)
+            set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next, args.waiting_on, me_at)
+            print(f"{me_at}'s corner updated ({_url()})")
         elif args.cmd == "plan":
             if args.end:
                 end_plan(args.role, args.effort)

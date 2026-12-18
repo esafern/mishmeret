@@ -9,5 +9,19 @@
   ["s8 a row's own name first", "name = e.get(\"name\") or (role_sessions.address_of(path) if path else None) or \\", "name = (role_sessions.address_of(path) if path else None) or \\"],
   ["s9 an unnamed row named by its transcript", "name = e.get(\"name\") or (role_sessions.address_of(path) if path else None) or \\", "name = e.get(\"name\") or \\"],
   ["s10 a pi session by its role", "(e[\"role\"] if sid in pi else \"?\")", "\"?\""],
-  ["s11 --since", "if id(e) not in kept or (after and (_when(e[\"ts\"]) or after) < after):", "if id(e) not in kept:"]
+  ["s11 --since", "if id(e) not in kept or (after and (_when(e[\"ts\"]) or after) < after):", "if id(e) not in kept:"],
+  ["s12 a corner keyed by its address", "st = out.setdefault(e.get(\"address\") or e[\"role\"], blank())", "st = out.setdefault(e[\"role\"], blank())"],
+  ["s13 a status row carries the address", "    if address is not None:\n        event[\"address\"] = address", "    pass"],
+  ["s14 an address of its own role alone", "    if address is not None and address_role(address) != role:", "    if False:"],
+  ["s15 a wait on a session", "address_role(waiting_for) is None or waiting_for == (address or role)", "waiting_for not in ROLES or waiting_for == (address or role)"],
+  ["s16 not a wait on itself", "address_role(waiting_for) is None or waiting_for == (address or role)", "address_role(waiting_for) is None"],
+  ["s17 a wait is on a message for the session", "if (m.get(\"for\") or m[\"to\"]) != waiting_for:", "if m[\"to\"] != address_role(waiting_for):"],
+  ["s18 the status command writes the caller's own", "args.waiting_on, me_at)", "args.waiting_on)"],
+  ["s19 the reminder reads its own corner", "key = address if address and address_role(address) == role else role", "key = role"],
+  ["s20 the status line reads its own corner", "st = board.corners(events).get(role) or {}", "st = board.statuses(events).get(role) or {}", "mishmeret/statusline.py"],
+  ["s21 a finish's landing carries its address", "extra = {\"address\": address} if address not in (None, role) else {}", "extra = {}"],
+  ["s22 the role's corner skips a second session's finish", "if e[\"role\"] == role and e.get(\"address\") in (None, role)),", "if e[\"role\"] == role),"],
+  ["s23 a second session's finish tells its waiters", "for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():", "for key, n in ():"],
+  ["s24 each waiter for its own session", "for_=None if key == to else key, sender=address)", "for_=None, sender=address)"],
+  ["s25 a first session's finish tells no one", "for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():", "for key, n in tell_waiters(args.role, me_at, text):"]
 ]

@@ -116,6 +116,7 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       it is at the first PostToolUse and SessionEnd. BUILT design 2 at a129822 (rows carry `name`, none where
       unread) and design 4 at 5bb9abf (`board.py sessions`; read on both Boards, every row named). s1-s11 RED (s8
       GREEN until a row named with no transcript behind it was added). Next: design 3, the push on #116.
+    * The verifier's #1469: c1491b1 read (the look alone changed); #1464's findings stand - all taken at 1a45da6.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

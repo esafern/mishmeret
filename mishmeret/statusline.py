@@ -55,7 +55,7 @@ def board_row(role):
     if h:
         since = datetime.fromisoformat(h["ts"]).strftime("%H:%M")
         parts.append(f"main held by {h['role']} since {since} - {h.get('why') or ''}".rstrip(" -"))
-    st = board.statuses(events).get(role) or {}
+    st = board.corners(events).get(role) or {}     # `role` is the session's name: a second session's own corner (#1464)
     if st.get("state") == "waiting-agent" and st.get("waiting_for"):
         parts.append(f"this role waits for {st['waiting_for']}")
     elif st.get("state") == "waiting-reviewer":

@@ -1029,6 +1029,80 @@ def test_board_sessions_lists_every_start_and_end_by_name_in_the_records_order(t
         bd.session_lines(since="2030-01-01T00:00:00")
 
 
+def test_a_second_session_has_its_own_corner_and_its_finish_tells_whoever_waits_on_it(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-SESSION-REQUESTS.md design 3 (#953, #980; the architect's condition 3; the verifier's LOW 1, #1464):
+    a second session's `status` writes its own corner, keyed by its address - the role's untouched - and may wait for
+    another session (ROLE-N), on a message for it; its reminder and status line read its own corner; its finish is
+    its own (the role's corner does not show it) and sends each corner waiting for it a message, for that corner's
+    session. A first session's finish tells no one, as before. Placeholder roles, sessions and transcripts."""
+    import importlib.util
+    folder = tmp_path / "t"
+    folder.mkdir()
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(folder))
+    for v in ("CLAUDE_CODE_SESSION_ID", "PI_SESSION_ID", "MISHMERET_ROLE", "CLAUDE_CODE_AGENT"):
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    import statusline
+    for sid, role, name in (("v4", "ex-verifier", "ex-verifier-4"), ("b4", "ex-builder", "ex-builder-4"),
+                            ("b0", "ex-builder", "ex-builder")):
+        (folder / f"{sid}.jsonl").write_text(json.dumps({"type": "agent-name", "agentName": name}) + "\n" +
+                                             json.dumps({"type": "agent-setting", "agentSetting": role}) + "\n",
+                                             encoding="utf-8")
+    monkeypatch.setattr(bd, "live_agents", lambda: [])
+
+    def as_(sid, role):
+        monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", sid)
+        monkeypatch.setenv("CLAUDE_CODE_AGENT", role)
+    # ITS OWN CORNER, A WAIT ON ANOTHER SESSION, ON A MESSAGE FOR IT
+    plain = bd.send("ex-operator", "ex-builder", "for the role's own")["msg"]
+    for_four = bd.send("ex-operator", "ex-builder", "for the fourth", for_="ex-builder-4")["msg"]
+    as_("v4", "ex-verifier")
+    assert bd.main(["status", "--role", "ex-verifier", "--state", "waiting-agent", "--waiting-for", "ex-builder-4",
+                    "--waiting-on", str(for_four), "--now", "the check of step 2"]) == 0
+    assert "ex-verifier-4's corner updated" in capsys.readouterr().out
+    c = bd.corners()
+    assert (c["ex-verifier-4"]["waiting_for"], c["ex-verifier-4"]["now"]) == ("ex-builder-4", "the check of step 2")
+    assert bd.statuses()["ex-verifier"]["state"] is None and "ex-verifier-4" not in bd.statuses()
+    for bad, why in ((dict(waiting_for="ex-verifier-4"), "another role or session"),
+                     (dict(waiting_for="ex-nobody-2"), "another role or session"),
+                     (dict(waiting_for="ex-builder-4", waiting_on=plain),
+                      f"#{plain} is to ex-builder, not ex-builder-4")):
+        with pytest.raises(ValueError, match=why):
+            bd.set_status("ex-verifier", state="waiting-agent", address="ex-verifier-4", **bad)
+    with pytest.raises(ValueError, match="a corner's address is ex-verifier or a second session of it"):
+        bd.set_status("ex-verifier", now="x", address="ex-builder-4")
+    # ITS REMINDER AND STATUS LINE READ ITS OWN CORNER
+    assert "the check of step 2" in bd.corner_reminder("ex-verifier", since=2 ** 40, address="ex-verifier-4")
+    assert bd.corner_reminder("ex-verifier", since=2 ** 40).startswith("your corner is not set")
+    assert "waits for ex-builder-4" in statusline.board_row("ex-verifier-4")
+    assert "waits for" not in statusline.board_row("ex-verifier")
+    # ITS FINISH: its own, and each wait on it told
+    monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    monkeypatch.delenv("CLAUDE_CODE_AGENT")
+    bd.set_status("ex-operator", state="waiting-agent", waiting_for="ex-builder-4", now="the release")
+    bd.set_status("ex-architect", state="waiting-agent", waiting_for="ex-builder", now="the role's own")
+    as_("b4", "ex-builder")
+    capsys.readouterr()
+    assert bd.main(["finished", "--role", "ex-builder", "--summary", "- step 2 built at abc123\n- open: none"]) == 0
+    out = capsys.readouterr().out
+    land = bd.landings()[-1]
+    assert (land["session"], land["address"]) == ("b4", "ex-builder-4") and bd.last_landing("ex-builder") is None
+    told = {(m["to"], m.get("for")): m["text"] for m in bd.messages().values() if m["msg"] > for_four}
+    words = "ex-builder-4 has finished: step 2 built at abc123 - your wait on it is over."
+    assert told == {("ex-verifier", "ex-verifier-4"): words, ("ex-operator", None): words}, told
+    assert "ex-verifier-4 waited for ex-builder-4: told, message #" in out and "ex-architect" not in out
+    # A FIRST SESSION'S FINISH: its role's, and no one told
+    as_("b0", "ex-builder")
+    before = len(bd.messages())
+    assert bd.main(["finished", "--role", "ex-builder", "--summary", "- the role's own"]) == 0
+    assert bd.last_landing("ex-builder")["session"] == "b0" and "address" not in bd.last_landing("ex-builder")
+    assert len(bd.messages()) == before
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the
