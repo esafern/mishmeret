@@ -9,25 +9,26 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
-- --tests appends (#108 A), LANDED 15a2e06. Open: Mishmeret's own pin lacks it until past 15a2e06 (#1334);
-  land.py's other single-value options (-F, --because, --plan, gate --tree/--set) keep their last.
-- #103's piece, script-and-cd (Board #103 A, #106 A), LANDED 9d2483e..e31e0af (#1335, #1338; operator told
-  #1340). Open: B, a keyword's cd before the place readers; `cat <<W | tee F`.
+- --tests appends (#108 A), LANDED 15a2e06. Open: the own pin lacks it until past 15a2e06 (#1334); land.py's
+  other single-value options (-F, --because, --plan, gate --tree/--set) keep their last.
+- script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
+  `cat <<W | tee F`.
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f on Board #113 B (operator told #1388: the briefs'
   Write line, guard-measure's worktree line). Open: #111 A (no lanes row) and #113 B (a row) differ - the
   reviewer's; a faster guard, to-do; the architect recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
-- Rule reach 7, each miss a row, LANDED f144f86..a9bcf92 (#1414; V336). Operator told #1417: pin, the briefs'
-  `board.py miss` line (R64). Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
+- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417 (the briefs' line, R64). Open:
+  older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, live values read, not kept, LANDED 5583f9e..870ea23 (#1429). Operator told #1432 (pin, its 6
   lines); REQUEST #1433: the lane check's call as a patch, e519836 on `builder-live-lane`, and the skill line.
   Open: Board #114 (refuse or warn); the verifier checks the call when it lands.
 
 ## In flight
 
-- Rule reach 1b, next (Board #95 A): its plan, rule 45 first (notes/design/rule-reach-2026-12-16.md, 1b).
+- Rule reach 1b (Board #95 A): plan's case c28f01b (notes/PLAN-TRACKED-WRITES.md, `builder-rule-reach-1b`); both
+  records counted; questions A-C to the architect (#1434). Next: its design, then rule 45.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.

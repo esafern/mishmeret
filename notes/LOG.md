@@ -54,6 +54,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       7 rows (g4 GREEN at first: every staged file new, so the hunk's start went unread; a committed file then a
       line added - RED) as a patch, e519836 on builder-live-lane, applied to 870ea23 in a clone equal to the tested
       files, 14 passed; refuses a9d661f's line on real history. REQUEST #1433 (the call, the skill line).
+
+- M79, rule reach 1b (a tracked file changed by the file tools), 2026-12-18: notes/PLAN-TRACKED-WRITES.md.
+    * Step 1, the hole on main's guard (21 cases): heredoc writes refused by #104; redirects, tee, cp and Python
+      writes let through; the probe reads no git, so tracked status is unseen there.
+    * Step 2 with the architect's tracked.py: Mishmeret 98 (i) + 77 (ii); the first project 5,149 + 2,168, most of
+      its samples evidence kept in design-study. Questions A-C to mishmeret-architect (#1434): whose rule, a
+      binary's copy, a generated file.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
