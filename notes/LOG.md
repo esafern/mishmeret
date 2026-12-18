@@ -19,6 +19,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       4-5 done at 17ba558 (config.core_parts shared by core_back and the list; the reach test reads mishmeret/briefs/);
       offer (b) taken (config.brief_file), (a) not. Answered #1404; the verifier told #1405.
     * girsa-ui-steward's #1403: nothing more from the look.
+    * mishmeret-verifier's #1406: READY TO LAND at 4646c2e; LOW 1 and NOTE 1 already at 17ba558, LOW 2 (the pill's
+      flex:none inert) taken out and NIT 1 ("1 miss") at 014bbc3; the round back to it (#1412); girsa-ui-steward told
+      of the rule's removal (Girsa's #7955).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
