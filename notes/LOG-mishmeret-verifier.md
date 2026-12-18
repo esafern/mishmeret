@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V319.** 2026-12-18 - #103's piece LANDED as checked: the branch's eight commits, d2d33dd..cd29815, on main as
+  edbdc97..e31e0af, patch-ids equal in order (f2c968a's 091f2250, cd29815's 192342f6); e31e0af on main
+  (`git merge-base --is-ancestor`). My V318 notes waited out the builder's hold and landed e31e0afc..2f37454f.
+
 - **V318.** 2026-12-18 - #1337, #103's round at cd29815 on LOW 1: READY TO LAND, no findings (#1338, typed; copy
   #1339). Gate 428 passed; s19 (my v1) RED at the first continued form; role_guard.py's syntax tree unchanged (NIT 2
   a space). #104's lane: 476b193 put guard-measure's rules.py through --because "Board #80 A", the drill's word;
