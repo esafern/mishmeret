@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V333.** 2026-12-18 - #1395, the brief core's step 1 LANDED as checked, c0aa1ce2..b7bf13a8: nine patch-ids equal
+  in order to 4f3f2ea..99f37c8's (99f37c8's 02a5f656 is b7bf13a's); 99f37c8 to b7bf13a over mishmeret/, tests/,
+  .claude/ is main's own 6674629 to c0aa1ce (one patch-id, ea66f915a776); b7bf13a on main. No escape. Owed (R64),
+  #1395's REQUESTS 1-3 to the operator: the `--core` entry and "kind" (architect), the four briefs' START READS lines,
+  the briefs, size and test_own_project tests - in the own pin move to a head with step 2's files; checked there.
+  The scratchpad's bc2/ deleted; keep's bc/ kept for that pin move (its pin-move probes). My slip again (V314,
+  V321): an in-place `sed` on my state, refused [in-place]; changed with the Edit tool.
+
 - **V332.** 2026-12-18 - #1390, the brief core's step 1 at 99f37c8 (land.py counts notes/brief-core/mutations.json
   as more than a document): READY TO LAND (#1392, typed; copy #1393; the review's "## The head 99f37c8", main
   07505c4). After 9bb8e43 only README.md, REFERENCE.md, the plan and mutations.json; mishmeret/, tests/, .claude/

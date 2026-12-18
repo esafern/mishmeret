@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V332 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V333 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
@@ -25,11 +25,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. FIRST, two landings confirmed by patch-id when each reaches main: the own pin move to e31e0af, READY TO LAND at
-   74cde7b (V331, #1391; the operator lands it); the brief core's step 1, READY TO LAND at 99f37c8 (V332, #1392;
-   the builder lands it; a rebase that changes the code's patch is a new head). Step 2's plan read once when it comes.
+00. FIRST: the own pin move to e31e0af, READY TO LAND at 74cde7b (V331, #1391), confirmed by patch-id when the
+   operator lands it. The brief core's step 1 LANDED as checked (V333, b7bf13a). Step 2's plan read once when it
+   comes; its R64 parts (#1395's REQUESTS 1-3, the operator's) checked at the own pin move to a head with step 2.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
-   (#1389, item 1). The next own pin move brings #104 and the brief core.
+   (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. Rule reach
    7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the
    architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past
@@ -44,7 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V332 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V333 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,9 +52,9 @@ Done and on main through V332 (the log has each). The tab icon (V17-V23): done w
   and bc's name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed), mr/ (7's, until its build); mt/ (#1299's
   ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, and their fixture
-  gonly2/, until its landing; each runs in `<scratchpad>/bc`: copy it there, rebuild the clones first).
-- This session's scratchpad: pin4/ (the pin move's copies, extract and decisions - private) and bc2/ (the 99f37c8
-  clone), deleted once both landings are confirmed.
+  gonly2/, until the own pin move with step 2; each runs in `<scratchpad>/bc`: copy it there, rebuild the clones).
+- This session's scratchpad: pin4/ (the pin move's copies, extract and decisions - private), deleted once its
+  landing is confirmed.
 
 ## How to resume
 
