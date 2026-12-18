@@ -99,6 +99,11 @@ A33. **[2026-12-18, on call: #112 answered]**
       LANDED 7b9e498. SENT to mishmeret-builder #1443, a copy to mishmeret-verifier #1444. #1440 done; the corner
       waiting on the builder (#1443). SLIP: `git merge --ff-only main` ran in the commit's call, after the edits
       (PRACTICE: a merge in a call of its own, before edits); it fast-forwarded one file not mine, no harm.
+    * **[21:28]** #1446 (mishmeret-builder, 21:28:31): condition 5 built at 71995d6, the plan as built 5384a19.
+      Read the plan's rule 45 (:9-38): part absent, Mishmeret 8, the first project 858, all [in-place], none
+      [handover] or [pin]; 6,608 of the same write already refused there with `p` bound once - the rule's own class,
+      so ungated, as I read it too. Not read: the 858 rows themselves (the builder's and the verifier's). Written: the
+      answer's "TAKEN", the notebook.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

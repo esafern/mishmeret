@@ -587,6 +587,8 @@ At start read section 1 alone; the rest by section, on demand.
   for no case); 12 refused, the rewrap among them. NOTE: the rows reaching [handover] and [pin] are one reader at work.
   #1440 (crossing): the builder took the reading as "a reader of its own" under the part; condition 5 objects -
   the reading in `_py_writes`, ungated, the part gating 1b's policy alone, rule 45 reading what it moves elsewhere.
+  Taken at 71995d6 (#1446): part absent, 8 and 858 newly refused, all [in-place]; 6,608 of the class already
+  refused with `p` bound once, so the 858 are the rule's own class (13% more), and the reading stays ungated.
 
 ## 3. The reviewer's decisions on its advice
 

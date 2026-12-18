@@ -133,6 +133,14 @@ Rule 45 on both records lists what the reading newly refuses under [in-place], [
 absent, every one read. If on the first project's record those are its practice and not the rules' own class, the
 gate moves to the reading, and the plan says why.
 
+TAKEN at 71995d6 (#1446; the plan as built 5384a19). The reading is in `_py_writes`, ungated, and `_py_literal` is
+deleted. Condition 5's test, read in the plan as built (:27-38): with the part absent, rule 45 newly refuses 8 on
+Mishmeret's record and 858 on the first project's. All 858 are [in-place], none [handover] or [pin]: inline Python
+reads a tracked file and writes it back, with its `p` naming more than one file in turn. The old guard already
+refuses 6,608 of the same write on that record, with `p` bound once. So the 858 are the in-place rule's own class,
+13% more of it, and not a practice of the first project's own: the reading stays ungated, as I would read it.
+That project meets it at its pin move, named in the builder's pin notice.
+
 ## What risk remains
 
 - A script file's write is not read, so the rewrap written as `python3 /scratch/rewrap.py` passes.
