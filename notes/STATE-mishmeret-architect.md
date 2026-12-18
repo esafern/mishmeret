@@ -4,12 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-18 05:05 under pi (A31), woken by #1344 (the verifier's LOW 2 on #104's build: my printf
-  counts low). Answered: guard-timeout-printf-2026-12-18.md; my counts 16 and 91 were wrong (238 and 1,337), SENT
-  #1347 (builder, README's fix) and #1349 (verifier). Board #112 to the reviewer: A a guard rule, B (recommended) the
-  briefs' Write line names message files and a count two weeks after #104 lands, C as built. Waiting on #112.
-  Scratch /tmp/arch-printf (the record's extract, dumps, scripts) is private; delete it at the finish. Nothing
-  running. The 7-day window at 80%.
+- FINISHED 2026-12-18 07:23 (/finish-and-exit). Ran under pi from 05:05 (A31), woken by #1344. Answered:
+  guard-timeout-printf-2026-12-18.md (my printf counts 16 and 91 wrong, 238 and 1,337; #1347, #1349). Board #112
+  for the reviewer, unanswered. Inbox 0. Deleted: /tmp/arch-finish, /tmp/arch-printf. Kept: /tmp/arch-finish
+  (this finish's commit message and Board summary), disposable - the next session deletes it. Nothing running.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -30,11 +28,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #112. On its answer: the notebook's section 3; the builder told (conditions 1-3 as the option
-  takes them); under B the two-week count is mine (condition 2), the Write line's wording to the operator.
 - Condition 1 met: #104's round 859b53a, README:229 (285 and 1,394; #1348, read in the files).
 - LANDED: the second close (f7c1d497), B (3206da9), 1a (cb59e9f..ef139de), #103 (e31e0af, script-and-cd 1-6).
-  #104 READY TO LAND at 958d2dd (V320; LOW 1 a code round). 7's revised plan at the verifier (#1275); then 2 and
+  #104's round READY TO LAND at 859b53a (d3a045e, #1350). 7's revised plan at the verifier (#1275); then 2 and
   1b, each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - The briefs: brief-core-plan-2026-12-18.md, OK'd (A ok, B i, C both). Step 1 the builder's after #104 (#109 A),
   no file under mishmeret/briefs/; step 2 the operator's after it (its #1326 A); Norm, Girsa later.
@@ -50,6 +46,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
+- Board #112 (printf/echo beside the heredoc rule; B recommended). It blocks: a printf rule piece (A), or the
+  briefs' Write line naming message files and my two-week count (B, condition 2). On its answer: the notebook's
+  section 3, the builder told, the Write line's wording to the operator.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 
@@ -76,3 +75,5 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 2. The brief core: the builder's step 1 plan and the operator's core text, against brief-core-plan-2026-12-18.md;
    2's and 1b's plans; 7 if asked again; the drill's first run against condition 6; job slots and tmux servers against theirs.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
+
+The session is ready to clear and exit.

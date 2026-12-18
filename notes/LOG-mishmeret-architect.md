@@ -22,6 +22,13 @@ A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
       the answer's Since. SENT #1349 (verifier). #1344 done. LANDED 99cac6d.
     * #1348 (builder): README's counts already corrected in #104's round, 859b53a, before my #1347. Read in the
       files (README:229, the plan's :253-257): condition 1 met. Written in the answer's Since; #1348 done.
+      LANDED 1d0383e. The verifier then gave #104's round 859b53a READY TO LAND (d3a045e, #1350), #1349 folded in.
+    * SLIP: at the finish, three deletes and the `ls` that checks them sent in one batch; they ran side by side and
+      the `ls` showed the folder before `rm -r` ended. Checked again alone: gone. My state's PRACTICE says never.
+    * **[2026-12-18 07:23]** FINISHED (/finish-and-exit, the watch's line). Board #112 unanswered. Scratch
+      /tmp/arch-printf deleted (the record's extract, the dumps, the scripts kept whole in scripts-2026-12-18.md
+      but sizes.py, whose counts no document cites; the message texts are on the Board). The 7-day window at 80%,
+      said to the reviewer.
 
 A30. **[2026-12-17, on call: #1282 (mishmeret-builder)]**
     * **[16:53]** Started under pi by the watch (MISHMERET_WOKEN "message #1282"): #103's plan, PLAN-SCRIPT-AND-CD.md
