@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V323.** 2026-12-18 - #1354, the operator's answer to #1352: #1314's rule (a plan revision answered on the Board
+  the same turn, never a silent done) is in this brief's THE PLAN'S REVIEW, ONCE, at 5ecda81; read there, done. The
+  session memory that held it is deleted, the brief now the one copy. #104 still not on main (3f7cf80): its patch-id
+  check waits on the builder's LANDED (#1353); the builder's pane is at a shell.
+
 - **V322.** 2026-12-18 - the morning finish (finish-and-exit), the session from #1298 (V308) to #1346 (V321): every
   message acted on and done, inbox 0 open; no background task left. #104 not yet landed (main d3a045e and after;
   the branch at 859b53a): its patch-id check is the next session's, the builder asked to copy me its LANDED (#1353).

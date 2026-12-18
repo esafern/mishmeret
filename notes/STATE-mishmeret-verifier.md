@@ -28,8 +28,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
    #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
    (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
-   NOTE 2's briefs' Write line goes to the operator at the landing. REQUEST #1352 (the operator's): #1314's rule
-   into this brief. The briefs lanes row's LOW 1 (ac4da99) read at the builder's step 1 plan, after #104 (#109 A).
+   NOTE 2's briefs' Write line goes to the operator at the landing. The briefs lanes row's LOW 1 (ac4da99) read at the builder's step 1 plan, after #104 (#109 A).
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. Rule reach
    7's plan READY ONCE REVISED (V301), revised at 06de41a (#1275): its build checked once against the review, the
    architect's 3913771 and 0e0c5ab; keep's mr/probe_miss.py re-run. The first project's pin move past
@@ -44,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V322 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V323 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
