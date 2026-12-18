@@ -230,3 +230,15 @@ role_usage.py and start_reading_report.py, and the LESSONS and R-id parses over 
 brief lookup is LOW 1; the lessons' and R-ids' parses have twins only in tests (test_readme_counts.py:22, :25;
 test_shipped_skills.py:71, :91), which count, and no product reader; at_moment reads role_usage's own `_sessions()`
 and `_parsed()` cache, and the corner's item reuses the refused line's function and look.
+
+## The landing: LANDED as checked
+
+The builder's hold 2026-12-18T18:01:09 to 18:11:55 (the Board's hold and release rows); main c701bd1^..a9bcf92, 17
+commits. 9896dd8 is not an ancestor of main (`git merge-base --is-ancestor`, rc 1): a rebase. By `mr7/pid.sh`:
+the branch's 57d3229..a8a1fbe and main's c701bd1^..a9bcf92 are 17 each, every patch-id (`git patch-id --stable`)
+equal in order - 912eaa8=b40ef22 3cd4c143c84f, 4646c2e=4f4a6ea 6407a434c1a7, 17ba558=5304685 e0b8c4759192,
+014bbc3=3d00a11 22ae002743c7, 9896dd8=6e94352 65f67f1ebec9, a8a1fbe=a9bcf92 65fd1da015de. `git diff --stat 9896dd8
+a9bcf92` over mishmeret/, tests/, .claude/, docs/ and the three rows folders prints nothing: what landed is what was
+checked. No escape.
+- R64: the briefs' `board.py miss` line, the builder's REQUEST to mishmeret-operator at the landing: not on the
+  Board when this was written (its messages read to #1416). Owed, in this role's state until its commit is on main.

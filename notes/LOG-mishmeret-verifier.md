@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V336.** 2026-12-18 - rule reach 7 LANDED as checked: the builder's hold 18:01:09-18:11:55, main
+  c701bd1^..a9bcf92, a rebase; 17 patch-ids equal in order to 57d3229..a8a1fbe (9896dd8=6e94352 65f67f1ebec9), and
+  the code, tests and rows at a9bcf92 equal 9896dd8's. No escape. Owed (R64): the briefs' `board.py miss` line, the
+  builder's REQUEST to the operator, not on the Board at #1416. V335 landed after the hold (6232ce8). mr7/ deleted.
+
 - **V335.** 2026-12-18 - #1412 and #1413, rule reach 7's code round on #1406 and #1409, checked once at its final
   head 9896dd8: READY TO LAND (#1414, typed; copies #1415, #1416), every finding taken (LOW 2's inert rule out, the
   page measured unchanged at seven widths; NIT 1 "1 miss", run on the case; LOW 3 b7 RED in the drill). Gate 445
