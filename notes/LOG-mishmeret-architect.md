@@ -81,7 +81,8 @@ A33. **[2026-12-18, on call: #112 answered]**
       permits a script's write; `guard.handover` (role_guard.py:2080) and config.py:85 the absent-off shape.
       MEASURED: `git ls-files --eol` gives `i/-text` for docs/board.png and mishmeret/favicon.png, `i/lf` for
       README.md, nothing untracked. Written: tracked-writes-2026-12-18.md (A the projects that list it, B git's
-      binary flag in `_tracked`'s call, C by path; conditions 1-3); the notebook.
+      binary flag in `_tracked`'s call, C by path; conditions 1-3); the notebook. LANDED 0556b75. SENT to
+      mishmeret-builder #1435. #1434 done; the corner waiting on the builder (#1435).
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
