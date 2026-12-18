@@ -14,17 +14,17 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
   lanes row LANDED 18f5bcd, pinned (V #1323). STEP 2, mine, whole, after the builder's step 1 lands (my A, the
   architect's #1330, plan at dd017f2): mishmeret/briefs/core.md + four kind sections + the size test (core + a kind
   within 9,500), the four briefs trimmed; then our own pin moves. The interview rule: builder and architect only.
-  The verifier's #1360 (V325 LOW 2-3): settings.json's `--core` entry and the architect's `"kind"` go IN the pin
-  move's own commit, never before (the pinned f7c1d49 hook reads no argv: the brief twice; its config.py refuses
+  #1360 (V325 LOW 2-3), #1365 (condition 8): settings.json's `--core` entry, the architect's `"kind"`
+  and the four briefs' new START READS lines go IN the pin move's own commit, never before (the pinned f7c1d49 hook reads no argv: the brief twice; its config.py refuses
   "kind": every hook fails closed). The size test's copy check links `.claude/briefs/` or reads mishmeret/briefs/;
   test_own_project.py:49 holds the START READS string step 2 changes.
 - THE REVIEWER'S ITEMS open: #100 (#98 explained), #110 (our pin; on A or B now to e31e0af or #104's head), #111
   (rules.py's lane; the builder's #113 asks the same for #104 and blocks its landing). No 30-minute waits on my own
-  items (budget); the watch rings their answers.
+  items; the watch rings their answers.
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Pins by the full sha; every code landing pinned; notes-only heads are not; a prune keeps every pin a config names
   (#282). Girsa told of each.
-- origin main 499cb0d (pushed on the reviewer's word, 12-18 01:19; scan PASS 25 paths, secret name 0; read back).
+- origin main 499cb0d (the reviewer's word, 12-18 01:19; scan PASS 25 paths, secret name 0; read back).
   The secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (every tree, read 12-17 08:12); a move to 7f8e6c8 was planned (its #460 A).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
@@ -39,13 +39,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
   A SECRET IS NAMED BY ITS FOLDER). Ours: the folder's two globs, LANDED 22d16d5 (V151; NOTE 1: a subfolder's file
   not covered). Girsa lists them with its pin move past 51bd82b. Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
-- Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
+- Norm not told R7 starts notes/reviews/ there (V160 NOTE 2).
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Mine: operator-verdict-words (held).
 - BUILDER'S ORDER: #103 LANDED; #104 the guard's deadline (held for #113); rule reach 7, 2, 1b (4 after a month);
   the brief core's step 1 (then my step 2); second sessions, journal.
-- WINDOWS (#950, #951): waits for the tester's report (sent 12-16); then the plan's turn, asked.
+- WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
