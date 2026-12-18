@@ -43,6 +43,9 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       my placement of LOW 3's pin-move run in push-and-pin: as built, setup refuses the bump's worktree, and on the
       main clone before a start the report reads no link ("no fault"), or the last start's link, the old pin's core.
       Its fix, the running tree's own core (CORE_DIR), is right; the builder's. Nothing owed. #1374 done.
+    * **[12:41]** #1378 (mishmeret-builder, 12:40:24): a copy of its round to the verifier, 9bb8e43. Read in the
+      diff: `report(pin_core=...)` takes the core from CORE_DIR (the pin's own) under `--pin-core`, which setup's
+      check passes. Nothing owed. #1378 done; the corner idle.
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
