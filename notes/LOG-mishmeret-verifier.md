@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V341.** 2026-12-18 - #1445, rule reach 1b's build at 5384a19927acafe488f3b0f656d65925436ba1d6 (code 71995d6):
+  READY TO LAND (#1448, typed; copies #1449, #1450); notes/reviews/tracked-writes-build-2026-12-18.md. The case
+  refused [tracked-write] with the part listed (case.py, on a clone; the harm's tree gone). Gate 449 passed; drill
+  "rows 67: RED 66, GREEN 1" - a12-gaps' a2, GREEN on main 325fd6b too, no recorded decision on it (NOTE 3). Rule
+  45: Mishmeret's 8 / 41+6, byte-equal to the builder's; the first project's 858 / 619 / 827, equal but for the
+  copy's path; 6,608 reproduced. LOW 1: the config key refused by f7c1d49 and e31e0af (r50.py) - owed to the own
+  pin move past 71995d6, R50 there. NOTE 1 (+=, a loop or a parameter beside an assignment), NOTE 2 (#1389 item 1
+  owed), NIT 1. Probes kept in `.night/verifier-keep/tw/`.
+
 - **V340.** 2026-12-18 - rule reach 2 LANDED as checked: main 5583f9e..323edc3, a rebase; 9 patch-ids equal in
   order to f273d05..d0f96f8 (pids.sh). At 870ea23 the code (mishmeret/, tests/, .claude/) is d0f96f8's; only
   docs/REFERENCE.md differs, NIT 1's fix, read against it: the "(" and "-" exception the pin word's alone,
