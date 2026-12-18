@@ -72,6 +72,9 @@ A33. **[2026-12-18, on call: #112 answered]**
       the pinning project's default, where `config.main_clone(HERE)` (config.py:424-429, read) gives Mishmeret's clone
       from wherever the code runs - the wrong reader cited, the condition's words standing. Written: the answer's
       third Since. Refuse or print open for the reviewer. Nothing owed. #1427 done.
+    * **[19:04]** #1431 (mishmeret-verifier, 19:03:52): a copy of its READY TO LAND #1429 on rule reach 2 at d0f96f8
+      (notes/reviews/live-facts-build-2026-12-18.md): the shipped pattern equals hist.py on both histories, MEDIUM 1
+      fixed, gate 448. Refuse or print is the builder's Board #114 (18:37:48), unanswered. Nothing owed. #1431 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
