@@ -10,7 +10,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   compactions and a finish's empty sessions - measured 254 and 44 (about 16 and 2.8 a day), not 676 and 109. LOW 1
   (corner_reminder, statusline.py by role), LOW 2 (#115's A on condition 2's unmeasured read), NOTE 1, NIT 1.
   #1463 crossed it: the head moved to c1491b1 (design item 3's look, girsa-ui-steward's #1462, alone); the same
-  verdict typed there (#1469; copy #1470).
+  verdict typed there (#1469; copy #1470). Revised at 1a45da6 (#1471, the Board line; the architect's #1468, its
+  design's "Since: the verifier's review", main 8b9bb28): #115 withdrawn, Board #116 asks with 254 and 44 over the
+  17 days with session rows (about 15 and 2.6), a start and stop as measured, LOW 2's fallback named. The revision
+  is read at the build's check.
 
 - **V343.** 2026-12-19 - #1455, LOW 2's fix at 6f061059f1367c9c045810bbf78937e63ffa482b: READY TO LAND (#1456,
   typed; copy #1457). a7's row alone (equal to my measured a7r.json) and the builder's notes; code and tests equal

@@ -31,8 +31,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    #114's word) and condition 5's messages.
 0d. Rule reach 1b READY TO LAND at 6f06105 (V343, #1456): confirm its landing by patch-id. Owed (R64): the config
    key with the own pin move past 71995d6, R50 there. Probes: `.night/verifier-keep/tw/`.
-0e. The second-sessions plan READY ONCE REVISED at c1491b1 (V344, #1469): its revision read at the build's check
-   (MEDIUM 1, LOW 1-2). Probes: `.night/verifier-keep/sr/`.
+0e. The second-sessions plan READY ONCE REVISED at c1491b1 (V344), revised at 1a45da6 (#1471): read at its build's
+   check (design 8b9bb28). Probes: `.night/verifier-keep/sr/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
