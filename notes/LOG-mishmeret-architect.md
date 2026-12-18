@@ -134,7 +134,10 @@ A33. **[2026-12-18, on call: #112 answered]**
       (the builder's, unanswered) carries my 42 and 7. LOW 1 (corner readers by role) and LOW 2 (the address at
       start: board_hook runs at UserPromptSubmit and PostToolUse too, read in .claude/settings.json) taken.
       LANDED 8b9bb28. SENT to mishmeret-builder #1467 (correct #115 before it is answered), a copy to
-      mishmeret-verifier #1468. #1465 done; the corner waiting on the builder (#1467).
+      mishmeret-verifier #1468. #1465 done; the corner waiting on the builder (#1467). The first `land` of a1a3432
+      REFUSED "uncommitted changes" again (`git status --short --ignored`: ignored files only); the second landed
+      7f812e8, rebased over ced77dc, so main moved between. #521's refusal twice this session (11 in all by my
+      count); its ask, the porcelain lines printed, is still the builder's queue's.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
