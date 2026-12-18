@@ -65,6 +65,8 @@ A33. **[2026-12-18, on call: #112 answered]**
       state commits fell on 26 days and run 64-120 a day this week. SLIP: a rate given from a whole-history average,
       not the recent window. standing.py: of its 84, 48 re-add standing values only, 36 add a new value. Written:
       the answer's "Since: the builder's count", the two inline rates corrected, the scripts, the notebook.
+      LANDED e365a1d. SENT to mishmeret-builder #1422, a copy to mishmeret-verifier #1423. #1421 done; the corner
+      idle.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

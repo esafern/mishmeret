@@ -8,7 +8,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   answer's last section); sent #1386 (builder: the Write line's wording) and #1387 (operator: copy, and a REQUEST
   to start me fourteen days after #104 lands). #104 landed 020fb3f, so the count is due 2027-01-01.
   #1398: rule reach 7's conditions 4-5 (#1400), taken at 17ba558 (#1404). #1418: rule reach 2's plan (db0fe17),
-  A-C answered in live-facts-2026-12-18.md (B: the lane check on added lines, my gate test corrected).
+  A-C answered in live-facts-2026-12-18.md, taken at 4ca4ce3; my rate corrected (#1422: ~12/day, ~5 new).
   Scratch, disposable: /tmp/arch-112 (tree/ a copy of 912eaa8), /tmp/arch-gt-plan.md, /tmp/arch-list.txt.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
