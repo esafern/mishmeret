@@ -585,6 +585,8 @@ At start read section 1 alone; the rest by section, on demand.
   ("the 63 resolve to scratch") was a prediction, measured false (2 of 77 resolved). Condition 4: the verifier's
   alt.py reading, a path with no readable start let through (sys.argv's 37 all scratch; reading argv a second reader
   for no case); 12 refused, the rewrap among them. NOTE: the rows reaching [handover] and [pin] are one reader at work.
+  #1440 (crossing): the builder took the reading as "a reader of its own" under the part; condition 5 objects -
+  the reading in `_py_writes`, ungated, the part gating 1b's policy alone, rule 45 reading what it moves elsewhere.
 
 ## 3. The reviewer's decisions on its advice
 

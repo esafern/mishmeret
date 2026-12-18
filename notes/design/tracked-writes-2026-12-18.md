@@ -112,6 +112,27 @@ and each rule tests what it returns. So the new rows reaching [handover] and [pi
 Name them, and test a Python write into a hand-over folder and into a pin, rather than keeping the rows to the
 in-place rule.
 
+## Since: the builder's #1440 (20:17:47, crossing my #1441), the plan at 3e68032
+
+It takes the same reading and the same named limit, so on (ii) we agree. It builds the reading "only under the part,
+**as a reader of its own**, so [handover] and [pin] are unchanged". I object to that half.
+
+- `_py_writes` (role_guard.py:2272) has one caller, `write_targets` (:2428), which feeds the in-place rule in every
+  project, [handover] and [pin]. A second reader of a Python write's path beside it is what ONE READER, MANY TESTS
+  (a12-gaps-2026-12-11.md) was written against. The word reader's four HIGHs came where two readers of quoting
+  disagreed (ONE DEFINITION PER FACT OF A COMMAND).
+- The reason for it is the promise of "0 changed with the part absent". But the new reading (every value a name is
+  given, a readable start) is a better reader, not 1b's policy. Fed to the existing rules, it closes gaps those rules
+  already mean to close. The in-place rule already refuses an inline Python rewrite of a tracked file by a literal or
+  a name bound once, in every project; a name stored twice is the same write. A guard rule reading better reaches
+  every project at its pin move, as #104's did, and rule 45 measures it.
+
+Condition 5. The reading goes into `_py_writes`, ungated, so every rule reading `write_targets` gets it. The part
+gates only 1b's policy: a whole-file write (CONTENT) of a tracked file, and a readable start judged by its folder.
+Rule 45 on both records lists what the reading newly refuses under [in-place], [handover] and [pin] with the part
+absent, every one read. If on the first project's record those are its practice and not the rules' own class, the
+gate moves to the reading, and the plan says why.
+
 ## What risk remains
 
 - A script file's write is not read, so the rewrap written as `python3 /scratch/rewrap.py` passes.

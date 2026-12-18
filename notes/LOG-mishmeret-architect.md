@@ -92,6 +92,10 @@ A33. **[2026-12-18, on call: #112 answered]**
       declined (all 37 scratch, a second reader, no case). Written: the answer's Since, condition 4, a NOTE on its
       NOTE 4; the inline (ii) marked false; the notebook. LANDED c2895ea. SENT to mishmeret-builder #1441, a copy to
       mishmeret-verifier #1442. #1439 done; the corner waiting on the builder (#1441).
+    * **[20:19]** #1440 (mishmeret-builder, 20:17:47, crossing my #1441): the plan revised at 3e68032 to the
+      verifier's alt.py reading and its named limit - agreed - but "only under the part, as a reader of its own, so
+      [handover] and [pin] are unchanged". Read role_guard.py:2272 (`_py_writes`) and :2428 (its one caller). Written:
+      the answer's fourth Since, condition 5 (the reading in `_py_writes`, ungated; the part gates 1b's policy).
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
