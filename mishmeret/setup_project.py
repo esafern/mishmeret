@@ -419,7 +419,8 @@ def main(argv):
         print("\nthe briefs against the shared core: not checked - start_reading_report.py reads the config's sessions "
               "part (--sessions writes it), which this config has not")
     elif "start_reads" in cfg and os.path.exists(kept):
-        r = subprocess.run([sys.executable, os.path.join(HERE, "start_reading_report.py"), "--check"], cwd=root,
+        r = subprocess.run([sys.executable, os.path.join(HERE, "start_reading_report.py"), "--check", "--pin-core"],
+                           cwd=root,
                            env=dict(os.environ, MISHMERET_CONFIG=kept), capture_output=True, text=True)
         found = [x for x in r.stdout.splitlines() if x.startswith(("FAULT ", "(the shared core"))]
         said = "no fault" if r.returncode == 0 else "its faults" if r.returncode == 1 and not r.stderr else \

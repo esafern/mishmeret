@@ -153,6 +153,7 @@ mishmeret-verifier's #1359 on 3aede2b: READY ONCE REVISED (notes/reviews/brief-c
   the links and setup_project.py's own check runs before the first (the design's "What it does not do").
 - setup_project.py's check runs only where the config has the sessions part (start_reading_report.py reads the
   transcripts folder from it); without it, said.
+- The copy check compares a brief with the core only, never two briefs (the design's item 6).
 
 ## The build (branch builder-brief-core)
 
@@ -185,4 +186,20 @@ As planned, with the conditions and the review's revisions; where the build diff
   the recorded hook contexts, after the compaction 6 of 6 - the core's, the builder section's and the brief's headings
   and lines. Under pi, tests/test_pi_role.py's new test (real pi, the fake provider): nothing at the start, all three
   steered into the request after the compaction.
-- The copy check compares a brief with the core only, never two briefs (the design's item 6).
+
+## The round (mishmeret-verifier's NOT YET on 7293ffb, #1372; notes/reviews/brief-core-build-2026-12-18.md)
+
+- MEDIUM 1 (the pin-move check could not fault at a pin move): `start_reading_report.py --pin-core` reads the core
+  its own tree ships in place of the project's link (no link yet, or an older pin's), and setup_project.py's check
+  passes it, so the new pin's setup faults a brief before any start links the core; a pin with no core says it ships
+  none. Push-and-pin step 8 now names the main clone, without `--write`, from the new pin. Tests: setup's check faults
+  a brief stripped of the core with no link made; the report reads the pin's core over a link to another's.
+  `_shipped`'s LESSONS.md is now the core's own tree's (the pin's), not the project's.
+- LOW 1: fixed at 17edb38 before the review came (the architect's #1368).
+- LOW 2 (y2): `core_back` says "Your <kind> section: none at this pin" for a kind the pin ships no section for, within
+  the cap; tested on a two-kind role at a pin shipping one section (c39, c40 - c40 is y2).
+- NOTE 1: link_skills.py's move-over is one `_place` for the skills and the briefs. REPORT_SHIM is left beside
+  HOOK_SHIM: both texts are written into projects and must stay byte for byte, and they differ in the docstring as well
+  as the mode. NIT 1: REFERENCE's "Its costs" moved back beside the session record it is about. NIT 2: the suite's
+  warnings are the skills' age notices, 3 or 4 as the tree's dates fall.
+- notes/brief-core/mutations.json: c4, c14, c33 rewritten for moved text, c38-c41 added; 41 rows, all RED.

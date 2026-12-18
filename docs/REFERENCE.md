@@ -441,6 +441,13 @@ Finished sessions list keeps each end without the sentence, marked. Whether a ro
 is read from the start rows. A session that said nothing (the one `/clear` leaves between a finish and its `/exit`) is
 left out.
 
+Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
+finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
+bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin.
+Measured on Claude Code 2.1.332 (macOS): every end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role's
+sessions are recorded the same way: its extension runs the project's hooks (A role run by pi, below), the start row
+carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hands the hook.
+
 At a start whose source is `compact` (Claude Code's SessionStart; pi's `session_compact`, which pi_guard.ts runs as
 SessionStart and steers in before the next model call, `triggerTurn` unset), `board_hook.py` hands a role's own session
 its brief: `start_reading_report.brief_of` finds it by the config's `start_reads.briefs` (the one file named the role
@@ -471,13 +478,6 @@ START READS line not naming `.claude/briefs/core.md`, naming another kind's sect
 `.claude/briefs/` file Mishmeret does not link; a brief sharing runs of 8 words with the core or a kind section. A
 `.claude/briefs/` name the next start links (any, with no core; else one beside the core) is "not linked yet", no
 fault; a kind file the pin never ships names no file.
-
-Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
-finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
-bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin.
-Measured on Claude Code 2.1.332 (macOS): every end but a killed process runs the hook - `/exit` and Ctrl-C, `/clear`, a closed pane, SIGTERM and SIGHUP. A pi role's
-sessions are recorded the same way: its extension runs the project's hooks (A role run by pi, below), the start row
-carries `runner` ("pi 1.8.0"), and the end is judged on the last message pi hands the hook.
 
 ## A role on call
 

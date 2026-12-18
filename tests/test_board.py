@@ -2700,6 +2700,13 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
                                                              + whole("Your verifier section", "verifier.md",
                                                                      "a verifier's rule\n"))
     assert srr.core_back("ex-ui-steward", None, str(core)) == whole("The shared core", "core.md", _brief(20))
+    (core / "verifier.md").unlink()                    # a kind the pin ships no section for: said, never a fault line
+    assert srr.core_back("ex-operator", None, str(core)) == (whole("The shared core", "core.md", _brief(20))
+                                                             + whole("Your operator section", "operator.md",
+                                                                     "an operator's rule\n")
+                                                             + "Your verifier section: none at this pin "
+                                                               "(mishmeret/briefs/verifier.md).\n")
+    (core / "verifier.md").write_text("a verifier's rule\n", encoding="utf-8")
     (core / "core.md").write_text(_brief(200), encoding="utf-8")       # 13,200: over Claude Code's cap
     cut = srr.core_back("ex-operator", None, str(core))
     assert len(cut) <= srr.BRIEF_CAPS["claude"] and cut.startswith("The shared core's first part"), cut[:120]

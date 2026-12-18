@@ -115,18 +115,22 @@ def core_back(role, runner=None, core_dir=None):
     core_dir = core_dir or CORE_DIR
     if not os.path.isfile(os.path.join(core_dir, "core.md")):
         return "No shared core at this pin (mishmeret/briefs/core.md): nothing more to read."
-    parts = [("The shared core", "core.md")] + [(f"Your {k} section", f"{k}.md") for k in config.kinds(role)
+    kinds = config.kinds(role)
+    parts = [("The shared core", "core.md")] + [(f"Your {k} section", f"{k}.md") for k in kinds
                                                 if os.path.isfile(os.path.join(core_dir, f"{k}.md"))]
+    # a kind this pin ships no section for, said (mishmeret-verifier's LOW 2 on 7293ffb), within the cap
+    absent = "".join(f"Your {k} section: none at this pin (mishmeret/briefs/{k}.md).\n" for k in kinds
+                     if not os.path.isfile(os.path.join(core_dir, f"{k}.md")))
     cap = BRIEF_CAPS["pi" if str(runner or "").startswith("pi ") else "claude"]
     out = ""
     for i, (what, name) in enumerate(parts):
         named = sum(len(NAMED.format(what=w, name=n)) for w, n in parts[i:])   # room to name this one and each after
-        room = None if cap is None else cap - len(out) - named
+        room = None if cap is None else cap - len(out) - named - len(absent)
         lines, rel = _lines(os.path.join(core_dir, name)), f".claude/briefs/{name}"
         how, n = _fit(rel, lines, room, what) if room is None or room > 0 else ("first", 0)
         out += (_heading(rel, lines, None if how == "whole" else n, what) + "".join(lines[:n]) if n
                 else NAMED.format(what=what, name=name))
-    return out
+    return out + absent
 
 
 # THE CORE ON EACH LINE AND NOT COPIED BACK (notes/PLAN-BRIEF-CORE.md item 5; mishmeret-architect's conditions 5, 6):
@@ -143,14 +147,16 @@ def core_of(repo):
     return resolve(repo, CORE_LINK) or resolve(repo, os.path.join("mishmeret", "briefs", "core.md"))
 
 
-def _shipped(repo, core, name):
+def _shipped(core, name):
     """Whether a `.claude/briefs/` name not there yet is one the next start links (mishmeret-architect's NOTE on
     7293ffb): with no core, any of LINKED; else a file beside the core - none when it is the link, since the start
-    that linked it linked all the pin ships - or the tree's LESSONS.md."""
+    that linked it linked all the pin ships - or the LESSONS.md of the tree holding the core (<tree>/mishmeret/briefs,
+    or the project's own <repo>/.claude/briefs)."""
     if core is None:
         return True
     return os.path.isfile(os.path.join(os.path.dirname(core), name)) or (
-        name == "LESSONS.md" and os.path.isfile(os.path.join(repo, "LESSONS.md")))
+        name == "LESSONS.md" and os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(core))),
+                                                             "LESSONS.md")))
 
 
 def _runs(text):
@@ -181,11 +187,17 @@ def core_faults(role, rel, text, names, core):
     return faults
 
 
-def report(repo=REPO, home=os.path.expanduser("~")):
-    """(lines, faults): one line per role; each fault a sentence naming the brief and the entry."""
+def report(repo=REPO, home=os.path.expanduser("~"), pin_core=False):
+    """(lines, faults): one line per role; each fault a sentence naming the brief and the entry. `pin_core`: the core
+    this file's own tree ships in place of the project's link - setup_project.py's check at a pin move, run from the
+    new pin before any start links it (mishmeret-verifier's MEDIUM 1 on 7293ffb)."""
     lines, faults = [], []
-    core = core_of(repo)
-    if core is None:
+    core = (os.path.join(CORE_DIR, "core.md") if os.path.isfile(os.path.join(CORE_DIR, "core.md")) else None) \
+        if pin_core else core_of(repo)
+    if core is None and pin_core:
+        lines.append(f"(the shared core: this pin ships none ({CORE_DIR}/core.md) - the START READS lines are not "
+                     "checked against it)")
+    elif core is None:
         lines.append(f"(the shared core is not linked - no {CORE_LINK} and no mishmeret/briefs/core.md in this tree: "
                      "the START READS lines are not checked against it)")
     auto = sum(os.path.getsize(p) for _, p in auto_loaded(repo, home) if os.path.isfile(p))
@@ -214,7 +226,7 @@ def report(repo=REPO, home=os.path.expanduser("~")):
             linked = os.path.dirname(name) == os.path.dirname(CORE_LINK)
             if linked and os.path.basename(name) not in LINKED:
                 faults.append(f"{role}: {name} is not a file Mishmeret links (core.md, a kind's, LESSONS.md)")
-            if path is None and linked and _shipped(repo, core, os.path.basename(name)):
+            if path is None and linked and _shipped(core, os.path.basename(name)):
                 parts.append(f"{name} not linked yet")      # a link each start makes, ignored by git: not a fault
                 continue
             if path is None:
@@ -229,7 +241,7 @@ def report(repo=REPO, home=os.path.expanduser("~")):
 
 
 def main(argv):
-    lines, faults = report()
+    lines, faults = report(pin_core="--pin-core" in argv)
     print("\n".join(lines + ["FAULT " + f for f in faults]))
     return 1 if ("--check" in argv and faults) else 0
 

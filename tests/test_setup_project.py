@@ -25,6 +25,8 @@ def checkout(tmp_path):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         (t / "mishmeret" / "briefs").mkdir()                     # a placeholder shared core (step 2 ships the real one)
         (t / "mishmeret" / "briefs" / "core.md").write_text("# A placeholder core\n")
+        (t / "mishmeret" / "briefs" / "operator.md").write_text("# A placeholder operator section\n")
+        (t / "LESSONS.md").write_text("# Placeholder lessons\n")       # no builder section: a template names none
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
         subprocess.run(["git", "-C", str(t), *ID, "commit", "-q", "--allow-empty", "-m", "an older commit"], check=True)
@@ -335,11 +337,11 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     assert (root / ".gitignore").read_text() == ".claude/skills/mishmeret-*\n.claude/briefs/\n.night/\n"   # LOW 2
     # the briefs checked at the run's end (notes/PLAN-BRIEF-CORE.md item 5): no core yet, said; a linked core a brief
     # does not name, its fault printed, never a stop
-    assert "the briefs against the shared core (start_reading_report.py --check): no fault\n  (the shared core is " \
-           "not linked" in out.stdout, out.stdout
-    (tmp_path / "core.md").write_text("# a placeholder core\n")
-    (root / ".claude" / "briefs").mkdir()
-    os.symlink(tmp_path / "core.md", root / ".claude" / "briefs" / "core.md")
+    # read against the core of the pin it runs from, before any start links it (mishmeret-verifier's MEDIUM 1 on
+    # 7293ffb): the fresh templates name what that pin ships, linked at the next start - no fault; a brief stripped of
+    # the core faults now, with no link made
+    assert "the briefs against the shared core (start_reading_report.py --check): no fault\n" in out.stdout, out.stdout
+    assert not (root / ".claude" / "briefs").exists()
     (root / "notes" / "BRIEF-book-builder.md").write_text("START READS: .gitignore\n")
     out = setup(tmp_path, *args, "--sessions", "--write")
     assert out.returncode == 0 and "start_reading_report.py --check): its faults\n  FAULT book-builder: its START " \

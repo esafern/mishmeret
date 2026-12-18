@@ -52,7 +52,7 @@ def test_each_reports_check_exits_1_on_what_it_finds_and_0_without_it(tmp_path, 
     assert size_report.main(["--check"]) == 1 and size_report.main([]) == 0
     monkeypatch.setattr(size_report, "report", lambda: (["fine"], []))
     assert size_report.main(["--check"]) == 0
-    monkeypatch.setattr(start_reading_report, "report", lambda: (["a"], ["a fault"]))
+    monkeypatch.setattr(start_reading_report, "report", lambda **_: (["a"], ["a fault"]))
     assert start_reading_report.main(["--check"]) == 1 and start_reading_report.main([]) == 0
     monkeypatch.setattr(effort_report, "report", lambda: (["a"], ["ex-operator"]))
     assert effort_report.main(["--check"]) == 1 and effort_report.main([]) == 0
@@ -109,7 +109,7 @@ def test_the_start_reading_report_names_a_brief_over_the_compaction_hooks_cap(tm
     assert not any("over the hook" in f for f in faults), faults
 
 
-def test_each_brief_names_the_shared_core_and_its_own_kinds_and_copies_none_of_it(tmp_path):
+def test_each_brief_names_the_shared_core_and_its_own_kinds_and_copies_none_of_it(tmp_path, monkeypatch):
     """notes/PLAN-BRIEF-CORE.md item 5 (mishmeret-architect's conditions 5, 6): where the tree has a core, a START READS
     line that does not name it, names another kind's section or lacks its own, and a brief sharing runs of 8 words
     with the core or a kind file (one fault, its count) are faults; a clean brief none. With no core, one line and no
@@ -167,6 +167,19 @@ def test_each_brief_names_the_shared_core_and_its_own_kinds_and_copies_none_of_i
     assert "ex-verifier: .claude/briefs/architect.md names no file" in faults           # not beside the tree's core
     assert not any(f.startswith("ex-operator") for f in faults), faults        # its two: beside it, linked next
     assert any(x.startswith("ex-operator") and ".claude/briefs/operator.md not linked yet" in x for x in lines)
+    # --pin-core (setup_project.py's check at a pin move): the core this file's tree ships, never the project's link
+    other = tmp_path / "other"                                        # the project's link, to another pin's core
+    other.mkdir()
+    (other / "core.md").write_text("# another pin's core\n", encoding="utf-8")
+    os.symlink(other / "core.md", links / "core.md")
+    monkeypatch.setattr(sr, "CORE_DIR", str(shipped))
+    faults = sr.report(str(tmp_path), home=str(tmp_path / "home"), pin_core=True)[1]
+    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" in faults, faults
+    assert "ex-builder: its START READS line lacks its own section, .claude/briefs/builder.md" not in sr.report(
+        str(tmp_path), home=str(tmp_path / "home"))[1]                # the link's core ships no builder section
+    monkeypatch.setattr(sr, "CORE_DIR", str(tmp_path / "none"))
+    lines, faults = sr.report(str(tmp_path), home=str(tmp_path / "home"), pin_core=True)
+    assert lines[0].startswith("(the shared core: this pin ships none") and not any("core" in f for f in faults)
 
 
 def test_the_effort_report_reads_the_configs_roles_and_flags_a_file_that_differs(tmp_path):

@@ -46,15 +46,20 @@ def link(top, cfg):
             print(f"skills: {name} is no longer shipped - its link removed" if name not in NEEDS else
                   f"skills: {name} needs parts this config lacks ({', '.join(NEEDS[name])}) - its link removed")
     for name in want:
-        t, src = os.path.join(into, name), os.path.join(SKILLS, name)
-        if os.path.lexists(t) and not os.path.islink(t):
-            print(f"skills: {t} is the project's own - left as it is, the shipped {name} not linked")
-        elif not (os.path.islink(t) and os.readlink(t) == src):     # one already right is not written
-            # several starts link one folder at once: moved over, never removed first; a name the loop above does not
-            # take (mishmeret-verifier's NOTE 1: `mishmeret-*.tmp` was another run's to remove, mid-move)
-            tmp = os.path.join(into, f".{name}.{os.getpid()}.tmp")
-            os.symlink(src, tmp)
-            os.replace(tmp, t)
+        _place(into, name, os.path.join(SKILLS, name), "skills")
+
+
+def _place(into, name, src, what):
+    """`into`/`name` linked to `src` - a project's own file there left and said; one already right not written."""
+    t = os.path.join(into, name)
+    if os.path.lexists(t) and not os.path.islink(t):
+        print(f"{what}: {t} is the project's own - left as it is, the shipped {name} not linked")
+    elif not (os.path.islink(t) and os.readlink(t) == src):
+        # several starts link one folder at once: moved over, never removed first; a name the removing loops do not
+        # take (mishmeret-verifier's NOTE 1: `mishmeret-*.tmp` was another run's to remove, mid-move)
+        tmp = os.path.join(into, f".{name}.{os.getpid()}.tmp")
+        os.symlink(src, tmp)
+        os.replace(tmp, t)
 
 
 # THE SHARED BRIEF CORE (notes/PLAN-BRIEF-CORE.md item 1): the pin's mishmeret/briefs/*.md - the core and each kind's
@@ -82,13 +87,7 @@ def link_briefs(top):
             os.unlink(t)
             print(f"briefs: {name} is not shipped at this pin - its link removed")
     for name, src in want.items():
-        t = os.path.join(into, name)
-        if os.path.lexists(t) and not os.path.islink(t):
-            print(f"briefs: {t} is the project's own - left as it is, the shipped {name} not linked")
-        elif not (os.path.islink(t) and os.readlink(t) == src):
-            tmp = os.path.join(into, f".{name}.{os.getpid()}.tmp")
-            os.symlink(src, tmp)
-            os.replace(tmp, t)
+        _place(into, name, src, "briefs")
 
 
 def main(argv):
