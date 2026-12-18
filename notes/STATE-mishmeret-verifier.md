@@ -25,9 +25,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. The brief core's step 1 build: NOT YET at 7293ffb (V327, #1372; notes/reviews/brief-core-build-2026-12-18.md).
-   Its code round (MEDIUM 1, LOW 2) is checked once: 7293ffb..<its head>, 17edb38 within it (#1375). Re-run there
-   the suite, the brief-core rows (37 by #1371), keep's bc/ymut.json and probe_pinmove_check.sh.
+00. The brief core's step 1: READY TO LAND at 9bb8e43 (V328, #1379; notes/reviews/brief-core-build-2026-12-18.md).
+   Its landing confirmed by patch-id, after #104's; its LOW 1-2 (c5's row, REFERENCE.md:468) with it, not back here.
+   Step 2's plan read once when it comes.
 0. FIRST: #104's landing confirmed by patch-id - its build 958d2dd and round 859b53a READY TO LAND (V320-V321,
    #1342, #1350), not on main at the finish (V322); the builder asked to copy me its LANDED (#1353). The door
    (printf/echo) is Board #112, the reviewer's; #104's lane (rules.py, #1339) the reviewer's, via the operator.
@@ -46,14 +46,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V327 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V328 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (each a probe a later check re-runs; r45.sh's paths
   and bc's name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed), gt/ (#104's probes, until its landing is confirmed), mr/ (7's, until its build); mt/ (#1299's
-  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325's and V327's probes, the brief core's, until its round).
+  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, until its landing).
 - The scratchpad's bc/ (a main copy, outputs, message drafts) is deleted at the finish; the log has each deletion.
 
 ## How to resume

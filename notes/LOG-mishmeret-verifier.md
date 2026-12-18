@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V328.** 2026-12-18 - #1377, the brief core's step 1 round at 9bb8e43, checked once as 7293ffb..9bb8e43: READY
+  TO LAND (#1379, typed; copies #1380, #1381; the review's "## The round", main 905fb91). On clones: the suite 433
+  passed; 41 + 18 rows RED; my y1-y8, y7 GREEN, measured harmless (NOTE 1). MEDIUM 1, LOW 1 and LOW 2 are fixed
+  (probe_pinmove_round.sh, probe_build_core_round.sh, probe_link_starts_round.sh). New, none blocking: LOW 1, c5 red
+  by a TypeError; LOW 2, REFERENCE.md:468-471. `board.py wait` takes Board items only, not messages: the wait on
+  #1372 exited 2, and the watch rang #1377 in. Probes kept in keep's bc/.
+
 - **V327.** 2026-12-18 - #1366 and #1369, the brief core's step 1 build at 7293ffb: NOT YET (#1372, typed; copies
   #1373, #1374; notes/reviews/brief-core-build-2026-12-18.md, main 4f302cf). On clones: the suite 433 passed; 34 +
   18 recorded rows RED; my y1-y5, y2 GREEN (LOW 2); the case run (probe_build_core.sh, probe_link_starts.sh,
