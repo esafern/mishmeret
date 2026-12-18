@@ -82,6 +82,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * The verifier's #1452: the round READY TO LAND at 50afe78; LOW 2 (a7's text gone with the round) fixed at
       6f06105, RED. land.py refused the landing on 50afe78's verdict (a .json after it), so #1455 asks its word.
       #1456: READY TO LAND at 6f06105 (role_guard.py byte-equal to 50afe78's; #1452's runs stand).
+    * LANDED by land.py, main 4eb4ad9e..d4233f7 (gates: branch 449, main 448). SENT mishmeret-operator #1458 (the
+      push; REQUEST: own pin f7c1d49 to d4233f7 with the key in that commit, R50 there) and Girsa/girsa-operator
+      #7956 (the pin notice: 843 / 607 / 812 newly refused [in-place], 0 let through, no config change).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

@@ -24,12 +24,11 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Rule reach 2, live values read, not kept, LANDED 5583f9e..870ea23 (#1429). Operator told #1432 (pin, its 6
   lines); REQUEST #1433: the lane check's call as a patch, e519836 on `builder-live-lane`, and the skill line.
   Open: Board #114 (refuse or warn); the verifier checks the call when it lands.
+- Rule reach 1b, tracked writes (#95 A), LANDED ..d4233f7 (#1456). Operator told #1458 (REQUEST: the key IN the own
+  pin's move, R50 there); girsa-operator Girsa #7956 (843 / 607 / 812). Open: a12-gaps' a2 GREEN (A12's).
 
 ## In flight
 
-- Rule reach 1b (Board #95 A): READY TO LAND (#1448); round 50afe78 back to the verifier (#1451)
-  (notes/PLAN-TRACKED-WRITES.md, `builder-rule-reach-1b`). Landing: the key goes in WITH the pin move (R50). Open:
-  a12-gaps' a2 GREEN (A12's).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
@@ -38,7 +37,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. 1b's landing (4 after a month of 7's rows); the second sessions; the action journal's PLAN (#445, #948).
+0. The second sessions (4 after a month of 7's rows); the action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
