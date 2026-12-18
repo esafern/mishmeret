@@ -59,14 +59,16 @@ role reads.
    - a FAULT when the line does not name `.claude/briefs/core.md` while the core is linked (`.claude/briefs/core.md`
      resolves); with no core linked, one line said ("the shared core is not linked - <why>"), never a fault, so a
      project on a pin before step 2 is not failed;
-   - one FAULT per brief that shares 8-word runs with the core (words lower-cased, punctuation dropped), with their
-     count and the first run, so a rule copied back in is seen (NIT 1);
+   - one FAULT per brief that shares 8-word runs with the core or any linked kind file (words lower-cased, punctuation
+     dropped), with their count and the first run, so a rule copied back in is seen (NIT 1; the architect's condition
+     5 revised, #1363);
    - a FAULT for a line naming another kind's file, or lacking one of its own kinds' (condition 5).
    THE CORE READ (LOW 3): the link `.claude/briefs/core.md` where it resolves, else the tree's own
    `mishmeret/briefs/core.md` (Mishmeret itself, the gate's copy with no links). RUN AT A PIN MOVE: setup_project.py,
-   which each pin move runs, runs the report's check at its end and prints its faults (never a stop). MISHMERET'S OWN
-   TEST: a test runs the check over Mishmeret's four briefs; until step 2 ships a core it passes with the line "the
-   shared core is not linked", and step 2's commit changes test_own_project.py:49's exact START READS string.
+   which each pin move runs, runs the report's check at its end and prints its faults (never a stop); the shipped
+   push-and-pin skill's pin-move steps name it. MISHMERET'S OWN TEST of its four briefs comes with step 2's files,
+   where it can fail (the architect's #1363), as do test_own_project.py:49's START READS string, Mishmeret's `--core`
+   entry, `"kind": "architect"` and the briefs' new lines - all in the operator's commit that moves Mishmeret's pin.
 
 ## Measure
 
@@ -82,7 +84,8 @@ role reads.
 
 - mishmeret/link_skills.py (the briefs' links), mishmeret/board_hook.py (`--core`), mishmeret/config.py (`kind`,
   ROLE_KEYS' `"kind"`), mishmeret/setup_project.py (the entry, `.gitignore`, the templates),
-  mishmeret/start_reading_report.py (the core named, the copy check);
+  mishmeret/start_reading_report.py (the core named, the copy check), mishmeret/skills/mishmeret-push-and-pin/SKILL.md
+  (the check at a pin move);
 - tests: test_shipped_skills (the linker), test_board (the hook), test_config, test_setup_project, test_reports;
 - README.md and docs/REFERENCE.md; notes/brief-core/ (the measure's scripts, the mutations);
 - NOT: any file under `mishmeret/briefs/` (the lanes row, 18f5bcd: the operator's, step 2), nor the size test (step 2).
