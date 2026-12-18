@@ -849,8 +849,8 @@ def miss_report(days=7, events=None, now=None):
         return [f"no miss row in the last {days} days"]
     found = [(e, role_usage.at_moment(e["role"], datetime.fromisoformat(e["at"]).timestamp())) for e in rows]
     self_n = sum(e["by"] == "self" for e in rows)
-    out = [f"{len(rows)} misses in the last {days} days; {self_n} self-reported (a role's own catch: a session that "
-           "misses more may notice less)"]
+    out = [f"{len(rows)} miss{'es' if len(rows) > 1 else ''} in the last {days} days; {self_n} self-reported (a role's "
+           "own catch: a session that misses more may notice less)"]
 
     def tally(title, keys):
         c = {}

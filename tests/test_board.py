@@ -2611,8 +2611,7 @@ def test_the_misses_are_counted_per_role_today_and_over_seven_days(tmp_path, mon
     import board_server as bs
     assert "missed=missed.get(role)" in open(bs.__file__, encoding="utf-8").read()
     for words in ('`${m[0]} missed`', "Missed: ${m[0]} today, ${m[1]} in the last 7 days; caught by",
-                  '"the role itself"', '"the reviewer"', ".chead{display:flex;flex-wrap:wrap;",
-                  ".chead>[data-msgs]{flex:none}"):
+                  '"the role itself"', '"the reviewer"', ".chead{display:flex;flex-wrap:wrap;"):
         assert words in bs.PAGE, words
 
 
@@ -2672,7 +2671,7 @@ def test_a_corner_says_its_misses_with_its_refusals_and_its_head_wraps(tmp_path,
             below = page.evaluate("""() => document.getElementById('cornerless').getBoundingClientRect().top -
                 Math.max(...[...document.querySelectorAll('#roles .corner')]
                          .map(c => c.getBoundingClientRect().bottom))""")
-            page.add_style_tag(content=".chead{flex-wrap:nowrap !important}.chead>[data-msgs]{flex:initial !important}")
+            page.add_style_tag(content=".chead{flex-wrap:nowrap !important}")
             unwrapped = page.evaluate(HEADS)
             browser.close()
     finally:
@@ -2780,6 +2779,8 @@ def test_the_miss_report_joins_each_miss_to_its_sessions_model_and_compactions(t
     assert "(caught by self, self-reported): model unknown, session unknown - between sessions" in out[6]
     assert "missed none (caught by self, self-reported): model-b, 1 compactions before it" in out[7]
     assert bd.miss_report(7, [], now=t0) == ["no miss row in the last 7 days"]
+    one = bd.miss_report(7, events[:1], now=t0 + timedelta(minutes=200))[0]
+    assert one.startswith("1 miss in the last 7 days; 0 "), f"one miss, not '1 misses' (the verifier's NIT 1): {one}"
 
 
 def test_each_prompt_and_at_most_one_tool_call_in_ten_minutes_is_told_the_time(tmp_path, monkeypatch):

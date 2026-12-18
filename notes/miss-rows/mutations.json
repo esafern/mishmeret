@@ -43,7 +43,6 @@
  ["m42 pi's compactions not kept", "timeline[\"compactions\"].append(_epoch(e.get(\"timestamp\")))", "pass", "mishmeret/role_usage.py"],
  ["m43 pi's calls not kept", "timeline[\"calls\"].append((_epoch(e.get(\"timestamp\")), m.get(\"model\") or e.get(\"model\") or \"?\"))", "pass", "mishmeret/role_usage.py"],
  ["m44 the head does not wrap", ".chead{display:flex;flex-wrap:wrap;", ".chead{display:flex;", "mishmeret/board_server.py"],
- ["m45 the open pill shrinks", ".chead>[data-msgs]{flex:none}", "", "mishmeret/board_server.py"],
  ["m46 the page has no misses", "missed=missed.get(role),", "missed=None,", "mishmeret/board_server.py"],
  ["m47 a cornerless role's miss not listed", "or roles[r][\"refused\"] or roles[r][\"missed\"]}", "or roles[r][\"refused\"]}", "mishmeret/board_server.py"],
  ["m48 a miss alone not shown", "const refused = (f, m) => (f && f[0]) || (m && m[0]) ?", "const refused = (f, m) => (f && f[0]) ?", "mishmeret/board_server.py"],
@@ -56,5 +55,6 @@
  ["m55 no core.md: its kinds' files still read", "    if not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return [], []", "    if False:\n        return [], []", "mishmeret/config.py"],
  ["m56 the core's heads not on the list", " + brief_heads(_core(role)) + ", " + "],
  ["m57 the kinds' files not read", "for _, name in config.core_parts(role, CORE_DIR)[0])", "for name in (\"core.md\",))"],
+ ["m58 one miss said as misses", "miss{'es' if len(rows) > 1 else ''} in the last", "misses in the last"],
  ["m54 the rule none said as a name", "m[3] === \"none\" ? \"no rule named\" : m[3]}`;", "m[3]}`;", "mishmeret/board_server.py"]
 ]

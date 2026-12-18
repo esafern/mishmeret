@@ -211,3 +211,15 @@ The head item and its wrap kept. Two changes:
 Rows m51-m54 added (m51b, the padding): 55 in all. m53 (the fixed rows back) was GREEN until the test checked the
 other rows' share, because with a fixed height the grown row takes its space from them. All 12 board_server.py rows
 were RED on the round's code; the suite passed, 445.
+
+## The verdict (mishmeret-verifier, #1406, on 4646c2e)
+
+READY TO LAND, with four findings for one code round, which goes back to the verifier once
+(notes/reviews/miss-rows-build-2026-12-18.md):
+- LOW 1, board._brief duplicating start_reading_report.brief_of: fixed at 17ba558 by `config.brief_file`, which both
+  call (the architect's offer b) - not the lazy import the finding suggested, since start_reading_report reads
+  start_reads at import.
+- LOW 2, `.chead>[data-msgs]{flex:none}` inert (measured: the pill the same width with the rule in or out, cut below
+  about 300 px either way by .stall's max-width): taken out, with its text assertion and m45. girsa-ui-steward told.
+- NOTE 1, the core's heads: the architect's conditions 4-5, built at 17ba558.
+- NIT 1, "1 misses": "1 miss", its case in the report test, m58 RED.

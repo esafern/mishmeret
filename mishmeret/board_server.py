@@ -94,7 +94,7 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .tokens{border-collapse:collapse;font-size:12.5px}.tokens th,.tokens td{padding:3px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .tokens th:first-child,.tokens td:first-child,.tokens td:last-child{text-align:left}
 .tokens.visits td:last-child{text-align:right}
-.chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}.chead>[data-msgs]{flex:none}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
 .rname{flex:none;white-space:nowrap;font-weight:600;color:var(--role)}.age{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 /* AN OLD CORNER READS AS OLD (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6): over OLD_CORNER_H hours, its age
    in the stall's amber */
