@@ -17,6 +17,8 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       a key an error, two keys two kinds (norm-operator after B (i)). Found, my design's gap: nothing setup_project
       writes hands the project's own brief back; `--brief` recommended. Conditions 1-8. Not read: the verifier's
       review of the plan.
+    * **[11:08]** LANDED 2f826b7. SENT to mishmeret-builder, message #1357: the path and conditions 1-8. #1355
+      marked done; the corner waiting on the builder (#1357).
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict
