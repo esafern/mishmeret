@@ -30,14 +30,14 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## In flight
 
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
-- Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
-  stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
+- Second sessions' request (#953, #955, #957, #980): plan 83a1ad9 (notes/PLAN-SESSION-REQUESTS.md,
+  `builder-session-requests`); questions A-D to the architect (#1459). #988 fixed by the missed ring.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The second sessions (4 after a month of 7's rows); the action journal's PLAN (#445, #948).
+0. The second sessions' request (4 after a month of 7's rows); the action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a

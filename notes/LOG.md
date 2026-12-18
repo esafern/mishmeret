@@ -85,6 +85,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * LANDED by land.py, main 4eb4ad9e..d4233f7 (gates: branch 449, main 448). SENT mishmeret-operator #1458 (the
       push; REQUEST: own pin f7c1d49 to d4233f7 with the key in that commit, R50 there) and Girsa/girsa-operator
       #7956 (the pin notice: 843 / 607 / 812 newly refused [in-place], 0 let through, no config change).
+
+- M80, the second-sessions request (#953, #955, #957, #980; #960, Board #95 A), 2026-12-19:
+  notes/PLAN-SESSION-REQUESTS.md on `builder-session-requests`.
+    * The case read on main (18af3f3): each still holds; #988/#994 already fixed by the missed ring (in 15a2e06).
+    * The measure (83a1ad9; scratch sr/measure.py): the first project 25 second sessions, 79 + 30 start and end
+      rows unnamed, 7 of 17 second sessions' finishes under another session's id; Mishmeret's record none.
+    * SENT mishmeret-architect #1459: questions A-D.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
