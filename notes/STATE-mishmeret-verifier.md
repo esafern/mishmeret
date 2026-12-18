@@ -5,14 +5,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V336 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V337 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
-- Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
-  hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
-  guard-measure's time check (89dc4ff, V308: the stale self-check row's).
-- Own pin f7c1d49 (bd4a3af, V290): the second close (one close per pane) on c37e73b's R64, the brief hook, the hold
-  fix (land.py refuses a notes move inside another's hold), `--waiting-on N` and `--for ROLE-N`.
-- The drill's results: notes/reviews/mutation-drill/ (V221-V222). Board #80 A: the drill is
+- The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
+- The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
   `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the operator's REQUEST on the 15th, after
   its word on the CPU.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -30,6 +26,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    builder's REQUEST to the operator - checked when its commit is on main. The brief core's step 1 LANDED as
    checked (V333, b7bf13a). Step 2's plan read once when it comes; its R64 parts (#1395's REQUESTS 1-3, the
    operator's) checked at the own pin move to a head with step 2.
+0a. Rule reach 2's plan READY ONCE REVISED at 4ca4ce3 (V337, #1425): its revision read at the build's check, with
+   MEDIUM 1 (config.main_clone(HERE)), LOW 1-2, and the reviewer's word on refuse or print (the architect's e365a1d).
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -45,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V336 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V337 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -55,7 +53,8 @@ Done and on main through V336 (the log has each). The tab icon (V17-V23): done w
   ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, and their fixture
   gonly2/, until the own pin move with step 2; each runs in `<scratchpad>/bc`: copy it there, rebuild the clones).
 - This session's scratchpad (extracts deleted): pin4/ (the pin move's copies), deleted once its landing is
-  confirmed.
+  confirmed. Rule reach 2's probes (today.py, ctx.py, parens.py, root.py, facts.py; each says its arguments) are
+  kept in `.night/verifier-keep/lf/` for its build's check.
 
 ## How to resume
 

@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V337.** 2026-12-18 - #1420, rule reach 2's plan (live values out of the state file) at 4ca4ce3: READY ONCE
+  REVISED (#1425, typed; copies #1426, #1427); notes/reviews/live-facts-2026-12-18.md (main 8a43a18). The case
+  occurs (a7235e8:16 held the 00c958e #980 copied; the operator's line 30 stale today); hist.py re-run gives the
+  plan's figures exactly; the facts read re-run from the skill's discovery, the same; all 270 history hits read.
+  MEDIUM 1: the search root from project_shim.py:40 (`~/work/mishmeret`) where Mishmeret's own shim resolves the
+  clone - run in a clone outside ~/work; fix config.main_clone(HERE). LOW 1: Design 3's "never inside parentheses"
+  is not the pattern measured (36 of 270 hits inside, 22 pids). LOW 2: the refusal untested. NOTE 1-3. The
+  architect's file read after (R59); its e365a1d puts refuse-or-print to the reviewer, open.
+
 - **V336.** 2026-12-18 - rule reach 7 LANDED as checked: the builder's hold 18:01:09-18:11:55, main
   c701bd1^..a9bcf92, a rebase; 17 patch-ids equal in order to 57d3229..a8a1fbe (9896dd8=6e94352 65f67f1ebec9), and
   the code, tests and rows at a9bcf92 equal 9896dd8's. No escape. Owed (R64): the briefs' `board.py miss` line, the
