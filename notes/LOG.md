@@ -97,6 +97,7 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       telling its waiters; D `board.py sessions`, what is pushed the reviewer's. Taken whole at 6e96508.
     * ASKED the reviewer Board #115 (pushed: A second sessions only, B every session, C none; recommended A). SENT
       mishmeret-verifier #1461 (the plan's review), Girsa/girsa-ui-steward #7957 (the second sessions' corners' look).
+    * girsa-ui-steward's #1462: three layouts mocked; B taken (a line each inside the role's corner), into the plan.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

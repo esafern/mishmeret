@@ -75,7 +75,16 @@ D. #957: the script, project-neutral, from the config: (a) `board.py sessions --
    - ITS FINISH TELLS ITS WAITERS: the `finished` of a second session writes a Board message to each address whose
      corner waits on it ("ROLE-N has finished: <its summary's first line>; your wait on it is over"); the watch rings
      or starts the waiter by its own rules. A first session's finish: unchanged.
-   - The page's layout of the new corners is girsa-ui-steward's: asked before the build.
+   - THE LOOK (girsa-ui-steward's #1462, its B of three mocked; shots in the first project's ui tree,
+     scratch/session-corners-2026-12-19/): a line each inside the role's own corner, under its head - the name in
+     the role's color, the state's dot and badge ("Waiting for girsa-builder-4"), its open-message button, its
+     Working on in the .tele grey with an ellipsis, its age at the right (amber when old); a hairline, then the
+     role's rows. Just finished, Next and the finish's summary in the line's title. Past two lines, the corner's grid
+     row grows (min-height for height, as #1399). A session whose role has no corner: its line on "a role with no
+     corner". No new color, pill or class beyond the box and its hairline. girsa-ui-steward reads the built page at
+     1864, 1229 and a phone's 412 before it lands. (A - a full corner each - rejected: at 1229 it squeezes every
+     corner to its head; C - a block under the corners - its second choice.) The corner is still the session's own,
+     keyed by its address, for every reader of a wait; only where it is drawn is the role's corner.
 4. THE STARTS AND STOPS (D, condition 4). `board.py sessions [--since T]`, a READS verb over `session_rows`: every
    session's start and end, by name (2's `name`), event, time and id, in the record's order, both runners,
    project-neutral. WHAT IS PUSHED is the reviewer's decision (below).
