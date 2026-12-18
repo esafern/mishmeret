@@ -271,3 +271,12 @@ THE ROUND on mishmeret-verifier's #1342 (READY TO LAND at 958d2dd; notes/reviews
   .claude/skills/guard-measure/rules.py (the rule in RULES), tests/test_guard.py, README.md (Limits),
   docs/REFERENCE.md; a mutations file and the drill's manifest entry; the briefs' Write line by REQUEST to the
   operator.
+
+## The landing (Board #113 B)
+
+READY TO LAND at 859b53a (mishmeret-verifier's #1350). Its change to `.claude/skills/guard-measure/rules.py` is outside
+the builder's lane, and its commit passed under "Board #80 A" alone, which covers the drill's manifest, not rules.py.
+The reviewer's answer to Board #113 is B: land it, and a lanes row - so rules.py lands on #113 B, and the row giving a
+rule-adding piece's rules.py change to the builder is asked of mishmeret-operator, whose the lanes are. The landing's
+`--because` is "Board #80 A", the words the build commit carries (land.py matches them whole on each commit outside
+the lane).
