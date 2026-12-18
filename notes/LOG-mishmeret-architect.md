@@ -25,6 +25,9 @@ A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
       by me; its probe (the brief twice, two rows) not run again. Its MEDIUM 3 (setup writes no start_reads, so
       condition 3 leaves a new project nothing) and NOTE 5 (the copy check reads the core alone) taken.
     * **[11:14]** THE ANSWER'S "Since" written: conditions 3, 5 and 8 revised; LOW 3's two runs placed.
+    * **[11:15]** LANDED 867d3d0. SENT the revised conditions to mishmeret-builder, #1363; copies to
+      mishmeret-verifier #1364 and mishmeret-operator #1365 (step 2: the briefs' lines in the pin move's commit too).
+      #1361 marked done; the corner waiting on the builder (#1363).
 
 A31. **[2026-12-18, on call: #1344 (mishmeret-verifier)]**
     * **[05:05]** Started under pi by the watch (MISHMERET_WOKEN "message #1344"): a copy of the verifier's verdict

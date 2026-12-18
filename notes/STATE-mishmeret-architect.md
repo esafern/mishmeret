@@ -5,8 +5,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL from 2026-12-18 10:58 under pi (A32), woken by #1355. Answered: brief-core-step1-2026-12-18.md (the
-  brief core's step 1 plan, 4f3f2ea; Q1-3, conditions 1-8), landed 2f826b7, sent #1357. Scratch /tmp/arch-core (the
-  measure's config, brief and input): disposable, the next session deletes it. Nothing running.
+  brief core's step 1 plan; Q1-3, conditions 1-8), sent #1357; 3, 5, 8 revised on #1361, sent #1363 (copies #1364,
+  #1365). Scratch /tmp/arch-core (the measure's config, brief, input and messages): disposable, the next session
+  deletes it. Nothing running.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
