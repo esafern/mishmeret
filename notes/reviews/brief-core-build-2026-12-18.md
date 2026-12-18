@@ -206,3 +206,20 @@ three files at 9bb8e43): `_place` is the shared helper; `--pin-core` and the abs
 loop; `_shipped` (start_reading_report.py:150) restates link_briefs's rule - each `.md` beside core.md, and the
 tree's LESSONS.md - in the report's own terms, rather than sharing it with link_skills.py: small, and NIT 1 is where
 the two part.
+
+## The head 99f37c8 (#1390)
+
+land.py refused the landing on the READY TO LAND at 9bb8e43: notes/brief-core/mutations.json is not a document to it.
+99f37c8b5ccba2ece02402987f4fb20c939fe712 (`git rev-parse` in the copy) changes, after 9bb8e43, README.md,
+docs/REFERENCE.md, notes/PLAN-BRIEF-CORE.md and that file alone; mishmeret/, tests/ and .claude/ equal 9bb8e43's
+(`git diff --quiet`, rc 0).
+
+- LOW 1: c5's old text is now the whole line, `... - named - len(absent)`. Its row alone, through guard-measure's
+  mutate.py on a fresh `git clone -s` at 99f37c8, the drill's manifest selection for start_reading_report.py
+  (tests/test_board.py tests/test_reports.py -k "shared_core_and_the_brief_come_back or names_the_shared_core"):
+  BASELINE passed; RED, "AssertionError: The shared core, .claude/briefs/core.md, handed back whole after the
+  compaction" - the cap's own assertion, no TypeError.
+- LOW 2: README.md and docs/REFERENCE.md name `--pin-core` (setup_project.py:407 runs `--check --pin-core`) and "none at
+  this pin" (start_reading_report.py:122; :198 for a pin with no core), as the code at 99f37c8 does (`git grep`).
+
+THE VERDICT AT THE HEAD: READY TO LAND at 99f37c8b5ccba2ece02402987f4fb20c939fe712. Owed as before (R64).
