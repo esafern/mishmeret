@@ -85,7 +85,15 @@ from the process listening on the config's `board_port` (`lsof -nP -iTCP:PORT -s
 ## Questions
 
 Answered by the architect (#1419): A `board.py facts`; B the lane check on added lines, no gate test; C ports out.
-None open.
+
+FOR THE REVIEWER (the architect's #1422: Board #95 A was given with no rate). The architect's split of last week's
+84 commits (its standing.py, notes/design/scripts-2026-12-18.md): 48 added only values already standing in the file,
+36 added a value new to it. So the check costs about 9 refusals once, one per standing value, then about 5 a day until
+the habit changes, against one slip counted in six weeks (#980). Some of the 48 may be history lines. The choice:
+- A, refuse at the commit (the architect's and my recommendation): the rule teaches where the value is written.
+- B, print the line at the commit and count again two weeks after landing, as for printf and echo (#112 B).
+The build is the same either way, but for one word in the lane check's call (fail or report), so it goes on.
+Asked as Board #114.
 
 ## Files
 
