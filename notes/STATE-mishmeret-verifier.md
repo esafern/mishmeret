@@ -30,7 +30,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    #1433 to the operator (the lane check's call, test and row, a patch at e519836 - its own piece, checked when it
    lands; the skill's line; Board #114's word) and condition 5's messages.
 0d. Rule reach 1b's plan READY ONCE REVISED at cab8b57 (V339): its build checked once, the revision read then
-   (MEDIUM 1's reading of (ii), the builder's and the architect's; NOTE 1-5). Probes: `.night/verifier-keep/tw/`.
+   against the architect's condition 4 (c2895ea, #1442: alt.py's reading; both sides tested; rule 45 expects the
+   12) and NOTE 4 named and tested. Probes: `.night/verifier-keep/tw/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -50,11 +51,10 @@ Done and on main through V340 (the log has each). The tab icon (V17-V23): done w
 
 ## Scratch
 
-- Kept, in this worktree's git-ignored `.night/verifier-keep/` (each a probe a later check re-runs; r45.sh's paths
-  and bc's name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
-  rule 45 timed); mt/ (#1299's
-  ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's probes, the brief core's, and their fixture
-  gonly2/, until the own pin move with step 2; each runs in `<scratchpad>/bc`: copy it there, rebuild the clones).
+- Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's and bc's
+  paths name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
+  rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's, the brief core's,
+  and their fixture gonly2/, until the own pin move with step 2; run in `<scratchpad>/bc`, the clones rebuilt).
 - This session's scratchpad (extracts deleted): pin4/ (the pin move's copies), deleted once its landing is
   confirmed; 1b/ (rule reach 1b's extracts). Rule reach 2's probes are kept in `.night/verifier-keep/lf/` for the
   lane check's call, its own piece.
