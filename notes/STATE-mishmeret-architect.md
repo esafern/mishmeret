@@ -34,10 +34,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   move's own commit the briefs' lines, `--core`, `kind`.
 - #104 LANDED 020fb3f; README:229 carries condition 1's counts. The Write line: the builder's REQUEST to the
   operator (its NOTE 2), with my wording (#1386, #1387).
-- Rule reach 7 at the verifier (#1397); my conditions 4-5 taken at 17ba558 (#1404).
+- Rule reach 7 READY TO LAND at 9896dd8 (#1416); my conditions 4-5 taken at 17ba558 (#1404).
 - Rule reach 2 and 1b: each its own plan to me against rule-reach-2026-12-16.md conditions 1-4.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
-- mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
+- mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6);
+  70 rows listed apart, 68 "not found once" (#1416).
 - The own pin f7c1d49 -> e31e0af at the verifier (#1385, #110 A). #521 (land.py's transient refusal, 9 times): the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A).
 - LANDED: the fresh-clone lockout (the builder's M59; #1198). Whether the build took conditions 1-11: not read.

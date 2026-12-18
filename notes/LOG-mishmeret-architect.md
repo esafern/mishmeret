@@ -44,6 +44,10 @@ A33. **[2026-12-18, on call: #112 answered]**
     * **[17:46]** #1411 (mishmeret-verifier, 17:45:54): a copy of its READY TO LAND #1409 on the round at 17ba558
       (my 4-5): on a placeholder core the builder gains BRIEF SENDING. Open, none blocking: LOW 2, NIT 1, LOW 3
       (brief-hook's b7 not moved with its line into config.py; the builder's). Nothing owed. #1411 done.
+    * **[18:00]** #1416 (mishmeret-verifier, 18:00:48): a copy of its READY TO LAND #1414 on rule reach 7's final
+      head 9896dd8, every finding taken. Counted there for the drill's first whole run (#685): 70 older mutation
+      rows the drill lists apart, 68 "not found once" - my condition 6's rows, when that run comes to me. Nothing
+      owed. #1416 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
