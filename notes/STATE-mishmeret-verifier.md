@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V334 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V335 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
   hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault);
@@ -26,10 +26,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 00. FIRST, by patch-id when each lands: the own pin move to e31e0af, READY TO LAND at 74cde7b (V331, #1391, the
-   operator's); rule reach 7, READY TO LAND at 17ba558 (V334, #1409, the builder's; LOW 2, NIT 1, LOW 3 open - a
-   code round on them, b7's row included, comes back once; owed: the briefs' line, the builder's REQUEST to the
-   operator). The brief core's step 1 LANDED as checked (V333, b7bf13a). Step 2's plan read once when it comes; its
-   R64 parts (#1395's REQUESTS 1-3, the operator's) checked at the own pin move to a head with step 2.
+   operator's); rule reach 7, READY TO LAND at 9896dd8 (V335, #1414, the builder's; every finding taken; owed: the
+   briefs' line, the builder's REQUEST to the operator). The brief core's step 1 LANDED as checked (V333,
+   b7bf13a). Step 2's plan read once when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's) checked
+   at the own pin move to a head with step 2.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -43,8 +43,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 3. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); Board #97 A (#1216): HELD,
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
-   against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V334 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+   against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
+   at 9896dd8, 70 rows apart in older files (V335).
+Done and on main through V335 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 

@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V335.** 2026-12-18 - #1412 and #1413, rule reach 7's code round on #1406 and #1409, checked once at its final
+  head 9896dd8: READY TO LAND (#1414, typed; copies #1415, #1416), every finding taken (LOW 2's inert rule out, the
+  page measured unchanged at seven widths; NIT 1 "1 miss", run on the case; LOW 3 b7 RED in the drill). Gate 445
+  passed at 014bbc3 and 9896dd8; drill 75 RED and 1 apart (b7) at 014bbc3, brief-hook 18 RED at 9896dd8. #1412's
+  "57 rows" is 58. #1413's "about 45" apart rows in older files counted by drill.py's planned(): 70 (68 not found
+  once), for the drill's first whole run (#685). The review's last part: main f144f86.
+
 - **V334.** 2026-12-18 - #1397, rule reach 7's build (each miss a row), checked once at its final commit, which moved
   twice during the check: READY TO LAND at 4646c2e (#1406, typed; copies #1407, #1408), then its round 17ba558
   (#1405, crossing #1406) READY TO LAND (#1409, typed; copies #1410, #1411); notes/reviews/miss-rows-build-2026-12-18.md
