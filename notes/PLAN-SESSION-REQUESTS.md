@@ -39,7 +39,9 @@ transcript, then the Board's rows against it):
   each of girsa-builder-2/-3/-4 and girsa-verifier-2/-3 - their finish posted under another session's id, the
   role's own where one ran.
 - Mishmeret's record: 98 transcripts with a role, no second session; 0 of each above. The case is the first
-  project's alone, and the fix is for every project.
+  project's alone, and the fix is for every project. (I read one transcript folder of four and no pi file; the
+  verifier's #1464 NOTE 1, with all four: 120 transcripts, 0 second sessions; my 30 start rows without a
+  transcript are 25 with all four, mishmeret-architect's pi sessions. The conclusion holds.)
 
 ## Design questions (to mishmeret-architect)
 
@@ -85,21 +87,35 @@ D. #957: the script, project-neutral, from the config: (a) `board.py sessions --
      1864, 1229 and a phone's 412 before it lands. (A - a full corner each - rejected: at 1229 it squeezes every
      corner to its head; C - a block under the corners - its second choice.) The corner is still the session's own,
      keyed by its address, for every reader of a wait; only where it is drawn is the role's corner.
-4. THE STARTS AND STOPS (D, condition 4). `board.py sessions [--since T]`, a READS verb over `session_rows`: every
-   session's start and end, by name (2's `name`), event, time and id, in the record's order, both runners,
-   project-neutral. WHAT IS PUSHED is the reviewer's decision (below).
+   - EVERY READER OF THE CALLER'S CORNER reads it by `own_address` (the verifier's LOW 1, #1464): `corner_reminder`
+     (board.py:230, printed by send, done and wait through `_say_corner`, :1581), land.py's `corner --role` after a
+     landing (mishmeret/land.py:1143), and statusline.py:58's "this role waits for". A second session is told its
+     own corner's age and its own wait, never the role's.
+4. THE STARTS AND STOPS (D, condition 4). `board.py sessions [--since T]`, a READS verb over `session_rows` (an
+   empty session left out): every session's start and end, by name (2's `name`), event, source or reason, time and
+   id, in the record's order, both runners, project-neutral. A START is a start row whose source is startup or
+   resume (not a compaction's, not a /clear's); a STOP, an end row with words (`said` or `last`) - the verifier's
+   MEDIUM 1, #1464. The list shows every row with its source or reason; what is pushed (below) is by that rule.
+   WHAT IS PUSHED is the reviewer's decision.
 
 THE REVIEWER'S DECISION (condition 4). The reviewer's word (#960, relayed): "every session's start and stop by
-name", for each project's operator. The first project's Board: 676 start and end rows in 16 days, about 42 a day
-(124 on 12-16); 109 of them second sessions', about 7 a day. The ways:
-- (a) the read for every session; a Board message to the operator only for a SECOND session's start and end,
-  written by the hook with the row - the architect's recommendation: about 7 a day, the sessions nothing else tells
-  it of. The watch's own starts and finishes are read through `sessions` at the operator's turn.
-- (b) a message to the operator for every start and end: about 42 a day, each a done mark and, for an operator on
+name", for each project's operator. The first project's Board (scratch sr/rates.py; the verifier's sources.py the
+same): 707 session rows, 503 kept by `session_rows`; of those, starts by source 215 compact, 117 startup, 7 resume,
+4 clear; ends by reason 106 clear, 12 other, 12 prompt_input_exit. Real starts 124, real stops 130: 254 in the 17
+days with session rows (12-01 to 12-19), about 15 a day; a second session's 20 + 24 = 44, about 2.6 a day. The ways:
+- (a) the read for every session; a Board message to the operator only for a SECOND session's start and stop,
+  written by the hook with the row - the architect's recommendation: about 2.6 a day, the sessions nothing else
+  tells it of. The watch's own starts and finishes are read through `sessions` at the operator's turn.
+- (b) a message to the operator for every start and stop: about 15 a day, each a done mark and, for an operator on
   call, a start.
 - (c) the read alone; the operator runs it when it chooses.
-(a) narrows the reviewer's word for what is pushed, so it is put to the reviewer: Board #115 (A, B, C as above;
-recommended A).
+(a) narrows the reviewer's word for what is pushed, so it is put to the reviewer: Board #116 (A, B, C as above;
+recommended A). #115 asked first with rates about 2.5 times these (676 rows, 42 a day: compactions and a finish's
+empty sessions counted) and was withdrawn before an answer.
+UNDER (a) OR (b), THE START'S NAME (the verifier's LOW 2): the transcript is written after the SessionStart hooks
+(user entries follow the hook entries on the record), so the address may not be readable at the start. The build
+measures it first (item 2); where it is not, the start's message is written at the session's first
+UserPromptSubmit, naming it then. #116 says so.
 
 Not built: `wait --session ROLE-N` (the architect: a second path no reader of a wait reads); a ring per row (a third
 kind of wake, which would also start roles). Remaining risk, as the architect lists it: a second session that crashes
@@ -108,7 +124,8 @@ writes no end row and tells no waiter - its corner turns amber by age; the addre
 ## Files
 
 - mishmeret/board.py: `_session`, `finished`, `set_status` and the corners by address, the finish's messages to
-  waiters, `sessions`, `quiet`.
+  waiters, `sessions`, `quiet`, `corner_reminder` and `_say_corner`.
+- mishmeret/land.py (`corner --role` after a landing), mishmeret/statusline.py (its wait line): by `own_address`.
 - mishmeret/role_sessions.py: `own_address` under pi. mishmeret/board_hook.py: `name` on the rows; under (a) or
   (b), the operator's message.
 - mishmeret/board_server.py: the second sessions' corners, the stall line - by girsa-ui-steward's look.

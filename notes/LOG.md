@@ -99,6 +99,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       mishmeret-verifier #1461 (the plan's review), Girsa/girsa-ui-steward #7957 (the second sessions' corners' look).
     * girsa-ui-steward's #1462: three layouts mocked; B taken (a line each inside the role's corner), into the plan
       at c1491b1. SENT mishmeret-verifier #1463 (read c1491b1), Girsa/girsa-ui-steward #7958 (B taken).
+    * The verifier's #1464, READY ONCE REVISED at 6e96508: MEDIUM 1 my #115 counted compactions and a finish's
+      empty sessions (42 a day; the real starts and stops 254 in 17 days, about 15, second sessions' 44, 2.6 - my
+      sr/rates.py the same). #115 WITHDRAWN before an answer, asked again as Board #116. LOW 1 the corner's readers
+      by role (corner_reminder, land.py, statusline.py) into the design; LOW 2 the start's name at SessionStart in
+      #116 and the plan; NOTE 1, NIT 1 into the measure. SLIP: a rate given the reviewer from raw rows, unfiltered.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split

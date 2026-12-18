@@ -30,9 +30,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## In flight
 
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
-- Second sessions' request (#953, #955, #957, #980): plan 6e96508 on the architect's #1460
-  (notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). Waits: verifier #1461, girsa-ui-steward Girsa
-  #7957 (the corners' look), the reviewer Board #115 (what is pushed). #988 fixed by the missed ring.
+- Second sessions' request (#953, #955, #957, #980): plan READY ONCE REVISED (#1464), revised (the architect's
+  #1460, girsa-ui-steward's look B; notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). Waits: the
+  reviewer's Board #116 (what is pushed). Build: measure the name at SessionStart first.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
