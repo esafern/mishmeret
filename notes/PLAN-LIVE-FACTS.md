@@ -30,9 +30,10 @@ THE HISTORY (condition 4; scratch hist.py: `git log -p -U0 main` over the state 
 the architect 21; by form: own pin 92, origin main 58, pins 44, pid 33, pin 20, pinned 11, main 5, others 7.
 Read, before the "stopped" form was left out (277 matches in 263 lines): every third match with its context, and every
 match holding a past-tense word (stopped, killed, was, moved from, pinned at, then, before, old) - not all 277 one by
-one. One form was history, "pid 47796 stopped" and "(pid 80602) stopped" (7 lines, two events); the pattern now
-leaves a pid followed by "stopped". "Pinned at 03df5cf (#295)" and "killing pid 47796" state
-a value as now and stay. The first project: 28,573 added lines, 213 matched in 174 commits.
+one. In that sample one form was history, "pid 47796 stopped" and "(pid 80602) stopped" (7 lines, two events); the
+pattern now leaves a pid followed by "stopped". "Pinned at 03df5cf (#295)" and "killing pid 47796" state a value as
+now and stay. The verifier read all 270 hits (#1425) and found five more history forms, still refused (Design 3).
+The first project: 28,573 added lines, 213 matched in 174 commits.
 
 THE COST, read from the same run: the commits it would have refused by day, the last week 12-12 to 12-18: 4, 3, 19,
 16, 17, 12, 13 - 84, about 12 a day, not the design's "about three". One cause is the rewrite: a paragraph rewritten
@@ -62,21 +63,39 @@ from the process listening on the config's `board_port` (`lsof -nP -iTCP:PORT -s
    pid (none when nothing listens). One project to a block; `--json` for a script.
 2. ONE LIST OF PROJECTS, FOUND (condition 1): the status-report skill's discovery whole - trees whose config names a
    `mishmeret_commit`, grouped by git dir, Mishmeret's own trees and `.pins/` left out, each project's config read in
-   its main clone. The search root is the folder holding Mishmeret's checkout as the shim resolves it
-   (project_shim.py:40: `MISHMERET_DIR`, else `~/work/mishmeret`), read through one function both call; never a second
-   `~/work` in shipped code, never the config's `projects`. Named limit: a project with no tree beside the checkout
-   is not found.
+   its main clone. The search root is the folder holding the checkout the running board.py belongs to:
+   `config.main_clone(HERE)`'s parent (the verifier's MEDIUM 1, #1425). board.py runs from a pin, a worktree of the
+   checkout the shim chose (MISHMERET_DIR, else the clone's own main clone: .claude/mishmeret_shim.py:34-46), so the
+   root agrees with the shim; no `~/work` literal anywhere (notes/PLAN-FRESH-CLONE-LOCKOUT.md), never the config's
+   `projects`, nothing added to project_shim. Named limit: a project with no tree beside the checkout is not found.
 3. ONE PATTERN, TWO CALLERS (condition 2), defined once in size_report.py: `live_values(line)` returns each value
-   stated as now - `pin C`, `pins C`, `own pin C`, `pinned C`, `pin is C`, `origin main C`, `main is/at C`, `pid N`;
-   never inside parentheses or after "since the", never `pin move to/past/after C` or a branch `pin-C`, never a pid
-   followed by "stopped", never in a URL. No port and no Board number (the architect's C: a setting with a home).
+   stated as now. It is hist.py's pattern, as measured (the verifier's LOW 1: these words state it, not a looser one):
+   - `pin C`, `pins C`, `pins: C`, `pinned C`, `own pin C`, each with an optional `is`/`at` and `Mishmeret`, not
+     right after "(" or "-" (`(pinned b330abc)`, a branch `pin-e31e0af`) and not after "since the";
+   - `origin main C` and `origin/main C`, with an optional `is`/`at`;
+   - `head is/at C` and `main is/at C`;
+   - `pid N`, inside parentheses too (the Board server's "(pid N, ...)", the case's own kind), unless "stopped"
+     follows within three characters;
+   - nothing inside a URL; no port and no Board number (the architect's C: a setting with a home).
+   C is 7-40 hex characters, N two digits or more. `pin move to C` passes because "move" stands between. Five history
+   forms are refused and named so (the verifier's NOTE 1, from all 270 hits): "LANDED+PINNED C", "LANDED A..B (...);
+   pinned C", "pushed: origin main A..B", "main ahead: the own pin C", "through the hold fix (C) and own pin C". The
+   refusal's advice fits each (the value goes in the log); each is a test case.
    - The row: size_report lists each standing one, `LIVE VALUE notes/STATE-x.md:N: pin f7c1d49`, in every project; a
      report.
    - The refusal: Mishmeret's own lane check calls it on the ADDED lines of the files `sizes.state_files` names, on
      every commit, notes included (land.py runs the lane check on both; a notes commit runs no test - the architect's
      B, three precedents). Its text (condition 3): "LIVE VALUE in notes/STATE-x.md, line N: `pin f7c1d49` - the
      value goes in the log with its time; the state names the read: `board.py facts`".
-   - `.claude/lane_check.py` is the operator's: the call goes as a REQUEST with its text, at the landing.
+   - `.claude/lane_check.py` is the operator's: the call goes as a REQUEST with its text, at the landing. The lane
+     check runs from the committing tree, so it imports that tree's mishmeret/size_report.py (which reads the config
+     at import: 0.020 s from a checkout's top, the verifier's NOTE 2); the REQUEST says so. An import or config error
+     fails the check with its line, never passes it.
+   - Its test (the verifier's LOW 2), in tests/test_own_project.py beside the lane check's `staged` fixture: a live
+     value on a staged state line refused; a history form, a URL's port and the same value in another file passed;
+     an import error failing. It fails until the call exists, so the operator's commit carries it with the call: I
+     write both and run them on a copy of main after my landing (the test green with the call, RED with the call
+     taken out through mutate.py), and the REQUEST carries the call, the test and the row.
 4. THE SKILLS: the shipped `mishmeret/skills/mishmeret-status-report/SKILL.md` (mine) calls `board.py facts`;
    Mishmeret's `.claude/skills/status-report/SKILL.md` (the inline `pin(tree)`) is the operator's: the same REQUEST.
 5. TODAY'S LINES (condition 5): at the landing each role is sent its own lines by file and line, one message each. No
@@ -104,11 +123,20 @@ Asked as Board #114.
 - tests/test_board.py: the read on placeholder trees (git repos in tmp_path, `MISHMERET_DIR` set there, a stub `lsof`
   on PATH as tests/conftest.py's stubs are): each field; `.pins/` left out; the main clone's config, not the first
   tree's; a Board not running; a tree pinning nothing left out.
-- tests/test_reports.py: `live_values()` on each form above and each form it leaves; the row.
+- tests/test_reports.py: `live_values()` on each form above, each form it leaves and the five history forms; the row.
 - notes/live-facts/mutations.json and the mutation drill's manifest (`--because "Board #80 A"`).
+- notes/live-facts/facts_proto.py: the prototype read, kept beside hist.py (the verifier's NOTE 3).
 - README.md and docs/REFERENCE.md: the read and the check.
 - notes/STATE-mishmeret-builder.md: my line rewritten (done, 0ba9c96).
-- At the landing, to the operator (REQUEST): the lane check's call and the Mishmeret skill's line, each with its text.
+- At the landing, to the operator (REQUEST): the lane check's call, its test in tests/test_own_project.py and its
+  mutation row, and the Mishmeret skill's line, each with its text; the refusal word by Board #114.
+
+## The review
+
+mishmeret-verifier's #1425 (notes/reviews/live-facts-2026-12-18.md): READY ONCE REVISED at 4ca4ce3, the revision read
+at the build's check. Taken: MEDIUM 1 (Design 2, main_clone), LOW 1 (Design 3 states hist.py's rule), LOW 2 (the
+lane check's test and row, in the REQUEST), NOTE 1 (the five history forms as tests), NOTE 2 (the REQUEST names the
+import), NOTE 3 (the prototype kept).
 
 ## Not in this piece
 
