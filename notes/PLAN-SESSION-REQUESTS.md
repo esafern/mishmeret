@@ -57,6 +57,53 @@ D. #957: the script, project-neutral, from the config: (a) `board.py sessions --
    tests/test_pi_role.py:283), printing each by name - the end of the
    background task wakes the operator, which runs it again; (b) the watch rings the operator at each start and end.
 
+## The design (mishmeret-architect's #1460, notes/design/session-requests-2026-12-19.md, main 7121683; taken whole)
+
+1. THE CALLER'S OWN SESSION (A, condition 1). `_session()` (board.py:384) and `role_sessions.own_address` take the
+   caller's session from either runner - `CLAUDE_CODE_SESSION_ID`, or `PI_SESSION_ID` and pi's session file by it
+   (`role_usage._pi_file`). `finished` posts that session; `session_of_role` only where neither is set. Tests: a
+   second session's finish under each runner keeps its own id, and the role's own corner is untouched.
+2. ROWS NAME THE SESSION (B, condition 2). board_hook's start and end rows gain `name`, the session's address by
+   `own_address` / `address_of` (the one reader). Unreadable - THE BUILD MEASURES whether `agent-name` is in the
+   transcript at SessionStart and SessionEnd, under each runner - the row says `"name": null`, never the role's.
+3. A SECOND SESSION'S OWN CORNER (C, condition 3; session-addresses' condition 4, left by the first piece).
+   - `board.py status` from a second session writes its corner, keyed by its address; the role's corner is not
+     touched. `--waiting-for` takes an address (ROLE-N), checked by the one reader as `send --for` is.
+   - The page's stall line, `quiet` and the night run's `waiting-for` read the second session's corner as any other.
+   - Its corner is drawn while it runs or has an open message; after its finish, with nothing open, it is not drawn
+     (its rows stay; Finished sessions lists it). Its finish shows there, never on the role's corner.
+   - ITS FINISH TELLS ITS WAITERS: the `finished` of a second session writes a Board message to each address whose
+     corner waits on it ("ROLE-N has finished: <its summary's first line>; your wait on it is over"); the watch rings
+     or starts the waiter by its own rules. A first session's finish: unchanged.
+   - The page's layout of the new corners is girsa-ui-steward's: asked before the build.
+4. THE STARTS AND STOPS (D, condition 4). `board.py sessions [--since T]`, a READS verb over `session_rows`: every
+   session's start and end, by name (2's `name`), event, time and id, in the record's order, both runners,
+   project-neutral. WHAT IS PUSHED is the reviewer's decision (below).
+
+THE REVIEWER'S DECISION (condition 4). The reviewer's word (#960, relayed): "every session's start and stop by
+name", for each project's operator. The first project's Board: 676 start and end rows in 16 days, about 42 a day
+(124 on 12-16); 109 of them second sessions', about 7 a day. The ways:
+- (a) the read for every session; a Board message to the operator only for a SECOND session's start and end,
+  written by the hook with the row - the architect's recommendation: about 7 a day, the sessions nothing else tells
+  it of. The watch's own starts and finishes are read through `sessions` at the operator's turn.
+- (b) a message to the operator for every start and end: about 42 a day, each a done mark and, for an operator on
+  call, a start.
+- (c) the read alone; the operator runs it when it chooses.
+(a) narrows the reviewer's word for what is pushed, so it is put to the reviewer: Board #115 (A, B, C as above;
+recommended A).
+
+Not built: `wait --session ROLE-N` (the architect: a second path no reader of a wait reads); a ring per row (a third
+kind of wake, which would also start roles). Remaining risk, as the architect lists it: a second session that crashes
+writes no end row and tells no waiter - its corner turns amber by age; the address at a pi SessionStart, unmeasured.
+
 ## Files
 
-To be named with the design.
+- mishmeret/board.py: `_session`, `finished`, `set_status` and the corners by address, the finish's messages to
+  waiters, `sessions`, `quiet`.
+- mishmeret/role_sessions.py: `own_address` under pi. mishmeret/board_hook.py: `name` on the rows; under (a) or
+  (b), the operator's message.
+- mishmeret/board_server.py: the second sessions' corners, the stall line - by girsa-ui-steward's look.
+- Tests: tests/test_board.py, tests/test_board_hook.py, tests/test_pi_role.py, the page's test; each rule RED with
+  it taken out (notes/session-requests/mutations.json, the drill's manifest, `--because "Board #80 A"`).
+- docs/REFERENCE.md (A SECOND SESSION: a corner of its own, its finish), README.md; the finish command's line on
+  telling waiters (Mishmeret's .claude/commands/finish.md is the operator's: a REQUEST at the landing).
