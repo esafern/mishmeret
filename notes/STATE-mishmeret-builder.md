@@ -24,7 +24,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 - Rule reach 7, each miss a row (#1209): BUILT, final 17ba558 on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md; 58
   rows RED). Its check asked of the verifier (#1397, final moved #1402, #1405). girsa-ui-steward's #1399 done (the
-  corner grows; Girsa's #7954); the architect's #1400 conditions 4-5 done (#1404: the core's heads). At the
+  corner grows); its #1403: nothing more from the look; the architect's #1400 conditions 4-5 done (#1404: the core's heads). At the
   landing: the briefs' `board.py miss` line, a REQUEST to the operator. Offered: older tests' importorskip (M77).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
