@@ -55,7 +55,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## The scratch
 
 - The scratchpad: the records' extracts (cmds-*.jsonl); p103/, p104/ (rule 45), pcore/ (the brief core's
-  mutation runs, mut.sh), miss/ (7's mut.sh, shots.py and its shots). Rule 45 for a piece adding a rule runs its worktree's guard-measure (p104/gm).
+  mutation runs, mut.sh), miss/ (7's mut.sh, shots.py and its shots). Rule 45 for a piece adding a rule runs its
+  worktree's guard-measure (p104/gm).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
