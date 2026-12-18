@@ -20,6 +20,24 @@ the operator in the main tree; 21 cases):
 - Scratch writes stay let through: `echo x > /scratch/x.txt`, `cp FILE /scratch/...`, `git diff > /scratch/d.patch`,
   Python's write under a name bound to a scratch folder.
 
-STEP 2, THE CASE ON THE RECORD (extract.py over both projects' transcripts, then the count of each form): not run.
-The first project's record is about 239,000 commands, which the design's own count stopped at its 50-minute limit:
-a heavy job, run after the CPU check or the operator's word.
+STEP 2, THE CASE ON THE RECORD. Mishmeret's: extract.py over its Claude Code folders (main, builder, verifier) and
+its pi folder, 149 transcripts, 36,229 distinct commands. Counted by the architect's tracked.py
+(notes/design/scripts-2026-12-16.md, run unchanged with main's guard at 325fd6b; tracked = `git ls-files` now):
+
+- (i) A tracked file replaced or appended by a redirect, `tee` or `cp`: 98 commands (the design's count, 72, two days
+  older) - the builder 89, the operator 4, the verifier 3, no role 2. Each of the 98 sorted by its form:
+  - 41 heredoc writes, `cat >> notes/PLAN-X.md <<'EOF'`: refused already by #104's [heredoc-write].
+  - 33 `cp` of a text file from scratch: plans, patch and probe scripts, mutation files. The way around is the rule:
+    the Write tool.
+  - 19 generated files, each a command's output kept in the tree: mutation files written by inline Python
+    (`python3 -I - > notes/help/mutations.json`, 5 files), a script's output kept in notes (`count.py > count.out`,
+    `roles.py > roles.out`), a kept diff (`notes/known-gaps/held-9-10-15.diff`), `cat > mutations.json` from a pipe,
+    and a mutation script written by the shell. Condition 4's writers: each runs as a script file that opens its own
+    output (the rule does not read a script file's body), or writes to scratch for the Write tool.
+  - 5 binaries by `cp`: `docs/board.png` (the operator, 4) and `mishmeret/favicon.png` (the builder). The file tools
+    cannot write an image: the rule must let a binary's copy through, or name another way.
+- (ii) Inline Python writing by a name the in-place rule cannot read, in a project tree: 77 (the design's 57) - the
+  builder 41, the verifier 34, the operator 2. Not yet sorted into rewrites of tracked files and writes to scratch.
+
+The first project's record, about 239,000 commands, is not counted yet: the design's own count stopped at its
+50-minute limit. A heavy job, run after the CPU check or the operator's word.
