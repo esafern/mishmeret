@@ -39,6 +39,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       lines (a notes commit runs no test); C ports out. Condition 4 measured (notes/live-facts/hist.py): 256 of
       7,210 added lines, 183 commits; about 12 refused commits a day the last week, not the design's three. Plan
       4ca4ce3; review asked of the verifier (#1420); the count told the architect (#1421).
+    * mishmeret-architect's #1422: my count stands (its three a day averaged over calendar days); 48 of 84 commits
+      re-add standing values, so about 9 refusals once, then about 5 a day. Refuse or warn asked of the reviewer,
+      Board #114 (A refuse, recommended); plan be481d1; the verifier told (#1424).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
