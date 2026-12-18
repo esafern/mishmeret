@@ -167,3 +167,9 @@ The round's verdict: READY TO LAND at 50afe78a5f880c85397c2f4062710cf9e8028aa8, 
 that does not come back. Net code lines, the piece at the round (`git diff --numstat 325fd6b 50afe78`): mishmeret/
 +163 -57 (role_guard.py +158 -55, config.py +5 -2), tests +110 -7; the round alone, role_guard.py +9 -4, tests +12
 -2. R5: the round adds no helper; the marking is inside `_py_write_starts`, read by `_py_values`.
+
+LOW 2's fix (#1455), at 6f061059f1367c9c045810bbf78937e63ffa482b: `git diff 50afe78 6f06105` touches the builder's
+log and state and notes/a12-gaps/mutations.json alone, a7 equal to a7r.json, the row measured RED above; mishmeret/,
+tests/, .claude/, docs/ and README.md unchanged, role_guard.py `cmp`-equal to 50afe78's; every row of both files
+found once. land.py takes the .json row for code, so the head took its own word: READY TO LAND (#1456), the round's
+runs standing for it, nothing re-run.

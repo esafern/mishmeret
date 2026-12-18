@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V343.** 2026-12-19 - #1455, LOW 2's fix at 6f061059f1367c9c045810bbf78937e63ffa482b: READY TO LAND (#1456,
+  typed; copy #1457). a7's row alone (equal to my measured a7r.json) and the builder's notes; code and tests equal
+  to 50afe78's; every row found once. land.py had refused the landing on 50afe78's verdict (the .json counts as code).
+
 - **V342.** 2026-12-19 - #1451, rule reach 1b's round on #1448 at 50afe78a5f880c85397c2f4062710cf9e8028aa8: READY
   TO LAND (#1452, typed; copies #1453, #1454); the review's "The round (#1451)". NOTE 1 fixed (forms.py, case.py):
   a loop's, +='s, an unpacking's store reads its name's assignments as readable starts; a parameter stays whole.
