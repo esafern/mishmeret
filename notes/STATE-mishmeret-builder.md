@@ -27,8 +27,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 1b (Board #95 A): built 71995d6, plan as built 5384a19 (notes/PLAN-TRACKED-WRITES.md,
-  `builder-rule-reach-1b`); check asked (#1445). At landing: the key goes in WITH the pin move (R50).
+- Rule reach 1b (Board #95 A): READY TO LAND (#1448); round 50afe78 back to the verifier (#1451)
+  (notes/PLAN-TRACKED-WRITES.md, `builder-rule-reach-1b`). Landing: the key goes in WITH the pin move (R50). Open:
+  a12-gaps' a2 GREEN (A12's).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
@@ -37,9 +38,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. Rule reach 1b (its
-   own plan to the architect and verifier; 4 after a month of 7's rows); the second sessions; the action
-   journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
+0. 1b's landing (4 after a month of 7's rows); the second sessions; the action journal's PLAN (#445, #948).
+   Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,

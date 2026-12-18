@@ -74,6 +74,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       shell line set its variables in the first background group only; five sides ran on empty paths - wrote nothing.
     * Plan as built 5384a19. The check asked (#1445); the architect told of condition 5's result (#1446). Its #1447:
       read the same way, the gate stays; the pin notice to girsa-operator names the 858 (it read none of the rows).
+    * The verifier's #1448, READY TO LAND at 5384a19 (LOW 1, NOTES 1-3, NIT 1). The round at 50afe78: NOTE 1 fixed
+      (a name also stored by a loop, += or unpacking: readable starts alone); my first fix marked parameters too and
+      let 35 real rewrites through - caught by rule 45, unmarked, pinned (t26). Rule 45 final: Mishmeret unchanged;
+      the first project 843 (858 less 15 loop/+= shapes), 0 let through. Suite 449; 29 rows RED. NOTE 3 (a2) probed,
+      left open; the plan's text for LOW 1, NOTE 2, NIT 1. Back to the verifier once (#1451).
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
