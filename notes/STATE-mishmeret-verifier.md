@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V343 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V344 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -22,16 +22,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 00. FIRST, by patch-id when it lands: the own pin move to e31e0af, READY TO LAND at 74cde7b (V331, #1391, the
-   operator's). Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, the
-   builder's REQUEST to the operator - checked when its commit is on main. The brief core's step 1 LANDED as
+   operator's). Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, by
+   the builder's REQUEST, checked on main. The brief core's step 1 LANDED as
    checked (V333, b7bf13a). Step 2's plan read once when it comes; its R64 parts (#1395's REQUESTS 1-3, the
    operator's) checked at the own pin move to a head with step 2.
 0a. Rule reach 2 LANDED as checked (V340: 5583f9e..323edc3, NIT 1 at 870ea23). Owed (R64): the builder's REQUEST
-   #1433 to the operator (the lane check's call, test and row, a patch at e519836 - its own piece, checked when it
-   lands; the skill's line; Board #114's word) and condition 5's messages.
-0d. Rule reach 1b READY TO LAND at 6f06105 (V343, #1456; the round V342): confirm its landing by patch-id. Owed
-   (R64): the config key with the own pin move past 71995d6, R50 rehearsed there (LOW 1).
-   Probes: `.night/verifier-keep/tw/`.
+   #1433 to the operator (the lane check's call, test and row, e519836's patch, its own piece; the skill's line;
+   #114's word) and condition 5's messages.
+0d. Rule reach 1b READY TO LAND at 6f06105 (V343, #1456): confirm its landing by patch-id. Owed (R64): the config
+   key with the own pin move past 71995d6, R50 there. Probes: `.night/verifier-keep/tw/`.
+0e. The second-sessions plan READY ONCE REVISED at 6e96508 (V344, #1464): its revision read at the build's check
+   (MEDIUM 1, LOW 1-2). Probes: `.night/verifier-keep/sr/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
    (#1389, item 1). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -47,7 +48,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V343 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V344 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 

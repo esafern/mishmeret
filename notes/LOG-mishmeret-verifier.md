@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V344.** 2026-12-19 - #1461, the second-sessions request's plan at 6e96508: READY ONCE REVISED (#1464, typed;
+  copies #1465, #1466); notes/reviews/session-requests-2026-12-19.md. The case run (wait953.py: girsa-verifier-4
+  idle 05:49Z-08:26Z after girsa-builder-4's 04:57Z finish); the measure re-run, equal. MEDIUM 1: #115's rates count
+  compactions and a finish's empty sessions - measured 254 and 44 (about 16 and 2.8 a day), not 676 and 109. LOW 1
+  (corner_reminder, statusline.py by role), LOW 2 (#115's A on condition 2's unmeasured read), NOTE 1, NIT 1.
+
 - **V343.** 2026-12-19 - #1455, LOW 2's fix at 6f061059f1367c9c045810bbf78937e63ffa482b: READY TO LAND (#1456,
   typed; copy #1457). a7's row alone (equal to my measured a7r.json) and the builder's notes; code and tests equal
   to 50afe78's; every row found once. land.py had refused the landing on 50afe78's verdict (the .json counts as code).
