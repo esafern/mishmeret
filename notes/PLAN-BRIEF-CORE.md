@@ -51,10 +51,10 @@ role reads.
    `.claude/briefs/LESSONS.md`, then the headings: what the project is, its checks, its tags, what is off limits. The
    path is the config's `start_reads.briefs` glob, its `*` the role's name less the part the glob's own text before
    `*` already holds (NIT 2: `notes/BRIEF-mishmeret-*.md` and `mishmeret-builder` give
-   `notes/BRIEF-mishmeret-builder.md`, not a doubled prefix). THE start_reads PART (MEDIUM 3): setup_project.py writes it in a config it writes,
-   `{"briefs": "notes/BRIEF-*.md", "logs": []}`; for a kept config without it, it prints the part to paste and "then
-   run this again", as it does the sessions part (setup_project.py:199), and says the templates, `--core` and `--brief`
-   wait on it.
+   `notes/BRIEF-mishmeret-builder.md`, not a doubled prefix). THE start_reads PART (MEDIUM 3): setup_project.py
+   writes it in a config it writes, `{"briefs": "notes/BRIEF-*.md", "logs": []}`; for a kept config without it, it
+   prints the part to paste and "then run this again", as it does the sessions part (setup_project.py:199), and says
+   the templates, `--core` and `--brief` wait on it.
 5. THE COPY CHECK (design item 6). start_reading_report.py's report gains, per brief with a START READS line:
    - a FAULT when the line does not name `.claude/briefs/core.md` while the core is linked (`.claude/briefs/core.md`
      resolves); with no core linked, one line said ("the shared core is not linked - <why>"), never a fault, so a
