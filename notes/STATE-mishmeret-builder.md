@@ -22,9 +22,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- Rule reach 7, each miss a row (#1209): plan 06de41a on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md), revised on
-  the verifier's #1269 (READY ONCE REVISED), the architect's #1261/#1272, girsa-ui-steward's #1259 (one corner item;
-  the head wraps - it reads the built page before landing). READY ONCE REVISED (#1316): build in its turn.
+- Rule reach 7, each miss a row (#1209): BUILT at 912eaa8 on `builder-miss-rows` (notes/PLAN-MISS-ROWS.md, "## The
+  build"; 50 mutation rows RED). Its check asked of the verifier (#1397; architect copied #1398); the built page of
+  girsa-ui-steward (Girsa's #7953: at 1229 a wrapped head hides the corner's NEXT row). At the landing: the briefs'
+  `board.py miss` line, a REQUEST to the operator. Offered: the older browser tests' importorskip (M77).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions (#840): own corner (cond. 4); #953 a wait on ROLE-N; #955 rows naming ROLE-N; #957 start and
   stop told; #980 a second session's finished takes the corner (test first); #988 a --for message not rung.
@@ -33,7 +34,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. Rule reach 7 (READY ONCE REVISED: rebase, then build), 2, 1b (each its
+0. Rule reach 7 (built: its check, its round, its landing), 2, 1b (each its
    own plan to the architect and verifier; 4 after a month of 7's rows); the second sessions; the action
    journal's PLAN (#445, #948). Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
@@ -54,7 +55,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## The scratch
 
 - The scratchpad: the records' extracts (cmds-*.jsonl); p103/, p104/ (rule 45), pcore/ (the brief core's
-  mutation runs, mut.sh). Rule 45 for a piece adding a rule runs its worktree's guard-measure (p104/gm).
+  mutation runs, mut.sh), miss/ (7's mut.sh, shots.py and its shots). Rule 45 for a piece adding a rule runs its worktree's guard-measure (p104/gm).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open

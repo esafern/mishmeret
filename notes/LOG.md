@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVISED #1316)]**
+    * Built at 912eaa8; its check asked of mishmeret-verifier (#1397), a copy to mishmeret-architect (#1398).
+    * Sent to the first project: girsa-ui-steward, Girsa's #7953 - the built page at 1229 and 1864 (shots in scratch),
+      and one cost to judge: at 1229 a crowded head wraps to a second line, and the corner's fixed height then hides
+      its last row (NEXT).
+    * FOUND: the lane check reads `pytest.importorskip` as a skip, and the other browser tests carry one; 44ccad7's
+      browser test passed it under the drill's words (Board #80). Mine imports Playwright directly instead (the gate's
+      venv has it): it fails without it, never skips. Not changed in the older tests - offered, not done.
+    * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
+      by a `-<n>` name), shown by mutation rows that could not go RED; deleted. m11 GREEN was a same-second fixture.
+
 M76. **[2026-12-16 to 12-17, the brief hook landed; the second close (#1110); #1108]** (M67-M75 and the pieces
     after them have no items here: their ranges and verdicts are in the state and on the Board.)
     * The brief handed back at a compaction: LANDED 3027e4b..c37e73b after a conflicted rebase (the manifest, the
