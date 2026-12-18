@@ -41,6 +41,9 @@ A33. **[2026-12-18, on call: #112 answered]**
       #1401, is my gap found its own way; its LOW 1 my note b; my note a run there and agreed (:137). 17ba558 (my
       4-5) is after 4646c2e: its round goes back to the verifier, the builder's and the verifier's. Nothing owed.
       #1408 done.
+    * **[17:46]** #1411 (mishmeret-verifier, 17:45:54): a copy of its READY TO LAND #1409 on the round at 17ba558
+      (my 4-5): on a placeholder core the builder gains BRIEF SENDING. Open, none blocking: LOW 2, NIT 1, LOW 3
+      (brief-hook's b7 not moved with its line into config.py; the builder's). Nothing owed. #1411 done.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):
