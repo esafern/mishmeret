@@ -35,8 +35,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1523): the guard gaps by reach - #1489's four (guard-reach-2026-12-19.md) and
-   dangerous-open (guard-open-2026-12-02.md), their order the reviewer's; the #item-N links (board.py:1819, the
+0. The reviewer's order (#1523): the guard gaps by reach, five pieces (#1489, #1525; guard-reach-2026-12-19.md,
+   guard-open-2026-12-02.md), their order Board #122; the #item-N links (board.py:1819, the
    page follows #qa-N alone); the local config file (#100 A, #1486, #1491). The guard child's silent exit 2
    (Girsa #1505). The action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.

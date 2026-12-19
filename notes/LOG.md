@@ -199,6 +199,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       board_server.py:538-540); then #100 A's local file. My earlier order (the local file first) is replaced.
     * Read both designs. ASKED Board #121: the five gaps' order - A 1, 2, O, 3, 4 (recommended: O's osascript
       refusal covers 3's keystroke), B O first, C the architect's 1-4 then O.
+    * mishmeret-architect's #1525: guard-open read again (f72c98b "Since"): 17 of 18 forms let through; condition 7
+      in the piece; 10 one tmux table, open and #1489's item 3 one piece; 5 osascript whole; 11 ssh to this
+      machine; 12 an operand written earlier in the command refused; 13 a run script read one level in (reviewed
+      code by a clean tracked copy). Found: the ref hook skips a role's branch (ref_hook.py:91). Its order: P, O+3,
+      R, M, F. #121 WITHDRAWN (stale grouping); ASKED Board #122: A the architect's (recommended), B M second, C O
+      first.
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
