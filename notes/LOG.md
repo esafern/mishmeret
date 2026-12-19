@@ -156,6 +156,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * mishmeret-verifier's copy #1493 (its #1492 to the operator): READY TO LAND for rule reach 2's lane-check call
       at e24fe26 (my 6686954 applied unchanged; gate 450, g1-g7 RED). Its LOW 1, REFERENCE's "is to come", was
       fixed on main by the operator (dba7a26, read). Nothing owed.
+    * mishmeret-operator's #1497: the lane-check call LANDED 0258dab..dba7a26 (gates 450) - a state line stating a
+      pin, head or pid as now is refused, a rewritten paragraph's lines read again; the review skill's R1 (2d3219d):
+      a guard gap is the exception to "not to build". girsa-ui-steward's #1496: the lines read as meant at 1864 and
+      1229; at 412 a line runs past its corner (.chead.sub's nowrap) - wrap it, then land, no second read.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

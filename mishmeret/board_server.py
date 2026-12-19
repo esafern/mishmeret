@@ -97,7 +97,7 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
 /* A SECOND SESSION'S LINE (girsa-ui-steward's B, #1462): the head's look, one line, a hairline under the lines */
 .subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);padding-bottom:5px}
-.chead.sub{flex-wrap:nowrap;font-size:12.5px}.chead.sub .rname{font-weight:500}
+.chead.sub{font-size:12.5px}.chead.sub .rname{font-weight:500}
 #cornerless>.subs{align-items:stretch;gap:3px;border:0;padding:3px 0 0}
 .rname{flex:none;white-space:nowrap;font-weight:600;color:var(--role)}.age{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 /* AN OLD CORNER READS AS OLD (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6): over OLD_CORNER_H hours, its age

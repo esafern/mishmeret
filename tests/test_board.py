@@ -1060,8 +1060,10 @@ def test_a_second_sessions_line_sits_in_its_roles_corner_while_it_runs_or_has_a_
     spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
     bs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bs)
+    import datetime
     b, now = bs.board, bs.board._now
-    monkeypatch.setattr(b, "_now", lambda: "2020-01-01T00:00:00+00:00")
+    then = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).isoformat(timespec="seconds")
+    monkeypatch.setattr(b, "_now", lambda: then)        # old: past the stall's hour and the age's two
     b.set_status("ex-verifier", state="waiting-agent", waiting_for="ex-builder-3", now="placeholder check",
                  address="ex-verifier-4")
     monkeypatch.setattr(b, "_now", now)
@@ -1132,6 +1134,13 @@ def test_a_second_sessions_line_sits_in_its_roles_corner_while_it_runs_or_has_a_
             listed = page.evaluate("[...document.querySelectorAll('#qlist .msg .ans')].map(a => a.textContent)")
             assert listed == ["placeholder for the fifth"], listed
             assert page.inner_text("#qtitle") == "Open messages to ex-builder-5 (1)"
+            page.set_viewport_size({"width": 412, "height": 915})       # a phone (girsa-ui-steward's #1496)
+            page.wait_for_timeout(100)
+            past = page.evaluate("""() => [...document.querySelectorAll('#roles .chead.sub')].flatMap(l => {
+                const edge = l.closest('.corner').getBoundingClientRect().right;
+                return [...l.children].filter(x => x.getBoundingClientRect().right > edge + 0.5)
+                  .map(x => l.querySelector('.rname').textContent + ' ' + x.className); })""")
+            assert past == [], f"past the corner's edge at 412: {past}"
             browser.close()
     finally:
         server.shutdown()

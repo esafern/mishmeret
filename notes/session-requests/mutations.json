@@ -47,5 +47,6 @@
   ["s46 its pill keyed by its address", "openPill(s.unacted || [], s.name)", "openPill(s.unacted || [])", "mishmeret/board_server.py"],
   ["s47 its messages listed on a click", "(cornerOf(showMsgs) || {}).unacted", "(data.roles[showMsgs] || {}).unacted", "mishmeret/board_server.py"],
   ["s48 Just finished on hover", "s.done && \"Just finished: \" + s.done, ", "", "mishmeret/board_server.py"],
-  ["s49 the hairline", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;", "mishmeret/board_server.py"]
+  ["s49 the hairline", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;", "mishmeret/board_server.py"],
+  ["s50 a line wraps on a phone", ".chead.sub{font-size:12.5px}", ".chead.sub{flex-wrap:nowrap;font-size:12.5px}", "mishmeret/board_server.py"]
 ]
