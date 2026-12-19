@@ -24,6 +24,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer: "status report what is on plan for this week?" - Board Q&A #7. Budget: 85% at 12-18 16:07.
 - Done, copies: #1393, #1407, #1410, #1415, #1426, #1430, #1438, #1466, #1470, #1473. The briefs' Write line in all
   four (#1388 item 1; the architect's wording). #1388 item 2 was done before, c370ac2.
+- #1387, #1432 done (the recount in the state; the live values out of it). #1474, #1475: the lane-call patch
+  refreshed at 6686954. Applied unchanged in ~/work/mishmeret-operator-lane (apply --check rc 0); test_own_project
+  and test_mutation_drill 14 passed; size_report.py: no LIVE VALUE in the four states. e24fe26, to the verifier
+  #1479, with two costs: builder-job-slots, -tmux-servers, -no-tmux, -audit-b lack 870ea23 (merge-base) and fail
+  every commit until rebased; the advice names `board.py facts`, not in e31e0af. #1433, #1474, #1475, #1453, #1457
+  done (the last two repeat #1449).
+- Fetched: origin/main 499cb0d, main dc55044, 199 commits, 17 touching code. Scan on dc55044: lane check PASS 109
+  paths; the first project's secret names (a scratch script reading its config, counts only): 1 name, 0 lines.
+  Asked: Board #117 (the push, A) and #118 (the own pin to d4233f7 with 1b's key: A now, B after second sessions, C
+  with step 2; recommended A).
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
