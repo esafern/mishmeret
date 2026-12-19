@@ -164,6 +164,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       stopped. REBASED onto main 71e1791: the drill's manifest conflicted (main's lane-check entry at the same
       place), both kept whole, check-conflict accepted by hand; head b0b18cb: 456 passed, 50 of 50 RED; my state
       has no live value by main's pattern. SENT mishmeret-verifier #1501, the check at b0b18cb.
+    * mishmeret-operator's #1502: the own pin moved to d4233f7 with 1b's guard.tracked_writes (Board #118 A; main
+      ..d0125f2; rule 45 on today's record 1,272 newly refused, 6 let through). Now refused here: [heredoc-write],
+      [tracked-write], [in-place], a guard check past 12 s. `board.py facts`, `miss`, `misses` to use. My worktree's
+      pin moves when my branch takes main: not now, the verifier's check is on b0b18cb; at the landing.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
