@@ -142,3 +142,14 @@ writes no end row and tells no waiter - its corner turns amber by age; the addre
   it taken out (notes/session-requests/mutations.json, the drill's manifest, `--because "Board #80 A"`).
 - docs/REFERENCE.md (A SECOND SESSION: a corner of its own, its finish), README.md; the finish command's line on
   telling waiters (Mishmeret's .claude/commands/finish.md is the operator's: a REQUEST at the landing).
+
+AS BUILT (5e84b66..560f891), where it differs from the list above:
+- land.py is unchanged: its reminder after a landing runs `board.py corner --role`, whose `_say_corner` reads the
+  caller's own address (`_address_of_caller`), in the landing session's environment.
+- `own_address` under pi is not built: pi's sessions carry no ROLE-N name (their presence rows name the role alone,
+  and no second pi session runs), so the role, which it returns today, is every pi session's address. `_session()`
+  takes `PI_SESSION_ID` (design 1), so a pi role's finish keeps its own id.
+- The tests are all in tests/test_board.py (the hook run as a process there); the page's test at 1229x673.
+- Two things the page needed beyond the look: `Live` keeps a running ROLE-N row (the session list's name, as the
+  night run's `role_info` reads it; not measured with a second session running), and the role's own pill counts its
+  own messages alone, a second session's being on its line.

@@ -31,8 +31,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
 - Second sessions' request (#953, #955, #957, #980): plan READY ONCE REVISED (#1464), revised (the architect's
-  #1460, girsa-ui-steward's look B; notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). Waits: the
-  reviewer's #116 A. Built ..3164f4b: 1, 2, 4, 3's data, the push. Next: 3's page (B), the docs.
+  #1460, girsa-ui-steward's look B; notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). BUILT ..560f891
+  (49 rows RED). Out: the look's read (Girsa #7963, scratch server :8492 up), the verifier's check.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 

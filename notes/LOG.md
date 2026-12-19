@@ -136,6 +136,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       printed by land.py gate). Next after the second sessions, planned first, the plan to the verifier.
     * The reviewer answered Board #119 A (18:11): the guard gaps read again by reach after the second sessions.
       Its turn against #1486's local file not set; taken after it unless the reviewer says otherwise.
+    * BUILT design 3's page at d49f66d (girsa-ui-steward's B): a second session's line inside its role's corner
+      while it runs or has a message open; the cornerless line; quiet and the stall line read it; the role's pill
+      its own messages alone. s35-s49 RED (49 of 49). A new importorskip was refused by the lane check: the test
+      imports Playwright, Mishmeret's own venv's. Docs c4b739c; the drill's manifest 560f891 (#80 A). SENT
+      Girsa/girsa-ui-steward #7963: the look's read at 1864, 1229, 412, on a scratch Board served at :8492.
+      The plan's AS BUILT: land.py unchanged (its corner reminder reads the caller's address already); own_address
+      under pi not built (a pi session has no ROLE-N name).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
