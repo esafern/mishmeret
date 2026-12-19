@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V357.** 2026-12-19 - #1517 (READY TO LAND at 94b64ed, typed, to the operator) and #1518 (its copy to the builder)
+  sent for V356. #1521: the own pin move to 6245240 LANDED as checked, fcc679f..4e13d04: 6f6d3d3's patch-id 460de3d6
+  equals 94b64ed's; LOW 1 fixed at 4e13d04, finish.md alone, its step 6 now "tells each corner whose wait names it
+  (`--waiting-for ROLE-N`); a session that waits on it any other way is still told by hand" - true by `tell_waiters`
+  (board.py:665). The second-sessions piece is done: every part of its plan is on main (R64).
+
 - **V356.** 2026-12-19 - The second-sessions request LANDED as checked: 94a14999..6245240c; `git diff 07cf3e4
   af7d276` over its files is empty. Condition 1a (#1514) on main at 2be4391: REFERENCE and AS BUILT give the
   architect's reason; the presence file is removed at a pi session's end (pi_guard.ts:258, read). #1516, the

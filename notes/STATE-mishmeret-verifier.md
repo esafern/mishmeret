@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V356 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V357 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,10 +21,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. FIRST, by patch-id when it lands: the own pin move to 6245240 with finish.md's and the briefs' lines, READY TO
-   LAND at 94b64ed (V356, #1516, the operator's). Then LOW 1's fix of finish.md's line, a doc commit, read on main.
-   The second-sessions piece LANDED as checked (V356): done once these are on main. Probes:
-   `.night/verifier-keep/pin6/`, sr/ and its build/.
+00. The own pin move to 6245240 and the second-sessions piece LANDED as checked, every part on main (V356-V357).
+   Probes: `.night/verifier-keep/pin6/`, sr/ and its build/.
 0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, by the builder's
    REQUEST, checked on main. The brief core's step 1 LANDED as checked (V333, b7bf13a). Step 2's plan read once
    when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's) checked at the own pin move with step 2.
@@ -42,7 +40,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V350 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V357 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
