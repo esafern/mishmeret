@@ -9,8 +9,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
-- --tests appends (#108 A), LANDED 15a2e06. Open: the own pin lacks it until past 15a2e06 (#1334); land.py's
-  other single-value options (-F, --because, --plan, gate --tree/--set) keep their last.
+- --tests appends (#108 A), LANDED 15a2e06; in the own pin since #1476. Open: land.py's other single-value
+  options (-F, --because, --plan, gate --tree/--set) keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f on Board #113 B (operator told #1388: the briefs'
