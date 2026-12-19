@@ -29,10 +29,11 @@ nothing and proposes nothing new.
 4. EACH PROJECT THAT PINS MISHMERET - found by its trees under `~/work` whose config (`.mishmeret/config.json`, else
    its old home `.claude/mishmeret.json`, the order config.py reads them) names a `mishmeret_commit`, Mishmeret's own
    trees left out, a project with no tree under `~/work` not found; `guard.foreign` is not the list (it misses a
-   project that names none, and holds repositories that pin nothing). Read only: the commit each tree names - every
-   tree in each project's `git worktree list`, wherever it sits (a release copy in a subfolder included) - against
-   Mishmeret's main, and the open items on each project's Board (its config's `board_dir`, once) that ask about
-   Mishmeret - the reviewer answers those there, not here:
+   project that names none, and holds repositories that pin nothing). Read only: `python3 .claude/board/board.py
+   facts` - each project's trees grouped by the commit each names (every tree in its `git worktree list`, a release
+   copy in a subfolder included), its main, origin/main and its Board's pid, read now - against Mishmeret's main;
+   and the open items on each project's Board (its config's `board_dir`, once) that ask about Mishmeret - the
+   reviewer answers those there, not here:
    ```
    python3 -c '
    import glob, json, os, subprocess
@@ -55,7 +56,6 @@ nothing and proposes nothing new.
        for wt in sorted(l[len("worktree "):] for l in listing.splitlines() if l.startswith("worktree ")):
            cfg = pin(wt)
            if not cfg: continue
-           print(wt, "pins", cfg["mishmeret_commit"][:7])
            if cfg.get("board_dir"): boards.setdefault(os.path.expanduser(cfg["board_dir"]), wt)
    for board, tree in boards.items():
        rows, closed = {}, set()
