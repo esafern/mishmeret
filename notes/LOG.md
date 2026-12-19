@@ -125,6 +125,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       its stop. s26-s34 RED (34 of 34). Left: the page's lines (B), its stall line and quiet; the docs.
     * mishmeret-operator's #1476: Mishmeret's own pin moved f7c1d49 -> e31e0af (read live: holds 15a2e06, so every
       --tests runs here now). 1b's key comes with the next move. Nothing owed.
+    * mishmeret-operator's #1480: #111 A vs #113 B settled ("A standing word, no code"): a commit changing
+      .claude/skills/guard-measure/rules.py carries --because "Board #113 B". #1388's three items done (the briefs'
+      Write line e36a1b5, V347 - 1b's NOTE 2 closed; the worktree line c370ac2; [heredoc-write] in Board #118).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

@@ -13,9 +13,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   options (-F, --because, --plan, gate --tree/--set) keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
-- #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f on Board #113 B (operator told #1388: the briefs'
-  Write line, guard-measure's worktree line). Open: #111 A (no lanes row) and #113 B (a row) differ - the
-  reviewer's; a faster guard, to-do; the architect recounts printf/echo two weeks on (#1386).
+- #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
+  guard-measure's rules.py carries --because "Board #113 B" (no row). Open: a faster guard, to-do; the architect
+  recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
