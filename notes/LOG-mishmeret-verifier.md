@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V353.** 2026-12-19 - #1506 (READY TO LAND, typed, to the builder) and #1507 (its copy to the operator) sent for
+  V352. #1503, the operator's: the own pin move landed (V351). The live-facts piece's last owed part (R64, #1433 item
+  2) LANDED as checked: 6ff130a, on main, has the status-report skill's item 4 read each project's pins by `board.py
+  facts`, the inline print gone; its `pin(tree)` stays only to find each project's Board for the open items, which
+  `facts` does not read - notes/PLAN-LIVE-FACTS.md:99-100's words. `board.py facts` from this worktree: rc 0, the
+  three projects with their trees by pin, main, origin/main and Board pid.
+
 - **V352.** 2026-12-19 - #1501, the second-sessions request's build at b0b18cb (builder-session-requests on
   71e1791): READY TO LAND; notes/reviews/session-requests-build-2026-12-19.md. Gate (frozen form) 456 passed; the 50
   rows RED 50, GREEN 0, each red on its row's decision. The case #953 on the first project's real transcripts

@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V352 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V353 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -24,8 +24,6 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 00. FIRST, by patch-id when it lands: the second-sessions build, READY TO LAND at b0b18cb (V352, #1501); then owed
    (R64): finish.md's line on telling waiters, the builder's REQUEST to the operator, checked on main. LOW 1-2 with
    the builder. Probes: `.night/verifier-keep/sr/` and its build/.
-000. The own pin move to d4233f7 LANDED as checked (V351, d0125f2). Owed (R64): the status-report skill's item 4,
-   `board.py facts` (#1433 item 2), the operator's doc commit. Probes: `.night/verifier-keep/pin5/`.
 0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, by the builder's
    REQUEST, checked on main. The brief core's step 1 LANDED as checked (V333, b7bf13a). Step 2's plan read once
    when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's) checked at the own pin move with step 2.
