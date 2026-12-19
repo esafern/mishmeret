@@ -13,7 +13,9 @@ Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, 
 the reviewer's words the commit message then carries; on THE SUITE weakened - an added line of a test file or a pytest
 config file that skips a test, narrows what pytest collects or adds a pytest hook or plugin, or of any .py that names
 a pytest hook or pytest's private module, or fewer test functions than before - reported, not failed, under
-`--because` too; on a path not a `.md` under `--doc-only`; and, on every commit, whatever its paths (this repository
+`--because` too; on a path not a `.md` under `--doc-only`; on an added line of a state file (the config's
+`sizes.state_files`) that states a pin, a head or a pid as now (size_report.live_values of the committing tree, which
+must load: notes/PLAN-LIVE-FACTS.md); and, on every commit, whatever its paths (this repository
 is PUBLIC), on an added line holding a personal address, a name or address from the local roster (the display name
 joined, or any of its words of three letters or more alone), or this machine's home folder - counted by file, the
 text never shown - and on a line of the commit's message so holding one, the file land.py names in
@@ -83,6 +85,19 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
 
 
+def live_reader():
+    """A LIVE VALUE ON AN ADDED STATE LINE (rule reach 2, notes/PLAN-LIVE-FACTS.md): a pin, a head or a pid written into
+    a state file goes stale without the file knowing (#980). The one pattern is the committing tree's
+    mishmeret/size_report.py (live_values, the config's state files, the advice): (those three, None), or (None, None,
+    None, why) - an import or a config that fails fails the check, never passes it."""
+    sys.path.insert(0, os.path.join(git("rev-parse", "--show-toplevel").strip(), "mishmeret"))
+    try:
+        import size_report
+        return size_report.live_values, size_report.STATE_GLOB, size_report.LIVE_ADVICE, None
+    except Exception as e:      # noqa: BLE001 - whatever stops the read is said, and fails the check
+        return None, None, None, f"{type(e).__name__}: {e}"
+
+
 def lane(role, path, rows):
     return (any(r == role and k == "may" and fnmatch.fnmatch(path, p) for r, k, p in rows)
             and not any(r == role and k == "not" and fnmatch.fnmatch(path, p) for r, k, p in rows))
@@ -142,6 +157,8 @@ def main(argv):
     pattern, why = forbidden()
     carries = lambda line: [a for a in PERSONAL_ADDRESS.findall(line) if not NOT_PERSONAL.search(a)] or pattern.search(line)
     added, path, hunk, narrowed, tests = {}, None, False, {}, {"+": 0, "-": 0}
+    live, state_glob, advice, live_why = live_reader()
+    lived, at = [], 0       # (path, its line, the values) on an added state line; `at` the new side's line number
     for line in git(*diff, "-U0", "--no-color", "--no-renames").splitlines():
         # a "+++ " line is a header only before the file's first @@: an added line "++ x" reads "+++ x" too, and was
         # left unscanned, the file's next lines filed under it (notes/PLAN-KNOWN-GAPS.md, item 9)
@@ -149,9 +166,14 @@ def main(argv):
             hunk, path = False, None
         elif line.startswith("@@"):
             hunk = True
+            at = int(re.match(r"@@ -\S+ \+(\d+)", line).group(1))
         elif not hunk and line[:4] in ("--- ", "+++ ") and line[4:] != "/dev/null":
             path = line[6:]     # "+++ " after "--- ": a deleted file is named by its "--- " (its tests are counted)
         elif hunk and line[:1] in "+-" and path:
+            if line[0] == "+":
+                if live and fnmatch.fnmatch(path, state_glob) and live(line[1:]):
+                    lived.append((path, at, live(line[1:])))
+                at += 1
             if line[0] == "+" and carries(line):
                 added[path] = added.get(path, 0) + 1
             suite = suite_file(path)
@@ -172,6 +194,12 @@ def main(argv):
         out.append(f"  THE SUITE{said}: {tests['-'] - tests['+']} test function{'s' * (tests['-'] - tests['+'] != 1)} "
                    f"fewer ({tests['-']} removed, {tests['+']} added)")
         failed |= not because
+    for p, n, values in lived:      # refused (Board #114 A; under B, reported and not failed)
+        out.append(f"  LIVE VALUE in {p}, line {n}: {', '.join(values)} - {advice}")
+        failed = True
+    if live_why:
+        out.append(f"  THE LIVE-VALUE CHECK did not load mishmeret/size_report.py: {live_why}")
+        failed = True
     for p, n in sorted(added.items()):
         out.append(f"  {p}: {n} added line{' carries' if n == 1 else 's carry'} a personal address, a roster name or "
                    "this machine's home folder (the text is not shown here)")

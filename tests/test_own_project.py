@@ -162,6 +162,9 @@ def staged(tmp_path):
     os.makedirs(tmp_path / ".claude")
     for f in ("lane_check.py", "lanes.txt"):
         shutil.copy(os.path.join(ROOT, ".claude", f), tmp_path / ".claude" / f)
+    os.makedirs(tmp_path / "mishmeret")             # the live-value check reads the committing tree's pattern
+    for f in ("size_report.py", "config.py"):
+        shutil.copy(os.path.join(ROOT, "mishmeret", f), tmp_path / "mishmeret" / f)
     git = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)
     git("init", "-q", "-b", "main")
 
@@ -237,6 +240,34 @@ def test_the_lane_check_reads_a_landings_range_and_its_plans_case(staged):
         assert rc == want and (want == 0 or "not `## The case`" in out), (first, out)
     rc, out = check("mishmeret-builder", "--range", one, "--plan", "no-such.md")    # mishmeret-verifier's NIT 1
     assert rc == 1 and "THE PLAN no-such.md: cannot be read" in out and "Traceback" not in out, out
+
+
+def test_a_live_value_on_an_added_state_line_is_refused_with_its_line(staged):
+    """Rule reach 2 (notes/PLAN-LIVE-FACTS.md; the verifier's LOW 2, #1425): the lane check calls the committing tree's
+    size_report.live_values on each added line of a state file (the placeholder config's docs/STATE-ex-*.md) - on
+    every commit, notes included, since a notes commit runs no test. Refused: a pin, a head or a pid stated as now,
+    named by file and line with the advice. Passed: a history form, a port, and the same value in another file. A
+    pattern that cannot load fails the check, never passes it."""
+    stage, check, root = staged
+    rm = lambda *p: subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", *p], check=True)
+    stage("docs/STATE-ex-builder.md", "# state\n- since the pin 5f8c0e4; port 8490\n")
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm",
+                    "c"], check=True)
+    stage("docs/STATE-ex-builder.md", "# state\n- since the pin 5f8c0e4; port 8490\n- Girsa pins 5f8c0e4 now\n")
+    rc, out = check("mishmeret-builder")        # the line counted from its hunk's start in a file already there
+    assert rc == 1 and "LIVE VALUE in docs/STATE-ex-builder.md, line 3: pins 5f8c0e4 - the value goes" in out, out
+    assert "in the log" in out and "board.py facts" in out and "line 2" not in out, out
+    rm("docs/STATE-ex-builder.md")
+    stage("docs/STATE-ex-operator.md", "- the server (pid 21466) stopped on its word; LANDED 18f5bcd, pinned\n")
+    stage("notes/LOG-ex.md", "- Girsa pins 5f8c0e4 (read 12-18 19:15)\n")
+    assert check("mishmeret-operator")[0] == 0, "history, and a value in a log, pass"
+    stage("docs/STATE-ex-operator.md", "- the server (pid 21466) stopped\n- origin main 499cb0d\n")
+    rc, out = check("mishmeret-operator", "--doc-only")
+    assert rc == 1 and "LIVE VALUE in docs/STATE-ex-operator.md, line 2: origin main 499cb0d" in out, out
+    rm("docs/STATE-ex-operator.md", "notes/LOG-ex.md")
+    (root / "mishmeret" / "size_report.py").write_text("raise ImportError('placeholder')\n", encoding="utf-8")
+    rc, out = check("mishmeret-builder")
+    assert rc == 1 and "THE LIVE-VALUE CHECK did not load mishmeret/size_report.py: ImportError" in out, out
 
 
 def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folder(staged):

@@ -1051,5 +1051,13 @@
    "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "tracked_text_file or in_place_shell_edit or pin_is_kept or hand_over_folder"]
   },
   "how": "recorded: notes/PLAN-TRACKED-WRITES.md's run (-- tests/test_guard.py -k \"tracked_text_file or in_place_shell_edit or pin_is_kept or hand_over_folder\" -q -x)"
+ },
+ {
+  "file": "notes/live-facts/lane-mutations.json",
+  "default": ".claude/lane_check.py",
+  "selection": {
+   ".claude/lane_check.py": ["tests/test_own_project.py", "-k", "lane or live_value or scanned"]
+  },
+  "how": "recorded: notes/live-facts/lane-call.patch's run (-- tests/test_own_project.py -q -x -k \"lane or live_value or scanned\")"
  }
 ]

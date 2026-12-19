@@ -1,0 +1,14 @@
+[
+ ["g1 the call taken out",
+  "                if live and fnmatch.fnmatch(path, state_glob) and live(line[1:]):",
+  "                if False:"],
+ ["g2 every file read as a state file",
+  "if live and fnmatch.fnmatch(path, state_glob) and", "if live and"],
+ ["g3 the line number not counted", "                at += 1", "                pass"],
+ ["g4 the hunk's start not read",
+  "            at = int(re.match(r\"@@ -\\S+ \\+(\\d+)\", line).group(1))", "            at = 1"],
+ ["g5 a live value reported, not refused", "{advice}\")\n        failed = True", "{advice}\")"],
+ ["g6 a pattern that cannot load passes", "    if live_why:\n", "    if False:\n"],
+ ["g7 an import error stops the check",
+  "    except Exception as e:      # noqa: BLE001", "    except OSError as e:      # noqa: BLE001"]
+]
