@@ -4,6 +4,26 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V350.** 2026-12-19 - #1484, Mishmeret's own pin move e31e0af -> d4233f7 with 1b's config part at 6e25654: READY
+  TO LAND; notes/reviews/own-pin-d4233f7-2026-12-19.md. The part equals #1458's, the rest of the config main's. The
+  pin brings #104, the brief core's step 1, rule reach 7, 2 and 1b, each landed as checked; the guard's blob chain
+  holds. Rule 45 over the whole move on 37,903 triples, the real root: 1,272 newly refused ([heredoc-write] 1,231,
+  [tracked-write] 33, [in-place] 8: #104's and 1b's counts), 6 let through (1b's), 0 faults; the clone root 1,276,
+  its 4 more each explained (why.py). The case through the hook: [heredoc-write] rc 0 on
+  e31e0af, rc 2 on d4233f7. --tools rc 0; 62 passed; the gate 449 passed. R50: a notes landing from a worktree pinning
+  e31e0af, across the moved config, rc 0 through e31e0af's land.py (config.load once per process, at import); then
+  through d4233f7's. Step 8: the pin ships no core. NOTE 1: the operator's hand mutation of lanes.txt (cp, grep >) is
+  refused after the move. Owed: the status-report skill's `board.py facts` line, after this lands. Probes:
+  `.night/verifier-keep/pin5/`.
+
+- **V349.** 2026-12-19 - #1498: rule reach 2's lane-check call LANDED as checked (0258dab..dba7a26): 25db297's
+  patch-id equals e24fe26's (69fcbc17); dba7a26 changes README.md and docs/REFERENCE.md alone, LOW 1's fix, the refusal
+  quoted in the code's own format. The review skill's R1 (my #1494) at 2d3219d: main's lines 22-28 equal the text sent
+  (`diff` rc 0). #1482 (the reviewer's word, a guard gap's reach is its case) and #1490: my reviews' set-aside guard
+  gaps read again (`grep -n` over notes/reviews/ for "not to build", "none on the record" and kin): each reaching
+  the five is in guard-reach-2026-12-19.md's items or closed - guard-keys NOTE 2 by 51bd82b (`_py_script` probed on
+  d4233f7 and main). #1495 to the architect.
+
 - **V348.** 2026-12-19 - #1479, rule reach 2's lane-check call at e24fe26 (operator-live-lane, base dc55044): READY
   TO LAND; notes/reviews/live-lane-call-2026-12-19.md. The builder's patch at 66869545 applied to dc55044 gives
   e24fe26's tree. Gate (frozen form) 450 passed; the 7 rows RED 7 through the drill; the case a9d661f refused at line
