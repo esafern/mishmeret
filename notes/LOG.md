@@ -148,6 +148,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (git's pre-push hook), 2 a shell write into the main clone, 3 typing into another role's pane, 4 the
       reviewer's files outside the trees. Its order 1-4; the order is the reviewer's, on each plan's Board item.
       Taken after the second sessions (#119 A) and the local file (#1486).
+    * mishmeret-architect's #1491, two conditions for the local guard.foreign file's plan
+      (notes/design/foreign-local-2026-12-19.md, 15b016d): 1 one file per repository, found through the common git
+      dir, never beside the config copy read (a worktree's session and land.py read it too; a test from a linked
+      worktree's shim); 2 no entry naming the project's own repository, refused by one function the committed
+      guard.foreign uses too. Taken into the plan.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
