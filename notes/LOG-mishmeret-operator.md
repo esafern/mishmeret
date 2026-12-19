@@ -44,6 +44,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #118: 6e25654 on operator-own-pin-d4233f7 - mishmeret_commit d4233f7 and guard.tracked_writes as #1458 gives it.
   --tools rc 0; config.load: d4233f7 loads it, e31e0af refuses ("guard: unknown tracked_writes"); test_config and
   test_own_project 62 passed. To the verifier #1484 (R50 asked).
+- #1485 girsa-operator: push for d4233f7 - already on origin (ls-remote dc55044; d4233f7 its ancestor); Girsa #7961.
+- #100 A (18:11): the local guard.foreign file. To the builder #1486, the architect #1487.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 

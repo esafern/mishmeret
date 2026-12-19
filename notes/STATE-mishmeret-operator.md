@@ -21,7 +21,10 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   (~/work/mishmeret-operator-lane), at the verifier (#1479). On READY TO LAND: land, roles told (a branch before
   870ea23 fails every commit until it rebases); its worktree and branch removed.
 - THE BRIEFS' WRITE LINE (#112 B; #1388 item 1, #1449): in all four, O17.
-- THE REVIEWER'S ITEMS open: #100. #113 B: a standing word (my pane, O17), no lanes row - the builder's rules.py
+- #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486, copy
+  #1487), next after second sessions as I read it. After it lands, our private foreign names move there in the
+  pin move that brings it; Norm's operator told then (by clipboard). No reviewer item open.
+- #113 B: a standing word (my pane, O17), no lanes row - the builder's rules.py
   commits carry --because "Board #113 B". No 30-minute waits on my own items; the watch rings their answers.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
