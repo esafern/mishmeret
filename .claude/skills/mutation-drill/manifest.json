@@ -1059,5 +1059,16 @@
    ".claude/lane_check.py": ["tests/test_own_project.py", "-k", "lane or live_value or scanned"]
   },
   "how": "recorded: notes/live-facts/lane-call.patch's run (-- tests/test_own_project.py -q -x -k \"lane or live_value or scanned\")"
+ },
+ {
+  "file": "notes/session-requests/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner"],
+   "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner"],
+   "mishmeret/statusline.py": ["tests/test_board.py", "-k", "finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner"]
+  },
+  "how": "recorded: notes/PLAN-SESSION-REQUESTS.md's run (-- tests/test_board.py -q -x -k \"finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner\")"
  }
 ]
