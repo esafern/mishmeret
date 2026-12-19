@@ -65,6 +65,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (-d); builder-audit-b 17e9010 (5 of 5 on main by patch-id) and builder-live-lane 6686954 (its patch landed as
   25db297) with -D. Kept: builder-job-slots, -tmux-servers, -no-tmux (commits not on main), -session-requests (the
   builder's worktree). Origin: main alone. The builder told.
+- The reviewer (19:18): the status report "highly obscure ... explain what the steps do". Q&A #8, plain words.
+  "yes" to the skill rule: LANDED 6245240..6a6cd35 (.claude/skills/status-report, a plain sentence before any label).
+  Memory: status-report-in-plain-words. Asked: the same rule in the shipped skill (not yet answered).
+- #1511 (V copy: second sessions READY TO LAND at 07cf3e4) done. The builder LANDED it ..6245240; pinned at once.
+  Girsa #7979 (what it brings). Owed at its REQUEST: finish.md's waiters line, the briefs' ROLE-N corner line.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
