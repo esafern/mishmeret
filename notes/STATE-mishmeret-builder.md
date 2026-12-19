@@ -10,7 +10,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
 - --tests appends (#108 A), LANDED 15a2e06; in the own pin since #1476. Open: land.py's other single-value
-  options (-F, --because, --plan, gate --tree/--set) keep their last.
+  options (-F, --because, ...) keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
@@ -35,9 +35,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The local config file, guard.foreign only (#100 A, #1486; the architect's #1491 conditions; plan first). The
-   guard child's silent exit 2 (Girsa #1505, small). The four guard gaps by reach (#1489; the order the
-   reviewer's). The action journal's PLAN (#445, #948).
+0. The reviewer's order (#1523): the guard gaps by reach - #1489's four (guard-reach-2026-12-19.md) and
+   dangerous-open (guard-open-2026-12-02.md), their order the reviewer's; the #item-N links (board.py:1819, the
+   page follows #qa-N alone); the local config file (#100 A, #1486, #1491). The guard child's silent exit 2
+   (Girsa #1505). The action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
@@ -68,8 +69,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
   `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
-  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (#119 A);
-  four designed (#1489, notes/design/guard-reach-2026-12-19.md).
+  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (Next, 0).
 - guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.
