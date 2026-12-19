@@ -33,7 +33,7 @@ agents themselves.
 | Word | Meaning |
 |---|---|
 | Reviewer | The person in charge. Every decision that is theirs (a design choice, the order of work, a push) is put to them, on the Board or in a role's pane |
-| Role | A standing job held by one agent session at a time, with its own brief and git worktree: builder, verifier, operator and architect, and any a project adds (Girsa has a UI steward). A second session of a role, started by hand as `<role>-<n>`, has its own messages but does not own the role's start, finish or idle limit |
+| Role | A standing job held by one agent session at a time, with its own brief and git worktree: builder, verifier, operator and architect, and any a project adds (Girsa has a UI steward). A second session of a role, started by hand as `<role>-<n>`, has its own messages, corner and finish but does not own the role's start or idle limit; the operator is told when one starts and stops |
 | Builder | Plans and builds the changes, in its own worktree |
 | Verifier | Checks each plan and each build independently, on a copy |
 | Operator | Keeps the main clone, pins each new head of main, runs the Board, and pushes on the reviewer's word |

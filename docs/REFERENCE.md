@@ -597,8 +597,28 @@ other name addresses as the role itself. `board.py send --to ROLE --for ROLE-N` 
 alone: the watch rings it into ROLE-N and no other session, and holds it while ROLE-N is not running (send says so).
 A session of a role may send to another session of the same role, never to itself. `inbox` and `done` are the
 calling session's: its own messages by default, `inbox --all` the role's other sessions' too. An URGENT pointer goes
-to the message's session. A second session does not own the role's start, finish, idle limit or corner: those stay
-the role's own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md).
+to the message's session. A second session does not own the role's start, idle limit or corner: those stay the role's
+own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md).
+
+A SECOND SESSION'S OWN CORNER AND FINISH (notes/PLAN-SESSION-REQUESTS.md; #953, #955, #957):
+
+- **Its corner**: `board.py status` run from a second session writes a corner keyed by its address; the role's is
+  untouched. `--waiting-for` may name a second session (ROLE-N), and `--waiting-on` is then a message for it. Every
+  reader of the caller's corner reads the session's own: the reminder at send, done and wait, land.py's after a
+  landing, and the status line's "this role waits for".
+- **Its finish**: `board.py finished` records the session that ran it, under Claude Code or pi. A second session's
+  finish sends each corner that waits on it "ROLE-N has finished: <its summary's first line> - your wait on it is
+  over", for that waiting session.
+- **On the page**: a line inside its role's corner, under the head, in the head's look: its name, state, stall, its
+  own open messages, its Working on and its age; Just finished, Next and its finish's summary on hover. The line is
+  drawn while the session runs or has a message open for it; a role with no corner has its sessions' lines on the
+  cornerless line. A message for a second session is counted on its line, not on the role's. The quiet notice and
+  the stall line read its corner as a role's.
+- **Its start and stop, told** (the reviewer's Board #116 A): the hook sends the config's operator a message for a
+  second session's start (startup or resume) and its stop (an end with words), by name. A fresh session's name is
+  not readable at its start, so its start is told at its first prompt or tool use, or with its stop. A role's own
+  sessions are not told: `board.py sessions [--since ISO]` lists every session's starts and ends by name, a start
+  row naming its session where the name could be read.
 
 ONE TEXT AND ONE DOORBELL (#124, the reviewer: "mid-turn sendmess only when the message is marked URGENT:";
 notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, whatever runs either end:
