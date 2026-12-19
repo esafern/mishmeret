@@ -32,5 +32,20 @@
   ["s31 told once", "                board.record_session(sid, start_untold=None)", "                pass", "mishmeret/board_hook.py"],
   ["s32 a stop with words alone", "    if said or last:                    # a stop with words", "    if True:                    # a stop with words", "mishmeret/board_hook.py"],
   ["s33 an untold start told with its stop", "(f\"started ({untold}) and \" if untold else \"\") + ", "", "mishmeret/board_hook.py"],
-  ["s34 a second session alone", "    if not name or not role or name == role:", "    if not name or not role:", "mishmeret/board_hook.py"]
+  ["s34 a second session alone", "    if not name or not role or name == role:", "    if not name or not role:", "mishmeret/board_hook.py"],
+  ["s35 the session list keeps ROLE-N", "            if board.address_role(row.get(\"name\")):", "            if row.get(\"name\") in board.ROLES:", "mishmeret/board_server.py"],
+  ["s36 a message's session drawn", "if m.get(\"for\") and not m[\"done\"] and m[\"for\"] not in board.ROLES}", "if False}", "mishmeret/board_server.py"],
+  ["s37 a finish in the running session not drawn", "(landing and landing.get(\"session\") == lv.get(\"session_id\"))", "False", "mishmeret/board_server.py"],
+  ["s38 not running, nothing open: not drawn", "if not unacted and (not lv or", "if not unacted and (False or", "mishmeret/board_server.py"],
+  ["s39 its own messages alone", "        unacted = board.unacted(role, events, address=a)", "        unacted = board.unacted(role, events)", "mishmeret/board_server.py"],
+  ["s40 the role's pill its own alone", "unacted=board.unacted(role, events, address=role),", "unacted=board.unacted(role, events),", "mishmeret/board_server.py"],
+  ["s41 quiet reads the second sessions", "\"quiet\": quiet(every, live, its, held)", "\"quiet\": quiet(roles, live, its, held)", "mishmeret/board_server.py"],
+  ["s42 its stall", "            stall=stalled(st, lv, shown, board.also_waiting(", "            stall=None and stalled(st, lv, shown, board.also_waiting(", "mishmeret/board_server.py"],
+  ["s43 a cornerless role's session listed", " or roles[r][\"missed\"] or roles[r][\"subs\"]},", " or roles[r][\"missed\"]},", "mishmeret/board_server.py"],
+  ["s44 the lines in the role's corner", "${subLines(r.subs)}${waitsOn(r)}", "${waitsOn(r)}", "mishmeret/board_server.py"],
+  ["s45 the lines on the cornerless line", "      subLines((data.roles[role] || {}).subs)}", "      \"\"}", "mishmeret/board_server.py"],
+  ["s46 its pill keyed by its address", "openPill(s.unacted || [], s.name)", "openPill(s.unacted || [])", "mishmeret/board_server.py"],
+  ["s47 its messages listed on a click", "(cornerOf(showMsgs) || {}).unacted", "(data.roles[showMsgs] || {}).unacted", "mishmeret/board_server.py"],
+  ["s48 Just finished on hover", "s.done && \"Just finished: \" + s.done, ", "", "mishmeret/board_server.py"],
+  ["s49 the hairline", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;", "mishmeret/board_server.py"]
 ]

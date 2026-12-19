@@ -1042,6 +1042,101 @@ def test_a_second_sessions_start_and_stop_are_told_to_the_operator(tmp_path):
                 last_assistant_message="") == four                                 # a finish's empty session
 
 
+def test_a_second_sessions_line_sits_in_its_roles_corner_while_it_runs_or_has_a_message(tmp_path, monkeypatch):
+    """notes/PLAN-SESSION-REQUESTS.md design 3 (girsa-ui-steward's B, #1462): a second session's corner is drawn as a
+    line inside its role's corner, under the head - while it runs (its finish not in the session running) or has a
+    message for it open; a role with no corner, its line on the cornerless line. Its own corner's words, badge, stall
+    and age; Just finished and Next on hover; its open messages on its own pill, not the role's. `quiet` reads it as a
+    role: a second session working is not quiet, one waiting on a session not working is stuck. The real page from a
+    scratch Board, headless (Playwright: Mishmeret's own venv). Placeholder roles, sessions and words."""
+    from playwright import sync_api
+    import importlib.util
+    import threading
+    from conftest import write_project
+    monkeypatch.setenv("MISHMERET_CONFIG", write_project(tmp_path))
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(tmp_path))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    b, now = bs.board, bs.board._now
+    monkeypatch.setattr(b, "_now", lambda: "2020-01-01T00:00:00+00:00")
+    b.set_status("ex-verifier", state="waiting-agent", waiting_for="ex-builder-3", now="placeholder check",
+                 address="ex-verifier-4")
+    monkeypatch.setattr(b, "_now", now)
+    b.set_status("ex-builder", now="placeholder role work")
+    b.set_status("ex-builder", now="placeholder step 2 of 4", done="placeholder step 1", next_="placeholder step 3",
+                 address="ex-builder-3")
+    b.set_status("ex-builder", now="placeholder finished work", address="ex-builder-2")
+    b.landed("ex-builder", "- placeholder finish", "s2", address="ex-builder-2")
+    b.set_status("ex-builder", now="placeholder stopped work", address="ex-builder-6")     # not running, nothing open
+    b.send("ex-operator", "ex-builder", "placeholder for the fifth", for_="ex-builder-5")
+    b.send("ex-operator", "ex-builder", "placeholder for the role")
+    b.send("ex-operator", "ex-demo-operator", "placeholder for a cornerless session", for_="ex-demo-operator-2")
+    for sid in ("s2", "s3", "s4"):
+        (tmp_path / f"{sid}.jsonl").write_text("{}\n", encoding="utf-8")
+        if sid != "s3":                                     # the working one writes; the rest long ago: quiet
+            os.utime(tmp_path / f"{sid}.jsonl", (1, 1))
+    monkeypatch.setattr(b, "live_agents", lambda: [{"name": n, "status": "idle", "sessionId": "s2"} for n in (
+        "ex-builder", "ex-builder-3", "ex-builder-x", "placeholder session")])
+    assert sorted(bs.Live._read()) == ["ex-builder", "ex-builder-3"]          # the session list keeps ROLE-N
+    live = {"ex-builder-2": {"status": "idle", "last_prompt": None, "session_id": "s2"},
+            "ex-builder-3": {"status": "busy", "last_prompt": None, "session_id": "s3"},
+            "ex-verifier-4": {"status": "idle", "last_prompt": None, "session_id": "s4"}}
+    monkeypatch.setattr(bs.LIVE, "get", lambda: live)
+    view = bs.board_view()
+    lines = {r: [s["name"] for s in v["subs"]] for r, v in view["roles"].items() if v["subs"]}
+    assert lines == {"ex-builder": ["ex-builder-3", "ex-builder-5"], "ex-verifier": ["ex-verifier-4"],
+                     "ex-demo-operator": ["ex-demo-operator-2"]}, lines
+    assert "ex-demo-operator" in view["no_corner"] and view["quiet"] is None, view["quiet"]
+    assert [m["text"] for m in view["roles"]["ex-builder"]["unacted"]] == ["placeholder for the role"]
+    sub = {s["name"]: s for v in view["roles"].values() for s in v["subs"]}
+    assert sub["ex-builder-3"]["shown"] == "working" and sub["ex-builder-5"]["shown"] == "not-running"
+    assert sub["ex-verifier-4"]["shown_words"] == "Waiting for ex-builder-3", sub["ex-verifier-4"]
+    assert sub["ex-verifier-4"]["stall"].startswith("waiting for ex-builder-3 for "), sub["ex-verifier-4"]["stall"]
+    assert b.statuses()["ex-verifier"]["now"] == "" and b.statuses()["ex-builder"]["now"] == "placeholder role work"
+    del live["ex-builder-3"]
+    assert bs.board_view()["quiet"]["stuck"] == {"ex-verifier-4": "ex-builder-3"}      # its wait on one not working
+    live["ex-builder-3"] = {"status": "busy", "last_prompt": None, "session_id": "s3"}
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1229, "height": 673})
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
+            page.locator(".chead.sub").first.wait_for()
+            assert not errors, errors
+            drawn = page.evaluate("""() => [...document.querySelectorAll('.chead.sub')].map(l => [
+                (l.closest('.corner') || {querySelector: () => ({textContent: 'cornerless'})}).querySelector('.rname')
+                  .textContent, l.querySelector('.rname').textContent, l.querySelector('.badge').textContent,
+                l.querySelector('.tele').textContent, !!l.querySelector('.stall'), l.querySelector('.age').className,
+                l.title])""")
+            assert [d[:5] for d in drawn] == [
+                ["ex-verifier", "ex-verifier-4", "Waiting for ex-builder-3", "placeholder check", True],
+                ["ex-builder", "ex-builder-3", "Working", "placeholder step 2 of 4", False],
+                ["ex-builder", "ex-builder-5", "Not running", "", True],
+                ["cornerless", "ex-demo-operator-2", "Not running", "", True]], drawn
+            assert drawn[0][5] == "age old" and drawn[1][5] == "age", drawn
+            assert drawn[1][6] == "Just finished: placeholder step 1\nNext: placeholder step 3", drawn
+            under = page.evaluate("""() => { const c = [...document.querySelectorAll('.corner')].find(c =>
+                c.querySelector('.rname').textContent === 'ex-builder'), s = c.querySelector('.subs');
+                return [s.previousElementSibling.className, getComputedStyle(s).borderBottomStyle,
+                        c.querySelector('.chead:not(.sub) .stall') ? c.querySelector('.chead:not(.sub) .stall')
+                          .textContent : ''] }""")
+            assert under == ["chead", "solid", "1 open message"], under
+            page.click('.chead.sub button.stall[data-msgs="ex-builder-5"]')
+            listed = page.evaluate("[...document.querySelectorAll('#qlist .msg .ans')].map(a => a.textContent)")
+            assert listed == ["placeholder for the fifth"], listed
+            assert page.inner_text("#qtitle") == "Open messages to ex-builder-5 (1)"
+            browser.close()
+    finally:
+        server.shutdown()
+
+
 def test_board_sessions_lists_every_start_and_end_by_name_in_the_records_order(tmp_path, monkeypatch, capsys):
     """notes/PLAN-SESSION-REQUESTS.md design 4 (#957; the architect's condition 4): `board.py sessions [--since]`, a
     read - every session's start and end by name, its source or reason, in the record's order; a finish's empty

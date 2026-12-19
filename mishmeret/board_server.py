@@ -95,6 +95,10 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .tokens th:first-child,.tokens td:first-child,.tokens td:last-child{text-align:left}
 .tokens.visits td:last-child{text-align:right}
 .chead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+/* A SECOND SESSION'S LINE (girsa-ui-steward's B, #1462): the head's look, one line, a hairline under the lines */
+.subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.chead.sub{flex-wrap:nowrap;font-size:12.5px}.chead.sub .rname{font-weight:500}
+#cornerless>.subs{align-items:stretch;gap:3px;border:0;padding:3px 0 0}
 .rname{flex:none;white-space:nowrap;font-weight:600;color:var(--role)}.age{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 /* AN OLD CORNER READS AS OLD (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 6): over OLD_CORNER_H hours, its age
    in the stall's amber */
@@ -206,7 +210,9 @@ function tele(s) {
 // THE MESSAGES TO A ROLE NOT YET ACTED ON (Board #150 B), their texts on hover - in its corner, or, for a role with no
 // corner, on a line of its own under the corners, its name first (message #14). A click lists them in the questions'
 // place (the reviewer, 2026-11-05: "agent boards show open mess [messages] w/o [without] drill-down")
-const openPill = ms => ms.length ? `<button class="stall" data-msgs="${esc(ms[0].to)}" aria-pressed="${showMsgs === ms[0].to}" title="${esc(ms.map(m => `message #${m.msg} from ${m.role}, ${when(m.ts)}: ${m.text}`).join("\n\n"))}">${ms.length} open message${ms.length > 1 ? "s" : ""}</button>` : "";
+const openPill = (ms, key = ms.length && ms[0].to) => ms.length ? `<button class="stall" data-msgs="${esc(key)}"
+  aria-pressed="${showMsgs === key}" title="${esc(ms.map(m => `message #${m.msg} from ${m.role}, ${when(m.ts)}: ${
+  m.text}`).join("\n\n"))}">${ms.length} open message${ms.length > 1 ? "s" : ""}</button>` : "";
 const msgCard = m => `<div class="qa msg" style="--role:${ROLE_VAR(m.role)}"><div class="head"><span class="role">${esc(m.role)}</span><span>message #${m.msg}</span><span>${esc(when(m.ts))}</span></div>
   <div class="ans" dir="auto">${linkify(m.text)}</div></div>`;
 // THE ROLE GUARD'S REFUSALS OF A ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; girsa-ui-steward's look, Girsa's #4662):
@@ -226,10 +232,23 @@ const missedWords = m => `Missed: ${m[0]} today, ${m[1]} in the last 7 days; cau
 const refused = (f, m) => (f && f[0]) || (m && m[0]) ? `<div class="tele refused"><span title="${esc(
   [f && refusedWords(f), m && missedWords(m)].filter(Boolean).join("\n"))}">${
   [f && f[0] && `${f[0]} refused`, m && m[0] && `${m[0]} missed`].filter(Boolean).join(", ")} today</span></div>` : "";
+// A SECOND SESSION'S LINE (notes/PLAN-SESSION-REQUESTS.md design 3; girsa-ui-steward's B, #1462): one each inside its
+// role's corner, under the head - the head's look: its name in the role's colour, the state's dot and badge, its open
+// messages, its Working on in the .tele grey, its age; Just finished, Next and its finish's summary on hover
+const subLine = s => `<div class="chead sub" style="--sc:var(--st-${esc(s.shown || "idle")})" title="${esc([
+    s.done && "Just finished: " + s.done, s.next && "Next: " + s.next, s.summary && "Finished: " + s.summary]
+    .filter(Boolean).join("\n"))}"><span class="rname">${esc(s.name)}</span><span class="badge" title="${
+    esc(s.shown_words)}">${esc(s.shown_words || "")}</span>${s.stall ? `<span class="stall" title="${esc(s.stall)}">${
+    esc(s.stall)}</span>` : ""}${openPill(s.unacted || [], s.name)}<div class="tele"><span title="${esc(s.now)}">${
+    esc(s.now || "")}</span></div><span class="age${
+    s.ts && Date.now() - new Date(s.ts) > OLD_CORNER_H * 3600000 ? " old" : ""}">${esc(ago(s.ts))}</span></div>`;
+const subLines = ss => ss && ss.length ? `<div class="subs">${ss.map(subLine).join("")}</div>` : "";
+const cornerOf = k => data.roles[k] || Object.values(data.roles).flatMap(r => r.subs || []).find(s => s.name === k);
 function drawNoCorner() {
   document.getElementById("cornerless").innerHTML = Object.entries(data.no_corner || {})
     .map(([role, ms]) => `<div><span class="rname">${esc(role)}</span>${openPill(ms)}${
-      refused((data.roles[role] || {}).refused, (data.roles[role] || {}).missed)}</div>`).join("")
+      refused((data.roles[role] || {}).refused, (data.roles[role] || {}).missed)}</div>${
+      subLines((data.roles[role] || {}).subs)}`).join("")
     + (refused(data.refused_no_role) && `<div><span class="rname">a session with no role</span>${refused(data.refused_no_role)}</div>`);
 }
 // A FINISHED ROLE NOT STARTED AGAIN (notes/PLAN-RELATIONSHIPS.md step 1; girsa-ui-steward's look): why, muted where
@@ -254,7 +273,12 @@ function corner(short) {
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused, r.missed)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>${waitsOn(r)}
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${
+      openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused, r.missed)}${
+      r.startable
+        ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts
+        && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${
+      esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>${subLines(r.subs)}${waitsOn(r)}
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}${hist(r.name, r.landing.session)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
@@ -357,7 +381,7 @@ function draw() {
   lt.hidden = showLandings || !lands.length; lt.textContent = `Finished sessions (${lands.length})`;
   // ONE ROLE'S OPEN MESSAGES, oldest first, from its pill; a message marked done leaves the list at the next refresh
   if (showMsgs) {
-    const ms = (data.roles[showMsgs] || {}).unacted || [];
+    const ms = (cornerOf(showMsgs) || {}).unacted || [];
     document.getElementById("qtitle").textContent = `Open messages to ${showMsgs} (${ms.length})`;
     document.getElementById("toggle").textContent = "Back";
     document.getElementById("deftoggle").hidden = true; document.getElementById("qatoggle").hidden = false;
@@ -675,7 +699,7 @@ class Live:
     def _read():
         out = {}
         for row in board.live_agents():
-            if row.get("name") in board.ROLES:
+            if board.address_role(row.get("name")):         # a role's session, or a second session's (ROLE-N)
                 status = row.get("status")
                 if status == "busy" and role_usage.turn_ended(row.get("sessionId")):
                     status = "background"   # busy only for a background task of its own: its turn has ended
@@ -853,6 +877,30 @@ def history_page(role, text):
             f"<body><pre>{html.escape(text)}</pre></body></html>")
 
 
+def second_sessions(events, live, msgs):
+    """{role: [its second sessions' lines]} (notes/PLAN-SESSION-REQUESTS.md design 3; girsa-ui-steward's B, #1462):
+    each address (ROLE-N) running now or with a message for it not done - a finished one, its finish in the session
+    running, only while one is open. Each its own corner's fields, shown as a role's are, with its stall."""
+    every = board.corners(events)
+    addresses = {a for a in every if a not in board.ROLES} | {a for a in live if a not in board.ROLES} | {
+        m["for"] for m in msgs.values() if m.get("for") and not m["done"] and m["for"] not in board.ROLES}
+    out = {}
+    for a in sorted(addresses):
+        role, lv = board.address_role(a), live.get(a)
+        if not role:
+            continue
+        st = every.get(a) or board.corners([]).get(role)        # running, no corner set: a blank one
+        unacted = board.unacted(role, events, address=a)
+        landing = next((e for e in reversed(board.landings(events)) if e.get("address") == a), None)
+        if not unacted and (not lv or (landing and landing.get("session") == lv.get("session_id"))):
+            continue
+        shown, words = board.shown_state(st, lv and lv["status"], [], lv and lv["last_prompt"])
+        out.setdefault(role, []).append(dict(
+            st, name=a, shown=shown, shown_words=words, unacted=unacted, summary=(landing or {}).get("summary", ""),
+            stall=stalled(st, lv, shown, board.also_waiting(st, lv and lv["status"], lv and lv["last_prompt"]))))
+    return out
+
+
 def waits_on(m):
     return m and {"msg": m["msg"], "from": m["role"], "to": m["to"], "ts": m["ts"], "done": m["done"],
                   "text": m.get("text", "")}
@@ -866,6 +914,7 @@ def board_view():
     refused = board.refusal_counts(events, board.datetime.now().astimezone())
     missed = board.miss_counts(events, board.datetime.now().astimezone())
     msgs = board.messages(events)
+    subs = second_sessions(events, live, msgs)
     roles = {}
     for role, st in board.statuses(events).items():
         open_ids = sorted(i for i, it in its.items() if it["role"] == role and board.is_waiting(it))
@@ -898,7 +947,9 @@ def board_view():
         roles[role] = dict(st, name=role, shown=shown, shown_words=words, landing=landing, ended=end,
                            startable=lv is None and role in panes,
                            stall=stalled(st, lv, shown, also_words),
-                           also_words=also_words, unacted=board.unacted(role, events), refused=refused.get(role),
+                           # a message for a second session is on its own line (design 3), not the role's pill
+                           also_words=also_words, unacted=board.unacted(role, events, address=role),
+                           subs=subs.get(role, []), refused=refused.get(role),
                            missed=missed.get(role),
                            # THE MESSAGE THE WAIT IS ON (notes/PLAN-CORNER-WORD.md): its state as a plain fact, or
                            # None where the wait names none - shown on a waiting corner alone
@@ -907,14 +958,17 @@ def board_view():
                            session=board.session_record(lv["session_id"]) if lv and lv.get("session_id") else {})
     items = [dict(it, mockup_pages=len(board.mockup_pages(it))) for it in its.values()]
     held = board.held(events)
-    return {"roles": roles, "items": items, "plans": board.plans(events), "held": held, "quiet": quiet(roles, live, its, held),
+    # quiet reads a second session's corner as a role's (design 3): working is not quiet, its wait may be stuck
+    every = dict(roles, **{s["name"]: s for ss in subs.values() for s in ss})
+    return {"roles": roles, "items": items, "plans": board.plans(events), "held": held,
+            "quiet": quiet(every, live, its, held),
             "qa": list(board.qas(events).values()),
             "landings": sorted([with_facts(l) for l in board.landings(events)] + unfinished(events, live),
                                key=lambda l: l["ts"]),
             # a role with no corner shows its open messages elsewhere on the page (message #14, the reviewer: "give
             # demo op a mailbox counter")
             "no_corner": {r: roles[r]["unacted"] for r in config.role_names(corner=False)
-                          if roles[r]["unacted"] or roles[r]["refused"] or roles[r]["missed"]},
+                          if roles[r]["unacted"] or roles[r]["refused"] or roles[r]["missed"] or roles[r]["subs"]},
             "refused_no_role": refused.get(None),
             # the sessions each role's history has a section for: "whole message" drawn for those alone (#117)
             "history": {r: finish_hook.sessions(r) for r in config.role_names()},
