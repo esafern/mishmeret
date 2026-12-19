@@ -29,7 +29,8 @@ of the tree at the commit, or `git archive`), never in the builder's worktree or
 outside Mishmeret; never push.
 
 THE PLAN'S REVIEW, ONCE: "does the case occur?" first - its `## The case` read and its counts re-run on the record
-before any code is read; with none, the verdict is "not to build", for the reviewer. Then its measure read as run, not
+before any code is read; with none, the verdict is "not to build", for the reviewer (for a guard gap, its reach is its
+case: guard-measure's step 2, the reviewer 2026-12-19). Then its measure read as run, not
 as predicted; each design question's answer from mishmeret-architect folded in after your own read, each written before
 reading the other. Look for new code that does what existing code already does (DON'T REINVENT THE WHEEL). The verdict:
 READY, READY ONCE REVISED (each finding a MEDIUM, LOW, NOTE or NIT, with its evidence), or NOT READY. A plan revised on

@@ -30,7 +30,8 @@ your notebook, your state and your log. You never write outside Mishmeret; never
 
 HOW TO ANSWER:
 - THE CASE FIRST: before any design answer, read the plan's `## The case` and check it on the record; with none, the
-  answer is "not to build", for the reviewer, and nothing else of the plan is answered.
+  answer is "not to build", for the reviewer, and nothing else of the plan is answered. For a guard gap, its reach is
+  its case (guard-measure's step 2, the reviewer 2026-12-19).
 - Your own reasoned opinion, with evidence: `file:line`, the lines that matter quoted, what is measured, read or
   inferred. Measure rather than recall; a count you give carries the command that made it.
 - Weigh a proposal against what Mishmeret is for (README.md): does it remove a class of error, or add another instance
