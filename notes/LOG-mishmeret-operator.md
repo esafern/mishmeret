@@ -3,6 +3,28 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
+
+- START: inbox 0; main 66 past origin (not fetched); #110 A and #111 A answered 16:07 (board.jsonl); #100 and the
+  builder's #113 open; 9bb8e43 (step 1) and 859b53a (#104) not on main. Budget: the 7-day window 85%, resetting Sun
+  15:00 (said to the reviewer).
+- #111 A to the builder #1383 and the verifier #1384 (#113 stays the reviewer's; #111 A reads as its A).
+- #110 A: e31e0af (#103) landed after #110 was asked; asked the reviewer in my pane which target - "e31e0af
+  (Recommended)". 74cde7b on operator-own-pin-e31e0af (~/work/mishmeret-operator-pin): --tools rc 0, test_config 50
+  passed. To the verifier #1385.
+- #113 answered B (16:08): a lanes row cannot open rules.py (lane_check.py:86, `not .claude/*` wins). Asked in my
+  pane; the reviewer: "A standing word, no code" - the builder's rules.py commits carry --because "Board #113 B".
+- That answer came 12-19 17:40 (the question sat open a day). Meanwhile landed, none pinned: #104 ..020fb3f, step
+  1 ..b7bf13a, rule reach 7 ..a9bcf92, 2 ..870ea23, 1b ..d4233f7 - all five pinned 12-19 (clean at their shas).
+- #1391 V READY TO LAND on 74cde7b. LANDED 9ce5c4b..d82957e (gates 449 passed); d82957e pinned; ref hook installed
+  again; Board server 38902 stopped, 7656 started, page 200; worktree and branch removed; roles #1476-#1478.
+- Read 12-19 17:51: mishmeret_commit e31e0af; main d82957e, 195 past the local origin ref (not fetched); origin
+  last pushed 499cb0d. Girsa: 7 trees at 15a2e06, 6 at 5f8c0e4, a copy at 93798aa; its #484 (its own move) open.
+  Norm: 2 trees at 943c99a. Suite 449 collected. These left the state (rule reach 2, #1432).
+- The reviewer: "status report what is on plan for this week?" - Board Q&A #7. Budget: 85% at 12-18 16:07.
+- Done, copies: #1393, #1407, #1410, #1415, #1426, #1430, #1438, #1466, #1470, #1473. The briefs' Write line in all
+  four (#1388 item 1; the architect's wording). #1388 item 2 was done before, c370ac2.
+
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
 - START: inbox 1 open (#1360); main 46 past origin (not fetched); the reviewer's #100, #110, #111 and the builder's

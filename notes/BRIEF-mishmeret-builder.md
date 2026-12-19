@@ -57,7 +57,8 @@ its own status is read, then the file (with tail, head or grep, as much as you n
 `python3 .claude/check.py -n N -- <command>`: its status, the log, the last N lines - and a check is never piped into
 tail or head (the guard refuses it); a read whose status you don't act on may pipe; no clock time where order is what
 matters - a time written is copied from a record on screen (the hooks' "Now:" line, `date`, a commit, a Board row); no
-`git stash`; a file is changed through the Edit tool.
+`git stash`; a file is written with the Write tool and changed with the Edit tool - a message's file for `--text-file F`
+or `-F F` too - never typed through the shell (a heredoc, or printf or echo into a file).
 
 YOUR STATE, `notes/STATE-mishmeret-builder.md` (6,000 bytes at most): what is built and not, what is next, how to
 resume - each by commit, no history; rewritten in place when a piece lands and at the end of a session, which ends with

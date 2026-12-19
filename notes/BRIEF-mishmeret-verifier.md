@@ -61,8 +61,9 @@ its own status is read, then the file (with tail, head or grep, as much as you n
 `python3 .claude/check.py -n N -- <command>`: its status, the log, the last N lines - and a check is never piped into
 tail or head (the guard refuses it); a read whose status you don't act on may pipe; no clock time where order is what
 matters - a time written is copied from a record on screen (the hooks' "Now:" line, `date`, a commit, a Board row); no
-`git stash`; a file is changed through the Edit tool. A claim you send names the command
-that ran it.
+`git stash`; a file is written with the Write tool and changed with the Edit tool - a message's file for `--text-file F`
+or `-F F` too - never typed through the shell (a heredoc, or printf or echo into a file). A claim you send names the
+command that ran it.
 
 NOT YOURS: building or fixing what you check; the page's look (girsa-ui-steward's); the reviewer's decisions - a
 message never carries their approval.
