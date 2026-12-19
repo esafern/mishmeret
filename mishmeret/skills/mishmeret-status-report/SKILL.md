@@ -38,6 +38,10 @@ commit the project pins. It reads records and runs read-only counts; it changes 
 5. What waits on the reviewer: each item, why it is theirs, what happens on their answer, its Board item or path.
 
 **The rules:**
+- Each piece and each step is said by what it does for the reviewer or the roles, in a plain sentence, before any
+  label or number: "a role restarted mid-step may push twice; a journal of its actions stops that", never "the action
+  journal (#445)" alone. A piece's working name, a rule's number or a Board #N follows the sentence, never replaces
+  it (the reviewer, 2026-12-19: "labels do not help, explain what the steps do instead of just naming them").
 - Every count is copied with its source named, or run in that turn with its command named; a sentence of absence
   likewise.
 - An estimate is a number with its basis; never a date no record holds. A list of what each role does is not an
