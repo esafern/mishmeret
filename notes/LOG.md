@@ -153,6 +153,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       dir, never beside the config copy read (a worktree's session and land.py read it too; a test from a linked
       worktree's shim); 2 no entry naming the project's own repository, refused by one function the committed
       guard.foreign uses too. Taken into the plan.
+    * mishmeret-verifier's copy #1493 (its #1492 to the operator): READY TO LAND for rule reach 2's lane-check call
+      at e24fe26 (my 6686954 applied unchanged; gate 450, g1-g7 RED). Its LOW 1, REFERENCE's "is to come", was
+      fixed on main by the operator (dba7a26, read). Nothing owed.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

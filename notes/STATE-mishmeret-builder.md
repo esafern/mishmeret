@@ -22,8 +22,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417 (the briefs' line, R64). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, live values read, not kept, LANDED 5583f9e..870ea23 (#1429). Operator told #1432 (pin, its 6
-  lines); REQUEST #1433: the lane check's call as a patch (#114 A, refuse), refreshed 6686954 on
-  `builder-live-lane` (#1475), and the skill line. The verifier checks the call when it lands.
+  lines). Its lane-check call (#114 A, refuse), my patch 6686954 applied as e24fe26: READY TO LAND (#1492).
 - Rule reach 1b (#95 A), LANDED ..d4233f7. Operator told #1458 (the key IN the own pin's move, R50 there);
   girsa-operator Girsa #7956. Open: a12-gaps' a2 GREEN (A12's).
 
