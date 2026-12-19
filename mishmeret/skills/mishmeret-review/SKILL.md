@@ -22,7 +22,10 @@ other rule holds in any project.
 - (R1) "Does the case occur?" is every review's first question. Before any code is read: open the plan's `## The case`
   links, re-run its counts on the live record, or read the `file:line` that runs the path today. With none
   ("constructed", "for later", a record no producer can make), the verdict is "not to build", put to the reviewer: no
-  correctness review, no design answer. The same for an audit finding checked, and for a finding sent.
+  correctness review, no design answer. The same for an audit finding checked, and for a finding sent. A gap in the
+  role guard is the exception (the reviewer, 2026-12-19): its reach is its case, since a command the guard lets
+  through is never counted. One that would reach main, a push, another role's authority, the reviewer's files or a
+  secret is built; any other goes on the project's list of known gaps.
 - (R2) A build is checked once, at the piece's final commit, on a copy pinned to it (never the main tree, never the
   builder's worktree): the gate; the builder's measure re-run, not a second one built by hand; and above all the case
   the change is for, run, not only read - constructed only to reproduce a real one. Checks in proportion: a pure move
