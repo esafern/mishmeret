@@ -173,6 +173,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       judge()'s `except Exception`); seen once in a 33,849-call replay. A small piece of its own after the current
       one: the child refuses [guard-fault] naming what stopped it. And the 843 (my #7956) was 1b's rule alone on
       the whole record, not the pin move (2,832 of 33,849 since 12-08, mostly [heredoc-write]). SENT Girsa #7967.
+    * mishmeret-verifier's #1506: READY TO LAND at b0b18cb; LOW 1 (a wait taught as ROLE not told), LOW 2 (two
+      readers of an address's role; Live by name's shape), NOTE 1-2, NIT 1. The round at 07cf3e4 (the plan's THE
+      ROUND): the status hint, one reader, Live as rings(); 53 + 58 rows RED; gate 169; the whole suite 456.
+      SENT mishmeret-verifier #1509, the round back once.
+    * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
+      was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
