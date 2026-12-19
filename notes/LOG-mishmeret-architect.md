@@ -47,6 +47,9 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
       pi_guard.ts:157, :258 (presence `<dir>/<role>.json`). ACCEPTED, the builder's reason ("pi has no --name")
       corrected: the presence is the role's file. Condition 1a. session-requests' "Since", landed f86917d. SENT
       #1514 to mishmeret-builder, #1515 a copy to mishmeret-verifier (its NOTE 2, #1506). #1513 done.
+    * **[21:41]** #1522 from mishmeret-operator: the own pin moved again, with the second sessions; my brief's corner
+      line names `--waiting-for ROLE-N` (6f6d3d3), and its THE CASE FIRST took #1488's line (7ac019f), both read.
+      Worktree merged main. Done.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
