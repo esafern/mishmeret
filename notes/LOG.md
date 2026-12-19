@@ -190,6 +190,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       #1512's two lines; my piece landed as checked. Its LOW 1 is my #1512 item 1's wording: "nothing more by hand"
       drops the tell for a waiter whose corner names the role (#953's own). Agreed; SENT the operator #1519, the
       line corrected. Branch builder-foreign-local from main fcc679f for the local file's plan.
+    * mishmeret-operator's #1520: the own pin moved d4233f7 -> 6245240 with the second sessions (Board #120 A; main
+      ..4e13d04, gates 456); finish.md fixed on LOW 1 at 4e13d04. builder-foreign-local rebased onto 4e13d04, so
+      the worktree runs that pin.
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
