@@ -623,6 +623,9 @@ At start read section 1 alone; the rest by section, on demand.
   class on the kill rule's reader; 4. the reviewer's files (`~/work/CLAUDE.md` takes a Write), the hand-over rule's
   reader with a file list, and the user-immutable flag (measured: every same-user write fails). At the bar: the
   landing token, a secret's script, an unguarded session. Order recommended 1-4. Conditions 1.1-4.3.
+  Since #1524: the 12-02 open design joins (guard-open's "Since": 17 of 18 still let through at 8ca7b59; conditions
+  7 built, 10-13 added - one tmux table with item 3, ssh to this machine, a file the command writes, a script one
+  level in); 3.2 corrected (osascript refused whole); a fifth: the ref hook skips a role's branch (ref_hook.py:91).
 - notes/design/foreign-local-2026-12-19.md - not asked; mishmeret-operator's #1487 to the builder, copied: Board #100 A,
   a local guard.foreign file. #100 A meets two of my 12-14 faults (additive; no secret's second home); the third (an
   untracked file any shell writes) is #1489's item 2. Conditions: 1. found by the repository (main clone), never

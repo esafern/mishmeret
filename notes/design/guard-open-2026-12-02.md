@@ -185,3 +185,58 @@ the record: 2 `open`s and 11 osascript.
 - Reading scripts' bodies for this rule: of 509 tracked shell scripts (the first project's 502, Mishmeret's 7), none
   holds a launcher but Mishmeret's `alert()` and its `launchctl` installs. Reading them adds no case and needs an
   exception for the pinned tree's own.
+
+## Since: read again by its reach (2026-12-19; mishmeret-operator's #1524, copying its REQUEST #1523 to the builder)
+
+The reviewer's word of 2026-12-19 (guard-measure's step 2; my brief's THE CASE FIRST): for a guard gap, its reach is
+its case. This piece was queued on 12-02 and never built. Read again under that word:
+
+- THE HOLE, PROBED AGAIN on main 8ca7b59 (probe.py, a builder in its worktree): 17 of 18 forms let through. They are
+  `open bg/x.command`, `-a Terminal`, `-b com.apple.Terminal`, a `file:` URL, `/usr/bin/open`, `ls | xargs open`,
+  `ln -s x.command y.png && open y.png`, osascript telling Terminal to `do script`, `launchctl bootstrap`, `crontab
+  FILE`, `echo ... | at now`, `shortcuts run`, `tmux new-window`, `split-window` and `run-shell` with a command, and
+  `ssh 127.0.0.1 CMD`. The operator's `open -a Terminal` passes too. The one refused, `launchctl submit ... sh -c 'git
+  push'`, was refused by the push rule, which reads the `-c` string. The 12-02 counts are a fortnight old; the build's
+  rule 45 counts again.
+- THE REACH: a shell started outside the session runs with no guard and no role, and a launchd or cron job keeps
+  running after the session ends. Two things already hold against a shell with no role. The ref hook keeps main (no
+  role is not the operator). The pre-push hook, guard-reach-2026-12-19.md's item 1, would keep the push: its 1.2
+  refuses any role but the operator, and so a shell with none, which the ref hook sends to the operator's pane as
+  `! git ...`. What neither holds is another role's worktree and branch, the main clone's files, the reviewer's
+  files and persistence. So the rule ranks with the top of the list.
+
+What changes in the conditions above:
+
+- 7 IS NO LONGER SEPARABLE. launchd, cron and `at` are this class, with persistence added. They are built in this
+  piece: `launchctl`'s writes the operator's, its reads every role's, `crontab -l` alone, `at` and `batch` refused.
+- 10 ONE TMUX TABLE. This replaces "NOT IN THIS RULE: tmux's verbs". Some verbs start a command: new-session,
+  new-window, split-window, run-shell, display-popup. They are this rule's class. Some type into a pane or replace it:
+  send-keys, paste-buffer, `pipe-pane -I`, respawn-pane, respawn-window. They are guard-reach's item 3. The kill verbs
+  are today's rule. One reader serves all three: TMUX_KILL's pattern (role_guard.py, :2924 at 8ca7b59), grown to
+  the verbs. One table maps each verb to its class. The exemption is the kill rule's own: a server of its own, and the
+  operator, whose agents.sh starts and types the start lines. I recommend one piece for this rule and guard-reach's
+  item 3, since they share the reader and the exemption.
+- 5 STANDS: osascript is refused whole. This corrects my guard-reach-2026-12-19.md 3.2, which read osascript for
+  `keystroke` and `do script` by its words. Raw event codes and a string built at run time pass any word list, as
+  this answer said on 12-02.
+- 11 SSH TO THIS MACHINE, a row: `ssh` whose host is this machine (localhost, 127.0.0.1, ::1, its hostname, its
+  `.local` name) is refused for every role. The thing itself is Remote Login turned off, the reviewer's setting (it
+  was on, `nc -z 127.0.0.1 22`, on 12-02). That closes every spelling of an ssh to this machine, if no one needs
+  it. Not measured again.
+- 12 A FILE THE COMMAND ITSELF WRITES has no readable kind. `ln -s x.command y.png && open y.png` passes today. On
+  12-02 I named it "a lying role's form"; the reviewer's word is that agents are inventive after a refusal. An
+  operand the same command writes earlier (the one write-target reader returns it) is refused as UNREAD is.
+- 13 A SCRIPT THE COMMAND RUNS is read one level in, as the push and kill rules read one. On 12-02, "no case" was the
+  reason not to read it, and that is no longer a reason. The cost is Mishmeret's own `alert()` (osascript, in
+  agents-lib.sh, which agents.sh sources) and agents-morning.sh's `launchctl` installs. The plan says how reviewed code
+  passes. I recommend a tracked script of the main clone or the pin whose working copy equals its commit. The
+  record's cost goes in rule 45, and the tracked scripts are counted again.
+- STILL AT THE BAR: an interpreter that runs `open` or osascript (`python3 -c` with subprocess), as for every rule.
+  Its push and main are the hooks'.
+
+FOUND ON THE WAY, the same class of set-aside: the ref hook judges main's branch, `guard.refs` and replacements, but
+not a role's branch (ref_hook.py:91, `rg._owner(ref, listing[:1])`). Its plan (notes/PLAN-REF-HOOK.md:26, Q2) set that
+aside: "a role's branch when the record shows a case". Under the reviewer's word it reaches another role's work, by
+every spelling: an interpreter, a script, a shell with no role. The thing is the ref hook itself, given the whole
+listing. The plan names the cost: "every commit is an update of one, and a false refusal there stops the most work"
+(:237-239). So it needs a live run of its own. Sent to mishmeret-builder for its own re-read (#119 A).

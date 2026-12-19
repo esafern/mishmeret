@@ -157,6 +157,19 @@ hit read in context. Each one that reaches the five is covered here or already c
 - `python3 -W... <a gated script>`: closed by 51bd82b (role_guard.py:2837), run again on the pin d4233f7 and main.
 Nothing changes above.
 
+## Since: the dangerous-open piece joins (#1524, 22:11:28)
+
+mishmeret-operator handed the builder my 12-02 design, guard-open-2026-12-02.md, to build in this list. I read it
+again by its reach, in its own "Since".
+- Item 3 belongs with it. The two share TMUX_KILL's reader and the kill rule's exemption, and one tmux table maps
+  each verb to kill, type or start.
+- 3.2 is corrected: osascript is refused whole there (its condition 5), not read for `keystroke` and `do script`.
+- A fifth gap was found there: the ref hook does not judge a role's branch (ref_hook.py:91), which reaches another
+  role's work.
+
+The order I recommend is now: 1 (pre-push), then the open piece with item 3, then the role's branch in the ref hook
+(after its live run), then 2, then 4.
+
 ## The scratch scripts
 
 prepush.sh (with /tmp/arch-gap/pre-push, a hook that prints its arguments and lines and exits 1, and push-script,
