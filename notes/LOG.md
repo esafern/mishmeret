@@ -134,6 +134,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * mishmeret-operator's REQUEST #1486, the reviewer's Board #100 A: the local config file, guard.foreign only
       (added to the committed entries, never removing one; an unknown key refused naming the file; the merged list
       printed by land.py gate). Next after the second sessions, planned first, the plan to the verifier.
+    * The reviewer answered Board #119 A (18:11): the guard gaps read again by reach after the second sessions.
+      Its turn against #1486's local file not set; taken after it unless the reviewer says otherwise.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
