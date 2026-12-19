@@ -51,7 +51,9 @@ file's size, what your log holds, what you land - is your brief's, `notes/BRIEF-
    corner says Finished with it until the role's next session starts.
    **And tell each session that waits for yours** - one you promised a next piece, your paired verifier or builder -
    with `board.py send`: that you have finished, and what it no longer waits for. The Board tells it nothing (the
-   first project's case of 12-16: a verifier waited three hours for a plan from a session that had finished).
+   first project's case of 12-16: a verifier waited three hours for a plan from a session that had finished). A
+   second session (ROLE-N) is the exception: its `board.py finished` tells each corner waiting on it by itself, so
+   nothing more is sent by hand to a session that waits on it.
 
 7. **Stop your background waits.** Stop every background task of your own that only waits - a `board.py wait`, a
    Monitor - with TaskStop. A running background task makes `claude agents` show the session busy, so nothing finds it

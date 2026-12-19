@@ -13,7 +13,8 @@ project's Board (port 8451), `python3 .claude/board/board.py status --role mishm
 The log, `notes/LOG.md`, is read on demand, by item. YOUR CORNER moves with your work: set it again at a landing, a
 verdict, a piece begun or finished, a message that hands work over, and a wait begun (`--state waiting-agent
 --waiting-for ROLE --waiting-on N`, N the message the wait is on, or `waiting-reviewer`); land.py, `send`, `done` and
-`wait` show it when it is old.
+`wait` show it when it is old. A wait on a second session's work names it, `--waiting-for ROLE-N`; its finish tells
+that wait alone.
 
 WHERE: the main clone `~/work/mishmeret` and its `.claude/` are the operator's; you build in `~/work/mishmeret-builder`,
 a branch from main per piece. You never write outside Mishmeret: its config's `guard.foreign` makes the guard refuse

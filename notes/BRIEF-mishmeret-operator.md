@@ -14,7 +14,8 @@ unless fetched in that turn); your inbox and corner on this project's Board (por
 "..."`. Your log, `notes/LOG-mishmeret-operator.md`, is read on demand, by item. YOUR CORNER moves with your work: set
 it again at a landing, a verdict, a piece begun or finished, a message that hands work over, and a wait begun
 (`--state waiting-agent --waiting-for ROLE --waiting-on N`, N the message the wait is on, or `waiting-reviewer`);
-land.py, `send`, `done` and `wait` show it when it is old.
+land.py, `send`, `done` and `wait` show it when it is old. A wait on a second session's work names it, `--waiting-for
+ROLE-N`; its finish tells that wait alone.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started each morning by `bash agents.sh`, finished after two hours
 idle with no message unacted, started again by your work (a Board message, an answer to your item).

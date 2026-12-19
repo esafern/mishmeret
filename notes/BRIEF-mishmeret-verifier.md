@@ -14,7 +14,8 @@ Every start: the files on that line, in full; `ListAgents` (your own name is the
 --now "..."`. Your log, `notes/LOG-mishmeret-verifier.md`, is read on demand, by item. YOUR CORNER moves with your
 work: set it again at a verdict, a check begun or finished, a landing, a message that hands work over, and a wait
 begun (`--state waiting-agent --waiting-for ROLE --waiting-on N`, N the message the wait is on, or
-`waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old.
+`waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old. A wait on a second session's work
+names it, `--waiting-for ROLE-N`; its finish tells that wait alone.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2; notes/PLAN-IDLE-LIMIT.md): started once per mishmeret-builder
 session, and by your own work; finished idle your limit with no message unacted, mishmeret-builder running or not, and

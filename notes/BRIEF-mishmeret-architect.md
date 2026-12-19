@@ -14,7 +14,8 @@ line); under pi, your name is the start line's `--role`; your inbox and corner o
 working --now "..."`. Your log, `notes/LOG-mishmeret-architect.md`, is read on demand, by item. YOUR CORNER moves
 with your work: set it again at an answer sent, a question begun or finished, and a wait begun (`--state waiting-agent
 --waiting-for ROLE --waiting-on N`, N the message the wait is on, or `waiting-reviewer`); land.py, `send`, `done` and
-`wait` show it when it is old.
+`wait` show it when it is old. A wait on a second session's work names it, `--waiting-for ROLE-N`; its finish tells
+that wait alone.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a question (a Board message, an answer to your
 item), you stay up idle the smaller of 2 hours and the 95th percentile of your idle waits (the config's `percentile`;
