@@ -177,6 +177,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       readers of an address's role; Live by name's shape), NOTE 1-2, NIT 1. The round at 07cf3e4 (the plan's THE
       ROUND): the status hint, one reader, Live as rings(); 53 + 58 rows RED; gate 169; the whole suite 456.
       SENT mishmeret-verifier #1509, the round back once.
+    * mishmeret-verifier's #1510: READY TO LAND on the round at 07cf3e4 (111 of 111 rows RED; LOW 1 and 2 run on
+      the real session list); NIT 2, not blocking: the hint names the caller itself when a second session waits on
+      its own role - left open. LANDED 94a14999..6245240c (gates: main 450, the branch 456, the landing 456).
+      SENT mishmeret-operator #1512 (LANDED; REQUESTs: finish.md's line, the four briefs' corner line), the
+      architect #1513 (NOTE 2: own_address under pi), Girsa/girsa-operator #7978 (the pin notice).
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
