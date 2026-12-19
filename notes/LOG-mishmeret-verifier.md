@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V347.** 2026-12-19 - owed by R64, #104's briefs' Write line (#1389, REQUEST 1, the architect's #1386 wording)
+  on main at e36a1b5, the operator's: the line, joined across its breaks, once in each of the four
+  notes/BRIEF-mishmeret-*.md (`git show main:F | tr | grep -c -F`); "a file is changed through the Edit tool" in no
+  brief (`git grep main`: logs, plans, a review and REFERENCE.md:216's tracked-writes sentence alone); the word
+  diff of each brief changes that line alone. Nothing sent.
+
 - **V346.** 2026-12-19 - #1477, the own pin move f7c1d49 -> e31e0af LANDED as checked: main 9ce5c4b..d82957e, one
   commit, its patch-id equal to 74cde7b's (V331's READY TO LAND, #1391): 10118c4f, `git show | git patch-id
   --stable`; it touches .claude/mishmeret.json alone, main's naming e31e0afc. Not in this pin (#1477): #104, the

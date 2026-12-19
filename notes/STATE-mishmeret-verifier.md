@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V346 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V347 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -32,8 +32,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    71995d6, R50 rehearsed there (#1458). Probes: `.night/verifier-keep/tw/`.
 0e. The second-sessions plan READY ONCE REVISED at c1491b1 (V344), revised at 1a45da6 (#1471): read at its build's
    check (design 8b9bb28). Probes: `.night/verifier-keep/sr/`.
-0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line (#1389, item 1) uncommitted in the
-   main clone at V346, checked on main when committed. The own pin move after e31e0af brings #104 and the brief core.
+0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line (#1389, item 1) checked on main
+   at e36a1b5 (V347). The own pin move after e31e0af brings #104 and the brief core.
    The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
@@ -47,7 +47,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V346 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V347 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
