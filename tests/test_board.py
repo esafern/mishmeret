@@ -990,6 +990,58 @@ def test_a_sessions_start_and_end_rows_carry_its_name_where_it_can_be_read(tmp_p
     assert stray["name"] == "ex-builder", stray
 
 
+def test_a_second_sessions_start_and_stop_are_told_to_the_operator(tmp_path):
+    """notes/PLAN-SESSION-REQUESTS.md design 4 (#957; the reviewer's Board #116 A): board_hook sends the config's
+    operator a message for a SECOND session's start (startup or resume) and stop (an end with words), by name. A
+    startup's name is not readable at SessionStart (measured), so its start is told once, at the first prompt or tool
+    use that reads it - never by a subagent's event - or with its stop. Nothing for a role's own session, a
+    compaction, or a finish's empty session. Placeholder roles and transcripts."""
+    import subprocess
+    env = dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path / "board"))
+    for v in ("CLAUDE_CODE_SESSION_ID", "MISHMERET_ROLE", "CLAUDE_CODE_AGENT", "MISHMERET_WOKEN"):
+        env.pop(v, None)
+
+    def transcript(sid, role, name):
+        p = tmp_path / f"{sid}.jsonl"
+        p.write_text(json.dumps({"type": "agent-name", "agentName": name}) + "\n" +
+                     json.dumps({"type": "agent-setting", "agentSetting": role}) + "\n", encoding="utf-8")
+        return str(p)
+
+    def told(**data):
+        data.setdefault("transcript_path", str(tmp_path / f"{data['session_id']}.jsonl"))
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, capture_output=True,
+                             text=True, input=json.dumps(data))
+        assert out.returncode == 0 and "Traceback" not in out.stderr, out
+        rows = [json.loads(line) for line in open(tmp_path / "board" / "board.jsonl", encoding="utf-8")]
+        return [(r["role"], r["to"], r["text"].split(" - ")[0]) for r in rows if r.get("type") == "message"]
+    start = dict(hook_event_name="SessionStart", source="startup", agent_type="ex-builder")
+    assert told(session_id="b3", **start) == []                                  # no transcript yet
+    assert told(session_id="b3", hook_event_name="UserPromptSubmit", agent_type="ex-builder") == []
+    transcript("b3", "ex-builder", "ex-builder-3")
+    assert told(session_id="b3", hook_event_name="PostToolUse", agent_type="ex-builder", agent_id="sub1") == []
+    one = [("ex-builder", "ex-operator", "ex-builder-3 started (startup)")]
+    assert told(session_id="b3", hook_event_name="PostToolUse", agent_type="ex-builder") == one
+    assert told(session_id="b3", hook_event_name="PostToolUse", agent_type="ex-builder") == one     # once
+    assert told(session_id="b3", hook_event_name="SessionStart", source="compact", agent_type="ex-builder") == one
+    two = one + [("ex-builder", "ex-operator", "ex-builder-3 stopped (other)")]
+    assert told(session_id="b3", hook_event_name="SessionEnd", reason="other", agent_type="ex-builder",
+                last_assistant_message="placeholder words") == two
+    transcript("b0", "ex-builder", "ex-builder")                                  # the role's own: nothing
+    assert told(session_id="b0", hook_event_name="SessionStart", source="resume", agent_type="ex-builder") == two
+    assert told(session_id="b0", hook_event_name="SessionEnd", reason="other", agent_type="ex-builder",
+                last_assistant_message="placeholder words") == two
+    assert told(session_id="v5", hook_event_name="SessionStart", source="startup", agent_type="ex-verifier") == two
+    transcript("v5", "ex-verifier", "ex-verifier-5")                              # no tool use: told with its stop
+    three = two + [("ex-verifier", "ex-operator", "ex-verifier-5 started (startup) and stopped (prompt_input_exit)")]
+    assert told(session_id="v5", hook_event_name="SessionEnd", reason="prompt_input_exit", agent_type="ex-verifier",
+                last_assistant_message="placeholder words") == three
+    transcript("v6", "ex-verifier", "ex-verifier-6")
+    four = three + [("ex-verifier", "ex-operator", "ex-verifier-6 started (resume)")]
+    assert told(session_id="v6", hook_event_name="SessionStart", source="resume", agent_type="ex-verifier") == four
+    assert told(session_id="v6", hook_event_name="SessionEnd", reason="clear", agent_type="ex-verifier",
+                last_assistant_message="") == four                                 # a finish's empty session
+
+
 def test_board_sessions_lists_every_start_and_end_by_name_in_the_records_order(tmp_path, monkeypatch, capsys):
     """notes/PLAN-SESSION-REQUESTS.md design 4 (#957; the architect's condition 4): `board.py sessions [--since]`, a
     read - every session's start and end by name, its source or reason, in the record's order; a finish's empty

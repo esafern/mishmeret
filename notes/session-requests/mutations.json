@@ -23,5 +23,14 @@
   ["s22 the role's corner skips a second session's finish", "if e[\"role\"] == role and e.get(\"address\") in (None, role)),", "if e[\"role\"] == role),"],
   ["s23 a second session's finish tells its waiters", "for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():", "for key, n in ():"],
   ["s24 each waiter for its own session", "for_=None if key == to else key, sender=address)", "for_=None, sender=address)"],
-  ["s25 a first session's finish tells no one", "for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():", "for key, n in tell_waiters(args.role, me_at, text):"]
+  ["s25 a first session's finish tells no one", "for key, n in tell_waiters(args.role, me_at, text) if me_at != args.role else ():", "for key, n in tell_waiters(args.role, me_at, text):"],
+  ["s26 a readable start told at once", "                tell_operator(name, sid, f\"started ({data.get('source')})\")", "                pass", "mishmeret/board_hook.py"],
+  ["s27 a real start alone", "        if data.get(\"source\") in REAL_STARTS:", "        if True:", "mishmeret/board_hook.py"],
+  ["s28 an unread start kept untold", "                board.record_session(sid, start_untold=data.get(\"source\"))", "                pass", "mishmeret/board_hook.py"],
+  ["s29 told at the first tool use", "        if rec.get(\"start_untold\") and not data.get(\"agent_id\") and data.get(\"transcript_path\"):", "        if False:", "mishmeret/board_hook.py"],
+  ["s30 never by a subagent's event", "if rec.get(\"start_untold\") and not data.get(\"agent_id\") and", "if rec.get(\"start_untold\") and", "mishmeret/board_hook.py"],
+  ["s31 told once", "                board.record_session(sid, start_untold=None)", "                pass", "mishmeret/board_hook.py"],
+  ["s32 a stop with words alone", "    if said or last:                    # a stop with words", "    if True:                    # a stop with words", "mishmeret/board_hook.py"],
+  ["s33 an untold start told with its stop", "(f\"started ({untold}) and \" if untold else \"\") + ", "", "mishmeret/board_hook.py"],
+  ["s34 a second session alone", "    if not name or not role or name == role:", "    if not name or not role:", "mishmeret/board_hook.py"]
 ]

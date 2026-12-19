@@ -108,6 +108,11 @@ def main():
         rec = board.session_record(sid)
         if rec.get("prompt") or "editing" in fields:
             board.record_session(sid, **fields)
+        if rec.get("start_untold") and not data.get("agent_id") and data.get("transcript_path"):
+            name = role_sessions.address_of(data["transcript_path"])      # readable from the first tool use (measured)
+            if name:
+                board.record_session(sid, start_untold=None)
+                tell_operator(name, sid, f"started ({rec['start_untold']})")
         said = [s for s in (now_line(sid, event, rec) if sid else None, board.budget_notice(sid)) if s]
     except (OSError, ValueError, KeyError, TypeError):
         return
@@ -156,6 +161,11 @@ def session(data, sid, event):
                             limit=board.role_limit(role),    # step 2: the watch and the page read this one number
                             runner=data.get("runner"),       # a role run by pi: "pi <version>" (pi_guard.ts)
                             name=name)
+        if data.get("source") in REAL_STARTS:
+            if name:
+                tell_operator(name, sid, f"started ({data.get('source')})")
+            else:                       # a startup's name is not readable yet (measured): told when it is
+                board.record_session(sid, start_untold=data.get("source"))
         return
     # A ROLE RUN BY PI HANDS OVER ITS LAST MESSAGE (pi_guard.ts; mishmeret-verifier's MEDIUM 4 on the pi plan: its
     # session file is not Claude Code's, and read as one it gave "no sentence, no words" for every end) - judged by the
@@ -175,6 +185,27 @@ def session(data, sid, event):
         last = last.split(None, 1)[1]
     last = last.lstrip()
     board.session_event(role, "end", sid, reason=data.get("reason"), said=said, last=None if said else last, name=name)
+    if said or last:                    # a stop with words; a finish's empty session is none
+        untold = board.session_record(sid).get("start_untold")
+        tell_operator(name, sid, (f"started ({untold}) and " if untold else "") + f"stopped ({data.get('reason')})")
+
+
+REAL_STARTS = ("startup", "resume")     # not a compaction's or a /clear's (the verifier's MEDIUM 1, #1464)
+
+
+def tell_operator(name, sid, what):
+    """A SECOND SESSION'S START OR STOP, TOLD TO THE OPERATOR (notes/PLAN-SESSION-REQUESTS.md design 4; the reviewer's
+    Board #116 A): a message to the config's operator, from the session's role, for a second session alone - the
+    roles' own are read through `board.py sessions`. Nothing for a first session or an unread name."""
+    role = board.address_role(name)
+    if not name or not role or name == role:
+        return
+    try:
+        operator = config.load()["operator"]
+    except (config.ConfigError, KeyError):
+        return
+    board.send(role, operator, f"{name} {what} - session {str(sid)[:8]}. Every session's starts and stops: board.py "
+               f"sessions", sender=name)
 
 
 if __name__ == "__main__":

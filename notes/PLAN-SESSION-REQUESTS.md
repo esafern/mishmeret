@@ -118,7 +118,8 @@ days with session rows (12-01 to 12-19), about 15 a day; a second session's 20 +
   call, a start.
 - (c) the read alone; the operator runs it when it chooses.
 (a) narrows the reviewer's word for what is pushed, so it is put to the reviewer: Board #116 (A, B, C as above;
-recommended A). #115 asked first with rates about 2.5 times these (676 rows, 42 a day: compactions and a finish's
+recommended A). ANSWERED A (2026-12-19 17:44): a message to the operator for a second session's start and stop
+alone. #115 asked first with rates about 2.5 times these (676 rows, 42 a day: compactions and a finish's
 empty sessions counted) and was withdrawn before an answer.
 UNDER (a) OR (b), THE START'S NAME (the verifier's LOW 2): the transcript is written after the SessionStart hooks
 (user entries follow the hook entries on the record), so the address may not be readable at the start. The build
