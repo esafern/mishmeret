@@ -7,11 +7,9 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
 
-- THE PUSH: #117 A, PUSHED (O17, the log). OWN PIN: the move to d4233f7 (#118 A) is 6e25654 on
-  operator-own-pin-d4233f7 (~/work/mishmeret-operator-pin), at the verifier (#1484, R50 asked). On READY TO LAND:
-  land, server restart, ref hook install, roles told; worktree and branch removed; then the status-report skill's
-  item 4 to `board.py facts` (#1433 item 2), a doc commit. The roles are told what newly refuses
-  ([heredoc-write], [tracked-write], [in-place]; #1388 item 3).
+- OWN PIN: the move to d4233f7 with 1b's key (#118 A, V #1500) LANDED O17, the roles told; the status-report
+  skill reads `board.py facts` (6ff130a). Read pins live: `board.py facts`. The next move brings step 2.
+- THE PUSH: the reviewer in my pane, "when fin push", then "tell girsa" (O17): scanned and pushed; girsa told.
 - BRIEF CORE STEP 2, mine (the architect's #1326 A; notes/design/brief-core-plan-2026-12-18.md): core.md + four
   kind sections + the size test (core + a kind within 9,500), the four briefs trimmed. In ITS pin move's commit:
   settings.json's `--core` entry, the architect's `"kind"`, the four START READS lines, the briefs test, the size

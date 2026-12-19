@@ -52,6 +52,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1492 V READY TO LAND on e24fe26 (LOW 1 docs, NOTE 1 facts not in e31e0af, NOTE 2: my cost 1 does not occur -
   a branch runs its own lane_check.py). LOW 1 fixed (e8c0115). LANDED 0258dab..dba7a26 (gates 450 / main 449);
   pinned. Roles #1497-#1499; Girsa #7964 (R1). #1492, #1494 done.
+- #1500 V READY TO LAND on 6e25654 (rule 45: 1,272 newly refused, 6 let through; R50 rc 0 both pins; NOTE 1 a hand
+  mutation of a tracked file is refused). LANDED bf6e940..d0125f2 (450 / 450); pinned; ref hook installed; Board
+  server 7656 stopped, 79440 started, page 200; worktree and branch removed. `board.py facts` read: the three role
+  worktrees still on e31e0af. The status-report skill's item 4 to `board.py facts`: LANDED d0125f2..6ff130a.
+  Roles #1502-#1504 (what newly refuses). #1500 done.
+- The reviewer, my pane: "when fin push", "then tell girsa". Fetched (origin dc55044); scan on 6ff130a: lane check
+  PASS 23 paths, secret names 0 (secret_scan2.py; the scratchpad lost the first copy and push-sha.txt - write
+  scratch files again before use). PUSHED dc55044..6ff130a; ls-remote 6ff130a. Girsa #7965.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
