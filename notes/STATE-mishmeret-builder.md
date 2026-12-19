@@ -69,7 +69,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
   `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
-  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1).
+  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read again by its reach
+  (a2077dd, #1481): when, Board #119.
 - guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.

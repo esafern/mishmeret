@@ -128,6 +128,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * mishmeret-operator's #1480: #111 A vs #113 B settled ("A standing word, no code"): a commit changing
       .claude/skills/guard-measure/rules.py carries --because "Board #113 B". #1388's three items done (the briefs'
       Write line e36a1b5, V347 - 1b's NOTE 2 closed; the worktree line c370ac2; [heredoc-write] in Board #118).
+    * mishmeret-operator's #1481: guard-measure's step 2 (a2077dd) - a guard gap is built by its reach, not left for
+      "none on the record". ASKED Board #119: when to read my state's open guard gaps again under it (A, after the
+      second-sessions request lands, recommended; B, now).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
