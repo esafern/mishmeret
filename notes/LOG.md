@@ -120,6 +120,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * BUILT design 3's data and readers at fa0ec36: corners() by address, a wait on ROLE-N, the reminder and status
       line by the caller's own, a second session's finish its own (landing `address`) telling each corner waiting
       on it. s12-s25 RED (25 of 25). Left: the page's lines (B) and its stall line and quiet; docs; the push (#116).
+    * The reviewer answered Board #116 A (17:44). BUILT the push at 3164f4b: board_hook tells the operator a second
+      session's start and stop; a startup's start once, at the first prompt or tool use reading its name, or with
+      its stop. s26-s34 RED (34 of 34). Left: the page's lines (B), its stall line and quiet; the docs.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
