@@ -70,6 +70,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Memory: status-report-in-plain-words. Asked: the same rule in the shipped skill (not yet answered).
 - #1511 (V copy: second sessions READY TO LAND at 07cf3e4) done. The builder LANDED it ..6245240; pinned at once.
   Girsa #7979 (what it brings). Owed at its REQUEST: finish.md's waiters line, the briefs' ROLE-N corner line.
+- #1512 the builder's LANDED and REQUEST (the two lines). d4233f7's board.py has none of it (grep 0; 6245240's 2),
+  so the lines wait for our pin past 6245240: asked Board #120 (A now, B with step 2). #1512 done, owed in the state.
+  The state trimmed under 6,000: the builder's order rewritten; still open, moved here: Norm not told that R7
+  starts notes/reviews/ there (V160 NOTE 2).
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 

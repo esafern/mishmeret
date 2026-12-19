@@ -10,6 +10,9 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - OWN PIN: the move to d4233f7 with 1b's key (#118 A, V #1500) LANDED O17, the roles told; the status-report
   skill reads `board.py facts` (6ff130a). Read pins live: `board.py facts`. The next move brings step 2.
 - THE PUSH: the reviewer in my pane, "when fin push", then "tell girsa" (O17): scanned and pushed; girsa told.
+- SECOND SESSIONS LANDED ..6245240 (pinned). Board #120: our pin to 6245240 now (A) or with step 2 (B). With that
+  move (#1512): finish.md - a second session's `finished` tells each waiting corner; the four briefs' corner line -
+  "a wait on a second session's work names it, `--waiting-for ROLE-N`; its finish tells that wait alone".
 - BRIEF CORE STEP 2, mine (the architect's #1326 A; notes/design/brief-core-plan-2026-12-18.md): core.md + four
   kind sections + the size test (core + a kind within 9,500), the four briefs trimmed. In ITS pin move's commit:
   settings.json's `--core` entry, the architect's `"kind"`, the four START READS lines, the briefs test, the size
@@ -17,7 +20,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   miss` line (#1417) goes in the core. Not started.
 - LANDED O17 (the log): rule reach 2's lane-check call (#114 A, V #1492) - a live value on an added state line is
   refused; the review skill's R1 guard-gap exception (#1494); guard-measure's step 2 (the reviewer's word); the
-  briefs' Write line and "a guard gap's reach is its case" (architect, verifier). Since the push: not pushed.
+  briefs' Write line and "a guard gap's reach is its case"; the status-report skill's plain-words rule. Pushed to
+  6ff130a; later commits not pushed.
 - THE GUARD GAPS (the architect's #1488, notes/design/guard-reach-2026-12-19.md): four to the builder to plan
   (pre-push hook, a shell copy into the main clone, another role's pane, the reviewer's files); the order is the
   reviewer's, asked on its plan. `chflags uchg` on ~/work/CLAUDE.md is the reviewer's own to set.
@@ -29,7 +33,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Every code landing pinned by its full sha; notes-only heads are not; a prune keeps every pin a config names
-  (#282). The first project's pin moves are girsa-operator's (its Board #484 open).
+  (#282). The first project's pin moves are girsa-operator's; it is told each landing.
 - The push's secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo.
   Before writing that a push makes something public, grep origin for it.
 
@@ -41,19 +45,16 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
   subfolder's file not covered). Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
-- Norm not told R7 starts notes/reviews/ there (V160 NOTE 2).
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #103 LANDED; #104 the guard's deadline (held for #113); rule reach 7, 2, 1b (4 after a month);
-  the brief core's step 1 (then my step 2); second sessions, journal.
+- BUILDER'S ORDER: #100 A's local file; the four guard gaps (#1488); the action journal; rule reach 4 after a month.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox (open: #1388, #1394, #1417, #1449, #1458 - each owed work above); every
-   landing since the last pin, pinned at once; #1479, #1484 answered? Then step 2.
+1. First: the start reads; the inbox; every landing since the last pin, pinned at once; #120 answered? Then step 2.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
