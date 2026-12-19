@@ -46,6 +46,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   test_own_project 62 passed. To the verifier #1484 (R50 asked).
 - #1485 girsa-operator: push for d4233f7 - already on origin (ls-remote dc55044; d4233f7 its ancestor); Girsa #7961.
 - #100 A (18:11): the local guard.foreign file. To the builder #1486, the architect #1487.
+- #1488 the architect: four guard gaps by reach (notes/design/guard-reach-2026-12-19.md), to the builder; its
+  REQUEST taken: the architect's and the verifier's briefs, "for a guard gap, its reach is its case" (7ac019f). The
+  shipped review skill's R1 to the verifier #1490; its text #1494, LANDED dba7a26..2d3219d (doc, pinned).
+- #1492 V READY TO LAND on e24fe26 (LOW 1 docs, NOTE 1 facts not in e31e0af, NOTE 2: my cost 1 does not occur -
+  a branch runs its own lane_check.py). LOW 1 fixed (e8c0115). LANDED 0258dab..dba7a26 (gates 450 / main 449);
+  pinned. Roles #1497-#1499; Girsa #7964 (R1). #1492, #1494 done.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 

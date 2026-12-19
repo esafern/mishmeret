@@ -17,10 +17,12 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   settings.json's `--core` entry, the architect's `"kind"`, the four START READS lines, the briefs test, the size
   test's copy check, test_own_project.py:49's string (#1394 REQUESTS 1-3, #1360, #1365). The briefs' `board.py
   miss` line (#1417) goes in the core. Not started.
-- RULE REACH 2's lane-check call, mine (#1433; #114 A refuse): e24fe26 on operator-live-lane
-  (~/work/mishmeret-operator-lane), at the verifier (#1479). On READY TO LAND: land, roles told (a branch before
-  870ea23 fails every commit until it rebases); its worktree and branch removed.
-- THE BRIEFS' WRITE LINE (#112 B; #1388 item 1, #1449): in all four, O17.
+- LANDED O17 (the log): rule reach 2's lane-check call (#114 A, V #1492) - a live value on an added state line is
+  refused; the review skill's R1 guard-gap exception (#1494); guard-measure's step 2 (the reviewer's word); the
+  briefs' Write line and "a guard gap's reach is its case" (architect, verifier). Since the push: not pushed.
+- THE GUARD GAPS (the architect's #1488, notes/design/guard-reach-2026-12-19.md): four to the builder to plan
+  (pre-push hook, a shell copy into the main clone, another role's pane, the reviewer's files); the order is the
+  reviewer's, asked on its plan. `chflags uchg` on ~/work/CLAUDE.md is the reviewer's own to set.
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486, copy
   #1487), next after second sessions as I read it. After it lands, our private foreign names move there in the
   pin move that brings it; Norm's operator told then (by clipboard). No reviewer item open.
