@@ -385,8 +385,10 @@ fetch's) and the Board's pid on its `board_port` (by lsof: "not running", or "pi
 commit, unless the pin word stands right after "(" or "-" or after "since the"; `origin main` with one; `head is/at`
 and `main is/at` with one; `pid N`, unless "stopped" follows. Parentheses pass nothing else: "(pid 21466)" and "(main
 is f273d05)" are found. Nothing in a URL; no port (a setting with a home). The size report lists each
-state line holding one in a LIVE VALUE line, never a failure of `--check`. Mishmeret's own lane check is to call it
-on each added state line: the operator's file, asked by REQUEST at the landing; refuse or warn is Board #114.
+state line holding one in a LIVE VALUE line, never a failure of `--check`. Mishmeret's own lane check calls it on
+each added line of a state file and refuses the commit (Board #114 A): "LIVE VALUE in <file>, line N: <the values> -
+the value goes in the log with its time; the state names the read: board.py facts". A size_report.py that cannot be
+loaded fails the check too.
 
 ## A ref is judged by the repository
 

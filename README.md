@@ -173,6 +173,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 - **Live values read, not kept** (notes/PLAN-LIVE-FACTS.md): a pin, a head or a pid in a state file goes stale
   without the file knowing. `board.py facts` reads them now - each project pinning Mishmeret, each tree's pin, main,
   origin/main and the Board's pid - and the size report lists each state line that states one, a LIVE VALUE line.
+  Mishmeret's own lane check refuses a commit that adds one.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days
