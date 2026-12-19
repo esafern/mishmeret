@@ -168,6 +168,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       ..d0125f2; rule 45 on today's record 1,272 newly refused, 6 let through). Now refused here: [heredoc-write],
       [tracked-write], [in-place], a guard check past 12 s. `board.py facts`, `miss`, `misses` to use. My worktree's
       pin moves when my branch takes main: not now, the verifier's check is on b0b18cb; at the landing.
+    * Girsa/girsa-verifier's #1505 (LOW, not reproduced): role_guard's _judged_within child exits 2 with no words
+      and no refusal row when something stops it before judge() returns (setpgid raising; a BaseException past
+      judge()'s `except Exception`); seen once in a 33,849-call replay. A small piece of its own after the current
+      one: the child refuses [guard-fault] naming what stopped it. And the 843 (my #7956) was 1b's rule alone on
+      the whole record, not the pin move (2,832 of 33,849 since 12-08, mostly [heredoc-write]). SENT Girsa #7967.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
