@@ -86,6 +86,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   girsa-operator's. Then scan and push; Girsa told.
 - Scan on 1304249: lane check PASS 31 paths; secret names 0 (secret_scan3.py). PUSHED 6ff130a..1304249 (59
   commits); ls-remote 1304249. Girsa #7980: 2d3219d, 6245240, 011fb34 and the newest pin with all three.
+- The reviewer, my pane (22:11): two pieces queued since 12-02 never built. The dangerous-open rule (notes/design/
+  guard-open-2026-12-02.md; 23 forms let through; open hands a .command to Terminal, outside the guard) joins the
+  guard gaps ranked by reach (the builder's #119 A); the #item-N links (board.py:1819 prints #item-N, the page
+  follows #qa-N alone, board_server.py:540) a turn: after the gap re-read, before #100 A. The builder #1523, the
+  architect #1524. My miss: both sat in my state's queue, never handed on.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 

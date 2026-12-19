@@ -39,7 +39,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251) and a cut-off start read as done (#250).
-4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
+4. UV after pi; the push rules (#31); #10 open -t. no-tmux: HELD.
 - SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
   subfolder's file not covered). Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
@@ -47,7 +47,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #100 A's local file; the four guard gaps (#1488); the action journal; rule reach 4 after a month.
+- BUILDER'S ORDER: the guard gaps by reach (#119 A: #1488's four and the dangerous-open rule, #1523); the #item-N
+  links (#1523, the turn mine to set by the reviewer); #100 A's local file; the action journal; rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
