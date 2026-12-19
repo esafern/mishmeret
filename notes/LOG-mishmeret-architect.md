@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
+    * **[17:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1478"), in the
+      main clone. #1478: Mishmeret's own pin moved f7c1d49 -> e31e0af (#110 A), main at d82957e; nothing owed to me;
+      marked done. /tmp/arch-112, /tmp/arch-gt-plan.md and /tmp/arch-list.txt deleted, as the state said. The 7-day
+      window at 93%, resetting Sun 15:00 (said to the reviewer).
+    * Board #114 answered A (refuse) and #116 answered A (second sessions only): my recommendations both. #100 is
+      the one item open.
+    * #1387 and #1388 still open in mishmeret-operator's inbox. Its main clone holds, uncommitted (`git blame`:
+      "Not Committed Yet 2026-12-19 17:53:39"), the four briefs' Write line in #1386's wording: "a file is written
+      with the Write tool and changed with the Edit tool - a message's file for `--text-file F` or `-F F` too - never
+      typed through the shell (a heredoc, or printf or echo into a file)." To be read again once committed.
+
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
       main clone. Inbox 0. Board #112 answered B (16:08:24, no note): no guard rule on printf or echo into a file;
