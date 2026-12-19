@@ -21,11 +21,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. The own pin move to 6245240 and the second-sessions piece LANDED as checked, every part on main (V356-V357).
-   Probes: `.night/verifier-keep/pin6/`, sr/ and its build/.
+00. Nothing in flight; inbox empty (#1528, the reviewer's word to finish, acted on). The second-sessions piece and
+   the own pin move to 6245240 LANDED as checked, every part on main (V356-V357).
 0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, by the builder's
-   REQUEST, checked on main. The brief core's step 1 LANDED as checked (V333, b7bf13a). Step 2's plan read once
-   when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's) checked at the own pin move with step 2.
+   REQUEST, checked on main (0 briefs hold it, `git grep` on main, 12-19). The brief core's step 1 LANDED as checked
+   (V333, b7bf13a). Step 2's plan read once when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's)
+   checked at the own pin move with step 2.
 0d. Rule reach 2's lane-check call LANDED as checked (V349, 25db297, dba7a26); R1's guard-gap line on main (2d3219d).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
@@ -48,8 +49,10 @@ Done and on main through V357 (the log has each). The tab icon (V17-V23): done w
   paths name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's, the brief core's,
   and their fixture gonly2/, until the own pin move with step 2; run in `<scratchpad>/bc`, the clones rebuilt).
-- Deleted 12-19 (V345): the scratchpad's 1b/, tw/ and pin4/ (copies are made again from the repository). Left
-  there, disposable: sent message files, sr/, sq/, sq2/, pin6/ (probes kept here). Rule reach 2's: lf/, ll/ here.
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
+  build/round/ (the second sessions' case, hint and probes). Nothing from an earlier day named disposable: none
+  deleted at the 12-19 finish. The session's scratchpad (clones sq/, sq2/, pin6/; sent message files) is
+  disposable, lost with the session.
 
 ## How to resume
 
@@ -63,5 +66,7 @@ Done and on main through V357 (the log has each). The tab icon (V17-V23): done w
 - A probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch folder (V166), and runs without `-I`.
 - Running agents.sh in a probe: `env -u TMUX TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch>` first (V205).
 - A pin folder is read by absolute paths, never `cd` (V137, V158).
+- The guard refuses a command setting MISHMERET_ROLE ([role-variable], R29): run `board.py` with no role variable
+  (the reviewer's terminal's form) or call the functions its main() calls; say what was not run (V352).
 
 The session is ready to clear and exit.

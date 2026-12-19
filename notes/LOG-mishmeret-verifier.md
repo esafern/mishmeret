@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V358.** 2026-12-19 - #1528, the reviewer's word in the operator's pane: finish and exit (the plan's budget is
+  low). The session's finish: nothing in flight; no corner waits on this role; no background run left; the
+  scratchpad (clones, sent message files) disposable, every probe a verdict cites kept in `.night/verifier-keep/`;
+  nothing from an earlier day named disposable, none deleted. Rule reach 7's briefs' `board.py miss` line is still
+  owed (0 briefs on main). The state's How to resume gains the [role-variable] note (V352).
+
 - **V357.** 2026-12-19 - #1517 (READY TO LAND at 94b64ed, typed, to the operator) and #1518 (its copy to the builder)
   sent for V356. #1521: the own pin move to 6245240 LANDED as checked, fcc679f..4e13d04: 6f6d3d3's patch-id 460de3d6
   equals 94b64ed's; LOW 1 fixed at 4e13d04, finish.md alone, its step 6 now "tells each corner whose wait names it
