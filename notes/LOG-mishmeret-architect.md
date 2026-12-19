@@ -50,6 +50,14 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[21:41]** #1522 from mishmeret-operator: the own pin moved again, with the second sessions; my brief's corner
       line names `--waiting-for ROLE-N` (6f6d3d3), and its THE CASE FIRST took #1488's line (7ac019f), both read.
       Worktree merged main. Done.
+    * **[22:11]** #1524 from mishmeret-operator (22:11:28), a copy of its REQUEST #1523 to mishmeret-builder: the
+      dangerous-open rule (my guard-open-2026-12-02.md) joins the guard gaps by reach; and the #item-N links (not
+      mine). PROBED main 8ca7b59: 17 of 18 forms let through. READ: ref_hook.py:91 and PLAN-REF-HOOK.md:26, :237-239.
+      WRITTEN guard-open's "Since" (7 built in the piece; 10-13: one tmux table with guard-reach's item 3, ssh to this
+      machine, a file the command writes, a script one level in) and guard-reach's (3.2 corrected; a fifth gap: the
+      ref hook skips a role's branch). Landed f72c98b. SENT #1525 to mishmeret-builder and #1526 to
+      mishmeret-operator (with Remote Login, the reviewer's). #1524 done. A first probe ran before its case file was
+      written (a batch); run again.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the

@@ -4,11 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-19 17:52 under pi (A34). #1478-#1513 done; inbox 0. No scratch. Nothing running.
+- ON CALL since 2026-12-19 17:52 under pi (A34). #1478-#1524 done; inbox 0. No scratch. Nothing running.
 - #100 A (local guard.foreign): conditions 1-2 sent ahead of the plan, #1491 (foreign-local-2026-12-19.md).
 - #1483 ANSWERED: guard-reach-2026-12-19.md (9812e4e) - four gaps to build (pre-push; main-clone shell writes;
   another's pane; the reviewer's files), sent to the builder #1489; the answer and my brief's line to the operator
-  #1488. A guard gap's case is now its reach: my brief says so (7ac019f).
+  #1488. A guard gap's case is now its reach: my brief says so (7ac019f). #1524: the 12-02 open design read again
+  (guard-open's Since, 10-13), with item 3 one piece; a fifth gap, the ref hook skips a role's branch (#1525).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -69,7 +70,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against
    brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; whether AS BUILT and REFERENCE took 1a (#1514); the drill's first run against condition 6; job slots and tmux servers; the
-   four guard-reach plans against conditions 1.1-4.3.
+   guard-reach plans (1.1-4.3) and the open piece (guard-open 1-13).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.
