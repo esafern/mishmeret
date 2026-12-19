@@ -4,6 +4,22 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V352.** 2026-12-19 - #1501, the second-sessions request's build at b0b18cb (builder-session-requests on
+  71e1791): READY TO LAND; notes/reviews/session-requests-build-2026-12-19.md. Gate (frozen form) 456 passed; the 50
+  rows RED 50, GREEN 0, each red on its row's decision. The case #953 on the first project's real transcripts
+  (43cad038, 5b359cc2), in process and through the hook and the CLI: the waiter's own corner is told at the finish by a
+  message for it; the operator is told the start once, at the first PostToolUse, and the stop. `status` and `finished`
+  as those sessions not run through the CLI (the guard's [role-variable]). `sessions` on the real Board: a second
+  session's 20 starts and 24 ends, the plan's. `claude agents` names ROLE-N: 74 ring rows (girsa-verifier-4,
+  43cad038). LOW 1: a wait is told only when it names ROLE-N, and the briefs teach the role (2,892 of 2,894 waits on
+  the record). LOW 2 (R5): `address_role` is `_base`; `Live._read` beside `_second_session_role`. NOTE 1: 8 of the 19
+  waits with --waiting-on are now refused, steered to ROLE-N. NOTE 2: `own_address` under pi not built, its effect
+  equal. NIT 1. Owed (R64): finish.md's line, the builder's REQUEST to the operator. Probes:
+  `.night/verifier-keep/sr/build/`.
+
+- **V351.** 2026-12-19 - The own pin move to d4233f7 with 1b's config part LANDED as checked: d0125f2's patch-id
+  1cc12b8d equals 6e25654's; it changes .claude/mishmeret.json alone; on main (`merge-base --is-ancestor` rc 0).
+
 - **V350.** 2026-12-19 - #1484, Mishmeret's own pin move e31e0af -> d4233f7 with 1b's config part at 6e25654: READY
   TO LAND; notes/reviews/own-pin-d4233f7-2026-12-19.md. The part equals #1458's, the rest of the config main's. The
   pin brings #104, the brief core's step 1, rule reach 7, 2 and 1b, each landed as checked; the guard's blob chain
