@@ -120,6 +120,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * BUILT design 3's data and readers at fa0ec36: corners() by address, a wait on ROLE-N, the reminder and status
       line by the caller's own, a second session's finish its own (landing `address`) telling each corner waiting
       on it. s12-s25 RED (25 of 25). Left: the page's lines (B) and its stall line and quiet; docs; the push (#116).
+
+- M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
+  mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
+  place); refreshed at 6686954 on `builder-live-lane` (the manifest hunk alone moved; a clone of main 9ce5c4b:
+  apply --check 0, test_own_project.py 12 passed, g1-g7 RED). SENT #1475, correcting #1474.
     * LESSON, twice this session (943e4aa, b676b5a): the state committed with a line over 120 that awk had just
       shown. The width check and the commit are now one rule: a count above 0 stops the commit.
     * FOUND: two rules that only duplicated the line beside them (`_base`'s second-session check, `at_moment`'s split
