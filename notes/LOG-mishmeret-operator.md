@@ -34,6 +34,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   paths; the first project's secret names (a scratch script reading its config, counts only): 1 name, 0 lines.
   Asked: Board #117 (the push, A) and #118 (the own pin to d4233f7 with 1b's key: A now, B after second sessions, C
   with step 2; recommended A).
+- #1388 done (#1480 the builder: #113 B a standing word); #1394, #1417, #1449, #1458 done, each owed in the state.
+- The reviewer in my pane (18:05): guard gaps are not "theoretical work" (that rule is about data). guard-measure's
+  step 2 replaced with their text, and their "close the class or protect the thing itself" line beside it: LANDED
+  046b04b..a2077dd (doc only, from ~/work/mishmeret-operator-gaps, removed). Girsa #7960 (START_HERE's one line;
+  stop citing Girsa's #88 against guard work); the roles #1481-#1483.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
