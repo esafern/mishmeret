@@ -14,6 +14,19 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
       "Not Committed Yet 2026-12-19 17:53:39"), the four briefs' Write line in #1386's wording: "a file is written
       with the Write tool and changed with the Edit tool - a message's file for `--text-file F` or `-F F` too - never
       typed through the shell (a heredoc, or printf or echo into a file)." To be read again once committed.
+    * **[18:07]** #1483 from mishmeret-operator (18:06:41): the reviewer's word in its pane (18:05), guard-measure's
+      step 2 (a2077dd) - a guard gap is ranked by its reach, built when it reaches main, a push, another role's
+      authority, the reviewer's files or a secret; a set-aside for "none on the record" is read again.
+    * MEASURED: probe.py on main a0dbb87 (21 + 7 + 3 + 3 + 3 cases); the live hook (pin e31e0af) fed three calls as
+      mishmeret-architect; git 2.56.1's pre-push hook on a scratch repository; `chflags uchg` on a scratch file.
+    * WRITTEN: notes/design/guard-reach-2026-12-19.md - four gaps reach one of the five (a push by any unread
+      spelling: pre-push; a non-operator's shell write into the main clone; another role's pane; the reviewer's
+      files), three at the one-account bar, the rest on the list. A standing view (AN OPEN DOOR IS CLOSED AT THE
+      THING: my 12-11 a12 Q1 stopped at "a named cost"). The lane check refused a scratch script's address on
+      `.invalid` (only example.com, .org and .net pass); changed to example.com. Landed 9812e4e.
+    * SENT #1488 to mishmeret-operator (the answer, and a REQUEST: my brief's THE CASE FIRST gains "For a guard gap,
+      its reach is its case") and #1489 to mishmeret-builder (the four, to plan; the order the reviewer's). #1483
+      done. /tmp/arch-gap deleted; its scripts are kept whole in the answer.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the

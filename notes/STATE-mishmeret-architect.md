@@ -4,8 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-19 17:52 under pi (A34), woken by #1478 (own pin moved; nothing owed; done). Inbox 0.
-  No scratch: /tmp/arch-* deleted. Nothing running.
+- ON CALL since 2026-12-19 17:52 under pi (A34). #1478 and #1483 done; inbox 0. No scratch. Nothing running.
+- #1483 ANSWERED: guard-reach-2026-12-19.md (9812e4e) - four gaps to build (pre-push; main-clone shell writes;
+  another's pane; the reviewer's files), sent to the builder #1489; the answer and my brief's line to the operator
+  #1488. A guard gap's case is now its reach (guard-measure step 2).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -46,13 +48,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Open, not the reviewer's
 
-- Candidates with a case, not proposed:
-  - shell writes by non-operators into the main clone (283 rows on the first project): beside #997's 1b;
-  - two roles waiting on each other, read from the corners (21 of an hour or more on Girsa's record, 0 on
-    Mishmeret's; offered in #229);
-  - the guard passes `~/work/CLAUDE.md` (the log's A07; the guard keys' plan leaves it out).
-- `tmux send-keys`, `wezterm cli send-text` into another role's pane, and `tmux respawn-pane -k` on any target: pass
-  the guard (a named cost; not proposed).
+- A candidate with a case, not proposed: two roles waiting on each other, read from the corners (21 of an hour or
+  more on Girsa's record, 0 on Mishmeret's; offered in #229). Main-clone shell writes, another's pane and
+  `~/work/CLAUDE.md` went to the builder (#1489).
 - #424's second half (not in the tmux plan): [wezterm-live] refuses `bash agents.sh ROLE` in tmux projects.
 - Offered (brief-core-step1): config refusing land.planned == land.verifier.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred; the build probes it).
@@ -70,7 +68,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against
    brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; the second-sessions build against
-   session-requests' conditions 1-4; the drill's first run against condition 6; job slots and tmux servers.
+   session-requests' conditions 1-4; the drill's first run against condition 6; job slots and tmux servers; the
+   four guard-reach plans against conditions 1.1-4.3; whether my brief took #1488's line.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.
