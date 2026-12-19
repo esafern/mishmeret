@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V344 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V345 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -29,8 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. Rule reach 2 LANDED as checked (V340: 5583f9e..323edc3, NIT 1 at 870ea23). Owed (R64): the builder's REQUEST
    #1433 to the operator (the lane check's call, test and row, e519836's patch, its own piece; the skill's line;
    #114's word) and condition 5's messages.
-0d. Rule reach 1b READY TO LAND at 6f06105 (V343, #1456): confirm its landing by patch-id. Owed (R64): the config
-   key with the own pin move past 71995d6, R50 there. Probes: `.night/verifier-keep/tw/`.
+0d. Rule reach 1b LANDED as checked (V345, 702341b..18173f1). Owed (R64): the config key in the own pin move past
+   71995d6, R50 rehearsed there (#1458). Probes: `.night/verifier-keep/tw/`.
 0e. The second-sessions plan READY ONCE REVISED at c1491b1 (V344), revised at 1a45da6 (#1471): read at its build's
    check (design 8b9bb28). Probes: `.night/verifier-keep/sr/`.
 0. #104 LANDED as checked (V331, 58c1244..020fb3f); its briefs' Write line is the builder's REQUEST to the operator
@@ -48,7 +48,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V344 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V345 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -56,9 +56,8 @@ Done and on main through V344 (the log has each). The tab icon (V17-V23): done w
   paths name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's, the brief core's,
   and their fixture gonly2/, until the own pin move with step 2; run in `<scratchpad>/bc`, the clones rebuilt).
-- This session's scratchpad: pin4/ (the pin move's copies), 1b/ and tw/ (rule reach 1b's extracts and clones),
-  each deleted once its landing is confirmed. Rule reach 2's probes: `.night/verifier-keep/lf/`, for the lane
-  check's call, its own piece.
+- Deleted 12-19 (V345): the scratchpad's 1b/, tw/ and pin4/ (copies are made again from the repository). Left
+  there, disposable: sent message files, sr/ (its probes kept in sr/ here). Rule reach 2's probes: lf/ here.
 
 ## How to resume
 

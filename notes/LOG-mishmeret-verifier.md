@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V345.** 2026-12-19 - rule reach 1b LANDED as checked: main 702341b..18173f1, a rebase; 14 patch-ids equal in
+  order to 325fd6b..6f06105 (pids.sh); mishmeret/, tests/, .claude/, docs/, README.md and both mutation files at
+  18173f1 equal to 6f06105's. Owed (R64): the config key with the own pin move past 71995d6, R50 there (the
+  builder told the operator, #1458). Scratch 1b/, tw/ and pin4/ deleted (the own pin still f7c1d49: its move's
+  landing is confirmed by patch-id on the repository, no copy needed). The session finished (/finish-and-exit).
+
 - **V344.** 2026-12-19 - #1461, the second-sessions request's plan at 6e96508: READY ONCE REVISED (#1464, typed;
   copies #1465, #1466); notes/reviews/session-requests-2026-12-19.md. The case run (wait953.py: girsa-verifier-4
   idle 05:49Z-08:26Z after girsa-builder-4's 04:57Z finish); the measure re-run, equal. MEDIUM 1: #115's rates count
