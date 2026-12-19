@@ -27,6 +27,12 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * SENT #1488 to mishmeret-operator (the answer, and a REQUEST: my brief's THE CASE FIRST gains "For a guard gap,
       its reach is its case") and #1489 to mishmeret-builder (the four, to plan; the order the reviewer's). #1483
       done. /tmp/arch-gap deleted; its scripts are kept whole in the answer.
+    * **[18:17]** #1487 from mishmeret-operator (18:11:33), a copy of its REQUEST to mishmeret-builder: Board #100 A,
+      a local guard.foreign file, additive only. READ: config.py's `path` and the shim (MISHMERET_CONFIG is the
+      shim's own tree's config), `foreign_tree`. WRITTEN, not asked: foreign-local-2026-12-19.md, conditions 1 (the
+      file found by the repository, not beside the copy read) and 2 (no entry naming the project's own repository).
+      Landed 15b016d. SENT #1491 to mishmeret-builder. #1487 done. SLIP: a `git merge --ff-only` in the commit's
+      call (it was up to date).
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
