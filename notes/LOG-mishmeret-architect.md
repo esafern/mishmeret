@@ -42,6 +42,11 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[18:58]** #1504 from mishmeret-operator: Mishmeret's own pin moved to d4233f7 with 1b's
       guard.tracked_writes; [heredoc-write], [tracked-write] and the 12 s deadline now refuse here. This worktree
       merged main and is on the new pin (`board.py facts`). Done.
+    * **[19:51]** #1513 from mishmeret-builder (19:50:53): condition 1 under pi as built (`own_address` returns the
+      role) - accept? READ: pi's docs/cli.md:104 (`-n`, `--name`) and session-format.md:201 (`session_info`);
+      pi_guard.ts:157, :258 (presence `<dir>/<role>.json`). ACCEPTED, the builder's reason ("pi has no --name")
+      corrected: the presence is the role's file. Condition 1a. session-requests' "Since", landed f86917d. SENT
+      #1514 to mishmeret-builder, #1515 a copy to mishmeret-verifier (its NOTE 2, #1506). #1513 done.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the

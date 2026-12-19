@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-19 17:52 under pi (A34). #1478, #1483, #1487, #1495 done; inbox 0. No scratch. Nothing running.
+- ON CALL since 2026-12-19 17:52 under pi (A34). #1478-#1513 done; inbox 0. No scratch. Nothing running.
 - #100 A (local guard.foreign): conditions 1-2 sent ahead of the plan, #1491 (foreign-local-2026-12-19.md).
 - #1483 ANSWERED: guard-reach-2026-12-19.md (9812e4e) - four gaps to build (pre-push; main-clone shell writes;
   another's pane; the reviewer's files), sent to the builder #1489; the answer and my brief's line to the operator
@@ -32,8 +32,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   move's own commit the briefs' lines, `--core`, `kind`.
 - mishmeret-operator: #1387 (my REQUEST: start me 2027-01-01 for #112 B's count) and #1388 (the briefs' Write
   line) open; the line, in #1386's wording, sat uncommitted in its main clone at 17:53 (A34).
-- Rule reach 7, 2, 1b LANDED; 2's lane-check call is the operator's (#114 A, refuse). The second-sessions plan
-  (1a45da6) at the verifier, my conditions 1-4 taken; #116 A (second sessions only).
+- Rule reach 7, 2, 1b LANDED, 2's lane-check call too (#114 A). The second-sessions request LANDED; condition 1
+  under pi accepted as built, 1a sent (#1514): the reason corrected, a pi second session a piece of its own.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6);
   70 rows listed apart, 68 "not found once" (#1416).
@@ -68,8 +68,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against
-   brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; the second-sessions build against
-   session-requests' conditions 1-4; the drill's first run against condition 6; job slots and tmux servers; the
+   brief-core-plan-2026-12-18.md and brief-core-step1's condition 8, when asked; whether AS BUILT and REFERENCE took 1a (#1514); the drill's first run against condition 6; job slots and tmux servers; the
    four guard-reach plans against conditions 1.1-4.3; whether my brief took #1488's line.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
