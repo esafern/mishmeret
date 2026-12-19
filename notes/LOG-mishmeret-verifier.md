@@ -8,7 +8,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   order to 325fd6b..6f06105 (pids.sh); mishmeret/, tests/, .claude/, docs/, README.md and both mutation files at
   18173f1 equal to 6f06105's. Owed (R64): the config key with the own pin move past 71995d6, R50 there (the
   builder told the operator, #1458). Scratch 1b/, tw/ and pin4/ deleted (the own pin still f7c1d49: its move's
-  landing is confirmed by patch-id on the repository, no copy needed). The session finished (/finish-and-exit).
+  landing is confirmed by patch-id on the repository, no copy needed). The session finished (/finish-and-exit);
+  #1473 told the operator its corner's wait on #1385 (12-18) was answered by #1391.
 
 - **V344.** 2026-12-19 - #1461, the second-sessions request's plan at 6e96508: READY ONCE REVISED (#1464, typed;
   copies #1465, #1466); notes/reviews/session-requests-2026-12-19.md. The case run (wait953.py: girsa-verifier-4
