@@ -90,6 +90,11 @@ nothing and proposes nothing new.
    Board #N (on which project's Board) or full path.
 
 **The rules:**
+- Each piece and each step is said by what it does for the reviewer or the roles, in a plain sentence, before any
+  label or number: "a role restarted mid-step may push twice; a journal of its actions stops that", never "the action
+  journal (#445)" alone. A piece's working name, a rule's number or a Board #N follows the sentence, never replaces
+  it (the reviewer, 2026-12-19, on Q&A #7: "labels do not help, explain what the steps do instead of just naming
+  them"; A QUESTION THE REVIEWER CAN DECIDE).
 - Every count is copied with its source named, or run in that turn with its command named - never from memory or an
   earlier reply (SAY WHICH ONE YOU CHECKED); a sentence of absence likewise (A SENTENCE OF ABSENCE IS A CLAIM).
 - An estimate is a number with its basis, labeled as the role's; never a date no record holds. A list of what each
