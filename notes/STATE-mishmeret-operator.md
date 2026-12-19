@@ -10,9 +10,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - OWN PIN: the move to d4233f7 with 1b's key (#118 A, V #1500) LANDED O17, the roles told; the status-report
   skill reads `board.py facts` (6ff130a). Read pins live: `board.py facts`. The next move brings step 2.
 - THE PUSH: the reviewer in my pane, "when fin push", then "tell girsa" (O17): scanned and pushed; girsa told.
-- SECOND SESSIONS LANDED ..6245240 (pinned). Board #120: our pin to 6245240 now (A) or with step 2 (B). With that
-  move (#1512): finish.md - a second session's `finished` tells each waiting corner; the four briefs' corner line -
-  "a wait on a second session's work names it, `--waiting-for ROLE-N`; its finish tells that wait alone".
+- SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - BRIEF CORE STEP 2, mine (the architect's #1326 A; notes/design/brief-core-plan-2026-12-18.md): core.md + four
   kind sections + the size test (core + a kind within 9,500), the four briefs trimmed. In ITS pin move's commit:
   settings.json's `--core` entry, the architect's `"kind"`, the four START READS lines, the briefs test, the size
@@ -54,7 +52,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin, pinned at once; #120 answered? Then step 2.
+1. First: the start reads; the inbox; every landing since the last pin, pinned at once. Then step 2.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.

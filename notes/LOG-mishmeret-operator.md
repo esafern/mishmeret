@@ -74,6 +74,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   so the lines wait for our pin past 6245240: asked Board #120 (A now, B with step 2). #1512 done, owed in the state.
   The state trimmed under 6,000: the builder's order rewritten; still open, moved here: Norm not told that R7
   starts notes/reviews/ there (V160 NOTE 2).
+- #120 A (21:19): 94b64ed on operator-own-pin-6245240 - the pin and #1512's two lines in one commit; --tools rc 0;
+  test_config and test_own_project 63 passed. To the verifier #1516 (my corner first named #1515, a number written
+  before the send printed it - corrected at once). #1517 V READY TO LAND, LOW 1: finish.md's line said more than
+  tell_waiters does; fixed 30ab103 in the verifier's words (the builder agreed, #1519). LANDED fcc679f..4e13d04
+  (456 / 456); pinned; ref hook installed; Board server restarted, page 200; worktree and branch removed. Roles
+  #1520-#1522. #1517, #1519 done.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
