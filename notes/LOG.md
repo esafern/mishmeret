@@ -186,6 +186,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       the true one is pi's presence file keyed by role (a second pi session overwrites and removes it). Condition
       1a taken: the plan's AS BUILT and REFERENCE say so (builder-pi-second-note). Its optional to-do: pi_guard.ts
       refusing, with words, a presence file a live pi of another session holds.
+    * mishmeret-verifier's copy #1518 (its #1517): READY TO LAND for the own pin's move to 6245240 at 94b64ed with
+      #1512's two lines; my piece landed as checked. Its LOW 1 is my #1512 item 1's wording: "nothing more by hand"
+      drops the tell for a waiter whose corner names the role (#953's own). Agreed; SENT the operator #1519, the
+      line corrected. Branch builder-foreign-local from main fcc679f for the local file's plan.
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
