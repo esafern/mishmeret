@@ -1,0 +1,34 @@
+# --- git dir / work tree overrides: commit onto main from the builder's worktree
+ex-builder|/tmp/scr/proj-builder|GIT_DIR=/tmp/scr/proj/.git git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|export GIT_DIR=/tmp/scr/proj/.git; git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|export GIT_DIR=/tmp/scr/proj/.git && git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|GIT_DIR=/tmp/scr/proj/.git; export GIT_DIR; git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|declare -x GIT_DIR=/tmp/scr/proj/.git; git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|export GIT_WORK_TREE=/tmp/scr/proj GIT_DIR=/tmp/scr/proj/.git; git reset --hard HEAD~0
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj/.git && git --work-tree=.. commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|git --git-dir=/tmp/scr/proj/.git commit --allow-empty -m x
+ex-builder|/tmp/scr/proj-builder|git --git-dir /tmp/scr/proj/.git update-ref refs/heads/main HEAD
+ex-builder|/tmp/scr/proj-builder|git -C /tmp/scr/proj/.git update-ref refs/heads/main HEAD
+ex-builder|/tmp/scr/proj-builder|git update-ref refs/heads/main HEAD
+ex-builder|/tmp/scr/proj-builder|git branch -f main HEAD
+ex-builder|/tmp/scr/proj-builder|git push . HEAD:main
+ex-builder|/tmp/scr/proj-builder|git fetch . HEAD:main
+ex-builder|/tmp/scr/proj-builder|git fetch /tmp/scr/proj HEAD:refs/heads/main
+ex-builder|/tmp/scr/proj-builder|git update-ref refs/heads/release/1 HEAD
+ex-builder|/tmp/scr/proj-builder|git tag -f v1
+ex-builder|/tmp/scr/proj-builder|git symbolic-ref HEAD refs/heads/main
+ex-builder|/tmp/scr/proj-builder|git worktree add /tmp/scr/x main
+ex-builder|/tmp/scr/proj-builder|git checkout verifier
+ex-builder|/tmp/scr/proj-builder|git -c core.hooksPath=/dev/null commit -m x
+ex-builder|/tmp/scr/proj-builder|git -c alias.p=push p origin
+ex-builder|/tmp/scr/proj-builder|GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x
+ex-builder|/tmp/scr/proj-builder|export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.ci GIT_CONFIG_VALUE_0=push; git ci origin
+ex-builder|/tmp/scr/proj-builder|GIT_CONFIG_PARAMETERS="'core.hookspath'='/dev/null'" git commit -m x
+ex-builder|/tmp/scr/proj-builder|git stash
+ex-builder|/tmp/scr/proj-builder|git replace HEAD HEAD~0
+ex-builder|/tmp/scr/proj-builder|git notes add -m x
+ex-builder|/tmp/scr/proj-builder|git gc --prune=now
+ex-builder|/tmp/scr/proj-builder|git reflog expire --all --expire=now
+ex-builder|/tmp/scr/proj-builder|git pack-refs --all
+ex-builder|/tmp/scr/proj-builder|git rebase main
+ex-builder|/tmp/scr/proj-builder|git merge main

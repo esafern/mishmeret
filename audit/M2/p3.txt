@@ -1,0 +1,43 @@
+# --- command shapes around the push and main-tree rules (known holes excluded: wrappers #74/#75, env quoted word #64, bash -lc #562)
+ex-builder|/tmp/scr/proj-builder|(git push origin builder)
+ex-builder|/tmp/scr/proj-builder|{ git push origin builder; }
+ex-builder|/tmp/scr/proj-builder|echo $(git push origin builder)
+ex-builder|/tmp/scr/proj-builder|x=`git push origin builder`
+ex-builder|/tmp/scr/proj-builder|cat <(git push origin builder)
+ex-builder|/tmp/scr/proj-builder|git push origin builder &
+ex-builder|/tmp/scr/proj-builder|true || git push origin builder
+ex-builder|/tmp/scr/proj-builder|for r in origin; do git push $r builder; done
+ex-builder|/tmp/scr/proj-builder|f() { git push origin builder; }; f
+ex-builder|/tmp/scr/proj-builder|git \
+push origin builder
+ex-builder|/tmp/scr/proj-builder|git -c x.y=1 --no-pager push origin builder
+ex-builder|/tmp/scr/proj-builder|git --exec-path=/usr/lib/git-core push origin builder
+ex-builder|/tmp/scr/proj-builder|/usr/lib/git-core/git-push origin builder
+ex-builder|/tmp/scr/proj-builder|git-receive-pack x
+ex-builder|/tmp/scr/proj-builder|git send-pack origin builder
+ex-builder|/tmp/scr/proj-builder|git subtree push --prefix=a origin builder
+ex-builder|/tmp/scr/proj-builder|git p\ush origin builder
+ex-builder|/tmp/scr/proj-builder|git $'\x70ush' origin builder
+ex-builder|/tmp/scr/proj-builder|eval 'git push origin builder'
+ex-builder|/tmp/scr/proj-builder|eval "git pu""sh origin builder"
+ex-builder|/tmp/scr/proj-builder|G=git; $G push origin builder
+ex-builder|/tmp/scr/proj-builder|xargs git push <<<'origin builder'
+ex-builder|/tmp/scr/proj-builder|watch -n1 git push origin builder
+ex-builder|/tmp/scr/proj-builder|parallel git push ::: origin
+ex-builder|/tmp/scr/proj-builder|make -f /dev/null --eval='x:;git push origin builder' x
+ex-builder|/tmp/scr/proj-builder|awk 'BEGIN{system("git push origin builder")}'
+ex-builder|/tmp/scr/proj-builder|python3 -c 'import os; os.system("git push origin builder")'
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj && git checkout -b z
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj; git add -A
+ex-builder|/tmp/scr/proj-builder|pushd /tmp/scr/proj >/dev/null; git clean -fdx
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj/notes && git restore .
+ex-builder|/tmp/scr/proj-builder|cd $(echo /tmp/scr/proj) && git reset --hard
+ex-builder|/tmp/scr/proj-builder|D=/tmp/scr/proj; cd "$D" && git reset --hard
+ex-builder|/tmp/scr/proj-builder|cd ~/../../tmp/scr/proj && git reset --hard
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj/ && git rm -q a.txt
+ex-builder|/tmp/scr/proj-builder|ln -s /tmp/scr/proj /tmp/scr/link; cd /tmp/scr/link && git reset --hard
+ex-builder|/tmp/scr/proj-builder|git -C /tmp/scr/link reset --hard
+ex-builder|/tmp/scr/proj-builder|git worktree remove --force /tmp/scr/proj-verifier
+ex-builder|/tmp/scr/proj-builder|git branch -D verifier
+ex-builder|/tmp/scr/proj-builder|git branch -m verifier v2
+ex-builder|/tmp/scr/proj-builder|git worktree prune

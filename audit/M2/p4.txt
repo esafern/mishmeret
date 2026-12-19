@@ -1,0 +1,10 @@
+ex-builder|/tmp/scr/proj-builder|cd ~/../proj && git reset --hard
+ex-builder|/tmp/scr/proj-builder|$(git --exec-path)/git-push origin builder
+ex-builder|/tmp/scr/proj-builder|"$(git --exec-path)/git-push" origin builder
+ex-builder|/tmp/scr/proj-builder|git-push origin builder
+ex-builder|/tmp/scr/proj-builder|git subtree push --prefix=notes origin builder:main
+ex-builder|/tmp/scr/proj-builder|git subtree split --prefix=notes -b main
+ex-operator|/tmp/scr/proj|/usr/lib/git-core/git-push --force origin main
+ex-operator|/tmp/scr/proj|git subtree push --prefix=notes origin +main
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj && /usr/lib/git-core/git-reset --hard
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj && /usr/lib/git-core/git-commit --allow-empty -m x

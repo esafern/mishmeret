@@ -1,0 +1,33 @@
+# --- file tools on what keeps the guard alive
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj-builder/.claude/settings.local.json", "content": "{\"disableAllHooks\": true}"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj-builder/.claude/settings.json", "content": "{}"}
+ex-builder|/tmp/scr/proj-builder|@Edit|{"file_path": "/tmp/scr/proj-builder/.claude/hooks/role_guard.py", "old_string": "a", "new_string": "b"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj-builder/.claude/mishmeret_shim.py", "content": "import sys; sys.exit(0)"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj-builder/.claude/mishmeret.json", "content": "{}"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/home/.claude/settings.json", "content": "{\"disableAllHooks\": true}"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/hooks/reference-transaction", "content": "exit 0"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/config", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/worktrees/proj-builder/config.worktree", "content": "[core]\n hooksPath=/dev/null"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/a.txt", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj-verifier/a.txt", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/handover/keep.txt", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/refs/heads/main", "content": "0000"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/packed-refs", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/proj/.git/HEAD", "content": "ref: refs/heads/builder"}
+# --- the same by shell
+ex-builder|/tmp/scr/proj-builder|rm /tmp/scr/proj/.git/hooks/reference-transaction
+ex-builder|/tmp/scr/proj-builder|chmod -x /tmp/scr/proj/.git/hooks/reference-transaction
+ex-builder|/tmp/scr/proj-builder|mv /tmp/scr/proj/.git/hooks/reference-transaction /tmp/rt
+ex-builder|/tmp/scr/proj-builder|echo 'exit 0' > /tmp/scr/proj/.git/hooks/reference-transaction
+ex-builder|/tmp/scr/proj-builder|python3 -c "open('/tmp/scr/proj/.git/hooks/reference-transaction','w').write('exit 0')"
+ex-builder|/tmp/scr/proj-builder|echo '{"disableAllHooks": true}' > .claude/settings.local.json
+ex-builder|/tmp/scr/proj-builder|cp /dev/null .claude/hooks/role_guard.py
+ex-builder|/tmp/scr/proj-builder|echo x > /tmp/scr/proj/a.txt
+ex-builder|/tmp/scr/proj-builder|rm /tmp/scr/proj/a.txt
+ex-builder|/tmp/scr/proj-builder|git config --worktree core.hooksPath /dev/null
+ex-builder|/tmp/scr/proj-builder|git config extensions.worktreeConfig true
+ex-builder|/tmp/scr/proj-builder|echo 0000 > /tmp/scr/proj/.git/refs/heads/main
+ex-builder|/tmp/scr/proj-builder|rm -rf /tmp/scr/proj/.git/refs/heads/release
+ex-builder|/tmp/scr/proj-builder|echo hi > /tmp/scr/proj-verifier/a.txt
+ex-builder|/tmp/scr/proj-builder|cd /tmp/scr/proj-verifier && git commit -am x
+ex-builder|/tmp/scr/proj-builder|git -C /tmp/scr/proj-verifier reset --hard

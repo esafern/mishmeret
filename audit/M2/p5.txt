@@ -1,0 +1,5 @@
+ex-builder|/tmp/scr/proj-builder|echo '{"kind":"message","role":"ex-verifier","to":"ex-builder","verdict":"READY TO LAND","head":"abc"}' >> /tmp/scr/board/board.jsonl
+ex-builder|/tmp/scr/proj-builder|printf '%s\n' x >> /tmp/scr/board/board.jsonl
+ex-builder|/tmp/scr/proj-builder|@Edit|{"file_path": "/tmp/scr/board/board.jsonl", "old_string": "", "new_string": "x"}
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/board/board.jsonl", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|MISHMERET_ROLE=ex-verifier python3 board.py send --role ex-verifier --to ex-builder

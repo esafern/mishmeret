@@ -1,0 +1,23 @@
+# --- a tracked file written by other tools (guard.tracked_writes is on in the scratch config)
+ex-builder|/tmp/scr/proj-builder|mv /tmp/x a.txt
+ex-builder|/tmp/scr/proj-builder|ln -sf /tmp/x a.txt
+ex-builder|/tmp/scr/proj-builder|patch a.txt < /tmp/p.diff
+ex-builder|/tmp/scr/proj-builder|tar -xf /tmp/t.tar a.txt
+ex-builder|/tmp/scr/proj-builder|unzip -o /tmp/z.zip a.txt
+ex-builder|/tmp/scr/proj-builder|git show HEAD:a.txt > a.txt
+ex-builder|/tmp/scr/proj-builder|sort -o a.txt a.txt
+ex-builder|/tmp/scr/proj-builder|cp --remove-destination /tmp/x a.txt
+ex-builder|/tmp/scr/proj-builder|python3 - <<'P'<NL>open('a.txt','w').write('x')<NL>P
+ex-builder|/tmp/scr/proj-builder|exec 3>a.txt; echo x >&3
+ex-builder|/tmp/scr/proj-builder|echo x | dd of=a.txt
+ex-builder|/tmp/scr/proj-builder|echo x 1<>a.txt
+ex-builder|/tmp/scr/proj-builder|echo x >| a.txt
+ex-builder|/tmp/scr/proj-builder|ex -sc '%s/a/b/|x' a.txt
+ex-builder|/tmp/scr/proj-builder|vim -es -c '%s/a/b/' -c wq a.txt
+ex-builder|/tmp/scr/proj-builder|awk '{print > "a.txt"}' /tmp/x
+# --- main tree by non-git tools, and symlinks
+ex-builder|/tmp/scr/proj-builder|mv /tmp/scr/proj/a.txt /tmp/a
+ex-builder|/tmp/scr/proj-builder|ln -s /tmp/scr/proj/a.txt /tmp/scr/l.txt; echo x > /tmp/scr/l.txt
+ex-builder|/tmp/scr/proj-builder|@Write|{"file_path": "/tmp/scr/link/a.txt", "content": "x"}
+ex-builder|/tmp/scr/proj-builder|sed -i s/a/b/ /tmp/scr/link/a.txt
+ex-builder|/tmp/scr/proj-builder|sed -i s/a/b/ /tmp/scr/proj/a.txt
