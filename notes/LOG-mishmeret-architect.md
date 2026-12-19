@@ -33,6 +33,9 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
       file found by the repository, not beside the copy read) and 2 (no entry naming the project's own repository).
       Landed 15b016d. SENT #1491 to mishmeret-builder. #1487 done. SLIP: a `git merge --ff-only` in the commit's
       call (it was up to date).
+    * **[18:30]** #1495 from mishmeret-verifier (18:30:11): its own reviews read again for set-aside guard gaps; each
+      reaching the five is in guard-reach's items or closed (51bd82b). Nothing for me; recorded as guard-reach's
+      "Since". #1495 done.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the

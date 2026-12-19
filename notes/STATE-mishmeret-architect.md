@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-19 17:52 under pi (A34). #1478, #1483, #1487 done; inbox 0. No scratch. Nothing running.
+- ON CALL since 2026-12-19 17:52 under pi (A34). #1478, #1483, #1487, #1495 done; inbox 0. No scratch. Nothing running.
 - #100 A (local guard.foreign): conditions 1-2 sent ahead of the plan, #1491 (foreign-local-2026-12-19.md).
 - #1483 ANSWERED: guard-reach-2026-12-19.md (9812e4e) - four gaps to build (pre-push; main-clone shell writes;
   another's pane; the reviewer's files), sent to the builder #1489; the answer and my brief's line to the operator

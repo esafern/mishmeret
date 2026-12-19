@@ -146,6 +146,17 @@ Its THE CASE FIRST says "with none, the answer is 'not to build'". For a guard g
 line is the operator's to change. My wording, sent with this: "... and for a guard gap its reach is its case
 (guard-measure's step 2, the reviewer 2026-12-19)".
 
+## Since: the verifier's own set-asides (#1495, 18:30:11), read after the above
+
+mishmeret-verifier read its reviews again for the same class: `grep -n` over notes/reviews/*.md for "not to build",
+"none on the record", "none on either record", "no case on the record", "0 on the record" and "does not occur", each
+hit read in context. Each one that reaches the five is covered here or already closed:
+- a wrapper the list misses, with a push behind it: item 1;
+- `open(sys.argv[1], "w")` on a tracked file: the list, and item 2 in the main clone;
+- `uv run`'s check status: the list;
+- `python3 -W... <a gated script>`: closed by 51bd82b (role_guard.py:2837), run again on the pin d4233f7 and main.
+Nothing changes above.
+
 ## The scratch scripts
 
 prepush.sh (with /tmp/arch-gap/pre-push, a hook that prints its arguments and lines and exits 1, and push-script,
