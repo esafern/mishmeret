@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V346.** 2026-12-19 - #1477, the own pin move f7c1d49 -> e31e0af LANDED as checked: main 9ce5c4b..d82957e, one
+  commit, its patch-id equal to 74cde7b's (V331's READY TO LAND, #1391): 10118c4f, `git show | git patch-id
+  --stable`; it touches .claude/mishmeret.json alone, main's naming e31e0afc. Not in this pin (#1477): #104, the
+  brief core's step 1, rule reach 7, 2 and 1b - `board.py facts` is refused as an unknown verb here. Seen
+  uncommitted in the main clone at 17:53 (`date`): the four briefs' #104 Write line (#1389, item 1), the operator's;
+  checked on main once committed. #1477 done; nothing sent.
+
 - **V345.** 2026-12-19 - rule reach 1b LANDED as checked: main 702341b..18173f1, a rebase; 14 patch-ids equal in
   order to 325fd6b..6f06105 (pids.sh); mishmeret/, tests/, .claude/, docs/, README.md and both mutation files at
   18173f1 equal to 6f06105's. Owed (R64): the config key with the own pin move past 71995d6, R50 there (the
