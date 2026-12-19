@@ -37,7 +37,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6);
   70 rows listed apart, 68 "not found once" (#1416).
-- The own pin's move (#110 A) LANDED (#1478); the next carries 1b's key; the pin is read live, not written here. #521: 11 refusals.
+- The own pin's moves LANDED (#1478; #1504, with 1b's key); the pin is read live (`board.py facts`), not written here. #521: 11 refusals.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A).
 - Not read: whether the fresh-clone lockout's build (#1198) took my conditions 1-11.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).

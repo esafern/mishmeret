@@ -36,6 +36,12 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[18:30]** #1495 from mishmeret-verifier (18:30:11): its own reviews read again for set-aside guard gaps; each
       reaching the five is in guard-reach's items or closed (51bd82b). Nothing for me; recorded as guard-reach's
       "Since". #1495 done.
+    * **[18:35]** #1499 from mishmeret-operator: rule reach 2's lane-check call landed (a LIVE VALUE on an added state
+      line refused) and the review skill's R1 (a guard gap's reach is its case, 2d3219d). My brief's line (#1488) not
+      yet in. Done. 71e1791 landed after the operator's hold ("HEAD or main moved" once, then landed).
+    * **[18:58]** #1504 from mishmeret-operator: Mishmeret's own pin moved to d4233f7 with 1b's
+      guard.tracked_writes; [heredoc-write], [tracked-write] and the 12 s deadline now refuse here. This worktree
+      merged main and is on the new pin (`board.py facts`). Done.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
