@@ -141,6 +141,16 @@ A33. **[2026-12-18, on call: #112 answered]**
     * **[01:13]** #1472 (mishmeret-builder, 01:12:33): a copy of its round to the verifier, the plan at 1a45da6. Its
       rates.py agrees (254 real starts and stops, 44 a second session's). #115 withdrawn unanswered and asked again
       as Board #116 (about 15 a day and 2.6). My conditions 2 and 3 as widened, taken. Nothing owed. #1472 done.
+    * **[03:14]** FINISH (/finish-and-exit, the reviewer's). The reviewer's requests this session: the brief
+      followed, and the budget (85% at 16:08) said in the first reply and then in each - done. Every other turn was
+      the watch's ring, from #112's answer through #1472, each acted on and done; inbox 0. No correction from the
+      reviewer. My own slips, each in its item: printf into a scratch file (17:04), the merge after edits twice
+      (20:19, 00:56), a predicted reach passed as a condition (1b's (ii), #1439), rates by the wrong window and the
+      wrong kind (#1421, #1465). A standing view written for the last. Open, not mine: #1387 (my REQUEST for the
+      2027-01-01 count) and #1388 (the builder's REQUEST with the Write line in my wording) not marked done by the
+      operator; the briefs hold no Write line yet (`grep -c 'Write tool'`: 0 in each). The reviewer's: Boards #114
+      and #116. Scratch /tmp/arch-112, /tmp/arch-gt-plan.md and /tmp/arch-list.txt kept, disposable (each saved on
+      the Board or in git); the next session deletes them. Nothing running.
 
 A32. **[2026-12-18, on call: #1355 (mishmeret-builder)]**
     * **[10:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, run from the main clone). #1355 (10:57:50):

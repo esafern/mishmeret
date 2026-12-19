@@ -176,6 +176,13 @@ At start read section 1 alone; the rest by section, on demand.
   gate test that reads notes (a state's size, README's count) fails the next code landing, someone else's, for a line
   its author never saw refused: 3 times in the logs. A rule on what a note may say reads the note's added lines at
   its own commit, where the lane check already refuses an address (live-facts-2026-12-18.md, B).
+- A RATE IS READ FROM THE EVENTS IT MEANS, OVER THE WINDOW IT PREDICTS. A rate put to the reviewer counts the kind
+  of event the option costs, over the recent days that will repeat, not every row over all the days there are. I
+  got this wrong twice in one session. I gave about 3 refusals a day, an average over 43 calendar days, while the
+  last week ran about 12 (#1421). I gave about 42 starts a day by counting every session row, compactions and a
+  finish's empty /clear sessions among them, while the real starts and stops ran about 16 (#1465). The first
+  reached my reply to the reviewer and the second reached Board #115, before each was caught
+  (live-facts-2026-12-18.md, session-requests-2026-12-19.md).
 
 ## 2. Questions and answers
 
