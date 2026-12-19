@@ -205,6 +205,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       code by a clean tracked copy). Found: the ref hook skips a role's branch (ref_hook.py:91). Its order: P, O+3,
       R, M, F. #121 WITHDRAWN (stale grouping); ASKED Board #122: A the architect's (recommended), B M second, C O
       first.
+    * mishmeret-operator's #1527, the reviewer's: the plan's budget low - finish and exit. FINISHED (finish-and-exit):
+      nothing in flight; worktree on builder-foreign-local (notes only, landed); no server or background run left;
+      the scratchpad's earlier-day folders named disposable in the state (the extracts and p104/gm kept, for rule
+      45). Inbox: 21 older messages open (#107-#1232), each in the state's Next or Open as before. Unverified this
+      session: that `claude agents` names a running second session ROLE-N (the verifier measured it on 74 ring rows).
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 

@@ -35,10 +35,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1523): the guard gaps by reach, five pieces (#1489, #1525; guard-reach-2026-12-19.md,
-   guard-open-2026-12-02.md), their order Board #122; the #item-N links (board.py:1819, the
-   page follows #qa-N alone); the local config file (#100 A, #1486, #1491). The guard child's silent exit 2
-   (Girsa #1505). The action journal's PLAN (#445, #948).
+0. The reviewer's order (#1523): five guard pieces by reach (#1489, #1525; notes/design/guard-*), in Board
+   #122's order; the #item-N links (board.py:1819; the page follows #qa-N); the local config file (#100 A,
+   #1486, #1491). The guard child's silent exit 2 (Girsa #1505). The action journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
@@ -52,14 +51,15 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Waiting on the reviewer's own word
 
+- Board #122, the five guard pieces' order: blocks the first's plan.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
   normalizer to `guard.foreign` (198 refused).
 
 ## The scratch
 
-- The scratchpad: the records' extracts (cmds-*.jsonl); p103/, p104/ (rule 45), pcore/ (the brief core's
-  mutation runs, mut.sh), miss/ (7's mut.sh, shots.py and its shots). Rule 45 for a piece adding a rule runs its
-  worktree's guard-measure (p104/gm).
+- The scratchpad: KEPT the records' extracts (cmds-*.jsonl) and p104/gm, for the guard pieces' rule 45.
+  DISPOSABLE (12-19), to delete: p103/, pcore/, miss/, r1a/, 1b/, facts/, drill-w/, sr/, every loose file but
+  the extracts - their pieces landed.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
