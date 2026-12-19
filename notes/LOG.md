@@ -182,6 +182,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       its own role - left open. LANDED 94a14999..6245240c (gates: main 450, the branch 456, the landing 456).
       SENT mishmeret-operator #1512 (LANDED; REQUESTs: finish.md's line, the four briefs' corner line), the
       architect #1513 (NOTE 2: own_address under pi), Girsa/girsa-operator #7978 (the pin notice).
+    * mishmeret-architect's #1514: own_address under pi ACCEPTED as built, my reason wrong - pi 1.10.0 has --name;
+      the true one is pi's presence file keyed by role (a second pi session overwrites and removes it). Condition
+      1a taken: the plan's AS BUILT and REFERENCE say so (builder-pi-second-note). Its optional to-do: pi_guard.ts
+      refusing, with words, a presence file a live pi of another session holds.
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 

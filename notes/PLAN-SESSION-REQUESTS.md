@@ -146,9 +146,13 @@ writes no end row and tells no waiter - its corner turns amber by age; the addre
 AS BUILT (5e84b66..560f891), where it differs from the list above:
 - land.py is unchanged: its reminder after a landing runs `board.py corner --role`, whose `_say_corner` reads the
   caller's own address (`_address_of_caller`), in the landing session's environment.
-- `own_address` under pi is not built: pi's sessions carry no ROLE-N name (their presence rows name the role alone,
-  and no second pi session runs), so the role, which it returns today, is every pi session's address. `_session()`
-  takes `PI_SESSION_ID` (design 1), so a pi role's finish keeps its own id.
+- `own_address` under pi is not built, and returns the role (the architect's condition 1a, #1514). Not for want of
+  a name - pi 1.10.0's `--name` writes one into its session file - but because pi's presence is
+  `<presence dir>/<role>.json` (pi_guard.ts), removed at the session's end: a second pi session of the role would
+  overwrite the first's and, ending, remove it, and running() reads that file. A pi ROLE-N cannot run beside its role
+  today, so an address for it would name a session nothing else can see. A pi second session is a piece of its own,
+  built whole: presence keyed by the address, own_address from the session file's name, the ring by address.
+  `_session()` takes `PI_SESSION_ID` (design 1), so a pi role's finish keeps its own id.
 - The tests are all in tests/test_board.py (the hook run as a process there); the page's test at 1229x673.
 - Two things the page needed beyond the look: `Live` keeps a running ROLE-N row, and the role's own pill counts its
   own messages alone, a second session's being on its line.
@@ -163,4 +167,5 @@ THE ROUND (the verifier's #1506, READY TO LAND at b0b18cb, review notes/reviews/
 - LOW 2, two readers of one form: `_base` (rule reach 7's) removed, its three callers on `address_role`; `Live`
   keeps a ROLE-N row by `_second_session_role` (its name and its transcript's role), as rings() does. The case the
   verifier measured: 74 ring rows carry a second session's address read from the same session list.
-- NOTE 1 needs nothing; NOTE 2 (own_address under pi) is put to the architect at the landing.
+- NOTE 1 needs nothing; NOTE 2 (own_address under pi): the architect ACCEPTED it as built (#1514), its reason
+  corrected in AS BUILT above and in REFERENCE (condition 1a).

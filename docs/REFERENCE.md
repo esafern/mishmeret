@@ -598,7 +598,9 @@ alone: the watch rings it into ROLE-N and no other session, and holds it while R
 A session of a role may send to another session of the same role, never to itself. `inbox` and `done` are the
 calling session's: its own messages by default, `inbox --all` the role's other sessions' too. An URGENT pointer goes
 to the message's session. A second session does not own the role's start, idle limit or corner: those stay the role's
-own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md).
+own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md). Under pi a second
+session is not supported: a pi session's presence is its role's file (`<presence dir>/<role>.json`), so a second one
+would overwrite the first's and remove it at its end (the architect's condition 1a, #1514).
 
 A SECOND SESSION'S OWN CORNER AND FINISH (notes/PLAN-SESSION-REQUESTS.md; #953, #955, #957):
 

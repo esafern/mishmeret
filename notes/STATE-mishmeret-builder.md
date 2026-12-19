@@ -24,7 +24,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
 - Second sessions' request (#953-#980), LANDED 94a14999..6245240c (#1506, #1510). Operator told #1512 (REQUESTs:
-  finish.md's line, the briefs' corner line, R64); architect #1513 (NOTE 2, own_address under pi); girsa-operator
+  finish.md's line, the briefs' corner line, R64); architect #1513 (accepted, #1514); girsa-operator
   Girsa #7978. Open: NIT 2, the status hint names the caller's own session when it waits on its own role.
 
 ## In flight
@@ -77,4 +77,5 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`.
 - land.py: a stop's signal during the release unmeasured. A `!` command bypasses the hook. A required config key
   cannot be added (M05); an optional one reaches a project only in its pin move.
-- pi 1.10.0 read no keepRecentTokens from .pi/settings.json in a test.
+- pi 1.10.0 read no keepRecentTokens in a test. A second pi session overwrites its role's presence file
+  silently: pi_guard.ts could refuse with words (#1514, optional).
