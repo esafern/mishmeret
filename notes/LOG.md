@@ -160,6 +160,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       pin, head or pid as now is refused, a rewritten paragraph's lines read again; the review skill's R1 (2d3219d):
       a guard gap is the exception to "not to build". girsa-ui-steward's #1496: the lines read as meant at 1864 and
       1229; at 412 a line runs past its corner (.chead.sub's nowrap) - wrap it, then land, no second read.
+    * The whole suite on ..a460560: 455 passed. The wrap at 32412b5 (s50; 50 of 50 RED); the scratch server
+      stopped. REBASED onto main 71e1791: the drill's manifest conflicted (main's lane-check entry at the same
+      place), both kept whole, check-conflict accepted by hand; head b0b18cb: 456 passed, 50 of 50 RED; my state
+      has no live value by main's pattern. SENT mishmeret-verifier #1501, the check at b0b18cb.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
