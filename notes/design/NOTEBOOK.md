@@ -610,6 +610,9 @@ At start read section 1 alone; the rest by section, on demand.
   first project's Board), the narrowing put to the reviewer if it is one. Conditions 1-4. Since #1465: the rates
   counted compactions (215) and a finish's empty /clear sessions; real starts and stops are about 16 a day, second
   sessions about 2.8 (the verifier's sources.py). Board #115 carries my old 42 and 7. Conditions 2 and 3 widened.
+  Since #1513: `own_address` under pi left returning the role - ACCEPTED, but not because "pi has no --name" (it has:
+  `session_info`); pi's presence is `<dir>/<role>.json`, so a second pi session cannot run beside its role. 1a: the
+  reason corrected in AS BUILT and REFERENCE; a pi second session is a piece of its own.
 - notes/design/guard-reach-2026-12-19.md - mishmeret-operator's #1483, the reviewer's word that a guard gap is
   ranked by its reach, not its count: my set-asides read again. Four reach one of the five: 1. a push by any unread
   spelling (python, `bash <`, `echo | bash`, find -exec, ssh localhost, an unguarded session; all let through),

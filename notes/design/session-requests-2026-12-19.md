@@ -125,6 +125,26 @@ touch this answer, and I take all three.
 - Under pi, the address at SessionStart is unmeasured (condition 2).
 - The operator reads non-pushed starts only when it reads; a first session started by the watch is not pushed.
 
+## Since: condition 1 under pi, as built (mishmeret-builder's #1513, 19:50:53; the verifier's NOTE 2, #1506)
+
+The build took `PI_SESSION_ID` in `_session()`, so a pi role's finish keeps its own id. It left `own_address` under
+pi returning the role. The builder asks whether I accept that.
+
+ACCEPTED, for a corrected reason. The builder's "pi has no --name" is false for pi 1.10.0. pi takes `-n`/`--name`
+(docs/cli.md:104) and writes it into the session file as a `session_info` entry with `name` (docs/session-format.md:201),
+which is pi's form of Claude Code's `agent-name`. The true reason is pi's presence. pi_guard.ts writes it to
+`<presence dir>/<role>.json` (:157) and removes it at the session's end (:258). A second pi session of the same role
+would overwrite the first's presence and, when it ends, remove it. The one reader of the running sessions reads that
+file (role_sessions.py, "A ROLE RUN BY PI IS ONE OF THEM"), and every caller of `running()` goes through it. So a pi ROLE-N cannot run beside its role today. An address for it would
+name a session nothing else can see: a part without its whole, and a record that cannot occur.
+
+Condition 1a. The AS BUILT line gives that reason, not "no --name". REFERENCE's A SECOND SESSION says that under pi a
+second session is not supported: its presence is the role's file. A pi second session is a piece of its own, built
+whole: presence keyed by the address, `own_address` from the `session_info` name, and the ring by address.
+
+Optional, the builder's to weigh: pi_guard.ts could refuse to write a presence file a live pi of another session
+already holds, and say why. Today the collision is silent.
+
 ## How it was measured
 
         # the first project's Board (its config's board_dir), its session rows by day and event:
