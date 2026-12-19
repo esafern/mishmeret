@@ -620,6 +620,11 @@ At start read section 1 alone; the rest by section, on demand.
   class on the kill rule's reader; 4. the reviewer's files (`~/work/CLAUDE.md` takes a Write), the hand-over rule's
   reader with a file list, and the user-immutable flag (measured: every same-user write fails). At the bar: the
   landing token, a secret's script, an unguarded session. Order recommended 1-4. Conditions 1.1-4.3.
+- notes/design/foreign-local-2026-12-19.md - not asked; mishmeret-operator's #1487 to the builder, copied: Board #100 A,
+  a local guard.foreign file. #100 A meets two of my 12-14 faults (additive; no secret's second home); the third (an
+  untracked file any shell writes) is #1489's item 2. Conditions: 1. found by the repository (main clone), never
+  beside the copy read - the shim sets its own tree's config, so a session or land.py in a worktree reads none; 2.
+  config.py refuses an entry resolving to the project's own repository, committed or local, one function.
 
 ## 3. The reviewer's decisions on its advice
 
