@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O17 from 2026-12-18 16:07)
+## Now (O17 finished 2026-12-19 22:18, the reviewer: "budget is low ... tell all roles to finish and exit")
 
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
@@ -18,16 +18,16 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   miss` line (#1417) goes in the core. Not started.
 - LANDED O17 (the log): rule reach 2's lane-check call (#114 A, V #1492) - a live value on an added state line is
   refused; the review skill's R1 guard-gap exception (#1494); guard-measure's step 2 (the reviewer's word); the
-  briefs' Write line and "a guard gap's reach is its case"; the status-report skill's plain-words rule. Pushed to
-  6ff130a; later commits not pushed.
-- THE GUARD GAPS (the architect's #1488, notes/design/guard-reach-2026-12-19.md): four to the builder to plan
-  (pre-push hook, a shell copy into the main clone, another role's pane, the reviewer's files); the order is the
-  reviewer's, asked on its plan. `chflags uchg` on ~/work/CLAUDE.md is the reviewer's own to set.
+  briefs' Write line and "a guard gap's reach is its case"; the status-report skill's plain-words rule, ours and
+  the shipped one (011fb34). Pushed through 1304249; my notes after it not pushed.
+- THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
+  reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
+  Remote Login off if unneeded (#1526).
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486, copy
-  #1487), next after second sessions as I read it. After it lands, our private foreign names move there in the
+  #1487); its turn in BUILDER'S ORDER below (the builder's worktree was on builder-foreign-local at 22:18 - read
+  its corner). After it lands, our private foreign names move there in the
   pin move that brings it; Norm's operator told then (by clipboard). No reviewer item open.
-- #113 B: a standing word (my pane, O17), no lanes row - the builder's rules.py
-  commits carry --because "Board #113 B". No 30-minute waits on my own items; the watch rings their answers.
+- No 30-minute waits on my own items; the watch rings their answers.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Every code landing pinned by its full sha; notes-only heads are not; a prune keeps every pin a config names
@@ -53,7 +53,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin, pinned at once. Then step 2.
+1. First: the start reads; the inbox; every landing since the last pin, pinned at once. Then step 2 - after the
+   7-day window resets (Sun 15:00), unless the reviewer says otherwise. Scratch: none kept, none to delete.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.

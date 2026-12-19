@@ -91,6 +91,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   guard gaps ranked by reach (the builder's #119 A); the #item-N links (board.py:1819 prints #item-N, the page
   follows #qa-N alone, board_server.py:540) a turn: after the gap re-read, before #100 A. The builder #1523, the
   architect #1524. My miss: both sat in my state's queue, never handed on.
+- #1526 the architect's copy (#1525: the open design read by reach, 17 of 18 forms let through; its order; Remote
+  Login off is the reviewer's) done; said to the reviewer.
+- THE FINISH (22:18, /finish-and-exit). The reviewer: "budget is low, anything urgent? if not, tell all roles to
+  finish and exit". Nothing urgent (main not held; the verifier and architect idle; the builder waits on the
+  reviewer's Board #122). #1527-#1529 to the three roles; each runs in its pane (tmux list-panes), so the watch
+  starts none. The reviewer's requests this session, each done and verified unless said: #110 A and its target
+  e31e0af (asked in my pane) - LANDED; #113 B's row (asked, a standing word); the status report (Q&A #7, then #8 in
+  plain words, the skill rule in ours and the shipped one); guard gaps (guard-measure step 2, Girsa told; R1); #117
+  push; #118 pin; "when fin push" and "tell girsa" (6ff130a, then 1304249); delete disused branches (47); #120 pin;
+  "push" again; the two queued pieces to the builder; this finish. Not done: the brief core's step 2 (not
+  started). Not verified by me: Girsa's START_HERE line (girsa-operator's word, #1485); Remote Login's state.
+  Correction adopted: status reports in plain words (the skill, ours and shipped; memory). Slip: a #N written before
+  the send (#1515 for #1516), fixed at once. Scratchpad: messages, commit texts, scans, the reports - each on the
+  Board or in a commit - disposable. The 7-day window: 93% (the architect's pane, read by the reviewer).
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
