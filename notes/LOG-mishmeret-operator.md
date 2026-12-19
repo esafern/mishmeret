@@ -60,6 +60,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer, my pane: "when fin push", "then tell girsa". Fetched (origin dc55044); scan on 6ff130a: lane check
   PASS 23 paths, secret names 0 (secret_scan2.py; the scratchpad lost the first copy and push-sha.txt - write
   scratch files again before use). PUSHED dc55044..6ff130a; ls-remote 6ff130a. Girsa #7965.
+- #1507 (V copy: second sessions READY TO LAND at b0b18cb; my pin move confirmed, V351) done.
+- The reviewer, my pane (19:16): "delete disused branches". Deleted 47 local: 45 merged into main, in no worktree
+  (-d); builder-audit-b 17e9010 (5 of 5 on main by patch-id) and builder-live-lane 6686954 (its patch landed as
+  25db297) with -D. Kept: builder-job-slots, -tmux-servers, -no-tmux (commits not on main), -session-requests (the
+  builder's worktree). Origin: main alone. The builder told.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 

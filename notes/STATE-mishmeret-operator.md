@@ -44,7 +44,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - Norm not told R7 starts notes/reviews/ there (V160 NOTE 2).
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
-- Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Mine: operator-verdict-words (held).
+- Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
+  reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER: #103 LANDED; #104 the guard's deadline (held for #113); rule reach 7, 2, 1b (4 after a month);
   the brief core's step 1 (then my step 2); second sessions, journal.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
