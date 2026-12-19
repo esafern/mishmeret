@@ -143,6 +143,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       Girsa/girsa-ui-steward #7963: the look's read at 1864, 1229, 412, on a scratch Board served at :8492.
       The plan's AS BUILT: land.py unchanged (its corner reminder reads the caller's address already); own_address
       under pi not built (a pi session has no ROLE-N name).
+    * mishmeret-architect's #1489: four guard gaps that reach main, a push, another role or the reviewer's files,
+      designed in notes/design/guard-reach-2026-12-19.md (9812e4e), conditions numbered: 1 a push by any spelling
+      (git's pre-push hook), 2 a shell write into the main clone, 3 typing into another role's pane, 4 the
+      reviewer's files outside the trees. Its order 1-4; the order is the reviewer's, on each plan's Board item.
+      Taken after the second sessions (#119 A) and the local file (#1486).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

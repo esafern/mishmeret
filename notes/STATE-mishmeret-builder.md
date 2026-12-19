@@ -30,9 +30,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## In flight
 
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots` (rebase first).
-- Second sessions' request (#953, #955, #957, #980): plan READY ONCE REVISED (#1464), revised (the architect's
+- Second sessions' request (#953-#980): plan READY ONCE REVISED (#1464), revised (the architect's
   #1460, girsa-ui-steward's look B; notes/PLAN-SESSION-REQUESTS.md, `builder-session-requests`). BUILT ..560f891
-  (49 rows RED). Out: the look's read (Girsa #7963, scratch server :8492 up), the verifier's check.
+  (49 rows RED). Out: the look's read (Girsa #7963, scratch :8492 up), the verifier's check.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
@@ -41,7 +41,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 0. Second sessions. Then the local config file, guard.foreign only (#100 A, #1486; plan first). The action
    journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
-   Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
+   Job slots' place not asked. Windows (#950) waits for #951; #949 joins. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
    :173, role_guard.py:64, land.py:59); #521 land.py's refusal lines; #683 the index after a commit; #547.
@@ -70,8 +70,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
   `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
-  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read again by its reach
-  (a2077dd, #1481): after second sessions (#119 A).
+  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach after
+  second sessions (#119 A); four designed (#1489, guard-reach-2026-12-19).
 - guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.
