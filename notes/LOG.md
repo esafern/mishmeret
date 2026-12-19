@@ -197,6 +197,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       dangerous-open rule among them (the architect's guard-open-2026-12-02.md: 23 forms let through, `open` a
       .command runs outside the guard); then the #item-N links (board.py:1819; the page follows #qa-N alone,
       board_server.py:538-540); then #100 A's local file. My earlier order (the local file first) is replaced.
+    * Read both designs. ASKED Board #121: the five gaps' order - A 1, 2, O, 3, 4 (recommended: O's osascript
+      refusal covers 3's keystroke), B O first, C the architect's 1-4 then O.
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
 
