@@ -7,10 +7,11 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
 
-- THE PUSH asked: Board #117 (scanned sha in the log, O17; scan again if main moved). OWN PIN: the e31e0af move
-  LANDED (O17). THE NEXT MOVE, to d4233f7 or later, asked: Board #118 (A now, B after second sessions, C with step
-  2). It carries 1b's `guard.tracked_writes` key IN its own commit (#1458; R50 by the verifier) and
-  says what newly refuses ([heredoc-write], [tracked-write], [in-place]; #1388 item 3).
+- THE PUSH: #117 A, PUSHED (O17, the log). OWN PIN: the move to d4233f7 (#118 A) is 6e25654 on
+  operator-own-pin-d4233f7 (~/work/mishmeret-operator-pin), at the verifier (#1484, R50 asked). On READY TO LAND:
+  land, server restart, ref hook install, roles told; worktree and branch removed; then the status-report skill's
+  item 4 to `board.py facts` (#1433 item 2), a doc commit. The roles are told what newly refuses
+  ([heredoc-write], [tracked-write], [in-place]; #1388 item 3).
 - BRIEF CORE STEP 2, mine (the architect's #1326 A; notes/design/brief-core-plan-2026-12-18.md): core.md + four
   kind sections + the size test (core + a kind within 9,500), the four briefs trimmed. In ITS pin move's commit:
   settings.json's `--core` entry, the architect's `"kind"`, the four START READS lines, the briefs test, the size
@@ -18,8 +19,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   miss` line (#1417) goes in the core. Not started.
 - RULE REACH 2's lane-check call, mine (#1433; #114 A refuse): e24fe26 on operator-live-lane
   (~/work/mishmeret-operator-lane), at the verifier (#1479). On READY TO LAND: land, roles told (a branch before
-  870ea23 fails every commit until it rebases); worktree and branch removed. The status-report skill's item 4 to
-  `board.py facts` goes with the pin move that brings it.
+  870ea23 fails every commit until it rebases); its worktree and branch removed.
 - THE BRIEFS' WRITE LINE (#112 B; #1388 item 1, #1449): in all four, O17.
 - THE REVIEWER'S ITEMS open: #100. #113 B: a standing word (my pane, O17), no lanes row - the builder's rules.py
   commits carry --because "Board #113 B". No 30-minute waits on my own items; the watch rings their answers.
@@ -49,7 +49,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 ## Next
 
 1. First: the start reads; the inbox (open: #1388, #1394, #1417, #1449, #1458 - each owed work above); every
-   landing since the last pin, pinned at once; #117, #118, #1479 answered? Then step 2.
+   landing since the last pin, pinned at once; #1479, #1484 answered? Then step 2.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.

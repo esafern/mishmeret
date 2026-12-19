@@ -39,6 +39,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   step 2 replaced with their text, and their "close the class or protect the thing itself" line beside it: LANDED
   046b04b..a2077dd (doc only, from ~/work/mishmeret-operator-gaps, removed). Girsa #7960 (START_HERE's one line;
   stop citing Girsa's #88 against guard work); the roles #1481-#1483.
+- #117 A, #118 A (18:06). Fetched: origin 499cb0d, dc55044 a fast-forward of it. PUSHED 499cb0d..dc55044 (the
+  scanned sha); ls-remote reads dc55044.
+- #118: 6e25654 on operator-own-pin-d4233f7 - mishmeret_commit d4233f7 and guard.tracked_writes as #1458 gives it.
+  --tools rc 0; config.load: d4233f7 loads it, e31e0af refuses ("guard: unknown tracked_writes"); test_config and
+  test_own_project 62 passed. To the verifier #1484 (R50 asked).
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
