@@ -80,6 +80,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   tell_waiters does; fixed 30ab103 in the verifier's words (the builder agreed, #1519). LANDED fcc679f..4e13d04
   (456 / 456); pinned; ref hook installed; Board server restarted, page 200; worktree and branch removed. Roles
   #1520-#1522. #1517, #1519 done.
+- The reviewer, my pane (22:05): "push. yes plain-words rule. will that change reach girsa status skill?" The
+  shipped status-report skill's rule LANDED dc2a8e8..011fb34; pinned. Girsa's status-report opens "read Mishmeret's
+  shipped skill first", linked from its pin (d4233f7 today): the rule reaches it at Girsa's pin move past 011fb34,
+  girsa-operator's. Then scan and push; Girsa told.
 
 ## O16. The sixteenth session, 2026-12-18 from 11:13 (the hooks' "Now:"), on call
 
