@@ -21,7 +21,11 @@ thought of; the record shows what sessions actually type.
    project (its config decides). The folders are Claude Code's `~/.claude/projects/<the project's folder>` and pi's
    `~/.pi/agent/sessions/<folder>`. Then a count of the form, written for it. The count goes in the plan's case: how
    many commands, how many of the form, and each one read when there are few (ASK WHY BEFORE DESIGNING FOR A GAP).
-   None on the record is a case for the reviewer, not a reason to build.
+   None on the record is not a reason to wait: a command the guard lets through is never counted. Rank the gap by
+   what it would allow. If it reaches main, a push, another role's authority, the reviewer's files or a secret, build
+   it. Otherwise it goes on the list. Where one gap has many spellings, close the class or protect the thing itself
+   (the ref hook, the landing token), not one spelling at a time. The rule against theoretical work is about data -
+   no code for a record that cannot occur - not gaps in the guard (the reviewer, 2026-12-19).
 3. THE BUILD AND ITS TESTS: each form of the plan as a refused case, each let-through form as a fine one, in
    tests/test_guard.py, on placeholder paths.
 4. EACH RULE RED WITH IT TAKEN OUT: one `[name, old, new]` per rule in a JSON list, `old` the rule's own text, then
