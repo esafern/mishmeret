@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V355.** 2026-12-19 - #1510 (the round READY TO LAND at 07cf3e4, typed, to the builder) and #1511 (its copy to the
+  operator) sent for V354. #1515, the architect's copy of #1514: my NOTE 2 (own_address under pi) ACCEPTED as built,
+  its reason corrected - pi has --name, but its presence is `<dir>/<role>.json` (pi_guard.ts:157, read on main), so
+  no second pi session runs beside its role; condition 1a: AS BUILT and REFERENCE say so (the builder's, read when
+  the piece lands). notes/design/session-requests-2026-12-19.md, f86917d, on main.
+
 - **V354.** 2026-12-19 - #1509, the builder's round on my #1506 at 07cf3e4 (bd7108e after it, notes alone): READY
   TO LAND; its section in notes/reviews/session-requests-build-2026-12-19.md. Gate (frozen form) 456 passed; both rows
   files RED 111 of 111 (session requests 53, miss rows 58), GREEN 0. LOW 1's hint through `board.py status` as a
