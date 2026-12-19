@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V354.** 2026-12-19 - #1509, the builder's round on my #1506 at 07cf3e4 (bd7108e after it, notes alone): READY
+  TO LAND; its section in notes/reviews/session-requests-build-2026-12-19.md. Gate (frozen form) 456 passed; both rows
+  files RED 111 of 111 (session requests 53, miss rows 58), GREEN 0. LOW 1's hint through `board.py status` as a
+  process (a stub `claude` listing girsa-builder-4 on its real session): printed for `--waiting-for girsa-builder`,
+  none for -4 or another role. LOW 2: `_base` gone; `Live._read` by `_second_session_role` - a ROLE-N on another
+  role's transcript dropped (round.py). NIT 2: the hint does not leave out the caller (read; not run, R29). Owed
+  (R64): the briefs' corner line and finish.md's line (REQUESTs to the operator), NOTE 2 to the architect, at the
+  landing. Probes: `.night/verifier-keep/sr/build/round/`.
+
 - **V353.** 2026-12-19 - #1506 (READY TO LAND, typed, to the builder) and #1507 (its copy to the operator) sent for
   V352. #1503, the operator's: the own pin move landed (V351). The live-facts piece's last owed part (R64, #1433 item
   2) LANDED as checked: 6ff130a, on main, has the status-report skill's item 4 read each project's pins by `board.py

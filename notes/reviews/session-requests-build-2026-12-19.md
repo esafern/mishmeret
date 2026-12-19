@@ -7,6 +7,8 @@ is in `<scratch>/sq/`: `b` and `frozen`, clones at b0b18cb; the probes kept in `
 
 **Verdict: READY TO LAND** at b0b18cb. LOW 1-2, NOTE 1-2 and NIT 1 do not block it.
 
+**The round (#1509), READY TO LAND at 07cf3e4a9d4fa5c01b74dfa2b406ae2e6e361c2d** - its section at the end.
+
 ## Checks run
 
 - The gate, frozen form (`land.py gate --tree <scratch>/sq/b`): 456 passed, the builder's count.
@@ -96,3 +98,37 @@ rows +52, manifest +11, docs +23 -3 (`git diff --numstat 71e1791 b0b18cb`). R5 s
 form - LOW 2; `address_role|role_sessions.address(` found `_second_session_role` beside `Live._read` - LOW 2. The
 messages go through `send`, the one writer; `sessions` reads `session_rows` and `address_of`, the one reader - no
 second path there.
+
+## The round (#1509) at 07cf3e4
+
+On my #1506; builder-session-requests at 07cf3e4a9d4fa5c01b74dfa2b406ae2e6e361c2d (`git rev-parse` in the copy), its
+code; bd7108e after it is the builder's state and log alone. Runs in `<scratch>/sq2/`, clones at 07cf3e4.
+
+**Verdict: READY TO LAND** at 07cf3e4. LOW 1, LOW 2 and NIT 1 are answered; NIT 2 does not block it.
+
+- The gate, frozen form: 456 passed.
+- The drill, both rows files alone (`--only notes/session-requests/mutations.json notes/miss-rows/mutations.json`):
+  baselines passed (4 selections, red 0), then RED 111 (53 and 58), GREEN 0, faults 0. Read by their `E` lines:
+  s51 and s53 on the hint's exact words (the test's list holds ex-builder-5 on ex-verifier-4's session, which s53's
+  reader by the name alone takes), s54 on the unread list raising, s35 on ROLE-N rows kept by their name alone
+  (ex-builder-9 among them), m7 on the new `--of ex-nobody-2`.
+- LOW 1: `status --waiting-for ROLE` prints which of ROLE's second sessions run and the told form. Through
+  `board.py status` as a process (`hint.sh`; no role variable, as from the reviewer's terminal; a stub `claude`
+  first on PATH printing the list's form with girsa-builder-4 on its real session): `--waiting-for girsa-builder`
+  prints "girsa-builder-4 running too: a wait on its work names it (--waiting-for girsa-builder-4) - its finish tells
+  a wait on it, not one on girsa-builder"; `--waiting-for girsa-builder-4` and `girsa-ui-steward` print none; rc 0
+  each. Usage and REFERENCE say a wait on a second session names it. The four briefs' line: owed, a REQUEST to the
+  operator at the landing (the plan's THE ROUND).
+- LOW 2: `_base` removed, its three callers on `address_role` (16 shapes the same, above); `Live._read` and the new
+  `running_second_sessions` by `_second_session_role`. `round.py` on the real list (12 rows) and with girsa-builder-4
+  (5b359cc2) and girsa-builder-7 (on the verifier's transcript, 43cad038) added: -4 kept, -7 dropped, in 8 ms.
+- NIT 1: AS BUILT says it. NOTE 2: put to the architect at the landing (THE ROUND).
+
+NIT 2. The hint does not leave out the caller: a second session waiting on its own role (girsa-builder-4,
+`--waiting-for girsa-builder`) is told to name girsa-builder-4, itself, which `set_status` refuses. Read at board.py's
+status branch (`others = running_second_sessions(args.waiting_for)`), not run: a session as girsa-builder-4 needs
+MISHMERET_ROLE, which the guard refuses (R29). Seen if never fixed: that one wait is pointed at its own session.
+
+Net: the round's product +25 -12 (board.py +23 -11, board_server.py +2 -1); since 71e1791 +249 -49, net +200; tests
++24 -3. R5: the round removes a reader and reuses `_second_session_role`; `running_second_sessions` reads
+`live_agents()`, the one reader.
