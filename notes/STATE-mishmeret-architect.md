@@ -4,7 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-19 17:52 under pi (A34). #1478-#1524 done; inbox 0. No scratch. Nothing running.
+- FINISHED 2026-12-19 22:18 (/finish-and-exit, the reviewer's word for the budget, #1529), under pi since 17:52
+  (A34). Inbox 0. No scratch in /tmp. Nothing running.
 - #100 A (local guard.foreign): conditions 1-2 sent ahead of the plan, #1491 (foreign-local-2026-12-19.md).
 - #1483 ANSWERED: guard-reach-2026-12-19.md (9812e4e) - four gaps to build (pre-push; main-clone shell writes;
   another's pane; the reviewer's files), sent to the builder #1489; the answer and my brief's line to the operator
@@ -31,20 +32,23 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The brief core's step 1 LANDED b7bf13a (#1396). Step 2, the operator's (#1326 A): the core text; in the pin
   move's own commit the briefs' lines, `--core`, `kind`.
-- mishmeret-operator: #1387 (my REQUEST: start me 2027-01-01 for #112 B's count) and #1388 (the briefs' Write
-  line) open; the line, in #1386's wording, sat uncommitted in its main clone at 17:53 (A34).
+- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count) and #1388 done; the briefs' Write line
+  committed e36a1b5 in #1386's wording.
 - Rule reach 7, 2, 1b LANDED, 2's lane-check call too (#114 A). The second-sessions request LANDED; condition 1
   under pi accepted as built, 1a sent (#1514): the reason corrected, a pi second session a piece of its own.
 - mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6);
   70 rows listed apart, 68 "not found once" (#1416).
-- The own pin's moves LANDED (#1478; #1504, 1b's key; #1522, second sessions); the pin is read live (`board.py facts`), not written here. #521: 11 refusals.
+- The pin is read live (`board.py facts`), never written here. #521: 11 refusals.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (#452); its build waits (Board #64 A).
 - Not read: whether the fresh-clone lockout's build (#1198) took my conditions 1-11.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
 
+- Board #122 (the builder's): the order of the five guard pieces. Mine (#1525): pre-push; the open piece with
+  item 3; a role's branch in the ref hook; main-clone shell writes; the reviewer's files. It sets the builder's next.
+- Remote Login off (#1526) and `chflags uchg` on the reviewer's files (guard-reach 4): the reviewer's settings.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 - Not read: whether the visitor plan took conditions 1-10 (#85).
 
@@ -61,11 +65,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-0. Read whether #1387 and #1388 are done and the briefs' Write line committed; if #1387 is still open on
-   2026-12-31, ask the operator again.
-   2027-01-01: #112 B's count (guard-timeout-printf's condition 2), on the operator's REQUEST:
+0. 2027-01-01: #112 B's count (guard-timeout-printf's condition 2), on the operator's REQUEST:
    echocount.py's readers, distinct printf/echo writes into a file per active day, before and after; a rise to the
-   reviewer. Whether the briefs' Write line took the wording (#1386, #1388): read the briefs then.
+   reviewer.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
 2. The brief core: the operator's step 2 (core text and kind sections, the pin move's commit) against

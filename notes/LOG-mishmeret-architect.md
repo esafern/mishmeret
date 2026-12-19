@@ -58,6 +58,10 @@ A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
       ref hook skips a role's branch). Landed f72c98b. SENT #1525 to mishmeret-builder and #1526 to
       mishmeret-operator (with Remote Login, the reviewer's). #1524 done. A first probe ran before its case file was
       written (a batch); run again.
+    * **[22:18]** #1529 from mishmeret-operator: the reviewer, in its pane, 22:18 - the plan's budget is low, finish
+      and exit now. Done. FINISH (/finish-and-exit): inbox 0; no /tmp/arch-* (each scratch folder deleted after its
+      use: /tmp/arch-gap, /tmp/arch-open, the message files); no background task; Board #122 (the builder's: the order
+      of the five guard pieces) open for the reviewer.
 
 A33. **[2026-12-18, on call: #112 answered]**
     * **[16:08]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#112 answered"), in the
