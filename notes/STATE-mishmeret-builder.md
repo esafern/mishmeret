@@ -38,7 +38,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The second sessions' request (4 after a month of 7's rows); the action journal's PLAN (#445, #948).
+0. Second sessions. Then the local config file, guard.foreign only (#100 A, #1486; plan first). The action
+   journal's PLAN (#445, #948).
    Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Job slots' place not asked. Windows (#950) waits for #951; #949 joins it. NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
@@ -53,7 +54,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
-  normalizer to `guard.foreign` (198 refused). #998 item 2: guard.foreign from an untracked file (#1004).
+  normalizer to `guard.foreign` (198 refused).
 
 ## The scratch
 
