@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V356.** 2026-12-19 - The second-sessions request LANDED as checked: 94a14999..6245240c; `git diff 07cf3e4
+  af7d276` over its files is empty. Condition 1a (#1514) on main at 2be4391: REFERENCE and AS BUILT give the
+  architect's reason; the presence file is removed at a pi session's end (pi_guard.ts:258, read). #1516, the
+  operator's own pin move d4233f7 -> 6245240 at 94b64ed (Board #120 A), with finish.md's and the four briefs' lines
+  (#1512, R64): READY TO LAND; notes/reviews/own-pin-6245240-2026-12-19.md. The pin brings the second sessions and
+  R1's text alone; role_guard.py, land.py, config.py and the shims unchanged, no key added. Gate (frozen form) 456
+  passed; --tools rc 0; config.load from both pins; R50 two notes landings rc 0 (d4233f7's code, then 6245240's);
+  step 8: no core. The briefs' sentence is #1512's. LOW 1: finish.md's sentence (and #1512's item 1) says nothing
+  is sent by hand to any waiter, where `tell_waiters` tells only a corner naming the session. Probes:
+  `.night/verifier-keep/pin6/`.
+
 - **V355.** 2026-12-19 - #1510 (the round READY TO LAND at 07cf3e4, typed, to the builder) and #1511 (its copy to the
   operator) sent for V354. #1515, the architect's copy of #1514: my NOTE 2 (own_address under pi) ACCEPTED as built,
   its reason corrected - pi has --name, but its presence is `<dir>/<role>.json` (pi_guard.ts:157, read on main), so
