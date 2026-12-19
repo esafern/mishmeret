@@ -183,6 +183,11 @@ At start read section 1 alone; the rest by section, on demand.
   finish's empty /clear sessions among them, while the real starts and stops ran about 16 (#1465). The first
   reached my reply to the reviewer and the second reached Board #115, before each was caught
   (live-facts-2026-12-18.md, session-requests-2026-12-19.md).
+- AN OPEN DOOR IS CLOSED AT THE THING. A rule beside an open door guards nothing, but "no rule" is no answer when the
+  gap reaches main, a push, another role's authority, the reviewer's files or a secret (the reviewer, 2026-12-19).
+  Look for what the thing itself runs for every front end: git's pre-push hook, as the ref hook does for refs; the
+  user-immutable flag for a file. On 12-11 I named an unguarded session's push a cost and stopped there; pre-push
+  stops every spelling of it (a12-gaps-2026-12-11.md Q1, guard-reach-2026-12-19.md).
 
 ## 2. Questions and answers
 
@@ -605,6 +610,16 @@ At start read section 1 alone; the rest by section, on demand.
   first project's Board), the narrowing put to the reviewer if it is one. Conditions 1-4. Since #1465: the rates
   counted compactions (215) and a finish's empty /clear sessions; real starts and stops are about 16 a day, second
   sessions about 2.8 (the verifier's sources.py). Board #115 carries my old 42 and 7. Conditions 2 and 3 widened.
+- notes/design/guard-reach-2026-12-19.md - mishmeret-operator's #1483, the reviewer's word that a guard gap is
+  ranked by its reach, not its count: my set-asides read again. Four reach one of the five: 1. a push by any unread
+  spelling (python, `bash <`, `echo | bash`, find -exec, ssh localhost, an unguarded session; all let through),
+  closed by git's pre-push hook beside the ref hook (measured on scratch: it stops each, skipped by --no-verify and
+  core.hooksPath only); 2. a non-operator's shell write into the main clone (`cp` over its .claude/settings.json
+  passes the live hook; the Write tool is refused), [main-tree-edit] on the one reader's targets; 3. typing into or
+  replacing another role's pane (send-keys, paste-buffer, pipe-pane -I, respawn, wezterm send-text, osascript), as a
+  class on the kill rule's reader; 4. the reviewer's files (`~/work/CLAUDE.md` takes a Write), the hand-over rule's
+  reader with a file list, and the user-immutable flag (measured: every same-user write fails). At the bar: the
+  landing token, a secret's script, an unguarded session. Order recommended 1-4. Conditions 1.1-4.3.
 
 ## 3. The reviewer's decisions on its advice
 
@@ -676,6 +691,10 @@ At start read section 1 alone; the rest by section, on demand.
   landing (its plan's NOTE 2), names a message's file too; the shared core takes the line over. README's Limits names
   the door (condition 1, met at 859b53a). I count it again two weeks after #104 lands (condition 2), on the
   operator's REQUEST.
+- The reviewer in mishmeret-operator's pane, 2026-12-19 18:05 (its #1483; guard-measure's step 2, a2077dd): the rule
+  against theoretical work is about data, not guard gaps. A gap is ranked by its reach and built when it reaches main,
+  a push, another role's authority, the reviewer's files or a secret; a class is closed or the thing protected, not
+  one spelling at a time. My set-asides read again under it: guard-reach-2026-12-19.md.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
