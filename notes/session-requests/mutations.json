@@ -33,7 +33,7 @@
   ["s32 a stop with words alone", "    if said or last:                    # a stop with words", "    if True:                    # a stop with words", "mishmeret/board_hook.py"],
   ["s33 an untold start told with its stop", "(f\"started ({untold}) and \" if untold else \"\") + ", "", "mishmeret/board_hook.py"],
   ["s34 a second session alone", "    if not name or not role or name == role:", "    if not name or not role:", "mishmeret/board_hook.py"],
-  ["s35 the session list keeps ROLE-N", "            if board.address_role(row.get(\"name\")):", "            if row.get(\"name\") in board.ROLES:", "mishmeret/board_server.py"],
+  ["s35 the session list keeps ROLE-N", "            if row.get(\"name\") in board.ROLES or board._second_session_role(row.get(\"name\"), row.get(\"sessionId\")):", "            if board.address_role(row.get(\"name\")):", "mishmeret/board_server.py"],
   ["s36 a message's session drawn", "if m.get(\"for\") and not m[\"done\"] and m[\"for\"] not in board.ROLES}", "if False}", "mishmeret/board_server.py"],
   ["s37 a finish in the running session not drawn", "(landing and landing.get(\"session\") == lv.get(\"session_id\"))", "False", "mishmeret/board_server.py"],
   ["s38 not running, nothing open: not drawn", "if not unacted and (not lv or", "if not unacted and (False or", "mishmeret/board_server.py"],
@@ -48,5 +48,8 @@
   ["s47 its messages listed on a click", "(cornerOf(showMsgs) || {}).unacted", "(data.roles[showMsgs] || {}).unacted", "mishmeret/board_server.py"],
   ["s48 Just finished on hover", "s.done && \"Just finished: \" + s.done, ", "", "mishmeret/board_server.py"],
   ["s49 the hairline", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);", ".subs{flex:none;display:flex;flex-direction:column;gap:3px;", "mishmeret/board_server.py"],
+  ["s51 a wait on the role pointed at its running session", "            if others:      # the verifier's LOW 1", "            if False:      # the verifier's LOW 1"],
+  ["s53 a running session by its transcript's role", "if r.get(\"name\") and _second_session_role(r[\"name\"], r.get(\"sessionId\")) == role)", "if address_role(r.get(\"name\")) == role != r.get(\"name\"))"],
+  ["s54 an unread session list says nothing", "    except role_sessions.Unreadable:\n        return []\n    return sorted(", "    except ValueError:\n        return []\n    return sorted("],
   ["s50 a line wraps on a phone", ".chead.sub{font-size:12.5px}", ".chead.sub{flex-wrap:nowrap;font-size:12.5px}", "mishmeret/board_server.py"]
 ]

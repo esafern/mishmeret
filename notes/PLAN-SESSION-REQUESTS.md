@@ -150,6 +150,17 @@ AS BUILT (5e84b66..560f891), where it differs from the list above:
   and no second pi session runs), so the role, which it returns today, is every pi session's address. `_session()`
   takes `PI_SESSION_ID` (design 1), so a pi role's finish keeps its own id.
 - The tests are all in tests/test_board.py (the hook run as a process there); the page's test at 1229x673.
-- Two things the page needed beyond the look: `Live` keeps a running ROLE-N row (the session list's name, as the
-  night run's `role_info` reads it; not measured with a second session running), and the role's own pill counts its
+- Two things the page needed beyond the look: `Live` keeps a running ROLE-N row, and the role's own pill counts its
   own messages alone, a second session's being on its line.
+- A startup's start row has no `name` key where the session's name cannot be read yet, rather than `"name": null`;
+  every reader takes `e.get("name")` (the verifier's NIT 1, #1506).
+
+THE ROUND (the verifier's #1506, READY TO LAND at b0b18cb, review notes/reviews/session-requests-build-2026-12-19.md):
+- LOW 1, a wait taught as `--waiting-for ROLE` is not told at a second session's finish: `status --waiting-for
+  ROLE` prints which of the role's second sessions run and the form that is told (`running_second_sessions`, read
+  as rings() reads one); board.py's usage and REFERENCE say a wait on a second session names it. The four briefs'
+  corner line is the operator's: a REQUEST at the landing.
+- LOW 2, two readers of one form: `_base` (rule reach 7's) removed, its three callers on `address_role`; `Live`
+  keeps a ROLE-N row by `_second_session_role` (its name and its transcript's role), as rings() does. The case the
+  verifier measured: 74 ring rows carry a second session's address read from the same session list.
+- NOTE 1 needs nothing; NOTE 2 (own_address under pi) is put to the architect at the landing.

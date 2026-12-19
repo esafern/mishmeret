@@ -15,8 +15,9 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # a decision about the page: one mock-up per option, labelled A, B ... on the
                                        # image, at the browser tests' two window sizes (WRITING.md, the steward's brief)
     python3 board.py status --role ROLE [--now "..."] [--done "..."] [--next "..."]
-            [--state working|idle|waiting-agent|waiting-reviewer] [--waiting-for ROLE [--waiting-on N]]
-                                       # the role's corner: what it works on, what just finished, what is next
+            [--state working|idle|waiting-agent|waiting-reviewer] [--waiting-for ROLE|ROLE-N [--waiting-on N]]
+                                       # the role's corner: what it works on, what just finished, what is next; a
+                                       # wait on a second session's work names it, ROLE-N: its finish tells you
     python3 board.py plan --role ROLE --effort "Step 5 - ..." [--note "..."]
             --step "done=..." --step "now=..." --step "next=..." [--step "next:1=..." (a sub-step)]...
                                        # a multi-day effort's steps, shown while no question waits - the whole list
@@ -793,12 +794,6 @@ def brief_heads(text):
     return [f"BRIEF {h}" for h in dict.fromkeys(_HEAD.findall(text))]
 
 
-def _base(name):
-    """A role's name for itself or its second session's address (ROLE-<n>), else None."""
-    base = re.sub(r"-\d+$", "", str(name))
-    return base if base in ROLES else None
-
-
 def _brief(role):
     """The role's brief's text by the config's start_reads.briefs, else ""."""
     cfg = config.load()
@@ -851,7 +846,7 @@ def miss_event(writer, rule, text, of=None, at=None, reviewers=False):
     writing of another, else the row's own time; `text` what was missed."""
     _check_role(writer)
     of = of or writer
-    role = _base(of)
+    role = address_role(of)
     if role is None:
         raise ValueError(f"--of is a role or its second session (ROLE-<n>), not {of!r}")
     if reviewers and writer != config.load()["operator"]:
@@ -884,7 +879,8 @@ def miss_counts(events, now):
         if e.get("type") == "miss":
             at = datetime.fromisoformat(e["at"])
             if week < at <= now:
-                rows.setdefault(_base(e.get("role")) or e.get("role"), []).append((at, e.get("rule"), e.get("by")))
+                rows.setdefault(address_role(e.get("role")) or e.get("role"), []).append(
+                    (at, e.get("rule"), e.get("by")))
     counts = {}
     for role, r in rows.items():
         rules = [rule for _, rule, _ in r]
@@ -916,7 +912,7 @@ def miss_report(days=7, events=None, now=None):
             c[k] = c.get(k, 0) + 1
         out.append(f"by {title}: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))))
     tally("rule", [e["rule"] for e in rows])
-    tally("role", [_base(e["role"]) or e["role"] for e in rows])
+    tally("role", [address_role(e["role"]) or e["role"] for e in rows])
     tally("model", [m["model"] for _, m in found])
     tally("catcher", [e["by"] for e in rows])
     for e, m in found:
@@ -1158,6 +1154,18 @@ def rings(live=None, events=None):
             how = f"board.py inbox --role {role}" if what.startswith("message") else f"board.py wait {what[1:].split()[0]}"
             out.append((name, what, f"the watch (not the reviewer): {what} for you - {how}"))
     return out
+
+
+def running_second_sessions(role):
+    """The addresses of `role`'s second sessions running now, as rings() reads one; [] when none, or when the running
+    sessions cannot be read."""
+    import role_sessions
+    try:
+        rows = live_agents()
+    except role_sessions.Unreadable:
+        return []
+    return sorted(r["name"] for r in rows
+                  if r.get("name") and _second_session_role(r["name"], r.get("sessionId")) == role)
 
 
 def _second_session_role(name, session):
@@ -1878,6 +1886,10 @@ def main(argv=None):
             me_at = _address_of_caller(args.role)        # a second session's own corner (design 3)
             set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next, args.waiting_on, me_at)
             print(f"{me_at}'s corner updated ({_url()})")
+            others = running_second_sessions(args.waiting_for) if args.waiting_for else []
+            if others:      # the verifier's LOW 1 (#1506): a wait on the role is told at the role's finish alone
+                print(f"{', '.join(others)} running too: a wait on its work names it (--waiting-for "
+                      f"{others[0]}) - its finish tells a wait on it, not one on {args.waiting_for}")
         elif args.cmd == "plan":
             if args.end:
                 end_plan(args.role, args.effort)

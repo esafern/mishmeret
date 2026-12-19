@@ -699,7 +699,8 @@ class Live:
     def _read():
         out = {}
         for row in board.live_agents():
-            if board.address_role(row.get("name")):         # a role's session, or a second session's (ROLE-N)
+            # a role's session, or a second session's - read as rings() reads one (the verifier's LOW 2, #1506)
+            if row.get("name") in board.ROLES or board._second_session_role(row.get("name"), row.get("sessionId")):
                 status = row.get("status")
                 if status == "busy" and role_usage.turn_ended(row.get("sessionId")):
                     status = "background"   # busy only for a background task of its own: its turn has ended

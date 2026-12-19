@@ -1080,9 +1080,14 @@ def test_a_second_sessions_line_sits_in_its_roles_corner_while_it_runs_or_has_a_
         (tmp_path / f"{sid}.jsonl").write_text("{}\n", encoding="utf-8")
         if sid != "s3":                                     # the working one writes; the rest long ago: quiet
             os.utime(tmp_path / f"{sid}.jsonl", (1, 1))
-    monkeypatch.setattr(b, "live_agents", lambda: [{"name": n, "status": "idle", "sessionId": "s2"} for n in (
-        "ex-builder", "ex-builder-3", "ex-builder-x", "placeholder session")])
-    assert sorted(bs.Live._read()) == ["ex-builder", "ex-builder-3"]          # the session list keeps ROLE-N
+    for sid, role in (("r3", "ex-builder"), ("r7", "ex-verifier")):
+        (tmp_path / f"{sid}.jsonl").write_text(json.dumps({"type": "agent-setting", "agentSetting": role}) + "\n",
+                                               encoding="utf-8")
+    monkeypatch.setattr(b, "live_agents", lambda: [{"name": n, "status": "idle", "sessionId": s} for n, s in (
+        ("ex-builder", "s2"), ("ex-builder-3", "r3"), ("ex-builder-7", "r7"), ("ex-builder-9", "s2"),
+        ("ex-builder-x", "r3"), ("placeholder session", "r3"))])
+    # ROLE-N kept where its transcript's role is ROLE, as rings() reads it: not by its name's shape alone
+    assert sorted(bs.Live._read()) == ["ex-builder", "ex-builder-3"]
     live = {"ex-builder-2": {"status": "idle", "last_prompt": None, "session_id": "s2"},
             "ex-builder-3": {"status": "busy", "last_prompt": None, "session_id": "s3"},
             "ex-verifier-4": {"status": "idle", "last_prompt": None, "session_id": "s4"}}
@@ -1257,6 +1262,20 @@ def test_a_second_session_has_its_own_corner_and_its_finish_tells_whoever_waits_
     assert bd.main(["finished", "--role", "ex-builder", "--summary", "- the role's own"]) == 0
     assert bd.last_landing("ex-builder")["session"] == "b0" and "address" not in bd.last_landing("ex-builder")
     assert len(bd.messages()) == before
+    # A WAIT ON THE ROLE WHILE A SECOND SESSION OF IT RUNS (the verifier's LOW 1, #1506): pointed at the session,
+    # read as rings() reads one - the name and its transcript's role; nothing for a wait naming the session already
+    import role_sessions
+    as_("a1", "ex-architect")
+    monkeypatch.setattr(bd, "live_agents", lambda: [{"name": n, "sessionId": s} for n, s in (
+        ("ex-builder", "b0"), ("ex-builder-4", "b4"), ("ex-builder-5", "v4"), ("ex-verifier-4", "v4"))])
+    wait = ["status", "--role", "ex-architect", "--state", "waiting-agent", "--now", "the role's own", "--waiting-for"]
+    capsys.readouterr()
+    assert bd.main(wait + ["ex-builder"]) == 0
+    assert "\nex-builder-4 running too: a wait on its work names it (--waiting-for ex-builder-4) - its finish " \
+           "tells a wait on it, not one on ex-builder\n" in capsys.readouterr().out
+    assert bd.main(wait + ["ex-builder-4"]) == 0 and "running too" not in capsys.readouterr().out
+    monkeypatch.setattr(bd, "live_agents", lambda: (_ for _ in ()).throw(role_sessions.Unreadable("placeholder")))
+    assert bd.main(wait + ["ex-builder"]) == 0 and "running too" not in capsys.readouterr().out
 
 
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
@@ -2809,6 +2828,8 @@ def test_a_miss_is_a_row_of_its_rule_its_role_its_catcher_and_its_moment(tmp_pat
                       (("--role", "ex-verifier", "--of", "ex-nobody", "--rule", "none", "--at", "#1"),
                        "--of is a role or its second session"),
                       (("--role", "ex-verifier", "--of", "ex-builder-x", "--rule", "none", "--at", "#1"),
+                       "--of is a role or its second session"),
+                      (("--role", "ex-verifier", "--of", "ex-nobody-2", "--rule", "none", "--at", "#1"),
                        "--of is a role or its second session"),
                       (("--role", "ex-builder", "--rule", "THE UNRUN CHEK"), "the nearest: THE UNRUN CHECK"),
                       (("--role", "ex-builder", "--rule", "BRIEF SENDING"), "no lesson, review rule"),

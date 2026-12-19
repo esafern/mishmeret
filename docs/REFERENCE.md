@@ -603,7 +603,9 @@ own session's, and a role's latest session is never a second one (notes/PLAN-SEC
 A SECOND SESSION'S OWN CORNER AND FINISH (notes/PLAN-SESSION-REQUESTS.md; #953, #955, #957):
 
 - **Its corner**: `board.py status` run from a second session writes a corner keyed by its address; the role's is
-  untouched. `--waiting-for` may name a second session (ROLE-N), and `--waiting-on` is then a message for it. Every
+  untouched. A wait on a second session's work names that session, `--waiting-for ROLE-N`, and `--waiting-on` is then
+  a message for it: its finish tells a wait on it, never one on its role, and `status --waiting-for ROLE` says which
+  of the role's second sessions run (the verifier's LOW 1, #1506). Every
   reader of the caller's corner reads the session's own: the reminder at send, done and wait, land.py's after a
   landing, and the status line's "this role waits for".
 - **Its finish**: `board.py finished` records the session that ran it, under Claude Code or pi. A second session's
