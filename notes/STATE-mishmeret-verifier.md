@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V364 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V365 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -22,8 +22,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 00. The brief core: the gate, its round, step 2 and the drill round all LANDED (last b443f8a; ESCAPES.md's row in
-   0662501). The own pin move to dbb4eb9 at 20b00a0: READY TO LAND (#1579, V364). Owed, the operator's: its LOW 1 (a
-   test of our --core entry, p7 in keep's c8/), back once; check the landing's patch-ids against 998db0d, 20b00a0.
+   0662501). The own pin move to dbb4eb9: READY TO LAND at 20b00a0 (#1579, V364) and its round 1f842a1 (#1581,
+   V365). It lands on the reviewer's word; then check its patch-ids against 998db0d, 20b00a0, 1f842a1.
 0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line - now in core.md's
    MISSES, and step 1's R64 parts (#1395's REQUESTS 1-3): both checked in the own pin move at 20b00a0 (V364), done
    when it lands (00).
@@ -51,7 +51,7 @@ Done and on main through V357 (the log has each). The tab icon (V17-V23): done w
   and their fixture gonly2/, until the own pin move with step 2; run in `<scratchpad>/bc`, the clones rebuilt).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c8/ (V360-V364: the cases, the
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c9/ (V360-V365: the cases, the
   rows, the drill results). The session's scratchpad (its clones; ga/ rebuilt by setup) is disposable.
 
 ## How to resume

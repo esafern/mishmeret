@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V365.** 2026-12-20 - #1580, the own pin move's round at 1f842a1 (one commit on 20b00a0): READY TO LAND (#1581,
+  typed, to the operator; the review's round section, main 1164cf3). On clones: LOW 1's test RED for p7 (the entry
+  out), p8 (no matcher), p9 (--brief for --core); NOTE 2's stand-in run as worded, no FAULT, rc 0; the frozen gate
+  465 passed; the lane check over dbb4eb9..1f842a1 PASS. NOTE 1, NIT 1 left. It lands on the reviewer's word (the
+  operator asks). My slip: the corner's `--waiting-on 1581` was typed in the same command as the send, before send
+  printed #1581 (R9); it matched. #1580 done. Rows in keep's c9/.
+
 - **V364.** 2026-12-20 - #1577, Mishmeret's own pin move 6245240 -> dbb4eb9 at 20b00a0 (998db0d, 20b00a0 on dbb4eb9):
   READY TO LAND (#1579, typed, to the operator; notes/reviews/own-pin-dbb4eb9-2026-12-20.md, main 0662501). On
   copies: the case (links, START READS files, the copy check, --core whole for each role, the architect's section
