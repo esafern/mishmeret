@@ -3,6 +3,29 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
+
+- START: inbox 0; main 13 past origin (not fetched); no code landing since 011fb34 (pinned). The 7-day window reset
+  Sun 15:00, so the brief core's step 2 began.
+- "push" (the reviewer, my pane, 15:32): fetched - origin had two new branches, audit/round-2026-12-20-M1 (760b63e)
+  and -M2 (5a8b1b1), each one commit on 1304249 by an author "Claude", 2026-12-19 22:53 and 23:01 UTC, made by no role
+  here; told the reviewer. Scan on f843f71: lane check PASS 11 paths; secret names 0 (secret_scan_1220.py). PUSHED
+  1304249..f843f71 (13 notes-only commits); ls-remote f843f71. Nothing for a pinning project: no code.
+- STEP 2 (notes/design/brief-core-plan-2026-12-18.md), worktree ~/work/mishmeret-operator-core, branch
+  operator-brief-core: eeb54c1 - mishmeret/briefs/core.md and the four kind sections, tests/test_shipped_core.py (the
+  core with each kind whole within 9,500 through core_back; with operator and verifier together, Norm's case, 9,318).
+  Shown red on copies (core_red.sh): the core padded fails 3 cases at the whole-text line; verifier.md removed fails
+  the listing test. My first measure of the two-kind case read a cut output as 9,331 "fits" - "did not fit" is not
+  the cut's wording; the test caught it, and the files were trimmed.
+- Four step 1 tests read this tree's mishmeret/briefs/ and assumed no core (the suite: 5 failed, 457 passed). Asked
+  the reviewer in my pane whether I or the builder fix them: "I fix them". Fixed in eeb54c1; the suite 462 passed.
+- To the verifier #1531 (REQUEST, eeb54c1); the builder #1532 (copy: its four tests).
+- The pin move's drafts (scratchpad b/): the four briefs 27,534 -> 10,817 bytes, 0 runs of 8 words copied from the
+  core. They, the --core entry, "kind": "architect", the copy-check test and test_own_project.py:49 wait for
+  eeb54c1's landing.
+- Not mine, seen: board.py's miss list already reads the core's heads (config.core_parts, #1400), so the heads that
+  leave the briefs stay keys.
+
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
 - START: inbox 0; main 66 past origin (not fetched); #110 A and #111 A answered 16:07 (board.jsonl); #100 and the
