@@ -112,6 +112,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the move on its own (#118, #120 did): asked the reviewer, Board #128.
 - #1581 the verifier: the round 1f842a1 READY TO LAND (LOW 1 and NOTE 2 fixed; frozen gate 465 passed; lane PASS).
   Waits on #128 alone.
+- #128's wait timed out (3,300 s), started again. #126 answered A, take both (21:11): the builder (#1582: --no-verify a
+  guard gap by reach; the push skill's choice after the gaps), the architect (#1583: 2's design first), Girsa (#8119).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
