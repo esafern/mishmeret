@@ -46,6 +46,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   its plan; #125 A would put the gate ahead of it).
 - #125 answered A (rung 17:25): the core's gate first, then the CPU watch. The builder REQUEST #1541 (the gate, by
   #1536's conditions; tell me at its landing what it changed in test_board.py, which my step 2 also touches).
+- Slip: the state's width check ran in its commit's own call; a 140-column line went into 575b912. Wrapped,
+  3b55371; a miss row written (`none`).
+- #1542 Girsa/girsa-operator (a request): Girsa's push rule (#488 A there) asks (1) the guard refuse `git push
+  --no-verify` (read: no rule today; `-n` on a push is --dry-run, not in scope), (2) the push skill's "reviewer's
+  word" a project's choice. Board #126 (A both: 1 a guard gap beside #122's, 2 after the gaps, the architect
+  first). Answered Girsa #8025. #1542 done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

@@ -45,6 +45,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
+- ASKED: Board #126, Girsa's push asks (#1542); Girsa told at the answer.
 - BUILDER'S ORDER: the core's gate (#125 A, #1541); the CPU watch by launchd (#124 A, #1538, #1540); the guard
   gaps by reach (#119 A: #1488's four, the dangerous-open rule); the #item-N links; #100 A's file; job slots
   (#123 A; rebase, case recounted first; #1539); the action journal; rule reach 4.
