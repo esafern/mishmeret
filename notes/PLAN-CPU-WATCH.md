@@ -27,55 +27,86 @@ THE PROTOTYPE'S MEASURE (the scratchpad's cpuw/, main 5255993):
 ## The design
 
 1. `mishmeret/cpu_watch.py`, one run a reading; launchd runs it every 60 s. It reads idle from `top`'s second
-   sample. Its state is `<board_dir>/cpu_watch.json`, under a lock: the mode (on or off), the last reading (time,
+   sample. Its state is `<board_dir>/cpu_watch.json`, read, changed and written under its `.lock`, as
+   `budget_notice` and `record_session` do (the verifier's NIT 1): the mode (on or off), the last reading (time,
    idle) and the count of failed reads in a row.
-   - Off to on: this reading and the last both under 15%, the last within 150 s (a sleeping machine's gap pairs
-     nothing). On to off: both over 30%, the same way. Anything else: the reading is kept, no notice.
+   - A PAIR is this reading and the last kept one, at least 45 s and at most 150 s apart (the verifier's LOW 2: no
+     least gap paired a hand run with the job's, as #1562's 18:29:55 and 18:30:00 were; a sleeping machine's gap
+     pairs nothing). A reading under 45 s after the last kept one is not kept: the state is left as it was, and the
+     run says so. Off to on: a pair both under 15%. On to off: a pair both over 30%. Anything else: the reading is
+     kept, no notice.
    - A failed read (top's exit not 0, or no idle line) is no reading: it breaks the pair, goes to the job's log, and
      the count rises. At the fifth in a row, one message to the operator role, "the CPU watch cannot read the CPU:
-     ...", sent once until a read succeeds.
+     ...", sent once until a read succeeds. It is not a notice (the verifier's NOTE 5): it starts a finished
+     operator, since only a session can mend the job.
    - The notice: "LOW RESOURCE MODE ON, from the CPU watch (~/work/CLAUDE.md, "Machine load"): CPU idle X% at T and
      Y% at T2. No new long or heavy job; a job already running may finish; quick jobs go on. Off when idle is over
-     30% on two readings a minute apart." with the three busiest processes (`ps -Ao pcpu,comm -r`, the name only);
-     OFF the same way. The times are the readings' own.
+     30% on two readings a minute apart." OFF the same way. The times are the readings' own. With it, the three
+     busiest processes (`ps -Ao pid,pcpu,comm -r`, the command's last part), each with its working folder (`lsof
+     -a -d cwd -p PID -Fn`, 0.00-0.02 s each, measured), the home folder written `~`: a worktree's name tells whose
+     job it is, as the operator's notices said it (the verifier's NOTE 3). A process whose folder cannot be read (a
+     system one's: mds_stores, WindowServer here) is named alone.
    - `--status` prints the state and runs nothing; `--dry-run` reads and decides, and prints the notice it would send
      without sending or writing the state.
 2. Its sender: `board.notice(text, to)`, no CLI, writes a message from "cpu-watch" with `"notice": true` to each role
-   of the config, and for each `Project/role` in the config's `cpu_watch.also`, into that project's Board as
-   `_send_out` does (from "Mishmeret/cpu-watch", that project's accept list read the same way). No session can send
-   free text under the name: `send` still refuses the role, and the job's only text is its own notice.
+   of the config, and for each `Project/role` in the config's `cpu_watch.also`, into that project's Board through
+   `_send_out`, which gains the extra field (the verifier's NOTE 1: from "Mishmeret/cpu-watch", `"notice": true`,
+   that project's accept list read as now). `send` still refuses the name; `notice()` takes any text, so a session's
+   own Python could call it - no guard rule, by its reach: a false notice reaches no main, push, other role's
+   authority, reviewer's file or secret, and every message is kept with its sender (the verifier's NOTE 4).
 3. #132 B: `due()` passes `notices=False` to `_new_work`, which then skips a message with `"notice": true`; `rings()`
-   keeps it. A project's watch does this once its pin carries it: until Girsa moves its pin, a notice there starts
+   keeps it, in its own words, "the watch (not the reviewer): notice #N for you - board.py inbox --role ROLE". A
+   project's watch does this once its pin carries it: until Girsa moves its pin, a notice there starts
    girsa-operator as any message does.
-4. The install: `bash agents-morning.sh --install-cpu-watch` and `--remove-cpu-watch`, written like
-   `--install-watch` (label `<prefix>.cpu-watch`, every 60 s, its log in the state folder). The install refuses a
-   config with no `cpu_watch` key: one machine wants one watch, and only the project whose config names it installs it
-   (Mishmeret's: `{"also": ["Girsa/girsa-operator"]}`). `cpu_watch` is optional and outside config.PARTS.
+   - THE RING'S TURN IS NOT WORK (the verifier's NOTE 2): `role_usage.last_work_end` skips a turn whose prompt is a
+     notice's ring, as it skips a keep-alive's, so a notice does not keep an idle Claude Code role up its limit again.
+     A pi role's limit runs from its presence turning idle (pi_guard.ts), which the ring's turn moves: its cost, said
+     in REFERENCE.
+4. THE COMMAND AND THE PIN (the verifier's LOW 1): the plist runs `/bin/bash <the project>/agents.sh --cpu-watch`,
+   the project's shim, as the watch's runs `agents.sh --watch` - so each run takes the current pin; the pinned
+   `agents.sh` runs that pin's `cpu_watch.py` under the project's config. The install: `bash agents-morning.sh
+   --install-cpu-watch` and `--remove-cpu-watch`, written like `--install-watch` (label `<prefix>.cpu-watch`, every
+   60 s, its log in the state folder). The install refuses a config with no `cpu_watch` key: one machine wants one
+   watch, and only the project whose config names it installs it (Mishmeret's: `{"also": ["Girsa/girsa-operator"]}`).
+   `cpu_watch` is optional and outside config.PARTS; a pin without it refuses the key ("unknown cpu_watch"), so the
+   key goes in with the own pin move to a commit carrying it, in one commit (as 1b's key did, V350).
+   - A BUG ON THE WAY: `agents-morning.sh` takes an unknown flag as the morning run (the verifier read
+     `--install-cpu-watch` at dbb4eb9 falling through to step 1). It now refuses any first argument starting `--`
+     that it does not know, before the morning run.
 
 ## Not in it
 
 The thresholds (15%, 30%) and a reading a minute stay. Job slots (#123 A) reading the mode is that piece's. No
-guard rule: a session running cpu_watch.py by hand reads the same CPU under the same lock and sends only the job's
-own notice. The `ps` names go to the local Board only.
+guard rule (item 2). The processes' names and folders go to the local Boards only.
 
-## After the landing (not the builder's)
+## After the landing (not the builder's), in this order
 
-mishmeret-operator installs it (`--install-cpu-watch`), drops the loop from its start, and adds `cpu_watch` to
-Mishmeret's config. girsa-operator adds "cpu-watch" to Girsa's `projects.Mishmeret.accept` (a request sent by the
-operator). The reviewer changes the line in ~/work/CLAUDE.md (#129 B).
+1. mishmeret-operator moves Mishmeret's own pin to a commit carrying this, adding `cpu_watch` to Mishmeret's config
+   in the same commit, R50 run there.
+2. Then it installs the job (`bash agents-morning.sh --install-cpu-watch`), sees one run's notice or state in
+   `--status`, and drops the loop from its start.
+3. girsa-operator adds "cpu-watch" to Girsa's `projects.Mishmeret.accept` (a request sent by the operator); until
+   then the Girsa copy is refused and said in the job's log.
+4. The reviewer changes the line in ~/work/CLAUDE.md (#129 B).
 
 ## The tests
 
-`tests/test_cpu_watch.py`, on a placeholder project and a stand-in `top`: on at two readings under 15% and not at
-one; off at two over 30% and not at one; a pair beyond 150 s not paired; a failed read breaking the pair, and the
-fifth sending one message, once; the notice to every role and to `also`'s role on a second placeholder Board;
-`--dry-run` writing nothing. tests/test_board.py: `due` does not start a role for a notice, `rings` rings it.
-tests/test_setup_project.py or the shell test of agents-morning.sh: the install refuses with no `cpu_watch` key.
+`tests/test_cpu_watch.py`, on a placeholder project and a stand-in `top`, `ps` and `lsof`: on at two readings under
+15% and not at one; off at two over 30% and not at one; a pair beyond 150 s not paired; a reading 5 s after the last
+not kept, the state unchanged (LOW 2); a failed read breaking the pair, and the fifth sending one message, once, not
+a notice; the notice to every role, and to `also`'s role on a second placeholder Board with `"notice": true` (NOTE
+1); the processes with their folders, `~` for home; `--dry-run` writing nothing. tests/test_board.py: `due` does not
+start a role for a notice, `rings` rings it in its own words. tests/test_role_usage.py (or where last_work_end's
+keep-alive test is): a notice ring's turn is not work. The shell tests of agents-morning.sh: the install refuses
+with no `cpu_watch` key; the plist's command is the project's `agents.sh --cpu-watch`; an unknown flag is refused,
+and no morning run starts. THE CASE UNDER THE PLIST'S ENVIRONMENT (LOW 1): one run of `agents.sh --cpu-watch` from a
+scratch project under `env -i` with the plist's PATH, through its shim to its pin, its state written.
 Each rule's mutation in notes/cpu-job/mutations.json, red with it taken out (notes/cpu-watch/ is the operator's
 untracked script, retired at the install).
 
 ## Files
 
-mishmeret/cpu_watch.py (new), mishmeret/board.py, mishmeret/agents-morning.sh, mishmeret/config.py (the optional
-key's check), tests/test_cpu_watch.py (new), tests/test_board.py, docs/REFERENCE.md, README.md,
+mishmeret/cpu_watch.py (new), mishmeret/board.py, mishmeret/role_usage.py, mishmeret/agents.sh (`--cpu-watch`),
+mishmeret/agents-morning.sh, mishmeret/config.py (the optional key's check), tests/test_cpu_watch.py (new),
+tests/test_board.py, the role_usage and agents-morning.sh tests' files, docs/REFERENCE.md, README.md,
 notes/cpu-job/mutations.json (new), notes/PLAN-CPU-WATCH.md.
