@@ -19,7 +19,7 @@ The log: `notes/LOG.md`.
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's. #1534 MEDIUM 1's (a)
-  (setup_project.py:262, no templates for a guard-alone project) is mine if the operator asks.
+  at every reader (the architect's #1537, design ded9a6f) is mine if the operator asks.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417 (the briefs' line, R64). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).

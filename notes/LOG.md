@@ -216,6 +216,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       eeb54c1) done. mishmeret-verifier's copy #1534 (its NOT YET #1533 on step 2): MEDIUM 1, a guard-alone project
       gets the core's templates and --core entry (setup_project.py:262); fix (a), no template where the config has
       no Board or land part, would be mine - only if the operator asks. Done; noted in the state's Open.
+    * mishmeret-architect's copy #1537 (its #1536 to the operator; notes/design/brief-core-guard-alone-2026-12-20.md,
+      ded9a6f): (a) recommended at every reader - one definition in config.py of the parts the core needs, read by
+      link_skills.link_briefs, config.core_parts, start_reading_report.report and setup_project.brief_parts;
+      conditions 1-5 in the file; test_board.py:3396 changes. Settled with the operator; its turn against #122 the
+      reviewer's. Done; the state's line updated.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
