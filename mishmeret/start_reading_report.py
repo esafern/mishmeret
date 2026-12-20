@@ -228,7 +228,8 @@ def report(repo=REPO, home=os.path.expanduser("~"), pin_core=False):
             linked = os.path.dirname(name) == os.path.dirname(CORE_LINK)
             if linked and os.path.basename(name) not in LINKED:
                 faults.append(f"{role}: {name} is not a file Mishmeret links (core.md, a kind's, LESSONS.md)")
-            if path is None and linked and _shipped(core, os.path.basename(name)):
+            # no start links one where the config lacks a part (mishmeret-verifier's LOW 1 on the gate, #1552)
+            if path is None and linked and not gone and _shipped(core, os.path.basename(name)):
                 parts.append(f"{name} not linked yet")      # a link each start makes, ignored by git: not a fault
                 continue
             if path is None:

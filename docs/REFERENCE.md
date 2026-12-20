@@ -540,7 +540,8 @@ against it. Its
 faults: a START READS line not naming `.claude/briefs/core.md`, naming another kind's section, lacking its own, or
 naming a `.claude/briefs/` file Mishmeret does not link; a brief sharing runs of 8 words with the core or a kind
 section. A `.claude/briefs/` name the next start links (any, with no core; else one beside the core) is "not linked
-yet", no fault; a kind file the pin never ships names no file.
+yet", no fault; a kind file the pin never ships names no file, and so does every `.claude/briefs/` name where the
+config lacks a part the core needs, since no start links one there.
 
 ## A role on call
 

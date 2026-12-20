@@ -255,6 +255,8 @@ def test_the_core_reaches_a_project_only_with_its_four_parts_at_every_reader(tmp
     proj = tmp_path / "proj"
     (proj / ".claude" / "roles").mkdir(parents=True)
     (proj / ".claude" / "roles" / "ex-operator.md").write_text("START READS: .gitignore\n", encoding="utf-8")
+    (proj / ".claude" / "roles" / "ex-verifier.md").write_text("START READS: .claude/briefs/core.md\n",
+                                                               encoding="utf-8")
     (proj / ".gitignore").write_text(".claude/briefs/\n", encoding="utf-8")
     spec = importlib.util.spec_from_file_location("setup_project", os.path.join(PKG, "setup_project.py"))
     sp = importlib.util.module_from_spec(spec)
@@ -297,6 +299,9 @@ def test_the_core_reaches_a_project_only_with_its_four_parts_at_every_reader(tmp
             lines, faults = sr.report(str(proj), home=str(tmp_path / "home"))
             fault = "ex-operator: its START READS line does not name the shared core, .claude/briefs/core.md"
             assert (fault in faults) == (out is None), (out, faults)
+            # a brief naming the core names no file where no start links one (the verifier's LOW 1 on the gate)
+            unlinked = "ex-verifier: .claude/briefs/core.md names no file"
+            assert (unlinked in faults) == (out is not None), (out, "unlinked", faults)
             assert out is None or f"(the shared core: this config lacks the parts it needs ({out})" in lines[0], lines
         # setup's brief parts: a template where the project has none, and the --core entry
         made = sp.brief_parts(str(proj), "Example", cfg, {".claude/settings.json": "{}\n"}, lambda pinned, rel: True)
