@@ -177,6 +177,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   change). Pinned 1d9b21e...; our pin stays 8f6dedf. Girsa told (#8277). Done.
 - #1622 the verifier's copy: M2-2's plan READY ONCE REVISED (#1621). Mine after its build: onFailure inside the
   hook's own entry (measured: on the matcher entry the failing hook's call ran); Norm via the reviewer. In my state.
+- #1624, the launchd job's first notice: LOW RESOURCE MODE ON (12.31% at 01:26:01, 7.76% at 01:27:05); top: Girsa's
+  alpha-rc23-code and rc23-audits copies, another session's scratchpad. Sent by the job to every role; no heavy job
+  of mine. Its Girsa copy refused until Girsa's accept, as .night/cpu-watch.err says ("not sent to
+  Girsa/girsa-operator ... accept would have to list cpu-watch"). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
