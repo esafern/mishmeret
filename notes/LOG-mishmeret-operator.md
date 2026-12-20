@@ -135,6 +135,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (Should, Nice). Done.
 - #1594 the architect: #130 A and #131 A (21:42, 21:43). The Should's place against O, R and the queue after them is
   not said; the architect reads after O and R. Asked the reviewer, Board #133 (A: after O and R, before the links).
+- The reviewer in my pane (22:05): "A". #133 withdrawn naming the pane answer; the whole order to the builder (#1596).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
