@@ -91,6 +91,32 @@ def test_the_mode_goes_on_and_off_by_a_pair_and_each_change_is_a_notice_to_every
     assert len(_rows(other)) == 2
 
 
+def test_another_project_refusing_the_watch_is_said_and_the_rest_are_sent(tmp_path, monkeypatch, capsys):
+    """mishmeret-verifier's NOTE 1 on the build: an `also` project whose Board does not accept "cpu-watch" (Girsa's,
+    until its accept list names it) is said in the job's log; the run still ends 0, its own notices and state written,
+    and the next `also` project gets its copy."""
+    cw, own, other, idle = _watch(tmp_path, monkeypatch)
+    c_cfg = tmp_path / "c" / "config.json"
+    c_cfg.parent.mkdir()
+    c_cfg.write_text(json.dumps({"project": "Cproj", "board_dir": str(tmp_path / "c" / "board"),
+                                 "roles": [{"name": "c-operator"}], "projects": {"Example": {"config": "x",
+                                                                                            "accept": []}}}),
+                     encoding="utf-8")
+    raw = json.loads((tmp_path / "a" / "config.json").read_text(encoding="utf-8"))
+    raw["projects"]["Cproj"] = {"config": str(c_cfg), "accept": []}
+    raw["cpu_watch"] = {"also": ["Cproj/c-operator", "Bproj/b-operator"]}
+    (tmp_path / "a" / "config.json").write_text(json.dumps(raw), encoding="utf-8")
+    cw.config._LOADED.clear()
+    for at, v in ((1_900_000_000, "10"), (1_900_000_060, "12")):
+        idle.write_text(v, encoding="utf-8")
+        assert cw.run(now=at) == 0
+    assert "the CPU watch: not sent to Cproj/c-operator - Cproj does not take messages from Example/cpu-watch" in \
+        capsys.readouterr().err
+    assert len(_rows(own)) == len(cw.board.ROLES) and len(_rows(other)) == 1, "the rest sent"
+    assert json.loads((tmp_path / "a" / "board" / "cpu_watch.json").read_text(encoding="utf-8"))["mode"] == "on"
+    assert not (tmp_path / "c" / "board" / "board.jsonl").exists()
+
+
 def test_a_failed_read_is_no_reading_and_the_fifth_in_a_row_tells_the_operator_once(tmp_path, monkeypatch):
     """A read that fails is never idle: it breaks the pair; at the fifth in a row one message to the operator, not a
     notice - it starts a finished operator (NOTE 5) - and no more until a read succeeds."""
@@ -162,7 +188,7 @@ def test_the_install_runs_the_projects_own_agents_sh_and_an_unknown_option_is_re
                                                                "org.example.cpu-watch.plist").exists()
     r = run("--no-such-option")
     assert r.returncode == 2 and "no option --no-such-option here" in r.stderr, r.stdout + r.stderr
-    assert "step 1" not in r.stdout and "waiting for" not in r.stdout, r.stdout
+    assert "Step 1" not in r.stdout, r.stdout        # the morning run's first words (NIT 1: its own case)
     raw = json.loads((tmp_path / "a" / "config.json").read_text(encoding="utf-8"))
     del raw["cpu_watch"]
     (tmp_path / "a" / "config.json").write_text(json.dumps(raw), encoding="utf-8")

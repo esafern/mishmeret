@@ -126,3 +126,8 @@ notes/cpu-job/mutations.json (new), notes/PLAN-CPU-WATCH.md.
   archive`, Mishmeret's own shim and agents.sh copied, the tests' placeholder config with `cpu_watch`), run as
   `env -i HOME=... PATH=<the plist's> /bin/bash <proj>/agents.sh --cpu-watch`: rc 0, one reading kept (59.84%),
   `--status` printing it. The script: the scratchpad's cpuw/case-plist.sh, its output case-plist.txt.
+- LANDED ed2564f5..8f6dedf2 (READY TO LAND #1605). ITS ROUND (the verifier's NOTE 1, NITs 1-3): another project's
+  refusal tested, a project listed before one that accepts, and its row c12; the install test's "no morning run"
+  reads the run's own "Step 1"; `tilde` taken from setup_project, not a fourth copy (c9 re-pointed with it). NIT 2,
+  kept as built: the notice names the rule's thresholds, not "~/work/CLAUDE.md" - one machine's file, and this code
+  ships to every project that pins it.

@@ -22,6 +22,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board    # noqa: E402
 import config   # noqa: E402
+from setup_project import tilde   # noqa: E402  (home as `~`: one helper, not a copy - mishmeret-verifier's NIT 3)
 
 LOW, HIGH = 15.0, 30.0      # idle %: on under LOW, off over HIGH (the machine-load rule; #129 B: two readings each way)
 LEAST, MOST = 45, 150       # seconds between a pair's readings: a hand run beside the job's pairs nothing (the
@@ -39,11 +40,6 @@ def read_idle():
     m = re.search(r"([0-9.]+)% idle", lines[-1]) if r.returncode == 0 and lines else None
     return (float(m.group(1)), None) if m else (None, f"top exit {r.returncode}, no idle line: "
                                                       f"{(r.stderr or r.stdout).strip()[:200]!r}")
-
-
-def _home(path):
-    home = os.path.expanduser("~")
-    return "~" + path[len(home):] if path == home or path.startswith(home + os.sep) else path
 
 
 def busiest(n=3):
@@ -66,7 +62,7 @@ def busiest(n=3):
             ).stdout.splitlines() if line.startswith("n")), "")
         except (OSError, subprocess.SubprocessError):
             cwd = ""
-        out.append(f"{os.path.basename(comm.strip())} ({pcpu}%" + (f", in {_home(cwd)})" if cwd else ")"))
+        out.append(f"{os.path.basename(comm.strip())} ({pcpu}%" + (f", in {tilde(cwd)})" if cwd else ")"))
     return out
 
 
