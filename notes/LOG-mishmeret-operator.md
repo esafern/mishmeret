@@ -142,6 +142,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   off at two readings over 30% a minute apart. cpu_watch.sh's `off` waits for two (one test for both modes; bash
   -n and the two tests checked by hand); my brief's line; the watch stopped and started again on the new text
   (22:45:49). ~/work/CLAUDE.md's "Off when idle is back over 30%" is the reviewer's file: not edited, said.
+- #1597 girsa-builder: land.py's rebase stamp names no branch - a landing refused after its rebase makes the next
+  branch's landing from that worktree refuse, advising a reset onto the first branch's commit (LOW). To the builder
+  whole (#1598), acknowledged (Girsa #8222); its turn asked, Board #135 (A: with the audit's Should, beside M2-6).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
