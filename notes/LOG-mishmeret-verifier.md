@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V371.** 2026-12-21 - The CPU watch LANDED as checked: main ed2564f..8f6dedf, `git patch-id --stable` d5b6134 =
+  0e0076f (61f06676), c9527d8 = 8b4af7b (d2133d76), 8f6dedf = c7d3dbc (e378323c); 8f6dedf an ancestor of main (rc 0).
+  My V370 notes waited on the builder's hold (land.py refused) and landed after its release. Owed: the own pin move
+  with `cpu_watch` (R50), the operator's.
+
 - **V370.** 2026-12-21 - #1604, the CPU watch's build at c7d3dbc (0e0076f, 8b4af7b, c7d3dbc on main a1f30b0): READY
   TO LAND (#1605, typed, to the builder; copy #1606 to the operator; notes/reviews/cpu-watch-build-2026-12-21.md, main
   ed2564f). On clones: the frozen gate 470 passed; the drill's 23 rows RED; the case under the plist's environment
