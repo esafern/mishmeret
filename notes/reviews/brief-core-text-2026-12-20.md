@@ -99,3 +99,74 @@ NOT YET, on MEDIUM 1: landed, it turns on a core that is wrong for the guard-alo
 next push. NOTE 1-2 and NIT 1 block nothing. A round on MEDIUM 1 comes back to me once. Net lines: 150 of text, 35
 of tests added and 3 removed. R5: the test reads the shipped files through core_back and config.KINDS, as the step 1
 tests read scratch cores (test_board.py:2872, :2934; test_reports.py:234); nothing new beside them.
+
+## The round at 9f38777 (#1556)
+
+The round: operator-brief-core at 9f38777c2f24105f23cd0af8e6b1cecae6ace819, two commits (988698c, then 9f38777) on
+main e255a08. e255a08 is the builder's gate, landed on my READY TO LAND #1552; its code commit 62fce4a carries
+9efbcd7's patch-id. The copies (`<scratchpad>/c6`):
+- clones at 9f38777: `s`, `d1`, `d2`, `m`, `x`
+- a clone at e255a08: `g`
+- `p`: `git archive 9f38777 mishmeret LESSONS.md`
+
+### What I ran
+
+- THE REBASE, read by patch-id (`git diff <c>^ <c> -- <path> | git patch-id --stable`):
+  - mishmeret/briefs/, tests/test_shipped_core.py and tests/test_pi_role.py are the same in eeb54c1 and 988698c.
+  - 9f38777's patch-id is 0db9b6a's.
+  - tests/test_board.py is the conflict. _miss_project's CORE_DIR line is as before. The hook run's `--core`
+    assertion is now the builder's: the gate's line, in a project with no Board part. Its docstring is reworded.
+- THE SUITE, the builder's brief's command on `s`: "463 passed, 13 warnings in 401.21s", rc 0. That is the operator's
+  count.
+- THE LANE CHECK over e255a08..9f38777 for mishmeret-operator, with the range's messages in MISHMERET_COMMIT_MESSAGE: 8
+  paths, PASS.
+- MEDIUM 1'S CASE, again (`c6/case.py`, rc 0). Setup came from the clone `m`, whose tree ships the core, run with
+  `--commit 9f38777 --sessions --write`. It said "the config lacks the parts the shared core needs (board, landing):
+  no `--core` entry and no brief template are written". It wrote no notes/ and only the `--brief` entry. The readers
+  of pin `p`:
+  - the linker made no .claude/briefs/;
+  - the check, plain and `--pin-core`, rc 0, gave the parts' line;
+  - the hook's `--core` for ga-operator and ga-builder gave "No shared core for this project: its config lacks the
+    board, landing parts ...", and with start_reads taken out, the three parts.
+  The real configs, read only, through `p`'s hook:
+  - Mishmeret's operator: 6,973 characters, the core and the operator section whole.
+  - Mishmeret's verifier: 7,205 characters, with the verifier section.
+  - Mishmeret's builder: 6,564 characters, with the builder section.
+  - Mishmeret's architect: 4,899 characters, the core alone. Its `"kind": "architect"` is the pin move's.
+  - Girsa's operator: 6,973 characters.
+  - Norm's operator: the gate's line, "lacks the landing, start_reads parts".
+  MEDIUM 1 is fixed.
+- THE HEADROOM (keep's `c2/headroom.py` on `x`):
+  - operator: 2,406 characters of headroom
+  - verifier: 2,174
+  - builder: 2,817
+  - architect: 2,706
+  - operator with verifier: 100, out 9,279 of 9,500. That is the operator's count; NOTE 1's 61 is now 100.
+- THE ROUND'S NOTES, read against their sources:
+  - verifier.md's clone and R<n> answer NIT 1.
+  - core.md's YOUR STATE reads "within `sizes.state_limit` where the config sets one" (the architect's note).
+  - operator.md's settings sentence is now "Where the project's lanes give you its settings". In Mishmeret,
+    .claude/lanes.txt:3 gives `.claude/` to the operator.
+  - The new push sentence is the operator brief's own rule (notes/BRIEF-mishmeret-operator.md:82-83, norm-operator's
+    #1530), to come out of the brief at the pin move's copy check.
+  - The cut parentheticals ("with tail, head or grep", "by rule, role and catcher") drop no rule.
+- WITH THE GATE'S ROUND: 047b31b applied on 9f38777 in `x` (`git cherry-pick -n`). The six test files either touches
+  passed: test_shipped_skills, test_shipped_core, test_reports, test_setup_project, test_pi_role and test_board, 102
+  passed.
+- THE DRILL'S ROWS on the touched code, at 9f38777 (`d1`, 2 workers: brief-core and brief-hook; `d2`: miss-rows):
+  - brief-core and brief-hook: 60 rows, RED 52, GREEN 4 (c2, c26, c29, c41), apart 3 (c23, c31, c38).
+  - The drill's whole-suite baseline failed unmutated on test_guard.py's every-tool test ("ArtifactComments"), under
+    a load low resource mode was then called for (#1560). The suite on `s` passes that test.
+  - miss-rows: 58 rows, RED 57, apart 1 (m55).
+  - The four GREENs re-run over six whole test files (mutate.py on `x`): c2 RED, at the gate's walk test. c26, c29
+    and c41 stayed GREEN; GREEN again over every test file that runs setup but test_visitor.py. That file needs a
+    repository, and it reads no brief line (:240).
+  - The same rows at e255a08, the gate alone (`g`, 1 worker): c26, c29 and c41 GREEN; c23, c31, c38 and m55 apart; c2
+    seen only by the whole suite (test_pi_role.py's compaction test).
+  - At eeb54c1 all were RED (V359). So these are the gate's, not this round's. They go to the builder, in
+    notes/reviews/brief-core-gate-build-2026-12-20.md, "After the landing".
+
+### The verdict on the round
+
+READY TO LAND at 9f38777c2f24105f23cd0af8e6b1cecae6ace819: MEDIUM 1 fixed by the gate, and the round's notes read. No
+new finding is this round's. Owed, unchanged: the own pin move (#1395's REQUESTS 1-3), checked there.

@@ -130,3 +130,46 @@ mishmeret/briefs/ added.
 
 READY TO LAND at 047b31be38833e31596bf8cce5f47cea3280b6b0. Net code lines: +2 -1 (1) in mishmeret/*.py, tests +5,
 docs +3 -2. The fix uses the report's own `gone`; it adds no reading of its own.
+
+## After the landing: the drill's rows on the code the gate changed (found at step 2's round, #1556)
+
+The step 1 rows of the files the gate rewrote were not run again at the gate's check: I re-ran its own seven rows
+only. Run now, at e255a08 (a clone, `<scratchpad>/c6/g`; `drill.py --only notes/brief-core/mutations.json
+notes/miss-rows/mutations.json`, 1 worker): 99 rows, RED 92, GREEN 3, apart 4. At eeb54c1, before the gate, all were
+RED (V359). The same rows at 9f38777 (step 2 on the gate) give the same.
+
+LOW 1. THREE OF SETUP'S DECISIONS ARE NO LONGER SEEN BY ANY TEST. Each row is GREEN at e255a08 in its selection
+(tests/test_setup_project.py), and at 9f38777 over every test file that runs setup (mutate.py over test_pi_piece,
+test_pi_role, test_sessions, test_setup_project, test_shipped_skills and test_reports whole; test_visitor needs a
+repository, and it reads no brief line, test_visitor.py:240):
+- c29, "a failed check said as no fault": setup_project.py:432, `said = "no fault" if r.returncode == 0`. Seen if it
+  breaks: setup at a pin move prints "no fault" while the check has faults (push-and-pin's step 8 reads that line).
+- c41, "setup's check reads the project's link": setup_project.py:428, `"--check", "--pin-core"`. Seen if it breaks:
+  a pin move checks the briefs against the project's old link, not the new pin's core (my MEDIUM 1 on 7293ffb).
+- c26, "a template over the project's own": setup_project.py:276. Seen if it breaks: an extra "KEPT ... the project's
+  own, not replaced" line for each brief. The writer keeps the file (:409-412).
+
+The cause: the gate's tests/test_setup_project.py. Its guard-alone runs now write no template and fault nothing,
+which is right. The template path moved to a kept config with the four parts, but the old assertions on setup's check
+(its faults with `--pin-core` and no link made) and on a project's own brief went with the guard-alone runs and were
+not carried there. Asked: a setup run on a config with the four parts that pins each again. That is a project's own
+brief at the glob's path, and a brief not naming the core faulted by setup's own `--pin-core` check before any link.
+
+LOW 2. FOUR STORED ROWS NO LONGER FIND THEIR LINE, AND ONE IS SEEN ONLY BY THE WHOLE SUITE. Each line was rewritten by
+the gate:
+- c23 `("--core", True)`, now setup_project.py:258 `("--core", not gone)`
+- c31 link_briefs's core test, now link_skills.py:78
+- c38 `if pin_core else core_of(repo)`, now start_reading_report.py:195
+- m55 core_parts' core.md test, now config.py:484
+
+c2 ("--core hands back the brief") is RED only outside its selection: the whole suite at e255a08
+(test_pi_role.py's compaction test), and the walk at 9f38777 over the whole files. Its selection's hook run now
+gets the gate's line before the mutated line.
+
+Seen if never fixed: the next monthly drill reports four rows apart and c2 as seen only by the whole suite. Asked: the
+four re-pointed in their own mutations files (their owner's), and the brief-core entry's board_hook.py selection in
+manifest.json widened to the walk (tests/test_shipped_skills.py -k four_parts).
+
+Neither blocks what has landed: the code is right. Both are tests and rows. They are owed by the builder, and come back
+to me once. Once fixed, LOW 1's three rows are a row of notes/reviews/ESCAPES.md (the drill's step 5): they escaped
+the gate's check, mine included.
