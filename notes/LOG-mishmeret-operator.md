@@ -182,6 +182,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   of mine. Its Girsa copy refused until Girsa's accept, as .night/cpu-watch.err says ("not sent to
   Girsa/girsa-operator ... accept would have to list cpu-watch"). Done.
 - #1628 the job: LOW RESOURCE MODE OFF (42.81% at 01:29:13, 30.56% at 01:30:17): on for three minutes. Done.
+- #136's wait timed out (3,300 s), started again.
+- #1634 the verifier's copy: M2-2's build READY TO LAND (a82a228; the case blocked with the key, ran without).
+  Mine at its landing: the key in our settings, Girsa's request, Norm's text for the reviewer. Also its #1633 to the
+  builder: under load the guard's forked child can fail setpgid and exit 2 silently (1 in 32; one live case,
+  girsa-verifier 12-20 23:16Z) - a landing's gate may go red on test_guard.py once; a second run passes. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
