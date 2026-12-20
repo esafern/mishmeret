@@ -1,0 +1,110 @@
+# The brief core's gate: the build's check - mishmeret-verifier
+
+The build: branch builder-core-gate at its final commit ac650f1333eb91214c93a2bb9ffc33f82f5fec99, on main db93f02. It
+holds the code (9efbcd7), the plan revised on my #1547 (067fa36) and the plan's build record (ac650f1); asked in #1551.
+The plan's review: notes/reviews/brief-core-gate-plan-2026-12-20.md (READY ONCE REVISED, #1547). Its revision is read
+here, once.
+
+Copies, in the session's scratchpad (`<scratchpad>/c4`): `s`, `mu`, `m`, clones at ac650f1 (`git rev-parse` in each);
+`p`, `git archive ac650f1 mishmeret LESSONS.md` with `git archive 0db9b6a mishmeret/briefs` added (the core step 2
+ships). The probes: `c4/case.py`, `c4/named.py` (with `own-brief.md` and `named-brief.md`), `c4/mutations-extra.json`.
+
+## What I ran
+
+- THE SUITE: the builder's brief's command on `s` gave "457 passed, 13 warnings in 353.26s", rc 0, none skipped. That
+  is the builder's count. The warnings are the shipped skills' "re-read" notes, link_skills.py among the scripts named.
+- THE LANE CHECK: `lane_check.py mishmeret-builder --range db93f02..ac650f1` from the main clone found 12 paths,
+  PASS. Its `--plan` reads the plan from the folder it runs in, and main has none there, so I ran it without; the plan
+  at ac650f1 has its `## The case`.
+- THE BUILDER'S MUTATIONS: its gate/mutations.json, copied, through guard-measure's mutate.py on `mu` with its own
+  arguments (`tests/test_shipped_skills.py -q -x -p no:warnings -k four_parts`). The baseline passed, and all seven
+  rows were RED, each at its own reader's assertion, as the builder reports:
+  - the linker: ('board', '')
+  - core_parts: ('board', 'core_parts')
+  - core_back: ('board', 'core_back')
+  - board_hook's branch: ('start_reads', "No shared core handed back after the compaction (ConfigError ...")
+  - the report: its first line is not the parts' line
+  - setup: ('board', ...), a template written
+  - lacking() finding nothing: at the linker's assertion
+- TWO OF MINE, aimed at decisions the rows leave (`mutations-extra.json`, over tests/test_shipped_skills.py and
+  tests/test_setup_project.py whole):
+  - The report gated on the link alone, not with `--pin-core`: RED at test_setup_project.py:364
+    (test_sessions_give_the_project_an_agents_sh_it_can_run), "FAULT book-builder: its START READS line does not
+    name the shared core". I read it in the mutant with `pytest -rf`.
+  - link_skills.taken taking every skill: RED, `assert ['mishmeret-l...meret-review'] ==
+    ['mishmeret-p...meret-review']`.
+- THE CASE (`c4/case.py`, rc 0, pin `p`):
+  - SETUP, from the clone `m`, with `--commit 0db9b6a --sessions --write` (rc 0). It said "the config lacks the parts
+    the shared core needs (board, landing): no `--core` entry and no brief template are written ...". It wrote no
+    notes/, and its only compact entry is `--brief`. Its own check: "no fault", "(the shared core: this config lacks
+    the parts it needs (board, landing) - none is linked ...)".
+  - THE LINKER (rc 0) made no .claude/briefs/. The skills are as before: push-and-pin, review, sessions.
+  - THE CHECK, plain and with `--pin-core`: the parts' line and no core fault. The rc 1 is my probe brief's own
+    entry: "notes/STATE-ga-builder.md names no file".
+  - THE HOOK's `--core`, run by its entry for ga-operator and ga-builder: 133 characters, "No shared core for this
+    project: its config lacks the board, landing parts the core needs (config.CORE_PARTS) - nothing more to read."
+    With start_reads taken out: 146 characters, "... lacks the board, landing, start_reads parts ...". #1547's LOW 1
+    is fixed.
+- THE THREE REAL CONFIGS, read only, each operator through pin `p`'s hook `--core`:
+  - Mishmeret's (mishmeret-operator) and Girsa's (girsa-operator): 6,973 characters each, the core and the operator's
+    section whole, as before the gate.
+  - Norm's: "No shared core for this project: its config lacks the landing, start_reads parts ...".
+
+  So the gate cuts no project that has the core today, and gives Norm its line until its step 3.
+
+## Findings
+
+LOW 1. IN A PROJECT THE GATE CUTS, A BRIEF THAT NAMES THE CORE IS REPORTED "NOT LINKED YET", AND NO START LINKS IT.
+Where the config lacks a part, report() sets the core to None (start_reading_report.py:194). `_shipped(None, name)` is
+True for any linked name (:153-154, unchanged; docs/REFERENCE.md:542-543, "any, with no core"). So an entry naming
+`.claude/briefs/core.md` or a kind's file reads "not linked yet" (:231), never "names no file". Run (`c4/named.py`):
+on the case's project, which has no board or landing part, ga-operator's brief names `.claude/briefs/core.md,
+.claude/briefs/operator.md, .gitignore`. Plain and with `--pin-core` alike, the check prints "(the shared core: this
+config lacks the parts it needs (board, landing) - none is linked ...)". On the same screen it prints "BRIEF-ga-operator
+... .claude/briefs/core.md not linked yet, .claude/briefs/operator.md not linked yet", with no fault for either. The
+linker, run again, made no .claude/briefs/.
+
+Seen if never fixed: a project that loses a part, or whose brief was written by hand from the README, keeps a START
+READS line naming two files no start makes, while the check says the next start makes them. Reach: none on record.
+Norm, the one config the gate cuts, has no start_reads, so no check runs there. Asked of the builder: under the gate, a
+`.claude/briefs/` entry is what it is with a core and no link, a fault; the remedy is yours. It does not block.
+
+NIT 1. push-and-pin's step 8 (SKILL.md:46-47) says such a config "gets no core, and the check says which parts and
+faults nothing". The check still faults a brief's other entries (the case above: "names no file"). "Faults nothing
+against the core" says what it does.
+
+## The plan's parts (R64)
+
+- THE FILES LIST: each path is in the diff, 12 in all. They are config.py, board_hook.py, link_skills.py,
+  start_reading_report.py and setup_project.py; tests/test_shipped_skills.py, tests/test_board.py and
+  tests/test_setup_project.py; README.md, docs/REFERENCE.md and push-and-pin's SKILL.md; and the plan itself.
+- THE DESIGN'S CONDITIONS:
+  - 1: config.CORE_PARTS and config.lacking().
+  - 2a: link_briefs(top, cfg).
+  - 2b: core_parts' gate, with no_core() in board_hook.back before its import (board_hook.py:45-47) and in core_back.
+  - 2c: report()'s gate and line.
+  - 2d: brief_parts' gate and line.
+  - 3: the walk, and test_board.py's split. Its core_back assertions run on a config with the four parts; the hook's
+    `--core` on the config with no Board part gives the gate's line.
+  - 4: mishmeret/briefs/ is not in the diff, so the core's text is unchanged.
+  - 5, the order: owed. The operator's step 2, rebased onto this landing, comes back to me once (#1533; my state's
+    item 00).
+- #1547'S REVISIONS, read in the build: LOW 1 (no_core() before the import; the walk runs the hook by its entry,
+  start_reads included); LOW 2 (REFERENCE.md:518-543 and push-and-pin's step 8); NOTE 2 (core_parts asserted itself);
+  NIT 1 (the case's wording). NOTE 1 is left, as the builder said in #1550.
+
+## The wheel (R5) and the net lines
+
+- lacking() is link_skills.taken's reading, moved to config.py, and taken now calls it (link_skills.py:33): one
+  reading of a part. no_core() is the one line, given by board_hook.back and by core_back. The linker, the report and
+  setup each word their own line from lacking()'s parts: one call each, no second list. Searched with `git grep` of
+  `PARTS`, `fields[0] in` and `" in cfg"`, as at the plan's review: no second reading.
+- Net lines, by `git diff --numstat db93f02 ac650f1`:
+  - code (mishmeret/*.py): +53 -15, net 38
+  - tests: +129 -21, net 108
+  - docs and the plan: +149 -17, net 132
+
+## The verdict
+
+READY TO LAND at ac650f1333eb91214c93a2bb9ffc33f82f5fec99. LOW 1 and NIT 1 do not block. LOW 1's fix is the builder's
+to time: before this lands (its round back to me once), or after, as a small piece of its own.
