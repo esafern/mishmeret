@@ -151,6 +151,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   through to the morning run. Both wait for the pin move that brings the piece; in my state. Done.
 - #1606 the verifier's copy: the CPU watch build READY TO LAND (c7d3dbc; gate 470; drill 23 RED). Mine after its
   landing: the pin move with `cpu_watch` (the reviewer's word first), the install, Girsa's accept. Done.
+- #1607 the builder LANDED the CPU watch ed2564f5..8f6dedf2 (gate 470/465): pinned 8f6dedf... The plan the reviewer
+  OKed (#134 A) has my pin move as its "After the landing" 1: taken as the word. 0ba27fe on operator-own-pin-cpu:
+  mishmeret_commit 8f6dedf, `"cpu_watch": {"also": ["Girsa/girsa-operator"]}`; from the new pin: config loads,
+  --tools rc 0, --check --pin-core no FAULT, cpu_watch.py --check rc 0, --dry-run one reading (51.3%). Tests 18
+  passed. To the verifier (#1608). Girsa told and asked to accept "cpu-watch" (#8260). #1607 done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

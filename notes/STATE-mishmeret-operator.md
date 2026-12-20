@@ -7,15 +7,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
 
-- OWN PIN: moved onto the brief core (step 2) on #128 A, V #1579/#1581: LANDED O18, pinned, the Board server
-  restarted, the roles told (#1587-#1589), Girsa (#8162). Our briefs name .claude/briefs/core.md and the kind's
-  file; a compaction hands them back (--core). The verifier checks the landing's patch-ids. Read pins live:
-  `board.py facts`.
+- OWN PIN: on the brief core since O18 (#128 A). NEXT MOVE, to 8f6dedf (the CPU watch, the plan's #134 A):
+  0ba27fe on operator-own-pin-cpu (~/work/mishmeret-operator-core), `cpu_watch` added; with the verifier (#1608).
+  At its landing: Board server restarted; THE CPU's launchd step below. Read pins live: `board.py facts`.
 - THE PUSH: the reviewer's "push" (O18, twice): scanned and pushed through 19a9afe; read origin live.
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
-  audit/round-2026-12-20 branches are its reports. On main as notes/design/audit-2026-12-20.md (the architect,
-  #1593; every finding stands at today's main). With the reviewer: Board #130 (the three Must), #131 (Should,
-  Nice); the architect tells me and the builder the pick. The branches stay on origin, unmerged: the reviewer's.
+  audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
+  notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
@@ -41,7 +39,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the CPU watch by launchd (#124 A); the audit's Must
+- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the CPU watch LANDED 8f6dedf; the audit's Must
   - M2-2, then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R (#122 A); the audit's
   Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's
   file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal;
@@ -68,6 +66,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    - LOW RESOURCE MODE: OFF since 2026-12-20 18:36 (on 18:28-18:30 and 18:32-18:36; #1559-#1570).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
      2026-12-20 22:45:49 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
-   - #124's launchd piece: build READY TO LAND (#1606). At its landing: pin; ask the reviewer for our pin move
-     with `cpu_watch` in it (R50 by the verifier); then `--install-cpu-watch` (never under an older pin: it falls
-     through to the morning run), the loop dropped from my start; girsa-operator asked to accept "cpu-watch".
+   - #124's launchd piece LANDED 8f6dedf, pinned. At our pin move's landing: `bash agents-morning.sh
+     --install-cpu-watch` (never under an older pin: it falls through to the morning run), `bash agents.sh
+     --cpu-watch --status` read after a minute or two, my loop dropped from my brief's start and stopped.
+     girsa-operator asked to accept "cpu-watch" (#8260).
