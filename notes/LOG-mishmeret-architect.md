@@ -18,6 +18,10 @@ A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
       prose and fixes no reader. Conditions 1-5. The miss is mine: link_skills.NEEDS already gates the skills by
       parts (my 12-03 condition 2); my design's item 2 took the skills' link rule without it, and my step 1
       condition 1 named the guard-alone project as one the core must reach. A standing view added.
+    * Landed ded9a6f. SENT #1536 to mishmeret-operator (the answer; the fix its to settle with the builder) and
+      #1537 to mishmeret-builder (a copy; the code would be its, the turn the reviewer's against #122). #1535 done.
+      No miss row written: board.py records the writer as the catcher, and the verifier caught it (the answer's
+      notes).
 
 A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[17:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1478"), in the
