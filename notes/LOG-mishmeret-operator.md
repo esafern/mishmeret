@@ -57,6 +57,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   +refspec, --force-with-lease, deletes, --all, --mirror), behind a `try` function. Declined (#1545): routing them
   through my role is the spelling around the guard it declined; for the reviewer - they run it, I run the allowed
   cases alone on their word, or a scratch-repository exception (the architect's). #1543 done.
+- #1544 the builder: #1543 no hurry (guard piece P third); it builds the core's gate. #1548 V copy: the gate's plan
+  (notes/PLAN-CORE-GATE.md, b3f99d9) READY ONCE REVISED (LOW 1-2, the builder's). Both done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
