@@ -17,14 +17,12 @@
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's.
-- The core's gate (#125 A), LANDED 37f82456..e255a086 (#1552), its rounds 58516455..b09be4d1 (#1557) and
-  e9055f8d..b443f8a5 (#1575, drill rows); operator told #1554, #1571, #1578.
+- The core's gate (#125 A), LANDED ..e255a086, its rounds ..b09be4d1 and ..b443f8a5 (#1575); operator told.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417. Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
-- Second sessions' request (#953-#980), LANDED 94a14999..6245240c (#1506, #1510). Told: operator #1512,
-  architect #1513, girsa-operator Girsa #7978. Open: NIT 2, the status hint names the caller's own
+- Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
   session when it waits on its own role.
 
 ## In flight
@@ -35,11 +33,13 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1541): #1538 the CPU watch by launchd (interview: Board #127 asked); the guard
-   pieces P, O+3, R, M, F (#122 A; P measured, scratchpad pp/P-NOTES.txt: the prototype
-   wants the reviewer's run, #1545); the #item-N links (board.py:1819); #100 A's local file; job slots
-   (#123 A, its case counted again); the action journal's PLAN (#445); rule reach 4. Board #126 (Girsa's
-   --no-verify) joins P if taken. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's
+0. The reviewer's order (#1582, #1595): the CPU watch by launchd (#1538; interview #127 A, #129 B, #132
+   asked); M2-2 (onFailure block, setup writes and checks it); P with M2-3 (`git-<verb>`, subtree push/split)
+   and --no-verify (#126 A 1), P's plan taking push-word-2026-12-20.md's condition 6 (P measured, scratchpad
+   pp/P-NOTES.txt; the prototype wants the reviewer's run, #1545); M2-1 with M and F; O; R; then #131 A's
+   Should (M2-5, M2-6+S2, M2-4, M2-7, M1-1, M1-2; notes/design/audit-2026-12-20.md); the #item-N links;
+   #100 A's file; #126 A 2 (the push skill, architect's conditions); job slots (#123 A); the action
+   journal's PLAN (#445); rule reach 4. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's
    initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
