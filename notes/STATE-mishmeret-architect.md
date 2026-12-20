@@ -4,20 +4,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-20 23:47 (/finish-and-exit), under pi since 21:13 (A36), started by #1583. Inbox 0. Nothing
-  running. Scratch deleted (/tmp/arch-1583, /tmp/arch-1585, /tmp/m2, /tmp/m2probe, /tmp/scr); the scripts behind the
-  audit's check are whole in notes/design/scripts-2026-12-20.md. Nothing from an earlier day.
-- The brief is the cut one since our pin move to dbb4eb9
-  (d2b4514): START READS names .claude/briefs/core.md, architect.md and LESSONS.md, linked at a start; the cut kept
-  this role's own (on call, the audit, WHERE, NOT YOURS; the interview and HOW TO ANSWER are in architect.md).
-- #1583 ANSWERED: notes/design/push-word-2026-12-20.md (8061460) - Board #126 A part 2: no config key; the shared
-  skill defers to a standing decision on the project's own Board plus a pre-push hook refusing outside its class.
-  Conditions 1-6; 6 also guard-reach's 1.5 (one pre-push file per repository). Sent #1590 (operator), #1591
-  (builder copy).
-- #1585 ANSWERED: notes/design/audit-2026-12-20.md (5427bf5, 3c58f36) - the cloud round brought to main and checked
-  at ffc4c46; every finding stands. Board #130 A and #131 A (my recommendations), told in #1594 (operator) and #1595
-  (builder): the Must first among the guard gaps (M2-2, P with M2-3, M2-1 with M and F, then O and R), the Should
-  after them; #131 read as after O and R - the operator's to confirm with the reviewer if read otherwise.
+- ON CALL since 2026-12-21 00:58 under pi (A37), started by #1615 (our pin move, e23b4d6; the CPU watch live). Inbox
+  0. Nothing running. Scratch: /tmp/arch-1615 (probe.py, the messages), to delete at the finish.
+- #1615: SENT #1617 (operator) and #1618 (builder copy), unasked, on Board #136 (the reviewer's): every `bash
+  agents.sh` form is refused by [wezterm-live] in a session (probed live, rc 2 x4), so A's docs fix should take the
+  sessions skill's :31 and :41 too; not B. The class fix stays #424's second half, not proposed.
+- 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
+  audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
+  and R - the operator's to confirm if read otherwise).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
@@ -48,7 +42,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Open, not the reviewer's
 
 - A candidate with a case, not proposed: two roles waiting on each other, read from the corners (#229).
-- #424's second half: [wezterm-live] refuses `bash agents.sh ROLE` in tmux projects.
+- #424's second half: [wezterm-live] refuses every `bash agents.sh` form in a session, tmux projects too
+  (term.sh:42 behind the shim; probed 12-21, #1617). Its case: 6 refusals since 12-07, commands not traced.
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).

@@ -3,6 +3,28 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
+    * **[00:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1615"), in the
+      main clone. #1615 (00:58:03), to every role: our pin moved to 8f6dedf with `cpu_watch` (e23b4d6), the CPU watch
+      live under launchd; Board #136 (00:58:18) asks the reviewer whether to fix the watch's documented status command,
+      `bash agents.sh --cpu-watch --status`, refused by [wezterm-live] (the operator recommends A, docs only).
+      Worktree fast-forwarded to main e1fe166.
+    * MEASURED: the live hook (pin 8f6dedf), fed as mishmeret-architect with cwd the main clone, judged and ran nothing
+      (/tmp/arch-1615/probe.py). It refused four `bash agents.sh` forms with rc 2 [wezterm-live]: --cpu-watch
+      --status, ROLE, --resume and bare. It passed `agents-morning.sh --install-cpu-watch` and the pin's
+      `cpu_watch.py --status` with rc 0. The rule finds term.sh:42's `wezterm cli --no-auto-start kill-pane` behind
+      the shim; Mishmeret is tmux (no `terminal` key). This is #424's second half. The 4 probes are on my corner as
+      refusals. On the record besides them: 6 [wezterm-live] refusals since 12-07 (operator 3, verifier 2, architect 1;
+      their commands not read).
+    * SENT #1617 to mishmeret-operator, unasked, because it bears on #136's A. It names the siblings A leaves
+      (mishmeret-sessions SKILL.md:31 `bash agents.sh ROLE`, :41 `--resume`; REFERENCE.md:594 `--dry-run`, inferred).
+      My view: A, with those lines; not B (another per-form branch). The class fix (term.sh's WezTerm branch read only
+      under `terminal: wezterm`) is a guard piece not proposed: its case, the 6 refusals, is not traced. #1618 to
+      mishmeret-builder, a copy for #1613's round. #1615 done.
+    * MISS (none, 01:01:35): an Edit batched with the `cp` that made its file failed ENOENT (my PRACTICE line). It was
+      run again alone; nothing was sent from the half-made file. A second (none, 01:02:20): a `wc -c` of the state
+      batched with its Edit; run again alone before the commit.
+
 A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
     * **[21:13]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1583"), in the
       main clone. #1583 (21:12:46): Board #126 answered A (21:11:38), "take both"; part 2's design question is mine -
