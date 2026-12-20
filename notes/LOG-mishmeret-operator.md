@@ -175,6 +175,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   to the reviewer in my pane.
 - #1619 the builder LANDED the CPU watch's round e1fe1667..1d9b21e5 (471/470; a shared helper, a test, no behavior
   change). Pinned 1d9b21e...; our pin stays 8f6dedf. Girsa told (#8277). Done.
+- #1622 the verifier's copy: M2-2's plan READY ONCE REVISED (#1621). Mine after its build: onFailure inside the
+  hook's own entry (measured: on the matcher entry the failing hook's call ran); Norm via the reviewer. In my state.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
