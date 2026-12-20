@@ -167,6 +167,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (untracked); my brief's start says the job. The roles told (#1613-#1615), Girsa (#8276): no LOW RESOURCE MODE
   from Mishmeret reaches Girsa until its accept. The status form's fix asked, Board #136 (A: the builder's round,
   docs only). Branch operator-own-pin-cpu deleted.
+- #1616 the verifier: e23b4d6's patch-id is 0ba27fe's; it read the guard's [wezterm-live] code and agrees with my
+  LOW (it reads agents.sh whole); its checks ran that command only inside scripts - an ESCAPES row at the fix.
+- #1617 the architect, on #136: every `bash agents.sh` form is refused in a session (term.sh's WezTerm branch, never
+  run here); the sessions skill's :31 and :41 and REFERENCE's --dry-run line are siblings. Its view: A, those lines
+  in the same docs fix; the class's fix is a guard piece nobody proposes yet (6 refusals since 12-07, 3 mine). Said
+  to the reviewer in my pane.
+- #1619 the builder LANDED the CPU watch's round e1fe1667..1d9b21e5 (471/470; a shared helper, a test, no behavior
+  change). Pinned 1d9b21e...; our pin stays 8f6dedf. Girsa told (#8277). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
