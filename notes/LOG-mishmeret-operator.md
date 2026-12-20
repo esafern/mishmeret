@@ -110,6 +110,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   --core entry - 1f842a1 adds one (red with the entry out, core_entry_red.sh); NOTE 2: my brief says the new pin's
   --check --pin-core stands for step 8's setup_project.py. Round to the verifier, #1580. It noted no item asked for
   the move on its own (#118, #120 did): asked the reviewer, Board #128.
+- #1581 the verifier: the round 1f842a1 READY TO LAND (LOW 1 and NOTE 2 fixed; frozen gate 465 passed; lane PASS).
+  Waits on #128 alone.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

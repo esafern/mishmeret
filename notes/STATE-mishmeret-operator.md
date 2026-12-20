@@ -15,7 +15,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - BRIEF CORE STEP 2, mine: LANDED eb0e333d..dbb4eb93 (V READY TO LAND #1572), pinned. THE PIN MOVE to it:
   998db0d, 20b00a0, round 1f842a1 on operator-own-pin-core (~/work/mishmeret-operator-core) - mishmeret_commit,
   the `--core` entry, `"kind": "architect"`, the four briefs cut (28,077 -> 11,132 bytes), two tests. V READY TO
-  LAND #1579, its LOW 1 round back once (#1580). Lands only on the reviewer's word: Board #128. Then: the Board
+  LAND #1579, round READY TO LAND #1581. Lands only on the reviewer's word: Board #128. Then: the Board
   server restarted, the roles told their briefs moved to the core.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
