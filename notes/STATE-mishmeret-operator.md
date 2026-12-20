@@ -14,7 +14,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): eeb54c1 + round 0db9b6a on
   operator-brief-core (~/work/mishmeret-operator-core). V NOT YET #1533 (MEDIUM 1); its fix is the builder's gate
-  (#1536), turn asked Board #125. After the gate lands: rebase, back to the verifier once (#1533's round). On
+  (#1536), first in its order (#125 A). After the gate lands: rebase, back to the verifier once (#1533's round). On
   READY TO LAND: land it, pin it, then THE PIN MOVE, a new worktree
   from main: mishmeret_commit to it; settings.json's `--core` entry (setup_project.py's text: matcher compact,
   timeout 10); `"kind": "architect"`; the four briefs from the scratchpad's b/ (lost? write them again: particulars
@@ -45,9 +45,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- ASKED, MY ITEMS: #125 the core's gate (if A: ahead of the CPU watch; tell the builder).
-- BUILDER'S ORDER: the CPU watch by launchd (#124 A, #1538, told #1540); the guard gaps by reach (#119 A: #1488's
-  four, the dangerous-open rule); the #item-N links; #100 A's file; job slots (#123 A; rebase, case recounted
+- BUILDER'S ORDER: the core's gate (#125 A, #1541); the CPU watch by launchd (#124 A, #1538, #1540); the guard
+  gaps by reach (#119 A: #1488's four, the dangerous-open rule); the #item-N links; #100 A's file; job slots (#123 A; rebase, case recounted
   first; #1539); the action journal; rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 

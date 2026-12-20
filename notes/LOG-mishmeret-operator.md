@@ -44,6 +44,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told #1539 (the order, the rebase, the case counted again).
 - #124 answered A (rung 17:24): the CPU watch by launchd first, before the guard gaps. The builder told #1540 (start
   its plan; #125 A would put the gate ahead of it).
+- #125 answered A (rung 17:25): the core's gate first, then the CPU watch. The builder REQUEST #1541 (the gate, by
+  #1536's conditions; tell me at its landing what it changed in test_board.py, which my step 2 also touches).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
