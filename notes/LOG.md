@@ -225,6 +225,17 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (notes/cpu-watch/cpu_watch.sh) run by launchd outside any session, its LOW RESOURCE MODE notices on the Board
       to every role and girsa-operator. Its turn asked by the operator, Board #124 (job slots' turn: #123). Not
       started; when its turn comes, the reviewer is interviewed first (a new idea). Kept open in the inbox.
+    * Board #122 answered A (P, O+3, R, M, F). P begun: probe.py on main c1439d5 (a builder's 7 unread spellings
+      let through; the operator's piped delete and Python force too), the records extracted again (39,121 and
+      249,639 commands), the main clones' remote reflogs (152 + 2 and 49 + 2 pushes, none not forward), the
+      reviewer's `!` pushes (forced tags among them: a hook cannot tell them from the operator). The prototype
+      (pp/proto.sh) REFUSED to me by the guard, as it reads the script; asked of the operator #1543, DECLINED #1545
+      (its forms are refused to it too) - the reviewer's at P's turn. Kept: pp/P-NOTES.txt in the scratchpad.
+    * Then #123 A, #124 A, #125 A (#1539-#1541): the order is the core's gate, the CPU watch, the guard pieces. P
+      set aside (#1544 to the operator). The gate: its case run on a scratch project (main's setup --sessions, no
+      board or landing part; 0db9b6a's readers): a template and --core written, six briefs linked, the check's
+      FAULT for a brief not naming the core (rc 1, with and without --pin-core), 6,973 characters handed back.
+      PLAN-CORE-GATE.md, b3f99d9 on builder-core-gate; SENT mishmeret-verifier #1546.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

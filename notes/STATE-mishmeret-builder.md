@@ -16,29 +16,31 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
-  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's. #1534 MEDIUM 1's (a)
-  at every reader (the architect's #1537, design ded9a6f) is mine if the operator asks.
-- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417 (the briefs' line, R64). Open:
+  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's. Its gate: In flight.
+- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417. Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
-- Second sessions' request (#953-#980), LANDED 94a14999..6245240c (#1506, #1510). Operator told #1512 (REQUESTs:
-  finish.md's line, the briefs' corner line, R64); architect #1513 (accepted, #1514); girsa-operator
-  Girsa #7978. Open: NIT 2, the status hint names the caller's own session when it waits on its own role.
+- Second sessions' request (#953-#980), LANDED 94a14999..6245240c (#1506, #1510). Told: operator #1512,
+  architect #1513, girsa-operator Girsa #7978. Open: NIT 2, the status hint names the caller's own
+  session when it waits on its own role.
 
 ## In flight
 
+- The brief core's gate (#125 A, #1541): plan b3f99d9 on `builder-core-gate`, at the verifier (#1546). Its case
+  run in the scratchpad's gate/. Then tell the operator what changed in tests/test_board.py (its step 2 rebases).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1523): five guard pieces by reach (#1489, #1525; notes/design/guard-*), in Board
-   #122's order; the #item-N links (board.py:1819; the page follows #qa-N); the local config file (#100 A,
-   #1486, #1491). The guard child's silent exit 2 (Girsa #1505). The action journal's PLAN (#445, #948).
-   Turn asked: job slots (Board #123); #1538 the CPU watch by launchd, a plan (#124; interview first).
-   Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
+0. The reviewer's order (#1541): the core's gate; #1538 the CPU watch by launchd (interview the reviewer
+   first); the guard pieces P, O+3, R, M, F (#122 A; P measured, scratchpad pp/P-NOTES.txt: the prototype
+   wants the reviewer's run, #1545); the #item-N links (board.py:1819); #100 A's local file; job slots
+   (#123 A, its case counted again); the action journal's PLAN (#445); rule reach 4. Board #126 (Girsa's
+   --no-verify) joins P if taken. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's
+   initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
@@ -51,7 +53,6 @@
 
 ## Waiting on the reviewer's own word
 
-- Board #122 (blocks the first guard piece's plan), #123, #124: the turns above.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
   normalizer to `guard.foreign` (198 refused).
 
