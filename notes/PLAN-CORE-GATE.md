@@ -19,9 +19,10 @@ are in the session's scratch (gate/case.sh, and the commands below):
 - SETUP wrote `notes/BRIEF-ga-builder.md` with "START READS: .claude/briefs/core.md, .claude/briefs/LESSONS.md", and
   `board_hook.py --core` and `--brief` entries into .claude/settings.json.
 - THE LINKER, the pin's link_skills.py on the project (rc 0), linked core.md, LESSONS.md, architect.md, builder.md,
-  operator.md and verifier.md into .claude/briefs/. In the same run it linked two of the five skills (push-and-pin,
-  review): the skills' parts rule exists, and the core does not take it.
-- THE CHECK, with the builder's brief replaced by one of the project's own that names no core: the pin's
+  operator.md and verifier.md into .claude/briefs/. A guard-only config with no sessions part (case.sh's) gets two of
+  the five skills (push-and-pin, review), setup's three: the skills' parts rule exists, and the core does not take it.
+- THE CHECK, on setup's project (proj2; case.sh's own check runs stopped at ModuleNotFoundError under `python3 -I`),
+  with the builder's brief replaced by one of the project's own that names no core: the pin's
   `start_reading_report.py --check`, rc 1, and with `--pin-core`, rc 1, each "FAULT ga-builder: its START READS line
   does not name the shared core, .claude/briefs/core.md".
 - THE HAND-BACK, the pin's core_back for ga-operator (what `board_hook.py --core` hands at a compaction): 6,973
@@ -42,9 +43,13 @@ part; Norm gains land and start_reads at its step 3, and its pin links no core).
    a. link_skills.link_briefs(top, cfg) links nothing and removes each `.md` link it made before, each removal
       naming the parts lacking ("briefs: core.md needs parts this config lacks (board, landing) - its link removed"),
       as link() says for a skill. main() passes the config it already loads; cfg None loads it (the tests' calls).
-   b. config.core_parts gives ([], []), so board.py's miss rules take no head from the core, and core_back says one
-      line: "No shared core for this project: its config lacks the board, landing parts the core needs
-      (config.CORE_PARTS) - nothing more to read." The pin-with-no-core line stays as it is.
+   b. config.core_parts gives ([], []), so board.py's miss rules take no head from the core, and the hand-back says
+      one line, config.no_core()'s: "No shared core for this project: its config lacks the board, landing parts the
+      core needs (config.CORE_PARTS) - nothing more to read." The pin-with-no-core line stays as it is. The line is
+      given by board_hook.back's `--core` branch BEFORE it imports start_reading_report (the verifier's LOW 1: that
+      module reads start_reads at import, so without start_reads the hook said "No shared core handed back after the
+      compaction (ConfigError ...): read your shared core again now"); core_back gives it too, for a project with
+      start_reads and another part lacking.
    c. start_reading_report.report takes no core, by the link or with --pin-core, and says one line naming the parts
       lacking. No brief is faulted for not naming the core or a kind.
    d. setup_project.brief_parts writes no template and no `--core` entry, and says which parts are lacking and "then
@@ -55,7 +60,8 @@ part; Norm gains land and start_reads at its step 3, and its pin links no core).
 
 ## Files
 
-- mishmeret/config.py: CORE_PARTS, lacking(), core_parts' gate.
+- mishmeret/config.py: CORE_PARTS, lacking(), no_core(), core_parts' gate.
+- mishmeret/board_hook.py: back()'s `--core` branch asks no_core() before its import (LOW 1).
 - mishmeret/link_skills.py: taken() through lacking(); link_briefs(top, cfg) gated; main() passes the config.
 - mishmeret/start_reading_report.py: core_back's line; report()'s gate and line.
 - mishmeret/setup_project.py: brief_parts' gate.
@@ -65,18 +71,26 @@ part; Norm gains land and start_reads at its step 3, and its pin links no core).
   splits as condition 3 says: its `--core` assertions on a config with the four parts; its `--brief` ones, and the check
   that `--core` imports no Board module, keep the config with no Board part. Named to the operator at the landing,
   since its step 2 changes the same file (_miss_project, the hook run near :3463).
-- README.md ("The shared brief core") and docs/REFERENCE.md ("The guard alone"): which projects get the core.
+- README.md ("The shared brief core") and docs/REFERENCE.md ("The guard alone", and THE SHARED BRIEF CORE at
+  :516-536: the linker, `--core`, setup's entry and template, the report's faults): which projects get the core
+  (LOW 2).
+- mishmeret/skills/mishmeret-push-and-pin/SKILL.md step 8 (:40-46): the briefs are checked against the new pin's core
+  only where the config has the core's parts; that skill needs no part, so a guard-alone operator reads it (LOW 2).
 
 ## Tests
 
 - ONE TEST WALKS THE PARTS (condition 3): a scratch core (core.md and a kind file) and a placeholder config. With the
   four parts, each reader finds the core: the linker links it, core_parts gives it, the report faults a brief that
   does not name it, brief_parts writes a template and the `--core` entry. Then each of the four parts left out in
-  turn: no link (and the earlier link removed, the parts named), core_back's one line, no fault and the report's line,
-  no template and no `--core` entry, the `--brief` entry still written.
-- RED WITH EACH CALL TAKEN OUT: four mutation rows, each one reader's call to lacking() removed; each row is red at
-  that reader's own assertion and no other (THE MUTATION RED FOR ANOTHER REASON). A fifth: lacking() reading a part
-  as present always.
+  turn: no link (and the earlier link removed, the parts named), core_parts itself ([], []) (the verifier's NOTE 2:
+  core_back calls lacking() for its words, so its line alone would not see core_parts' call taken out),
+  `board_hook.py --core` run by its entry as the hook runs (its one line, start_reads lacking included: LOW 1), no
+  fault and the report's line, no template and no `--core` entry, the `--brief` entry still written. The report and
+  setup's check need start_reads and sessions to run at all, so start_reads' turn asserts them as they run without
+  it (setup's paste line; the report is not run).
+- RED WITH EACH CALL TAKEN OUT: one mutation row per call - the linker, core_parts, core_back, board_hook's branch,
+  the report, setup - each red at that reader's own assertion and no other (THE MUTATION RED FOR ANOTHER REASON).
+  One more: lacking() reading a part as present always.
 - THE CASE AGAIN, on the built code: gate/case.sh's runs with this branch's mishmeret/ and a scratch core: no link,
   no fault (rc 0), no template, the hand-back's one line. And with the four parts, as before.
 - The whole suite, before the verifier.
