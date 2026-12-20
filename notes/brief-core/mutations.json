@@ -12,7 +12,7 @@
  ["c11 the kind sections' words not read", "(name == \"core.md\" or name[:-3] in config.KINDS)", "name == \"core.md\"", "mishmeret/start_reading_report.py"],
  ["c12 a copied run: no fault", "    if copied:", "    if False:", "mishmeret/start_reading_report.py"],
  ["c13 the tree's own core not read", "    return resolve(repo, CORE_LINK) or resolve(repo, os.path.join(\"mishmeret\", \"briefs\", \"core.md\"))", "    return resolve(repo, CORE_LINK)", "mishmeret/start_reading_report.py"],
- ["c14 a link not made yet a fault", "            if path is None and linked and _shipped(core, os.path.basename(name)):", "            if False:", "mishmeret/start_reading_report.py"],
+ ["c14 a link not made yet a fault", "            if path is None and linked and not gone and _shipped(core, os.path.basename(name)):", "            if False:", "mishmeret/start_reading_report.py"],
  ["c15 a name Mishmeret never links: no fault", "            if linked and os.path.basename(name) not in LINKED:", "            if False:", "mishmeret/start_reading_report.py"],
  ["c16 the briefs not checked against the core", "        if core:\n            who =", "        if False:\n            who =", "mishmeret/start_reading_report.py"],
  ["c17 a role's own kind not read", "    return _keyed_kinds(cfg, role) or own", "    return _keyed_kinds(cfg, role)", "mishmeret/config.py"],
