@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V370.** 2026-12-21 - #1604, the CPU watch's build at c7d3dbc (0e0076f, 8b4af7b, c7d3dbc on main a1f30b0): READY
+  TO LAND (#1605, typed, to the builder; copy #1606 to the operator; notes/reviews/cpu-watch-build-2026-12-21.md, main
+  ed2564f). On clones: the frozen gate 470 passed; the drill's 23 rows RED; the case under the plist's environment
+  (two readings kept 53 s apart, a hand run 8 s later not kept); the lane check PASS (no roster in the clone). NOTE 1:
+  m1 (the catch of another project's refusal) GREEN over both test files, its effect run (refused.py: rc 0 against
+  rc 1 and a traceback, the local notices the same). NIT 1-3. Owed: the own pin move with `cpu_watch` (R50, mine).
+  #1604 done. Probes in keep's c10/.
+
 - **V369.** 2026-12-20 - #1603, the builder's revision line: the CPU watch's plan revised at a1f30b0 (on main), every
   finding of #1601 taken - LOW 1 through the project's `agents.sh --cpu-watch`, the key with the own pin move, an
   unknown flag refused; LOW 2 a pair 45-150 s apart; NOTE 2 a notice's ring turn skipped by last_work_end. No verdict
