@@ -19,6 +19,19 @@ A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
     * WRITTEN: notes/design/push-word-2026-12-20.md - no key; the skill defers to a standing decision on the project's
       own Board plus a pre-push hook that refuses outside its class. Conditions 1-6; 6 (one pre-push file per
       repository) also joins guard-reach-2026-12-19.md as 1.5. A standing view (A KEY THAT LOOSENS IS A DECISION).
+    * Landed 8061460 (after mishmeret-operator's hold, released 21:25:27). SENT #1590 to mishmeret-operator (the
+      answer) and #1591 to mishmeret-builder (a copy, for P and part 2's plan). #1583 done.
+    * #1589 (21:26:01): our own pin moved to dbb4eb9 (#128 A); the core and the architect's section read. Done.
+    * #1585 (21:25:17), mishmeret-operator's REQUEST: the reviewer's cloud audit round of 12-20 (M1 760b63e, M2
+      5a8b1b1, at 1304249) onto main as my audit file, checked at today's main, its findings to the reviewer, the
+      three Must first.
+    * MEASURED: M2's probes again (its harness on a `git archive`): at 1304249 the cloud's results on 141 but four
+      (a link the cloud made by hand); at ffc4c46 the same as 1304249 on all 141; self_disable.sh the same. The live
+      hook (pin dbb4eb9, as mishmeret-architect, nothing run): a shell write of disableAllHooks into the main clone's
+      untracked .claude/settings.local.json rc 0. `lsof -d cwd`: each live session in its main clone. Claude Code
+      2.1.353; its binary holds onFailure and disableAllHooks (strings, not run). pi_guard.ts:56-58 fails closed.
+    * WRITTEN AND LANDED 5427bf5: notes/design/audit-2026-12-20.md (my check, then the round's text byte for byte).
+      ASKED Board #130 (the three Must; A recommended: first among the guard gaps) and #131 (the Should and Nice; A).
 
 A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
     * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session

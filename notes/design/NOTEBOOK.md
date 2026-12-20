@@ -663,6 +663,13 @@ At start read section 1 alone; the rest by section, on demand.
   Mishmeret's, running the project's own check named in its config (a key that only adds a refusal). Measured:
   `hook.<event>.enabled=false` leaves the hooks folder's hook running in 2.56.1 (its doc says none fire), switches a
   configured one off; `--dry-run` runs pre-push; pre-push stops the dashed git-push and `git subtree push` (M2-3).
+- notes/design/audit-2026-12-20.md - mishmeret-operator's #1585: the reviewer's cloud round of 12-20 (M1 with M2's
+  findings, at 1304249) brought to main, byte for byte, under my check at ffc4c46: M2's 141 probes reproduced at
+  1304249 on this Mac and the same at ffc4c46; every finding STANDS. M2-1 reaches further here: every live session
+  starts in its main clone, and a non-operator's shell write of disableAllHooks into the main clone's untracked
+  settings.local.json passes the live hook (my guard-reach 2, M). M2-2 is Claude Code's alone (pi_guard.ts fails
+  closed). M2-3's push half is P. Girsa's L2 S2 joins M2-6; S4's 4 is covered by [id-ahead]. Put as Board #130 (the
+  Must) and #131 (the rest).
 
 ## 3. The reviewer's decisions on its advice
 
