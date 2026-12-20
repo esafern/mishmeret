@@ -11,7 +11,7 @@ HERE: the Board is on port 8451; its tools are `.claude/board/board.py`, `.claud
 run by `python3`. At a start, beside the core's list: `git -C ~/work/mishmeret rev-list --count origin/main..main` (said
 "not fetched" unless fetched in that turn); then start the CPU check loop (#431; the reviewer, 2026-12-20: it dies at
 every finish), `bash notes/cpu-watch/cpu_watch.sh on` run in the background in this session - it exits on two
-readings of `top`'s second sample under 15% idle a minute apart (`off`: at one over 30%) - and write its start time in
+readings of `top`'s second sample under 15% idle a minute apart (`off`: two over 30%) - and write its start time in
 your state. Your log is `notes/LOG-mishmeret-operator.md`.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started each morning by `bash agents.sh`, finished after two hours

@@ -136,6 +136,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1594 the architect: #130 A and #131 A (21:42, 21:43). The Should's place against O, R and the queue after them is
   not said; the architect reads after O and R. Asked the reviewer, Board #133 (A: after O and R, before the links).
 - The reviewer in my pane (22:05): "A". #133 withdrawn naming the pane answer; the whole order to the builder (#1596).
+- The reviewer in my pane (22:45): "push. yes". THE PUSH: fetched; origin/main f843f71, main 19a9afe, 68 commits,
+  a fast-forward; the lane check with the range's messages: 48 paths, PASS; secret names (1, `ls -A` into the
+  scratchpad): 0 hits. Pushed f843f71..19a9afe; ls-remote 19a9afe. "yes" answers my question on the CPU off rule:
+  off at two readings over 30% a minute apart. cpu_watch.sh's `off` waits for two (one test for both modes; bash
+  -n and the two tests checked by hand); my brief's line; the watch stopped and started again on the new text
+  (22:45:49). ~/work/CLAUDE.md's "Off when idle is back over 30%" is the reviewer's file: not edited, said.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

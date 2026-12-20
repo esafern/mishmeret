@@ -11,7 +11,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   restarted, the roles told (#1587-#1589), Girsa (#8162). Our briefs name .claude/briefs/core.md and the kind's
   file; a compaction hands them back (--core). The verifier checks the landing's patch-ids. Read pins live:
   `board.py facts`.
-- THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71; O18's landings since are unpushed.
+- THE PUSH: the reviewer's "push" (O18, twice): scanned and pushed through 19a9afe; read origin live.
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports. On main as notes/design/audit-2026-12-20.md (the architect,
   #1593; every finding stands at today's main). With the reviewer: Board #130 (the three Must), #131 (Should,
@@ -63,7 +63,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
 5. THE CPU (#431): CPU idle (top's 2nd sample), not the load average; idle < 15% twice a minute apart = LOW
-   RESOURCE MODE to the roles and girsa-operator; off at > 30%.
+   RESOURCE MODE to the roles and girsa-operator; off at > 30% twice a minute apart (the reviewer, 12-20 22:45).
    - LOW RESOURCE MODE: OFF since 2026-12-20 18:36 (on 18:28-18:30 and 18:32-18:36; #1559-#1570).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
-     2026-12-20 18:39:39 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
+     2026-12-20 22:45:49 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
