@@ -13,9 +13,10 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   branches are no role's: the reviewer's to judge.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - BRIEF CORE STEP 2, mine: LANDED eb0e333d..dbb4eb93 (V READY TO LAND #1572), pinned. THE PIN MOVE to it:
-  998db0d + 20b00a0 on operator-own-pin-core (~/work/mishmeret-operator-core) - mishmeret_commit, the `--core`
-  entry, `"kind": "architect"`, the four briefs cut (28,077 -> 11,132 bytes), our briefs' copy-check test. With the
-  verifier (#1577); at its landing: the Board server restarted, the roles told their briefs moved to the core.
+  998db0d, 20b00a0, round 1f842a1 on operator-own-pin-core (~/work/mishmeret-operator-core) - mishmeret_commit,
+  the `--core` entry, `"kind": "architect"`, the four briefs cut (28,077 -> 11,132 bytes), two tests. V READY TO
+  LAND #1579, its LOW 1 round back once (#1580). Lands only on the reviewer's word: Board #128. Then: the Board
+  server restarted, the roles told their briefs moved to the core.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
   Remote Login off if unneeded (#1526).
@@ -40,7 +41,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- ASKED: Board #126, Girsa's push asks (#1542); Girsa told at the answer.
+- ASKED: Board #126, Girsa's push asks (#1542); Girsa told at the answer. Board #128, our own pin move.
 - BUILDER'S ORDER: the core's gate (#125 A, #1541); the CPU watch by launchd (#124 A, #1538, #1540); the guard
   gaps by reach (#119 A: #1488's four, the dangerous-open rule); the #item-N links; #100 A's file; job slots
   (#123 A; rebase, case recounted first; #1539); the action journal; rule reach 4.

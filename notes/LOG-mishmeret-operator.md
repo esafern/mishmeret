@@ -105,6 +105,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   false head (BRIEF PUBLIC) - rewrapped (the commit message misses it; #1577 says it). To the verifier, #1577.
 - The builder LANDED its drill round on the gate (V #1575, copy #1576 to me) through b443f8a: tests and drill rows
   only. Pinned b443f8a...; Girsa told, nothing to do (#8072). My pin move's branch rebases onto it at landing.
+  #1578, its LANDED notice: done.
+- #1579 the verifier: the own pin move READY TO LAND on 20b00a0 (frozen gate 464 passed). LOW 1: no test held our
+  --core entry - 1f842a1 adds one (red with the entry out, core_entry_red.sh); NOTE 2: my brief says the new pin's
+  --check --pin-core stands for step 8's setup_project.py. Round to the verifier, #1580. It noted no item asked for
+  the move on its own (#118, #120 did): asked the reviewer, Board #128.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
