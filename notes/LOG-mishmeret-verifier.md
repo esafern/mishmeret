@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V373.** 2026-12-21 - #1609, the CPU watch's round at 7307458 (one commit on main 7091385): READY TO LAND, no
+  finding (#1612, typed, to the builder; the build review's round section, main e1fe166). NOTE 1's test with c12
+  (my m1) RED; NIT 1 "Step 1"; NIT 3 setup_project.tilde, its import read, the job run under the plist's environment;
+  NIT 2 kept, its reason taken. On clones: the frozen gate 471 passed; the drill 24 rows RED; the lane check PASS.
+  The review waited on the operator's hold and landed after it. #1609 done.
+
+- **V372.** 2026-12-21 - #1608, the own pin move dbb4eb9 -> 8f6dedf with `cpu_watch` at 0ba27fe: READY TO LAND, no
+  finding (#1611, typed, to the operator; notes/reviews/own-pin-8f6dedf-2026-12-21.md, main b065370). On clones: the
+  frozen gate 470 passed; R50 from a worktree branched before it, two notes landed rc 0 (scratch Board); the new pin's
+  tools and `agents.sh --cpu-watch` under the plist's environment; Girsa's pin 011fb34 reads our moved config raw. It
+  LANDED as checked: e23b4d6 = 0ba27fe (patch-id cd9dadcb), an ancestor of main; the live pin 8f6dedf with the key.
+  #1608 done. Probes in keep's c11/.
+
 - **V371.** 2026-12-21 - The CPU watch LANDED as checked: main ed2564f..8f6dedf, `git patch-id --stable` d5b6134 =
   0e0076f (61f06676), c9527d8 = 8b4af7b (d2133d76), 8f6dedf = c7d3dbc (e378323c); 8f6dedf an ancestor of main (rc 0).
   My V370 notes waited on the builder's hold (land.py refused) and landed after its release. Owed: the own pin move
