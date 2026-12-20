@@ -12,10 +12,10 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71. origin's two audit/round-2026-12-20
   branches are no role's: the reviewer's to judge.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
-- BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): eeb54c1 + round 0db9b6a on
-  operator-brief-core (~/work/mishmeret-operator-core). V NOT YET #1533 (MEDIUM 1); its fix is the builder's gate
-  (#1536), first in its order (#125 A). After the gate lands: rebase, back to the verifier once (#1533's round). On
-  READY TO LAND: land it, pin it, then THE PIN MOVE, a new worktree
+- BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): 988698c + round 9f38777 on
+  operator-brief-core (~/work/mishmeret-operator-core), rebased onto the builder's gate (e255a08). V NOT YET #1533
+  (MEDIUM 1, fixed by the gate): the round back to the verifier once. On READY TO LAND: land it, pin it, then THE
+  PIN MOVE, a new worktree
   from main: mishmeret_commit to it; settings.json's `--core` entry (setup_project.py's text: matcher compact,
   timeout 10); `"kind": "architect"`; the four briefs from the scratchpad's b/ (lost? write them again: particulars
   only, START READS naming .claude/briefs/core.md, the kind's, LESSONS.md); a test that our briefs have no
@@ -71,4 +71,4 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    RESOURCE MODE to the roles and girsa-operator; off at > 30%.
    - LOW RESOURCE MODE: OFF since 12-16 (#932).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
-     2026-12-20 17:49:29 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
+     2026-12-20 18:06:41 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).

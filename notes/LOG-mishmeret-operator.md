@@ -63,6 +63,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   over 30%, so no low mode called (as on 12-15, line 591 then). The load: Girsa's - a dump_served script in a
   girsa-copies scratch tree, girsa-builder's review_server.py with headless chromium (a browser test), and
   Spotlight's indexer. The watch started again 17:49:29, from notes/cpu-watch/.
+- #1553 V copy: the core's gate READY TO LAND at ac650f1 (builder-core-gate; suite 457; LOW 1, NIT 1 not
+  blocking). At its landing: pin, then step 2 rebased onto it, back to the verifier once (MEDIUM 1's case). Done.
+- THE CPU WATCH woke again: 10.0% at 18:04:43, 14.10% at 18:05:44; read again 19.91% (18:05:50), 65.53%
+  (18:06:12) - no low mode. The load: girsa-copies' printers-error script and headless chromium again, in bursts
+  of a minute or two. Two wakes in 16 minutes, each over 30% within a minute. Started again 18:06.
+- #1554 the builder LANDED the core's gate 37f82456..e255a086 (V #1552; gate 457/456). Pinned e255a08...; Girsa
+  told #8031 (no change for its roles until a core ships). Step 2 rebased onto it: one conflict, test_board.py's
+  hook run - the builder's side taken (a project with no Board gets the gate's line), its docstring corrected; now
+  988698c, 9f38777. #1554 done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
