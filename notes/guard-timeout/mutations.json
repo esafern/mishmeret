@@ -16,8 +16,8 @@
   ["h8 Edit never named", "                tool = (\"change it with the Edit tool\" if os.path.exists(path)", "                tool = (\"change it with the Edit tool\" if False"],
   ["h9 the path not the cd's", "        here = _dir_before(command, masked, start, cwd)\n        for _, _, path in write_targets", "        here = cwd\n        for _, _, path in write_targets"],
   ["s1 the setup's deadline not the guard's", "\nGUARD_DEADLINE = 12\n", "\nGUARD_DEADLINE = 13\n", "mishmeret/setup_project.py"],
-  ["s2 the 3 s margin dropped", "h.get(\"timeout\", 60) < GUARD_DEADLINE + 3]", "h.get(\"timeout\", 60) < GUARD_DEADLINE]", "mishmeret/setup_project.py"],
-  ["s3 an unset entry read as short", "h.get(\"timeout\", 60) < GUARD_DEADLINE + 3]", "h.get(\"timeout\", 0) < GUARD_DEADLINE + 3]", "mishmeret/setup_project.py"],
-  ["s4 a short entry not said", "    for limit in short_hooks(settings):", "    for limit in []:", "mishmeret/setup_project.py"],
+  ["s2 the 3 s margin dropped", "if h.get(\"timeout\", 60) < GUARD_DEADLINE + 3:", "if h.get(\"timeout\", 60) < GUARD_DEADLINE:", "mishmeret/setup_project.py"],
+  ["s3 an unset entry read as short", "if h.get(\"timeout\", 60) < GUARD_DEADLINE + 3:", "if h.get(\"timeout\", 0) < GUARD_DEADLINE + 3:", "mishmeret/setup_project.py"],
+  ["s4 a short entry not said", "    for said in weak_hooks(settings):", "    for said in []:", "mishmeret/setup_project.py"],
   ["r1 the heredoc rule not first in RULES", "RULES = (\"heredoc_write_refusal\", \"time_refusal\", ", "RULES = (\"time_refusal\", \"heredoc_write_refusal\", ", ".claude/skills/guard-measure/rules.py"]
 ]

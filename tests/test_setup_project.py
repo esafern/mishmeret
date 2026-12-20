@@ -463,7 +463,9 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
 def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_said(tmp_path):
     """notes/PLAN-GUARD-TIMEOUT.md, design 1b (mishmeret-architect's condition 3): the hook entry written gives the
     guard role_guard.DEADLINE + 3 s - past the entry's limit Claude Code runs the call unjudged; a project's own entry
-    under it is kept and said, one at the limit or unset (60) is not."""
+    under it is kept and said, one at the limit or unset (60) is not. FAIL CLOSED (notes/PLAN-M2-2-FAIL-CLOSED.md):
+    the entry's command carries "onFailure": "block"; a project's own without it, with another value, or with it on
+    the matcher entry alone is said and kept as written; another hook's entry is not the guard's."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("role_guard_deadline", os.path.join(PKG, "role_guard.py"))
     rg = importlib.util.module_from_spec(spec)
@@ -479,10 +481,30 @@ def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_sa
             del sys.modules[name]
         sys.modules.update(modules)
     assert sp.GUARD_DEADLINE == rg.DEADLINE and sp.HOOK["hooks"][0]["timeout"] == rg.DEADLINE + 3
-    entry = lambda t: {"hooks": {"PreToolUse": [{"matcher": "*", "hooks": [dict(
-        {"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"'}, **t)]}]}}
-    assert sp.short_hooks(entry({"timeout": 10})) == [10] and sp.short_hooks(entry({"timeout": 14})) == [14]
-    assert sp.short_hooks(entry({"timeout": 15})) == [] and sp.short_hooks(entry({})) == []
+    entry = lambda t, top=None: {"hooks": {"PreToolUse": [dict({"matcher": "*", "hooks": [dict(
+        {"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"',
+         "onFailure": "block"}, **t)]}, **(top or {}))]}}
+    short = lambda s: [w for w in sp.weak_hooks(s) if "gives the guard" in w]
+    assert [w.split(" s,")[0][-2:] for w in short(entry({"timeout": 10})) + short(entry({"timeout": 14}))] == \
+        ["10", "14"]
+    assert short(entry({"timeout": 15})) == [] and short(entry({})) == []
+    # FAIL CLOSED (notes/PLAN-M2-2-FAIL-CLOSED.md): the key in HOOK's command entry, never its matcher entry; a
+    # project's own command entry without it, with another value, or with it only on the matcher entry is said
+    assert sp.HOOK["hooks"][0]["onFailure"] == "block" and "onFailure" not in sp.HOOK, sp.HOOK
+    assert sp.weak_hooks(entry({"timeout": 15})) == [] and sp.weak_hooks({"hooks": {"PreToolUse": [sp.HOOK]}}) == []
+
+    def guard(key=None, top=None):     # a role_guard entry at the right timeout, its command's onFailure `key`
+        s = entry({"timeout": 15}, top)
+        cmd = s["hooks"]["PreToolUse"][0]["hooks"][0]
+        cmd.pop("onFailure") if key is None else cmd.update(onFailure=key)
+        return s
+    opened = lambda s: [w for w in sp.weak_hooks(s) if "onFailure" in w]
+    for weak in (guard(), guard("allow")):
+        assert len(opened(weak)) == 1 and "on the matcher entry" not in opened(weak)[0], weak
+    up = guard(top={"onFailure": "block"})
+    assert len(opened(up)) == 1 and "it is on the matcher entry, where it does nothing" in opened(up)[0]
+    other = {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "x.sh"}]}]}}
+    assert sp.weak_hooks(other) == [], "another hook's entry is not the guard's"
     root = clone(tmp_path)
     (root / ".claude").mkdir()
     (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 10})))
@@ -492,3 +514,12 @@ def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_sa
     assert out.returncode == 0 and said in out.stdout, out.stdout + out.stderr
     (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 15})))
     assert "gives the guard" not in setup(tmp_path, *args).stdout
+    (root / ".claude" / "settings.json").write_text(json.dumps(up))
+    out = setup(tmp_path, *args, "--write")
+    assert "has no \"onFailure\": \"block\" in its command's entry" in out.stdout, out.stdout + out.stderr
+    assert json.loads((root / ".claude" / "settings.json").read_text())["hooks"]["PreToolUse"] == \
+        up["hooks"]["PreToolUse"], "the project's own entry kept as written"
+    fresh = clone(tmp_path / "fresh")
+    setup(tmp_path, fresh, "--project", "Placeholder", "--operator", "ex-operator", "--write")
+    written = json.loads((fresh / ".claude" / "settings.json").read_text())["hooks"]["PreToolUse"]
+    assert written == [sp.HOOK] and written[0]["hooks"][0]["onFailure"] == "block", written

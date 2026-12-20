@@ -1,0 +1,7 @@
+[
+ ["m1 HOOK without the key", "                   \"onFailure\": \"block\"}]}", "                   }]}", "mishmeret/setup_project.py"],
+ ["m2 the key read on the matcher entry", "            if h.get(\"onFailure\") != \"block\":", "            if e.get(\"onFailure\") != \"block\":", "mishmeret/setup_project.py"],
+ ["m3 every PreToolUse entry read as the guard's", "            if \"role_guard.py\" not in h.get(\"command\", \"\"):\n                continue", "            if False:\n                continue", "mishmeret/setup_project.py"],
+ ["m4 setup adds the key to a project's entry", "    for said in weak_hooks(settings):           # the project's own entry", "    for h in (h for e in pre for h in e.get(\"hooks\", ()) if \"role_guard.py\" in h.get(\"command\", \"\")):\n        h[\"onFailure\"] = \"block\"\n    for said in weak_hooks(settings):           # the project's own entry", "mishmeret/setup_project.py"],
+ ["m5 any onFailure value taken as closed", "            if h.get(\"onFailure\") != \"block\":", "            if \"onFailure\" not in h:", "mishmeret/setup_project.py"]
+]

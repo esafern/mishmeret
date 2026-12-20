@@ -1084,5 +1084,13 @@
    "mishmeret/role_usage.py": ["tests/test_board.py", "-k", "cpu_watch_notice"]
   },
   "how": "recorded: notes/PLAN-CPU-WATCH.md's run (-- tests/test_cpu_watch.py tests/test_board.py::test_a_cpu_watch_notice_rings_a_running_role_but_never_starts_one_nor_holds_one_up -q -x)"
+ },
+ {
+  "file": "notes/m2-2/mutations.json",
+  "default": "mishmeret/setup_project.py",
+  "selection": {
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "deadline"]
+  },
+  "how": "recorded: notes/PLAN-M2-2-FAIL-CLOSED.md's run (-- tests/test_setup_project.py -q -x -k deadline)"
  }
 ]

@@ -242,8 +242,10 @@ bash`) are not read as wrappers, so git and a role variable pass through them. A
 path in a variable the command sets too; a variable it does not set is read from the guard's own environment. A word
 before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
-The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long], since past
-the hook's 15 s Claude Code runs it unjudged; the time is the wall's, so a busy machine refuses a long command sooner.
+The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long]; the time is
+the wall's, so a busy machine refuses a long command sooner. A hook that cannot answer - past its entry's 15 s, a
+fault in its shim or file, no python3 - blocks the call, since setup writes `"onFailure": "block"` in the entry's
+command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/); without the key the call runs unjudged.
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
 heredoc's or a here-string's own text into a file is refused [heredoc-write], from the session's own words, never a
 script it runs (notes/PLAN-GUARD-TIMEOUT.md, Board #104 A). Not read: a program's own output (`python3 - <<W > F`),

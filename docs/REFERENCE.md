@@ -163,9 +163,14 @@ operator, in their own terminal:
 
 It writes the six-field config (checked by its own tree's config.py first), the shim's helper (`project_shim.py`'s
 text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds (its
-`"timeout"` the guard's deadline and 3 s, 15; a project's own role_guard entry under that is said, kept), the
+`"timeout"` the guard's deadline and 3 s, 15, and `"onFailure": "block"` in the command's entry - so a hook that
+cannot answer blocks the call, where without it Claude Code runs it (notes/PLAN-M2-2-FAIL-CLOSED.md); a project's own
+role_guard entry with a shorter timeout, or without that key in its command's entry, is said, kept), the
 shipped skills' line in `.gitignore` (Skills shipped to every project, below), and an agent file for each Claude Code
-role, naming the start line it prints (the link step first); without `--write` it says what it would. With
+role, naming the start line it prints (the link step first); without `--write` it says what it would. The key's
+cost: a fault in `.claude/mishmeret_shim.py` or `.claude/hooks/role_guard.py` - conflict markers a stopped rebase
+leaves - blocks every tool in that tree, Edit and `git rebase --abort` included, each call shown blocked with the
+hook's error; the reviewer mends it from a terminal. With
 `--sessions` (notes/PLAN-NORM-FIX.md) the config gains the sessions part agents.sh reads - its tmux session the
 project's name, its launchd prefix `com.<that name>` - and each role a tmux pane (no Board corner), the state folder
 `.night/` its `.gitignore` line, and the root gains `agents.sh` and `agents-morning.sh`, which run the pin's through
