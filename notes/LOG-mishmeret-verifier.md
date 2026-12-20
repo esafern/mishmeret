@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V364.** 2026-12-20 - #1577, Mishmeret's own pin move 6245240 -> dbb4eb9 at 20b00a0 (998db0d, 20b00a0 on dbb4eb9):
+  READY TO LAND (#1579, typed, to the operator; notes/reviews/own-pin-dbb4eb9-2026-12-20.md, main 0662501). On
+  copies: the case (links, START READS files, the copy check, --core whole for each role, the architect's section
+  now, both pins load the config, --tools rc 0); the frozen gate 464 passed; the lane check PASS; R50 two notes
+  landings rc 0; p1-p6 RED, p7 (the --core entry out) GREEN: LOW 1, the operator's, back once. NOTE 1 (LESSONS from
+  the pin), NOTE 2 (step 8 for our own move), NIT 1 (`git -C` start read). The text: each rule the briefs lost is in
+  the core or a section. #125 A ordered the move; no item of its own, as #93/#110/#118/#120 had - said, not judged.
+  The gate's drill round LANDED as 7e83836, b443f8a (36557a1's and 3fc03d0's patch-ids): ESCAPES.md's row for c26,
+  c29, c41, in 0662501. #1577 done. Probes in keep's c8/.
+
 - **V363.** 2026-12-20 - #1574, the landed gate's drill round at 3fc03d0 (36557a1, 3fc03d0 on main eb0e333): READY TO
   LAND (#1575, typed, to the builder; copy #1576 operator; the gate's build review, main 0a5a348). Step 2 landed as
   c72100c and dbb4eb9 (the patch-ids I checked). On clones: brief-core and miss-rows rows 99 RED (c26, c29, c41 at
