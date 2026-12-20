@@ -162,7 +162,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A FLAG RUNS ITS MODULE'S IMPORTS. A new job put behind a flag of a module serves only the projects that can import
   that module. board_hook.py imports board.py, which reads the Board part at import (board.py:1170), so `--core`
   there exits 1 with no output in a project without a Board, and neither runner tells the model. Before choosing a
-  module for a job, read what it needs at import (brief-core-step1-2026-12-18.md, Q1).
+  module for a job, read what it needs at import (brief-core-step1-2026-12-18.md, Q1). Missed again on 12-20: I
+  gated the core on start_reads and asked the hook to say so, and the module that says it reads start_reads at
+  import (brief-core-guard-alone-2026-12-20.md, Since). A condition that names a part lacking reads each module on
+  that path for the part.
 - A ROLE CAN HOLD TWO JOBS. Where a value is derived from several keys that each name a role (`operator`,
   `land.verifier`), one role may be named by two. A first-key-wins order drops the second job without a word; read
   it as a set, and refuse only a hand-written copy of what the keys say (brief-core-step1-2026-12-18.md, Q3).
@@ -643,6 +646,10 @@ At start read section 1 alone; the rest by section, on demand.
   project's own brief (rc 1) besides setup and the hook. Conditions 1-5: one definition in config.py (board,
   landing, sessions, start_reads), read by link_briefs, core_parts, report and brief_parts; a test over each part
   left out; the text unchanged; the gate before step 2 lands. The miss is mine (design item 2; step 1 condition 1).
+  Since #1549 (the verifier's READY ONCE REVISED on PLAN-CORE-GATE.md): LOW 1 is my 2b's miss - start_reads lacking,
+  core_back's module fails at import, so the hook could not say the line (A FLAG RUNS ITS MODULE'S IMPORTS again);
+  the revision (067fa36) says it by config.no_core() before the import. NOTE 1: sessions' reason "the watch" was
+  wrong (core.md:21 covers no watch); kept for operator.md:21-22. LOW 2: condition 5 named too few docs.
 
 ## 3. The reviewer's decisions on its advice
 

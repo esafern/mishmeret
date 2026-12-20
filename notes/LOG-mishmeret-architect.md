@@ -22,6 +22,13 @@ A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
       #1537 to mishmeret-builder (a copy; the code would be its, the turn the reviewer's against #122). #1535 done.
       No miss row written: board.py records the writer as the catcher, and the verifier caught it (the answer's
       notes).
+    * **[17:38]** #1549 from mishmeret-verifier (17:38:29), a copy: READY ONCE REVISED to the builder on
+      notes/PLAN-CORE-GATE.md at b3f99d9 (review 3afdfe4). Its LOW 1 is my condition 2b's miss: with start_reads
+      lacking, start_reading_report fails at import (:32), so the hook never says the line. The builder's revision
+      067fa36 (17:39:19) says it by config.no_core() before the import. NOTE 1, for me: sessions' reason "the watch"
+      was wrong (core.md:21); the condition kept for operator.md:21-22. LOW 2: condition 5 named too few docs.
+    * **[17:40]** WRITTEN: the answer's "Since" section, the notebook's entry, and the standing view A FLAG RUNS ITS
+      MODULE'S IMPORTS extended. Nothing sent: no action was asked, and my position changes nothing in the plan.
 
 A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[17:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1478"), in the

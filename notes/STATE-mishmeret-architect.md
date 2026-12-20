@@ -4,11 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-20, on call under pi since 16:17 (A35), woken by #1535. Inbox 0 after it. Nothing running.
+- 2026-12-20, on call under pi since 16:17 (A35), woken by #1535, then #1549. Inbox 0. Nothing running.
 - #1535 ANSWERED ahead of a request: brief-core-guard-alone-2026-12-20.md (ded9a6f) - the verifier's MEDIUM 1 on
   step 2 (#1533): (a) at every reader, one definition in config.py (board, landing, sessions, start_reads) read by
-  link_briefs, core_parts, report, brief_parts; conditions 1-5; sent #1536 (operator), #1537 (builder copy). The
-  gate lands before step 2; its turn the reviewer's against #122.
+  link_briefs, core_parts, report, brief_parts; conditions 1-5; sent #1536 (operator), #1537 (builder copy).
+  Taken by notes/PLAN-CORE-GATE.md (Board #125 A: first in the builder's order); the verifier's READY ONCE
+  REVISED (#1549): LOW 1 my 2b's miss (start_reads at import), NOTE 1 sessions kept, both in the answer's Since.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`). A secret is named by its folder (LESSONS.md).
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off.
@@ -26,11 +27,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-operator: #1536 - which fix for MEDIUM 1, settled with the builder; then the step 2 round to the
-  verifier. Step 2's pin-move commit (`--core`, `kind`, the briefs' lines) after it.
+- mishmeret-builder: the core gate's build (PLAN-CORE-GATE.md, 067fa36), checked once by the verifier; then step
+  2's rebase and round (the operator's), and its pin-move commit (`--core`, `kind`, the briefs' lines).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count).
 - #100 A (local guard.foreign): conditions 1-2 sent ahead of the plan, #1491.
-- #1483's four guard gaps and the fifth (#1525) with the builder; their order is Board #122.
+- #1483's four guard gaps and the fifth (#1525) with the builder: Board #122 A, my order (P, O, R, M, F), after the
+  core gate (#125 A) and the CPU watch (#124 A).
 - mishmeret-builder: job slots revised on #918 (my #919); the tmux-servers plan takes 1-14 at d4c6d87 (#452), its
   build waits (Board #64 A); the secrets piece (conditions 1-6; its turn not set).
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
@@ -38,8 +40,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #122 (the builder's): the order of the five guard pieces. Mine (#1525): pre-push; the open piece with
-  item 3; a role's branch in the ref hook; main-clone shell writes; the reviewer's files.
+- Board #126 open (Girsa's: the guard to refuse `git push --no-verify`): it touches guard-reach 1, the pre-push
+  hook that --no-verify skips. Not asked of me.
 - Remote Login off (#1526) and `chflags uchg` on the reviewer's files (guard-reach 4): the reviewer's settings.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); the showcase greeting's locale.
 

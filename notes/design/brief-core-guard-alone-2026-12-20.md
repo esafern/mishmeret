@@ -125,3 +125,26 @@ guard alone asks for the core's rules, it can be weighed then.
 - The turn of the builder's piece against Board #122: the reviewer's.
 - Whether a project that took the guard alone should get the core's rules that need no part. Nobody has asked, and I
   do not recommend it now (the cost above).
+
+## Since: the verifier's review of the gate's plan (#1549; notes/reviews/brief-core-gate-plan-2026-12-20.md, 3afdfe4)
+
+The plan, notes/PLAN-CORE-GATE.md at b3f99d9, takes conditions 1-5 whole. Three of the review's points bear on my
+conditions.
+
+- LOW 1 IS MY CONDITION 2b'S MISS. I listed start_reads as a part the core needs, and I asked `--core` to say in one
+  line which parts are lacking. But core_back lives in start_reading_report, which reads start_reads at import
+  (start_reading_report.py:32). So with start_reads lacking, the hook never reaches that line. It falls to its
+  except branch and tells the role to "read your shared core again now". That is my own standing view, A FLAG RUNS ITS
+  MODULE'S IMPORTS, from 12-18, missed again. The builder's revised plan (067fa36) gives the line through one function,
+  config.no_core(), which board_hook asks before the import and which core_back calls too: one definition, two
+  callers. As planned, that meets condition 2b; the build is not read. The other remedy, reading start_reads at the call (four uses: :62, :98, :200,
+  :218), would remove the trap from the module, but nothing else imports the module, so I do not ask for it.
+- NOTE 1 CORRECTS ONE OF CONDITION 1'S REASONS, AND THE CONDITION STANDS. I gave sessions "for the watch that SENDING
+  names". That reason was wrong: core.md:21 already reads "Where no watch rings, `send` says what does." The reason
+  that stands is operator.md:21-22, which sends the operator to the mishmeret-sessions skill, a skill the linker
+  links only with the sessions part. I keep sessions in CORE_PARTS. No project on record has the Board, landing
+  and start_reads without sessions. A project that comes with that shape is told which part it lacks, rather than
+  handed a false line, which is MEDIUM 1's own class. If one comes, the choice is between this gate and making
+  operator.md's line say where it holds.
+- LOW 2: condition 5 named too few of the docs. docs/REFERENCE.md:516-536 and push-and-pin's step 8 describe the
+  readers the gate changes too. The revision takes both.
