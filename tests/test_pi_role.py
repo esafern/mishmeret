@@ -283,7 +283,7 @@ def test_a_compaction_in_a_pi_run_steers_in_the_shared_core_and_the_brief(tmp_pa
     nothing. Real pi, a fake provider, this tree's board_hook.py in a copy with a placeholder core."""
     import shutil
     pkg = tmp_path / "mishmeret"
-    shutil.copytree(PKG, pkg, ignore=shutil.ignore_patterns("__pycache__", "skills"))
+    shutil.copytree(PKG, pkg, ignore=shutil.ignore_patterns("__pycache__", "skills", "briefs"))  # the shipped core out
     (pkg / "briefs").mkdir()
     (pkg / "briefs" / "core.md").write_text("CORE-FIRST-LINE: a placeholder core rule.\n", encoding="utf-8")
     (pkg / "briefs" / "builder.md").write_text("BUILDER-LINE: a placeholder builder rule.\n", encoding="utf-8")

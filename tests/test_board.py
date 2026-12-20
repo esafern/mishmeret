@@ -2778,6 +2778,7 @@ def _miss_project(tmp_path, monkeypatch):
     import subprocess
     bd = _scratch_board(tmp_path, monkeypatch)
     monkeypatch.setattr(bd.config, "root", lambda *a, **k: str(tmp_path))
+    monkeypatch.setattr(bd, "CORE_DIR", str(tmp_path / "no-core"))    # not the shipped core: a test makes its own
     roles = tmp_path / ".claude" / "roles"
     roles.mkdir(parents=True)
     (roles / "ex-builder.md").write_text("START READS: a.md\n\nWHERE: here.\n- A PIECE (#12): a plan.\n"
@@ -3400,7 +3401,8 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
     cap, a section that cannot fit named to be read; no core at the pin, said. `--brief` hands back the brief alone.
     The core on a config with its four parts; both entries run in a project with no Board part (board.py is never
     imported), where `--core` says the project has no core (notes/PLAN-CORE-GATE.md, condition 3), silent at startup,
-    resume and clear (pi runs every SessionStart entry at each) and for a subagent. A scratch core; no shipped one."""
+    resume and clear (pi runs every SessionStart entry at each) and for a subagent. A scratch core for core_back; the
+    hook run gets the gate's line whatever core this tree ships."""
     import subprocess
     monkeypatch.syspath_prepend(PKG)
     import start_reading_report as srr
