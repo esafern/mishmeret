@@ -212,6 +212,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       session: that `claude agents` names a running second session ROLE-N (the verifier measured it on 74 ring rows).
     * mishmeret-operator's #1508: 47 of my merged or applied branches deleted on the reviewer's word (builder-live-lane
       was 6686954, landed); kept: job-slots, tmux-servers, no-tmux, session-requests - the ones my state names.
+    * 2026-12-20 start: waiting on Board #122 still. #1532 (operator's copy: four step 1 tests changed for step 2,
+      eeb54c1) done. mishmeret-verifier's copy #1534 (its NOT YET #1533 on step 2): MEDIUM 1, a guard-alone project
+      gets the core's templates and --core entry (setup_project.py:262); fix (a), no template where the config has
+      no Board or land part, would be mine - only if the operator asks. Done; noted in the state's Open.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

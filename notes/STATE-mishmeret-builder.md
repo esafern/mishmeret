@@ -1,6 +1,6 @@
 # mishmeret-builder - current state
 
-Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
+The log: `notes/LOG.md`.
 
 ## Built, on main
 
@@ -18,7 +18,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
-  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's.
+  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's and architect's. #1534 MEDIUM 1's (a)
+  (setup_project.py:262, no templates for a guard-alone project) is mine if the operator asks.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417 (the briefs' line, R64). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
@@ -38,8 +39,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 0. The reviewer's order (#1523): five guard pieces by reach (#1489, #1525; notes/design/guard-*), in Board
    #122's order; the #item-N links (board.py:1819; the page follows #qa-N); the local config file (#100 A,
    #1486, #1491). The guard child's silent exit 2 (Girsa #1505). The action journal's PLAN (#445, #948).
-   Turn not set: #1203 setup's initialPrompt, #1204 the shim.
-   Job slots' place not asked. Windows (#950) waits for #951; #949 joins. NOT TO BUILD: #824.
+   Turn not set: #1203 setup's initialPrompt, #1204 the shim, job slots. Windows (#950) waits for #951; #949 joins.
+   NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
    :173, role_guard.py:64, land.py:59); #521 land.py's refusal lines; #683 the index after a commit; #547.
@@ -58,8 +59,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## The scratch
 
 - The scratchpad: KEPT the records' extracts (cmds-*.jsonl) and p104/gm, for the guard pieces' rule 45.
-  DISPOSABLE (12-19), to delete: p103/, pcore/, miss/, r1a/, 1b/, facts/, drill-w/, sr/, every loose file but
-  the extracts - their pieces landed.
+  DISPOSABLE: p103/, pcore/, miss/, r1a/, 1b/, facts/, drill-w/, sr/, every loose file but the extracts.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
