@@ -52,6 +52,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   --no-verify` (read: no rule today; `-n` on a push is --dry-run, not in scope), (2) the push skill's "reviewer's
   word" a project's choice. Board #126 (A both: 1 a guard gap beside #122's, 2 after the gaps, the architect
   first). Answered Girsa #8025. #1542 done.
+- #1543 the builder (guard piece P, #122 A: a pre-push hook beside the ref hook): asked me to run its scratch
+  proto.sh, since the guard refuses it every push. Read: 9 of its cases are forms the guard refuses me too (force,
+  +refspec, --force-with-lease, deletes, --all, --mirror), behind a `try` function. Declined (#1545): routing them
+  through my role is the spelling around the guard it declined; for the reviewer - they run it, I run the allowed
+  cases alone on their word, or a scratch-repository exception (the architect's). #1543 done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
