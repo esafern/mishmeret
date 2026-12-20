@@ -123,6 +123,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   I found at the push. Read at 1304249. Must: M2-1 (a role widens its own guard through its worktree's hook wiring),
   M2-2 (the hook fails open), M2-3 (the push rule misses dashed commands, `subtree push`); Girsa's L2 S2, S3, S4
   name our code. To the architect, to bring to the reviewer to pick (#1585); the builder for note (#1586). Done.
+- #1592 the verifier: the landing's patch-ids match the three checked commits; its items closed. Done.
+- #1590 the architect on #126 A part 2 (notes/design/push-word-2026-12-20.md, 8061460): no config key; the skill
+  defers to a standing Board decision naming the class, only while a pre-push hook refuses outside it and the guard
+  refuses --no-verify; ships with part 1 or after; one pre-push file per repository (Mishmeret's hook owns it, runs
+  the project's check) - settled in P's plan, first of the guard gaps. It closes M2-3 and L2 S3 too. Copy to the
+  builder from the architect. Girsa's part forwarded (#8164). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
