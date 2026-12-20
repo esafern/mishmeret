@@ -77,6 +77,16 @@ def test_the_projects_own_briefs_name_the_shipped_core_and_copy_none_of_it(monke
     assert sum(1 for line in lines if line.startswith("BRIEF-mishmeret-")) == 4, lines
 
 
+def test_the_projects_own_compaction_hands_back_the_brief_and_the_core():
+    """Our SessionStart entries (mishmeret-verifier's LOW 1 on the own pin move): the plain board_hook entry, which
+    hands back the brief, and the --core entry on compact, which hands back the core and the role's kind section -
+    without it a compacted role gets its cut brief alone."""
+    hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
+    entries = json.load(open(os.path.join(ROOT, ".claude", "settings.json"), encoding="utf-8"))["hooks"]["SessionStart"]
+    got = [(e.get("matcher"), [h["command"] for h in e["hooks"]]) for e in entries]
+    assert got == [(None, [hook]), ("compact", [hook + " --core"])], got
+
+
 def finish_missing(root):
     """What Mishmeret's own finish lacks under `root` (notes/PLAN-OWN-FINISH.md: the first project's four parts), one
     name each: the Stop hook's shim; its Stop entry; each finish command's file holding its closing sentence

@@ -25,6 +25,8 @@ AT EACH LANDING of code on main:
 - THE PUSH's lane check is `.claude/lane_check.py mishmeret-operator`; the text of the messages itself fails it (O10).
   The secret names are the first project's secret folder's, by `ls -A` into the scratchpad.
 - MISHMERET'S OWN PIN: `.claude/mishmeret.json`'s `mishmeret_commit`; `role_guard.py --tools` on that worktree's config.
+  The push-and-pin skill's step 8 (setup_project.py) reads `.mishmeret/config.json` and cannot run on ours: the new
+  pin's `start_reading_report.py --check --pin-core`, with MISHMERET_CONFIG set to the worktree's config, stands for it.
 - THE REF HOOK (installed 2026-12-11, Board #42 A): `.git/hooks/reference-transaction` runs the main clone's
   `.claude/hooks/ref_hook.py` for every tree; it fails closed. Before anything that can take that shim out of the main
   clone's files (backing out 4b76ab9, a checkout or reset to before it, a pin without the hook), remove the hook first.
