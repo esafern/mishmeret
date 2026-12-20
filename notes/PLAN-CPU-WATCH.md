@@ -110,3 +110,19 @@ mishmeret/cpu_watch.py (new), mishmeret/board.py, mishmeret/role_usage.py, mishm
 mishmeret/agents-morning.sh, mishmeret/config.py (the optional key's check), tests/test_cpu_watch.py (new),
 tests/test_board.py, the role_usage and agents-morning.sh tests' files, docs/REFERENCE.md, README.md,
 notes/cpu-job/mutations.json (new), notes/PLAN-CPU-WATCH.md.
+
+## The build (0e0076f)
+
+- Where the plan's tests went: role_usage's (a notice's ring no work, no request) in tests/test_board.py's new test,
+  beside `due`'s; agents-morning.sh's and agents.sh's in tests/test_cpu_watch.py. tests/test_config.py's sample config
+  gains `cpu_watch`, since its optional-fields test drops every OPTIONAL key from it.
+- FOUND IN THE BUILD, beyond NOTE 2: `due()` never finished an idle role holding any unacted message
+  (board.py's finish check), so an unread notice would have held a role up for good, not two hours. A notice there
+  is now passed over (row b3).
+- The mutations, notes/cpu-job/mutations.json through guard-measure's mutate.py, the selection tests/test_cpu_watch.py
+  and the new test in tests/test_board.py: 23 rows, 23 RED, after two GREEN on the first run (c1, on at one reading;
+  c5, a failed read keeping the pair) were answered by a case each in the tests.
+- THE CASE UNDER THE PLIST'S ENVIRONMENT (LOW 1): a scratch project pinning 0e0076f (its `.pins/<sha>` from `git
+  archive`, Mishmeret's own shim and agents.sh copied, the tests' placeholder config with `cpu_watch`), run as
+  `env -i HOME=... PATH=<the plist's> /bin/bash <proj>/agents.sh --cpu-watch`: rc 0, one reading kept (59.84%),
+  `--status` printing it. The script: the scratchpad's cpuw/case-plist.sh, its output case-plist.txt.
