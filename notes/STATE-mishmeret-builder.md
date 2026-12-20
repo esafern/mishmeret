@@ -7,18 +7,19 @@
   157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
-- --tests appends (#108 A), LANDED 15a2e06; in the own pin since #1476. Open: land.py's other single-value
+- --tests appends (#108 A), LANDED 15a2e06. Open: land.py's other single-value
   options (-F, --because, ...) keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
   guard-measure's rules.py carries --because "Board #113 B" (no row). Open: a faster guard, to-do; the architect
   recounts printf/echo two weeks on (#1386).
-- The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
-  the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
-  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's.
-- The core's gate (#125 A), LANDED ..e255a086, its rounds ..b09be4d1 and ..b443f8a5 (#1575); operator told.
-- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417. Open:
+- The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
+  (`_shipped`'s LESSONS.md with the core linked).
+- The core's gate (#125 A), LANDED with its rounds ..b443f8a5 (#1575).
+- The CPU watch, LANDED ..8f6dedf2, round ..1d9b21e5 (#1612); live on the own pin (#1613). Open: #136 (docs
+  name `agents.sh --cpu-watch --status`, refused in a session; #1618's sibling lines) - a docs round on its pick.
+- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
@@ -33,8 +34,8 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1596, #1599): the CPU watch (#1538; PLAN-CPU-WATCH.md 19a9afe, #134 A OK, at the
-   verifier #1600); M2-2 (onFailure block, setup writes and checks it); P with M2-3 (`git-<verb>`, subtree
+0. The reviewer's order (#1596, #1599): M2-2 (onFailure block, setup writes and checks it); P with M2-3
+   (`git-<verb>`, subtree
    push/split) and --no-verify (#126 A 1), P's plan taking push-word-2026-12-20.md's condition 6 (P measured,
    scratch pp/P-NOTES.txt; its prototype wants the reviewer, #1545); M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the

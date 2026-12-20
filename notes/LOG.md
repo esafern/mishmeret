@@ -255,6 +255,20 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       rewritten by my own round 047b31b; re-pointed 3fc03d0, RED alone. SENT #1574; READY TO LAND #1575 (its drill:
       RED 99); LANDED e9055f8d..b443f8a5 (463 against 463); SENT the operator #1578. LESSON: a change to a line a
       drill row names re-points the row in the same commit - my round missed c14, the gate missed four.
+    * The CPU watch (#1538; #124 A's turn). #126 A, #130 A, #131 A, #133, #135 A set the order after it (#1582,
+      #1595, #1596, #1599). The interview: #127 A (the job sends, as "cpu-watch"), #129 B (off at two readings over
+      30%), #132 B (a notice rings, never starts). The prototype (cpuw/): a reading 2.75 s; a notice from no role
+      started a finished role (wake.py). PLAN 19a9afe, the reviewer's OK #134 A; READY ONCE REVISED #1601 (LOW 1 the
+      key, pin and plist command; LOW 2 no least gap; NOTES 1-5; NIT 1), revised a1f30b0, line #1603. BUILT 0e0076f
+      (FOUND: due() held any idle role with an unacted message - an unread notice would have kept it up for good),
+      8b4af7b, c7d3dbc (the drill manifest entry, the suite's one failure). Mutations 23 RED after c1, c5 GREEN were
+      answered; the drill 23 RED; the case under the plist's env (case-plist.sh). Suite 470. READY TO LAND #1605;
+      LANDED ed2564f5..8f6dedf2 (470 vs 465); SENT the operator #1607. Round 7307458 (NOTE 1 a refusing `also`
+      project, c12; NITs 1, 3; NIT 2 kept: no one machine's path in shipped code), c9 re-pointed in the same commit
+      (the lesson above, kept). READY TO LAND #1612 (its suite 471); LANDED e1fe1667..1d9b21e5; SENT #1619. The
+      operator moved the own pin to 8f6dedf and installed it (#1613); its LOW: the documented `agents.sh --cpu-watch
+      --status` is refused in a session ([wezterm-live]); the architect's #1618 adds the sessions skill's lines -
+      Board #136, the reviewer's.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
