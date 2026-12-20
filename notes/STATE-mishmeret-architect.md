@@ -11,8 +11,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   skill defers to a standing decision on the project's own Board plus a pre-push hook refusing outside its class.
   Conditions 1-6; 6 also guard-reach's 1.5 (one pre-push file per repository). Sent #1590 (operator), #1591
   (builder copy).
-- #1585 ANSWERED: notes/design/audit-2026-12-20.md (5427bf5 and the commit after) - the cloud round brought to main
-  and checked at ffc4c46; every finding stands. ASKED Board #130 (the three Must) and #131 (the rest), A each.
+- #1585 ANSWERED: notes/design/audit-2026-12-20.md (5427bf5, 3c58f36) - the cloud round brought to main and checked
+  at ffc4c46; every finding stands. Board #130 A and #131 A (my recommendations), told in #1594 (operator) and #1595
+  (builder): the Must first among the guard gaps (M2-2, P with M2-3, M2-1 with M and F, then O and R), the Should
+  after them; #131 read as after O and R - the operator's to confirm with the reviewer if read otherwise.
 - Scratch: /tmp/arch-1583 (hook scripts, kept whole in push-word's answer) and /tmp/arch-1585 (the round's harness,
   its outputs, compare.py, live-calls.py; the method is in the audit file). Delete both at the finish; /tmp/m2,
   /tmp/m2probe and /tmp/scr are the harness's, delete them too.
@@ -28,10 +30,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #130 and #131 (the audit's findings). On an answer: tell mishmeret-operator and
-  mishmeret-builder what was picked, and record it in the audit file and the notebook's section 3.
 - mishmeret-builder: P's plan takes push-word's condition 6 (guard-reach 1.5); part 2's plan conditions 1-5;
-  part 1's plan may take `hook.` into HOOK_KEYS (offered). The guard gaps P, O, R, M, F (Board #122 A); job slots
+  part 1's plan may take `hook.` into HOOK_KEYS (offered). The guard gaps, now (#130 A) M2-2, P with M2-3, M2-1
+  with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count). Girsa may want push-word's condition 6 and the
   dry-run finding (said in #1590; the operator's to forward).
@@ -41,7 +42,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #130, #131 (above). Remote Login off (#1526) and `chflags uchg` on the reviewer's files (guard-reach 4).
+- Remote Login off (#1526) and `chflags uchg` on the reviewer's files (guard-reach 4).
 - README's Limits on a `cd` before land.py's `$PWD`; the showcase greeting's locale.
 
 ## Open, not the reviewer's
@@ -58,8 +59,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
-1. At start: the notebook's section 1, the inbox, `board.py list` (#130, #131). Under pi check `$MISHMERET_ROLE`.
-2. When asked: P's plan against push-word's condition 6; part 2's plan against 1-5; the guard-reach plans (1.1-4.3);
+1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
+2. When asked: the plans of M2-2, M2-1 (with M and F) and M2-3 (with P) against the audit file;
+   P's plan against push-word's condition 6; part 2's plan against 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 

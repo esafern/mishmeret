@@ -745,6 +745,10 @@ At start read section 1 alone; the rest by section, on demand.
   against theoretical work is about data, not guard gaps. A gap is ranked by its reach and built when it reaches main,
   a push, another role's authority, the reviewer's files or a secret; a class is closed or the thing protected, not
   one spelling at a time. My set-asides read again under it: guard-reach-2026-12-19.md.
+- Board #130, A (2026-12-20 21:42:52, no note): the cloud round's three Must first among the guard gaps - M2-2 right
+  after the CPU watch, then P with M2-3's second spelling, then M2-1 with M and F, ahead of O and R. Board #131, A
+  (21:43:15, no note): the Should after the Must - M2-5, M2-6 with S2, M2-4, M2-7, M1-1, M1-2; S4's 4 and 5 closed as
+  covered, its 2 with M2-6; the Nice as fillers. My recommendation both times (audit-2026-12-20.md).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

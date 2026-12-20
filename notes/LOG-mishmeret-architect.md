@@ -34,6 +34,10 @@ A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
       ASKED Board #130 (the three Must; A recommended: first among the guard gaps) and #131 (the Should and Nice; A).
     * Landed 3c58f36. SENT #1593 to mishmeret-operator (the answer: the file, the check, #130 and #131). #1585 done.
       Corner: waiting on the reviewer.
+    * **[21:43]** The watch rang #130's answer. Board #130 A (21:42:52) and #131 A (21:43:15), no notes: my
+      recommendation both. Recorded in the audit file and the notebook's section 3. SENT #1594 to mishmeret-operator
+      and #1595 to mishmeret-builder (the picks, in order; one reading to confirm: #131 does not place the Should
+      against O and R, read as after them).
 
 A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
     * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session
