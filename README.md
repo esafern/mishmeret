@@ -189,6 +189,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   (`<state_dir>/closing/<pane>`, in the project's git-ignored state folder).
 - **Roles on call**: a role started by its work and finished when idle, by a fixed cap or the smaller of the cap and
   a percentile of its own idle waits. Nothing keeps an idle role up: the guard refuses a keep-alive.
+- **The CPU watch** (`cpu_watch.py`, launchd every minute): LOW RESOURCE MODE on at two readings under 15% idle and
+  off at two over 30%, each change a notice to every role, rung into a running one and never starting a finished one.
 - **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a
   pi role starts fresh).
 
@@ -312,6 +314,7 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 - [What the project's sessions must say](docs/REFERENCE.md#what-the-projects-sessions-must-say): finishing a session
 - [Each session's record](docs/REFERENCE.md#each-sessions-record)
 - [A role on call](docs/REFERENCE.md#a-role-on-call): the watch
+- [The CPU watch](docs/REFERENCE.md#the-cpu-watch)
 - [Messages between roles](docs/REFERENCE.md#messages-between-roles) and
   [between projects](docs/REFERENCE.md#messages-between-projects)
 - [The terminal: tmux or WezTerm](docs/REFERENCE.md#the-terminal-tmux-or-wezterm)

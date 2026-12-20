@@ -18,6 +18,8 @@
 #                              the hook's token for PANE's close file. Below, NEXT.
 #   bash agents.sh --watch     launchd's, every minute (agents-morning.sh --install-watch): each on-call role due a start
 #                              is started in its pane, each due its finish is typed the finish-and-exit command. Below.
+#   bash agents.sh --cpu-watch launchd's, every minute (agents-morning.sh --install-cpu-watch): one CPU reading,
+#                              cpu_watch.py's (notes/PLAN-CPU-WATCH.md); its own flags after it (--dry-run, --status)
 #   bash agents.sh ROLE        start that one role in its pane (an on-call role the reviewer wants; the page's Start).
 # A role on call (its config's `on_call`, notes/PLAN-RELATIONSHIPS.md) that is not `morning` is left to its work at a
 # start: its pane is made, and the watch starts it.
@@ -33,6 +35,8 @@ set -u
 # the clone, the roles and the session (the project's config): agents-lib.sh, shared with agents-morning.sh
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/agents-lib.sh"
 MODE="${1:-}"
+# THE CPU WATCH (notes/PLAN-CPU-WATCH.md): through the project's shim, so each run is the pinned commit's
+[ "$MODE" = "--cpu-watch" ] && exec "$PY" "$HERE/cpu_watch.py" "${@:2}"
 
 effort_of() {   # role -> "--effort X" for the effort its agent file names, since Claude Code does not apply an agent
                 # file's effort itself - the user settings' would win (the reviewer, 2026-10-06: "go agents.sh");

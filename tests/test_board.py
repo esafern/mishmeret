@@ -2330,6 +2330,41 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     assert bd.main(["due"]) == 0
 
 
+def test_a_cpu_watch_notice_rings_a_running_role_but_never_starts_one_nor_holds_one_up(tmp_path, monkeypatch):
+    """notes/PLAN-CPU-WATCH.md (the reviewer's #132 B): a notice, board.notice()'s row from "cpu-watch" with `"notice":
+    true`, is not work for a START (due) - a finished role finds it in its inbox at its next start - while the watch's
+    plain word to the operator (starts=True) starts it as any message. A running idle role is rung for it in its own
+    words, and neither the notice left unread nor its ring's turn holds that role up past its limit
+    (mishmeret-verifier's NOTE 2 on the plan); its turn is no request for the waits either. `send` refuses the name:
+    it is no role's. Placeholder sessions and transcripts."""
+    import role_usage
+    bs = _on_call_project(tmp_path, monkeypatch)
+    bd, tx = bs.board, tmp_path / "tx"
+    due = lambda live: sorted(bd.due(live=[dict(name=r, **v) for r, v in live.items()]))
+    with pytest.raises(ValueError, match="unknown role 'cpu-watch'"):
+        bd.send(bd.CPU_WATCH, "ex-architect", "a placeholder notice by hand")
+    bd.session_event("ex-architect", "start", "a1", source="startup")
+    n = bd.notice("LOW RESOURCE MODE ON, from the CPU watch: a placeholder", "ex-architect")
+    assert (n["role"], n["notice"]) == ("cpu-watch", True), n
+    assert [x["msg"] for x in bd.unacted("ex-architect")] == [n["msg"]], "in its inbox for its next start"
+    assert due({}) == [], "a notice starts no finished role"
+    m = bd.notice("The CPU watch cannot read the CPU: a placeholder", "ex-architect", starts=True)
+    assert "notice" not in m and due({}) == [("ex-architect", "start", f"message #{m['msg']}")]
+    bd.done(m["msg"], "ex-architect")
+    live = [{"name": "ex-architect", "sessionId": "a1", "status": "idle", "kind": "claude"}]
+    assert bd.rings(live=live) == [("ex-architect", f"message #{n['msg']}", f"the watch (not the reviewer): notice "
+                                    f"#{n['msg']} for you - board.py inbox --role ex-architect")]
+    # NOT HELD UP: idle 3 h, the notice unread, and its ring's turn 10 min ago - finished by its limit all the same
+    bd.session_event("ex-operator", "start", "o1", source="startup", limit=7200)
+    o = bd.notice("LOW RESOURCE MODE ON, from the CPU watch: a placeholder", "ex-operator")
+    ring = f"the watch (not the reviewer): notice #{o['msg']} for you - board.py inbox --role ex-operator"
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180), ("prompt", 12, ring), ("end", 10))
+    assert due({"ex-operator": {"status": "idle", "sessionId": "o1"}}) == [("ex-operator", "finish", "idle 180 min")]
+    _transcript(tx, "o1", ("prompt", 200, "land it"), ("end", 180), ("prompt", 12, "please land 123"), ("end", 10))
+    assert due({"ex-operator": {"status": "idle", "sessionId": "o1"}}) == [], "a work prompt 10 min ago: not yet"
+    assert role_usage._kind(ring, ((), ())) == "notice" and role_usage._kind("please land 123", ((), ())) == "work"
+
+
 def test_the_limit_is_the_smaller_of_the_cap_and_the_nearest_rank_percentile_and_a_keepalive_is_never_sent(
         tmp_path, monkeypatch):
     """notes/PLAN-IDLE-LIMIT.md items 2, 3 and 8 (conditions 1, 4 and 8; Board #37 A, #38 A): the percentile is the

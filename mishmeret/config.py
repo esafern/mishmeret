@@ -74,6 +74,8 @@ FIELDS = {
                                 # {"<project>": {"config": its config's path, "accept": [its roles that may send here]}}
     "favicon": str,             # board_server (OPTIONAL): the Board tab's icon, a PNG, its path from the project's root -
                                 # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
+    "cpu_watch": dict,          # cpu_watch (OPTIONAL; notes/PLAN-CPU-WATCH.md): this project runs the machine's one CPU
+                                # watch - {"also": ["<project>/<role>", ...], other projects' roles its notices reach}
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
@@ -107,7 +109,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes",
-            "guard.retired_remotes", "guard.checks", "terminal", "nickname",
+            "guard.retired_remotes", "guard.checks", "terminal", "nickname", "cpu_watch",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -339,6 +341,12 @@ def load(p=None):
                 and all(isinstance(r, str) and r for r in other["accept"])) or name == cfg["project"]:
             raise ConfigError(f"{p}: projects.{name} is another project's {{\"config\": its config's path, \"accept\": "
                               "[its roles that may send here]}")
+    also = cfg.get("cpu_watch", {"also": []})       # notes/PLAN-CPU-WATCH.md: each a role of a project in `projects`
+    if not (isinstance(also, dict) and set(also) == {"also"} and isinstance(also["also"], list) and all(
+            isinstance(a, str) and a.count("/") == 1 and a.split("/")[0] in cfg.get("projects", {}) and a.split("/")[1]
+            for a in also["also"])):
+        raise ConfigError(f"{p}: cpu_watch is {{\"also\": [\"<project>/<role>\", ...]}}, each project one of "
+                          "`projects`")
     for pattern, owners in cfg["guard"].get("tools", {}).items():     # notes/PLAN-EVERY-TOOL.md: ["*"] every role
         if not (isinstance(owners, list) and owners
                 and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):

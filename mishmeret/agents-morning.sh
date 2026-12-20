@@ -39,6 +39,10 @@
 #   bash agents-morning.sh --install-watch      launchd runs the project's `agents.sh --watch` every minute: the on-call
 #                                               roles (the config's `on_call`) started by their work, finished idle
 #   bash agents-morning.sh --remove-watch       removes it
+#   bash agents-morning.sh --install-cpu-watch  launchd runs the project's `agents.sh --cpu-watch` every minute: the
+#                                               machine's one CPU watch (notes/PLAN-CPU-WATCH.md), only where the
+#                                               config names it (`cpu_watch`)
+#   bash agents-morning.sh --remove-cpu-watch   removes it
 #   bash agents-morning.sh --night              the night run itself, now (launchd's command)
 #   MISHMERET_NIGHT_DRY_RUN=1 bash agents-morning.sh --night   says what it would type, types nothing, ends after one check
 #   bash agents-morning.sh --skip-tonight       tonight's run does nothing; the job stays loaded (the reviewer, 2026-10-21:
@@ -199,6 +203,41 @@ PLIST_END
 fi
 if [ "${1:-}" = "--remove-watch" ]; then
   launchctl bootout "gui/$(id -u)/$WATCH_LABEL" 2>/dev/null; rm -f "$WATCH_PLIST"; echo "The watch removed."; exit 0
+fi
+
+# ---- THE CPU WATCH (notes/PLAN-CPU-WATCH.md): one CPU reading every minute, at any hour, through the project's own
+# agents.sh (its shim: each run the pinned commit's cpu_watch.py). One machine runs one: only a project whose config
+# names it (`cpu_watch`) installs it.
+CPU_LABEL="$MM_LAUNCHD_PREFIX.cpu-watch"
+CPU_PLIST="$HOME/Library/LaunchAgents/$CPU_LABEL.plist"
+if [ "${1:-}" = "--install-cpu-watch" ]; then
+  "$PY" "$HERE/cpu_watch.py" --check || exit 1
+  mkdir -p "$HOME/Library/LaunchAgents" "$MM_STATE_DIR"
+  cat > "$CPU_PLIST" <<PLIST_END
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$CPU_LABEL</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/bash</string><string>$DIR/agents.sh</string><string>--cpu-watch</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>StandardOutPath</key><string>$MM_STATE_DIR/cpu-watch.out</string>
+  <key>StandardErrorPath</key><string>$MM_STATE_DIR/cpu-watch.err</string>
+</dict>
+</plist>
+PLIST_END
+  launchctl bootout "gui/$(id -u)/$CPU_LABEL" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$CPU_PLIST" || exit 1
+  echo "The CPU watch installed: a reading every minute ($CPU_PLIST); its state: bash agents.sh --cpu-watch --status"
+  exit 0
+fi
+if [ "${1:-}" = "--remove-cpu-watch" ]; then
+  launchctl bootout "gui/$(id -u)/$CPU_LABEL" 2>/dev/null; rm -f "$CPU_PLIST"; echo "The CPU watch removed."; exit 0
 fi
 
 SKIP_DIR="$MM_STATE_DIR/night"
@@ -483,6 +522,14 @@ if [ "${1:-}" = "--night" ]; then
   say "$closed closed and not started again - start them, each in its pane, with: bash agents.sh"
   exit 0
 fi
+
+# AN UNKNOWN OPTION IS REFUSED, never the morning run (mishmeret-verifier on notes/PLAN-CPU-WATCH.md: a pin without
+# --install-cpu-watch took it as the morning run's step 1)
+case "${1:-}" in
+  -*) echo "$(basename "$0"): no option ${1} here - its options are in its head (bash $0 with none is the" \
+           "morning run)" >&2
+      exit 2 ;;
+esac
 
 states() {   # one line per role: "name status" (status "absent" when no session of that name is listed; a busy role
              # whose turn has ended is idle - 0NA, 2026-10-26: the operator's keep-alive loop kept it busy to this wait)

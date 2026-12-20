@@ -193,6 +193,10 @@ def turn_ended(session_id, tail=256 * 1024):
 # own - neither is work
 PING = re.compile(r"\s*KEEPALIVE\b")
 NOTICE = "<task-notification>"
+# A CPU-WATCH NOTICE'S RING (notes/PLAN-CPU-WATCH.md; mishmeret-verifier's NOTE 2 on the plan): board.rings types
+# "the watch (not the reviewer): notice #N for you - ..."; its turn is no work and no request, as a keep-alive's
+NOTICE_RING = "notice #"
+RUNG_NOTICE = re.compile(r"\s*the watch \(not the reviewer\): " + re.escape(NOTICE_RING) + r"\d+ for you")
 
 
 def _prompt(rec):
@@ -236,9 +240,9 @@ def last_work_end(session_id, tail=4 * 1024 * 1024):
             continue
         if end is None:
             return None                     # a prompt after the last turn's end: in a turn
-        if not is_ping(text):
+        if not (is_ping(text) or RUNG_NOTICE.match(text)):
             break                           # the turn that ended at `end` was work
-        end = None                          # a ping's turn: the one before it
+        end = None                          # a ping's or a notice's turn: the one before it
     try:
         return datetime.fromisoformat(end.replace("Z", "+00:00")) if end else None
     except ValueError:
@@ -271,7 +275,7 @@ def _kind(text, fin):
         return "ping"
     if (tag.group(1).strip() if tag else text.strip()) in fin[0] or text.strip().split("\n")[0] in fin[1]:
         return "finish"
-    return "notice" if NOTICE in text else "work"
+    return "notice" if NOTICE in text or RUNG_NOTICE.match(text) else "work"
 
 
 def _when(ts):

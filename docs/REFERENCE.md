@@ -74,6 +74,7 @@ has the Board or the sessions part.
 | `drafts` | Which written files are drafts, the check run on each, its two notes and its timeout |
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |
+| `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its notices reaching every role of its own and the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `favicon` | The Board tab's icon: a PNG, by its path from the project's root; Mishmeret's own when absent. Read at the server's start, and linked as `/favicon.png?v=<its hash>` so a changed icon shows once the server restarts |
 | `claude_projects` | The old name of `transcripts`, Claude Code's folder alone; read until both projects' configs move |
 
@@ -581,6 +582,29 @@ project's record (to 2026-11-30), at the reviewer's limits, 222 work messages an
 idle longer than its limit. A role that leaves a message unacted is not started for it again, and is not finished
 while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down. The
 watch is macOS's launchd; Linux and Windows are not measured.
+
+## The CPU watch
+
+notes/PLAN-CPU-WATCH.md (the reviewer's #127 A, #129 B, #132 B). `cpu_watch.py` takes one CPU reading a run - idle
+from `top -l 2 -n 0 -s 2`'s second sample - and launchd runs it every minute, at any hour, through the project's own
+`agents.sh --cpu-watch` (so each run is the pinned commit's) once `bash agents-morning.sh --install-cpu-watch` is run;
+`--remove-cpu-watch` removes it. One machine runs one: the install refuses a project whose config has no `cpu_watch`.
+LOW RESOURCE MODE goes on at two readings under 15% idle and off at two over 30%, a pair 45 to 150 seconds apart - a
+hand run beside the job's pairs nothing, nor does a sleeping machine's gap. Its state is `<board_dir>/cpu_watch.json`,
+under its lock; `agents.sh --cpu-watch --status` prints it, `--dry-run` says what one reading would send and writes
+nothing.
+
+Each change is a NOTICE from `cpu-watch`, a name no role has (`send` refuses it), to every role of the config and to
+each `cpu_watch.also` role on its own project's Board, whose `projects.<this project>.accept` must list `cpu-watch`:
+the readings at their own times, and for ON the three busiest processes, each with its working folder. A notice
+(`"notice": true`) is rung into a running role in its own words - "the watch (not the reviewer): notice #N for you" -
+and never starts a finished one, which finds it in its inbox at its next start. Neither a notice left unread nor its
+ring's turn holds an idle Claude Code role up past its limit, and that turn is no request among its waits; a pi role's
+limit runs from its presence turning idle, which the ring's turn moves. Another project's watch reads the mark once
+its pin carries it: before, a notice there starts its role as any message does. A read that fails is no reading and
+breaks the pair; at the fifth in a row the operator is told once, by a message that starts it - only a session mends
+the job. Its costs: a reading takes about 3 seconds of `top`; the processes' names and folders go to the local
+Boards.
 
 ## Messages between roles
 
