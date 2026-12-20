@@ -12,15 +12,10 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71. origin's two audit/round-2026-12-20
   branches are no role's: the reviewer's to judge.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
-- BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): 988698c + round 9f38777 on
-  operator-brief-core (~/work/mishmeret-operator-core), rebased onto the builder's gate (e255a08). V NOT YET #1533
-  (MEDIUM 1, fixed by the gate): the round back to the verifier once. On READY TO LAND: land it, pin it, then THE
-  PIN MOVE, a new worktree
-  from main: mishmeret_commit to it; settings.json's `--core` entry (setup_project.py's text: matcher compact,
-  timeout 10); `"kind": "architect"`; the four briefs from the scratchpad's b/ (lost? write them again: particulars
-  only, START READS naming .claude/briefs/core.md, the kind's, LESSONS.md); a test that our briefs have no
-  start_reading_report fault; test_own_project.py:49; setup_project.py and `--tools` from the new pin. To the
-  verifier; at its landing, the roles told their rules moved.
+- BRIEF CORE STEP 2, mine: LANDED eb0e333d..dbb4eb93 (V READY TO LAND #1572), pinned. THE PIN MOVE to it:
+  998db0d + 20b00a0 on operator-own-pin-core (~/work/mishmeret-operator-core) - mishmeret_commit, the `--core`
+  entry, `"kind": "architect"`, the four briefs cut (28,077 -> 11,132 bytes), our briefs' copy-check test. With the
+  verifier (#1577); at its landing: the Board server restarted, the roles told their briefs moved to the core.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
   Remote Login off if unneeded (#1526).

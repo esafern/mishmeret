@@ -91,6 +91,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (c6/mutg), Time Machine's backupd. Five wakes in 80 minutes. The `on` watch again from 18:39:39.
 - #1571 the builder LANDED the gate's round 58516455..b09be4d1 (V #1557; 457/457): pinned b09be4d...; Girsa told
   #8053. It touches tests/test_shipped_skills.py alone, not my step 2's files; step 2's landing rebases. Done.
+- #1572 the verifier: step 2's round READY TO LAND at 9f38777 (MEDIUM 1 fixed; suite 463; headroom 100). CPU 79.59%
+  idle; `land.py land` LANDED eb0e333d..dbb4eb93 (gate: branch 463, main 457; after, 463); pinned dbb4eb9...
+- THE PIN MOVE, 998db0d on operator-own-pin-core: 6245240 -> dbb4eb9, the `--core` entry, "kind": "architect", the
+  four briefs (28,077 -> 11,132 bytes), test_own_project.py's START READS line from config.kinds and a new test of our
+  briefs against the shipped core (red on copies, own_red.sh). The first commit run went red: run beside
+  test_shipped_core.py the report read BRIEFS from an earlier import's placeholder config and found no brief - the
+  count of four caught it; the test sets BRIEFS and LOGS. The new pin's --tools and --check --pin-core: clean.
+  setup_project.py's step 8 run does not fit our own config's path (.claude/mishmeret.json): said in the commit.
+  Girsa told what dbb4eb9 brings to its bump (#8069).
+- The whole suite at 998db0d: 1 failed, 463 passed - test_board.py's walk of our briefs asked five heads; the
+  builder's has four. 20b00a0: four, with why; and the verifier's brief's wrap put "PUBLIC:" at a line's start, a
+  false head (BRIEF PUBLIC) - rewrapped (the commit message misses it; #1577 says it). To the verifier, #1577.
+- The builder LANDED its drill round on the gate (V #1575, copy #1576 to me) through b443f8a: tests and drill rows
+  only. Pinned b443f8a...; Girsa told, nothing to do (#8072). My pin move's branch rebases onto it at landing.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
