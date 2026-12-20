@@ -114,6 +114,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Waits on #128 alone.
 - #128's wait timed out (3,300 s), started again. #126 answered A, take both (21:11): the builder (#1582: --no-verify a
   guard gap by reach; the push skill's choice after the gaps), the architect (#1583: 2's design first), Girsa (#8119).
+- #128 answered A, land it (21:13). CPU 65.57% idle; `land.py land` LANDED 64ddb1f9..7b039171 (gate: branch 465,
+  main 463; after, 465). Pinned 7b03917...; the main clone's .claude/briefs/ links point at dbb4eb9's pin. Board
+  server pid 27303 stopped, started again (pid 50550, page 200); pid 4627 is another project's, left. The roles
+  told (#1587-#1589), Girsa (#8162). Branch operator-own-pin-core deleted; the worktree kept, detached on main.
+- #1584 girsa-operator relays the reviewer's cloud audit round of 2026-12-20: origin's audit/round-2026-12-20-M1
+  (760b63e, notes/design/audit-2026-12-20.md, 430 lines) and -M2 (5a8b1b1, audit/M2/REPORT.md) - the two branches
+  I found at the push. Read at 1304249. Must: M2-1 (a role widens its own guard through its worktree's hook wiring),
+  M2-2 (the hook fails open), M2-3 (the push rule misses dashed commands, `subtree push`); Girsa's L2 S2, S3, S4
+  name our code. To the architect, to bring to the reviewer to pick (#1585); the builder for note (#1586). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

@@ -7,16 +7,15 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
 
-- OWN PIN: the move to d4233f7 with 1b's key (#118 A, V #1500) LANDED O17, the roles told; the status-report
-  skill reads `board.py facts` (6ff130a). Read pins live: `board.py facts`. The next move brings step 2.
-- THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71. origin's two audit/round-2026-12-20
-  branches are no role's: the reviewer's to judge.
+- OWN PIN: moved onto the brief core (step 2) on #128 A, V #1579/#1581: LANDED O18, pinned, the Board server
+  restarted, the roles told (#1587-#1589), Girsa (#8162). Our briefs name .claude/briefs/core.md and the kind's
+  file; a compaction hands them back (--core). The verifier checks the landing's patch-ids. Read pins live:
+  `board.py facts`.
+- THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71; O18's landings since are unpushed.
+- THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
+  audit/round-2026-12-20 branches are its reports. Three Must guard holes (M2-1 to M2-3). To the architect to
+  bring to the reviewer to pick (#1585); the builder told, nothing to build before the pick (#1586).
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
-- BRIEF CORE STEP 2, mine: LANDED eb0e333d..dbb4eb93 (V READY TO LAND #1572), pinned. THE PIN MOVE to it:
-  998db0d, 20b00a0, round 1f842a1 on operator-own-pin-core (~/work/mishmeret-operator-core) - mishmeret_commit,
-  the `--core` entry, `"kind": "architect"`, the four briefs cut (28,077 -> 11,132 bytes), two tests. V READY TO
-  LAND #1579, round READY TO LAND #1581. Lands only on the reviewer's word: Board #128. Then: the Board
-  server restarted, the roles told their briefs moved to the core.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
   Remote Login off if unneeded (#1526).
@@ -41,7 +40,6 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- ASKED: Board #128, our own pin move.
 - BUILDER'S ORDER (#1582): the CPU watch by launchd (#124 A, #1538, #1540); the guard gaps by reach (#119 A:
   #1488's four, the dangerous-open rule; #126 A 1: `push --no-verify`); the #item-N links; #100 A's file; the push
   skill's per-project choice (#126 A 2, the architect first, #1583); job slots (#123 A; rebase, case recounted
@@ -50,8 +48,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin, pinned at once. Then step 2 (above).
-   Scratch: b/ (the pin move's brief drafts), copyruns.py and core_red.sh in the scratchpad - kept until the pin move.
+1. First: the start reads; the inbox; every landing since the last pin, pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
