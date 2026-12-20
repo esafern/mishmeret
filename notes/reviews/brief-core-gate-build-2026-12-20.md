@@ -173,3 +173,32 @@ manifest.json widened to the walk (tests/test_shipped_skills.py -k four_parts).
 Neither blocks what has landed: the code is right. Both are tests and rows. They are owed by the builder, and come back
 to me once. Once fixed, LOW 1's three rows are a row of notes/reviews/ESCAPES.md (the drill's step 5): they escaped
 the gate's check, mine included.
+
+## The drill round at 3fc03d0 (#1574)
+
+builder-core-gate-drill at 3fc03d020953ec705dc5e857f8904933603cda98: two commits (36557a1, 3fc03d0) on main eb0e333,
+before step 2 landed. Step 2 landed as c72100c and dbb4eb9, with 988698c's and 9f38777's patch-ids. The copies
+(`<scratchpad>/c7`): `s` and `d`, clones at 3fc03d0; `y`, a clone of main dbb4eb9 with both commits applied
+(`git cherry-pick -n`).
+
+- LOW 1, FIXED. The kept four-parts run in tests/test_setup_project.py now writes `transcripts`, so setup's own check
+  runs, and a project's own brief at the glob's path. It asserts the brief untouched and unnamed in setup's output
+  (c26), and setup's check "its faults" with the core's FAULT line for it (c29, c41).
+- LOW 2, FIXED. c23, c31, c38 and m55 are re-pointed at the gate's lines. c14 is re-pointed too: the gate's round
+  rewrote its line after my run, and the builder's drill found it. brief-core's board_hook.py selection now includes
+  the walk.
+- THE DRILL (`d`, `drill.py --only notes/brief-core/mutations.json notes/miss-rows/mutations.json`, 2 workers): 99
+  rows, RED 99, GREEN 0, apart 0.
+  - c26, c29 and c41 are RED at test_setup_project.py's
+    test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file. That test let them pass at e255a08, and the
+    round adds only these assertions to it.
+  - c2 is RED in its selection, at the walk.
+- THE SUITE on `s`: "457 passed, 13 warnings in 352.59s", rc 0. Main's 463 holds step 2's tests, which this branch
+  predates.
+- ON MAIN, with the round applied (`y`): test_setup_project, test_shipped_skills, test_shipped_core, test_reports and
+  test_mutation_drill, 30 passed.
+- THE LANE CHECK over eb0e333..3fc03d0, with the range's messages and `--because "Board #80 A"`: 4 paths, PASS. The
+  manifest is outside the lane, on the reviewer's word (#80 A, the drill).
+
+READY TO LAND at 3fc03d020953ec705dc5e857f8904933603cda98. Tests and rows only: +20 -9, no code line. Owed, mine:
+LOW 1's row of notes/reviews/ESCAPES.md when this lands.
