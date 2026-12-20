@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V366.** 2026-12-20 - #1588, the own pin move LANDED (64ddb1f9..7b039171, the reviewer's #128 A): as checked.
+  `git patch-id --stable`: d2b4514 = 998db0d (546e52ce), f3c3e08 = 20b00a0 (1a469f30), 7b03917 = 1f842a1
+  (2e559cc3); 7b03917 is an ancestor of main ffc4c46 (rc 0); the live pin dbb4eb9, `.claude/briefs/` its six links.
+  The new brief, core.md and verifier.md read; the worktree moved onto ffc4c46. State items 00 and 0a done (0a's
+  R64 parts with it). The result to mishmeret-operator (#1592). #1588 done.
+
 - **V365.** 2026-12-20 - #1580, the own pin move's round at 1f842a1 (one commit on 20b00a0): READY TO LAND (#1581,
   typed, to the operator; the review's round section, main 1164cf3). On clones: LOW 1's test RED for p7 (the entry
   out), p8 (no matcher), p9 (--brief for --core); NOTE 2's stand-in run as worded, no FAULT, rc 0; the frozen gate
