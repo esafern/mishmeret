@@ -40,6 +40,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Round 0db9b6a on operator-brief-core: NIT 1, the state_limit note, #1530's line; the two-kind case 9,279.
   #1530, #1533, #1536 done.
 - Open, not mine: the push-and-pin skill's line for #1530 (the builder's code); NOTE 2's heads with no colon.
+- #123 answered A (the watch rang it, 17:23): job slots after #100 A's file, before the action journal. The builder
+  told #1539 (the order, the rebase, the case counted again).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
