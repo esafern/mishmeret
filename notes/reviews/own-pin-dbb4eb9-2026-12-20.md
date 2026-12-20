@@ -130,3 +130,25 @@ not mine; this is noted for the landing role.
 After the landing, the main clone's `.claude/briefs/` appears at the watch's next pass, or at any start through
 agents.sh, before the role reads its START READS (case step 1). A compaction gets the core from the pin's own folder
 either way (start_reading_report.py CORE_DIR).
+
+## The round at 1f842a1 (#1580)
+
+operator-own-pin-core at 1f842a12b97cf46068ef803fa1569eec53086390, one commit on 20b00a0. The copies are in
+`<scratch>/c9/`: `g`, `s` and `mu`, clones at 1f842a1.
+
+- LOW 1, FIXED. test_own_project.py's test_the_projects_own_compaction_hands_back_the_brief_and_the_core asserts that
+  our SessionStart entries are exactly the plain board_hook entry, then matcher compact with `--core`. By mutate.py
+  over that test, each of these is RED at its assertion: p7 (the `--core` entry taken out), p8 (its matcher dropped,
+  so it runs at every start) and p9 (`--brief` in place of `--core`).
+- NOTE 2, FIXED. The operator's brief, MISHMERET'S OWN PIN, now names the stand-in for step 8: the new pin's
+  `start_reading_report.py --check --pin-core`, with MISHMERET_CONFIG set to the worktree's config. Run as that line
+  words it, on `s` with no links made yet (the worktree's state at a pin move), dbb4eb9's check counts four briefs,
+  no FAULT, rc 0.
+- NOTE 1 and NIT 1: left, as the operator says, each brief's WHERE naming its worktree. Neither was asked as a change.
+- THE GATE, frozen form (`land.py gate --tree <scratch>/c9/g`): "465 passed, 13 warnings", exit 0. That is 20b00a0's
+  464 plus the round's test.
+- THE LANE CHECK, mishmeret-operator over dbb4eb9..1f842a1, with the range's messages: 8 paths, PASS.
+- The operator's brief is 4,280 bytes (`wc -c`), and the check run above finds no fault in it.
+
+READY TO LAND at 1f842a12b97cf46068ef803fa1569eec53086390. The round adds a test and two brief lines, no code. The
+operator says it lands only on the reviewer's word (#1580).
