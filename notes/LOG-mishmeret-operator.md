@@ -129,6 +129,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   refuses --no-verify; ships with part 1 or after; one pre-push file per repository (Mishmeret's hook owns it, runs
   the project's check) - settled in P's plan, first of the guard gaps. It closes M2-3 and L2 S3 too. Copy to the
   builder from the architect. Girsa's part forwarded (#8164). Done.
+- #1593 the architect: the audit on main (5427bf5, 3c58f36; M1's report byte for byte, its own check at ffc4c46
+  first); M2's probes again on this Mac: every finding stands; M2-1 reaches further (a shell line can write
+  disableAllHooks into the main clone's untracked settings.local.json). To the reviewer: Board #130 (Must), #131
+  (Should, Nice). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

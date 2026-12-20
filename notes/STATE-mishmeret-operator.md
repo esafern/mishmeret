@@ -13,8 +13,9 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   `board.py facts`.
 - THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71; O18's landings since are unpushed.
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
-  audit/round-2026-12-20 branches are its reports. Three Must guard holes (M2-1 to M2-3). To the architect to
-  bring to the reviewer to pick (#1585); the builder told, nothing to build before the pick (#1586).
+  audit/round-2026-12-20 branches are its reports. On main as notes/design/audit-2026-12-20.md (the architect,
+  #1593; every finding stands at today's main). With the reviewer: Board #130 (the three Must), #131 (Should,
+  Nice); the architect tells me and the builder the pick. The branches stay on origin, unmerged: the reviewer's.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
