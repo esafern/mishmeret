@@ -84,3 +84,23 @@ plist block, followed as the script's other three are); a home-as-`~` helper (NI
 
 Probes and outputs: `<scratchpad>/bld/` (case-plist.sh, refused.py, mut-mine.json, the drill's
 2026-12-21-c7d3dbc.json); kept in keep's c10/.
+
+## The round at 7307458 (#1609)
+
+builder-cpu-watch-round at 73074589697ecd0ea9c1a57376e54b2466f2a4d7, one commit on main 7091385 (the build landed
+ed2564f..8f6dedf, V371). Verdict: READY TO LAND, no finding.
+
+- NOTE 1, fixed: test_another_project_refusing_the_watch_is_said_and_the_rest_are_sent lists Cproj (accepting
+  nobody) before Bproj; it reads the job's line, rc 0, every local notice, Bproj's copy and the state. Its row c12 -
+  my m1 - is RED there, its E line the job's own `ValueError: Cproj does not take messages from Example/cpu-watch`.
+- NIT 1, fixed: the check reads "Step 1", the morning run's own first words (agents-morning.sh:569 at c7d3dbc). s2 is
+  RED at the rc assertion before it, as before.
+- NIT 3, fixed: `from setup_project import tilde`, the copy gone; c9 re-pointed and RED. setup_project's import runs
+  only constants and two imports (link_skills, pi_start) that run only constants; the job runs under the plist's
+  environment with it (case-plist.sh at 7307458: two readings kept 53 s apart, a hand run 9 s later not kept, rc 0
+  each).
+- NIT 2, kept as built, its reason in the plan's "## The build": the code ships to every project, ~/work/CLAUDE.md is
+  one machine's file. Taken.
+- Runs on clones at 7307458: the frozen gate 471 passed (the builder ran three files); the drill, `--only
+  notes/cpu-job/mutations.json`, "rows 24: RED 24, GREEN 0, apart 0"; the lane check over 7091385..7307458 as
+  mishmeret-builder, 4 paths, PASS (no roster in the clone). Net code lines: cpu_watch.py +2 -6.
