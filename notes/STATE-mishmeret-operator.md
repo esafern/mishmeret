@@ -69,6 +69,6 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
 5. THE CPU (#431): CPU idle (top's 2nd sample), not the load average; idle < 15% twice a minute apart = LOW
    RESOURCE MODE to the roles and girsa-operator; off at > 30%.
-   - LOW RESOURCE MODE: OFF since 12-16 (#932).
+   - LOW RESOURCE MODE: OFF since 2026-12-20 18:36 (on 18:28-18:30 and 18:32-18:36; #1559-#1570).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
-     2026-12-20 18:06:41 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
+     2026-12-20 18:39:39 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).

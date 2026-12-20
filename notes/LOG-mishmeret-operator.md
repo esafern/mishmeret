@@ -72,6 +72,23 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told #8031 (no change for its roles until a core ships). Step 2 rebased onto it: one conflict, test_board.py's
   hook run - the builder's side taken (a project with no Board gets the gate's line), its docstring corrected; now
   988698c, 9f38777. #1554 done.
+- Step 2's round to the verifier #1556 (9f38777; suite 463 passed; MEDIUM 1's case to run again). #1558 V copy:
+  the gate's round (builder-core-gate-round, 047b31b) READY TO LAND - its LOW 1, NIT 1. Pin it at its landing. Done.
+- LOW RESOURCE MODE ON (18:28): the watch woke at 12.92% (18:25:58), 9.57% (18:26:59); read again 8.57%, 4.32%,
+  14.43% to 18:28:01. The load: two mutant pytest runs in mishmeret-verifier's scratchpad (c6/drill2) and a test's
+  drill workers, the verifier's night script, Girsa's chromium. To the builder #1559, verifier #1560, architect
+  #1561, Girsa #8038. The watch's `off` run started.
+- LOW RESOURCE MODE OFF (18:30): 45.71% at 18:29:55, then 41.31%, 55.6%. #1562-#1564, Girsa #8041. On under two
+  minutes - the builder's landing gate and the verifier's drill together. The `on` watch again from 18:31:10.
+- LOW RESOURCE MODE ON again (18:32): 2.98% (18:31:13), 0.74% (18:32:14), 3.34%, 22.58%. The load:
+  girsa-demo-operator's `cp -cR probe-0r1 probe-0r1-out` in ~/work/girsa-web-demo/2026-12-20a, with fseventsd,
+  Spotlight and Finder following the copy. #1565-#1567, Girsa #8049. The off rule (one reading over 30%) flapped:
+  off 18:30, on 18:32 - for the reviewer. The `off` watch started.
+- LOW RESOURCE MODE OFF (18:36): 37.56% at 18:34:39; then 27.12%, 25.54%, 34.94% - between the marks, so off by the
+  rule as written. #1568-#1570, Girsa #8052. The `on` watch again from 18:36:25.
+- The watch woke again: 0.37% (18:37:29), 10.68% (18:38:29); read again 32.14%, 32.88% - over 30% at once, so no
+  mode called (as at 17:49, 18:06). The load: another session's scratchpad (vzv-pin), the verifier's mutants
+  (c6/mutg), Time Machine's backupd. Five wakes in 80 minutes. The `on` watch again from 18:39:39.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
