@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V361.** 2026-12-20 - #1550, the builder's revision line (067fa36: LOW 1-2, NOTE 2, NIT 1 taken; NOTE 1 left),
+  done; then #1551, the gate's build at ac650f1 (code 9efbcd7; builder-core-gate on main db93f02): READY TO LAND
+  (#1552, typed, to the builder; copy #1553 operator; notes/reviews/brief-core-gate-build-2026-12-20.md, main
+  42cb706). On clones: the suite 457 passed; the lane check PASS (12 paths); the builder's seven rows RED, each at its
+  reader; two of mine RED (the report on --pin-core at test_setup_project.py:364; taken() every skill). The case: no
+  core from any reader in setup's guard-alone project, the hook's line with start_reads lacking too; Mishmeret's and
+  Girsa's configs still get the core whole (6,973), Norm's the line. LOW 1 (not blocking): a brief naming the core in
+  a gated project reads "not linked yet" (_shipped(None, ...)). NIT 1: push-and-pin step 8's "faults nothing". Probes
+  kept in keep's c4/. #1551 done.
+
 - **V360.** 2026-12-20 - #1546, the brief core's gate's plan, notes/PLAN-CORE-GATE.md at b3f99d9 (builder-core-gate,
   one commit on main db93f02; the architect's ded9a6f, on my MEDIUM 1 of #1533): READY ONCE REVISED (#1547, typed,
   to the builder; copies #1548 operator, #1549 architect; notes/reviews/brief-core-gate-plan-2026-12-20.md, main
