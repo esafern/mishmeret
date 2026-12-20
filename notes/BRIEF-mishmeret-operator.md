@@ -11,8 +11,11 @@ Every start: the files on that line, in full; `ListAgents` (your own name is the
 status --short`, its branch, and `git -C ~/work/mishmeret rev-list --count origin/main..main` (said "not fetched"
 unless fetched in that turn); your inbox and corner on this project's Board (port 8451): `python3
 .claude/board/board.py inbox --role mishmeret-operator`, then `status --role mishmeret-operator --state working --now
-"..."`. Your log, `notes/LOG-mishmeret-operator.md`, is read on demand, by item. YOUR CORNER moves with your work: set
-it again at a landing, a verdict, a piece begun or finished, a message that hands work over, and a wait begun
+"..."`; then start the CPU check loop (#431; the reviewer, 2026-12-20: it dies at every finish), `bash
+notes/cpu-watch/cpu_watch.sh on` run in the background in this session - it exits on two readings of `top`'s second
+sample under 15% idle a minute apart (`off`: at one over 30%) - and write its start time in your state. Your log,
+`notes/LOG-mishmeret-operator.md`, is read on demand, by item. YOUR CORNER moves with your work: set it again at a
+landing, a verdict, a piece begun or finished, a message that hands work over, and a wait begun
 (`--state waiting-agent --waiting-for ROLE --waiting-on N`, N the message the wait is on, or `waiting-reviewer`);
 land.py, `send`, `done` and `wait` show it when it is old. A wait on a second session's work names it, `--waiting-for
 ROLE-N`; its finish tells that wait alone.
@@ -76,4 +79,6 @@ NOT YOURS: Mishmeret's code (mishmeret-builder's), its checks (mishmeret-verifie
 
 YOUR STATE, `notes/STATE-mishmeret-operator.md` (6,000 bytes at most): what is landed, pinned and pushed, what waits on
 the reviewer, how to resume - each by commit, no history; rewritten in place when it changes and at the end of a
-session, which ends with the line `The session is ready to clear and exit.`
+session, which ends with the line `The session is ready to clear and exit.` A commit that only records the state or the
+log goes out with the next push the reviewer allows, and is never asked for as a push of its own: recording that push
+would make one more commit to push (norm-operator's note, #1530).

@@ -12,9 +12,10 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - THE PUSH: the reviewer's "push" (O18): scanned and pushed through f843f71. origin's two audit/round-2026-12-20
   branches are no role's: the reviewer's to judge.
 - SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
-- BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): eeb54c1 on operator-brief-core
-  (~/work/mishmeret-operator-core) - the core, four kinds, the size test, four step 1 tests fixed (the reviewer's
-  "I fix them") - with the verifier, #1531. On READY TO LAND: land it, pin it, then THE PIN MOVE, a new worktree
+- BRIEF CORE STEP 2, mine (notes/design/brief-core-plan-2026-12-18.md): eeb54c1 + round 0db9b6a on
+  operator-brief-core (~/work/mishmeret-operator-core). V NOT YET #1533 (MEDIUM 1); its fix is the builder's gate
+  (#1536), turn asked Board #125. After the gate lands: rebase, back to the verifier once (#1533's round). On
+  READY TO LAND: land it, pin it, then THE PIN MOVE, a new worktree
   from main: mishmeret_commit to it; settings.json's `--core` entry (setup_project.py's text: matcher compact,
   timeout 10); `"kind": "architect"`; the four briefs from the scratchpad's b/ (lost? write them again: particulars
   only, START READS naming .claude/briefs/core.md, the kind's, LESSONS.md); a test that our briefs have no
@@ -23,11 +24,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
   reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
   Remote Login off if unneeded (#1526).
-- #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486, copy
-  #1487); its turn in BUILDER'S ORDER below (the builder's worktree was on builder-foreign-local at 22:18 - read
-  its corner). After it lands, our private foreign names move there in the
-  pin move that brings it; Norm's operator told then (by clipboard). No reviewer item open.
-- No 30-minute waits on my own items; the watch rings their answers.
+- #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
+  after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
 - Every code landing pinned by its full sha; notes-only heads are not; a prune keeps every pin a config names
@@ -47,6 +45,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
+- ASKED, MY ITEMS: #123 job slots' turn; #124 the CPU watch by launchd (the builder's #1538); #125 the core's gate.
 - BUILDER'S ORDER: the guard gaps by reach (#119 A: #1488's four and the dangerous-open rule, #1523); the #item-N
   links (#1523, the turn mine to set by the reviewer); #100 A's local file; the action journal; rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
@@ -67,6 +66,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
    Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
-5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average;
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   12-16 (#932).
+5. THE CPU (the reviewer, #431): CPU idle (top's 2nd sample), not the load average; idle < 15% twice a minute
+   apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%.
+   - LOW RESOURCE MODE: OFF since 12-16 (#932).
+   - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
+     2026-12-20 17:17:45 (O18; none ran 12-16 to then). Started again at every start (my brief).

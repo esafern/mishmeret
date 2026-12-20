@@ -25,6 +25,21 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   eeb54c1's landing.
 - Not mine, seen: board.py's miss list already reads the core's heads (config.core_parts, #1400), so the heads that
   leave the briefs stay keys.
+- The reviewer's five points (pasted, 17:17). (1) THE CPU WATCH had not run since 12-16 (#925/#932): every finish
+  stops it, and O15-O17 never started it again - my miss. Started 17:17:45, notes/cpu-watch/cpu_watch.sh (`on`:
+  exits at two readings under 15% in a row; `off`: at one over 30%); idle 81.86% at 17:17:54. (2) My brief's every
+  start now starts it; the builder asked for a launchd plan (#1538), its turn asked of the reviewer, Board #124 (A
+  first). (3) The state's CPU line split: the mode, and the watch with its start. (4) Job slots (builder-job-slots,
+  734ac70, READY ONCE REVISED #917, lacks 870ea23, not pushed): Board #123, A after #100 A's file, its case counted
+  again first. (5) Step 2 had already begun before the paste (eeb54c1, above).
+- #1533 V NOT YET on eeb54c1: MEDIUM 1, a guard-alone project would be handed a core for a Board and land.py it lacks;
+  NOTE 1 headroom 61; NOTE 2 four heads are no --rule keys (no colon); NIT 1. The drill 59 + 58 rows all RED; c3 RED
+  at test_board.py:3451. #1536 the architect: a gate in config.py read by all four readers (link_skills.NEEDS'
+  rule), the builder's, landing before step 2. Board #125, its turn (A first). #1530 (norm-operator via
+  girsa-operator): a state-only commit is never asked as a push of its own - in my brief now, and in operator.md.
+  Round 0db9b6a on operator-brief-core: NIT 1, the state_limit note, #1530's line; the two-kind case 9,279.
+  #1530, #1533, #1536 done.
+- Open, not mine: the push-and-pin skill's line for #1530 (the builder's code); NOTE 2's heads with no colon.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
