@@ -29,6 +29,13 @@ A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
       was wrong (core.md:21); the condition kept for operator.md:21-22. LOW 2: condition 5 named too few docs.
     * **[17:40]** WRITTEN: the answer's "Since" section, the notebook's entry, and the standing view A FLAG RUNS ITS
       MODULE'S IMPORTS extended. Nothing sent: no action was asked, and my position changes nothing in the plan.
+      Landed e9b2dbd. #1549 done.
+    * **[18:29-18:36]** mishmeret-operator's LOW RESOURCE MODE notices: on #1561 (18:28:43), off #1564 (18:31:09), on
+      #1567 (18:33:35), off #1570 (18:36:24). No job of mine ran; each marked done.
+    * **[20:37]** The reviewer's /finish-and-exit. Read for the state, not checked: the gate landed (b09be4d, its
+      round; drill round 7e83836, b443f8a), step 2 landed (c72100c, dbb4eb9), and Mishmeret's own pin move to dbb4eb9
+      (998db0d, round 1f842a1) is READY TO LAND, waiting on the reviewer's Board #128. It cuts this role's brief to its
+      particulars and adds `"kind": "architect"`. Inbox 0; no scratch in /tmp; nothing running.
 
 A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[17:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1478"), in the
