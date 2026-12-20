@@ -188,6 +188,11 @@ At start read section 1 alone; the rest by section, on demand.
   Look for what the thing itself runs for every front end: git's pre-push hook, as the ref hook does for refs; the
   user-immutable flag for a file. On 12-11 I named an unguarded session's push a cost and stopped there; pre-push
   stops every spelling of it (a12-gaps-2026-12-11.md Q1, guard-reach-2026-12-19.md).
+- A SHIPPED TEXT GOES ONLY WHERE WHAT IT NAMES IS. A shipped text that tells a role to run a tool (a skill, the brief
+  core) is linked, handed back, demanded by a check and written into a template only where the config has the parts
+  that tool needs, by one definition every reader calls. I gave the skills that rule on 12-03 and, for the core, took
+  their linking rule without it; then named the guard-alone project as one the core must reach. At eeb54c1 the linker,
+  the hook and the check each handed or demanded the core there (brief-core-guard-alone-2026-12-20.md).
 
 ## 2. Questions and answers
 
@@ -631,6 +636,13 @@ At start read section 1 alone; the rest by section, on demand.
   untracked file any shell writes) is #1489's item 2. Conditions: 1. found by the repository (main clone), never
   beside the copy read - the shim sets its own tree's config, so a session or land.py in a worktree reads none; 2.
   config.py refuses an entry resolving to the project's own repository, committed or local, one function.
+- notes/design/brief-core-guard-alone-2026-12-20.md - not asked yet; mishmeret-verifier's copy #1535 of its NOT YET
+  #1533 on step 2's text (eeb54c1), MEDIUM 1: a project that took the guard alone is handed a core written for the
+  Board and land.py. Which fix, (a) setup writes no template or entry, or (b) the core's text says which rules need
+  the parts: (a), at every reader - measured on a scratch project, the linker links the core and the check faults the
+  project's own brief (rc 1) besides setup and the hook. Conditions 1-5: one definition in config.py (board,
+  landing, sessions, start_reads), read by link_briefs, core_parts, report and brief_parts; a test over each part
+  left out; the text unchanged; the gate before step 2 lands. The miss is mine (design item 2; step 1 condition 1).
 
 ## 3. The reviewer's decisions on its advice
 

@@ -3,6 +3,22 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
+    * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session
+      row 16:17:48), in the main clone. #1535 (16:17:28): a copy of the verifier's NOT YET #1533 on the brief core's
+      step 2 text at eeb54c1, MEDIUM 1 - a project that took the guard alone gets a core written for the Board and
+      land.py; the choice of fix a design question on my design's item 5; no action asked unless the operator asks.
+    * MEASURED on /tmp/arch-ga (eeb54c1's archive as the pin; a project written by main's setup_project.py with
+      `--commit eeb54c1 --sessions --write`, its builder's brief replaced by one not naming the core): the linker
+      links core.md and the four kinds (and only three of five skills); `start_reading_report.py --check`, and with
+      `--pin-core`, rc 1 "FAULT ga-builder: its START READS line does not name the shared core"; `board_hook.py
+      --core` for ga-operator 7,008 characters, the core and operator.md whole.
+    * **[16:26]** WRITTEN, ahead of a request: notes/design/brief-core-guard-alone-2026-12-20.md - (a), at every
+      reader by one definition in config.py (board, landing, sessions, start_reads); (b) is a per-form branch in
+      prose and fixes no reader. Conditions 1-5. The miss is mine: link_skills.NEEDS already gates the skills by
+      parts (my 12-03 condition 2); my design's item 2 took the skills' link rule without it, and my step 1
+      condition 1 named the guard-alone project as one the core must reach. A standing view added.
+
 A34. **[2026-12-19, on call: #1478 (mishmeret-operator)]**
     * **[17:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1478"), in the
       main clone. #1478: Mishmeret's own pin moved f7c1d49 -> e31e0af (#110 A), main at d82957e; nothing owed to me;
