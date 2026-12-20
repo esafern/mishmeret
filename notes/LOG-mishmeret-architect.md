@@ -32,6 +32,8 @@ A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
       2.1.353; its binary holds onFailure and disableAllHooks (strings, not run). pi_guard.ts:56-58 fails closed.
     * WRITTEN AND LANDED 5427bf5: notes/design/audit-2026-12-20.md (my check, then the round's text byte for byte).
       ASKED Board #130 (the three Must; A recommended: first among the guard gaps) and #131 (the Should and Nice; A).
+    * Landed 3c58f36. SENT #1593 to mishmeret-operator (the answer: the file, the check, #130 and #131). #1585 done.
+      Corner: waiting on the reviewer.
 
 A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
     * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session
