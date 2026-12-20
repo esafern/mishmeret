@@ -33,13 +33,13 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1582, #1595): the CPU watch by launchd (#1538; interview #127 A, #129 B, #132
-   asked); M2-2 (onFailure block, setup writes and checks it); P with M2-3 (`git-<verb>`, subtree push/split)
-   and --no-verify (#126 A 1), P's plan taking push-word-2026-12-20.md's condition 6 (P measured, scratchpad
-   pp/P-NOTES.txt; the prototype wants the reviewer's run, #1545); M2-1 with M and F; O; R; then #131 A's
-   Should (M2-5, M2-6+S2, M2-4, M2-7, M1-1, M1-2; notes/design/audit-2026-12-20.md); the #item-N links;
-   #100 A's file; #126 A 2 (the push skill, architect's conditions); job slots (#123 A); the action
-   journal's PLAN (#445); rule reach 4. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's
+0. The reviewer's order (#1596, #1599): the CPU watch (#1538; PLAN-CPU-WATCH.md 19a9afe, #134 A OK, at the
+   verifier #1600); M2-2 (onFailure block, setup writes and checks it); P with M2-3 (`git-<verb>`, subtree
+   push/split) and --no-verify (#126 A 1), P's plan taking push-word-2026-12-20.md's condition 6 (P measured,
+   scratch pp/P-NOTES.txt; its prototype wants the reviewer, #1545); M2-1 with M and F; O; R; then #131 A's
+   Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
+   #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
+   rule reach 4. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's
    initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
