@@ -67,8 +67,8 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
    Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
-5. THE CPU (the reviewer, #431): CPU idle (top's 2nd sample), not the load average; idle < 15% twice a minute
-   apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%.
+5. THE CPU (#431): CPU idle (top's 2nd sample), not the load average; idle < 15% twice a minute apart = LOW
+   RESOURCE MODE to the roles and girsa-operator; off at > 30%.
    - LOW RESOURCE MODE: OFF since 12-16 (#932).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
-     2026-12-20 17:17:45 (O18; none ran 12-16 to then). Started again at every start (my brief).
+     2026-12-20 17:49:29 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).

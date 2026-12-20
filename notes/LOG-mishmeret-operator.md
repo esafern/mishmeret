@@ -59,6 +59,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   cases alone on their word, or a scratch-repository exception (the architect's). #1543 done.
 - #1544 the builder: #1543 no hurry (guard piece P third); it builds the core's gate. #1548 V copy: the gate's plan
   (notes/PLAN-CORE-GATE.md, b3f99d9) READY ONCE REVISED (LOW 1-2, the builder's). Both done.
+- THE CPU WATCH woke: idle 14.54% at 17:48:09, 6.24% at 17:49:10. Read again: 34.17% (17:49:15), 37.29% (17:49:18),
+  over 30%, so no low mode called (as on 12-15, line 591 then). The load: Girsa's - a dump_served script in a
+  girsa-copies scratch tree, girsa-builder's review_server.py with headless chromium (a browser test), and
+  Spotlight's indexer. The watch started again 17:49:29, from notes/cpu-watch/.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
