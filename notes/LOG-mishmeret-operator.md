@@ -89,6 +89,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The watch woke again: 0.37% (18:37:29), 10.68% (18:38:29); read again 32.14%, 32.88% - over 30% at once, so no
   mode called (as at 17:49, 18:06). The load: another session's scratchpad (vzv-pin), the verifier's mutants
   (c6/mutg), Time Machine's backupd. Five wakes in 80 minutes. The `on` watch again from 18:39:39.
+- #1571 the builder LANDED the gate's round 58516455..b09be4d1 (V #1557; 457/457): pinned b09be4d...; Girsa told
+  #8053. It touches tests/test_shipped_skills.py alone, not my step 2's files; step 2's landing rebases. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
