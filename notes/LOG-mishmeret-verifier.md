@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V362.** 2026-12-20 - #1555, the gate's round at 047b31b (LOW 1, NIT 1 of #1552): READY TO LAND (#1557; copy #1558;
+  the build review's round section, main 5851645). The gate landed as 62fce4a (9efbcd7's patch-id) and e255a08. On
+  clones: the round's row RED at its assertion; my probe now faults the unlinked entries; the suite 457 passed. My
+  slip: I changed a scratch probe with `sed -i`, not the Edit tool. Then #1556, step 2 rebased onto the gate at
+  9f38777: READY TO LAND (#1572, typed, to the operator; notes/reviews/brief-core-text-2026-12-20.md, main c4e67b7).
+  The briefs and two test files have eeb54c1's patch-ids, 9f38777 has 0db9b6a's; the suite 463 passed; MEDIUM 1's
+  case fixed; Mishmeret's and Girsa's roles get the core whole, Norm the line; headroom 100. The drill's rows on the
+  gate's code: c26, c29, c41 GREEN, c23, c31, c38, m55 apart, c2 only by the whole suite - the same at e255a08, all
+  RED at eeb54c1: LOW 1-2 on the landed gate to the builder (#1573). My miss at #1552 (the stored rows not re-run):
+  a miss row, rule none. The drill's whole-suite baseline failed under load (#1560); the suite passed it. #1560,
+  #1563, #1566, #1569 (low resource mode on and off) done. Probes kept in keep's c5/ and c6/.
+
 - **V361.** 2026-12-20 - #1550, the builder's revision line (067fa36: LOW 1-2, NOTE 2, NIT 1 taken; NOTE 1 left),
   done; then #1551, the gate's build at ac650f1 (code 9efbcd7; builder-core-gate on main db93f02): READY TO LAND
   (#1552, typed, to the builder; copy #1553 operator; notes/reviews/brief-core-gate-build-2026-12-20.md, main
