@@ -1071,5 +1071,18 @@
    "mishmeret/statusline.py": ["tests/test_board.py", "-k", "finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner"]
   },
   "how": "recorded: notes/PLAN-SESSION-REQUESTS.md's run (-- tests/test_board.py -q -x -k \"finish_records_the_session or rows_carry_its_name or board_sessions_lists or its_own_corner_and_its_finish or told_to_the_operator or sits_in_its_roles_corner\")"
+ },
+ {
+  "file": "notes/cpu-job/mutations.json",
+  "default": "mishmeret/cpu_watch.py",
+  "selection": {
+   "mishmeret/cpu_watch.py": ["tests/test_cpu_watch.py"],
+   "mishmeret/config.py": ["tests/test_cpu_watch.py"],
+   "mishmeret/agents-morning.sh": ["tests/test_cpu_watch.py"],
+   "mishmeret/agents.sh": ["tests/test_cpu_watch.py"],
+   "mishmeret/board.py": ["tests/test_cpu_watch.py", "tests/test_board.py", "-k", "cpu_watch"],
+   "mishmeret/role_usage.py": ["tests/test_board.py", "-k", "cpu_watch_notice"]
+  },
+  "how": "recorded: notes/PLAN-CPU-WATCH.md's run (-- tests/test_cpu_watch.py tests/test_board.py::test_a_cpu_watch_notice_rings_a_running_role_but_never_starts_one_nor_holds_one_up -q -x)"
  }
 ]
