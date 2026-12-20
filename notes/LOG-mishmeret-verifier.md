@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V374.** 2026-12-21 - #1614, the operator's PIN MOVED: the landing's patch-id was already checked (V372); the
+  result sent (#1616). Its LOW for the builder: `bash agents.sh --cpu-watch --status`, which the docs and the
+  install's closing line name, is refused in a session by [wezterm-live] (read at role_guard.py:3090, :3097 at
+  8f6dedf; not run, a refusal is kept on the live Board). An escape of my build check and the plan's review: my case
+  scripts ran it inside script files only. Its ESCAPES.md row is owed when its fix lands. My slip: #1616 cited
+  ":3089-3100", not printed by a command (R9; miss row filed). #1614 done.
+
 - **V373.** 2026-12-21 - #1609, the CPU watch's round at 7307458 (one commit on main 7091385): READY TO LAND, no
   finding (#1612, typed, to the builder; the build review's round section, main e1fe166). NOTE 1's test with c12
   (my m1) RED; NIT 1 "Step 1"; NIT 3 setup_project.tilde, its import read, the job run under the plist's environment;
