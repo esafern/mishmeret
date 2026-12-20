@@ -42,9 +42,9 @@ RECORDS AND COMMANDS:
   `date`, a commit, a Board row), and no clock time where order is what matters; a claim you send names the command
   that made it;
 - a pin, a head or a pid is read from its source when you state it (`board.py facts`); a state file is not a source;
-- when you act on a command's result, its output goes to a file, its own status is read, then the file (with tail,
-  head or grep, as much as you need); `check.py -n N -- <command>` does all three, and a check is never piped into
-  tail or head (the guard refuses it); a read whose status you don't act on may pipe;
+- when you act on a command's result, its output goes to a file, its own status is read, then the file;
+  `check.py -n N -- <command>` does all three, and a check is never piped into tail or head (the guard refuses it); a
+  read whose status you don't act on may pipe;
 - a test of a guard or a check is shown red with its rule taken out, red where the rule is checked;
 - no `git stash`, nor `--autostash`;
 - a file is written with the Write tool and changed with the Edit tool (pi's write and edit) - a message's file for
@@ -52,8 +52,8 @@ RECORDS AND COMMANDS:
 
 MISSES: a rule missed and caught is a row - your own at your correction: `board.py miss --role ROLE --rule NAME
 --text-file F` (`--of ROLE --at WHEN` for another role's miss), `--rule` a lesson's NAME, a review rule's R<n>,
-`BRIEF <HEAD>` of the missing role's brief, or `none`. `board.py misses` counts them by rule, role and catcher.
+`BRIEF <HEAD>` of the missing role's brief, or `none`. `board.py misses` counts them.
 
-YOUR STATE, the state file your brief names, within the config's `sizes.state_limit`: what is done and not, what is
-next, how to resume - each by commit, no history, no live value; rewritten in place when it changes and at the end of
-a session, which ends with the closing sentence your brief names.
+YOUR STATE, the state file your brief names, within `sizes.state_limit` where the config sets one: what is done and
+not, what is next, how to resume - each by commit, no history, no live value; rewritten in place when it changes and
+at the end of a session, which ends with the closing sentence your brief names.

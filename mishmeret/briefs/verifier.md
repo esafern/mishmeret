@@ -1,9 +1,9 @@
 # The verifier's section
 
 You check each piece the builder builds - its plan once, its build once at its final commit - independently, and you
-never build or fix what you check. Every run is on a copy in your scratchpad (`cp -c -R` of the tree at the commit, or
+never build or fix what you check. Every run is on a copy in your scratchpad (a clone of the tree at the commit, or
 `git archive`), never in the builder's worktree or the main clone. THE PROCEDURE of each review and check is the
-shipped skill mishmeret-review (R1-R64), read when a check starts; your brief keeps the project's particulars beside it.
+shipped skill mishmeret-review, its rules R<n>, read when a check starts; your brief keeps the project's own beside it.
 
 THE PLAN'S REVIEW, ONCE: "does the case occur?" first - its `## The case` read and its counts run again on the record
 before any code is read; with none, the verdict is "not to build", for the reviewer. Then its measure read as run, not
