@@ -248,6 +248,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * READY TO LAND #1557 for the round (the verifier's suite 457); LANDED 58516455..b09be4d1 (457 against main's
       457), started before LOW RESOURCE MODE (#1559, on 18:28-18:30; again #1565-#1568); SENT the operator #1571.
       Next: the CPU watch's plan, its interview's first question Board #127 open.
+    * mishmeret-verifier's #1573, at step 2's round: the drill's step 1 rows at e255a08, RED 92, GREEN 3 (c26, c29,
+      c41: setup's decisions, their assertions gone with the guard-alone runs), apart 4 (c23, c31, c38, m55). Fixed
+      36557a1 (the kept four-parts run pins the three; the four re-pointed; board_hook's selection widened to the
+      walk, --because "Board #80 A"). My drill run on it (1 worker): 99 rows, RED 98, apart 1 - c14, its line
+      rewritten by my own round 047b31b; re-pointed 3fc03d0, RED alone. SENT #1574; READY TO LAND #1575 (its drill:
+      RED 99); LANDED e9055f8d..b443f8a5 (463 against 463); SENT the operator #1578. LESSON: a change to a line a
+      drill row names re-points the row in the same commit - my round missed c14, the gate missed four.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

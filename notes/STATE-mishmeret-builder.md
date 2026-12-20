@@ -17,8 +17,8 @@
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's.
-- The core's gate (#125 A), LANDED 37f82456..e255a086 (#1552), its round 58516455..b09be4d1 (#1557); operator
-  told #1554, #1571.
+- The core's gate (#125 A), LANDED 37f82456..e255a086 (#1552), its rounds 58516455..b09be4d1 (#1557) and
+  e9055f8d..b443f8a5 (#1575, drill rows); operator told #1554, #1571, #1578.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417. Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
