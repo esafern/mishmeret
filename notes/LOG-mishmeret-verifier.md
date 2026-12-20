@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V367.** 2026-12-20 - The finish (/finish-and-exit). This session answered #1531 through #1588 (V359-V366), each
+  done; inbox 0 open; no corner waits on this role (`board.py waiting-for`), so nobody is told by hand. Deleted from
+  keep: bc/ (the brief core's probes; the own pin move landed, V366), tw/ (rule reach 1b's; landed, V345),
+  commit_v329.txt, finish-2026-12-18.txt, msg_finished_builder.txt (sent and committed on 12-18). The session's
+  scratchpad (clones, message files, c3-config.py) is disposable; c2/-c9/'s probes are in keep. No process runs.
+
 - **V366.** 2026-12-20 - #1588, the own pin move LANDED (64ddb1f9..7b039171, the reviewer's #128 A): as checked.
   `git patch-id --stable`: d2b4514 = 998db0d (546e52ce), f3c3e08 = 20b00a0 (1a469f30), 7b03917 = 1f842a1
   (2e559cc3); 7b03917 is an ancestor of main ffc4c46 (rc 0); the live pin dbb4eb9, `.claude/briefs/` its six links.

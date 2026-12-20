@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V366 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V367 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -37,17 +37,18 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V357 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V367 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
-- Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's and bc's
-  paths name the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
-  rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's, the brief core's,
-  and their fixture gonly2/; the own pin move they waited on landed, V366, so they may go).
+- Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
+  the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
+  rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
+- Deleted at the finish of 12-20 (V367): bc/ (the brief core's probes; the own pin move landed), tw/ (rule reach
+  1b's; landed, V345), and three message files of 12-18 (sent and committed).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c9/ (V360-V366: the cases, the
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c9/ (V360-V365: the cases, the
   rows, the drill results). The session's scratchpad (its clones; ga/ rebuilt by setup) is disposable.
 
 ## How to resume
