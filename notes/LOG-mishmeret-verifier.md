@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V363.** 2026-12-20 - #1574, the landed gate's drill round at 3fc03d0 (36557a1, 3fc03d0 on main eb0e333): READY TO
+  LAND (#1575, typed, to the builder; copy #1576 operator; the gate's build review, main 0a5a348). Step 2 landed as
+  c72100c and dbb4eb9 (the patch-ids I checked). On clones: brief-core and miss-rows rows 99 RED (c26, c29, c41 at
+  the setup test the round added to; c2 in its widened selection); the suite 457 passed; the round on main dbb4eb9,
+  the touched files 30 passed; the lane check PASS on #80 A. Owed, mine: ESCAPES.md's row for LOW 1 when it lands. My
+  slip, caught before sending: the draft named the landing commit before land.py printed it (R9). #1574 done.
+
 - **V362.** 2026-12-20 - #1555, the gate's round at 047b31b (LOW 1, NIT 1 of #1552): READY TO LAND (#1557; copy #1558;
   the build review's round section, main 5851645). The gate landed as 62fce4a (9efbcd7's patch-id) and e255a08. On
   clones: the round's row RED at its assertion; my probe now faults the unlinked entries; the suite 457 passed. My
