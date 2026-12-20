@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V376.** 2026-12-21 - #1620, M2-2's plan (the guard fails closed) at e533594: READY ONCE REVISED (#1621, typed,
+  to the builder; #1622 a copy to the operator; notes/reviews/m2-2-fail-closed-plan-2026-12-21.md, main 1b58cd3).
+  - LOW 1: the key's level is unsaid. On the matcher entry it is ignored; measured: outer-block ran the call.
+  - LOW 2: no route to Norm. NOTEs: the lockout's docs; the measure's commit. NIT: one reader with short_hooks.
+  - The case on the record: 1 role_guard hook timeout let a call through (Girsa, 12-17, before 334ce73).
+  - The prototype run again: the builder's seven agree, and four cases of mine (`<scratchpad>/m22v/`, keep's
+    c12/). #1620 done.
+
 - **V375.** 2026-12-21 - The CPU watch's round LANDED as checked: 1d9b21e = 7307458 (`git patch-id --stable`
   7d1f0f51), an ancestor of main (rc 0). My V372-V374 notes waited on the builder's hold and landed after it.
 
