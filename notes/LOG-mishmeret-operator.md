@@ -133,6 +133,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   first); M2's probes again on this Mac: every finding stands; M2-1 reaches further (a shell line can write
   disableAllHooks into the main clone's untracked settings.local.json). To the reviewer: Board #130 (Must), #131
   (Should, Nice). Done.
+- #1594 the architect: #130 A and #131 A (21:42, 21:43). The Should's place against O, R and the queue after them is
+  not said; the architect reads after O and R. Asked the reviewer, Board #133 (A: after O and R, before the links).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

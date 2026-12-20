@@ -41,10 +41,11 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#1582): the CPU watch by launchd (#124 A, #1538, #1540); the guard gaps by reach (#119 A:
-  #1488's four, the dangerous-open rule; #126 A 1: `push --no-verify`); the #item-N links; #100 A's file; the push
-  skill's per-project choice (#126 A 2, the architect first, #1583); job slots (#123 A; rebase, case recounted
-  first; #1539); the action journal; rule reach 4. Girsa told #126 A (#8119), and at each landing of it.
+- BUILDER'S ORDER (#1582; #130 A, #131 A, #1594): the CPU watch by launchd (#124 A); the audit's Must - M2-2,
+  then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R (#122 A); the audit's Should
+  (#131 A; their place against the rest asked, Board #133); the #item-N links; #100 A's file; the push skill's
+  choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
+- ASKED: Board #133. At its answer: the order to the builder.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
