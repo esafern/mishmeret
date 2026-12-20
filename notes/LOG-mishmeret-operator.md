@@ -158,6 +158,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   passed. To the verifier (#1608). Girsa told and asked to accept "cpu-watch" (#8260). #1607 done.
 - #1610 girsa-operator: not now - Girsa's main frozen for code while alpha-rc23 is cut; after the tag. Until then the
   job's log names each refused Girsa copy. Done.
+- #1611 the verifier: the pin move READY TO LAND, no finding (frozen gate 470; R50; the plist's environment). CPU
+  27.71% idle; LANDED b065370a..e23b4d65 (gate 470/470; after, 470). Pinned e23b4d6...; Board server pid 50550
+  stopped, started again (pid 95364, page 200). `bash agents-morning.sh --install-cpu-watch`: installed
+  (~/Library/LaunchAgents/com.mishmeret.cpu-watch.plist). `bash agents.sh --cpu-watch --status` refused by the guard
+  ([wezterm-live]); the pin's cpu_watch.py --status with MISHMERET_CONFIG: idle 29.63, fails 0. launchctl print:
+  runs 2, last exit 0, interval 60 s; .night/cpu-watch.err empty. My loop stopped; notes/cpu-watch/ removed
+  (untracked); my brief's start says the job. The roles told (#1613-#1615), Girsa (#8276): no LOW RESOURCE MODE
+  from Mishmeret reaches Girsa until its accept. The status form's fix asked, Board #136 (A: the builder's round,
+  docs only). Branch operator-own-pin-cpu deleted.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

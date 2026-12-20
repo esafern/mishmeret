@@ -9,10 +9,11 @@ START READS: notes/STATE-mishmeret-operator.md, README.md, .claude/briefs/core.m
 
 HERE: the Board is on port 8451; its tools are `.claude/board/board.py`, `.claude/land.py` and `.claude/check.py`, each
 run by `python3`. At a start, beside the core's list: `git -C ~/work/mishmeret rev-list --count origin/main..main` (said
-"not fetched" unless fetched in that turn); then start the CPU check loop (#431; the reviewer, 2026-12-20: it dies at
-every finish), `bash notes/cpu-watch/cpu_watch.sh on` run in the background in this session - it exits on two
-readings of `top`'s second sample under 15% idle a minute apart (`off`: two over 30%) - and write its start time in
-your state. Your log is `notes/LOG-mishmeret-operator.md`.
+"not fetched" unless fetched in that turn). THE CPU WATCH (#431, #124 A; notes/PLAN-CPU-WATCH.md) runs under launchd,
+com.mishmeret.cpu-watch, outside any session: LOW RESOURCE MODE's notices come from "cpu-watch"; a message from it
+about failed reads is yours to mend. Its state: `.pins/<the pin>/mishmeret/cpu_watch.py --status` with
+MISHMERET_CONFIG=.claude/mishmeret.json (the guard refuses `agents.sh` in a session). Your log is
+`notes/LOG-mishmeret-operator.md`.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started each morning by `bash agents.sh`, finished after two hours
 idle with no message unacted, started again by your work (a Board message, an answer to your item).
