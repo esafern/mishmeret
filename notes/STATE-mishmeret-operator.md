@@ -68,3 +68,6 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    - LOW RESOURCE MODE: OFF since 2026-12-20 18:36 (on 18:28-18:30 and 18:32-18:36; #1559-#1570).
    - THE WATCH (notes/cpu-watch/cpu_watch.sh, untracked until #124's piece; run in my session): RUNNING since
      2026-12-20 22:45:49 (O18; none ran 12-16 to 17:17:45). Started again at every start (my brief).
+   - #124's launchd piece: plan READY ONCE REVISED (#1602). Its `cpu_watch` key and `--install-cpu-watch` only in
+     the pin move to a commit carrying it: under an older pin agents-morning.sh ignores the flag and runs the
+     morning start (V LOW 1). Never run that flag before.

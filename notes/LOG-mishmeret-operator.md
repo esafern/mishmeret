@@ -146,6 +146,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   branch's landing from that worktree refuse, advising a reset onto the first branch's commit (LOW). To the builder
   whole (#1598), acknowledged (Girsa #8222); its turn asked, Board #135 (A: with the audit's Should, beside M2-6).
 - #135 answered A (23:27): the builder told (#1599).
+- #1602 the verifier's copy: the CPU watch's launchd plan READY ONCE REVISED (#1601 to the builder). LOW 1, mine to
+  know: dbb4eb9 refuses a `cpu_watch` key, and its agents-morning.sh takes `--install-cpu-watch` as no flag and falls
+  through to the morning run. Both wait for the pin move that brings the piece; in my state. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
