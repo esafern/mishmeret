@@ -2883,11 +2883,12 @@ def test_the_rule_list_is_read_from_the_files_at_each_call(tmp_path, monkeypatch
         "BRIEF NOT YOURS", "BRIEF START READS"]
     assert bd.brief_heads("ROLE-N names a second session\nREADY ONCE REVISED\nSKILL\nAB: z\nthe SENDING: w\n"
                           "RULE 45: v\n") == []
-    # Mishmeret's own four briefs: each read, START READS and SENDING-like heads among them
+    # Mishmeret's own four briefs: each read, START READS first; since our pin moved to the core (step 2) each keeps
+    # its particulars alone - the builder's has four heads - the core's heads tested above
     import glob
     for path in glob.glob(os.path.join(os.path.dirname(PKG), "notes", "BRIEF-*.md")):
         heads = bd.brief_heads(open(path, encoding="utf-8").read())
-        assert heads[0] == "BRIEF START READS" and len(heads) >= 5, (path, heads)
+        assert heads[0] == "BRIEF START READS" and len(heads) >= 4, (path, heads)
 
 
 def _unresolved(bd, files, roles):
