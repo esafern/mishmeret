@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V360.** 2026-12-20 - #1546, the brief core's gate's plan, notes/PLAN-CORE-GATE.md at b3f99d9 (builder-core-gate,
+  one commit on main db93f02; the architect's ded9a6f, on my MEDIUM 1 of #1533): READY ONCE REVISED (#1547, typed,
+  to the builder; copies #1548 operator, #1549 architect; notes/reviews/brief-core-gate-plan-2026-12-20.md, main
+  3afdfe4). R1: the reviewer's #125 A. The case re-run at 0db9b6a on my own copies (c3/case.py): the plan's counts
+  (6,973 characters, 13 mentions); three skills linked, not two (NIT 1: the plan's count came from case.sh's config
+  with no sessions part). LOW 1: with start_reads lacking, the hook stops at start_reading_report's import
+  (:32) and says "read your shared core again now"; the plan's 2b line is never said there. LOW 2:
+  docs/REFERENCE.md:516-536 and push-and-pin's step 8 missing from the files list. NOTE 1: core.md:21 covers no
+  watch; sessions in CORE_PARTS is for operator.md:21-22 alone. NOTE 2: the walk to assert core_parts itself with a
+  part lacking. Probes kept in keep's c3/. #1546 done.
+
 - **V359.** 2026-12-20 - #1531, the brief core's step 2 text at eeb54c1 (operator-brief-core, one commit on main
   f843f71): NOT YET (#1533, typed, to the operator; copies #1534 builder, #1535 architect;
   notes/reviews/brief-core-text-2026-12-20.md, main 575e6ee). On clones: the suite 462 passed; the lane check PASS;
