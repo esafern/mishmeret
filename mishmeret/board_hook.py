@@ -40,6 +40,10 @@ def back(mode, data):
         role = data.get("agent_type")
         if role not in config.role_names():
             return None
+        # A CONFIG LACKING THE CORE'S PARTS is told so before the report is imported: it reads start_reads at import
+        # (mishmeret-verifier's LOW 1 on notes/PLAN-CORE-GATE.md - it had told the role to read a core it lacks)
+        if mode == "--core" and config.no_core():
+            return config.no_core()
         import start_reading_report
         return (start_reading_report.core_back(role, data.get("runner")) if mode == "--core" else
                 start_reading_report.handed_back(role, data.get("runner")))

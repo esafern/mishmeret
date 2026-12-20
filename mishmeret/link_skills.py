@@ -30,8 +30,7 @@ NEEDS = {"mishmeret-landing": ("landing",), "mishmeret-sessions": ("sessions",),
 
 def taken(cfg):
     """The shipped skills, by name, whose parts the config `cfg` has."""
-    have = {part for part, fields in config.PARTS.items() if fields[0] in cfg}     # a part is all its fields or none
-    return [name for name, parts in NEEDS.items() if set(parts) <= have]
+    return [name for name, parts in NEEDS.items() if not config.lacking(parts, cfg)]
 
 
 def link(top, cfg):
@@ -65,16 +64,18 @@ def _place(into, name, src, what):
 # THE SHARED BRIEF CORE (notes/PLAN-BRIEF-CORE.md item 1): the pin's mishmeret/briefs/*.md - the core and each kind's
 # section - and its LESSONS.md, linked into `top`/.claude/briefs/ by the skills' rules. Every kind's file, not one
 # role's: a tree is linked before any role starts in it. The folder is the linker's (git-ignored): each `.md` link there
-# is its own, a file the project's, left and said. A pin with no core links nothing, silent unless a link goes.
+# is its own, a file the project's, left and said. A pin with no core links nothing, silent unless a link goes; so does
+# a config lacking a part the core needs (config.CORE_PARTS; notes/PLAN-CORE-GATE.md), each removal naming the parts.
 BRIEFS = os.path.join(HERE, "briefs")
 LESSONS = os.path.join(os.path.dirname(HERE), "LESSONS.md")
 
 
-def link_briefs(top):
+def link_briefs(top, cfg=None):
     """Link the pin's core, kind sections and lessons into `top`/.claude/briefs/; remove each `.md` link it lacks."""
     into = os.path.join(top, ".claude", "briefs")
     want = {}
-    if os.path.isfile(os.path.join(BRIEFS, "core.md")):
+    gone = config.lacking(config.CORE_PARTS, config.load() if cfg is None else cfg)
+    if not gone and os.path.isfile(os.path.join(BRIEFS, "core.md")):
         want = {n: os.path.join(BRIEFS, n) for n in sorted(os.listdir(BRIEFS)) if n.endswith(".md")}
         if os.path.isfile(LESSONS):
             want["LESSONS.md"] = LESSONS
@@ -85,7 +86,8 @@ def link_briefs(top):
         t = os.path.join(into, name)
         if name.endswith(".md") and os.path.islink(t) and name not in want:     # never another run's `.tmp`
             os.unlink(t)
-            print(f"briefs: {name} is not shipped at this pin - its link removed")
+            print(f"briefs: {name} needs parts this config lacks ({', '.join(gone)}) - its link removed" if gone else
+                  f"briefs: {name} is not shipped at this pin - its link removed")
     for name, src in want.items():
         _place(into, name, src, "briefs")
 
@@ -96,8 +98,9 @@ def main(argv):
             print(" ".join(f"--skill {shlex.quote(os.path.join(SKILLS, n))}" for n in taken(config.load())))
         else:
             top = os.path.abspath(argv[1] if len(argv) > 1 else ".")
-            link(top, config.load())
-            link_briefs(top)
+            cfg = config.load()
+            link(top, cfg)
+            link_briefs(top, cfg)
     except Exception as e:          # never stops a start (the architect's condition 3)
         print(f"skills: not linked - {type(e).__name__}: {e}", file=sys.stderr)
     return 0

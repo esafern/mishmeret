@@ -254,11 +254,17 @@ def brief_parts(root, project, cfg, made, has):
     settings = json.loads(made[".claude/settings.json"])
     start = settings.setdefault("hooks", {}).setdefault("SessionStart", [])
     commands = [h.get("command", "") for e in start for h in e.get("hooks", ())]
-    for mode, needed in (("--core", True), ("--brief", not any(c == BOARD_HOOK for c in commands))):
+    gone = config.lacking(config.CORE_PARTS, cfg)      # the core is no project's without them (PLAN-CORE-GATE.md)
+    for mode, needed in (("--core", not gone), ("--brief", not any(c == BOARD_HOOK for c in commands))):
         if needed and BOARD_HOOK + " " + mode not in commands:
             start.append({"matcher": "compact", "hooks": [{"type": "command", "command": BOARD_HOOK + " " + mode,
                                                            "timeout": 10}]})
     out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
+    if gone:
+        print(f"the config lacks the parts the shared core needs ({', '.join(gone)}): no `--core` entry and no brief "
+              "template are written - its rules send each role to board.py and land.py; add those parts to "
+              ".mishmeret/config.json, then run this again")
+        return out
     if not has(cfg["mishmeret_commit"], "mishmeret/briefs/core.md"):     # a template would name files never linked
         print(f"the pin {cfg['mishmeret_commit'][:9]} has no shared core (mishmeret/briefs/core.md): no brief template "
               "is written - move the project's pin to a commit that has it, then run this again")

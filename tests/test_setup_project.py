@@ -85,21 +85,17 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
                              ".claude/check.py", ".claude/hooks/board_hook.py",
                              ".claude/hooks/ref_hook.py", ".claude/hooks/role_guard.py", ".claude/link_skills.py",
                              ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore",
-                             ".mishmeret/config.json", "notes/BRIEF-ex-builder.md", "notes/BRIEF-ex-operator.md",
-                             "notes/BRIEF-ex-pi.md"], \
+                             ".mishmeret/config.json"], \
         written(root)
-    # the brief core's parts (notes/PLAN-BRIEF-CORE.md items 2, 4): the config's start_reads, a template per role at
-    # the glob's path naming the core, its kinds' sections and the lessons, the two compaction entries, the shim
+    # the brief core's parts (notes/PLAN-BRIEF-CORE.md items 2, 4): the config's start_reads, the shim and the --brief
+    # entry; a config with the guard alone lacks the parts the core needs, so no template and no --core entry, said
+    # (notes/PLAN-CORE-GATE.md; mishmeret-verifier's MEDIUM 1, #1533)
     assert json.loads((root / ".mishmeret" / "config.json").read_text())["start_reads"] == {
         "briefs": "notes/BRIEF-*.md", "logs": []}
-    assert "START READS: .claude/briefs/core.md, .claude/briefs/operator.md, .claude/briefs/LESSONS.md\n" in \
-        (root / "notes" / "BRIEF-ex-operator.md").read_text()
-    for role in ("ex-builder", "ex-pi"):                  # no land part written: no key names them, no kind
-        assert "START READS: .claude/briefs/core.md, .claude/briefs/LESSONS.md\n" in \
-            (root / "notes" / f"BRIEF-{role}.md").read_text()
+    assert "the config lacks the parts the shared core needs (board, landing, sessions): no `--core` entry and no " \
+           "brief template are written" in out.stdout, out.stdout
     starts = json.loads((root / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
     assert [(e["matcher"], e["hooks"][0]["command"]) for e in starts] == [
-        ("compact", 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py" --core'),
         ("compact", 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py" --brief')], starts
     assert '"board_hook", "reports")' in (root / ".claude" / "hooks" / "board_hook.py").read_text()
     # the briefs checked at the run's end (item 5) only with the sessions part the report reads: said
@@ -114,23 +110,41 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert f"the pin {older[:9]}'s board_hook.py has no --core or --brief: no entry, shim or brief template" in said
     assert "SessionStart" not in (bare / ".claude" / "settings.json").read_text(), said
     assert ".claude/hooks/board_hook.py" not in said and not (bare / ".claude" / "hooks" / "board_hook.py").exists()
+    # A KEPT CONFIG WITH THE CORE'S FOUR PARTS (a pin move in a project that has them: push-and-pin's step 8): a
+    # template per role at the glob's path naming the core, its kinds' sections and the lessons, and both entries
+    from conftest import project_config
+    head = checkout(tmp_path)[1]
+
+    def kept(where, pin):
+        (where / ".mishmeret").mkdir()
+        (where / ".mishmeret" / "config.json").write_text(json.dumps(project_config(where, mishmeret_commit=pin)))
+        return where
+    bare = kept(clone(tmp_path / "bare-full"), head)
+    said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--write").stdout
+    assert "START READS: .claude/briefs/core.md, .claude/briefs/operator.md, .claude/briefs/LESSONS.md\n" in \
+        (bare / ".claude" / "roles" / "ex-operator.md").read_text(), said
+    assert "START READS: .claude/briefs/core.md, .claude/briefs/builder.md, .claude/briefs/LESSONS.md\n" in \
+        (bare / ".claude" / "roles" / "ex-builder.md").read_text(), said     # land.planned's kind
+    starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
+    assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
     git("rm", "-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
     nocore = git(*ID, "commit-tree", git("write-tree"), "-p", "HEAD", "-m", "the modes, no core")
     git("reset", "-q")
-    bare = clone(tmp_path / "bare-2")
+    bare = kept(clone(tmp_path / "bare-2"), nocore)
     said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", nocore, "--write").stdout
     assert f"the pin {nocore[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
         said and "BRIEF-" not in said, said
     starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
     assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
     plain = clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
+    # (and the guard alone: no --core either)
     (plain / ".claude").mkdir()
     hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
     (plain / ".claude" / "settings.json").write_text(json.dumps({"hooks": {"SessionStart": [
         {"hooks": [{"type": "command", "command": hook}]}]}}))
     assert setup(tmp_path, plain, "--project", "P", "--operator", "ex-operator", "--write").returncode == 0
     starts = json.loads((plain / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
-    assert [e["hooks"][0]["command"] for e in starts] == [hook, hook + " --core"], starts
+    assert [e["hooks"][0]["command"] for e in starts] == [hook], starts
     # the template at the glob's path, a prefix the glob already holds not doubled
     spec = importlib.util.spec_from_file_location("setup_project", os.path.join(PKG, "setup_project.py"))
     sp = importlib.util.module_from_spec(spec)
@@ -198,8 +212,7 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
                         ".claude/link_skills.py .claude/check.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
                         ".claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json "
-                        ".claude/hooks/board_hook.py notes/BRIEF-ex-operator.md notes/BRIEF-ex-builder.md "
-                        "notes/BRIEF-ex-pi.md"), lines   # the add alone
+                        ".claude/hooks/board_hook.py"), lines   # the add alone (the guard alone: no template)
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
@@ -340,12 +353,15 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     # read against the core of the pin it runs from, before any start links it (mishmeret-verifier's MEDIUM 1 on
     # 7293ffb): the fresh templates name what that pin ships, linked at the next start - no fault; a brief stripped of
     # the core faults now, with no link made
-    assert "the briefs against the shared core (start_reading_report.py --check): no fault\n" in out.stdout, out.stdout
-    assert not (root / ".claude" / "briefs").exists()
+    # ...and with the sessions part but no Board or landing part, the core is not this project's
+    # (notes/PLAN-CORE-GATE.md): no template, and a brief that does not name the core is no fault
+    assert "the briefs against the shared core (start_reading_report.py --check): no fault\n  (the shared core: this " \
+           "config lacks the parts it needs (board, landing)" in out.stdout, out.stdout
+    assert not (root / ".claude" / "briefs").exists() and not (root / "notes").exists()
+    (root / "notes").mkdir()
     (root / "notes" / "BRIEF-book-builder.md").write_text("START READS: .gitignore\n")
     out = setup(tmp_path, *args, "--sessions", "--write")
-    assert out.returncode == 0 and "start_reading_report.py --check): its faults\n  FAULT book-builder: its START " \
-        "READS line does not name the shared core, .claude/briefs/core.md" in out.stdout, out.stdout
+    assert out.returncode == 0 and "FAULT" not in out.stdout, out.stdout
     cfg = root / ".mishmeret" / "config.json"
     read = shell(cfg)
     assert read.returncode == 0, read.stderr

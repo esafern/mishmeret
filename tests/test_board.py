@@ -3398,8 +3398,9 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
     session the shared core and each of its kinds' sections at a compaction - a role of two kinds both (Norm's
     operator is its verifier), a role of none the core alone - each under its own heading, fitted within the runner's
     cap, a section that cannot fit named to be read; no core at the pin, said. `--brief` hands back the brief alone.
-    Both in a project with no Board part (board.py is never imported), silent at startup, resume and clear (pi runs
-    every SessionStart entry at each) and for a subagent. A scratch core; no shipped one (step 2's)."""
+    The core on a config with its four parts; both entries run in a project with no Board part (board.py is never
+    imported), where `--core` says the project has no core (notes/PLAN-CORE-GATE.md, condition 3), silent at startup,
+    resume and clear (pi runs every SessionStart entry at each) and for a subagent. A scratch core; no shipped one."""
     import subprocess
     monkeypatch.syspath_prepend(PKG)
     import start_reading_report as srr
@@ -3420,6 +3421,11 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
     (core / "verifier.md").write_text("a verifier's rule\n", encoding="utf-8")
     whole = lambda what, name, text: (f"{what}, .claude/briefs/{name}, handed back whole after the compaction:\n\n"
                                       + text)
+    # the core's own assertions on a config with its four parts (notes/PLAN-CORE-GATE.md, condition 3): with no Board
+    # part it is not handed back - the hook's runs below keep that config, and say so
+    full = proj / ".claude" / "mishmeret-full.json"
+    full.write_text(json.dumps(dict(project_config(proj), land=cfg["land"])), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(full))
     assert srr.core_back("ex-operator", None, str(core)) == (whole("The shared core", "core.md", _brief(20))
                                                              + whole("Your operator section", "operator.md",
                                                                      "an operator's rule\n")
@@ -3449,6 +3455,7 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
     assert srr.core_back("ex-operator", None, str(tmp_path / "none")) == ("No shared core at this pin "
                                                                           "(mishmeret/briefs/core.md): nothing more "
                                                                           "to read.")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))                  # the project with no Board part again
     (proj / ".claude" / "roles" / "ex-builder.md").write_text(_brief(3), encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if k != "MISHMERET_BOARD_DIR"}
 
@@ -3460,7 +3467,9 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
         return json.loads(out.stdout)["hookSpecificOutput"]["additionalContext"] if out.stdout else None
     assert hook("--brief", source="compact", agent_type="ex-builder") == srr.handed_back("ex-builder", None,
                                                                                          repo=str(proj))
-    assert hook("--core", source="compact", agent_type="ex-builder").startswith("No shared core at this pin")
+    assert hook("--core", source="compact", agent_type="ex-builder") == (     # no Board part: no core, said
+        "No shared core for this project: its config lacks the board part the core needs (config.CORE_PARTS) - "
+        "nothing more to read.")
     for mode in ("--core", "--brief"):
         for quiet in (dict(source="startup", agent_type="ex-builder"), dict(source="resume", agent_type="ex-builder"),
                       dict(source="clear", agent_type="ex-builder"), dict(source="compact", agent_type="Explore"),

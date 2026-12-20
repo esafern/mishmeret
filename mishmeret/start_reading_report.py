@@ -110,6 +110,9 @@ NAMED = "{what}, .claude/briefs/{name}, did not fit in what is handed back after
 
 def core_back(role, runner=None, core_dir=None):
     """What `board_hook.py --core` hands the role after a compaction: the shared core and its kinds' sections."""
+    said = config.no_core()                 # a part the core needs is lacking (notes/PLAN-CORE-GATE.md)
+    if said:
+        return said
     parts, missing = config.core_parts(role, core_dir or CORE_DIR)
     if not parts:
         return "No shared core at this pin (mishmeret/briefs/core.md): nothing more to read."
@@ -187,9 +190,13 @@ def report(repo=REPO, home=os.path.expanduser("~"), pin_core=False):
     this file's own tree ships in place of the project's link - setup_project.py's check at a pin move, run from the
     new pin before any start links it (mishmeret-verifier's MEDIUM 1 on 7293ffb)."""
     lines, faults = [], []
-    core = (os.path.join(CORE_DIR, "core.md") if os.path.isfile(os.path.join(CORE_DIR, "core.md")) else None) \
-        if pin_core else core_of(repo)
-    if core is None and pin_core:
+    gone = config.lacking(config.CORE_PARTS, config.load())     # no core for it, by link or pin (PLAN-CORE-GATE.md)
+    core = None if gone else (os.path.join(CORE_DIR, "core.md") if os.path.isfile(os.path.join(CORE_DIR, "core.md"))
+                              else None) if pin_core else core_of(repo)
+    if gone:
+        lines.append(f"(the shared core: this config lacks the parts it needs ({', '.join(gone)}) - none is linked, "
+                     "and the START READS lines are not checked against it)")
+    elif core is None and pin_core:
         lines.append(f"(the shared core: this pin ships none ({CORE_DIR}/core.md) - the START READS lines are not "
                      "checked against it)")
     elif core is None:

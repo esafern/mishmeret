@@ -96,6 +96,10 @@ PARTS = {"board": ("board_dir", "board_port", "page_order", "budget"),
          "sizes": ("sizes",), "start_reads": ("start_reads",), "effort": ("effort",),
          "landing": ("land",)}
 PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
+# THE PARTS THE SHARED BRIEF CORE NEEDS (notes/PLAN-CORE-GATE.md; mishmeret-architect's condition 1): its text sends
+# every role to board.py and land.py, the watch's ring and its START READS line - so where one is lacking, no reader
+# (the linker, the hand-back, the report, setup) gives a project the core (mishmeret-verifier's MEDIUM 1, #1533)
+CORE_PARTS = ("board", "landing", "sessions", "start_reads")
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "land.gate_timeout", "land.verdict", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
@@ -458,12 +462,26 @@ def kinds(role, cfg=None):
     return _keyed_kinds(cfg, role) or own
 
 
+def lacking(parts, cfg):
+    """The parts of `parts` the config `cfg` lacks - a part is all its fields or none, so its first field says."""
+    return [p for p in parts if PARTS[p][0] not in cfg]
+
+
+def no_core(cfg=None):
+    """The one line handed in place of the shared core where the config lacks a part it needs (CORE_PARTS), or None."""
+    gone = lacking(CORE_PARTS, load() if cfg is None else cfg)
+    return (f"No shared core for this project: its config lacks the {', '.join(gone)} "
+            f"part{'s' if len(gone) > 1 else ''} the core needs (config.CORE_PARTS) - nothing more to read.") \
+        if gone else None
+
+
 def core_parts(role, core_dir, cfg=None):
     """The shared core's parts `role` is handed (notes/PLAN-BRIEF-CORE.md; mishmeret-architect's condition 4 on rule
     reach 7, #1400): ([(what, file name)] of core.md and each of its kinds' files `core_dir` holds, [its kinds with no
-    file there]); ([], []) where `core_dir` has no core.md. board_hook's --core hands them back and the miss rows' rule
-    list reads their heads - one list for both."""
-    if not os.path.isfile(os.path.join(core_dir, "core.md")):
+    file there]); ([], []) where `core_dir` has no core.md, or the config lacks a part the core needs. board_hook's
+    --core hands them back and the miss rows' rule list reads their heads - one list for both."""
+    cfg = load() if cfg is None else cfg
+    if lacking(CORE_PARTS, cfg) or not os.path.isfile(os.path.join(core_dir, "core.md")):
         return [], []
     ks = kinds(role, cfg)
     has = [k for k in ks if os.path.isfile(os.path.join(core_dir, f"{k}.md"))]

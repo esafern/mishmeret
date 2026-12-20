@@ -144,7 +144,9 @@ hook in `.claude/settings.json`, and an agent file for each role, so that a sess
 `--role` with `pi_guard.ts`); for its protected refs, the ref hook's install. With no landing part, `git commit` and a
 landing `git merge` run as git makes them - there is no `land.py`; every other rule stands: the main clone the
 operator's, pushing the operator's and never a delete, the foreign repositories no role's, the stash, the checks'
-status, the live tmux server.
+status, the live tmux server. It gets no shared brief core: the core sends every role to board.py and land.py, so it
+reaches only a project whose config has the board, landing, sessions and start_reads parts (`config.CORE_PARTS`;
+notes/PLAN-CORE-GATE.md).
 
 Measured on a copy of a one-agent project's record (380 commands, every one run in its main clone): as its builder,
 beside an operator, 34 refused - 10 pushes, 18 writes in the main clone, 5 into another project it vendors a file into,
@@ -516,20 +518,25 @@ mark that fits (notes/PLAN-BRIEF-HOOK.md).
 THE SHARED BRIEF CORE (notes/PLAN-BRIEF-CORE.md). A role's kinds are `config.kinds`: the operator, `land.verifier` and
 `land.planned` name theirs (one role may be two: operator and verifier), a role none names may carry `"kind"`, one of
 `config.KINDS`, and a `kind` on a keyed role is refused. `link_skills.py` links the pin's `mishmeret/briefs/*.md` and
-`LESSONS.md` into `.claude/briefs/` (git-ignored) only where the pin has `core.md`; the links there are its own, and it
-removes them when the pin has none. `board_hook.py --core` hands back, at a compaction, the core and each of the role's
-kinds' sections, each under its own heading and fitted like the brief within one cap, a section that cannot fit named
-to be read, a kind the pin ships no section for said ("none at this pin"); `--brief` hands back the brief alone.
-Both branch before `board.py` is imported, so they run in a project with no Board part. `setup_project.py` writes
-the config's `start_reads` (`notes/BRIEF-*.md`) - or, for a kept config without it, prints it to paste - and with
-it, only where the pin's board_hook.py knows the two modes (an older one reads no argument, and each entry would run
-the plain hook), the board_hook shim, the `--core` entry and, where no plain board_hook entry is, the `--brief` one
-(each SessionStart, matcher `compact`), and a brief template per role at the glob's path where none is, only when the
-pin has a core. At its end it runs `start_reading_report.py --check
---pin-core` where the config has the sessions part the report reads, and prints its faults, never a stop: `--pin-core`
-reads the core of the tree the report runs from - at a pin move, the new pin's, before any start links it - in place
-of the project's link (a pin with no core says it ships none). Run plainly, the report reads the core through its
-link, else the tree's own `mishmeret/briefs/core.md`; with neither it says so and checks nothing against it. Its
+`LESSONS.md` into `.claude/briefs/` (git-ignored) only where the pin has `core.md` and the config has the parts the
+core needs - board, landing, sessions and start_reads (`config.CORE_PARTS`, read by `config.lacking`; notes/PLAN-CORE-
+GATE.md); the links there are its own, and it removes them when the pin has none or the config lacks a part, naming
+the parts. Where a part is lacking, every reader below takes no core, as with a pin that ships none.
+`board_hook.py --core` hands back, at a compaction, the core and each of the role's kinds' sections, each under its own
+heading and fitted like the brief within one cap, a section that cannot fit named to be read, a kind the pin ships no
+section for said ("none at this pin"); where the config lacks a part, one line naming the parts lacking, said before
+the report is imported. `--brief` hands back the brief alone. Both branch before `board.py` is imported, so they run in
+a project with no Board part. `setup_project.py` writes the config's `start_reads` (`notes/BRIEF-*.md`) - or, for a
+kept config without it, prints it to paste - and with it, only where the pin's board_hook.py knows the two modes (an
+older one reads no argument, and each entry would run the plain hook), the board_hook shim, the `--core` entry and,
+where no plain board_hook entry is, the `--brief` one (each SessionStart, matcher `compact`), and a brief template per
+role at the glob's path where none is, only when the pin has a core; where the config lacks a part the core needs, the
+shim and the `--brief` entry alone, the parts said. At its end it runs `start_reading_report.py --check --pin-core`
+where the config has the sessions part the report reads, and prints its faults, never a stop: `--pin-core` reads the
+core of the tree the report runs from - at a pin move, the new pin's, before any start links it - in place of the
+project's link (a pin with no core says it ships none). Run plainly, the report reads the core through its link, else
+the tree's own `mishmeret/briefs/core.md`; with neither, or a config lacking a part, it says so and checks nothing
+against it. Its
 faults: a START READS line not naming `.claude/briefs/core.md`, naming another kind's section, lacking its own, or
 naming a `.claude/briefs/` file Mishmeret does not link; a brief sharing runs of 8 words with the core or a kind
 section. A `.claude/briefs/` name the next start links (any, with no core; else one beside the core) is "not linked

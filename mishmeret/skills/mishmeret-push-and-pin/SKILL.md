@@ -43,7 +43,8 @@ a remote is the reviewer's own `!` command.
    with `start_reading_report.py --check --pin-core`'s faults, read against that pin's core, not the project's links:
    a brief whose START READS line does not name `.claude/briefs/core.md` or its own kinds' sections, names another
    kind's, or copies runs of the core back in. They are fixed in the bump's commit, or said with it (5); never a stop.
-   A pin with no core says it ships none.
+   A pin with no core says it ships none; a config lacking a part the core needs (board, landing, sessions,
+   start_reads) gets no core, and the check says which parts and faults nothing.
 
 **The rules:**
 - What was pushed and what a project pins are read from git and the config in the same turn, never from a message.

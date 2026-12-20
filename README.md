@@ -164,7 +164,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   through each brief's START READS line and handed back after a compaction by `board_hook.py --core`; a project's brief
   keeps only its own. `start_reading_report.py --check` faults a brief that does not name the core or its kinds'
   sections, names another kind's, or copies the core back in; at a pin move, `setup_project.py` runs it with
-  `--pin-core`, against the new pin's core before any start links it.
+  `--pin-core`, against the new pin's core before any start links it. The core sends every role to board.py and
+  land.py, so only a project with the Board, landing, sessions and start_reads parts gets it; one that took the guard
+  alone gets none, from any of these (notes/PLAN-CORE-GATE.md).
 - **Each miss a row** (notes/PLAN-MISS-ROWS.md): a rule nothing enforces, missed and caught - by the role itself, the
   verifier or the reviewer - is written as a row, `board.py miss`, by its rule (a lesson's name, a review rule's
   R<n>, a head of the role's brief, or `none`), the role that missed, who caught it and the miss's moment. The corner

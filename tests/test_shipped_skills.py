@@ -226,3 +226,86 @@ def test_the_pins_brief_core_is_linked_into_each_tree_and_a_pin_without_one_link
     link_skills.link_briefs(str(top))
     assert sorted(os.listdir(into)) == [".core.md.1.tmp", "operator.md"], os.listdir(into)
     assert "core.md is not shipped" in capsys.readouterr().out
+
+
+def test_the_core_reaches_a_project_only_with_its_four_parts_at_every_reader(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-CORE-GATE.md (mishmeret-architect's conditions 1-3; mishmeret-verifier's MEDIUM 1, #1533, and LOW 1,
+    NOTE 2, #1547): with the board, landing, sessions and start_reads parts each reader finds the shared core - the
+    linker links it, core_parts gives it, board_hook.py --core run by its entry hands it back, the report faults a brief
+    not naming it, setup writes a template and the --core entry. With each part left out in turn: no link (the earlier
+    one removed, the part named), no parts, the hook's one line, no fault, no template and no --core entry. A scratch
+    pin: a copy of this tree's mishmeret/ with a placeholder core."""
+    import importlib.util
+    import json
+    import shutil
+    import sys
+    import types
+    import link_skills
+    import start_reading_report as sr
+    from conftest import project_config
+    pin = tmp_path / "pin" / "mishmeret"
+    shutil.copytree(PKG, pin, ignore=shutil.ignore_patterns("__pycache__", "skills"))
+    (pin / "briefs").mkdir(exist_ok=True)
+    (pin / "briefs" / "core.md").write_text("# The core\n\nA core rule: run board.py inbox.\n", encoding="utf-8")
+    (pin / "briefs" / "operator.md").write_text("An operator's rule.\n", encoding="utf-8")
+    (tmp_path / "pin" / "LESSONS.md").write_text("# lessons\n", encoding="utf-8")
+    monkeypatch.setattr(link_skills, "BRIEFS", str(pin / "briefs"))
+    monkeypatch.setattr(link_skills, "LESSONS", str(tmp_path / "pin" / "LESSONS.md"))
+    monkeypatch.setattr(sr, "CORE_DIR", str(pin / "briefs"))
+    proj = tmp_path / "proj"
+    (proj / ".claude" / "roles").mkdir(parents=True)
+    (proj / ".claude" / "roles" / "ex-operator.md").write_text("START READS: .gitignore\n", encoding="utf-8")
+    (proj / ".gitignore").write_text(".claude/briefs/\n", encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("setup_project", os.path.join(PKG, "setup_project.py"))
+    sp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sp)
+    # setup asks git whether the pin's board_hook.py knows --core: a stand-in says it does (no repository needed)
+    monkeypatch.setattr(sp, "subprocess", types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(
+        stdout='"--core"', returncode=0)))
+    into = proj / ".claude" / "briefs"
+    for out in [None] + list(config.CORE_PARTS):
+        cfg = project_config(proj)
+        for field in config.PARTS[out] + (("claude_projects",) if out == "sessions" else ()) if out else ():
+            cfg.pop(field, None)                        # claude_projects: transcripts' old name, read as it
+        path = tmp_path / f"config-{out}.json"
+        path.write_text(json.dumps(cfg), encoding="utf-8")
+        monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+        capsys.readouterr()
+        # the linker, each case from a tree an earlier start linked
+        if out and not (into / "core.md").is_symlink():
+            os.symlink(pin / "briefs" / "core.md", into / "core.md")
+        link_skills.link_briefs(str(proj), config.load())
+        said = capsys.readouterr().out
+        assert (into / "core.md").is_symlink() == (out is None), (out, said)
+        assert out is None or f"briefs: core.md needs parts this config lacks ({out}) - its link removed" in said, said
+        # core_parts itself (NOTE 2), and core_back in this process
+        assert bool(config.core_parts("ex-operator", str(pin / "briefs"))[0]) == (out is None), (out, "core_parts")
+        line = f"No shared core for this project: its config lacks the {out} part the core needs"
+        if out != "start_reads":                 # the report reads start_reads at import: the hook's branch says it
+            assert sr.core_back("ex-operator").startswith(line) == (out is not None), (out, "core_back")
+        # the hook, by its entry, as Claude Code runs it at a compaction
+        event = {"hook_event_name": "SessionStart", "session_id": "s", "source": "compact", "agent_type": "ex-operator"}
+        run = subprocess.run([sys.executable, str(pin / "board_hook.py"), "--core"], cwd=str(proj), text=True,
+                             capture_output=True, input=json.dumps(event),
+                             env={k: v for k, v in dict(os.environ, MISHMERET_CONFIG=str(path)).items()
+                                  if k not in ("MISHMERET_AS", "CLAUDE_PROJECT_DIR")})
+        back = json.loads(run.stdout)["hookSpecificOutput"]["additionalContext"]
+        assert ("A core rule: run board.py inbox." in back) == (out is None), (out, back)
+        assert back.startswith(line) == (out is not None), (out, back)
+        # the report: a brief naming no core is a fault only where the project has the core
+        if out not in ("start_reads", "sessions"):          # it needs both (BRIEFS at import; its ConfigError)
+            lines, faults = sr.report(str(proj), home=str(tmp_path / "home"))
+            fault = "ex-operator: its START READS line does not name the shared core, .claude/briefs/core.md"
+            assert (fault in faults) == (out is None), (out, faults)
+            assert out is None or f"(the shared core: this config lacks the parts it needs ({out})" in lines[0], lines
+        # setup's brief parts: a template where the project has none, and the --core entry
+        made = sp.brief_parts(str(proj), "Example", cfg, {".claude/settings.json": "{}\n"}, lambda pinned, rel: True)
+        said = capsys.readouterr().out
+        if out == "start_reads":
+            assert made == {} and "the config has no start_reads part" in said, said
+            continue
+        entries = [h["command"].split()[-1] for e in json.loads(made[".claude/settings.json"])["hooks"]["SessionStart"]
+                   for h in e["hooks"]]
+        assert ("--core" in entries, ".claude/roles/ex-builder.md" in made) == (out is None, out is None), (out, made)
+        assert "--brief" in entries, entries
+        assert out is None or f"the config lacks the parts the shared core needs ({out})" in said, said
