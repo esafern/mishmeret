@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V369.** 2026-12-20 - #1603, the builder's revision line: the CPU watch's plan revised at a1f30b0 (on main), every
+  finding of #1601 taken - LOW 1 through the project's `agents.sh --cpu-watch`, the key with the own pin move, an
+  unknown flag refused; LOW 2 a pair 45-150 s apart; NOTE 2 a notice's ring turn skipped by last_work_end. No verdict
+  follows (the brief); read at the build's check. Nothing sent; #1603 done.
+
 - **V368.** 2026-12-20 - #1600, the CPU watch's plan (notes/PLAN-CPU-WATCH.md at 19a9afe): READY ONCE REVISED
   (#1601, typed, to the builder; copy #1602 to the operator; notes/reviews/cpu-watch-plan-2026-12-20.md, main
   8d55bac). The case counted (case.py: 50 notices, 49 + 1, 18/12/8/0/12); wake.py on 5255993 byte-equal; top 3.10 s.
