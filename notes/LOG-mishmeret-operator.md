@@ -181,6 +181,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   alpha-rc23-code and rc23-audits copies, another session's scratchpad. Sent by the job to every role; no heavy job
   of mine. Its Girsa copy refused until Girsa's accept, as .night/cpu-watch.err says ("not sent to
   Girsa/girsa-operator ... accept would have to list cpu-watch"). Done.
+- #1628 the job: LOW RESOURCE MODE OFF (42.81% at 01:29:13, 30.56% at 01:30:17): on for three minutes. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

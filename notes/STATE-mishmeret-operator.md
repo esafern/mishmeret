@@ -66,5 +66,5 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch, INSTALLED 2026-12-21 00:56 (O18), sends LOW
    RESOURCE MODE itself (on: two under 15% idle; off: two over 30%). My session loop and its script are gone.
    State: my brief's form (`agents.sh` refused in a session: Board #136). A message from it on failed reads is
-   mine to mend. LOW RESOURCE MODE ON since 2026-12-21 01:27 (#1624). Girsa's accept of "cpu-watch" after its
+   mine to mend. LOW RESOURCE MODE OFF since 2026-12-21 01:30 (#1628). Girsa's accept of "cpu-watch" after its
    alpha-rc23 tag (#1610); until then Girsa relays itself.
