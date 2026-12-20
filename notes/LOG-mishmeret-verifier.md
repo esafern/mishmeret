@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V368.** 2026-12-20 - #1600, the CPU watch's plan (notes/PLAN-CPU-WATCH.md at 19a9afe): READY ONCE REVISED
+  (#1601, typed, to the builder; copy #1602 to the operator; notes/reviews/cpu-watch-plan-2026-12-20.md, main
+  8d55bac). The case counted (case.py: 50 notices, 49 + 1, 18/12/8/0/12); wake.py on 5255993 byte-equal; top 3.10 s.
+  LOW 1: dbb4eb9's config.load refuses `cpu_watch` (r50key.py), the install flag falls to the morning run, the
+  plist's command unnamed. LOW 2: no least gap (#1562's pair five seconds apart). NOTE 1-5, NIT 1. No architect
+  question. Came after V367's finish; #1600 done. Probes in keep's c10/.
+
 - **V367.** 2026-12-20 - The finish (/finish-and-exit). This session answered #1531 through #1588 (V359-V366), each
   done; inbox 0 open; no corner waits on this role (`board.py waiting-for`), so nobody is told by hand. Deleted from
   keep: bc/ (the brief core's probes; the own pin move landed, V366), tw/ (rule reach 1b's; landed, V345),
