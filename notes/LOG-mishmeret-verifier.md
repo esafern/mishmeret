@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V375.** 2026-12-21 - The CPU watch's round LANDED as checked: 1d9b21e = 7307458 (`git patch-id --stable`
+  7d1f0f51), an ancestor of main (rc 0). My V372-V374 notes waited on the builder's hold and landed after it.
+
 - **V374.** 2026-12-21 - #1614, the operator's PIN MOVED: the landing's patch-id was already checked (V372); the
   result sent (#1616). Its LOW for the builder: `bash agents.sh --cpu-watch --status`, which the docs and the
   install's closing line name, is refused in a session by [wezterm-live] (read at role_guard.py:3090, :3097 at
