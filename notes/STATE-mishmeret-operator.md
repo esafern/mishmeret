@@ -69,4 +69,4 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    - #124's launchd piece LANDED 8f6dedf, pinned. At our pin move's landing: `bash agents-morning.sh
      --install-cpu-watch` (never under an older pin: it falls through to the morning run), `bash agents.sh
      --cpu-watch --status` read after a minute or two, my loop dropped from my brief's start and stopped.
-     girsa-operator asked to accept "cpu-watch" (#8260).
+     girsa-operator asked to accept "cpu-watch" (#8260): after its alpha-rc23 tag (#1610).

@@ -156,6 +156,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   mishmeret_commit 8f6dedf, `"cpu_watch": {"also": ["Girsa/girsa-operator"]}`; from the new pin: config loads,
   --tools rc 0, --check --pin-core no FAULT, cpu_watch.py --check rc 0, --dry-run one reading (51.3%). Tests 18
   passed. To the verifier (#1608). Girsa told and asked to accept "cpu-watch" (#8260). #1607 done.
+- #1610 girsa-operator: not now - Girsa's main frozen for code while alpha-rc23 is cut; after the tag. Until then the
+  job's log names each refused Girsa copy. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
