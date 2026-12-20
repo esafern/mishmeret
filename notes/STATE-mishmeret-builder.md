@@ -16,7 +16,8 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED c0aa1ce..b7bf13a (#1392; operator told #1394: Mishmeret's --core entry, "kind",
   the four START READS lines, its briefs test - with step 2's files). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
-  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's. Its gate: In flight.
+  (`_shipped`'s LESSONS.md with the core linked); step 2 is the operator's.
+- The core's gate (#125 A), LANDED 37f82456..e255a086 (#1552); operator told #1554.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Operator told #1417. Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
@@ -27,16 +28,16 @@
 
 ## In flight
 
-- The brief core's gate (#125 A, #1541): plan b3f99d9 on `builder-core-gate`, at the verifier (#1546). Its case
-  run in the scratchpad's gate/. Then tell the operator what changed in tests/test_board.py (its step 2 rebases).
+- The gate's round (#1552 LOW 1, NIT 1): 047b31b on `builder-core-gate-round`, at the verifier (#1555); land
+  it on its answer. Its scratch: the scratchpad's gate/.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The reviewer's order (#1541): the core's gate; #1538 the CPU watch by launchd (interview the reviewer
-   first); the guard pieces P, O+3, R, M, F (#122 A; P measured, scratchpad pp/P-NOTES.txt: the prototype
+0. The reviewer's order (#1541): #1538 the CPU watch by launchd (interview: Board #127 asked); the guard
+   pieces P, O+3, R, M, F (#122 A; P measured, scratchpad pp/P-NOTES.txt: the prototype
    wants the reviewer's run, #1545); the #item-N links (board.py:1819); #100 A's local file; job slots
    (#123 A, its case counted again); the action journal's PLAN (#445); rule reach 4. Board #126 (Girsa's
    --no-verify) joins P if taken. The guard child's silent exit 2 (Girsa #1505). Turn not set: #1203 setup's

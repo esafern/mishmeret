@@ -236,6 +236,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       board or landing part; 0db9b6a's readers): a template and --core written, six briefs linked, the check's
       FAULT for a brief not naming the core (rc 1, with and without --pin-core), 6,973 characters handed back.
       PLAN-CORE-GATE.md, b3f99d9 on builder-core-gate; SENT mishmeret-verifier #1546.
+    * READY ONCE REVISED #1547 (LOW 1 the hook's ConfigError line without start_reads; LOW 2 two docs); revised
+      067fa36 (#1550). Built 9efbcd7: CORE_PARTS, lacking(), no_core() at the four readers and the hook's branch;
+      the walk test; seven mutation rows RED, each at its reader; the case again clean; 457 passed. Found in the
+      build: test_setup_project.py's guard-alone runs (plan's Files, ac650f1). ASKED the reviewer Board #127 (the
+      CPU watch's first interview question: who sends the notice). READY TO LAND #1552; LANDED 37f82456..e255a086
+      (the gate: 457 against main's 456); SENT the operator #1554 (its test_board.py change for step 2's rebase).
+      Its LOW 1 (a cut project's brief: "not linked yet") and NIT 1 fixed after the landing, 047b31b on
+      builder-core-gate-round, RED at its own assertion; SENT the verifier #1555. A slip: the corner's
+      --waiting-on 1555 was typed in the same command as the send, before #1555 was on screen (right by chance).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
