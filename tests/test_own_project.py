@@ -46,7 +46,9 @@ def test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log(monkey
         brief = f"notes/BRIEF-{role}.md"
         assert f"name: {role}\n" in agent and f"initialPrompt: \"Read `{brief}` in full" in agent, role
         text = open(os.path.join(ROOT, brief), encoding="utf-8").read()
-        assert f"START READS: notes/STATE-{role}.md, README.md, LESSONS.md" in text, role
+        kinds = "".join(f", .claude/briefs/{k}.md" for k in config.kinds(role, cfg))
+        assert f"START READS: notes/STATE-{role}.md, README.md, .claude/briefs/core.md{kinds}, " \
+               ".claude/briefs/LESSONS.md\n" in text, role
         assert os.path.isfile(os.path.join(ROOT, "notes", f"STATE-{role}.md")), role
         assert len(open(os.path.join(ROOT, "notes", f"STATE-{role}.md"), encoding="utf-8").read().encode()) <= \
             cfg["sizes"]["state_limit"], role
@@ -54,6 +56,25 @@ def test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log(monkey
         assert os.path.isfile(os.path.join(ROOT, log)), log
     worktrees = [w for r in cfg["roles"] for w in r.get("worktrees", [])]
     assert len(worktrees) == len(set(worktrees)) == 3 and "~/work/mishmeret" not in worktrees, worktrees
+
+
+def test_the_projects_own_briefs_name_the_shipped_core_and_copy_none_of_it(monkeypatch):
+    """The brief core's step 2 (notes/design/brief-core-plan-2026-12-18.md, design item 6; #1395 REQUEST 3):
+    start_reading_report's check on Mishmeret's four briefs, against the core this tree ships (no links in the gate's
+    copy, so its own mishmeret/briefs/): each START READS line names the core and its own kinds' sections, none
+    another's, and no brief shares a run of 8 words with the core or a kind's section."""
+    monkeypatch.setenv("MISHMERET_CONFIG", os.path.join(ROOT, ".claude", "mishmeret.json"))
+    import start_reading_report as srr
+    config._LOADED.clear()
+    try:
+        reads = config.load()["start_reads"]         # read at srr's import, maybe under another test's config
+        monkeypatch.setattr(srr, "BRIEFS", reads["briefs"])
+        monkeypatch.setattr(srr, "LOGS", tuple(reads["logs"]))
+        lines, faults = srr.report(repo=ROOT, pin_core=True)
+    finally:
+        config._LOADED.clear()
+    assert faults == [], faults
+    assert sum(1 for line in lines if line.startswith("BRIEF-mishmeret-")) == 4, lines
 
 
 def finish_missing(root):
