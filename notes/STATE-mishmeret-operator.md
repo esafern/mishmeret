@@ -43,9 +43,9 @@ item 4); the values with their times are in the log (O17), never here (rule reac
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the CPU watch by launchd (#124 A); the audit's Must
   - M2-2, then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R (#122 A); the audit's
-  Should (#131 A); the #item-N links; #100 A's file; the push skill's choice (#126 A 2, push-word-2026-12-20.md);
-  job slots (#123 A); the action journal; rule reach 4. Girsa told.
-- ASKED: Board #135, land.py's branchless rebase stamp (girsa-builder's #1597, to the builder #1598): its turn.
+  Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's
+  file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal;
+  rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

@@ -145,6 +145,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1597 girsa-builder: land.py's rebase stamp names no branch - a landing refused after its rebase makes the next
   branch's landing from that worktree refuse, advising a reset onto the first branch's commit (LOW). To the builder
   whole (#1598), acknowledged (Girsa #8222); its turn asked, Board #135 (A: with the audit's Should, beside M2-6).
+- #135 answered A (23:27): the builder told (#1599).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
