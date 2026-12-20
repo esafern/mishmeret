@@ -42,6 +42,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Open, not mine: the push-and-pin skill's line for #1530 (the builder's code); NOTE 2's heads with no colon.
 - #123 answered A (the watch rang it, 17:23): job slots after #100 A's file, before the action journal. The builder
   told #1539 (the order, the rebase, the case counted again).
+- #124 answered A (rung 17:24): the CPU watch by launchd first, before the guard gaps. The builder told #1540 (start
+  its plan; #125 A would put the gate ahead of it).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
