@@ -71,6 +71,10 @@ part; Norm gains land and start_reads at its step 3, and its pin links no core).
   splits as condition 3 says: its `--core` assertions on a config with the four parts; its `--brief` ones, and the check
   that `--core` imports no Board module, keep the config with no Board part. Named to the operator at the landing,
   since its step 2 changes the same file (_miss_project, the hook run near :3463).
+- tests/test_setup_project.py (found in the build, not named before it): setup's guard-alone runs expected the
+  templates and the `--core` entry; now the shim and `--brief` alone, the parts said, and no fault from the report.
+  The template path and the pin-with-no-core path run on a kept config with the four parts, as a pin move in a
+  project that has them reaches them.
 - README.md ("The shared brief core") and docs/REFERENCE.md ("The guard alone", and THE SHARED BRIEF CORE at
   :516-536: the linker, `--core`, setup's entry and template, the report's faults): which projects get the core
   (LOW 2).
@@ -99,3 +103,20 @@ part; Norm gains land and start_reads at its step 3, and its pin links no core).
 
 None for mishmeret-architect: its conditions answer each. One choice of mine, named for the review: link_skills.NEEDS
 is not merged with CORE_PARTS into one table (the architect left it to me); the shared part is lacking().
+
+## The build (9efbcd7)
+
+- The walk: tests/test_shipped_skills.py, test_the_core_reaches_a_project_only_with_its_four_parts_at_every_reader. The
+  report is not run where sessions or start_reads is lacking: it stops at ConfigError without sessions (measured by
+  running it there) and reads start_reads at import. Setup's git call for the pin's hook is stood in for, so the test
+  needs no repository (the mutation copies have none).
+- The mutation rows (guard-measure's mutate.py, the scratchpad's gate/mutations.json, `-k four_parts -x`): baseline
+  passed; seven RED, each at its own reader's assertion - the linker ('board', ''), core_parts ('board',
+  'core_parts'), core_back ('board', 'core_back'), board_hook's branch (start_reads: "No shared core handed back after
+  the compaction (ConfigError ..."), the report (its lines lack the parts' line), setup (a template written), lacking()
+  finding nothing (at the linker).
+- The case again (gate/case-after.sh, this branch's mishmeret/ with 0db9b6a's core files, setup's --sessions project
+  with no board or landing part): setup wrote the `--brief` entry alone and said "the config lacks the parts the shared
+  core needs (board, landing)"; the linker linked nothing (rc 0); the check, plain and --pin-core, rc 0, its one line;
+  the hook's `--core`: "No shared core for this project: its config lacks the board, landing parts ...".
+- The whole suite at the build, before its commit: 457 passed (main's own count not run today).
