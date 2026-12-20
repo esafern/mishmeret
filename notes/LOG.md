@@ -221,6 +221,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       link_skills.link_briefs, config.core_parts, start_reading_report.report and setup_project.brief_parts;
       conditions 1-5 in the file; test_board.py:3396 changes. Settled with the operator; its turn against #122 the
       reviewer's. Done; the state's line updated.
+    * mishmeret-operator's REQUEST #1538, the reviewer's words relayed: a plan for the CPU watch
+      (notes/cpu-watch/cpu_watch.sh) run by launchd outside any session, its LOW RESOURCE MODE notices on the Board
+      to every role and girsa-operator. Its turn asked by the operator, Board #124 (job slots' turn: #123). Not
+      started; when its turn comes, the reviewer is interviewed first (a new idea). Kept open in the inbox.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
