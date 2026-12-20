@@ -108,3 +108,25 @@ against the core" says what it does.
 
 READY TO LAND at ac650f1333eb91214c93a2bb9ffc33f82f5fec99. LOW 1 and NIT 1 do not block. LOW 1's fix is the builder's
 to time: before this lands (its round back to me once), or after, as a small piece of its own.
+
+## The round at 047b31b (#1555)
+
+The gate landed first, as 62fce4a and e255a08. `git patch-id --stable` gives 62fce4a the code commit's id
+(9efbcd7's, 18d32b12...), and `git diff --stat ac650f1 e255a08` holds notes alone. The round is builder-core-gate-round
+at 047b31be38833e31596bf8cce5f47cea3280b6b0, one commit on main e255a08: 4 paths, +10 -3. Its copies
+(`<scratchpad>/c5`): `s` and `mu`, clones at 047b31b; `p`, `git archive 047b31b mishmeret LESSONS.md` with 0db9b6a's
+mishmeret/briefs/ added.
+
+- LOW 1, FIXED. start_reading_report.py:232 now reads `not gone and _shipped(...)`. My probe (`c5/named.py`, with the
+  round's pin, on c4's project) prints, plain and with `--pin-core` alike: "FAULT BRIEF-ga-operator:
+  .claude/briefs/core.md names no file" and the same for operator.md, beside the parts' line. The walk gains a brief
+  naming the core (tests/test_shipped_skills.py:303). The builder's row (gate/mutations-round.json, the fix taken
+  out, through mutate.py with `-k four_parts -x` on `mu`): baseline passed, RED at that assertion alone, "('board',
+  'unlinked', [])". docs/REFERENCE.md:543-544 says it.
+- NIT 1, FIXED. push-and-pin's SKILL.md:47 reads "faults nothing against the core".
+- THE LANE CHECK, `--range e255a08..047b31b`: 4 paths, PASS.
+- THE SUITE, the builder's brief's command on `s`: "457 passed, 13 warnings in 362.12s", rc 0. The builder ran
+  only four files (88 passed).
+
+READY TO LAND at 047b31be38833e31596bf8cce5f47cea3280b6b0. Net code lines: +2 -1 (1) in mishmeret/*.py, tests +5,
+docs +3 -2. The fix uses the report's own `gone`; it adds no reading of its own.
