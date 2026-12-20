@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V377.** 2026-12-21 - #1625 and #1629, the CPU watch's first live notices (the mode on 01:27, off 01:30), each rung
+  as "notice #N" into this idle session; none of my jobs ran. Done.
+- **V378.** 2026-12-21 - #1631, M2-2's build at a82a228: READY TO LAND, no finding on the piece (#1632, typed, to
+  the builder; #1634 a copy to the operator; notes/reviews/m2-2-fail-closed-build-2026-12-21.md, main 12ba624).
+  - The case run on setup's written settings, the hook file broken: blocked with the key, ran without.
+  - The drill 26 RED. The gate: first 1 red in test_guard.py (not in the diff), second 471 passed.
+  - That red, reproduced: the guard's child's `os.setpgid(0, 0)` raises EPERM under load (1 in 32), and the
+    child's finally exits 2 with nothing printed. One live refusal on the record (girsa-verifier, 12-20 23:16Z).
+    In since 334ce73. Sent to the builder (#1633). Its ESCAPES.md row is mine at the fix. #1631 done.
+
 - **V376.** 2026-12-21 - #1620, M2-2's plan (the guard fails closed) at e533594: READY ONCE REVISED (#1621, typed,
   to the builder; #1622 a copy to the operator; notes/reviews/m2-2-fail-closed-plan-2026-12-21.md, main 1b58cd3).
   - LOW 1: the key's level is unsaid. On the matcher entry it is ignored; measured: outer-block ran the call.
