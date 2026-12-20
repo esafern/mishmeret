@@ -4,7 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- On call under pi since 21:13 (A36), started by #1583. The brief is the cut one since our pin move to dbb4eb9
+- FINISHED 2026-12-20 23:47 (/finish-and-exit), under pi since 21:13 (A36), started by #1583. Inbox 0. Nothing
+  running. Scratch deleted (/tmp/arch-1583, /tmp/arch-1585, /tmp/m2, /tmp/m2probe, /tmp/scr); the scripts behind the
+  audit's check are whole in notes/design/scripts-2026-12-20.md. Nothing from an earlier day.
+- The brief is the cut one since our pin move to dbb4eb9
   (d2b4514): START READS names .claude/briefs/core.md, architect.md and LESSONS.md, linked at a start; the cut kept
   this role's own (on call, the audit, WHERE, NOT YOURS; the interview and HOW TO ANSWER are in architect.md).
 - #1583 ANSWERED: notes/design/push-word-2026-12-20.md (8061460) - Board #126 A part 2: no config key; the shared
@@ -15,9 +18,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   at ffc4c46; every finding stands. Board #130 A and #131 A (my recommendations), told in #1594 (operator) and #1595
   (builder): the Must first among the guard gaps (M2-2, P with M2-3, M2-1 with M and F, then O and R), the Should
   after them; #131 read as after O and R - the operator's to confirm with the reviewer if read otherwise.
-- Scratch: /tmp/arch-1583 (hook scripts, kept whole in push-word's answer) and /tmp/arch-1585 (the round's harness,
-  its outputs, compare.py, live-calls.py; the method is in the audit file). Delete both at the finish; /tmp/m2,
-  /tmp/m2probe and /tmp/scr are the harness's, delete them too.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
@@ -52,6 +52,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
+- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once, and that onFailure
+  blocks (the docs' word); the round's lane_self.sh and forged_verdict.sh's selection, and M1-2, not run again;
+  Girsa's 150 push words not counted; that an older git ignores configured hooks (inferred).
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.
 

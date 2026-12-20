@@ -38,6 +38,11 @@ A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
       recommendation both. Recorded in the audit file and the notebook's section 3. SENT #1594 to mishmeret-operator
       and #1595 to mishmeret-builder (the picks, in order; one reading to confirm: #131 does not place the Should
       against O and R, read as after them).
+    * **[21:45]** The watch rang #131's answer, already recorded; the record unchanged (one answer each). Nothing done.
+    * **[23:46]** The finish (/finish-and-exit). Inbox 0. The scripts behind the audit's check kept whole in
+      notes/design/scripts-2026-12-20.md (rerun.sh, compare.py, p-main.txt, live-calls.py; the harness by its branch
+      path). Deleted, each read first: /tmp/arch-1583, /tmp/arch-1585, /tmp/m2, /tmp/m2probe, /tmp/scr. Nothing from
+      an earlier day. No background wait, run or server. No correction from the reviewer this session.
 
 A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
     * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session
