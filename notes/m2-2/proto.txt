@@ -1,0 +1,5 @@
+exit1-plain: claude rc=0 marker=PRESENT
+exit1-block: claude rc=0 marker=absent
+noexe-block: claude rc=0 marker=absent
+slow-block: claude rc=0 marker=absent
+ok-block: claude rc=0 marker=PRESENT

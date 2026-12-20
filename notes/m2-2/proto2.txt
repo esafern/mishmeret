@@ -1,0 +1,2 @@
+noexe-plain: claude rc=0 marker=PRESENT
+slow-plain: claude rc=0 marker=PRESENT
