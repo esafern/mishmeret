@@ -170,6 +170,20 @@ again by its reach, in its own "Since".
 The order I recommend is now: 1 (pre-push), then the open piece with item 3, then the role's branch in the ref hook
 (after its live run), then 2, then 4.
 
+## Since: Girsa's own pre-push hook (#1583, 2026-12-20)
+
+Girsa's push rule (its Board's #488 A) installs its own shim at `.git/hooks/pre-push`, and 1.1's install refuses a file
+not its own (ref_hook.py:156-157). A condition joins item 1, written in push-word-2026-12-20.md (its condition 6):
+
+1.5 One pre-push file per repository, settled in P's plan before either is installed: Mishmeret's hook owns it,
+    judges by the guard's push rule, then runs the project's own push check named in its config, with git's refs on
+    stdin, and refuses when that check is missing or refuses. Git's configured hooks were measured and set aside: `-c
+    hook.<name>.enabled=false` on the push's line switches one off, and HOOK_KEYS (role_guard.py:799) lacks `hook.`.
+
+The same answer measured three more points for 1.3's class: `hook.<event>.enabled=false` leaves the hooks folder's
+hook running in git 2.56.1, though git's documentation says none fire; `git push --dry-run` runs pre-push; and a
+refusing pre-push stops the dashed `git-push` and `git subtree push` (the cloud audit's M2-3, #1584).
+
 ## The scratch scripts
 
 prepush.sh (with /tmp/arch-gap/pre-push, a hook that prints its arguments and lines and exits 1, and push-script,

@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
+    * **[21:13]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1583"), in the
+      main clone. #1583 (21:12:46): Board #126 answered A (21:11:38), "take both"; part 2's design question is mine -
+      a config key, or the shared push skill deferring to the project's own skill, for when a push needs the word.
+    * Mishmeret's own pin moved to dbb4eb9 while I read (d2b4514, 21:14:08); my brief is now the cut one. Read again:
+      it keeps on call, the monthly audit, WHERE and NOT YOURS; the interview, HOW TO ANSWER and the answer's file are
+      in the core's architect section (mishmeret/briefs/architect.md, the same at the pin by `cmp`). Nothing of this
+      role's own is lost. The main clone's `.claude/briefs/` links are not made yet (made at a start).
+    * READ: Girsa's #488 and its answer (17:26:21), girsa-operator's #1542 and #1584, Girsa's design study and plan
+      for its push rule and its skill operator-push. No code reads a push word (role_guard.py:1803-1820; `git grep`).
+    * MEASURED on /tmp/arch-1583 (git 2.56.1): `hook.<event>.enabled=false` leaves the hooks folder's pre-push and
+      reference-transaction running (git's doc says no hook fires), and switches a configured hook off; `--dry-run`
+      runs pre-push; a refusing pre-push stops the dashed `git-push` and `git subtree push` (#1584's M2-3).
+    * WRITTEN: notes/design/push-word-2026-12-20.md - no key; the skill defers to a standing decision on the project's
+      own Board plus a pre-push hook that refuses outside its class. Conditions 1-6; 6 (one pre-push file per
+      repository) also joins guard-reach-2026-12-19.md as 1.5. A standing view (A KEY THAT LOOSENS IS A DECISION).
+
 A35. **[2026-12-20, on call: #1535 (mishmeret-verifier)]**
     * **[16:17]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1535"; the session
       row 16:17:48), in the main clone. #1535 (16:17:28): a copy of the verifier's NOT YET #1533 on the brief core's

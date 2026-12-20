@@ -196,6 +196,11 @@ At start read section 1 alone; the rest by section, on demand.
   that tool needs, by one definition every reader calls. I gave the skills that rule on 12-03 and, for the core, took
   their linking rule without it; then named the guard-alone project as one the core must reach. At eeb54c1 the linker,
   the hook and the check each handed or demanded the core there (brief-core-guard-alone-2026-12-20.md).
+- A KEY THAT LOOSENS IS A DECISION; A KEY THAT TIGHTENS IS A SETTING. A key every project can set may add a refusal,
+  never drop a requirement: a mistaken one then refuses, and is seen. Dropping a requirement (the push's word) is the
+  reviewer's decision, kept where decisions are, the Board. It holds only while the check that stands in for it runs
+  at the act (a hook git runs at the push), never because a value says so: `.git/hooks` is not cloned, and a key
+  is (push-word-2026-12-20.md).
 
 ## 2. Questions and answers
 
@@ -650,6 +655,14 @@ At start read section 1 alone; the rest by section, on demand.
   core_back's module fails at import, so the hook could not say the line (A FLAG RUNS ITS MODULE'S IMPORTS again);
   the revision (067fa36) says it by config.no_core() before the import. NOTE 1: sessions' reason "the watch" was
   wrong (core.md:21 covers no watch); kept for operator.md:21-22. LOW 2: condition 5 named too few docs.
+- notes/design/push-word-2026-12-20.md - mishmeret-operator's #1583 (Board #126 A, part 2): when a push needs the
+  reviewer's word, per project - a config key, or the skill deferring to the project's own skill? Neither as asked:
+  no key (no code reads the word; a key states the conclusion without the hook it rests on, and moves the decision
+  off the Board); the skill defers to a standing decision on the project's own Board plus a pre-push hook refusing
+  every push outside its class. Conditions 1-6; 6 is on P (guard-reach item 1): one pre-push file per repository,
+  Mishmeret's, running the project's own check named in its config (a key that only adds a refusal). Measured:
+  `hook.<event>.enabled=false` leaves the hooks folder's hook running in 2.56.1 (its doc says none fire), switches a
+  configured one off; `--dry-run` runs pre-push; pre-push stops the dashed git-push and `git subtree push` (M2-3).
 
 ## 3. The reviewer's decisions on its advice
 
