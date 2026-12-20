@@ -149,6 +149,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1602 the verifier's copy: the CPU watch's launchd plan READY ONCE REVISED (#1601 to the builder). LOW 1, mine to
   know: dbb4eb9 refuses a `cpu_watch` key, and its agents-morning.sh takes `--install-cpu-watch` as no flag and falls
   through to the morning run. Both wait for the pin move that brings the piece; in my state. Done.
+- #1606 the verifier's copy: the CPU watch build READY TO LAND (c7d3dbc; gate 470; drill 23 RED). Mine after its
+  landing: the pin move with `cpu_watch` (the reviewer's word first), the install, Girsa's accept. Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
