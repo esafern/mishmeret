@@ -116,15 +116,25 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     head = checkout(tmp_path)[1]
 
     def kept(where, pin):
+        cfg = project_config(where, mishmeret_commit=pin)
+        cfg["transcripts"] = {"claude": cfg.pop("claude_projects")}     # its name now: setup's check reads it
         (where / ".mishmeret").mkdir()
-        (where / ".mishmeret" / "config.json").write_text(json.dumps(project_config(where, mishmeret_commit=pin)))
+        (where / ".mishmeret" / "config.json").write_text(json.dumps(cfg))
         return where
     bare = kept(clone(tmp_path / "bare-full"), head)
+    (bare / ".claude" / "roles").mkdir(parents=True)                      # the project's own brief, naming no core
+    (bare / ".claude" / "roles" / "ex-operator.md").write_text("START READS: .gitignore\n")
     said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--write").stdout
-    assert "START READS: .claude/briefs/core.md, .claude/briefs/operator.md, .claude/briefs/LESSONS.md\n" in \
-        (bare / ".claude" / "roles" / "ex-operator.md").read_text(), said
     assert "START READS: .claude/briefs/core.md, .claude/briefs/builder.md, .claude/briefs/LESSONS.md\n" in \
         (bare / ".claude" / "roles" / "ex-builder.md").read_text(), said     # land.planned's kind
+    # never a template over the project's own, nor a word of it; and setup's own check, against this pin's core
+    # before any start links it (--pin-core), faults that brief (mishmeret-verifier's LOW 1 on the landed gate: the
+    # guard-alone runs that pinned these no longer reach them)
+    assert (bare / ".claude" / "roles" / "ex-operator.md").read_text() == "START READS: .gitignore\n"
+    assert ".claude/roles/ex-operator.md" not in said, said
+    assert "the briefs against the shared core (start_reading_report.py --check): its faults\n" in said, said
+    assert "  FAULT ex-operator: its START READS line does not name the shared core, .claude/briefs/core.md" in said, \
+        said
     starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
     assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
     git("rm", "-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone

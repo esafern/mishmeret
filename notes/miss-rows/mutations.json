@@ -52,7 +52,7 @@
  ["m51b its padding not added back", " + parseFloat(getComputedStyle(c).paddingBottom)}px`;", "}px`;", "mishmeret/board_server.py"],
  ["m52 a corner's content sizes its row", "min-height:0;contain:size;overflow:hidden;", "min-height:0;overflow:hidden;", "mishmeret/board_server.py"],
  ["m53 the rows fixed again", "grid-template-rows:repeat(3,minmax(calc((54vh - 20px) / 3),auto));", "grid-template-rows:1fr 1fr 1fr;height:54vh;", "mishmeret/board_server.py"],
- ["m55 no core.md: its kinds' files still read", "    if not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return [], []", "    if False:\n        return [], []", "mishmeret/config.py"],
+ ["m55 no core.md: its kinds' files still read", "    if lacking(CORE_PARTS, cfg) or not os.path.isfile(os.path.join(core_dir, \"core.md\")):\n        return [], []", "    if lacking(CORE_PARTS, cfg):\n        return [], []", "mishmeret/config.py"],
  ["m56 the core's heads not on the list", " + brief_heads(_core(role)) + ", " + "],
  ["m57 the kinds' files not read", "for _, name in config.core_parts(role, CORE_DIR)[0])", "for name in (\"core.md\",))"],
  ["m58 one miss said as misses", "miss{'es' if len(rows) > 1 else ''} in the last", "misses in the last"],

@@ -933,7 +933,8 @@
   "file": "notes/brief-core/mutations.json",
   "default": "mishmeret/start_reading_report.py",
   "selection": {
-   "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "shared_core_and_the_brief_come_back"],
+   "mishmeret/board_hook.py": ["tests/test_board.py", "tests/test_shipped_skills.py", "-k",
+                               "shared_core_and_the_brief_come_back or four_parts"],
    "mishmeret/start_reading_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
                                          "shared_core_and_the_brief_come_back or names_the_shared_core"],
    "mishmeret/config.py": ["tests/test_config.py", "tests/test_board.py", "-k",
