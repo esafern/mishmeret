@@ -21,12 +21,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-00. Nothing in flight; inbox empty (#1528, the reviewer's word to finish, acted on). The second-sessions piece and
-   the own pin move to 6245240 LANDED as checked, every part on main (V356-V357).
-0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line, by the builder's
-   REQUEST, checked on main (0 briefs hold it, `git grep` on main, 12-19). The brief core's step 1 LANDED as checked
-   (V333, b7bf13a). Step 2's plan read once when it comes; its R64 parts (#1395's REQUESTS 1-3, the operator's)
-   checked at the own pin move with step 2.
+00. The brief core's step 2 text at eeb54c1: NOT YET (#1533, V359; notes/reviews/brief-core-text-2026-12-20.md), on
+   MEDIUM 1 (a guard-alone project setup makes gets the core). Waiting on the operator (#1533); its round comes back
+   once - the text, or a setup piece of the builder's.
+0a. Rule reach 7 LANDED as checked (V336, a9bcf92); owed (R64): the briefs' `board.py miss` line - now in core.md's
+   MISSES (eeb54c1), reaching the roles with the briefs' START READS lines at the own pin move. The brief core's step
+   1 LANDED as checked (V333, b7bf13a); step 2's R64 parts (#1395's REQUESTS 1-3) checked at the own pin move.
 0d. Rule reach 2's lane-check call LANDED as checked (V349, 25db297, dba7a26); R1's guard-gap line on main (2d3219d).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
@@ -50,9 +50,9 @@ Done and on main through V357 (the log has each). The tab icon (V17-V23): done w
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py); bc/ (V325-V328's, the brief core's,
   and their fixture gonly2/, until the own pin move with step 2; run in `<scratchpad>/bc`, the clones rebuilt).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
-  build/round/ (the second sessions' case, hint and probes). Nothing from an earlier day named disposable: none
-  deleted at the 12-19 finish. The session's scratchpad (clones sq/, sq2/, pin6/; sent message files) is
-  disposable, lost with the session.
+  build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch). The session's scratchpad (clones
+  s, m, m2, p; ga/ rebuilt by setup) is disposable.
 
 ## How to resume
 

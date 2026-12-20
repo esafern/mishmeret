@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V359.** 2026-12-20 - #1531, the brief core's step 2 text at eeb54c1 (operator-brief-core, one commit on main
+  f843f71): NOT YET (#1533, typed, to the operator; copies #1534 builder, #1535 architect;
+  notes/reviews/brief-core-text-2026-12-20.md, main 575e6ee). On clones: the suite 462 passed; the lane check PASS;
+  the drill's brief-core and brief-hook rows 59 RED, miss-rows 58 RED (the fixture's move blinds none: m55-m57 RED at
+  the test with its own core); the operator's two reds as reported. The case run: each role's core and kind whole
+  after a compaction. MEDIUM 1 (blocks): a project setup_project.py makes, no Board or land part, gets templates and
+  the `--core` entry naming a core that sends it to board.py and land.py and says a plain `git commit` and a landing
+  `git merge` are refused - both pass there (ga_guard.py, rc 0). NOTE 1: 61 characters of headroom (the
+  operator-with-verifier case). NOTE 2: YOUR CORNER, A MESSAGE, YOUR STATE are no `--rule` keys. NIT 1. My probe's
+  slip: MISHMERET_BOARD_DIR set on a config with no Board part reads as half a Board part (ConfigError); dropped.
+  Probes and both drill results kept in keep's c2/. #1531 done.
+
 - **V358.** 2026-12-19 - #1528, the reviewer's word in the operator's pane: finish and exit (the plan's budget is
   low). The session's finish: nothing in flight; no corner waits on this role; no background run left; the
   scratchpad (clones, sent message files) disposable, every probe a verdict cites kept in `.night/verifier-keep/`;
