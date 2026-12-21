@@ -18,7 +18,7 @@
   (`_shipped`'s LESSONS.md with the core linked).
 - The core's gate (#125 A), LANDED with its rounds ..b443f8a5 (#1575).
 - The CPU watch, LANDED ..1d9b21e5 (#1612), live (#1613). Its docs round (#136 A) LANDED ..d844d35c
-  (#1649), operator told #1652; its round d83d1d1 (`builder-cpu-docs`) at the verifier, #1653: land, tell.
+  (#1649), its round ..c9bd423c (#1654); operator told #1652, #1656. Done.
 - M2-2, fail closed, LANDED ..1d97e9e4 (#1632); operator told #1635 (the settings are its steps).
 - The guard child's silent exit 2 (#137 A), LANDED 39ead912..3c55d5b3 (#1645); operator told #1647.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:

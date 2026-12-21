@@ -290,7 +290,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       skill's agents.sh lines in the reviewer's terminal. READY TO LAND #1649 (the verifier fed the live hook each
       form; the test-server form let through; LOW 1 the test's env held MISHMERET_CONFIG, so the printed line's own
       prefix untested - its v1 GREEN); LANDED c4ed708b..d844d35c (473 vs 473); SENT the operator #1652. Round
-      d83d1d1 (LOW 1 its fix, s5 RED; NIT 1) SENT #1653.
+      d83d1d1 (LOW 1 its fix, s5 RED; NIT 1) SENT #1653; READY TO LAND #1654 (its drill 26 RED); LANDED
+      50d94a62..c9bd423c (473 vs 473), after the CPU's idle was back over 30%; SENT the operator #1656.
     * SENT Girsa/girsa-verifier #8446 (the operator's word, #1648): its #1505 fixed at 3c55d5b, the cause and its
       own 12-20 case; nothing to answer.
     * P: Board #138 asked (who runs pp/proto.sh, the scratch push measure the guard refuses every role; A the
