@@ -1,5 +1,14 @@
 # Plan: git's pre-push hook - every push of the guarded repository judged by who pushes and what it moves (P)
 
+With it, as the reviewer's #130 A placed them (the operator's #1596, item 2b): M2-3's second spelling - the guard
+reading git's dashed programs as `git <verb>`, `git subtree push` as a push, and subtree's commits and branch moves as
+what they are - and #126 A part 1, `git push --no-verify` refused.
+
+REVIEWED: mishmeret-verifier's #1672, READY ONCE REVISED (notes/reviews/push-hook-plan-2026-12-21.md). Taken here:
+MEDIUM 1 (M2-3's second spelling, in the design, files, tests and rule 45), LOW 1 (what is closed, said exactly),
+NOTE 1 (a `!` line's role, measured before the refusals' words), NIT 1 (how a retired remote's URL compares), and the
+review's reuse (one ancestry test with the ref hook's).
+
 ## The case
 
 The guard's push rule reads a command's words (role_guard.py, [push] and [push-force]), so a push it cannot read goes
@@ -20,6 +29,13 @@ unjudged. The reach is a push: main rewound or deleted on origin, or any branch 
   does not switch off the hooks folder's file on git 2.56.1.
 - `.git/hooks` of Mishmeret holds `reference-transaction` alone; the first project's, `pre-commit` and
   `reference-transaction` (read 2026-12-21). No `pre-push` in either, so no file is in P's way yet.
+- M2-3'S SECOND SPELLING (notes/design/audit-2026-12-20.md, M2-3, measured by the audit as a builder): the dashed
+  `$(git --exec-path)/git-push`, `"$(git --exec-path)/git-push"`, `/usr/lib/git-core/git-push` and bare `git-push`
+  pass the guard; so do `git subtree push` and, around the main-tree rule, a dashed `git-reset --hard` and
+  `git-commit` in the main clone (run on scratch with no guard: the reset wiped an uncommitted change). The hook sees
+  a push, never a reset. The verifier's probe on 77da6c9 (#1672): a builder's dashed `git-send-pack` is let through
+  where `git send-pack` is refused [git-verb]; send-pack most likely skips pre-push (git-push alone calls it, by
+  githooks - inferred, not measured).
 
 ## The prototype (P's measure; the reviewer ran pp/proto.sh and pp/proto2.sh, #138 A; git 2.56.1)
 
@@ -53,10 +69,14 @@ THE JUDGEMENT (condition 1.2), `ref_hook.push_refusal(role, remote, url, lines, 
 <remote> <url>` with git's lines on stdin; only in a guarded repository (`rg.guarded_git_dirs`, as `refusal`):
 1. The role is `config.session_role()`. Anyone but the operator (`rg.OPERATOR`) is refused, a session with no role
    too: the guard's [push] rule, one reader of who pushes (`rg.ask(OPERATOR, ...)` in the message).
-2. A remote in `guard.retired_remotes`, by its name or by that remote's URL (`git remote get-url`), is refused.
+2. A remote in `guard.retired_remotes`, by its name or by that remote's URL, is refused. The URL compares as a
+   string, exactly, with each URL `git remote get-url --all` and `--push --all` give for the retired name (the first
+   project's old-origin has a DISABLED- push URL and a real fetch URL). The same repository spelled otherwise (no
+   `.git`, a trailing `/`, ssh for https) does not match: named open.
 3. Each line, for the operator: a deletion of a ref the remote has is refused (one it lacks moves nothing); a
    creation passes; a tag the remote has, moved, is refused; any other ref passes only when the remote sha is an
-   ancestor of the local one. A remote sha not in this clone is refused, saying so: "fetch, then push again" (A WRONG
+   ancestor of the local one - one ancestry test, shared with the ref hook's (ref_hook.py:99, made a function both
+   call). A remote sha not in this clone is refused, saying so: "fetch, then push again" (A WRONG
    VALUE IS WORSE THAN A "?"). The words of each refusal follow [push-force]'s, and name the reviewer's own way out.
 4. THE PROJECT'S OWN CHECK (push-word's condition 6): `guard.push_check`, an optional key, a path from the main
    clone's top to an executable. Run after 1-3 pass, with the hook's two arguments and git's lines on its input, in
@@ -64,25 +84,52 @@ THE JUDGEMENT (condition 1.2), `ref_hook.push_refusal(role, remote, url, lines, 
    refusal. config.py takes it (GUARD, OPTIONAL). No project sets it in this piece.
 5. The hook's own fault refuses, as the ref hook's does.
 
-THE REVIEWER'S OWN PUSH: a `!` line in a pane carries that pane's role, so the hook judges it as that session's. Its
-way out is the reviewer's alone: `! git push --no-verify ...` - the guard never reads a `!` line, and refuses
-`--no-verify` to every session. Each refusal names it.
+THE REVIEWER'S OWN PUSH: whether a `!` line carries its pane's role is not measured (the verifier's NOTE 1: Claude
+Code's own process has no CLAUDE_CODE_AGENT; its tool's shell has it). Measured before the build writes the refusals'
+words: the reviewer types `! echo "${CLAUDE_CODE_AGENT-unset} ${MISHMERET_ROLE-unset}"` in a role's pane. With the
+role, the cost below holds (9 of 12); without it, all 12 recorded `!` pushes read as no role and are refused. Either
+way the way out is the reviewer's alone: `! git push --no-verify ...` - the guard never reads a `!` line, and refuses
+`--no-verify` to every session. Each refusal names it, and the ref hook's no-role words ("run it in <owner>'s pane, as
+`! git ...`", ref_hook.py:112) are corrected if a `!` line has no role. The reviewer's own terminal and an app's push
+button read as no role too, are refused, and are on no record: the landing's notice to the reviewer says so.
 
 THE GUARD (condition 1.3, #126 A part 1, every role): [hooks-off] takes `git push` with `--no-verify` or a prefix of
 it (`_long`, as PUSH_LONG). And `hook.` joins HOOK_KEYS (the architect's offer in push-word: a later git that follows
 its documentation would let `-c hook.pre-push.enabled=false` switch the hook off). Both in the existing rule's
-function, so rules.py's list does not change. A `--no-verify` in a form the guard does not read (Python's argv, the
-dashed `git-push`, a script) is at the one-account bar, as `-c core.hooksPath` from a script is for the ref hook.
+function, so rules.py's list does not change. A `--no-verify` in a form the guard does not read (Python's argv, a
+script) is at the one-account bar, as `-c core.hooksPath` from a script is for the ref hook.
+
+THE GUARD'S SECOND SPELLING (M2-3, #130 A; the audit's fix):
+1. GIT, the one pattern every git rule reads, reads `(\S*/)?git-<name>` in command position as `git <name>`, for a
+   name of git's own (GIT_VERBS, REFUSED_VERBS among them) - the path given bare, absolute, or as a substitution or a
+   quoted word ending in `/git-<name>` (`"$(git --exec-path)/git-push"`). A dashed program not git's own (an add-on
+   such as `git-lfs`) is read as it is today. Every rule then judges the dashed form as the spaced one: [push] and
+   [push-force], [hooks-off] with `--no-verify`, [git-verb] for `git-send-pack` and `git-http-push`, the main-tree
+   rules for `git-reset --hard` and `git-commit`. No option of git's own stands before a dashed verb.
+2. `git subtree push` is read as `git push`: its remote and refspec after `--prefix`, so [push] refuses it to all but
+   the operator and [push-force] reads a `+` or `:` refspec.
+3. Subtree's other writes are read as what they do: `split -b|--branch <name>` moves a branch, judged as `git branch
+   -f <name>` is; `split --rejoin`, `add`, `merge` and `pull` make a commit, judged as `git commit` is
+   ([through-land]). `split` without either only prints a sha, and passes.
+The build places each in the rule that judges its spaced form; rules.py's list changes only if a new rule function
+is added to check(), and its test says so.
 
 ## What it closes, and what stays open
 
-- Closed at the thing: every push from the guarded repository's clones and worktrees by a role, in any spelling git
-  runs (M2-3's dashed form and subtree push; the audit's S3, a push from an interpreter).
-- Open, named in README's Limits: a push with `--no-verify` in an unread form; a push from a fresh clone, or from
-  outside the repository, which runs no hook of ours (the remote's own protection of main is the reviewer's option);
-  a session's shell removing `.git/hooks/pre-push` (probe2.txt: `rm`, `cp` over it and `chmod -x` let through, for
-  the ref hook's file too) - guard-reach item 2's class, its own piece; a role's environment naming another role
-  (MISHMERET_ROLE set on the line), as for the ref hook.
+- Closed at the thing: a `git push` (any spelling git runs it by: an interpreter's, a piped shell's, the dashed
+  `git-push`, `git subtree push`) from the main clone or one of its worktrees, without `--no-verify`, in a role's
+  own environment - judged by that role.
+- Closed in the guard, by its words: the dashed forms and subtree's writes above (M2-3), `--no-verify` and `hook.`
+  keys on a command it reads.
+- Open, named in README's Limits (README:238-239 names this bar for the guard): a push with `--no-verify` in an
+  unread form; a role set in the command's own environment, in any form (an interpreter's `env=` naming the
+  operator: let through on 77da6c9 by the verifier's probe, and the hook would read it as the operator's); git's
+  plumbing pushes (`send-pack`, `http-push`) from a form the guard does not read, which most likely run no pre-push
+  hook (inferred); a push from a fresh clone, or from outside the repository, which runs no hook of ours (the
+  remote's own protection of main is the reviewer's option); a session's shell removing `.git/hooks/pre-push`
+  (probe2.txt: `rm`, `cp` over it and `chmod -x` let through, for the ref hook's file too) - guard-reach item 2's
+  class, its own piece; a retired remote's repository by another spelling of its URL. The audit's S3 row (a push
+  from an interpreter) is recorded closed with these named, not closed whole.
 
 ## The cost
 
@@ -92,19 +139,25 @@ dashed `git-push`, a script) is at the one-account bar, as `-c core.hooksPath` f
   each passing with `--no-verify`: 4 pushes of Mishmeret's main by sha from the first project's operator's pane
   (November, before Mishmeret had an operator of its own); 3 forced tags in the first project (refused where the tag
   was on origin); 2 dry-run deletes of a missing branch from its architect's pane. None since 2026-12-01.
-- Rule 45 counts the guard's part (--no-verify, `hook.` keys) on both projects' records at the build.
+- Rule 45 counts the guard's part (--no-verify, `hook.` keys, the dashed reading, subtree's) on both projects'
+  records at the build, under `each` role; every newly refused command is read.
 - A pinning project gets the hook at its next pin move's reinstall (push-and-pin, step 7); the step's text names it.
 
 ## Files
 
 - mishmeret/ref_hook.py: PUSH_HOOK's text and marker, `push_refusal`, `install` writing both, `main`'s `pre-push`.
-- mishmeret/role_guard.py: [hooks-off] for `push --no-verify`; HOOK_KEYS gains `hook.`.
+- mishmeret/role_guard.py: [hooks-off] for `push --no-verify`; HOOK_KEYS gains `hook.`; GIT reads the dashed form;
+  `subtree push` read as a push, its other writes as a commit or a branch move.
 - mishmeret/config.py: `guard.push_check`.
 - tests/test_ref_hook.py: a real scratch remote, the hook installed by `install`: each line rule above refused and
   passed (forward, creation, deletion, a missing-ref deletion, a moved tag, not-forward, unfetched, a retired remote
   by name and by URL, no role, another role, from a worktree, the project's check missing, refusing and passing, the
   shim missing, a foreign file refusing the install with neither written).
-- tests/test_guard.py: `--no-verify` and its prefix refused for each role; `-c hook.x=...` refused.
+- tests/test_guard.py: `--no-verify` and its prefix refused for each role; `-c hook.x=...` refused; the audit's four
+  dashed `git-push` forms, dashed `git-send-pack`, `git-reset --hard` and `git-commit` in the main clone refused as
+  their spaced forms, and a dashed read (`git-log`) and an add-on (`git-lfs`) let through as today; `subtree push`
+  refused to a builder and with `+main` to the operator, `split -b`, `split --rejoin` and `add` judged as their
+  counterparts, plain `split` let through.
 - notes/push-hook/mutations.json, and its entry in .claude/skills/mutation-drill/manifest.json (Board #80 A).
 - README.md (Limits, the ref hook's paragraph), docs/REFERENCE.md (the hook, `guard.push_check`),
   mishmeret/skills/mishmeret-push-and-pin/SKILL.md (step 7 installs both; the reviewer's `--no-verify`).
