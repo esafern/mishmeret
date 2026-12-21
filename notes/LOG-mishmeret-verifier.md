@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V383.** 2026-12-21 - #1643, the CPU watch's docs round (Board #136 A) at 317db94: READY TO LAND, LOW 1 (the
+  test runs the printed line with MISHMERET_CONFIG already set: my v1, the prefix out, GREEN; the fix tried on a copy,
+  v1 RED) and NIT 1 (`plist =(`) (#1649, typed; a copy to the operator #1650).
+  notes/reviews/cpu-watch-docs-round-2026-12-21.md; probes in keep's c14/. #1643 done.
+  - The live hook fed (scratch Board): the old forms rc 2 [wezterm-live]; the new forms and the test-server form rc 0.
+  - The gate 472 passed on a clone; the drill's 25 rows RED; the lane check PASS.
+
+- **V382.** 2026-12-21 - The guard child's fix LANDED as checked: main's head is 3c55d5b itself (`git rev-parse`).
+  Its ESCAPES.md row written (the stage: my check of 958d2dd, READY TO LAND #1342); my miss row, rule none, at #1342.
+
 - **V381.** 2026-12-21 - #1642, the guard child's silent exit 2 (my #1633; Board #137 A): the plan at 39ead91 READY
   (#1644, typed), the build builder-guard-child at 3c55d5b READY TO LAND (#1645, typed), no finding; a copy to the
   operator (#1646). notes/reviews/guard-child-fault-2026-12-21.md; probes in keep's c13/. #1642 done.
