@@ -269,6 +269,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       operator moved the own pin to 8f6dedf and installed it (#1613); its LOW: the documented `agents.sh --cpu-watch
       --status` is refused in a session ([wezterm-live]); the architect's #1618 adds the sessions skill's lines -
       Board #136, the reviewer's.
+    * M2-2, the guard fails closed (#130 A, the audit's first Must). The prototype (notes/m2-2/proto.sh, headless
+      `claude -p` on 2.1.353): exit 1, no interpreter and past the timeout each let the call run; "onFailure":
+      "block" blocked all three. PLAN e533594; READY ONCE REVISED #1621 (LOW 1: the key works only in the command's
+      own entry - on the matcher entry the call ran, the verifier's measure; LOW 2 Norm's route; NOTES 1-2; NIT 1),
+      revised 6615df5. BUILT a82a228: HOOK's command entry, weak_hooks (short_hooks folded in), the guard-timeout
+      rows s2-s4 re-pointed in the same commit; m1-m5 and s2-s4 8 RED; suite 471. READY TO LAND #1632 (its live case:
+      setup's own settings with a broken role_guard.py - blocked; without the key - ran); LANDED 4624e346..1d97e9e4;
+      SENT the operator #1635. FOUND by the verifier in my gate (#1633): the guard child's setpgid raising under load
+      exits 2 with no words (1 of 32 under 4 parallel runs; once on the record, girsa-verifier's Write, 12-20) - the
+      same as Girsa's #1505 above, which I had set "after the current piece" and let slide. Its turn: Board #137.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
