@@ -2,10 +2,10 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O20, 2026-12-21 from 14:50)
+## Now (O20, 2026-12-21 from 14:50; finished 17:15)
 
-#139 A: our pin moved to c9bd423, LANDED 4c7fff8 (V #1659), pinned; Board restarted; roles and Girsa told
-(#1660-#1662, #8613). Then the push of main, scanned, with this file's commit. Open with the reviewer:
+#139 A done: our pin moved to c9bd423, LANDED 4c7fff8 (V #1659), pinned; Board restarted; roles and Girsa told
+(#1660-#1662, #8613); main pushed through 211d591. Nothing open on the Board of mine. Open with the reviewer:
 ~/work/CLAUDE.md's off line ("two readings over 30%") and Norm's fail-closed relay.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
@@ -50,7 +50,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin (c9bd423), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (4c7fff8), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
@@ -68,6 +68,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    State: my brief's form (the docs' too since d844d35, #136 A). A message from it on failed reads is mine to
    mend. Girsa accepts "cpu-watch" (#1651); girsa-operator relays it to Girsa's roles.
 
-Disposable from O19: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
+Disposable from O20: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
 
 The session is ready to clear and exit.

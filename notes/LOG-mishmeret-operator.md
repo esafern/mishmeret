@@ -25,6 +25,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE PUSH (#139 A): fetched (origin/main 19a9afe); 19a9afe..211d591, 72 commits, a fast-forward; lane check PASS
   51 paths; secret names 0 (`ls -A` of the first project's secret folder, scratchpad). PUSHED 211d591 by full sha;
   ls-remote 211d591. This entry's commit rides the next push allowed.
+- FINISH (/finish-and-exit, 2026-12-21 17:15): inbox 0 open; no code landing since 4c7fff8 (pinned); every tree on
+  c9bd423 (`board.py facts`); Board server pid 13519, restarted after the pin move; origin/main 211d591 (the last
+  fetch's), main past it by notes only. The reviewer's requests: the start; #139 A (done, verified by ls-remote).
+  Open with the reviewer: ~/work/CLAUDE.md's off line; Norm's fail-closed relay. Scratchpad (message, commit and
+  scan files, each on the Board or in a commit; the secret names list): disposable. No file of an earlier day.
 
 ## O19. The nineteenth session, 2026-12-21 from 09:26 (the hooks' "Now:")
 
