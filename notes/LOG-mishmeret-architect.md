@@ -31,6 +31,13 @@ A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
       2.1.353 at 0bb12e3 blocked a call with the hook broken, and ran it at the parent. That settles the onFailure half
       of my 12-20 "not verified". Under pi nothing changes (pi_guard.ts already failed closed, read 12-20). Done; no
       reply owed.
+    * **[04:34]** The finish (/finish-and-exit). Inbox 0; `board.py waiting-for mishmeret-architect` lists none.
+      Board #136 and #137 open, both the reviewer's. #1617 and #1618 on the Board as their files said (compared);
+      #1617 and #1618 are their receivers' to mark done. Deleted, each looked at first: /tmp/arch-1615 (probe.py -
+      the method is scripts-2026-12-20.md's live-calls.py, its six commands in this item; the two messages; the two
+      miss texts; two commit messages). Nothing from an earlier day. No background wait, run or server. No request or
+      correction from the reviewer this session. A third miss of my PRACTICE line (none, 04:36:02): the state's
+      `wc -c` batched with its Edit again; run again alone. The state's size line now says where the `wc` goes.
 
 A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
     * **[21:13]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1583"), in the

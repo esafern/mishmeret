@@ -4,8 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-21 00:58 under pi (A37), started by #1615 (our pin move, e23b4d6; the CPU watch live). Inbox
-  0. Nothing running. Scratch: /tmp/arch-1615 (probe.py, the messages), to delete at the finish.
+- FINISHED 2026-12-21 04:34 (/finish-and-exit), under pi since 00:58 (A37), started by #1615. Inbox 0; nobody's
+  corner waits on me. Nothing running. Scratch deleted (/tmp/arch-1615); nothing kept from an earlier day.
+- Read and done: #1626, #1630 (LOW RESOURCE MODE on, off), #1640 (our guard fails closed, aacc2ec).
+- Board #136 (the operator's, the status command) and #137 (the builder's, the guard's silent refusal under load,
+  #1633) are open, the reviewer's; neither asks me.
 - #1615: SENT #1617 (operator) and #1618 (builder copy), unasked, on Board #136 (the reviewer's): every `bash
   agents.sh` form is refused by [wezterm-live] in a session (probed live, rc 2 x4), so A's docs fix should take the
   sessions skill's :31 and :41 too; not B. The class fix stays #424's second half, not proposed.
@@ -15,7 +18,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
-- `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
+- `wc -c` this file and READ it before each commit, in a call after its last Edit and before the commit, never
+  batched with either (missed three times on 12-21): over 6,000 turns main red (#390).
 - No background wait, run or server. A scratch file is changed through Edit, never `sed -i`.
 - PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch;
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
@@ -48,8 +52,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
 - Not verified, 12-20: that a running Claude Code session takes settings.local.json at once (onFailure's block the
-  verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and forged_verdict.sh's selection, and M1-2, not run again;
-  Girsa's 150 push words not counted; that an older git ignores configured hooks (inferred).
+  verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and
+  forged_verdict.sh's selection, and M1-2, not run again; Girsa's 150 push words not counted; that an
+  older git ignores configured hooks (inferred).
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.
 
