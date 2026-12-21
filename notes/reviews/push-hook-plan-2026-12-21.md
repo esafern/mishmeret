@@ -103,4 +103,12 @@ exists at 77da6c9 (`grep -n`). The ancestry test is ref_hook.py:99's own `merge-
 copied. The guard already refuses aliases ([git-alias]) and config writes ([git-config]), so `--no-verify` hidden in an
 alias is closed (cases4.json). No second path found.
 
+## Since: NOTE 1 measured (#1675)
+
+The reviewer's `! echo "${CLAUDE_CODE_AGENT-unset}"` printed "unset": a `!` line has no role, for both hooks. So all
+12 timed `!` pushes are refused, and ref_hook.py:112's no-role way out leads to the same refusal - LOW 1 to the
+builder, in landed code (#1677; the operator #1678). The working form, probed with the pin's config.session_role
+with CLAUDE_CODE_AGENT unset: `MISHMERET_ROLE=<owner>` on the `!` line names the owner; it also keeps P's line rules,
+where `--no-verify` skips them. My ESCAPES.md row is owed when the fix lands.
+
 Probes: `<scratchpad>/c16/` (cases3.json, cases4.json, probe2-mine.txt, probe3.txt, probe4.txt), kept in keep's c16/.

@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V389.** 2026-12-21 - #1675, the operator: the reviewer's `!` echo printed CLAUDE_CODE_AGENT "unset", so a `!`
+  line is no role to both hooks. SENT #1677 to the builder: LOW 1 in landed code, ref_hook.py:112's no-role way
+  out loops; `! MISHMERET_ROLE=<owner> git ...` works (config.session_role probed at c9bd423); for P, 12 of 12 `!`
+  pushes refused. #1678 the answer to the operator. A transcript search for the refusal timed out (90 s, no
+  output). ESCAPES row owed at the fix. At the reviewer's word in my pane: Board #140 (Remote Login), #141 (chflags
+  uchg), #142 (Limits on a `cd` before `$PWD`), #143 (the showcase's commit id), each re-read today first. #1675 done.
+
 - **V388.** 2026-12-21 - #1674, the builder: P's plan revised at 158f488 (one commit on ab85d1d, the plan alone)
   on #1672 - M2-3's second spelling taken in, the closed line exact, the `!` line's role to be measured (the
   reviewer's `! echo`), the URL compared against `get-url --all` and `--push --all`. Read at the build's check, no
