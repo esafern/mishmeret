@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
+    * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the
+      main clone. #1721 (23:49:32), to every role: our own pin moved c9bd423 -> 19c38a7 (P, the push hook); nothing
+      to answer. Worktree fast-forwarded to main 9b5bbe8. #1721 and eight CPU-watch notices done. No open Board item.
+    * READ: P took push-word's condition 6 (guard.push_check, ref_hook.py:191-201) and `hook.` in HOOK_KEYS
+      (role_guard.py:829). But the check runs inside the hook's `env -i` (:56-60), git's variables dropped
+      (:272-273), output captured. Girsa's check_push.py (its 57b7fe84b) reads GIRSA_PUSH_WORD from the push's line
+      (:111) and prints its let-through line (:120-124); its plan held its own install for this (STEP-PUSH-RULE-PLAN.md
+      :121-123). Girsa's .git/hooks: no pre-push (ls); check_push.py mode 644 (ls -l).
+    * MEASURED on a `git archive` copy of 9b5bbe8 (/tmp/arch-1721/tree), test_ref_hook.py's `live` fixture: the
+      operator's push with PLACEHOLDER_PUSH_WORD, PATH and HOME on its line; the check saw word=unset, the install's
+      PATH and HOME, no GIT_ variable; push rc 0, none of the check's lines in its output. git 2.56.1.
+    * ANSWER, not asked: notes/design/push-check-env-2026-12-21.md (a5ca0a5), conditions 1-5; a standing view in
+      the notebook. The gap is my condition 6's first. Board #145 to the reviewer (when; A recommended). SENT #1722
+      to mishmeret-builder (the defect, conditions 1-5), #1723 to mishmeret-operator (what Girsa needs to hear).
+    * The landing was refused three times while mishmeret-builder held main (showcase-ids, from 23:48:58).
+
 A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
     * **[15:15]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1662"), in the
       main clone. #1662 (15:13:42), to every role: our own pin moved 8f6dedf -> c9bd423 (Board #139 A), bringing

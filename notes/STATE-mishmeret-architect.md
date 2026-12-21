@@ -4,12 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-21 17:16 (/finish-and-exit), under pi since 15:15 (A38), started by #1662 (our pin moved to
-  c9bd423, Board #139 A): read, done. Inbox 0; no open Board item; nobody's corner waits on me. Nothing running.
-  Scratch /tmp/arch-1662 and /tmp/arch-finish-miss deleted after the finish's landings; nothing kept from an
-  earlier day.
-- #1617 (12-21, Board #136) taken whole by d844d35: the skill's ROLE and --resume lines, REFERENCE's --dry-run.
-  The class fix stays #424's second half, not proposed.
+- ON CALL 2026-12-21 from 23:49 under pi (A39), started by #1721 (our pin to 19c38a7, P): nothing to answer; read
+  P against push-word's conditions. Found: push_check runs in the hook's env -i room, output captured, so Girsa's
+  word (check_push.py:111) never reaches it. Answer push-check-env-2026-12-21.md (a5ca0a5); Board #145 asks when
+  (recommended A, next); #1722 to the builder (conditions 1-5), #1723 to the operator (Girsa's notice). Scratch
+  /tmp/arch-1721 (the probe's copy, message files): delete after the landings.
+- P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
   and R - the operator's to confirm if read otherwise).
@@ -27,12 +27,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: P's plan takes push-word's condition 6 (guard-reach 1.5); part 2's plan conditions 1-5;
-  part 1's plan may take `hook.` into HOOK_KEYS (offered). The guard gaps (#130 A): M2-2 LANDED (1d97e9e; our own
-  settings aacc2ec), then P with M2-3, M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
+- The reviewer: Board #145 (the push check's environment: next, after the guard gaps, or leave it).
+- mishmeret-builder: #1722's fix (push-check-env's 1-5); part 2's plan conditions 1-5. The guard gaps (#130 A):
+  M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
-- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count). Girsa may want push-word's condition 6 and the
-  dry-run finding (said in #1590; the operator's to forward).
+- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (no guard.push_check until
+  the fix; check_push.py's mode 644).
 - #100 A (local guard.foreign): conditions 1-2, #1491.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed or retired rows come to me.
 - The pin is read live (`board.py facts`), never written here.
@@ -62,8 +62,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the plans of M2-1 (with M and F) and M2-3 (with P) against the audit file;
-   P's plan against push-word's condition 6; part 2's plan against 1-5; the guard-reach plans (1.1-4.3);
+2. When asked: the plan of M2-1 (with M and F) against the audit file; #1722's fix against push-check-env's 1-5;
+   part 2's plan against push-word's 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 
