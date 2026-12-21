@@ -53,7 +53,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin (d844d35), pinned at once.
+1. First: the start reads; the inbox; every landing since the last pin (c9bd423), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.

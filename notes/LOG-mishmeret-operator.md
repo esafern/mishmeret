@@ -20,6 +20,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   notices to Girsa's roles; its pin move after alpha-rc23. Done.
 - The docs round landed, main's head d844d35 (git log; the builder's #1652 after, c4ed708b..d844d35c, 473/473).
   Pinned d844d35... Girsa told (#8449), with #1651's reading. Our pin stays 8f6dedf. Its LOW 1 round lands next.
+- #1655 the verifier's copy: that round READY TO LAND at d83d1d1 (#1654, no finding; a test, a mutation row, the
+  plan's notes - no code the pin runs); d844d35 = 317db94 by patch-id. Mine at its landing: the pin. Done.
+- #1656 the builder LANDED it 50d94a62..c9bd423c (473/473), tests only; the CPU watch piece done. Pinned
+  c9bd423...; Girsa told (#8457). Our pin stays 8f6dedf. Done.
 
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 
