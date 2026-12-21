@@ -18,6 +18,10 @@ A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
       `board.py wait` running is another project's). Scratch: /tmp/arch-1662 alone (8addab7's message, then the
       finish's message and summary, git and the Board holding each), deleted after the landing and the finished post.
       Nothing from an earlier day. Worktree merged onto main first.
+    * MISS (none, 17:17:43): the `ls` that was to look at /tmp/arch-1662 before its deletes was batched with them
+      and the `rmdir`, so it listed the folder mid-delete and `rmdir` failed "not empty" (my PRACTICE line). Every
+      file was known and held by git or the Board; `rmdir` run again alone, rc 0. The miss's text
+      (/tmp/arch-finish-miss) deleted after this commit's landing.
 
 A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
     * **[00:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1615"), in the

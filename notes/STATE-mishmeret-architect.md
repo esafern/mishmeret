@@ -6,7 +6,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - FINISHED 2026-12-21 17:16 (/finish-and-exit), under pi since 15:15 (A38), started by #1662 (our pin moved to
   c9bd423, Board #139 A): read, done. Inbox 0; no open Board item; nobody's corner waits on me. Nothing running.
-  Scratch /tmp/arch-1662 deleted after the finish's landing; nothing kept from an earlier day.
+  Scratch /tmp/arch-1662 and /tmp/arch-finish-miss deleted after the finish's landings; nothing kept from an
+  earlier day.
 - #1617 (12-21, Board #136) taken whole by d844d35: the skill's ROLE and --resume lines, REFERENCE's --dry-run.
   The class fix stays #424's second half, not proposed.
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
@@ -18,7 +19,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - `wc -c` this file and READ it before each commit, in a call after its last Edit and before the commit, never
   batched with either (missed three times on 12-21): over 6,000 turns main red (#390).
 - No background wait, run or server. A scratch file is changed through Edit, never `sed -i`.
-- PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch;
+- PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch
+  (a look before a delete too: missed 12-21 17:17);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
 - Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first
   (`git merge --ff-only main`); a landing refused while main is held is run again after the release.
