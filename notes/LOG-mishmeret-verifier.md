@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V384.** 2026-12-21 - #1653: the docs round LANDED as checked, d844d35 = 317db94 (`git patch-id --stable`
+  db685e9d), on main; its ESCAPES.md row written (V374; the stage: my plan review #1601 and build check #1605, the
+  case run inside a script file), my miss row at #1605. Its round at d83d1d1 (LOW 1, NIT 1): READY TO LAND, no
+  finding (#1654, typed; a copy to the operator #1655). Gate 473 on a clone; the drill's 26 rows RED, s5 at its
+  ConfigError (by hand); the lane check PASS. #1653 done.
+
 - **V383.** 2026-12-21 - #1643, the CPU watch's docs round (Board #136 A) at 317db94: READY TO LAND, LOW 1 (the
   test runs the printed line with MISHMERET_CONFIG already set: my v1, the prefix out, GREEN; the fix tried on a copy,
   v1 RED) and NIT 1 (`plist =(`) (#1649, typed; a copy to the operator #1650).

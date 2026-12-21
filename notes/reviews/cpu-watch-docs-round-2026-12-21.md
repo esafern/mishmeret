@@ -53,7 +53,18 @@ $PY and $HERE, the test's `run` and `env`. Nothing reinvented.
 
 ## Owed after it
 
-My ESCAPES.md row for the refused documented command (V374), when this lands.
+My ESCAPES.md row for the refused documented command (V374), when this lands. Landed as d844d35 (`git patch-id
+--stable` db685e9d, the same as 317db94's), an ancestor of main; the row is written, and my miss row at #1605.
+
+## The round at d83d1d1 (#1653): READY TO LAND, no finding
+
+builder-cpu-docs at d83d1d13d48746b9a718b597465bfff76e0955da, one commit on main 547e0e2.
+- LOW 1: the test runs the printed line with MISHMERET_CONFIG and CLAUDE_PROJECT_DIR out of its environment and
+  `cwd=tmp_path`, the fix as tried; v1 stored as s5. NIT 1: the space back.
+- The gate on a clone at d83d1d1: 473 passed. The drill, `--only notes/cpu-job/mutations.json`: rows 26, RED 26,
+  GREEN 0. s5 by hand on its own copy: `config.ConfigError: MISHMERET_CONFIG is not set and the current folder is in
+  no git repository`, then `assert (1, '') == (0, '{}\n')`.
+- The lane check, 547e0e2..d83d1d1: 3 paths, PASS (no roster in the clone).
 
 Probes: `<scratchpad>/cd/` (feed.py, mut.sh, mut-v.json, mut-out.txt, drill-out.txt, runs/, fix/, fix-out.txt), kept
 in keep's c14/ (the tried test as fix-test_cpu_watch.py).
