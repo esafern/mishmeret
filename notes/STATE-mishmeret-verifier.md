@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V390 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V391 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,9 +21,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. P's plan (the pre-push hook) READY ONCE REVISED at ab85d1d (V387, #1672), revised at 158f488 (#1674, V388):
-   read at the build's check, MEDIUM 1 (M2-3's dashed reading, #130 A) and LOW 1 first; rule 45; the case. Also
-   there: ref_hook.py:112's `!` way out (#1677, V389); my ESCAPES.md row owed when it lands.
+0. P's build (the pre-push hook) NOT YET at 666a61d (V391, #1707; push-hook-build-2026-12-21.md): its code round
+   comes back once. Then: the gate, the mutations, my own rule 45 on a fresh extract, R50 (a landing from a worktree
+   branched before guard.push_check), keep/c17's probes and case (cases6-14, judge12.py, test_case_1706.py) re-run.
+   At its landing: my ESCAPES.md row for ref_hook.py:112's `!` way out (#1677).
 000. Board #140-#143, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms; #143 its demo.py fix (#1684), a code check here.
 00. LANDED as checked, each with its ESCAPES.md row where due: M2-2 and our key (V379-V380), the guard child
@@ -43,7 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V390 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V391 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,7 +53,7 @@ Done and on main through V390 (the log has each). The tab icon (V17-V23): done w
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c16/ (V360-V387: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c17/ (V360-V391: each
   check's cases, probes and drill results). The session's scratchpad is disposable.
 
 ## How to resume

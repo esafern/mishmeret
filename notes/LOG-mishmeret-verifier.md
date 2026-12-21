@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V391.** 2026-12-21 - #1706, P's build at 666a61d (git's pre-push hook): NOT YET, SENT #1707 typed to the
+  builder, #1708 the copy to the operator; push-hook-build-2026-12-21.md. The gate 477, the 25 mutations RED, the
+  case 16 of 16 (the pre-push file fed lines, no push), the lane check PASS. MEDIUM 1: dashed()'s fast path needs
+  `git` whole (`"$(git --exec-path)/g"it-push --no-verify` passes both layers). MEDIUM 2: write_targets reads no
+  dashed program (`git-worktree move|remove` of a pin passes [pin]). LOW 1: subtree's `-bNAME`, `--bra`, `--rej`.
+  Each fix tried on its own copy: 119 passed in the three guard and hook files. MY MISS (R37, row filed): #1677
+  gave `! MISHMERET_ROLE=<owner>` for "any pane" after one path; the builder's pane carries its CLAUDE_CODE_AGENT
+  on a `!` line, so the two differ - V389's "a `!` line is no role" held for one pane only. #1706 done.
+
 - **V390.** 2026-12-21 - Board #140 answered A (turn Remote Login off). At 21:12:44 (`date`) port 22 still answered
   (`nc -z 127.0.0.1 22`, rc 0): the switch is the reviewer's own. The architect (its condition 11, its state's "The
   reviewer's") reads the answer on the Board at its start; no message sent to start it for that. Board #141
@@ -16,11 +25,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   (c2ce7a5, #99 A). At 21:15:46 Remote Login still on, neither file flagged.
 
 - **V389.** 2026-12-21 - #1675, the operator: the reviewer's `!` echo printed CLAUDE_CODE_AGENT "unset", so a `!`
-  line is no role to both hooks. SENT #1677 to the builder: LOW 1 in landed code, ref_hook.py:112's no-role way
-  out loops; `! MISHMERET_ROLE=<owner> git ...` works (config.session_role probed at c9bd423); for P, 12 of 12 `!`
-  pushes refused. #1678 the answer to the operator. A transcript search for the refusal timed out (90 s, no
-  output). ESCAPES row owed at the fix. At the reviewer's word in my pane: Board #140 (Remote Login), #141 (chflags
-  uchg), #142 (Limits on a `cd` before `$PWD`), #143 (the showcase's commit id), each re-read today first. #1675 done.
+  line is no role to both hooks (in that pane only: V391). SENT #1677 to the builder: LOW 1 in landed code,
+  ref_hook.py:112's no-role way out loops; `! MISHMERET_ROLE=<owner> git ...` works (config.session_role probed
+  at c9bd423); for P, 12 of 12 `!` pushes refused. #1678 the answer to the operator. A transcript search for the
+  refusal timed out (90 s, no output). ESCAPES row owed at the fix. At the reviewer's word in my pane: Board #140
+  (Remote Login), #141 (chflags uchg), #142 (Limits on a `cd` before `$PWD`), #143 (the showcase's commit id), each
+  re-read today first. #1675 done.
 
 - **V388.** 2026-12-21 - #1674, the builder: P's plan revised at 158f488 (one commit on ab85d1d, the plan alone)
   on #1672 - M2-3's second spelling taken in, the closed line exact, the `!` line's role to be measured (the
