@@ -214,6 +214,9 @@ is added to check(), and its test says so.
   `git-update-ref`, 0 and 4 - the 4 all `man git-push`, an argument, not a command. The round's head was not run
   whole again: its changes read only a dashed program and subtree's options, and the round's dashed() rewrites 0 of
   the 39,121 and 0 of the 249,639 (scratch dashcount.py -> dashcount.txt), and no command is a `git subtree`.
+  The verifier's run on the day's newer commands (#1711, NOTE 4): 2 newly refused, one command in two folders,
+  `command -v git-push` - refused [push] to a non-operator, as the spaced `command -v git push` already was on main.
+  A cost: a role asking where git's program is meets [push]; `type`, `which` and `hash git-push` pass.
 - The drill's rows: each `old` counted on main 77da6c9's file and the branch's (a scratch rowcheck.py): of 1,117
   rows, only these 32 new ones moved (scratch rowcheck2.txt); the two shell rows files name none of the changed files.
 
