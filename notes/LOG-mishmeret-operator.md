@@ -3,6 +3,26 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
+
+- START: inbox 0; main 68 past origin (then fetched: origin/main 19a9afe, unchanged); no code landing since
+  c9bd423 (pinned); CPU watch mode off, fails 0. #139 answered A at 14:49 (board.jsonl): move the pin and push.
+- THE PIN MOVE: 4c7fff8 on operator-own-pin-c9bd423 (~/work/mishmeret-operator-core): mishmeret_commit c9bd423.
+  From the new pin on that config: --tools rc 0, --check --pin-core no FAULT, cpu_watch.py --check rc 0;
+  config.py unchanged 8f6dedf..c9bd423. land.py commit's tests (test_own_project, test_config): 66 passed. To the
+  verifier (#1658).
+- #1657 the builder, relaying norm-operator's push-loop note: the rule is already in mishmeret/briefs/operator.md
+  (dbb4eb9); Norm's state wording ("pushed through X and this file's commit") used in my state, not shipped.
+  Nothing asked; no reply. Done.
+- #1659 the verifier: READY TO LAND, NOTE 1 - the request and 4c7fff8's message leave out 1d97e9e (M2-2), which
+  the pin brings: setup's role_guard entry carries "onFailure": "block" and setup.weak_hooks flags an entry
+  without it; our settings carry it (aacc2ec), weak_hooks on them []. Taken here. Done.
+- LANDED 3ed656fe..4c7fff8b (gate 473/473, 5:37 each). land.py's after-landing gate went RED on
+  test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log: my uncommitted state at 6,115 bytes
+  (limit 6,000), the copy holding it; trimmed before its commit. Pinned 4c7fff8... (O18's e23b4d6 precedent).
+  Board server pid 95364 stopped, started again (pid 13519, page 200). ref_hook.py --install: text unchanged.
+  Branch deleted. The roles told (#1660-#1662); Girsa (#8613): nothing beyond c9bd423 for its pin.
+
 ## O19. The nineteenth session, 2026-12-21 from 09:26 (the hooks' "Now:")
 
 - START: inbox 0; main 52 past origin (not fetched); no code landing since aacc2ec (pinned). Board #136 answered A

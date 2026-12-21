@@ -2,18 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O19, 2026-12-21 from 09:26; finished 12:50)
+## Now (O20, 2026-12-21 from 14:50)
 
-OPEN, the reviewer's: Board #139 - our pin's move to c9bd423 (3c55d5b's guard fix, d844d35's docs) and the
-push (rec A, both); on its answer, the push-and-pin skill. ~/work/CLAUDE.md's off line ("two readings over 30%")
-and Norm's fail-closed relay. Main is past origin, unpushed: a push on their word only.
+#139 A: our pin moved to c9bd423, LANDED 4c7fff8 (V #1659), pinned; Board restarted; roles and Girsa told
+(#1660-#1662, #8613). Then the push of main, scanned, with this file's commit. Open with the reviewer:
+~/work/CLAUDE.md's off line ("two readings over 30%") and Norm's fail-closed relay.
 
-Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
-item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
+Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
-- OWN PIN: moved twice in O18 - onto the brief core (#128 A), then the CPU watch with `cpu_watch` (#134 A's
-  plan, V #1611); the roles told (#1613-#1615). Read pins live: `board.py facts`.
-- THE PUSH: the reviewer's "push" (O18, twice): scanned and pushed through 19a9afe; read origin live.
+- THE PUSH (#139 A): through this file's commit; a commit after it rides the next push allowed.
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
