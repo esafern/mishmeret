@@ -302,6 +302,14 @@ def test_the_showcase_is_a_working_day_on_four_corners(tmp_path):
         roles                                                        # each corner's three lines (#861 NOTE 2)
     assert "== 4. the showcase's day" in out and "the verifier: message #1" in out and "== 5. the Board" in out, out
     assert "land.py land builder code ...: rc 0" in out, "the landing went in on the verifier's word (land.verifier)"
+    # each story its own commit (the reviewer's Board #143 A): main's the landed one; the build under check and the
+    # locale option the builder's, on its tree, never landed
+    sha = lambda text: re.search(r"at ([0-9a-f]{7,})$", text).group(1)
+    landed, build, locale = sha(roles["operator"]["done"]), sha(roles["verifier"]["now"]), sha(msgs[2]["text"])
+    git = lambda where, *a: subprocess.run(["git", "-C", os.path.join(tmp, where), *a], capture_output=True, text=True)
+    assert len({landed, build, locale}) == 3, (landed, build, locale)
+    assert git("book", "rev-parse", "--short", "HEAD").stdout.strip() == landed
+    assert git("book-builder", "log", "--format=%h", "-3").stdout.split() == [locale, build, landed]
 
 
 def test_the_demo_without_pytest_skips_its_landing_and_says_how_to_get_it(monkeypatch, capsys):

@@ -12,5 +12,8 @@
  ["c12 --showcase runs no day (p2)", "        if a.showcase:\n            day(main_tree, tree, env)", "        if False:\n            day(main_tree, tree, env)", "mishmeret/demo.py"],
  ["c13 --showcase's landing on the operator's verdict (p3)", "        landing(main_tree, tree, env, VERIFIER if a.showcase else OPERATOR)", "        landing(main_tree, tree, env, OPERATOR)", "mishmeret/demo.py"],
  ["c14 --showcase adds no roles (p4)", "build(tmp, a.showcase)", "build(tmp)", "mishmeret/demo.py"],
- ["c15 a corner's done and next lines not given (NOTE 2)", ", \"--done\",\n            done.format(**words), \"--next\", next_.format(**words))", ")", "mishmeret/demo.py"]
+ ["c15 a corner's done and next lines not given (NOTE 2)", ", \"--done\",\n            done.format(**words), \"--next\", next_.format(**words))", ")", "mishmeret/demo.py"],
+ ["c16 the verifier's corner names the request's commit (#143 A)", "\"checking the greeting's build at {build}\"", "\"checking the greeting's build at {head}\"", "mishmeret/demo.py"],
+ ["c17 the request names the build under check (#143 A)", "    head = ids[\"head\"]", "    head = ids[\"build\"]", "mishmeret/demo.py"],
+ ["c18 the day makes no commits of its own (#143 A)", "        must([\"git\", \"-C\", tree, \"commit\", \"-q\", \"-am\", f\"builder: {line}\"], env)", "        pass", "mishmeret/demo.py"]
 ]

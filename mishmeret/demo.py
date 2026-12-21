@@ -33,7 +33,7 @@ COLOURS = {OPERATOR: ("#9a7f2e", "#bfa66e"), BUILDER: ("#3d8590", "#73aab2"), VE
 # working one runs busy under the stand-in (the verifier's NOTE 2, #861: one line of three read "not reported")
 DAY_END = {BUILDER: ("working", "the locale option: translations loaded", "the option parsed",
                      "a test for an unknown locale"),
-           VERIFIER: ("working", "checking the greeting's build at {head}", "READY TO LAND for the greeting's comment",
+           VERIFIER: ("working", "checking the greeting's build at {build}", "READY TO LAND for the greeting's comment",
                       "the locale option, once built"),
            OPERATOR: ("idle", "watching the landings", "pinned main at {main}", "the next landing"),
            ARCHITECT: ("waiting-reviewer", "three questions for the reviewer", "the locale design note",
@@ -186,7 +186,15 @@ def day(main, tree, env):
     the role that makes it. Fictional and neutral: the throwaway project's own words, its own heads."""
     step("4. the showcase's day: messages, the reviewer's questions and each corner, through board.py as each role")
     b = os.path.join(HERE, "board.py")
-    head = must(["git", "-C", tree, "rev-parse", "--short", "HEAD"], env)
+    # each story its own commit (the reviewer's Board #143 A): main's is the landed one; on the builder's tree, never
+    # landed, the build the verifier checks, then the locale option still being built
+    ids = {}
+    for key, line in (("build", "the greeting's build"), ("head", "the locale option, begun")):
+        with open(os.path.join(tree, "app.py"), "a", encoding="utf-8") as fh:
+            fh.write(f"# {line}\n")
+        must(["git", "-C", tree, "commit", "-q", "-am", f"builder: {line}"], env)
+        ids[key] = must(["git", "-C", tree, "rev-parse", "--short", "HEAD"], env)
+    head = ids["head"]
 
     def as_(role, *args):
         out = must([sys.executable, b, *args], dict(env, CLAUDE_CODE_AGENT=role) if role else env)
@@ -209,7 +217,7 @@ def day(main, tree, env):
                 "--option", "A=--locale | the standard word", "--option", "B=--lang | shorter", "--recommend", "A")
     as_(None, "answer", named, "--answer", "A")
     # no plan: the page draws one only while no question is open (the verifier's NOTE 1, #861)
-    words = {"head": head, "main": must(["git", "-C", main, "rev-parse", "--short", "HEAD"], env)}
+    words = dict(ids, main=must(["git", "-C", main, "rev-parse", "--short", "HEAD"], env))
     for role, (state, now, done, next_) in DAY_END.items():
         as_(role, "status", "--role", role, "--state", state, "--now", now.format(**words), "--done",
             done.format(**words), "--next", next_.format(**words))
