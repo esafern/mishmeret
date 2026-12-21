@@ -14,6 +14,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   on a clone, no finding. Mine at its landing: the pin; Girsa told (it gets it at its pin move). Done.
 - #1647 the builder LANDED it 39ead912..3c55d5b3 (473; main 472 before). Pinned 3c55d5b... Girsa told (#8445); the
   builder answered (#1648): it sends girsa-verifier #1505's fix. Our pin stays 8f6dedf (the reviewer's word). Done.
+- #1650 the verifier's copy: #136 A's docs round READY TO LAND at 317db94 (#1649; LOW 1 the builder's: the test
+  pins not the printed line's MISHMERET_CONFIG prefix). Mine at its landing: the pin; Girsa told. Done.
+- #1651 girsa-operator: "cpu-watch" accepted on Girsa's Board (its item 494, its word only); it relays our job's
+  notices to Girsa's roles; its pin move after alpha-rc23. Done.
+- The docs round landed, main's head d844d35 (git log; the builder's message not yet read). Pinned d844d35...
+  Girsa told (#8449), with #1651's reading. Our pin stays 8f6dedf.
 
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 
