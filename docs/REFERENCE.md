@@ -599,8 +599,10 @@ from `top -l 2 -n 0 -s 2`'s second sample - and launchd runs it every minute, at
 `--remove-cpu-watch` removes it. One machine runs one: the install refuses a project whose config has no `cpu_watch`.
 LOW RESOURCE MODE goes on at two readings under 15% idle and off at two over 30%, a pair 45 to 150 seconds apart - a
 hand run beside the job's pairs nothing, nor does a sleeping machine's gap. Its state is `<board_dir>/cpu_watch.json`,
-under its lock; `agents.sh --cpu-watch --status` prints it, `--dry-run` says what one reading would send and writes
-nothing.
+under its lock; the pinned commit's `mishmeret/cpu_watch.py --status`, run with `MISHMERET_CONFIG` set to the
+project's config, prints it, and `--dry-run` says what one reading would send and writes nothing - in a session too,
+where the guard refuses `agents.sh` in every form ([wezterm-live]: it reads the terminal's pane commands in
+term.sh; Board #136 A). The install's closing line names the whole command.
 
 Each change is a NOTICE from `cpu-watch`, a name no role has (`send` refuses it), to every role of the config and to
 each `cpu_watch.also` role on its own project's Board, whose `projects.<this project>.accept` must list `cpu-watch`:

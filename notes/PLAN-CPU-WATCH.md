@@ -131,3 +131,12 @@ notes/cpu-job/mutations.json (new), notes/PLAN-CPU-WATCH.md.
   reads the run's own "Step 1"; `tilde` taken from setup_project, not a fourth copy (c9 re-pointed with it). NIT 2,
   kept as built: the notice names the rule's thresholds, not "~/work/CLAUDE.md" - one machine's file, and this code
   ships to every project that pins it.
+- THE DOCS ROUND (the reviewer's Board #136 A; mishmeret-operator's #1613 LOW and #1641, the architect's #1617): the
+  documented `agents.sh --cpu-watch --status` is refused in a session, as every `agents.sh` form is ([wezterm-live]).
+  The install's closing line now prints the pin's own command, `MISHMERET_CONFIG=<config> <python>
+  <pin>/mishmeret/cpu_watch.py --status`, and the install test runs that line (rc 0, the state) - row s4, RED with
+  the old words; REFERENCE names that form for `--status` and `--dry-run` (both run from a session, rc 0, on the own
+  pin 8f6dedf); the sessions skill says `bash agents.sh`, `bash agents.sh ROLE` and `--resume` are the reviewer's
+  terminal's, never typed in a session. The sweep (`git grep agents.sh`): every other mention is a script's own
+  output in the reviewer's terminal, a comment, or what a script does; the skill's test-server line (`env -u TMUX
+  TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`) kept - not measured here.

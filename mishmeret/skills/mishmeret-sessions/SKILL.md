@@ -8,7 +8,9 @@ commit the project pins. The modes and options are each script's own: read its h
 `agents-morning.sh`) - this skill lists none of them.
 
 **Starting the roles:** `bash agents.sh` in the project's main clone, through the project's own copy (its shim names
-the config and the pinned commit). Each role starts in a pane of the config's `tmux_session` - a tmux session, or with
+the config and the pinned commit) - in the reviewer's terminal, never typed in a session: the role guard refuses
+`agents.sh` there in every form ([wezterm-live]: it reads term.sh's pane commands; Board #136 A). Each role starts
+in a pane of the config's `tmux_session` - a tmux session, or with
 the config's `terminal: wezterm` a workspace of the WezTerm window agents.sh is run in (outside one it stops) - from
 the main clone, its agent file's effort given. A role whose last session still runs elsewhere is not started twice. A role whose
 config entry names `runner: pi` starts under pi with Mishmeret's guard extension and no other (`pi_guard.ts`), fresh,
@@ -28,7 +30,7 @@ by its work - a Board message or an answer to its item - or once per session of 
 limit: its `idle` seconds, or with `percentile` the smaller of those and that percentile of its idle waits, once ten
 are on the record. `agents.sh --watch` does both; launchd runs it every minute once `bash agents-morning.sh
 --install-watch` is run; what it did is in `<state_dir>/next.log`. One that is not `morning` is left down at `bash
-agents.sh`; `bash agents.sh ROLE`, or its corner's Start, starts it.
+agents.sh`; its corner's Start, or `bash agents.sh ROLE` in the reviewer's terminal, starts it.
 
 **A test server:** tmux only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S <its own socket>
 ...`; WezTerm only with `WEZTERM_UNIX_SOCKET=<its own socket>` set, a private server stopped by its pid. agents.sh holds
@@ -38,4 +40,5 @@ panes, for every role.
 
 **The rules:**
 - A pane's words standing at its prompt are never typed over (`agents.sh --next` checks first).
-- A session that stopped without finishing is resumed (`bash agents.sh --resume`), never started fresh over its work.
+- A session that stopped without finishing is resumed (`bash agents.sh --resume`, in the reviewer's terminal), never
+  started fresh over its work.

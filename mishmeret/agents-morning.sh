@@ -233,7 +233,9 @@ if [ "${1:-}" = "--install-cpu-watch" ]; then
 PLIST_END
   launchctl bootout "gui/$(id -u)/$CPU_LABEL" 2>/dev/null
   launchctl bootstrap "gui/$(id -u)" "$CPU_PLIST" || exit 1
-  echo "The CPU watch installed: a reading every minute ($CPU_PLIST); its state: bash agents.sh --cpu-watch --status"
+  # its state named by the pin's own script: the guard refuses `agents.sh` in a session, in every form (Board #136 A)
+  echo "The CPU watch installed: a reading every minute ($CPU_PLIST); its state:"
+  echo "  MISHMERET_CONFIG=$MISHMERET_CONFIG $PY $HERE/cpu_watch.py --status"
   exit 0
 fi
 if [ "${1:-}" = "--remove-cpu-watch" ]; then
