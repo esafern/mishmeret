@@ -24,6 +24,13 @@ A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
     * MISS (none, 01:01:35): an Edit batched with the `cp` that made its file failed ENOENT (my PRACTICE line). It was
       run again alone; nothing was sent from the half-made file. A second (none, 01:02:20): a `wc -c` of the state
       batched with its Edit; run again alone before the commit.
+    * #1626 (01:27:05) and #1630 (01:30:17), from cpu-watch: LOW RESOURCE MODE on, then off. Nothing of mine ran.
+      Done.
+    * #1640 (02:33:15), mishmeret-operator to every role: our own guard fails closed, `"onFailure": "block"` in
+      .claude/settings.json (M2-2; aacc2ec). Read the verifier's own-fail-closed-2026-12-21.md: a headless Claude Code
+      2.1.353 at 0bb12e3 blocked a call with the hook broken, and ran it at the parent. That settles the onFailure half
+      of my 12-20 "not verified". Under pi nothing changes (pi_guard.ts already failed closed, read 12-20). Done; no
+      reply owed.
 
 A36. **[2026-12-20, on call: #1583 (mishmeret-operator)]**
     * **[21:13]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1583"), in the

@@ -25,8 +25,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: P's plan takes push-word's condition 6 (guard-reach 1.5); part 2's plan conditions 1-5;
-  part 1's plan may take `hook.` into HOOK_KEYS (offered). The guard gaps, now (#130 A) M2-2, P with M2-3, M2-1
-  with M and F, O, R, then the audit's Should (#131 A); job slots
+  part 1's plan may take `hook.` into HOOK_KEYS (offered). The guard gaps (#130 A): M2-2 LANDED (1d97e9e; our own
+  settings aacc2ec), then P with M2-3, M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count). Girsa may want push-word's condition 6 and the
   dry-run finding (said in #1590; the operator's to forward).
@@ -47,8 +47,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
-- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once, and that onFailure
-  blocks (the docs' word); the round's lane_self.sh and forged_verdict.sh's selection, and M1-2, not run again;
+- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once (onFailure's block the
+  verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and forged_verdict.sh's selection, and M1-2, not run again;
   Girsa's 150 push words not counted; that an older git ignores configured hooks (inferred).
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.
@@ -58,7 +58,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the plans of M2-2, M2-1 (with M and F) and M2-3 (with P) against the audit file;
+2. When asked: the plans of M2-1 (with M and F) and M2-3 (with P) against the audit file;
    P's plan against push-word's condition 6; part 2's plan against 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
