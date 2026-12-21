@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V395.** 2026-12-22 - The showcase's three ids LANDED as checked: 0aa3915 on 9b5bbe8, `git patch-id --stable`
+  ac26d55e as 1ba6b32's. No ESCAPES.md row: the one id was my own NIT 1 (demo-showcase-2026-12-14.md). #1720, the
+  operator's notice of our pin landed, read against V394 and done. Owed: docs/board.png's retake, the operator's.
+
 - **V394.** 2026-12-21 - Our pin move LANDED as checked: 9b5bbe8 on 7b1a467, `git patch-id --stable` 6eff28c4 as
   29b0a8f's; main pins 19c38a7. #1715, the builder: the showcase's three commit ids (Board #143 A, my #1684), plan and
   build at 1ba6b32, READY TO LAND, no finding, #1717 typed, copy #1718; showcase-ids-2026-12-21.md. The case: the new
