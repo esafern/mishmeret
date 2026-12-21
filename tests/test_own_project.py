@@ -87,6 +87,16 @@ def test_the_projects_own_compaction_hands_back_the_brief_and_the_core():
     assert got == [(None, [hook]), ("compact", [hook + " --core"])], got
 
 
+def test_the_projects_own_guard_fails_closed():
+    """M2-2 (notes/PLAN-M2-2-FAIL-CLOSED.md, "After the landing" 1): our role_guard entry carries "onFailure": "block"
+    in its command's own entry - beside "matcher" it does nothing - so a guard that cannot answer blocks the call."""
+    entries = json.load(open(os.path.join(ROOT, ".claude", "settings.json"), encoding="utf-8"))["hooks"]["PreToolUse"]
+    guard = [(e, h) for e in entries for h in e["hooks"] if h["command"].endswith('/.claude/hooks/role_guard.py"')]
+    assert len(guard) == 1, guard
+    entry, hook = guard[0]
+    assert hook.get("onFailure") == "block" and "onFailure" not in entry, guard
+
+
 def finish_missing(root):
     """What Mishmeret's own finish lacks under `root` (notes/PLAN-OWN-FINISH.md: the first project's four parts), one
     name each: the Stop hook's shim; its Stop entry; each finish command's file holding its closing sentence
