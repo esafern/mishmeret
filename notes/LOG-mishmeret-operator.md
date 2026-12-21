@@ -10,6 +10,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #136 A sent to the builder (#1641): its CPU watch round fixes, docs only, every place that tells a session to run
   `bash agents.sh` (the install line, REFERENCE's --status and --dry-run, the sessions skill's :31 and :41, per
   #1617); the guard's WezTerm-branch fix not in it.
+- #1646 the verifier's copy: #137's fix (the guard child's silent exit 2) READY TO LAND at 3c55d5b (#1645), gate 473
+  on a clone, no finding. Mine at its landing: the pin; Girsa told (it gets it at its pin move). Done.
+- #1647 the builder LANDED it 39ead912..3c55d5b3 (473; main 472 before). Pinned 3c55d5b... Girsa told (#8445); the
+  builder answered (#1648): it sends girsa-verifier #1505's fix. Our pin stays 8f6dedf (the reviewer's word). Done.
 
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 

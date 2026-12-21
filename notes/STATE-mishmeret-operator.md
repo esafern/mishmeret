@@ -45,15 +45,15 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 - M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
   our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's text given the reviewer to relay.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the CPU watch LANDED 8f6dedf; the audit's Must
-  - M2-2, then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R (#122 A); the audit's
-  Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's
-  file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal;
-  rule reach 4. Girsa told.
+  - M2-2, #137 (LANDED 3c55d5b), then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R
+  (#122 A); the audit's Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the
+  #item-N links; #100 A's file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A);
+  the action journal; rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin (aacc2ec), pinned at once.
+1. First: the start reads; the inbox; every landing since the last pin (3c55d5b), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
