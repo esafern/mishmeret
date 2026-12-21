@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V386.** 2026-12-21 - The own pin move LANDED as checked: main's 4c7fff8bf2774e361889088890155ccc4288ef14 is the
+  commit checked itself (`git rev-parse main`; ancestor rc 0); the live pin c9bd423, its .pins/ folder present. My
+  V385 notes waited on the operator's hold (land.py refused) and landed after its release, 4c7fff8b..d6753f4d.
+
 - **V385.** 2026-12-21 - The docs round's round LANDED as checked: c9bd423 = d83d1d1 (`git patch-id --stable`
   6907098b), an ancestor of main. #1658, the own pin move 8f6dedf -> c9bd423 at 4c7fff8 (the reviewer's #139 A):
   READY TO LAND, NOTE 1 (#1659, typed, to the operator; notes/reviews/own-pin-c9bd423-2026-12-21.md). On clones:
