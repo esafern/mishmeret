@@ -20,7 +20,8 @@ A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
       the notebook. The gap is my condition 6's first. Board #145 to the reviewer (when; A recommended). SENT #1722
       to mishmeret-builder (the defect, conditions 1-5), #1723 to mishmeret-operator (what Girsa needs to hear).
     * The landing was refused four times while mishmeret-builder held main (showcase-ids, from 23:48:58); after
-      its release, LANDED c6cadf10..989db5a9.
+      its release, LANDED c6cadf10..989db5a9. The probe's text and output put in the note (845c0ff); /tmp/arch-1721
+      deleted after that landing (looked at first, in a call of its own).
 
 A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
     * **[15:15]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1662"), in the

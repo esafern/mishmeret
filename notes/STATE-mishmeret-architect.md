@@ -7,8 +7,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - ON CALL 2026-12-21 from 23:49 under pi (A39), started by #1721 (our pin to 19c38a7, P): nothing to answer; read
   P against push-word's conditions. Found: push_check runs in the hook's env -i room, output captured, so Girsa's
   word (check_push.py:111) never reaches it. Answer push-check-env-2026-12-21.md (354cd5c); Board #145 asks when
-  (recommended A, next); #1722 to the builder (conditions 1-5), #1723 to the operator (Girsa's notice). Scratch
-  /tmp/arch-1721 (the probe's copy, message files): delete after the landings.
+  (recommended A, next); #1722 to the builder (conditions 1-5), #1723 to the operator (Girsa's notice). The probe
+  is in the note (845c0ff); scratch /tmp/arch-1721 deleted after the landings. Nothing running.
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
