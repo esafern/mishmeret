@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V387.** 2026-12-21 - #1671, P's plan (git's pre-push hook, notes/PLAN-PUSH-HOOK.md at ab85d1d): READY ONCE
+  REVISED (#1672, typed; a copy to the operator #1673; notes/reviews/push-hook-plan-2026-12-21.md). MEDIUM 1: M2-3's
+  second spelling, the reviewer's #130 A with P (#1595), missing - a builder's dashed `git-send-pack` let through on
+  77da6c9. LOW 1: the closed line names S3 whole; an interpreter setting the role var is read as the operator's.
+  NOTE 1: a `!` line's role not measured (ref_hook.py:112 rests on it too). The case: cases2.json on 77da6c9 equal
+  to probe2.txt. The prototype not run (the guard refuses this role's push, scratch too); proto2.txt read. #1671
+  done. Probes in keep's c16/.
+
 - **V386.** 2026-12-21 - The own pin move LANDED as checked: main's 4c7fff8bf2774e361889088890155ccc4288ef14 is the
   commit checked itself (`git rev-parse main`; ancestor rc 0); the live pin c9bd423, its .pins/ folder present. My
   V385 notes waited on the operator's hold (land.py refused) and landed after its release, 4c7fff8b..d6753f4d.
