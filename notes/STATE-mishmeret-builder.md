@@ -16,10 +16,7 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked).
-- The core's gate (#125 A), LANDED with its rounds ..b443f8a5 (#1575).
-- The CPU watch, LANDED ..1d9b21e5 (#1612), its docs (#136 A) ..c9bd423c (#1654). Done.
-- M2-2, fail closed, LANDED ..1d97e9e4 (#1632); operator told #1635 (the settings are its steps).
-- The guard child's silent exit 2 (#137 A), LANDED 39ead912..3c55d5b3 (#1645); operator told #1647.
+- Done: the core's gate (#125 A) ..b443f8a5; the CPU watch ..c9bd423c; M2-2 ..1d97e9e4; #137 A ..3c55d5b3.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
@@ -27,7 +24,8 @@
 - Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
   session when it waits on its own role.
 - P, the pre-push hook with M2-3 and #126 A 1, LANDED 9b07d39..19c38a7 (#1711); operator told #1713. Open: NOTE 3
-  ([pin] reads no `git worktree move` destination); NOTE 4's cost named in the plan.
+  ([pin] reads no `git worktree move` destination); NOTE 4's cost named in the plan; the architect's #1722.
+- The showcase's three ids (#143 A), LANDED ..0aa3915 (#1717); operator told #1724 (docs/board.png its retake).
 
 ## In flight
 
@@ -37,9 +35,9 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. #1684 (#143 A): the showcase's three stories each their own commit (demo.py, test_visitor.py); code, so the
-   verifier's check; the operator retakes docs/board.png after. Then the reviewer's order (#1596, #1599): M2-1
-   with M and F; O; R; then #131 A's
+0. Board #145 (the reviewer's turn): P's push check run in the push's own environment, its output through
+   (notes/design/push-check-env-2026-12-21.md, conditions 1-5; branch push-check-env). Then the order (#1596,
+   #1599): M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
    rule reach 4. Turn not set: #1203 setup's
