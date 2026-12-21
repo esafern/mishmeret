@@ -85,6 +85,48 @@ check's words on a pass would still be lost. Nor dropping `env -i` from the whol
 - Whether our operator's notice of 19c38a7 has reached Girsa: our record keeps no copy of a send to another project.
 - The probe ran git 2.56.1 (Homebrew's, first on PATH); another git's hook environment is not measured.
 
-The probe: a test file beside test_ref_hook.py in the copy, importing its `live` fixture, `_run` and `_with_guard`;
-run as `check.py -n 120 -- <the config's python> -m pytest -q -s -p no:cacheprovider tests/test_arch_probe.py`
-(rc 0, the outputs quoted above).
+## The probe
+
+A `git archive` of main 9b5bbe8 into a scratch folder, this file put beside test_ref_hook.py as
+`tests/test_arch_probe.py`, run there as `check.py -n 120 -- <the config's python> -m pytest -q -s -p
+no:cacheprovider tests/test_arch_probe.py` (rc 0, 1 passed; it prints what it saw and asserts nothing). The scratch
+folder was deleted after this note landed.
+
+```python
+import os
+
+from test_ref_hook import _git, _put_back, _pushed, _run, _with_guard, live  # noqa: F401
+
+
+def test_probe_what_the_projects_check_sees(live, tmp_path):
+    env, L, B = live, live["L"], live["B"]
+    if not os.path.isdir(os.path.join(L, "push.git")):
+        _git(L, "init", "-q", "--bare", "push.git")
+        _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    saved = _with_guard(env, push_check="check.sh")
+    seen = tmp_path / "seen"
+    try:
+        with open(os.path.join(B, "check.sh"), "w", encoding="utf-8") as fh:
+            fh.write(f'#!/bin/sh\n{{ echo "word=${{PLACEHOLDER_PUSH_WORD-unset}}"; echo "path=$PATH"; '
+                     f'echo "home=$HOME"; echo "pwd=$(pwd)"; env | sort; }} > {seen}\n'
+                     'echo "placeholder: let through, the word printed" >&2\n'
+                     'echo "placeholder: on stdout too"\nexit 0\n')
+        os.chmod(os.path.join(B, "check.sh"), 0o755)
+        rc, _, _, out = _run(env, "ex-operator", "B",
+                             "PLACEHOLDER_PUSH_WORD=yes PATH=$PATH:/opt/placeholder HOME=/tmp/placeholder-home "
+                             "git push pushto main:refs/heads/c9", {})
+        print("RC", rc)
+        print("OUT<<", out, ">>")
+        print("SEEN<<", seen.read_text() if seen.exists() else "(no file)", ">>")
+        print("PUSHED", _pushed(env, "refs/heads/c9"))
+    finally:
+        _put_back(env, saved)
+        if os.path.exists(os.path.join(B, "check.sh")):
+            os.remove(os.path.join(B, "check.sh"))
+```
+
+Its output, the machine's paths shortened: `RC 0`; OUT held git's `To <scratch>/push.git` and `* [new branch] main ->
+c9` alone; SEEN began `word=unset`, `path=<the suite's stub-bin>:<the session's PATH>` (no `/opt/placeholder`),
+`home=~`, `pwd=<scratch>/book`, and its `env` listed CLAUDE_CODE_AGENT, HOME, LC_CTYPE, MISHMERET_AS,
+MISHMERET_CONFIG, MISHMERET_CONFIG_BY_SHIM, MISHMERET_DIR, MISHMERET_ROLE (empty), PATH, PWD, SHLVL, `_` and
+__CF_USER_TEXT_ENCODING, nothing else; `PUSHED` a commit id.
