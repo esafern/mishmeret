@@ -5002,6 +5002,38 @@ def test_the_guard_refuses_a_call_it_has_not_judged_by_its_deadline_and_kills_wh
     assert rg._judged_within(0.01, lambda: (time.sleep(0.05), os.getpid() == here)[1]) is True
 
 
+def test_the_guards_child_never_refuses_without_words(tmp_path, monkeypatch, capfd):
+    """notes/PLAN-GUARD-CHILD-FAULT.md (Board #137 A; mishmeret-verifier's #1633, Girsa's girsa-verifier's #1505): the
+    child's own `setpgid` raising - under load, measured - leaves the call judged as check() judges it, not refused
+    unsaid; and what escapes check() beyond Exception (SystemExit, KeyboardInterrupt) is refused [guard-fault] with
+    its words and its Board row, never a bare exit 2."""
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    rg = _fresh_guard()
+    import board
+    rows = lambda: [e["rule"] for e in board.read_events() if e.get("type") == "refusal"]
+    ev = {"tool_name": "Bash", "agent_type": "ex-builder", "cwd": str(tmp_path), "session_id": "c",
+          "tool_input": {"command": "ls"}}
+    real = os.setpgid
+
+    def child_refused(pid, pgid):           # the child's own call refused, as measured; the parent's goes through
+        if (pid, pgid) == (0, 0):
+            raise PermissionError(1, "Operation not permitted")
+        return real(pid, pgid)
+    monkeypatch.setattr(os, "setpgid", child_refused)
+    capfd.readouterr()
+    assert _hook(rg, monkeypatch, ev) == 0, capfd.readouterr().err
+    assert rg._judged_within(5, lambda: 7) == 7
+    monkeypatch.setattr(os, "setpgid", real)
+    for stop in (SystemExit(0), KeyboardInterrupt()):
+        def check(event, argv, stop=stop):
+            raise stop
+        monkeypatch.setattr(rg, "check", check)
+        assert _hook(rg, monkeypatch, ev) == 2, stop
+        said = capfd.readouterr().err
+        assert f"refused by the role guard [guard-fault]: the guard itself failed ({type(stop).__name__}" in said, said
+    assert rows()[-2:] == ["guard-fault", "guard-fault"], rows()
+
+
 def test_a_heredocs_own_text_copied_into_a_file_by_cat_or_tee_is_refused_first_naming_write_or_edit(tmp_path,
                                                                                                     monkeypatch):
     """notes/PLAN-GUARD-TIMEOUT.md, design 2 (the reviewer's Board #104 A, "all should use edit"; mishmeret-architect's

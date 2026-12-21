@@ -1,0 +1,4 @@
+[
+ ["g1 the child's setpgid refusal not caught", "            try:                    # its own group, killed as one: no git it started outlives it\n                os.setpgid(0, 0)\n            except OSError:         # refused under load (measured, #1633): the parent's own call makes the group\n                pass\n", "            os.setpgid(0, 0)\n"],
+ ["g2 only Exception refused with words", "        except BaseException as e:      # SystemExit, KeyboardInterrupt too", "        except Exception as e:      # SystemExit, KeyboardInterrupt too"]
+]

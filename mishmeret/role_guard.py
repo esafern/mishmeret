@@ -3679,7 +3679,10 @@ def _judged_within(deadline, judge):
     if pid == 0:
         code = 2
         try:
-            os.setpgid(0, 0)        # its own group, killed as one: no git it started outlives it
+            try:                    # its own group, killed as one: no git it started outlives it
+                os.setpgid(0, 0)
+            except OSError:         # refused under load (measured, #1633): the parent's own call makes the group
+                pass
             code = judge()
         finally:
             sys.stdout.flush()
@@ -3722,7 +3725,7 @@ def main(argv):
     def judge():
         try:
             return check(event, argv)
-        except Exception as e:
+        except BaseException as e:      # SystemExit, KeyboardInterrupt too: a bare exit 2 refuses unsaid (#1633)
             return refuse(f"refused by the role guard [guard-fault]: the guard itself failed "
                           f"({type(e).__name__}: {e}) - nothing was checked, so nothing runs; tell {OPERATOR}, "
                           "which owns the hooks", event, role)

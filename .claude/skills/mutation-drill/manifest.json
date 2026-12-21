@@ -1092,5 +1092,13 @@
    "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "deadline"]
   },
   "how": "recorded: notes/PLAN-M2-2-FAIL-CLOSED.md's run (-- tests/test_setup_project.py -q -x -k deadline)"
+ },
+ {
+  "file": "notes/guard-child/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "never_refuses_without_words"]
+  },
+  "how": "recorded: notes/PLAN-GUARD-CHILD-FAULT.md's run (-- tests/test_guard.py -q -x -k never_refuses_without_words)"
  }
 ]

@@ -356,9 +356,12 @@ count in its corner's head, "3 refused today", the week's and its most frequent 
 keeps no record. A fault writing the row is said and the refusal stands. The guard judges in a forked child in its
 own process group (`role_guard._judged_within`): past `role_guard.DEADLINE` (12 s, under the hook's 15) the group is
 killed and the call refused [too-long], its own fault [guard-fault], each a row like any rule's (notes/PLAN-GUARD-
-TIMEOUT.md). The first Bash rule, [heredoc-write], refuses cat or tee copying a heredoc's or a here-string's own text
-into a file, naming the Write tool for a new path and Edit for one that exists. Its costs: the shim is written by
-`setup_project.py` at a pin that has `check.py`, and a project with its own shims may add it at its pin bump (until
+TIMEOUT.md); never a refusal without words - the child's own group call refused under load is passed over (the
+parent's makes the group), and a SystemExit or KeyboardInterrupt in the judging is a [guard-fault] too
+(notes/PLAN-GUARD-CHILD-FAULT.md). The first Bash rule, [heredoc-write], refuses cat or tee copying a heredoc's or a
+here-string's own text into a file, naming the Write tool for a new path and Edit for one that exists. Its costs:
+the shim is written by `setup_project.py` at a pin that has `check.py`, and a project with its own shims may add it
+at its pin bump (until
 then the refusal names the pin's own `check.py`); a refusal's write reads the whole record under its lock, about 40-50
 ms a refusal on the first project's (11 MB), measured; a call let
 through pays nothing. A way around the guard is let through, so it is never counted: only a sweep of what passed
