@@ -201,6 +201,12 @@ At start read section 1 alone; the rest by section, on demand.
   reviewer's decision, kept where decisions are, the Board. It holds only while the check that stands in for it runs
   at the act (a hook git runs at the push), never because a value says so: `.git/hooks` is not cloned, and a key
   is (push-word-2026-12-20.md).
+- A CONDITION AT A SEAM NAMES ALL THAT CROSSES IT. Where one piece runs another's program, the condition says its
+  arguments, its input, its environment, where its output goes and what its status means. Mine for the push hook
+  named the arguments and input alone, and the build ran the project's check in the hook's cleaned environment,
+  where the word it reads from the push's own line never arrives and its line on a pass is dropped. The clean room
+  is for the hook's own rules; a check that can only add a refusal runs as git ran the hook
+  (push-check-env-2026-12-21.md).
 
 ## 2. Questions and answers
 
@@ -670,6 +676,12 @@ At start read section 1 alone; the rest by section, on demand.
   settings.local.json passes the live hook (my guard-reach 2, M). M2-2 is Claude Code's alone (pi_guard.ts fails
   closed). M2-3's push half is P. Girsa's L2 S2 joins M2-6; S4's 4 is covered by [id-ahead]. Put as Board #130 (the
   Must) and #131 (the rest).
+- notes/design/push-check-env-2026-12-21.md - not asked; found on mishmeret-operator's #1721 (our pin to 19c38a7):
+  P's push hook runs guard.push_check in its `env -i` room with its output captured, so a variable on the push's
+  line, the push's PATH and HOME, and the check's words on a pass never reach it or the person (measured at 9b5bbe8).
+  Girsa's check_push.py reads GIRSA_PUSH_WORD there (:111): under our hook every word-gated push is refused, its way
+  out with it, leaving `--no-verify`. My condition 6's gap. Conditions 1-5: the hook's shell runs the check after
+  the judgment, in the push's own environment, its words not captured; a red test; before Girsa names its check.
 
 ## 3. The reviewer's decisions on its advice
 
