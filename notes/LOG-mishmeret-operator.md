@@ -21,6 +21,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Norm's notice on the reviewer's clipboard. Our pin stays c9bd423: the pre-push hook comes here only at a pin move
   past P, with `--install` again (the reviewer's word). Their way out after it: `! MISHMERET_ROLE=<owner>
   CLAUDE_CODE_AGENT=<owner> git ...`; a push from their terminal or an app reads as no role.
+- OUR PIN MOVE c9bd423 -> 19c38a7 (the reviewer's "yes", 23:27): 29b0a8f on operator-own-pin-19c38a7
+  (~/work/mishmeret-operator-core); from the new pin: --tools rc 0, --check --pin-core no FAULT, cpu_watch.py
+  --check rc 0; config.py adds the optional guard.push_check alone; 66 passed. The main clone has no pre-push and no
+  core.hooksPath. To the verifier (#1714).
+- NORM'S known-good (pasted 23:29): the push hook refuses any move of a tag the remote has (push_refusal); Norm's
+  release_check.py --tag force-moves and pushes that tag. Mishmeret's origin has no tags; Girsa's known-good is local
+  only. Asked as #144 (A a moving-tags list, B a branch, C --no-verify each time; recommended B); the reviewer
+  answered B in my pane, 23:34; #144 withdrawn. Norm's answer (a branch, the old remote tag deleted once by the
+  reviewer, its docs) on the reviewer's clipboard.
 
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 
