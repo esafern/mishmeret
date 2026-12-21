@@ -4,7 +4,8 @@
 #1706). The plan's review: push-hook-plan-2026-12-21.md (READY ONCE REVISED, #1672). The reviewer's Board #130 A,
 #126 A part 1, #142 A.
 
-Verdict: **NOT YET** - MEDIUM 1-2, LOW 1, NOTE 1-3, NIT 1.
+Verdict: **NOT YET** - MEDIUM 1-2, LOW 1, NOTE 1-3, NIT 1. The round at 87d4540: **READY TO LAND**, with NOTE 4
+(below, "The round").
 
 ## The checks (R2), each on a copy in my scratchpad
 
@@ -110,3 +111,38 @@ rows, 25 moved, all 25 P's.
 mishmeret/*.py +173 -24, net 149; tests +219 -3, net 216. Searched (R5): the ancestry test is one function both hooks
 call; `_long`, `_split`, `refusal`'s own recursion, `rg.ask`, `rg._git_dirs`, `rg.guarded_git_dirs` and
 `config.session_role` reused; `_zero` is new, two lines (ref_hook.py:124 keeps its own `set(new) == {"0"}`).
+
+## The round: 87d45408232b27fb137ab7c770b801de1a07c215 (#1709; #1710 corrects one sentence of it)
+
+READY TO LAND. role_guard.py takes the three fixes as tried here, the pattern named `_UNQUOTED`; the plan says
+refusal() and write_targets() both read the rewritten command. Its reason for having taken it out (#1710, from its
+transcript): it believed the main-tree rule refused a dashed `git-worktree remove` already - true in the main clone,
+not for a pin. Each check once, on a copy at 87d4540:
+- The gate on a clone: 477 passed (423.59 s), rc 0. The lane check 77da6c9..87d4540, `--because "Board #80 A"`: PASS.
+  rowcheck: 1,117 rows, 32 moved, all P's.
+- The 32 stored mutations alone (the guard's selection now `-k 'ref_is_judged_by_the_repository or pin_is_kept'`):
+  32 RED, each by its E line. h6 alone, its whole E line read: the forward tag move is let through (rc=0), so the
+  tag rule is pinned by what it refuses (NOTE 2 answered); h4 red at its own case.
+- My probes, cases6-12 and 14, on an archive of 87d4540: each decision as on the fix copy (MEDIUM 1, MEDIUM 2, LOW 1
+  closed; NOTE 3's move back still let through, as on main). The case, test_case_1706.py: 16 of 16.
+- R50: on a scratch clone, P rebased onto main 3e70c33 (its top's patch-id the same as 87d4540's), then a note
+  committed and landed from a worktree branched before P, through its own shim and a scratch Board: LANDED
+  d1662ba9..01a74fad, P still under main; the live Board holds none of it.
+- Rule 45 (R13), on today's record: extract.py over the builder's folders and this role's own gives 42,590 and
+  263,825 triples, of which 3,469 and 14,186 are not in the 2026-12-20 extracts. On those, old (77da6c9) against new
+  (87d4540), the round's decide.py and compare.py, six runs: Girsa's three and the Mishmeret operator's, 0 changed;
+  each and builder in Mishmeret, 2 newly refused (NOTE 4), 0 let through, 0 faults. The older triples: the builder's
+  six runs (0, NOTE 1) stand, since the round's dashed() rewrites none of them and none is a `git subtree`.
+
+NOTE 4: `command -v git-push` is now refused [push] to a non-operator. The 2 are one command of mine today, in two
+cwds: `echo "PATH git-push: $(command -v git-push || echo none)"`. `command -v` and `-V` only print a path. The
+spaced `command -v git push` was refused on 77da6c9 already (probe, cases15.json), so the dashed form is judged as
+the spaced one, as designed; `type`, `which` and `hash git-push` are let through. If never named: a role asking where
+git's program is meets [push] and has no cost to read it against. For the plan's cost, a notes line.
+
+Net code, the whole piece: mishmeret/*.py +184 -24, net 160; tests +240 -4, net 236. The round alone: role_guard.py
++16 -5, tests +21 -1.
+
+R64 at 87d4540: every part in the build. Owed, by record: the landing's notice on the reviewer's terminal and an app
+(the plan's words); the first project's hook at its next pin move (push-and-pin step 7, girsa-operator's); #126 A
+part 2 after this lands; NOTE 3 on the builder's list; my ESCAPES.md row for ref_hook.py:112 when P is on main.

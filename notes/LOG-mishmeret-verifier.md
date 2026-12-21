@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V392.** 2026-12-21 - #1709 (#1710 corrects its why), P's round at 87d4540: READY TO LAND, SENT #1711 typed to
+  the builder, #1712 the copy to the operator; the review's "The round". The gate 477; 32 mutations RED (h6 alone:
+  the forward tag move let through, rc=0); probes as on the fix copy; the case 16 of 16; R50 LANDED from a worktree
+  branched before P (scratch Board, live Board untouched); rule 45 on the 3,469 and 14,186 triples new since
+  2026-12-20: 2 newly refused, one command of mine (`command -v git-push`, NOTE 4: the spaced form refused on main
+  already). #1709, #1710 done. At P's landing: its patch-id and ancestry, my ESCAPES.md row for ref_hook.py:112.
+
 - **V391.** 2026-12-21 - #1706, P's build at 666a61d (git's pre-push hook): NOT YET, SENT #1707 typed to the
   builder, #1708 the copy to the operator; push-hook-build-2026-12-21.md. The gate 477, the 25 mutations RED, the
   case 16 of 16 (the pre-push file fed lines, no push), the lane check PASS. MEDIUM 1: dashed()'s fast path needs
