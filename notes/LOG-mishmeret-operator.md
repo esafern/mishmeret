@@ -192,6 +192,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   copies with the key out and beside "matcher" (failclosed_red.sh); test_own_project.py and test_guard.py 116 passed.
   To the verifier (#1636). Step 2: Girsa's request (#8308, after its freeze); Norm's text on the clipboard for the
   reviewer. Our pin stays 8f6dedf (the key is Claude Code's). Done.
+- #1637 the verifier: READY TO LAND (headless claude on clones: 0bb12e3 BLOCKED, 1d97e9e ran; gate 472; o1, o2
+  RED). NIT 1 (use setup.weak_hooks in the test) left: a code change would go back to it. CPU 44.90% idle; LANDED
+  d2561e7c..aacc2ec4 (gate 472/471; after, 472). Pinned aacc2ec...; the live settings.json carries the key. The
+  roles told (#1638-#1640). Branch deleted.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
