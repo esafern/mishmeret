@@ -2,11 +2,11 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O20, 2026-12-21 from 14:50; finished 17:15)
+## Now (O21, 2026-12-21 from 20:44)
 
-#139 A done: our pin moved to c9bd423, LANDED 4c7fff8 (V #1659), pinned; Board restarted; roles and Girsa told
-(#1660-#1662, #8613); main pushed through 211d591. Nothing open on the Board of mine. Open with the reviewer:
-~/work/CLAUDE.md's off line ("two readings over 30%") and Norm's fail-closed relay.
+P (git's pre-push hook) LANDED 19c38a7, pinned; Girsa told (#8932), Norm's notice and fail-closed text with the
+reviewer. Our pin stays c9bd423: P's hook reaches this clone only at a pin move past it, with `--install` again -
+the reviewer's word. Open with the reviewer: ~/work/CLAUDE.md's off line; #140, #141 (their own acts).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 

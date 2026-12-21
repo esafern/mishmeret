@@ -3,6 +3,25 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
+
+- START: main 6 past origin/main 211d591 (not fetched), notes only since 4c7fff8 (pinned). #1664, #1668 (CPU),
+  #1673 (the verifier's copy, P's plan READY ONCE REVISED) done; nothing asked.
+- THE `!` LINE: the reviewer ran `! echo "${CLAUDE_CODE_AGENT-unset}"` (#1673's NOTE 1): "unset" (pane not named).
+  To the verifier (#1675) and the builder (#1676); the verifier's #1678: ref_hook.py:112's way out leads to the same
+  refusal; fixed in P. Norm's fail-closed text rebuilt (no earlier copy on file) and put on the reviewer's clipboard:
+  Norm's settings lack "onFailure", its pin 943c99a predates 1d97e9e.
+- norm-operator's note for Girsa (audit N1 acted on, #490 settled), pasted in my pane: sent on unchanged, its
+  claims not checked (Girsa #8806).
+- CPU notices #1680, #1691, #1699 (on), #1687, #1695, #1703 (off): the builder's guard-measure workers (cwd the
+  main clone) and a Girsa handover build; none mine. Done.
+- #1685 (the reviewer's #140-#143, all A): #140, #141 the reviewer's own acts, not done at 21:15:46; mine after
+  #143's fix lands: docs/board.png retaken (state, 73c69a0). #1708 P NOT YET; #1712 READY TO LAND.
+- #1713 P LANDED 9b07d39..19c38a7: pinned .pins/19c38a759198cfc8a82aa494848479659cc89a13. Girsa told (#8932);
+  Norm's notice on the reviewer's clipboard. Our pin stays c9bd423: the pre-push hook comes here only at a pin move
+  past P, with `--install` again (the reviewer's word). Their way out after it: `! MISHMERET_ROLE=<owner>
+  CLAUDE_CODE_AGENT=<owner> git ...`; a push from their terminal or an app reads as no role.
+
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 
 - START: inbox 0; main 68 past origin (then fetched: origin/main 19a9afe, unchanged); no code landing since
