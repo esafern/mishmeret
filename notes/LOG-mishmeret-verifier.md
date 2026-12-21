@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V380.** 2026-12-21 - #1639: our guard's fail-closed key LANDED as checked, aacc2ec = 0bb12e3 (`git patch-id
+  --stable` 59269e5b), an ancestor of main; main's settings carry the key in the command's entry. #1639 done.
+
 - **V379.** 2026-12-21 - M2-2 LANDED as checked: 37a1a9b = 6615df5 (5e2400b4800b), 1d97e9e = a82a228
   (a9fbfa6a7494), ancestors of main. #1636, the operator's step 1 (our settings' key) at 0bb12e3: READY TO LAND, one
   NIT (weak_hooks for its test) (#1637, typed; notes/reviews/own-fail-closed-2026-12-21.md, main 6aa86d6).
