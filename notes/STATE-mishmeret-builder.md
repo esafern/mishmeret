@@ -17,8 +17,8 @@
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked).
 - The core's gate (#125 A), LANDED with its rounds ..b443f8a5 (#1575).
-- The CPU watch, LANDED ..1d9b21e5 (#1612), live (#1613). Its docs round (#136 A): `builder-cpu-docs` 317db94,
-  at the verifier (#1643); land on its verdict, tell the operator.
+- The CPU watch, LANDED ..1d9b21e5 (#1612), live (#1613). Its docs round (#136 A) LANDED ..d844d35c
+  (#1649), operator told #1652; its round d83d1d1 (`builder-cpu-docs`) at the verifier, #1653: land, tell.
 - M2-2, fail closed, LANDED ..1d97e9e4 (#1632); operator told #1635 (the settings are its steps).
 - The guard child's silent exit 2 (#137 A), LANDED 39ead912..3c55d5b3 (#1645); operator told #1647.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:
@@ -38,7 +38,7 @@
 
 0. The reviewer's order (#1596, #1599): P with M2-3 (`git-<verb>`, subtree
    push/split) and --no-verify (#126 A 1), P's plan taking push-word-2026-12-20.md's condition 6 (P measured,
-   scratch pp/P-NOTES.txt; its prototype wants the reviewer, #1545); M2-1 with M and F; O; R; then #131 A's
+   scratch pp/P-NOTES.txt; its prototype: Board #138); M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
    rule reach 4. Turn not set: #1203 setup's

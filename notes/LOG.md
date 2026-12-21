@@ -287,7 +287,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       LANDED 39ead912..3c55d5b3 (473 vs 472); SENT the operator #1647.
     * The CPU watch's docs round (#136 A; the operator's #1641): 317db94 - the install prints the pin's own
       cpu_watch.py --status command and its test runs it (s4), REFERENCE's --status and --dry-run, the sessions
-      skill's agents.sh lines in the reviewer's terminal. At the verifier, #1643.
+      skill's agents.sh lines in the reviewer's terminal. READY TO LAND #1649 (the verifier fed the live hook each
+      form; the test-server form let through; LOW 1 the test's env held MISHMERET_CONFIG, so the printed line's own
+      prefix untested - its v1 GREEN); LANDED c4ed708b..d844d35c (473 vs 473); SENT the operator #1652. Round
+      d83d1d1 (LOW 1 its fix, s5 RED; NIT 1) SENT #1653.
+    * SENT Girsa/girsa-verifier #8446 (the operator's word, #1648): its #1505 fixed at 3c55d5b, the cause and its
+      own 12-20 case; nothing to answer.
+    * P: Board #138 asked (who runs pp/proto.sh, the scratch push measure the guard refuses every role; A the
+      reviewer in my pane).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
