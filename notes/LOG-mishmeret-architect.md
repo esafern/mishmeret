@@ -15,10 +15,12 @@ A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * MEASURED on a `git archive` copy of 9b5bbe8 (/tmp/arch-1721/tree), test_ref_hook.py's `live` fixture: the
       operator's push with PLACEHOLDER_PUSH_WORD, PATH and HOME on its line; the check saw word=unset, the install's
       PATH and HOME, no GIT_ variable; push rc 0, none of the check's lines in its output. git 2.56.1.
-    * ANSWER, not asked: notes/design/push-check-env-2026-12-21.md (a5ca0a5), conditions 1-5; a standing view in
+    * ANSWER, not asked: notes/design/push-check-env-2026-12-21.md (a5ca0a5 on my branch, landed as
+      354cd5c; #1722 and #1723 name a5ca0a5), conditions 1-5; a standing view in
       the notebook. The gap is my condition 6's first. Board #145 to the reviewer (when; A recommended). SENT #1722
       to mishmeret-builder (the defect, conditions 1-5), #1723 to mishmeret-operator (what Girsa needs to hear).
-    * The landing was refused three times while mishmeret-builder held main (showcase-ids, from 23:48:58).
+    * The landing was refused four times while mishmeret-builder held main (showcase-ids, from 23:48:58); after
+      its release, LANDED c6cadf10..989db5a9.
 
 A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
     * **[15:15]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1662"), in the
