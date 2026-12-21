@@ -2,11 +2,11 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O19, 2026-12-21 from 09:26)
+## Now (O19, 2026-12-21 from 09:26; finished 12:50)
 
-OPEN, the reviewer's: ~/work/CLAUDE.md's off line ("two readings over 30%") and Norm's fail-closed relay.
-#136 A (docs only, widened per #1617): LANDED d844d35, pinned.
-Main is past origin, unpushed: a push on their word only.
+OPEN, the reviewer's: Board #139 - our pin's move to c9bd423 (3c55d5b's guard fix, d844d35's docs) and the
+push (rec A, both); on its answer, the push-and-pin skill. ~/work/CLAUDE.md's off line ("two readings over 30%")
+and Norm's fail-closed relay. Main is past origin, unpushed: a push on their word only.
 
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
@@ -71,6 +71,6 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    State: my brief's form (the docs' too since d844d35, #136 A). A message from it on failed reads is mine to
    mend. Girsa accepts "cpu-watch" (#1651); girsa-operator relays it to Girsa's roles.
 
-Disposable from O18: nothing outside the session's scratchpad (gone with it). Kept: none named.
+Disposable from O19: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
 
 The session is ready to clear and exit.

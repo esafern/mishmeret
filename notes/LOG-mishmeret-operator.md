@@ -24,6 +24,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   plan's notes - no code the pin runs); d844d35 = 317db94 by patch-id. Mine at its landing: the pin. Done.
 - #1656 the builder LANDED it 50d94a62..c9bd423c (473/473), tests only; the CPU watch piece done. Pinned
   c9bd423...; Girsa told (#8457). Our pin stays 8f6dedf. Done.
+- The pin move to c9bd423 and the push, asked in my pane twice and unanswered: put on the Board, #139 (rec A, both).
+- FINISH (/finish-and-exit, 2026-12-21 12:50): inbox 0 open; main 67 past origin/main 19a9afe (not fetched);
+  every code landing pinned (3c55d5b, d844d35, c9bd423); Board server pid 95364 (`board.py facts`), not restarted
+  (no pin move). The reviewer's requests: the start (done). Open: #139 (the reviewer's). Scratchpad (message and
+  commit files, each on the Board or in a commit): disposable. No file of an earlier day to delete.
 
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 
