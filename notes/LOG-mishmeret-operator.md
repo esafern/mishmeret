@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O19. The nineteenth session, 2026-12-21 from 09:26 (the hooks' "Now:")
+
+- START: inbox 0; main 52 past origin (not fetched); no code landing since aacc2ec (pinned). Board #136 answered A
+  at 09:26 (board.jsonl).
+- #136 A sent to the builder (#1641): its CPU watch round fixes, docs only, every place that tells a session to run
+  `bash agents.sh` (the install line, REFERENCE's --status and --dry-run, the sessions skill's :31 and :41, per
+  #1617); the guard's WezTerm-branch fix not in it.
+
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 
 - START: inbox 0; main 13 past origin (not fetched); no code landing since 011fb34 (pinned). The 7-day window reset
