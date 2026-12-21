@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V379.** 2026-12-21 - M2-2 LANDED as checked: 37a1a9b = 6615df5 (5e2400b4800b), 1d97e9e = a82a228
+  (a9fbfa6a7494), ancestors of main. #1636, the operator's step 1 (our settings' key) at 0bb12e3: READY TO LAND, one
+  NIT (weak_hooks for its test) (#1637, typed; notes/reviews/own-fail-closed-2026-12-21.md, main 6aa86d6).
+  - Clones of our project with a broken role_guard.py: blocked at 0bb12e3, ran at 1d97e9e. No live Board row.
+  - The gate 472 passed; o1 and o2 RED on its test; the lane check PASS. #1636 done.
+
 - **V377.** 2026-12-21 - #1625 and #1629, the CPU watch's first live notices (the mode on 01:27, off 01:30), each rung
   as "notice #N" into this idle session; none of my jobs ran. Done.
 - **V378.** 2026-12-21 - #1631, M2-2's build at a82a228: READY TO LAND, no finding on the piece (#1632, typed, to
