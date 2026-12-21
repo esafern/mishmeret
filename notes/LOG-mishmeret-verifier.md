@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V394.** 2026-12-21 - Our pin move LANDED as checked: 9b5bbe8 on 7b1a467, `git patch-id --stable` 6eff28c4 as
+  29b0a8f's; main pins 19c38a7. #1715, the builder: the showcase's three commit ids (Board #143 A, my #1684), plan and
+  build at 1ba6b32, READY TO LAND, no finding, #1717 typed, copy #1718; showcase-ids-2026-12-21.md. The case: the new
+  assert on main's demo red, ('122439c', '122439c', '122439c'); the gate 477, none skipped; c16-c18 RED by
+  mut_clone.py; rowcheck 1,120 rows, 3 moved; lane PASS. #1715 done.
+
 - **V393.** 2026-12-21 - P LANDED 9b07d39..19c38a7: four commits' patch-ids match the four checked (ab85d1d,
   158f488, 666a61d, 87d4540), 19c38a7 the plan alone; 19c38a7 under main 5039f04. My ESCAPES.md row for
   ref_hook.py:112's way out (fix 67cb027); no miss row: the words came with the ref hook (94cd205, 11-25), before this
