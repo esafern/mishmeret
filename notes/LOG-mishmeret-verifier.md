@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V393.** 2026-12-21 - P LANDED 9b07d39..19c38a7: four commits' patch-ids match the four checked (ab85d1d,
+  158f488, 666a61d, 87d4540), 19c38a7 the plan alone; 19c38a7 under main 5039f04. My ESCAPES.md row for
+  ref_hook.py:112's way out (fix 67cb027); no miss row: the words came with the ref hook (94cd205, 11-25), before this
+  project had a verifier, and no check here touched them. #1714, the operator: our own pin c9bd423 -> 19c38a7 at
+  29b0a8f, READY TO LAND, SENT #1716 typed to the operator; own-pin-19c38a7-2026-12-21.md. The gate 477; R50 two
+  notes landed; the new pin's tools rc 0; the install on a scratch clone wrote both hooks; the operator's push of main
+  judged a fast-forward, passes; rule 45 on 157 triples newer than c18's, 0 changed. #1714 done.
+
 - **V392.** 2026-12-21 - #1709 (#1710 corrects its why), P's round at 87d4540: READY TO LAND, SENT #1711 typed to
   the builder, #1712 the copy to the operator; the review's "The round". The gate 477; 32 mutations RED (h6 alone:
   the forward tag move let through, rc=0); probes as on the fix copy; the case 16 of 16; R50 LANDED from a worktree
