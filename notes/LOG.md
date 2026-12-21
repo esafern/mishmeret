@@ -279,6 +279,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       SENT the operator #1635. FOUND by the verifier in my gate (#1633): the guard child's setpgid raising under load
       exits 2 with no words (1 of 32 under 4 parallel runs; once on the record, girsa-verifier's Write, 12-20) - the
       same as Girsa's #1505 above, which I had set "after the current piece" and let slide. Its turn: Board #137.
+    * The guard child's silent exit 2 (#137 A, now). The test, kept, measured both paths on main's guard: the child's
+      setpgid made to raise - an allowed `ls` exit 2, stderr empty; check() raising SystemExit - the same. The fix:
+      the child's OSError passed over, judge() on BaseException. The load case (gc/stress.sh, a probe logging each
+      catch): 8 at once, 10 rounds - 80 runs, 0 failed, 2 caught. g1, g2 RED. PLAN 39ead91 READY #1644; BUILT 3c55d5b
+      READY TO LAND #1645 (its race.py: 7 child refusals in 9,000 forks, the parent's call made the group in all 7);
+      LANDED 39ead912..3c55d5b3 (473 vs 472); SENT the operator #1647.
+    * The CPU watch's docs round (#136 A; the operator's #1641): 317db94 - the install prints the pin's own
+      cpu_watch.py --status command and its test runs it (s4), REFERENCE's --status and --dry-run, the sessions
+      skill's agents.sh lines in the reviewer's terminal. At the verifier, #1643.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

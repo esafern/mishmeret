@@ -17,8 +17,10 @@
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked).
 - The core's gate (#125 A), LANDED with its rounds ..b443f8a5 (#1575).
-- The CPU watch, LANDED ..1d9b21e5 (#1612), live (#1613). Open: #136, a docs round on its pick (#1618).
+- The CPU watch, LANDED ..1d9b21e5 (#1612), live (#1613). Its docs round (#136 A): `builder-cpu-docs` 317db94,
+  at the verifier (#1643); land on its verdict, tell the operator.
 - M2-2, fail closed, LANDED ..1d97e9e4 (#1632); operator told #1635 (the settings are its steps).
+- The guard child's silent exit 2 (#137 A), LANDED 39ead912..3c55d5b3 (#1645); operator told #1647.
 - Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:
   older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
@@ -39,8 +41,7 @@
    scratch pp/P-NOTES.txt; its prototype wants the reviewer, #1545); M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
-   rule reach 4. The guard child's silent exit 2 (Girsa #1505; reproduced, mishmeret-verifier's #1633: the
-   child's setpgid, role_guard.py:3682): its turn is Board #137 (A now, before P). Turn not set: #1203 setup's
+   rule reach 4. Turn not set: #1203 setup's
    initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
