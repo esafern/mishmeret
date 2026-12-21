@@ -30,6 +30,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   only. Asked as #144 (A a moving-tags list, B a branch, C --no-verify each time; recommended B); the reviewer
   answered B in my pane, 23:34; #144 withdrawn. Norm's answer (a branch, the old remote tag deleted once by the
   reviewer, its docs) on the reviewer's clipboard.
+- #1716 the verifier: READY TO LAND, no finding (gate 477; push_refusal on main's real fast-forward passes; 157 newer
+  triples, 0 differing). LANDED 7b1a467c..9b5bbe8e (gate 477/477). Pinned 9b5bbe8. ref_hook.py --install: wrote
+  reference-transaction and pre-push, rc 0. Board server pid 13519 stopped, started again (pid 80521, page 200).
+  Branch deleted. The roles told (#1719-#1721), Girsa (#8940). #1718 (#143's fix READY TO LAND): the retake waits
+  its landing.
+- #1724 the builder LANDED #143 A 9b5bbe8..0aa3915 (demo only): pinned 0aa3915.... Showcase run from the main clone
+  (.venv python) for the reviewer's screenshot (#99 A).
+- #1723 the architect: P's hook runs guard.push_check under `env -i`, so Girsa's check_push.py never sees
+  GIRSA_PUSH_WORD (the fix's turn: Board #145, the reviewer's). Read in Girsa's clone: no pre-push; check_push.py
+  100644; no push_check key; it reads the word from the environment (:111). Girsa told (#8942, with 0aa3915).
 
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 

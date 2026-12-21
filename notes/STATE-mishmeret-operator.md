@@ -4,9 +4,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O21, 2026-12-21 from 20:44)
 
-P (git's pre-push hook) LANDED 19c38a7, pinned; Girsa told (#8932), Norm's notice and fail-closed text with the
-reviewer. Our pin stays c9bd423: P's hook reaches this clone only at a pin move past it, with `--install` again -
-the reviewer's word. Open with the reviewer: ~/work/CLAUDE.md's off line; #140, #141 (their own acts).
+P (git's pre-push hook) LANDED 19c38a7; our pin moved to it (LANDED 9b5bbe8, V #1716), pinned; hooks installed
+again (pre-push beside reference-transaction); Board restarted; roles and Girsa told (#1719-#1721, #8940). Norm:
+notices with the reviewer; its known-good becomes a branch (#144, B in my pane). Open with the reviewer:
+~/work/CLAUDE.md's off line; #140, #141 (their own acts). My first push through the new hook not yet run.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
