@@ -18,8 +18,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pins not the printed line's MISHMERET_CONFIG prefix). Mine at its landing: the pin; Girsa told. Done.
 - #1651 girsa-operator: "cpu-watch" accepted on Girsa's Board (its item 494, its word only); it relays our job's
   notices to Girsa's roles; its pin move after alpha-rc23. Done.
-- The docs round landed, main's head d844d35 (git log; the builder's message not yet read). Pinned d844d35...
-  Girsa told (#8449), with #1651's reading. Our pin stays 8f6dedf.
+- The docs round landed, main's head d844d35 (git log; the builder's #1652 after, c4ed708b..d844d35c, 473/473).
+  Pinned d844d35... Girsa told (#8449), with #1651's reading. Our pin stays 8f6dedf. Its LOW 1 round lands next.
 
 ## O18. The eighteenth session, 2026-12-20 from 15:29 (the hooks' "Now:")
 
