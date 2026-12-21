@@ -187,6 +187,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Mine at its landing: the key in our settings, Girsa's request, Norm's text for the reviewer. Also its #1633 to the
   builder: under load the guard's forked child can fail setpgid and exit 2 silently (1 in 32; one live case,
   girsa-verifier 12-20 23:16Z) - a landing's gate may go red on test_guard.py once; a second run passes. Done.
+- #1635 the builder LANDED M2-2 4624e346..1d97e9e4 (471/471): pinned 1d97e9e... Step 1: 0bb12e3 on
+  operator-fail-closed - "onFailure": "block" beside "timeout" in our role_guard command entry; a test of it, red on
+  copies with the key out and beside "matcher" (failclosed_red.sh); test_own_project.py and test_guard.py 116 passed.
+  To the verifier (#1636). Step 2: Girsa's request (#8308, after its freeze); Norm's text on the clipboard for the
+  reviewer. Our pin stays 8f6dedf (the key is Claude Code's). Done.
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 
