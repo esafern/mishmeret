@@ -1,0 +1,17 @@
+[
+ ["h1 another role pushes", "    if role != rg.OPERATOR:", "    if False:"],
+ ["h2 a retired remote passes", "    if url in urls:", "    if False:"],
+ ["h4 a creation judged as a move", "        if _zero(theirs):", "        if False:"],
+ ["h5 the operator's deletion passes", "        if _zero(sha):", "        if False:"],
+ ["h6 a moved tag passes", "        elif ref.startswith(\"refs/tags/\"):", "        elif False:"],
+ ["h7 a rewind passes", "            if rc == 0:", "            if rc in (0, 1):"],
+ ["h8 a remote sha not here passes", "            if rc == 0:", "            if rc != 1:"],
+ ["h9 the project's check missing passes", "        if not (os.path.isfile(path) and os.access(path, os.X_OK)):", "        if False:"],
+ ["h10 the project's check refusing passes", "        if run.returncode:", "        if False:"],
+ ["h11 the install replaces another's pre-push", "    for path, (_, marker) in hooks.items():", "    for path, (_, marker) in list(hooks.items())[:1]:"],
+ ["h12 the shim missing, the hook fails unsaid", "[ -f \"$s\" ] || {{ echo \"refused by the push hook: $s is missing", "[ -d / ] || {{ echo \"refused by the push hook: $s is missing"],
+ ["h13 no pre-push installed", "os.path.join(dirs[1], \"hooks\", \"pre-push\"): (PUSH_HOOK, PUSH_MARKER)}", "os.path.join(dirs[1], \"hooks\", \"pre-push.off\"): (PUSH_HOOK, PUSH_MARKER)}"],
+ ["h14 the hook's run not judged", "    push = argv[1:2] == [\"pre-push\"]", "    push = False"],
+ ["h15 the way out sets one role name", "return f\"`! MISHMERET_ROLE={owner} CLAUDE_CODE_AGENT={owner} {verb}`\"", "return f\"`! MISHMERET_ROLE={owner} {verb}`\""],
+ ["h16 the ref hook's no-role way out the pane again", "way = (f\"the reviewer's own, as {owner}: {as_owner(owner)}\" if", "way = (f\"run it in {owner}'s pane, as `! git ...`\" if"]
+]

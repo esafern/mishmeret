@@ -69,7 +69,9 @@ THE JUDGEMENT (condition 1.2), `ref_hook.push_refusal(role, remote, url, lines, 
 <remote> <url>` with git's lines on stdin; only in a guarded repository (`rg.guarded_git_dirs`, as `refusal`):
 1. The role is `config.session_role()`. Anyone but the operator (`rg.OPERATOR`) is refused, a session with no role
    too: the guard's [push] rule, one reader of who pushes (`rg.ask(OPERATOR, ...)` in the message).
-2. A remote in `guard.retired_remotes`, by its name or by that remote's URL, is refused. The URL compares as a
+2. A remote in `guard.retired_remotes`, by its name or by that remote's URL, is refused - by the URL git hands the
+   hook, which a push by the name gives too (the build: a check of the name beside it was never the one that refused,
+   mutation h3 GREEN, so it was taken out). The URL compares as a
    string, exactly, with each URL `git remote get-url --all` and `--push --all` give for the retired name (the first
    project's old-origin has a DISABLED- push URL and a real fetch URL). The same repository spelled otherwise (no
    `.git`, a trailing `/`, ssh for https) does not match: named open.
@@ -84,14 +86,16 @@ THE JUDGEMENT (condition 1.2), `ref_hook.push_refusal(role, remote, url, lines, 
    refusal. config.py takes it (GUARD, OPTIONAL). No project sets it in this piece.
 5. The hook's own fault refuses, as the ref hook's does.
 
-THE REVIEWER'S OWN PUSH: whether a `!` line carries its pane's role is not measured (the verifier's NOTE 1: Claude
-Code's own process has no CLAUDE_CODE_AGENT; its tool's shell has it). Measured before the build writes the refusals'
-words: the reviewer types `! echo "${CLAUDE_CODE_AGENT-unset} ${MISHMERET_ROLE-unset}"` in a role's pane. With the
-role, the cost below holds (9 of 12); without it, all 12 recorded `!` pushes read as no role and are refused. Either
-way the way out is the reviewer's alone: `! git push --no-verify ...` - the guard never reads a `!` line, and refuses
-`--no-verify` to every session. Each refusal names it, and the ref hook's no-role words ("run it in <owner>'s pane, as
-`! git ...`", ref_hook.py:112) are corrected if a `!` line has no role. The reviewer's own terminal and an app's push
-button read as no role too, are refused, and are on no record: the landing's notice to the reviewer says so.
+THE REVIEWER'S OWN PUSH: whether a `!` line carries its pane's role was measured both ways, for the verifier's NOTE 1
+on 2026-12-21: the reviewer's `! echo "${CLAUDE_CODE_AGENT-unset} ${MISHMERET_ROLE-unset}"` in mishmeret-builder's
+pane printed `mishmeret-builder unset`; the operator's #1676 relays the reviewer's `! echo "${CLAUDE_CODE_AGENT-unset}"`
+printing `unset`, the pane unnamed. So the words name a form that works in any pane or terminal (the verifier's #1677,
+taken): both role names set to the owner, `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...` -
+which keeps the line rules - for a push refused by its role; `! git push --no-verify ...` only for what the line
+rules refuse. The same form replaces the ref hook's no-role words ("run it in <owner>'s pane, as `! git ...`",
+ref_hook.py:112 at c9bd423, which sent the reviewer to a form refused again: the verifier's LOW 1 on #1675, in landed
+code). A test runs each form as the refusal names it, from no role and from another role's pane. The reviewer's own
+terminal and an app's push button read as no role, are refused, and are on no record: the landing's notice says so.
 
 THE GUARD (condition 1.3, #126 A part 1, every role): [hooks-off] takes `git push` with `--no-verify` or a prefix of
 it (`_long`, as PUSH_LONG). And `hook.` joins HOOK_KEYS (the architect's offer in push-word: a later git that follows
@@ -134,11 +138,13 @@ is added to check(), and its test says so.
 ## The cost
 
 - The operator's pushes: the reflogs' forward (152 and 49) and created (2 and 2) pass; none was not-forward.
-- The reviewer's own `!` pushes on the record (bang_pushes.py over both projects' Claude folders: 12 timed): 3 pass
-  (Mishmeret's operator's two `push origin main`; a branch created by sha in the first project). 9 would be refused,
-  each passing with `--no-verify`: 4 pushes of Mishmeret's main by sha from the first project's operator's pane
-  (November, before Mishmeret had an operator of its own); 3 forced tags in the first project (refused where the tag
-  was on origin); 2 dry-run deletes of a missing branch from its architect's pane. None since 2026-12-01.
+- The reviewer's own `!` pushes on the record (bang_pushes.py over both projects' Claude folders: 12 timed): where a
+  `!` line carries its pane's role, 3 pass (Mishmeret's operator's two `push origin main`; a branch created by sha in
+  the first project) and 9 are refused; where it carries none, all 12 are refused. Each passes in the named form:
+  the 9 or 12 by the role form but the 3 forced tags, which take `--no-verify`. The 9: 4 pushes of Mishmeret's main
+  by sha from the first project's operator's pane (November, before Mishmeret had an operator of its own); 3 forced
+  tags in the first project (refused where the tag was on origin); 2 dry-run deletes of a missing branch from its
+  architect's pane. None since 2026-12-01.
 - Rule 45 counts the guard's part (--no-verify, `hook.` keys, the dashed reading, subtree's) on both projects'
   records at the build, under `each` role; every newly refused command is read.
 - A pinning project gets the hook at its next pin move's reinstall (push-and-pin, step 7); the step's text names it.
@@ -158,9 +164,42 @@ is added to check(), and its test says so.
   their spaced forms, and a dashed read (`git-log`) and an add-on (`git-lfs`) let through as today; `subtree push`
   refused to a builder and with `+main` to the operator, `split -b`, `split --rejoin` and `add` judged as their
   counterparts, plain `split` let through.
-- notes/push-hook/mutations.json, and its entry in .claude/skills/mutation-drill/manifest.json (Board #80 A).
+- notes/push-hook/mutations.json (the hook's rows) and mutations-guard.json (the guard's), each with its entry in
+  .claude/skills/mutation-drill/manifest.json (Board #80 A).
 - README.md (Limits, the ref hook's paragraph), docs/REFERENCE.md (the hook, `guard.push_check`),
   mishmeret/skills/mishmeret-push-and-pin/SKILL.md (step 7 installs both; the reviewer's `--no-verify`).
+- tests/test_config.py: the sample config carries `guard.push_check`, so the optional-fields test takes it out.
+- README.md's Limits, apart from P: one sentence for the reviewer's Board #142 A (the verifier's #1683) - an unquoted
+  `$PWD` the shell expanded after a `cd` elsewhere, or with `PWD=` on the line, names that folder's config to land.py
+  and passes.
+
+## The build
+
+- THE GUARD'S FORMS, probed (guard-measure's probe.py on the build's tree, scratch cases3.json -> probe3.txt): the
+  audit's four dashed `git-push` forms, `nohup git-push`, dashed send-pack and http-push, a dashed `git-reset --hard`
+  and `git-commit` in the main clone, `subtree push`, `split -b`, `--rejoin` and `add`, `--no-verify` and `--no-veri`
+  anywhere on the line, `-c hook.<x>` - each refused, by the rule of its spaced form; `git-log`, `git-lfs`, a
+  `git-push` in an argument, the operator's `git-push origin main` and plain `split` let through. The first probe
+  let `$(git --exec-path)/git-push` through: at a line's start BOUNDARY took `$(` and read `git` alone - DASHED tries
+  the line's start first.
+- EACH RULE RED WITH IT TAKEN OUT (guard-measure's mutate.py): mutations-guard.json's 10 rows RED, each at its own
+  case (-- tests/test_guard.py -q -x -k ref_is_judged_by_the_repository); mutations.json's 15 RED, each at its own
+  case (-- tests/test_ref_hook.py -q -x -k 'push_hook or way_out'; h15 and h16 the way out a refusal names, its
+  test running each form as named, from no role and from another role's pane). The first run's h3, a retired remote
+  refused by its name, was GREEN: git hands the hook a named remote's URL, so the URL check refused it first - the name check was taken
+  out (THE MUTATION THAT DID NOT FAIL). Its h4 and h12 were red at a later clone, not at their own case: h12's
+  mutation (`[ -f / ]`) refused every push, and the test now asserts its first cases before that clone.
+- THE BUILD'S RUN OF RULE 45 (guard-measure's decide.py and compare.py from the worktree; old: `git archive` of main
+  77da6c9's mishmeret/, new: a copy of the branch's; the extracts of 2026-12-20, cmds-mishmeret.jsonl and
+  cmds-girsa.jsonl): Mishmeret's 39,121 commands as mishmeret-builder, as mishmeret-operator and as each command's
+  own role, and the first project's 249,639 as girsa-builder, girsa-operator and each - newly refused 0, newly let
+  through 0, faults 0, in all six. Why none, searched as text in the two extracts: `--no-verify` or a prefix after
+  `push`, 0 and 0; `subtree`, 0 and 0; a `-c hook.` or `--config-env hook.` key, 0 and 0; a dashed `git-push`,
+  `git-reset`, `git-commit`, `git-send-pack`, `git-http-push`, `git-tag`, `git-branch` or `git-update-ref`, 0 and 4 -
+  the 4 all `man git-push`, an argument, not a command. The new copy was taken before the build took the dashed
+  reading out of `write_targets` again, so it judged with that reading too; nothing changed either way.
+- The drill's rows: each `old` counted on main 77da6c9's file and the branch's (a scratch rowcheck.py): of 1,108
+  rows, only these 23 new ones moved; the two shell rows files name none of the changed files.
 
 ## Not in this piece
 

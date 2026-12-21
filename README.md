@@ -12,7 +12,7 @@ agents themselves.
 - **Guardrails per role.** The role guard reads every tool call before it runs, shell scripts included, and refuses
   what the session's role may not do: a push, a write to the main tree, landing as another role, a change to another
   project's repository, a hook switched off. Git's own reference-transaction hook backs it up, judging every branch and
-  tag move however it was made.
+  tag move however it was made, and its pre-push hook judges every push the same way.
 - **Separation of duties.** The builder builds in its own worktree. The verifier checks each plan and each build
   independently, on a copy, and a change lands only after its check. The operator keeps the main clone and pushes, and
   pushes only on the reviewer's word. Maker and checker are different sessions, each held to its own lane.
@@ -127,7 +127,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   log, and the last N lines, in one step.
 - **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
   rule whatever made it, a script or a form the guard cannot read. It fails closed: with its shim or pin missing,
-  it refuses.
+  it refuses. Its install writes git's `pre-push` hook too, **the push hook**: the operator alone pushes, and never
+  deletes, moves a tag the remote has, or moves a branch but forward (notes/PLAN-PUSH-HOOK.md).
 - **The lane check**: which paths each role may commit; and, on every commit, whatever its paths, no added line or
   message line holding a personal address, a name from the local roster, or the machine's home folder, so a public
   repository stays free of them.
@@ -213,8 +214,17 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 ## Limits
 
 The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
-another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. A
-script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
+another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes, and
+the push hook what git actually pushes. Git's own dashed programs (`git-push`, `"$(git --exec-path)/git-reset"`) are
+read as `git <verb>`, and `git subtree`'s push, commits and branch moves as what they do. The push hook judges by
+the role in the command's own environment, so a command that sets another role (an interpreter's `env=`) is judged
+as that role; `--no-verify` in a form the guard does not read skips it, and git's `send-pack` or `http-push` run so
+most likely do too (inferred); a push from a fresh clone, or a shell's write that removes `.git/hooks/pre-push`,
+runs no hook of ours. A retired remote is known by its URL as git gives it, not another spelling of the same
+repository. A `!` line in a role's pane carried that role in one pane and none in another (measured), and a push
+from the reviewer's own terminal or an app reads as a session with no role; each refusal names a form that works in
+any of them, `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, and `--no-verify` for what the
+hook refuses even the operator. A script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
 one as a library - its top level and the functions the command calls (`source lib.sh; f`); a shell fed a heredoc or
 a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a prefix as bash moves the shell (`X=1
 cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a script fed on stdin (`bash <
@@ -238,7 +248,9 @@ heredoc's, and in a shell's `-c`, trap's or `<<<`'s string; a word with a `$` as
 $V`, `${Y:-"X=1"}`). Not in a script's, by `printf -v` or `read`, or from run-time output (`env $(echo X=1)`):
 `python -c` that sets a role or the token forges it. find's `-exec` and a command piped to a shell (`echo '...' |
 bash`) are not read as wrappers, so git and a role variable pass through them. A `$PWD` the shell leaves as it is
-(`MISHMERET_CONFIG='$PWD/...'`) is read as land.py's folder. board.py's and land.py's calls are read the same way, a
+(`MISHMERET_CONFIG='$PWD/...'`) is read as land.py's folder. So is an unquoted `$PWD` the shell has already
+expanded elsewhere - after a `cd` to another folder, or with `PWD=` set on the same line - which names that folder's
+config, and passes (Board #142 A). board.py's and land.py's calls are read the same way, a
 path in a variable the command sets too; a variable it does not set is read from the guard's own environment. A word
 before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.

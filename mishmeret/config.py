@@ -79,7 +79,9 @@ FIELDS = {
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
-         "scripts": dict, "tracked_writes": dict}
+         "scripts": dict, "tracked_writes": dict,
+         "push_check": str}     # the push hook's (OPTIONAL; notes/PLAN-PUSH-HOOK.md): the project's own push check, a
+                                # path from the main clone's top - run after Mishmeret's, it can only add a refusal
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
         "gate_env": dict, "hand_run": dict, "gate_timeout": int, "verdict": bool}
 SERVER = {"entry": str, "folders": list, "page": str}
@@ -108,7 +110,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "roles.worktrees", "roles.on_call", "roles.kind",
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
-            "guard.tracked_writes",
+            "guard.tracked_writes", "guard.push_check",
             "guard.retired_remotes", "guard.checks", "terminal", "nickname", "cpu_watch",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}

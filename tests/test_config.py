@@ -45,7 +45,8 @@ def sample():
                   "refs": {"refs/tags/known-good": "ex-operator"},
                   "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]},
                   "sensitive_paths": ["~/.config/ex/token.json"], "scripts": {"tools/ex_cli.py": ["ex-operator"]},
-                  "tracked_writes": {"generated": ["notes/*/mutations*.json"]}},
+                  "tracked_writes": {"generated": ["notes/*/mutations*.json"]},
+                  "push_check": "tools/push_check.sh"},      # notes/PLAN-PUSH-HOOK.md
         "land": {"planned": "ex-builder", "verifier": "ex-operator", "lane_check": "tools/lanes.py",
                  "ledger": "rulings.jsonl", "server": {"entry": "app/server.py", "folders": ["app"], "page": "page/"},
                  "gate_sets": {"landing": ["tests/test_a.py"]}, "gate_env": {}, "hand_run": {}, "gate_timeout": 1800,

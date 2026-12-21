@@ -1,0 +1,12 @@
+[
+ ["g1 no dashed program read", "        if name.startswith(\"git-\") and name[4:] in GIT_VERBS:", "        if False:"],
+ ["g2 a line's start not tried first", "DASHED = re.compile(r\"(?:^\\s*|\" + BASE_BOUNDARY", "DASHED = re.compile(r\"(?:\" + BASE_BOUNDARY"],
+ ["g3 refusal reads the command undashed", "    command = dashed(command)                   # `git-push` is `git push` (M2-3)", "    command = command"],
+ ["g4 subtree push not a push", "            if sub == \"push\":", "            if False:"],
+ ["g5 split --rejoin no commit", "or sub == \"split\" and \"--rejoin\" in words else [])", "else [])"],
+ ["g6 subtree add, merge, pull no commit", "(\"add\", \"merge\", \"pull\") or sub == \"split\"", "() or sub == \"split\""],
+ ["g7 split -b no branch move", "+ ([f\"branch -f {shlex.quote(branch)}\"] if branch else [])", "+ ([] if branch else [])"],
+ ["g8 --no-verify passes", "    if verb == \"push\" and any(_long(w, (\"--no-verify\",)) for w in words):", "    if False:"],
+ ["g9 a prefix of --no-verify passes", "any(_long(w, (\"--no-verify\",)) for w in words)", "any(w == \"--no-verify\" for w in words)"],
+ ["g10 a hook. key passes", "HOOK_KEYS = (\"core.hookspath\", \"include.\", \"includeif.\", \"hook.\")", "HOOK_KEYS = (\"core.hookspath\", \"include.\", \"includeif.\")"]
+]

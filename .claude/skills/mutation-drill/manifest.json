@@ -1100,5 +1100,21 @@
    "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "never_refuses_without_words"]
   },
   "how": "recorded: notes/PLAN-GUARD-CHILD-FAULT.md's run (-- tests/test_guard.py -q -x -k never_refuses_without_words)"
+ },
+ {
+  "file": "notes/push-hook/mutations.json",
+  "default": "mishmeret/ref_hook.py",
+  "selection": {
+   "mishmeret/ref_hook.py": ["tests/test_ref_hook.py", "-k", "push_hook or way_out"]
+  },
+  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_ref_hook.py -q -x -k 'push_hook or way_out')"
+ },
+ {
+  "file": "notes/push-hook/mutations-guard.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "ref_is_judged_by_the_repository"]
+  },
+  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_guard.py -q -x -k ref_is_judged_by_the_repository)"
  }
 ]

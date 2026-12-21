@@ -7,6 +7,8 @@ never sees - this sees every ref update of the repository, from its main clone o
     python3 .claude/hooks/ref_hook.py --install   # in the main clone, by the project's shim: writes the repository's
                                                   # hook (once per clone; the worktrees share it), naming that shim
     python3 .claude/hooks/ref_hook.py prepared    # git's own run, the transaction's lines on its input
+    python3 .claude/hooks/ref_hook.py pre-push REMOTE URL   # git's pre-push hook, written by the same install
+                                                  # (notes/PLAN-PUSH-HOOK.md): who may push, and what a push moves
 
 Who may move which ref is the guard's one rule (role_guard._owner and may_move): a `guard.refs` ref and a replacement
 their owner's alone; main's branch (`guard.main`, and the one the main clone has checked out) the operator's, but a
@@ -46,10 +48,37 @@ printf '%s\\n' "$lines" | env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}
     MISHMERET_ROLE="${{MISHMERET_ROLE-}}" CLAUDE_CODE_AGENT="${{CLAUDE_CODE_AGENT-}}" \\
     MISHMERET_LANDING="${{MISHMERET_LANDING-}}" MISHMERET_HOOK_VERSION={version}{checkout} {python} -I "$s" prepared
 """
+# THE PUSH HOOK (notes/PLAN-PUSH-HOOK.md): git's pre-push, written by the same install, run by the same shim and
+# environment rules - git hands it the remote's name and URL, and a line per ref on its input, which Python reads
+PUSH_MARKER = "'s push hook (notes/PLAN-PUSH-HOOK.md in Mishmeret)"
+PUSH_HOOK = """#!/bin/sh
+# {project}""" + PUSH_MARKER + """: who may push, and what a push may move.
+PATH={path}; HOME={home}; export PATH HOME
+s={shim}
+[ -f "$s" ] || {{ echo "refused by the push hook: $s is missing, so nothing is checked - the operator installs it again" >&2; exit 1; }}
+exec env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}}" \\
+    MISHMERET_ROLE="${{MISHMERET_ROLE-}}" CLAUDE_CODE_AGENT="${{CLAUDE_CODE_AGENT-}}"{checkout} {python} -I "$s" pre-push "$1" "$2"
+"""
+# THE REVIEWER'S OWN WAY OUT (the guard never reads a `!` line). Whether a `!` line carries its pane's role was measured
+# both ways on 2026-12-21 (in mishmeret-builder's pane it did; in another, relayed by the operator's #1676, it did not),
+# so the words name a form that works in any pane or terminal: both role names set to the owner (config.session_role:
+# the two differing name no role). What the line rules refuse, a force or a delete, goes only past the hook
+NO_VERIFY = "the reviewer's own push passes it as `! git push --no-verify ...`"
+
+
+def as_owner(owner, verb="git ..."):
+    """The reviewer's own command run as `owner`, in any pane or their own terminal."""
+    return f"`! MISHMERET_ROLE={owner} CLAUDE_CODE_AGENT={owner} {verb}`"
 
 
 def _git(where, *args):
     return subprocess.run(["git", "-C", where, *args], capture_output=True, text=True)
+
+
+def ancestry(where, old, new):
+    """git's word on whether `new` descends from `old`: 0 it does, 1 it does not, anything else neither is known here
+    (128: a sha not in this clone) - the ref hook's fast-forward and the push hook's."""
+    return _git(where, "merge-base", "--is-ancestor", old, new).returncode
 
 
 def _packed(common, ref):
@@ -96,7 +125,7 @@ def refusal(role, lines, where, landing=None):
             continue                        # it moves nothing: the same value, or a loose ref's file after packing
         # git says forward only of a commit that descends from the ref's own: not of zeros (a deletion), nor of
         # `ref:<target>` (a symbolic ref), which it cannot name
-        forward = cur is not None and _git(where, "merge-base", "--is-ancestor", cur, new).returncode == 0
+        forward = cur is not None and ancestry(where, cur, new) == 0
         landed = forward and (landing is None or landing == new)
         if rg.may_move(role, *o, forward=landed):
             if landing is None and o[1] == "main" and role != o[0]:
@@ -109,9 +138,67 @@ def refusal(role, lines, where, landing=None):
                 "refs": f"a ref `guard.refs` gives to {owner} alone",
                 "replace": f"an object replacement, as `git replace` makes - {owner}'s alone"}[kind]
         # outside every session there is no REQUEST to send (girsa-architect's Q1): the owner's pane, or the reviewer's
-        way = (f"run it in {owner}'s pane, as `! git ...`" if role == rg.NO_ROLE else rg.ask(owner))    # the guard's
+        way = (f"the reviewer's own, as {owner}: {as_owner(owner)}" if role == rg.NO_ROLE else rg.ask(owner))
         return (f"refused by the ref hook: {role} may not move {ref} ({(cur or 'none')[:12]} to {new[:16]}) - {what}; "
                 + way)
+    return None
+
+
+def _zero(sha):
+    return set(sha) == {"0"}
+
+
+def push_refusal(role, remote, url, lines, where):
+    """Why git may not push `lines` ([(local ref, local sha, remote ref, remote sha)], as git hands its pre-push hook)
+    to `remote` at `url` from the repository at `where` as `role`, or None (notes/PLAN-PUSH-HOOK.md). Only in a guarded
+    repository. The operator alone pushes, as the guard's [push] says; the operator's push never deletes a ref the
+    remote has, moves a tag the remote has, or moves a ref but forward, and never goes to a retired remote. A FORCE IS
+    INVISIBLE to the hook (the plan's prototype: `--force` and a plain push hand it the same line), so it is judged by
+    ancestry; a remote sha this clone lacks cannot be judged, and is refused. Then the project's own check, if its
+    config names one (`guard.push_check`): it can only add a refusal."""
+    own = rg._git_dirs(where)
+    if not own:
+        return f"refused by the push hook: git could not name the repository at {where}, so nothing is checked"
+    if own[1] not in rg.guarded_git_dirs():
+        return None
+    if role != rg.OPERATOR:
+        return (f"refused by the push hook: {role} may not push - pushing is the operator's ({rg.OPERATOR}), on the "
+                f"reviewer's word; {rg.ask(rg.OPERATOR, 'a LANDED or a REQUEST')} instead - the reviewer's own push "
+                f"goes as the operator: {as_owner(rg.OPERATOR, 'git push ...')}")
+    retired = rg.GUARD.get("retired_remotes", [])
+    urls = {u for r in retired for push in ([], ["--push"])
+            for u in _git(where, "remote", "get-url", "--all", *push, r).stdout.split()}
+    if url in urls:                     # a retired remote by name too: git hands the hook that remote's own URL
+        return f"refused by the push hook: {remote} ({url}) is a retired remote - push to origin by name; {NO_VERIFY}"
+    for line in lines:
+        if len(line) != 4:
+            return f"refused by the push hook: git handed it a line it cannot read ({' '.join(line)!r})"
+        _, sha, ref, theirs = line
+        if _zero(theirs):
+            continue                        # a creation, or a deletion of a ref the remote lacks: nothing moved
+        if _zero(sha):
+            what = "deletes it - the operator's push never deletes; a delete runs only as the reviewer's own command"
+        elif ref.startswith("refs/tags/"):
+            what = f"moves the tag ({theirs[:12]} to {sha[:12]}) - a tag the remote has is never moved"
+        else:
+            rc = ancestry(where, theirs, sha)
+            if rc == 0:
+                continue
+            what = (f"is not a fast-forward ({theirs[:12]} to {sha[:12]}) - the operator's push never forces" if rc == 1
+                    else f"is at {theirs[:12]} there, which this clone does not have, so a force cannot be told from "
+                         "a fast-forward - fetch, then push again")
+        return f"refused by the push hook: the push of {ref} to {remote} {what}; {NO_VERIFY}"
+    check = rg.GUARD.get("push_check")
+    if check:
+        path = os.path.join(config.root(), check)
+        if not (os.path.isfile(path) and os.access(path, os.X_OK)):
+            return (f"refused by the push hook: the project's own push check, {path} (guard.push_check), is missing "
+                    "or not executable")
+        run = subprocess.run([path, remote, url], input="".join(" ".join(x) + "\n" for x in lines),
+                             capture_output=True, text=True)
+        if run.returncode:
+            said = (run.stderr + run.stdout).strip() or "no words"
+            return f"refused by the push hook: the project's own push check ({check}) refused it: {said}"
     return None
 
 
@@ -146,31 +233,36 @@ def install(root=None):
         raise SystemExit(f"core.hooksPath is set ({moved}): git would not run a hook in {dirs[1]}/hooks - not installed")
     checkout = os.environ.get("MISHMERET_DIR")      # the shim's own default when unset (its checkout's rule)
     q = shlex.quote
-    text = HOOK.format(project=rg._CFG["project"], shim=q(os.path.join(root, shim)), python=q(sys.executable),
-                       version=VERSION,
-                       path=q(os.environ.get("PATH", "")), home=q(os.path.expanduser("~")),
-                       checkout=f" MISHMERET_DIR={q(os.path.abspath(os.path.expanduser(checkout)))}" if checkout else "")
-    path = os.path.join(dirs[1], "hooks", "reference-transaction")
+    fields = dict(project=rg._CFG["project"], shim=q(os.path.join(root, shim)), python=q(sys.executable),
+                  version=VERSION, path=q(os.environ.get("PATH", "")), home=q(os.path.expanduser("~")),
+                  checkout=f" MISHMERET_DIR={q(os.path.abspath(os.path.expanduser(checkout)))}" if checkout else "")
+    hooks = {os.path.join(dirs[1], "hooks", "reference-transaction"): (HOOK, MARKER),
+             os.path.join(dirs[1], "hooks", "pre-push"): (PUSH_HOOK, PUSH_MARKER)}       # notes/PLAN-PUSH-HOOK.md
     # ITS OWN HOOK IS REPLACED, another refused (girsa-architect's Q4: the text holds the paths it was installed with,
-    # so a new Python or checkout, or a new Mishmeret commit's text, had left a hook the install would not replace)
-    if os.path.exists(path) and MARKER not in open(path, encoding="utf-8").read():
-        raise SystemExit(f"{path} exists and is not this hook - not replaced")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-    os.chmod(path, 0o755)
+    # so a new Python or checkout, or a new Mishmeret commit's text, had left a hook the install would not replace) -
+    # both read before either is written, so a refusal leaves no repository with one of the two (git runs one file)
+    for path, (_, marker) in hooks.items():
+        if os.path.exists(path) and marker not in open(path, encoding="utf-8").read():
+            raise SystemExit(f"{path} exists and is not this hook - not replaced (neither hook installed); a project's "
+                             "own push check is named in its config's guard.push_check")
+    for path, (text, _) in hooks.items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text.format(**fields))
+        os.chmod(path, 0o755)
     if not symbolic_ref_seen():         # said, not refused: a hook that judges every other ref is better than none
         print("this machine's git does not run the reference-transaction hook for `git symbolic-ref` (measured on a "
               "scratch repository): main's branch made a link to another passes the hook - the role guard alone "
               "refuses it, by its words", file=sys.stderr)
-    return path
+    return " and ".join(hooks)
 
 
 def main(argv):
     if argv[1:] == ["--install"]:
         print(f"installed {install()}")
         return 0
-    if argv[1:] != ["prepared"]:
+    push = argv[1:2] == ["pre-push"]
+    if argv[1:] != ["prepared"] and not push:
         return 0
     # the repository git runs the hook for: its GIT_DIR (a worktree's, or one named by --git-dir from anywhere), else
     # the folder; git's own variables go before the guard asks git about other repositories
@@ -179,11 +271,17 @@ def main(argv):
     landing = os.environ.get("MISHMERET_LANDING", "") if version.isdigit() and int(version) >= 2 else None
     for k in [k for k in os.environ if k.startswith("GIT_")]:
         del os.environ[k]
-    lines = [tuple(line.split(" ", 2)) for line in sys.stdin.read().splitlines() if line.count(" ") >= 2]
+    text = sys.stdin.read().splitlines()
+    role = config.session_role() or rg.NO_ROLE
     try:
-        why = refusal(config.session_role() or rg.NO_ROLE, lines, where, landing)
+        if push:
+            remote, url = (argv[2:4] + ["", ""])[:2]
+            why = push_refusal(role, remote, url, [tuple(line.split(" ")) for line in text if line.strip()], where)
+        else:
+            why = refusal(role, [tuple(line.split(" ", 2)) for line in text if line.count(" ") >= 2], where, landing)
     except Exception as e:
-        why = f"refused by the ref hook: the hook itself failed ({type(e).__name__}: {e}) - nothing was checked"
+        why = (f"refused by the {'push' if push else 'ref'} hook: the hook itself failed ({type(e).__name__}: {e}) - "
+               "nothing was checked")
     if why:
         print(why, file=sys.stderr)
         return 1

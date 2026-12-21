@@ -10,8 +10,11 @@ commit the project pins.
 session carries no approval. A branch by name: `git push origin <branch>`, or the gated sha with `HEAD:refs/heads/...`.
 The role guard refuses, for the operator too: `--all`, `--mirror`, a force or a delete in any form (`+`, `:`, `-f`,
 `--force-with-lease`), a remote in the config's `guard.retired_remotes`, a config key set on the push's own line
-(`-c remote.`, `url.`, `alias.`, `branch.`, `push.`), and a push by another verb (`send-pack`, `http-push`). A delete on
-a remote is the reviewer's own `!` command.
+(`-c remote.`, `url.`, `alias.`, `branch.`, `push.`), a push by another verb (`send-pack`, `http-push`), and
+`--no-verify`. Git's pre-push hook, where the project has the ref hook (7), refuses the same by what git pushes,
+however the push was spelled: another role's push, a deletion, a moved tag, a branch moved but forward, a retired
+remote's URL, and a remote sha the clone lacks - fetch, then push again. A delete on a remote, or a push the hook
+refuses that the reviewer wants, is the reviewer's own `!` command: `! git push --no-verify ...` in the operator's pane.
 
 **A pin bump**, the project's own step, through its verifier first:
 1. The new pin as its own worktree of the Mishmeret checkout: `git -C <the checkout> worktree add --detach
@@ -36,7 +39,9 @@ a remote is the reviewer's own `!` command.
 7. The ref hook installed again once the bump lands, where the project has it, in its main clone through its shim
    (`ref_hook.py --install`): its text is written by the pin, and a newer pin's rule may need what the older text does
    not pass. The hook's VERSION 2 (the test audit's item 5) passes land.py's landing token; until the install runs,
-   any role's fast-forward of main still passes, and the hook's note says so at each one.
+   any role's fast-forward of main still passes, and the hook's note says so at each one. The install writes the
+   pre-push hook too (notes/PLAN-PUSH-HOOK.md), and refuses both while `.git/hooks/pre-push` holds another's: a
+   project's own push check moves to `guard.push_check` in the bump's commit (3).
 8. The briefs checked against the new pin's shared core before the bump lands: the new pin's `setup_project.py` run
    on the project's main clone without `--write` (it writes nothing; it refuses a linked worktree) -
    `python3 <the checkout>/.pins/<sha>/mishmeret/setup_project.py <the main clone> --project ... --operator ...` - ends

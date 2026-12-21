@@ -102,6 +102,7 @@ has the Board or the sessions part.
 | `scripts` | `{"<path from the repository's root>": ["<role>", ...]}`: a script its roles alone run, no `..` in its path |
 | `tracked_writes` | `{"generated": ["<glob from the repository's top>", ...]}`: a tracked text file is changed by the file tools alone; the globs, the files a program writes (A tracked file is changed by the file tools, below) |
 | `retired_remotes` | Remotes never pushed to |
+| `push_check` | The project's own push check, a path from the main clone's top: run by the push hook after its own rules, it can only add a refusal (The push hook, below) |
 | `checks` | The checks whose own exit status must decide a commit |
 | `homes`, `fallback_roots` | The project's corpus roots, with a fallback |
 | `precommit` | The pre-commit hook's own path |
@@ -425,7 +426,8 @@ the guard's own rule: main's branch may move forward for any role as a landing -
 `=` or `+=`; a script, `printf -v` or `read` is not read: the README's Limits) - and
 forward otherwise, back, be deleted or made a link only by the operator; a `guard.refs` ref and a replacement are their owner's alone. A role's branch stays the guard's. The
 role is the session's (`MISHMERET_ROLE`, else `CLAUDE_CODE_AGENT`); with none - a session with no role, or the reviewer's own terminal - a
-protected move is refused and the refusal names the owner's pane. A copy of the main clone has its own refs, and is
+protected move is refused and the refusal names the reviewer's own form, `! MISHMERET_ROLE=<owner>
+CLAUDE_CODE_AGENT=<owner> git ...`, which works in any pane or terminal (a `!` line's role, measured both ways). A copy of the main clone has its own refs, and is
 left alone. Main's branch is named in the config (`guard.main`) so that a detached or mid-rebase main clone does not
 leave it no one's; where it is set, `land.py` refuses a landing while the main clone holds another branch, so a wrong
 name is met at the next landing.
@@ -448,8 +450,9 @@ missing shim, a missing pin or its own fault refuses every transaction naming a 
 out is their own terminal's `git -c core.hooksPath=/dev/null ...`.
 
 What would switch it off is the guard's to refuse, in a guarded repository, to every role, the operator too:
-`core.hooksPath`, `include.` and `includeIf.` set by `-c` or `--config-env` on git's line, and a `GIT_CONFIG...=`,
-`HOME=` or `XDG_CONFIG_HOME=` (another config file) where it reaches git - but for a read, `clone` and `init`.
+`core.hooksPath`, `include.`, `includeIf.` and `hook.` set by `-c` or `--config-env` on git's line, and a
+`GIT_CONFIG...=`, `HOME=` or `XDG_CONFIG_HOME=` (another config file) where it reaches git - but for a read, `clone`
+and `init`.
 
 Its costs, measured (notes/PLAN-REF-HOOK.md): a forward move of main that skips `land.py` is let through (the main tree's
 rule refuses its words), and leaves the main clone holding the reverse diff staged; a tag made on origin outside the
@@ -460,6 +463,31 @@ holds it again; a script that runs git with
 its hooks off, or a shell write into the main clone's `.git/`, is read by neither. Git spends about 0.1 s a commit on a
 hook, most of it starting `/bin/sh` for each state of each transaction. Measured with git 2.56.1 on macOS; git before
 2.28 runs no such hook, and Linux, Windows and the reftable format are unmeasured.
+
+### The push hook
+
+The same install writes `.git/hooks/pre-push` (notes/PLAN-PUSH-HOOK.md), by the same shim and the same environment
+rules, and reads both files before writing either: a pre-push hook not its own refuses the install, and neither is
+written (git runs one pre-push file; a project's own push check goes in `guard.push_check`). Git runs it for every
+push of the repository, from the main clone or a worktree, however the push was started: a script, git's dashed
+`git-push`, `git subtree push`, a dry run. It hands the hook the remote and its URL and a line per ref, and
+`ref_hook.py pre-push` judges them, in a guarded repository:
+- a push by any role but the operator, or by a session with no role, is refused, as the guard's [push] refuses it;
+- a push to a URL of a `guard.retired_remotes` remote (`git remote get-url --all`, and `--push`, compared exactly);
+- for the operator, a deletion of a ref the remote has, a tag the remote has moved, and a branch moved but forward.
+  `--force` never reaches the hook - a forced push and a plain one hand it the same line - so a move is judged by
+  ancestry, the ref hook's own test; a remote sha the clone does not have cannot be judged, and is refused with
+  "fetch, then push again";
+- then the project's own check, if `guard.push_check` names one: a path from the main clone's top, run with the hook's
+  two arguments and git's lines on its input. Missing, not executable or exiting non-zero, it refuses with its words.
+  It can only add a refusal.
+The hook fails closed, as the ref hook does. A `!` line typed in a role's pane carried that role in one pane and none
+in another (both measured on 2026-12-21), so a refused push names a way out that works in any pane or the reviewer's
+own terminal, as the operator: `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, which keeps
+the line rules. What they refuse, a deletion or a force, goes only as `! git push --no-verify ...` - the guard never
+reads a `!` line. The guard refuses `git push --no-verify` and a prefix
+git takes for it, and a `hook.` key on git's line (git documents `hook.<event>.enabled=false` as switching a hook
+off), to every role. Its limits are the README's.
 
 ## What the project's sessions must say
 

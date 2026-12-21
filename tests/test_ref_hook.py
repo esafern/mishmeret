@@ -219,8 +219,8 @@ def test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_mo
         rc, before, after, out = _run(env, role, where, cmd, more)
         if not rc or before != after or "refused by the ref hook" not in out and "branch -f" not in cmd:
             faults.append(f"let through or moved, want refused: {role} {cmd} rc={rc}\n  {out.strip()[-300:]}")
-        if role is None and "run it in ex-" not in out:
-            faults.append(f"no role, and the owner's pane not named: {cmd}\n  {out.strip()[-300:]}")
+        if role is None and "`! MISHMERET_ROLE=ex-" not in out:
+            faults.append(f"no role, and the reviewer's way as the owner not named: {cmd}\n  {out.strip()[-300:]}")
     for cmd in ESCAPES:
         rc, before, after, out = _run(env, "ex-builder", "W", cmd, more)
         moved = after["main"] == old
@@ -411,6 +411,177 @@ def test_the_hook_takes_the_role_by_mishmeret_role_and_two_names_that_differ_as_
     rc, before, after, out = _run(env, None, "B", tag, {"MISHMERET_ROLE": "ex-operator"})
     assert rc == 0 and after["known-good"] == to, out
     _run(env, None, "B", f"git tag -f known-good {back}", {"MISHMERET_ROLE": "ex-operator"})
+
+
+def _pushed(env, ref):
+    return subprocess.run(["git", "--git-dir", os.path.join(env["L"], "push.git"), "rev-parse", "-q", "--verify", ref],
+                          capture_output=True, text=True).stdout.strip() or None
+
+
+def _with_guard(env, **keys):
+    """The scratch project's config with `keys` set in its guard table; returns the text to put back."""
+    import json
+    path = os.path.join(env["B"], ".claude", "mishmeret.json")
+    text = open(path, encoding="utf-8").read()
+    cfg = json.loads(text)
+    cfg["guard"].update(keys)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    return text
+
+
+def _put_back(env, text):
+    with open(os.path.join(env["B"], ".claude", "mishmeret.json"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def test_the_push_hook_lets_the_operators_push_through_and_refuses_each_other(live):
+    """notes/PLAN-PUSH-HOOK.md: git's pre-push hook, written by the ref hook's install, judges every push of the guarded
+    repository on a real scratch remote - the operator's creation, fast-forward, new tag and a deletion of a ref the
+    remote lacks pass; a push by another role or no role, by a script or git's dashed program, from a worktree, is
+    refused; so is the operator's deletion, moved tag, rewind (a force is invisible to the hook: ancestry judges it),
+    and a push over a remote sha this clone lacks - each with the remote unmoved."""
+    env, L, B = live, live["L"], live["B"]
+    _git(L, "init", "-q", "--bare", "push.git")
+    _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    assert os.access(os.path.join(B, ".git", "hooks", "pre-push"), os.X_OK)
+    faults = []
+
+    def expect(role, where, cmd, passes, words=""):
+        heads = {r: _pushed(env, r) for r in ("refs/heads/main", "refs/heads/builder-x", "refs/tags/ptag")}
+        rc, _, _, out = _run(env, role, where, cmd)
+        if passes and rc:
+            faults.append(f"refused, want let through: {role} {cmd}\n  {out.strip()[-300:]}")
+        if not passes:
+            after = {r: _pushed(env, r) for r in heads}
+            if not rc or after != heads or "refused by the push hook" not in out or words not in out:
+                faults.append(f"let through or moved, want refused ({words}): {role} {cmd} rc={rc}\n  "
+                              f"{out.strip()[-300:]}")
+
+    expect("ex-operator", "B", "git push -q pushto main", True)                           # a creation
+    expect("ex-operator", "B", "git commit -q --allow-empty -m 'placeholder: p1' && git push -q pushto main", True)
+    expect("ex-operator", "B", "git tag ptag main && git push -q pushto ptag", True)
+    expect("ex-operator", "B", "git push -q pushto :refs/heads/nothing-there", True)     # deletes nothing
+    expect("ex-operator", "B", "git push -q --dry-run pushto main", True)
+    expect("ex-builder", "W", "git push -q pushto builder-x", False, "ex-builder may not push")
+    expect(None, "W", "git push -q pushto builder-x", False, "a session with no role may not push")
+    expect("ex-verifier", "V", "$PY -c \"import subprocess; subprocess.run(['git', 'push', '-q', 'pushto', "
+                               "'HEAD:refs/heads/builder-x'], check=True)\"", False, "ex-verifier may not push")
+    expect("ex-builder", "W", "\"$(git --exec-path)/git-push\" -q pushto builder-x", False, "ex-builder may not push")
+    expect("ex-builder", "W", "git subtree push --prefix=tests pushto builder-x", False, "ex-builder may not push")
+    expect("ex-builder", "W", "git push -q --dry-run pushto builder-x", False, "ex-builder may not push")
+    expect("ex-operator", "B", "git push -q pushto --delete main", False, "deletes it")
+    expect("ex-operator", "B", "git tag -f ptag main~1 && git push -q --force pushto ptag", False, "moves the tag")
+    expect("ex-operator", "B", "git push -q --force pushto main~1:main", False, "is not a fast-forward")
+    expect("ex-operator", "B", "git push -q pushto +main~1:refs/heads/main", False, "is not a fast-forward")
+    assert not faults, "\n".join(faults)
+    # the remote moves past this clone: another clone, which runs no hook of ours, pushes main
+    other = os.path.join(L, "push-other")
+    _git(L, "clone", "-q", "-b", "main", os.path.join(L, "push.git"), other)
+    _git(other, "commit", "-q", "--allow-empty", "-m", "placeholder: elsewhere", env=env)
+    _git(other, "push", "-q", "origin", "main", env=env)
+    expect("ex-operator", "B", "git commit -q --allow-empty -m 'placeholder: p2' && git push -q --force pushto main",
+           False, "which this clone does not have")
+    expect("ex-operator", "B", "git fetch -q pushto && git push -q --force pushto main", False, "is not a fast-forward")
+    _git(B, "tag", "-f", "ptag", _pushed(env, "refs/tags/ptag"))
+    assert not faults, "\n".join(faults)
+
+
+def test_the_push_hook_refuses_a_retired_remote_by_name_and_url_and_runs_the_projects_own_check(live, tmp_path):
+    """The operator's push to a `guard.retired_remotes` remote, by its name or by its URL as given, is refused; the
+    project's own check (`guard.push_check`) runs after Mishmeret's with git's arguments and lines: missing, or
+    exiting 1, it refuses with its words; exiting 0, the push goes."""
+    env, L, B = live, live["L"], live["B"]
+    if not os.path.isdir(os.path.join(L, "push.git")):
+        _git(L, "init", "-q", "--bare", "push.git")
+        _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    _git(L, "init", "-q", "--bare", "old.git")
+    _git(B, "remote", "add", "old", os.path.join(L, "old.git"))
+    saved = _with_guard(env, retired_remotes=["old"], push_check="check.sh")
+    seen = tmp_path / "seen"
+    try:
+        for cmd in ("git push -q old main", f"git push -q {os.path.join(L, 'old.git')} main"):
+            rc, _, _, out = _run(env, "ex-operator", "B", cmd)
+            assert rc and "is a retired remote" in out, out
+        rc, _, _, out = _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/c1")
+        assert rc and "is missing or not executable" in out, out
+        with open(os.path.join(B, "check.sh"), "w", encoding="utf-8") as fh:
+            fh.write(f'#!/bin/sh\necho "$@" > {seen}\ncat >> {seen}\n[ -f {tmp_path}/yes ] && exit 0\n'
+                     'echo "placeholder: not this one" >&2\nexit 1\n')
+        os.chmod(os.path.join(B, "check.sh"), 0o755)
+        rc, _, _, out = _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/c1")
+        assert rc and "push check (check.sh) refused it: placeholder: not this one" in out, out
+        assert _pushed(env, "refs/heads/c1") is None
+        (tmp_path / "yes").write_text("")
+        rc, _, _, out = _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/c1")
+        assert rc == 0 and _pushed(env, "refs/heads/c1"), out
+        said = seen.read_text().splitlines()
+        assert said[0] == f"pushto {os.path.join(L, 'push.git')}" and said[1].endswith(" refs/heads/c1 " + "0" * 40)
+    finally:
+        _put_back(env, saved)
+        if os.path.exists(os.path.join(B, "check.sh")):
+            os.remove(os.path.join(B, "check.sh"))
+
+
+def test_the_push_hooks_shell_refuses_with_its_shim_missing_and_the_install_writes_neither_over_anothers(live):
+    """Fail closed: the pre-push hook's own text, with the shim it names gone, refuses every push. The install reads
+    both hooks before writing either: a pre-push hook not its own refuses it, the reference-transaction hook left as
+    it was (git runs one pre-push file: a project's own check goes in guard.push_check)."""
+    env, B = live, live["B"]
+    hook = os.path.join(B, ".git", "hooks", "pre-push")
+    line = f"refs/heads/main {'1' * 40} refs/heads/main {'0' * 40}\n"
+    shim = os.path.join(B, ".claude", "hooks", "ref_hook.py")
+    os.rename(shim, shim + ".away")
+    try:
+        gone = subprocess.run([hook, "pushto", "/nowhere"], input=line, cwd=B, capture_output=True, text=True,
+                              env=dict(env, CLAUDE_CODE_AGENT="ex-operator"))
+    finally:
+        os.rename(shim + ".away", shim)
+    assert gone.returncode == 1 and "refused by the push hook" in gone.stderr and "is missing" in gone.stderr
+    ref = os.path.join(B, ".git", "hooks", "reference-transaction")
+    mine, ours = open(hook, encoding="utf-8").read(), open(ref, encoding="utf-8").read()
+    try:
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\nexit 0\n")
+        with open(ref, "w", encoding="utf-8") as fh:
+            fh.write(ours + "# placeholder: as it was\n")
+        run = subprocess.run([sys.executable, shim, "--install"], cwd=B, capture_output=True, text=True, env=env)
+        assert run.returncode == 1 and "pre-push exists and is not this hook" in run.stderr, run.stderr
+        assert open(ref, encoding="utf-8").read() == ours + "# placeholder: as it was\n"
+        assert open(hook, encoding="utf-8").read() == "#!/bin/sh\nexit 0\n"
+    finally:
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write(mine)
+        with open(ref, "w", encoding="utf-8") as fh:
+            fh.write(ours)
+
+
+def test_the_way_out_a_refusal_names_works_from_any_pane_or_terminal(live):
+    """The verifier's LOW 1 on #1675 (ref_hook.py:112 at c9bd423): a `!` line carried its pane's role in one pane and
+    none in another (2026-12-21), so a no-role refusal's way out, once "run it in <owner>'s pane, as `! git ...`", is
+    a form that works in either: the words each hook names, run as given - from no role, and from another role's
+    pane, whose CLAUDE_CODE_AGENT the form overrides - moves the ref, and pushes."""
+    import re
+    env, L, B = live, live["L"], live["B"]
+    if not os.path.isdir(os.path.join(L, "push.git")):
+        _git(L, "init", "-q", "--bare", "push.git")
+        _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    def form(out):
+        named = re.search(r"`! ((?:\w+=\S+ )+)git ", out)
+        assert named, f"no way out as the owner named: {out}"
+        return named.group(1)
+    back, root = _git(B, "rev-parse", "known-good"), _git(B, "rev-list", "--max-parents=0", "main")
+    to = root if back != root else _git(B, "rev-parse", "main")
+    rc, before, after, out = _run(env, None, "W", f"git tag -f known-good {to}")
+    assert rc and before == after and "refused by the ref hook" in out, out
+    for pane in (None, "ex-builder"):
+        rc, _, after, said = _run(env, pane, "W", f"{form(out)} git tag -f known-good {to}")
+        assert rc == 0 and after["known-good"] == to, said
+        _run(env, "ex-operator", "B", f"git tag -f known-good {back}")
+    rc, _, _, out = _run(env, "ex-builder", "W", "git push -q pushto builder-x:refs/heads/way-out")
+    assert rc and "refused by the push hook" in out and _pushed(env, "refs/heads/way-out") is None, out
+    rc, _, _, said = _run(env, "ex-builder", "W", f"{form(out)} git push -q pushto builder-x:refs/heads/way-out")
+    assert rc == 0 and _pushed(env, "refs/heads/way-out"), said
 
 
 def test_a_repository_git_cannot_name_is_refused(tmp_path):

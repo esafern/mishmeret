@@ -171,8 +171,9 @@ PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+
 # below compiles it, and reads a quoted or escaped wrapper's word as the mask gives it back (_give_back). A test holds
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
 # (_wrapped, through shell_c), a role variable set (_sets), and board.py's and land.py's calls (_calls).
-PREFIX_READERS = ("GIT", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS", "TMUX_KILL", "PKILL",
-                  "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL", "PREFIX_AT")
+PREFIX_READERS = ("GIT", "DASHED", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS",
+                  "TMUX_KILL", "PKILL", "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL",
+                  "PREFIX_AT")
 # THE PATTERNS ON A COMMAND'S START THAT DO NOT READ PREFIX, each with its reason (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md
 # item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
 PREFIX_NOT_READ = {
@@ -726,6 +727,28 @@ def push_forces(word):
 # alias.p='push --force' p`) or an add-on on PATH runs what this guard cannot read. A test fails when the running git
 # lists a name not here, and when a name is in two sets.
 GIT_VERBS = CHANGES_MAIN | OWN_RULES | WRITES_ELSEWHERE | READS
+# GIT'S DASHED PROGRAMS (the cloud audit's M2-3, the reviewer's #130 A; notes/PLAN-PUSH-HOOK.md): git runs each of its
+# commands as a program of its own, `$(git --exec-path)/git-<verb>`, and every git rule read `git <verb>` alone - a
+# dashed push, reset or commit passed them all. A word in command position whose last part is `git-<verb>`, a verb of
+# git's own (an add-on such as git-lfs is not), quoted or not, is read as `git <verb>`: rewritten in place with its
+# length kept, spaces before it, so every span the rules read holds. A line's start is tried before BOUNDARY's `$(`:
+# there `$(git --exec-path)/git-push` had been read from inside its substitution, as `git`
+DASHED = re.compile(r"(?:^\s*|" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + ")(?:" + LEADING + "|" + EXPANSION
+                    + r"\s+)*" + PREFIX + "(" + WORD + r")(?=\s|$|[;&|)])", re.M)
+
+
+def dashed(command):
+    """`command` with each of git's dashed programs in command position written `git <verb>` (DASHED)."""
+    if not re.search(r"git[\\\"']*-", command):
+        return command
+    out, end = [], 0
+    for m in DASHED.finditer(mask(command)):
+        raw = command[m.start(1):m.end(1)]
+        name = re.sub(r"[\"'\\]", "", raw).rsplit("/", 1)[-1]
+        if name.startswith("git-") and name[4:] in GIT_VERBS:
+            out += [command[end:m.start(1)], f"git {name[4:]}".rjust(len(raw))]
+            end = m.end(1)
+    return "".join(out) + command[end:] if out else command
 
 
 def _own_index(value):
@@ -796,7 +819,9 @@ PUSH_CONFIG_KEYS = ("remote.", "url.", "alias.", "branch.", "push.")
 # before git (GIT_CONFIG..., HOME=, XDG_CONFIG_HOME=: a global config elsewhere) - the reference-transaction hook
 # guards the refs whatever writes them (notes/PLAN-REF-HOOK.md; girsa-architect's measure: `-c core.hooksPath=/dev/null`
 # and GIT_CONFIG_COUNT passed it)
-HOOK_KEYS = ("core.hookspath", "include.", "includeif.")
+# ...and `hook.`: git's configured hooks, whose `hook.<event>.enabled=false` git documents as switching off every hook
+# of the event (2.56.1 still ran the hooks folder's: mishmeret-architect's measure, push-word-2026-12-20.md)
+HOOK_KEYS = ("core.hookspath", "include.", "includeif.", "hook.")
 OTHER_CONFIG = re.compile(r"(?<![\w$])(GIT_CONFIG\w*|HOME|XDG_CONFIG_HOME)=")
 # ...where it reaches git: on git's own prefix (OTHER_CONFIG there), an `export`, or an assignment that is a statement
 # of its own (HOME is exported already) - not one that prefixes another command (rule 45: `HOME=<x> bash -c '...'; git
@@ -1675,6 +1700,12 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
         return (f"refused by the role guard [hooks-off]: `git {verb}` here with {', '.join(moved)} may switch off or move git's "
                 "hooks - the reference-transaction hook guards main's branch and the `guard.refs` refs, whatever "
                 "writes them; run git with the repository's own config, or the reviewer runs it: `! git ...`")
+    # THE PUSH'S ONE SWITCH FOR ITS HOOK (#126 A part 1, every role; notes/PLAN-PUSH-HOOK.md): `--no-verify`, or a
+    # prefix git takes for it (`--no-veri`; `--no-v` is ambiguous, refused all the same), anywhere on the line
+    if verb == "push" and any(_long(w, ("--no-verify",)) for w in words):
+        return ("refused by the role guard [hooks-off]: `git push --no-verify` skips the pre-push hook, which judges every "
+                "push of this repository - push without it; a push the hook refuses is the reviewer's own: `! git push "
+                "--no-verify ...`")
     if role != OPERATOR:
         wide = (verb == "replace" and bool(words) and not _has(flags, "-l", "--list", "--format")
                 or verb == "reflog" and names[:1] in (["delete"], ["expire"], ["drop"])
@@ -1741,6 +1772,7 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     """None to let `command` run as `role` from `cwd`, or the reason to refuse it. `inherited`: the config variables
     (LAND_FIELDS: name, value) the command around this one set - a `bash -c` or a script runs with them (#517 MEDIUM
     1: `MISHMERET_BOARD_DIR=<a Board> bash -c 'python3 land.py land ...'` had judged the two apart)."""
+    command = dashed(command)                   # `git-push` is `git push` (M2-3)
     masked = mask(command)
     land_sets = list(inherited) + [(name, value, command[:at])
                                    for name, value, at in _set_words(command, masked, LAND_FIELDS)]
@@ -1761,6 +1793,23 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
                "session works in a worktree of its own, not a role's)") if role == NO_ROLE else ""
     for m in GIT.finditer(masked):
         verb, rest = _expand(_word(command[m.start(2):m.end(2)]), command[:m.start()]), m.group(3).split()
+        if verb == "subtree":
+            # SUBTREE READ AS WHAT IT DOES (M2-3, #130 A): `push` is a push, every push rule's; `add`, `merge`, `pull`
+            # and `split --rejoin` make a commit, `split -b|--branch <name>` moves a branch - each judged as the
+            # command that does the same, in its place; a plain `split` prints a sha
+            words = _split(command[m.start(3):m.end(3)])
+            sub = next((w for w in words if w in ("add", "merge", "pull", "push", "split")), None)
+            if sub == "push":
+                verb = "push"
+            branch = next((w.split("=", 1)[1] for w in words if w.startswith("--branch=")), None) or next(
+                (b for a, b in zip(words, words[1:]) if a in ("-b", "--branch")), None) if sub == "split" else None
+            same = (["commit"] if sub in ("add", "merge", "pull") or sub == "split" and "--rejoin" in words else []) \
+                + ([f"branch -f {shlex.quote(branch)}"] if branch else [])
+            for form in same:
+                why = refusal(role, command[:m.start(2)] + form + command[m.end(3):], cwd, main_tree, read, 1,
+                              project_tree, guarded, land_sets)
+                if why:
+                    return f"{why} (as `git subtree {sub}` does)"
         if verb not in GIT_VERBS:
             return (f"refused by the role guard [git-alias]: `git {verb}` is not one of git's own commands - an alias or an add-on "
                     "runs what this guard cannot read; write the git command it stands for" + no_role)
