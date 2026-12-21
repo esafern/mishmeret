@@ -9,6 +9,12 @@ MEDIUM 1 (M2-3's second spelling, in the design, files, tests and rule 45), LOW 
 NOTE 1 (a `!` line's role, measured before the refusals' words), NIT 1 (how a retired remote's URL compares), and the
 review's reuse (one ancestry test with the ref hook's).
 
+BUILD CHECKED: mishmeret-verifier's #1707, NOT YET at 666a61d (notes/reviews/push-hook-build-2026-12-21.md). Taken in
+one round: MEDIUM 1 (a quote or backslash inside `git` read as the shell joins it), MEDIUM 2 (write_targets reads the
+dashed form, so [pin], [handover], [in-place] and [tracked-write] judge it), LOW 1 (subtree's options stuck or a
+prefix), NOTE 1 and NIT 1 (the build's lines below), NOTE 2 (a tag moved forward, the tag rule's own case); NOTE 3 is
+under "Not in this piece".
+
 ## The case
 
 The guard's push rule reads a command's words (role_guard.py, [push] and [push-force]), so a push it cannot read goes
@@ -106,15 +112,18 @@ script) is at the one-account bar, as `-c core.hooksPath` from a script is for t
 THE GUARD'S SECOND SPELLING (M2-3, #130 A; the audit's fix):
 1. GIT, the one pattern every git rule reads, reads `(\S*/)?git-<name>` in command position as `git <name>`, for a
    name of git's own (GIT_VERBS, REFUSED_VERBS among them) - the path given bare, absolute, or as a substitution or a
-   quoted word ending in `/git-<name>` (`"$(git --exec-path)/git-push"`). A dashed program not git's own (an add-on
-   such as `git-lfs`) is read as it is today. Every rule then judges the dashed form as the spaced one: [push] and
-   [push-force], [hooks-off] with `--no-verify`, [git-verb] for `git-send-pack` and `git-http-push`, the main-tree
-   rules for `git-reset --hard` and `git-commit`. No option of git's own stands before a dashed verb.
+   quoted word ending in `/git-<name>` (`"$(git --exec-path)/git-push"`), its name read as the shell joins it (quotes,
+   backslashes and a `$'...'`'s `$` inside it taken off: `"$(git --exec-path)/g"it-push`). A dashed program not git's
+   own (an add-on such as `git-lfs`) is read as it is today. refusal() and write_targets() both read the command so
+   rewritten, so every rule judges the dashed form as the spaced one: [push] and [push-force], [hooks-off] with
+   `--no-verify`, [git-verb] for `git-send-pack` and `git-http-push`, the main-tree rules for `git-reset --hard` and
+   `git-commit`, [pin] for `git-worktree remove|move`. No option of git's own stands before a dashed verb.
 2. `git subtree push` is read as `git push`: its remote and refspec after `--prefix`, so [push] refuses it to all but
    the operator and [push-force] reads a `+` or `:` refspec.
 3. Subtree's other writes are read as what they do: `split -b|--branch <name>` moves a branch, judged as `git branch
    -f <name>` is; `split --rejoin`, `add`, `merge` and `pull` make a commit, judged as `git commit` is
-   ([through-land]). `split` without either only prints a sha, and passes.
+   ([through-land]). Each option also stuck (`-bmain`) or as a prefix (`--bra`, `--rej`), as git 2.56.1's subtree
+   takes them. `split` without either only prints a sha, and passes.
 The build places each in the rule that judges its spaced form; rules.py's list changes only if a new rule function
 is added to check(), and its test says so.
 
@@ -163,7 +172,9 @@ is added to check(), and its test says so.
   dashed `git-push` forms, dashed `git-send-pack`, `git-reset --hard` and `git-commit` in the main clone refused as
   their spaced forms, and a dashed read (`git-log`) and an add-on (`git-lfs`) let through as today; `subtree push`
   refused to a builder and with `+main` to the operator, `split -b`, `split --rejoin` and `add` judged as their
-  counterparts, plain `split` let through.
+  counterparts, plain `split` let through; the round's quoted dashed forms and subtree's stuck and prefixed options;
+  in the pin test, `git-worktree remove` and a quoted `git-worktree move` of a pin refused as their spaced forms.
+  test_ref_hook.py also moves a tag forward, which ancestry would pass, so the tag rule alone refuses it.
 - notes/push-hook/mutations.json (the hook's rows) and mutations-guard.json (the guard's), each with its entry in
   .claude/skills/mutation-drill/manifest.json (Board #80 A).
 - README.md (Limits, the ref hook's paragraph), docs/REFERENCE.md (the hook, `guard.push_check`),
@@ -182,24 +193,29 @@ is added to check(), and its test says so.
   `git-push` in an argument, the operator's `git-push origin main` and plain `split` let through. The first probe
   let `$(git --exec-path)/git-push` through: at a line's start BOUNDARY took `$(` and read `git` alone - DASHED tries
   the line's start first.
-- EACH RULE RED WITH IT TAKEN OUT (guard-measure's mutate.py): mutations-guard.json's 10 rows RED, each at its own
-  case (-- tests/test_guard.py -q -x -k ref_is_judged_by_the_repository); mutations.json's 15 RED, each at its own
-  case (-- tests/test_ref_hook.py -q -x -k 'push_hook or way_out'; h15 and h16 the way out a refusal names, its
-  test running each form as named, from no role and from another role's pane). The first run's h3, a retired remote
-  refused by its name, was GREEN: git hands the hook a named remote's URL, so the URL check refused it first - the name check was taken
-  out (THE MUTATION THAT DID NOT FAIL). Its h4 and h12 were red at a later clone, not at their own case: h12's
-  mutation (`[ -f / ]`) refused every push, and the test now asserts its first cases before that clone.
+- EACH RULE RED WITH IT TAKEN OUT (guard-measure's mutate.py): mutations-guard.json's 17 rows RED, each at its own
+  case (-- tests/test_guard.py -q -x -k 'ref_is_judged_by_the_repository or pin_is_kept'; g11-g17 the round's, g13
+  at the pin test; scratch mut-guard2.txt); mutations.json's 15 RED, each at its own case (-- tests/test_ref_hook.py
+  -q -x -k 'push_hook or way_out'; h15 and h16 the way out a refusal names, its test running each form as named,
+  from no role and from another role's pane; scratch mut-hook5.txt). The first run's h3, a retired remote refused by
+  its name, was GREEN: git hands the hook a named remote's URL, so the URL check refused it first - the name check was
+  taken out (THE MUTATION THAT DID NOT FAIL). Its h4 and h12 were red at a later clone, not at their own case: h12's
+  mutation (`[ -f / ]`) refused every push, and the test now asserts its first cases before that clone. In the round,
+  h6 is red at the forward tag move (before, by its words alone: the ancestry branch refused too, the verifier's
+  NOTE 2), and h4, a tag's creation refused, at its own case: the faults are asserted before the tag is reset.
 - THE BUILD'S RUN OF RULE 45 (guard-measure's decide.py and compare.py from the worktree; old: `git archive` of main
   77da6c9's mishmeret/, new: a copy of the branch's; the extracts of 2026-12-20, cmds-mishmeret.jsonl and
   cmds-girsa.jsonl): Mishmeret's 39,121 commands as mishmeret-builder, as mishmeret-operator and as each command's
   own role, and the first project's 249,639 as girsa-builder, girsa-operator and each - newly refused 0, newly let
   through 0, faults 0, in all six. Why none, searched as text in the two extracts: `--no-verify` or a prefix after
-  `push`, 0 and 0; `subtree`, 0 and 0; a `-c hook.` or `--config-env hook.` key, 0 and 0; a dashed `git-push`,
-  `git-reset`, `git-commit`, `git-send-pack`, `git-http-push`, `git-tag`, `git-branch` or `git-update-ref`, 0 and 4 -
-  the 4 all `man git-push`, an argument, not a command. The new copy was taken before the build took the dashed
-  reading out of `write_targets` again, so it judged with that reading too; nothing changed either way.
-- The drill's rows: each `old` counted on main 77da6c9's file and the branch's (a scratch rowcheck.py): of 1,108
-  rows, only these 23 new ones moved; the two shell rows files name none of the changed files.
+  `push`, 0 and 0; `git subtree` or `git-subtree`, 0 and 0 (the word alone 3 and 12, each read: lists of git's
+  verbs, a grep pattern, a page script's observer option); a `-c hook.` or `--config-env hook.` key, 0 and 0; a
+  dashed `git-push`, `git-reset`, `git-commit`, `git-send-pack`, `git-http-push`, `git-tag`, `git-branch` or
+  `git-update-ref`, 0 and 4 - the 4 all `man git-push`, an argument, not a command. The round's head was not run
+  whole again: its changes read only a dashed program and subtree's options, and the round's dashed() rewrites 0 of
+  the 39,121 and 0 of the 249,639 (scratch dashcount.py -> dashcount.txt), and no command is a `git subtree`.
+- The drill's rows: each `old` counted on main 77da6c9's file and the branch's (a scratch rowcheck.py): of 1,117
+  rows, only these 32 new ones moved (scratch rowcheck2.txt); the two shell rows files name none of the changed files.
 
 ## Not in this piece
 
@@ -208,3 +224,5 @@ is added to check(), and its test says so.
 - A gate check that the hook is installed; `board.py facts` naming it.
 - Refusing a push to remote refs outside `refs/heads/` and `refs/tags/` (`--mirror`'s `refs/remotes/...`): its
   deletions and forces are refused by the line rules.
+- [pin] reading `git worktree move`'s destination (the verifier's NOTE 3 on #1707, on main too): `git worktree move
+  /tmp/x .pins/<pin>` is let through. With the round's write_targets, the move out is refused in both spellings.

@@ -471,6 +471,11 @@ def test_the_push_hook_lets_the_operators_push_through_and_refuses_each_other(li
     expect("ex-builder", "W", "git subtree push --prefix=tests pushto builder-x", False, "ex-builder may not push")
     expect("ex-builder", "W", "git push -q --dry-run pushto builder-x", False, "ex-builder may not push")
     expect("ex-operator", "B", "git push -q pushto --delete main", False, "deletes it")
+    # a tag moved forward: ancestry would pass it, so the tag rule alone refuses it (the verifier's #1707 NOTE 2)
+    assert not faults, "\n".join(faults)    # the tag on the remote first: the reset below reads it
+    expect("ex-operator", "B", "git tag -f ptag $(git commit-tree -p ptag -m 'placeholder: on' 'ptag^{tree}') && "
+                               "git push -q --force pushto ptag", False, "moves the tag")
+    _git(B, "tag", "-f", "ptag", _pushed(env, "refs/tags/ptag"))
     expect("ex-operator", "B", "git tag -f ptag main~1 && git push -q --force pushto ptag", False, "moves the tag")
     expect("ex-operator", "B", "git push -q --force pushto main~1:main", False, "is not a fast-forward")
     expect("ex-operator", "B", "git push -q pushto +main~1:refs/heads/main", False, "is not a fast-forward")

@@ -911,6 +911,18 @@ REF_CASES = [
     (True, 'ex-builder', '/work/book-builder', 'git subtree pull --prefix=vendor https://example.com/r.git main',
      'attached'),
     (False, 'ex-builder', '/work/book-builder', 'git subtree split --prefix=notes', 'attached'),
+    # the verifier's #1707: MEDIUM 1, a quote or backslash inside `git` (the shell joins it), and LOW 1, subtree's
+    # options stuck or a prefix (git 2.56.1 takes each); a quoted word in an argument, and --squash, let through
+    (True, 'ex-builder', '/work/book-builder', '"$(git --exec-path)/g"it-push --no-verify origin main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', '"$(git --exec-path)"/gi\'\'t-push origin main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', '$(git --exec-path)/g\\it-push origin main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', '"$(git --exec-path)"/$\'g\'it-push origin main', 'attached'),
+    (False, 'ex-builder', '/work/book-builder', 'echo "g"it-push origin main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', 'git subtree split -P notes -bmain', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', 'git subtree split -P notes --bra main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', 'git subtree split -P notes --bra=main', 'attached'),
+    (True, 'ex-builder', '/work/book-builder', 'git subtree split -P notes --rej', 'attached'),
+    (False, 'ex-builder', '/work/book-builder', 'git subtree split -P notes --squash', 'attached'),
     # THE PUSH'S SWITCH FOR ITS HOOK (#126 A part 1): `--no-verify` and a prefix git takes, anywhere on the line, every
     # role; a `hook.` key (HOOK_KEYS); `--verbose`, and `--no-verify` on another verb, let through
     (True, 'ex-operator', '/work/book', 'git push --no-verify origin main', 'attached'),
@@ -4420,7 +4432,10 @@ def test_a_pin_is_kept_from_every_command_that_writes_into_it_or_removes_it(tmp_
              f"git -C {checkout} worktree remove --force {pin}", f"git -C {checkout} worktree move {pin} {scratch}/x",
              f"find {pins} -name x -delete", f"cd {pins} && rm -rf {'a' * 40}", f"(rm -rf {pin})",
              f"echo `rm -rf {pin}`",
-             f"unlink {pin}", f"bash -c \"rm -rf {pin}\""]
+             f"unlink {pin}", f"bash -c \"rm -rf {pin}\"",
+             # git's dashed program, read as `git worktree` here too (P's build, the verifier's #1707 MEDIUM 2)
+             f"cd {checkout} && git-worktree remove --force {pin}",
+             f"cd {checkout} && \"$(git --exec-path)/git-worktree\" move {pin} {scratch}/x"]
     for cmd in owner:
         why = no(cmd)
         assert why and "[pin]" in why and "the operator's (ex-operator)" in why, cmd

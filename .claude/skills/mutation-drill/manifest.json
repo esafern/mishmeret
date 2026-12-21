@@ -1113,8 +1113,8 @@
   "file": "notes/push-hook/mutations-guard.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
-   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "ref_is_judged_by_the_repository"]
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "ref_is_judged_by_the_repository or pin_is_kept"]
   },
-  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_guard.py -q -x -k ref_is_judged_by_the_repository)"
+  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_guard.py -q -x -k 'ref_is_judged_by_the_repository or pin_is_kept')"
  }
 ]

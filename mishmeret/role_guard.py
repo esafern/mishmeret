@@ -737,14 +737,19 @@ DASHED = re.compile(r"(?:^\s*|" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + 
                     + r"\s+)*" + PREFIX + "(" + WORD + r")(?=\s|$|[;&|)])", re.M)
 
 
+# a word as the shell joins it, for its name alone: quotes, backslashes and a `$'...'`'s `$` taken off (the verifier's
+# MEDIUM 1 on 666a61d: `"$(git --exec-path)/g"it-push` and `g\it-push` had passed the fast path and the name)
+_UNQUOTED = re.compile(r"\$(?=[\"'])|[\"'\\]")
+
+
 def dashed(command):
     """`command` with each of git's dashed programs in command position written `git <verb>` (DASHED)."""
-    if not re.search(r"git[\\\"']*-", command):
+    if "git-" not in _UNQUOTED.sub("", command):
         return command
     out, end = [], 0
     for m in DASHED.finditer(mask(command)):
         raw = command[m.start(1):m.end(1)]
-        name = re.sub(r"[\"'\\]", "", raw).rsplit("/", 1)[-1]
+        name = _UNQUOTED.sub("", raw).rsplit("/", 1)[-1]
         if name.startswith("git-") and name[4:] in GIT_VERBS:
             out += [command[end:m.start(1)], f"git {name[4:]}".rjust(len(raw))]
             end = m.end(1)
@@ -1801,9 +1806,14 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
             sub = next((w for w in words if w in ("add", "merge", "pull", "push", "split")), None)
             if sub == "push":
                 verb = "push"
-            branch = next((w.split("=", 1)[1] for w in words if w.startswith("--branch=")), None) or next(
-                (b for a, b in zip(words, words[1:]) if a in ("-b", "--branch")), None) if sub == "split" else None
-            same = (["commit"] if sub in ("add", "merge", "pull") or sub == "split" and "--rejoin" in words else []) \
+            # its options stuck (`-bmain`) or a prefix (`--bra`, `--rej`), as git's subtree takes them (the verifier's
+            # LOW 1 on 666a61d, measured on git 2.56.1)
+            branch = next((w.split("=", 1)[1] for w in words if "=" in w and _long(w, ("--branch",))), None) or next(
+                (w[2:] for w in words if w[:2] == "-b" and len(w) > 2), None) or next(
+                (b for a, b in zip(words, words[1:]) if a == "-b" or _long(a, ("--branch",))), None) \
+                if sub == "split" else None
+            same = (["commit"] if sub in ("add", "merge", "pull") or sub == "split"
+                    and any(_long(w, ("--rejoin",)) for w in words) else []) \
                 + ([f"branch -f {shlex.quote(branch)}"] if branch else [])
             for form in same:
                 why = refusal(role, command[:m.start(2)] + form + command[m.end(3):], cwd, main_tree, read, 1,
@@ -2517,6 +2527,7 @@ def write_targets(command, cwd, starts=False):
     """Each (program, kind, path) `command` writes, from `cwd`: the reader every write rule judges (the comment
     above). `starts`: with inline Python's readable starts too, CONTENT ending `$unread` - the tracked-write rule's
     alone (rule reach 1b's policy, the architect's condition 5)."""
+    command = dashed(command)       # `git-worktree move` is `git worktree move`: [pin] reads it here (#1707 MEDIUM 2)
     masked = mask(command)
     for m in HANDOVER_PROG.finditer(masked):
         prog = m.group(2)
