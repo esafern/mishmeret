@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V390.** 2026-12-21 - Board #140 answered A (turn Remote Login off). At 21:12:44 (`date`) port 22 still answered
+  (`nc -z 127.0.0.1 22`, rc 0): the switch is the reviewer's own. The architect (its condition 11, its state's "The
+  reviewer's") reads the answer on the Board at its start; no message sent to start it for that. Board #141
+  answered A (set the flag now). At 21:13:41 neither file carried it (`ls -lO`): the flag is the reviewer's to set,
+  and the files lie outside Mishmeret, where this role never writes; the command given in the pane. Board #142
+  answered A (Limits names it): SENT #1683, a REQUEST to the builder - the two forms, README.md:240-241, a wording
+  to take or leave; read against the two forms when it lands. Board #143 answered A (fix it): SENT #1684, a
+  REQUEST to the builder (one `head` in demo.py's day for three stories; each its own commit; test_visitor.py), code,
+  so checked here before it lands; #1685 to the operator: the four answers, and its retake of docs/board.png after
+  (c2ce7a5, #99 A). At 21:15:46 Remote Login still on, neither file flagged.
+
 - **V389.** 2026-12-21 - #1675, the operator: the reviewer's `!` echo printed CLAUDE_CODE_AGENT "unset", so a `!`
   line is no role to both hooks. SENT #1677 to the builder: LOW 1 in landed code, ref_hook.py:112's no-role way
   out loops; `! MISHMERET_ROLE=<owner> git ...` works (config.session_role probed at c9bd423); for P, 12 of 12 `!`
