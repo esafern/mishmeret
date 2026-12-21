@@ -196,6 +196,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   RED). NIT 1 (use setup.weak_hooks in the test) left: a code change would go back to it. CPU 44.90% idle; LANDED
   d2561e7c..aacc2ec4 (gate 472/471; after, 472). Pinned aacc2ec...; the live settings.json carries the key. The
   roles told (#1638-#1640). Branch deleted.
+- #136's wait timed out again; not started again (the watch rings my own item's answer). #137 (the builder's,
+  #1633's fix) opened by the builder; not mine.
+- FINISH (/finish-and-exit, 2026-12-21 04:49): inbox 0 open; no code landing since aacc2ec (pinned); main 51 past
+  origin/main 19a9afe (not fetched) - pushed on the reviewer's word only. CPU job: mode off, fails 0 (its --status).
+  Board server pid 95364, page 200 (`board.py facts`, curl). The reviewer's requests: the start; "push" (pushed
+  f843f71, read back); "I fix them" (step-1 tests, landed with step 2, dbb4eb9); the five points (the CPU loop
+  started, then replaced by the launchd job; the brief's start line; the state's split; job slots asked, #123's
+  place in the order; step 2 done); "A" (#133, withdrawn, the builder told); "push. yes" (pushed 19a9afe; the off
+  rule two over 30% is the job's). Left, each in the state: #136; Girsa's accept of "cpu-watch" and its key
+  (#8308); ~/work/CLAUDE.md's off line and Norm's relay (the reviewer's); NIT 1 of #1637. Scratchpad (message
+  files, land logs, secret-name lists, red scripts whose results are in this log): disposable, left to the
+  session's end. No file of an earlier day to delete (the state names none).
 
 ## O17. The seventeenth session, 2026-12-18 from 16:07 (the hooks' "Now:")
 

@@ -2,7 +2,11 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O18, 2026-12-20 from 15:29)
+## Now (O18, 2026-12-20 from 15:29; finished 2026-12-21)
+
+OPEN, the reviewer's: Board #136 (the CPU job's status docs; my rec A widened per #1617, docs only) - on its
+answer, tell the builder. ~/work/CLAUDE.md's off line ("two readings over 30%") and Norm's fail-closed relay.
+Main is past origin, unpushed: a push on their word only.
 
 Pins, heads, the push and other projects' pins: read live (the config, `ls .pins`, git, the status-report skill's
 item 4); the values with their times are in the log (O17), never here (rule reach 2, #1432).
@@ -49,7 +53,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
 
 ## Next
 
-1. First: the start reads; the inbox; every landing since the last pin, pinned at once.
+1. First: the start reads; the inbox; every landing since the last pin (aacc2ec), pinned at once; #136's answer.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
@@ -67,3 +71,7 @@ item 4); the values with their times are in the log (O17), never here (rule reac
    State: my brief's form (`agents.sh` refused in a session: Board #136). A message from it on failed reads is
    mine to mend. LOW RESOURCE MODE OFF since 2026-12-21 01:30 (#1628). Girsa's accept of "cpu-watch" after its
    alpha-rc23 tag (#1610); until then Girsa relays itself.
+
+Disposable from O18: nothing outside the session's scratchpad (gone with it). Kept: none named.
+
+The session is ready to clear and exit.
