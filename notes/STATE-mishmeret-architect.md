@@ -4,14 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-21 04:34 (/finish-and-exit), under pi since 00:58 (A37), started by #1615. Inbox 0; nobody's
-  corner waits on me. Nothing running. Scratch deleted (/tmp/arch-1615); nothing kept from an earlier day.
-- Read and done: #1626, #1630 (LOW RESOURCE MODE on, off), #1640 (our guard fails closed, aacc2ec).
-- Board #136 (the operator's, the status command) and #137 (the builder's, the guard's silent refusal under load,
-  #1633) are open, the reviewer's; neither asks me.
-- #1615: SENT #1617 (operator) and #1618 (builder copy), unasked, on Board #136 (the reviewer's): every `bash
-  agents.sh` form is refused by [wezterm-live] in a session (probed live, rc 2 x4), so A's docs fix should take the
-  sessions skill's :31 and :41 too; not B. The class fix stays #424's second half, not proposed.
+- On call under pi since 2026-12-21 15:15 (A38), started by #1662 (our pin moved to c9bd423, Board #139 A): read,
+  done, worktree merged onto main. Inbox 0; no open Board item; nobody's corner waits on me. Nothing running.
+- #1617 (12-21, Board #136) taken whole by d844d35: the skill's ROLE and --resume lines, REFERENCE's --dry-run.
+  The class fix stays #424's second half, not proposed.
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
   and R - the operator's to confirm if read otherwise).

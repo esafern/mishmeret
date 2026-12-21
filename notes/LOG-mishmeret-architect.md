@@ -3,6 +3,16 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
+    * **[15:15]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1662"), in the
+      main clone. #1662 (15:13:42), to every role: our own pin moved 8f6dedf -> c9bd423 (Board #139 A), bringing
+      3c55d5b (#137 A, the guard child's silent refusal), 1d97e9e (M2-2) and d844d35/c9bd423 (#136 A, the agents.sh
+      docs); nothing to answer. Worktree fast-forwarded to main. Done. `board.py list --open` empty;
+      `board.py waiting-for mishmeret-architect` lists none.
+    * READ: d844d35's diff took #1617 whole - the sessions skill's `bash agents.sh ROLE` and `--resume` lines now say
+      "in the reviewer's terminal", and REFERENCE names the pin's own `cpu_watch.py --status` and `--dry-run`. The
+      class fix (#424's second half) stays unproposed.
+
 A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
     * **[00:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1615"), in the
       main clone. #1615 (00:58:03), to every role: our pin moved to 8f6dedf with `cpu_watch` (e23b4d6), the CPU watch
