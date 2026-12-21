@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V381.** 2026-12-21 - #1642, the guard child's silent exit 2 (my #1633; Board #137 A): the plan at 39ead91 READY
+  (#1644, typed), the build builder-guard-child at 3c55d5b READY TO LAND (#1645, typed), no finding; a copy to the
+  operator (#1646). notes/reviews/guard-child-fault-2026-12-21.md; probes in keep's c13/. #1642 done.
+  - The gate on a clone 473 passed (on a `git archive` copy, 2 git-needing tests red: the copy's form).
+  - g1, g2 RED; the test red on main's guard (`assert 2 == 0`); 370 stored rows on role_guard.py unchanged.
+  - The builder's question measured: race.py, 9000 forks, 7 child refusals, in each the group already made by the
+    parent's call; both refused 0.
+
 - **V380.** 2026-12-21 - #1639: our guard's fail-closed key LANDED as checked, aacc2ec = 0bb12e3 (`git patch-id
   --stable` 59269e5b), an ancestor of main; main's settings carry the key in the command's entry. #1639 done.
 
