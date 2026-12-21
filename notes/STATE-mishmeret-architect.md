@@ -4,8 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- On call under pi since 2026-12-21 15:15 (A38), started by #1662 (our pin moved to c9bd423, Board #139 A): read,
-  done, worktree merged onto main. Inbox 0; no open Board item; nobody's corner waits on me. Nothing running.
+- FINISHED 2026-12-21 17:16 (/finish-and-exit), under pi since 15:15 (A38), started by #1662 (our pin moved to
+  c9bd423, Board #139 A): read, done. Inbox 0; no open Board item; nobody's corner waits on me. Nothing running.
+  Scratch /tmp/arch-1662 deleted after the finish's landing; nothing kept from an earlier day.
 - #1617 (12-21, Board #136) taken whole by d844d35: the skill's ROLE and --resume lines, REFERENCE's --dry-run.
   The class fix stays #424's second half, not proposed.
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and

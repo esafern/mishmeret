@@ -12,6 +12,12 @@ A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
     * READ: d844d35's diff took #1617 whole - the sessions skill's `bash agents.sh ROLE` and `--resume` lines now say
       "in the reviewer's terminal", and REFERENCE names the pin's own `cpu_watch.py --status` and `--dry-run`. The
       class fix (#424's second half) stays unproposed.
+    * **[17:16]** The finish (/finish-and-exit). The reviewer's requests this session: the start (the brief,
+      followed) and this finish; no correction. Inbox 0; `board.py list --open` empty; `board.py waiting-for
+      mishmeret-architect` lists none, so no one is told. No background wait, run or server of mine (`ps`: the one
+      `board.py wait` running is another project's). Scratch: /tmp/arch-1662 alone (8addab7's message, then the
+      finish's message and summary, git and the Board holding each), deleted after the landing and the finished post.
+      Nothing from an earlier day. Worktree merged onto main first.
 
 A37. **[2026-12-21, on call: #1615 (mishmeret-operator)]**
     * **[00:58]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1615"), in the
