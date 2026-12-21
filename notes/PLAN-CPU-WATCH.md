@@ -139,4 +139,7 @@ notes/cpu-job/mutations.json (new), notes/PLAN-CPU-WATCH.md.
   pin 8f6dedf); the sessions skill says `bash agents.sh`, `bash agents.sh ROLE` and `--resume` are the reviewer's
   terminal's, never typed in a session. The sweep (`git grep agents.sh`): every other mention is a script's own
   output in the reviewer's terminal, a comment, or what a script does; the skill's test-server line (`env -u TMUX
-  TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`) kept - not measured here.
+  TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`) kept - the verifier measured it let through.
+  LANDED c4ed708b..d844d35c (#1649). Its round (LOW 1, NIT 1): the test runs the printed line with MISHMERET_CONFIG
+  and CLAUDE_PROJECT_DIR taken out of its environment, from a folder in no git tree - row s5, the line without its
+  config, RED (a ConfigError); NIT 1's space.

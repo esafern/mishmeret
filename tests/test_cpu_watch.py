@@ -177,12 +177,15 @@ def test_the_install_runs_the_projects_own_agents_sh_and_an_unknown_option_is_re
                                     text=True, encoding="utf-8", timeout=60)
     r = run("--install-cpu-watch")
     assert r.returncode == 0, r.stdout + r.stderr
-    # its closing line names the state's command a session can run - never agents.sh (Board #136 A) - and it runs
+    # its closing line names the state's command a session can run - never agents.sh (Board #136 A) - and it runs as
+    # printed: its config its own, not this run's environment's, from a folder in no git tree (the verifier's LOW 1)
     said = r.stdout.splitlines()[-1].strip()
     assert "agents.sh" not in said and said.endswith("/cpu_watch.py --status"), r.stdout
-    state = subprocess.run(said, shell=True, env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    bare = {k: v for k, v in env.items() if k not in ("MISHMERET_CONFIG", "CLAUDE_PROJECT_DIR")}
+    state = subprocess.run(said, shell=True, env=bare, cwd=tmp_path, capture_output=True, text=True, encoding="utf-8",
+                           timeout=60)
     assert (state.returncode, state.stdout) == (0, "{}\n"), state.stdout + state.stderr
-    plist =(tmp_path / "home" / "Library" / "LaunchAgents" / "org.example.cpu-watch.plist").read_text(encoding="utf-8")
+    plist = (tmp_path / "home" / "Library" / "LaunchAgents" / "org.example.cpu-watch.plist").read_text(encoding="utf-8")
     root = os.path.dirname(os.path.dirname(str(tmp_path / "a" / "config.json")))     # config.root(): the project's
     assert f"<string>/bin/bash</string><string>{root}/agents.sh</string><string>--cpu-watch</string>" in plist, plist
     assert "<key>StartInterval</key><integer>60</integer>" in plist

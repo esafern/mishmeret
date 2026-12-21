@@ -23,5 +23,6 @@
  ["s2 an unknown option the morning run", "  -*) echo \"$(basename \"$0\"): no option", "  --never-*) echo \"$(basename \"$0\"): no option", "mishmeret/agents-morning.sh"],
  ["s3 the plist runs the pinned script", "<string>$DIR/agents.sh</string><string>--cpu-watch</string>", "<string>$HERE/agents.sh</string><string>--cpu-watch</string>", "mishmeret/agents-morning.sh"],
  ["a1 agents.sh does not hand it on", "[ \"$MODE\" = \"--cpu-watch\" ] && exec", "[ \"$MODE\" = \"--never\" ] && exec", "mishmeret/agents.sh"],
- ["s4 the install names agents.sh for the state (Board #136 A)", "  echo \"  MISHMERET_CONFIG=$MISHMERET_CONFIG $PY $HERE/cpu_watch.py --status\"", "  echo \"  bash agents.sh --cpu-watch --status\"", "mishmeret/agents-morning.sh"]
+ ["s4 the install names agents.sh for the state (Board #136 A)", "  echo \"  MISHMERET_CONFIG=$MISHMERET_CONFIG $PY $HERE/cpu_watch.py --status\"", "  echo \"  bash agents.sh --cpu-watch --status\"", "mishmeret/agents-morning.sh"],
+ ["s5 the printed line without its config (the verifier's LOW 1)", "  echo \"  MISHMERET_CONFIG=$MISHMERET_CONFIG $PY $HERE/cpu_watch.py --status\"", "  echo \"  $PY $HERE/cpu_watch.py --status\"", "mishmeret/agents-morning.sh"]
 ]
