@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V384 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V385 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -25,8 +25,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    the operator's, no commit here. The fix of #1633 (the guard child's silent exit 2) LANDED as checked, 3c55d5b
    (V381-V382), its ESCAPES.md row written.
 00. The CPU watch LANDED as checked (V371), the own pin move to 8f6dedf (V372) and its round (V375, 1d9b21e). The
-   docs round (Board #136 A) LANDED as checked, d844d35 (V383-V384), its ESCAPES.md row written. Its round at
-   d83d1d1 READY TO LAND (V384, #1654). OWED when it lands: its patch-id against d83d1d1.
+   docs round (Board #136 A) LANDED as checked, d844d35 and c9bd423 (V383-V385), its ESCAPES.md row written. The
+   own pin move to c9bd423 at 4c7fff8 READY TO LAND (V385, #1659). OWED when it lands: its patch-id against 4c7fff8.
 0a. The brief core, its gate and the own pin move to dbb4eb9 all LANDED as checked (V366).
 0d. Rule reach 2's lane-check call LANDED as checked (V349, 25db297, dba7a26); R1's guard-gap line on main (2d3219d).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -42,7 +42,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V384 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V385 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -53,7 +53,7 @@ Done and on main through V384 (the log has each). The tab icon (V17-V23): done w
   1b's; landed, V345), and three message files of 12-18 (sent and committed).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c14/ (V360-V384: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c15/ (V360-V385: each
   check's cases, probes and drill results). The session's scratchpad is disposable.
 
 ## How to resume

@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V385.** 2026-12-21 - The docs round's round LANDED as checked: c9bd423 = d83d1d1 (`git patch-id --stable`
+  6907098b), an ancestor of main. #1658, the own pin move 8f6dedf -> c9bd423 at 4c7fff8 (the reviewer's #139 A):
+  READY TO LAND, NOTE 1 (#1659, typed, to the operator; notes/reviews/own-pin-c9bd423-2026-12-21.md). On clones:
+  the frozen gate 473 passed; R50 two notes landed rc 0 from a worktree branched before it; the new pin's tools rc 0
+  on the moved config; today's 2908 commands through both pins' role_guard.py at its entry point: 14 refused on each
+  side, 0 differ. NOTE 1: 1d97e9e (M2-2's setup) left out of the request and the message; our settings already
+  carry its key. #1658 done. Probes in keep's c15/.
+
 - **V384.** 2026-12-21 - #1653: the docs round LANDED as checked, d844d35 = 317db94 (`git patch-id --stable`
   db685e9d), on main; its ESCAPES.md row written (V374; the stage: my plan review #1601 and build check #1605, the
   case run inside a script file), my miss row at #1605. Its round at d83d1d1 (LOW 1, NIT 1): READY TO LAND, no
