@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V388.** 2026-12-21 - #1674, the builder: P's plan revised at 158f488 (one commit on ab85d1d, the plan alone)
+  on #1672 - M2-3's second spelling taken in, the closed line exact, the `!` line's role to be measured (the
+  reviewer's `! echo`), the URL compared against `get-url --all` and `--push --all`. Read at the build's check, no
+  new verdict (the verifier's section). #1674 done.
+
 - **V387.** 2026-12-21 - #1671, P's plan (git's pre-push hook, notes/PLAN-PUSH-HOOK.md at ab85d1d): READY ONCE
   REVISED (#1672, typed; a copy to the operator #1673; notes/reviews/push-hook-plan-2026-12-21.md). MEDIUM 1: M2-3's
   second spelling, the reviewer's #130 A with P (#1595), missing - a builder's dashed `git-send-pack` let through on
