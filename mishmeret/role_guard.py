@@ -1193,7 +1193,7 @@ def _env_given(text, masked):
             stop = next((k for k in range(i + 1, len(words)) if re.search(
                 r"[;&|()`\n]", bare[words[k - 1].end():words[k].start()])), len(words))
             said, first = [_env_value(text, x) for x in words[i:stop]], i
-        for k in range(i + 1, first + reads(said, i + 1 - first)[-1]):
+        for k in range(i + 1, min(stop, first + reads(said, i + 1 - first)[-1])):      # `env -u;` wants a word more
             x, v = words[k], said[k - first]
             span = x.group(0)
             if "=" not in v or v.startswith("-") or _SET_WORD.fullmatch(span):

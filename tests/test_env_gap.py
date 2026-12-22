@@ -120,6 +120,14 @@ def test_a_word_bash_does_not_read_as_one_hides_nothing():
     assert rg._opaque("cat a[1].md", "cat a[1].md") == ("cat a[1].md",) * 2       # a glob keeps its text
 
 
+def test_an_option_that_wants_a_word_at_a_statements_end_is_no_fault():
+    """`env -u; ls`: _env_words counts the missing word, and the first build read past the statement (IndexError)."""
+    _, said = _guard()
+    for lead in ("env -u", "env -C", "sudo -u"):
+        assert "[push]" in said(f"{lead}; @"), lead
+        assert not said(f"echo `{lead}`"), lead
+
+
 def test_a_shells_string_over_two_lines_is_read():
     """#1886 HIGH 4, Board #151 A: SHELL_C's `\\.` took no newline, so a string with a continuation in it matched
     nothing; and the word reader's region ended at a quoted newline, so `bash -lc` read no string over two lines."""

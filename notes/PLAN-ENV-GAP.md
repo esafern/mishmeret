@@ -137,9 +137,17 @@ A scratch copy: patch.py, patch4.py and patch5.py on main 6453810's role_guard.p
 
 ## The build
 
-- tests/test_env_gap.py, six tests, all failing on main's guard; MEDIUM 4-7's there only at its last line, which calls
-  `_opaque` (main refuses each of its forms), and it is red with each of their rules taken out.
-- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 79 rows, 79 RED. Four rows GREEN at first were rules that did
+- tests/test_env_gap.py, seven tests. Six fail on main's guard; MEDIUM 4-7's there only at its last line, which calls
+  `_opaque` (main refuses each of its forms), and it is red with each of their rules taken out. The seventh is the
+  crash's, below.
+- A CRASH, found after the verifier's READY TO LAND at 41c08b6 (#1937), by reading script files on disk: `env -u; ls`,
+  env's or its option's argument missing at a statement's end, raised IndexError in `_env_given`. Fixed (`min(stop,
+  ...)`). No test, neither fuzzer and none of 310,847 recorded commands had shown it: they counted refusals, not
+  faults. A fuzzer that counts faults main lacks: 25 forms at 41c08b6 in 28,071 commands, none after in 161,097.
+- SCRIPTS A COMMAND RUNS: 1,716 files on disk that the recorded commands name or the two repositories hold; the
+  strings a shell is given in each are the same before and after design 12.
+- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 80 rows, 80 RED (a13 rewritten: its text had not compiled, #1937
+  LOW 8). Four rows GREEN at first were rules that did
   nothing; three are deleted (`_env_words`' second test, SET's own `X[0]=`, `_env_given`'s skip of a `$(`). The fourth,
   SET's `X=( )`, had one use its deletion showed, `X=($((1+1)) 2) git push`: arithmetic is now one word before an
   array is read, and three forms and a row pin it. The 12 stored rows moved, each RED under its file's selection.

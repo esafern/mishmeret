@@ -345,6 +345,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * Built at b445348. Board #151 answered A, split: HIGH 4 in this build, HIGH 3 and 5 one small piece right after.
       FOUND doing it: the hole was wider than #151 said - `bash -lc`, `-ec` and `-o pipefail -c` read no string over
       two lines at all, continuation or not; closed with it (design 12), five more rows.
+    * The build's check asked of mishmeret-verifier at 41c08b6 (#1924). READY TO LAND #1937, once rule 45's last two
+      passes show no new change; LOW 8 (a13's text did not compile) fixed. FOR THE NEXT PIECE, from it, live on main:
+      `bash -c \<newline> '<push>'`, `bash \<newline> -lc '<push>'`, `X="$(bash -lc '<push>')"`, `bash -lc '<push>' #
+      it's`: _shell_string splits past the substitution's `)` and into a comment.
+    * FOUND BEFORE THE LANDING: `env -u; ls` crashed the build (IndexError; main judges it). LESSON: a fuzzer that
+      counts what is let through sees no crash; the scratch's crash.py counts faults main lacks. Fixed, back to the
+      verifier.
+    * FOUND, main's, not fixed: `_tracked` reads a `git ls-files` that does not answer in 10 s as "not tracked", so a
+      stalled git lets a tracked file's in-place edit through. Inferred from one rule 45 row (refused when run alone)
+      on a process my CPU throttle paused; not reproduced.
     * A MISS: a mutation run started at 7% idle, the reading and the run in one command (filed); the scratch's
       when_idle.py now starts a run only on two readings over a mark.
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
