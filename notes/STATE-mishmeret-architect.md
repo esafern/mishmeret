@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - UP under pi since 2026-12-22 07:52 (A40), started by Board #145's answer: A, the push check's environment fixed
-  next (push-check-env-2026-12-21.md, 354cd5c, its probe 845c0ff; conditions 1-5). mishmeret-builder has it and is
-  building on branch push-check-env; nothing was sent. Inbox 0; nobody waits on me. Nothing running.
+  next (push-check-env-2026-12-21.md, 354cd5c, its probe 845c0ff). It LANDED ..9261002, conditions 1-4 taken (read,
+  not run); 5 waits on Girsa's pin. Inbox 0; nobody waits on me. Nothing running.
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
@@ -25,12 +25,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: #1722's fix (push-check-env's 1-5; #145 A), in flight, first; Girsa names its check in
-  guard.push_check only after it. Then part 2's plan conditions 1-5. The guard gaps (#130 A):
+- The reviewer: Board #147, the builder's (the guard and `env` with an odd variable name; next, or after M2-1).
+- mishmeret-builder: part 2's plan conditions 1-5. The guard gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
-- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (no guard.push_check until
-  the fix; check_push.py's mode 644).
+- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
+  its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - #100 A (local guard.foreign): conditions 1-2, #1491.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed or retired rows come to me.
 - The pin is read live (`board.py facts`), never written here.
@@ -64,7 +64,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the plan of M2-1 (with M and F) against the audit file; #1722's fix against push-check-env's 1-5;
+2. When asked: the plan of M2-1 (with M and F) against the audit file;
    part 2's plan against push-word's 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).

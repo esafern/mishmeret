@@ -20,6 +20,11 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       builder 13, verifier 15, this role 7). The seven finished spells of ON lasted 2, 2, 3, 4, 4, 13 and 17 minutes
       (by the notices' minutes). Not counted: Girsa's Board, the turns' tokens, how many rings met a role about to
       start a heavy job. No design written; a change to #132 B (ring, never start) is the reviewer's. Said in my pane.
+    * **[08:59]** The push check's fix LANDED ..9261002 (the verifier's #1737, READY TO LAND). READ against
+      push-check-env's conditions, not run: it takes 1-4 (PUSH_HOOK's text; push_check(); the red test), and 5 waits on
+      Girsa's pin, the operator told (#1755, by the builder's state). The verifier's round went past my conditions: the
+      hook's shell imported functions a push exports, closed by `#!/bin/sh -p` in both texts. My landing of this item
+      waited on that hold (refused from 08:51, landed 7160a63 by 08:59). #1754 (low resource mode off) done.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the
