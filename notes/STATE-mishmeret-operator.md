@@ -2,15 +2,14 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O21, 2026-12-21 20:44 to 12-22 10:32; finished)
+## Now (O22, from 2026-12-22 10:35)
 
 Our pin moved onto P (LANDED 9b5bbe8; `board.py facts`), hooks installed (pre-push beside
-reference-transaction). #145 A LANDED 9261002, pinned, Girsa told (#9075). WAITS THE REVIEWER: our pin moved
-to 9261002 with --install (closes LOW 3, #1738: an exported shell function past our installed hooks); asked in
-my pane, no answer. Also theirs: the push
-(main past origin; the first through the new hook); #147 (HIGH: the guard skips a command behind `env 'A%=1'`);
-~/work/CLAUDE.md's off line; Norm relays not confirmed (fail-closed text; #144 B's answer - the gist in the log);
-Norm's old remote known-good tag, deleted by the reviewer once.
+reference-transaction). #145 A LANDED 9261002, pinned, Girsa told (#9075). WAITS THE REVIEWER: Board #149, our pin
+move (with --install; closes LOW 3, #1738) and the push, both once after the env fix (recommended) or now: main's
+notes tell of the open env gap, origin's do not. #147 A: the env gap is the builder's next, before M2-1.
+Also theirs: ~/work/CLAUDE.md's off line; Norm relays not confirmed (fail-closed text; #144 B's answer - the gist
+in the log); Norm's old remote known-good tag, deleted by the reviewer once.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -44,7 +43,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
   our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's text: see Now.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
-  19c38a7), #145 (LANDED 9261002) done; next M2-1 with M and F; #147's turn the reviewer's; O and R
+  19c38a7), #145 (LANDED 9261002) done; next the env gap (#147 A), then M2-1 with M and F; O and R
   (#122 A); the audit's Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the
   #item-N links; #100 A's file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A);
   the action journal; rule reach 4. Girsa told.

@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
+
+- START: inbox 0; main 53 past origin/main 211d591 (not fetched); no code landing past 9261002 (pinned); the CPU
+  watch's mode off, no failed read. #147 read as answered A in the builder's pane, 10:32: the env gap before M2-1.
+- Board #149 asked, in place of O21's pane question: our pin move and the push once after the env fix (A,
+  recommended), the pin now and the push after (B), or both now (C). Why A: `git grep` finds the gap's form in four
+  notes on main, none on origin/main 211d591, so a push now publishes the gap before its fix.
+
 ## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
 
 - START: main 6 past origin/main 211d591 (not fetched), notes only since 4c7fff8 (pinned). #1664, #1668 (CPU),
