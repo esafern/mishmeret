@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V397.** 2026-12-22 - #1728, the push check's round at 1af4562: READY TO LAND, no finding (#1737 typed, copy
+  #1738). Both hooks `#!/bin/sh -p`; my probe's four bypasses refused; the new test red on 71a88f2's hooks; the
+  fail-closed sentence read through bash refusing `-Z` (the ref not made); the gate 479; 22 mutations RED, h22 alone at
+  test_ref_hook.py:590; rowcheck 8 moved; lane PASS. HIGH 2 with the reviewer, Board #147. #1731, #1735 (low
+  resource mode on, off) read: no new heavy job began between them.
+
 - **V396.** 2026-12-22 - #1725, the builder: the push check's environment (Board #145 A), plan and build at
   71a88f2, NOT YET (#1726 typed, copy #1727); push-check-env-2026-12-22.md. The case red on 28e0c39's hook; the gate
   478; 20 mutations RED; rowcheck 1,125 rows, 6 moved; lane PASS. MEDIUM 1: the hook's `env`, `cat`, `printf` take a

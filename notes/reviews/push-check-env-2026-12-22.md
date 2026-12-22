@@ -96,3 +96,30 @@ P's check let the clean room through: my plan review took "the plan reuses the r
 (push-hook-plan-2026-12-21.md:100), and my build check ran the project's check only with a fixture that reads
 nothing from its environment, never against what its one user reads (R2, the case run). Filed as a miss row; the
 ESCAPES.md row when this fix lands.
+
+## The round: 1af4562 (mishmeret-builder's #1728), on 71a88f2
+
+Verdict: **READY TO LAND**, no finding.
+
+- MEDIUM 1 and LOW 3, as tried: both texts' first line `#!/bin/sh -p` (ref_hook.py:41 and :61 at 1af4562), with a
+  comment naming why. My probe (c21's test_vprobe.py) on a copy at 1af4562: 1b, 2c, 2d and 3b each refused, nothing
+  moved; 4 as before.
+- The test row: test_the_push_hook_and_the_ref_hook_import_no_function_from_the_commands_environment, on a clone at
+  71a88f2 with 1af4562's test file: red at the builder's push (`assert (0)`, rc 0).
+- The fail-closed sentence ("a /bin/sh that takes no `-p` fails to start, so the hook refuses"): read through bash
+  refusing an option it does not take - a reference-transaction hook `#!/bin/sh -Z` on a scratch repository, its
+  run alone rc 2, `git update-ref refs/heads/x HEAD` rc 128, "update aborted by the reference-transaction hook",
+  the ref not made. Not measured: a real /bin/sh without `-p`; a push (this role's is refused).
+- The gate on a `git clone -s` detached at 1af4562: 479 passed (414.37 s), rc 0.
+- The mutations (the whole file, mutate.py on an archive copy, the builder's selection): BASELINE passed, 22 RED of
+  22, each by its E line at its own case; h23 at the builder's push with `env` a function. h22's E line is blank: run
+  alone on its own archive copy, it fails at test_ref_hook.py:590, the update-ref of main's assert, its message the
+  empty output (`assert (0)`: the move went, saying nothing).
+- rowcheck against 28e0c39: 1,127 rows, 8 moved - h10, h17-h23. The lane check 28e0c39..1af4562: PASS.
+- NOTE 1 is in the plan, with push-and-pin's step 7 (the install at every pin move). HIGH 2 is with the reviewer as
+  Board #147 (#146 withdrawn and asked again), http://127.0.0.1:8451/.
+- Net code for the piece: mishmeret/ref_hook.py +40 -18, tests +63 -1.
+
+R64: everything is in the build. Owed: the operator's word to Girsa (condition 5); the install at our next pin move,
+which brings `-p` to the ref hook installed in each tree (its old text keeps LOW 3 until then); my ESCAPES.md row for
+P's check in the clean room, at the landing.
