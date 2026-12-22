@@ -380,3 +380,40 @@ MY MISS (R16), at the plan's revision, 41c08b6 and c377c69: "nothing main refuse
 with the push AFTER the odd word, or in a `$( )` inside it, never with the push as the word's own text.
 
 Not run at this head, since its code will change: the gate, the 84 mutations, rule 45's last counts.
+
+# Both readings (572f15f, the same day)
+
+572f15f74d3fd1c04d29f8f0f25c76a46e9767dc on 5c2da70 (#2001). HIGH 6 and LOW 9 are closed: each stretch is read folded
+and as written, by the patterns, the word reader and _pipelines, and the array's own reader is gone. The check rules'
+bodies moved unchanged into two functions that judge one reading each.
+
+Verdict: **READY TO LAND** - LOW 10. Owed by the builder before it lands: rule 45 on the first project's 51,741 picked
+commands in three roles, ended with no change but the [foreign] row and no fault.
+
+Run, the lost forms in bash 3.2 and 5.3:
+- the gate on a clone: 486 passed (407.56 s);
+- the mutations: 83 of 83 and the 12 moved rows RED, each failing line read, each for its own reason; b11, b12 and e7b
+  each take one of the double readings out;
+- xfold.py, 0 lost of 9,660 (946 at 5c2da70); xrules.py, 0 of 4,608, the piped check among them; xnest.py, another
+  seed than the builder's, 0 of 4,572; wfuzz.py, 0 of 4,415; no fault in 29,633 (xcrash.py);
+- my 306 and 86: 16 that run pass, each named in README's Limits, and 0; none that main refuses. The 209, the 61 and
+  the 87: none lost. In two roles, 121 commands each: none lost;
+- time: 500 lines of `$(git log)`, 1.48 s on main and 2.34; 1,000 `x=(`, 1.17 and 1.46.
+
+Rule 45: the builder's counts for Mishmeret's 5,178 picked commands on this head's code, 0 differ in three roles. The
+pick is whole: of the 253,928 recorded commands it leaves out, a fold changes none (xunpicked.py).
+
+LOW 10: `script f+= <push>`, a log named `f+=` (flock and timeout too), is refused by main and let through; script runs
+it here. Named in the plan, and README's Limits name its kind. Seen if never fixed: a push behind such a name passes.
+The plain cure, _OWN refusing main's `X=` alone, closes it and brings LOW 5's time back: `timeout -k 5 a+=1 ` 16 times
+is 2.85 s and 24 times over 12, where this head takes 0.01 s at 40 (xown.py). For the next piece, since it reaches a
+push.
+
+The plan's parts (R64): as in the build's part above, design 13 rewritten. In the build: role_guard.py, the tests, the
+rows, the manifest, README's Limits. Owed: rule 45's last run. The next piece: HIGH 3, HIGH 5, the three shell-string
+forms, `${ <push>; }`, LOW 10.
+
+Net code, the whole piece on 6453810: 213 lines in and 53 out of role_guard.py, blanks, comments and re-indenting left
+out; since 5c2da70, 29 and 29. R5: no new reader; _split_pipes is _pipelines' own body.
+
+Not checked: zsh; the first project's last run, above.

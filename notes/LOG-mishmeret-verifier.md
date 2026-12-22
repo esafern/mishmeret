@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V407.** 2026-12-22 - #2001, the builder: the env gap at 572f15f, READY TO LAND (typed to the builder, a plain copy
+  to the operator); the last part of env-gap-plan-2026-12-22.md. Each stretch read folded and as written: HIGH 6 and
+  LOW 9 closed. The gate 486; 83 mutations and 12 moved rows RED; the grid 0 lost of 9,660, in bash 3.2 and 5.3. The
+  builder's pick for its last rule 45 is whole: a fold changes none of the 253,928 commands it leaves out. LOW 10:
+  `script f+= <push>`, for the next piece. Owed by the builder first: that run on the first project in three roles.
+  #1991-#2008, the CPU watch, read; the gate and the mutations began while the mode was off.
+
 - **V406.** 2026-12-22 - #1982, the builder: the env gap at 5c2da70, NOT YET (typed to the builder, a plain copy to the
   operator); the last part of env-gap-plan-2026-12-22.md. V404's and V405's READY TO LAND no longer stand: an array
   that holds a push and is run got past both builds (the builder's find, by rule 45, closed here). HIGH 6, the same
