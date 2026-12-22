@@ -52,10 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 ## Next
 
 1. First: the start reads; the inbox; every code landing since the last pin (4c7fff8), pinned at once.
-2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-   AFTER #143 A's fix lands (the builder's #1684; the verifier checks it first, #1685): retake docs/board.png from
-   `demo.py --showcase`, as at c2ce7a5 (Board #99 A).
-3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
+2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
