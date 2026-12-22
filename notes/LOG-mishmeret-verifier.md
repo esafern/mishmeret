@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V409.** 2026-12-22 - the env gap landed, dbc0efd..ca75b77 (read on main; #2018 the builder's word on NIT 1's
+  caption, closed), as checked: role_guard.py, its tests, both rows' files, README and the drill's manifest the same
+  blobs as at 572f15f, the five commits' patch-ids equal. The run as the operator: the three known rows, 0 faults.
+  ESCAPES.md gains three rows (#1726 HIGH 2, #1825 HIGH 2, #1886 HIGH 4). All three pass the guard of c6c1b3a, which
+  V206 let land, run again today: my miss of R16, filed. Read on the Board: #152 A (our pin now, the push after the
+  next piece), #153 A (M1-1 after #151's two holes); the builder's log: M2-1, M and F held for a design (#2015).
+
 - **V408.** 2026-12-22 - #2013, the builder: two rows of rule 45 besides [foreign], refused by main and by 572f15f in
   other words. Judged again in three roles: design 12's reading, no command changes sides; V407's verdict stands, said
   to the builder. My condition had left out the two I had counted myself at V404. It lands once the run as the operator
