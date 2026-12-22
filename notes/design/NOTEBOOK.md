@@ -211,6 +211,14 @@ At start read section 1 alone; the rest by section, on demand.
   (the CPU's mode, a plan window) is read from its one file and said to a session at its next prompt or tool call,
   once per change. As a message it is stale at the next change, costs a turn to mark done, and rings the sessions
   that are doing nothing (cpu-watch-rings-2026-12-22.md).
+- A SHELL COMMAND HAS NO LAST SPELLING; THE ACT HAS ONE. A rule on words is for what it says to a session that means
+  well. What must not happen is held where the act passes: the credential for a push, the kernel for a write. Before
+  one more form is added to a reader, ask what single place every form goes through
+  (protect-the-thing-2026-12-22.md).
+- NOTHING OUTSIDE A FENCE RUNS WHAT IS WRITTEN INSIDE IT. A closed list of folders is not enough: my first fence left
+  open a script launchd runs and a file a pane's shell sources, each inside a folder opened for its records. Records
+  are opened by name, and each file an outside process runs or obeys is listed and tested closed
+  (protect-the-thing-2026-12-22.md, condition 2).
 
 ## 2. Questions and answers
 
@@ -689,6 +697,11 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/cpu-watch-rings-2026-12-22.md - not asked; the CPU watch's mode changed 26 times in 33 hours, 90 rings,
   285 model calls. The mode is said by the hook's line, as board.budget_notice is, once per change; no message to this
   project's roles. Conditions 1-6. It changes #129 B and #132 B, so it goes to the reviewer.
+- notes/design/protect-the-thing-2026-12-22.md - mishmeret-operator's #2016, on the reviewer's question (21:18): is
+  one guard rule per spelling sustainable? No. Two halves, both measured on scratch: a push key that asks for the
+  finger at each use (5 spellings, all stopped), and a macOS fence round each role's whole process (21 acts, all
+  refused; the tests run inside). Landing's last step moves to a process outside. Conditions 1-8; Mishmeret first.
+  It takes the place of M2-1, M, F, R and O. Its scripts: scripts-2026-12-22.md. To the reviewer as a Board item.
 
 ## 3. The reviewer's decisions on its advice
 
