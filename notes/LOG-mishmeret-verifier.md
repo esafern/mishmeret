@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V398.** 2026-12-22 - push-check-env LANDED as checked: ce2635e and 9261002 on 2c5fbaf, `git patch-id --stable`
+  f57666a9 and 9cae2319 as 71a88f2's and 1af4562's. Two ESCAPES.md rows: P's check in the clean room (the architect's
+  find, my R2 miss), the ref hook's imported functions (LOW 3); both tests collected on 9261002. #1741-#1753, the CPU
+  watch's low resource mode on and off twice, read; no heavy job of mine ran in them.
+
 - **V397.** 2026-12-22 - #1728, the push check's round at 1af4562: READY TO LAND, no finding (#1737 typed, copy
   #1738). Both hooks `#!/bin/sh -p`; my probe's four bypasses refused; the new test red on 71a88f2's hooks; the
   fail-closed sentence read through bash refusing `-Z` (the ref not made); the gate 479; 22 mutations RED, h22 alone at
