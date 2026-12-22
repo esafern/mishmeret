@@ -14,6 +14,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the top; none mine.
 - Still waiting on the reviewer, read at the start: port 22 open (#140 A); Norm's remote known-good tag there; no
   finish hook in Norm's clone.
+- CPU notices #1889, #1897, #1905 (on), #1893, #1901, #1909 (off): Girsa's runs, a session's scratch jobs and macOS's
+  own; none mine.
+- Norm's finish-hook answer put on the reviewer's clipboard again, on their word (17:33).
+- A BUG REPORT pasted by the reviewer (17:33), M1-1 of the audit: a cloud session on Girsa with the pin not made had 11
+  of 11 calls refused, reads too; it asks for a higher priority. REPRODUCED on scratch copies of Girsa's and Norm's
+  shims with an empty checkout: Read, Glob and Bash each rc 2. Neither project lists a `guard.sensitive_paths` entry
+  inside its clone, so our own shim's rule for reads would pass there. The report's "copy the new shim" does not hold
+  for Girsa: its shim has its own code (the retired variable names' refusal), so the rule is added to it, not copied
+  over. M1-1 sits late in the builder's order (#131 A); moving it is the reviewer's word, asked in my pane.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
