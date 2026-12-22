@@ -41,6 +41,22 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       roles". Their words under Q&A #9; SENT #1798 to mishmeret-builder, #1799 to mishmeret-verifier, #1800 to
       mishmeret-operator, and Girsa's Board message 9428 to girsa-operator, for Girsa's roles. Norm has no channel
       from here: the line for it given in the reply, not on the clipboard, which holds a Norm text already.
+    * **[12:22]** The reviewer: "how to lock those files" (#141 A). Answered with `chflags uchg` on both, `ls -lO` to
+      check and `nouchg` to edit, tried on a scratch copy (locked: no overwrite, move or delete). Said too: a role can
+      still clear the flag until F lands. Both read `uchg` at the finish.
+    * Eleven more notices from 10:52 to 15:44 (#1807 to #1856), each done; 26 rings to this role today. They go on
+      until #148 lands and our pin moves to it.
+    * **[15:44]** The finish (/finish-and-exit, typed 15:24). The reviewer's requests this session, each done: the
+      start (the brief, followed); #148's "A"; the status report (Q&A #9); the budget word to every role; how to lock
+      the files; this finish. No correction from the reviewer.
+    * MISS (A SENTENCE OF ABSENCE IS A CLAIM, 10:38): Q&A #9 said nothing listened on port 22, so #140 A "looks
+      done", from an empty `netstat | grep`. netstat in this session lists no TCP socket at all; `nc -z 127.0.0.1 22`
+      answers, and Remote Login is ON. Corrected on Q&A #9 and in the finish's report.
+    * READ at the finish: the env gap's plan NOT READY (#1825), revised, its replay running; the builder has #1796's
+      conditions in its state (the message not marked done); Board #150 open, the builder's, on what follows the env
+      gap. `board.py waiting-for mishmeret-architect` lists none, so no one is told. No background wait, run or server
+      of mine. Scratch: /tmp/arch-145, arch-rings, arch-148 and arch-lock deleted in the session; /tmp/arch-fin and
+      /tmp/arch-fin-net.out after this landing and the finished post. Nothing from an earlier day.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the

@@ -4,9 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- UP under pi since 2026-12-22 07:52 (A40), started by Board #145's answer: A, the push check's environment fixed
-  next (push-check-env-2026-12-21.md, 354cd5c, its probe 845c0ff). It LANDED ..9261002, conditions 1-4 taken (read,
-  not run); 5 waits on Girsa's pin. Inbox 0; nobody waits on me. Nothing running.
+- FINISHED 2026-12-22 15:44 (/finish-and-exit), under pi since 07:52 (A40). The push check's environment (#145 A;
+  push-check-env-2026-12-21.md) LANDED ..9261002, conditions 1-4 taken (read, not run); 5 waits on Girsa's pin.
+  Written: cpu-watch-rings-2026-12-22.md (0ac4cda; #148 A, #1796). The status report: Q&A #9, its port 22 line
+  corrected. Inbox 0; nobody waits on me. Nothing running; this session's scratch deleted; nothing kept.
+- A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
@@ -25,8 +27,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the env gap first (#147, A in its pane), then the CPU watch's mode said by the hook (#148, A in
-  my pane; #1796; cpu-watch-rings-2026-12-22.md, conditions 1-6). Part 2's plan conditions 1-5. The gaps (#130 A):
+- The reviewer: Board #150, the builder's (`bash '-c'` unread by the guard): whether it goes before #148's piece.
+- mishmeret-builder: the env gap (#147 A; its plan NOT READY, #1825, being revised), then the CPU watch's mode said by
+  the hook (#148 A; #1796; conditions 1-6). Part 2's plan conditions 1-5. The gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
@@ -37,8 +40,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Remote Login off (#1526) and `chflags uchg` on the reviewer's files (guard-reach 4).
-- README's Limits on a `cd` before land.py's `$PWD`; the showcase greeting's locale.
+- Remote Login off (#140 A): port 22 still answers (12-22 15:44). Both CLAUDE.md files are locked (`uchg`, #141 A);
+  a role can still clear the flag until F lands (guard-reach 4.2).
+- The showcase greeting's locale.
 
 ## Open, not the reviewer's
 
