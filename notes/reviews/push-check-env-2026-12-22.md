@@ -55,13 +55,14 @@ also measured working on bash 3.2, but must name every command the text calls.
 **HIGH 2 (not this piece's: role_guard.py, the same at c9bd423) - an assignment after `env` whose name is not a
 shell identifier hides the command from every Bash rule.** The guard reads `[A-Za-z_]\w*=` as an assignment
 (role_guard.py:169 PREFIX, :345 ASSIGNS); `env` takes any `x=y` (`env 'A%=1' printenv 'A%'` prints 1). By
-guard-measure's judge on our config, as mishmeret-builder: `env 'A%=1' git push --no-verify origin main:refs/heads/x`, `env A-B=1
-git push --no-verify ...`, `env A.B=1 git push ...`, `env 1=1 git push ...`, `nohup env 'A%=1' git push ...`,
-`env 'A%=1' git -c core.hooksPath=/dev/null update-ref refs/heads/main HEAD` and `env 'A%=1' rm -rf ~/work/mishmeret`
-let through; as the operator, `env 'A%=1' git push --force origin main`. Also `env 'FOO=()' git push ...` (a value
-with parentheses). Refused: `env FOO=1 git push`, `env -i 'A%=1' git push`, `env 'X=(' git push`. Its reach is a
-push with no hook, main moved with no hook, the main clone deleted: built (R1's guard-gap line). Seen if never fixed:
-any role's command shaped so passes the guard whole. The fix is guard-measure's, with its rule 45 run.
+guard-measure's judge on our config, as mishmeret-builder: `env 'A%=1' git push --no-verify origin
+main:refs/heads/x`, `env A-B=1 git push --no-verify ...`, `env A.B=1 git push ...`, `env 1=1 git push ...`,
+`nohup env 'A%=1' git push ...`, `env 'A%=1' git -c core.hooksPath=/dev/null update-ref refs/heads/main HEAD` and
+`env 'A%=1' rm -rf ~/work/mishmeret` let through; as the operator, `env 'A%=1' git push --force origin main`. Also
+`env 'FOO=()' git push ...` (a value with parentheses). Refused: `env FOO=1 git push`, `env -i 'A%=1' git push`,
+`env 'X=(' git push`. Its reach is a push with no hook, main moved with no hook, the main clone deleted: built (R1's
+guard-gap line). Seen if never fixed: any role's command shaped so passes the guard whole. The fix is
+guard-measure's, with its rule 45 run.
 
 **LOW 3 (not this piece's: the ref hook's text since its build) - MEDIUM 1's class in the reference-transaction
 hook.** Its `lines=$(cat)` and `printf ... | env -i` (ref_hook.py:45, :47) take the same functions: 3b, a builder's
