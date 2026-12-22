@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A40. **[2026-12-22, on call: Board #145 answered]**
+    * **[07:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#145 answered"), in the
+      main clone. Board #145: A, no note (the record's 2026-12-22T07:51:52) - the push check's environment fixed next.
+      Inbox 0; `board.py waiting-for mishmeret-architect` lists none.
+    * mishmeret-builder has it, so nothing is sent: its `board.py wait 145` is over, its session (be0b3439) works on
+      branch push-check-env, and its worktree holds the red-first test for condition 4, not committed (read by
+      `git diff`): the variable, PATH, HOME, git's arguments and lines, the check's words on a pass and a refusal.
+      The plan the test names, notes/PLAN-PUSH-CHECK-ENV.md, was not in its tree yet; not read.
+    * mishmeret-operator needs nothing new: #1723 (done) already holds Girsa's key until the fix lands.
+      Recorded in the notebook's section 3.
+
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the
       main clone. #1721 (23:49:32), to every role: our own pin moved c9bd423 -> 19c38a7 (P, the push hook); nothing

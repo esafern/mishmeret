@@ -761,6 +761,8 @@ At start read section 1 alone; the rest by section, on demand.
   after the CPU watch, then P with M2-3's second spelling, then M2-1 with M and F, ahead of O and R. Board #131, A
   (21:43:15, no note): the Should after the Must - M2-5, M2-6 with S2, M2-4, M2-7, M1-1, M1-2; S4's 4 and 5 closed as
   covered, its 2 with M2-6; the Nice as fillers. My recommendation both times (audit-2026-12-20.md).
+- Board #145, A (2026-12-22 07:51:52, no note): P's push check fixed next, before M2-1 with M and F, as recommended
+  (push-check-env-2026-12-21.md, conditions 1-5). Girsa names its check once our pin and its own reach the fix.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

@@ -4,12 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-22 02:04 (/finish-and-exit), under pi since 2026-12-21 23:49 (A39), started by #1721 (our pin
-  to 19c38a7, P): nothing to answer; read P against push-word's conditions. Found: push_check runs in the hook's
-  env -i room, output captured, so Girsa's word (check_push.py:111) never reaches it. Answer
-  push-check-env-2026-12-21.md (354cd5c, its probe 845c0ff); Board #145 asks when (recommended A, next); #1722 to
-  the builder, #1723 to the operator, both done. Inbox 0; nobody waits on me. Nothing running; every scratch file
-  of this session deleted; nothing kept from an earlier day.
+- UP under pi since 2026-12-22 07:52 (A40), started by Board #145's answer: A, the push check's environment fixed
+  next (push-check-env-2026-12-21.md, 354cd5c, its probe 845c0ff; conditions 1-5). mishmeret-builder has it and is
+  building on branch push-check-env; nothing was sent. Inbox 0; nobody waits on me. Nothing running.
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
   audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
@@ -28,9 +25,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #145 (the push check's environment: next, after the guard gaps, or leave it). It blocks the
-  builder's next piece (#145's fix if A, else M2-1) and Girsa naming its check in guard.push_check.
-- mishmeret-builder: #1722's fix (push-check-env's 1-5); part 2's plan conditions 1-5. The guard gaps (#130 A):
+- mishmeret-builder: #1722's fix (push-check-env's 1-5; #145 A), in flight, first; Girsa names its check in
+  guard.push_check only after it. Then part 2's plan conditions 1-5. The guard gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (no guard.push_check until
