@@ -369,6 +369,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       git main never read (design 12; g2 taken out gives main's words back). ASKED the verifier #2013, not landed.
       They had shown at 5c2da70 and I did not report them then. LESSON: a row seen in a stopped run is still a row.
       READY stands, #2014. The six passes ended with those rows alone, 0 faults.
+    * LANDED dbc0efd..ca75b77 (--because "Board #80 A" for the drill's manifest; the first try, without it, was
+      refused). SENT mishmeret-operator #2017, mishmeret-verifier #2018 (#1801, the README caption).
+    * M2-1, M and F HELD, #2015, the reviewer's in the operator's pane: whether adding spellings to the guard lasts;
+      mishmeret-architect tests a credential and macOS's own protection instead. Ask the operator before any of them.
     * THE ORDER CHANGED, #2012, the reviewer's on Board #153 (A): after #151 A's piece, M1-1 (project_shim.py's
       missing-pin rule), then #148 A, then M2-1.
     * A MISS: a probe that would have run its forms in a shell held `pkill tmux`, `tmux kill-server` and a hard reset
