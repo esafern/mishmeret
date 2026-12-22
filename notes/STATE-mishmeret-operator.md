@@ -9,7 +9,7 @@ THE PUSH waits for #151 A's piece (its forms are in main's notes, not origin's);
 pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
 M2-1, M and F HELD (12-22 21:24) till Board #154 is answered (notes/design/protect-the-thing-2026-12-22.md: a push key,
 a fence). If A: the order to the builder, and guard-measure's step 2 reworded (mine).
-Waits the reviewer: #154; #155 (the cd gap: a rule or the fence); #156 (the push waits for it?); an API key to
+Waits the reviewer: #154; #157 (the cd gap: a rule or the fence); #156 (the push waits for it?); an API key to
 change (#2040); `claude auth login` before 12-28; Norm's notice (.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).

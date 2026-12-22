@@ -76,6 +76,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   where the last cd points though it never moved the shell. probe.py at ca75b77: let through for a builder in main,
   the bare command refused; the operator's passes bare. ASKED: Board #155, a rule or the fence (A, the fence if #154
   brings it); #156, whether the push waits for it (A, no). The verifier told.
+- #2046 the verifier: #155 wrong twice. Most commands begin in the main clone, and the gap passes three rules that bind
+  the operator too (a hand commit in main, a write to a pin, the first project's tree); the fence's design leaves the
+  first two open to the operator. Counted: 18 failed cds, a git command after 4, no harm. #155 withdrawn, asked again
+  as #157 (A still recommended; the verifier no longer presses for B). MISS, a row (THE UNRUN CHECK), caught by the
+  verifier: I judged one command and wrote of every role. If A: the fence's plan needs a line on the operator's acts.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
