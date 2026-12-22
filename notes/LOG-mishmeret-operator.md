@@ -40,6 +40,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1723 the architect: P's hook runs guard.push_check under `env -i`, so Girsa's check_push.py never sees
   GIRSA_PUSH_WORD (the fix's turn: Board #145, the reviewer's). Read in Girsa's clone: no pre-push; check_push.py
   100644; no push_check key; it reads the word from the environment (:111). Girsa told (#8942, with 0aa3915).
+- docs/board.png RETAKEN (#1724; the reviewer's "just take it", 12-22 08:01 - their browser refused the demo's
+  page): a fresh `demo.py --showcase` on main 0aa3915, shot at once by the .venv's playwright chromium, 1400x900,
+  dark as the old image; corners "reported just now"; the ids apart (pinned b68e61c, build d114cf1). My first run
+  ended at 00:56 when its one-hour stdin hold (`sleep 3600 |`) ran out, an EOFError in demo.py's input(), not a fault.
 
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 
