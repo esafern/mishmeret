@@ -322,3 +322,61 @@ Run on c377c69:
   copies' code read, not run again).
 
 Net code: no line more; one changed.
+
+# The array's fix (5c2da70, the same day)
+
+5c2da7093b26b364e7e259b259794f1848c4520a on c377c69 (#1982). The builder's rule 45 showed a hole behind my two READY TO
+LANDs, and it did not land: `X=(<push>); "${X[@]}"`, refused by main, let through by every build. Design 13 closes it.
+
+Verdict: **NOT YET** - HIGH 6, the same hole by another word. READY TO LAND at 41c08b6 and at c377c69 no longer stand.
+
+## HIGH 6 - what stands in a `${...}` is hidden, and bash runs it
+
+_opaque writes `${Y:-...}`, `${Y:=...}`, `${HOME:+...}` and `${HOME/*/...}` as one plain word, so no pattern reads what
+is in it. Main refuses each of these; c377c69 and 5c2da70 let them through, and each runs the push:
+
+    bash -c "${Y:-true; <push>}"        eval "${Y:-true; <push>}"        trap "${Y:-true; <push>}" EXIT
+    bash <<EOF, then ${Y:-true; <push>} on a line of its own, then EOF
+    ${Y:-<newline><push>}               nohup ${HOME:+<newline><push>}
+
+- xfold.py: 23 words by 14 insides by 30 places, 9,660 commands, each one lost run with a stub git by bash 3.2, else
+  by 5.3. 5c2da70 loses 946 that run (927 in 3.2, 19 in 5.3 alone); the array's are closed.
+- xnest.py, the same words and places nested and altered: 122 of 1,756 run and are lost.
+- xrules.py: the same shapes hide a reset in the main tree, a commit and `tmux kill-server`. Another role's name is
+  still read: the word reader does not fold a `${`.
+Seen if never fixed: a push that today's guard refuses gets past it.
+
+THE CAUSE is the array's: a folded word REPLACES what main reads. Reading each kind of word's inside as well, one kind
+at a time, leaves some behind: my first trial did that for `${...}` and still lost 26, `${HOME/*/git push ...}` (main
+reads `.../git` as a path) and, in 5.3, an associative array's key (`declare -A X; X[<newline><push>]=1; ${!X[@]}`).
+
+A FIX TRIED (R37; c24/fixit8.py, on c377c69, without design 13): each level read twice, folded and as written, in
+_levels and in _segments. Then nothing main reads at that level is lost.
+- 0 of the 9,660 lost, and 0 of 4,869 nested; 5c2da70's seven tests pass; the 209, 61 and 87 earlier forms lose none;
+- no fault in 23,280 spliced commands; no slower than 5c2da70 (500 lines of `$(git log)`: 2.55 s, and 3.15);
+- 5,031 recorded commands, a sixth of those a fold can touch, as each role: main, 5c2da70 and the trial all the same;
+- the cost: 14 of the 209 forms that run nothing, refused by main, stay refused. A trial's code: no mutation was run.
+
+## LOW 9 - a check piped inside such a word
+
+_pipelines folds by a call of its own, so `eval "${Y:-true; python3 -m pytest | tail}"`, refused by main, passes. Seen
+if never fixed: a failing check in that form reads as a pass. The trial does not reach it.
+
+## bash 5.3 is on this machine
+
+/opt/homebrew/bin/bash is 5.3.20 and stands first on the PATH, so `bash -c` in a role's shell is 5.3. A command in
+`${ ...; }` runs there, and design 13's BRACES is right to leave it unfolded. My earlier parts ran 3.2 alone. Main's
+own, for the next piece: `bash -c '${ <push>; }'`, the push its first word, exits 0 at the live hook; main refuses it
+after an `X=`, after `true; ` and in `${| <push>; }`.
+
+## The builder's lost.py
+
+It makes a form small by the text alone, and the small form is then read for whether it runs. A command that runs can
+shrink to one that does not, so its list does not show that nothing running was lost. Run it first, and shrink it only
+while it still runs. My xlost.py, random words run first, found none either in 9,036 commands: random words
+seldom build this form, and a grid does.
+
+MY MISS (R16), at the plan's revision, 41c08b6 and c377c69: "nothing main refuses is let through" was run on forms
+with the push AFTER the odd word, or in a `$( )` inside it, never with the push as the word's own text.
+
+Not run at this head, since its code will change: the gate, the 84 mutations, rule 45's last counts.

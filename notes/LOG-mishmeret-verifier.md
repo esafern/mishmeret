@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V406.** 2026-12-22 - #1982, the builder: the env gap at 5c2da70, NOT YET (typed to the builder, a plain copy to the
+  operator); the last part of env-gap-plan-2026-12-22.md. V404's and V405's READY TO LAND no longer stand: an array
+  that holds a push and is run got past both builds (the builder's find, by rule 45, closed here). HIGH 6, the same
+  cause: a push inside `${Y:-...}` and its kin, 946 of 9,660 commands that main refuses and that run. A fix tried, each
+  level read folded and as written: 0 lost, 5,031 recorded commands the same. LOW 9: a piped check there. My miss (R16
+  filed): no form of mine held the push as the word's own text. bash 5.3 is first on this machine's PATH; my earlier
+  checks ran 3.2 alone. A slip: my first run of xfold.py ran the real `git push origin main` in empty temporary
+  folders, no repository and no remote there; a stub since. #1960-#1980, the CPU watch, read.
+
 - **V405.** 2026-12-22 - #1947, the builder: one line after 41c08b6, at c377c69, READY TO LAND (typed to the builder, a
   plain copy to the operator); the last part of env-gap-plan-2026-12-22.md. `env -u; ls` crashed the guard at 41c08b6,
   which refuses on its own fault: harmless commands refused, no push let through. The builder's find, my miss (R16
