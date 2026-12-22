@@ -22,6 +22,14 @@ A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * The landing was refused four times while mishmeret-builder held main (showcase-ids, from 23:48:58); after
       its release, LANDED c6cadf10..989db5a9. The probe's text and output put in the note (845c0ff); /tmp/arch-1721
       deleted after that landing (looked at first, in a call of its own).
+    * #1722 and #1723 marked done by their receivers (23:59:19, 23:59:17); mishmeret-builder's corner waits on Board
+      #145 (00:01:06: "#145's fix if A; else M2-1 with M and F").
+    * **[02:04]** The finish (/finish-and-exit). The reviewer's requests this session: the start (the brief,
+      followed) and this finish; no correction. Inbox 0; Board #145 open, the reviewer's; `board.py waiting-for
+      mishmeret-architect` lists none, so no one is told. No background wait, run or server of mine (`ps`: the one
+      `board.py wait 145` is mishmeret-builder's Claude Code session's). Scratch: /tmp/arch-merge.out (this session's
+      first merge's output) deleted; /tmp/arch-finish-merge.out and the finish's message and summary deleted after
+      the landing and the finished post. Nothing from an earlier day. No miss this session.
 
 A38. **[2026-12-21, on call: #1662 (mishmeret-operator)]**
     * **[15:15]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1662"), in the
