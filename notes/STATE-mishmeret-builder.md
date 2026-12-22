@@ -23,10 +23,8 @@
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
 - Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
   session when it waits on its own role.
-- P, the pre-push hook with M2-3 and #126 A 1, LANDED 9b07d39..19c38a7 (#1711); operator told #1713. Open: NOTE 3
-  ([pin] reads no `git worktree move` destination); NOTE 4's cost named in the plan.
-- The showcase's three ids (#143 A), LANDED ..0aa3915 (#1717); operator told #1724 (docs/board.png its retake).
-- The push check's environment (#145 A) and `sh -p`, LANDED ..9261002 (#1737); operator told #1755.
+- P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
+  M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 
 ## In flight
 
@@ -36,8 +34,7 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. Board #147 (the reviewer's turn): the guard reads no command behind `env` with a non-identifier assignment
-   (the verifier's HIGH 2, #1726); A, next, recommended; branch env-gap. Then the order (#1596,
+0. If #147 is A: the env gap (#1726 HIGH 2), through guard-measure; branch env-gap. Then (#1596,
    #1599): M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
@@ -55,13 +52,15 @@
 
 ## Waiting on the reviewer's own word
 
+- Board #147: when to build the guard's env gap (A next, before M2-1, recommended) - it blocks the next piece.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
   normalizer to `guard.foreign` (198 refused).
 
 ## The scratch
 
-- The scratchpad: KEPT the records' extracts (cmds-*.jsonl) and p104/gm, for the guard pieces' rule 45.
-  The rest is disposable.
+- The scratchpad (12-22): KEPT pp/cmds-mishmeret.jsonl and pp/cmds-girsa.jsonl (the 12-20 extracts), for #147's
+  rule 45 (a fresh extract is better). DELETED: 12-20 and 12-21's cpuw, drill, gate, gc, m22, pp/r45, pp/mut,
+  pp/main, pp/proto(2) and the loose message files. Disposable: the rest of pp/ and sc/ (P's and 12-22's runs).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
@@ -81,3 +80,5 @@
   cannot be added (M05); an optional one reaches a project only in its pin move.
 - pi 1.10.0 read no keepRecentTokens in a test. A second pi session overwrites its role's presence file
   silently: pi_guard.ts could refuse with words (#1514, optional).
+
+The session is ready to clear.

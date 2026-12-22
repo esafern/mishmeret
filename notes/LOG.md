@@ -296,6 +296,34 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       own 12-20 case; nothing to answer.
     * P: Board #138 asked (who runs pp/proto.sh, the scratch push measure the guard refuses every role; A the
       reviewer in my pane).
+    * The reviewer relayed norm-operator's note (the operator's state-file push loop): Mishmeret has the rule already
+      (dbb4eb9, mishmeret/briefs/operator.md:13-14); the reply put on the clipboard. On the reviewer's "yes, w/o
+      waking op up", SENT mishmeret-operator #1657 once its session ran.
+    * P (#138 A): the reviewer ran proto.sh and proto2.sh (the first's bare remote named master, so its force cases
+      were void). PLAN ab85d1d; READY ONCE REVISED #1672 (MEDIUM 1 M2-3's second spelling, LOW 1, NOTE 1, NIT 1);
+      revised 158f488 (#1674). NOTE 1 measured: the reviewer's `! echo` in my pane printed `mishmeret-builder unset`;
+      the operator's #1676 relays `unset` from another pane, and the verifier's #1677 (LOW 1, landed code: the ref
+      hook's no-role words led to a refused form) - so every refusal names `! MISHMERET_ROLE=<owner>
+      CLAUDE_CODE_AGENT=<owner> git ...`. MISSES filed: a plan edited by `sed -i`; a mutation run started at 24% idle.
+      BUILT 666a61d (rule 45: 0 changed on 39,121 and 249,639; mutations 10 + 15 RED; suite 477), SENT #1706. NOT
+      YET #1707 (MEDIUM 1 quotes inside `git`, MEDIUM 2 write_targets undashed, LOW 1 subtree's stuck options, NOTES
+      1-4, NIT 1); round 87d4540, SENT #1709. A MISS: #1709 gave a reason from memory that the transcript contradicted;
+      corrected #1710. READY TO LAND #1711; NOTE 4's cost in the plan (15af955); LANDED 9b07d39..19c38a7 (477 vs
+      473); SENT the operator #1713. The operator moved the own pin to 9b5bbe8 and installed pre-push (#1719).
+    * Board #142 A (the verifier's #1683): README's Limits sentence on an expanded `$PWD`, landed with P.
+    * The showcase's three ids (#143 A, the verifier's #1684): one id for three stories, measured on main (c3f3d66
+      thrice). PLAN and build together 1ba6b32 (day()'s two commits on the builder's tree; c16-c18 RED on clones,
+      mutate.py's copy skipping the test - a first c18 red for another reason replaced). A MISS: a pytest piped into
+      head, refused by the guard. READY TO LAND #1717; LANDED ..0aa3915 after the operator's hold; SENT #1724.
+    * The architect's #1722 (notes/design/push-check-env-2026-12-21.md): P ran the project's push check in the
+      clean room, so a word on the push's line never reached it. Board #145 answered A, next. PLAN and build 71a88f2
+      (the test red on main 28e0c39), SENT #1725. NOT YET #1726: MEDIUM 1 - the new shell's env, cat, printf
+      replaceable by an exported function under bash; LOW 3 the ref hook's text the same since its build; HIGH 2 the
+      guard reads no command behind `env` with a non-identifier assignment (live on main). Round 1af4562 (`#!/bin/sh
+      -p` in both texts, four bypasses refused, 22 RED), SENT #1728; READY TO LAND #1737; LANDED ..9261002 (479 vs
+      477) once idle was over 30% twice; SENT the operator #1755.
+    * HIGH 2 ASKED the reviewer, Board #147 (#146 withdrawn: it said "as far as I know" where a count now stands -
+      the extracts' env non-identifier assignments 2 and 3, none the form). Open at the finish.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
