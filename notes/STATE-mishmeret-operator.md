@@ -2,15 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O22, from 2026-12-22 10:35)
+## Now (O22, 2026-12-22 10:35 to 13:32; finished)
 
 Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
 THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's next) lands, our pin
 moves to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the
-open env gap, origin's do not. Its plan is NOT READY (#1826). Before the push: is its HIGH 3 (live, on main's notes,
-another cause) closed? If not, ask the reviewer.
-Waits the reviewer: the finish-hook answer to Norm (on their
-clipboard, 12-22; the log); Norm's old remote known-good tag, deleted once.
+open env gap, origin's do not. Its plan is NOT READY (#1826). Before the push: is its HIGH 3 (live, on main's notes;
+its when is Board #150, the reviewer's) closed? If not, ask the reviewer.
+Waits the reviewer: the finish-hook answer pasted to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
+Norm's old remote known-good tag, deleted once by them.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -42,7 +42,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
-  our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's text: see Now.
+  our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's has it.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
   19c38a7), #145 (LANDED 9261002) done; next the env gap (#147 A), the CPU mode in the time line
   (#148 A), then M2-1 with M and F; O and R
@@ -73,6 +73,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    State: my brief's form (the docs' too since d844d35, #136 A). A message from it on failed reads is mine to
    mend. Girsa accepts "cpu-watch" (#1651); girsa-operator relays it to Girsa's roles.
 
-Disposable from O21: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
+Disposable: O22's scratchpad, .../s/168900108252/scratchpad. Deleted: O21's. Kept: .night/operator-keep/.
 
 The session is ready to clear and exit.

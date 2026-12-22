@@ -34,6 +34,19 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE REVIEWER'S OWN, read 12:49: ~/work/CLAUDE.md's off line corrected ("over two readings"); #141 A done, both
   CLAUDE.md files `uchg` (`ls -lO`); #140 A not: 127.0.0.1 port 22 answers. Norm's known-good is a branch at its
   1ffcb7c, pushed (its 16e8b0b).
+- CPU notices #1845 (on), #1849 (off): Girsa's release-candidate jobs; none mine. #1800: the plan's budget is no
+  reason to hold work back.
+- MISS (none, at 62e95eb; a Board row): two Norm relays put to the reviewer as unconfirmed from my state alone; Norm's
+  clone showed both arrived.
+- FINISH (/finish-and-exit; 13:32). The reviewer's requests, in order: the start - done; "move the pin and push once
+  after the env fix" - NOT DONE, waits the env fix (plan NOT READY, no code landing past 9261002); "put the Norm
+  notes on the clipboard again" - both had arrived, the 9261002 notice put there instead, arrived (Norm's b36aa31);
+  "yes" (the finish-hook answer) - written, put on the clipboard twice, its paste into Norm NOT CONFIRMED (13:32: no
+  finish_hook.py there, no commit naming it), kept at .night/operator-keep/. At 13:32 still: port 22 open (#140 A),
+  Norm's remote known-good tag there. Board #150 (HIGH 3's when) is the builder's question, the reviewer's answer.
+  Inbox 0; main 64 past origin/main 211d591 before this commit (not fetched); no server or wait of mine started; the
+  Board's pid 80521 as at O21. O21's scratchpad looked at and deleted; O18's (.../s/023005416560) seen, named in no
+  state, left.
 
 ## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
 
