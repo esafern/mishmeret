@@ -18,6 +18,9 @@ A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
     * **[22:01]** WRITTEN and LANDED a170412: notes/design/protect-the-thing-2026-12-22.md (conditions 1-8) and
       scripts-2026-12-22.md; two standing views. Board #154 asked (A both, recommended; B the key; C the fence; D
       neither). SENT #2040 to mishmeret-operator, the answer; #2016 done. #2039 (our pin ca75b77) read, done.
+    * **[22:02]** #2041 (mishmeret-operator): my pushes a day left Norm out, though the key covers its repository.
+      Counted again by the same source: Norm 38, so 89 in the 14 days, 6.4 a day, not 3.6. The note corrected; #154
+      stays as asked, the reviewer told by the operator in its pane and by me in mine.
     * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
       an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
       suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.

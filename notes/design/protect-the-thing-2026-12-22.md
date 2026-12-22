@@ -50,9 +50,10 @@ script standing for the finger.
 
 A fetch by another address than the push's asked nothing.
 
-WHAT IT COSTS IN A DAY. From the two clones' own records of their pushes (`git reflog`, "update by push"), 2026-12-09
-to 12-22: Mishmeret 33, Girsa 18, so 3.6 a day together; the most in one day was 5 and 3. Of all 122 pushes on those
-records, 30 were between 22:00 and 06:00. A push now needs the reviewer at the Mac. The reviewer's own pushes to other
+WHAT IT COSTS IN A DAY. From the three projects' own records of their pushes (`git reflog`, "update by push"),
+2026-12-09 to 12-22: Mishmeret 33, Girsa 18, Norm 38, so 6.4 a day together; the most in one day was 5, 3 and 5. Of all
+231 pushes on those records, 53 were between 22:00 and 06:00. (Corrected 22:02 on mishmeret-operator's #2041: Board
+#154 says 3.6 a day and 30 of 122, without Norm.) A push now needs the reviewer at the Mac. The reviewer's own pushes to other
 repositories ask too, once the saved login is gone; those were not counted.
 
 WHAT IT DOES NOT STOP. The prompt does not say who pushes or what (mine showed the key's name alone; Apple's was not
