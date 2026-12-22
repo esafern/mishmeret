@@ -3,6 +3,25 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
+    * **[21:26]** Started under pi by #2016: a design, measured on scratch, for protecting the things themselves (the
+      push's credential; the main clone, the guard's settings and the reviewer's files) in place of more spellings. The
+      reviewer's yes to the testing: 21:24, in the operator's pane. M2-1, M and F held meanwhile. 35 CPU notices done.
+    * MEASURED, all on scratch but where a fence ran on real paths, which only takes rights away: a push by a key that
+      asks at each use (5 spellings, each stopped on "no", one question each; a script in the finger's place); a
+      Seatbelt fence round the whole runner (21 acts: 21 done without it, 0 inside; the ways out refused; claude, pi and
+      a typed-in pane run in it); Mishmeret's tests inside it (465 of 486, then the 12 failing functions with `ps` let
+      through: 40 passed); a lander outside it; the operator's own fence. My first fence left two files open that
+      outside processes run; closed in the kept form, and made condition 2.
+    * NOT RUN: a Secure Enclave key and its Touch ID prompt, a separate Mac user, sandbox-runtime, Girsa's or Norm's
+      roles, WezTerm's socket, a `!` line in a fenced pane, the whole suite again with the `ps` line.
+    * **[22:01]** WRITTEN and LANDED a170412: notes/design/protect-the-thing-2026-12-22.md (conditions 1-8) and
+      scripts-2026-12-22.md; two standing views. Board #154 asked (A both, recommended; B the key; C the fence; D
+      neither). SENT #2040 to mishmeret-operator, the answer; #2016 done. #2039 (our pin ca75b77) read, done.
+    * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
+      an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
+      suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.
+
 A40. **[2026-12-22, on call: Board #145 answered]**
     * **[07:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#145 answered"), in the
       main clone. Board #145: A, no note (the record's 2026-12-22T07:51:52) - the push check's environment fixed next.

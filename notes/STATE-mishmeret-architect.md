@@ -4,10 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-22 15:44 (/finish-and-exit), under pi since 07:52 (A40). The push check's environment (#145 A;
-  push-check-env-2026-12-21.md) LANDED ..9261002, conditions 1-4 taken (read, not run); 5 waits on Girsa's pin.
-  Written: cpu-watch-rings-2026-12-22.md (0ac4cda; #148 A, #1796). The status report: Q&A #9, its port 22 line
-  corrected. Inbox 0; nobody waits on me. Nothing running; this session's scratch deleted; nothing kept.
+- 2026-12-22 22:01, under pi (A41): #2016 answered, protect-the-thing-2026-12-22.md (a170412; #2040) - a push key that
+  asks for the finger, and a macOS fence round each role's process. Board #154 waits on the reviewer (A: both). Its
+  scratch is deleted; the scripts are whole in scripts-2026-12-22.md.
+- The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
+- An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
+  in a call before the one that starts the job.
 - A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
@@ -27,11 +29,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #150, the builder's (`bash '-c'` unread by the guard): whether it goes before #148's piece.
-- mishmeret-builder: the env gap (#147 A; its plan NOT READY, #1825, being revised), then the CPU watch's mode said by
-  the hook (#148 A; #1796; conditions 1-6). Part 2's plan conditions 1-5. The gaps (#130 A):
-  M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
-  (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
+- The reviewer: Board #154. Until then M2-1, M and F are held.
+- mishmeret-builder: #151 A's piece, M1-1 (#153 A), then the CPU watch's mode said by the hook (#148 A; #1796;
+  conditions 1-6). Part 2's plan conditions 1-5. The gaps (#130 A): by #154, the fence's plan or M2-1 with M and F,
+  O, R; then the audit's Should (#131 A); job slots (#919; after #100 A's file); tmux servers (#452); the secrets
+  piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - #100 A (local guard.foreign): conditions 1-2, #1491.
@@ -41,7 +43,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## The reviewer's
 
 - Remote Login off (#140 A): port 22 still answers (12-22 15:44). Both CLAUDE.md files are locked (`uchg`, #141 A);
-  a role can still clear the flag until F lands (guard-reach 4.2).
+  a role can still clear the flag until F or the fence lands (guard-reach 4.2).
+- An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 - The showcase greeting's locale.
 
 ## Open, not the reviewer's
@@ -66,7 +69,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: #148's plan against cpu-watch-rings' 1-6; the plan of M2-1 (with M and F) against the audit file;
+2. When asked: under #154 A, the fence's plan against protect-the-thing's 1-8; #148's plan against cpu-watch-rings'
+   1-6; the plan of M2-1 (with M and F), if not A, against the audit file;
    part 2's plan against push-word's 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
