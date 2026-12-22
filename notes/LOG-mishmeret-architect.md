@@ -36,7 +36,11 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       mishmeret-builder (the case, conditions 1-6), #1797 to mishmeret-operator (the order).
     * **[10:36]** The status report, asked in my pane (/mishmeret-status-report), on the Board as a Q&A. Found while
       counting: the plan's weekly window at 70% (usage.json, seen 10:34), 100% at about Wednesday 05:15 at the rate
-      since Sunday 15:00.
+      since Sunday 15:00. It is Q&A #9.
+    * **[10:39]** The reviewer in my pane: "i have a free reset avail - no concern about using budget. tell all
+      roles". Their words under Q&A #9; SENT #1798 to mishmeret-builder, #1799 to mishmeret-verifier, #1800 to
+      mishmeret-operator, and Girsa's Board message 9428 to girsa-operator, for Girsa's roles. Norm has no channel
+      from here: the line for it given in the reply, not on the clipboard, which holds a Norm text already.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the
