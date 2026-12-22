@@ -8,8 +8,8 @@ Our pin moved onto P (LANDED 9b5bbe8; `board.py facts`), hooks installed (pre-pu
 reference-transaction). #145 A LANDED 9261002, pinned, Girsa told (#9075). THE REVIEWER'S WORD (#149 A, my pane,
 12-22 10:38): once the env fix (#147 A, the builder's next) lands, our pin moves to it (with --install; closes
 LOW 3, #1738), then the push, both once; not before: main's notes tell of the open env gap, origin's do not.
-Waits the reviewer: ~/work/CLAUDE.md's off line; Norm relays not confirmed (fail-closed text; #144 B's answer - the gist
-in the log); Norm's old remote known-good tag, deleted by the reviewer once.
+Waits the reviewer: ~/work/CLAUDE.md's off line; Norm's 9261002 notice (on the clipboard, 12-22; its other two
+arrived); Norm's old remote known-good tag, deleted once. Mine: Norm's finish-hook question (the log, O22).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 

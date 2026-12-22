@@ -13,6 +13,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1797 the architect: Board #148 answered A - the CPU watch's mode said by the hook's time line, not rung to our
   roles (girsa-operator keeps its messages); the builder's, after the env gap, before M2-1. In the state's order.
 - #149 A, in my pane, 10:38: "move the pin and push once after the env fix"; #149 withdrawn on the Board with it.
+- Norm's relays, read in its clone: both ARRIVED (fail closed: its 9a727ca, 12-21 21:08; known-good a branch: its
+  a368bfb, 23:36). O21's 9261002 notice is named nowhere in Norm's notes: rebuilt (the env gap's fix is next) and
+  put on the reviewer's clipboard.
+- NORM'S QUESTION, found on the clipboard, not yet pasted by the reviewer (Norm's 7b3f08c): it has no finish hook;
+  should setup_project.py write finish_hook.py's shim and the Stop entry for a project with a sessions part, may
+  Norm add both by hand now, are the two night finish commands needed, and does it apply to a pi role? Not answered.
 
 ## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
 
