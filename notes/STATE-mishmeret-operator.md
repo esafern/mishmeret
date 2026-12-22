@@ -5,11 +5,11 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 ## Now (O23, from 2026-12-22 16:28)
 
 Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
-THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's) lands, our pin moves
-to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the open
-gap, origin's do not. Its build is READY TO LAND (#2011). HIGH 3 and 5 stay open till the next piece (#151 A):
-Board #152 asks if the push waits for that piece; #153, when M1-1 (a shim with no pin refuses reads) is built.
-Waits the reviewer: #152, #153; the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
+THE REVIEWER'S WORD (Board #152 A, 12-22 20:58, in place of #149 A): when the env fix (#147 A; READY TO LAND, #2011)
+lands, our pin moves to it at once (with --install; closes LOW 3, #1738). THE PUSH waits for the piece after it (#151
+A: HIGH 3 and 5, which main's notes describe and origin's do not); it goes when that piece lands, with a second pin
+move to it. #153 asks when M1-1 (a shim with no pin refuses reads) is built.
+Waits the reviewer: #153; the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
 Norm's old remote known-good tag.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).

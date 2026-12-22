@@ -42,6 +42,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   shell's string, and one form this build newly lets through (a log file named `f+=` after `script`), in that piece
   too. One more reason for #152 A: the push after that piece.
 - CPU notices #1994, #2003 (on), #1990, #1998, #2007 (off): other sessions' scratch jobs, macOS's backup; none mine.
+- Board #152 answered A (20:58): our pin moves when the env fix lands; the push after #151 A's piece, with a second
+  pin move to it. It replaces #149 A's "both once".
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
