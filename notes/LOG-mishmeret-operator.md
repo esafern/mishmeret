@@ -72,6 +72,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   3.6 pushes a day leave out Norm: by the same reflogs 33, 18 and Norm's 38 in 14 days, 6.4 a day; the architect and
   the reviewer told. Two things for the reviewer: an API key printed into the architect's transcript, to be changed;
   this Mac's Claude Code sign-in ends between 12-28 and 12-31.
+- #2044 the verifier: #151 A's piece, its plan READY ONCE REVISED; and a live gap of main's own, a git command judged
+  where the last cd points though it never moved the shell. probe.py at ca75b77: let through for a builder in main,
+  the bare command refused; the operator's passes bare. ASKED: Board #155, a rule or the fence (A, the fence if #154
+  brings it); #156, whether the push waits for it (A, no). The verifier told.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

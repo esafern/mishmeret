@@ -4,13 +4,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-The env fix LANDED ca75b77, OUR PIN MOVE to it ca14a1c (#152 A); both pinned, all told, hooks and Board done.
+The env fix LANDED ca75b77, OUR PIN MOVE to it ca14a1c (#152 A); both pinned, all told.
 THE PUSH waits for #151 A's piece (its forms are in main's notes, not origin's); it goes when that lands, with a second
 pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
 M2-1, M and F HELD (12-22 21:24) till Board #154 is answered (notes/design/protect-the-thing-2026-12-22.md: a push key,
 a fence). If A: the order to the builder, and guard-measure's step 2 reworded (mine).
-Waits the reviewer: #154; an API key to change (#2040); `claude auth login` before 12-28; Norm's notice pasted
-(.night/operator-keep/norm-env-fix-landed.txt).
+Waits the reviewer: #154; #155 (the cd gap: a rule or the fence); #156 (the push waits for it?); an API key to
+change (#2040); `claude auth login` before 12-28; Norm's notice (.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -61,8 +61,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
-   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm
-   via clipboard.
+   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
    Shims' line 2 (#1004): the builder's list.
