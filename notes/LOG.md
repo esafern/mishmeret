@@ -356,6 +356,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       found `X=(git push origin main); "${X[@]}"` let through, which main refuses (design 13). LESSON: a changed
       refusal's WORDS are a changed reading; ask what the old one read that the new one does not. The scratch's
       lost.py lists random commands main refuses and a tree lets through, as text, nothing run.
+    * The array's fix at 5c2da70, SENT #1982; NOT YET #1987: HIGH 6, `bash -c "${Y:-true; <push>}"` and its kin let
+      through, 946 of 9,660, and LOW 9, the check rules' own fold. Each stretch is now read folded and as written
+      (design 13). LESSON: I closed the one form I had found and asked the verifier whether another could be run; the
+      cause (a fold that REPLACES main's reading) was in front of me. FOR THE NEXT PIECE, main's: `bash -c '${ <push>;
+      }'` on bash 5.3, first on this machine's PATH.
     * A MISS: a probe that would have run its forms in a shell held `pkill tmux`, `tmux kill-server` and a hard reset
       with no harmless stand-in; Claude Code's own check stopped it before it ran. A probe of what the guard refuses
       judges text; only a form whose command is a placeholder is run.

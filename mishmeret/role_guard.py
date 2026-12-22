@@ -383,30 +383,32 @@ def _segments(command, masked):
     read - the substitutions in it as `$___`, its redirections as spaces). A statement starts where STARTS says (#558
     condition 2); one whose first word is an unquoted expansion is read again from its next word (condition 5)."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    subs = _bodies(text, joined)
+    subs = _substitutions(text, joined)
     out = set()
     for a, b in [(0, len(joined))] + [(body, close) for _, body, close, _ in subs]:
         tx, jn = list(text[a:b]), list(joined[a:b])
         for o, _, _, c in subs:
             if a <= o and c <= b:
                 tx[o - a:c - a] = jn[o - a:c - a] = "$" + "_" * (c - o - 1)
-        tx, jn = map(list, _opaque("".join(tx), "".join(jn), braces=False))      # `${X:-"Y=1"}` is a word
-        for r in REDIR_AT.finditer("".join(jn)):      # in the mask: a quoted `>` is no redirection
-            tx[r.start():r.end()] = jn[r.start():r.end()] = " " * (r.end() - r.start())
-        tx, jn = "".join(tx), "".join(jn)
-        # a body's own quoted names given back (#564's grid: `"$(\env -S '...')"`), and a word's round a substitution
-        jn = _env_given(tx, _give_back(tx, jn))
-        for at in {m.end(1) for m in STARTS.finditer(jn)}:
-            e = next((m.start() for m in re.finditer(r"[;&|\n]", jn[at:])), len(jn) - at) + at
-            while 0 < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
-                at -= 1
-            words = tuple(_shell_words(tx[at:e], jn[at:e]))
-            if not words:
-                continue
-            out.add((a + at, a + at, a + e, words, tx[at:e], jn[at:e]))
-            if text[a + at] in "$`" and joined[a + at] == text[a + at] and len(words) > 1:    # empty: absent
-                nxt = re.match(r"\S+\s+", jn[at:e]).end() + at
-                out.add((a + nxt, a + nxt, a + e, tuple(_shell_words(tx[nxt:e], jn[nxt:e])), tx[nxt:e], jn[nxt:e]))
+        asis = "".join(tx), "".join(jn)
+        for tx, jn in {_opaque(*asis, braces=False), asis}:      # `${X:-"Y=1"}` is a word; both readings (`_levels`)
+            tx, jn = list(tx), list(jn)
+            for r in REDIR_AT.finditer("".join(jn)):      # in the mask: a quoted `>` is no redirection
+                tx[r.start():r.end()] = jn[r.start():r.end()] = " " * (r.end() - r.start())
+            tx, jn = "".join(tx), "".join(jn)
+            # a body's own quoted names given back (#564's grid: `"$(\env -S '...')"`), and a word's round one
+            jn = _env_given(tx, _give_back(tx, jn))
+            for at in {m.end(1) for m in STARTS.finditer(jn)}:
+                e = next((m.start() for m in re.finditer(r"[;&|\n]", jn[at:])), len(jn) - at) + at
+                while 0 < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
+                    at -= 1
+                words = tuple(_shell_words(tx[at:e], jn[at:e]))
+                if not words:
+                    continue
+                out.add((a + at, a + at, a + e, words, tx[at:e], jn[at:e]))
+                if text[a + at] in "$`" and joined[a + at] == text[a + at] and len(words) > 1:    # empty: absent
+                    nxt = re.match(r"\S+\s+", jn[at:e]).end() + at
+                    out.add((a + nxt, a + nxt, a + e, tuple(_shell_words(tx[nxt:e], jn[nxt:e])), tx[nxt:e], jn[nxt:e]))
     return tuple(sorted(out))
 
 
@@ -468,28 +470,13 @@ def _substitutions(text, joined):
 # A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING ITSELF: `${Y:-a b}`; arithmetic, an array's value, a
 # subscript. What bash does not read as one hides the command after it: `$${` is bash's own id and a brace
 _DOLLAR = r"(?<!\$)(?:\$\$)*\$"
-BRACES = re.compile(_DOLLAR + r"\{(?![\s|])")      # `${ git push; }` runs it, from bash 5.3 on
+BRACES = re.compile(_DOLLAR + r"\{")
 ARITH = re.compile(_DOLLAR + r"(?:\(\(|\[)")      # before OPAQUE: an array may hold one, `X=($((1+1)) 2)`
 OPAQUE = re.compile(r"(?<![\w$./-])[A-Za-z_]\w*(?:\+?=\(|\[)")
-ARRAY = re.compile(r"(?<![\w$./-])[A-Za-z_]\w*\+?=\(")
 # what may stand before an assignment, a keyword or another one: `echo a[; git push; echo b]=c` holds no subscript, nor
 # does a redirection's `>&a[`
 ASSIGNED_AT = re.compile(r"(?:^|(?<![<>])[;&|(\n])\s*(?:(?:then|do|else|elif|if|while|until|time|!|\{)\s+)*"
                          r"(?:[A-Za-z_][^\s=]*=\S*\s+)*$")
-
-
-def _bodies(text, joined):
-    """`_substitutions`, and each array's value as one more: `X=(1 2) git push` is stepped over as a word, and what the
-    value holds is read as a statement, since `X=(git push origin main); "${X[@]}"` runs it."""
-    out = _substitutions(text, joined)
-    for m in ARRAY.finditer(joined):
-        depth = 0
-        for k in range(m.end() - 1, len(joined)):
-            depth += (joined[k] == "(") - (joined[k] == ")")
-            if not depth:
-                out.append((m.end() - 1, m.end(), k, k + 1))
-                break
-    return out
 
 
 def _opaque(tx, jn, braces=True):
@@ -539,9 +526,11 @@ def _levels(command, masked):
     the command and for each `$(...)`, backtick and `<(...)` in it, a substitution inside that stretch written as one
     word (`$___`), the opaque words as one, env's words given back. A pattern had scanned the one mask from match to
     match, so `git log "$(git push origin main)"` matched the log with the push in its words, and never read the
-    push; and a word holding a nested substitution ended PREFIX inside itself."""
+    push; and a word holding a nested substitution ended PREFIX inside itself.
+    EACH STRETCH TWICE, its opaque words folded and then as written: bash can run what such a word holds, by
+    `"${X[@]}"` or `bash -c "${Y:-true; git push}"` (#1987 HIGH 6), so a fold adds a reading and takes none away."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    subs = _bodies(text, joined)
+    subs = _substitutions(text, joined)
     if r"\\\`" not in text:             # a third level of backticks: TICKED would pair the wrong two
         subs += [(m.start(), m.start() + 2, m.end() - 2, m.end()) for m in TICKED.finditer(joined)]
     at_depth, open_ = {}, []
@@ -558,11 +547,14 @@ def _levels(command, masked):
             if e - o > 2 and (o == 0 or joined[o - 1] in " \t\n;&|()`") and GLUED.match(joined, e):
                 tx[e - 1] = jn[e - 1] = " "         # it may print nothing: the name after it is the command's
         spans = at_depth[d - 1] if d else [(0, 0, len(joined), len(joined))]
-        for _, b, c, _ in spans:
-            t, j = _opaque("".join(tx[b:c]), "".join(jn[b:c]))
-            jn[b:c] = _env_given(t, _give_back(t, j))
-        flat = "".join(jn)
-        out += [(flat, o, c) for o, _, c, _ in spans]
+        flats = {}
+        for fold in (_opaque, lambda t, j: (t, j)):
+            flat = list(jn)
+            for _, b, c, _ in spans:
+                t, j = fold("".join(tx[b:c]), "".join(jn[b:c]))
+                flat[b:c] = _env_given(t, _give_back(t, j))
+            flats["".join(flat)] = 1
+        out += [(flat, o, c) for flat in flats for o, _, c, _ in spans]
     return tuple(out)
 
 
@@ -3502,9 +3494,14 @@ def _gated_step_in(stmt):
 
 
 def _pipelines(command, masked):
-    """(pipes, raws, starts): the command's pipelines - each its statements (as masked) joined by `|`, with the
-    operator after its last one - each pipeline's first statement as written, and where in `command` it starts."""
-    masked = _env_given(*_opaque(command, masked))      # `X=(1 2) pytest | tail`, `env 'A%=1' pytest | tail`
+    """Each reading's (pipes, raws, starts), the opaque words folded and as written (`_levels`): the command's
+    pipelines - each its statements (as masked) joined by `|`, with the operator after its last one - each pipeline's
+    first statement as written, and where in `command` it starts."""
+    # `X=(1 2) pytest | tail`, `env 'A%=1' pytest | tail`
+    return [_split_pipes(command, _env_given(*x)) for x in dict.fromkeys((_opaque(command, masked), (command, masked)))]
+
+
+def _split_pipes(command, masked):
     stmts, at = [], 0                       # (the statement as masked, the operator after it, its own text, its start)
     for m in STEP_SPLIT.finditer(masked):
         stmts.append((masked[at:m.start()].strip(), m.group(1), command[at:m.start()], at))
@@ -3541,7 +3538,11 @@ def check_status_refusal(command, cwd, read=_read, depth=0):
         why = check_status_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), read, depth)
         if why:
             return why
-    pipes, raws, starts = _pipelines(command, masked)
+    return next(filter(None, (_status_unused(command, *x) for x in _pipelines(command, masked))), None)
+
+
+def _status_unused(command, pipes, raws, starts):
+    """check_status_refusal's reason in one reading of the command's pipelines, or None."""
     errexit = pipefail = False
     for i, (pipe, op) in enumerate(pipes):
         first_words, lead = _words(pipe[0])
@@ -3626,8 +3627,8 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
                 why = piped_check_refusal(body, here, read, depth + 1)
                 if why:
                     return f"{why} (in the script {path})"
-    runs = lambda text: next((c for p, _ in _pipelines(text, mask(text, runs=False))[0] for c in map(_check_in, p) if c),
-                             None)      # [0]: the pipelines alone
+    runs = lambda text: next((c for pipes, _, _ in _pipelines(text, mask(text, runs=False)) for p, _ in pipes
+                              for c in map(_check_in, p) if c), None)
     for m in shell_c(command, masked):
         why = piped_check_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), read, depth)
         if why:
@@ -3637,7 +3638,11 @@ def piped_check_refusal(command, cwd, read=_read, depth=0):
         if after.startswith("|") and not after.startswith("||") and runs(shell_arg(m)):
             return _piped_why(f"bash -c running {runs(shell_arg(m))}", (after[1:].lstrip("&").split() or ["?"])[0],
                               shell_arg(m), command[:m.start()])
-    pipes, raws, starts = _pipelines(command, masked)
+    return next(filter(None, (_status_piped(command, *x) for x in _pipelines(command, masked))), None)
+
+
+def _status_piped(command, pipes, raws, starts):
+    """piped_check_refusal's reason in one reading of the command's pipelines, or None."""
     pipefail = False
     for i, (pipe, op) in enumerate(pipes):
         first_words, _ = _words(pipe[0])

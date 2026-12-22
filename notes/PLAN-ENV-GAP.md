@@ -38,13 +38,13 @@ push, main, another role's name.
    PREFIX becomes `_found(PATTERN, command, masked)`: GIT (twice), CP, HANDOVER_PROG, INTERPRETER, READS_UNDER,
    CLAUDE_MCP, RUNS, SCRIPT, SOURCE, TMUX_KILL, PKILL, WEZ_KILL, DASHED. Positions stay the command's own, so what a
    rule reads round a match stands.
-2. A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING is one word there too (`_opaque`): `$((1+2))`, `$[1 + 1]`,
-   `${Y:-a b}`, an array's `(...)`, a subscript. A substitution in one is still read, by 1. A `${` ends where bash ends
-   it, at the first `}` no `${` inside it takes. A subscript holding a separator counts only where an assignment can
-   stand: in `echo a[; git push; echo b]=c` the push runs. Where bash does not read the word, it hides nothing (#1886
-   MEDIUM 4-6): `$$` opens none (`echo $${; <push>; echo }`); a case arm's `)` or a redirection's `>` starts no
-   assignment (`q|a[) <push>;; esac; echo ]=`, `>&a[; <push>`); an array holding an operator is a syntax error, and
-   bash runs its next line.
+2. A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING WHERE IT STANDS is one word there too (`_opaque`):
+   `$((1+2))`, `$[1 + 1]`, `${Y:-a b}`, an array's `(...)`, a subscript. A substitution in one is still read, by 1.
+   A `${` ends where bash ends it, at the first `}` no `${` inside it takes. A subscript holding a
+   separator counts only where an assignment can stand: in `echo a[; git push; echo b]=c` the push runs. Where bash
+   does not read the word, it hides nothing (#1886 MEDIUM 4-6): `$$` opens none (`echo $${; <push>; echo }`); a case
+   arm's `)` or a redirection's `>` starts no assignment (`q|a[) <push>;; esac; echo ]=`, `>&a[; <push>`); an array
+   holding an operator is a syntax error, and bash runs its next line.
 3. ENV'S AND SUDO'S WORDS ARE GIVEN BACK IN EACH STRETCH (`_env_given`): each word `_env_words` or `_sudo_words` says is
    theirs, holding a `=`, that PREFIX would not read, becomes an assignment of the same length (`'A%=1'` -> `_=____`).
    By place, not everywhere: a quoted `a;b=c` that is a grep's pattern stays. It meets no raw `$(`, by 1.
@@ -70,9 +70,9 @@ push, main, another role's name.
     "true && \<newline> <push>"` matches (`sh -c`, `<<<`, eval and trap too). FOUND at the build, wider than the
     question: `_shell_string` ended a shell's words at a quoted newline, so `bash -lc '...'`, `-ec`, `-o pipefail -c`
     and `-c --` with any string over two lines went unread, no continuation needed. A quoted newline ends nothing now.
-13. AN ARRAY'S VALUE IS READ AS A STATEMENT TOO (`_bodies`), by the patterns and the word reader: `X=(1 2) git push` is
-    stepped over as a word, by 2, and what stands in the array is read as a substitution's body is. And `${` before a
-    blank or a `|` is no word: from bash 5.3 on, `${ git push; }` runs it.
+13. EACH STRETCH IS READ TWICE, its odd words folded by 2 and then as written, by the patterns, the word reader and the
+    check rules (`_pipelines`): bash can run what a folded word holds, by `X=(git push origin main); "${X[@]}"` or `bash
+    -c "${Y:-true; git push origin main}"` (#1987 HIGH 6, LOW 9). A fold adds a reading and takes none of main's away.
 
 COST, NAMED:
 - a program in a variable before git's words, after a prefix: `nohup $SSH git push origin main`, `X=1 $ECHO git
@@ -85,8 +85,8 @@ NOT READ, each named in README's Limits:
 - a quoted `"$@"` or `"${a[@]}"` with nothing in it, before a command: `nohup "$@" git push`;
 - an expansion among a wrapper's own options: `nice $Z -n 5 git push`, `nohup $Z -- git push`, `env $V -u X git push`;
 - `arch -e X=1 -arm64 git push`; a wrapper's file or duration that holds a `=` or is named as a wrapper, `flock FOO=1
-  git push`, `script -q a=1 git push`, `script -q ./env git push`; main refuses one of these, `script f[0]= git push`,
-  its file no assignment to main's pattern;
+  git push`, `script -q a=1 git push`, `script -q ./env git push`; main refuses two of these, `script f[0]= git push`
+  and `flock f+= git push`, the file no assignment to main's pattern;
 - an expansion run into the name, `${Z}git push`; a name broken over a continuation, `gi\<newline>t push`;
 - a heredoc's shell behind an assignment over two lines, a pipe that goes on over the line, `| (bash)`, `| { bash; }`,
   `> >(bash)`, `bash 0<<'EOF'` (#1886 LOW 7), and a check piped inside a substitution in an odd word of env's (`env
@@ -152,23 +152,31 @@ A scratch copy: patch.py, patch4.py and patch5.py on main 6453810's role_guard.p
 - A HOLE THE BUILD OPENED, found by rule 45 after the second READY TO LAND, at c377c69 (#1956): `X=(git push origin
   main); "${X[@]}"`, refused by main, was let through from the prototype on, since an array was one word that runs
   nothing. The first project's record as a builder showed it by its words alone: four commands run a script that holds
-  a `land.py commit` in an array, and the refusal named the `land.py land` after it instead. Design 13 closes it.
-  Neither the cases nor the fuzzers held an array that is run.
+  a `land.py commit` in an array, and the refusal named the `land.py land` after it instead. Neither the cases nor the
+  fuzzers held an array that is run. Its first cure, at 5c2da70, read an array's value alone; the verifier's grid of
+  each folded word in each place bash can run it (#1987 HIGH 6) lost 946 of 9,660 commands there, `${Y:-...}` and its
+  kin run by `bash -c`, eval, trap or a shell's heredoc. Design 13, the verifier's trial made code, closes the class.
 - SCRIPTS A COMMAND RUNS: 1,716 files on disk that the recorded commands name or the two repositories hold; the
   strings a shell is given in each are the same before and after design 12.
-- WHAT MAIN REFUSES AND THE BUILD LETS THROUGH, searched as text, nothing run: random commands round a push. With
-  design 13, 29,102 commands, 22 small forms; by reading, 21 run nothing in bash 3.2 (arithmetic, a bad substitution,
-  an unclosed word), and one is `script f[0]= git push`, named above.
-- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 84 rows, 84 RED (a13 rewritten: its text had not compiled, #1937
-  LOW 8). Two went GREEN at design 13, which does their work for the patterns; the check rules still need them, and
-  two cases there pin them. Four rows GREEN at first were rules that did
+- WHAT MAIN REFUSES AND THE BUILD LETS THROUGH, with design 13. The verifier's scripts, each lost form run with a stub
+  git in bash 3.2 and 5.3: its grid, 0 of 9,660; the other rules' commands in the shapes that run, 0 of 4,608; nested
+  and altered ones, 0 of 4,512. Random commands judged as text, 8,403: 2 small forms, `flock f+= git push`, named
+  above, and `ingit push`, which is no git.
+- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 83 rows, 83 RED (a13 rewritten: its text had not compiled, #1937
+  LOW 8). With both readings, the rules on where bash reads no such word matter only behind another odd word (`echo
+  a[; X=$((1+2)) git push; echo b]=c`), and cases pin them there. Four rows GREEN at first were rules that did
   nothing; three are deleted (`_env_words`' second test, SET's own `X[0]=`, `_env_given`'s skip of a `$(`). The fourth,
   SET's `X=( )`, had one use its deletion showed, `X=($((1+1)) 2) git push`: arithmetic is now one word before an
   array is read, and three forms and a row pin it. The 12 stored rows moved, each RED under its file's selection.
 - THE CASES AGAIN, main and then the build, how many that run are let through: 76 and 0 of the builder's 94; 237 and 16
   of the verifier's 306, each named under Not read (three more than the prototype's 13: `script -q a=1`, by 9); 8 and 0
   of its 86; 27 and 0 of the 29. The 97 forms aimed at the new code: none that runs is let through. The verifier's
-  fuzzer, 3,532 commands on the final code and 11,690 on the two before it: none main refuses is let through.
+  fuzzer, 5,300 commands on the final code: none main refuses is let through. No fault main lacks in 92,821.
 - THE SUITE: 486 passed, tests/test_ref_hook.py in one process: split over shards, two of its tests fail, on main too,
   for want of the file's tests before them.
-- RULE 45 on both whole records, as `each`, a builder and the operator: RUNNING at this commit; its counts follow.
+- RULE 45, main against b445348 on both whole records (43,575 and 267,272), as `each`, a builder and the operator: 0
+  faults. Mishmeret's: 0 changed. The first project's: the known `git hash-object`, in each role; 11 refusals in other
+  words, as builder and operator, the array's hole; and two [in-place] rows that differ only when my CPU throttle
+  paused a `git ls-files`, the same on both sides when run alone. The final code on every recorded command that holds a
+  word it folds, a script, a shell's string over two lines or env's end (5,178 and 51,741), against main in the same
+  roles: RUNNING at this commit; its counts follow before the landing.

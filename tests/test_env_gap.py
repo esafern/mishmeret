@@ -61,6 +61,7 @@ def test_every_word_env_or_bash_takes_as_an_assignment_is_stepped_over():
     # the word reader's: another role's name behind the same words
     for form in ("env 'A%=1' 'MISHMERET_ROLE=ex-operator' git status",
                  'env ${Y:-"MISHMERET_ROLE=ex-operator"} python3 x.py',
+                 'X=(1 2) env ${Y:-"MISHMERET_ROLE=ex-operator"} python3 x.py',
                  "env $Z 'MISHMERET_ROLE=ex-operator' python3 x.py",
                  "X=(1 2) env MISHMERET_ROLE=ex-operator python3 x.py",
                  "X=$((1+2)) env 'MISHMERET_ROLE=ex-operator' python3 x.py"):
@@ -100,7 +101,11 @@ def test_a_command_inside_a_word_is_read():
             # an array's value: `"${X[@]}"` runs it (rule 45 on the build, as another role)
             'X=(@); "${X[@]}"', 'X=(env @); "${X[@]}"', "X=(env 'A%=1' @); \"${X[@]}\"", 'X+=(@); "${X[@]}"',
             "${ true; @; }", "X=${| true; @; }", 'X=(-x|N|@|N|); "${X[@]}"',
-            'echo "$(X=(@); "${X[@]}")"', "bash -c 'X=(@); \"${X[@]}\"'"):
+            'echo "$(X=(@); "${X[@]}")"', "bash -c 'X=(@); \"${X[@]}\"'",
+            # any other word that is folded, when a shell runs its text (#1987 HIGH 6)
+            'bash -c "${Y:-true; @}"', 'eval "${Y:=true; @}"', 'trap "${HOME:+true; @}" EXIT', 'sh -c "${HOME/*/; @}"',
+            'bash <<< "${Y:-true; @}"', "bash <<EOF|N|${Y:-true; @}|N|EOF", "cat <<EOF | bash|N|${Y:-true; @}|N|EOF",
+            "${Y:-|N|@}", "nohup ${Y:-|N|@}", "env ${Y:-|N|@}", "X=1 ${Y:-|N|@}"):
         assert "[push]" in said(form), form
     assert "[land-role]" in said('X=(python3 .claude/land.py land ex-operator code); "${X[@]}"')
     assert "main tree" in said("cd /work/book && \"$(git reset --hard; git --exec-path)/git-log\"; cd /tmp")
@@ -122,6 +127,8 @@ def test_a_word_bash_does_not_read_as_one_hides_nothing():
             "X=(a | b|N|@|N|)", "X=(;|N|@|N|)", "X=(a > b|N|@|N|)", "echo a; `true`@", "$(`true`@)",
             "echo `echo \\`echo \\\\\\`@\\\\\\`\\``", "X=(${Y:-(}); case a in b) true;; a) @;; esac"):
         assert "[push]" in said(form), form
+        # behind an odd word the folded reading alone finds it; `` `true`X=1 `` is no assignment
+        assert "`@" in form or "[push]" in said(form.replace("@", "X=$((1+2)) @")), form
     assert rg._opaque("cat a[1].md", "cat a[1].md") == ("cat a[1].md",) * 2       # a glob keeps its text
 
 
@@ -177,6 +184,10 @@ def test_every_rule_reads_behind_the_same_words(tmp_path):
         assert "heredoc-write" in (rg.heredoc_write_refusal(lead + "cat > f <<EOF\nx\nEOF", "/work") or ""), lead
     for lead in ("X+=1 ", "X[0]=1 ", 'env "A%=$(date)" ', "X=($((1+1)) 2) "):
         assert piped(lead), lead
+    # a folded word a shell runs (#1987 LOW 9), and the check rule beside it
+    run = 'eval "${Y:-true; python3 -m pytest%s}"'
+    assert rg.piped_check_refusal(run % " | tail", "/work", lambda p: None)
+    assert rg.check_status_refusal(run % "; git push origin main", "/work", lambda p: None)
     # no array, for the operator in it: bash runs its next line
     assert rg.piped_check_refusal("X=(a | b\npython3 -m pytest | tail\n)", "/work", lambda p: None)
     assert any(p == "/x/f" for _, _, p in rg.write_targets("V=X=1; env $V rm -rf /x/f", "/work"))
