@@ -7,8 +7,7 @@
   157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
   statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
-- --tests appends (#108 A), LANDED 15a2e06. Open: land.py's other single-value
-  options (-F, --because, ...) keep their last.
+- --tests appends (#108 A) ..15a2e06. Open: land.py's other one-value options keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
@@ -17,8 +16,7 @@
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked).
 - Done: the core's gate (#125 A) ..b443f8a5; the CPU watch ..c9bd423c; M2-2 ..1d97e9e4; #137 A ..3c55d5b3.
-- Rule reach 7, each miss a row, LANDED ..a9bcf92 (#1414). Open:
-  older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
+- Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
 - Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
@@ -28,9 +26,10 @@
 
 ## In flight
 
-- The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`; the
-  prototype is the scratch eg/patch.py (on main 6453810). Its README edit takes #1801 (:96's caption gains
-  --showcase; reply with the commit).
+- The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`. NOT
+  READY (#1825): revised, with the verifier once; its READY, then the build. Prototype:
+  the scratch eg/new4 (patch.py, patch4.py, patch5.py on 6453810). Its README edit takes #1801 (reply with the
+  commit). HIGH 3, `bash '-c'`: Board #150.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
@@ -60,7 +59,7 @@
 
 ## The scratch
 
-- The scratchpad's eg/ (12-22) is the env gap's. The session before's pp/ and sc/ are disposable.
+- The scratchpad's eg/ (12-22) is the env gap's.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open

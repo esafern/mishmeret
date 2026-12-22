@@ -1,90 +1,115 @@
-# Plan: the words before a command that the guard does not read (the env gap)
+# Plan: the words before a command, and the commands inside a word, that the guard does not read (the env gap)
 
 mishmeret-verifier's HIGH 2 on #1726 (notes/reviews/push-check-env-2026-12-22.md). The reviewer's answer to Board #147,
-in mishmeret-builder's pane, 2026-12-22 10:32: "close the env gap next, before M2-1".
+in mishmeret-builder's pane, 2026-12-22 10:32: "close the env gap next, before M2-1". REVISED on the verifier's NOT
+READY (#1825, notes/reviews/env-gap-plan-2026-12-22.md): designs 1 to 4 are new; "The findings" says where each went.
 
 ## The case
 
 The guard steps over the words that may stand before a command (role_guard.py's PREFIX: assignments, wrappers with
-their options, redirections) and judges the command behind them. It reads an assignment only as `NAME=`, NAME a shell
-identifier. `env` takes any word holding a `=`. So in `env 'A%=1' git push origin main` PREFIX stops at `'A%=1'`, and
-no rule reads the push. The verifier measured as a builder: a push with `--no-verify`, main moved with
-`-c core.hooksPath=/dev/null`, `rm -rf` of the main clone; as the operator, a forced push.
+their options, redirections) and judges the command behind them. Two faults:
 
-THE SIBLINGS, swept on main 6453810: 94 leads, each run before `echo RAN` in /bin/bash 3.2, then before `git push
-origin main` through guard-measure's probe.py as a builder. 76 run their command and are let through:
-- env's word with a name that is no identifier, bare, quoted or escaped: `A%=1`, `A-B=1`, `A.B=1`, `1=1`, `/x=1`,
-  `'A B=1'`, `'A;B=1'`, `A\ B=1`, `$'A%=1'`; after `-u X`, `-C <dir>`, a lone `-`, another assignment; behind `nohup`,
-  `nice -n 5`, `time`, `X=1`, a redirection, a keyword or a group. sudo's `VAR=value` too.
-- A plain name whose quoted value holds a separator: `env 'X=a;b'`, `'X=a|b'`, `'X=()'`. The mask gives the word back
-  with its `;` in it, and PREFIX ends there.
-- A quoted word holding a substitution: `env "X=$(date)"`.
-- A variable the command sets: `V=X=1; env $V`.
-- With no env at all, bash's own assignments: `X+=1 git push`, `X[0]=1 git push`, `X=(1 2) git push`. Each moves a
-  `cd` behind it too.
-Beside them, by the second set of cases: `env - git push` (env's lone `-`, its `-i`), `script X=1 git push` (its file
-read as an assignment), and an expansion that may be empty after a prefix (`nohup $(true) git push`, `X=1 $V git
-push`), which BOUNDARY reads at a start only.
-The word reader has the same fault: `env 'A%=1' 'MISHMERET_ROLE=<another>' git status` passes, `env X=1
-'MISHMERET_ROLE=<another>' ...` is refused.
+A. PREFIX STOPS AT A WORD IT DOES NOT KNOW, and the command behind it is not read. `env` takes any word holding a `=`;
+   PREFIX reads `NAME=` alone. So `env 'A%=1' git push origin main` passes, and with it `--no-verify`, main moved with
+   `-c core.hooksPath=/dev/null`, `rm -rf` of the main clone; as the operator, a forced push. The same with bash's own
+   `X+=1 git push`, `X[0]=1 git push`, `X=(1 2) git push`, `X=$((1+2)) git push`. Swept on main 6453810: of the
+   builder's 94 leads 76 run their command and pass, of the verifier's 306, 237.
+B. A PATTERN GOES ON FROM THE END OF ITS LAST MATCH, so a command inside a word it took in is never read. Main lets
+   through `git log -1 "$(git push origin main)"`, `git status $(git push --no-verify origin main)`, `X=$(<push>) git
+   status`, `git -C <main> status $(git -C <main> reset --hard)`, `git log <(<push>)`, `git status > $(<push>)`,
+   `X=$(pkill tmux) pkill -0 x` (the verifier's HIGH 2, live at the pin). Closing A alone widens B: the first
+   prototype's longer PREFIX let through 34 forms main refuses, `nohup $(<push>) git status` among them (HIGH 1).
 
-THE RECORD, extracted 2026-12-22 (Mishmeret 43,575 commands, 2,879 with an env in command text; the first project
-267,272 and 11,438), counted by the prototype's own patterns: an odd word of env's in 3 and 6 commands - Mishmeret's
-are the verifier's probes of this hole, the first project's `env ${R:+NAME=$R} <python>` and the like; bash's three
-forms before a command in 0 and 0; an expansion before an assignment or a name after a prefix in 3 and 0. None hides a
-command the guard refuses. The case is its reach: a push, main, another role's name.
+THE RECORD, extracted 2026-12-22 (Mishmeret 43,575 commands, the first project 267,272): an odd word of env's in 3 and
+6 commands - Mishmeret's are the verifier's probes, the first project's `env ${R:+NAME=$R} <python>` and the like;
+bash's forms before a command in 0 and 0; an expansion before an assignment or a name after a prefix in 3 and 0. None
+of these hides a command the guard refuses; B hides one, harmless (The prototype, rule 45). The case is its reach: a
+push, main, another role's name.
 
 ## The design
 
-1. ONE DEFINITION OF BASH'S ASSIGNMENT, `SET_NAME` and `SET` (`X=`, `X+=`, `X[0]=`, `X=( )`), read by PREFIX,
+1. EACH SUBSTITUTION IS A STATEMENT OF ITS OWN, FOR EVERY PATTERN (`_levels`, `_found`): B's cure, and what lets A's be
+   as wide as bash. `_substitutions` finds each `$(...)`, backtick and `<(...)`, counting its parentheses. The command,
+   then each body, is scanned as one stretch, in which a substitution inside it is one word of its length, `$____`. So
+   no match can take in a command unread, and no nesting ends PREFIX early. Every `finditer` over a pattern that
+   compiles PREFIX becomes `_found(PATTERN, command, masked)`: GIT (twice), CP, HANDOVER_PROG, INTERPRETER, READS_UNDER,
+   CLAUDE_MCP, RUNS, SCRIPT, SOURCE, TMUX_KILL, PKILL, WEZ_KILL, DASHED. Positions stay the command's own, so what a
+   rule reads round a match stands.
+2. A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING is one word there too (`_opaque`): `$((1+2))`, `$[1 + 1]`,
+   `${Y:-a b}`, an array's `(...)`, a subscript. A substitution in one is still read, by 1. A `${` ends where bash ends
+   it, at the first `}` no `${` inside it takes. A subscript holding a separator counts only where an assignment can
+   stand: in `echo a[; git push; echo b]=c` the push runs.
+3. ENV'S AND SUDO'S WORDS ARE GIVEN BACK IN EACH STRETCH (`_env_given`): each word `_env_words` or `_sudo_words` says is
+   theirs, holding a `=`, that PREFIX would not read, becomes an assignment of the same length (`'A%=1'` -> `_=____`).
+   By place, not everywhere: a quoted `a;b=c` that is a grep's pattern stays. It meets no raw `$(`, by 1.
+4. THE OTHER READERS SEE THE SAME TEXT: the word reader (`_segments`); where a `cd` leaves (`X=$((1+2)) cd <main>`);
+   mask()'s own two questions, whether a heredoc goes to a shell (`env 'A%=1' bash <<'EOF'`, `cat <<'EOF' | env 'A%=1'
+   bash`, `X=(1 2) bash <<'EOF'`); the check rules' statements (`X=(1 2) pytest | tail`); [heredoc-write]'s program.
+5. ONE DEFINITION OF BASH'S ASSIGNMENT, `SET_NAME` and `SET` (`X=`, `X+=`, `X[0]=`, `X=( )`), read by PREFIX,
    MOVE_PREFIX, SCRIPT_RUN, _ARG and ASSIGNS, each of which had its own copy of `[A-Za-z_]\w*=`.
-2. ENV'S AND SUDO'S WORDS ARE GIVEN BACK BY THE MASK (`_env_given`, the last step of `_give_back`): each word
-   `_env_words` or `_sudo_words` says is theirs, holding a `=`, that PREFIX would not read, becomes an assignment of
-   the same length (`'A%=1'` -> `_=____`), a `$(...)` in it left readable. In the mask, not in shell_c's wrapped
-   commands (`_wrapped`): the copy and hand-over rules read the mask and never shell_c. By place, not everywhere: a
-   quoted `a;b=c` that is a grep's pattern stays as it is.
-3. `_env_words`, `_past_assignments`: env's assignment is any word with a `=`, as env(1) reads it.
-4. `_give_back` writes a given-back word's separators as `_` in place too (notes/PLAN-WRAPPER-HOLE.md, design 1, says
+6. `_env_words`, `_past_assignments`: env's assignment is any word with a `=`, as env(1) reads it; one after an
+   unquoted expansion the command does not set too (`env $Z 'A%=1' ...`, `env $Z 'MISHMERET_ROLE=<another>' ...`).
+7. `_give_back` writes a given-back word's separators as `_` in place too (notes/PLAN-WRAPPER-HOLE.md, design 1, says
    so; the in-place path had kept them).
-5. PREFIX reads an unquoted expansion straight before an assignment or a name the guard reads (`_EMPTY`), so `X=1 $PY
-   -m pytest` keeps `$PY` as its program. On its own line only: the first prototype joined `git add $U` to the next
-   line's `X=1 ...` (found by reading which recorded commands the two guards read differently).
-6. env's lone `-`; and flock's, script's and timeout's own argument may hold a `=`.
-7. ONE PARSE: `X=/bin/env` read two ways (an assignment; env by a path), so 20 repeats took 11.5 s on main - past 12 s
-   the guard refuses, so it failed closed. A wrapper's path never starts as an assignment.
+8. PREFIX reads an unquoted expansion straight before an assignment or a name the guard reads (`_EMPTY`), so `X=1 $PY
+   -m pytest` keeps `$PY` as its program; on its own line only. EXPANSION gains `$*`, `$@`, `$!` and two together.
+9. env's lone `-`, repeated too; flock's, script's and timeout's own argument may hold a `=`.
+10. ONE PARSE: `X=/bin/env` read two ways (an assignment; env by a path), so 20 repeats took 11.5 s on main - past 12 s
+    the guard refuses, so it failed closed. A wrapper's path never starts as an assignment.
 
-COST, NAMED: none new by design. `'X=1' git push` (exit 127) stays refused, as before.
+COST, NAMED:
+- a program in a variable before git's words, after a prefix: `nohup $SSH git push origin main`, `X=1 $ECHO git
+  push origin main` are refused, as `$SSH git push origin main` is today (design 8; the verifier would keep it);
+- `'X=1' git push` (exit 127) stays refused, as before.
+One false refusal goes: `X=(git push origin main)`, an array, runs nothing.
 
-NOT READ, and why:
-- a name built by run-time output, `env "$(echo A-B)=1" git push`, `env $(echo X=1)` - README's Limits says so;
-- an option of env's after an expansion the command does not set, `env $V -u X git push`;
-- an empty expansion before a program that is not in NAMES (`nohup $(true) rm ...`): stepping over it would lose
-  `$PY`'s own reading in `X=1 $PY script.py`.
+NOT READ, each named in README's Limits:
+- a quoted `"$@"` or `"${a[@]}"` with nothing in it, before a command: `nohup "$@" git push`;
+- an expansion among a wrapper's own options: `nice $Z -n 5 git push`, `nohup $Z -- git push`, `env $V -u X git push`;
+- `arch -e X=1 -arm64 git push`; script's file named as a wrapper, `script -q ./env git push`;
+- an empty expansion before a program that is not in NAMES (`nohup $(true) rm ...`): stepping over it would lose `$PY`'s
+  own reading in `X=1 $PY script.py`;
+- a wrapper in a variable, a glob or a brace (`$E 'A%=1' git push`, `{env,X=1} git push`), named there already.
 The ref hook and the push hook judge what git does behind each, unless the command switches them off.
+
+## The findings of #1825
+
+- HIGH 1 and HIGH 2: designs 1 and 3, built here: one cause, one place.
+- HIGH 3 (`bash '-c' '<push>'`, `\eval`): another cause, a word after the command's name. NOT HERE: its order is the
+  reviewer's, asked as Board #150 (recommended: the next piece after this one).
+- MEDIUM 1: 1 and 3. MEDIUM 2: 4. MEDIUM 3: 1 and 2.
+- LOW 1: 6; `env $V -u X` named. LOW 2: 9. LOW 3: 8, the quoted ones named. LOW 4: named.
+- NOTE 1: a statement's words are read once for all its env's, and a variable looked up in `_assigned`'s cached pairs
+  (The prototype, Timing). NOTE 2: Cost.
+The trial's way (the verifier's R37: match again inside each substitution's span) was not taken: it left PREFIX to end
+inside a nested one, and `git log <(...)`.
 
 ## Files
 
 - mishmeret/role_guard.py
 - tests/test_guard.py: each let-through form refused, each fine form fine, bash's cd forms, the timing
 - notes/env-gap/mutations.json, .claude/skills/mutation-drill's manifest
-- README.md: Limits' "a wrapper" sentence; the three not-read forms
+- README.md: Limits' "a wrapper" sentence, the not-read forms; line 96's caption, `demo.py --showcase` (#1801)
 
 ## The prototype
 
-A scratch copy (patch.py on main 6453810's role_guard.py):
-- The 94 leads and the 54 cases of the second set: every form that runs is refused but the not-read ones above; the
-  fine ones pass (`echo env 'A%=1' git push`, `env 'A%=1' git status`, `env 'A%=1' 'git push origin main'`).
+A scratch copy: patch.py, patch4.py and patch5.py on main 6453810's role_guard.py, 200 lines in and 41 out.
+- THE CASES, run in /bin/bash 3.2 first, then judged as a builder. How many that run are let through, main and then the
+  prototype: the builder's 94, 76 and 0; the verifier's 306, 237 and 13, each named above (5 of LOW 4's, 8 a program
+  in a variable, a glob or a brace); its 86 with a push inside a word, 8 and 0, the 34 among them; 29 more, HIGH 2's and
+  MEDIUM 1 and 2's, 27 and 0. No form that runs and main refuses is let through. The fine ones pass.
+- THE REDESIGN ATTACKED: 97 forms aimed at its own code. The first copy let through 6 that main refuses (an unclosed
+  subscript, `${X:-{}`: design 2's last two sentences) and took 15 s on 16 heredocs opened on one line. Now 92 run, and
+  each is refused; the 16 heredocs take 0.02 s.
 - tests/test_guard.py: 102 passed.
-- Timing, 20 leads each repeated 8 to 64 times, every PREFIX reader and the word reader: the slowest 0.38 s at 64
-  repeats (`$V X=1 $W env`); `X=/bin/env` 0.02 s.
-- RULE 45, IN PART. The commands the change can touch, picked by a pattern wider than it (env's words, bash's forms, an
-  expansion before a name, a `.sh`): 69,056 of the first project's 267,272 and 12,140 of Mishmeret's 43,575. Judged by
-  both sides, each as the role that ran it: 47,178 of the first project's, 0 decisions changed, 0 faults. NOT YET
-  JUDGED: its other 21,878 and Mishmeret's 12,140 - the run is paused for the first project's release (its operator's
-  #1812).
-- Two fixes came after the 102 tests' run: env's lone `-` made env's alone (`xargs tar -cf -` had matched), and design
-  5's line rule; the second came after rule 45's copy was made, too. Both copies were probed again on every case above,
-  with the same decisions.
+- Timing, main and the prototype: 1,500 lines of `env A=$V python3 x.py`, 1.45 and 1.38 s; `env X=1 $A` 200 times, 0.01
+  and 0.53 s; the 25 longest of 3,000 recorded commands, 4.84 and 5.39 s in all, the slowest 0.66 and 0.76 s.
+- RULE 45, main against this prototype, each command as the role that ran it. Mishmeret's whole record, 43,575: 0
+  changed. The first project's, the 93,519 of 267,272 the change can touch (picked by a pattern wider than it: a
+  substitution, a word with blanks in it, a continuation, env's words, an expansion before a name): 1 changed. 0
+  faults on either side. The one is B, on the record: `[ "$(git rev-parse <commit>:<f>)" = "$(git hash-object <f>)" ]`
+  in a foreign tree, now [foreign]. Main refuses that `git hash-object` alone, or first in the line, and lets it
+  through behind the `rev-parse`. It only reads; that the rule refuses it is as before, not this plan's.
 
 OWED AT THE BUILD: the whole suite, each rule red with it taken out, and rule 45 on both whole records, as `each`, a
 builder and the operator.
