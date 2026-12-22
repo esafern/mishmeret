@@ -48,6 +48,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the report asks, and three points for its plan (both missing cases; Girsa's shim differs; setup_project.py keeps an
   existing shim, :427-429, and holds back the root's scripts while it differs, :331). #10183 girsa-operator: what will
   come and the pin by hand until then (not tried on a cloud machine). Norm is told at the landing, by the clipboard.
+- THE REVIEWER, 21:18: is adding spellings to the guard sustainable, and is there a better way? ANSWERED: not as the
+  main defense. Counted: role_guard.py 894 lines at 2026-11-01's last commit, 4,256 now; 57 commits on it since
+  12-01. Proposed: a push credential no role can use, and the main clone, the guard's settings and the reviewer's
+  files kept from a role's writes by macOS; the guard for ordinary forms. Neither tested. "yes" (21:24) to: the
+  architect tests both on scratch and brings a design (#2016); the builder holds M2-1, M and F till the reviewer
+  decides (#2015). The rule of 12-19 (a gap ranked by its reach) stands until they change it.
+- #2017 the builder: the env gap LANDED dbc0efd..ca75b77; pinned ca75b77ea61245d1155f9f6789a66a91e1006766. Girsa told
+  (#10205). Norm's notice on the reviewer's clipboard ("anything to report to norm op?"), kept as
+  .night/operator-keep/norm-env-fix-landed.txt: probe.py on 943c99a lets four of the forms through, ca75b77 refuses
+  them, both let `bash '-c'` through; the new pin's --tools on Norm's config rc 0; setup_project.py not run there.
+- Norm's finish hook is in (its state: norm-builder's close worked at 21:04:20); its old known-good tag is gone from
+  its remote (`git ls-remote --tags`). Both off the reviewer's list.
+- OUR PIN MOVE 19c38a7 -> ca75b77 (#152 A): 74f721f on operator-own-pin-ca75b77 (~/work/mishmeret-operator-core); from
+  the new pin --tools, --check --pin-core and cpu_watch.py --check each rc 0; 66 passed. To the verifier.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

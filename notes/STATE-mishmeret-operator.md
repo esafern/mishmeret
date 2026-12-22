@@ -4,13 +4,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
-THE REVIEWER'S WORD (Board #152 A, 12-22 20:58, in place of #149 A): when the env fix (#147 A; READY TO LAND, #2011)
-lands, our pin moves to it at once (with --install; closes LOW 3, #1738). THE PUSH waits for the piece after it (#151
-A: HIGH 3 and 5, which main's notes describe and origin's do not); it goes when that piece lands, with a second pin
-move to it. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
-Waits the reviewer: the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
-Norm's old remote known-good tag.
+The env fix LANDED ca75b77, pinned, Girsa told. OUR PIN MOVE to it (Board #152 A): 74f721f on operator-own-pin-ca75b77,
+with the verifier; then land, `ref_hook.py --install` (LOW 3, #1738), the Board restarted, the roles told.
+THE PUSH waits for #151 A's piece (its forms are in main's notes, not origin's); it goes when that lands, with a second
+pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
+M2-1, M and F HELD (the reviewer, my pane, 12-22 21:24) till they decide on the architect's design (#2016): the push
+and the main clone kept from the roles by macOS.
+Waits the reviewer: Norm's notice pasted (.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -41,18 +41,18 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
-  our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's has it.
+- M2-2 (the guard fails closed) LANDED 1d97e9e, ours aacc2ec (#1637's NIT 1, setup.weak_hooks in our test, left).
+  Girsa asked (#8308); Norm's has it.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
-  19c38a7), #145 (LANDED 9261002) done; next the env gap (#147 A), its HIGH 3 and 5 (#151 A), M1-1 (#153 A), the CPU
-  mode in the time line (#148 A), then M2-1 with M and F; O and R (#122 A); the audit's Should
+  19c38a7), #145, the env gap (LANDED ca75b77) done; next its HIGH 3 and 5 (#151 A), M1-1 (#153 A), the CPU mode in
+  the time line (#148 A), then M2-1 with M and F (HELD, above); O and R (#122 A); the audit's Should
   (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's file; the push
   skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (9261002), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (ca75b77), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
