@@ -96,7 +96,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   operator's acts: condition 9, one fence for all, the operator in its own worktree, the lander alone writing main and
   the pins; about 28 notes landings a day are mine. To both: eight things I do in the main clone that it closes.
 - perms.md and ssh.md, untracked in the main clone since 23:34 (GitHub's help pages), not mine: the architect asked.
-- CPU notice #2052 (on): Girsa's release-candidate copy and scratch jobs; none mine.
+- CPU notices #2052 (on), #2064 (off): Girsa's release-candidate copy and scratch jobs; none mine.
+- #2061 the architect: my eight jobs placed, condition 10 (the lander's closed list: land, pin, prune, drop, serve);
+  perms.md and ssh.md were its own, deleted.
+- #2067: Board #158 answered A (23:54), a USB security key. The steps given to the reviewer in my pane. ssh's
+  connection sharing is off for github.com (`ssh -G`), so a touch serves one push. girsa-operator told what will
+  change (#10380); the same added to Norm's notice, not left on the clipboard: it held the reviewer's own text.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
