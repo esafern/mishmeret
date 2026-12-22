@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V412.** 2026-12-22 - #2042, the builder: the plan of #151 A's piece at 8701a6c, READY ONCE REVISED (typed to the
+  builder, a copy to the operator); shell-forms-plan-2026-12-22.md. The case holds (50 of 88 pass main), parts 1 to 4
+  too. MEDIUM 1: part 5, which drops the old place, loses 20 git and 16 script forms main refuses; both readings of
+  the line kept lose none. MEDIUM 2: `${ cd <main>; }` before a newline. MEDIUM 3: `bash -euo pipefail <<EOF` and
+  four more. HIGH 1, main's own and live: a cd that fails, is never reached, or is not first in its body, before a git;
+  a piece of its own. My first advice, both places cd by cd, would have mixed them: found by running it.
+
 - **V411.** 2026-12-22 - our own pin move LANDED as checked: ca14a1c, `git patch-id --stable` 1b7fad1c as 74f721f's;
   main's mishmeret/, .claude/ and tests/ the same as at 74f721f. The main clone's two git hooks are the rehearsal's
   text but for the folder. The live hook, judged as this role: a push plain and in five spellings refused, `script f+=
