@@ -2,15 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O22, 2026-12-22 10:35 to 13:32; finished)
+## Now (O23, from 2026-12-22 16:28)
 
 Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
-THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's next) lands, our pin
-moves to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the
-open env gap, origin's do not. Its plan is NOT READY (#1826). Before the push: is its HIGH 3 (live, on main's notes;
-its when is Board #150, the reviewer's) closed? If not, ask the reviewer.
-Waits the reviewer: the finish-hook answer pasted to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
-Norm's old remote known-good tag, deleted once by them.
+THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's) lands, our pin moves
+to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the open
+gap, origin's do not. Its plan is READY ONCE REVISED (#1887). Before the push: are its HIGH 3, 4 and 5 (live, on
+main's notes; Board #150, the reviewer's) closed? If not, ask the reviewer.
+Waits the reviewer: the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt); Norm's old
+remote known-good tag, deleted once by them.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -73,6 +73,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    State: my brief's form (the docs' too since d844d35, #136 A). A message from it on failed reads is mine to
    mend. Girsa accepts "cpu-watch" (#1651); girsa-operator relays it to Girsa's roles.
 
-Disposable: O22's scratchpad, .../s/168900108252/scratchpad. Deleted: O21's. Kept: .night/operator-keep/.
+Disposable: O23's scratchpad, .../s/069806653302/scratchpad. Deleted: O22's. Kept: .night/operator-keep/.
 
 The session is ready to clear and exit.

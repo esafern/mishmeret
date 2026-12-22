@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
+
+- START: main 67 past origin/main 211d591 (not fetched); no code landing past 9261002 (pinned); the CPU watch's mode
+  off, no failed read.
+- #1887 (the verifier's copy): the env gap's plan at 627e2aa READY ONCE REVISED. Two more holes live at our pin, both
+  in the review on main (504070a): HIGH 4 (a line continuation in a shell's double-quoted string) and HIGH 5 (a cd in
+  a subshell). It asked the builder to put both on Board #150 beside HIGH 3; #149 A's push waits on that answer too.
+- CPU notices #1854, #1862, #1871, #1879 (on), #1858, #1866, #1875, #1883 (off): Girsa's runs and a macOS media job at
+  the top; none mine.
+- Still waiting on the reviewer, read at the start: port 22 open (#140 A); Norm's remote known-good tag there; no
+  finish hook in Norm's clone.
+
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
 - START: inbox 0; main 53 past origin/main 211d591 (not fetched); no code landing past 9261002 (pinned); the CPU
