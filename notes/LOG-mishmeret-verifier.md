@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V403.** 2026-12-22 - #1869, the builder: the env gap's plan revised at 627e2aa, READY ONCE REVISED (typed to the
+  builder, a plain copy to the operator); the second part of env-gap-plan-2026-12-22.md. HIGH 1 and 2 closed. MEDIUM
+  4-7, forms main refuses and new4 lets through: `$${` and `$$[`; a `name[` in a case arm or after `>&`; an array
+  holding an operator; a substitution's stand-in glued to the next word. 29 forms, each closed by a trial fix with
+  nothing lost (102 passed; 2,991 recorded commands the same). LOW 5-7. Main's own, live at 19c38a7: HIGH 4, a
+  continuation in `bash -c "..."`; HIGH 5, a subshell's cd moves the guard. Both for the reviewer on Board #150, asked
+  of the builder. Two misses of R56 filed, both stopped by the guard: a heredoc, a script's edit of this review.
+  Probes: .night/verifier-keep/c24/. #1829-#1867, the CPU watch, read.
+
 - **V402.** 2026-12-22 - #1813, the builder: the env gap's plan at e397e0d, NOT READY (#1825 typed, a plain copy to
   the operator); env-gap-plan-2026-12-22.md. HIGH 1: the longer PREFIX takes a `$(<push>)` in and finditer goes on
   past it, 34 forms main refuses let through by the prototype. HIGH 2, main's own, live at 19c38a7's hook: `git log

@@ -142,3 +142,93 @@ rule red with it out, rule 45 on both whole records as `each`, a builder and the
 
 New code against existing (R5): `_env_value` and `_env_words` reuse `_shell_words` and `_expand`; `_env_given`'s own
 split of a substitution is the second path beside `_substitutions`, which counts the parentheses (HIGH 1, cause 2).
+
+# The revision (627e2aa, the same day)
+
+notes/PLAN-ENV-GAP.md at 627e2aaf26dc966e83c912da0fad8186b9d730a3 (#1869); what changed read, once. The prototype is
+new4/, copied (role_guard.py's shasum d920af48, both sides); main's is 6453810's.
+
+Verdict: **READY ONCE REVISED** - MEDIUM 4-7, each a form main refuses and new4 lets through, LOW 5-7. No second
+read: the revision is read at the build's check. HIGH 4 and HIGH 5 are main's own, live, and not this plan's.
+
+What was asked is done: HIGH 1 and 2 are closed. My 306 leads: 282 run, 13 pass, each one the plan names; the 86: none
+that runs passes. Design 1 is the right shape: nothing is read past, whatever its nesting. What is left is in what it
+writes in a word's place. MEDIUM and not HIGH: no role would write these (`$${` and `$$[` are in 0 of the record's
+310,847 commands), and each fix is a line or a few, tried below.
+
+## MEDIUM 4: `$$` opens nothing (design 2)
+
+`echo $${; <push>; echo }` and `echo $$[; <push>; echo ]` run the push: bash reads `$$` first, its own id, and the
+brace is text. BRACES and OPAQUE take the second `$` with the brace, so all up to the `}` is one word. mask() counts
+the dollars before a quote for this very reason (its `$'` comment). Six forms.
+
+## MEDIUM 5: a `name[` that is no subscript (design 2's last sentence)
+
+ASSIGNED_AT takes any `|`, `&`, `(` or newline for a statement's start. A case arm's pattern has them (`case 'a[' in
+q|a[) <push>;; esac; echo ]=`; five forms, one of them after a newline), and so does a redirection (`echo x >&a[;
+<push>; echo ]=`, `>|a[`).
+
+## MEDIUM 6: an array's value that bash refuses (design 2)
+
+`X=(a | b`, a newline, `<push>`, a newline, `)`: an operator in an array is a syntax error; bash 3.2 drops that line
+and RUNS the next. Seven forms (`;`, `|`, `&`, `>`, a `(`). The likeliest of the four: one unquoted `&` or `|` in a
+list written over lines, and the commands under it go unread. An array is one word only when it holds no operator.
+
+## MEDIUM 7: the stand-in runs into the word after it (design 1)
+
+`` `true`git push origin main `` runs the push; main reads the backtick as a start and refuses it, live too. In
+new4 it is `$____git`, one word. Eight forms, for tmux and pkill as for git. The same with a third level of backticks:
+TICKED pairs the second level's opener with the third's, and the command between is glued to the stand-in.
+`$(true)git push` and `${Z}git push` pass main today as well; design 8 is where all of them belong.
+
+Seen if MEDIUM 4-7 are never fixed: a push, `--no-verify`, `tmux kill-server`, a reset of the main clone passes in a
+form refused today. Eight of the forms, each round 11 commands other rules refuse: main refuses 82 of the 88, new4 21.
+
+TRIED (R37), on a copy (fixit.py, fixit5.py): (4) `(?<!\$)(?:\$\$)*` before the opener; (5) no unpaired `)` inside, no
+`<` or `>` before the separator; (6) no operator inside; (7) a stand-in before a name of NAMES ends in a blank, and no
+TICKED where a third level stands. All 29 forms are refused; my two sets, the 82, and 121 commands on the other rules
+as a builder and the operator: nothing lost. tests/test_guard.py: 102 passed. The 2,991 recorded commands these forms
+can reach, as `each`: main, new4 and the trial decide alike. Random commands built round a push (wfuzz.py), run in bash
+when a guard lets one pass: new4 lost 8 of 20,215, the trial 0 of 10,707. The fuzzer never made MEDIUM 7's first form,
+so its 0 is no proof. A direction, not a design.
+
+## LOW
+
+- LOW 5, "one parse" is two again, in two places. `timeout -k 5 a=1 ` repeated: 18 times 6.26 s, 20 over 9 s, main
+  0.01 s at 30 (_FILE may hold a `=`, so `5` is the option's or the file). `a=1=1=1 ` before an `a[;]=`: 14 times 2.37
+  s, 24 over 8 (ASSIGNED_AT's `\S*=\S*`; `[^\s=]*=\S*` tried, 0.00). It fails closed. For the first, dropping design
+  9's `=` in a file's name and naming it in Limits costs less than it.
+- LOW 6, dashed()'s statements after the command (question 3): not read when the command ends in a backslash or in an
+  unclosed heredoc, and read in the wrong folder when a cd follows (`cd <main> && "$(git reset --hard; git
+  --exec-path)/git-log"; cd /tmp`). Main lets all three through. Read them where they stand, or name it.
+- LOW 7, what is left of MEDIUM 2: an assignment over two lines before a shell (`X="1<newline>2" bash <<'EOF'`), a pipe
+  that goes on over the line (`cat <<'EOF' | \<newline>bash`, `|<newline>...EOF<newline>bash`), `| (bash)`, `| { bash;
+  }`, `> >(bash)`, `bash 0<<'EOF'`. Main's too. Read, or named.
+
+## Main's own, live, not this plan's
+
+Through the live pin's hook (19c38a7), judged and not run, each exits 0.
+- HIGH 4: a line continuation inside a double-quoted string for a shell. `bash -c "true && \<newline> git push origin
+  main"`; the same for eval, trap, `<<<` and `sh -c`. SHELL_C's `\\.` has no re.S, so the string matches nothing and
+  none of it is read. This is ordinary shell, though the record holds none. re.S tried in memory: 8 forms refused; `bash
+  -lc` (the word reader's) still passes. Single quotes are read.
+- HIGH 5: a cd in a subshell or a substitution moves the guard, not the shell. `cd <main>; (cd /tmp); git reset
+  --hard`, `cd <main>; N=$(cd /tmp && ls | wc -l); git reset --hard`, `cd <main> && (cd /tmp && ls) && git commit -m
+  x` are each judged in /tmp. 170 recorded commands have a cd in parentheses and a git after it (a pattern's count, not
+  read one by one). `_levels` gives the spans a fix needs.
+- With HIGH 3 (Board #150): `bash -s a <<'EOF'`, `bash - <<'EOF'`, `bash /dev/stdin <<'EOF'`, `bash -s a <<<`.
+Their order is the reviewer's, for the builder to ask on #150, which is open. I would take HIGH 4's flag in this
+build, since rule 45 is run once for both, and HIGH 5 in #150's piece.
+
+## The three questions
+
+1. Yes: MEDIUM 4-7. _opaque is a hole wherever bash does not read the word as it does.
+2. None found but by MEDIUM 4-7: 121 commands on the other rules, as a builder and the operator.
+3. LOW 6. What it closes is right: 9 forms main lets through are refused.
+
+The measures: 102 passed on my copy of new4. Rule 45's files compared again: 43,575 all the same, and 93,519 with 1
+changed, HIGH 2's own form. The case's counts are its count files'. NOT checked: rule 45 on the first project's other
+173,753 commands, or as the operator; any shell but bash 3.2; the suite beyond test_guard.py.
+
+At the build, besides what the plan owes: each form of MEDIUM 4-7 a test. I run wfuzz.py, wprobe.py and wprobe2.py to
+wprobe5.py on it.
