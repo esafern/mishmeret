@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V395 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V396 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,8 +21,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. P and our pin to 19c38a7 LANDED as checked (V393-V394). Owed: the first project's hook at its pin move; #126 A
-   part 2; NOTE 3 the builder's.
+0. #1725 push-check-env NOT YET at 71a88f2 (V396, #1726): its round, once - re-run c21/probe.sh; HIGH 2 (the guard's
+   env gap, live) the builder's. At its landing: my ESCAPES row (R2 miss filed). Owed: Girsa's hook; #126 A part 2.
 0e. Board #143 A, the showcase's three ids: LANDED as checked, 0aa3915 (patch-id as 1ba6b32's, V395). Owed:
    docs/board.png's retake, the operator's (#1718); read when it lands.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
@@ -44,7 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V395 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main through V396 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -53,7 +53,7 @@ Done and on main through V395 (the log has each). The tab icon (V17-V23): done w
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c20/ (V360-V394: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c21/ (V360-V396: each
   check's cases, probes and drill results). The session's scratchpad is disposable.
 
 ## How to resume

@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V396.** 2026-12-22 - #1725, the builder: the push check's environment (Board #145 A), plan and build at
+  71a88f2, NOT YET (#1726 typed, copy #1727); push-check-env-2026-12-22.md. The case red on 28e0c39's hook; the gate
+  478; 20 mutations RED; rowcheck 1,125 rows, 6 moved; lane PASS. MEDIUM 1: the hook's `env`, `cat`, `printf` take a
+  function the push exports (bash 3.2 as /bin/sh): a builder's push and the operator's delete went through, refused at
+  28e0c39; `#!/bin/sh -p` tried, closes it. HIGH 2, live, role_guard.py since c9bd423 at least: `env 'A%=1' <cmd>` hides
+  <cmd> from every Bash rule (a push with --no-verify, main with -c core.hooksPath, rm -rf). LOW 3: the ref hook's text,
+  MEDIUM 1's class. NOTE 1: P's text with this code runs no check. My miss of R2 at #1711 filed (P's check's case).
+
 - **V395.** 2026-12-22 - The showcase's three ids LANDED as checked: 0aa3915 on 9b5bbe8, `git patch-id --stable`
   ac26d55e as 1ba6b32's. No ESCAPES.md row: the one id was my own NIT 1 (demo-showcase-2026-12-14.md). #1720, the
   operator's notice of our pin landed, read against V394 and done. Owed: docs/board.png's retake, the operator's.
