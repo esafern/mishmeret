@@ -49,15 +49,26 @@ printf '%s\\n' "$lines" | env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}
     MISHMERET_LANDING="${{MISHMERET_LANDING-}}" MISHMERET_HOOK_VERSION={version}{checkout} {python} -I "$s" prepared
 """
 # THE PUSH HOOK (notes/PLAN-PUSH-HOOK.md): git's pre-push, written by the same install, run by the same shim and
-# environment rules - git hands it the remote's name and URL, and a line per ref on its input, which Python reads
+# environment rules - git hands it the remote's name and URL, and a line per ref on its input, which Python reads.
+# THE CLEAN ROOM ENDS WHERE MISHMERET'S JUDGMENT ENDS (notes/PLAN-PUSH-CHECK-ENV.md, the reviewer's Board #145 A): on a
+# pass the judgment names the project's own check, if any, on its output; the shell runs it in the push's own
+# environment (a word set on the push's line, its PATH and HOME, git's variables), its words not captured, its exit
+# the hook's - a check can only add a refusal, so what a line sets for it opens nothing Mishmeret's rules refuse
 PUSH_MARKER = "'s push hook (notes/PLAN-PUSH-HOOK.md in Mishmeret)"
 PUSH_HOOK = """#!/bin/sh
 # {project}""" + PUSH_MARKER + """: who may push, and what a push may move.
+p=$PATH h=$HOME
 PATH={path}; HOME={home}; export PATH HOME
 s={shim}
 [ -f "$s" ] || {{ echo "refused by the push hook: $s is missing, so nothing is checked - the operator installs it again" >&2; exit 1; }}
-exec env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}}" \\
-    MISHMERET_ROLE="${{MISHMERET_ROLE-}}" CLAUDE_CODE_AGENT="${{CLAUDE_CODE_AGENT-}}"{checkout} {python} -I "$s" pre-push "$1" "$2"
+lines=$(cat)
+c=$(printf '%s\\n' "$lines" | env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}}" \\
+    MISHMERET_ROLE="${{MISHMERET_ROLE-}}" CLAUDE_CODE_AGENT="${{CLAUDE_CODE_AGENT-}}"{checkout} {python} -I "$s" pre-push "$1" "$2") || exit 1
+[ -n "$c" ] || exit 0
+{{ [ -z "$lines" ] || printf '%s\\n' "$lines"; }} | PATH="$p" HOME="$h" "$c" "$1" "$2"
+r=$?
+[ "$r" = 0 ] || echo "refused by the push hook: the project's own push check, $c (guard.push_check), refused the push (its words above)" >&2
+exit "$r"
 """
 # THE REVIEWER'S OWN WAY OUT (the guard never reads a `!` line). Whether a `!` line carries its pane's role was measured
 # both ways on 2026-12-21 (in mishmeret-builder's pane it did; in another, relayed by the operator's #1676, it did not),
@@ -154,8 +165,8 @@ def push_refusal(role, remote, url, lines, where):
     repository. The operator alone pushes, as the guard's [push] says; the operator's push never deletes a ref the
     remote has, moves a tag the remote has, or moves a ref but forward, and never goes to a retired remote. A FORCE IS
     INVISIBLE to the hook (the plan's prototype: `--force` and a plain push hand it the same line), so it is judged by
-    ancestry; a remote sha this clone lacks cannot be judged, and is refused. Then the project's own check, if its
-    config names one (`guard.push_check`): it can only add a refusal."""
+    ancestry; a remote sha this clone lacks cannot be judged, and is refused. The project's own check, after these, is
+    named by push_check() and run by the hook's shell (notes/PLAN-PUSH-CHECK-ENV.md)."""
     own = rg._git_dirs(where)
     if not own:
         return f"refused by the push hook: git could not name the repository at {where}, so nothing is checked"
@@ -188,18 +199,22 @@ def push_refusal(role, remote, url, lines, where):
                     else f"is at {theirs[:12]} there, which this clone does not have, so a force cannot be told from "
                          "a fast-forward - fetch, then push again")
         return f"refused by the push hook: the push of {ref} to {remote} {what}; {NO_VERIFY}"
-    check = rg.GUARD.get("push_check")
-    if check:
-        path = os.path.join(config.root(), check)
-        if not (os.path.isfile(path) and os.access(path, os.X_OK)):
-            return (f"refused by the push hook: the project's own push check, {path} (guard.push_check), is missing "
-                    "or not executable")
-        run = subprocess.run([path, remote, url], input="".join(" ".join(x) + "\n" for x in lines),
-                             capture_output=True, text=True)
-        if run.returncode:
-            said = (run.stderr + run.stdout).strip() or "no words"
-            return f"refused by the push hook: the project's own push check ({check}) refused it: {said}"
     return None
+
+
+def push_check(where):
+    """(why, path): the project's own push check (`guard.push_check`) for the guarded repository at `where`, as an
+    absolute path for the hook's shell to run, or a refusal when it is missing or not executable; (None, None) when the
+    repository is not guarded or its config names none."""
+    own = rg._git_dirs(where)
+    check = rg.GUARD.get("push_check")
+    if not (own and check and own[1] in rg.guarded_git_dirs()):
+        return None, None
+    path = os.path.join(config.root(), check)
+    if not (os.path.isfile(path) and os.access(path, os.X_OK)):
+        return (f"refused by the push hook: the project's own push check, {path} (guard.push_check), is missing or "
+                "not executable"), None
+    return None, path
 
 
 def symbolic_ref_seen():
@@ -277,6 +292,10 @@ def main(argv):
         if push:
             remote, url = (argv[2:4] + ["", ""])[:2]
             why = push_refusal(role, remote, url, [tuple(line.split(" ")) for line in text if line.strip()], where)
+            if not why:
+                why, check = push_check(where)
+                if check:
+                    print(check)                # the hook's shell runs it, in the push's own environment
         else:
             why = refusal(role, [tuple(line.split(" ", 2)) for line in text if line.count(" ") >= 2], where, landing)
     except Exception as e:

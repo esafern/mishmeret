@@ -515,13 +515,50 @@ def test_the_push_hook_refuses_a_retired_remote_by_name_and_url_and_runs_the_pro
                      'echo "placeholder: not this one" >&2\nexit 1\n')
         os.chmod(os.path.join(B, "check.sh"), 0o755)
         rc, _, _, out = _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/c1")
-        assert rc and "push check (check.sh) refused it: placeholder: not this one" in out, out
+        assert rc and "placeholder: not this one" in out and "check.sh (guard.push_check), refused the push" in out, out
         assert _pushed(env, "refs/heads/c1") is None
         (tmp_path / "yes").write_text("")
         rc, _, _, out = _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/c1")
         assert rc == 0 and _pushed(env, "refs/heads/c1"), out
         said = seen.read_text().splitlines()
         assert said[0] == f"pushto {os.path.join(L, 'push.git')}" and said[1].endswith(" refs/heads/c1 " + "0" * 40)
+    finally:
+        _put_back(env, saved)
+        if os.path.exists(os.path.join(B, "check.sh")):
+            os.remove(os.path.join(B, "check.sh"))
+
+
+def test_the_push_hook_runs_the_projects_check_in_the_pushs_own_environment_its_words_to_the_person(live, tmp_path):
+    """notes/PLAN-PUSH-CHECK-ENV.md (the architect's #1722, the reviewer's Board #145 A): Mishmeret's rules keep their
+    clean room; the project's own check runs after them in the push's own environment - a variable set on the push's
+    line, and its PATH and HOME - and its lines on stderr and stdout reach the push's output, on a pass and a refusal;
+    its exit status is the hook's, with one line naming it."""
+    env, L, B = live, live["L"], live["B"]
+    if not os.path.isdir(os.path.join(L, "push.git")):
+        _git(L, "init", "-q", "--bare", "push.git")
+        _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    saved = _with_guard(env, push_check="check.sh")
+    seen, home = tmp_path / "seen", tmp_path / "placeholder-home"
+    home.mkdir()
+    try:
+        with open(os.path.join(B, "check.sh"), "w", encoding="utf-8") as fh:
+            fh.write(f'#!/bin/sh\n{{ echo "word=${{PLACEHOLDER_PUSH_WORD-unset}}"; echo "path=$PATH"; '
+                     f'echo "home=$HOME"; echo "args=$*"; cat; }} > {seen}\n'
+                     '[ "$PLACEHOLDER_PUSH_WORD" = yes ] || { echo "placeholder: no word, refused" >&2; exit 3; }\n'
+                     'echo "placeholder: let through on the word" >&2\necho "placeholder: on stdout too"\n')
+        os.chmod(os.path.join(B, "check.sh"), 0o755)
+        line = f"PATH=$PATH:/opt/placeholder HOME={home} git push pushto main:refs/heads/c9"
+        rc, _, _, out = _run(env, "ex-operator", "B", "PLACEHOLDER_PUSH_WORD=no " + line)
+        assert rc and _pushed(env, "refs/heads/c9") is None, out
+        assert "placeholder: no word, refused" in out and "the project's own push check" in out \
+            and "check.sh" in out, out
+        rc, _, _, out = _run(env, "ex-operator", "B", "PLACEHOLDER_PUSH_WORD=yes " + line)
+        said = seen.read_text().splitlines()
+        assert rc == 0 and _pushed(env, "refs/heads/c9"), out
+        assert said[0] == "word=yes" and said[1].endswith(":/opt/placeholder") and said[2] == f"home={home}", said
+        assert said[3] == f"args=pushto {os.path.join(L, 'push.git')}", said
+        assert said[4].endswith(" refs/heads/c9 " + "0" * 40), said
+        assert "placeholder: let through on the word" in out and "placeholder: on stdout too" in out, out
     finally:
         _put_back(env, saved)
         if os.path.exists(os.path.join(B, "check.sh")):

@@ -221,7 +221,9 @@ the role in the command's own environment, so a command that sets another role (
 as that role; `--no-verify` in a form the guard does not read skips it, and git's `send-pack` or `http-push` run so
 most likely do too (inferred); a push from a fresh clone, or a shell's write that removes `.git/hooks/pre-push`,
 runs no hook of ours. A retired remote is known by its URL as git gives it, not another spelling of the same
-repository. A `!` line in a role's pane carried that role in one pane and none in another (measured), and a push
+repository. A project's own push check runs in the push's own environment, so a word set on the push's line reaches
+it, a forged one too: it can only add a refusal, so a forged word passes no push Mishmeret's rules refuse. A `!`
+line in a role's pane carried that role in one pane and none in another (measured), and a push
 from the reviewer's own terminal or an app reads as a session with no role; each refusal names a form that works in
 any of them, `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, and `--no-verify` for what the
 hook refuses even the operator. A script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced

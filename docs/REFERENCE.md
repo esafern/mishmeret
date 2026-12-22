@@ -102,7 +102,7 @@ has the Board or the sessions part.
 | `scripts` | `{"<path from the repository's root>": ["<role>", ...]}`: a script its roles alone run, no `..` in its path |
 | `tracked_writes` | `{"generated": ["<glob from the repository's top>", ...]}`: a tracked text file is changed by the file tools alone; the globs, the files a program writes (A tracked file is changed by the file tools, below) |
 | `retired_remotes` | Remotes never pushed to |
-| `push_check` | The project's own push check, a path from the main clone's top: run by the push hook after its own rules, it can only add a refusal (The push hook, below) |
+| `push_check` | The project's own push check, a path from the main clone's top: run by the push hook after its own rules, in the push's own environment, it can only add a refusal (The push hook, below) |
 | `checks` | The checks whose own exit status must decide a commit |
 | `homes`, `fallback_roots` | The project's corpus roots, with a fallback |
 | `precommit` | The pre-commit hook's own path |
@@ -478,9 +478,13 @@ push of the repository, from the main clone or a worktree, however the push was 
   `--force` never reaches the hook - a forced push and a plain one hand it the same line - so a move is judged by
   ancestry, the ref hook's own test; a remote sha the clone does not have cannot be judged, and is refused with
   "fetch, then push again";
-- then the project's own check, if `guard.push_check` names one: a path from the main clone's top, run with the hook's
-  two arguments and git's lines on its input. Missing, not executable or exiting non-zero, it refuses with its words.
-  It can only add a refusal.
+- then the project's own check, if `guard.push_check` names one: a path from the main clone's top. Missing or not
+  executable, the judgment refuses. Else, only once Mishmeret's rules have passed, the hook's shell runs it with the
+  hook's two arguments and git's lines on its input, in the push's own environment - a variable set on the push's line
+  (a project's word for the push), its PATH and HOME, git's variables - while Mishmeret's rules keep their clean room
+  (notes/PLAN-PUSH-CHECK-ENV.md, the reviewer's Board #145 A). Its words reach the person as it writes them, on a
+  pass too; its exit is the hook's, a non-zero one with a line naming it. It can only add a refusal, so what a line
+  sets for it opens nothing Mishmeret's rules refuse.
 The hook fails closed, as the ref hook does. A `!` line typed in a role's pane carried that role in one pane and none
 in another (both measured on 2026-12-21), so a refused push names a way out that works in any pane or the reviewer's
 own terminal, as the operator: `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, which keeps

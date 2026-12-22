@@ -6,12 +6,17 @@
  ["h6 a moved tag passes", "        elif ref.startswith(\"refs/tags/\"):", "        elif False:"],
  ["h7 a rewind passes", "            if rc == 0:", "            if rc in (0, 1):"],
  ["h8 a remote sha not here passes", "            if rc == 0:", "            if rc != 1:"],
- ["h9 the project's check missing passes", "        if not (os.path.isfile(path) and os.access(path, os.X_OK)):", "        if False:"],
- ["h10 the project's check refusing passes", "        if run.returncode:", "        if False:"],
+ ["h9 the project's check missing passes", "    if not (os.path.isfile(path) and os.access(path, os.X_OK)):", "    if False:"],
+ ["h10 the project's check refusing passes", "exit \"$r\"\n\"\"\"", "exit 0\n\"\"\""],
  ["h11 the install replaces another's pre-push", "    for path, (_, marker) in hooks.items():", "    for path, (_, marker) in list(hooks.items())[:1]:"],
  ["h12 the shim missing, the hook fails unsaid", "[ -f \"$s\" ] || {{ echo \"refused by the push hook: $s is missing", "[ -d / ] || {{ echo \"refused by the push hook: $s is missing"],
  ["h13 no pre-push installed", "os.path.join(dirs[1], \"hooks\", \"pre-push\"): (PUSH_HOOK, PUSH_MARKER)}", "os.path.join(dirs[1], \"hooks\", \"pre-push.off\"): (PUSH_HOOK, PUSH_MARKER)}"],
  ["h14 the hook's run not judged", "    push = argv[1:2] == [\"pre-push\"]", "    push = False"],
  ["h15 the way out sets one role name", "return f\"`! MISHMERET_ROLE={owner} CLAUDE_CODE_AGENT={owner} {verb}`\"", "return f\"`! MISHMERET_ROLE={owner} {verb}`\""],
- ["h16 the ref hook's no-role way out the pane again", "way = (f\"the reviewer's own, as {owner}: {as_owner(owner)}\" if", "way = (f\"run it in {owner}'s pane, as `! git ...`\" if"]
+ ["h16 the ref hook's no-role way out the pane again", "way = (f\"the reviewer's own, as {owner}: {as_owner(owner)}\" if", "way = (f\"run it in {owner}'s pane, as `! git ...`\" if"],
+ ["h17 the check run in the hook's clean room (#145 A)", "| PATH=\"$p\" HOME=\"$h\" \"$c\" \"$1\" \"$2\"", "| env -i PATH=\"$PATH\" HOME=\"$HOME\" \"$c\" \"$1\" \"$2\""],
+ ["h18 the check's words captured (#145 A)", "HOME=\"$h\" \"$c\" \"$1\" \"$2\"\n", "HOME=\"$h\" \"$c\" \"$1\" \"$2\" >/dev/null 2>&1\n"],
+ ["h19 the judgment's refusal does not stop the push (#145 A)", "pre-push \"$1\" \"$2\") || exit 1", "pre-push \"$1\" \"$2\") || :"],
+ ["h20 the check never named to the shell (#145 A)", "                    print(check)", "                    pass"],
+ ["h21 the refusal names no check (#145 A)", "[ \"$r\" = 0 ] || echo \"refused by the push hook: the project's own push check, $c", "[ \"$r\" = 0 ] || echo \"refused by the push hook: $r"]
 ]
