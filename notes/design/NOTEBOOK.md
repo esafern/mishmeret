@@ -207,6 +207,10 @@ At start read section 1 alone; the rest by section, on demand.
   where the word it reads from the push's own line never arrives and its line on a pass is dropped. The clean room
   is for the hook's own rules; a check that can only add a refusal runs as git ran the hook
   (push-check-env-2026-12-21.md).
+- A STATE IS SAID, NOT SENT. What should wake a role is a message (A WAKE IS A MESSAGE). A state that comes and goes
+  (the CPU's mode, a plan window) is read from its one file and said to a session at its next prompt or tool call,
+  once per change. As a message it is stale at the next change, costs a turn to mark done, and rings the sessions
+  that are doing nothing (cpu-watch-rings-2026-12-22.md).
 
 ## 2. Questions and answers
 
@@ -682,6 +686,9 @@ At start read section 1 alone; the rest by section, on demand.
   Girsa's check_push.py reads GIRSA_PUSH_WORD there (:111): under our hook every word-gated push is refused, its way
   out with it, leaving `--no-verify`. My condition 6's gap. Conditions 1-5: the hook's shell runs the check after
   the judgment, in the push's own environment, its words not captured; a red test; before Girsa names its check.
+- notes/design/cpu-watch-rings-2026-12-22.md - not asked; the CPU watch's mode changed 26 times in 33 hours, 90 rings,
+  285 model calls. The mode is said by the hook's line, as board.budget_notice is, once per change; no message to this
+  project's roles. Conditions 1-6. It changes #129 B and #132 B, so it goes to the reviewer.
 
 ## 3. The reviewer's decisions on its advice
 

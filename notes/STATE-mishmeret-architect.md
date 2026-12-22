@@ -25,8 +25,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #147, the builder's (the guard and `env` with an odd variable name; next, or after M2-1).
-- mishmeret-builder: part 2's plan conditions 1-5. The guard gaps (#130 A):
+- The reviewer: my question on the CPU watch's rings (cpu-watch-rings-2026-12-22.md, conditions 1-6; it changes #129
+  B and #132 B). It blocks no one.
+- mishmeret-builder: the env gap first (#147, A in its pane); part 2's plan conditions 1-5. The guard gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
@@ -43,8 +44,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Open, not the reviewer's
 
 - A candidate with a case, not proposed: two roles waiting on each other, read from the corners (#229).
-- A candidate with a case, not proposed: the CPU watch's mode flaps, and each change rings every running role (15
-  changes, 48 rings in 31 hours; A40). #129 B and #132 B are the reviewer's.
 - #424's second half: [wezterm-live] refuses every `bash agents.sh` form in a session, tmux projects too
   (term.sh:42 behind the shim; probed 12-21, #1617). Its case: 6 refusals since 12-07, commands not traced.
 - Offered: config refusing land.planned == land.verifier.

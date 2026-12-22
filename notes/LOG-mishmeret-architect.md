@@ -25,6 +25,11 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       Girsa's pin, the operator told (#1755, by the builder's state). The verifier's round went past my conditions: the
       hook's shell imported functions a push exports, closed by `#!/bin/sh -p` in both texts. My landing of this item
       waited on that hold (refused from 08:51, landed 7160a63 by 08:59). #1754 (low resource mode off) done.
+    * **[10:31]** Ten more notices since 09:20 (#1759 to #1795), each done. COUNTED again: 26 changes, 104 notices, 90
+      rings, 88 ring turns of 285 model calls; and the rings restart a pi role's idle clock, mine (last_work_end).
+      WRITTEN, not asked: notes/design/cpu-watch-rings-2026-12-22.md, conditions 1-6 - the mode said by the hook's
+      line, as board.budget_notice is, not sent. A standing view in the notebook. It changes #129 B and #132 B: to the
+      reviewer on the Board once this lands.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the
