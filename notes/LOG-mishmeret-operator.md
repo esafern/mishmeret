@@ -23,6 +23,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   inside its clone, so our own shim's rule for reads would pass there. The report's "copy the new shim" does not hold
   for Girsa: its shim has its own code (the retired variable names' refusal), so the rule is added to it, not copied
   over. M1-1 sits late in the builder's order (#131 A); moving it is the reviewer's word, asked in my pane.
+- #1938 (the verifier's copy): the env gap's build at 41c08b6 READY TO LAND, after the builder's two last rule 45 runs.
+  HIGH 4 is closed in it; HIGH 3 and 5 are the piece after it (Board #151 A, 17:25; #150 withdrawn), so live still at
+  #149 A's push. `git grep "bash '-c'" origin/main` finds none in notes/ or mishmeret/: the push would publish them.
+- ASKED on the Board: #152, the pin at the env fix and the push after #151's piece (A, recommended), both at the env
+  fix (B) or both after the piece (C); #153, M1-1 after #151's piece (A, recommended; my pane's question said right
+  after the env fix, before #151 A was read), right after the env fix (B) or left (C).
+- CPU notices #1913, #1921, #1930 (on), #1917, #1926, #1934 (off): macOS's photo jobs and backup, Girsa's runs; none
+  mine.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

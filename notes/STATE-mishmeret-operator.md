@@ -7,10 +7,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
 THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's) lands, our pin moves
 to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the open
-gap, origin's do not. Its plan is READY ONCE REVISED (#1887). Before the push: are its HIGH 3, 4 and 5 (live, on
-main's notes; Board #150, the reviewer's) closed? If not, ask the reviewer.
-Waits the reviewer: the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt); Norm's old
-remote known-good tag, deleted once by them.
+gap, origin's do not. Its build is READY TO LAND (#1938). HIGH 3 and 5 stay open till the piece after it (#151 A):
+Board #152 asks if the push waits for that piece; #153, when M1-1 (a shim with no pin refuses reads) is built.
+Waits the reviewer: #152, #153; the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
+Norm's old remote known-good tag.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -18,8 +18,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
-  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off - port 22 still open here,
-  12-22 12:49 (#141 A's flags are set).
+  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off - port 22 still open,
+  12-22 16:28.
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
@@ -44,11 +44,10 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
   our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's has it.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
-  19c38a7), #145 (LANDED 9261002) done; next the env gap (#147 A), the CPU mode in the time line
-  (#148 A), then M2-1 with M and F; O and R
-  (#122 A); the audit's Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the
-  #item-N links; #100 A's file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A);
-  the action journal; rule reach 4. Girsa told.
+  19c38a7), #145 (LANDED 9261002) done; next the env gap (#147 A), its HIGH 3 and 5 (#151 A), the CPU
+  mode in the time line (#148 A), then M2-1 with M and F; O and R (#122 A); the audit's Should
+  (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's file; the push
+  skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
