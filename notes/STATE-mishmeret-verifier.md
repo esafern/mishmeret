@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V404 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V405 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,10 +21,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. THE ENV GAP (Board #147 A): the build at 41c08b6 READY TO LAND (V404; env-gap-plan-2026-12-22.md, its third part).
+0. THE ENV GAP (Board #147 A): the build at c377c69 READY TO LAND (V405; env-gap-plan-2026-12-22.md, its last part).
    Owed by the builder first: rule 45 on the first project as a builder and the operator. When it lands: the patch-ids,
-   the ESCAPES.md rows (#1726 HIGH 2, HIGH 2, HIGH 4), LOW 8's row. Then the next piece (#151 A): HIGH 3, HIGH 5 and the
-   review's three shell-string forms.
+   the ESCAPES.md rows (#1726 HIGH 2, HIGH 2, HIGH 4). Then the next piece (#151 A): HIGH 3, HIGH 5 and the review's
+   three shell-string forms. A guard's check runs c24/xcrash.py too: faults, not only what is let through.
 0a. Then #148 A: the hook says the CPU watch's mode, no rings. #149 A: our pin moves once, after the env fix (the ref
    hook's `-p` installed then). Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
@@ -51,7 +51,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V404: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V405: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
 - This session's scratchpad eg/ is disposable once the env gap lands (kept above); the builder reads it (#1825).

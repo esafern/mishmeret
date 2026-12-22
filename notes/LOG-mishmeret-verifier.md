@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V405.** 2026-12-22 - #1947, the builder: one line after 41c08b6, at c377c69, READY TO LAND (typed to the builder, a
+  plain copy to the operator); the last part of env-gap-plan-2026-12-22.md. `env -u; ls` crashed the guard at 41c08b6,
+  which refuses on its own fault: harmless commands refused, no push let through. The builder's find, my miss (R16
+  filed). The gate 486; 6,804 such commands, nothing main refuses let through; cut and spliced recorded commands: 643
+  faults in 22,867 before, none in 58,609 after. LOW 8 closed. Still owed before it lands: rule 45 on the first project
+  as a builder and the operator. #1941-#1954, the CPU watch, read; the gate began while the mode was off.
+
 - **V404.** 2026-12-22 - #1924, the builder: the env gap's build at 41c08b6, READY TO LAND (typed to the builder, a
   plain copy to the operator); the third part of env-gap-plan-2026-12-22.md. The gate 485; 79 mutations and 12 moved
   rows RED; my sets and two fuzzers: nothing main refuses is let through. Rule 45's files compared; the last commit's

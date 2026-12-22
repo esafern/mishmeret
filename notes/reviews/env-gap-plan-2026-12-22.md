@@ -293,3 +293,32 @@ are the next piece, the reviewer's #151 A.
 Net code: 195 lines in and 48 out of role_guard.py, blanks and comments left out. R5: `_paired` and `_opaque` count
 brackets beside `_arith` and `_substitutions`; neither of those gives where a word ends or takes `{` and `[`, so
 nothing is built twice.
+
+# The fix after it (c377c69, the same day)
+
+c377c69e8b03832921853b6d26c69cefd145ada7, one line of role_guard.py on 41c08b6 (#1947), the builder's own find after my
+READY TO LAND.
+
+The fault: an option of env's that wants a word, at a statement's end (`env -u; ls`, `env -C`), raised IndexError in
+_env_given: _env_words counts the missing word. The hook refuses on its own fault, so at 41c08b6 it refused harmless
+commands that main lets through; no push got past it. The prototype I read at the plan's revision has it too.
+
+MY MISS (R16): I read _env_given and _env_words at both checks and did not follow the index past the words, and no
+command of my sets or my fuzzer ended a statement on an option that wants a word. Not an escape (R7): it never
+reached main.
+
+Verdict: **READY TO LAND**, rule 45's two runs still owed first, as above.
+
+Run on c377c69:
+- the gate on a clone: 486 passed (444.83 s);
+- the fix can change only a command that raised: the words read are exactly those up to the statement's end;
+- 6,804 commands with that option missing its word, a push or `ls` after it (xmissing.py): 41c08b6 raises on all of
+  them. main refuses 5,292, and so does the fix. main lets 1,512 through: 756 with `env 'A%=1' <push>`, the piece's own
+  case, refused by the fix, and 756 with `ls`, let through by both;
+- recorded commands cut and spliced (xcrash.py), faults main lacks: 643 in 22,867 at 41c08b6, none in 58,609;
+- rule 45's files so far, 1,148,080 rows: no fault, so b445348's code stands for this commit's on them;
+- rows a13 (LOW 8, closed), d9 and d9b: RED, each for its own reason;
+- a script's body on disk, which I had left open: the builder's 1,716 files, 0 read differently (its output and both
+  copies' code read, not run again).
+
+Net code: no line more; one changed.
