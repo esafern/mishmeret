@@ -88,6 +88,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder: the order (#151 A's piece, M1-1, #148 A, the fence, then the audit's Should). #2048 the architect: what
   closes the operator's acts, and the push key's steps exact and checked, for the reviewer. guard-measure's step 2
   reworded on operator-guard-measure-154.
+- #2050 the verifier: READY TO LAND at 4285e75, two notes. NOTE 2 taken (the fence keeps a thing "from that role").
+  LANDED 3c6cd8ce..eabde8d3, doc only, no pin; the branch deleted. NOTE 1, for the fence's piece: R1 of the shipped
+  mishmeret-review states the rule of 12-19 without the new lines.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
