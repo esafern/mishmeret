@@ -44,6 +44,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - CPU notices #1994, #2003 (on), #1990, #1998, #2007 (off): other sessions' scratch jobs, macOS's backup; none mine.
 - Board #152 answered A (20:58): our pin moves when the env fix lands; the push after #151 A's piece, with a second
   pin move to it. It replaces #149 A's "both once".
+- Board #153 answered A (20:59): M1-1 after #151 A's piece, before #148 A. #2012 the builder: the order, the case, what
+  the report asks, and three points for its plan (both missing cases; Girsa's shim differs; setup_project.py keeps an
+  existing shim, :427-429, and holds back the root's scripts while it differs, :331). #10183 girsa-operator: what will
+  come and the pin by hand until then (not tried on a cloud machine). Norm is told at the landing, by the clipboard.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
