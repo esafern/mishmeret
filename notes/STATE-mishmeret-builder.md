@@ -28,14 +28,17 @@
 
 ## In flight
 
+- The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`; the
+  prototype is the scratch eg/patch.py (on main 6453810). Its README edit takes #1801 (:96's caption gains
+  --showcase; reply with the commit).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. If #147 is A: the env gap (#1726 HIGH 2), through guard-measure; branch env-gap. Then (#1596,
-   #1599): M2-1 with M and F; O; R; then #131 A's
+0. The env gap (In flight). Then the CPU watch's mode said by the hook's line, no rings (#148 A; #1796's conditions
+   1-6; design/cpu-watch-rings-2026-12-22.md). Then (#1596, #1599): M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
    rule reach 4. Turn not set: #1203 setup's
@@ -52,15 +55,12 @@
 
 ## Waiting on the reviewer's own word
 
-- Board #147: when to build the guard's env gap (A next, before M2-1, recommended) - it blocks the next piece.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
   normalizer to `guard.foreign` (198 refused).
 
 ## The scratch
 
-- The scratchpad (12-22): KEPT pp/cmds-mishmeret.jsonl and pp/cmds-girsa.jsonl (the 12-20 extracts), for #147's
-  rule 45 (a fresh extract is better). DELETED: 12-20 and 12-21's cpuw, drill, gate, gc, m22, pp/r45, pp/mut,
-  pp/main, pp/proto(2) and the loose message files. Disposable: the rest of pp/ and sc/ (P's and 12-22's runs).
+- The scratchpad's eg/ (12-22) is the env gap's. The session before's pp/ and sc/ are disposable.
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
@@ -75,7 +75,8 @@
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1). link_skills.py: a crash leaves a `.tmp`.
-- setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`.
+- setup_project.py writes no finish parts (Norm's case: #1802). A project set up before the check wrapper has no
+  `.claude/check.py`.
 - land.py: a stop's signal during the release unmeasured. A `!` command bypasses the hook. A required config key
   cannot be added (M05); an optional one reaches a project only in its pin move.
 - pi 1.10.0 read no keepRecentTokens in a test. A second pi session overwrites its role's presence file
