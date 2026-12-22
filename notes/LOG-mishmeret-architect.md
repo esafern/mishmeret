@@ -13,6 +13,13 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       The plan the test names, notes/PLAN-PUSH-CHECK-ENV.md, was not in its tree yet; not read.
     * mishmeret-operator needs nothing new: #1723 (done) already holds Girsa's key until the fix lands.
       Recorded in the notebook's section 3.
+    * **[08:51]** Five notices from cpu-watch since 08:36 (#1732, #1736, #1742, #1746, #1750: on, off, on, off, on),
+      each done; nothing of mine ran. FOUND, not asked: the mode still flaps with #129 B's two readings for off.
+      COUNTED on board.jsonl, the messages from cpu-watch and the ring rows naming them, 2026-12-21 01:27 to 12-22
+      08:50: 15 changes, 60 notices, 48 rings, each for a notice alone and each a turn of its session (operator 13,
+      builder 13, verifier 15, this role 7). The seven finished spells of ON lasted 2, 2, 3, 4, 4, 13 and 17 minutes
+      (by the notices' minutes). Not counted: Girsa's Board, the turns' tokens, how many rings met a role about to
+      start a heavy job. No design written; a change to #132 B (ring, never start) is the reviewer's. Said in my pane.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the

@@ -43,6 +43,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Open, not the reviewer's
 
 - A candidate with a case, not proposed: two roles waiting on each other, read from the corners (#229).
+- A candidate with a case, not proposed: the CPU watch's mode flaps, and each change rings every running role (15
+  changes, 48 rings in 31 hours; A40). #129 B and #132 B are the reviewer's.
 - #424's second half: [wezterm-live] refuses every `bash agents.sh` form in a session, tmux projects too
   (term.sh:42 behind the shim; probed 12-21, #1617). Its case: 6 refusals since 12-07, commands not traced.
 - Offered: config refusing land.planned == land.verifier.
