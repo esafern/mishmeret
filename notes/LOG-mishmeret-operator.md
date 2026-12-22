@@ -61,7 +61,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Norm's finish hook is in (its state: norm-builder's close worked at 21:04:20); its old known-good tag is gone from
   its remote (`git ls-remote --tags`). Both off the reviewer's list.
 - OUR PIN MOVE 19c38a7 -> ca75b77 (#152 A): 74f721f on operator-own-pin-ca75b77 (~/work/mishmeret-operator-core); from
-  the new pin --tools, --check --pin-core and cpu_watch.py --check each rc 0; 66 passed. To the verifier.
+  the new pin --tools, --check --pin-core and cpu_watch.py --check each rc 0; 66 passed. To the verifier (#2019).
+- #2028 the verifier: READY TO LAND, no finding. LANDED 21cc67c7..ca14a1c3 (three gates, 486 passed each, about 8
+  minutes each on a busy CPU; main held 21:38 to 21:54). Pinned ca14a1c3b572d84a7ca77a851433947974e985ce. ref_hook.py
+  --install rc 0, both hooks `#!/bin/sh -p` (LOW 3 closed). The Board's server pid 80521 stopped, started again (pid
+  80411, page 200). The branch deleted. The roles told (#2037-#2039).
+- CPU notices #2021, #2030 (on), #2025, #2034 (off): other sessions' scratch jobs; the landing's gate ran through
+  #2030's.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

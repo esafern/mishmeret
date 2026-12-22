@@ -4,8 +4,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-The env fix LANDED ca75b77, pinned, Girsa told. OUR PIN MOVE to it (Board #152 A): 74f721f on operator-own-pin-ca75b77,
-with the verifier; then land, `ref_hook.py --install` (LOW 3, #1738), the Board restarted, the roles told.
+The env fix LANDED ca75b77, pinned, Girsa told. OUR PIN MOVE to it (Board #152 A) LANDED ca14a1c, pinned; both hooks
+installed again (LOW 3, #1738, closed), the Board restarted, the roles told.
 THE PUSH waits for #151 A's piece (its forms are in main's notes, not origin's); it goes when that lands, with a second
 pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
 M2-1, M and F HELD (the reviewer, my pane, 12-22 21:24) till they decide on the architect's design (#2016): the push
@@ -52,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (ca75b77), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (ca14a1c), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
