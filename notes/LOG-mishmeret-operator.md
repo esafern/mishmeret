@@ -31,6 +31,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   after the env fix, before #151 A was read), right after the env fix (B) or left (C).
 - CPU notices #1913, #1921, #1930 (on), #1917, #1926, #1934 (off): macOS's photo jobs and backup, Girsa's runs; none
   mine.
+- #1957, then #1988 (the verifier's copies): the env gap READY TO LAND at c377c69, then NOT YET at 5c2da70; neither
+  landed. The build lets through a push that main's guard refuses (HIGH 6 of the review, d022d0c); main and our pin
+  are not affected. One more round, a check and a replay, so #149 A's pin move and push move later. Board #152's text
+  still says "ready to land": its question stands, the reviewer told in my pane.
+- CPU notices #1940, #1949, #1959, #1967, #1975, #1984 (on), #1944, #1953, #1963, #1971, #1979 (off): Girsa's
+  landings and runs, other sessions' scratch jobs, macOS's backup and indexing; none mine.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
