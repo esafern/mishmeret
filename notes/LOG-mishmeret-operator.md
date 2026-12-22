@@ -37,6 +37,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   still says "ready to land": its question stands, the reviewer told in my pane.
 - CPU notices #1940, #1949, #1959, #1967, #1975, #1984 (on), #1944, #1953, #1963, #1971, #1979 (off): Girsa's
   landings and runs, other sessions' scratch jobs, macOS's backup and indexing; none mine.
+- #2011 (the verifier's copy): the env gap READY TO LAND at 572f15f, #1988's hole closed; it lands after one last
+  replay of the first project's commands. Live at any pin before #151 A's piece: HIGH 3, HIGH 5, four more forms of a
+  shell's string, and one form this build newly lets through (a log file named `f+=` after `script`), in that piece
+  too. One more reason for #152 A: the push after that piece.
+- CPU notices #1994, #2003 (on), #1990, #1998, #2007 (off): other sessions' scratch jobs, macOS's backup; none mine.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 Our pin is on P, both git hooks installed. #145 A LANDED 9261002, pinned, Girsa told.
 THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, the builder's) lands, our pin moves
 to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the open
-gap, origin's do not. Its build is NOT YET (#1988: a round more). HIGH 3 and 5 stay open till the next piece (#151 A):
+gap, origin's do not. Its build is READY TO LAND (#2011). HIGH 3 and 5 stay open till the next piece (#151 A):
 Board #152 asks if the push waits for that piece; #153, when M1-1 (a shim with no pin refuses reads) is built.
 Waits the reviewer: #152, #153; the finish-hook answer to Norm (.night/operator-keep/norm-finish-hook-answer.txt);
 Norm's old remote known-good tag.
