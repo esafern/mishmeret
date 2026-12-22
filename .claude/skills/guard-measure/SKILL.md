@@ -26,9 +26,10 @@ thought of; the record shows what sessions actually type.
    it. Otherwise it goes on the list. Where one gap has many spellings, close the class or protect the thing itself
    (the ref hook, the landing token), not one spelling at a time. The rule against theoretical work is about data -
    no code for a record that cannot occur - not gaps in the guard (the reviewer, 2026-12-19).
-   Once the push key or the fence round a role holds a thing (notes/design/protect-the-thing-2026-12-22.md), a new
-   spelling that reaches it goes on the list, not into the guard. Until each is in place, a gap that reaches a push or
-   main is still closed here, unless the reviewer leaves it to the fence (Board #154 A, #157 A).
+   Once the push key, or the fence round a role, keeps a thing from that role
+   (notes/design/protect-the-thing-2026-12-22.md), a new spelling by which it reaches the thing goes on the list, not
+   into the guard. Until each is in place, a gap that reaches a push or main is still closed here, unless the reviewer
+   leaves it to the fence (Board #154 A, #157 A).
 3. THE BUILD AND ITS TESTS: each form of the plan as a refused case, each let-through form as a fine one, in
    tests/test_guard.py, on placeholder paths.
 4. EACH RULE RED WITH IT TAKEN OUT: one `[name, old, new]` per rule in a JSON list, `old` the rule's own text, then
