@@ -41,6 +41,10 @@ A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
     * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
       an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
       suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.
+    * **[2026-12-23 01:58]** THE FINISH (/finish-and-exit). Inbox 0, no open item of mine, `board.py waiting-for` lists
+      no one. SENT 12-22: #2040, #2056, #2061 and #2067 to mishmeret-operator, #2062 to mishmeret-builder. FOUR misses in
+      all, each a row: the CPU, the API key, Touch ID, the `cd`. Two decisions of the reviewer: #154 A, #158 A. Port 22
+      still answers (#140 A). Left on disk, disposable: two folders of the fence trial's own small transcripts.
 
 A40. **[2026-12-22, on call: Board #145 answered]**
     * **[07:52]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "#145 answered"), in the

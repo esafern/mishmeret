@@ -4,10 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-22 23:55, under pi (A41): Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each
-  role's process is the builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests).
-  THE PUSH KEY is a USB security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the
-  operator beside them. Scratch deleted; scripts-2026-12-22.md has it. Nothing of mine is owed.
+- FINISHED 2026-12-23 01:58 (/finish-and-exit), under pi since 12-22 21:25 (A41). Board #154 A, both halves of
+  protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the builder's piece, conditions 1-10 (9, one
+  fence for every role; 10, the lander's requests). THE PUSH KEY is a USB security key (#158 A): the reviewer buys it
+  and runs push-key-steps-2026-12-22.md, the operator beside them. Inbox 0; nobody waits on me; nothing runs. Scratch
+  deleted, the scripts whole in scripts-2026-12-22.md; two scratch transcript folders (`*arch-2016-run*`) disposable.
 - The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
@@ -43,7 +44,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Remote Login off (#140 A): port 22 still answers (12-22 15:44). Both CLAUDE.md files are locked (`uchg`, #141 A);
+- Remote Login off (#140 A): port 22 still answers (12-23 01:58). Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 - The showcase greeting's locale.
@@ -60,8 +61,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and
   forged_verdict.sh's selection, and M1-2, not run again; Girsa's 150 push words not counted; that an
   older git ignores configured hooks (inferred).
-- Not verified, 12-21 (push-check-env): another git than 2.56.1; that Girsa has been told (#1723, the operator's);
-  Girsa's pushes per day (the cost of B).
+- Not verified, 12-21 (push-check-env): another git than 2.56.1; that Girsa has been told (#1723, the operator's).
+- Not verified, 12-22 (the fence): the whole suite again with the `ps` line; a `!` line in a fenced pane; WezTerm's
+  socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.
 
