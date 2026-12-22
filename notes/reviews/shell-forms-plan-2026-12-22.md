@@ -89,3 +89,56 @@ c25/): xcd.py, xw.py, xrand.py, q2.py for the cds, xsh.py, yfold.py, yrules.py, 
 refuses may pass, for git and for a script.
 
 Not run here: the plan's 109 tests, its crash fuzz, rule 45 again (its rows were read, not made again).
+
+# The build (2026-12-23)
+
+7dca2433b28fe81821d029178c83fb686ae975cd (shell-forms; mishmeret-builder's #2060), on main's code as at 78e7c29.
+
+Verdict: **READY TO LAND**, three LOW. It lands once rule 45 on the first project's record as its operator is in, with
+no refusal lost and no fault.
+
+## The findings of the plan, each in the build (R64)
+
+- MEDIUM 1: `_twice`, on each of the 11 rules check() runs that ask where a command stands; the twelfth, time_refusal,
+  asks no folder. What else calls `_dir_before` (tracked_write_refusal, write_targets, `_runs`) is reached through one
+  of the 11. The module's three caches take the text alone, so none hands the second reading the first one's answer.
+- MEDIUM 2: `_git_trees`, the place asked at the git in the second reading. MEDIUM 3: `_FED`. LOW 1, LOW 2, NOTE 1, NIT
+  1: in, as #2060 says. The cd that fails: README's Limits (Board #157 A).
+- The plan's parts 1 to 6 and its files: in the diff. Owed: rule 45 on the first project's record as its operator, the
+  builder's to send (after 02:00, for that project's release); it lands after it.
+
+## The findings, none of which holds it
+
+LOW 1. AN EMPTY VARIABLE, four neighbors of the form the build closed: `bash $X <<'EOF'` with a push in the body, `trap
+$X '<push>' EXIT`, `bash -c $X $Y '<push>'` and with three. All pass main too. The first is ordinary (`bash $OPTS
+<<EOF`). If never fixed: a push behind an empty variable passes. Close it at the next touch, or name it in Limits.
+
+LOW 2. `eval eval ... ls` doubles the time at each word: 12 deep 1.7 s, 16 deep 27 s, where main takes 0.01 s. Each
+level's string is found twice (shell_c asked 12,282 times at 10 deep, main 66). No one writes it, and past 12 s the
+guard refuses ([too-long]), so nothing passes by it.
+
+LOW 3. README's Limits do not name three kinds #2060 takes as named: a shell given `<(...)` (`bash <(echo '<push>')`,
+`bash < <(...)`), an eval or a `-c` of a command's output (`eval "$(echo '<push>')"`), and an option in a variable the
+command sets (`C=-c; bash $C '<push>'`). One sentence; as documents only, it may follow this verdict.
+
+NOTE 1. 300 lines of `(cd x && ls); git status` took 11.2 s here at 0% idle, main 8.4 s; the limit is 12 s of the clock.
+None is on the record. NOTE 2. Two new false refusals by my probes, neither on the record: `S=x.sh; bash $S -c
+'<push>'`, where the `-c` is the script's own, and `bash - a b <<'EOF'`, which runs the file `a`.
+
+## What was run, on a clone at 7dca243
+
+- The gate: 493 passed (408 s), rc 0. The lane check: the mutation manifest outside the lane, on Board #80 A's words.
+- The builder's 44 mutations: each RED, each by the form it is for. The five stored rows whose text moved, on
+  tests/test_guard.py: each RED by its own rule's test. The fold grid: 0 LOST of 9,660.
+- My forms (xcd.py, xw.py): of 96 that reset `<main>` main passes 20 and this 9, with a script 34 and 23; 0 LOST; every
+  form part 5 cures is refused. What still passes passes main too, and is README's. xsh.py: 0 LOST.
+- Random cds, four fresh seeds: 2,909 commands, 597 reach `<main>`, 0 LOST; main passes 70 of them, this 19.
+- The other rules' shapes: 0 LOST of 4,608. The nesting fuzz: 1 of 8,227 that runs, in 5.3, a command in a variable that
+  an eval runs, the plan's Not read. The crash fuzz: no fault in 35,964.
+- RULE 45. The builder's decision files counted here: Mishmeret's 27,479 in three roles, 0 changed; the first project's
+  157,701 as each, 10 newly refused, as its builder 8, none let through, 0 faults. Run here: the 2,059 of Mishmeret's
+  commands newer than that record, 0 changed; the 16,096 the pick left out, 0; 8,000 of the first project's 109,571 left
+  out, 0. So the pick misses nothing it was asked about.
+- Net code: role_guard.py 170 lines in, 17 out. R5: `_shell_given` uses `_segments` and `_shell_words`, `_shell_text` is
+  `_shell_string`'s own half shared. Asked: a `#` comment's reader and a shell's names, no second one; a list's
+  operators, STEP_SPLIT (:3568) names LIST_END's but for `)`, `{` and `}`, for a split with no levels (NIT 1: leave it).

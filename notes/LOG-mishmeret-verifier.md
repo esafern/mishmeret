@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V415.** 2026-12-23 - #2060, the builder: the build of #151 A's piece at 7dca243, READY TO LAND (typed to the
+  builder, a copy to the operator), after rule 45 on the first project's record as its operator, the builder's to send.
+  shell-forms-plan-2026-12-22.md, The build. The gate 493; 44 and 5 mutations RED; 0 lost in 2,909 random cds, 9,660
+  and 4,608 of the grids; rule 45's files counted, the commands the pick left out run: 0 changed. LOW 1: an empty
+  variable (`bash $X <<'EOF'`), main's too. LOW 2: `eval` in `eval` doubles the time. LOW 3: three kinds README does
+  not name. Paused twice for the first project's release (#2069, #2072). ESCAPES.md's rows, when it lands.
+
 - **V414.** 2026-12-22 - #2049, the operator: guard-measure's step 2, three lines at 4285e75, READY TO LAND (typed to
   the operator). Read beside #154 A's and #157 A's own text: the same, no more. On a clone: its two test files 19
   passed, the lane check PASS. NOTE 1: mishmeret-review's R1 (mishmeret/skills/mishmeret-review/SKILL.md:26-28) states

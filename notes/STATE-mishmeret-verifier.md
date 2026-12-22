@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V414 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V415 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,9 +21,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. #151 A's piece (branch shell-forms): its plan READY ONCE REVISED at 8701a6c (V412), the revision read at the build's
-   check; then c25/'s probes, c24/'s xcrash.py, rule 45. HIGH 1 of that review (a cd that fails, then a git) gets no
-   rule (#157 A): README names it in this piece, the fence's plan says what is done about the operator's acts.
+0. #151 A's piece (branch shell-forms): READY TO LAND at 7dca243 (V415), after the builder's rule 45 as the first
+   project's operator. When it lands: its patch-id, ESCAPES.md's rows (HIGH 3, HIGH 5, LOW 10, #1937's three), the
+   pin's check. The cd that fails gets no rule (#157 A): the fence's plan covers the operator's acts.
 0a. Then M1-1 (#153 A), #148 A (the hook says the CPU watch's mode), then the fence in place of M2-1, M, F, O and R
    (#154 A; its plan with mishmeret-review's R1, V414). The push after #151 A's piece alone (#152 A, #156 A).
    Owed: Girsa's hook; #126 A part 2.
