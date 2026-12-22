@@ -68,6 +68,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   80411, page 200). The branch deleted. The roles told (#2037-#2039).
 - CPU notices #2021, #2030 (on), #2025, #2034 (off): other sessions' scratch jobs; the landing's gate ran through
   #2030's.
+- #2040 the architect: the design landed (a170412), Board #154 asked, A (the push key and the fence) recommended. Its
+  3.6 pushes a day leave out Norm: by the same reflogs 33, 18 and Norm's 38 in 14 days, 6.4 a day; the architect and
+  the reviewer told. Two things for the reviewer: an API key printed into the architect's transcript, to be changed;
+  this Mac's Claude Code sign-in ends between 12-28 and 12-31.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

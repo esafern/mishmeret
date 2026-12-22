@@ -4,13 +4,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-The env fix LANDED ca75b77, pinned, Girsa told. OUR PIN MOVE to it (Board #152 A) LANDED ca14a1c, pinned; both hooks
-installed again (LOW 3, #1738, closed), the Board restarted, the roles told.
+The env fix LANDED ca75b77, OUR PIN MOVE to it ca14a1c (#152 A); both pinned, all told, hooks and Board done.
 THE PUSH waits for #151 A's piece (its forms are in main's notes, not origin's); it goes when that lands, with a second
 pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
-M2-1, M and F HELD (the reviewer, my pane, 12-22 21:24) till they decide on the architect's design (#2016): the push
-and the main clone kept from the roles by macOS.
-Waits the reviewer: Norm's notice pasted (.night/operator-keep/norm-env-fix-landed.txt).
+M2-1, M and F HELD (12-22 21:24) till Board #154 is answered (notes/design/protect-the-thing-2026-12-22.md: a push key,
+a fence). If A: the order to the builder, and guard-measure's step 2 reworded (mine).
+Waits the reviewer: #154; an API key to change (#2040); `claude auth login` before 12-28; Norm's notice pasted
+(.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
