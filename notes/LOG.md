@@ -393,6 +393,19 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       rest.
     * FOUND, main's, not fixed: a cd after `do` is not followed for a write, so `(cd <copy>); for ...; do cd <copy>; sed
       -i ...` is refused once the parenthesis is read right (one recorded command).
+    * SENT mishmeret-verifier #2042, the plan at 8701a6c. READY ONCE REVISED (#2043): dropping a child's cd lost what
+      main refuses, 20 of its 96 forms; also a cd in `${ }` before a newline, and five ordinary shells fed a heredoc.
+      REVISED: the whole line read twice, every cd followed and then a child's left out, refused when either is
+      (design 6), in `_twice` on each rule that asks a folder; `_FED` takes any option and an output redirection.
+    * LESSON: I chose the reading that is bash's rule over the one that keeps main's refusals. In a guard a new
+      reading is added beside the old one; it replaces it only once no form is lost.
+    * A MISS: a scratch probe typed as a heredoc, refused by the guard (filed).
+    * BUILT, the plan's section The build. FOUND by the GREEN rows' check: `bash $X -c '<push>'` and `bash -c $X
+      '<push>'` passed main; closed here.
+    * THE ORDER changed (#2047; Board #154 A, #156 A, #157 A): the fence replaces M2-1, M, F, O, R; the cd gap gets no
+      rule.
+    * Girsa/girsa-operator asked for a quiet machine for its release (#2055). ANSWERED: rule 45's stage on its record as
+      its builder ends about midnight; the last, as its operator, waits for 02:00 and takes two workers.
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

@@ -240,12 +240,19 @@ one as a library - its top level and the functions the command calls (`source li
 a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a prefix as bash moves the shell (`X=1
 cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a heredoc whose shell stands behind an
 assignment of two lines, in a group (`<<'EOF' | (bash)`, `| { bash; }`, `> >(bash)`), after a pipe that goes on over
-the line, or that names its descriptor (`bash 0<<'EOF'`); a script fed on stdin (`bash < push.sh`), one whose name
+the line, that names its descriptor (`bash 0<<'EOF'`, `bash /dev/fd/3`), that is read by a quoted or longer path
+(`bash '/dev/stdin'`, `bash /dev//stdin`), or that stands before the shell's name (`<<< '...' bash`); a script fed
+on stdin (`bash < push.sh`), one whose name
 does not end in `.sh`, one named by a variable the command does not set, one run by another interpreter or more than one
 level deep, one behind a shell's long option or an option's argument (`bash --noprofile push.sh`); a sourced
 script's function called by a quoted name or only from an eval's or a trap's string (`source lib.sh; "f"`); and a cd
 after a keyword before a script, a shell string, land.py or a write target, which is judged where the shell was - only
 git reads both places (`if true; then cd <main>; fi; bash reset.sh`; notes/PLAN-SCRIPT-AND-CD.md, Board #103).
+A cd in a shell of its own (`(cd /tmp)`, `$(cd /tmp)`, `cd /tmp | cat`, `cd /tmp &`) is read both ways, as moving the
+shell and as not, and refused when either is (notes/PLAN-SHELL-FORMS.md). Any other cd is read as if it ran and
+worked, so what follows is judged in its folder though the shell never moved: one that fails (`cd <main>; cd
+/tmp/none; git reset --hard`), one never reached (`false && cd /tmp`), and one not first in a body that a pipe or an
+`&` runs apart, or that does not run (`{ ls; cd /tmp; } | cat`, a function never called, `if false`).
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it close it. A model session a role starts runs

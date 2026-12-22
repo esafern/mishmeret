@@ -1124,5 +1124,13 @@
    "mishmeret/role_guard.py": ["tests/test_env_gap.py"]
   },
   "how": "recorded: notes/PLAN-ENV-GAP.md's run (-- tests/test_env_gap.py -q -x)"
+ },
+ {
+  "file": "notes/shell-forms/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_shell_forms.py"]
+  },
+  "how": "recorded: notes/PLAN-SHELL-FORMS.md's run (-- tests/test_shell_forms.py -q -x)"
  }
 ]

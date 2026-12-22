@@ -88,7 +88,7 @@ def ask(owner, request="a REQUEST"):
 WORD = r"""(?:"[^"]*"|'[^']*'|\$\([^()]*\)|`[^`]*`|\\.|[^\s"';&|()<>`])+"""
 # COMMAND POSITION (M07 item 1, notes/PLAN-GUARD-KEYWORDS.md): after a separator, and after any run of the shell's
 # keywords - `if true; then git push; fi`, `{ git push; }`, `! git push` had gone through every check built on it
-BASE_BOUNDARY = r"(?:[;&|(`]|\$\(|^)\s*"     # a separator before `^`: STARTS keeps the first that matches
+BASE_BOUNDARY = r"(?:[;&|(`]|\$\(|\$\{(?=\s)|^)\s*"     # a separator before `^`: STARTS keeps the first that matches
 KEYWORDS = ("if", "!", "then", "else", "elif", "do", "while", "until", "{", "coproc")
 KEYWORD = r"(?:(?:" + "|".join(KEYWORDS) + r")\s+)"
 # A CASE ARM (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 5): after `in`, `;;`, `;&` or `;;&`, a pattern - its words, `|`
@@ -118,7 +118,8 @@ REDIR_AT = re.compile(r"(?<![^\s;&|(])" + REDIR)
 # item 2: `"nohup" git push` had hidden the git), and SCRIPT's heads, `source` and `.` (notes/PLAN-SCRIPT-AND-CD.md;
 # mishmeret-architect's #1294 condition 3: `"builtin" cd`, `"source" push.sh`, `\source push.sh` had been let through).
 # A test holds it to WRAP_NAMES and SCRIPT's heads
-NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "bash", "sh", "zsh", "dash", "ksh", "env",
+SHELLS = ("bash", "sh", "zsh", "dash", "ksh")
+NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", *SHELLS, "eval", "trap", "env",
          "time", "command", "builtin", "exec", "nice", "sudo", "xargs",    # land.py and board.py: _calls reads them
          "doas", "nohup", "setsid", "stdbuf", "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic",
          "watch", "timeout", "gtimeout", "chrt", "flock", "script", "source", ".")
@@ -128,7 +129,8 @@ NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "
 # `-- COMMAND` whose script it lacks. Its names are given back by the mask, so a quoted script is read too
 RUNNERS = ("check.py",)
 RUN_NAMES = frozenset(NAMES + RUNNERS)      # read at run time: a later NAMES (the file tools' kinds) is another name's
-SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the patterns that read the original text
+# for the patterns that read the original text
+SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:""" + "|".join(SHELLS) + r""")["']?"""
 # what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the WRAPPERS - each
 # a program that runs the rest of its line as a command, with its options (an option's argument too), bare or by a path
 # (/usr/bin/nohup). `timeout 60 git push` is git's push: timeout, nohup, stdbuf and the rest had let it through every
@@ -180,6 +182,8 @@ _OWN = (r"(?:(?:" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r")?\s+" + _OWN
         + "|" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r"(?!\s+" + _EMPTY + "))")
 # a wrapper's path never starts as an assignment: `X=/bin/env` parses one way. env's lone `-` is its -i
 WRAP = (r"(?:(?!" + SET_NAME + r")(?:\S*/)?(?:(?:g?timeout|chrt|flock|script)" + _OWN
+        # script's log named as an assignment is, `script f+= git push`, where no option's argument is read before it
+        + r"|script(?:\s+-\w+)*\s+" + SET
         + r"|env" + _OPTS + r"(?:\s+-(?=\s)" + _OPTS + r")*"
         + r"|(?:" + "|".join(n for n in WRAP_NAMES if n != "env") + r")" + _OPTS
         + "|" + _RUN_PATHED + _RUN_REST + ")|" + _RUN_BARE + _RUN_REST + ")")
@@ -215,8 +219,14 @@ SHELL_C = re.compile(r"(?<![\w-])" + SHELL + r"\s+(?:-\w+\s+)*-c\s+(\"(?:[^\"\\]
 # <<EOF`, or `cat <<EOF | bash` - its body is commands, not words. Behind PREFIX, as every wrapper is read
 # (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's #1294 condition 2: `nohup bash <<'EOF'`, `cat <<'EOF' | nohup
 # bash` had been let through, and `builtin` in WRAP_NAMES alone would have split the two lists)
-STDIN_SHELL = re.compile(r"^\s*" + PREFIX + r"(?:" + SHELL + r"(?:\s+-\w+)*|(?:source|\.)\s+/dev/stdin)\s*$")
-PIPED_TO_SHELL = re.compile(r"\|\s*" + PREFIX + SHELL + r"(?:\s+-\w+)*\s*(?:$|[;&|)])")
+# A SHELL THAT READS ITS INPUT AS COMMANDS (notes/PLAN-SHELL-FORMS.md): its options, a redirection of its output among
+# them, then nothing, `-`, or the script's own words after -s or /dev/stdin; `bash x.sh` reads its input as x.sh does
+_PLAIN = r"[^\s;&|<>()]+"
+_OUT = r"\d*(?:&>>?|>>?&?|>\|)\s*" + _PLAIN
+_FED = (SHELL + r"(?:\s+(?:[-+]\w*[oO]\s+\w+|[-+]\w+|--(?:rcfile|init-file)\s+" + _PLAIN + r"|--[a-z][\w-]*|" + _OUT
+        + r"))*(?:\s+(?:--?(?=\s|$)|-\w*s\w*(?=\s)|/dev/(?:stdin|fd/0)(?!\S))(?:\s+(?:" + _OUT + "|" + _PLAIN + "))*)?")
+STDIN_SHELL = re.compile(r"^\s*" + PREFIX + r"(?:" + _FED + r"|(?:source|\.)\s+/dev/(?:stdin|fd/0))\s*$")
+PIPED_TO_SHELL = re.compile(r"\|&?\s*" + PREFIX + _FED + r"\s*(?:$|[;&|)])")
 
 
 def shell_arg(m):
@@ -240,7 +250,7 @@ def shell_c(command, masked):
     return ([m for m in SHELL_C.finditer(command) if masked[lead(m)] == command[lead(m)]]   # is given back blank
             + [_Sub(m.start(), s) for m in SHELL_HEAD.finditer(command) if masked[lead(m)] == command[lead(m)]
                for s in [_shell_string(m, command, masked)] if s is not None]
-            + list(_wrapped(command, masked)))
+            + list(_wrapped(command, masked)) + list(_shell_given(command, masked)))
 
 
 # A SHELL'S WORDS, READ AS ENV'S ARE (mishmeret-architect's #558 condition 12): SHELL_C reads `-c` after separate `-x`
@@ -251,17 +261,50 @@ SHELL_HEAD = re.compile(r"(?<![\w-])(?:" + SHELL + r"(?=\s+[-+]|\s*<<<)|trap(?=\
 
 
 def _shell_string(m, command, masked):
-    """The command string a SHELL_HEAD match runs, as one word the shell gives (R7), or None: the word after bash's
-    options when one holds `c` (`-o`, `+o`, `-O`, `+O` and --rcfile take an argument; `--` ends them), `<<<`'s word,
-    or trap's first."""
+    """The command string a SHELL_HEAD match runs, as one word the shell gives (R7), or None."""
     rest = QUOTED.sub(lambda q: q.group(0).replace("\n", " "), command[m.end():])     # the mask keeps a quote's newline
     e = next((x.start() for x in re.finditer(r"[;&|\n]", masked[m.end():])
               if x.group(0) != "\n" or rest[x.start()] == "\n"), len(rest)) + m.end()
-    words = _shell_words(command[m.end():e], masked[m.end():e])
-    if m.group(0) == "trap":
+    return _shell_text(m.group(0), _shell_words(command[m.end():e], masked[m.end():e]))
+
+
+COMMENT = re.compile(QUOTED.pattern + r"|(?<![^\s;&|()])#[^\n]*", re.S)
+
+
+def _shell_given(command, masked):
+    """What each statement gives a shell, eval or trap it runs, by the word reader (notes/PLAN-SHELL-FORMS.md), which
+    takes what the patterns above do not: a quoted option or name (`bash '-c' '...'`, `\\eval '...'`), a continuation
+    before the string, a substitution's end after it (`X="$(bash -lc '...')"`), and a comment holding a quote."""
+    bare = COMMENT.sub(lambda m: " " * len(m.group(0)) if m.group(0)[0] == "#" and not masked[m.start():m.end()].strip()
+                       else m.group(0), command)
+    for start, at, end, _, tx, jn in _segments(bare, masked):
+        i = at - start                          # tx and jn begin at the statement's start
+        i += len(jn[i:]) - len(jn[i:].lstrip())
+        i += re.match(PREFIX, jn[i:]).end()
+        while i > at - start and jn[i - 1] == " " and tx[i - 1] in "\"'\\":
+            i -= 1
+        said = _shell_words(tx[i:], jn[i:])
+        name = os.path.basename(said[0]) if said else ""
+        if name == "eval":
+            text = " ".join(said[2 if said[1:2] == ["--"] else 1:])
+        elif name == "trap" or name in SHELLS:
+            here = masked.find("<<<", start + i, end)       # the word reader drops a redirection
+            fed = _shell_words(bare[here + 3:end], masked[here + 3:end])[:1] if here >= 0 else []
+            text = _shell_text(name, said[1:] + ["<<<" + x for x in fed])
+        else:
+            continue
+        if text:
+            yield _Sub(start, text)
+
+
+def _shell_text(name, words):
+    """The command string among `words`, a shell's or trap's own, or None: the word after bash's options when one holds
+    `c` (`-o`, `+o`, `-O`, `+O` and --rcfile take an argument; `--` ends them), `<<<`'s word where the shell reads its
+    input, or trap's first."""
+    if name == "trap":
         words = words[1:] if words[:1] == ["--"] else words
         return words[0] if words else None
-    j, c = 0, False
+    j, c, s = 0, False, False
     while j < len(words):
         a = words[j]
         if a in ("--", "-"):
@@ -270,12 +313,18 @@ def _shell_string(m, command, masked):
         if a.startswith("--"):
             j += 2 if a in ("--rcfile", "--init-file") else 1
         elif len(a) > 1 and a[0] in "-+" and not a.startswith("<<<"):
-            c = c or (a[0] == "-" and "c" in a[1:])
+            c, s = c or (a[0] == "-" and "c" in a[1:]), s or (a[0] == "-" and "s" in a[1:])
             j += 2 if re.search(r"[oO]", a[1:]) else 1
+        elif not c and re.fullmatch(EXPANSION, a):      # it may be empty: `bash $X -c '...'`
+            j += 1
         else:
             break
+    if not c and (s or words[j:j + 1] in (["/dev/stdin"], ["/dev/fd/0"])):      # the words after are the script's own
+        j = next((k for k in range(j, len(words)) if words[k].startswith("<<<")), len(words))
     if j < len(words) and words[j].startswith("<<<"):
         return words[j][3:] or (words[j + 1] if j + 1 < len(words) else None)
+    if c and j < len(words) and re.fullmatch(EXPANSION, words[j]):      # `bash -c $X '...'`: either word may be it
+        return "\n".join(words[j:j + 2])
     return words[j] if c and j < len(words) else None
 
 
@@ -426,19 +475,40 @@ def _arith(text, i):
     return True
 
 
-def _substitutions(text, joined):
+# bash 5.3's `${ git push; }` and `${| git push; }`, a substitution run in the shell itself
+FUNSUB = re.compile(r"(?<!\$)\$\{[\s|]")
+FUNSUB_END = re.compile(r"[;&\n]\s*\}")
+
+
+def _substitutions(text, joined, groups=False):
     """Each command substitution the mask shows, as (where it opens, its body's start, its body's end, where it ends):
     a `$(` to its own `)`, counting the `(` inside and a `case` arm's `)` (#558 conditions 3, 7); or an unescaped
     backtick to the next. Each seen in the mask is the shell's: a quote's inside is blank there. `$((` closing on
     `))` is arithmetic, not a body. A process substitution, `<(...)` or `>(...)`, is one too: `git log <(git push)`.
-    An escaped backtick's body is `_levels`' to find."""
+    An escaped backtick's body is `_levels`' to find. `${ ...; }` is one, to its own `}`; and, with `groups`, each
+    `( )`."""
     out, opened, ticks, i = [], [], [], 0
     while i < len(joined):
         c = joined[i]
         if c in "$<>" and joined.startswith("(", i + 1) and not (c == "$" and joined.startswith("((", i + 1)
                                                                  and _arith(joined, i)):
-            opened.append([i, 0, 0])            # where it opens, its count of `(` inside, of `case` open inside
+            opened.append([i, 0, 0, None])      # where it opens, its count of `(` inside, of `case`, of `{` (a `${ `'s)
             i += 2
+            continue
+        if FUNSUB.match(joined, i):
+            opened.append([i, 0, 0, 0])
+            i += 2
+            continue
+        if opened and opened[-1][3] is not None and c in "{}":
+            opened[-1][3] += 1 if c == "{" else -1
+            if opened[-1][3] < 0:
+                o = opened.pop()[0]
+                out.append((o, o + 2, i, i + 1))
+            i += 1
+            continue
+        if groups and c == "(":
+            opened.append([i, 0, 0, None])
+            i += 1
             continue
         if opened and c == "(":
             opened[-1][1] += 1
@@ -1076,6 +1146,11 @@ def mask(text, runs=True):
                 quote = None
                 i += 1 if c == "`" else 2
                 continue
+            if quote in '"H' and FUNSUB.match(text, i) and FUNSUB_END.search(text, i):      # `echo "${ git push; }"`
+                subs.append(["}", 0, i, quote, 0])
+                quote = None
+                i += 2
+                continue
             if quote != "H" and c == quote[-1]:
                 quote = None
             elif c != "\n":
@@ -1087,6 +1162,10 @@ def mask(text, runs=True):
                 for k in range(start, i + 1):
                     if text[k] != "\n":
                         out[k] = " "
+        elif subs and subs[-1][0] == "}" and c in "{}":
+            subs[-1][1] += 1 if c == "{" else -1
+            if subs[-1][1] < 0:
+                quote = subs.pop()[3]
         elif subs and subs[-1][0] == ")" and c in "()":
             if c == "(":
                 subs[-1][1] += 1
@@ -1476,6 +1555,10 @@ def _places_before(text, masked, at, base, keyword_cds=True):
     read = lambda p: {c.start(1): c for s in seen for c in p.finditer(s) if _bare_time(text, masked, c)}.values()
     cds = sorted([(c, False) for c in read(CD)] + [(c, True) for c in read(KEYWORD_CD)] * keyword_cds,
                  key=lambda cd: cd[0].start(1))
+    spans = _substitutions(text, masked, groups=True) if cds else ()
+    apart = [x for x in cds if not _in_child(x[0], masked, spans, at)]
+    _READING["differs"] |= len(apart) < len(cds)
+    cds = apart if _READING["apart"] else cds
     states = [(base, None, ())]             # (a place, the place before it, pushd's stack)
     for c, maybe in cds:
         verb, path = c.group(1), c.group(2) and _expand(_word(text[c.start(2):c.end(2)]), text[:at])
@@ -1501,6 +1584,63 @@ def _dir_before(text, masked, at, base):
     return _places_before(text, masked, at, base, keyword_cds=False)[0]
 
 
+# A CD IN A SHELL OF ITS OWN MOVES NO ONE AFTER IT (notes/PLAN-SHELL-FORMS.md, HIGH 5): `cd <main>; N=$(cd /tmp && ls);
+# git reset --hard` had been judged in /tmp. THE WHOLE LINE IS READ TWICE, every cd followed and then these left out,
+# and refused when either reading is (mishmeret-verifier's #2043 MEDIUM 1): what is a shell of its own is not always
+# read right (`ls | { cd <main> && git reset --hard; }`, zsh's last part of a pipe), and the second reading takes no
+# refusal away. Not cd by cd: 20 relative `(cd x)` would give 2^20 places
+_READING = {"apart": None, "differs": False}      # None: outside a rule, every cd followed
+LIST_END = re.compile(r"\|\||&&|[;\n|)`]|(?<![<>])&(?!>)|(?<![\w$])\{(?=\s)|\}")
+
+
+def _twice(rule):
+    @functools.wraps(rule)
+    def read(*args, **kwargs):
+        if _READING["apart"] is not None:       # a rule within a rule, a `bash -c`'s: the reading it stands in
+            return rule(*args, **kwargs)
+        _READING.update(apart=False, differs=False)
+        try:
+            why = rule(*args, **kwargs)
+            if not why and _READING["differs"]:
+                _READING["apart"] = True
+                why = rule(*args, **kwargs)
+            return why
+        finally:
+            _READING["apart"] = None
+    return read
+
+
+def _list_ends(masked, at, spans):
+    """The operators after `at` at its own level: none inside a subshell, a substitution or a `{ }` it stands before."""
+    depth = 0
+    for x in LIST_END.finditer(masked, at):
+        if any(at <= o <= x.start() < e for o, _, _, e in spans):
+            continue
+        depth += {"{": 1, "}": -1}.get(x.group(0), 0)
+        if depth < 0:
+            return
+        if not depth and x.group(0) != "}":
+            yield x
+
+
+def _in_child(c, masked, spans, at):
+    """Whether the cd `c` runs in a shell of its own that `at` does not stand in: a subshell or a substitution (but
+    `${ ...; }`), a pipe's part, a list in the background."""
+    p = c.start(1)
+    if any(o <= p < e and not o <= at < e and masked[o:o + 2] != "${" for o, _, _, e in spans):
+        return True
+    if c.group(0).lstrip()[:1] == "|" and masked[c.start() - 1:c.start()] != "|":
+        end = next(_list_ends(masked, c.start() + 1, spans), None)
+        return bool(end) and end.start() <= at
+    ends = _list_ends(masked, c.end(), spans)
+    end = next(ends, None)
+    if end and end.group(0) == "|":
+        return True
+    while end and end.group(0) in ("&&", "||", "|"):
+        end = next(ends, None)
+    return bool(end) and end.group(0) == "&" and end.start() <= at
+
+
 def _git_trees(command, masked, m, cwd):
     """The trees a GIT match may use - each place it may run in, its work tree and its repository's (once, when they
     are the same). A command is a tree's when any of them is (girsa-architect on 46b378b: `--git-dir=<main>/.git
@@ -1513,7 +1653,9 @@ def _git_trees(command, masked, m, cwd):
     a, before = m.start(1), command[:m.start()]
     opts, lead = masked[a:m.end(1)], masked[m.start():a]
     said = lambda at, g: _expand(_word(command[at + g.start(1):at + g.end(1)]), before)
-    places = _places_before(command, masked, m.start(), cwd)
+    # the match begins at an assignment before git, whose `${ cd <main>; }` moves the shell: read before git's own words
+    _READING["differs"] |= bool(re.search(r"\b(?:cd|pushd|popd)\b", lead))
+    places = _places_before(command, masked, a if _READING["apart"] else m.start(), cwd)
     # a relative -C from where the cd went (girsa-verifier's MEDIUM on db7b0ff), and EVERY -C from where the one before
     # it left, as git takes them (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 3: `git -C /work -C book` had read /work)
     for c in re.finditer(r"(?<!\S)-C\s+(" + WORD + ")", opts):
@@ -1964,6 +2106,7 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
     return None
 
 
+@_twice
 def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, project_tree=is_project_tree,
             guarded=in_guarded_repo, inherited=()):
     """None to let `command` run as `role` from `cwd`, or the reason to refuse it. `inherited`: the config variables
@@ -2159,6 +2302,7 @@ def _home_as_tilde(path):
     return "~" + path[len(home):] if path == home or path.startswith(home + os.sep) else path
 
 
+@_twice
 def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join(p, ".git"))):
     """None, or the reason to refuse a recursive copy of a linked worktree."""
     masked = mask(command)
@@ -2336,6 +2480,7 @@ def in_guarded_or_foreign(path):
     return in_guarded_repo(path) or bool(foreign_tree(path))
 
 
+@_twice
 def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracked, listed=None):
     """None, or the reason to refuse an in-place edit of a file git tracks in a guarded tree: an in-place editor's (sed,
     perl or ruby -i) or an interpreter's inline write (notes/PLAN-A12-GAPS.md item 3) - write_targets' EDITS; and,
@@ -2804,6 +2949,7 @@ def _said(prog):
     return prog if prog == A_REDIRECT else f"`{prog}`"
 
 
+@_twice
 def handover_refusal(command, cwd, folders=None):
     """None, or the reason to refuse a command that changes a file or a folder in a hand-over folder."""
     folders = HANDOVER if folders is None else folders
@@ -2851,6 +2997,7 @@ def _pin_place(path, folders):
     return None, None
 
 
+@_twice
 def pin_command_refusal(command, cwd, role=None):
     """None, or the reason to refuse a command that writes into a pin, or removes or moves one, `.pins`, or a folder
     holding it (the comment above)."""
@@ -2996,6 +3143,7 @@ def _glob_names(path, pattern):
     return at(0, 0)
 
 
+@_twice
 def sensitive_refusal(command, cwd, role=None, listed=None):
     """None, or the reason to refuse a command that names a sensitive path, reads a folder holding one, or asks
     `claude mcp` for a server's headers."""
@@ -3140,6 +3288,7 @@ def listed_script(path, scripts=None):
     return None
 
 
+@_twice
 def script_refusal(command, cwd, role=None, scripts=None):
     """None, or the reason to refuse `role` a script `guard.scripts` gives to other roles."""
     scripts = SCRIPTS if scripts is None else scripts
@@ -3339,6 +3488,7 @@ def _as_run(body, m, command):
     return _called("", [body], runs=command) if body and m.group(4) else body
 
 
+@_twice
 def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False):
     """None to let `command` run, or the reason to refuse it: it would stop the live tmux server or the roles' session,
     or close WezTerm's live panes (the comment above). `own_env`, `own_wez`: the command runs in an environment already
@@ -3522,6 +3672,7 @@ def _split_pipes(command, masked):
     return pipes, raws, starts
 
 
+@_twice
 def check_status_refusal(command, cwd, read=_read, depth=0):
     """None to let `command` run, or the reason to refuse it: a check in it whose failure cannot stop a commit, merge,
     push or tag after it (the comment above)."""
@@ -3616,6 +3767,7 @@ def _script_in(stmt):
     return words[0] if words[0].endswith(".sh") else None
 
 
+@_twice
 def piped_check_refusal(command, cwd, read=_read, depth=0):
     """None to let `command` run, or the reason to refuse it: a check or a script whose status a pipe hides."""
     masked = mask(command, runs=False)          # a pipe inside "$(...)" is its own, not the check's
@@ -4165,6 +4317,7 @@ HEREDOC_WRITERS = ("cat", "tee")
 PREFIX_AT = re.compile(PREFIX)
 
 
+@_twice
 def heredoc_write_refusal(command, cwd):
     """None, or the reason to refuse `command`: cat or tee copies a heredoc's or here-string's text into a file."""
     if "<<" not in command:

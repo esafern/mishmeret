@@ -12,7 +12,7 @@
   ["s11 the mask keeps a quoted source", "\"script\", \"source\", \".\")", "\"script\")"],
   ["s12 builtin no wrapper", "WRAP_NAMES = (\"env\", \"time\", \"command\", \"builtin\", ", "WRAP_NAMES = (\"env\", \"time\", \"command\", "],
   ["s13 STDIN_SHELL without PREFIX", "STDIN_SHELL = re.compile(r\"^\\s*\" + PREFIX + r\"(?:\"", "STDIN_SHELL = re.compile(r\"^\\s*\" + r\"(?:\""],
-  ["s14 PIPED_TO_SHELL without PREFIX", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + PREFIX + SHELL", "PIPED_TO_SHELL = re.compile(r\"\\|\\s*\" + SHELL"],
+  ["s14 PIPED_TO_SHELL without PREFIX", "PIPED_TO_SHELL = re.compile(r\"\\|&?\\s*\" + PREFIX + _FED", "PIPED_TO_SHELL = re.compile(r\"\\|&?\\s*\" + _FED"],
   ["s15 SOURCE without PREFIX", "SOURCE = re.compile(BOUNDARY + PREFIX + r\"(?:source|\\.)\\s+\", re.M)", "SOURCE = re.compile(BOUNDARY + r\"(?:source|\\.)\\s+\", re.M)"],
   ["s16 the tmux prefix past its newline", "    head, prefix = _prefix_line(prefix)\n    before += head\n", ""],
   ["s19 a continued line read as two", "    cut = [m.end() for m in re.finditer(r\"(?<!\\\\)\\n\", prefix)]", "    cut = [m.end() for m in re.finditer(r\"\\n\", prefix)]"],
