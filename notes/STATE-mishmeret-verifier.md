@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V401 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V402 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,12 +21,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. push-check-env LANDED as checked, ESCAPES rows in (V398). Next, Board #147 A: HIGH 2 (the guard's env gap,
-   live) built before M2-1 - checked here, rule 45 with it. Then #148 A: the hook says the CPU watch's mode, no rings.
-   #149 A: our pin moves once, after the env fix (the ref hook's `-p` installed then). Owed: Girsa's hook; #126 A
-   part 2.
-0e. Board #143 A, the showcase's three ids: LANDED as checked, 0aa3915 (V395); the picture's retake
-   read (V400). With the builder: NIT 1, README.md:96's caption lacks `--showcase` (#1801).
+0. THE ENV GAP (Board #147 A, before M2-1): the plan at e397e0d NOT READY (V402, #1825; env-gap-plan-2026-12-22.md).
+   Its revision comes back once: read what changed, run c23/'s probes on its prototype (v1.json, v2.json, vswallow.py,
+   vshc.py). Then the build's check, rule 45 with it; the ESCAPES.md rows when it lands (HIGH 2, HIGH 3 are live).
+   HIGH 3's order is the reviewer's, asked by the builder.
+0a. Then #148 A: the hook says the CPU watch's mode, no rings. #149 A: our pin moves once, after the env fix (the ref
+   hook's `-p` installed then). Owed: Girsa's hook; #126 A part 2.
+0e. With the builder: NIT 1 (V400), README.md:96's caption lacks `--showcase` (#1801).
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -42,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
    at 9896dd8, 70 rows apart in older files (V335).
-Done and on main through V399 (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
+Done and on main (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -51,10 +52,10 @@ Done and on main through V399 (the log has each). The tab icon (V17-V23): done w
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c22/ (V360-V398: each
-  check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe).
-- Deleted at the 12-22 finish (V399): the scratchpad's earlier-day folders and source copies; its c21/, c22/ are
-  disposable (kept above). The next session's scratchpad is new.
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c23/ (V360-V402: each
+  check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
+  c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
+- This session's scratchpad eg/ is disposable once the env gap lands (kept above); the builder reads it (#1825).
 
 ## How to resume
 

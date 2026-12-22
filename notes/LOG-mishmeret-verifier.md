@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V402.** 2026-12-22 - #1813, the builder: the env gap's plan at e397e0d, NOT READY (#1825 typed, a plain copy to
+  the operator); env-gap-plan-2026-12-22.md. HIGH 1: the longer PREFIX takes a `$(<push>)` in and finditer goes on
+  past it, 34 forms main refuses let through by the prototype. HIGH 2, main's own, live at 19c38a7's hook: `git log
+  "$(git push origin main)"`, the same cause. HIGH 3, live, another: `bash '-c' '<push>'`, `\eval '<push>'`. MEDIUM
+  1-3: env inside a `$( )`, a shell's heredoc behind env's words, `X=$((1+2))` and its kin. My sweeps: 306 leads (282
+  run; main lets 237 through, new3 66) and 86 with a push inside a word (81 run; 8, 42). A fix direction tried in
+  memory closed the 42. Rule 45's files compared: 81,196 judged by both, 1 changed, the live tree's. My first timing
+  probe had no limit on a unit exponential on main and ran 10 minutes on one core before I stopped it. Probes:
+  .night/verifier-keep/c23/. #1806-#1822, the CPU watch, read.
+
 - **V401.** 2026-12-22 - #1799, the architect: the reviewer has no concern about the plan's budget (read on the
   Board's record, Q&A #9). V400's reason to hold NIT 1 was a session's cost, so it is sent, #1801 to the builder.
   Read on the Board, each answered in its role's pane: #147 A (the env gap next, before M2-1), #148 A (the hook says
