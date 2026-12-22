@@ -44,6 +44,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   page): a fresh `demo.py --showcase` on main 0aa3915, shot at once by the .venv's playwright chromium, 1400x900,
   dark as the old image; corners "reported just now"; the ids apart (pinned b68e61c, build d114cf1). My first run
   ended at 00:56 when its one-hour stdin hold (`sleep 3600 |`) ran out, an EOFError in demo.py's input(), not a fault.
+- #1727 (#145's build NOT YET; HIGH 2, the guard not reading past `env 'A%=1'`, live on main, now Board #147, the
+  reviewer's), #1738 (READY TO LAND): read. CPU notices #1730, #1734, #1740, #1744, #1748, #1752: none mine.
+- #1755 the builder LANDED #145 A 2c5fbaf..9261002 (the push check in the push's own environment; both hook texts
+  `#!/bin/sh -p`): pinned 9261002.... Girsa told (#9075: its four steps before naming check_push.py); Norm's
+  notice on the reviewer's clipboard. Our installed hooks keep the old text (LOW 3) until our pin moves past it.
 
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 
