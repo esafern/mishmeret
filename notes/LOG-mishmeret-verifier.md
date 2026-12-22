@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V410.** 2026-12-22 - #2019, the operator: our own pin move 19c38a7 -> ca75b77 at 74f721f (Board #152 A), READY TO
+  LAND, no finding (typed to the operator); own-pin-ca75b77-2026-12-22.md. The gate, the lane check, three landings on a
+  rehearsal clone (R50), the new pin's tools, the live hooks as each role, rule 45 on the 1,537 commands newer than the
+  record: 0 changed. Two of my probe's own slips, read and set right: two config folders on rule 45's two sides (five
+  refusals with another path in their words), and an old script's count of holds from a file that no longer keeps them.
+
 - **V409.** 2026-12-22 - the env gap landed, dbc0efd..ca75b77 (read on main; #2018 the builder's word on NIT 1's
   caption, closed), as checked: role_guard.py, its tests, both rows' files, README and the drill's manifest the same
   blobs as at 572f15f, the five commits' patch-ids equal. The run as the operator: the three known rows, 0 faults.

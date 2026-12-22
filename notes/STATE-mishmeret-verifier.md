@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V409 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V410 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -25,7 +25,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    comes first): HIGH 3, HIGH 5, LOW 10, the env gap review's three shell-string forms, `${ <push>; }`. On its build:
    c24/'s xfold.py, xnest.py, xrules.py, xcrash.py, in bash 3.2 and 5.3.
 0a. Then M1-1 (#153 A), then #148 A: the hook says the CPU watch's mode, no rings. M2-1, M, F held (#2015). #152 A: our
-   pin moves now (the ref hook's `-p` installed then), the push after #151 A's piece. Owed: Girsa's hook; #126 A part 2.
+   pin moves to ca75b77 at 74f721f, READY TO LAND (V410), then the hooks' install; the push after #151 A's piece.
+   Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
