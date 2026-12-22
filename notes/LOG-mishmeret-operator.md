@@ -102,6 +102,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2067: Board #158 answered A (23:54), a USB security key. The steps given to the reviewer in my pane. ssh's
   connection sharing is off for github.com (`ssh -G`), so a touch serves one push. girsa-operator told what will
   change (#10380); the same added to Norm's notice, not left on the clipboard: it held the reviewer's own text.
+- #2068 girsa-operator: nothing of Girsa's tracked files writes to GitHub but by git push (its second book's repository
+  not searched); it asks for the day the key starts and the token's last day.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

@@ -9,7 +9,7 @@ M1-1 (a shim with no pin refuses reads): at its landing Girsa and Norm are told 
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
-at 6 an approved push, twice; then my word before each push.
+at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Waits the reviewer: the USB key; an API key to change (#2040); `claude auth login` before 12-28; Norm's notice
 (.night/operator-keep/norm-env-fix-landed.txt).
 
