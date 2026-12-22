@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V400.** 2026-12-22 - docs/board.png's retake (ddb6582, the operator's; Board #143 A) read by eye: 1400x900
+  (`sips`), the verifier's build d114cf1 and the operator's main b68e61c apart, as asked; the third id, the builder's
+  head, is in a message the frame does not show. NIT 1, README.md:96, the builder's lane: the caption gives the
+  picture's command as `python3 mishmeret/demo.py`; the picture is `--showcase`'s (four roles, three questions -
+  demo.py:123 gives two roles without it), so since c2ce7a5 (12-17) a reader who runs the caption's command does not
+  get this Board. Read in the code, not run. Fix: add `--showcase` to the caption. Not sent: it goes to the builder
+  with the next verdict, no session started for a NIT.
+
 - **V399.** 2026-12-22 - The finish ("finish and restart", the reviewer, 10:25). The session's requests: the brief
   read; "explain" and "yes" (Board #140-#143, V390); the finish - each done. My misses filed since 12-21 22:00
   (`board.py misses`): R37 at #1677 (V391), R2 at #1711 (V396), and none-rule, the width check batched with
