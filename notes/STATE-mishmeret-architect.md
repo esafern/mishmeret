@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-22 23:38, under pi (A41): Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each
-  role's process is the builder's piece, conditions 1-9 (9, one fence for every role, answers #157 A). THE PUSH KEY
-  waits on Board #158: this Mac has no fingerprint set up, so which key asks. Its steps, the reviewer's, are
+- 2026-12-22 23:42, under pi (A41): Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each
+  role's process is the builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests).
+  THE PUSH KEY waits on Board #158: this Mac has no fingerprint set up, so which key asks. Its steps, the reviewer's, are
   push-key-steps-2026-12-22.md (keys K and T); C needs steps written. Scratch deleted; scripts-2026-12-22.md has it.
 - The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
@@ -70,7 +70,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the fence's plan against protect-the-thing's 1-9; #148's plan against cpu-watch-rings' 1-6;
+2. When asked: the fence's plan against protect-the-thing's 1-10; #148's plan against cpu-watch-rings' 1-6;
    part 2's plan against push-word's 1-5;
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).

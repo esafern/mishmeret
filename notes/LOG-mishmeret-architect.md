@@ -31,6 +31,10 @@ A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
       MISS, a row: I put it to the reviewer unchecked. Asked again as Board #158 (A a USB security key, recommended; B
       Touch ID set up, the lid open; C a window to click; D the push as today). Apple's ssh has no USB key support
       (tried); gh answers for the ssh:// address Girsa's check will be handed (tried); no launchd job reads GitHub.
+    * **[23:41]** #2059 (mishmeret-operator, 23:40:48): condition 9 fits; eight jobs of its own the fence closes. PLACED
+      each, condition 10: the outside hand takes a closed list of requests (land, pin, prune, drop, serve), each harmless
+      whoever asks; the hooks' install by the lander, not the reviewer's line; pbcopy tried inside the fence, it works. A
+      MISS, a row: two downloads of mine in the main clone since 23:34, by a `cd` to a folder not made; deleted.
     * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
       an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
       suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.

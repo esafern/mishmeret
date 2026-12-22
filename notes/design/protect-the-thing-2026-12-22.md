@@ -130,7 +130,9 @@ and a merge pass; each of those is refused. `git reset --hard` in main passes: t
 still bound it, as today. `.claude/mishmeret.json` stays open to it, for the pin; a change shows in git.
 
 Two of its jobs leave the session: `agents.sh` (it drives tmux) and the hooks' install. The Board's server and the watch
-already start roles from outside; the install becomes the reviewer's line at a pin move that changes the hook.
+already start roles from outside; the install is the lander's (condition 10).
+
+(This operator's fence is replaced by condition 9, one fence for every role.)
 
 ### What breaks, or changes
 
@@ -254,4 +256,40 @@ ONE MORE WAY OUT for condition 2's list: this Mac has colima and Docker's client
 folder would write from outside the fence. No socket of it was there tonight, so it was not tried. The fence closes
 colima's folder and its sockets to the roles.
 
-WHAT STILL WAITS FOR THE FENCE: #157's gap stays open until then, for every role.
+WHAT STILL WAITS FOR THE FENCE: #157's gap stays open until then, for every role. A case of it that is not git, mine,
+the same night: a `cd` to a scratch folder not yet made, and the two downloads after it landed in the main clone (found
+by mishmeret-operator, #2059; deleted). The fence refuses that write; the guard does not read it.
+
+## Since: the operator's work, placed (#2059, 23:40:48)
+
+The operator says condition 9 fits, with a landing in one call, and lists what it does today that the fence closes.
+
+10. THE OUTSIDE HAND TAKES A CLOSED LIST OF REQUESTS, never a command. The lander is that hand. Each request has a name,
+    its own check, and a line in the record of who asked and what was done; an unknown one is refused. It runs only code
+    of the pin the main clone names. The list, to begin with:
+    - `land`: a branch at a sha (condition 3), and the new head pinned after it.
+    - `pin`: a sha that is on main, for a head passed over.
+    - `prune`: no argument. It removes the pins that no project's config names and that no process runs from, and git's
+      records of worktrees that are gone.
+    - `drop`: a branch that is on main in full and that no worktree has checked out.
+    - `serve`: no argument. The Board's server stopped and started from the pin.
+
+The eight, one by one:
+1. A pin by hand, old pins pruned: `pin` and `prune`.
+2. THE HOOKS' INSTALL, changed from my first answer: not the reviewer's line, which would be forgotten. After a landing
+   that moves the project's own pin, the lander compares the installed hooks with what that pin writes, installs them
+   when they differ, and says so in the landing's lines. The text comes from verified, landed code. A Python upgrade
+   changes it too, so the watch's pass makes the same comparison and tells the operator.
+3. The Board's server: `serve`, and by the lander itself after a landing that moves the own pin.
+4. `.night/operator-keep`: opened by name in the operator's fence, as the other records there are. Nothing outside a
+   fence runs or sources a file in it; condition 2's test holds that.
+5. A landed branch deleted, a stale record pruned: `drop` and `prune`.
+6. The recovery when the ref hook's shim is missing: THE REVIEWER'S LINE, in their own terminal, since the lander's merge
+   goes through the same hook. The hook's refusal gives the line whole. No role can remove the shim from inside a fence,
+   so what is left is a landing that drops it: the lander refuses a head without the shim its hooks name.
+7. launchd jobs installed or changed: the reviewer's line. The landing that needs it says so.
+8. `pbcopy`: works inside the fence, and what it copied was read outside (measured on macOS's "ruler" clipboard, not the
+   reviewer's own).
+
+WHAT THIS DOES NOT CLAIM: any role can ask for any of these, as any role can name another today (ONE ACCOUNT, ONE BAR).
+The checks are what hold: each request is harmless whoever asks. That is the rule for adding one to the list.
