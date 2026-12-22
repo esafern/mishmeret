@@ -232,3 +232,64 @@ changed, HIGH 2's own form. The case's counts are its count files'. NOT checked:
 
 At the build, besides what the plan owes: each form of MEDIUM 4-7 a test. I run wfuzz.py, wprobe.py and wprobe2.py to
 wprobe5.py on it.
+
+# The build (41c08b6, the same day)
+
+41c08b6bab6022db53a9b680b761c146f8c255a1 on 6453810 (#1924); main's code has not moved since. Checked on a clone and an
+archive at that commit.
+
+Verdict: **READY TO LAND** - LOW 8, a mutation row's text. One measure is owed by the builder before it lands: rule 45
+on the first project as a builder and as the operator, not begun when I wrote this.
+
+## Run
+
+- The gate on the clone: 485 passed (515.50 s).
+- The mutations: 79 of 79 RED, and the 12 stored rows that moved, RED. Each failing line read; a13 is LOW 8.
+- The cases: my 306, 282 run and 16 pass, each named in README's Limits; the 86, none that runs. MEDIUM 4-7's 29
+  forms, the 82 of the other rules, and 121 commands as a builder and the operator: none that main refuses passes.
+- Random commands: 5,534 round a push (wfuzz.py), 2,018 round a shell's string (xfuzz.py): none that main refuses and
+  that runs is let through.
+- Time: `timeout -k 5 a=1 ` 30 times, 0.00 s, and `a=1=1=1 ` 24 times, 0.00 (over 8 on the prototype); 500 lines of
+  `X=$(git log -1)`, 1.55 s on main and 2.15.
+
+## Rule 45
+
+- The builder's files, main against b445348, compared again: Mishmeret's 43,575 the same as each role, as a builder and
+  as the operator; the first project's 267,272 as each role, 2 rows apart. I judged both rows again on main, b445348 and
+  41c08b6. The [in-place] one is refused by all three, so its miss was that run's and not the guard's. The [foreign]
+  one is the plan's.
+- b445348 to 41c08b6 changes one function's answer, the strings a shell is given. Compared on all 310,847 commands, a
+  string's own strings too (xsame3.py): 41 differ. Those 41 on main and 41c08b6, as each role, a builder and the
+  operator: no decision changes, and two refusals name another rule. A script's body on disk is not compared.
+
+## The new code: design 12
+
+_shell_string's region is right: a quoted newline no longer ends it, and QUOTED pairs the quotes as bash does from the
+shell's name on. A quote after the string can only make the region longer, and the string is its first word. 87 forms
+(xshell.py): none lost. dashed() in place (design 11) and _OWN (design 9): none lost either.
+
+## LOW 8
+
+notes/env-gap/mutations.json's a13 is red for another reason: its replacement leaves a `)` over, and the pattern does
+not compile. As meant (`_OWN + ")")`) it is RED by the timing test. Seen if never fixed: the drill calls that rule
+pinned whatever the test does. A notes change.
+
+## Main's own, for the next piece (Board #151 A)
+
+The same reader as HIGH 3, on one line as on two; each exits 0 at the live hook, and passes main and this build:
+- a continuation between the shell and its string: `bash -c \<newline> '<push>'`, `bash \<newline> -lc '<push>'`;
+- a string behind a cluster or `--`, in a quoted substitution: `X="$(bash -lc '<push>')"`, `-ec`, `-c --` (`-c` alone
+  is read);
+- an odd quote in a comment after it: `bash -lc '<push>' # it's`.
+_shell_string splits the command's raw text to the region's end, past the substitution's own `)` and into the comment,
+so the quotes do not pair and the words come out cut. The record holds none of the first two.
+
+## The plan's parts (R64)
+
+In the build: role_guard.py, tests/test_env_gap.py, notes/env-gap/mutations.json, the drill's manifest, the moved rows
+in five files, README's Limits and line 96's caption (NIT 1, closed). Owed: rule 45's two runs, above. HIGH 3 and HIGH 5
+are the next piece, the reviewer's #151 A.
+
+Net code: 195 lines in and 48 out of role_guard.py, blanks and comments left out. R5: `_paired` and `_opaque` count
+brackets beside `_arith` and `_substitutions`; neither of those gives where a word ends or takes `{` and `[`, so
+nothing is built twice.

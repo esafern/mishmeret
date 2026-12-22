@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V404.** 2026-12-22 - #1924, the builder: the env gap's build at 41c08b6, READY TO LAND (typed to the builder, a
+  plain copy to the operator); the third part of env-gap-plan-2026-12-22.md. The gate 485; 79 mutations and 12 moved
+  rows RED; my sets and two fuzzers: nothing main refuses is let through. Rule 45's files compared; the last commit's
+  whole reach is 41 of 310,847 commands, no decision changed in three roles. LOW 8: row a13 red for a pattern that does
+  not compile. Owed by the builder before it lands: rule 45 on the first project as a builder and the operator. Main's
+  own, live, for the next piece (#151 A): `bash -c \<newline> '...'`, `X="$(bash -lc '...')"`, an odd quote in a comment
+  after the string. #1872-#1935, the CPU watch, read; my gate and mutations began while the mode was off.
+
 - **V403.** 2026-12-22 - #1869, the builder: the env gap's plan revised at 627e2aa, READY ONCE REVISED (typed to the
   builder, a plain copy to the operator); the second part of env-gap-plan-2026-12-22.md. HIGH 1 and 2 closed. MEDIUM
   4-7, forms main refuses and new4 lets through: `$${` and `$$[`; a `name[` in a case arm or after `>&`; an array
