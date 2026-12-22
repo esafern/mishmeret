@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V413.** 2026-12-22 - #2045, the operator: HIGH 1's turn is the reviewer's, Board #155 (A, the fence, its
+  recommendation), and whether the push waits for it, #156. Two of #155's sentences put right, sent: the main clone is
+  where most commands begin (builder 10,032 of 16,340), and the gap gets the operator too past [through-land], [pin]
+  and [foreign], judged at the live pin. Counted on both projects' transcripts: 18 cds failed on a missing folder, 17
+  from a main clone, 1 with a git that writes after it, stopped by its `|| exit 1`. No harm on the record: B, my
+  suggestion, no longer pressed. No plan starts until the reviewer answers.
+
 - **V412.** 2026-12-22 - #2042, the builder: the plan of #151 A's piece at 8701a6c, READY ONCE REVISED (typed to the
   builder, a copy to the operator); shell-forms-plan-2026-12-22.md. The case holds (50 of 88 pass main), parts 1 to 4
   too. MEDIUM 1: part 5, which drops the old place, loses 20 git and 16 script forms main refuses; both readings of

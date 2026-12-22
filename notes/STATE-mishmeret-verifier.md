@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V412 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V413 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -23,7 +23,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 0. #151 A's piece (branch shell-forms): its plan READY ONCE REVISED at 8701a6c (V412), the revision read at the build's
    check; then c25/'s probes, c24/'s xcrash.py, rule 45. HIGH 1 of that review (a cd that fails, or is not first in
-   its body, then a git) is main's own, live: a piece of its own, the operator told.
+   its body, then a git) is main's own, live: its turn is the reviewer's, Board #155, #156 (V413).
 0a. Then M1-1 (#153 A), then #148 A: the hook says the CPU watch's mode, no rings. M2-1, M, F held (#2015). #152 A: our
    pin moved to ca75b77, landed ca14a1c as checked, the hooks installed (V411); the push after #151 A's piece.
    Owed: Girsa's hook; #126 A part 2.
