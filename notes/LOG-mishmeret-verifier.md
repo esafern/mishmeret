@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V401.** 2026-12-22 - #1799, the architect: the reviewer has no concern about the plan's budget (read on the
+  Board's record, Q&A #9). V400's reason to hold NIT 1 was a session's cost, so it is sent, #1801 to the builder.
+  Read on the Board, each answered in its role's pane: #147 A (the env gap next, before M2-1), #148 A (the hook says
+  the CPU watch's mode, no rings; after the env gap), #149 A (our pin and the push once, after the env fix). #1794,
+  low resource mode off, read.
+
 - **V400.** 2026-12-22 - docs/board.png's retake (ddb6582, the operator's; Board #143 A) read by eye: 1400x900
   (`sips`), the verifier's build d114cf1 and the operator's main b68e61c apart, as asked; the third id, the builder's
   head, is in a message the frame does not show. NIT 1, README.md:96, the builder's lane: the caption gives the
