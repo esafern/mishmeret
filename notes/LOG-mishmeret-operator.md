@@ -12,6 +12,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   notes on main, none on origin/main 211d591, so a push now publishes the gap before its fix.
 - #1797 the architect: Board #148 answered A - the CPU watch's mode said by the hook's time line, not rung to our
   roles (girsa-operator keeps its messages); the builder's, after the env gap, before M2-1. In the state's order.
+- #149 A, in my pane, 10:38: "move the pin and push once after the env fix"; #149 withdrawn on the Board with it.
 
 ## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
 
