@@ -219,6 +219,12 @@ At start read section 1 alone; the rest by section, on demand.
   open a script launchd runs and a file a pane's shell sources, each inside a folder opened for its records. Records
   are opened by name, and each file an outside process runs or obeys is listed and tested closed
   (protect-the-thing-2026-12-22.md, condition 2).
+- A STAND-IN PROVES THE MECHANISM, NOT THE MACHINE. My script stood for the finger, and the push stopped; no one had
+  asked whether this Mac has a finger to ask for. What a stand-in replaces is checked by itself, before an option that
+  rests on it goes to the reviewer (push-key-steps-2026-12-22.md).
+- THE ROLE WITH THE EXCEPTION KEEPS THE OLD PROBLEM. I fenced every role and left main open to the operator, "because
+  that is its work", so main was still held by the reading of words, for the one role that is in it all day. Before a
+  role is excepted, ask whether its work can take the others' shape (protect-the-thing-2026-12-22.md, condition 9).
 
 ## 2. Questions and answers
 
@@ -785,6 +791,13 @@ At start read section 1 alone; the rest by section, on demand.
   (push-check-env-2026-12-21.md, conditions 1-5). Girsa names its check once our pin and its own reach the fix.
 - Board #148, "A" in my pane (2026-12-22 10:37): the CPU watch's mode said by the hook, no rings to our roles, the
   builder's next small piece after the env gap, before M2-1 (cpu-watch-rings-2026-12-22.md). It replaces #132 B here.
+- Board #154, A (2026-12-22 23:30:46, no note): both halves, as recommended - the push key, the reviewer's to set up;
+  the fence the builder's next piece after those ordered, in place of M2-1, M, F, O and R; a spelling whose target
+  either holds goes on the list (protect-the-thing-2026-12-22.md, conditions 1-9). It changes the rule of 12-19.
+- Board #157, A (23:30:27, no note; mishmeret-operator's): the failed `cd` left to the fence, no guard rule; its plan
+  says what is done about the operator's acts. My answer: condition 9.
+- #154's push half was put on a wrong ground: it promised Touch ID, and this Mac has no fingerprint set up and its lid
+  closed. Asked again as a correction the same night: which key asks (push-key-steps-2026-12-22.md).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

@@ -53,23 +53,20 @@ A fetch by another address than the push's asked nothing.
 WHAT IT COSTS IN A DAY. From the three projects' own records of their pushes (`git reflog`, "update by push"),
 2026-12-09 to 12-22: Mishmeret 33, Girsa 18, Norm 38, so 6.4 a day together; the most in one day was 5, 3 and 5. Of all
 231 pushes on those records, 53 were between 22:00 and 06:00. (Corrected 22:02 on mishmeret-operator's #2041: Board
-#154 says 3.6 a day and 30 of 122, without Norm.) A push now needs the reviewer at the Mac. The reviewer's own pushes to other
-repositories ask too, once the saved login is gone; those were not counted.
+#154 says 3.6 a day and 30 of 122, without Norm.) A push now needs the reviewer at the Mac. The reviewer's own pushes
+to other repositories ask too, once the saved login is gone; those were not counted.
 
 WHAT IT DOES NOT STOP. The prompt does not say who pushes or what (mine showed the key's name alone; Apple's was not
 seen). A role pushing just when the reviewer expects the operator's push would be let through by the same finger. So
 the push hook and the guard's plain [push] rule stay, and the operator says "pushing now" before it pushes.
 
-THE STEPS, THE REVIEWER'S (from Apple's manual pages and, where marked, from memory; none run here):
-1. Make the key in the Mac's secure chip: `sc_auth create-ctk-identity -l push -k p-256-ne -t bio` ("ne": it cannot be
-   exported; "bio": the finger at use). Get its public half for ssh through `/usr/lib/ssh-keychain.dylib` (the exact
-   `ssh-keygen` line is from memory, to be checked first), and add it to the GitHub account.
-2. Send every push by ssh and leave fetches on https: git's `url.<ssh>.pushInsteadOf`, one global line.
-3. Push once and see it ask. Only then remove the two saved logins (`gh auth logout`; the keychain's github.com item).
-4. Girsa's repository does not answer without a login, so its fetches need one: a read-only token. The operator's `gh`
-   calls (33 on the record, 25 of them `gh api`) need the same. Which login Girsa's traffic job uses was not read.
+THE STEPS, THE REVIEWER'S, and the way back: push-key-steps-2026-12-22.md, each command with what it shows, nothing taken
+away before one real push has asked and gone through. None was run here.
 
-THE WAY BACK: `gh auth login` and `gh auth setup-git` save a login again; the key is deleted on GitHub.
+CORRECTED 23:36, AFTER #154's ANSWER: this Mac cannot ask for a finger as it stands. No fingerprint is set up on it
+(`bioutil -c`: 0), its lid is closed over the sensor, and its keyboard has none. The key can be a USB security key
+instead, or Touch ID with a finger set up and the lid open. The table above holds for any key that asks at each use. The
+choice is put to the reviewer.
 
 ## 2. The fence
 
@@ -222,3 +219,39 @@ the Mac's, not a project's: it covers every repository at once.
 - D. Neither: the guard goes on as today.
 
 Under A, until each half is in place, a new hole that reaches a push or main is still closed in the guard.
+
+## Since: the reviewer's A (#154, 23:30:46) and #157's A (23:30:27), 2026-12-22
+
+Both without a note. #157: a `cd` to a folder that does not exist gets a git command past the guard, for every role; it
+is left to the fence, and the fence's plan must say what is done about the operator's own acts: a commit by hand in the
+main clone, a write in a pinned copy, and both in Girsa's folder.
+
+MY OPERATOR'S FENCE WAS THE WEAK PLACE. It left main and the pins open, so in main the operator would still be held
+by the guard's reading of words, which this piece is meant to end. Condition 9 replaces that fence.
+
+9. ONE FENCE FOR EVERY ROLE. The operator works in a worktree of its own, as the others do, and lands its notes as they
+   do. Main and the pins are written by the lander alone: it lands, and it pins the new head. The operator's fence
+   differs from a role's by git's record of the remote (`refs/remotes`), which a push moves. operator-part in the
+   scripts is withdrawn.
+
+MEASURED (one-fence.py): `reset --hard` and a commit by hand, each after a failed `cd`, in a main clone, a pin and
+another project's folder: all six done without the fence, none inside it. Inside it the operator's own commit, its
+landing by the lander, and a push to a scratch remote passed; the pin was made from outside.
+
+WHAT IT COSTS: the operator commits straight into main today, 393 times from 2026-12-09 to 12-22 (the main clone's
+reflog), 28 a day. Each becomes a commit and a landing, so land.py should do both in one call for notes. A notes landing
+is refused while another role holds main, as a notes commit in the main tree is today.
+
+THE OPERATOR'S THREE ACTS, one by one (#2048):
+- A PIN: a fence that lets a worktree be added and removed under `.pins` cannot also close the files of one that is there,
+  but by listing each pin when the session starts. With condition 9 the operator writes no pin, so all of them are closed.
+- A COMMIT BY HAND IN MAIN: the ref hook with the landing token could refuse the commit, if land.py passed the token for
+  the operator's commits too. It cannot refuse a `reset --hard` that moves no ref and drops uncommitted work. The fence
+  stops both.
+- THE FIRST PROJECT'S TREE: closed, since the fence closes every write that is not on its list (measured on a stand-in).
+
+ONE MORE WAY OUT for condition 2's list: this Mac has colima and Docker's client, and a container that mounts the home
+folder would write from outside the fence. No socket of it was there tonight, so it was not tried. The fence closes
+colima's folder and its sockets to the roles.
+
+WHAT STILL WAITS FOR THE FENCE: #157's gap stays open until then, for every role.
