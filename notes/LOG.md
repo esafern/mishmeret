@@ -342,6 +342,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (deleted). The fourth, SET's `X=( )`, did one thing no test had: the sweep of the verifier's 306 forms showed
       `X=($((1+1)) 2) git push` let through after its deletion. LESSON: after a rule goes out on a GREEN row, the whole
       sweep runs again, not the tests alone. Twelve stored rows of five older pieces re-pointed with their lines.
+    * Built at b445348. Board #151 answered A, split: HIGH 4 in this build, HIGH 3 and 5 one small piece right after.
+      FOUND doing it: the hole was wider than #151 said - `bash -lc`, `-ec` and `-o pipefail -c` read no string over
+      two lines at all, continuation or not; closed with it (design 12), five more rows.
     * A MISS: a mutation run started at 7% idle, the reading and the run in one command (filed); the scratch's
       when_idle.py now starts a run only on two readings over a mark.
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail

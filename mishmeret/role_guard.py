@@ -210,7 +210,7 @@ SHELL_C = re.compile(r"(?<![\w-])" + SHELL + r"\s+(?:-\w+\s+)*-c\s+(\"(?:[^\"\\]
                      # eval's words and trap's string are a command too (girsa-verifier's LOW 1 on 110415f: `eval "git
                      # push --force origin main"` and `trap 'git reset --hard' EXIT` passed every rule)
                      r"|(?<![\w-])eval\s+((?:[^;&|\n\"']|\"(?:[^\"\\]|\\.)*\"|'[^']*')+)"
-                     r"|(?<![\w-])trap\s+(?:--\s+)?(\"(?:[^\"\\]|\\.)*\"|'[^']*'|[^\s;&|]+)")
+                     r"|(?<![\w-])trap\s+(?:--\s+)?(\"(?:[^\"\\]|\\.)*\"|'[^']*'|[^\s;&|]+)", re.S)
 # a heredoc that a shell reads as its script (girsa-verifier, 2026-10-11): `bash <<'EOF'`, `sh -s <<EOF`, `. /dev/stdin
 # <<EOF`, or `cat <<EOF | bash` - its body is commands, not words. Behind PREFIX, as every wrapper is read
 # (notes/PLAN-SCRIPT-AND-CD.md; mishmeret-architect's #1294 condition 2: `nohup bash <<'EOF'`, `cat <<'EOF' | nohup
@@ -246,6 +246,7 @@ def shell_c(command, masked):
 # A SHELL'S WORDS, READ AS ENV'S ARE (mishmeret-architect's #558 condition 12): SHELL_C reads `-c` after separate `-x`
 # options and one quoted string, so `bash -lc '...'`, `bash -o pipefail -c '...'`, `bash -c -- '...'`, `bash -c $'...'`
 # and a string of joined quotes (`'a'\''b'`, in trap's and `<<<`'s too) had not been read
+QUOTED = re.compile(r"\$'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|'[^']*'|\\.", re.S)
 SHELL_HEAD = re.compile(r"(?<![\w-])(?:" + SHELL + r"(?=\s+[-+]|\s*<<<)|trap(?=\s))")
 
 
@@ -253,7 +254,9 @@ def _shell_string(m, command, masked):
     """The command string a SHELL_HEAD match runs, as one word the shell gives (R7), or None: the word after bash's
     options when one holds `c` (`-o`, `+o`, `-O`, `+O` and --rcfile take an argument; `--` ends them), `<<<`'s word,
     or trap's first."""
-    e = next((x.start() for x in re.finditer(r"[;&|\n]", masked[m.end():])), len(masked) - m.end()) + m.end()
+    rest = QUOTED.sub(lambda q: q.group(0).replace("\n", " "), command[m.end():])     # the mask keeps a quote's newline
+    e = next((x.start() for x in re.finditer(r"[;&|\n]", masked[m.end():])
+              if x.group(0) != "\n" or rest[x.start()] == "\n"), len(rest)) + m.end()
     words = _shell_words(command[m.end():e], masked[m.end():e])
     if m.group(0) == "trap":
         words = words[1:] if words[:1] == ["--"] else words

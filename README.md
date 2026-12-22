@@ -231,9 +231,10 @@ A command is read behind the words that may stand before it: assignments as bash
 2)`), what env takes for one (`env 'A%=1'`), wrappers with their options, redirections, an expansion that may be empty;
 and inside a substitution wherever it stands (`git log "$(git push)"`). Not read (notes/PLAN-ENV-GAP.md): a command
 after a quoted `"$@"` with nothing in it; an expansion among a wrapper's options (`nice $Z -n 5 git push`), one before a
-program no rule names (`nohup $(true) rm ...`) or run into the name (`${Z}git push`); `arch -e X=1 -arm64 git push`; a
-file or a duration that holds a `=` or is named as a wrapper (`flock FOO=1 git push`, `script -q ./env git push`); a
-wrapper in a variable, a glob or a brace (`{env,X=1} git push`).
+program no rule names (`nohup $(true) rm ...`) or run into the name (`${Z}git push`); a name broken over
+two lines by a backslash; `arch -e X=1 -arm64 git push`; a file or a duration that holds a `=` or is named as a wrapper
+(`flock FOO=1 git push`, `script -q ./env git push`); a wrapper in a variable, a glob or a brace (`{env,X=1} git
+push`).
 A script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
 one as a library - its top level and the functions the command calls (`source lib.sh; f`); a shell fed a heredoc or
 a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a prefix as bash moves the shell (`X=1

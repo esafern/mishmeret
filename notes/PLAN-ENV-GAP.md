@@ -66,6 +66,10 @@ push, main, another role's name.
     assignments before it are read one way too.
 11. A DASHED PROGRAM'S SUBSTITUTIONS stay in place before its `git <verb>` (`dashed()`), not after the command: a
     trailing backslash, an open heredoc or a later cd changes nothing (#1886 LOW 6).
+12. A SHELL'S STRING OVER TWO LINES (#1886 HIGH 4; Board #151 A), in both its readers. SHELL_C takes re.S, so `bash -c
+    "true && \<newline> <push>"` matches (`sh -c`, `<<<`, eval and trap too). FOUND at the build, wider than the
+    question: `_shell_string` ended a shell's words at a quoted newline, so `bash -lc '...'`, `-ec`, `-o pipefail -c`
+    and `-c --` with any string over two lines went unread, no continuation needed. A quoted newline ends nothing now.
 
 COST, NAMED:
 - a program in a variable before git's words, after a prefix: `nohup $SSH git push origin main`, `X=1 $ECHO git
@@ -78,7 +82,7 @@ NOT READ, each named in README's Limits:
 - an expansion among a wrapper's own options: `nice $Z -n 5 git push`, `nohup $Z -- git push`, `env $V -u X git push`;
 - `arch -e X=1 -arm64 git push`; a wrapper's file or duration that holds a `=` or is named as a wrapper, `flock FOO=1
   git push`, `script -q a=1 git push`, `script -q ./env git push`;
-- an expansion run into the name, `${Z}git push`;
+- an expansion run into the name, `${Z}git push`; a name broken over a continuation, `gi\<newline>t push`;
 - a heredoc's shell behind an assignment over two lines, a pipe that goes on over the line, `| (bash)`, `| { bash; }`,
   `> >(bash)`, `bash 0<<'EOF'` (#1886 LOW 7), and a check piped inside a substitution in an odd word of env's (`env
   A%=$(pytest | tail) ls`): main's too;
@@ -90,9 +94,9 @@ The ref hook and the push hook judge what git does behind each, unless the comma
 ## The findings of #1825
 
 - HIGH 1 and HIGH 2: designs 1 and 3, built here: one cause, one place.
-- HIGH 3 (`bash '-c' '<push>'`, `\eval`): another cause, a word after the command's name. NOT HERE: its order is the
-  reviewer's, asked as Board #151 with #1886's HIGH 4 (a continuation in `bash -c "..."`) and HIGH 5 (a subshell's cd),
-  all three live on main.
+- HIGH 3 (`bash '-c' '<push>'`, `\eval`): another cause, a word after the command's name; with #1886's HIGH 4 (a
+  continuation in `bash -c "..."`) and HIGH 5 (a subshell's cd) asked as Board #151, all three live on main. Answered
+  A, split: HIGH 4 HERE (design 12), HIGH 3 and 5 one small piece right after.
 - MEDIUM 1: 1 and 3. MEDIUM 2: 4. MEDIUM 3: 1 and 2.
 - LOW 1: 6; `env $V -u X` named. LOW 2: 9. LOW 3: 8, the quoted ones named. LOW 4: named.
 - NOTE 1: a statement's words are read once for all its env's, and a variable looked up in `_assigned`'s cached pairs
@@ -133,17 +137,16 @@ A scratch copy: patch.py, patch4.py and patch5.py on main 6453810's role_guard.p
 
 ## The build
 
-- tests/test_env_gap.py, five tests: on main's guard four fail; the fifth, MEDIUM 4-7's forms, passes there by design
-  (main refuses each), and is red with each of their rules taken out.
-- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 74 rows, 74 RED. Four rows GREEN at first were rules that did
+- tests/test_env_gap.py, six tests, all failing on main's guard; MEDIUM 4-7's there only at its last line, which calls
+  `_opaque` (main refuses each of its forms), and it is red with each of their rules taken out.
+- EACH RULE TAKEN OUT: notes/env-gap/mutations.json, 79 rows, 79 RED. Four rows GREEN at first were rules that did
   nothing; three are deleted (`_env_words`' second test, SET's own `X[0]=`, `_env_given`'s skip of a `$(`). The fourth,
   SET's `X=( )`, had one use its deletion showed, `X=($((1+1)) 2) git push`: arithmetic is now one word before an
   array is read, and three forms and a row pin it. The 12 stored rows moved, each RED under its file's selection.
 - THE CASES AGAIN, main and then the build, how many that run are let through: 76 and 0 of the builder's 94; 237 and 16
   of the verifier's 306, each named under Not read (three more than the prototype's 13: `script -q a=1`, by 9); 8 and 0
   of its 86; 27 and 0 of the 29. The 97 forms aimed at the new code: none that runs is let through. The verifier's
-  fuzzer, 5,514 commands on the final code, 6,176 before its last change (the arithmetic): none main refuses is let
-  through.
-- THE SUITE: 484 passed. In four shards two of tests/test_ref_hook.py's failed: they need the file's tests before
-  them, on main too; the file run whole passes.
+  fuzzer, 3,532 commands on the final code and 11,690 on the two before it: none main refuses is let through.
+- THE SUITE: 485 passed, tests/test_ref_hook.py in one process: split over shards, two of its tests fail, on main too,
+  for want of the file's tests before them.
 - RULE 45 on both whole records, as `each`, a builder and the operator: RUNNING at this commit; its counts follow.

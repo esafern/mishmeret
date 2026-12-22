@@ -120,6 +120,20 @@ def test_a_word_bash_does_not_read_as_one_hides_nothing():
     assert rg._opaque("cat a[1].md", "cat a[1].md") == ("cat a[1].md",) * 2       # a glob keeps its text
 
 
+def test_a_shells_string_over_two_lines_is_read():
+    """#1886 HIGH 4, Board #151 A: SHELL_C's `\\.` took no newline, so a string with a continuation in it matched
+    nothing; and the word reader's region ended at a quoted newline, so `bash -lc` read no string over two lines."""
+    _, said = _guard()
+    for form in ('bash -c "true && \\|N| @"', 'sh -c "true && \\|N| @"', 'bash <<< "true && \\|N| @"',
+                 'eval "true && \\|N| @"', 'trap "true && \\|N| @" EXIT', 'nohup bash -c "true && \\|N| @"',
+                 'bash -lc "true && \\|N| @"', "bash -lc 'echo a|N|@'", "bash -o pipefail -c 'echo a|N|@'",
+                 "bash -c -- 'echo a|N|@'", "bash -c $'echo a|N|@'", "bash -c $'echo \\'b\\'|N|@'",
+                 "bash -lc 'echo a'|N|@"):
+        assert "[push]" in said(form), form
+    for fine in ("bash -lc 'echo a|N|echo git push'", "git log --grep 'bash -lc|N|@'", "bash -l|N|-ec '@'"):
+        assert not said(fine), fine
+
+
 def test_every_rule_reads_behind_the_same_words(tmp_path):
     """Each reader through PREFIX asks `_found`, not the mask: a script, a dashed program, a copy, a hand-over's write,
     a kill, inline code, a sensitive folder's read, what a command runs, what a script sources; then the check rules,
