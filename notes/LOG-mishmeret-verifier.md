@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V411.** 2026-12-22 - our own pin move LANDED as checked: ca14a1c, `git patch-id --stable` 1b7fad1c as 74f721f's;
+  main's mishmeret/, .claude/ and tests/ the same as at 74f721f. The main clone's two git hooks are the rehearsal's
+  text but for the folder. The live hook, judged as this role: a push plain and in five spellings refused, `script f+=
+  <push>` let through (LOW 10). #2038, the operator's word to the roles, read: it lists `${Y:-...}` and an array as
+  newly refused, from my #2028's loose line; 19c38a7 refused those already. Nothing follows from it.
+
 - **V410.** 2026-12-22 - #2019, the operator: our own pin move 19c38a7 -> ca75b77 at 74f721f (Board #152 A), READY TO
   LAND, no finding (typed to the operator); own-pin-ca75b77-2026-12-22.md. The gate, the lane check, three landings on a
   rehearsal clone (R50), the new pin's tools, the live hooks as each role, rule 45 on the 1,537 commands newer than the

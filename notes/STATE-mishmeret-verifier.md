@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V410 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V411 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -25,7 +25,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    comes first): HIGH 3, HIGH 5, LOW 10, the env gap review's three shell-string forms, `${ <push>; }`. On its build:
    c24/'s xfold.py, xnest.py, xrules.py, xcrash.py, in bash 3.2 and 5.3.
 0a. Then M1-1 (#153 A), then #148 A: the hook says the CPU watch's mode, no rings. M2-1, M, F held (#2015). #152 A: our
-   pin moves to ca75b77 at 74f721f, READY TO LAND (V410), then the hooks' install; the push after #151 A's piece.
+   pin moved to ca75b77, landed ca14a1c as checked, the hooks installed (V411); the push after #151 A's piece.
    Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
@@ -49,7 +49,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Also kept here: lf/, ll/ (rule reach 2), pin5/ and pin6/ (the pin moves' R50 and runs), sr/ with build/ and
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin7/ (the pin moves' R50 and runs), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
   ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V407: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
