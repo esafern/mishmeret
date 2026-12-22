@@ -25,9 +25,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #148, mine, on the CPU watch's rings (cpu-watch-rings-2026-12-22.md, conditions 1-6; it
-  changes #129 B and #132 B; A recommended, after the env gap). It blocks no one. If A or B: conditions to the builder.
-- mishmeret-builder: the env gap first (#147, A in its pane); part 2's plan conditions 1-5. The guard gaps (#130 A):
+- mishmeret-builder: the env gap first (#147, A in its pane), then the CPU watch's mode said by the hook (#148, A in
+  my pane; #1796; cpu-watch-rings-2026-12-22.md, conditions 1-6). Part 2's plan conditions 1-5. The gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
@@ -63,7 +62,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the plan of M2-1 (with M and F) against the audit file;
+2. When asked: #148's plan against cpu-watch-rings' 1-6; the plan of M2-1 (with M and F) against the audit file;
    part 2's plan against push-word's 1-5; the guard-reach plans (1.1-4.3);
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).

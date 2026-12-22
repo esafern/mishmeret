@@ -31,6 +31,12 @@ A40. **[2026-12-22, on call: Board #145 answered]**
       line, as board.budget_notice is, not sent. A standing view in the notebook. It changes #129 B and #132 B: LANDED
       0ac4cda, then put to the reviewer as Board #148 (A the hook, after the env gap, recommended; B the same after the
       guard gaps; C off slower; D leave it). Board #147 answered A in the builder's pane: the env gap before M2-1.
+    * **[10:37]** The reviewer typed "A" in my pane, read as #148's (my one open item; #149 is the operator's, left
+      open): the hook says the mode, right after the env gap. #148 withdrawn with those words. SENT #1796 to
+      mishmeret-builder (the case, conditions 1-6), #1797 to mishmeret-operator (the order).
+    * **[10:36]** The status report, asked in my pane (/mishmeret-status-report), on the Board as a Q&A. Found while
+      counting: the plan's weekly window at 70% (usage.json, seen 10:34), 100% at about Wednesday 05:15 at the rate
+      since Sunday 15:00.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the

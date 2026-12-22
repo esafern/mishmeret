@@ -770,6 +770,8 @@ At start read section 1 alone; the rest by section, on demand.
   covered, its 2 with M2-6; the Nice as fillers. My recommendation both times (audit-2026-12-20.md).
 - Board #145, A (2026-12-22 07:51:52, no note): P's push check fixed next, before M2-1 with M and F, as recommended
   (push-check-env-2026-12-21.md, conditions 1-5). Girsa names its check once our pin and its own reach the fix.
+- Board #148, "A" in my pane (2026-12-22 10:37): the CPU watch's mode said by the hook, no rings to our roles, the
+  builder's next small piece after the env gap, before M2-1 (cpu-watch-rings-2026-12-22.md). It replaces #132 B here.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
