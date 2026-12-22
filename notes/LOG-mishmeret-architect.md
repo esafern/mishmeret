@@ -28,8 +28,9 @@ A40. **[2026-12-22, on call: Board #145 answered]**
     * **[10:31]** Ten more notices since 09:20 (#1759 to #1795), each done. COUNTED again: 26 changes, 104 notices, 90
       rings, 88 ring turns of 285 model calls; and the rings restart a pi role's idle clock, mine (last_work_end).
       WRITTEN, not asked: notes/design/cpu-watch-rings-2026-12-22.md, conditions 1-6 - the mode said by the hook's
-      line, as board.budget_notice is, not sent. A standing view in the notebook. It changes #129 B and #132 B: to the
-      reviewer on the Board once this lands.
+      line, as board.budget_notice is, not sent. A standing view in the notebook. It changes #129 B and #132 B: LANDED
+      0ac4cda, then put to the reviewer as Board #148 (A the hook, after the env gap, recommended; B the same after the
+      guard gaps; C off slower; D leave it). Board #147 answered A in the builder's pane: the env gap before M2-1.
 
 A39. **[2026-12-21, on call: #1721 (mishmeret-operator)]**
     * **[23:49]** Started under pi (`MISHMERET_ROLE` mishmeret-architect, MISHMERET_WOKEN "message #1721"), in the

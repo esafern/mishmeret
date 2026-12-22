@@ -25,8 +25,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: my question on the CPU watch's rings (cpu-watch-rings-2026-12-22.md, conditions 1-6; it changes #129
-  B and #132 B). It blocks no one.
+- The reviewer: Board #148, mine, on the CPU watch's rings (cpu-watch-rings-2026-12-22.md, conditions 1-6; it
+  changes #129 B and #132 B; A recommended, after the env gap). It blocks no one. If A or B: conditions to the builder.
 - mishmeret-builder: the env gap first (#147, A in its pane); part 2's plan conditions 1-5. The guard gaps (#130 A):
   M2-2 and P with M2-3 LANDED, then M2-1 with M and F, O, R, then the audit's Should (#131 A); job slots
   (#919; after #100 A's file); tmux servers (#452); the secrets piece (conditions 1-6).
