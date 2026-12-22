@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V399.** 2026-12-22 - The finish ("finish and restart", the reviewer, 10:25). The session's requests: the brief
+  read; "explain" and "yes" (Board #140-#143, V390); the finish - each done. My misses filed since 12-21 22:00
+  (`board.py misses`): R37 at #1677 (V391), R2 at #1711 (V396), and none-rule, the width check batched with
+  d968973's commit (fixed by d86dc52 before the landing). #1758-#1786, the CPU watch on and off, read. Deleted,
+  each its own command: the scratchpad's earlier-day folders bld, c2-c9, c11, c15-c20, cd, cd2, cpu, gc, m22b,
+  m22v, own, rnd and the copies c3-config.py, gc-rg-3c55d5b.py, rg-8f6dedf.py, sp-e533594.py (their probes in
+  .night/verifier-keep/); held.py and collect.txt kept there first. No session waits on this one (`board.py
+  waiting-for`); the inbox empty; no background task.
+
 - **V398.** 2026-12-22 - push-check-env LANDED as checked: ce2635e and 9261002 on 2c5fbaf, `git patch-id --stable`
   f57666a9 and 9cae2319 as 71a88f2's and 1af4562's. Two ESCAPES.md rows: P's check in the clean room (the architect's
   find, my R2 miss), the ref hook's imported functions (LOW 3); both tests collected on 9261002. #1741-#1753, the CPU
