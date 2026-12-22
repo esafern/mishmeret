@@ -80,7 +80,8 @@ A scratch copy (patch.py on main 6453810's role_guard.py):
 - RULE 45, IN PART. The commands the change can touch, picked by a pattern wider than it (env's words, bash's forms, an
   expansion before a name, a `.sh`): 69,056 of the first project's 267,272 and 12,140 of Mishmeret's 43,575. Judged by
   both sides, each as the role that ran it: 47,178 of the first project's, 0 decisions changed, 0 faults. NOT YET
-  JUDGED: its other 21,878 and Mishmeret's 12,140 - the run is paused for the first project's release (its operator's #1812).
+  JUDGED: its other 21,878 and Mishmeret's 12,140 - the run is paused for the first project's release (its operator's
+  #1812).
 - Two fixes came after the 102 tests' run: env's lone `-` made env's alone (`xargs tar -cf -` had matched), and design
   5's line rule; the second came after rule 45's copy was made, too. Both copies were probed again on every case above,
   with the same decisions.
