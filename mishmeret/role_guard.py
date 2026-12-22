@@ -383,7 +383,7 @@ def _segments(command, masked):
     read - the substitutions in it as `$___`, its redirections as spaces). A statement starts where STARTS says (#558
     condition 2); one whose first word is an unquoted expansion is read again from its next word (condition 5)."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    subs = _substitutions(text, joined)
+    subs = _bodies(text, joined)
     out = set()
     for a, b in [(0, len(joined))] + [(body, close) for _, body, close, _ in subs]:
         tx, jn = list(text[a:b]), list(joined[a:b])
@@ -468,13 +468,28 @@ def _substitutions(text, joined):
 # A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING ITSELF: `${Y:-a b}`; arithmetic, an array's value, a
 # subscript. What bash does not read as one hides the command after it: `$${` is bash's own id and a brace
 _DOLLAR = r"(?<!\$)(?:\$\$)*\$"
-BRACES = re.compile(_DOLLAR + r"\{")
+BRACES = re.compile(_DOLLAR + r"\{(?![\s|])")      # `${ git push; }` runs it, from bash 5.3 on
 ARITH = re.compile(_DOLLAR + r"(?:\(\(|\[)")      # before OPAQUE: an array may hold one, `X=($((1+1)) 2)`
 OPAQUE = re.compile(r"(?<![\w$./-])[A-Za-z_]\w*(?:\+?=\(|\[)")
+ARRAY = re.compile(r"(?<![\w$./-])[A-Za-z_]\w*\+?=\(")
 # what may stand before an assignment, a keyword or another one: `echo a[; git push; echo b]=c` holds no subscript, nor
 # does a redirection's `>&a[`
 ASSIGNED_AT = re.compile(r"(?:^|(?<![<>])[;&|(\n])\s*(?:(?:then|do|else|elif|if|while|until|time|!|\{)\s+)*"
                          r"(?:[A-Za-z_][^\s=]*=\S*\s+)*$")
+
+
+def _bodies(text, joined):
+    """`_substitutions`, and each array's value as one more: `X=(1 2) git push` is stepped over as a word, and what the
+    value holds is read as a statement, since `X=(git push origin main); "${X[@]}"` runs it."""
+    out = _substitutions(text, joined)
+    for m in ARRAY.finditer(joined):
+        depth = 0
+        for k in range(m.end() - 1, len(joined)):
+            depth += (joined[k] == "(") - (joined[k] == ")")
+            if not depth:
+                out.append((m.end() - 1, m.end(), k, k + 1))
+                break
+    return out
 
 
 def _opaque(tx, jn, braces=True):
@@ -526,7 +541,7 @@ def _levels(command, masked):
     match, so `git log "$(git push origin main)"` matched the log with the push in its words, and never read the
     push; and a word holding a nested substitution ended PREFIX inside itself."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    subs = _substitutions(text, joined)
+    subs = _bodies(text, joined)
     if r"\\\`" not in text:             # a third level of backticks: TICKED would pair the wrong two
         subs += [(m.start(), m.start() + 2, m.end() - 2, m.end()) for m in TICKED.finditer(joined)]
     at_depth, open_ = {}, []

@@ -68,7 +68,7 @@ def test_every_word_env_or_bash_takes_as_an_assignment_is_stepped_over():
     # what runs no push, or only names one; `$PY` keeps its program
     for fine in ("env 'A%=1' git status", "env A-B=1 ls", "env 'A%=1' 'git push origin main'",
                  "echo env 'A%=1' git push", "grep -n 'a;b=c' f", "env FOO=1 'x;y=1'",
-                 "X=(git push origin main); echo ${X[0]}", "echo $((1+2))", "env 'A=1;git push origin main' ls",
+                 "X=(git status); \"${X[@]}\"", "echo $((1+2))", "env 'A=1;git push origin main' ls",
                  "X=1 $PY script.py", "env X=1 $PY tools/a.py b=c", "git add $U|N|X=1 git status",
                  "for x in ${X[@]}; do echo $x; done", "git log --grep env 'a=b'",
                  "env 'A%=1' echo 'MISHMERET_ROLE=ex-operator'", "env -C /work/book $U|N|git reset --hard"):
@@ -96,8 +96,13 @@ def test_a_command_inside_a_word_is_read():
             "cat <<EOF|N|$(env 'A%=1' @)|N|EOF",
             # what a dashed program's own word runs, whatever the line's end (#1886 LOW 6)
             '"$(@; git --exec-path)/git-log"', '"$(@; git --exec-path)/git-log" -1 \\',
-            '"$(@; git --exec-path)/git-log" <<EOF'):
+            '"$(@; git --exec-path)/git-log" <<EOF',
+            # an array's value: `"${X[@]}"` runs it (rule 45 on the build, as another role)
+            'X=(@); "${X[@]}"', 'X=(env @); "${X[@]}"', "X=(env 'A%=1' @); \"${X[@]}\"", 'X+=(@); "${X[@]}"',
+            "${ true; @; }", "X=${| true; @; }", 'X=(-x|N|@|N|); "${X[@]}"',
+            'echo "$(X=(@); "${X[@]}")"', "bash -c 'X=(@); \"${X[@]}\"'"):
         assert "[push]" in said(form), form
+    assert "[land-role]" in said('X=(python3 .claude/land.py land ex-operator code); "${X[@]}"')
     assert "main tree" in said("cd /work/book && \"$(git reset --hard; git --exec-path)/git-log\"; cd /tmp")
     assert "main tree" in said("git -C /work/book status $(git -C /work/book reset --hard)")
     for fine in ('git log "$(git status)"', "X=$(git rev-parse HEAD) git show $X",
@@ -170,8 +175,10 @@ def test_every_rule_reads_behind_the_same_words(tmp_path):
         assert libs, lead
         assert "reads as a pass" in piped(lead), lead
         assert "heredoc-write" in (rg.heredoc_write_refusal(lead + "cat > f <<EOF\nx\nEOF", "/work") or ""), lead
-    for lead in ("X+=1 ", "X[0]=1 ", 'env "A%=$(date)" '):
+    for lead in ("X+=1 ", "X[0]=1 ", 'env "A%=$(date)" ', "X=($((1+1)) 2) "):
         assert piped(lead), lead
+    # no array, for the operator in it: bash runs its next line
+    assert rg.piped_check_refusal("X=(a | b\npython3 -m pytest | tail\n)", "/work", lambda p: None)
     assert any(p == "/x/f" for _, _, p in rg.write_targets("V=X=1; env $V rm -rf /x/f", "/work"))
     # `claude mcp get` prints a server's headers, from the file listed
     own = [os.path.expanduser("~/.claude.json")]

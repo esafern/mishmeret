@@ -350,8 +350,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       `bash -c \<newline> '<push>'`, `bash \<newline> -lc '<push>'`, `X="$(bash -lc '<push>')"`, `bash -lc '<push>' #
       it's`: _shell_string splits past the substitution's `)` and into a comment.
     * FOUND BEFORE THE LANDING: `env -u; ls` crashed the build (IndexError; main judges it). LESSON: a fuzzer that
-      counts what is let through sees no crash; the scratch's crash.py counts faults main lacks. Fixed, back to the
-      verifier.
+      counts what is let through sees no crash; the scratch's crash.py counts faults main lacks. Fixed at c377c69, SENT
+      #1947; READY TO LAND #1956.
+    * NOT LANDED THERE: rule 45 as a builder on the first project gave four rows with other words, and reading why
+      found `X=(git push origin main); "${X[@]}"` let through, which main refuses (design 13). LESSON: a changed
+      refusal's WORDS are a changed reading; ask what the old one read that the new one does not. The scratch's
+      lost.py lists random commands main refuses and a tree lets through, as text, nothing run.
+    * A MISS: a probe that would have run its forms in a shell held `pkill tmux`, `tmux kill-server` and a hard reset
+      with no harmless stand-in; Claude Code's own check stopped it before it ran. A probe of what the guard refuses
+      judges text; only a form whose command is a placeholder is run.
     * FOUND, main's, not fixed: `_tracked` reads a `git ls-files` that does not answer in 10 s as "not tracked", so a
       stalled git lets a tracked file's in-place edit through. Inferred from one rule 45 row (refused when run alone)
       on a process my CPU throttle paused; not reproduced.
