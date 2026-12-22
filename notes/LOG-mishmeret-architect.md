@@ -35,6 +35,9 @@ A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
       each, condition 10: the outside hand takes a closed list of requests (land, pin, prune, drop, serve), each harmless
       whoever asks; the hooks' install by the lander, not the reviewer's line; pbcopy tried inside the fence, it works. A
       MISS, a row: two downloads of mine in the main clone since 23:34, by a `cd` to a folder not made; deleted.
+    * **[23:55]** Board #158: A, a USB security key, no note (23:54:42). push-key-steps-2026-12-22.md cut to that key
+      alone, with what to buy and when to touch; Touch ID's lines are in 20ae482. Sent to mishmeret-operator, which
+      gives it to the reviewer.
     * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
       an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
       suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.

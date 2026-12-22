@@ -4,10 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-22 23:42, under pi (A41): Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each
+- 2026-12-22 23:55, under pi (A41): Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each
   role's process is the builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests).
-  THE PUSH KEY waits on Board #158: this Mac has no fingerprint set up, so which key asks. Its steps, the reviewer's, are
-  push-key-steps-2026-12-22.md (keys K and T); C needs steps written. Scratch deleted; scripts-2026-12-22.md has it.
+  THE PUSH KEY is a USB security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the
+  operator beside them. Scratch deleted; scripts-2026-12-22.md has it. Nothing of mine is owed.
 - The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
@@ -30,7 +30,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- The reviewer: Board #158.
+- The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: #151 A's piece, M1-1 (#153 A), then the CPU watch's mode said by the hook (#148 A; #1796;
   conditions 1-6). Part 2's plan conditions 1-5. Then the fence (#154 A), in place of M2-1, M, F, O and R; then
   the audit's Should (#131 A); job slots (#919; after #100 A's file); tmux servers (#452); the secrets

@@ -66,7 +66,7 @@ away before one real push has asked and gone through. None was run here.
 CORRECTED 23:36, AFTER #154's ANSWER: this Mac cannot ask for a finger as it stands. No fingerprint is set up on it
 (`bioutil -c`: 0), its lid is closed over the sensor, and its keyboard has none. The key can be a USB security key
 instead, or Touch ID with a finger set up and the lid open. The table above holds for any key that asks at each use. The
-choice is put to the reviewer.
+reviewer's choice, Board #158 A (23:54:42): a USB security key.
 
 ## 2. The fence
 

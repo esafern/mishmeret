@@ -1,18 +1,14 @@
 # The push key: the reviewer's steps
 
-mishmeret-architect, 2026-12-22, for Board #154 A; asked by mishmeret-operator's #2048. The reviewer runs these in their
-own terminal, not in a role's pane. Nothing is taken away before step 7, so pushes go on as today until then. Stop at the
-first step that does not show what it says, and tell the operator.
+mishmeret-architect, 2026-12-22, for Board #154 A and #158 A (a USB security key); asked by mishmeret-operator's #2048.
+The reviewer runs these in their own terminal, not in a role's pane. Pushes go on as today until step 5. From step 5
+every push asks for a touch, Girsa's and Norm's too. The old login stays until step 7, so until then the way back is
+its first three lines. Stop at the first step that does not show what it says, and tell the operator.
 
-## First, a choice: what the key asks for
+## 0. The key to buy
 
-I put #154 as "your finger, by Touch ID". I had not checked that this Mac can ask for one. As it stands it cannot:
-- no fingerprint is set up on it (`bioutil -c`: 0; macOS's own answer to a program that asks: "Biometry is not enrolled");
-- its lid is closed, which covers the sensor, and the USB keyboard on it is another maker's.
-
-So the key needs one of these. The rest of the steps are the same for both.
-- KEY K, a USB security key, touched at each push. To buy. The lid stays closed, and no window has to appear.
-- KEY T, this Mac's Touch ID: a fingerprint set up, and the lid open for each push, or an Apple keyboard with Touch ID.
+A USB security key that says FIDO2, with a plug that fits this Mac or its hub. One is enough: if it is lost, the way back
+below needs only the GitHub login. Why not Touch ID: this Mac has no fingerprint set up and its lid is closed.
 
 ## 1. Keep a copy
 
@@ -20,24 +16,15 @@ So the key needs one of these. The rest of the steps are the same for both.
 
 ## 2. Make the key
 
-KEY K. Apple's ssh does not talk to a USB key ("No FIDO SecurityKeyProvider specified", tried), so Homebrew's is used:
+Plug it in. Apple's ssh does not talk to a USB key ("No FIDO SecurityKeyProvider specified", tried), so Homebrew's is
+used; it is built with the library for such keys (libfido2). From then on a plain `ssh` in a terminal is Homebrew's too.
 
     brew install openssh
     /opt/homebrew/bin/ssh-keygen -t ed25519-sk -C push -f ~/.ssh/push_key
 
-You see: a line asking you to touch the key, then a passphrase, asked twice. Leave it empty: the touch is the lock. Two
-files are made, `push_key` and `push_key.pub`. If it says the key does not support this type, use `-t ecdsa-sk`.
-
-KEY T. First set up a finger in System Settings, Touch ID. Then:
-
-    sc_auth create-ctk-identity -l push -k p-256-ne -t bio
-    sc_auth list-ctk-identities
-    cd ~/.ssh && ssh-keygen -K -w /usr/lib/ssh-keychain.dylib
-
-You see: the second line lists a key labeled `push`; the third writes two files (NOT CHECKED: their names, from memory
-`id_ecdsa_sk_rk` and `.pub`). Leave a PIN or passphrase empty. Then name them as below:
-
-    mv id_ecdsa_sk_rk push_key && mv id_ecdsa_sk_rk.pub push_key.pub
+You see: a line asking you to touch the key, then a passphrase, asked twice. Leave it empty: the touch is the lock. It may
+ask for the key's PIN, if you gave it one. Two files are made, `push_key` and `push_key.pub`; without the USB key the
+first is of no use to anyone. If it says the key does not support this type, use `-t ecdsa-sk`.
 
 ## 3. Give GitHub the public half
 
@@ -55,38 +42,37 @@ part, its three lines too, with:
       IdentityFile ~/.ssh/push_key
       IdentitiesOnly yes
 
-KEY T adds a line to it: `  SecurityKeyProvider /usr/lib/ssh-keychain.dylib`. KEY K must not keep the old `UseKeychain`
-line, which Homebrew's ssh does not know. Then:
+The old `UseKeychain` line must go: it is Apple's alone, and Homebrew's ssh stops at it. Then:
 
-    /opt/homebrew/bin/ssh -T github.com        # KEY K
-    ssh -T github.com                          # KEY T
+    /opt/homebrew/bin/ssh -T github.com
 
-You see: it waits for your touch, then GitHub greets you by name and says it gives no shell access. That is a pass.
+You see: the key blinks and it waits for your touch; then GitHub greets you by name and says it gives no shell access.
+That is a pass.
 
 ## 5. Send pushes through it
 
     git config --global url."ssh://github.com/".pushInsteadOf "https://github.com/"
-    git config --global core.sshCommand /opt/homebrew/bin/ssh        # KEY K alone
+    git config --global core.sshCommand /opt/homebrew/bin/ssh
 
 Fetches stay as they are. Check, in any clone: `git remote get-url --push origin` starts with `ssh://github.com/`,
 and `git remote get-url origin` with `https://`.
 
 ## 6. One real push, twice
 
-Tell the operator, which has a push waiting. The first time, do not touch: it must fail. The second time, touch: it must
-go through. If the first goes through, stop: the old login is still in use.
+Tell the operator, when it has a push you have approved. The first time, do not touch: it must fail, after a wait (how
+long is not checked). The second time, touch: it must go through. If the first goes through, stop: the old login is still
+in use.
 
-NOT CHECKED, KEY T: whether Touch ID's window appears for a push from a role's session. The roles' tmux server is not in
-the desktop's session (`launchctl managername`: Background there, Aqua on the desktop). macOS gave a program the same
-answer in both, which says nothing against it. If no window appears the push fails, and you run it in your own terminal,
-as the operator: `cd ~/work/mishmeret && MISHMERET_ROLE=mishmeret-operator CLAUDE_CODE_AGENT=mishmeret-operator git push
-origin main`. KEY K has no window: the key blinks.
+From then on, touch the key only when the operator has just told you it is pushing. The key blinks and says nothing of who
+asks or for what. A blink you do not expect: leave it, and tell the operator.
 
 ## 7. Only now, take the saved login away
 
 What still reads GitHub after this: Girsa's fetches (its repository is private; Mishmeret's and Norm's are public and
 need no login), Girsa's own push check, which asks `gh` whether the repository is private, and the operator's `gh` calls,
-all of them reads. No launchd job of the three projects reads GitHub: Girsa's traffic job reads its web host.
+all of them reads. No launchd job of the three projects reads GitHub: Girsa's traffic job reads its web host. NOT CHECKED:
+your other private repositories, if any. Their fetches over https stop here; give them the `ssh://github.com/` address,
+and each fetch asks for a touch.
 
 a. On GitHub: Settings, Developer settings, Fine-grained tokens, Generate. Resource owner: the organization that owns
    Girsa's repository. Repository access: that repository alone. Permissions: Contents, Read-only; Metadata comes with
@@ -118,9 +104,11 @@ Then delete the key on GitHub (Settings, SSH and GPG keys), and the token.
 
 ## What was checked, and how
 
-- READ on this Mac: the manual pages of sc_auth, ssh-keychain, ssh-keygen, ssh_config and security; gh's own help; and
-  GitHub's pages on fine-grained tokens and hardware keys.
-- TRIED: the address rewriting of step 5, on a scratch repository; `gh repo view` with the `ssh://github.com/`
-  address, which Girsa's push check will now hand it (it answers); step 4's lines, as ssh reads them (`ssh -G`); Apple's ssh with no USB key support; a key that asks at each
-  use, on a scratch server (protect-the-thing-2026-12-22.md).
-- NOT TRIED: either key, GitHub's side, and every line that changes something. They are the reviewer's.
+- READ: the manual pages of ssh-keygen, ssh_config and security on this Mac; gh's own help; what Homebrew's openssh is
+  built with; and GitHub's pages on fine-grained tokens and hardware keys.
+- TRIED: the address rewriting of step 5, on a scratch repository; `gh repo view` with the `ssh://github.com/` address,
+  which Girsa's push check will now hand it (it answers); step 4's lines, as Apple's ssh reads them (`ssh -G`); that
+  Apple's ssh has no USB key support; a key that asks at each use, on a scratch server
+  (protect-the-thing-2026-12-22.md).
+- NOT TRIED: a USB key (none was here), Homebrew's ssh (not installed), GitHub's side, and every line that changes
+  something. They are the reviewer's. That Homebrew's ssh stops at `UseKeychain` is from memory.

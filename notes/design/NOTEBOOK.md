@@ -797,7 +797,8 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #157, A (23:30:27, no note; mishmeret-operator's): the failed `cd` left to the fence, no guard rule; its plan
   says what is done about the operator's acts. My answer: condition 9.
 - #154's push half was put on a wrong ground: it promised Touch ID, and this Mac has no fingerprint set up and its lid
-  closed. Asked again as a correction the same night: which key asks (push-key-steps-2026-12-22.md).
+  closed. Asked again as a correction the same night: which key asks (push-key-steps-2026-12-22.md). Board #158, A
+  (23:54:42, no note): a USB security key, as recommended.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
