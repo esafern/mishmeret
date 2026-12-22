@@ -7,10 +7,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The env fix LANDED ca75b77, OUR PIN MOVE to it ca14a1c (#152 A); both pinned, all told.
 THE PUSH waits for #151 A's piece alone (#152 A, #156 A); it goes when that lands, with a second pin move.
 M1-1 (a shim with no pin refuses reads): at its landing Girsa and Norm are told what to add.
-THE PUSH KEY AND THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md): the builder told (#2047); the
-architect asked for the key's checked steps, for the reviewer, and the operator's acts (#2048; #157 A). With the
-fence's piece: mishmeret-review's R1 takes guard-measure's new lines (#2050).
-Waits the reviewer: an API key to change (#2040); `claude auth login` before 12-28; Norm's notice
+THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-9): the builder's (#2047). By 9 I work in
+my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
+THE PUSH KEY: Board #158, which key; then design/push-key-steps-2026-12-22.md to the reviewer, never before.
+Waits the reviewer: #158; an API key to change (#2040); `claude auth login` before 12-28; Norm's notice
 (.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).

@@ -91,6 +91,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2050 the verifier: READY TO LAND at 4285e75, two notes. NOTE 2 taken (the fence keeps a thing "from that role").
   LANDED 3c6cd8ce..eabde8d3, doc only, no pin; the branch deleted. NOTE 1, for the fence's piece: R1 of the shipped
   mishmeret-review states the rule of 12-19 without the new lines.
+- #2056 the architect: this Mac has no fingerprint set up, so #154's Touch ID cannot ask as it stands; Board #158 asks
+  which key (A, a USB key, recommended). The steps are written (push-key-steps-2026-12-22.md), given after #158. The
+  operator's acts: condition 9, one fence for all, the operator in its own worktree, the lander alone writing main and
+  the pins; about 28 notes landings a day are mine. To both: eight things I do in the main clone that it closes.
+- perms.md and ssh.md, untracked in the main clone since 23:34 (GitHub's help pages), not mine: the architect asked.
+- CPU notice #2052 (on): Girsa's release-candidate copy and scratch jobs; none mine.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
