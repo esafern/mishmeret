@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V414.** 2026-12-22 - #2049, the operator: guard-measure's step 2, three lines at 4285e75, READY TO LAND (typed to
+  the operator). Read beside #154 A's and #157 A's own text: the same, no more. On a clone: its two test files 19
+  passed, the lane check PASS. NOTE 1: mishmeret-review's R1 (mishmeret/skills/mishmeret-review/SKILL.md:26-28) states
+  the 12-19 rule without the new lines; to change with the fence's piece, since it ships to projects with no fence.
+  NOTE 2: the fence leaves main open to the operator, so for it main is not held. The order now: #151 A, M1-1, #148 A,
+  the fence; the cd gap gets no rule (#157 A), the push does not wait for it (#156 A).
+
 - **V413.** 2026-12-22 - #2045, the operator: HIGH 1's turn is the reviewer's, Board #155 (A, the fence, its
   recommendation), and whether the push waits for it, #156. Two of #155's sentences put right, sent: the main clone is
   where most commands begin (builder 10,032 of 16,340), and the gap gets the operator too past [through-land], [pin]
