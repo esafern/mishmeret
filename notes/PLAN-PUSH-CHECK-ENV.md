@@ -3,6 +3,14 @@
 mishmeret-architect's #1722 and its note, notes/design/push-check-env-2026-12-21.md (conditions 1-5), on P
 (notes/PLAN-PUSH-HOOK.md, landed ..19c38a7). The reviewer's answer: A, next, before M2-1.
 
+CHECKED: mishmeret-verifier's #1726, NOT YET at 71a88f2 (notes/reviews/push-check-env-2026-12-22.md). Taken in one
+round: MEDIUM 1 - the new shell ran `env`, `cat` and `printf` as plain commands, and bash (macOS's /bin/sh) imports a
+function a push exports (`BASH_FUNC_env%%`), so a push could skip Mishmeret's rules; both hook texts now start
+`#!/bin/sh -p` (privileged mode imports none), the verifier's tried fix - and with it LOW 3, the ref hook's text, of
+the same class since its build (a builder's `update-ref` of main with `env` a function). NOTE 1 below. HIGH 2 (the
+guard reads no command behind `env` with an assignment whose name is not a shell identifier) is the guard's, not
+this piece's: put to the reviewer apart.
+
 ## The case
 
 P's push hook runs Mishmeret's rules under `env -i`, Python drops git's variables, and push_refusal() then ran
@@ -39,7 +47,7 @@ push is refused, the named way out refused again, leaving `--no-verify`, which s
 ## Files
 
 - mishmeret/ref_hook.py: PUSH_HOOK's text; push_refusal() ends at its own rules; push_check(); main() prints the
-  check's path on a pass.
+  check's path on a pass; both texts `#!/bin/sh -p` (the round).
 - tests/test_ref_hook.py: the new test; the retired-remote test's refusal words.
 - notes/push-hook/mutations.json: h9 and h10 re-pointed (their lines moved), h17-h21 the round's.
 - docs/REFERENCE.md (the push hook's check item, the `push_check` row), README.md (Limits: a forged word).
@@ -53,8 +61,18 @@ push is refused, the named way out refused again, leaving `--no-verify`, which s
   builder's push let through), h20 the path never printed (the check never run), h21 the refusal's line naming no
   check. h12 (the shim missing) is red now as Python's failure to open it, at its own case: the judgment's exit
   stops the hook.
-- Not measured: git's own variables reaching the check (the shell keeps the hook's environment; no test reads one),
-  another git or OS.
+- Measured by the verifier (#1726): the check sees git's GIT_DIR, GIT_EXEC_PATH and GIT_PREFIX, and the push's folder.
+  Not measured: another git or OS; a /bin/sh other than bash (dash imports no functions; one without `-p` fails to
+  start, closed).
+- THE ROUND: test_the_push_hook_and_the_ref_hook_import_no_function_from_the_commands_environment - a builder's push
+  with `env` a function, the operator's delete with `printf` or `cat` one, a builder's `update-ref` of main with
+  `env` one - red at 71a88f2 (scratch sc/fn-red.txt: the builder's push went), green with `-p`. h22 (the ref hook
+  without `-p`, red at the update-ref case: sc/h22.txt) and h23 (the push hook's, at the builder's push): 22 RED of
+  22 (sc/mut-pce2.txt).
+- NOTE 1 (the verifier's): P's hook text with this code never runs a check - the judgment prints the path, and P's
+  `exec env -i ... python` text sends it nowhere. Only a project that names a check at 19c38a7 and moves its pin
+  past this without the install meets it; no project names one, the install runs at every pin move (push-and-pin
+  step 7), and condition 5 holds Girsa's naming until after.
 
 ## Not in this piece
 

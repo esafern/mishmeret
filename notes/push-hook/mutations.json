@@ -18,5 +18,7 @@
  ["h18 the check's words captured (#145 A)", "HOME=\"$h\" \"$c\" \"$1\" \"$2\"\n", "HOME=\"$h\" \"$c\" \"$1\" \"$2\" >/dev/null 2>&1\n"],
  ["h19 the judgment's refusal does not stop the push (#145 A)", "pre-push \"$1\" \"$2\") || exit 1", "pre-push \"$1\" \"$2\") || :"],
  ["h20 the check never named to the shell (#145 A)", "                    print(check)", "                    pass"],
- ["h21 the refusal names no check (#145 A)", "[ \"$r\" = 0 ] || echo \"refused by the push hook: the project's own push check, $c", "[ \"$r\" = 0 ] || echo \"refused by the push hook: $r"]
+ ["h21 the refusal names no check (#145 A)", "[ \"$r\" = 0 ] || echo \"refused by the push hook: the project's own push check, $c", "[ \"$r\" = 0 ] || echo \"refused by the push hook: $r"],
+ ["h22 the ref hook imports the command's functions (#1726 LOW 3)", "\nHOOK = \"\"\"#!/bin/sh -p\n", "\nHOOK = \"\"\"#!/bin/sh\n"],
+ ["h23 the push hook imports the command's functions (#1726 MEDIUM 1)", "PUSH_HOOK = \"\"\"#!/bin/sh -p\n", "PUSH_HOOK = \"\"\"#!/bin/sh\n"]
 ]

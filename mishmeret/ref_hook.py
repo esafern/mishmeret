@@ -35,7 +35,10 @@ MARKER = "'s ref hook (notes/PLAN-REF-HOOK.md in Mishmeret)"
 # THE HOOK'S VERSION, set by its own text, so a command cannot: 2 passes MISHMERET_LANDING, land.py's token (the test
 # audit's item 5); a hook installed before it passes none, and keeps the rule of its day until the operator reinstalls
 VERSION = 2
-HOOK = """#!/bin/sh
+# `sh -p` (both texts): bash, /bin/sh on macOS, imports a function the command exports (`BASH_FUNC_env%%`), which stood
+# in for `env`, `cat` or `printf` and skipped the rules; privileged mode imports none (the verifier's #1726 MEDIUM 1,
+# LOW 3). A /bin/sh that takes no `-p` fails to start, so the hook refuses: closed, not open
+HOOK = """#!/bin/sh -p
 # {project}""" + MARKER + """: who may move main's branch and the guard.refs refs.
 # Judged when the refs are locked, and only for a ref under refs/ - HEAD and git's own pseudo-refs are no one's.
 PATH={path}; HOME={home}; export PATH HOME
@@ -55,7 +58,7 @@ printf '%s\\n' "$lines" | env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}
 # environment (a word set on the push's line, its PATH and HOME, git's variables), its words not captured, its exit
 # the hook's - a check can only add a refusal, so what a line sets for it opens nothing Mishmeret's rules refuse
 PUSH_MARKER = "'s push hook (notes/PLAN-PUSH-HOOK.md in Mishmeret)"
-PUSH_HOOK = """#!/bin/sh
+PUSH_HOOK = """#!/bin/sh -p
 # {project}""" + PUSH_MARKER + """: who may push, and what a push may move.
 p=$PATH h=$HOME
 PATH={path}; HOME={home}; export PATH HOME

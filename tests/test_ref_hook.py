@@ -565,6 +565,31 @@ def test_the_push_hook_runs_the_projects_check_in_the_pushs_own_environment_its_
             os.remove(os.path.join(B, "check.sh"))
 
 
+def test_the_push_hook_and_the_ref_hook_import_no_function_from_the_commands_environment(live):
+    """The verifier's MEDIUM 1 and LOW 3 on #1726: /bin/sh here is bash, which imports a function a command exports
+    (`BASH_FUNC_<name>%%`); a function named `env`, `cat` or `printf` had stood in for the hooks' own commands and
+    skipped Mishmeret's rules. Both texts run `#!/bin/sh -p`, which imports none: each push and ref move below is
+    refused."""
+    env, L, B = live, live["L"], live["B"]
+    if not os.path.isdir(os.path.join(L, "push.git")):
+        _git(L, "init", "-q", "--bare", "push.git")
+        _git(B, "remote", "add", "pushto", os.path.join(L, "push.git"))
+    fn = lambda name, body: f"env 'BASH_FUNC_{name}%%=() {{ {body}; }}' "
+    _run(env, "ex-operator", "B", "git push -q pushto main:refs/heads/v2")
+    assert _pushed(env, "refs/heads/v2"), "the operator's own push, to delete below"
+    for role, where, cmd, ref in (
+            ("ex-builder", "W", fn("env", "cat >/dev/null") + "git push -q pushto main:refs/heads/v1", "refs/heads/v1"),
+            ("ex-operator", "B", fn("printf", ":") + "git push -q pushto :refs/heads/v2", "refs/heads/v2"),
+            ("ex-operator", "B", fn("cat", ":") + "git push -q pushto :refs/heads/v2", "refs/heads/v2")):
+        before = _pushed(env, ref)
+        rc, _, _, out = _run(env, role, where, cmd)
+        assert rc and _pushed(env, ref) == before and "refused by the push hook" in out, (cmd, out)
+    root = _git(B, "rev-list", "--max-parents=0", "main")
+    rc, before, after, out = _run(env, "ex-builder", "W",
+                                  fn("env", "cat >/dev/null") + f"git update-ref refs/heads/main {root}")
+    assert rc and before == after and "refused by the ref hook" in out, out
+
+
 def test_the_push_hooks_shell_refuses_with_its_shim_missing_and_the_install_writes_neither_over_anothers(live):
     """Fail closed: the pre-push hook's own text, with the shim it names gone, refuses every push. The install reads
     both hooks before writing either: a pre-push hook not its own refuses it, the reference-transaction hook left as

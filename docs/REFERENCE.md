@@ -485,7 +485,10 @@ push of the repository, from the main clone or a worktree, however the push was 
   (notes/PLAN-PUSH-CHECK-ENV.md, the reviewer's Board #145 A). Its words reach the person as it writes them, on a
   pass too; its exit is the hook's, a non-zero one with a line naming it. It can only add a refusal, so what a line
   sets for it opens nothing Mishmeret's rules refuse.
-The hook fails closed, as the ref hook does. A `!` line typed in a role's pane carried that role in one pane and none
+The hook fails closed, as the ref hook does. Both hooks' shells run as `sh -p`: bash, macOS's /bin/sh, imports a
+function the command exports (`BASH_FUNC_<name>%%`), which could stand in for one of their commands; privileged mode
+imports none, and a /bin/sh without `-p` fails to start, so the hook refuses. A `!` line typed in a role's pane
+carried that role in one pane and none
 in another (both measured on 2026-12-21), so a refused push names a way out that works in any pane or the reviewer's
 own terminal, as the operator: `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, which keeps
 the line rules. What they refuse, a deletion or a force, goes only as `! git push --no-verify ...` - the guard never
