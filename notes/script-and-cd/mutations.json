@@ -4,8 +4,8 @@
   ["s3 MOVE_PREFIX's time across a newline", "MOVE_PREFIX = (r\"(?:time(?:[ \\t]+-p)?[ \\t]+)?", "MOVE_PREFIX = (r\"(?:time(?:\\s+-p)?\\s+)?"],
   ["s4 no command or builtin in MOVE_PREFIX", "               r\"(?:(?:command(?:[ \\t]+-p)?|builtin)[ \\t]+(?:\" + REDIR + r\"[ \\t]+)*)*\")", "               r\"\")"],
   ["s5 a quoted time read as bare", "    t = re.search(r\"(?:^|[\\s;&|(`])(time)(?=[ \\t])\", masked[c.start():c.start(1)])", "    t = None"],
-  ["s6 the keyword's cd not held to bash's time", "                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at]) if _bare_time(text, masked, c)] * keyword_cds,", "                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at])] * keyword_cds,"],
-  ["s7 no statement starts", "    found = list(SCRIPT.finditer(masked)) + [SCRIPT_AT.match(masked, s) for s, _ in _statements(command, masked)]", "    found = list(SCRIPT.finditer(masked))"],
+  ["s6 the keyword's cd not held to bash's time", "[(c, True) for c in read(KEYWORD_CD)] * keyword_cds", "[(c, True) for c in KEYWORD_CD.finditer(masked[:at])] * keyword_cds"],
+  ["s7 no statement starts", "    found = _found(SCRIPT, command, masked) + [SCRIPT_AT.match(_flat_at(command, masked, s), s)\n                                               for s, _ in _statements(command, masked)]", "    found = _found(SCRIPT, command, masked)"],
   ["s8 bash -n read", "        if m.span(5) in seen or re.search(r\"-\\w*n\", m.group(3) or \"\"):", "        if m.span(5) in seen:"],
   ["s9 a sourced script read whole", "    return _called(\"\", [body], runs=command) if body and m.group(4) else body", "    return body"],
   ["s10 _called blind to the command", "    runs = [mask(body if runs is None else runs)]", "    runs = [mask(body)]"],
@@ -17,5 +17,5 @@
   ["s16 the tmux prefix past its newline", "    head, prefix = _prefix_line(prefix)\n    before += head\n", ""],
   ["s19 a continued line read as two", "    cut = [m.end() for m in re.finditer(r\"(?<!\\\\)\\n\", prefix)]", "    cut = [m.end() for m in re.finditer(r\"\\n\", prefix)]"],
   ["s17 the wezterm prefix past its newline", "    prefix = _prefix_line(prefix)[1]\n", ""],
-  ["s18 the script's word not the shell's", "(?![A-Za-z_]\\w*=)(\"\n              + WORD + \")\")", "(?![A-Za-z_]\\w*=)(\"\n              + r\"\\S+\\.sh)\")"]
+  ["s18 the script's word not the shell's", "(?!\" + SET_NAME + r\")(\"\n              + WORD + \")\")", "(?!\" + SET_NAME + r\")(\"\n              + r\"\\S+\\.sh)\")"]
 ]

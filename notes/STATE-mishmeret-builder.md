@@ -26,10 +26,10 @@
 
 ## In flight
 
-- The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`. NOT
-  READY (#1825): revised, with the verifier once; its READY, then the build. Prototype:
-  the scratch eg/new4 (patch.py, patch4.py, patch5.py on 6453810). Its README edit takes #1801 (reply with the
-  commit). HIGH 3, `bash '-c'`: Board #150.
+- The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`,
+  READY ONCE REVISED (#1886), BUILT (log M81). Next: the verifier's check, its round, the landing, the operator told
+  (pin and push wait for it), #1801 answered with the commit. HIGH 3-5 (`bash '-c'`, a continuation in `bash -c`, a
+  subshell's cd): Board #151.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

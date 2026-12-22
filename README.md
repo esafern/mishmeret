@@ -93,8 +93,8 @@ with options and a recommendation.
 
 ![The Board of the no-model demo](docs/board.png)
 
-*The Board of the no-model demo (`python3 mishmeret/demo.py`): each role's corner with its open messages and the
-guard's refusals today, and the questions waiting for the reviewer.*
+*The Board of the no-model demo (`python3 mishmeret/demo.py --showcase`): each role's corner with its open messages and
+the guard's refusals today, and the questions waiting for the reviewer.*
 
 ## Two runners: Claude Code and pi
 
@@ -226,16 +226,25 @@ it, a forged one too: it can only add a refusal, so a forged word passes no push
 line in a role's pane carried that role in one pane and none in another (measured), and a push
 from the reviewer's own terminal or an app reads as a session with no role; each refusal names a form that works in
 any of them, `! MISHMERET_ROLE=<operator> CLAUDE_CODE_AGENT=<operator> git push ...`, and `--no-verify` for what the
-hook refuses even the operator. A script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
+hook refuses even the operator.
+A command is read behind the words that may stand before it: assignments as bash reads them (`X+=1`, `X[0]=1`, `X=(1
+2)`), what env takes for one (`env 'A%=1'`), wrappers with their options, redirections, an expansion that may be empty;
+and inside a substitution wherever it stands (`git log "$(git push)"`). Not read (notes/PLAN-ENV-GAP.md): a command
+after a quoted `"$@"` with nothing in it; an expansion among a wrapper's options (`nice $Z -n 5 git push`), one before a
+program no rule names (`nohup $(true) rm ...`) or run into the name (`${Z}git push`); `arch -e X=1 -arm64 git push`; a
+file or a duration that holds a `=` or is named as a wrapper (`flock FOO=1 git push`, `script -q ./env git push`); a
+wrapper in a variable, a glob or a brace (`{env,X=1} git push`).
+A script is read one level in, bare, quoted, behind a wrapper or an assignment (`nohup bash "push.sh"`), and a sourced
 one as a library - its top level and the functions the command calls (`source lib.sh; f`); a shell fed a heredoc or
 a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a prefix as bash moves the shell (`X=1
-cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a script fed on stdin (`bash <
-push.sh`), one whose name does not end in `.sh`, one named by a variable the command does not set, one run by
-another interpreter or more than one level deep, one behind a shell's long option or an option's argument (`bash
---noprofile push.sh`); a sourced script's function called by a quoted name or only from an eval's or a trap's string
-(`source lib.sh; "f"`); and a cd after a keyword before a script, a shell string, land.py or a write target, which is
-judged where the shell was - only git reads both places (`if true; then cd <main>; fi; bash reset.sh`;
-notes/PLAN-SCRIPT-AND-CD.md, Board #103).
+cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a heredoc whose shell stands behind an
+assignment of two lines, in a group (`<<'EOF' | (bash)`, `| { bash; }`, `> >(bash)`), after a pipe that goes on over
+the line, or that names its descriptor (`bash 0<<'EOF'`); a script fed on stdin (`bash < push.sh`), one whose name
+does not end in `.sh`, one named by a variable the command does not set, one run by another interpreter or more than one
+level deep, one behind a shell's long option or an option's argument (`bash --noprofile push.sh`); a sourced
+script's function called by a quoted name or only from an eval's or a trap's string (`source lib.sh; "f"`); and a cd
+after a keyword before a script, a shell string, land.py or a write target, which is judged where the shell was - only
+git reads both places (`if true; then cd <main>; fi; bash reset.sh`; notes/PLAN-SCRIPT-AND-CD.md, Board #103).
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it close it. A model session a role starts runs

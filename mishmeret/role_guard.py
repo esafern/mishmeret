@@ -106,7 +106,7 @@ REDIR = r"\d*(?:<<<|<<-?|&>>?|>>?&?|<&?|<>|>\|)\s*" + WORD
 LEADING = r"(?:" + KEYWORD + "|" + REDIR + r"\s+)"
 # AN UNQUOTED EXPANSION THAT MAY BE EMPTY before the command (#558 condition 5): bash drops it and runs the next word -
 # `$(true) git push origin main`; PREFIX's readers step over one, the word reader reads the statement both ways
-EXPANSION = r"(?:\$\w+|\$\{[^}\s]*\}|\$\([^()]*\)|`[^`]*`)"
+EXPANSION = r"(?:\$(?:\w+|[*@!])|\$\{[^}\s]*\}|\$\([^()]*\)|`[^`]*`)+"
 BOUNDARY = r"(?:" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + ")(?:" + LEADING + "|" + EXPANSION + r"\s+)*"
 # THE WORD READER'S STARTS, from BOUNDARY's own parts (#558 condition 2: one definition of where a command starts - a
 # case arm's and a function body's first word had been read by PREFIX's readers alone). Every place one ends, looked
@@ -161,12 +161,29 @@ _RUN_BARE = r"""(?:(?:\$\{?\w+\}?|"[^"]*"|'[^']*')""" + _PY_OPTS + _RUN_SCRIPT +
 _RUN_HEAD = r"(?:(?:\S*/)?" + _RUN_PATHED + "|" + _RUN_BARE + ")"
 _RUN_REST = r"(?:\s+(?!--(?![^\s;&|()<>]))" + WORD + r")*\s+--(?![^\s;&|()<>])"
 RUNNER = _RUN_HEAD + _RUN_REST
-_ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
+# AN ASSIGNMENT AS BASH READS ONE (notes/PLAN-ENV-GAP.md): `X=1`, `X+=1`; `X[0]=1`, `X=(1 2)` and `X=$((1+2))` are one
+# plain word by the time a pattern reads them (`_opaque`). Each but the first had stopped PREFIX, and a git after one
+# ran past every rule. What `env` and `sudo` take besides, `_env_given` gives back
+SET_NAME = r"[A-Za-z_]\w*\+?="
+SET = SET_NAME + r"(?:" + WORD + r")?"
+# AN UNQUOTED EXPANSION THAT MAY BE EMPTY, after a wrapper or an assignment as at a start (EXPANSION in BOUNDARY):
+# `nohup $(true) git push`, `X=1 $V git push`. Only straight before an assignment or a name the guard reads, on its
+# line, so `X=1 $PY -m pytest` keeps its program; never an option's argument too, so it parses one way
+_NAMED = r"(?:" + "|".join(n for n in NAMES if n != ".") + r")(?![^\s;&|()<>])"
+_EMPTY = (EXPANSION + r"(?=[ \t]+(?:" + EXPANSION + r"[ \t]+)*(?:" + SET_NAME + r"|(?:\S*/)?" + _NAMED + "))")
+_ARG = r"(?!-|" + SET_NAME + "|" + _EMPTY + "|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
 _OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
-WRAP = (r"(?:(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
-        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + "|" + _RUN_PATHED + _RUN_REST + ")|" + _RUN_BARE + _RUN_REST
-        + ")")
-PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+)*"
+# timeout's duration, flock's and script's file: an expansion too (`timeout $T`). ONE PARSE: after a last option with no
+# argument it is not followed by an expansion that may be empty - `timeout -k 5 $T git` reads `5` as the option's
+_OWN = r"(?!-|" + SET_NAME + "|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
+_OWN = (r"(?:(?:" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r")?\s+" + _OWN
+        + "|" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r"(?!\s+" + _EMPTY + "))")
+# a wrapper's path never starts as an assignment: `X=/bin/env` parses one way. env's lone `-` is its -i
+WRAP = (r"(?:(?!" + SET_NAME + r")(?:\S*/)?(?:(?:g?timeout|chrt|flock|script)" + _OWN
+        + r"|env" + _OPTS + r"(?:\s+-(?=\s)" + _OPTS + r")*"
+        + r"|(?:" + "|".join(n for n in WRAP_NAMES if n != "env") + r")" + _OPTS
+        + "|" + _RUN_PATHED + _RUN_REST + ")|" + _RUN_BARE + _RUN_REST + ")")
+PREFIX = r"(?:(?:" + SET + "|" + _EMPTY + "|" + WRAP + "|" + REDIR + r")\s+)*"
 # WHO READS THROUGH PREFIX, over the mask (mishmeret-architect's condition 3, notes/PLAN-WRAPPER-HOLE.md): each pattern
 # below compiles it, and reads a quoted or escaped wrapper's word as the mask gives it back (_give_back). A test holds
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
@@ -276,7 +293,7 @@ CD_TO = r"""(cd|pushd|popd)(?![\w.-])(?:\s+(?:-[LPe@]+|--))*(?:\s+((?:"[^"]*"|'[
 # behind these moves the shell, a plain cd to every reader. Behind anything else (`env`, `nohup`, `\time`, `X=1 time`,
 # `command time`, `command X=1`) it runs in a child and moves nothing: no cd. `[ \t]`, not `\s`: a newline ends the
 # statement, and a cd on the next line is a plain one (`\time` + newline + `cd <main>`; found by the probe)
-MOVE_PREFIX = (r"(?:time(?:[ \t]+-p)?[ \t]+)?(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + REDIR + r")[ \t]+)*"
+MOVE_PREFIX = (r"(?:time(?:[ \t]+-p)?[ \t]+)?(?:(?:" + SET + "|" + REDIR + r")[ \t]+)*"
                r"(?:(?:command(?:[ \t]+-p)?|builtin)[ \t]+(?:" + REDIR + r"[ \t]+)*)*")
 CD = re.compile(BASE_BOUNDARY + MOVE_PREFIX + CD_TO, re.M)
 KEYWORD_CD = re.compile(r"(?:" + BASE_BOUNDARY + KEYWORD + "+|(?:" + CASE_ARM + "|" + FUNC + ")" + KEYWORD + "*)"
@@ -287,7 +304,7 @@ KEYWORD_CD = re.compile(r"(?:" + BASE_BOUNDARY + KEYWORD + "+|(?:" + CASE_ARM + 
 # the prefix (1), a shell and its flags (2, 3) or `source`/`.` (4), the script's word (5) - WORD, the guard's one shell
 # word, so a quoted path is read (`bash "push.sh"`). Its word is never an assignment: PREFIX would otherwise give back
 # the last one, `MISHMERET_AS=agents.sh`. Matched at BOUNDARY and at each statement's start too (scripts_run)
-SCRIPT_RUN = ("(" + PREFIX + r")(?:(?:(bash|sh|zsh)((?:\s+-\w+)*)|(source|\.))\s+)?(?![A-Za-z_]\w*=)("
+SCRIPT_RUN = ("(" + PREFIX + r")(?:(?:(bash|sh|zsh)((?:\s+-\w+)*)|(source|\.))\s+)?(?!" + SET_NAME + r")("
               + WORD + ")")
 SCRIPT = re.compile(BOUNDARY + SCRIPT_RUN, re.M)
 SCRIPT_AT = re.compile(SCRIPT_RUN)
@@ -298,7 +315,8 @@ def scripts_run(command, masked):
     matches do not overlap, and the mask keeps a quote's newline, so a WORD begun inside a blanked multi-line quote
     could swallow the statements after it (mishmeret-verifier's MEDIUM 1 on #103's plan): SCRIPT_AT is matched at each
     statement's start too, each word read once. A shell's `-n` (any flag cluster holding n) reads, runs nothing."""
-    found = list(SCRIPT.finditer(masked)) + [SCRIPT_AT.match(masked, s) for s, _ in _statements(command, masked)]
+    found = _found(SCRIPT, command, masked) + [SCRIPT_AT.match(_flat_at(command, masked, s), s)
+                                               for s, _ in _statements(command, masked)]
     seen = set()
     for m in sorted((m for m in found if m), key=lambda m: m.start(5)):
         if m.span(5) in seen or re.search(r"-\w*n", m.group(3) or ""):
@@ -342,7 +360,7 @@ SETS_WORD = re.compile(ROLE_SET)
 DECLARES = ("env", "export", "declare", "typeset", "local", "readonly")
 
 
-ASSIGNS = re.compile(r"[A-Za-z_]\w*\+?=")
+ASSIGNS = re.compile(SET_NAME)
 
 
 @functools.lru_cache(maxsize=16)
@@ -355,11 +373,11 @@ def _segments(command, masked):
     one open, and every later word kept its quotes). Kept for the command's other readers (#517 MEDIUM 3: five read
     each statement). The words are not expanded: a reader expands what it reads (`_expand`, with the text before).
     A COMMAND SUBSTITUTION'S BODY IS A STATEMENT OF ITS OWN, and in the statement around it the substitution is one
-    run of `_`, its quotes left whole (mishmeret-verifier's #530 HIGH 1: shlex read `echo "$(env "X=1" python3
+    word, `$___`, its quotes left whole (mishmeret-verifier's #530 HIGH 1: shlex read `echo "$(env "X=1" python3
     board.py send ...)"` from the first `"` to the next as one word, and the call inside was not found; its #539 HIGH 1:
     cutting the statement at the `$(` left `env "X=1" python3 x.py "` with a quote unpaired, and every word kept its
     quotes). Each statement as (its start, where its first word starts, its end, its words, its text and its mask as
-    read - the substitutions in it as `_`, its redirections as spaces). A statement starts where STARTS says (#558
+    read - the substitutions in it as `$___`, its redirections as spaces). A statement starts where STARTS says (#558
     condition 2); one whose first word is an unquoted expansion is read again from its next word (condition 5)."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
     subs = _substitutions(text, joined)
@@ -368,12 +386,13 @@ def _segments(command, masked):
         tx, jn = list(text[a:b]), list(joined[a:b])
         for o, _, _, c in subs:
             if a <= o and c <= b:
-                tx[o - a:c - a] = jn[o - a:c - a] = "_" * (c - o)
+                tx[o - a:c - a] = jn[o - a:c - a] = "$" + "_" * (c - o - 1)
+        tx, jn = map(list, _opaque("".join(tx), "".join(jn), braces=False))      # `${X:-"Y=1"}` is a word
         for r in REDIR_AT.finditer("".join(jn)):      # in the mask: a quoted `>` is no redirection
             tx[r.start():r.end()] = jn[r.start():r.end()] = " " * (r.end() - r.start())
         tx, jn = "".join(tx), "".join(jn)
-        if a:       # a body's own quoted names given back (#564's grid: `"$(\env -S '...')"` - the give-back reads
-            jn = _give_back(tx, jn)     # a word holding `$(` as it is, so nothing inside one had been given back)
+        # a body's own quoted names given back (#564's grid: `"$(\env -S '...')"`), and a word's round a substitution
+        jn = _env_given(tx, _give_back(tx, jn))
         for at in {m.end(1) for m in STARTS.finditer(jn)}:
             e = next((m.start() for m in re.finditer(r"[;&|\n]", jn[at:])), len(jn) - at) + at
             while 0 < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
@@ -406,13 +425,13 @@ def _substitutions(text, joined):
     """Each command substitution the mask shows, as (where it opens, its body's start, its body's end, where it ends):
     a `$(` to its own `)`, counting the `(` inside and a `case` arm's `)` (#558 conditions 3, 7); or an unescaped
     backtick to the next. Each seen in the mask is the shell's: a quote's inside is blank there. `$((` closing on
-    `))` is arithmetic, not a body. A process substitution's body and an escaped backtick's are read as statements by
-    STARTS alone (its `(`, the backtick the mask shows): no command was found whose decision a region of their own
-    changes (the build's mutations r3, r7d)."""
+    `))` is arithmetic, not a body. A process substitution, `<(...)` or `>(...)`, is one too: `git log <(git push)`.
+    An escaped backtick's body is `_levels`' to find."""
     out, opened, ticks, i = [], [], [], 0
     while i < len(joined):
         c = joined[i]
-        if c == "$" and joined.startswith("(", i + 1) and not (joined.startswith("((", i + 1) and _arith(joined, i)):
+        if c in "$<>" and joined.startswith("(", i + 1) and not (c == "$" and joined.startswith("((", i + 1)
+                                                                 and _arith(joined, i)):
             opened.append([i, 0, 0])            # where it opens, its count of `(` inside, of `case` open inside
             i += 2
             continue
@@ -443,9 +462,109 @@ def _substitutions(text, joined):
     return out
 
 
+# A WORD THAT HOLDS BLANKS OR SEPARATORS AND RUNS NOTHING ITSELF: `${Y:-a b}`; arithmetic, an array's value, a
+# subscript. What bash does not read as one hides the command after it: `$${` is bash's own id and a brace
+_DOLLAR = r"(?<!\$)(?:\$\$)*\$"
+BRACES = re.compile(_DOLLAR + r"\{")
+ARITH = re.compile(_DOLLAR + r"(?:\(\(|\[)")      # before OPAQUE: an array may hold one, `X=($((1+1)) 2)`
+OPAQUE = re.compile(r"(?<![\w$./-])[A-Za-z_]\w*(?:\+?=\(|\[)")
+# what may stand before an assignment, a keyword or another one: `echo a[; git push; echo b]=c` holds no subscript, nor
+# does a redirection's `>&a[`
+ASSIGNED_AT = re.compile(r"(?:^|(?<![<>])[;&|(\n])\s*(?:(?:then|do|else|elif|if|while|until|time|!|\{)\s+)*"
+                         r"(?:[A-Za-z_][^\s=]*=\S*\s+)*$")
+
+
+def _opaque(tx, jn, braces=True):
+    """The text and its mask with each such word written as one plain word of its length, in both: `X=$((1+2)) git
+    push`, `X=(a b) git push`, `X[1 + 1]=2 git push` had each ended PREFIX inside the word. What a substitution in one
+    runs is read on its own (`_levels`). A `${` ends at the first `}` that no `${` inside it takes, as bash reads it."""
+    t, j = list(tx), list(jn)
+    for pattern in (BRACES, ARITH, OPAQUE)[not braces:]:
+        src, i = "".join(j), 0
+        while m := pattern.search(src, i):
+            a = m.end() - (2 if src.startswith("((", m.end() - 2) else 1)
+            kind, i, depth, e = src[a], m.end(), 0, None
+            close = {"(": ")", "{": "}", "[": "]"}[kind]
+            for k in range(a, len(src)):
+                depth += (src[k] == kind and (kind != "{" or src[k - 1] == "$")) - (src[k] == close)
+                if not depth:
+                    e = k + 1
+                    break
+            if e is None:
+                continue
+            inside = src[a + 1:e - 1]
+            if src[a - 1] == "=" and re.search(r"[;&|<>()]", inside):    # no array: bash drops the line, runs the next
+                continue
+            if kind == "[" and src[m.start()] != "$" and (
+                    not re.match(r"\+?=", src[e:e + 2])
+                    or re.search(r"[;&|<>()\n]", inside) and not (_paired(inside)      # else a case arm's `)`
+                                                                 and ASSIGNED_AT.search("".join(j[:m.start()])))):
+                continue
+            i = e
+            if kind != "{" or re.search(r"[\s;&|()<>\"'`\\]", inside):
+                t[a:e] = j[a:e] = "_" * (e - a)
+    return "".join(t), "".join(j)
+
+
+def _paired(s):
+    """Whether each `)` in `s` closes a `(` of its own."""
+    return min(itertools.accumulate((c == "(") - (c == ")") for c in s), default=0) >= 0
+
+
+GLUED = re.compile(_NAMED)      # straight after a substitution: `true` in backticks, then git, is git
+TICKED = re.compile(r"\\`((?:[^`\\]|\\(?!`))*)\\`")      # an escaped backtick's pair, inside a backtick's body
+
+
+@functools.lru_cache(maxsize=64)
+def _levels(command, masked):
+    """EACH SUBSTITUTION IS A STATEMENT OF ITS OWN, FOR EVERY PATTERN (notes/PLAN-ENV-GAP.md): (the mask, from, to) for
+    the command and for each `$(...)`, backtick and `<(...)` in it, a substitution inside that stretch written as one
+    word (`$___`), the opaque words as one, env's words given back. A pattern had scanned the one mask from match to
+    match, so `git log "$(git push origin main)"` matched the log with the push in its words, and never read the
+    push; and a word holding a nested substitution ended PREFIX inside itself."""
+    text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
+    subs = _substitutions(text, joined)
+    if r"\\\`" not in text:             # a third level of backticks: TICKED would pair the wrong two
+        subs += [(m.start(), m.start() + 2, m.end() - 2, m.end()) for m in TICKED.finditer(joined)]
+    at_depth, open_ = {}, []
+    for o, b, c, e in sorted(subs, key=lambda x: (x[0], -x[3])):
+        while open_ and open_[-1] <= o:
+            open_.pop()
+        at_depth.setdefault(len(open_), []).append((o, b, c, e))
+        open_.append(e)
+    out = []
+    for d in range(len(at_depth) + 1):
+        tx, jn = list(text), list(joined)
+        for o, _, _, e in at_depth.get(d, ()):
+            tx[o:e] = jn[o:e] = "$" + "_" * (e - o - 1)
+            if e - o > 2 and (o == 0 or joined[o - 1] in " \t\n;&|()`") and GLUED.match(joined, e):
+                tx[e - 1] = jn[e - 1] = " "         # it may print nothing: the name after it is the command's
+        spans = at_depth[d - 1] if d else [(0, 0, len(joined), len(joined))]
+        for _, b, c, _ in spans:
+            t, j = _opaque("".join(tx[b:c]), "".join(jn[b:c]))
+            jn[b:c] = _env_given(t, _give_back(t, j))
+        flat = "".join(jn)
+        out += [(flat, o, c) for o, _, c, _ in spans]
+    return tuple(out)
+
+
+def _found(pattern, command, masked):
+    """`pattern`'s matches in the command and in each substitution of its own (`_levels`), in order."""
+    return sorted((m for flat, a, b in _levels(command, masked) for m in pattern.finditer(flat, a, b)),
+                  key=lambda m: m.start())
+
+
+def _flat_at(command, masked, at):
+    """The mask as the innermost stretch of `_levels` that holds position `at` gives it."""
+    return min((x for x in _levels(command, masked) if x[1] <= at <= x[2]), key=lambda x: x[2] - x[1])[0]
+
+
 def _statements(command, masked):
     """Each statement as (its start, its words): `_segments`'."""
     return [(start, words) for start, _, _, words, _, _ in _segments(command, masked)]
+
+
+UNSET = re.compile(r"(?:\$(?:\w+|[*@!])|\$\{[^}]*\})+")      # a word that is expansions alone
 
 
 def _env_words(words, j):
@@ -474,14 +593,16 @@ def _env_words(words, j):
                     chdir += [value] if c == "C" else []
                     split = value if c == "S" else split
                     break
-        elif not (a == "-" or ASSIGNS.match(a)):
-            break
+        elif a != "-":      # env takes any `x=y` (notes/PLAN-ENV-GAP.md), after an expansion that may be empty too:
+            nxt = next((w for w in words[j:] if not UNSET.fullmatch(w)), "")        # `env $Z X=1 ...`
+            if nxt.startswith("-") or "=" not in nxt:       # its command: `env $PY -m x`
+                break
         j += 1
     return chdir, split, j
 
 
 def _past_assignments(words, j):
-    return next((k for k in range(j, len(words)) if not ASSIGNS.match(words[k])), len(words))
+    return next((k for k in range(j, len(words)) if "=" not in words[k]), len(words))
 
 
 def _sudo_words(words, j):
@@ -746,13 +867,21 @@ def dashed(command):
     """`command` with each of git's dashed programs in command position written `git <verb>` (DASHED)."""
     if "git-" not in _UNQUOTED.sub("", command):
         return command
-    out, end = [], 0
-    for m in DASHED.finditer(mask(command)):
+    out, end, masked = [], 0, mask(command)
+    for m in _found(DASHED, command, masked):
+        if m.start(1) < end:                    # inside a word rewritten already, with it
+            continue
         raw = command[m.start(1):m.end(1)]
         name = _UNQUOTED.sub("", raw).rsplit("/", 1)[-1]
         if name.startswith("git-") and name[4:] in GIT_VERBS:
-            out += [command[end:m.start(1)], f"git {name[4:]}".rjust(len(raw))]
+            out += [command[end:m.start(1)]]
             end = m.end(1)
+            # what a substitution in the word runs is kept, as an assignment's value where the word stands:
+            # `"$(git push; git --exec-path)/git-log"`
+            held = [x for x in _substitutions(command, masked) if m.start(1) <= x[0] and x[3] <= end]
+            out += [f"_=$({dashed(command[b:c])}) " for o, b, c, e in held
+                    if not any(x[1] <= o and e <= x[2] for x in held)]
+            out += [f"git {name[4:]}".rjust(len(raw))]
     return "".join(out) + command[end:] if out else command
 
 
@@ -983,11 +1112,16 @@ def mask(text, runs=True):
         elif c == "<" and text.startswith("<<", i) and not text.startswith("<<<", i):
             m = HEREDOC.match(text, i)
             if m:
-                done = "".join(out[:i])
+                nl = text.rfind("\n", 0, i) + 1
+                while nl > 1 and out[nl - 1] == " ":        # a continuation: the statement began a line up
+                    nl = text.rfind("\n", 0, nl - 1) + 1
+                done = _levels(text[nl:i], "".join(out[nl:i]))[0][0]        # the line as every pattern reads it
                 start = max(done.rfind(ch) for ch in ";&|(\n") + 1
                 eol = text.find("\n", m.end())
-                if not (STDIN_SHELL.match(done[start:]) or STDIN_SHELL.match(text[start:i])     # `"bash" <<EOF` too
-                        or PIPED_TO_SHELL.search(text[m.end():n if eol < 0 else eol])):
+                rest = text[m.end():n if eol < 0 else eol]
+                if not (STDIN_SHELL.match(done[start:]) or STDIN_SHELL.match(text[nl + start:i])  # `"bash" <<EOF` too
+                        or PIPED_TO_SHELL.search(rest) or "|" in rest and PIPED_TO_SHELL.search(
+                            _levels(rest, mask(rest.replace("<<", "  ")))[0][0])):
                     pending.append((m.group(2), bool(m.group(1))))
                 i = m.end()
                 continue
@@ -1027,12 +1161,58 @@ def _give_back(text, masked):
         given = re.sub(r"[\"'\\]", " ", text[w.start():w.end()])
         if given.split() != [v]:
             given = re.sub(r"[\s;&|()<>\"'`\\]", "_", v).ljust(len(span))
+        given = re.sub(r"[;&|()<>`\n]", "_", given)         # the shell's no separator here: it stood in quotes
         role_var = re.match(r"(\s*)" + ROLE_SET, given)
         if role_var:
             given = given[:role_var.start(2)] + "_" * len(role_var.group(2)) + given[role_var.end(2):]
         if len(given) == len(span):
             out[w.start():w.end()] = given
     return "".join(out)
+
+
+_SET_WORD = re.compile(r"\s*[A-Za-z_]\w*\+?=(?:" + WORD + r")?\s*")
+
+
+def _env_given(text, masked):
+    """`masked` with each word env or sudo takes as an assignment, and PREFIX reads as none, given back as one
+    (notes/PLAN-ENV-GAP.md): env takes any `x=y` (`env 'A%=1' git push`, `env A-B=1`, `V=X=1; env $V`), so the git after
+    it ran past every rule. Which words are env's, `_env_words` says; the name and the value's quotes and separators
+    become `_`. Its caller has written each substitution as one word (`_levels`)."""
+    if not re.search(r"env|sudo", masked):
+        return masked
+    bare = REDIR_AT.sub(lambda r: " " * len(r.group(0)), masked)
+    words, out, said, first, stop = list(WORD_AT.finditer(bare)), list(masked), [], 0, 0
+    for i, w in enumerate(words):
+        reads = {"env": _env_words, "sudo": _sudo_words}.get(os.path.basename(w.group(0)))
+        if not reads:
+            continue
+        if i >= stop:                           # each statement's words read once, its later env's too
+            stop = next((k for k in range(i + 1, len(words)) if re.search(
+                r"[;&|()`\n]", bare[words[k - 1].end():words[k].start()])), len(words))
+            said, first = [_env_value(text, x) for x in words[i:stop]], i
+        for k in range(i + 1, first + reads(said, i + 1 - first)[-1]):
+            x, v = words[k], said[k - first]
+            span = x.group(0)
+            if "=" not in v or v.startswith("-") or _SET_WORD.fullmatch(span):
+                continue
+            given = re.sub(r"[^\w=$./:-]", "_", span)
+            name = given.partition("=")[0] if "=" in given else ""
+            given = "_" + (re.sub(r"\W", "_", name)[1:] + given[len(name):] if name else "=" + given[2:])
+            if len(given) == len(span) and _SET_WORD.fullmatch(given):
+                out[x.start():x.end()] = given
+    return "".join(out)
+
+
+def _env_value(text, w):
+    """The word `w` (a match in the mask) as env is handed it, a variable the command sets expanded where no `=`
+    stands before it."""
+    raw = text[w.start():w.end()]
+    said = _shell_words(raw, w.group(0)) if re.search(r"[\\'\"]", raw) else [raw]
+    v = said[0] if len(said) == 1 else w.group(0)
+    if "$" not in v or "=" in v.partition("$")[0]:
+        return v
+    ends, pairs = _assigned(text)
+    return _expand(v, None, pairs[:bisect.bisect_right(ends, w.start())])
 
 
 # bash's ANSI-C quoting, `$'...'`: decoded, then quoted for shlex (mishmeret-verifier's #501 MEDIUM 2(b): shlex read
@@ -1281,9 +1461,11 @@ def _places_before(text, masked, at, base, keyword_cds=True):
     at `<cwd>/<the project>`). A keyword-led cd (KEYWORD_CD) may not run, so the place it leaves stays one too. Each
     place is kept with the one before it and pushd's stack (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 4): `cd -` goes back,
     a bare cd home, `popd` to the stack's top, a bare `pushd` swaps the two."""
-    cds = sorted([(c, False) for c in CD.finditer(masked[:at]) if _bare_time(text, masked, c)]
-                 + [(c, True) for c in KEYWORD_CD.finditer(masked[:at]) if _bare_time(text, masked, c)] * keyword_cds,
-                 key=lambda cd: cd[0].start())
+    # in the mask, and in the stretch `at` stands in as every pattern reads it (`X=$((1+2)) cd <main>`), each cd once
+    seen = dict.fromkeys((_flat_at(text, masked, at)[:at], masked[:at]))
+    read = lambda p: {c.start(1): c for s in seen for c in p.finditer(s) if _bare_time(text, masked, c)}.values()
+    cds = sorted([(c, False) for c in read(CD)] + [(c, True) for c in read(KEYWORD_CD)] * keyword_cds,
+                 key=lambda cd: cd[0].start(1))
     states = [(base, None, ())]             # (a place, the place before it, pushd's stack)
     for c, maybe in cds:
         verb, path = c.group(1), c.group(2) and _expand(_word(text[c.start(2):c.end(2)]), text[:at])
@@ -1796,7 +1978,7 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
             return why
     no_role = (f" (this session was started without a role: for the main clone start it as {OPERATOR}; a one-off "
                "session works in a worktree of its own, not a role's)") if role == NO_ROLE else ""
-    for m in GIT.finditer(masked):
+    for m in _found(GIT, command, masked):
         verb, rest = _expand(_word(command[m.start(2):m.end(2)]), command[:m.start()]), m.group(3).split()
         if verb == "subtree":
             # SUBTREE READ AS WHAT IT DOES (M2-3, #130 A): `push` is a push, every push rule's; `add`, `merge`, `pull`
@@ -1970,7 +2152,7 @@ def _home_as_tilde(path):
 def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join(p, ".git"))):
     """None, or the reason to refuse a recursive copy of a linked worktree."""
     masked = mask(command)
-    for m in CP.finditer(masked):
+    for m in _found(CP, command, masked):
         words = command[m.start(1):m.end(1)].split()
         opts = [w for w in words if w.startswith("-")]
         paths = [w for w in words if not w.startswith("-")]
@@ -2323,7 +2505,7 @@ def interpreter_texts(command, masked):
     ruby `-e`, node `-e`/`--eval`/`-p`, or any of them a heredoc with no script named (A12's condition 9: the one
     finder; the guard keys landed without one). A script file it runs is not read."""
     out = []
-    for m in INTERPRETER.finditer(masked):
+    for m in _found(INTERPRETER, command, masked):
         prog, span = m.group(2), command[m.start(3):m.end(3)]
         words, codes, script, k = _split(span), [], False, 0
         python = prog.startswith("python")
@@ -2529,7 +2711,7 @@ def write_targets(command, cwd, starts=False):
     alone (rule reach 1b's policy, the architect's condition 5)."""
     command = dashed(command)       # `git-worktree move` is `git worktree move`: [pin] reads it here (#1707 MEDIUM 2)
     masked = mask(command)
-    for m in HANDOVER_PROG.finditer(masked):
+    for m in _found(HANDOVER_PROG, command, masked):
         prog = m.group(2)
         here = _dir_before(command, masked, m.start(), cwd)
         words = []
@@ -2590,7 +2772,7 @@ def write_targets(command, cwd, starts=False):
         for t, complete in (_py_write_starts(code) if starts and prog.startswith("python") else ()):
             if not complete:
                 yield prog, CONTENT, os.path.join(here, _expand(t, command[:at]) if "$" in t else t) + "$unread"
-    for m in GIT.finditer(masked):              # `git worktree remove|move <path>`: the worktree's name
+    for m in _found(GIT, command, masked):      # `git worktree remove|move <path>`: the worktree's name
         verb = _word(command[m.start(2):m.end(2)])
         if verb != "worktree":
             continue
@@ -2837,7 +3019,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
                 return (_sensitive_says(hit, "this command names") + ". If the path is only text in a message or a "
                         "note, write the text with the Write tool and pass its file (`git commit -F FILE`, "
                         "`board.py send --text-file FILE`)")
-    for m in READS_UNDER.finditer(masked):
+    for m in _found(READS_UNDER, command, masked):
         prog = m.group(2)
         words = [_expand(w, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))]
         letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
@@ -2862,7 +3044,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
             if hit:
                 return _sensitive_says(hit, f"`{prog}` would read")
     if role != OPERATOR and sensitive_of(os.path.expanduser("~/.claude.json"), targets):
-        for m in CLAUDE_MCP.finditer(masked):
+        for m in _found(CLAUDE_MCP, command, masked):
             verb, rest = m.group(2), command[m.start(3):m.end(3)]
             if verb == "get" or re.search(r"(?<!\S)(?:-H|--header)(?![^\s=])", rest) or (
                     verb == "add-json" and "header" in rest.casefold()):
@@ -2905,7 +3087,7 @@ def _py_script(words):
 def _runs(command, cwd):
     """Each file a command runs as a program or a script, a module as its file in the folder it runs in."""
     masked, out = mask(command), []
-    for m in RUNS.finditer(masked):
+    for m in _found(RUNS, command, masked):
         prog, words = _word(command[m.start(2):m.end(2)]), _no_redirects(command, masked, m.start(3), m.end(3))
         base = os.path.basename(prog)
         if base == "uv":
@@ -3069,7 +3251,7 @@ def _sourced(body, path, here, read, seen, libs):
     calls moved into term.sh, which agents-lib.sh sources, so agents.sh read alone hid its kill from the tmux rule. A
     relative path is the shell's own, from `here`; another file the shell may source (`. venv/bin/activate`,
     /dev/stdin) is not read."""
-    for m in SOURCE.finditer(mask(body)):
+    for m in _found(SOURCE, body, mask(body)):
         w = WORD_AT.match(body, m.end())
         word = _word(w.group(0)) if w else ""
         name = _expand(word, body[:m.start()])
@@ -3152,13 +3334,13 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
     or close WezTerm's live panes (the comment above). `own_env`, `own_wez`: the command runs in an environment already
     set to a tmux server, a WezTerm socket, of its own."""
     masked = mask(command)
-    for m in WEZ_KILL.finditer(masked):
+    for m in _found(WEZ_KILL, command, masked):
         if not (own_wez or _own_wez_env(command[m.start(1):m.end(1)], command, masked, m.start())):
             return ("refused by the role guard [wezterm-live]: `wezterm cli kill-pane` here would reach WezTerm's LIVE panes - every "
                     "role's, and with no --pane-id this one's own. A test server is reached only with "
                     "`WEZTERM_UNIX_SOCKET=<its own socket>` set for the command; the live panes are the reviewer's to "
                     "close")
-    for m in TMUX_KILL.finditer(masked):
+    for m in _found(TMUX_KILL, command, masked):
         prefix, opts = command[m.start(1):m.end(1)], command[m.start(2):m.end(2)]
         before, verb, rest = masked[:m.start()], _kill_verb(m.group(3)), command[m.start(4):m.end(4)]
         if not verb:
@@ -3179,7 +3361,7 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                 f"<its own socket> ...`; "
                 + (f"the live server and the {ROLES_SESSION} session are" if ROLES_SESSION else "the live server is")
                 + " the reviewer's to stop")
-    for m in PKILL.finditer(masked):
+    for m in _found(PKILL, command, masked):
         if re.search(r"(?<![\w-])tmux(?![\w-])", command[m.start(1):m.end(1)]):
             return ("refused by the role guard [tmux-kill]: pkill / killall of tmux would stop the LIVE tmux server with every "
                     "role's session in it - stop a test server by its own socket (`tmux -S <socket> kill-server`)")
@@ -3251,7 +3433,7 @@ def _words(stmt):
             words = words[1:]
         elif "env" in lead and w in ("-u", "--unset"):
             words = words[2:]
-        elif re.match(r"[A-Za-z_]\w*=", w) or ("env" in lead and w.startswith("-")) \
+        elif ASSIGNS.match(w) or ("env" in lead and w.startswith("-")) \
                 or (w == "-p" and lead & {"time", "command"}):     # `time -p pytest | tail` (V55 LOW 2); never -v
             words = words[1:]
         elif WRAP_HEAD.fullmatch(w):
@@ -3304,6 +3486,7 @@ def _gated_step_in(stmt):
 def _pipelines(command, masked):
     """(pipes, raws, starts): the command's pipelines - each its statements (as masked) joined by `|`, with the
     operator after its last one - each pipeline's first statement as written, and where in `command` it starts."""
+    masked = _env_given(*_opaque(command, masked))      # `X=(1 2) pytest | tail`, `env 'A%=1' pytest | tail`
     stmts, at = [], 0                       # (the statement as masked, the operator after it, its own text, its start)
     for m in STEP_SPLIT.finditer(masked):
         stmts.append((masked[at:m.start()].strip(), m.group(1), command[at:m.start()], at))
@@ -3964,10 +4147,10 @@ def heredoc_write_refusal(command, cwd):
     if "<<" not in command:
         return None
     masked = mask(command)
-    for start, at, end, _, _, _ in _segments(command, masked):
+    for start, at, end, _, _, jn in _segments(command, masked):
         if not (HEREDOC.search(masked, start, end) or "<<<" in masked[start:end]):
             continue
-        rest = masked[PREFIX_AT.match(masked, at).end():end].split()     # past PREFIX: the program
+        rest = jn[PREFIX_AT.match(jn).end():].split()     # past PREFIX: the program
         prog = os.path.basename(rest[0]) if rest else ""
         if prog not in HEREDOC_WRITERS:
             continue

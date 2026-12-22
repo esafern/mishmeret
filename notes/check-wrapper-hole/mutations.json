@@ -1,7 +1,7 @@
 [
- ["w1 no runner led by a path in WRAP", "_OPTS + \"|\" + _RUN_PATHED + _RUN_REST", "_OPTS", "mishmeret/role_guard.py"],
+ ["w1 no runner led by a path in WRAP", "_OPTS\n        + \"|\" + _RUN_PATHED + _RUN_REST", "_OPTS", "mishmeret/role_guard.py"],
  ["w2 a quoted script not given back", "RUN_NAMES = frozenset(NAMES + RUNNERS)", "RUN_NAMES = frozenset(NAMES)", "mishmeret/role_guard.py"],
- ["w3 an option's argument may be a runner's head", "_ANY_WRAPPER + \"|\" + _RUN_HEAD + r\")\" + WORD", "_ANY_WRAPPER + r\")\" + WORD", "mishmeret/role_guard.py"],
+ ["w3 an option's argument may be a runner's head", "_EMPTY + \"|\" + _ANY_WRAPPER + \"|\" + _RUN_HEAD + r\")\" + WORD", "_EMPTY + \"|\" + _ANY_WRAPPER + r\")\" + WORD", "mishmeret/role_guard.py"],
  ["w4 -W/-X and their argument not read", "|[bBdEiIOPqRsSuvx]*[WX](?:[^\\s;&|()<>]+|\\s+\"\"\" + WORD + \"))\"", ")\"\"\"", "mishmeret/role_guard.py"],
  ["w5 a flag cluster not read", "-(?:[bBdEiIOPqRsSuvx]+(?![^\\s;&|()<>])|", "-(?:[bBdEiIOPqRsSuvx](?![^\\s;&|()<>])|", "mishmeret/role_guard.py"],
  ["w6 no -m form", "_RUN_M = (r\"-[bBdEiIOPqRsSuvx]*m\\s*", "_RUN_M = (r\"-[bBdEiIOPqRsSuvx]*M\\s*", "mishmeret/role_guard.py"],

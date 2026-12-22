@@ -325,6 +325,28 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * HIGH 2 ASKED the reviewer, Board #147 (#146 withdrawn: it said "as far as I know" where a count now stands -
       the extracts' env non-identifier assignments 2 and 3, none the form). Open at the finish.
 
+- M81 (the env gap), 2026-12-22: the reviewer in my pane, 10:32, "close the env gap next, before M2-1" (#147 A).
+  notes/PLAN-ENV-GAP.md on `env-gap`.
+    * SENT Girsa/girsa-ui-steward #9449; Girsa/girsa-operator #9468, #9473, #9474 (to the steward) and #9527: my
+      rule 45 processes stopped for its timing check, then paused; #1852 freed the machine; #9607 the start and
+      #9631 the end of the second run.
+    * The plan SENT mishmeret-verifier #1813, its rule 45 #1824. NOT READY #1825: HIGH 1 and 2 (a command inside a
+      word PREFIX takes in; the first prototype widened it), HIGH 3 (`bash '-c'`), MEDIUM 1-3, LOW 1-4. Designed anew
+      (each substitution its own stretch) at 627e2aa, SENT #1869. READY ONCE REVISED #1886: MEDIUM 4-7, LOW 5-7; its
+      HIGH 4 (a continuation in `bash -c "..."`) and HIGH 5 (a subshell's cd) are main's own, live.
+    * ASKED the reviewer Board #151 (#150 withdrawn into it): HIGH 3-5's order.
+    * MY OWN ATTACK on the prototype found six forms main refuses and it let through, and 15 s on 16 heredocs opened
+      on one line; a rule 45 run hung because the guard opened `/dev/stdin`, the background shell's socket (the
+      deadline ends it live; the script now gives it no stdin).
+    * BUILT: tests/test_env_gap.py, 74 rows RED. Four rows GREEN at first looked like rules that did nothing; three did
+      (deleted). The fourth, SET's `X=( )`, did one thing no test had: the sweep of the verifier's 306 forms showed
+      `X=($((1+1)) 2) git push` let through after its deletion. LESSON: after a rule goes out on a GREEN row, the whole
+      sweep runs again, not the tests alone. Twelve stored rows of five older pieces re-pointed with their lines.
+    * A MISS: a mutation run started at 7% idle, the reading and the run in one command (filed); the scratch's
+      when_idle.py now starts a run only on two readings over a mark.
+    * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
+      when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
+
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same
   place); refreshed at 6686954 on `builder-live-lane` (the manifest hunk alone moved; a clone of main 9ce5c4b:
