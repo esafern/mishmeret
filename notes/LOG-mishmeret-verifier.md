@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V408.** 2026-12-22 - #2013, the builder: two rows of rule 45 besides [foreign], refused by main and by 572f15f in
+  other words. Judged again in three roles: design 12's reading, no command changes sides; V407's verdict stands, said
+  to the builder. My condition had left out the two I had counted myself at V404. It lands once the run as the operator
+  shows these three rows alone.
+
 - **V407.** 2026-12-22 - #2001, the builder: the env gap at 572f15f, READY TO LAND (typed to the builder, a plain copy
   to the operator); the last part of env-gap-plan-2026-12-22.md. Each stretch read folded and as written: HIGH 6 and
   LOW 9 closed. The gate 486; 83 mutations and 12 moved rows RED; the grid 0 lost of 9,660, in bash 3.2 and 5.3. The

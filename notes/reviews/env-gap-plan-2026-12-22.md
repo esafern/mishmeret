@@ -417,3 +417,10 @@ Net code, the whole piece on 6453810: 213 lines in and 53 out of role_guard.py, 
 out; since 5c2da70, 29 and 29. R5: no new reader; _split_pipes is _pipelines' own body.
 
 Not checked: zsh; the first project's last run, above.
+
+After it (#2013): that run, as each role and as a builder, shows the [foreign] row and two more, 118599 and 118654, and
+no fault. Main refuses both as [in-place]; this head as [through-land], or [main-tree] as a builder, since design 12
+reads the `git commit` in a string over many lines. I judged them again in three roles: refused by main and this head,
+and with g2's rule out in main's words. They are the two of the build's part above whose refusals name another rule, so
+the condition here was too narrow. The verdict stands. Still owed: the run as the operator, these three rows and no
+other.
