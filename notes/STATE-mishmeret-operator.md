@@ -5,21 +5,21 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 ## Now (O23, from 2026-12-22 16:28)
 
 The env fix LANDED ca75b77, OUR PIN MOVE to it ca14a1c (#152 A); both pinned, all told.
-THE PUSH waits for #151 A's piece alone (#152 A; not for the cd gap, #156 A); it goes when that lands, with a second
-pin move. Then M1-1 (a shim with no pin refuses reads; #153 A): at its landing Girsa and Norm are told what to add.
-M2-1, M and F HELD (12-22 21:24) till Board #154 is answered (notes/design/protect-the-thing-2026-12-22.md: a push key,
-a fence). If A: the order to the builder, and guard-measure's step 2 reworded (mine).
-Waits the reviewer: #154; #157 (the cd gap: a rule or the fence); an API key to
-change (#2040); `claude auth login` before 12-28; Norm's notice (.night/operator-keep/norm-env-fix-landed.txt).
+THE PUSH waits for #151 A's piece alone (#152 A, #156 A); it goes when that lands, with a second pin move.
+M1-1 (a shim with no pin refuses reads): at its landing Girsa and Norm are told what to add.
+THE PUSH KEY AND THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md): the builder told (#2047); the
+architect asked for the key's checked steps, for the reviewer, and the operator's acts (#2048; #157 A). Mine:
+guard-measure's step 2, on operator-guard-measure-154.
+Waits the reviewer: an API key to change (#2040); `claude auth login` before 12-28; Norm's notice
+(.night/operator-keep/norm-env-fix-landed.txt).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
-- THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
-  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off - port 22 still open,
-  12-22 16:28.
+- THE GUARD GAPS (P, O, R, M, F; Board #122): P landed, the rest replaced by the fence (#154 A). The reviewer's own:
+  #140 A, Remote Login off - port 22 still open, 12-22 16:28.
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
@@ -45,7 +45,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   Girsa asked (#8308); Norm's has it.
 - BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
   19c38a7), #145, the env gap (LANDED ca75b77) done; next its HIGH 3 and 5 (#151 A), M1-1 (#153 A), the CPU mode in
-  the time line (#148 A), then M2-1 with M and F (HELD, above); O and R (#122 A); the audit's Should
+  the time line (#148 A), the fence (#154 A, in place of M2-1, M, F, O, R); the audit's Should
   (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's file; the push
   skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.

@@ -82,6 +82,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   as #157 (A still recommended; the verifier no longer presses for B). MISS, a row (THE UNRUN CHECK), caught by the
   verifier: I judged one command and wrote of every role. If A: the fence's plan needs a line on the operator's acts.
 - Board #156 answered A (23:30): the push does not wait for the cd gap; it goes after #151 A's piece, as #152 says.
+- Board #157 answered A (23:30): the cd gap is left to the fence if #154 brings it, and its plan covers the operator's
+  acts; if not, a guard rule after M1-1.
+- Board #154 answered A (23:30): the push key and the fence, the fence in place of M2-1, M, F, O and R. #2047 the
+  builder: the order (#151 A's piece, M1-1, #148 A, the fence, then the audit's Should). #2048 the architect: what
+  closes the operator's acts, and the push key's steps exact and checked, for the reviewer. guard-measure's step 2
+  reworded on operator-guard-measure-154.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
