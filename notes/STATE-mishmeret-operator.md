@@ -9,7 +9,7 @@ THE REVIEWER'S WORD (#149 A, my pane, 12-22 10:38): once the env fix (#147 A, th
 moves to it (with --install; closes LOW 3, #1738), then the push, both once; not before: main's notes tell of the
 open env gap, origin's do not. Its plan is NOT READY (#1826). Before the push: is its HIGH 3 (live, on main's notes,
 another cause) closed? If not, ask the reviewer.
-Waits the reviewer: ~/work/CLAUDE.md's off line; the finish-hook answer to Norm (on their
+Waits the reviewer: the finish-hook answer to Norm (on their
 clipboard, 12-22; the log); Norm's old remote known-good tag, deleted once.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
@@ -18,8 +18,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
-  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off, #141 A `chflags uchg` on
-  both CLAUDE.md files - not done at 12-21 21:15 (#1685).
+  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off - port 22 still open here,
+  12-22 12:49 (#141 A's flags are set).
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).

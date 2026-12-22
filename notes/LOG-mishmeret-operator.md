@@ -25,11 +25,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   it applies under pi (pi_guard.ts runs the Stop entry). Norm's brief ends on the exit sentence, so its operator
   would stay closed. The risk at its pin: no one-close-per-pane (9cefc3f). Run: its shim and its pin's hook in a
   scratch folder, rc 0, the history written; the close and the pi half read only. The builder told of the case.
-- CPU notices #1805, #1817 (on), #1809, #1821 (off): the builder's workers and a Girsa landing; none mine.
+- CPU notices #1805, #1817, #1828, #1837 (on), #1809, #1821, #1833, #1841 (off): the builder's workers, Girsa's
+  landing, audits and browser runs, Finder; none mine.
 - #1826 (the verifier's copy): the env gap's plan at e397e0d NOT READY; two more holes live at our pin. HIGH 2 has the
   gap's cause and is asked of the same plan; HIGH 3 (a shell's first option quoted, eval's name) is "not this
   plan's". Both are in the review on main (ca94893), so #149 A's push after the env fix would publish HIGH 3 if it is
   still open: looked at before the push, and asked of the reviewer if so.
+- THE REVIEWER'S OWN, read 12:49: ~/work/CLAUDE.md's off line corrected ("over two readings"); #141 A done, both
+  CLAUDE.md files `uchg` (`ls -lO`); #140 A not: 127.0.0.1 port 22 answers. Norm's known-good is a branch at its
+  1ffcb7c, pushed (its 16e8b0b).
 
 ## O21. The twenty-first session, 2026-12-21 from 20:44 (the hooks' "Now:")
 
