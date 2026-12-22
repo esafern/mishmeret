@@ -21,6 +21,16 @@ A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
     * **[22:02]** #2041 (mishmeret-operator): my pushes a day left Norm out, though the key covers its repository.
       Counted again by the same source: Norm 38, so 89 in the 14 days, 6.4 a day, not 3.6. The note corrected; #154
       stays as asked, the reviewer told by the operator in its pane and by me in mine.
+    * **[23:31]** Board #154: A, both, no note (the record's 23:30:46). #157 (mishmeret-operator's): A, the failed `cd`
+      left to the fence, whose plan says what is done about the operator's acts. MEASURED on scratch: with the operator
+      in a role's fence and a worktree of its own, all six of those acts are refused, and its commit, landing and push
+      pass. WRITTEN: condition 9, one fence for every role (my operator's fence withdrawn).
+    * **[23:36]** #2048 (mishmeret-operator, 23:31:34): the operator's acts, answered by condition 9 and one by one; and
+      the push key's steps, exact and checked: notes/design/push-key-steps-2026-12-22.md. FOUND while checking them:
+      this Mac has no fingerprint set up and its lid is closed, so #154's "Touch ID" cannot be asked for as it stands. A
+      MISS, a row: I put it to the reviewer unchecked. Asked again as Board #158 (A a USB security key, recommended; B
+      Touch ID set up, the lid open; C a window to click; D the push as today). Apple's ssh has no USB key support
+      (tried); gh answers for the ssh:// address Girsa's check will be handed (tried); no launchd job reads GitHub.
     * MISSED, two rows: the test suite started in the same call as the CPU's reading (1.31% idle), stopped at once; and
       an API key's value printed into this transcript by a pattern on the environment's names, told to the reviewer. The
       suite's later run began on two readings over 30%, half a minute apart, with the mode still ON till 21:43:19.
