@@ -24,8 +24,9 @@
 - Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
   session when it waits on its own role.
 - P, the pre-push hook with M2-3 and #126 A 1, LANDED 9b07d39..19c38a7 (#1711); operator told #1713. Open: NOTE 3
-  ([pin] reads no `git worktree move` destination); NOTE 4's cost named in the plan; the architect's #1722.
+  ([pin] reads no `git worktree move` destination); NOTE 4's cost named in the plan.
 - The showcase's three ids (#143 A), LANDED ..0aa3915 (#1717); operator told #1724 (docs/board.png its retake).
+- The push check's environment (#145 A) and `sh -p`, LANDED ..9261002 (#1737); operator told #1755.
 
 ## In flight
 
@@ -35,8 +36,8 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. Board #145 (the reviewer's turn): P's push check run in the push's own environment, its output through
-   (notes/design/push-check-env-2026-12-21.md, conditions 1-5; branch push-check-env). Then the order (#1596,
+0. Board #147 (the reviewer's turn): the guard reads no command behind `env` with a non-identifier assignment
+   (the verifier's HIGH 2, #1726); A, next, recommended; branch env-gap. Then the order (#1596,
    #1599): M2-1 with M and F; O; R; then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
