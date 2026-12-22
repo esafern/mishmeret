@@ -179,4 +179,6 @@ A scratch copy: patch.py, patch4.py and patch5.py on main 6453810's role_guard.p
   words, as builder and operator, the array's hole; and two [in-place] rows that differ only when my CPU throttle
   paused a `git ls-files`, the same on both sides when run alone. The final code on every recorded command that holds a
   word it folds, a script, a shell's string over two lines or env's end (5,178 and 51,741), against main in the same
-  roles: RUNNING at this commit; its counts follow before the landing.
+  roles: 0 faults; Mishmeret's, 0 changed; the first project's, 3 in each role - the `git hash-object`, and two refused
+  before and after in other words, a `git commit` in a `bash -c '...'` over many lines that design 12 now reads
+  (#2013, #2014). The verifier: of the commands that pick leaves out, a fold changes none (#2010).

@@ -361,6 +361,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       (design 13). LESSON: I closed the one form I had found and asked the verifier whether another could be run; the
       cause (a fold that REPLACES main's reading) was in front of me. FOR THE NEXT PIECE, main's: `bash -c '${ <push>;
       }'` on bash 5.3, first on this machine's PATH.
+    * Both readings at 572f15f, SENT #2001; READY TO LAND #2010, once rule 45 on the first project's picked commands
+      ends with no change but the [foreign] row. FOR THE NEXT PIECE, its LOW 10: `script f+= <push>`, refused by main,
+      passes and runs; `_OWN` refusing main's `X=` alone closes it but costs LOW 5's time (`timeout -k 5 a+=1 ` 24
+      times, over 12 s), so it wants another cure.
+    * Two rows of the first project's besides [foreign], refused in other words: a `bash -c '...'` over many lines whose
+      git main never read (design 12; g2 taken out gives main's words back). ASKED the verifier #2013, not landed.
+      They had shown at 5c2da70 and I did not report them then. LESSON: a row seen in a stopped run is still a row.
+      READY stands, #2014. The six passes ended with those rows alone, 0 faults.
+    * THE ORDER CHANGED, #2012, the reviewer's on Board #153 (A): after #151 A's piece, M1-1 (project_shim.py's
+      missing-pin rule), then #148 A, then M2-1.
     * A MISS: a probe that would have run its forms in a shell held `pkill tmux`, `tmux kill-server` and a hard reset
       with no harmless stand-in; Claude Code's own check stopped it before it ran. A probe of what the guard refuses
       judges text; only a form whose command is a placeholder is run.

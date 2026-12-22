@@ -27,18 +27,19 @@
 ## In flight
 
 - The env gap (#147 A, the reviewer's in my pane 12-22; #1726 HIGH 2): notes/PLAN-ENV-GAP.md, branch `env-gap`,
-  READY ONCE REVISED (#1886), BUILT (log M81). Next: the verifier's check, its round, the landing, the operator told
-  (pin and push wait for it), #1801 answered with the commit.
+  READY at 572f15f (#2010; log M81). Next: its word on #2013, the landing, the operator told (pin and push wait),
+  #1801 answered.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The env gap (In flight). Then #1886's HIGH 3 and 5 (`bash '-c'`, a subshell's cd; #151 A). Then the CPU
+0. The env gap (In flight). Then #151 A's piece: #1886's HIGH 3 and 5, and more (log M81's NEXT PIECE). Then
+   M1-1, a clone with no pin (#153 A; #2012 is its brief). Then the CPU
    watch's mode said by the hook's line, no rings (#148 A; #1796's conditions
    1-6; design/cpu-watch-rings-2026-12-22.md). Then (#1596, #1599): M2-1 with M and F; O; R; then #131 A's
-   Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-1, M1-2; design/audit-2026-12-20.md); the
+   Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
    rule reach 4. Turn not set: #1203 setup's
    initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
