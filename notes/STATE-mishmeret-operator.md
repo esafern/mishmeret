@@ -2,23 +2,24 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O21, 2026-12-21 from 20:44)
+## Now (O21, 2026-12-21 20:44 to 12-22 10:32; finished)
 
-P (git's pre-push hook) LANDED 19c38a7; our pin moved to it (LANDED 9b5bbe8, V #1716), pinned; hooks installed
-again (pre-push beside reference-transaction); Board restarted; roles and Girsa told (#1719-#1721, #8940). Norm:
-notices with the reviewer; its known-good becomes a branch (#144, B in my pane). Open with the reviewer:
-~/work/CLAUDE.md's off line; #140, #141 (their own acts). My first push through the new hook not yet run.
+Our pin moved onto P (LANDED 9b5bbe8; `board.py facts`), hooks installed (pre-push beside
+reference-transaction). #145 A LANDED 9261002, pinned, Girsa told (#9075). WAITS THE REVIEWER: our pin moved
+to 9261002 with --install (closes LOW 3, #1738: an exported shell function past our installed hooks); asked in
+my pane, no answer. Also theirs: the push
+(main past origin; the first through the new hook); #147 (HIGH: the guard skips a command behind `env 'A%=1'`);
+~/work/CLAUDE.md's off line; Norm relays not confirmed (fail-closed text; #144 B's answer - the gist in the log);
+Norm's old remote known-good tag, deleted by the reviewer once.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
-- THE PUSH (#139 A): through this file's commit; a commit after it rides the next push allowed.
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
-- SECOND SESSIONS: our pin moved past them (#120 A, V #1517), with finish.md's and the four briefs' lines (O17).
 - THE GUARD GAPS: five pieces by reach (#1488's four, the dangerous-open rule #1523/#1525); their order is the
-  reviewer's, the builder's Board #122. The reviewer's own, said to them: `chflags uchg` on ~/work/CLAUDE.md;
-  Remote Login off if unneeded (#1526).
+  reviewer's, the builder's Board #122. The reviewer's own: #140 A Remote Login off, #141 A `chflags uchg` on
+  both CLAUDE.md files - not done at 12-21 21:15 (#1685).
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
@@ -41,9 +42,9 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - M2-2 (the guard fails closed) LANDED 1d97e9e; ours LANDED aacc2ec (V #1637; its NIT 1, setup.weak_hooks in
-  our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's text given the reviewer to relay.
-- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the CPU watch LANDED 8f6dedf; the audit's Must
-  - M2-2, #137 (LANDED 3c55d5b), then P with M2-3 and `--no-verify` (#126 A 1), then M2-1 with M and F; O and R
+  our test, left), the roles told (#1638-#1640). Girsa asked (#8308); Norm's text: see Now.
+- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): the audit's Must - M2-2, #137, P with M2-3 (LANDED
+  19c38a7), #145 (LANDED 9261002) done; next M2-1 with M and F; #147's turn the reviewer's; O and R
   (#122 A); the audit's Should (#131 A; land.py's branchless rebase stamp beside M2-6, #135 A, #1599); the
   #item-N links; #100 A's file; the push skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A);
   the action journal; rule reach 4. Girsa told.
@@ -53,8 +54,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 1. First: the start reads; the inbox; every code landing since the last pin (9261002), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-   #145 A LANDED 9261002, pinned; Girsa told (#9075), Norm via the clipboard. Our pin past it, with --install,
-   closes LOW 3 here (#1738): asked of the reviewer in my pane.
+   Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
+   `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
 3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
    retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
@@ -71,6 +72,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    State: my brief's form (the docs' too since d844d35, #136 A). A message from it on failed reads is mine to
    mend. Girsa accepts "cpu-watch" (#1651); girsa-operator relays it to Girsa's roles.
 
-Disposable from O20: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
+Disposable from O21: nothing outside the session's scratchpad (gone with it). Deleted: none. Kept: none named.
 
 The session is ready to clear and exit.

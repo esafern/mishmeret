@@ -49,6 +49,23 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1755 the builder LANDED #145 A 2c5fbaf..9261002 (the push check in the push's own environment; both hook texts
   `#!/bin/sh -p`): pinned 9261002.... Girsa told (#9075: its four steps before naming check_push.py); Norm's
   notice on the reviewer's clipboard. Our installed hooks keep the old text (LOW 3) until our pin moves past it.
+  Asked the reviewer in my pane: our pin 19c38a7 -> 9261002; no answer by the finish.
+- CPU notices #1757 to #1793 (on and off, seven): Finder, mds, mediaanalysisd, Girsa's UI copies and other
+  sessions' scratchpads; none mine.
+- MISS (none, at b2384f7; a Board row): the state's width check skipped at b2384f7 and 36dabda, `wc -c` alone; two
+  Next lines ran together; split in 569f09f.
+- FINISH (/finish, restart; 2026-12-22 10:32). The reviewer's requests, in order: the start - done; "put on cb"
+  (the `!` check line) - done; "prints unset" - to the verifier and builder (#1675, #1676), verified by #1678's
+  answer; Norm's fail-closed relay - rebuilt and on the clipboard (Norm's settings lack "onFailure": "block" beside
+  "timeout" in the role_guard entry; its pin 943c99a predates 1d97e9e; two ways: the key by hand, or a pin move),
+  then overwritten by P's notice - its relay NOT CONFIRMED; norm's note for Girsa - #8806; "yes" (our pin past P) -
+  LANDED 9b5bbe8, hooks installed, verified by ls of .git/hooks and `board.py facts`; Norm's known-good - #144, B in
+  my pane, the answer on the clipboard ("sent" said of the P notice; the B answer's relay not confirmed); "just take
+  it" (board.png) - ddb6582, the image read, the verifier read it (75248d1); "finish and restart". Not given: the
+  word on our pin to 9261002. Inbox 0; main 50 past origin/main 211d591 (not fetched); every tree on 19c38a7;
+  Board pid 80521; no demo or hold running. Scratchpad (message, commit and request files, each on the Board or in
+  a commit; shoot_board.py, a 12-line playwright shot at 1400x900 dark; board-new.png, in ddb6582): disposable. No
+  file of an earlier day to delete (O20's state named none).
 
 ## O20. The twentieth session, 2026-12-21 from 14:50 (the hooks' "Now:")
 
