@@ -371,6 +371,7 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       READY stands, #2014. The six passes ended with those rows alone, 0 faults.
     * LANDED dbc0efd..ca75b77 (--because "Board #80 A" for the drill's manifest; the first try, without it, was
       refused). SENT mishmeret-operator #2017, mishmeret-verifier #2018 (#1801, the README caption).
+    * Mishmeret's own pin at ca75b77 (#2037).
     * M2-1, M and F HELD, #2015, the reviewer's in the operator's pane: whether adding spellings to the guard lasts;
       mishmeret-architect tests a credential and macOS's own protection instead. Ask the operator before any of them.
     * THE ORDER CHANGED, #2012, the reviewer's on Board #153 (A): after #151 A's piece, M1-1 (project_shim.py's
@@ -385,6 +386,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       when_idle.py now starts a run only on two readings over a mark.
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
+
+- M82 (#151 A's piece), 2026-12-22: notes/PLAN-SHELL-FORMS.md on `shell-forms`. 88 forms run with a stub git, 50 pass
+  main; the prototype on scratch (eg/sh/: cases.py, proto.py, proto2.py), 0.
+    * FOUND by its own checks: a `(a & b)` after a cd read as the cd's background; an unended `"${ x"` hid the
+      rest.
+    * FOUND, main's, not fixed: a cd after `do` is not followed for a write, so `(cd <copy>); for ...; do cd <copy>; sed
+      -i ...` is refused once the parenthesis is read right (one recorded command).
 
 - M78 (rule reach 2), 2026-12-19: the reviewer answered Board #114 A, refuse - the lane-check patch as sent. SENT
   mishmeret-operator #1474. FOUND then: e519836's patch no longer applied to main (1b's manifest entry at the same

@@ -28,7 +28,7 @@
 ## In flight
 
 - #151 A's piece, branch `shell-forms`: #1886's HIGH 3 and 5, #1937's shell strings, `bash -c '${ <push>; }'`,
-  #2010's LOW 10 (log M81, NEXT PIECE). Next: its case and plan. The push waits for it (#152 A).
+  #2010's LOW 10. notes/PLAN-SHELL-FORMS.md (log M82). Next: its review, the build. The push waits (#152 A).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
