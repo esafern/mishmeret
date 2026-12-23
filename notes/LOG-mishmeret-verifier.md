@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V447.** 2026-12-23 - #2274, the builder: the hand at 49eb25a, READY TO LAND (typed, #2275; a copy, #2276, to the
+  operator), no finding left. hand-2026-12-23.md, "Its last commit". The suite 553 passed; ten mutations RED. Owed: a
+  look at the first true start (launchd, a true claude behind a door), when the operator says it is on.
+
 - **V446.** 2026-12-23 - #2266 and #2267, the builder: a rebase's stamp is its own branch's (#1598). NOT YET at 2ec0e3a
   (typed, #2268): it conflicts with the hand. At 0c9043e, on the hand, it passes (#2271, plain): READY TO LAND there
   would cover the hand too, so the word is typed on its head once the hand is on main, its patch compared with

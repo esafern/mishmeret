@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V446 are on main; it lands them itself, from its worktree.
+- This role's notes through V447 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,7 +20,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: the hand: NOT YET at b432f19 (V445), for a test; its next head by diff and suite.
+FIRST: the hand: READY TO LAND at 49eb25a (V447); owed, a look at its first true start.
    Then the rebase's stamp: passed at 0c9043e (V446); READY once the hand is on main, if its patch is the same.
    THE DRILL IN PARTS (#2215), after both and the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
    results and one GREEN in drill-1f2ad1c/ (findings.md); its stale rows are mended on main.
