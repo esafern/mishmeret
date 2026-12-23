@@ -24,24 +24,25 @@
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
-- M1-1 (#153 A), LANDED ..3d2f84e (M83). Open: NOTE 1. The CPU watch's mode (#148 A) ..d72c2bd (M84).
+- M1-1 (#153 A) ..3d2f84e (M83). Open: NOTE 1. #148 A ..d72c2bd (M84).
 
 ## In flight
 
-- Plain words (#2125 MEDIUM 1), `builder-plain-words` (M88), ahead of the fence: READY (#2136); lands only
-  once Board #163 is answered. Whole numbers (M87) landed; #2125's NOTE 1 is the fence's.
+- The fence's plan, `builder-fence`. Its Board-record part waits for the architect's design (#2158); #2125's NOTE 1
+  is its too. M87, M88 landed. At the week's 97%: finish and exit (#164 A).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. (#2047) The fence (#154 A, #157 A), its plan begun (M86: condition 2's list): section 2, conditions
-   1-10 of design/protect-the-thing-2026-12-22.md (#2058, #2062); it replaces M2-1, M, F, O, R. Then #131 A's
-   Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2; design/audit-2026-12-20.md); the
-   #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
-   rule reach 4. Turn not set: #1203 setup's
-   initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
+0. (#2047) The fence (#154 A, #157 A), its plan begun (M86): section 2, conditions 1-10
+   of design/protect-the-thing-2026-12-22.md; it replaces M2-1, M, F, O, R. In its
+   waits (#165 A): the #item-N links; the slow guard (#2148: the cause and the size to the operator first); #131 A's
+   Should, none the architect's list (#2157) may name (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2;
+   design/audit-2026-12-20.md). Then #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action
+   journal (#445); rule reach 4. Turn not set: #1203 setup's initialPrompt, #1204 the shim.
+   Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
@@ -57,13 +58,9 @@
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
   normalizer to `guard.foreign` (198 refused).
 
-## The scratch
-
-- The scratchpad's eg/ (12-22) is the env gap's.
-- The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
-
 ## Open
 
+- The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 - The guard: `git $c` refused as "an alias or an add-on". A variable the command does not set is expanded from the
   guard's own environment. Not read: find -exec or a subshell's cd (in-place), `export GIT_DIR=`, eval, the file
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's

@@ -387,10 +387,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
-- M88 (a session told in plain characters; the verifier's #2125, MEDIUM 1; the push's wait for it is Board #163),
-  2026-12-23, `builder-plain-words`: notes/PLAN-PLAIN-WORDS.md. What was found is the Board's #2125.
+- M88 (a session told in plain characters; the verifier's #2125, MEDIUM 1; the push waited for it, #163 A),
+  2026-12-23, LANDED 40d18354..b9f9389e (told the operator #2164, the verifier #2165): notes/PLAN-PLAIN-WORDS.md.
+    * SENT Girsa/girsa-verifier #10571: its #2148 reproduced, the guard slow on a long script (6.36 s on 40d1835 for
+      `bash agents-morning.sh --help`, 1.80 s at 011fb343). The cause is not found. Its turn: after the links (#165 A).
     * AT THE SOURCE, role_sessions.py, not at two of its callers; and a name with a dash first is no session's, which
-      the trial in #2125 let through. 5 mutations, each RED. It lands only after #163 is answered.
+      the trial in #2125 let through. 5 mutations, each RED.
     * SENT mishmeret-verifier #2135; READY TO LAND #2136, one NIT, the plan's sentence on quiet, mended.
 
 - M87 (a Board row whose number is no whole number; the reviewer's #161 A, "Fix it now, then push"), 2026-12-23,
