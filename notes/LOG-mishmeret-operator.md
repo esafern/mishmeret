@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O25. The twenty-fifth session, 2026-12-23 from 23:41 (the hooks' "Now:")
+
+- START: inbox 0 open; main 60 past origin/main c9b0fd2; every code landing pinned, the last 7d85535. The plan's 7-day
+  meter 89%. Low resource mode off.
+- Board #173 answered A (23:41:07, no note). THE PUSH: c9b0fd2..aeec5601, 60 commits, a fast-forward, after a fetch;
+  secret names 0 (1), key shapes 0; the lane check with the range's messages fails on #173's two skips alone, and passes
+  with `--because "Board #173 A"`; what main gained since the early scan (3e51bd5) read for what is open: none found. rc
+  0, ls-remote aeec5601, 23:42. Girsa told (#11196 there), with the six code landings that it brings to GitHub.
+- ASKED as Board #175: one move of our pin to 7d85535 with the hand turned on for the architect (A), the pin alone (B),
+  or neither (C). Tried on operator-own-pin-7d85535 with both lines in the config, then taken out until the answer:
+  role_guard.py --tools, start_reading_report.py --check --pin-core, cpu_watch.py --check, hand.py --check each rc 0.
+- Seen: the demo's server (pid 23581) still up; port 22 still answers. Both wait the reviewer.
+
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
 
 - START: inbox 0 open; main 27 past origin/main 5063ff8 (not fetched); every code landing pinned, the last d2bf562.
