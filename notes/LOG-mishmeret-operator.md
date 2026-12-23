@@ -136,6 +136,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   The live record read whole: 9,931 rows, 4,531 numbers, each a whole number; no forged row.
 - #2116: the shim's three tests LANDED d2bf562, pinned; no move of our pin for it. The builder keeps for its next piece
   a test that writes a pane's whole environment into pytest's temporary folder at each run.
+- FINISH (/finish-and-exit, 2026-12-23 06:33): inbox 0 open; every code landing pinned, the last d2bf562; origin/main
+  5063ff8 (ls-remote), main 24 past it at 06:34; the Board's server pid 81631, page 200; port 22 still open. Unlanded:
+  operator-own-pin-d72c2bd (ee770f0), on Board #159. Girsa told of d72c2bd.
+  THE REVIEWER'S REQUESTS: the brief followed; Norm's finish-hook answer on the clipboard, done; the pasted bug (M1-1)
+  LANDED 3d2f84e, tried on a scratch copy of Norm's setup, in neither project yet; "a better way" than guard rules: the
+  architect's test, then #154 A, the fence and the push key, neither built; "anything to report to norm op": the notice
+  written and brought to 0202f5c, not known pasted. Board answers #152, #153, #154, #156, #157, #158, all A: #152,
+  #153 and #156 done; the fence the builder's; the USB key the reviewer's to buy.
+  NOT CHECKED: setup_project.py on Norm's clone; the USB key's steps; a live session told ON and OFF (the verifier's,
+  after #159). Two misses of mine on the Board: the rebase claim (#2111), the clipboard replaced before it was read.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
