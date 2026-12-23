@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V450.** 2026-12-23 - #2287, the operator: our own pin's move, b9f9389 to 389fa5a (Board #172 A), at a2eaffad, READY
+  TO LAND (typed, #2291), no finding. own-pin-389fa5a-2026-12-23.md; its scripts in pin11/. The suite 553 passed. Owed
+  after it lands: a look at the live watch, and at the #item-N links once the Board's server is started again (V442).
+
+- **V449.** 2026-12-23 - #2286, the builder: the slow guard (#2148) at 1b378dd, READY TO LAND (typed, #2290), no
+  finding. slow-guard-2026-12-23.md; its scripts in c29/. The suite 555 passed; six mutations RED. Rule 45: mine on a
+  fresh extract, 48,657 commands, 0 differ; the builder's files read again. Each kept answer found afresh, 109,943 of
+  them, 0 wrong. The builder's last passes not waited for.
+
 - **V448.** 2026-12-23 - #2278, the builder: the rebase's stamp at de01bd23, on main with the hand, READY TO LAND
   (typed, #2281): 0c9043e's patch (patch-id 9c7084bd), my cases and the stamp tests run on it again, 13 passed. #2280:
   the hand LANDED as checked, b652354c..389fa5a7 being 2f4759b..49eb25a by patch-id (ffcc73d2). The stamp LANDED as
