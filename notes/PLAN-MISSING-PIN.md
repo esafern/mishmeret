@@ -63,6 +63,12 @@ No rule 45: role_guard.py does not change, and where the pin is there the new co
 - A scratch copy of the first project's own shim with the block added by the two steps, a secret listed outside the
   clone: the four reads rc 0, eight other calls rc 2, in both cases; the same with one of its retired names set.
 
+## After the landing: Mishmeret's own shim
+
+The operator closed its gaps at cdd9212 (#2104). Three tests of that fix, in tests/test_visitor.py, with rows v19-v21 in
+notes/visitor/mutations.json: a Grep of a hard link to a listed secret; through the hook, a Read whose `file_path` is no
+string and an input nested too deep to read, each exit 2.
+
 ## Files
 
 - mishmeret/project_shim.py

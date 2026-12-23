@@ -85,6 +85,10 @@ def test_a_visitors_hooks_step_aside_and_a_roles_fail_closed(tmp_path):
     assert hook(c2, env2, "role_guard", dict(READ, cwd=str(c2))) == (0, "", "")
     # no cwd in the event: no base for its relative path, even with the hook's own process inside the clone
     assert hook(c2, env2, "role_guard", READ, run_in=str(c2))[0] == 2
+    # an input the check cannot read refuses: uncaught it exited 1, which Claude Code lets through (#2096, #2104). A
+    # million deep, since Python 3.15's json reads 100,000
+    for bad in (dict(READ, cwd=str(c2), tool_input={"file_path": 7}), "[" * 1_000_000):
+        assert hook(c2, env2, "role_guard", bad)[0] == 2, str(bad)[:80]
     for tool in ("Edit", "Bash"):
         rc, out, err = hook(c2, env2, "role_guard", dict(READ, cwd=str(c2), tool_name=tool))
         assert rc == 2 and "has no worktree at" in err and env2["MISHMERET_DIR"] in err, (tool, rc, err)
@@ -168,6 +172,7 @@ def test_the_shim_never_passes_what_the_guard_refuses(tmp_path, monkeypatch):
              ("Read", {"file_path": "docs/link.txt"}), ("Read", {"file_path": "docs/hard.txt"}),
              ("Grep", {"path": str(secret.parent)}), ("Glob", {"pattern": "../secret/*.txt"}),
              ("Glob", {"path": str(secret.parent), "pattern": "*"}), ("Read", {"file_path": str(tmp_path / "x")}),
+             ("Grep", {"path": "docs/hard.txt"}),
              ("Read", {"file_path": "docs/plain.md"}), ("Grep", {"path": "docs"}), ("Glob", {"pattern": "**/*.md"})]
     passed = []
     for tool, args in cases:
@@ -175,7 +180,7 @@ def test_the_shim_never_passes_what_the_guard_refuses(tmp_path, monkeypatch):
         ours = shim._reads_pass({"tool_name": tool, "tool_input": args, "cwd": str(c)})
         assert not (guard and ours), (tool, args, guard)
         passed.append(ours)
-    assert passed == [False] * 8 + [True] * 3, passed
+    assert passed == [False] * 9 + [True] * 3, passed
     # a listed path inside the clone: nothing passes, as before
     data["guard"]["sensitive_paths"] = [str(c / "docs" / "plain.md")]
     cfg.write_text(json.dumps(data), encoding="utf-8")
@@ -229,8 +234,7 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
     status = lambda: subprocess.run(["git", "-C", ROOT, "status", "--porcelain"], capture_output=True, text=True).stdout
-    worktrees = lambda: subprocess.run(["git", "-C", ROOT, "worktree", "list"], capture_output=True, text=True).stdout
-    before = (status(), worktrees())
+    before = status()
     env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
     env.update(HOME=str(home), TMPDIR=str(tmp_path))
     r = subprocess.run([sys.executable, os.path.join(PKG, "demo.py"), "--no-wait"], env=env, capture_output=True,
@@ -244,7 +248,10 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
     assert out.count("REFUSED") == 3, out
     assert list(home.iterdir()) == [] and [p for p in tmp_path.iterdir() if p.name != "home"] == [], \
         list(tmp_path.iterdir())
-    assert (status(), worktrees()) == before
+    assert status() == before
+    # no worktree of this repository in the demo's folder: the others' come, go and move while it runs
+    trees = subprocess.run(["git", "-C", ROOT, "worktree", "list"], capture_output=True, text=True).stdout
+    assert os.path.realpath(tmp_path) not in trees, trees
 
 
 def test_the_showcase_is_a_working_day_on_four_corners(tmp_path):

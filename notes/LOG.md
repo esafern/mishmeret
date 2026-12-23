@@ -387,14 +387,25 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
-- M84 (the CPU watch's mode in the hook's line, #148 A; #1796), 2026-12-23: notes/PLAN-CPU-MODE-LINE.md on
-  `builder-cpu-mode-line`. The prototype on scratch (mp/: cwproto.py, cwtry.py), about 30 lines.
+- M85 (the shim's tests, #2104), 2026-12-23, `builder-visitor-tests`: three tests of the operator's fix cdd9212 in
+  tests/test_visitor.py, rows v19-v21, each RED.
+    * FOUND: the deep input needs a million brackets on Python 3.15 (3.9: 1,000); at 100,000 the test passed without
+      the fix.
+    * FOUND and fixed: the demo's test compared every worktree of the repository before and after, and failed when
+      another role's moved meanwhile. It now looks for the demo's own folder; red on a demo that leaves a worktree.
+
+- M84 (the CPU watch's mode in the hook's line, #148 A; #1796), 2026-12-23, LANDED d9d977e3..d72c2bd5 (told the
+  operator #2105, the verifier #2106): notes/PLAN-CPU-MODE-LINE.md on `builder-cpu-mode-line`. The prototype on
+  scratch (mp/: cwproto.py, cwtry.py), about 30 lines.
     * SENT mishmeret-verifier #2094, the plan at 5430dc5. READY ONCE REVISED (#2097): an OFF ring wakes a role that
       holds heavy work, which the plan had not counted - three did, one of them my own mutation rows (#1694). The ON now
       names a wait to run in the background. Also: an unwritable session record cost the brief.
     * LESSON: before a signal is taken out, ask what acts on it, not only what it costs.
     * FOUND by its test: `session()` raises for a session with no role, so the compaction's mark goes before it.
     * Two stored mutation rows moved with the code (time-corners t3, cpu-job c10), repointed.
+    * The build sent #2100, READY TO LAND #2102, no finding. The names check found the test I renamed gone and passed it
+      on Board #80 A, the drill's words; committed again, the same tree, under #80 A and #148 A, each named for what it
+      covers.
 
 - M83 (M1-1, #153 A; #2012), 2026-12-23, LANDED 5063ff8e..3d2f84ed (told the operator #2092, the verifier #2093,
   Girsa/girsa-operator #10458: the two steps): notes/PLAN-MISSING-PIN.md on `builder-missing-pin`. The missing-pin

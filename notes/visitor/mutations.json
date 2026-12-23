@@ -106,5 +106,23 @@
   "sd = cfg[\"state_dir\"] if \"state_dir\" in cfg else None",
   "sd = cfg.get(\"state_dir\")",
   "mishmeret/pi_start.py"
+ ],
+ [
+  "v19 a Grep of a hard link to a listed secret passes (#2104)",
+  "    if tool != \"Glob\":",
+  "    if tool == \"Read\":",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v20 a fault in the reads' check exits 1, a pass (#2104)",
+  "            except Exception:                   # a fault refuses",
+  "            except ZeroDivisionError:           # a fault refuses",
+  ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v21 an input nested too deep exits 1, a pass (#2104)",
+  "    except (ValueError, RecursionError):",
+  "    except ValueError:",
+  ".claude/mishmeret_shim.py"
  ]
 ]
