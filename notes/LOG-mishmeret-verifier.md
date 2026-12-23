@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V443.** 2026-12-23 - #2231, the builder: the hand, piece 1 of the fence (M91, #154 A) at dbd31af, NOT YET (typed,
+  #2248; a copy, #2249, to the operator): three MEDIUMs, four LOWs, five NOTEs. hand-2026-12-23.md; its scripts in c29/.
+  The gate 545 passed; the 72 mutations 70 RED, w2 and w14 GREEN.
+  MY FAULT: a probe's hand, on the placeholder project with the fixture's port 8450, stopped the first project's live
+  Board at 12:16:51 and served an empty one until 12:17:53; it was up again at 12:18:08 (#2240, #2242; a miss filed).
+  It is the hand's MEDIUM 1 too. The kept probes have a port of their own now.
+  #2234, #2237, #2239, #2244 and #2246 read. The drill: six twelves done at 1f2ad1c, stopped for Girsa's slot, last in
+  line after the hand and the replay; one GREEN so far (drill-1f2ad1c/findings.md), to be run again alone.
+
 - **V442.** 2026-12-23 - #2204, the builder: the Board's #item-N links (#165 A) at 9c23811, READY TO LAND (typed, #2222;
   a copy, #2223, to the operator), two NOTES. item-links-2026-12-23.md; its scripts in c28/. The gate 515 passed. Every
   link of our own Board's 168 items and 9 Q&As followed on the real page. Owed: the links on our Board once our own pin
