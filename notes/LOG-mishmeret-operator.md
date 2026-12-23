@@ -97,6 +97,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   #2260 (#2261, #2262). Its first pass on Mishmeret's 47,897 commands: no decision differs.
 - The 76 stale mutation rows LANDED 2f4759b (#2263), tests and rows alone, 516 passed; pinned
   2f4759babe5a391a8abb301b50fa926bf3ea4d1e; no move of our pin for it.
+- #2272 girsa-builder: the "Now:" line's rule is in the core since 12-20; Girsa's pin is older (#11009, #11010 there);
+  the [time-ahead] refusal is to name the line too (#2273).
+- The reviewer asked what "the showcase greeting's locale" is: the demo's made-up question, listed as theirs in the
+  architect's state since 12-16; taken out (#2277, 5b5c267).
+- THE HAND LANDED 389fa5a (#2279), 553 passed, off with no `fence` key; pinned
+  389fa5a7edd296d9792d66ec310e006b95e8aafe. #169 withdrawn, unanswered, and asked again as #172: one move of our pin to
+  389fa5a, then the push. The four checks on that pin and our config: rc 0 (#2282, #2283).
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
