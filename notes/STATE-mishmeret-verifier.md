@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V441 are on main; it lands them itself, from its worktree.
+- This role's notes through V442 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,9 +20,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: the drill's first whole run, IN PARTS (#2215): c26/parts.py, 2 workers, on the head frozen once f5e7c30 and
-   c073192 are on main; tell the operator at the first part, with its time. The stale rows are the builder's (#2207,
-   #2216, c26/overrides.json), with two tests to write.
+FIRST: the drill's first whole run, IN PARTS (#2215): c26/parts.py, 2 workers, on the head frozen once 9c23811 is on
+   main; tell the operator at the first part, with its time. The stale rows are the builder's (#2207, #2216,
+   c26/overrides.json), with two tests to write. Then our own pin's move to #167 A and the links (929d92b, 9c23811).
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A): its plan READY ONCE REVISED at ae61300 (V440, #2184; what is open, the Board alone). Its
    revision is read at piece 1's check, against #2184, #2188, #2189, #2173; at piece 2's, the architect's 22-28 too.
@@ -49,7 +49,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin10/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c28/ (V360-V441: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c28/ (V360-V442: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
 - osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.

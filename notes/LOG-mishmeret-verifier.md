@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V442.** 2026-12-23 - #2204, the builder: the Board's #item-N links (#165 A) at 9c23811, READY TO LAND (typed, #2222;
+  a copy, #2223, to the operator), two NOTES. item-links-2026-12-23.md; its scripts in c28/. The gate 515 passed. Every
+  link of our own Board's 168 items and 9 Q&As followed on the real page. Owed: the links on our Board once our own pin
+  moves to it and the Board's server is started again; then roles write #item-N, not the plain address.
+
 - **V441.** 2026-12-23 - #2198, the builder: the three small changes to the watch (#167 A) at f5e7c30, READY TO LAND
   (typed, #2205; a copy, #2206, to the operator), one NIT, one NOTE. watch-words-2026-12-23.md; its scripts in c28/. The
   gate 514 passed. It landed as checked: 929d92b is f5e7c30 by patch-id (b1b60b07); two rows in ESCAPES.md, two misses
