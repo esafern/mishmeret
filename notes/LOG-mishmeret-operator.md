@@ -121,6 +121,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - OUR OWN SHIM (#2087, #2092): with no pin, a Grep of a hard link to a listed secret passed, and a malformed input
   exited 1, a pass. Branch operator-own-shim-2087, aeea090: 12 calls on a scratch clone, 6 wrong on main's, none on the
   branch; 55 tests passed. With the verifier; its tests are the builder's, after the landing.
+- #2098: READY TO LAND, one LOW: an input nested too deep exits 1, a pass for every tool. Put in at once, 8c9ce29;
+  READY TO LAND, no finding (#2101, its 952 runs again). LANDED cdd9212, the gate 507 passed three times; pinned; the
+  nested input through main's own shim now exits 2. The builder told: three tests owed.
+- #2103: #148 A's build READY TO LAND. Owed once it is live by our pin's move: the brief's sentence on LOW RESOURCE
+  MODE's notices, and the roles told that the mode comes as a line beside "Now:", with no ring.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
