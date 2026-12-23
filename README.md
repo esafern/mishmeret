@@ -191,7 +191,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 - **Roles on call**: a role started by its work and finished when idle, by a fixed cap or the smaller of the cap and
   a percentile of its own idle waits. Nothing keeps an idle role up: the guard refuses a keep-alive.
 - **The CPU watch** (`cpu_watch.py`, launchd every minute): LOW RESOURCE MODE on at two readings under 15% idle and
-  off at two over 30%, each change a notice to every role, rung into a running one and never starting a finished one.
+  off at two over 30%, each change said once to each session at its next prompt or tool call, with no message or ring.
 - **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a
   pi role starts fresh).
 

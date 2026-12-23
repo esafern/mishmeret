@@ -1535,6 +1535,32 @@ def budget_notice(session_id):
             f"budget alone (the Board shows the meter).")
 
 
+CPU_STALE = 150      # seconds: the CPU watch's longest gap between a pair's readings; past it the mode is not known
+
+
+def cpu_notice(session_id, now=None):
+    """The CPU watch's words on its last change (cpu_watch.json; notes/PLAN-CPU-MODE-LINE.md), once per session and
+    change, or None: an ON to a session not told of it, an OFF to one told an ON (`cpu_on` in its record). With no
+    reading in CPU_STALE seconds, nothing."""
+    now = time.time() if now is None else now
+    try:
+        with open(os.path.join(board_dir(), "cpu_watch.json"), encoding="utf-8") as f:
+            state = json.load(f)
+        change = state["change"]
+        if not session_id or now - state["last"]["at"] > CPU_STALE:
+            return None
+    except (OSError, ValueError, KeyError, TypeError):      # no watch here, a failed read, no change yet
+        return None
+    on, told = state.get("mode") == "on", session_record(session_id).get("cpu_on")
+    if told == change["at"] if on else not told:
+        return None
+    try:
+        record_session(session_id, cpu_on=change["at"] if on else None)
+    except OSError:         # said again at the next call; the hook's other lines are not lost for it
+        pass
+    return change["text"]
+
+
 # EACH SESSION'S OWN STATE (Q&A #56, ideas 1, 2 and 5; the reviewer, 2026-10-25: "1. 2. 3. 4. 5. go"): the status line
 # and the hooks keep one small record per session - the prompt it waits on in its pane, the file it last edited, its
 # prompt cache and context - which the page draws in the role's corner.

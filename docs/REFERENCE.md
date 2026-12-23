@@ -78,7 +78,7 @@ has the Board or the sessions part.
 | `drafts` | Which written files are drafts, the check run on each, its two notes and its timeout |
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |
-| `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its notices reaching every role of its own and the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
+| `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its changes told to its own sessions by the hook and, as notices, to the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `favicon` | The Board tab's icon: a PNG, by its path from the project's root; Mishmeret's own when absent. Read at the server's start, and linked as `/favicon.png?v=<its hash>` so a changed icon shows once the server restarts |
 | `claude_projects` | The old name of `transcripts`, Claude Code's folder alone; read until both projects' configs move |
 
@@ -643,9 +643,16 @@ project's config, prints it, and `--dry-run` says what one reading would send an
 where the guard refuses `agents.sh` in every form ([wezterm-live]: it reads the terminal's pane commands in
 term.sh; Board #136 A). The install's closing line names the whole command.
 
-Each change is a NOTICE from `cpu-watch`, a name no role has (`send` refuses it), to every role of the config and to
-each `cpu_watch.also` role on its own project's Board, whose `projects.<this project>.accept` must list `cpu-watch`:
-the readings at their own times, and for ON the three busiest processes, each with its working folder. A notice
+Each change is kept in that state, its time and its words: the readings at their own times, and for ON the three
+busiest processes, each with its working folder. THIS PROJECT'S SESSIONS hear it from board_hook.py, at their next
+prompt or tool call, with no message and no ring (notes/PLAN-CPU-MODE-LINE.md; Board #148 A): an ON once per change, an
+OFF only to a session told an ON, an ON again after a compaction; a subagent is told nothing. With no reading in 150
+seconds the mode is not known, and nothing is said. No ring tells an idle session of the end, so the ON names a
+command which, run in the background, ends when the mode does and so wakes a Claude Code session that holds work for
+it; a pi role has no such wait, and reads the CPU at its next prompt.
+
+Each `cpu_watch.also` role gets the change as a NOTICE on its own project's Board, from `cpu-watch`, a name no role has
+(`send` refuses it), which that project's `projects.<this project>.accept` must list. A notice
 (`"notice": true`) is rung into a running role in its own words - "the watch (not the reviewer): notice #N for you" -
 and never starts a finished one, which finds it in its inbox at its next start. Neither a notice left unread nor its
 ring's turn holds an idle Claude Code role up past its limit, and that turn is no request among its waits; a pi role's

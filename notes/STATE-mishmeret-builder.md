@@ -24,12 +24,12 @@
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
-- M1-1 (#153 A), LANDED ..3d2f84e (M83). Open: NOTE 1; test_visitor.py's Grep row, after the operator's fix.
+- M1-1 (#153 A), LANDED ..3d2f84e (M83). Open: NOTE 1; test_visitor.py's two tests once #2096's fix is on main.
 
 ## In flight
 
 - The CPU watch's mode in the hook's line (#148 A), `builder-cpu-mode-line`: notes/PLAN-CPU-MODE-LINE.md (M84).
-  Next: its review.
+  Built on #2097; next its check.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

@@ -1140,5 +1140,15 @@
    "mishmeret/project_shim.py": ["tests/test_project_shim.py"]
   },
   "how": "recorded: notes/PLAN-MISSING-PIN.md's run (-- tests/test_project_shim.py -q -x)"
+ },
+ {
+  "file": "notes/cpu-mode-line/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_cpu_watch.py"],
+   "mishmeret/board_hook.py": ["tests/test_cpu_watch.py"],
+   "mishmeret/cpu_watch.py": ["tests/test_cpu_watch.py"]
+  },
+  "how": "recorded: notes/PLAN-CPU-MODE-LINE.md's run (-- tests/test_cpu_watch.py -q -x)"
  }
 ]

@@ -389,6 +389,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
 
 - M84 (the CPU watch's mode in the hook's line, #148 A; #1796), 2026-12-23: notes/PLAN-CPU-MODE-LINE.md on
   `builder-cpu-mode-line`. The prototype on scratch (mp/: cwproto.py, cwtry.py), about 30 lines.
+    * SENT mishmeret-verifier #2094, the plan at 5430dc5. READY ONCE REVISED (#2097): an OFF ring wakes a role that
+      holds heavy work, which the plan had not counted - three did, one of them my own mutation rows (#1694). The ON now
+      names a wait to run in the background. Also: an unwritable session record cost the brief.
+    * LESSON: before a signal is taken out, ask what acts on it, not only what it costs.
+    * FOUND by its test: `session()` raises for a session with no role, so the compaction's mark goes before it.
+    * Two stored mutation rows moved with the code (time-corners t3, cpu-job c10), repointed.
 
 - M83 (M1-1, #153 A; #2012), 2026-12-23, LANDED 5063ff8e..3d2f84ed (told the operator #2092, the verifier #2093,
   Girsa/girsa-operator #10458: the two steps): notes/PLAN-MISSING-PIN.md on `builder-missing-pin`. The missing-pin
@@ -399,8 +405,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       Grep of a hard link to a secret passed. Both closed: the block imports for itself and names a fault.
     * LESSON: a prototype's config carries what the real projects' does (here `sensitive_paths`), or a branch is never
       run.
-    * FOUND, for the operator (its lane): Mishmeret's own shim passes that Grep too. Once it is fixed, the Grep joins
-      tests/test_visitor.py's one-way test.
+    * FOUND, for the operator (its lane): Mishmeret's own shim passes that Grep too. The operator takes both
+      (#2096, `operator-own-shim-2087`). Once on main, two tests in tests/test_visitor.py, mine: the Grep of
+      docs/hard.txt in the one-way test; a Read with `file_path` 7 through the hook itself, exit 2.
     * The build sent #2085, READY TO LAND #2086. Its NOTE 1, at the next touch: a secret listed inside the clone, and
       the refusal still says reads pass.
     * FOUND, not fixed (the operator's lane): Mishmeret's own shim exits 1, a pass, on a Read whose `file_path` is no

@@ -1,7 +1,7 @@
 [
   ["t1 the ten minutes", "if event == \"PostToolUse\" and now - (rec.get(\"now_said\") or 0) < NOW_EVERY:", "if False:", "mishmeret/board_hook.py"],
   ["t2 the last line kept", "board.record_session(sid, now_said=int(now))", "pass", "mishmeret/board_hook.py"],
-  ["t3 the line said", "said = [s for s in (now_line(sid, event, rec) if sid else None, board.budget_notice(sid)) if s]", "said = [s for s in (board.budget_notice(sid),) if s]", "mishmeret/board_hook.py"],
+  ["t3 the line said", "        said = [now_line(sid, event, rec) if sid else None]", "        said = []", "mishmeret/board_hook.py"],
   ["t4 pi: handed in", "return { message: { customType: \"mishmeret-hook\", content: said.join(\"\\n\"), display: false } };", "return;", "mishmeret/pi_guard.ts"],
   ["t5 pi: kept at input", "promptSaid = run(\"UserPromptSubmit\"", "run(\"UserPromptSubmit\"", "mishmeret/pi_guard.ts"],
   ["t6 a fresh corner is quiet", "if at and at.timestamp() >= (now - CORNER_STALE if since is None else since):", "if False:", "mishmeret/board.py"],

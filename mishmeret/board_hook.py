@@ -6,7 +6,8 @@ go", then "1. 2. 3. 4. 5. go"). Runs on Notification, PostToolUse and UserPrompt
   `prompt`, which the page shows on the role's corner; the next tool run or prompt clears it (idea 1).
 - PostToolUse of Edit, Write or NotebookEdit: the file, recorded as the session's `editing` (idea 5).
 - PostToolUse and UserPromptSubmit: once per plan window and reset at board.BUDGET_WARN percent, a sentence telling the
-  session to keep its work landable and keep working (board.budget_notice).
+  session to keep its work landable and keep working (board.budget_notice); and once per change of the CPU watch's
+  mode, its words (board.cpu_notice, notes/PLAN-CPU-MODE-LINE.md), again after a compaction. Not to a subagent.
 - SessionStart and SessionEnd of a role's session: a row of its record (notes/PLAN-RELATIONSHIPS.md, step 1).
 - SessionStart with source `compact`: the role's brief handed back (`compacted`, notes/PLAN-BRIEF-HOOK.md).
 - UserPromptSubmit naming the session in its pane's close file, and SessionStart in that pane: the file removed, so a
@@ -96,7 +97,10 @@ def main():
         if event in ("SessionStart", "SessionEnd"):
             back = compacted(data) if event == "SessionStart" else None
             try:
-                session(data, sid, event)
+                if data.get("source") == "compact" and not data.get("agent_id") and \
+                        board.session_record(sid).get("cpu_on"):
+                    board.record_session(sid, cpu_on=-1)    # told before the compaction: told again (cpu_notice)
+                session(data, sid, event)       # last: it raises for a session with no role
             finally:        # the brief whatever the Board row meets
                 if back:
                     print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": back}}))
@@ -117,7 +121,10 @@ def main():
             if name:
                 board.record_session(sid, start_untold=None)
                 tell_operator(name, sid, f"started ({rec['start_untold']})")
-        said = [s for s in (now_line(sid, event, rec) if sid else None, board.budget_notice(sid)) if s]
+        said = [now_line(sid, event, rec) if sid else None]
+        if not data.get("agent_id"):        # a subagent has its parent's id: told there, the parent never hears it
+            said += [board.budget_notice(sid), board.cpu_notice(sid)]
+        said = [s for s in said if s]
     except (OSError, ValueError, KeyError, TypeError):
         return
     if said:

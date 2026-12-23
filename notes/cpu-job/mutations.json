@@ -8,7 +8,7 @@
  ["c7 the failures' word a notice", "until a read succeeds; its log is the job's.\", True)]", "until a read succeeds; its log is the job's.\", False)]", "mishmeret/cpu_watch.py"],
  ["c8 a dry run writes", "        if dry:\n            print(json.dumps(new))", "        if False:\n            print(json.dumps(new))", "mishmeret/cpu_watch.py"],
  ["c9 no working folder", "(f\", in {tilde(cwd)})\" if cwd else \")\")", "\")\"", "mishmeret/cpu_watch.py"],
- ["c10 no other project's role", "(*board.ROLES, *cfg[\"cpu_watch\"][\"also\"])", "(*board.ROLES,)", "mishmeret/cpu_watch.py"],
+ ["c10 no other project's role", "for to in cfg[\"cpu_watch\"][\"also\"]]", "for to in ()]", "mishmeret/cpu_watch.py"],
  ["c12 another project's refusal not caught", "        except ValueError as e:                  # another project's", "        except ZeroDivisionError as e:           # another project's", "mishmeret/cpu_watch.py"],
  ["c11 a project not naming the watch reads", "    if \"cpu_watch\" not in cfg:\n        print(", "    if False:\n        print(", "mishmeret/cpu_watch.py"],
  ["b1 a notice unmarked", "    extra = {} if starts else {\"notice\": True}", "    extra = {}", "mishmeret/board.py"],

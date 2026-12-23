@@ -1,12 +1,13 @@
 """THE CPU WATCH (notes/PLAN-CPU-WATCH.md; the reviewer's #127 A, #129 B, #132 B): one CPU reading a run, outside any
 session - launchd runs it every minute through the project's own `agents.sh --cpu-watch` (agents-morning.sh
 --install-cpu-watch), so each run takes the pinned commit. LOW RESOURCE MODE goes on at two readings under LOW% idle,
-off at two over HIGH%, each pair LEAST to MOST seconds apart; each change is a notice from "cpu-watch" to every role
-of the config and to its `cpu_watch.also` roles of other projects - rung into a running role, never starting one.
+off at two over HIGH%, each pair LEAST to MOST seconds apart. Each change is kept in its state, from which the hook
+tells each session of this project once (board.cpu_notice; Board #148 A), and is a notice from "cpu-watch" to the
+config's `cpu_watch.also` roles of other projects - rung into a running role, never starting one.
 A failed read is no reading; at the FAILS-th in a row the operator is told once, by a message that starts it.
 
-    python3 cpu_watch.py            one reading, and the notice its pair calls for
-    python3 cpu_watch.py --dry-run  the reading and what it would send - nothing sent, nothing written
+    python3 cpu_watch.py            one reading, and the change its pair calls for
+    python3 cpu_watch.py --dry-run  the state it would keep and what it would send - nothing sent, nothing written
     python3 cpu_watch.py --status   the state as kept
     python3 cpu_watch.py --check    exit 0 when this project's config names the watch (`cpu_watch`), else 1
 
@@ -15,6 +16,7 @@ import fcntl
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -25,8 +27,8 @@ import config   # noqa: E402
 from setup_project import tilde   # noqa: E402  (home as `~`: one helper, not a copy - mishmeret-verifier's NIT 3)
 
 LOW, HIGH = 15.0, 30.0      # idle %: on under LOW, off over HIGH (the machine-load rule; #129 B: two readings each way)
-LEAST, MOST = 45, 150       # seconds between a pair's readings: a hand run beside the job's pairs nothing (the
-                            # verifier's LOW 2 on the plan), nor a sleeping machine's gap
+LEAST, MOST = 45, board.CPU_STALE   # seconds between a pair's readings: a hand run beside the job's pairs nothing (the
+                                    # verifier's LOW 2 on the plan), nor a sleeping machine's gap
 FAILS = 5
 
 
@@ -136,7 +138,13 @@ def run(dry=False, now=None):
                 return 0
             if change:
                 text = words(change[0], change[1], idle, now, busiest() if change[0] == "on" else [])
-                sends = [(to, text, False) for to in (*board.ROLES, *cfg["cpu_watch"]["also"])]
+                sends = [(to, text, False) for to in cfg["cpu_watch"]["also"]]
+                # no ring tells this project's roles of the end, so an ON says how held work wakes (the verifier's
+                # MEDIUM 1, #2097); json.dump's own spacing is what the grep reads
+                hold = (f" To hold work until it is off, in Claude Code: run in the background `until grep -q "
+                        f"'\"mode\": \"off\"' {shlex.quote(path)}; do sleep 30; done`; its end wakes you."
+                        if change[0] == "on" else "")
+                new["change"] = {"at": now, "text": text + hold}
         if dry:
             print(json.dumps(new))
             for to, text, starts in sends:

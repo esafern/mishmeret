@@ -1,0 +1,18 @@
+[
+ ["c1 a change kept in the state", "                new[\"change\"] = {\"at\": now, \"text\": text + hold}\n", "", "mishmeret/cpu_watch.py"],
+ ["c2 no message to this project's roles", "for to in cfg[\"cpu_watch\"][\"also\"]]", "for to in (*board.ROLES, *cfg[\"cpu_watch\"][\"also\"])]", "mishmeret/cpu_watch.py"],
+ ["c3 an ON names the wait for held work", "\"text\": text + hold}", "\"text\": text}", "mishmeret/cpu_watch.py"],
+ ["c4 the wait reads the state as it is written", "f\"'\\\"mode\\\": \\\"off\\\"' {", "f\"'\\\"mode\\\":\\\"off\\\"' {", "mishmeret/cpu_watch.py"],
+ ["c5 a stale reading says nothing", "now - state[\"last\"][\"at\"] > CPU_STALE", "state[\"last\"][\"at\"] is None", "mishmeret/board.py"],
+ ["c6 a failed read, no watch: nothing, no fault", "    except (OSError, ValueError, KeyError, TypeError):      # no watch here, a failed read, no change yet", "    except (OSError, ValueError, KeyError):", "mishmeret/board.py"],
+ ["c7 an ON once per change", "told == change[\"at\"] if on else not told", "False if on else not told", "mishmeret/board.py"],
+ ["c8 an OFF only to one told an ON", "told == change[\"at\"] if on else not told", "told == change[\"at\"] if on else False", "mishmeret/board.py"],
+ ["c9 an OFF once", "cpu_on=change[\"at\"] if on else None)", "cpu_on=change[\"at\"])", "mishmeret/board.py"],
+ ["c10 a record not written: the words still said", "    except OSError:         # said again at the next call; the hook's other lines are not lost for it\n        pass", "    except ZeroDivisionError:\n        pass", "mishmeret/board.py"],
+ ["c11 the hook says it", "board.budget_notice(sid), board.cpu_notice(sid)]", "board.budget_notice(sid)]", "mishmeret/board_hook.py"],
+ ["c12 a subagent is told nothing", "        if not data.get(\"agent_id\"):        # a subagent has", "        if True:        # a subagent has", "mishmeret/board_hook.py"],
+ ["c13 told again after a compaction", "                    board.record_session(sid, cpu_on=-1)", "                    pass", "mishmeret/board_hook.py"],
+ ["c14 a subagent's compaction is not its parent's", "if data.get(\"source\") == \"compact\" and not data.get(\"agent_id\") and \\", "if data.get(\"source\") == \"compact\" and \\", "mishmeret/board_hook.py"],
+ ["c15 the mark inside the try that hands the brief back", "            try:\n                if data.get(\"source\") == \"compact\" and not data.get(\"agent_id\") and \\\n                        board.session_record(sid).get(\"cpu_on\"):\n                    board.record_session(sid, cpu_on=-1)", "            if data.get(\"source\") == \"compact\" and not data.get(\"agent_id\") and \\\n                    board.session_record(sid).get(\"cpu_on\"):\n                board.record_session(sid, cpu_on=-1)\n            try:\n                pass", "mishmeret/board_hook.py"],
+ ["c16 only the ON names the wait", "                        if change[0] == \"on\" else \"\")\n                new[", "                        )\n                new[", "mishmeret/cpu_watch.py"]
+]
