@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
+
+- START: inbox 0 open; main 27 past origin/main 5063ff8 (not fetched); every code landing pinned, the last d2bf562.
+- Board #159 answered A (07:46:54) and #161 A (07:47:08), no note on either. #2118 the builder: its turn, the fix of its
+  #2113 ahead of the fence, tests/test_term.py's environment test in the same round if it stays small. #2119 the
+  verifier: both answers.
+- OUR PIN MOVE 0202f5c -> d72c2bd (#159 A, #148 A), the mode off before and after: LANDED 42acc901..5cb2bb11, the gate
+  509 passed three times. Pinned 5cb2bb115abd46341856b2436777ced001c11884; ref_hook.py --install rc 0; the Board's
+  server pid 81631 stopped, started again (pid 68561, page 200); the branch deleted. The roles told (#2120-#2122),
+  Girsa (#10480).
+- .night/cpu-watch.err holds two lines of 12-21, a notice Girsa's config then refused. Its config accepts cpu-watch
+  now, and the last notice reached it (#10368): #159's "Girsa's operator still gets its own" stands. No notice has
+  been sent from the new pin yet, so its own send to Girsa is not seen.
+
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
 - START: main 67 past origin/main 211d591 (not fetched); no code landing past 9261002 (pinned); the CPU watch's mode

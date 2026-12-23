@@ -2,13 +2,11 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O23, from 2026-12-22 16:28)
+## Now (O24, from 2026-12-23 07:47)
 
-WITH THE REVIEWER, two items:
-- Board #159, our pin's move to d72c2bd (#148 A): on A land ee770f0 (branch operator-own-pin-d72c2bd, READY TO LAND
-  #2111) while `cpu_watch.py --status` says off, then Next 2's steps.
-- Board #161, a hole in the watch: send its answer to the builder, who waits, and the verifier. On A: the fix, our pin's
-  move to it, THE PUSH. Half of it is on the Board alone (#2113): not in this repository before the fix is on main.
+THE WATCH'S HOLE (Board #161 A): the builder's turn (#2118). At its landing, mine under the same A: its pin, our pin's
+move to it (Next 2), THE PUSH. Half of the hole is on the Board alone (#2113): not in this repository before the fix
+is on main. Our pin's move to d72c2bd (#159 A) is done; the verifier checks it live (#2121).
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
@@ -43,7 +41,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): done through #148 A; next #161's fix if A, the fence
+- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): done through #148 A; next #161's fix, the fence
   (#154 A, in place of M2-1, M, F, O, R), the audit's Should
   (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's file; the push
   skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
@@ -51,7 +49,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (d2bf562), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (5cb2bb1), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
