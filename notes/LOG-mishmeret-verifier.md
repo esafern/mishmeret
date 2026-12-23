@@ -11,7 +11,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V449.** 2026-12-23 - #2286, the builder: the slow guard (#2148) at 1b378dd, READY TO LAND (typed, #2290), no
   finding. slow-guard-2026-12-23.md; its scripts in c29/. The suite 555 passed; six mutations RED. Rule 45: mine on a
   fresh extract, 48,657 commands, 0 differ; the builder's files read again. Each kept answer found afresh, 109,943 of
-  them, 0 wrong. The builder's last passes not waited for.
+  them, 0 wrong. The builder's last passes not waited for. LANDED, 87e7221..7d85535, the patch the same (43782472
+  without the notes); its row in ESCAPES.md, and my miss filed: a check of a guard change now times
+  `bash agents-morning.sh --help` and `bash agents.sh ROLE` through the hook, old against new (c29/hook_time.py).
 
 - **V448.** 2026-12-23 - #2278, the builder: the rebase's stamp at de01bd23, on main with the hand, READY TO LAND
   (typed, #2281): 0c9043e's patch (patch-id 9c7084bd), my cases and the stamp tests run on it again, 13 passed. #2280:

@@ -22,7 +22,7 @@ NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #21
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
 FIRST: our own pin's move to 389fa5a (#172 A, V450), READY TO LAND at a2eaffad; owed after it: a look at the live
    watch, and at the #item-N links once the Board's server is started again. The hand: a look at its first start.
-   The slow guard: READY TO LAND at 1b378dd (V449). The rebase's stamp (feffdb26): old stamps at a pin's move to it.
+   At a pin's move to feffdb26 or past: old rebase stamps. The slow guard is on main (7d85535b, V449).
    THE DRILL IN PARTS (#2215), after the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
    results and one GREEN in drill-1f2ad1c/ (findings.md); its stale rows are mended on main.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
@@ -48,9 +48,8 @@ Done and on main: the tab icon (V17-V23): done when the reviewer's tab shows it.
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin10/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
-  sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c29/ (V360-V443: each
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
+  sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c29/ (V360-V449: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
 - osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.
@@ -59,7 +58,8 @@ Done and on main: the tab icon (V17-V23): done when the reviewer's tab shows it.
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- At each build's check, ask too: a test gone by name (V428); who may write any words that reach a session (V430).
+- At each build's check, ask too: a test gone by name (V428); who may write any words that reach a session (V430);
+  for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
   uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
