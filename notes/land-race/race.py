@@ -50,7 +50,7 @@ land = os.path.join(tree, "mishmeret", "land.py")
 msg = os.path.join(root, "msg.txt")
 with open(msg, "w", encoding="utf-8") as fh:
     fh.write("placeholder\n")
-stamp = os.path.join(main, ".git", "worktrees", "wt", "land-rebase.json")
+stamp = os.path.join(main, ".git", "worktrees", "wt", "land-rebase-feature.json")
 step = float(os.environ.get("RACE_STEP", "0.002"))
 rewound = lost = staged = lock_refused = other = 0
 for i in range(trials):
