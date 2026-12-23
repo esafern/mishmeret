@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V433 are on main; it lands them itself, from its worktree.
+- This role's notes through V434 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -18,9 +18,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-FIRST: #161 A's fix, READY TO LAND at a5944c9 (V433, #2125). At its landing: confirmed by patch-id, its row and
-   #2115's in ESCAPES.md. Then our pin's move to it. Then #2125's MEDIUM 1, the builder's next small piece: no file
-   says what it is until it is closed.
+FIRST: our pin's move to #161 A's fix, on main (63b1004, V434): the operator sends it before it lands. Then #2125's
+   MEDIUM 1, the builder's next small piece: no file says what it is until it is closed.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 0a. #148 A (the hook says the CPU watch's mode) is live (5cb2bb1, V432). Owed at the mode's next change: a live
    session told ON, then OFF, and its wait's end - read in the transcripts.

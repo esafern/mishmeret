@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V434.** 2026-12-23 - #161 A's fix landed as checked: 63b1004 is 3f88470 by patch-id; only notes differ beside it.
+  Three rows in ESCAPES.md (#161's, the first-pane test's, v15's); my misses filed, at 9678bd7 (R47) and a218b38. Not
+  live until our own pin moves to it.
+
 - **V433.** 2026-12-23 - #2124, the builder: a Board row whose number is no whole number (#161 A) at a5944c9, READY TO
   LAND (typed, #2125; a copy to the operator, #2126). whole-numbers-2026-12-23.md. The case run whole in a real pane of
   a private tmux server, both runners, main beside the branch. MEDIUM 1, older and not blocking, is on the Board alone
