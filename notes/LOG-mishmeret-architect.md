@@ -43,6 +43,13 @@ A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
     * THE REVIEWER, by mishmeret-operator: Board #167 A (#2183) and #168 A (#2193), both in the notebook's section 3.
     * **[10:14]** #2201 (the builder, a copy): the suite inside its fence, the runners' folders and both caches closed: 508
       of 514, the other six mended by a pi folder of their own. Added to runner-homes' "Since"; nothing to answer.
+    * **[12:15]** THE FINISH (/finish-and-exit). The reviewer's requests this session: the brief's start, the budget told
+      (80% at 09:05, 85% now), and this finish; no correction. Inbox 0; no open item of mine; no role's corner waits on
+      me. The builder's revised plan (f27e07a) names 22-28 as taken; its text not read whole. #2173's a, b and c are on
+      main (929d92b). The hand is being built (M91, by the operator's state); not read. Port 22 still answers.
+    * No background wait, run or server. Scratch /tmp/arch-2151 and the two /tmp/arch-2201 files looked at and deleted
+      earlier today; nothing from an earlier day. KEPT: .night/architect-keep/ (three trials with their output), named in
+      #2167 and #2195 for the verifier and the builder; disposable once the fence is on main.
 
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's

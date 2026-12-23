@@ -4,12 +4,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-23 (A43), asked by #2157. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door
-  for each role; conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
+- FINISHED 2026-12-23 12:15 (/finish-and-exit), under pi (A43): inbox 0, nobody waits on me, nothing runs.
+- Its answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
+  conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
   fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
   runner-homes-2026-12-23.md (#2190): a home for each role, conditions 22-28, for the fence (piece 2). Its shared login
-  is inferred: the reviewer's sign-in is the trial's first step. The plan (PLAN-FENCE.md) read at ae61300.
-  Scripts: my worktree's .night/architect-keep/. Not now (#2157): five builds read back; Girsa's and Norm's writes.
+  is inferred: the reviewer's sign-in is the trial's first step. PLAN-FENCE.md read at ae61300, not its
+  revision f27e07a, which takes 22-28. Scripts: my worktree's .night/architect-keep/, kept until the fence is on main.
+  Not now (#2157): five builds read back; Girsa's and Norm's writes.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195.
 - FINISH AT 97% of the 7-day window (#164 A). A size I give for my own work: 12-23's took a third of what I said.
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
@@ -20,7 +22,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
 - A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
-- P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
 - 12-20's answers: push-word-2026-12-20.md (8061460) and audit-2026-12-20.md (5427bf5, 3c58f36).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
@@ -37,7 +38,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: #167 A's small changes, the hand, then the fence (#154 A), with 22-28. Beside them S2 with the
+- mishmeret-builder: the hand (being built, M91), then the fence (#154 A), with 22-28. Beside them S2 with the
   stamp, M1-2, job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned
   again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
