@@ -438,6 +438,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY FIRST ANSWER LEFT THE WAIT OUT, on the wrong count (1,655, the scripts whose main purpose is a wait; the
       report's row 2 has 3,133). The reviewer asked again; the loops, counted by what they wait for, are in the plan.
     * Two faults its own tests found: `^` did not stand at each line, and a test of a silent port hung on macOS.
+    * Two mutants that wait on hung my runs, one for 44 minutes, seen by Girsa's girsa-operator (#2308): the two tests
+      now fail at a sleep. Open, the operator's lane: guard-measure's mutate.py has no limit for a row; drill.py has one.
     * Sent to Girsa's girsa-operator, its #11198: eight scripts in regular use that are not in git, mutate.py unused
       there, and a lookup command to weigh. Left out here: a newer shell (this project's settings choose /bin/bash, on
       which the guard is measured), a REPL, a JSON compare, `land.py landed`, a transcript reader.

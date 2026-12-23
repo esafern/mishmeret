@@ -3341,6 +3341,7 @@ def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monk
     monkeypatch.setenv("CLAUDE_CODE_AGENT", a)
     assert bd.main(["wait", str(it["id"]), "--timeout", "0.01"]) == 1
     assert "'placeholder old work'" in capsys.readouterr().out, "at a wait's end, the session's own role"
+    monkeypatch.setattr(bd.time, "sleep", lambda s: pytest.fail("it waits on past its limit"))
     for thing, rc in ((str(tmp_path), 0), (str(tmp_path / "none"), 1)):       # a wait on another thing than an item
         assert bd.main(["wait", "--file", thing, "--timeout", "0.000001"]) == rc
         assert "'placeholder old work'" in capsys.readouterr().out, thing
@@ -3422,7 +3423,8 @@ def test_a_wait_takes_one_thing_and_says_what_it_cannot_ask(tmp_path, monkeypatc
     no regular expression, a port the session's fence closes and a `ps` that fails are said, never waited on."""
     import socket
     bd = _scratch_board(tmp_path, monkeypatch)
-    for wrong in ([], ["1", "--main"], ["--main", "--file", "x"]):
+    monkeypatch.setattr(bd.time, "sleep", lambda s: pytest.fail("it waits on what it cannot ask"))
+    for wrong in([], ["1", "--main"], ["--main", "--file", "x"]):
         with pytest.raises(SystemExit):
             bd.main(["wait", *wrong])
     assert bd.main(["wait", "--text", str(tmp_path / "none"), "x", "--timeout", "0.000001"]) == 1
