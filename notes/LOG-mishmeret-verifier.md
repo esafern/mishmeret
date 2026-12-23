@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V438.** 2026-12-23 - #2162, the operator: our own pin d72c2bd -> b9f9389 at 801301f, READY TO LAND, no finding
+  (typed, #2166). own-pin-b9f9389-2026-12-23.md; its scripts in .night/verifier-keep/pin10/. The gate 511 passed. #2154,
+  the operator: the sweep and the stale rows are mine to go on with; the sweep's reading begun, its finds on the Board.
+
 - **V437.** 2026-12-23 - The fix of #2125's MEDIUM 1 landed as checked: 0fd0711 is 73da1b9 by patch-id; only notes
   differ beside it, NIT 1 mended (b9f9389). Its row in ESCAPES.md; my miss filed, at 1360440 (R47). Board #164 A: at
   97% of the 7-day window a role finishes. #148 A live: the hook told this session ON at its first

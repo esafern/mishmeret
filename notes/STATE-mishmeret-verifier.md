@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V437 are on main; it lands them itself, from its worktree.
+- This role's notes through V438 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,8 +20,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: our pin's move to both fixes (63b1004, 0fd0711; V437), before the push. Then #2154: 4, each word a start, the
-   watch or a hook takes from a file a role can write (finds on the Board alone); 5, the 76 stale mutation rows.
+FIRST: our pin's move, READY TO LAND at 801301f (V438, #2166): at its landing the live watch's next runs read. Then
+   #2154: 4, each word a start, the watch or a hook takes from a file a role can write, begun (c26/sweep-doors.py; its
+   finds on the Board alone); 5, the 76 stale mutation rows (pin10/stale.py; V436).
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
    operator's acts after a cd that fails, #157 A; who may write cpu_watch.json, V430). Owed: Girsa's hook; #126 A 2.
@@ -37,8 +38,7 @@ FIRST: our pin's move to both fixes (63b1004, 0fd0711; V437), before the push. T
 3. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); Board #97 A (#1216): HELD,
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
-   against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685);
-   at 9896dd8, 70 rows apart in older files (V335).
+   against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
 Done and on main (the log has each). The tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
@@ -46,7 +46,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin9/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin10/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
   ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c26/ (V360-V433: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
