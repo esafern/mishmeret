@@ -340,7 +340,7 @@ def test_a_project_with_a_board_and_no_sessions_part_reads_its_absent_fields_as_
               "tmux": False} for n in ("ex-operator", "ex-builder")]
     cfg = {"repository": "https://example.org/mishmeret.git", "mishmeret_commit": "0" * 40, "project": "Example",
            "roles": roles, "operator": "ex-operator", "guard": {}, "board_dir": str(tmp_path / "board"),
-           "board_port": 8450, "page_order": ["ex-operator", "ex-builder"], "budget": {"warn_percent": 80}}
+           "board_port": 1, "page_order": ["ex-operator", "ex-builder"], "budget": {"warn_percent": 80}}
     (root / ".mishmeret" / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
     script = ("import sys; sys.path.insert(0, sys.argv[1])\n"
               "import config, finish_hook, role_sessions, role_usage, pi_start\n"

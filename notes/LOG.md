@@ -402,8 +402,17 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       ended 0 over that failure; it returns its shards' codes now.
     * A MISS, filed: two tracked files changed by a script in the shell. [in-place] does not see a path that is a
       function's parameter: a form for the guard's list, by reach.
-    * The slow guard (#2148): its cause sent (#2209, #2210), the operator's go #2212, after the hand. The 76 stale
-      mutation rows (#2207, #2216): after it too. The suite inside the stricter fence: #2200, #2201.
+    * SENT to its check at dbd31af (#2231). A FAULT, found by the verifier's probe (#2240, #2243): `serve` stopped any
+      listener named board_server.py, so on a config that held a live port it stopped the first project's Board. The
+      placeholder config in tests/conftest.py held that port. Built (#2244): only a Board that runs in this main clone
+      is stopped, another is named and left; the placeholder's port is 1. Mutation s24, RED.
+    * MY CLAIM CORRECTED (#2239): at dbd31af two of the 72 rows, d4 and s17, no longer found their text. Aimed again,
+      RED. Four rows of other pieces go stale with the hand (session-faults s5, window-title a4, whole-numbers n10,
+      n11): aimed again once the drill's overrides.json is on main.
+    * The suite inside the stricter fence: #2200, #2201.
+    * In its wait: the slow guard (#2148, #2212; PLAN-SLOW-GUARD.md), built at fc90156 on `builder-slow-guard`, its
+      replay to run (#2233, three processes); the 76 stale mutation rows (#2207), built at 6471e00 on
+      `builder-stale-rows`, with a test that every stored row finds its text once.
 
 - M90 (the #item-N links, #165 A), 2026-12-23, LANDED 30f315d2..1d471691 (told #2224, #2225): PLAN-ITEM-LINKS.md,
   READY TO LAND #2222. Left: its NOTES 1 and 2.

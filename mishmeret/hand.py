@@ -247,10 +247,17 @@ def _server():
 
 
 def serve(role):
-    """The Board's server stopped, and started from the hand's own Mishmeret, once that is seen to load."""
+    """This project's Board's server stopped, and started from the hand's own Mishmeret, once that is seen to load."""
     pids, runs = _server()
     if any("board_server.py" not in r for r in runs):
         raise ValueError(f"the Board's port is held by another program: {' '.join(runs).strip()[:200]}")
+    top = os.path.realpath(_top())
+    for p in pids:          # every project's Board has that name: this project's runs in its main clone (#2243)
+        at = subprocess.run(["lsof", "-w", "-a", "-p", p, "-d", "cwd", "-Fn"], capture_output=True, text=True,
+                            timeout=60).stdout.partition("\nn")[2].strip()
+        if at != top:
+            raise ValueError(f"the Board's port {config.load()['board_port']} is held by a Board that runs in "
+                             f"{at or 'a folder that lsof did not say'}, not in {top}: nothing was stopped")
     line = [sys.executable, os.path.join(HERE, "board_server.py")]
     tried = subprocess.run([*line, "--help"], capture_output=True, text=True, timeout=60)
     if tried.returncode:

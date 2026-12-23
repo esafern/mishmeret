@@ -22,9 +22,10 @@ def project_config(root, **over):
               "tmux": True} for s, (c, lt, dk) in COLOURS.items()]
     roles.append({"name": "ex-demo-operator", "short": "demo-operator", "colour": "", "page_light": "",
                   "page_dark": "", "corner": False, "tmux": False})
+    # port 1: no project's Board is there. It was a live one's, and a probe on this config stopped it (#2243)
     cfg = {"repository": "https://example.org/mishmeret.git", "mishmeret_commit": "0" * 40, "project": "Example",
            "roles": roles, "page_order": ["ui-steward", "architect", "operator", "verifier", "builder"],
-           "operator": "ex-operator", "board_dir": os.path.join(str(root), "board"), "board_port": 8450,
+           "operator": "ex-operator", "board_dir": os.path.join(str(root), "board"), "board_port": 1,
            "tmux_session": "ex", "tmux_conf": os.path.join(str(root), "tmux.conf"),
            "claude_projects": os.path.join(str(root), "projects"), "agent_files": ".claude/agents/{role}.md",
            "python": sys.executable, "launchd_prefix": "org.example", "state_dir": "scratch/state",

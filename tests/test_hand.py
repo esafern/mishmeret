@@ -414,8 +414,9 @@ def _listening(port):
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
-def test_the_boards_server_is_started_again_and_another_program_is_left_alone(repo):
-    """Item 5: `serve` stops the Board's server alone, never another listener on its port."""
+def test_the_boards_server_is_started_again_and_another_program_is_left_alone(repo, tmp_path):
+    """Item 5: `serve` stops the Board's server alone, never another listener on its port, nor another project's Board
+    there (the operator's #2243: a probe on a config that held a live port stopped that project's)."""
     repo.stop()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -425,14 +426,24 @@ def test_the_boards_server_is_started_again_and_another_program_is_left_alone(re
     with open(repo.path, "w", encoding="utf-8") as fh:
         json.dump(dict(cfg, board_port=port), fh)
     repo.start()
-    other = subprocess.Popen([sys.executable, "-c", "import socket, sys, time; s = socket.create_server(('127.0.0.1', "
-                              "int(sys.argv[1]))); print('up', flush=True); time.sleep(120)", str(port)],
-                             stdout=subprocess.PIPE, text=True)
+    listen = ("import socket, sys, time; s = socket.create_server(('127.0.0.1', int(sys.argv[1]))); "
+              "print('up', flush=True); time.sleep(120)")
+    other = subprocess.Popen([sys.executable, "-c", listen, str(port)], stdout=subprocess.PIPE, text=True)
+    elsewhere = tmp_path / "another-project"
+    elsewhere.mkdir()
+    (elsewhere / "board_server.py").write_text(listen, encoding="utf-8")
     pids = lambda: subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"], capture_output=True,
                                   text=True).stdout.split()
     try:
         assert other.stdout.readline() == "up\n"
         assert "held by another program" in repo.ask(B, "serve")["no"] and other.poll() is None
+        other.kill()
+        other.communicate()
+        other = subprocess.Popen([sys.executable, "board_server.py", str(port)], cwd=elsewhere, stdout=subprocess.PIPE,
+                                 text=True)
+        assert other.stdout.readline() == "up\n"
+        no = repo.ask(B, "serve")["no"]
+        assert "another-project" in no and "nothing was stopped" in no and other.poll() is None, no
         other.kill()
         other.wait()
         assert "row" in repo.ask(B, "serve") and _listening(port)

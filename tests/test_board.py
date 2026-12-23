@@ -532,7 +532,7 @@ def test_the_board_keeps_the_reviewers_own_questions_and_the_answers(tmp_path, m
     ans = tmp_path / "answer.txt"
     ans.write_text("A longer placeholder answer,\non two lines.", encoding="utf-8")
     assert bd.main(["qa", "--role", "ex-builder", "--question", "Second placeholder?", "--answer-file", str(ans)]) == 0
-    assert "http://127.0.0.1:8450/#qa-2" in capsys.readouterr().out, "the pane is given the link"
+    assert "http://127.0.0.1:1/#qa-2" in capsys.readouterr().out, "the pane is given the link"
     assert bd.main(["qa-more", "1", "--role", "ex-verifier", "--question", "And then?", "--answer", "Then this."]) == 0
     bd.qa_more(1, "ex-architect", "A further placeholder note.")
     got = bd.qas()

@@ -684,7 +684,8 @@ writes by itself, as before. It takes a closed list of requests, never a command
   the head of a code landing where the project keeps pins. It runs no test and no code of the branch;
 - `land.py hand pin SHA` (a commit on main), `hand prune` (the pins that no config of this project or one beside it
   names, that no running command shows and that are 14 days old), `hand drop BRANCH` (one that main holds in full) and
-  `hand serve` (the Board's server started again).
+  `hand serve` (the Board's server started again: this project's own, which runs in its main clone; any other listener
+  on the port, another project's Board too, is left alone and named).
 
 `bash agents-morning.sh --install-hand` has launchd keep it running, through the project's own `agents.sh --hand`;
 `--remove-hand` removes it. It is installed once, after the config names its roles; until then a start line gives no
