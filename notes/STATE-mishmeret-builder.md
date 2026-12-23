@@ -40,8 +40,8 @@
 
 0. The hand, then the fence (M86). In their waits (#165 A, #168 A): S2 with the stamp's branch #1598; M1-2; M2-7, a
    REFERENCE line (design/audit-2026-12-20.md). After the fence, planned again: #56 A, #100 A, #126 A 2.
-   Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203 setup's initialPrompt, #1204 the shim.
-   Windows (#950) waits for #951; #949 joins.
+   Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203
+   setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,

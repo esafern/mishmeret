@@ -700,8 +700,9 @@ When the main clone's config changes, a new pin or a role added to `fence.hand`,
 the operator once. A role just added has its door at its next start after that. A new hand writes the git hooks again,
 where the project has them, and starts the Board's server again from its pin; the operator is told of either that
 fails. The watch asks each minute whether it answers, and tells the reviewer once when it does not. THE WAY BACK, in the
-reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence` stops every role's session and starts it without a door, and so does each later start, until a `--restart` without it.
-It leaves the job running, which then serves nobody.
+reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence` stops every
+role's session and starts it without a door, and so does each later start, until a `--restart` without it. It leaves
+the job running, which then serves nobody.
 
 Not seen by the prune: a project kept in another folder than Mishmeret's neighbors, and the pin of a program started
 through a project's shim; the shim's own words give the line that makes a pin again.
