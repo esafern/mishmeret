@@ -6,8 +6,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 
 - **V444.** 2026-12-23 - #2247, the builder: the stale mutation rows (#2207) at 6471e00, READY TO LAND (typed, #2255; a
   copy, #2256, to the operator), one NIT, on the Board alone. stale-rows-2026-12-23.md; its scripts in c29/. The suite
-  516 passed, in three parts at once. Owed: rows in ESCAPES.md for q10 and s2 once it is on main; four rows aimed again
-  by whichever of it and the hand lands second. #2252 read: Girsa's slot from 12:45, no run of mine in it.
+  516 passed, in three parts at once. It landed as checked: 2f4759b is 6471e00 by patch-id (5661b746, #2264); three rows
+  in ESCAPES.md. Four rows of other pieces are aimed again by the hand. #2252 and #2262 read: Girsa's second slot, no
+  run of mine in it; the drill goes on after the builder's replay.
 
 - **V443.** 2026-12-23 - #2231, the builder: the hand, piece 1 of the fence (M91, #154 A) at dbd31af, NOT YET (typed,
   #2248; a copy, #2249, to the operator): three MEDIUMs, four LOWs, five NOTEs. hand-2026-12-23.md; its scripts in c29/.

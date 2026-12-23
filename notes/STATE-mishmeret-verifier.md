@@ -22,8 +22,8 @@ NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #21
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
 FIRST: the hand, piece 1 of the fence (#2231): NOT YET at dbd31af (V443); its round comes back once, c29/ run again.
    THE DRILL IN PARTS (#2215), after the hand and the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
-   results and one GREEN in drill-1f2ad1c/ (findings.md). The stale rows: READY TO LAND at 6471e00 (V444); on main, a
-   row each in ESCAPES.md for q10 and s2. Then our own pin's move to the watch's words and the links (929d92b, 1d47169).
+   results and one GREEN in drill-1f2ad1c/ (findings.md); the stale rows are aimed again on main (2f4759b, V444), and
+   that frozen head has them stale. Then our own pin's move to the watch's words and the links (929d92b, 1d47169).
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    To come beside it: the slow guard's fix (#2210), with rule 45. Owed: Girsa's hook; #126 A 2.
