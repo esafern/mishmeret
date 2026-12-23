@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V428.** 2026-12-23 - #2106, the builder: does #148 A carry the renamed test (a notice to every role)? Yes: A ends
+  those notices. My verdict (V425) did not say that a test gone by name needs the reviewer's words at the landing; the
+  gate does not ask it, a landing does. At each build's check: `git diff <base> <head> -- tests | grep '^-def test'`.
+
 - **V427.** 2026-12-23 - #148 A's landing confirmed: d72c2bd is ba11df4 by patch-id, and no file of it differs on main.
   The budget warning's row is in ESCAPES.md. Not live: Mishmeret's own pin is 0202f5c; at its move, a live session told
   ON or OFF, and its wait's end.
