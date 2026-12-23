@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V440 are on main; it lands them itself, from its worktree.
+- This role's notes through V441 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,12 +20,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: #2154's 5, the 76 stale mutation rows: 35 restated and run (c26/moved.sh), each GREEN run again whole, then the
-   list to the builder; then the operator's word on the CPU for the drill's whole run, not begun after 19:00.
+FIRST: the drill's first whole run, IN PARTS (#2215): c26/parts.py, 2 workers, on the head frozen once f5e7c30 and
+   c073192 are on main; tell the operator at the first part, with its time. The stale rows are the builder's (#2207,
+   #2216, c26/overrides.json), with two tests to write.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A): its plan READY ONCE REVISED at ae61300 (V440, #2184; what is open, the Board alone). Its
-   revision is read at piece 1's check, against #2184 and #2173. Before it, the small piece of #2173's a, b, c (#167 A).
-   Owed: Girsa's hook; #126 A 2.
+   revision is read at piece 1's check, against #2184, #2188, #2189, #2173; at piece 2's, the architect's 22-28 too.
+   To come before or beside it: the slow guard's fix (#2210), with rule 45. Owed: Girsa's hook; #126 A 2.
 000. Board #140, #141, both A (V390): the reviewer's own acts (confirm port 22 shut, `ls -lO`).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
@@ -48,7 +49,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin10/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c27/ (V360-V440: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c28/ (V360-V441: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
 - osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.

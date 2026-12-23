@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V441.** 2026-12-23 - #2198, the builder: the three small changes to the watch (#167 A) at f5e7c30, READY TO LAND
+  (typed, #2205; a copy, #2206, to the operator), one NIT, one NOTE. watch-words-2026-12-23.md; its scripts in c28/. The
+  gate 514 passed. It landed as checked: 929d92b is f5e7c30 by patch-id (b1b60b07); two rows in ESCAPES.md, two misses
+  of mine (R47) filed. Live for us once our own pin moves to it. #2200 read: the suite in the builder's fence, 508 of
+  514, the six for want of a pi home.
+  #2154, item 5, the 76 stale rows: done, the list to the builder (#2207) and the operator (#2208), c26/stale-rows.json.
+  61 restated on today's text and run, 59 RED and 2 GREEN (two rules with no test, LOW 1 and LOW 2 there); 2 covered by
+  another row; 13 whose rule is gone. V439's 35 was short: it took a row that runs on a line for one that holds its
+  rule, and a reading side by side found 26 more. #2188, #2189, #2194, #2196, #2210 and #2213 read: the operator's own
+  code gets a typed verdict too; the slow guard's fix is built in the hand's next wait and comes here. The list again in
+  the drill's own form, overrides.json (#2216): 75 rows; with it on a copy 1 row is not found once, not 76. The drill's
+  whole run asked for (#2214) and given, in parts (#2215): c26/parts.py, not begun.
+
 - **V440.** 2026-12-23 - #2179, the builder: the fence's plan at ae61300, READY ONCE REVISED (typed, #2184; copies #2185
   to the architect, #2186 to the operator). fence-plan-2026-12-23.md, what is open today on the Board alone. #2184 says
   three Board servers run here: two are projects' (ours, Girsa's), the third a demo's. Our own pin's move landed as
