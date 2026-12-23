@@ -387,7 +387,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
-- M82 (#151 A's piece), 2026-12-22: notes/PLAN-SHELL-FORMS.md on `shell-forms`. 88 forms run with a stub git, 50 pass
+- M83 (M1-1, #153 A; #2012), 2026-12-23: notes/PLAN-MISSING-PIN.md on `builder-missing-pin`. The missing-pin rule as one
+  block for the projects' shim; the prototype on scratch (mp/: block.txt, proto.py), the shipped shim and the first
+  project's, both cases: reads inside the clone pass, all else refused as before.
+    * FOUND, not fixed (the operator's lane): Mishmeret's own shim exits 1, a pass, on a Read whose `file_path` is no
+      string, the pin missing; the tool refuses it itself.
+
+- M82 (#151 A's piece), 2026-12-22, LANDED 5e024964..0202f5c5 (2026-12-23; told the operator #2078, the verifier
+  #2079): notes/PLAN-SHELL-FORMS.md on `shell-forms`. 88 forms run with a stub git, 50 pass
   main; the prototype on scratch (eg/sh/: cases.py, proto.py, proto2.py), 0.
     * FOUND by its own checks: a `(a & b)` after a cd read as the cd's background; an unended `"${ x"` hid the
       rest.
