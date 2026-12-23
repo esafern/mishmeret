@@ -241,7 +241,10 @@ a pipe behind a wrapper (`nohup bash <<'EOF'`) is read too, and a cd behind a pr
 cd`, `command cd`, `time cd` move it; `env cd`, `nohup cd` do not). Not read: a heredoc whose shell stands behind an
 assignment of two lines, in a group (`<<'EOF' | (bash)`, `| { bash; }`, `> >(bash)`), after a pipe that goes on over
 the line, that names its descriptor (`bash 0<<'EOF'`, `bash /dev/fd/3`), that is read by a quoted or longer path
-(`bash '/dev/stdin'`, `bash /dev//stdin`), or that stands before the shell's name (`<<< '...' bash`); a script fed
+(`bash '/dev/stdin'`, `bash /dev//stdin`), or that stands before the shell's name (`<<< '...' bash`); a shell
+given `<(...)`, an eval or a `-c` of a command's output (`eval "$(echo '...')"`), an option in a variable (`C=-c; bash
+$C '...'`), and a variable that may be empty before a shell's heredoc, before trap's string or twice after `-c` (`bash
+$X <<'EOF'`, `trap $X '...' EXIT`, `bash -c $X $Y '...'`); a script fed
 on stdin (`bash < push.sh`), one whose name
 does not end in `.sh`, one named by a variable the command does not set, one run by another interpreter or more than one
 level deep, one behind a shell's long option or an option's argument (`bash --noprofile push.sh`); a sourced

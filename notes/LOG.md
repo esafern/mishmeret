@@ -402,6 +402,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A MISS: a scratch probe typed as a heredoc, refused by the guard (filed).
     * BUILT, the plan's section The build. FOUND by the GREEN rows' check: `bash $X -c '<push>'` and `bash -c $X
       '<push>'` passed main; closed here.
+    * SENT mishmeret-verifier #2060, the build at 7dca243. READY TO LAND (#2076) once rule 45 as the first project's
+      operator is in clean. LOW 1 and LOW 3, forms still passing, are named in README's Limits. OPEN, LOW 2: `eval eval
+      ... ls` doubles at each word, 27 s at 16 deep (the guard refuses past 12 s): `shell_c` finds each string twice, by
+      SHELL_C and by `_shell_given`; at the next touch.
     * THE ORDER changed (#2047; Board #154 A, #156 A, #157 A): the fence replaces M2-1, M, F, O, R; the cd gap gets no
       rule.
     * Girsa/girsa-operator asked for a quiet machine for its release (#2055). ANSWERED: rule 45's stage on its record as

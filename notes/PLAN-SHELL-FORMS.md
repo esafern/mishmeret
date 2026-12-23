@@ -100,7 +100,9 @@ ca75b77's role_guard.py.
   - Mishmeret's 27,479, as the role that ran each, as a builder and as the operator: 0 changed.
   - the first project's 157,701, as the role that ran each: 10 newly refused, the prototype's 8 [through-land] and its
     one [in-place] command run twice; one [check-status] is now [through-land]. The 45 [heredoc-write] are as on main:
-    the first reading's words stand.
+    the first reading's words stand. As its builder: 8 newly refused, five [through-land] and the [in-place] pair of
+    those, and one [others-worktree], a `git checkout` in another role's worktree after a `(cd <elsewhere> && ...)`.
+    As its operator: the 10 of the first run.
 
 ## Files
 

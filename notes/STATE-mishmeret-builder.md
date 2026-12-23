@@ -27,8 +27,8 @@
 
 ## In flight
 
-- #151 A's piece, branch `shell-forms`: notes/PLAN-SHELL-FORMS.md (log M82). Built; next its check. The push waits
-  (#156 A).
+- #151 A's piece, branch `shell-forms`: notes/PLAN-SHELL-FORMS.md (log M82). READY (#2076). Next: land, tell the
+  operator (#156 A). Open: LOW 2.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
@@ -38,7 +38,7 @@
 0. (#2047) #151 A's piece (In flight). Then M1-1, a clone with no pin (#153 A; #2012 is its brief). Then the CPU
    watch's mode said by the hook's line, no rings (#148 A; #1796's conditions
    1-6; design/cpu-watch-rings-2026-12-22.md). Then the fence (#154 A, #157 A), its plan first: section 2, conditions
-   1-8 of design/protect-the-thing-2026-12-22.md, and #2047's; it replaces M2-1, M, F, O, R. Then #131 A's
+   1-10 of design/protect-the-thing-2026-12-22.md (#2058, #2062); it replaces M2-1, M, F, O, R. Then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
    rule reach 4. Turn not set: #1203 setup's
