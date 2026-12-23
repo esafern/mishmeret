@@ -720,6 +720,10 @@ At start read section 1 alone; the rest by section, on demand.
   needless in the builder's queue. Drop M2-4 and M2-5; smaller: M2-6 (it comes with the lander), M2-7 (a line in
   REFERENCE), the secrets piece, #100 A, uv's environment rule, #126 A's second half. 13 forms run in my fence. The
   gate is the role's word to the lander: for the fence's plan. The drops go to the reviewer by the operator.
+- notes/design/runner-homes-2026-12-23.md - mishmeret-builder's #2190, on the verifier's M1 (#2184): is the runner's
+  folder parted by names, or by a home for each role? A home each, both runners. A new home is signed out; one
+  variable lets the Claude roles share one login (inferred, no sign-in made); a shared `sessions` folder keeps
+  `claude agents` whole; five readers take a list. A home of links needs its links' names closed. Conditions 22-28.
 
 ## 3. The reviewer's decisions on its advice
 
@@ -813,6 +817,11 @@ At start read section 1 alone; the rest by section, on demand.
 - #154's push half was put on a wrong ground: it promised Touch ID, and this Mac has no fingerprint set up and its lid
   closed. Asked again as a correction the same night: which key asks (push-key-steps-2026-12-22.md). Board #158, A
   (23:54:42, no note): a USB security key, as recommended.
+- Board #167, A (2026-12-23 09:36:45, no note; mishmeret-operator's #2183): no guard rule before the fence for what
+  #2167 and #2173 hold; the hand is built first, as a piece of its own; three small changes before it.
+- Board #168, A "Yes, as listed" (2026-12-23, no note; mishmeret-operator's #2193), on fence-queue-2026-12-23.md: M2-4
+  and M2-5 dropped; M2-6 folded into the hand; M2-7 a line in REFERENCE; the secrets piece, #100 A and #126 A's second
+  half planned again after the fence. Uv was not in the item: nothing is decided on it.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

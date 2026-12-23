@@ -6,8 +6,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - 2026-12-23 (A43), asked by #2157. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door
   for each role; conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
-  fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced (#2177); the operator asks the reviewer.
+  fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
+  runner-homes-2026-12-23.md (#2190): a home for each role, conditions 22-28, for the fence (piece 2). Its shared login
+  is inferred: the reviewer's sign-in is the trial's first step. The plan (PLAN-FENCE.md) read at ae61300.
   Scripts: my worktree's .night/architect-keep/. Not now (#2157): five builds read back; Girsa's and Norm's writes.
+- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195.
 - FINISH AT 97% of the 7-day window (#164 A). A size I give for my own work: 12-23's took a third of what I said.
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
@@ -18,9 +21,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   in a call before the one that starts the job.
 - A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
 - P took push-word's condition 6 (guard.push_check, ref_hook.py:191) and `hook.` in HOOK_KEYS (role_guard.py:829).
-- 12-20's answers: push-word-2026-12-20.md (8061460; conditions 1-6, 6 also guard-reach 1.5) and
-  audit-2026-12-20.md (5427bf5, 3c58f36; #130 A, #131 A: the Must first among the guard gaps, the Should after O
-  and R - the operator's to confirm if read otherwise).
+- 12-20's answers: push-word-2026-12-20.md (8061460) and audit-2026-12-20.md (5427bf5, 3c58f36).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
@@ -36,13 +37,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the fence (#154 A), its plan begun, in place of M2-1, M, F, O and R (the watch's fixes first,
-  #161 A, #163 A). Part 2's plan conditions 1-5. Then
-  the audit's Should (#131 A); job slots (#919; after #100 A's file); tmux servers (#452); the secrets
-  piece (conditions 1-6).
+- mishmeret-builder: #167 A's small changes, the hand, then the fence (#154 A), with 22-28. Beside them S2 with the
+  stamp, M1-2, job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned
+  again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- #100 A (local guard.foreign): conditions 1-2, #1491.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed or retired rows come to me.
 - The pin is read live (`board.py facts`), never written here.
 
@@ -73,8 +72,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the fence's plan against conditions 1-21; part 2's plan against push-word's 1-5;
-   the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-28; the drill's first run against
+   condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 
 The session is ready to clear and exit.

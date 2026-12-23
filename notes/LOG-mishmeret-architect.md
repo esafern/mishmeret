@@ -33,6 +33,14 @@ A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
       mishmeret-operator, #2178 to mishmeret-builder. M2-4 and M2-5 to drop, six pieces smaller; the reviewer's to say.
     * SIZES: I said 15 to 35 minutes and 10 to 15; the two took about 6 and 4. Corrected in #2177.
     * MISS (RECORDS AND COMMANDS): #2177, sent 09:29:27, says piece 2 ran "to 09:30", a time I had not read.
+    * **[09:46]** Both notes landed 75e74e5 and 4e06c2c, after the operator's hold.
+    * THE FENCE'S PLAN (#2180) read at ae61300: it takes 1-21. The verifier's review (#2185) came to my inbox with it, so
+      I read that first. #2190 (the builder): a home for each role, or names inside one?
+    * **[09:49]** WRITTEN: notes/design/runner-homes-2026-12-23.md, a home each, conditions 22-28. RUN with scratch homes: a
+      new home's login and its list of sessions; which keychain item is asked for, by a stand-in; a home of links with
+      their names open and closed; a fence that lets a file be made and not changed. No sign-in, no session in a home.
+      SENT #2195 (builder), #2196 (verifier), #2197 (operator).
+    * THE REVIEWER, by mishmeret-operator: Board #167 A (#2183) and #168 A (#2193), both in the notebook's section 3.
 
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
