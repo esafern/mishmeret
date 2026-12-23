@@ -27,19 +27,24 @@ call, reads too. Mishmeret's own shim has let reads through since Board #52 A; t
    an uncaught one would exit 1, which Claude Code lets through.
 4. THE MESSAGE, for a machine that is not the reviewer's: what still passes and that a session which only reads can go
    on, then how to set the machine up "from a terminal on this machine", not "in your own terminal".
-5. A SHIM THAT DIFFERS (the first project's: its retired variable names) takes the block by three steps, said in the
-   block's own comment and in the landing's message: `import glob`, the block, the call. The prototype adds it so.
-   A shim that is the shipped one is copied over.
+   The fault, when there was one, is named (#2083: a missing import had refused the reads and said nothing).
+5. A SHIM THAT DIFFERS (the first project's: its retired variable names) takes the block by two steps, said in the
+   block's own comment and in the landing's message: the block, the call. The block brings its own import (#2083
+   MEDIUM 1). A shim that is the shipped one, the second project's, is copied over.
+6. A HARD LINK to a listed secret is refused to Grep as to Read (#2083 LOW 1).
 
 NOT HERE
 - No visitor mode for a project: a clone of one with no pin stays guarded, as the audit advised.
 - Mishmeret's own shim is not changed: the operator's lane, and it has the rule. FOUND in it: a Read whose `file_path`
-  is no string exits 1, so it passes; only a read can reach that line, and the tool then refuses it itself.
+  is no string exits 1, so it passes; only a read can reach that line, and the tool then refuses it itself. And it
+  passes a Grep of a hard link to a listed secret (design 6's gap); told the operator with the landing.
 - setup_project.py is not changed: it keeps a shim that differs and says so, and writes no agents.sh until the shim is
   the shipped one, as today; one already there stays.
 
 COST, NAMED: a session with a role whose pin is missing can read its clone. Nothing it could not read with the guard: a
-test holds the rule to the guard one way, as for Mishmeret's own.
+test holds the rule to the guard one way, as for Mishmeret's own. A Glob may list names outside the clone, through a
+link in it or by `**/../*`; the guard does not hold a session inside the clone either. Each read that passes is followed
+by the board hook's own report that the pin is missing; it stops nothing (NOTE 1).
 
 ## The prototype
 
@@ -51,16 +56,22 @@ On scratch, about 60 lines; 15 calls through the guard's hook, old and new, in b
 
 No rule 45: role_guard.py does not change, and where the pin is there the new code is not reached.
 
+## The build
+
+- tests/test_project_shim.py: 14 passed (7 tests, on each of the two shims). The whole suite: 507 passed.
+- 16 mutations, each RED.
+- A scratch copy of the first project's own shim with the block added by the two steps, a secret listed outside the
+  clone: the four reads rc 0, eight other calls rc 2, in both cases; the same with one of its retired names set.
+
 ## Files
 
 - mishmeret/project_shim.py
 - tests/test_project_shim.py: each call above in both cases, on the shipped shim and on one that differs, made in the
-  test by the three steps
-- tests/test_visitor.py: its one-way test run on both shims
+  test by the two steps, with a secret listed outside the clone; its own one-way test against the guard
 - notes/missing-pin/mutations.json, .claude/skills/mutation-drill/manifest.json
 - docs/REFERENCE.md, How a project uses it: its "A missing pin" is true of Mishmeret's own clone alone today
 
-## Question for the verifier
+## Question for the verifier, answered (#2083)
 
-A session with a role passes too: is one that lost its pin better stopped whole, so that the fault is seen? I let it
-read: the first Bash or Write says it, and Mishmeret's own shim does the same.
+A session with a role passes too: is one that lost its pin better stopped whole, so that the fault is seen? It may read:
+the first Bash or Write says what is missing, and it cannot act.

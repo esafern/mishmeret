@@ -1,0 +1,18 @@
+[
+ ["p1 the rule not asked", "        _without_guard(old, module, e)\n        _fail(", "        _fail("],
+ ["p2 every tool but the four refused", "    if tool not in READS:\n        return False", "    if False:\n        return False"],
+ ["p3 ToolSearch passes", "    if tool == \"ToolSearch\":                    # a query: no file, nothing sent out\n        return True", "    if tool == \"ToolSearch\":\n        return False"],
+ ["p4 a secret inside the clone: nothing passes", "    if any(_inside(f, ROOT) for f in files):", "    if False:"],
+ ["p5 a Read with no path refused", "    if not path or not (os.path.isabs(path) or cwd):", "    if False:"],
+ ["p6 a Glob pattern may not climb out", "        if not _inside(pattern, ROOT):", "        if False:"],
+ ["p7 the target inside the clone", "    if not _inside(path, ROOT):\n        return False\n    # a hard link", "    # a hard link"],
+ ["p8 a hard link to a secret", "os.path.samefile(f, path)", "False"],
+ ["p9 a hard link to a secret, by Grep", "    return tool == \"Glob\" or not any(", "    return tool != \"Read\" or not any("],
+ ["p10 the guard's hook alone", "    if module != \"role_guard\":\n        return", "    if False:\n        return"],
+ ["p11 a fault refuses", "    except Exception as e:\n        fault = f\" (This check failed: {type(e).__name__}: {e}.)\"", "    except KeyError as e:\n        fault = f\" (This check failed: {type(e).__name__}: {e}.)\""],
+ ["p12 a fault is named", "        fault = f\" (This check failed: {type(e).__name__}: {e}.)\"", "        pass"],
+ ["p13 the block brings its own import", "    import glob                                 # here, so the block brings what it needs\n", ""],
+ ["p14 the message says what passes", "f\"Read, Grep and Glob inside {ROOT}, and ToolSearch, pass, so", "f\"So"],
+ ["p15 the message is not the reviewer's own machine's, the pin", "{pin}: from a terminal on this \"\n                      f\"machine, run", "{pin}: in your own \"\n                      f\"terminal, run"],
+ ["p16 the message is not the reviewer's own machine's, the checkout", "{checkout}: from a terminal on this machine, clone", "{checkout}: in your own terminal, clone"]
+]

@@ -390,6 +390,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
 - M83 (M1-1, #153 A; #2012), 2026-12-23: notes/PLAN-MISSING-PIN.md on `builder-missing-pin`. The missing-pin rule as one
   block for the projects' shim; the prototype on scratch (mp/: block.txt, proto.py), the shipped shim and the first
   project's, both cases: reads inside the clone pass, all else refused as before.
+    * SENT mishmeret-verifier #2082, the plan at a9f49c3. READY ONCE REVISED (#2083): the block's steps left out its
+      import, and its own `except` hid the fault - my prototype listed no secret, so it never reached that line; and a
+      Grep of a hard link to a secret passed. Both closed: the block imports for itself and names a fault.
+    * LESSON: a prototype's config carries what the real projects' does (here `sensitive_paths`), or a branch is never
+      run.
+    * FOUND, for the operator (its lane): Mishmeret's own shim passes that Grep too.
     * FOUND, not fixed (the operator's lane): Mishmeret's own shim exits 1, a pass, on a Read whose `file_path` is no
       string, the pin missing; the tool refuses it itself.
 

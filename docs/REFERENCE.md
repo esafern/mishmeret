@@ -31,6 +31,10 @@ tool, saying why the guard was kept (the `.pins/` folder, or the role signal by 
 that make the pin - the config's operator's to run. Nothing passes while a `guard.sensitive_paths` entry lies inside
 the clone. Not read in that state: a Grep of a folder holding a hard link to a listed file (the guard's own Grep
 check compares paths too); no refusal row is written and a role cannot send on the Board. No hook makes a pin.
+A project's clone keeps the same rule, by its own shim (`mishmeret/project_shim.py`, notes/PLAN-MISSING-PIN.md),
+with no visitor mode: with the checkout or the pin missing, the reads above pass and every other tool is refused. A
+Glob may list names outside the clone, through a link in it or a `**/../`. A project whose shim is older than the rule,
+or its own, adds it by the two steps in the block's comment.
 
 ## The config
 

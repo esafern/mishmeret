@@ -1132,5 +1132,13 @@
    "mishmeret/role_guard.py": ["tests/test_shell_forms.py"]
   },
   "how": "recorded: notes/PLAN-SHELL-FORMS.md's run (-- tests/test_shell_forms.py -q -x)"
+ },
+ {
+  "file": "notes/missing-pin/mutations.json",
+  "default": "mishmeret/project_shim.py",
+  "selection": {
+   "mishmeret/project_shim.py": ["tests/test_project_shim.py"]
+  },
+  "how": "recorded: notes/PLAN-MISSING-PIN.md's run (-- tests/test_project_shim.py -q -x)"
  }
 ]

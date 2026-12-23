@@ -27,7 +27,7 @@
 
 ## In flight
 
-- M1-1 (#153 A), branch `builder-missing-pin`: notes/PLAN-MISSING-PIN.md (log M83). Next: its review, the build.
+- M1-1 (#153 A), branch `builder-missing-pin`: notes/PLAN-MISSING-PIN.md (log M83). Built; next its check.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
