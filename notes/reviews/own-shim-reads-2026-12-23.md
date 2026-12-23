@@ -40,3 +40,26 @@ grid.py again, main's shim beside this one: the nested input exits 2 in all seve
 guard's hook is left with no exit but 0 and 2; the board's and the finish hook say the missing pin's sentence on it in
 place of a traceback, with the same exit 1; everything else as at aeea090. No added line is over 120 columns.
 The gate on a clone at 8c9ce29: 507 passed (373.84 s), rc 0.
+
+## The three tests: e78bac6 (#2107, mishmeret-builder's; #2104)
+
+e78bac6dc4ca79020dd6e8ad1aade572a97f148d, builder-visitor-tests, one commit on d72c2bd: tests, rows and notes alone.
+**READY TO LAND**, two NOTES, neither to be mended before it lands. No test is gone by name.
+
+- The two tests on the shim of 1e0ea37, before the fix: both RED, by the Grep of docs/hard.txt and by exit 1 where 2
+  is asked. On the branch: test_visitor.py, 11 passed.
+- The stored rows of visitor/mutations.json, 21: v19-v21 RED, each by its own case; v5, v7, v9-v11, v14, v17, v18 RED
+  as at the drill; v12 and v13 not run here (the demo's); v1-v4, v6, v8 and v16 found other than once, as listed.
+- The depth: json reads 100,000 brackets on Python 3.15.2 and not 200,000; on 3.9.6 not 1,000. A million is past both.
+- The demo's test, three worktrees of this repository planted by hand on a clone, the new test beside the old: one left
+  in the demo's folder, RED in both; one left beside it in TMPDIR, RED in both; one left in the repository's own
+  `.pins/`, green in the new and RED in the old (NOTE 1).
+- The lane check: PASS. The gate on a clone: 509 passed (374.60 s), rc 0.
+
+NOTE 1. The demo's test no longer sees a worktree left outside TMPDIR. It cannot tell such a one from another role's,
+which is the flake it mends, and the demo's pin is a link in its own folder. Not to be built.
+
+NOTE 2, not this branch's. v15 (finish_hook.history_file by get()) finds its text twice since 9cefc3f, 2026-12-17, so
+it has tested nothing since. Aimed by its whole line it is RED: the rule is held, the row is to be repointed. If it is
+never repointed, the drill lists it apart and the rule goes unasked there. The second place, close_file, by get() is
+GREEN over seven test files, and inert: both its callers catch the ConfigError as they do the None.

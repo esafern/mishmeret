@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V429.** 2026-12-23 - #2107, the builder: three tests of our own shim's fix at e78bac6, READY TO LAND, two NOTES
+  (typed). own-shim-reads-2026-12-23.md, The three tests. Each is red on the shim before the fix. NOTE 2, older: the
+  stored row v15 has matched twice since 9cefc3f. A NOTE 3 of mine was cut before sending: run, it was inert.
+
 - **V428.** 2026-12-23 - #2106, the builder: does #148 A carry the renamed test (a notice to every role)? Yes: A ends
   those notices. My verdict (V425) did not say that a test gone by name needs the reviewer's words at the landing; the
   gate does not ask it, a landing does. At each build's check: `git diff <base> <head> -- tests | grep '^-def test'`.
