@@ -82,6 +82,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The #item-N links LANDED 1d47169 (#2223, #2224), 515 passed; pinned 1d47169187df85ccf606b207f622fd4bcbf13ed6. Our
   pin's move to it made on operator-own-pin-1d47169, not committed before #169's answer; --tools, --pin-core and
   cpu_watch --check rc 0. It brings agents.sh, board_server.py and cpu_watch.py alone.
+- #2226, #2227 the verifier: the drill's first part, 24 rows in 28.5 minutes, one GREEN to be read; the whole perhaps 12
+  hours, in parts over days. Left to go on: it gives way to a landing, a replay and the CPU mode.
+- #2228 the builder, on the hand (M91): the landing skill's wording taken with one sentence more, for a word given in a
+  pane; five questions on turning it on (#2229): the key with the pin, the order, later pins, the way back, the proof.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

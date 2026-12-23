@@ -4,7 +4,6 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O24, from 2026-12-23 07:47)
 
-THE WATCH'S HOLE (Board #161 A, #163 A): fixed, our pin runs it, pushed (#167 A). The next push waits for a new word.
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill runs in parts (#2215).
 WITH THE REVIEWER: Board #169, our pin's move to 1d47169 (#167 A's changes, the #item-N links), then the push. Made, not
@@ -12,7 +11,8 @@ committed: branch operator-own-pin-1d47169 in ~/work/mishmeret-operator-core; on
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Its piece 2 asks the reviewer for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
+Piece 1, the hand (M91, #2228): turning it on is asked of the reviewer once on main; their pane words then land nothing.
+Piece 2 asks them for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Waits the reviewer: the USB key; an API key to change (#2040; the test that wrote it is mended, #2116; told);
