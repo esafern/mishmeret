@@ -1207,5 +1207,13 @@
    "mishmeret/term.sh": ["tests/test_term.py", "-k", "terminal_step"]
   },
   "how": "recorded: notes/PLAN-FENCE.md, piece 1's runs (-- each target's selection -q -x)"
+ },
+ {
+  "file": "notes/slow-guard/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_shell_forms.py", "-k", "one_judgment"]
+  },
+  "how": "recorded: notes/PLAN-SLOW-GUARD.md's run (-- its selection -q -x)"
  }
 ]

@@ -338,6 +338,18 @@
    "new": "$(door \"$2\")claude --agent"
   }
  },
+ "notes/script-and-cd/mutations.json": {
+  "s7 no statement starts": {
+   "old": "    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)\n                                                 for s, _ in _statements(command, masked))]",
+   "new": "    found = _found(SCRIPT, command, masked)"
+  }
+ },
+ "notes/env-gap/mutations.json": {
+  "f14 SCRIPT over the mask": {
+   "old": "    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)",
+   "new": "    found = [*SCRIPT.finditer(masked), *(SCRIPT_AT.match(masked, s)"
+  }
+ },
  "notes/live-facts/mutations.json": {
   "f15 facts not a read": {
    "old": "\"corner\", \"misses\", \"facts\",",
