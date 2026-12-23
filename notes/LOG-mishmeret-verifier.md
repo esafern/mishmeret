@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V433.** 2026-12-23 - #2124, the builder: a Board row whose number is no whole number (#161 A) at a5944c9, READY TO
+  LAND (typed, #2125; a copy to the operator, #2126). whole-numbers-2026-12-23.md. The case run whole in a real pane of
+  a private tmux server, both runners, main beside the branch. MEDIUM 1, older and not blocking, is on the Board alone
+  until it is closed. NOTE 1, two shapes that still stop the watch, for the fence. Owed: the escape's row, at the
+  landing.
+
 - **V432.** 2026-12-23 - #2121, the operator: our own pin's move landed as checked, 5cb2bb11 = ee770f0 by patch-id; my
   answer #2123. The mode had been off since #2063, so V430's LOW 1 is met. The watch's job, the Board's server and both
   git hooks run on the new pin. Owed: a live session told ON, then OFF, and the wait's end, at the mode's next change;

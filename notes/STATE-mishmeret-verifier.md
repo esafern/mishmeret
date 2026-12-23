@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V432 are on main; it lands them itself, from its worktree.
+- This role's notes through V433 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -18,10 +18,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-FIRST: the forged ring's fix (Board #161, A; the builder's M86, #2113): one review; until it is on main, no file says
-   more of the hole than main's notes do (#2119). Then our pin's move to it.
-   With the builder's next piece: test_term.py writes the environment to a temporary file (#2115), visitor row v15
-   (V429); each fix is a row of ESCAPES.md.
+FIRST: #161 A's fix, READY TO LAND at a5944c9 (V433, #2125). At its landing: confirmed by patch-id, its row and
+   #2115's in ESCAPES.md. Then our pin's move to it. Then #2125's MEDIUM 1, the builder's next small piece: no file
+   says what it is until it is closed.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 0a. #148 A (the hook says the CPU watch's mode) is live (5cb2bb1, V432). Owed at the mode's next change: a live
    session told ON, then OFF, and its wait's end - read in the transcripts.
@@ -51,7 +50,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin9/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
-  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V407: each
+  ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c26/ (V360-V433: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
 - osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.
