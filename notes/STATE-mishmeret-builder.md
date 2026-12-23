@@ -30,8 +30,8 @@
 
 - M91, the hand, `builder-hand`: the round of #2248 built, back to the verifier once; then land it (log M91). Then the
   fence, PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
-- For the verifier after it: the slow guard, `builder-slow-guard` (its replay: PLAN-SLOW-GUARD.md); the 76 stale
-  rows, `builder-stale-rows`. Whichever of it and the hand lands second aims four rows again (log M91).
+- For the verifier after it: the slow guard, `builder-slow-guard` (its replay: PLAN-SLOW-GUARD.md). It moves two
+  stored rows, script-and-cd s7 and env-gap f14: aim them again in the drill's overrides.json.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

@@ -316,6 +316,28 @@
    "new": "SCRIPT = re.compile(SCRIPT_RUN, re.M)"
   }
  },
+ "notes/session-faults/mutations.json": {
+  "s5 the role's names among them (V144 NOTE 1)": {
+   "old": "MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN MISHMERET_DOOR\"",
+   "new": "MISHMERET_AS\""
+  }
+ },
+ "notes/window-title/mutations.json": {
+  "a4 the watch's alert the project": {
+   "old": "finish it where it runs\" \"$MM_NICKNAME: the watch\"",
+   "new": "finish it where it runs\" \"$MM_PROJECT: the watch\""
+  }
+ },
+ "notes/whole-numbers/mutations.json": {
+  "n10 pi's line has no word of what woke it": {
+   "old": "$(door \"$1\")$(woken)$line",
+   "new": "$(door \"$1\")$line"
+  },
+  "n11 Claude Code's line has none": {
+   "old": "$(door \"$2\")$(woken)claude --agent",
+   "new": "$(door \"$2\")claude --agent"
+  }
+ },
  "notes/live-facts/mutations.json": {
   "f15 facts not a read": {
    "old": "\"corner\", \"misses\", \"facts\",",

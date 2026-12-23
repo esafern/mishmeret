@@ -411,11 +411,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       The rings' path and the doors' are one function, so a stored row (watch-faults v103-v1) stands again.
     * MY CLAIM CORRECTED (#2239): at dbd31af two of the 72 rows, d4 and s17, no longer found their text. Aimed again,
       RED. Four rows of other pieces go stale with the hand (session-faults s5, window-title a4, whole-numbers n10,
-      n11): aimed again once the drill's overrides.json is on main.
+      n11): aimed again in the drill's overrides.json, each RED.
     * The suite inside the stricter fence: #2200, #2201.
     * In its wait: the slow guard (#2148, #2212; PLAN-SLOW-GUARD.md), built at fc90156 on `builder-slow-guard`, its
-      replay to run (#2233, three processes); the 76 stale mutation rows (#2207), built at 6471e00 on
-      `builder-stale-rows`, with a test that every stored row finds its text once.
+      replay running (#2233, three processes; held while low resource mode is on, #2261).
+
+- M92 (the 76 stale mutation rows, #2207), 2026-12-23, LANDED 4b4869d0..2f4759ba, READY TO LAND #2255: 60 aimed
+  again, 15 retired, 1 mended; two missing tests; and a test that every stored row finds its text once, so the piece
+  that moves a line aims its row again. Its NIT (`bash F=push.sh` does run a script, which the guard does not read):
+  the test holds the form no more, in M91's branch.
 
 - M90 (the #item-N links, #165 A), 2026-12-23, LANDED 30f315d2..1d471691 (told #2224, #2225): PLAN-ITEM-LINKS.md,
   READY TO LAND #2222. Left: its NOTES 1 and 2.
