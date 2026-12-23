@@ -225,6 +225,9 @@ At start read section 1 alone; the rest by section, on demand.
 - THE ROLE WITH THE EXCEPTION KEEPS THE OLD PROBLEM. I fenced every role and left main open to the operator, "because
   that is its work", so main was still held by the reading of words, for the one role that is in it all day. Before a
   role is excepted, ask whether its work can take the others' shape (protect-the-thing-2026-12-22.md, condition 9).
+- WHO ASKS IS READ FROM THE DOOR, NOT THE LETTER. A name inside a request, or in its environment, is whatever the asker
+  wrote. Give each asker a way in that the kernel opens to it alone, and take the name from that. A fence round the
+  asker is what makes such a door possible (board-writer-2026-12-23.md, condition 12).
 
 ## 2. Questions and answers
 
@@ -708,6 +711,11 @@ At start read section 1 alone; the rest by section, on demand.
   finger at each use (5 spellings, all stopped), and a macOS fence round each role's whole process (21 acts, all
   refused; the tests run inside). Landing's last step moves to a process outside. Conditions 1-8; Mishmeret first.
   It takes the place of M2-1, M, F, R and O. Its scripts: scripts-2026-12-22.md. To the reviewer as a Board item.
+- notes/design/board-writer-2026-12-23.md - mishmeret-operator's #2157 (piece 1 of my #2156): who writes the Board's
+  record once the fence is up, since the lander reads the verdict there. The outside hand alone, by board.py's own
+  functions, with a door (a Unix socket) for each role that its fence opens to it alone. Run on a scratch Board: writes
+  by hand refused, another role's door refused, 200 messages from five roles at once numbered right. Conditions 11-21,
+  added to protect-the-thing's. It takes the place of the audit's M2-5.
 
 ## 3. The reviewer's decisions on its advice
 

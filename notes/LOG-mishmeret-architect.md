@@ -16,7 +16,15 @@ A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
     * COUNTED, #229's candidate (two roles waiting on each other), by idle-limit-m4's script on both records to 09:06
       today, an hour or more: Girsa 21 of 694, none since 12-10's; Mishmeret 3 of 192, the longest 4.8 h (12-14 03:07,
       this role and the builder). The three not read for whether they were stalls. Dropped, said in #2156.
-    * The plan's 7-day budget at 80%, resetting Sun 15:00: told to the reviewer in my pane.
+    * The plan's 7-day budget at 80%, resetting Sun 15:00: told to the reviewer in my pane. Board #164 A (09:12:16, the
+      operator's #2161): at 97% finish what matters, begin nothing new, and finish the session.
+    * **[09:20]** The notes landed 2279ba5, after the builder's hold. #2157 (09:08:37): piece 1 now, piece 2 after it,
+      3 and 4 not now; what is open on main today goes on the Board alone.
+    * **[09:25]** PIECE 1 WRITTEN: notes/design/board-writer-2026-12-23.md, conditions 11-21. RUN on a scratch Board: a
+      fence, a hand with a door for each role, a client. One act of the first run failed for a fault of my own script (an
+      argument named twice), not by the hand; run again by itself, refused by the hand. Scripts and outputs kept in
+      my worktree's git-ignored .night/architect-keep/board-writer-2026-12-23/. SENT #2167 to mishmeret-builder, #2168
+      to mishmeret-verifier, #2169 to mishmeret-operator.
 
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
