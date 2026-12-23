@@ -104,6 +104,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE HAND LANDED 389fa5a (#2279), 553 passed, off with no `fence` key; pinned
   389fa5a7edd296d9792d66ec310e006b95e8aafe. #169 withdrawn, unanswered, and asked again as #172: one move of our pin to
   389fa5a, then the push. The four checks on that pin and our config: rc 0 (#2282, #2283).
+- A REBASE'S STAMP IS ITS OWN BRANCH'S, LANDED feffdb2 (#2284, #1598), 554 passed; pinned
+  feffdb2613227c368e9264af4f3e9a2d695d8038. Not in #172's move: it comes with the next. Girsa told of both landings
+  (#11056, #11057 there). The builder's #170 and #171 answered A: both dropped.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

@@ -47,13 +47,13 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#2192): the fence (#154 A); in its waits (#165 A) the rebase stamp (#1598), the slow guard (#2212),
-  S2, M1-2; then job slots (#123 A), the action journal, rule reach 4.
+- BUILDER'S ORDER (#2192): the fence (#154 A); in its waits (#165 A) the slow guard (#2212), S2, M1-2;
+  then job slots (#123 A), the action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (389fa5a), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (feffdb2), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
