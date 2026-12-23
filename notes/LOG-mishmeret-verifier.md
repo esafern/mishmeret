@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V439.** 2026-12-23 - #2154, item 4, the sweep: done, on the Board alone (#2173 to the builder, #2174 to the
+  architect, #2175 and its correction #2176 to the operator), for the fence's plan, which is read against it. #2168 and
+  #2171, the architect's and the builder's on the Board's writer: read; the plan comes here. Item 5, the 76 stale rows:
+  traced to the commits that moved them (c26/stale2.py); 35 whose rule still stands and that no row changes now,
+  restated on today's text (c26/moved_rows.py), to run when LOW RESOURCE MODE is off (moved.sh).
+
 - **V438.** 2026-12-23 - #2162, the operator: our own pin d72c2bd -> b9f9389 at 801301f, READY TO LAND, no finding
   (typed, #2166). own-pin-b9f9389-2026-12-23.md; its scripts in .night/verifier-keep/pin10/. The gate 511 passed. #2154,
   the operator: the sweep and the stale rows are mine to go on with; the sweep's reading begun, its finds on the Board.

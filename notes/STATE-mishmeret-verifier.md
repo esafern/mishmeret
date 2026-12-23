@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V438 are on main; it lands them itself, from its worktree.
+- This role's notes through V439 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -21,8 +21,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
 FIRST: our pin's move, READY TO LAND at 801301f (V438, #2166): at its landing the live watch's next runs read. Then
-   #2154: 4, each word a start, the watch or a hook takes from a file a role can write, begun (c26/sweep-doors.py; its
-   finds on the Board alone); 5, the 76 stale mutation rows (pin10/stale.py; V436).
+   #2154: 4, the sweep, sent for the fence's plan (#2173; the Board alone; V439); 5, the 76 stale mutation rows: 35
+   restated and run (c26/moved.sh), each GREEN run again whole, then the list to the builder.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
    operator's acts after a cd that fails, #157 A; who may write cpu_watch.json, V430). Owed: Girsa's hook; #126 A 2.
