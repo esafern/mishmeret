@@ -5,12 +5,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V430 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
-  from its worktree `~/work/mishmeret-verifier`.
+- This role's notes through V431 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
-- The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
-  `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the operator's REQUEST on the 15th, after
-  its word on the CPU.
+- The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
@@ -21,10 +18,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. M1-1 (#153 A) is on main (3d2f84e, V421). Owed, by its message (#2093): the first project's block, the second's
-   copy. Mishmeret's own shim is on main (cdd9212, V426), its three tests too (01765b8, V431).
-0a. #148 A (the hook says the CPU watch's mode) is on main (d72c2bd, V427), live at our pin's move: ee770f0, READY TO
-   LAND (V430). Owed after it: a live session told ON, then OFF, and its wait's end.
+FIRST: the forged ring's fix, if the reviewer says A on Board #161 (the builder's M86, #2113; not yet checked by me).
+   With the builder's next piece: test_term.py writes the environment to a temporary file (#2115), visitor row v15
+   (V429); each fix is a row of ESCAPES.md.
+0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
+0a. #148 A (the hook says the CPU watch's mode; d72c2bd) is live at our pin's move: ee770f0, READY TO LAND (V430), waits
+   for the reviewer's Board #159. After it: a live session told ON, then OFF, and its wait's end.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
    operator's acts after a cd that fails, #157 A; who may write cpu_watch.json, V430). Owed: Girsa's hook; #126 A 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
@@ -32,7 +31,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
-   (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
+   (#1072).
 0c. With the builder: the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
@@ -50,17 +49,17 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin9/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
-  sr/ with build/ and
-  build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
+  sr/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
   ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V407: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
-- This session's scratchpad eg/ is disposable once the env gap lands (kept above); the builder reads it (#1825).
+- osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.
 
 ## How to resume
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
+- At each build's check, ask too: a test gone by name (V428); who may write any words that reach a session (V430).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
   uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
