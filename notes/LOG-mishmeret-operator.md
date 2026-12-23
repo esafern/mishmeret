@@ -126,6 +126,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   nested input through main's own shim now exits 2. The builder told: three tests owed.
 - #2103: #148 A's build READY TO LAND. Owed once it is live by our pin's move: the brief's sentence on LOW RESOURCE
   MODE's notices, and the roles told that the mode comes as a line beside "Now:", with no ring.
+- #148 A LANDED d72c2bd (#2105), pinned. OUR PIN MOVE to it, under #148 A, with the brief's sentence: branch
+  operator-own-pin-d72c2bd, ee770f0; --tools, --pin-core, cpu_watch --check rc 0, 66 tests; with the verifier (#2109).
+  A tree on the old pin gets neither ring nor line until it rebases: said to the roles at the landing.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
