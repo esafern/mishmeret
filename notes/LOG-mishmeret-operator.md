@@ -66,6 +66,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2197 the architect: a runner's home for each role, conditions 22-28, for the fence's piece 2. It will need two
   sign-ins of the reviewer's, one for pi and one for the Claude roles (inferred: more if the shared login fails its
   trial); said in my pane. Its open finds are on the Board alone.
+- #2199, #2211 girsa-operator: a quiet slot, 10:25 to 10:37, for page measures: agreed, the builder and the verifier
+  told (#2202, #2203, #2212, #2213), Girsa answered (#10754).
+- #2206 the verifier: #167 A's three small changes READY TO LAND at f5e7c30, 514 passed; they land after the slot.
+  #2208: the 76 stale mutation rows sorted, 61 to restate, 15 to drop; the builder's, in a wait.
+- #2209 the builder: the slow guard's cause, two pieces of 12-22 that ask the same searches again; about 10 lines, no
+  rule changed. GO in the hand's next wait, by #165 A (#2212), and the reviewer told so in my pane.
+- #2214 the verifier asks for the drill's CPU: yes, in parts of 30 minutes, 2 workers, one frozen head, the mode off
+  between parts, none past 22:45 (#2215). My message says the mode came on three times from 09:06 to 09:36; it was four.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

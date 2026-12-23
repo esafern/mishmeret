@@ -6,7 +6,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 THE WATCH'S HOLE (Board #161 A, #163 A): fixed, our pin runs it, pushed (#167 A). The next push waits for a new word.
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
-AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill waits my CPU word.
+AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill runs in parts (#2215).
+#167 A's small changes (#2206): pinned at their landing; our pin's move to them is asked of the reviewer.
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -61,9 +62,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
-   LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   Shims' line 2 (#1004): the builder's list.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings.
+   The drill's results: notes/reviews/mutation-drill/. Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
