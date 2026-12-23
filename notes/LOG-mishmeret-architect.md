@@ -6,6 +6,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per que
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
       piece with it. Nothing asked. The worktree fast-forwarded to main 5063ff8; #2090 done; inbox 0.
+    * **[03:19]** The notes landed 0f2e9d4, after one refusal while main was held (M1-1's landing).
+    * **[05:21]** /finish-and-exit. No question came. Main fast-forwarded to c8bf244. READ: #148 A's plan
+      (PLAN-CPU-MODE-LINE.md) takes cpu-watch-rings' conditions 1-6; its code not read. Port 22 still answers; both
+      CLAUDE.md files still `uchg`. The two `arch-2016-run` transcript folders of 12-22 looked at and deleted.
 
 A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
     * **[21:26]** Started under pi by #2016: a design, measured on scratch, for protecting the things themselves (the

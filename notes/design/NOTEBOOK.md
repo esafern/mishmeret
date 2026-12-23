@@ -791,6 +791,8 @@ At start read section 1 alone; the rest by section, on demand.
   (push-check-env-2026-12-21.md, conditions 1-5). Girsa names its check once our pin and its own reach the fix.
 - Board #148, "A" in my pane (2026-12-22 10:37): the CPU watch's mode said by the hook, no rings to our roles, the
   builder's next small piece after the env gap, before M2-1 (cpu-watch-rings-2026-12-22.md). It replaces #132 B here.
+  LANDED ..d72c2bd; its plan (PLAN-CPU-MODE-LINE.md) takes conditions 1-6 and adds a line that wakes held work, which
+  a pi role does not have. The code not read by me.
 - Board #154, A (2026-12-22 23:30:46, no note): both halves, as recommended - the push key, the reviewer's to set up;
   the fence the builder's next piece after those ordered, in place of M2-1, M, F, O and R; a spelling whose target
   either holds goes on the list (protect-the-thing-2026-12-22.md, conditions 1-9). It changes the rule of 12-19.
