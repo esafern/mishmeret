@@ -1183,8 +1183,8 @@ RINGING_WITHIN = 180   # seconds: three of the watch's 60-second passes (mishmer
 
 
 def ringing(now=None, path=None):
-    """True while this project's watch rings: its `<state_dir>/rings.txt`, which the watch moves into place only after
-    `board.py rings` succeeds, modified within RINGING_WITHIN (the architect's Q2: an installed watch is not a ringing
+    """True while this project's watch rings: its `<state_dir>/rings.txt`, which the watch writes only after
+    `board.py rings` succeeds, for its age alone, modified within RINGING_WITHIN (the architect's Q2: an installed watch is not a ringing
     one). A relative state_dir is the main clone's, where agents.sh runs the watch, so a session in a worktree reads the
     same file. False with no sessions part, or the file unread: then nothing rings, and SendMessage is the doorbell.
     `path`: another project's rings.txt (config.other_project's "rings"), by the same rule (notes/PLAN-CROSS-SEND.md)."""
@@ -1993,13 +1993,17 @@ def main(argv=None):
             # rule (board_server.quiet), read from the running Board each minute - a background wait that ends wakes
             # the operator, where the banner waits for someone to look
             import urllib.request
-            start = time.time()
+            start, unread = time.time(), 0
             while True:
                 try:
                     with urllib.request.urlopen(f"http://127.0.0.1:{args.port}/api/board", timeout=60) as r:
-                        q = json.load(r).get("quiet")
-                except (OSError, ValueError):
-                    q = None
+                        q, unread = json.load(r).get("quiet"), 0
+                except (OSError, ValueError) as e:
+                    q, unread = None, unread + 1
+                    if unread == 3:         # a server started again answers sooner; a fence, or none, never does
+                        print(f"IT CANNOT ASK: the Board on port {args.port} did not answer three times ({e}) - whether "
+                              f"anything is moving is not known")
+                        return 2
                 if q:
                     since = datetime.fromtimestamp(q["since"]).strftime("%H:%M")
                     stuck = "; ".join(f"{role} waits for {w or '?'}" for role, w in (q.get("stuck") or {}).items())

@@ -63,5 +63,6 @@
   ["w8 the watch asks of a hand not used", "  if [ -n \"$MM_HAND\" ] && [ ! -e \"$NO_FENCE\" ]; then", "  if [ -n \"$MM_HAND\" ]; then", "mishmeret/agents.sh"],
   ["w9 a job that ends once", "  <key>KeepAlive</key><true/>\n", "", "mishmeret/agents-morning.sh"],
   ["w10 a job with no door to serve", "  [ -n \"$MM_HAND\" ] || {", "  true || {", "mishmeret/agents-morning.sh"],
-  ["w11 an inherited door kept", " MISHMERET_WOKEN MISHMERET_DOOR\"", " MISHMERET_WOKEN\"", "mishmeret/term.sh"]
+  ["w11 an inherited door kept", " MISHMERET_WOKEN MISHMERET_DOOR\"", " MISHMERET_WOKEN\"", "mishmeret/term.sh"],
+  ["q1 a Board that cannot be asked is not said", "                    if unread == 3:", "                    if False:", "mishmeret/board.py"]
 ]

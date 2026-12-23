@@ -79,6 +79,7 @@ has the Board or the sessions part.
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |
 | `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its changes told to its own sessions by the hook and, as notices, to the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
+| `fence` | `{"hand": ["<role>", ...]}`: the roles whose Board writes and landings go to the hand (The hand, below). A config gains it in the pin move to a commit that reads it, never before |
 | `favicon` | The Board tab's icon: a PNG, by its path from the project's root; Mishmeret's own when absent. Read at the server's start, and linked as `/favicon.png?v=<its hash>` so a changed icon shows once the server restarts |
 | `claude_projects` | The old name of `transcripts`, Claude Code's folder alone; read until both projects' configs move |
 
@@ -661,6 +662,40 @@ its pin carries it: before, a notice there starts its role as any message does. 
 breaks the pair; at the fifth in a row the operator is told once, by a message that starts it - only a session mends
 the job. Its costs: a reading takes about 3 seconds of `top`; the processes' names and folders go to the local
 Boards.
+
+## The hand
+
+notes/PLAN-FENCE.md, piece 1 (the reviewer's Board #154 A). `hand.py` is one process outside every session that writes
+the Board and lands for the roles that the config's `fence.hand` names. IT CLOSES NOTHING BY ITSELF: until a role is
+started in a fence that shuts the other ways, that role can still write the record and move main directly.
+
+Each role has a door, the Unix socket `<state_dir>/doors/<role>.sock` (103 bytes of path at most, macOS's limit), and
+who asks is the door's role, never the request's word. `agents.sh` names the door on the role's start line
+(`MISHMERET_DOOR`), and with it `board.py`'s writes and `land.py`'s merge go to the hand; a session started without one
+writes by itself, as before. It takes a closed list of requests, never a command:
+
+- the Board's writes, `board.py`'s own functions; a READY TO LAND by the verifier's door alone;
+- a landing's last step. land.py runs the rebase, the gate and the hold in the role's session as before; the hand
+  then asks again, with main's own code, lanes and record: the branch is at the sha and holds main's tip; a code
+  landing of the `land.planned` role names a plan with its case; the lane check passes; the verifier's READY TO LAND
+  covers the code, git itself remaking the rebase of the head it names, and only documents may differ. `--because`
+  must begin with an item and its answer, `Board #N X`, that the reviewer gave on the page: an answer that a role
+  relayed does not count, and it stands for no verdict but the verifier's own landing's. Then it moves main, and pins
+  the head of a code landing where the project keeps pins. It runs no test and no code of the branch;
+- `land.py hand pin SHA` (a commit on main), `hand prune` (the pins that no config of this project or one beside it
+  names, that no running command shows and that are 14 days old), `hand drop BRANCH` (one that main holds in full) and
+  `hand serve` (the Board's server started again).
+
+`bash agents-morning.sh --install-hand` has launchd keep it running, through the project's own `agents.sh --hand`;
+`--remove-hand` removes it; its log is `<state_dir>/hand.out`. When the config names a new pin, the hand runs that
+pin's `hand.py --check` first, and gives way only when it passes; when it fails the old hand stays and tells the
+operator once. A new hand writes the git hooks again, where the project has them, and starts the Board's server again
+from its pin. The watch asks each minute whether it answers, and tells the reviewer once when it does not. THE WAY
+BACK, in the reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence`
+starts every role without a door, and so does each later start, until a `--restart` without it.
+
+Not seen by the prune: a project kept in another folder than Mishmeret's neighbors, and the pin of a program started
+through a project's shim; the shim's own words give the line that makes a pin again.
 
 ## Messages between roles
 

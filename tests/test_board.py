@@ -1865,6 +1865,10 @@ def test_the_board_says_when_nothing_is_moving(tmp_path, monkeypatch, capsys):
         assert capsys.readouterr().out.startswith("NO QUIET after 1 min")
     finally:
         server.shutdown()
+        server.server_close()
+    # nobody answers (a fence closes the port, or the server is down): said, never "no quiet"
+    assert bs.board.main(["quiet", "--port", str(server.server_address[1]), "--timeout", "9000"]) == 2
+    assert capsys.readouterr().out.startswith("IT CANNOT ASK")
     assert 0 < bs.board.WATCH_TIMEOUT < 60 * 60
     parser_defaults = open(os.path.join(PKG, "board.py"), encoding="utf-8").read()
     assert parser_defaults.count("type=float, default=WATCH_TIMEOUT)") == 2, "wait and quiet both time out"
