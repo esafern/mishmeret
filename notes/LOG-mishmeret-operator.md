@@ -107,6 +107,19 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - A REBASE'S STAMP IS ITS OWN BRANCH'S, LANDED feffdb2 (#2284, #1598), 554 passed; pinned
   feffdb2613227c368e9264af4f3e9a2d695d8038. Not in #172's move: it comes with the next. Girsa told of both landings
   (#11056, #11057 there). The builder's #170 and #171 answered A: both dropped.
+- Board #172 answered A (14:52:57, no note). Our pin's move at a2eaffad (#2287), READY TO LAND (#2291). The first
+  landing refused: main held by the builder's; again after its release.
+- THE PUSH'S SCAN, early, on 3e51bd5: 47 commits, a fast-forward; secret names 0 (1), key shapes 0. The lane check FAILS
+  on THE SUITE, two skips (1d47169, 2f4759b) landed on "Board #80 A", which is about the drill's folder; and one
+  sentence of runner-homes-2026-12-23.md is of #2195's Board-alone list. Both asked as Board #173; the builder and the
+  architect told (#2288, #2289).
+- THE SLOW GUARD LANDED 7d85535 (#2292), 555 passed; pinned 7d85535b9882f22f02ae0f9c32b3240c3cdffa0b; no decision
+  differs on 325,837 commands. Girsa told (#11076, #11077 there). It and feffdb2 go in our pin's next move.
+- #2293, #2294: the replay's fixed-role passes stopped (#2295, #2297), the drill in their place today after our pin's
+  move (#2296), to 22:45; about 8 hours with two workers left. The plan's 7-day meter 87% at 15:02, 80% at 08:39.
+- OUR PIN MOVED to 389fa5a: LANDED e9fa9afc..6ea27593 (15:33), 555 passed; 6ea2759391ffac5013aa942d930cab663e40bc9d
+  pinned; ref_hook.py --install rc 0; the Board's server started again, page 200; `hand.py --ask` rc 0. The branches
+  operator-own-pin-389fa5a and -1d47169 deleted, both whole on main.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
