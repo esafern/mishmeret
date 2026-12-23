@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V450 are on main; it lands them itself, from its worktree.
+- This role's notes through V451 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,11 +20,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: our own pin's move to 389fa5a (#172 A, V450), READY TO LAND at a2eaffad; owed after it: a look at the live
-   watch, and at the #item-N links once the Board's server is started again. The hand: a look at its first start.
-   At a pin's move to feffdb26 or past: old rebase stamps. The slow guard is on main (7d85535b, V449).
-   THE DRILL IN PARTS (#2215), after the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
-   results and one GREEN in drill-1f2ad1c/ (findings.md); its stale rows are mended on main.
+FIRST, THE DRILL (#2215, #2296, V451): c26/parts.py run <a clone at 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480
+   --wait, 2 workers, until 22:45 each day, never after 01:30; `plan` says what is left; a file STOP in drill-1f2ad1c/
+   for a slot. Then `again`, `report`; one GREEN so far (findings.md there). Its stale rows are mended on main.
+   Our own pin is moved (V450, V451). The next move brings the slow guard (7d85535b) and the
+   rebase's stamp (feffdb26: look for old stamps), with the hand turned on: a look at its first start.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    Owed: Girsa's hook; #126 A 2.

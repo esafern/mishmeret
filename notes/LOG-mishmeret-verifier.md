@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V451.** 2026-12-23 - #2299, the operator: our own pin landed (6ea27593, a2eaffad by patch-id) and the Board's server
+  started again. The live look (#2301): the links and the watch work; the review's last part. Two servers left by test
+  runs, told to the builder (#2302), no fault in the tests on main. The drill's time, 50 s a row and some 8 hours with
+  two workers (#2294); the operator's C (#2296): the builder's replay stopped, the drill until 22:45 each day by one
+  script (`parts.py run ... --minutes 480 --wait`, a file STOP for a slot), begun 15:35 with 1,183 rows left.
+
 - **V450.** 2026-12-23 - #2287, the operator: our own pin's move, b9f9389 to 389fa5a (Board #172 A), at a2eaffad, READY
   TO LAND (typed, #2291), no finding. own-pin-389fa5a-2026-12-23.md; its scripts in pin11/. The suite 553 passed. Owed
   after it lands: a look at the live watch, and at the #item-N links once the Board's server is started again (V442).
