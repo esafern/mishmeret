@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V440.** 2026-12-23 - #2179, the builder: the fence's plan at ae61300, READY ONCE REVISED (typed, #2184; copies #2185
+  to the architect, #2186 to the operator). fence-plan-2026-12-23.md, what is open today on the Board alone. #2184 says
+  three Board servers run here: two are projects' (ours, Girsa's), the third a demo's. Our own pin's move landed as
+  checked: d719c5d is 801301f by patch-id; the watch rang three roles on it by 09:38, nothing new in watch.err. The
+  Board's server still ran from before the landing at 09:43, the operator holding main. #2182 read: #167 A, the push.
+
 - **V439.** 2026-12-23 - #2154, item 4, the sweep: done, on the Board alone (#2173 to the builder, #2174 to the
   architect, #2175 and its correction #2176 to the operator), for the fence's plan, which is read against it. #2168 and
   #2171, the architect's and the builder's on the Board's writer: read; the plan comes here. Item 5, the 76 stale rows:
