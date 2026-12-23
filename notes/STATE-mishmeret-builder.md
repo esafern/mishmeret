@@ -28,10 +28,11 @@
 
 ## In flight
 
-- M95, the fence for roles run by pi, `builder-fence-build` (PLAN-FENCE.md, AS BUILT): the skip on no Mac, #174, then
-  the verifier. Then the Claude roles' half. At 97% of the week: finish and exit (#164 A).
-- The hand (M91), the stamp (M93), the slow guard (M94) ..7d85535, LANDED. The hand is off: the operator turns it on,
-  one role first; nothing heavy from me then (#2282). Untried: launchd, Linux.
+- The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT). Next its Claude roles' half; #176
+  asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
+- The hand (M91), LANDED, and the fence are off: the operator turns them on, the architect first; nothing heavy from me
+  then (#2282). Untried: launchd, Linux.
+- M96, `builder-board-reads` (PLAN-BOARD-READS.md): with the verifier; landed, tell the operator (#2307).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

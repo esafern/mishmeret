@@ -2080,7 +2080,8 @@ def test_a_notes_move_of_main_is_refused_while_another_holds_main(tmp_path, monk
     with pytest.raises(land.Refused) as e:
         commit()
     assert str(e.value) == ("main is held by ex-builder since 2030-01-02T11:58:00+02:00 (placeholder landing) - wait for "
-                            "its release - run this again after its release, before your session ends"), e.value
+                            "its release (board.py wait --main) - run this again after its release, before your "
+                            "session ends"), e.value
     assert git(main, "rev-parse", "main").strip() == tip and git(main, "diff", "--cached", "--name-only") == ""
     # ITS PROCESS GONE: said, with who frees it
     now["started"] = "later"

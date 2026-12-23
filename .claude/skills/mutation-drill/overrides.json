@@ -221,6 +221,10 @@
   }
  },
  "notes/time-corners/mutations.json": {
+  "t10 wait shows it": {
+   "old": "s - wait {args.id} again\")\n                    return _say_corner(config.session_role(), 1)",
+   "new": "s - wait {args.id} again\")\n                    return 1"
+  },
   "t17 a session's own sections": {
    "old": "if h.group(2) == sid]",
    "new": "if h.group(2)]"

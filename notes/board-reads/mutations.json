@@ -1,0 +1,20 @@
+[
+ ["r1 a message to be shown must exist", "                if n not in every:\n", "                if False:\n"],
+ ["r2 another project's words stand beside its message", "(f\" - {FROM_ANOTHER}\" if m.get(\"project\") else \"\")", "\"\""],
+ ["r3 a message shown says whether it is done", "state = f\"done {m['done']}\" if m[\"done\"] else \"not done\"", "state = \"not done\""],
+ ["r4 main held is exit 1", "            return 1 if who else 0\n", "            return 0\n"],
+ ["r5 a hold's refusal names the wait", "\"(board.py wait --main)\" +\n", "\"\" +\n"],
+ ["w1 a wait ends at its limit", "            while not so():\n                if args.timeout", "            while not so():\n                if False and args.timeout"],
+ ["w12 a wait's limit shows an old corner", "run the same wait again\")\n                    return _say_corner(config.session_role(), 1)", "run the same wait again\")\n                    return 1"],
+ ["w13 a wait's end shows an old corner", "            print(what)\n            return _say_corner(config.session_role(), 0)", "            print(what)\n            return 0"],
+ ["w2 a wait takes one thing", "one = w.add_mutually_exclusive_group(required=True)", "one = w"],
+ ["w3 main free is no hold", "lambda: not held()", "lambda: True"],
+ ["w4 a file is looked for", "lambda: os.path.exists(args.file)", "lambda: True"],
+ ["w5 ^ stands at each line", "re.compile(words, re.M)", "re.compile(words)"],
+ ["w6 a file not there yet is waited for", "            except FileNotFoundError:\n                return False\n        return f\"{path} holds", "            except ZeroDivisionError:\n                return False\n        return f\"{path} holds"],
+ ["w7 a port that nothing answers is waited for", "            except OSError:\n                return False\n        return f\"port", "            except OSError:\n                return True\n        return f\"port"],
+ ["w8 a port closed to the session is said", "            except PermissionError:\n                raise ValueError(f\"this session may not reach", "            except ZeroDivisionError:\n                raise ValueError(f\"this session may not reach"],
+ ["w9 another waiter's line is no process", " and \"--gone\" not in r[6]", ""],
+ ["w10 a ps that fails is said", "    if out.returncode:\n        raise ValueError(f\"ps cannot", "    if False:\n        raise ValueError(f\"ps cannot"],
+ ["w11 a pid used again is another process", "_running(args.gone) & first if", "_running(args.gone) if"]
+]

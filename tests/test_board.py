@@ -3341,7 +3341,106 @@ def test_send_done_wait_and_corner_show_an_old_corner_to_its_role(tmp_path, monk
     monkeypatch.setenv("CLAUDE_CODE_AGENT", a)
     assert bd.main(["wait", str(it["id"]), "--timeout", "0.01"]) == 1
     assert "'placeholder old work'" in capsys.readouterr().out, "at a wait's end, the session's own role"
+    for thing, rc in ((str(tmp_path), 0), (str(tmp_path / "none"), 1)):       # a wait on another thing than an item
+        assert bd.main(["wait", "--file", thing, "--timeout", "0.000001"]) == rc
+        assert "'placeholder old work'" in capsys.readouterr().out, thing
     assert len([e for e in bd.read_events() if e.get("type") == "status"]) == 2 and len(bd.read_events()) > rows
+
+
+def test_a_message_is_shown_by_its_number_and_main_by_its_holder(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-BOARD-READS.md, 1, 2 and 4: a message done and one not, another project's with its words; a missing
+    number refused; main held, its session gone, and free. Placeholders on a scratch Board."""
+    bd = _scratch_board(tmp_path, monkeypatch)
+    a, b = bd.ROLES[0], bd.ROLES[1]
+    bd.send(a, b, "placeholder one")
+    bd.done(1, b)
+    bd._append(lambda events: {"type": "message", "msg": 2, "ts": bd._now(), "role": "Other/ex", "to": b,
+                               "text": "placeholder two", "project": "Other"})
+    rows = len(bd.read_events())
+    assert bd.main(["show", "1", "2"]) == 0
+    one, two = capsys.readouterr().out.split("message #2 ")
+    assert f"to {b}, done 20" in one and one.endswith(":\nplaceholder one\n\n") and bd.FROM_ANOTHER not in one
+    assert f"to {b}, not done:\nplaceholder two\n" in two and bd.FROM_ANOTHER in two
+    assert bd.main(["show", "3"]) == 2 and "no message #3" in capsys.readouterr().err
+    assert bd.main(["held"]) == 0 and capsys.readouterr().out == "main is free\n"
+    assert len(bd.read_events()) == rows, "reads write nothing"
+    bd.hold(a, "a placeholder landing", ("aaaaaaaa-1111", 1, "another start"))
+    assert bd.main(["held"]) == 1
+    said = capsys.readouterr().out
+    assert said.startswith(f"main is held by {a} since "), said
+    assert "(board.py wait --main); its session's process is gone" in said, said
+
+
+@pytest.mark.parametrize("case", ["main", "file", "text", "port", "pid", "words"])
+def test_a_wait_ends_when_its_one_thing_is_so_or_at_its_limit(tmp_path, monkeypatch, capsys, case):
+    """notes/PLAN-BOARD-READS.md, 3: each wait, not so at first, ends at its limit with 1; made so while it waits, with
+    0. A process named by words: another waiter's line, which holds them too, is not one."""
+    import socket
+    import subprocess
+    bd = _scratch_board(tmp_path, monkeypatch)
+    monkeypatch.delenv("CLAUDE_CODE_AGENT", raising=False)
+    monkeypatch.delenv("MISHMERET_ROLE", raising=False)
+    f, role, words = tmp_path / "out.txt", bd.ROLES[0], f"placeholder-{os.getpid()}-{case}"
+    run = lambda *more: subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", words, *more])
+    door, procs = socket.socket(), [run(), run("--gone")] if case in ("pid", "words") else []
+    with socket.socket() as free:                    # a port with nothing on it: refused at once
+        free.bind(("127.0.0.1", 0))
+        at = free.getsockname()
+    if case == "main":
+        bd.hold(role, "a placeholder landing")
+    if case == "text":
+        f.write_text("placeholder: begun\n", encoding="utf-8")
+    ask, make_so = {
+        "main": (["--main"], lambda: bd.release(role)),
+        "file": (["--file", str(f)], lambda: f.write_text("")),
+        "text": (["--text", str(f), "^rc [0-9]"], lambda: f.write_text("placeholder: begun\nrc 0\n")),
+        "port": (["--port", str(at[1])], lambda: (door.bind(at), door.listen())),
+        "pid": (["--gone", str(procs[0].pid) if procs else ""], lambda: (procs[0].kill(), procs[0].wait())),
+        "words": (["--gone", words], lambda: (procs[0].kill(), procs[0].wait()))}[case]
+    looks = []
+
+    def sleep(seconds):
+        looks.append(seconds)
+        assert len(looks) < 3, "it waits on, though it is so"
+        if len(looks) == 2:
+            make_so()
+    try:
+        monkeypatch.setattr(bd.time, "sleep", sleep)
+        assert bd.main(["wait", *ask, "--timeout", "0.000001"]) == 1 and not looks
+        assert "NOT YET" in capsys.readouterr().out
+        assert bd.main(["wait", *ask]) == 0 and looks == [5, 5]
+        assert "NOT YET" not in capsys.readouterr().out
+    finally:
+        door.close()
+        for p in procs:
+            p.kill()
+            p.wait()
+
+
+def test_a_wait_takes_one_thing_and_says_what_it_cannot_ask(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-BOARD-READS.md, 3: none or two things are refused; a file not there yet is waited for; words that are
+    no regular expression, a port the session's fence closes and a `ps` that fails are said, never waited on."""
+    import socket
+    bd = _scratch_board(tmp_path, monkeypatch)
+    for wrong in ([], ["1", "--main"], ["--main", "--file", "x"]):
+        with pytest.raises(SystemExit):
+            bd.main(["wait", *wrong])
+    assert bd.main(["wait", "--text", str(tmp_path / "none"), "x", "--timeout", "0.000001"]) == 1
+    assert bd.main(["wait", "--text", str(tmp_path / "none"), "("]) == 2
+
+    def closed(*a, **k):
+        raise PermissionError(1, "Operation not permitted")
+    monkeypatch.setattr(socket, "create_connection", closed)
+    assert bd.main(["wait", "--port", "1"]) == 2 and "may not reach port 1" in capsys.readouterr().err
+    with monkeypatch.context() as m:                 # a pid used again by a process started later is another process
+        seen = iter([{("7", "then")}, {("7", "now")}])
+        m.setattr(bd, "_running", lambda what: next(seen))
+        assert bd.main(["wait", "--gone", "7"]) == 0
+    ps = tmp_path / "ps"
+    ps.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    ps.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert bd.main(["wait", "--gone", "1"]) == 2 and "ps cannot say" in capsys.readouterr().err
 
 
 def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkeypatch):

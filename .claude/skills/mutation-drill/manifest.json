@@ -1249,5 +1249,13 @@
    "mishmeret/role_guard.py": ["tests/test_shell_forms.py", "-k", "one_judgment"]
   },
   "how": "recorded: notes/PLAN-SLOW-GUARD.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/board-reads/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "shown_by_its_number or a_wait_ or old_corner_to"]
+  },
+  "how": "recorded: notes/PLAN-BOARD-READS.md's run (-- its selection -q -x)"
  }
 ]

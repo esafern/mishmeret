@@ -748,10 +748,14 @@ in no history.
 
 A role's message to another goes on the Board: `board.py send --role ME --to ROLE --text-file F` (or `--text`) keeps
 it, numbered ("message #N"), until its receiver marks it done with `board.py done N --role ROLE`. A role reads what
-waits for it with `board.py inbox --role ROLE`, and waits for an answer with `board.py wait N`. A session writes only
-as its own role. The page shows each corner's open messages. These commands need only the Board's record, not its
-page's server. A long-lived reader (the server, `wait`) keeps the record parsed and parses it again only when its
-size or mtime changed (role_usage's rule for transcripts); a record whose last row is half written is parsed but
+waits for it with `board.py inbox --role ROLE`, prints any message by its number, done or not, with `board.py show N`,
+and waits for an answer with `board.py wait N`. The same `wait` takes, in place of an item's number, `--main` (no role
+holds main; `board.py held` says who does), `--file F`, `--text F WORDS`, `--port N` or `--gone PID|WORDS`, and ends
+with exit 0, or 1 at its `--timeout` (notes/PLAN-BOARD-READS.md). A session writes only as its own role.
+The page shows each corner's open messages. These commands need only the Board's record, not its page's server (a
+`--port` or `--gone` asks the machine). A long-lived reader (the server, `wait`) keeps the record parsed and parses it
+again only when its size or mtime changed (role_usage's rule for transcripts);
+a record whose last row is half written is parsed but
 not kept. The server builds the page's answer once for every open tab, again when a row is written, the running
 sessions are read again, or 5 s pass (notes/PLAN-BOARD-READ.md).
 

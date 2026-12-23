@@ -25,6 +25,12 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
     python3 board.py release --role ROLE                   # main free again
     python3 board.py wait ID [--timeout SECONDS]   # blocks until answered; prints the answer - or, after
                                        # 55 min by default (0: never), exits 1 "still open": wait again
+    python3 board.py wait (--main | --file F | --text F WORDS | --port N | --gone PID|WORDS) [--timeout SECONDS]
+                                       # the same wait for main to be free, F to exist, F to hold WORDS (a regular
+                                       # expression), port N of this machine to answer, a process to end - in place
+                                       # of a loop written by hand
+    python3 board.py held              # who holds main, exit 1; or "main is free", exit 0
+    python3 board.py show N [N ...]    # messages by number, whoever they are to, done or not
     python3 board.py quiet [--port PORT] [--timeout SECONDS]   # blocks until the Board says nothing is
                                        # moving; prints each role's Next and any role waiting on one not working
                                        # (the operator, in the background whenever it goes idle) - or, after 55 min
@@ -536,7 +542,8 @@ def hold_refusal(now, role, session):
         return None
     if now["role"] != role:
         gone = now.get("pid") and now.get("started") and _started(now["pid"]) != now["started"]
-        return (f"main is held by {now['role']} since {now['ts']} ({now['why']}) - wait for its release" +
+        return (f"main is held by {now['role']} since {now['ts']} ({now['why']}) - wait for its release "
+                "(board.py wait --main)" +
                 (f"; its session's process is gone: a {now['role']} session frees it (board.py release --role "
                  f"{now['role']})" if gone else ""))
     return _theirs(now, session)
@@ -1515,6 +1522,12 @@ def unacted(role, events=None, address=None):
             and address in (None, m.get("for") or role)]
 
 
+def told(m, note):
+    """A message as `inbox` and `show` print it."""
+    return (f"message #{m['msg']} from {m['role']}, {m['ts']}" + (f" - {FROM_ANOTHER}" if m.get("project") else "")
+            + note + f":\n{m['text']}\n")
+
+
 def _address_of_caller(role):
     """The address this session acts under for `role`: its own (role_sessions.own_address) when that is a session of
     `role`, else the role itself."""
@@ -1828,7 +1841,7 @@ def facts_report(rows):
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started",
            "ring", "miss")
 READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses", "facts",
-         "sessions")
+         "sessions", "show", "held")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1849,6 +1862,56 @@ def as_self(role):
         raise ValueError(f"this session is {agent}: it writes to the Board as itself, not as {role!r}")
 
 
+def _running(what):
+    """{(pid, start)} of the processes `what` names: a pid, or words of a command line - a waiter's own line, which
+    holds the words too, left out."""
+    import subprocess
+    out = subprocess.run(["ps", "-axww", "-o", "pid=,lstart=,command="], capture_output=True, text=True,
+                         errors="replace")
+    if out.returncode:
+        raise ValueError(f"ps cannot say what runs: {out.stderr.strip()}")
+    rows = [r for r in (line.split(None, 6) for line in out.stdout.splitlines()) if len(r) == 7]
+    return {(r[0], " ".join(r[1:6])) for r in rows
+            if (r[0] == what if what.isdigit() else what in r[6] and "--gone" not in r[6])}
+
+
+def awaited(args):
+    """What `wait` waits for, in words, and the function that says whether it is so now."""
+    if args.main:
+        return "main is free", lambda: not held()
+    if args.file:
+        return f"{args.file} exists", lambda: os.path.exists(args.file)
+    if args.text:
+        path, words = args.text
+        try:
+            words = re.compile(words, re.M)     # ^ and $ at each line, as grep has them
+        except re.error as e:
+            raise ValueError(f"--text's WORDS are a regular expression: {e}")
+
+        def holds():
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    return words.search(fh.read())
+            except FileNotFoundError:
+                return False
+        return f"{path} holds {words.pattern!r}", holds
+    if args.port is not None:
+        import socket
+
+        def answers():
+            try:
+                socket.create_connection(("localhost", args.port), timeout=5).close()
+                return True
+            except PermissionError:
+                raise ValueError(f"this session may not reach port {args.port}")      # its fence: never an answer
+            except OSError:
+                return False
+        return f"port {args.port} answers", answers
+    first = _running(args.gone)
+    return f"no process {args.gone!r} is running", lambda: not (
+        _running(args.gone) & first if args.gone.isdigit() else _running(args.gone))
+
+
 def parser():
     # --help prints the whole usage above: the commands' one home since Board #85 A, step 3 (START_HERE names it)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1865,7 +1928,14 @@ def parser():
     a.add_argument("--link", action="append", default=[])
     a.add_argument("--image", action="append", default=[])
     w = sub.add_parser("wait")
-    w.add_argument("id", type=int)
+    # one thing, and never a command to run, which the role guard would have to read (notes/PLAN-BOARD-READS.md)
+    one = w.add_mutually_exclusive_group(required=True)
+    one.add_argument("id", type=int, nargs="?", help="an item's answer")
+    one.add_argument("--main", action="store_true", help="no role holds main")
+    one.add_argument("--file", metavar="F", help="F exists")
+    one.add_argument("--text", nargs=2, metavar=("F", "WORDS"), help="F holds WORDS, a regular expression")
+    one.add_argument("--port", type=int, help="something answers on this machine's port")
+    one.add_argument("--gone", metavar="WHAT", help="process WHAT has ended: a pid, or words of its command line")
     # A TIMEOUT ON EVERY WATCHER (the reviewer, 2026-10-30: "should also have a timeout on watchers"; a quiet watch ran
     # 07:46-11:00 and never ended): each ends within the prompt cache's hour, so the wake that re-arms it keeps the
     # role warm; 0, never
@@ -1941,6 +2011,9 @@ def parser():
     se.add_argument("--verdict", help=f"the verifier's verdict, one of: {', '.join(VERDICTS)} - with --head")
     se.add_argument("--head", help="the full sha the verdict was given at (git rev-parse)")
     se.add_argument("--for", dest="for_", help="a second session of --to, named ROLE-<n>, the message is for alone")
+    sh = sub.add_parser("show")
+    sh.add_argument("number", type=int, nargs="+")
+    sub.add_parser("held")
     ib = sub.add_parser("inbox")
     ib.add_argument("--role", required=True)
     ib.add_argument("--all", action="store_true", help="the role's other sessions' messages too")
@@ -1985,6 +2058,16 @@ def main(argv=None):
             it = ask(args.role, args.title, body, args.kind, args.option, args.recommend, args.link, pics)
             print(f'#{it["id"]} on the Board ({_url()}#item-{it["id"]}) - wait for it: '
                   f'python3 {me} wait {it["id"]}')
+        elif args.cmd == "wait" and args.id is None:
+            what, so = awaited(args)
+            start = time.time()
+            while not so():
+                if args.timeout and time.time() - start >= args.timeout:
+                    print(f"NOT YET after {int(args.timeout)} s: {what} - run the same wait again")
+                    return _say_corner(config.session_role(), 1)
+                time.sleep(5)
+            print(what)
+            return _say_corner(config.session_role(), 0)
         elif args.cmd == "wait":
             start = time.time()
             first = items().get(args.id)
@@ -2177,14 +2260,23 @@ def main(argv=None):
             open_ = unacted(args.role, address=addr)
             others = [m for m in unacted(args.role) if (m.get("for") or args.role) != addr]
             for m in open_ + (others if args.all else []):
-                print(f"message #{m['msg']} from {m['role']}, {m['ts']}" + (f" - {FROM_ANOTHER}" if m.get("project")
-                                                                             else "")
-                      + (f" - for {m.get('for') or args.role}, not this session" if m in others else "")
-                      + f":\n{m['text']}\n")
+                print(told(m, f" - for {m.get('for') or args.role}, not this session" if m in others else ""))
             print(f"{len(open_)} open" + (f" - mark each done when acted on: python3 {me} done N --role "
                                                    f"{args.role}" if open_ else ""))
             if others:
                 print(f"{len(others)} open for other sessions of {args.role}" + ("" if args.all else " (--all)"))
+        elif args.cmd == "show":
+            every = messages()
+            for n in args.number:
+                if n not in every:
+                    raise ValueError(f"no message #{n}")
+                m = every[n]
+                state = f"done {m['done']}" if m["done"] else "not done"
+                print(told(m, f" - to {m.get('for') or m['to']}, {state}"))
+        elif args.cmd == "held":
+            who = hold_refusal(held(), None, None)
+            print(who or "main is free")
+            return 1 if who else 0
         elif args.cmd == "done":
             for n in args.number:
                 done(n, args.role, _address_of_caller(args.role))

@@ -420,7 +420,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * LANDED b652354c..389fa5a7 (told #2279, #2280), READY TO LAND #2275. Pinned by the operator (#2282); our sessions'
       move to it is asked, #172; turning it on is a question after that.
 
-- M95 (the fence, piece 2, its first half: roles run by pi), 2026-12-23, `builder-fence-build`: PLAN-FENCE.md, AS BUILT.
+- M95 (the fence, piece 2, its first half: roles run by pi), 2026-12-23, LANDED a9992f24..b938e8a3 on 2026-12-24 (told
+  #2327, #2328), READY TO LAND #2323: PLAN-FENCE.md, AS BUILT.
     * Its trial on a scratch clone found what no test had: a role in a fence could not take main's landing lock.
     * THE TESTS' PLACE: a project in /private/tmp or TMPDIR is open in every fence, and a landing's gate runs there. The
       tests' projects are made in ~/Library/Caches.
@@ -429,6 +430,17 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       show, was so, and is closed; two more found here, one in each of the first two's class. f13-f22.
     * A MISS, twice, filed: a commit broke a test in a file not run for it, tests/test_sessions.py (a typed line's
       limit) and then tests/test_hand.py; each mended in the next. One script now runs the fence's files, all of them.
+    * A LANDING TAKES ONE LINE OF THE REVIEWER'S WORDS: a branch that needs two has its commits outside the lane made
+      one, under a line that says which answer covers what (here #80 A and #174 A), or one covers for the other (#2288).
+
+- M96 (a message by its number, who holds main, one wait), 2026-12-23, `builder-board-reads`: PLAN-BOARD-READS.md, from
+  rows 1 and 2 of a report on the agents' one-time scripts, on the reviewer's yes in the builder's pane.
+    * MY FIRST ANSWER LEFT THE WAIT OUT, on the wrong count (1,655, the scripts whose main purpose is a wait; the
+      report's row 2 has 3,133). The reviewer asked again; the loops, counted by what they wait for, are in the plan.
+    * Two faults its own tests found: `^` did not stand at each line, and a test of a silent port hung on macOS.
+    * Sent to Girsa's girsa-operator, its #11198: eight scripts in regular use that are not in git, mutate.py unused
+      there, and a lookup command to weigh. Left out here: a newer shell (this project's settings choose /bin/bash, on
+      which the guard is measured), a REPL, a JSON compare, `land.py landed`, a transcript reader.
 
 - M94 (the slow guard, #2148, #2212), 2026-12-23, LANDED 87e7221b..7d85535b (told #2292, #2293), READY TO LAND #2290:
   PLAN-SLOW-GUARD.md; its replay (#2233) stopped on the operator's word (#2295), 0 differ in what ran. With it, a
