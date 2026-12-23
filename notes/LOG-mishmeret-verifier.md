@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V421.** 2026-12-23 - #2093: M1-1 landed as checked, 3d2f84e = b8eb321 by patch-id (94da3496); mishmeret/, tests/ and
+  docs/ the same. One row in ESCAPES.md (the audit's and the reviewer's find); no miss: the plan of 2026-12-13 named the
+  gap and left it out. Sent by the builder: the operator its own shim's two gaps and the second project's copy, the
+  first project's operator the two steps. Main was pushed at 5063ff8 (#2089).
+
 - **V420.** 2026-12-23 - #2085, the builder: M1-1's build at b8eb321, READY TO LAND, one NOTE (typed; a copy to the
   operator). missing-pin-plan-2026-12-23.md, The build. The gate 507; 16 mutations RED; the two steps followed by hand
   on a copy of the first project's shim. NOTE 1: with a secret listed inside the clone the message says reads pass, and
