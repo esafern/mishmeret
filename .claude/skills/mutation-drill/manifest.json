@@ -1185,5 +1185,19 @@
    "mishmeret/board_server.py": ["tests/test_board.py", "-k", "a_link_to_an_item"]
   },
   "how": "recorded: notes/PLAN-ITEM-LINKS.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/hand/mutations.json",
+  "default": "mishmeret/hand.py",
+  "selection": {
+   "mishmeret/hand.py": ["tests/test_hand.py"],
+   "mishmeret/board.py": ["tests/test_hand.py", "tests/test_board.py", "-k", "test_hand or quiet or nothing_is_moving"],
+   "mishmeret/config.py": ["tests/test_hand.py"],
+   "mishmeret/land.py": ["tests/test_hand.py"],
+   "mishmeret/agents.sh": ["tests/test_hand.py", "-k", "start_line or watch_tells or job_is_kept"],
+   "mishmeret/agents-morning.sh": ["tests/test_hand.py", "-k", "job_is_kept"],
+   "mishmeret/term.sh": ["tests/test_term.py", "-k", "terminal_step"]
+  },
+  "how": "recorded: notes/PLAN-FENCE.md, piece 1's runs (-- each target's selection -q -x)"
  }
 ]
