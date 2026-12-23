@@ -6,7 +6,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
-22:45 and for a slot Girsa asks.
+22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
 #172 A: our pin moved; THE PUSH waits on Board #173 (two skips, one sentence); on A the lane check with `--because`.
 OUR NEXT MOVE, to be asked with turning the hand on: the stamp (feffdb2) and the slow guard (7d85535).
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.

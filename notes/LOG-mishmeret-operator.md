@@ -120,6 +120,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - OUR PIN MOVED to 389fa5a: LANDED e9fa9afc..6ea27593 (15:33), 555 passed; 6ea2759391ffac5013aa942d930cab663e40bc9d
   pinned; ref_hook.py --install rc 0; the Board's server started again, page 200; `hand.py --ask` rc 0. The branches
   operator-own-pin-389fa5a and -1d47169 deleted, both whole on main.
+- #2301 the verifier's live look: the links open all 173 items and 9 Q&As, the watch rings on the new pin; the drill
+  begun 15:35, stopped for a slot by the empty file STOP that it names. Two test servers left running, pids 23581 and
+  85798, neither mine; the verifier asks the builder.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
