@@ -412,6 +412,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY CLAIM CORRECTED (#2239): at dbd31af two of the 72 rows, d4 and s17, no longer found their text. Aimed again,
       RED. Four rows of other pieces go stale with the hand (session-faults s5, window-title a4, whole-numbers n10,
       n11): aimed again in the drill's overrides.json, each RED.
+    * THE ROUND'S CHECK: NOT YET at b432f19 (#2269), nothing in the product. A test that failed 1 run in 12 (the
+      fixture read a line of the hand's log for its first), two rules of land.py that no test held, and the operator
+      told again when a failed check's words differ. All built; 12 of 12 runs pass; s15, s29, l20, l21 RED. The landing
+      tests run with a door that is another project's.
     * The suite inside the stricter fence: #2200, #2201.
     * In its wait: the slow guard (#2148, #2212; PLAN-SLOW-GUARD.md), built at fc90156 on `builder-slow-guard`, its
       replay running (#2233, three processes; held while low resource mode is on, #2261).

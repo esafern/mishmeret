@@ -28,18 +28,18 @@
 
 ## In flight
 
-- M91, the hand, `builder-hand`: the round of #2248 built, back to the verifier once; then land it (log M91). Then the
-  fence, PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
-- For the verifier after it: the slow guard, `builder-slow-guard` (its replay: PLAN-SLOW-GUARD.md). It moves two
-  stored rows, script-and-cd s7 and env-gap f14: aim them again in the drill's overrides.json.
+- M91, the hand, `builder-hand`: #2269's round built, with the verifier; then land it (log M91). Then the fence,
+  PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
+- Then: the stamp, on the hand, `builder-stamp` (PLAN-REBASE-STAMP.md), with the verifier (#2267); the slow guard,
+  `builder-slow-guard`, its replay's two last passes to run (PLAN-SLOW-GUARD.md).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The hand, then the fence (M86). In their waits (#165 A, #168 A): S2 with the stamp's branch #1598; M1-2; M2-7, a
-   REFERENCE line (design/audit-2026-12-20.md). After the fence, planned again: #56 A, #100 A, #126 A 2.
+0. The hand, then the fence (M86). Asked, to drop: M1-2 (#170), S2 (#171). M2-7's REFERENCE line is on the slow
+   guard's branch. After the fence, planned again: #56 A, #100 A, #126 A 2.
    Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.

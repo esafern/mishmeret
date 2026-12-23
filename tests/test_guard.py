@@ -1939,6 +1939,7 @@ def _placeholder_clone_and_worktree(tmp_path, monkeypatch, gate_rc=0, hold_rc=0)
                  ("GIT_COMMITTER_NAME", "placeholder"), ("GIT_COMMITTER_EMAIL", "placeholder@example.org")):
         monkeypatch.setenv(k, v)
     monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    monkeypatch.setenv("MISHMERET_DOOR", "/placeholder/doors/ex-builder.sock")      # another project's: never asked
     main, tree = tmp_path / "main", tmp_path / "worktree"
     main.mkdir()
     git = lambda cwd, *a: subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True).stdout

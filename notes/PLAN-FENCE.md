@@ -122,7 +122,8 @@ FROM THE VERIFIER'S CHECK (#2248, NOT YET at dbd31af), each built, each rule wit
 15. THE START LINE drops the API keys the role does not use (7).
 16. ONE KEY switches both, by role: `fence`, `{"hand": [roles], "roles": [roles]}`. Absent, all is as today; so is a
     project that takes a new pin and sets nothing. The architect first in each, then the verifier, the builder, the
-    operator (6).
+    operator (6). A listed role whose start line finds no door is told of (the verifier's NOTE, #2269): with no fence it
+    writes by itself, and in one it could not.
 
 ## The prototypes
 

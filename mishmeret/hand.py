@@ -488,12 +488,12 @@ def keep_up(top, running, was):
         time.sleep(EVERY)
         new, why = successor(top, running, was)
         if new and why:
-            if (new, why) != told:
+            if new != told:             # not by its words, which may differ at each look (#2269)
                 _say(f"{new} does not take over: {why}")
                 with WRITING:
                     board.notice(f"The hand stays on {running}. {new} did not pass `hand.py --check`: {why}",
                                  operator, starts=True)
-                told = new, why
+                told = new
         elif new or not os.path.exists(sys.executable):     # a Python upgraded away: the git hooks name it too
             with DOING, WRITING:
                 _say(f"gives way to {new or 'a new Python'}")

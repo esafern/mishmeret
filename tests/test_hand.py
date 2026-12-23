@@ -39,7 +39,8 @@ class Hand:
     def start(self):
         self.proc = subprocess.Popen([sys.executable, HAND], cwd="/", env=self.env, stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE, text=True)
-        said = self.proc.stdout.readline()
+        # its first line of its own: a caller that waited for its door may be written of before it (#2269)
+        said = next((line for line in iter(self.proc.stdout.readline, "") if line.startswith("hand: ")), "")
         assert said == "hand: 3 doors open\n", said or self.proc.stderr.read()
         return self
 
@@ -516,7 +517,9 @@ def test_a_new_pin_is_checked_before_the_hand_gives_way(tmp_path, monkeypatch):
     import config
     import hand as hand_py
     pins = tmp_path / ".pins"
-    for name, text in (("old", ""), ("bad", "import sys; sys.exit('placeholder fault')"), ("good", "")):
+    for name, text in (("old", ""), ("good", ""),
+                       # its words differ at each look, as a check's that names its own temporary folder (#2269)
+                       ("bad", "import os, sys; sys.exit(f'placeholder fault {os.getpid()}')")):
         (pins / name / "mishmeret").mkdir(parents=True)
         (pins / name / "mishmeret" / "hand.py").write_text(text, encoding="utf-8")
     named = tmp_path / "named.json"
@@ -538,7 +541,8 @@ def test_a_new_pin_is_checked_before_the_hand_gives_way(tmp_path, monkeypatch):
     assert "JSONDecodeError" in then()[1]
     monkeypatch.setattr(config, "load", lambda: {"operator": "ex-operator"})
     name("bad")
-    assert then() == (str(pins / "bad"), "placeholder fault")
+    new, why = then()
+    assert new == str(pins / "bad") and why.startswith("placeholder fault") and then()[1] != why
     told, looks = [], []
 
     class Ended(Exception):
@@ -764,7 +768,9 @@ def test_land_pys_hand_verb_asks_through_the_door(repo):
     assert did.returncode == 0 and "dropped: done" in did.stdout, did.stdout + did.stderr
     for args, env, says in ((("drop", "done"), door, "holds in full"), (("drop",), door, "takes a branch"),
                             (("prune", "x"), door, "takes nothing more"),
-                            (("drop", "done"), {}, "no door to the hand")):
+                            (("drop", "done"), {}, "no door to the hand"),
+                            # a Board of its own, as a scratch project's: its door is another project's (M2 of #2248)
+                            (("drop", "done"), dict(door, MISHMERET_BOARD_DIR=repo.root), "no door to the hand")):
         did = run(*args, **env)
         assert did.returncode == 2 and says in did.stdout, (args, did.stdout, did.stderr)
 

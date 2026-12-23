@@ -1193,7 +1193,7 @@
    "mishmeret/hand.py": ["tests/test_hand.py"],
    "mishmeret/board.py": ["tests/test_hand.py", "tests/test_board.py", "-k", "test_hand or quiet or nothing_is_moving"],
    "mishmeret/config.py": ["tests/test_hand.py"],
-   "mishmeret/land.py": ["tests/test_hand.py"],
+   "mishmeret/land.py": ["tests/test_hand.py", "tests/test_guard.py", "-k", "test_hand or clean_rebase_leaves"],
    "mishmeret/agents.sh": ["tests/test_hand.py", "-k", "start_line or watch_tells or job_is_kept"],
    "mishmeret/agents-morning.sh": ["tests/test_hand.py", "-k", "job_is_kept or start_line"],
    "mishmeret/term.sh": ["tests/test_term.py", "-k", "terminal_step"]
