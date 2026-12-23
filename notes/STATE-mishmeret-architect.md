@@ -4,13 +4,15 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- 2026-12-23 (A43): #2151 answered by #2156, four pieces in my lane, none begun: who writes the Board's record once
-  fenced (M2-5); what the fence makes needless in the queue; five builds read back; Girsa's and Norm's write lists.
-- A41: Board #154 A, both halves of
-  protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the builder's piece, conditions 1-10 (9, one
-  fence for every role; 10, the lander's requests). THE PUSH KEY is a USB security key (#158 A): the reviewer buys it
-  and runs push-key-steps-2026-12-22.md, the operator beside them. The
-  fence's scripts are whole in scripts-2026-12-22.md.
+- 2026-12-23 (A43), asked by #2157. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door
+  for each role; conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
+  fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced (#2177); the operator asks the reviewer.
+  Scripts: my worktree's .night/architect-keep/. Not now (#2157): five builds read back; Girsa's and Norm's writes.
+- FINISH AT 97% of the 7-day window (#164 A). A size I give for my own work: 12-23's took a third of what I said.
+- A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
+  builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
+  security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
+  Scripts: scripts-2026-12-22.md.
 - The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
@@ -46,15 +48,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Remote Login off (#140 A): port 22 still answers (12-23 05:21). Both CLAUDE.md files are locked (`uchg`, #141 A);
+- Remote Login off (#140 A), its own act; part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 - The showcase greeting's locale.
 
 ## Open, not the reviewer's
 
-- #424's second half: [wezterm-live] refuses every `bash agents.sh` form in a session, tmux projects too
-  (term.sh:42 behind the shim; probed 12-21, #1617). Its case: 6 refusals since 12-07, commands not traced.
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
@@ -73,7 +73,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the fence's plan against protect-the-thing's 1-10; part 2's plan against push-word's 1-5;
+2. When asked: the fence's plan against conditions 1-21; part 2's plan against push-word's 1-5;
    the gate's build against brief-core-guard-alone's 1-5; the drill's first run against condition 6.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 

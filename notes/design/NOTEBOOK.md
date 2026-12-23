@@ -716,6 +716,10 @@ At start read section 1 alone; the rest by section, on demand.
   functions, with a door (a Unix socket) for each role that its fence opens to it alone. Run on a scratch Board: writes
   by hand refused, another role's door refused, 200 messages from five roles at once numbered right. Conditions 11-21,
   added to protect-the-thing's. It takes the place of the audit's M2-5.
+- notes/design/fence-queue-2026-12-23.md - mishmeret-operator's #2157 (piece 2): what the fence and the push key make
+  needless in the builder's queue. Drop M2-4 and M2-5; smaller: M2-6 (it comes with the lander), M2-7 (a line in
+  REFERENCE), the secrets piece, #100 A, uv's environment rule, #126 A's second half. 13 forms run in my fence. The
+  gate is the role's word to the lander: for the fence's plan. The drops go to the reviewer by the operator.
 
 ## 3. The reviewer's decisions on its advice
 
