@@ -6,8 +6,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 
 - **V448.** 2026-12-23 - #2278, the builder: the rebase's stamp at de01bd23, on main with the hand, READY TO LAND
   (typed, #2281): 0c9043e's patch (patch-id 9c7084bd), my cases and the stamp tests run on it again, 13 passed. #2280:
-  the hand LANDED as checked, b652354c..389fa5a7 being 2f4759b..49eb25a by patch-id (ffcc73d2). Owed: the stamp's row
-  in ESCAPES.md when it lands (#1597, the first project's finding), and a look for old stamps when a pin moves to it.
+  the hand LANDED as checked, b652354c..389fa5a7 being 2f4759b..49eb25a by patch-id (ffcc73d2). The stamp LANDED as
+  checked, 89b038cd..feffdb26 (#2285), its row in ESCAPES.md. Owed: a look for old stamps when a pin moves to it.
+  #2283 read: our pin's one move is Board #172, and comes here on the reviewer's word.
 
 - **V447.** 2026-12-23 - #2274, the builder: the hand at 49eb25a, READY TO LAND (typed, #2275; a copy, #2276, to the
   operator), no finding left. hand-2026-12-23.md, "Its last commit". The suite 553 passed; ten mutations RED. Owed: a

@@ -21,10 +21,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
 FIRST: the hand is on main (389fa5a7, V448); owed, a look at its first true start.
-   The rebase's stamp: READY TO LAND at de01bd23 (V448); owed, its row in ESCAPES.md, old stamps at a pin's move.
+   The rebase's stamp is on main (feffdb26, V448); owed, a look for old stamps when a pin moves to it.
    THE DRILL IN PARTS (#2215), after the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
    results and one GREEN in drill-1f2ad1c/ (findings.md); its stale rows are mended on main.
-   Then our own pin's move to 929d92b (the watch) and 1d47169 (the links).
+   Then our own pin's one move (Board #172): the watch, the links, the hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    To come beside it: the slow guard's fix (#2210), with rule 45. Owed: Girsa's hook; #126 A 2.
