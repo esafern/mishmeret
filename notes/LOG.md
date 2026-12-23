@@ -387,6 +387,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
+- M86 (the fence, #154 A, #157 A; the architect's conditions 1-10), begun 2026-12-23: its plan. First, condition 2's
+  list, what runs outside a fence and what it reads (read, not yet run): launchd's three jobs, one of them a script in
+  the Board's own folder, which commits that folder; the Board's server; the panes' shells, which source .night/start-*.
+    * FOUND, for the plan to close: the watch types what `board.py rings` prints, one line a ring, and a message's
+      number is printed as it stands in the record. A row written straight into board.jsonl, its number a text with a
+      line break and tabs, gives lines of its own: any words, to any role (run on a placeholder Board, nothing typed).
+      The fence closes tmux and leaves this way open. A ring of whole numbers alone closes it.
+    * TO ANSWER in the plan: cpu_watch.json's words now reach every session's context (M84), so a role that can write
+      that file can put words there.
+
 - M85 (the shim's tests, #2104), 2026-12-23, `builder-visitor-tests`: three tests of the operator's fix cdd9212 in
   tests/test_visitor.py, rows v19-v21, each RED.
     * FOUND: the deep input needs a million brackets on Python 3.15 (3.9: 1,000); at 100,000 the test passed without

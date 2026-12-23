@@ -36,7 +36,7 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. (#2047) The fence (#154 A, #157 A), its plan first: section 2, conditions
+0. (#2047) The fence (#154 A, #157 A), its plan begun (M86: condition 2's list, a forged ring): section 2, conditions
    1-10 of design/protect-the-thing-2026-12-22.md (#2058, #2062); it replaces M2-1, M, F, O, R. Then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
