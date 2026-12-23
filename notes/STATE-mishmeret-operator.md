@@ -4,8 +4,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-THE PUSH waits for #151 A's piece alone (#152 A, #156 A); it goes when that lands, with a second pin move.
-M1-1 (a shim with no pin refuses reads): at its landing Girsa and Norm are told what to add.
+#151 A's piece, our pin's move (59a631c) and THE PUSH (#152 A, #156 A): DONE; the next push is asked for.
+M1-1 (a shim with no pin refuses reads): to land; then Girsa and Norm are told what to add.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;

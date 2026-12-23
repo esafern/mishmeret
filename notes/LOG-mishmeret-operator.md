@@ -104,6 +104,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   change (#10380); the same added to Norm's notice, not left on the clipboard: it held the reviewer's own text.
 - #2068 girsa-operator: nothing of Girsa's tracked files writes to GitHub but by git push (its second book's repository
   not searched); it asks for the day the key starts and the token's last day.
+- #151 A's piece LANDED 0202f5c (the builder's #2078, 12-23 02:44), pinned; Girsa told (#10456), it moves once main is
+  pushed (#2081). OUR PIN MOVE to it: branch 6860307, the verifier's READY TO LAND, no finding (#2084); LANDED 59a631c,
+  the gate 493 passed three times; pinned; ref_hook.py --install rc 0; the Board's server restarted (pid 81631, page
+  200); the roles told (#2088-#2090).
+- THE PUSH (#152 A, #156 A, both read again on the Board's record): fetched (origin/main 211d591); 211d591..5063ff8,
+  124 commits, a fast-forward; lane check with the range's messages PASS, 57 paths; secret names 0 (1, `ls -A`), key
+  shapes 0. PUSHED 5063ff8 by full sha, rc 0, the first through the pre-push hook; ls-remote 5063ff8, 03:07.
+  This entry's commit rides the next push allowed.
+- Norm's notice now names 0202f5c. probe.py on 943c99a and 0202f5c: four push forms let through by the old, refused by
+  the new. The earlier notice's fifth, a bash -c over two lines, the old pin refuses as I wrote it now: taken out.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
