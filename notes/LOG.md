@@ -408,6 +408,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
 - M86 (the fence, #154 A, #157 A; the architect's conditions 1-10), begun 2026-12-23: its plan. First, condition 2's
   list, what runs outside a fence and what it reads (read, not yet run): launchd's three jobs, one of them a script in
   the Board's own folder, which commits that folder; the Board's server; the panes' shells, which source .night/start-*.
+    * THE PLAN WRITTEN, notes/PLAN-FENCE.md on `builder-fence`: the hand first, then the fence. It takes conditions
+      1-21 (the architect's #2167), the verifier's sweep (#2173, on the Board alone) and #2178's list. Added to them: a
+      hook never waits for the hand; a role's branches by their first letters; port 22 closed.
+    * The prototype, on scratch (fence/proto/: fence.py, trial.py): 24 acts refused inside and done without, 10 kinds
+      of a role's own work passing.
     * FOUND, for the plan to close: the watch types what `board.py rings` prints, one line a ring, and a message's
       number is printed as it stands in the record. A row written straight into board.jsonl, its number a text with a
       line break and tabs, gives lines of its own: any words, to any role (run on a placeholder Board, nothing typed).

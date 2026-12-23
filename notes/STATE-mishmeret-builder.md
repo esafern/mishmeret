@@ -28,8 +28,8 @@
 
 ## In flight
 
-- The fence's plan, `builder-fence`. Its Board-record part waits for the architect's design (#2158); #2125's NOTE 1
-  is its too. M87, M88 landed. At the week's 97%: finish and exit (#164 A).
+- The fence, `builder-fence`: PLAN-FENCE.md, the hand then the fence; next its review. #2125's NOTE 1 is its too.
+  M87, M88 landed. At the week's 97%: finish and exit (#164 A).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
