@@ -28,8 +28,8 @@
 
 ## In flight
 
-- Whole numbers (#161 A), `builder-whole-numbers` (M87), ahead of the fence: next its check, the landing, then
-  the operator told (the pin and the push are theirs).
+- Plain words (#2125 MEDIUM 1), `builder-plain-words` (M88), ahead of the fence: next its check; lands only after
+  Board #163 is answered. Whole numbers (M87) landed; #2125's NOTE 1 is the fence's.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

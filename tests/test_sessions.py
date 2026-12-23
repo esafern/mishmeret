@@ -56,6 +56,29 @@ def test_role_sessions_finds_each_roles_latest_session_for_agents_sh_resume(tmp_
     assert out.out == "" and "could not read" in out.err
 
 
+def test_a_session_is_told_to_the_scripts_in_plain_characters(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-PLAIN-WORDS.md: agents.sh puts what role_sessions.py says of a session in lines a shell reads. A
+    transcript whose name is no session's id - quotes, spaces, signs, an option's dash first - is not resumed, however
+    new, and the one with an id is; a running session's status, id and pid are three words of plain characters, so a
+    space in one moves no other. True ones pass unchanged. Placeholder names."""
+    import role_sessions as rs
+    names = ["x; y; #", "x'y", "x$(y)", "x`y`", "x\ny", "x y", "--an-option", "-c", "x.y", "é", ""]
+    for i, name in enumerate(["0a1b2c3d-0000-4000-8000-000000000001"] + names):
+        path = tmp_path / f"{name}.jsonl"
+        path.write_text(json.dumps({"type": "agent-setting", "agentSetting": "ex-builder"}) + "\n", encoding="utf-8")
+        os.utime(path, (1000 + i, 1000 + i))
+    found = rs.latest_sessions(str(tmp_path), ["ex-builder"])
+    assert found == {"ex-builder": ("0a1b2c3d-0000-4000-8000-000000000001", 1000)}, found
+    rows = [{"name": "ex-builder", "status": "idle'; x #", "sessionId": "s 1$(y)`z`\n", "pid": "11 ;"}]
+    monkeypatch.setattr(rs, "running", lambda: rows)
+    assert rs.role_info("ex-builder") == "idlex s1yz 11"
+    assert rs.main(["--running", "ex-builder"]) == 0 and capsys.readouterr().out == "idlex s1yz 11\n"
+    rows[0] = {"name": "ex-builder", "status": "';", "sessionId": "", "pid": None}
+    assert rs.role_info("ex-builder") == "- - -"
+    rows[0] = {"name": "ex-builder", "status": "waiting_for-x", "sessionId": "0a1b-2c", "pid": 11}
+    assert rs.role_info("ex-builder") == "waiting_for-x 0a1b-2c 11"
+
+
 def test_the_night_run_does_not_land_a_role_waiting_for_another_roles_work(tmp_path, monkeypatch, capsys):
     """The reviewer, 2026-10-11: "night run should not have told the ver to land when it had work to do. it should not
     have been idle." The verifier's corner said it waited for the builder's build; the night run sent it /land anyway,

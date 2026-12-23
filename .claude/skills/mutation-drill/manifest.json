@@ -1159,5 +1159,13 @@
    "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "run_by_pi_starts"]
   },
   "how": "recorded: notes/PLAN-WHOLE-NUMBERS.md's run (-- each target's selection -q -x)"
+ },
+ {
+  "file": "notes/plain-words/mutations.json",
+  "default": "mishmeret/role_sessions.py",
+  "selection": {
+   "mishmeret/role_sessions.py": ["tests/test_sessions.py", "-k", "in_plain_characters"]
+  },
+  "how": "recorded: notes/PLAN-PLAIN-WORDS.md's run (-- its selection -q -x)"
  }
 ]

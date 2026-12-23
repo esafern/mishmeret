@@ -387,8 +387,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
+- M88 (a session told in plain characters; the verifier's #2125, MEDIUM 1; the push's wait for it is Board #163),
+  2026-12-23, `builder-plain-words`: notes/PLAN-PLAIN-WORDS.md. What was found is the Board's #2125.
+    * AT THE SOURCE, role_sessions.py, not at two of its callers; and a name with a dash first is no session's, which
+      the trial in #2125 let through. 5 mutations, each RED. It lands only after #163 is answered.
+
 - M87 (a Board row whose number is no whole number; the reviewer's #161 A, "Fix it now, then push"), 2026-12-23,
-  `builder-whole-numbers`: notes/PLAN-WHOLE-NUMBERS.md. It closes M86's FOUND. What was found is the Board's #2113.
+  LANDED 0113c5c6..c841feb4 (READY #2125; told the verifier #2130, the operator #2131): notes/PLAN-WHOLE-NUMBERS.md.
+  It closes M86's FOUND. What was found is the Board's #2113.
     * ONE CHECK, where the record is read (board._events), not in _new_work as #2113 proposed: it covers every reader.
       It would leave out no row of the three live Boards (9,978, 41,206 and 451 rows). 11 mutations, each RED.
     * n1 was first RED for another reason, on the row that is no object; it is now the number that is text, alone.

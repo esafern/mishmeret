@@ -200,7 +200,10 @@ def live_sessions():
 def role_info(role):
     """`status sessionId pid` of the running session named `role`, or `absent - -`. Raises Unreadable."""
     a = next((x for x in running() if x.get("name") == role), None)
-    return "absent - -" if a is None else f"{a.get('status')} {a.get('sessionId') or '-'} {a.get('pid') or '-'}"
+    # three words of plain characters: the scripts split them at spaces and put them in lines a shell reads
+    plain = lambda word: re.sub(r"[^A-Za-z0-9_-]", "", str(word)) or "-"
+    return "absent - -" if a is None else " ".join(plain(w) for w in (a.get("status"), a.get("sessionId") or "-",
+                                                                      a.get("pid") or "-"))
 
 
 # A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's Board #29 A; notes/PLAN-LIVE-RUNNER.md): a role the config
@@ -214,10 +217,11 @@ def runner_of(role, rows):
 
 
 def latest_sessions(folder, roles):
-    """{role: (session id, mtime)} of each role's latest transcript in `folder`."""
+    """{role: (session id, mtime)} of each role's latest transcript in `folder`. A file is a transcript when its name is
+    a session's id - plain characters, no dash first: agents.sh --resume types it after `claude --resume`."""
     found = {}
     try:
-        names = [n for n in os.listdir(folder) if n.endswith(".jsonl")]
+        names = [n for n in os.listdir(folder) if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*\.jsonl", n)]
     except OSError:
         return found
     paths = sorted((os.path.join(folder, n) for n in names), key=os.path.getmtime, reverse=True)

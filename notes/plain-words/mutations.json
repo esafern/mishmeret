@@ -1,0 +1,7 @@
+[
+  ["w1 any file's name is a session's", "if re.fullmatch(r\"[A-Za-z0-9][A-Za-z0-9_-]*\\.jsonl\", n)]", "if n.endswith(\".jsonl\")]"],
+  ["w2 a dash may come first", "r\"[A-Za-z0-9][A-Za-z0-9_-]*\\.jsonl\"", "r\"[A-Za-z0-9_-]+\\.jsonl\""],
+  ["w3 the words of a running session as they came", "re.sub(r\"[^A-Za-z0-9_-]\", \"\", str(word)) or \"-\"", "str(word) or \"-\""],
+  ["w4 a space is kept in a word", "re.sub(r\"[^A-Za-z0-9_-]\"", "re.sub(r\"[^A-Za-z0-9 _-]\""],
+  ["w5 a word with nothing left is empty", "\"\", str(word)) or \"-\"", "\"\", str(word))"]
+]
