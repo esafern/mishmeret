@@ -173,7 +173,7 @@ def _reads_pass(event):
             return False
     if not _inside(path, ROOT):
         return False
-    if tool == "Read":                          # a hard link inside the clone to a secret outside it
+    if tool != "Glob":                          # a hard link inside the clone to a secret outside it (a Glob: names alone)
         try:
             st = os.stat(path)
             for f in files:
@@ -202,7 +202,11 @@ def stand_in(name, old, module, kind):
         if _visitor(old, event):
             sys.exit(0)
         if old == GUARD_HOOK:
-            if event and _reads_pass(event):
+            try:
+                passes = bool(event) and _reads_pass(event)
+            except Exception:                   # a fault refuses: uncaught it would exit 1, a pass
+                passes = False
+            if passes:
                 sys.exit(0)
             kept = _kept(event)
             _fail(old, kind, f"{e}\nThe guard is kept because of {', '.join(kept) or 'no role signal and no .pins/'}; "
