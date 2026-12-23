@@ -5,14 +5,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V443 are on main; it lands them itself, from its worktree.
+- This role's notes through V444 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
-- notes/reviews/lessons-2026-12-13-14.md: suggestions to take or leave.
+- notes/reviews/lessons-2026-12-13-14.md: take or leave.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
 - Held from girsa-verifier (V11): nine notes, none a HIGH or a MEDIUM, with the builder; checked when one is touched.
 
@@ -22,8 +22,8 @@ NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #21
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
 FIRST: the hand, piece 1 of the fence (#2231): NOT YET at dbd31af (V443); its round comes back once, c29/ run again.
    THE DRILL IN PARTS (#2215), after the hand and the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
-   results and one GREEN in drill-1f2ad1c/ (findings.md). The stale rows are the builder's (#2207, c26/overrides.json),
-   with two tests to write. Then our own pin's move to the watch's words and the links (929d92b, 1d47169).
+   results and one GREEN in drill-1f2ad1c/ (findings.md). The stale rows: READY TO LAND at 6471e00 (V444); on main, a
+   row each in ESCAPES.md for q10 and s2. Then our own pin's move to the watch's words and the links (929d92b, 1d47169).
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    To come beside it: the slow guard's fix (#2210), with rule 45. Owed: Girsa's hook; #126 A 2.

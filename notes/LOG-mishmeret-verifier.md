@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V444.** 2026-12-23 - #2247, the builder: the stale mutation rows (#2207) at 6471e00, READY TO LAND (typed, #2255; a
+  copy, #2256, to the operator), one NIT, on the Board alone. stale-rows-2026-12-23.md; its scripts in c29/. The suite
+  516 passed, in three parts at once. Owed: rows in ESCAPES.md for q10 and s2 once it is on main; four rows aimed again
+  by whichever of it and the hand lands second. #2252 read: Girsa's slot from 12:45, no run of mine in it.
+
 - **V443.** 2026-12-23 - #2231, the builder: the hand, piece 1 of the fence (M91, #154 A) at dbd31af, NOT YET (typed,
   #2248; a copy, #2249, to the operator): three MEDIUMs, four LOWs, five NOTEs. hand-2026-12-23.md; its scripts in c29/.
   The gate 545 passed; the 72 mutations 70 RED, w2 and w14 GREEN.
