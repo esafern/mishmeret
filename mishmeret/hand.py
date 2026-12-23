@@ -266,7 +266,7 @@ def serve(role):
                            timeout=60)
     if began.returncode:
         raise ValueError(f"NO SERVER RUNS NOW, the new one did not start: {began.stderr.strip()[-300:]}")
-    return {"served": began.stdout.strip()}
+    return {"served": f"http://127.0.0.1:{config.load()['board_port']}/"}
 
 
 # what the hand does itself, each asked for by `role`, one at a time; the rest is board.BY_DOOR

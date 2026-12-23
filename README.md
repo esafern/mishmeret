@@ -256,8 +256,8 @@ shell and as not, and refused when either is (notes/PLAN-SHELL-FORMS.md). Any ot
 worked, so what follows is judged in its folder though the shell never moved: one that fails (`cd <main>; cd
 /tmp/none; git reset --hard`), one never reached (`false && cd /tmp`), and one not first in a body that a pipe or an
 `&` runs apart, or that does not run (`{ ls; cd /tmp; } | cat`, a function never called, `if false`).
-The hand (REFERENCE, The hand) checks what comes through its doors and closes nothing else: a role not started in a
-fence can still write the record and move main beside it.
+The hand (docs/REFERENCE.md#the-hand) checks what comes through its doors and closes nothing else: a role not started in
+a fence can still write the record and move main beside it.
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it close it. A model session a role starts runs
