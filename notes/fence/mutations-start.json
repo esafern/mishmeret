@@ -1,0 +1,7 @@
+[
+["s1 pi's line without its fence", "$(woken)$inside$line\"", "$(woken)$line\""],
+["s2 pi started where its fence is not made", "inside=$(fenced \"$1\") || { echo \"echo '$1: not started - its fence could not be made: ${inside//\\'/}'\"; return 1; }", "inside=$(fenced \"$1\")"],
+["s3 claude started where its fence is not made", "'$2: not started - its fence could not be made: ${inside//\\'/}'\"; return 1; }", "'$2: not started - its fence could not be made: ${inside//\\'/}'\"; }"],
+["s4 --no-fence does not hold for the fence", "  [ -e \"$NO_FENCE\" ] && return\n  case \" $MM_FENCED \"", "  case \" $MM_FENCED \""],
+["s5 every role fenced", "case \" $MM_FENCED \" in *\" $1 \"*)", "case \" $MM_FENCED \" in *)"]
+]

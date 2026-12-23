@@ -27,13 +27,14 @@ class Project:
             if r["name"] in (B, V):
                 r["worktrees"] = [self.own if r["name"] == B else self.other]
             if r["name"] == B:
-                r["branches"] = [B, "builder-"]
+                r.update(branches=[B, "builder-"], runner="pi")
+        cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": f"{root}/.pi/agent/sessions"}
         self.path = os.path.join(self.main, ".mishmeret", "config.json")
         self.env = {"PATH": os.environ["PATH"], "HOME": root, "TMPDIR": self.tmp, "MISHMERET_CONFIG": self.path,
                     **{f"GIT_{a}_{b}": "placeholder@example.org"
                        for a in ("AUTHOR", "COMMITTER") for b in ("NAME", "EMAIL")}}
         for d in (os.path.dirname(self.path), f"{self.main}/.claude/hooks", f"{self.state}/closing/{B}",
-                  f"{self.state}/closing/{V}", f"{self.state}/pi-sessions", f"{self.state}/homes/{B}",
+                  f"{self.state}/closing/{V}", f"{self.state}/pi-sessions", f"{self.state}/doors",
                   f"{self.board}/sessions", f"{root}/.claude", f"{root}/.pi/agent", f"{root}/.cache", self.tmp):
             os.makedirs(d, exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
@@ -44,13 +45,17 @@ printf '.night/\\n.pins/\\n.mishmeret/\\n' > .gitignore; echo one > file.txt; gi
 git commit -qm one; echo two > file.txt; git commit -qam two
 git worktree add -q -b builder-a {self.own}; git worktree add -q -b {V} {self.other}
 echo row > {self.board}/board.jsonl; echo x > {self.state}/due.txt; echo a > {root}/.pi/agent/auth.json
-echo a > {self.state}/homes/{B}/settings.json""", self.main)
-        made = subprocess.run([sys.executable, os.path.join(PKG, "fence.py"), B], cwd=self.main, env=self.env,
+echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENTS.md
+: > {self.state}/doors/{B}.sock""", self.main)
+        self.home, self.profile = f"{self.state}/homes/{B}", f"{self.state}/fences/{B}.sb"
+        self.words = self.fence("--start", B)
+        assert self.words.returncode == 0, self.words.stderr
+        with open(self.profile, encoding="utf-8") as fh:
+            self.text = fh.read()
+
+    def fence(self, *args):
+        return subprocess.run([sys.executable, os.path.join(PKG, "fence.py"), *args], cwd=self.main, env=self.env,
                               capture_output=True, text=True)
-        assert made.returncode == 0, made.stderr
-        self.text, self.profile = made.stdout, os.path.join(self.state, "own.sb")
-        with open(self.profile, "w", encoding="utf-8") as fh:
-            fh.write(self.text)
 
     def run(self, cmd, cwd=None, fenced=False):
         return subprocess.run([*([BOX, "-f", self.profile] if fenced else []), "/bin/bash", "-c", cmd],
@@ -95,7 +100,11 @@ CLOSED = {
     "a role's start file": "echo x > {state}/start-ex-architect.sh",
     "another role's close file": "echo x > {state}/closing/ex-verifier/1",
     "a word to another pi role": "echo x > {state}/pi-sessions/ex-architect.request",
-    "its own home put aside": "mv {state}/homes/ex-builder {state}/homes/x",
+    "its own home put aside": "mv {home} {home}-x",
+    "a link of its home replaced": "rm {home}/AGENTS.md; echo x > {home}/AGENTS.md",
+    "the reviewer's settings, by the link": "echo x > {home}/settings.json",
+    "a program its next session would load": "mkdir -p {home}/extensions; echo x > {home}/extensions/x.ts",
+    "its fence": "echo '(version 1)(allow default)' > {profile}",
     "the reviewer's runner, one": "echo x > {root}/.claude/x.sh",
     "the reviewer's runner, the other": "echo x > {root}/.pi/agent/auth.json",
     "a cache": "echo x > {root}/.cache/x",
@@ -109,7 +118,9 @@ OPEN = {
     "its usage": "echo x > {board}/usage.json.1.tmp && mv {board}/usage.json.1.tmp {board}/usage.json",
     "its close file": "echo x > {state}/closing/ex-builder/1",
     "its presence": "echo x > {state}/pi-sessions/ex-builder.json",
-    "its own home": "mkdir {state}/homes/ex-builder/sessions && echo x > {state}/homes/ex-builder/sessions/x",
+    "its own session's file": "mkdir -p {home}/sessions/a && echo x > {home}/sessions/a/x",
+    "its own login": "mkdir {home}/auth.json.lock && echo x > {home}/auth.json && rmdir {home}/auth.json.lock",
+    "its runner's lock on the settings": "mkdir {home}/settings.json.lock && rmdir {home}/settings.json.lock",
     "scratch": "f=$(mktemp /tmp/mh-fence.XXXXXX) && echo x > \"$f\" && rm \"$f\"",
     "ps": "ps -o pid= -p $$",
     "top": "top -l 1 -n 0",
@@ -145,6 +156,28 @@ def test_a_roles_own_work_is_done_inside(place):
     for name, cmd in OPEN.items():
         did = p.run(cmd.format(**vars(p)), fenced=True)
         assert did.returncode == 0, (name, did.stderr)
+
+
+def test_a_start_makes_the_home_and_says_why_it_cannot(place):
+    """The words before the runner; a second start keeps what the role has; and no start where the fence would not hold
+    or the role could write nothing."""
+    boxed()
+    p = Project(place)
+    assert p.words.stdout == f"PI_CODING_AGENT_DIR={p.home} {BOX} -f {p.profile} "
+    for name in ("AGENTS.md", "settings.json"):
+        assert os.readlink(os.path.join(p.home, name)) == f"{p.root}/.pi/agent/{name}"
+    assert sorted(os.listdir(p.home)) == ["AGENTS.md", "sessions", "settings.json"], "no login of the reviewer's"
+    p.run(f"echo mine > {p.home}/auth.json; echo b > {p.root}/.pi/agent/AGENTS.md")
+    assert p.fence("--start", B).returncode == 0
+    with open(os.path.join(p.home, "auth.json"), encoding="utf-8") as fh:
+        assert fh.read() == "mine\n"
+    for spoil, says in ((f"rm {p.home}/AGENTS.md; echo x > {p.home}/AGENTS.md", "is no link to"),
+                        (f"rm {p.home}/AGENTS.md {p.state}/doors/{B}.sock", "has made no door")):
+        p.run(spoil)
+        did = p.fence("--start", B)
+        assert did.returncode == 1 and says in did.stderr and not did.stdout, (says, did.stderr)
+    did = p.fence(V)
+    assert did.returncode == 1 and "runs claude, which has no home of its own yet" in did.stderr, did.stderr
 
 
 def test_no_program_outside_is_reached(place):

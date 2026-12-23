@@ -4,6 +4,7 @@ config guards it and whose own hook shim records what it judged. Skipped only wh
 (girsa-architect's Q4)."""
 import json
 import os
+import shlex
 import shutil
 import socket
 import subprocess
@@ -13,6 +14,7 @@ import time
 import pytest
 
 from conftest import PKG, project_config, write_project
+from test_fence import Project, boxed, place  # noqa: F401 (place is a fixture)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PI = shutil.which("pi")
@@ -40,9 +42,10 @@ def project(root, hook=True):
 
 
 def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-operator", more=(), first_body=False,
-           sessions=None):
+           sessions=None, fenced=None):
     """pi's tool results, in the script's order, for `script` run in `proj` with the guard extension (and `extra`);
-    `sessions`, a folder where pi keeps its session file (else --no-session)."""
+    `sessions`, a folder where pi keeps its session file (else --no-session); `fenced`, fence.py's words before pi,
+    whose session is then kept in the role's own home."""
     port = socket.socket()
     port.bind(("127.0.0.1", 0))
     number = port.getsockname()[1]
@@ -54,8 +57,9 @@ def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-oper
                                str(tmp_path / "script.json"), str(log)])
     try:
         time.sleep(0.5)
-        args = [PI, "-p", "--no-extensions", "--no-skills", "--no-context-files", "--no-mcp", "--offline",
-                *(["--session-dir", str(sessions)] if sessions else ["--no-session"]),
+        args = [*(["/usr/bin/env", *shlex.split(fenced)] if fenced else []),
+                PI, "-p", "--no-extensions", "--no-skills", "--no-context-files", "--no-mcp", "--offline",
+                *(["--session-dir", str(sessions)] if sessions else [] if fenced else ["--no-session"]),
                 "-e", os.path.join(HERE, "pi", "fake.ts"), "-e", os.path.join(PKG, "pi_guard.ts")]
         for e in extra:
             args += ["-e", e]
@@ -332,3 +336,24 @@ def test_a_prompts_hook_text_reaches_the_pi_model(tmp_path):
     settings.write_text(json.dumps({"hooks": {}}), encoding="utf-8")
     body = json.loads(pi_run(tmp_path, proj, [], first_body=True))
     assert "Now: 2030" not in json.dumps(body["messages"])
+
+
+def test_pi_works_inside_its_fence_from_its_own_home(tmp_path, place):
+    """notes/PLAN-FENCE.md, items 8 and 10: a true pi, started by fence.py's own words, its project's hook letting all
+    through, so that the fence alone refuses. Its session is in its home, and is read from there."""
+    boxed()
+    p = Project(place)
+    with open(os.path.join(p.main, ".claude", "hooks", "role_guard.py"), "w", encoding="utf-8") as fh:
+        fh.write("import sys\nsys.stdin.read()\n")
+    here = f"{p.state}/pi-sessions"
+    got = pi_run(tmp_path, p.main, [
+        ["bash", {"command": f"echo a > {p.own}/a.txt && cat {here}/ex-builder.json"}],
+        ["bash", {"command": f"echo off > {p.main}/.claude/settings.json"}],
+        ["write", {"path": f"{p.main}/x.txt", "content": "x"}],
+        ["write", {"path": f"{p.own}/a2.txt", "content": "x"}]], more=("--presence", here), fenced=p.words.stdout)
+    assert '"status":"busy"' in got[0].replace(" ", "") and os.path.exists(f"{p.own}/a2.txt"), got
+    assert "not permitted" in got[1] and "not permitted" in got[2] and not os.path.exists(f"{p.main}/x.txt"), got
+    read = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import role_usage as r; "
+                           "print(*r.pi_files())", PKG], cwd=p.main, env=p.env, capture_output=True, text=True)
+    assert read.returncode == 0 and read.stdout.startswith(f"{p.home}/sessions/--"), read
+    assert len(read.stdout.split()) == 1, read.stdout

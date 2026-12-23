@@ -1,0 +1,9 @@
+[
+["f1 a runner's home open whole", "rx(f\"^{e(home)}/{runner_home(cfg, role)[3]}\")", "f\"(subpath {q(home)})\""],
+["f2 a file in a link's place taken as it is", "if os.path.exists(at) and not os.path.islink(at):", "if False:"],
+["f3 a start with no door", "if not os.path.exists(os.path.join(state, \"doors\", f\"{role}.sock\")):", "if False:"],
+["f4 the runner's lock on its settings closed", "|settings\\.json\\.lock|", "|"],
+["f5 a runner with no home fenced", "    if runner not in HOMES:", "    if False:"],
+["f6 a local settings file of its tree open", "*(f\"(literal {q(t + '/.claude/settings.local.json')})\" for t in trees), ", ""],
+["f7 the reviewer's settings not linked", "            os.symlink(to, at)", "            pass"]
+]

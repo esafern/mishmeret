@@ -56,6 +56,12 @@ door() {   # role -> the start line's word that sends its Board writes and its l
   [ -e "$NO_FENCE" ] || [ ! -S "$MM_STATE_DIR/doors/$1.sock" ] && return
   case " $MM_HAND " in *" $1 "*) printf "MISHMERET_DOOR='%s' " "$MM_STATE_DIR/doors/$1.sock" ;; esac
 }
+fenced() {   # role -> the start line's words that put it inside its fence, made now (fence.py); nothing for a role with
+             # none. Fails, saying why, where it has one and it cannot be made: the role is then not started, never
+             # started outside
+  [ -e "$NO_FENCE" ] && return
+  case " $MM_FENCED " in *" $1 "*) "$PY" "$HERE/fence.py" --start "$1" 2>&1 ;; esac
+}
 
 effort_of() {   # role -> "--effort X" for the effort its agent file names, since Claude Code does not apply an agent
                 # file's effort itself - the user settings' would win (the reviewer, 2026-10-06: "go agents.sh");
@@ -70,9 +76,10 @@ effort_of() {   # role -> "--effort X" for the effort its agent file names, sinc
 # commands as prompt templates, the skills, its presence folder. What woke it goes on the line, as on Claude Code's.
 # (is_pi is agents-lib.sh's, with the verbs' pi form.)
 pi_line() {   # role -> the command that starts it under pi; fails, saying why, when the line cannot be made
-  local line
+  local line inside
   line=$("$PY" "$HERE/pi_start.py" "$1" 2>&1) || { echo "echo '$1: not started - pi_start.py failed: ${line//\'/}'"; return 1; }
-  echo "cd '$DIR' && $CLEAN $(door "$1")$(woken)$line"
+  inside=$(fenced "$1") || { echo "echo '$1: not started - its fence could not be made: ${inside//\'/}'"; return 1; }
+  echo "cd '$DIR' && $CLEAN $(door "$1")$(woken)$inside$line"
 }
 woken() {   # what woke the role, for its start's line: plain characters alone, since a shell reads that line (#161 A)
   [ -z "${WOKEN:-}" ] || printf "MISHMERET_WOKEN='%s' " "${WOKEN//[^A-Za-z0-9 #_-]/}"
@@ -152,17 +159,19 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
     term_send "$1" ". '$file'"
     return $rc
   fi
+  local inside; inside=$(fenced "$2") || {
+    term_send "$1" "echo '$2: not started - its fence could not be made: ${inside//\'/}'"; return 1; }
   if [ "$MODE" = "--resume" ]; then
     case "$sid" in
       ""|none) ;;                                       # no earlier session: started fresh, below
-      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
+      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")${inside}claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
          return ;;
     esac
   fi
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
-  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)claude --agent $2 --name $2 $(effort_of "$2")"
+  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)${inside}claude --agent $2 --name $2 $(effort_of "$2")"
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it

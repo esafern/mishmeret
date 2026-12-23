@@ -377,7 +377,7 @@ def request_waits(folder=None):
                     if role and kind == "work":
                         reqs.setdefault(role, []).append(t)
                 ended = False
-    for path in (glob.glob(os.path.join(pi_dir(), "*.jsonl")) if folder is None and pi_dir() else ()):
+    for path in (pi_files() if folder is None else ()):
         role, ts, es = _pi_requests(path, fin)
         if role:
             reqs.setdefault(role, []).extend(ts)
@@ -563,20 +563,29 @@ def pi_dir():
         else None
 
 
+def pi_files(name="*.jsonl"):
+    """pi's session files of the project's tree by the pattern `name`: in the reviewer's folder, and in the home of each
+    role that has one of its own (fence.py; condition 26)."""
+    folder = pi_dir()
+    if not folder:
+        return []
+    state = config.expand(config.load()["state_dir"], config.main_clone(config.root()))
+    homes = os.path.join(glob.escape(state), "homes", "*", "sessions")
+    return [p for f in (glob.escape(folder), os.path.join(homes, glob.escape(os.path.basename(folder))))
+            for p in glob.glob(os.path.join(f, name))]
+
+
 def _pi_file(session_id):
     """A pi session's file in this project, by its id (a pi file's name ends with it), or None."""
-    folder = pi_dir()
-    if not (folder and session_id):
-        return None
-    found = glob.glob(os.path.join(folder, f"*_{glob.escape(os.path.basename(str(session_id)))}.jsonl"))
+    found = session_id and pi_files(f"*_{glob.escape(os.path.basename(str(session_id)))}.jsonl")
     return found[0] if found else None
 
 
 def _sessions():
     """[(path, reader)] of the project's session files: Claude Code's transcripts and pi's session files."""
-    pi, claude = pi_dir(), project_dir()
+    claude = project_dir()
     return ([(p, _parse) for p in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ())] +
-            [(p, _parse_pi) for p in (glob.glob(os.path.join(pi, "*.jsonl")) if pi else ())])
+            [(p, _parse_pi) for p in pi_files()])
 
 
 def at_moment(role, t):

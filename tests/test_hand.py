@@ -711,6 +711,40 @@ def test_a_roles_start_line_gives_its_door_and_the_way_back_gives_none(hand):
     assert "MISHMERET_DOOR" not in run("agents.sh")[1] and run("agents.sh", "--watch")[2] == ""
 
 
+def test_a_fenced_role_starts_inside_its_fence_or_not_at_all(hand):
+    """Items 8 and 16: the words of fence.py stand right before the runner; a role whose fence cannot be made is not
+    started, and its pane says why; `--no-fence` starts it with none; another role's line is as it was."""
+    run = _scripts(hand)
+    with open(hand.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": f"{hand.root}/.pi/agent/sessions"}
+    os.makedirs(os.path.join(hand.root, ".claude", "agents"))
+    with open(os.path.join(hand.root, ".claude", "agents", f"{B}.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"---\nname: {B}\ndescription: placeholder\n---\nplaceholder\n")
+    own = f"PI_CODING_AGENT_DIR={hand.root}/s/homes/{B} /usr/bin/sandbox-exec -f {hand.root}/s/fences/{B}.sb pi "
+
+    def started(runner):
+        for r in cfg["roles"]:
+            if r["name"] == B:
+                r["runner"] = runner
+        with open(hand.path, "w", encoding="utf-8") as fh:
+            json.dump(dict(cfg, fence={"hand": [A, B, V], "roles": [B]}), fh)
+        typed = run("agents.sh")[1]
+        with open(os.path.join(hand.root, "s", f"start-{B}.sh"), encoding="utf-8") as fh:
+            return typed, fh.read() if runner == "pi" else ""
+    typed, line = started("pi")
+    assert own in line and f"MISHMERET_DOOR='{hand.door(B)}' " in line, (typed, line)
+    assert "sandbox-exec" not in typed and f"claude --agent {A} " in typed
+    typed, _ = started("claude")
+    assert f"{B}: not started - its fence could not be made: {B} runs claude" in typed, typed
+    assert f"claude --agent {B} " not in typed and f"claude --agent {A} " in typed
+    os.unlink(hand.door(B))
+    assert "not started - its fence could not be made: the hand has made no door" in started("pi")[1]
+    assert run("agents.sh", "--restart", "--no-fence")[0].returncode == 0
+    line = started("pi")[1]
+    assert " pi " in line and "sandbox-exec" not in line, line
+
+
 def test_the_watch_tells_the_reviewer_once_that_the_hand_is_down(hand):
     run = _scripts(hand)
     assert run("agents.sh", "--watch")[2] == ""

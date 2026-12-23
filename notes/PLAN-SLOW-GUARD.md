@@ -34,8 +34,9 @@ and 0.66 s. What is left is one search of each pattern, which a kept answer cann
     paused, five times, in the middle of a judgment. Those and Mishmeret's one, 17 commands, judged again alone: 0
     differ; one is over 12 seconds, 12.7 s before and 3.7 s now.
     The other 325,820: 4,025 s of judging before, 3,461 s now.
-  Then every command as one role: the builder, Mishmeret's 47,897, 0 differ. The first project's builder and both
-  operators: RUNNING.
+  Then every command as one role: the builder, Mishmeret's 47,897, 0 differ. STOPPED there on the operator's word
+  (#2295), the drill needing the cores: the first project's as its builder, 224,537 of 277,940 judged by both guards,
+  0 differ; both projects' as their operators NOT RUN.
 
 ## Files
 
