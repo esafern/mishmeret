@@ -129,6 +129,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #148 A LANDED d72c2bd (#2105), pinned. OUR PIN MOVE to it, under #148 A, with the brief's sentence: branch
   operator-own-pin-d72c2bd, ee770f0; --tools, --pin-core, cpu_watch --check rc 0, 66 tests; with the verifier (#2109).
   A tree on the old pin gets neither ring nor line until it rebases: said to the roles at the landing.
+- #2111: ee770f0 READY TO LAND, while the mode is off (an ON at the move is never said to end). Corrected: the panes
+  stand in the main clone, so every role has the line at the landing, with no rebase. #148 A is no word on the pin:
+  Board #159 asks. Board #160 asked of the next push: the builder's M86 describes a forged ring, open. Withdrawn for
+  Board #161, with what the builder's #2113 adds (on the Board alone until it is closed): A, its fix, then the push.
+  The live record read whole: 9,931 rows, 4,531 numbers, each a whole number; no forged row.
+- #2116: the shim's three tests LANDED d2bf562, pinned; no move of our pin for it. The builder keeps for its next piece
+  a test that writes a pane's whole environment into pytest's temporary folder at each run.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 

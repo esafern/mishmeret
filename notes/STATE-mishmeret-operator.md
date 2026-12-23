@@ -4,7 +4,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O23, from 2026-12-22 16:28)
 
-THE PUSH (#152 A, #156 A): DONE; the next is asked for. Our pin's move to #148 A's d72c2bd: #2109.
+THE NEXT PUSH: Board #161. Our pin's move to d72c2bd: Board #159; ee770f0 is READY (#2111), landed with the mode off.
 M1-1 LANDED 3d2f84e, pinned; Girsa told, Norm by its notice. Our own shim's: cdd9212.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
