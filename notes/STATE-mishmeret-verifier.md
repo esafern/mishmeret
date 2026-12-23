@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V415 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V418 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,12 +21,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. #151 A's piece (branch shell-forms): READY TO LAND at 7dca243 (V415), after the builder's rule 45 as the first
-   project's operator. When it lands: its patch-id, ESCAPES.md's rows (HIGH 3, HIGH 5, LOW 10, #1937's three), the
-   pin's check. The cd that fails gets no rule (#157 A): the fence's plan covers the operator's acts.
-0a. Then M1-1 (#153 A), #148 A (the hook says the CPU watch's mode), then the fence in place of M2-1, M, F, O and R
-   (#154 A; its plan with mishmeret-review's R1, V414). The push after #151 A's piece alone (#152 A, #156 A).
-   Owed: Girsa's hook; #126 A part 2.
+0. Our own pin's move to 0202f5c (V417): READY TO LAND, the operator's to land; its landing confirmed, then the push
+   of main is the operator's (#152 A, #156 A).
+0a. M1-1 (#153 A, branch builder-missing-pin): plan READY ONCE REVISED at a9f49c3 (V418); at the build's check, mp/'s
+   probes with a secret path listed. Then #148 A (the hook says the CPU watch's mode), then the fence in place of M2-1,
+   M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the operator's acts after a cd that fails,
+   #157 A). Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -49,7 +49,7 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin7/ (the pin moves' R50 and runs), sr/ with build/ and
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin8/ (the pin moves' R50 and runs), mp/ (M1-1), sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
   ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V407: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,

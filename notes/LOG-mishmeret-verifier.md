@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V418.** 2026-12-23 - #2082, the builder: M1-1's plan at a9f49c3 (a project's clone with no pin can be read; Board
+  #153 A), READY ONCE REVISED (#2083, typed). missing-pin-plan-2026-12-23.md. MEDIUM 1: the block's comment leaves out
+  `import glob`, and with a secret path listed every read is then refused with no reason given; proto.py lists none, so
+  it cannot show it. LOW 1: a Grep of a hard link to a secret passes, on Mishmeret's own shim too (the operator's file).
+  No Read or Grep leaves the clone in 217,470 calls.
+
+- **V417.** 2026-12-23 - #2080, the operator: our own pin ca75b77 -> 0202f5c at 6860307, READY TO LAND, no finding.
+  own-pin-0202f5c-2026-12-23.md. Rule 45 on the 188 commands since V415: 0 changed.
+
+- **V416.** 2026-12-23 - #2079: #151 A's piece landed as checked, 2e583c0 = 7dca243 by patch-id (b0361749), 0202f5c its
+  documents, LOW 1 and LOW 3 named in README's Limits; LOW 2 (`eval` in `eval`) in the builder's log. Its last rule 45,
+  as the first project's operator, counted here: 10 newly refused, 0 let through, 0 faults. Three rows in ESCAPES.md.
+  The four cd forms run on f2c968a's guard pass: the piece I passed at V317 had them, my miss of R16, filed. LOW 10
+  (`script f+=`) gets no row: this role's check found it before it landed.
+
 - **V415.** 2026-12-23 - #2060, the builder: the build of #151 A's piece at 7dca243, READY TO LAND (typed to the
   builder, a copy to the operator), after rule 45 on the first project's record as its operator, the builder's to send.
   shell-forms-plan-2026-12-22.md, The build. The gate 493; 44 and 5 mutations RED; 0 lost in 2,909 random cds, 9,660
