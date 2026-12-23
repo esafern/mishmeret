@@ -107,7 +107,7 @@ def _event():
         return None
     try:
         event = json.loads(sys.stdin.read() or "{}")
-    except ValueError:
+    except (ValueError, RecursionError):        # RecursionError: nested too deep to read; uncaught it exits 1, a pass
         return None
     return event if isinstance(event, dict) else None
 
@@ -173,7 +173,7 @@ def _reads_pass(event):
             return False
     if not _inside(path, ROOT):
         return False
-    if tool != "Glob":                          # a hard link inside the clone to a secret outside it (a Glob: names alone)
+    if tool != "Glob":                          # a hard link inside to a secret outside (a Glob: names alone)
         try:
             st = os.stat(path)
             for f in files:
