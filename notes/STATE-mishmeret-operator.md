@@ -4,10 +4,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O24, from 2026-12-23 07:47)
 
-THE WATCH'S HOLE (Board #161 A, #163 A): both fixes on main, b9f9389, pinned. Our pin's move to it: 801301f (branch
-operator-own-pin-b9f9389) with the verifier (#2162); landed on its word, low resource mode off (Next 2). Then THE PUSH;
-then Norm's notice names the new commit, and Girsa is told. NO HEAVY RUN 12-23 23:00 to 01:30 (#2129).
-AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill waits my CPU word; the architect's list, #2157.
+THE WATCH'S HOLE (Board #161 A, #163 A): fixed, and our pin runs it. THE PUSH (#167 A) follows; then Norm's notice names
+the new commit, and Girsa is told. NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). #2167's, #2173's finds: the Board alone.
+AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill waits my CPU word.
+WITH THE REVIEWER: Board #168, the queued pieces the fence makes needless (#2177); the answer goes to the builder.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
@@ -50,7 +50,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (b9f9389), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (d719c5d), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.

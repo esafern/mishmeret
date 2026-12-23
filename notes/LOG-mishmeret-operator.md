@@ -46,6 +46,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The second fix on main, b9f9389; pinned b9f9389ee6de81d348ce15e79801a008166c99d7. OUR PIN MOVE to it: branch
   operator-own-pin-b9f9389, 801301f; --tools, --pin-core, cpu_watch --check rc 0, 80 tests; to the verifier (#2162).
   Its gate, and my landing, wait for LOW RESOURCE MODE's end.
+- #2164 the builder: b9f9389's gate on main 511 passed. #2166 the verifier: 801301f READY TO LAND, no finding.
+- The verifier's sweep, the architect's design and its list of what the fence makes needless (#2169-#2177). ASKED:
+  Board #166, withdrawn for #167 with the sweep in it: answered A (09:36:45): the push now, small changes in the
+  builder's first wait, the rest with the fence, no guard rule. The roles told (#2181-#2183). What was found is on the
+  Board alone. Board #168 asked: which queued pieces to drop or shrink, by the architect's list.
+- #2186 the fence's plan READY ONCE REVISED, #2191 revised. Its M7, mine: what is no document of mine lands with a
+  verdict each time, lanes, settings and shim too (#2187, #2188).
+- OUR PIN MOVE LANDED 6520a597..d719c5d7, the gate 511 passed three times (20 minutes on a busy CPU). Pinned d719c5d;
+  ref_hook.py --install rc 0; the Board's server pid 68561 stopped, started again, page 200; the branch deleted.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
