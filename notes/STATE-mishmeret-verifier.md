@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V435 are on main; it lands them itself, from its worktree.
+- This role's notes through V437 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -19,15 +19,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
-FIRST: #2125's MEDIUM 1, its fix READY TO LAND at 73da1b9 (V435); lands after Board #163's answer; no file says what
-   it is until then. At its landing: patch-id, its ESCAPES.md row. Then our pin's move, to it or to 63b1004 alone.
+AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
+FIRST: our pin's move to both fixes (63b1004, 0fd0711; V437), before the push. Then #2154: 4, each word a start, the
+   watch or a hook takes from a file a role can write (finds on the Board alone); 5, the 76 stale mutation rows.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
-0a. #148 A (the hook says the CPU watch's mode) is live (5cb2bb1, V432). Owed at the mode's next change: a live
-   session told ON, then OFF, and its wait's end - read in the transcripts.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
    operator's acts after a cd that fails, #157 A; who may write cpu_watch.json, V430). Owed: Girsa's hook; #126 A 2.
-000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
-   builder's README line (#1683), read against the two forms.
+000. Board #140, #141, both A (V390): the reviewer's own acts (confirm port 22 shut, `ls -lO`).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
    project's pin move past f7c1d49 is girsa-operator's; the status-report adds' NOTE 1 the builder's.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b

@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V437.** 2026-12-23 - The fix of #2125's MEDIUM 1 landed as checked: 0fd0711 is 73da1b9 by patch-id; only notes
+  differ beside it, NIT 1 mended (b9f9389). Its row in ESCAPES.md; my miss filed, at 1360440 (R47). Board #164 A: at
+  97% of the 7-day window a role finishes. #148 A live: the hook told this session ON at its first
+  prompt after the change and OFF at its first tool call after it, once each, in its own words. The
+  wait it names, run as given, ended at the OFF and its notice came, in a running turn; two other background jobs' ends
+  woke this session idle today, by the same notice. #148 A: nothing owed.
+
+- **V436.** 2026-12-23 - #2150, the operator: my lane's ready work, sent (#2152, #2153): first, every word a start, the
+  watch, the night run or a hook takes from a file a role can write; then the 76 stored mutation rows of 1,305 whose
+  text is not found once (drill.py's planned(), at 73da1b9); then the drill's first whole run. Board #142 closed:
+  README's sentence, on main since 67cb027, names both forms, and the live guard still passes both (asked, not run).
+
 - **V435.** 2026-12-23 - #2135, the builder: the fix of #2125's MEDIUM 1 at 73da1b9, READY TO LAND, NIT 1 in the plan's
   words (typed, #2136; a copy to the operator, #2137). plain-words-2026-12-23.md, its details on the Board alone until
   the fix is on main. It lands after Board #163's answer. Owed then: the landing by patch-id and the escape's row.
