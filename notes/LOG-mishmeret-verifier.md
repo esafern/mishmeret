@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V446.** 2026-12-23 - #2266 and #2267, the builder: a rebase's stamp is its own branch's (#1598). NOT YET at 2ec0e3a
+  (typed, #2268): it conflicts with the hand. At 0c9043e, on the hand, it passes (#2271, plain): READY TO LAND there
+  would cover the hand too, so the word is typed on its head once the hand is on main, its patch compared with
+  0c9043e's. rebase-stamp-2026-12-23.md; stamp_cases.py in c29/. The suite 554 passed at ea430af.
+
+- **V445.** 2026-12-23 - #2265, the builder: the hand's round at b432f19, NOT YET (typed, #2269; a copy, #2270, to the
+  operator): every finding of V443 closed; LOW 1, a test that fails 1 time in 12, holds it; two more LOWs, one NOTE.
+  hand-2026-12-23.md, "The round"; its scripts in c29/. The suite 553 passed; the 82 mutations RED; mine on land.py's
+  two uses of the door's question GREEN (LOW 2). A miss of mine filed (rule none): the stored rows of the files a piece
+  changes were not run at my checks. #2264 done.
+
 - **V444.** 2026-12-23 - #2247, the builder: the stale mutation rows (#2207) at 6471e00, READY TO LAND (typed, #2255; a
   copy, #2256, to the operator), one NIT, on the Board alone. stale-rows-2026-12-23.md; its scripts in c29/. The suite
   516 passed, in three parts at once. It landed as checked: 2f4759b is 6471e00 by patch-id (5661b746, #2264); three rows

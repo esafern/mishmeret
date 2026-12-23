@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V444 are on main; it lands them itself, from its worktree.
+- This role's notes through V446 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -20,10 +20,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
 AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST: the hand, piece 1 of the fence (#2231): NOT YET at dbd31af (V443); its round comes back once, c29/ run again.
-   THE DRILL IN PARTS (#2215), after the hand and the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
-   results and one GREEN in drill-1f2ad1c/ (findings.md); the stale rows are aimed again on main (2f4759b, V444), and
-   that frozen head has them stale. Then our own pin's move to the watch's words and the links (929d92b, 1d47169).
+FIRST: the hand: NOT YET at b432f19 (V445), for a test; its next head by diff and suite.
+   Then the rebase's stamp: passed at 0c9043e (V446); READY once the hand is on main, if its patch is the same.
+   THE DRILL IN PARTS (#2215), after both and the replay (#2244): c26/parts.py on a clone at 1f2ad1c, 2 workers,
+   results and one GREEN in drill-1f2ad1c/ (findings.md); its stale rows are mended on main.
+   Then our own pin's move to 929d92b (the watch) and 1d47169 (the links).
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    To come beside it: the slow guard's fix (#2210), with rule 45. Owed: Girsa's hook; #126 A 2.
