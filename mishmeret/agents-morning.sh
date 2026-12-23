@@ -279,7 +279,8 @@ PLIST_END
 fi
 if [ "${1:-}" = "--remove-hand" ]; then
   launchctl bootout "gui/$(id -u)/$HAND_LABEL" 2>/dev/null; rm -f "$HAND_PLIST"
-  echo "The hand removed. A role with a door can write nothing now: bash agents.sh --restart --no-fence"; exit 0
+  rm -f "$MM_STATE_DIR"/doors/*.sock; rmdir "$MM_STATE_DIR/doors" 2>/dev/null     # a later start gives no door
+  echo "The hand removed. A role that runs with a door can write nothing until it is started again: bash agents.sh --restart"; exit 0
 fi
 
 SKIP_DIR="$MM_STATE_DIR/night"

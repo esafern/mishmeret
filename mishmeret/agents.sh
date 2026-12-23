@@ -52,7 +52,8 @@ if [ "$MODE" = "--restart" ]; then
   esac
 fi
 door() {   # role -> the start line's word that sends its Board writes and its landings to the hand; nothing without one
-  [ -e "$NO_FENCE" ] && return
+  # only a door that the hand has made: the config names the role before the hand is installed
+  [ -e "$NO_FENCE" ] || [ ! -S "$MM_STATE_DIR/doors/$1.sock" ] && return
   case " $MM_HAND " in *" $1 "*) printf "MISHMERET_DOOR='%s' " "$MM_STATE_DIR/doors/$1.sock" ;; esac
 }
 
@@ -328,7 +329,7 @@ fi
 if [ "$MODE" = "--watch" ]; then
   # IS THE HAND THERE (notes/PLAN-FENCE.md, item 7): with it down, a role with a door can write nothing. Told once,
   # till it answers again; a night run going is no reason to keep quiet
-  if [ -n "$MM_HAND" ] && [ ! -e "$NO_FENCE" ]; then
+  if [ -n "$MM_HAND" ] && [ -d "$MM_STATE_DIR/doors" ] && [ ! -e "$NO_FENCE" ]; then
     if silent=$("$PY" "$HERE/hand.py" --ask 2>&1); then rm -f "$MM_STATE_DIR/hand-down-said"
     elif [ ! -e "$MM_STATE_DIR/hand-down-said" ]; then
       : > "$MM_STATE_DIR/hand-down-said"

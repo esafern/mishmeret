@@ -266,6 +266,11 @@ def serve(role):
                            timeout=60)
     if began.returncode:
         raise ValueError(f"NO SERVER RUNS NOW, the new one did not start: {began.stderr.strip()[-300:]}")
+    until = time.monotonic() + 10
+    while not _server()[0]:                     # it detached; it is served once it is seen to listen
+        if time.monotonic() > until:
+            raise ValueError("NO SERVER RUNS NOW: the new one started and does not listen - read server.log")
+        time.sleep(0.1)
     return {"served": f"http://127.0.0.1:{config.load()['board_port']}/"}
 
 
@@ -310,7 +315,10 @@ def run(door, request):
             _say(f"{door} asked {what} {given}: {did}")
             return did
     with WRITING:
-        return write(**given)
+        row = write(**given)
+    if what not in ("session_event", "refusal_event"):      # those come at every tool call
+        _say(f"{door}: {what}")
+    return row
 
 
 class Door(socketserver.StreamRequestHandler):
@@ -380,9 +388,28 @@ def check():
 
 
 def settle(top):
-    """What a new pin or a new Python leaves behind, brought to this one: the git hooks, written again by their own
-    install, and a Board's server that another Mishmeret started."""
-    hooks = os.path.join(_git(top, "rev-parse", "--path-format=absolute", "--git-common-dir"), "hooks")
+    """What a new pin or a new Python leaves behind, brought to this one, each apart; one that fails is the operator's
+    to mend, told by a message that starts it."""
+    for bring in (_hooks, _follow):
+        try:
+            bring(top)
+        except (ValueError, OSError, subprocess.SubprocessError) as e:
+            _say(f"not brought to this pin: {e}")
+            with WRITING:
+                board.notice(f"The hand started from {os.path.dirname(HERE)}. Not brought to it: {e}",
+                             config.load()["operator"], starts=True)
+
+
+def _follow(top):
+    """The Board's server started again where another Mishmeret started it."""
+    pids, runs = _server()
+    if pids and not all(HERE in r for r in runs):
+        _say(f"the Board's server: {serve('')}")
+
+
+def _hooks(top):
+    """The git hooks written again by their own install."""
+    hooks =os.path.join(_git(top, "rev-parse", "--path-format=absolute", "--git-common-dir"), "hooks")
 
     def text(name):
         path = os.path.join(hooks, name)
@@ -398,11 +425,8 @@ def settle(top):
                              text=True, timeout=60)
         if did.returncode:
             raise ValueError(f"the git hooks were not installed again: {did.stderr.strip()[-300:]}")
-        if (text("reference-transaction"), text("pre-push")) != old:
-            _say("the git hooks are installed again: their text changed")
-    pids, runs = _server()
-    if pids and not all(HERE in r for r in runs):
-        _say(f"the Board's server: {serve('')}")
+        new = text("reference-transaction"), text("pre-push")
+        _say(f"the git hooks are installed again: their text {'as it was' if new == old else 'changed'}")
 
 
 def successor(top, running):
@@ -466,10 +490,7 @@ def main(argv=()):
     running, top = role_guard._running_pin()[1], config.main_clone(config.root())
     if not running:                             # run by hand from a tree: there is nothing to give way to
         threading.Event().wait()
-    try:
-        settle(top)
-    except (ValueError, OSError, subprocess.SubprocessError) as e:
-        _say(f"not all is brought to this pin: {e}")
+    settle(top)
     keep_up(top, running)
 
 

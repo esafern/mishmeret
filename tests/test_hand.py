@@ -517,21 +517,44 @@ def test_the_git_hooks_are_installed_again_by_their_own_shim(repo, monkeypatch, 
     if os.path.exists(hook):
         os.unlink(hook)
     hand_py.settle(repo.root)
-    assert not os.path.exists(hook)
+    assert not os.path.exists(hook) and capsys.readouterr().out == ""
     import ref_hook
     shim = os.path.join(repo.root, "shim.py")
     text = f"#!/bin/sh\n# placeholder{ref_hook.MARKER}\ns={shim}\nexit 0\n"
     with open(shim, "w", encoding="utf-8") as fh:
         fh.write(f"import sys\nassert sys.argv[1:] == ['--install']\nopen({hook!r}, 'w').write({text + '# new'!r})\n")
     os.makedirs(hooks, exist_ok=True)
-    for old, says in ((text, "their text changed"), (text + "# new", "")):
+    for old, says in ((text, "their text changed"), (text + "# new", "their text as it was")):
         with open(hook, "w", encoding="utf-8") as fh:
             fh.write(old)
         hand_py.settle(repo.root)
-        out = capsys.readouterr().out
-        assert says in out and bool(out) == bool(says)
+        assert says in capsys.readouterr().out
         with open(hook, encoding="utf-8") as fh:
             assert fh.read() == text + "# new"
+    # one that fails is told to the operator, by a message that starts it, and does not keep the other from its turn
+    import board
+    import config
+    told = []
+    monkeypatch.setattr(board, "notice", lambda text, to, starts: told.append((to, starts, text)))
+    monkeypatch.setattr(config, "load", lambda: {"operator": "ex-operator"})
+    monkeypatch.setattr(hand_py, "_server", lambda: (["1"], ["another's board_server.py"]))
+    monkeypatch.setattr(hand_py, "serve", lambda role: (_ for _ in ()).throw(ValueError("NO SERVER RUNS NOW")))
+    with open(shim, "w", encoding="utf-8") as fh:
+        fh.write("import sys\nsys.exit('placeholder fault')\n")
+    hand_py.settle(repo.root)
+    assert [t[:2] for t in told] == [("ex-operator", True)] * 2
+    assert "placeholder fault" in told[0][2] and "NO SERVER RUNS NOW" in told[1][2]
+
+
+def test_the_hands_log_shows_each_board_write_by_its_door(hand):
+    """The first day's question (the operator's #2229): whose writes come through. Not the rows of every tool call."""
+    hand.ask(B, "ask", title="placeholder words", options=["A=yes", "B=no"])
+    hand.ask(A, "session_event", event="start", session="s-1")
+    hand.ask(A, "set_status", state="idle")
+    hand.proc.kill()
+    lines = [line.split(" ", 2)[2] for line in hand.proc.communicate()[0].splitlines()]
+    hand.proc = None
+    assert lines == [f"{B}: ask", f"{A}: set_status"], lines
 
 
 def _scripts(hand, listed="exit 1"):
@@ -579,6 +602,9 @@ def test_a_roles_start_line_gives_its_door_and_the_way_back_gives_none(hand):
     did, starts, _ = run("agents.sh", "--restart", "--no-fense")
     assert did.returncode == 2 and not starts and "MISHMERET_DOOR" not in run("agents.sh")[1]
     assert run("agents.sh", "--restart")[1].count("MISHMERET_DOOR=") == 3
+    # the config names the roles and no hand was ever installed, or it was removed: written as before, nothing told
+    assert run("agents-morning.sh", "--remove-hand")[0].returncode == 0
+    assert "MISHMERET_DOOR" not in run("agents.sh")[1] and run("agents.sh", "--watch")[2] == ""
 
 
 def test_the_watch_tells_the_reviewer_once_that_the_hand_is_down(hand):

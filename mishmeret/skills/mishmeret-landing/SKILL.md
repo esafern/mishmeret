@@ -33,6 +33,13 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a
    command of its own; then land again.
 5. THE GATE ALONE: `land.py gate`, a set from the config's `land.gate_sets`, `--tree` for a copy.
+6. WITH A DOOR TO THE HAND (`MISHMERET_DOOR`, on the start line of a role that the config's `fence.hand` names): the
+   same commands. land.py asks the hand for the merge, and the hand asks each question of the landing again, on main's
+   own code. `--because` then begins with an item of the Board and the reviewer's answer to it, `Board #N X`, given on
+   the page: words typed in a pane, or an answer that a role relayed, are refused. Where the reviewer gave the word in
+   your pane, ask it as an item (`board.py ask`), so that they give it on the page, and land after their answer. An
+   operator with a door commits in a worktree and lands from it, as every role does, its code with the verifier's
+   READY TO LAND.
 
 **The rules:**
 - A check's own exit status decides the next step: land.py's output to a file, its status read with `echo "rc=$?"`,

@@ -388,7 +388,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
 - M91 (the hand, the fence's piece 1; #154 A), 2026-12-23, `builder-hand`: notes/PLAN-FENCE.md, AS BUILT.
-    * 66 mutations, each RED. GREEN or hung at first, and their tests made stronger: d2, d4, d5, d6, d14, s9, s16.
+    * The operator's questions (#2229, answered #2230) found three things, built: a door only once the hand has made it
+      (the config names the role before the job is installed); a log line for each Board write; a hook or a server not
+      brought to a new pin is told to the operator. Its sentence is in the landing skill's step 6.
+    * 72 mutations, each RED. GREEN or hung at first, and their tests made stronger: d2, d4, d5, d6, d14, s9, s16.
     * THE TRIAL, on a whole scratch clone (.night/builder-keep/hand-trial.py): the real lane check and git hooks, the
       hand from a true pin by `agents.sh --hand`. A role's own merge refused by the ref hook; no verdict, refused; with
       it, landed in 0.8 s and pinned; `serve`; a pin that is not there, the hand stays; a good pin, it gives way and the
