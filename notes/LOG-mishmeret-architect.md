@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
+    * **[08:07]** Started under pi by #2122, for my knowledge: our own pin moved to d72c2bd (Board #159 A). Nothing
+      asked; done.
+    * **[09:05]** #2151, a REQUEST: the work in my lane that can be done now, in order. ANSWERED #2156, none begun: (1)
+      who writes the Board's record once the fence is up (the audit's M2-5; the builder's M86 is of the same kind),
+      for the fence's plan; (2) what the fence and the push key make needless in the builder's queue; (3) five builds
+      read back against my conditions, with the verifier's reviews of my answers since 12-14; (4) where Girsa's and
+      Norm's roles write, after our fence has run. The fence's plan comes before all four.
+    * SEEN for (2), inferred, not run: the fence covers M2-4 (`export GIT_DIR=` reaching the main clone) and M2-7's
+      `rm` and `mv` in the main clone; not M2-5, nor M2-6.
+    * COUNTED, #229's candidate (two roles waiting on each other), by idle-limit-m4's script on both records to 09:06
+      today, an hour or more: Girsa 21 of 694, none since 12-10's; Mishmeret 3 of 192, the longest 4.8 h (12-14 03:07,
+      this role and the builder). The three not read for whether they were stalls. Dropped, said in #2156.
+    * The plan's 7-day budget at 80%, resetting Sun 15:00: told to the reviewer in my pane.
+
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
       piece with it. Nothing asked. The worktree fast-forwarded to main 5063ff8; #2090 done; inbox 0.

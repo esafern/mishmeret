@@ -4,11 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-23 05:21 (/finish-and-exit), under pi (A42): nothing asked. A41: Board #154 A, both halves of
+- 2026-12-23 (A43): #2151 answered by #2156, four pieces in my lane, none begun: who writes the Board's record once
+  fenced (M2-5); what the fence makes needless in the queue; five builds read back; Girsa's and Norm's write lists.
+- A41: Board #154 A, both halves of
   protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the builder's piece, conditions 1-10 (9, one
   fence for every role; 10, the lander's requests). THE PUSH KEY is a USB security key (#158 A): the reviewer buys it
-  and runs push-key-steps-2026-12-22.md, the operator beside them. Inbox 0; nobody waits on me; nothing runs. The
-  fence's scripts are whole in scripts-2026-12-22.md; all scratch deleted, the two transcript folders too.
+  and runs push-key-steps-2026-12-22.md, the operator beside them. The
+  fence's scripts are whole in scripts-2026-12-22.md.
 - The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
@@ -32,8 +34,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the fence (#154 A), its plan begun, in place of M2-1, M, F, O and R (Board #161 A would put a
-  small fix of the watch first). Part 2's plan conditions 1-5. Then
+- mishmeret-builder: the fence (#154 A), its plan begun, in place of M2-1, M, F, O and R (the watch's fixes first,
+  #161 A, #163 A). Part 2's plan conditions 1-5. Then
   the audit's Should (#131 A); job slots (#919; after #100 A's file); tmux servers (#452); the secrets
   piece (conditions 1-6).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
@@ -44,7 +46,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #159 and #161, open, mishmeret-operator's: our pin's move; the watch's fix and the push.
 - Remote Login off (#140 A): port 22 still answers (12-23 05:21). Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
@@ -52,7 +53,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Open, not the reviewer's
 
-- A candidate with a case, not proposed: two roles waiting on each other, read from the corners (#229).
 - #424's second half: [wezterm-live] refuses every `bash agents.sh` form in a session, tmux projects too
   (term.sh:42 behind the shim; probed 12-21, #1617). Its case: 6 refusals since 12-07, commands not traced.
 - Offered: config refusing land.planned == land.verifier.
