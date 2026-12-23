@@ -74,6 +74,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   rule changed. GO in the hand's next wait, by #165 A (#2212), and the reviewer told so in my pane.
 - #2214 the verifier asks for the drill's CPU: yes, in parts of 30 minutes, 2 workers, one frozen head, the mode off
   between parts, none past 22:45 (#2215). My message says the mode came on three times from 09:06 to 09:36; it was four.
+- #2217: the slot over at 10:24; the builder and the verifier told (#2218, #2219).
+- #167 A's small changes LANDED 929d92b (#2220), 514 passed; pinned 929d92b1084cc0637716330fd8b393e85ab28dd8. ASKED as
+  Board #169: one move of our pin to them and the #item-N links (with the verifier, #2204), then the push.
+- SEEN: a demo Board's server left running since 12-22 00:56 (pid 23581, port 58669, its folder a demo's). Not known
+  why demo.py did not stop it. Asked in my pane whether to stop it.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
