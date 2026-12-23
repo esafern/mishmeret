@@ -16,6 +16,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - .night/cpu-watch.err holds two lines of 12-21, a notice Girsa's config then refused. Its config accepts cpu-watch
   now, and the last notice reached it (#10368): #159's "Girsa's operator still gets its own" stands. No notice has
   been sent from the new pin yet, so its own send to Girsa is not seen.
+- #2123 the verifier: the landing confirmed, no finding. Owed by it: a live session told ON, then OFF, and the wait's
+  end waking one, at the mode's next change.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
