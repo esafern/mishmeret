@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL 2026-12-23 14:22, under pi (A44), for #2277 alone: a line taken out of this file. Nothing else asked.
+- ON CALL 2026-12-23 14:22, under pi (A44): #2277 and #2289 done, nothing else asked.
 - A43's answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
   conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
   fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
@@ -12,7 +12,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   is inferred: the reviewer's sign-in is the trial's first step. PLAN-FENCE.md read at ae61300, not its
   revision f27e07a, which takes 22-28. Scripts: my worktree's .night/architect-keep/, kept until the fence is on main.
   Not now (#2157): five builds read back; Girsa's and Norm's writes.
-- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195.
+- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195. A note is read against its
+  message's list before its commit (missed 12-23, #2289).
 - FINISH AT 97% of the 7-day window (#164 A). A size I give for my own work: 12-23's took a third of what I said.
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
@@ -39,8 +40,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand LANDED (389fa5a; not read by me), then the fence (#154 A), with 22-28. Beside them
-  S2 with the stamp, M1-2, job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned
-  again after the fence (#168 A).
+  job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned again after
+  the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed or retired rows come to me.

@@ -11,6 +11,11 @@ A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * MISS (A QUESTION THE REVIEWER CAN DECIDE): a line with no item and no words of its own stood a week in the
       reviewer's list. A line there names its Board item, or says what is to be decided.
     * The plan's 7-day budget at 86%, resetting Sun 15:00: told to the reviewer in my pane.
+    * **[14:55]** #2289 (the operator, a copy): a sentence of a design note of mine belonged on the Board alone (#2157's
+      rule). TRUE, by the note and my own message. My other finds of that day looked for in what main adds to
+      origin: none there. The note is left as it is, as asked; the reviewer has it as Board #173. No answer owed.
+    * MISS (none; #2157's rule): the note was not read against its own message before the commit.
+    * Board #170 A and #171 A: M1-2 and S2 dropped; the rebase's stamp landed feffdb2. The state follows.
 
 A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
     * **[08:07]** Started under pi by #2122, for my knowledge: our own pin moved to d72c2bd (Board #159 A). Nothing
