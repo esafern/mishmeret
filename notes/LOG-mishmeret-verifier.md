@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V420.** 2026-12-23 - #2085, the builder: M1-1's build at b8eb321, READY TO LAND, one NOTE (typed; a copy to the
+  operator). missing-pin-plan-2026-12-23.md, The build. The gate 507; 16 mutations RED; the two steps followed by hand
+  on a copy of the first project's shim. NOTE 1: with a secret listed inside the clone the message says reads pass, and
+  they do not. Owed by the landing: the first project's block, the second's copy, Mishmeret's own shim (the operator's:
+  the Grep of a hard link, V418, and a Read whose file_path is no string).
+
+- **V419.** 2026-12-23 - Our own pin landed as checked, 59a631c = 6860307 by patch-id (168d9364). The main clone's live
+  hook, asked as each of the four roles: right on eleven commands, five of the forms #151 A's piece closes among them.
+
 - **V418.** 2026-12-23 - #2082, the builder: M1-1's plan at a9f49c3 (a project's clone with no pin can be read; Board
   #153 A), READY ONCE REVISED (#2083, typed). missing-pin-plan-2026-12-23.md. MEDIUM 1: the block's comment leaves out
   `import glob`, and with a secret path listed every read is then refused with no reason given; proto.py lists none, so

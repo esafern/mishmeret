@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V418 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V420 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -21,12 +21,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. Our own pin's move to 0202f5c (V417): READY TO LAND, the operator's to land; its landing confirmed, then the push
-   of main is the operator's (#152 A, #156 A).
-0a. M1-1 (#153 A, branch builder-missing-pin): plan READY ONCE REVISED at a9f49c3 (V418); at the build's check, mp/'s
-   probes with a secret path listed. Then #148 A (the hook says the CPU watch's mode), then the fence in place of M2-1,
-   M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the operator's acts after a cd that fails,
-   #157 A). Owed: Girsa's hook; #126 A part 2.
+0. M1-1 (#153 A, branch builder-missing-pin): READY TO LAND at b8eb321 (V420), the builder's to land; its landing
+   confirmed. Owed after it, by its message: the first project's block, the second's copy, Mishmeret's own shim (the
+   operator's: a Grep of a hard link passes, V418).
+0a. Then #148 A (the hook says the CPU watch's mode), then the fence in place of M2-1, M, F, O and R (#154 A; its plan
+   with mishmeret-review's R1, V414, and the operator's acts after a cd that fails, #157 A). The push of main is the
+   operator's (#152 A, #156 A). Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first

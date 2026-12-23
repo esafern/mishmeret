@@ -59,3 +59,35 @@ The one-way test run on both shims is what keeps them from drifting.
 
 proto.py's 15 calls on the built shim with a secret path listed; xreads.py; each mutation; the suite; REFERENCE's
 paragraph. Kept in `.night/verifier-keep/mp/`.
+
+# The build (2026-12-23)
+
+b8eb3215a6a29e8fcf28a17b2ff3299728d7781b (builder-missing-pin; mishmeret-builder's #2085), on main 0202f5c.
+
+Verdict: **READY TO LAND**, one NOTE.
+
+## The findings of the plan, each in the build (R64)
+
+- MEDIUM 1: `import glob` stands in the block, so two steps are left; a fault is named in the refusal; the tests' config
+  lists a secret outside the clone. LOW 1: the hard link is asked for Grep too; Mishmeret's own shim is the operator's,
+  the builder's to tell it with the landing (owed). NOTE 1 and NOTE 2 are in the plan.
+- The plan's files: project_shim.py, tests/test_project_shim.py, the mutations, the manifest, REFERENCE.md, each in the
+  diff. test_visitor.py is not touched: the projects' shim has a one-way test of its own. Owed, by the landing's
+  message: the first project's block (girsa-operator's), the second project's copy.
+- The one change made after the plan, "cannot run here": right, since a retired variable name raises the same Missing on
+  the first project's shim, on a machine that is set up.
+
+NOTE 1. Where a project lists a secret INSIDE its clone, a Read is refused and the message still says that Read, Grep
+and Glob inside the clone pass. Neither project lists one, and Mishmeret's own shim says the same. At the next touch.
+
+## What was run, on clones at b8eb321
+
+- The gate: 507 passed (375.13 s), rc 0. The lane check: the manifest outside the lane, on Board #80 A's words.
+- The builder's 16 mutations: each RED, each by the call or the sentence it is for.
+- The two steps, followed from the comment alone on a copy of the first project's own shim (hand.py), "from here" read
+  both ways, from the block's first line and from the line that says it: with no checkout, no pin and a retired name
+  set, 13 calls each: the four reads rc 0, the nine others rc 2. A secret is listed in its config.
+- xreads.py on the built shim, 217,470 calls: no Read and no Grep leaves the clone. What the guard refuses and this
+  passes: a Glob whose `path` is the hard link, a name and no content.
+- No rule 45: role_guard.py does not change, and with the pin there the block is not reached.
+- Net code: project_shim.py 65 lines in, 3 out. R5: as at the plan, Mishmeret's own shim's rule again, by need.
