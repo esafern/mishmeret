@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V435.** 2026-12-23 - #2135, the builder: the fix of #2125's MEDIUM 1 at 73da1b9, READY TO LAND, NIT 1 in the plan's
+  words (typed, #2136; a copy to the operator, #2137). plain-words-2026-12-23.md, its details on the Board alone until
+  the fix is on main. It lands after Board #163's answer. Owed then: the landing by patch-id and the escape's row.
+
 - **V434.** 2026-12-23 - #161 A's fix landed as checked: 63b1004 is 3f88470 by patch-id; only notes differ beside it.
   Three rows in ESCAPES.md (#161's, the first-pane test's, v15's); my misses filed, at 9678bd7 (R47) and a218b38. Not
   live until our own pin moves to it.
