@@ -63,7 +63,9 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
 Needs only Python's standard library."""
 import argparse
 import fcntl
+import functools
 import glob
+import inspect
 import json
 import os
 import re
@@ -161,7 +163,12 @@ def _append(make, folder=None):
     folder = folder or board_dir()
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "board.jsonl")
-    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+    try:
+        fh = open(path, "a", encoding="utf-8", newline="\n")
+    except PermissionError as e:        # inside a fence, with no door: said, never a silent loss
+        raise ValueError(f"nothing was written: this session may not write the Board's record itself ({e}), and its "
+                         "start line gave it no door to the hand (MISHMERET_DOOR)") from None
+    with fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         event = make(read_events(folder))     # the kept parse, exact under the lock (condition 1)
         cut = _last_byte(path) not in (b"", b"\n")       # a cut-off last line: the new event on a line of its own
@@ -169,6 +176,66 @@ def _append(make, folder=None):
         fh.flush()
         os.fsync(fh.fileno())
         return event
+
+
+# A SESSION'S WRITES GO THROUGH ITS DOOR (notes/PLAN-FENCE.md, piece 1; hand.py): THE CLOSED LIST, each function that
+# appends to the record and may be asked for by a role, with the parameter that names who asks - the door fills it
+BY_DOOR = {"set_status": "role", "set_plan": "role", "end_plan": "role", "hold": "role", "release": "role",
+           "ask": "role", "answer": "via", "withdraw": "by", "qa": "role", "qa_more": "role", "landed": "role",
+           "session_event": "role", "refusal_event": "role", "miss_event": "writer", "send": "role", "done": "role"}
+# the others that append, each with why no role may ask for it
+OUTSIDE = {"defer": "the reviewer's, by the page", "ring_event": "the watch's", "notice": "the CPU watch's",
+           "_send_out": "reached through send"}
+COUNTED = {"refusal_event"}     # rows that nothing acts on: a hook never waits for a hand that is down to write one
+DOOR_TRY, DOOR_REPLY, DOOR_QUICK = 5, 30, 1     # seconds: a hand that is down is tried; a reply, and a COUNTED row's
+
+
+def _ask_hand(door, what, given):
+    """The row that the hand wrote for this request, or ValueError with its words. Nothing was sent to a hand that is
+    down; a request that was sent is never sent again (the architect's condition 17)."""
+    import socket
+    quick = what in COUNTED
+    until = time.monotonic() + (0 if quick else DOOR_TRY)
+    while True:
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        s.settimeout(DOOR_QUICK if quick else DOOR_REPLY)
+        try:
+            s.connect(door)
+            break
+        except (ConnectionRefusedError, FileNotFoundError):
+            s.close()
+            if time.monotonic() >= until:
+                raise ValueError("the hand, which writes the Board, does not answer: nothing was written") from None
+            time.sleep(0.1)
+        except OSError as e:
+            s.close()
+            raise ValueError(f"the door {door} did not open ({e}): nothing was written") from None
+    with s:
+        try:
+            s.sendall((json.dumps({"do": what, "with": given}) + "\n").encode())
+            said = s.makefile("rb").readline()
+        except OSError:
+            said = b""
+    if not said:
+        raise ValueError("the hand gave no reply: it may have been written - read the Board before asking again")
+    said = json.loads(said)
+    if "no" in said:
+        raise {"NotOpen": NotOpen, "Answered": Answered}.get(said.get("kind"), ValueError)(said["no"])
+    return said["row"]
+
+
+def _by_door(write):
+    """`write`, one of BY_DOOR's: asked of the hand when this session's start line gave it a door, else run here. The
+    one way in, put round each at the end of this file; the variable only routes, it gives no right."""
+    @functools.wraps(write)
+    def way(*args, **kwargs):
+        door = os.environ.get("MISHMERET_DOOR")
+        if not door:
+            return write(*args, **kwargs)
+        given = inspect.signature(write).bind(*args, **kwargs).arguments
+        more = given.pop("fields", {})          # session_event's own
+        return _ask_hand(door, write.__name__, {**given, **more})
+    return way
 
 
 STATES = ("working", "idle", "waiting-agent", "waiting-reviewer")
@@ -458,11 +525,12 @@ def hold_refusal(now, role, session):
     return _theirs(now, session)
 
 
-def hold(role, why):
+def hold(role, why, session=None):
+    """`session`, here and in release: _session()'s answer, given by the caller - the hand's own is no session's."""
     _check_role(role)
     if not why.strip():
         raise ValueError("say what the hold is for (--why)")
-    session, pid, started = _session()
+    session, pid, started = session or _session()
 
     def make(events):
         now = held(events)
@@ -477,8 +545,8 @@ def hold(role, why):
     return _append(make)
 
 
-def release(role):
-    session = _session()[0]
+def release(role, session=None):
+    session = (session or _session())[0]
 
     def make(events):
         now = held(events)
@@ -584,10 +652,12 @@ def answer(item_id, text, note="", change=False, via=None):
     return _append(make)
 
 
-def withdraw(item_id, why):
+def withdraw(item_id, why, by=None):
+    """`by`: the role that withdrew it, where a door says so."""
     if item_id not in items():
         raise ValueError(f"no item {item_id}")
-    return _append(lambda events: {"type": "withdraw", "id": item_id, "ts": _now(), "why": why.strip()})
+    return _append(lambda events: {"type": "withdraw", "id": item_id, "ts": _now(), "why": why.strip(),
+                                   **({"by": by} if by else {})})
 
 
 def defer(item_id, on=True):
@@ -724,6 +794,7 @@ def started_since(role, landing, events=None):
 # never find out till i ask"): a role's session's start and end, from Claude Code's SessionStart and SessionEnd
 # (board_hook.py), and a finished role that agents.sh --next did not start again - each a row of its own
 SESSION_EVENTS = ("start", "end", "not-started")
+SESSION_FIELDS = {"source", "woken", "limit", "runner", "name", "reason", "said", "last", "why"}
 LAST_WORDS = 300
 # why agents.sh --next did not start a finished role again (its `tell`): the corner's words - short, so the why fits
 # beside "Finished 20:34" at the reviewer's smaller window (girsa-ui-steward, on 9b93924's shots) - the whole sentence
@@ -743,8 +814,10 @@ NOT_STARTED = {"night": ("a night run is going", "a night run is going: that run
 def session_event(role, event, session=None, **fields):
     """A row of the role's session record: `start` (its `source`, what woke it), `end` (its `reason`, the closing
     sentence it `said` or None, its `last` words when it said none), or `not-started` (`why`, a key of NOT_STARTED).
-    A field given None is left out."""
+    A field given None is left out; one that is not SESSION_FIELDS' is refused, or it could write over the row's own."""
     _check_role(role)
+    if not set(fields) <= SESSION_FIELDS:
+        raise ValueError(f"a session's row has no {', '.join(sorted(set(fields) - SESSION_FIELDS))}")
     if event not in SESSION_EVENTS:
         raise ValueError(f"a session's event is one of {', '.join(SESSION_EVENTS)}, not {event!r}")
     if event == "not-started" and fields.get("why") not in NOT_STARTED:
@@ -1886,7 +1959,12 @@ def main(argv=None):
             as_self(args.role)
         if args.cmd == "ask":
             body = open(args.body_file, encoding="utf-8").read() if args.body_file else args.body
-            it = ask(args.role, args.title, body, args.kind, args.option, args.recommend, args.link, args.image)
+            # an image's full path: a hand has another folder (ask() reads KEY=PATH, and takes a full path as it is)
+            keys = {o.partition("=")[0].strip() for o in args.option}
+            pics = [(k + "=" if k else "") + os.path.abspath(os.path.expanduser(p.strip())) for k, p in (
+                raw.split("=", 1) if raw.partition("=")[0].strip() in keys and "=" in raw else ("", raw)
+                for raw in args.image if raw)]
+            it = ask(args.role, args.title, body, args.kind, args.option, args.recommend, args.link, pics)
             print(f'#{it["id"]} on the Board ({_url()}#item-{it["id"]}) - wait for it: '
                   f'python3 {me} wait {it["id"]}')
         elif args.cmd == "wait":
@@ -1969,12 +2047,12 @@ def main(argv=None):
                 p = set_plan(args.role, args.effort, args.step, args.note)
                 print(f"{args.effort!r}: {len(p['steps'])} steps on the Board ({_url()})")
         elif args.cmd == "hold":
-            e = hold(args.role, args.why)
+            e = hold(args.role, args.why, list(_session()))
             print(f"main held by {args.role}" + (f" - taken over from session {e['over'][:8]}, whose process is gone"
                                                  if e.get("over") else "")
                   + f" - release it after the landing: board.py release --role {args.role}")
         elif args.cmd == "release":
-            e = release(args.role)
+            e = release(args.role, list(_session()))
             print("main released" + (f" - the hold of session {e['gone'][:8]}, whose process is gone"
                                      if e.get("gone") else ""))
         elif args.cmd == "withdraw":
@@ -2111,6 +2189,8 @@ def main(argv=None):
         return 2
     return 0
 
+
+globals().update({name: _by_door(globals()[name]) for name in BY_DOOR})
 
 if __name__ == "__main__":
     sys.exit(main())

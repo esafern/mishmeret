@@ -76,6 +76,8 @@ FIELDS = {
                                 # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
     "cpu_watch": dict,          # cpu_watch (OPTIONAL; notes/PLAN-CPU-WATCH.md): this project runs the machine's one CPU
                                 # watch - {"also": ["<project>/<role>", ...], other projects' roles its notices reach}
+    "fence": dict,              # hand (OPTIONAL; notes/PLAN-FENCE.md): {"hand": [the roles whose sessions write the
+                                # Board through hand.py, each by a door of its own]}
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
@@ -111,7 +113,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes", "guard.push_check",
-            "guard.retired_remotes", "guard.checks", "terminal", "nickname", "cpu_watch",
+            "guard.retired_remotes", "guard.checks", "terminal", "nickname", "cpu_watch", "fence",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -349,6 +351,10 @@ def load(p=None):
             for a in also["also"])):
         raise ConfigError(f"{p}: cpu_watch is {{\"also\": [\"<project>/<role>\", ...]}}, each project one of "
                           "`projects`")
+    fence, names = cfg.get("fence", {"hand": []}), {r["name"] for r in cfg["roles"]}      # notes/PLAN-FENCE.md
+    if not (isinstance(fence, dict) and set(fence) == {"hand"} and isinstance(fence["hand"], list)
+            and all(isinstance(r, str) and r in names for r in fence["hand"])):
+        raise ConfigError(f"{p}: fence is {{\"hand\": [roles of this config]}}")
     for pattern, owners in cfg["guard"].get("tools", {}).items():     # notes/PLAN-EVERY-TOOL.md: ["*"] every role
         if not (isinstance(owners, list) and owners
                 and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):

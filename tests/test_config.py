@@ -55,7 +55,8 @@ def sample():
         "expiring": [{"name": "a placeholder login", "who": "the reviewer", "how": "placeholder steps",
                       "source": {"date": "2030-01-02"}}],
         "projects": {"Other": {"config": "~/work/other/.mishmeret/config.json", "accept": ["other-operator"]}},
-        "favicon": ".mishmeret/icon.png", "cpu_watch": {"also": ["Other/other-operator"]}}
+        "favicon": ".mishmeret/icon.png", "cpu_watch": {"also": ["Other/other-operator"]},
+        "fence": {"hand": ["ex-builder"]}}
 
 
 @pytest.fixture

@@ -1,0 +1,18 @@
+[
+  ["d1 a name in the request believed", "    if named not in (None, door) and what != \"answer\":", "    if False:"],
+  ["d2 another role's session believed", "        if given.get(key) is not None and board.address_role(given[key]) != door:", "        if False:"],
+  ["d3 a landing's verdict from any door", "        if door != verifier:", "        if False:"],
+  ["d4 any function of board.py asked for", "    if not isinstance(what, str) or what not in board.BY_DOOR:", "    if not isinstance(what, str) or not hasattr(board, what):"],
+  ["d5 an object taken for a word", "    if bad:", "    if False:"],
+  ["d6 a request of any length", "            if len(line) > LIMIT:", "            if False:"],
+  ["d7 a bad request takes its caller's reply", "        except Exception as e:                  # one bad request never takes the hand down\n            said = {\"no\": f\"the hand's own fault, {type(e).__name__}: {e}\"}\n", ""],
+  ["d8 a relayed answer named as before", "    given[who] = door                           # an", "    given[who] = named or door                  # an"],
+  ["d9 a path too long found by macOS", "    if long:", "    if False:"],
+  ["d10 a row's own fields written over", "    if not set(fields) <= SESSION_FIELDS:", "    if False:", "mishmeret/board.py"],
+  ["d11 a refusal's row waited for", "    until = time.monotonic() + (0 if quick else DOOR_TRY)", "    until = time.monotonic() + DOOR_TRY", "mishmeret/board.py"],
+  ["d12 a command gives up at once", "    until = time.monotonic() + (0 if quick else DOOR_TRY)", "    until = time.monotonic()", "mishmeret/board.py"],
+  ["d13 the session left to the hand", "            e = hold(args.role, args.why, list(_session()))", "            e = hold(args.role, args.why)", "mishmeret/board.py"],
+  ["d14 an image's path as typed", "os.path.abspath(os.path.expanduser(p.strip())) for k", "p.strip() for k", "mishmeret/board.py"],
+  ["d15 the door never used", "        if not door:\n            return write(*args, **kwargs)", "        if True:\n            return write(*args, **kwargs)", "mishmeret/board.py"],
+  ["d16 a fence with a role that is not there", "            and all(isinstance(r, str) and r in names for r in fence[\"hand\"])):", "            ):", "mishmeret/config.py"]
+]
