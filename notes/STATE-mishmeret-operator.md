@@ -7,7 +7,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 THE WATCH'S HOLE (Board #161 A, #163 A): fixed, our pin runs it, pushed (#167 A). The next push waits for a new word.
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill runs in parts (#2215).
-WITH THE REVIEWER: Board #169, one move of our pin to 929d92b (#167 A's changes) and the #item-N links, then the push.
+WITH THE REVIEWER: Board #169, our pin's move to 1d47169 (#167 A's changes, the #item-N links), then the push. Made, not
+committed: branch operator-own-pin-1d47169 in ~/work/mishmeret-operator-core; on A commit it, then to the verifier.
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -44,15 +45,13 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): done through #163 A; next #167 A's three small
-  changes, the hand, then the fence (#154 A, in place of M2-1, M, F, O, R); in its waits (#165 A) the #item-N links, the
-  slow guard's cause (#2155), S2 with the rebase stamp (#1599), M1-2; then job slots (#123 A); the action journal; rule
-  reach 4 (#2192).
+- BUILDER'S ORDER (#2192): the hand (M91), then the fence (#154 A); in its waits (#165 A) the slow guard's fix (#2212),
+  S2 with the rebase stamp (#1599), M1-2; then job slots (#123 A), the action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (929d92b), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (1d47169), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.

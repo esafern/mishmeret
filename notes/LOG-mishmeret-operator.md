@@ -79,6 +79,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Board #169: one move of our pin to them and the #item-N links (with the verifier, #2204), then the push.
 - SEEN: a demo Board's server left running since 12-22 00:56 (pid 23581, port 58669, its folder a demo's). Not known
   why demo.py did not stop it. Asked in my pane whether to stop it.
+- The #item-N links LANDED 1d47169 (#2223, #2224), 515 passed; pinned 1d47169187df85ccf606b207f622fd4bcbf13ed6. Our
+  pin's move to it made on operator-own-pin-1d47169, not committed before #169's answer; --tools, --pin-core and
+  cpu_watch --check rc 0. It brings agents.sh, board_server.py and cpu_watch.py alone.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
