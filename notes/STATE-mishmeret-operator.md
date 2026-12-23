@@ -43,8 +43,9 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
   subfolder's file not covered). Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
-- Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
-  #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
+- MINE, operator-mutate-limit (#2311): mutate.py's time limit; land on the verdict.
+- Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
+  V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER (#2192): the fence (#154 A), begun;

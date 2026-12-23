@@ -20,6 +20,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   and exit 1 means not yet. I land it after that branch, with a verdict; not in #175's move. The branch's diff of
   board.py read, nothing run.
 - MISS (a Board row): #2307 typed into the state before the send printed it; it was right.
+- #2310 the builder (01:44): guard-measure's mutate.py had no time limit; a mutant of its own hung a sweep 44 minutes
+  (#2308, girsa-operator). Mine, built: 96c9468 on operator-mutate-limit, LIMIT 1200 s as the drill's, the run's group
+  killed with it, drill.py's `Timed` gone. 8 tests passed; self-check.json's 24 rows RED. To the verifier (#2311), the
+  builder told (#2312). The suite whole not run: the landing's gate.
+- Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
 
