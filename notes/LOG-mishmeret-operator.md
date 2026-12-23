@@ -24,6 +24,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (#2308, girsa-operator). Mine, built: 96c9468 on operator-mutate-limit, LIMIT 1200 s as the drill's, the run's group
   killed with it, drill.py's `Timed` gone. 8 tests passed; self-check.json's 24 rows RED. To the verifier (#2311), the
   builder told (#2312). The suite whole not run: the landing's gate.
+- #2314 the verifier, a copy (01:54): the fence for pi roles NOT YET; its finds on the Board alone. It has the hand's
+  first turn wait on that fix too. Read against the branch: `fence.hand` and `fence.roles` are two keys, and hand.py is
+  not in its diff, so #175 stands as asked. To be said in the request for the move's check.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
