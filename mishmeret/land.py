@@ -13,6 +13,7 @@ exit - a stop's SIGTERM, or SIGHUP, included (M07 item 6; notes/PLAN-LAND-SIGNAL
   PYTHON .claude/land.py land ROLE notes|code [--plan PLAN] [--accept FILE::NAME...] [--because WORDS]
   PYTHON .claude/land.py check-conflict FILE... [--accept NAME...]
   PYTHON .claude/land.py gate [--set landing|rebuild|after-apply] [--tree DIR]
+  PYTHON .claude/land.py hand pin SHA | prune | drop BRANCH | serve
 
 `commit`: the index empty first; the NAMEs staged and compared; the lane check (`--doc-only` for notes), the message
 handed to it; on a branch, a code commit's tests, `--tests` (required: `none` runs none and the message says so; any
@@ -32,6 +33,9 @@ clone; then the gate again on a frozen copy of the main clone taken whole, the c
 (code); the hold released.
 `check-conflict`: at a stopped rebase, each resolved file compared statement by statement with the three versions git
 is merging, before it is continued. `gate`: the one home of the gate's file lists.
+`hand`, for a session with a door (notes/PLAN-FENCE.md): the hand asked to pin a commit of main, to remove the old pins
+that nothing names, to delete a branch that main holds in full, or to start the Board's server again. With a door,
+`land` asks the hand for its merge too.
 
 Standard library only, git and the repository's tools by subprocess, nothing from pipeline/ imported: a landing tool
 must not depend on the code it lands. Exit 0 done, 1 a red gate, 2 refused.
@@ -757,13 +761,30 @@ def _merge_by_the_hand(where, kind, branch, head, plan, because):
     reply that did not come leaves main to say whether it landed."""
     import board as board_py
     try:
-        board_py._ask_hand(os.environ["MISHMERET_DOOR"], "land", {
+        did = board_py._ask_hand(os.environ["MISHMERET_DOOR"], "land", {
             "branch": branch, "sha": head, "kind": kind, "plan": plan, "because": because,
             "session": board_py._session()[0]}, reply=HAND_REPLY)
+        for key in sorted(set(did) - {"landed"}):
+            print(f"  the hand: {key} {did[key]}")
     except ValueError as e:
         if said(where.main_tree, "rev-parse", where.main_branch) != head:
             raise Refused(f"the hand did not land it, and {where.main_branch} is not at {head[:8]}: {e}") from None
         print(f"  the hand landed it, though its reply did not come: {e}")
+
+
+def ask_hand(what, of=None):
+    """One of the hand's small ones (hand.OWN), asked for by a session with a door."""
+    import board as board_py
+    door, key = os.environ.get("MISHMERET_DOOR"), {"pin": "sha", "drop": "branch"}.get(what)
+    if not door:
+        raise Refused("this session has no door to the hand (MISHMERET_DOOR): it does this by git itself")
+    if bool(key) != bool(of):
+        raise Refused(f"hand {what} takes " + (f"a {key}" if key else "nothing more"))
+    try:
+        did = board_py._ask_hand(door, what, {key: of} if key else {}, reply=HAND_REPLY)
+    except ValueError as e:
+        raise Refused(str(e)) from None
+    print("".join(f"  {k}: {', '.join(v) or 'none' if isinstance(v, list) else v}\n" for k, v in did.items()), end="")
 
 
 def _merge(where, role, kind, branch, head, tip):
@@ -1138,6 +1159,9 @@ def main(argv=None):
     g = sub.add_parser("gate")
     g.add_argument("--set", dest="name", choices=sorted(GATE_SETS), default="landing")
     g.add_argument("--tree", default=".")
+    h = sub.add_parser("hand")
+    h.add_argument("what", choices=("pin", "prune", "drop", "serve"))
+    h.add_argument("of", nargs="?", help="the sha to pin, or the branch to drop")
     args = ap.parse_args(argv)
     tests = getattr(args, "tests", None)
     if tests and len(tests) > 1:
@@ -1167,6 +1191,8 @@ def main(argv=None):
                 print(f"  {said}")
         elif args.verb == "check-conflict":
             check_conflict(args.files, args.accept)
+        elif args.verb == "hand":
+            ask_hand(args.what, args.of)
         else:
             return 1 if run_gate(os.path.realpath(args.tree), args.name) else 0
     except Refused as e:

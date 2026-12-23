@@ -4,28 +4,43 @@ for the roles that the config's `fence.hand` names. Each has a DOOR to it, a Uni
 {"do": NAME, "with": {...}}, NAME one of board.py's writing functions on its list (board.BY_DOOR); the reply is one
 line, {"row": ...} or {"no": why}.
 
-    python3 hand.py            open the doors and serve, until it is stopped
+    python3 hand.py            open the doors and serve; run from a pin, give way to the next one the config names
+    python3 hand.py --check    asked of a new pin before that: it reads the config, and a door of it answers
 
 The caller's side is board.py's: it sends a session's writes here when the start line gave the session a door
 (MISHMERET_DOOR), and writes by itself when not. Both take the record's own lock, so they work side by side. IT CLOSES
 NOTHING ALONE: until a role's fence is up, that role can still write the record directly."""
+import glob
 import inspect
 import json
 import os
 import re
+import shlex
+import signal
 import socketserver
+import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board    # noqa: E402
 import config   # noqa: E402
 
-LIMIT = 1 << 20         # bytes in a request
+HERE = os.path.dirname(os.path.abspath(__file__))
+EVERY = 20              # seconds between two looks at the pin that the config names
+PRUNE_AFTER = 14        # days that a pin no config names is kept
+LIMIT = 1 << 20        # bytes in a request
 WAIT = 5                # seconds a silent caller is waited for
 PATH_LIMIT = 103        # bytes of a socket's path: macOS holds 104, its end mark among them (Linux 108)
+DOING = threading.Lock()        # one landing, or one of the small ones, at a time
 WRITING = threading.Lock()      # one request at a time: the functions read the record's kept parse before its lock
+
+
+def _say(line):
+    """A line of the hand's own log, its output."""
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}", flush=True)
 
 
 def door_of(role, cfg):
@@ -121,10 +136,140 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None):
             raise ValueError(f"git merge --ff-only refused: {(merged.stderr or merged.stdout).strip()}")
     except lander.Refused as e:
         raise ValueError(str(e)) from None
-    return {"landed": [tip, sha]}
+    did = {"landed": [tip, sha]}
+    if kind == "code" and os.path.isdir(os.path.join(top, ".pins")):
+        try:
+            did.update(pin(role, sha))
+        except ValueError as e:                 # it has landed: a pin that fails is said, and asked for again
+            did["not pinned"] = str(e)
+    return did
 
 
-OWN = {"land": land}            # what the hand does itself, each asked for by `role`; the rest is board.BY_DOOR
+# THE SMALL ONES (item 5; the architect's condition 10): each is harmless whoever asks for it, the rule for adding one.
+def _top(pins=False):
+    top = config.main_clone(config.root())
+    if pins and not os.path.isdir(os.path.join(top, ".pins")):
+        raise ValueError("this project keeps no pins: they are in Mishmeret's own checkout")
+    return top
+
+
+def _git(top, *args):
+    did = subprocess.run(["git", "-C", top, *args], capture_output=True, text=True)
+    if did.returncode:
+        raise ValueError(f"git {' '.join(args[:2])}: {(did.stderr or did.stdout).strip()}")
+    return did.stdout.strip()
+
+
+def _on_main(top, ref):
+    """(the main clone's branch, whether it holds `ref` in full)."""
+    main = _git(top, "symbolic-ref", "--short", "HEAD")
+    return main, subprocess.run(["git", "-C", top, "merge-base", "--is-ancestor", ref, f"refs/heads/{main}"],
+                                capture_output=True).returncode == 0
+
+
+def pin(role, sha):
+    """`sha`, a commit on main, given the worktree that projects run it from, `.pins/<sha>`."""
+    top = _top(pins=True)
+    if not re.fullmatch(r"[0-9a-f]{40}", str(sha)) or not _on_main(top, sha)[1]:
+        raise ValueError(f"a pin is the full sha of a commit on main, not {sha!r}")
+    at = os.path.join(top, ".pins", sha)
+    if not os.path.isdir(at):
+        _git(top, "worktree", "add", "--detach", at, sha)
+    return {"pinned": sha}
+
+
+def _named(top):
+    """The pins that a config names: each worktree's of this project and of every project beside it. A config that
+    cannot be read stops the prune, since its pin is not known."""
+    # shortcut: a project kept elsewhere is not seen, nor the pin of a program started through a shim (ps shows the
+    # shim). The age spares both a while, and the shim's own words give the line that makes a pin again; a list of the
+    # projects in the config, when one is kept elsewhere
+    trees = {top}
+    for tree in glob.glob(os.path.join(glob.escape(os.path.dirname(top)), "*", "")):
+        if board._fact_config(tree)[0]:
+            trees.add(tree.rstrip(os.sep))
+    for tree in [t for t in trees if os.path.exists(os.path.join(t, ".git"))]:
+        trees |= {line[len("worktree "):] for line in _git(tree, "worktree", "list", "--porcelain").splitlines()
+                  if line.startswith("worktree ")}
+    named = set()
+    for tree in trees:
+        if f"{os.sep}.pins{os.sep}" not in tree:
+            path, cfg = board._fact_config(tree)
+            if not isinstance(cfg, dict):
+                raise ValueError(f"{path} cannot be read, so the pin it names is not known: nothing was removed")
+            named.add(cfg.get("mishmeret_commit"))
+    return named
+
+
+def prune(role):
+    """The pins removed that no config names, that no running command shows and that are PRUNE_AFTER days old, and git's
+    records of worktrees that are gone. git itself keeps a pin that holds a file of its own."""
+    top = _top(pins=True)
+    named, pins = _named(top), os.path.join(top, ".pins")
+    ps = subprocess.run(["ps", "-axo", "command="], capture_output=True, text=True)
+    if ps.returncode or not ps.stdout:
+        raise ValueError("ps did not say what is running: nothing was removed")
+    _git(top, "worktree", "prune")
+    removed, kept = [], []
+    for sha in sorted(os.listdir(pins)):
+        at = os.path.join(pins, sha)
+        made = os.path.join(at, ".git")         # written once, at the pin's making
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or sha in named or at in ps.stdout or HERE.startswith(at + os.sep) \
+                or not os.path.isfile(made) or time.time() - os.path.getmtime(made) < PRUNE_AFTER * 86400:
+            continue
+        try:
+            _git(top, "worktree", "remove", at)
+            removed.append(sha)
+        except ValueError:
+            kept.append(sha)
+    return {"removed": removed, "git kept": kept}
+
+
+def drop(role, branch):
+    """A branch deleted that main holds in full; git refuses one that a worktree has checked out."""
+    top = _top()
+    main, whole = _on_main(top, f"refs/heads/{branch}")
+    if branch == main or not whole:
+        raise ValueError(f"{branch!r} is no branch that {main} holds in full")
+    was = _git(top, "rev-parse", f"refs/heads/{branch}")
+    _git(top, "branch", "-d", "--", branch)
+    return {"dropped": branch, "was": was}
+
+
+def _server():
+    """(the pids that listen on the Board's port, the command of each)."""
+    pids = board.board_pid(config.load()["board_port"])
+    if pids is None:
+        raise ValueError("lsof did not say what listens on the Board's port")
+    return pids, [subprocess.run(["ps", "-o", "command=", "-p", p], capture_output=True, text=True).stdout
+                  for p in pids]
+
+
+def serve(role):
+    """The Board's server stopped, and started from the hand's own Mishmeret, once that is seen to load."""
+    pids, runs = _server()
+    if any("board_server.py" not in r for r in runs):
+        raise ValueError(f"the Board's port is held by another program: {' '.join(runs).strip()[:200]}")
+    line = [sys.executable, os.path.join(HERE, "board_server.py")]
+    tried = subprocess.run([*line, "--help"], capture_output=True, text=True, timeout=60)
+    if tried.returncode:
+        raise ValueError(f"the new server does not load, and the old one stays: {tried.stderr.strip()[-300:]}")
+    for p in pids:
+        os.kill(int(p), signal.SIGTERM)
+    until = time.monotonic() + 10
+    while _server()[0]:
+        if time.monotonic() > until:
+            raise ValueError("the old server was told to stop, and still listens")
+        time.sleep(0.1)
+    began = subprocess.run([*line, "--detach"], cwd=_top(), stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           timeout=60)
+    if began.returncode:
+        raise ValueError(f"NO SERVER RUNS NOW, the new one did not start: {began.stderr.strip()[-300:]}")
+    return {"served": began.stdout.strip()}
+
+
+# what the hand does itself, each asked for by `role`, one at a time; the rest is board.BY_DOOR
+OWN = {"land": land, "pin": pin, "prune": prune, "drop": drop, "serve": serve}
 
 
 def run(door, request):
@@ -155,7 +300,14 @@ def run(door, request):
     except TypeError as e:
         raise ValueError(f"{what}: {e} - the hand runs main's Mishmeret: take main") from None
     if what in OWN:             # a landing's checks take seconds: no Board write waits for them
-        return write(**given)
+        with DOING:
+            try:
+                did = write(**given)
+            except Exception as e:
+                _say(f"{door} asked {what} {given}: refused, {e}")
+                raise
+            _say(f"{door} asked {what} {given}: {did}")
+            return did
     with WRITING:
         return write(**given)
 
@@ -194,29 +346,120 @@ def open_doors(cfg):
     long = [door_of(r, cfg) for r in roles if len(os.fsencode(door_of(r, cfg))) > PATH_LIMIT]
     if long:
         raise ValueError(f"a door's path is at most {PATH_LIMIT} bytes, and this one is longer: {long[0]}")
-    servers = []
-    for role in roles:
-        path = door_of(role, cfg)
-        os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
-        if os.path.lexists(path):               # the last hand's: a socket's file outlives its process
-            os.unlink(path)
-        server = Server(path, Door)
-        server.role = role
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        servers.append(server)
-    return servers
+    return [_open(door_of(role, cfg), role) for role in roles]
 
 
-def main():
+def _open(path, role):
+    os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+    if os.path.lexists(path):                   # the last hand's: a socket's file outlives its process
+        os.unlink(path)
+    server = Server(path, Door)
+    server.role = role
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def check():
+    """`--check` (item 7): it touches nothing of the project's."""
+    config.load()
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="mh-") as at:
+        door = os.path.join(at, "d.sock")
+        _open(door, "")
+        try:
+            board._ask_hand(door, "check", {})
+        except ValueError as e:
+            if "no request 'check'" in str(e):
+                return
+            raise
+    raise ValueError("a door answered what it refuses")
+
+
+def settle(top):
+    """What a new pin or a new Python leaves behind, brought to this one: the git hooks, written again by their own
+    install, and a Board's server that another Mishmeret started."""
+    hooks = os.path.join(_git(top, "rev-parse", "--path-format=absolute", "--git-common-dir"), "hooks")
+
+    def text(name):
+        path = os.path.join(hooks, name)
+        if not os.path.isfile(path):
+            return ""
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    old = text("reference-transaction"), text("pre-push")
+    import ref_hook
+    shim = re.search(r"^s=(.+)$", old[0], re.M) if ref_hook.MARKER in old[0] else None
+    if shim:                                    # a project that installed none gets none
+        did = subprocess.run([sys.executable, shlex.split(shim[1])[0], "--install"], cwd=top, capture_output=True,
+                             text=True, timeout=60)
+        if did.returncode:
+            raise ValueError(f"the git hooks were not installed again: {did.stderr.strip()[-300:]}")
+        if (text("reference-transaction"), text("pre-push")) != old:
+            _say("the git hooks are installed again: their text changed")
+    pids, runs = _server()
+    if pids and not all(HERE in r for r in runs):
+        _say(f"the Board's server: {serve('')}")
+
+
+def successor(top, running):
+    """(the pin that the main clone's config names when it is not `running`, why it cannot take over), each or None."""
+    try:
+        with open(config.path(), encoding="utf-8") as fh:
+            new = os.path.join(os.path.dirname(running), json.load(fh)["mishmeret_commit"])
+    except (OSError, ValueError, KeyError) as e:
+        return "the config's pin", f"{type(e).__name__}: {e}"
+    if new == running:
+        return None, None
+    try:
+        did = subprocess.run([sys.executable, os.path.join(new, "mishmeret", "hand.py"), "--check"], cwd=top,
+                             capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return new, "its check did not end in 60 seconds"
+    return new, ((did.stderr or did.stdout).strip()[-300:] or "it said nothing") if did.returncode else None
+
+
+def keep_up(top, running):
+    """Until this hand gives way (item 7; the verifier's M6), which launchd answers by starting what the config names. A
+    pin that fails its check does not take over: the operator is told, once."""
+    told, operator = None, config.load()["operator"]       # read now: a config broken later is one of the faults
+    while True:
+        time.sleep(EVERY)
+        new, why = successor(top, running)
+        if new and why:
+            if new != told:
+                _say(f"{new} does not take over: {why}")
+                with WRITING:
+                    board.notice(f"The hand stays on {running}. {new} did not pass `hand.py --check`: {why}",
+                                 operator, starts=True)
+                told = new
+        elif new or not os.path.exists(sys.executable):     # a Python upgraded away: the git hooks name it too
+            with DOING, WRITING:
+                _say(f"gives way to {new or 'a new Python'}")
+                os._exit(0)
+        else:
+            told = None
+
+
+def main(argv=()):
     os.environ.pop("MISHMERET_DOOR", None)      # the hand writes by itself
     try:
+        if list(argv) == ["--check"]:
+            check()
+            return 0
         servers = open_doors(config.load())
     except (ValueError, OSError) as e:
         print(f"hand: {e}", file=sys.stderr)
         return 2
     print(f"hand: {len(servers)} doors open", flush=True)
-    threading.Event().wait()
+    import role_guard
+    running, top = role_guard._running_pin()[1], config.main_clone(config.root())
+    if not running:                             # run by hand from a tree: there is nothing to give way to
+        threading.Event().wait()
+    try:
+        settle(top)
+    except (ValueError, OSError, subprocess.SubprocessError) as e:
+        _say(f"not all is brought to this pin: {e}")
+    keep_up(top, running)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

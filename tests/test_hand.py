@@ -345,6 +345,209 @@ def test_the_verifiers_own_code_takes_the_reviewers_answer(repo):
     assert "names the reviewer's answer" in repo.land(door=V, plan=None)["no"] and repo.main() != head
 
 
+def _aged(repo, *shas):
+    """These pins, made long enough ago for the prune."""
+    for sha in shas:
+        made = os.path.join(repo.root, ".pins", sha, ".git")
+        os.utime(made, (time.time() - 30 * 86400,) * 2)
+
+
+def test_a_pin_is_a_commit_of_main_and_the_prune_keeps_what_is_named_running_or_new(repo):
+    """Item 5: a landing of code pins its head where the project keeps pins; prune takes an old pin that no config names
+    and leaves each other one; a config that cannot be read stops it whole."""
+    shas = [repo.commit("lib/a.py", f"one = {n}\n", at=repo.root) for n in range(6)]
+    assert "keeps no pins" in repo.ask(B, "pin", sha=shas[0])["no"]
+    os.makedirs(os.path.join(repo.root, ".pins"))
+    assert all("row" in repo.ask(B, "pin", sha=s) for s in shas)
+    assert "row" in repo.ask(B, "pin", sha=shas[0]), "a pin that is there is no fault"
+    aside = repo.commit("lib/x.py", "x = 1\n")
+    assert all("a commit on main" in repo.ask(B, "pin", sha=s)["no"] for s in (aside, "main", shas[0][:9], 7))
+    old, new, ours, theirs, runs, dirty = shas
+    _aged(repo, old, ours, theirs, runs, dirty)
+    beside = os.path.join(os.path.dirname(repo.root), "beside", ".mishmeret")
+    os.makedirs(beside)
+    far = os.path.join(os.path.dirname(repo.root), "far", "tree")       # a worktree that is no folder beside main's
+    repo.git("worktree", "add", "-q", "-b", "far", far, at=repo.root)
+    for path, sha in ((os.path.join(far, ".mishmeret"), ours), (beside, theirs)):
+        os.makedirs(path, exist_ok=True)
+        with open(os.path.join(path, "config.json"), "w", encoding="utf-8") as fh:
+            json.dump({"mishmeret_commit": sha}, fh)
+    with open(os.path.join(repo.root, ".pins", dirty, "mine.txt"), "w", encoding="utf-8") as fh:
+        fh.write("a file of its own\n")
+    running = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)",
+                                os.path.join(repo.root, ".pins", runs)])
+    try:
+        with open(os.path.join(beside, "config.json"), "a", encoding="utf-8") as fh:
+            fh.write("no json")
+        assert "cannot be read" in repo.ask(B, "prune")["no"]
+        assert len(os.listdir(os.path.join(repo.root, ".pins"))) == 6
+        with open(os.path.join(beside, "config.json"), "w", encoding="utf-8") as fh:
+            json.dump({"mishmeret_commit": theirs}, fh)
+        assert repo.ask(B, "prune")["row"] == {"removed": [old], "git kept": [dirty]}
+    finally:
+        running.kill()
+        running.wait()
+    assert sorted(os.listdir(os.path.join(repo.root, ".pins"))) == sorted([new, ours, theirs, runs, dirty])
+    repo.commit("notes/PLAN.md", "# A plan\n\n## The case\n")
+    repo.git("rebase", "-q", "main")
+    head = repo.git("rev-parse", "HEAD")
+    repo.verdict(head)
+    assert repo.land()["row"]["pinned"] == head and os.path.isdir(os.path.join(repo.root, ".pins", head))
+
+
+def test_a_branch_is_dropped_once_main_holds_it_whole(repo):
+    repo.git("branch", "done", "main", at=repo.root)
+    repo.commit("lib/a.py", "one = 2\n")
+    no = [repo.ask(B, "drop", branch=b) for b in ("work", "main", "nothing")]
+    assert all("holds in full" in r["no"] for r in no), no
+    repo.git("switch", "-q", "done")
+    assert "git branch -d" in repo.ask(B, "drop", branch="done")["no"], "a worktree has it checked out"
+    repo.git("switch", "-q", "work")
+    assert repo.ask(B, "drop", branch="done")["row"]["was"] == repo.main()
+    assert repo.git("branch", "--list", "--format=%(refname:short)").split() == ["main", "work"]
+
+
+def _listening(port):
+    with socket.socket() as s:
+        s.settimeout(1)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def test_the_boards_server_is_started_again_and_another_program_is_left_alone(repo):
+    """Item 5: `serve` stops the Board's server alone, never another listener on its port."""
+    repo.stop()
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    with open(repo.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    with open(repo.path, "w", encoding="utf-8") as fh:
+        json.dump(dict(cfg, board_port=port), fh)
+    repo.start()
+    other = subprocess.Popen([sys.executable, "-c", "import socket, sys, time; s = socket.create_server(('127.0.0.1', "
+                              "int(sys.argv[1]))); print('up', flush=True); time.sleep(120)", str(port)],
+                             stdout=subprocess.PIPE, text=True)
+    pids = lambda: subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"], capture_output=True,
+                                  text=True).stdout.split()
+    try:
+        assert other.stdout.readline() == "up\n"
+        assert "held by another program" in repo.ask(B, "serve")["no"] and other.poll() is None
+        other.kill()
+        other.wait()
+        assert "row" in repo.ask(B, "serve") and _listening(port)
+        first = pids()
+        assert "row" in repo.ask(B, "serve") and _listening(port)
+        assert len(first) == len(pids()) == 1 and first != pids()
+    finally:
+        other.kill()
+        other.communicate()
+        for p in pids():        # the server detaches itself: no parent ends it
+            os.kill(int(p), 15)
+        repo.stop()
+
+
+def test_a_new_pin_is_checked_before_the_hand_gives_way(tmp_path, monkeypatch):
+    """Item 7 (M6): the config's pin runs its own check; one that fails stays out, and the operator is told once; one
+    that passes ends this hand, which launchd starts again."""
+    import board
+    import config
+    import hand as hand_py
+    pins = tmp_path / ".pins"
+    for name, text in (("old", ""), ("bad", "import sys; sys.exit('placeholder fault')"), ("good", "")):
+        (pins / name / "mishmeret").mkdir(parents=True)
+        (pins / name / "mishmeret" / "hand.py").write_text(text, encoding="utf-8")
+    named = tmp_path / "named.json"
+    monkeypatch.setattr(config, "path", lambda: str(named))
+    name = lambda sha: named.write_text(json.dumps({"mishmeret_commit": sha}), encoding="utf-8")
+    old = str(pins / "old")
+    name("old")
+    assert hand_py.successor(str(tmp_path), old) == (None, None)
+    name("good")
+    assert hand_py.successor(str(tmp_path), old) == (str(pins / "good"), None)
+    name("gone")
+    assert "hand.py" in hand_py.successor(str(tmp_path), old)[1]
+    named.write_text("no json", encoding="utf-8")
+    assert "JSONDecodeError" in hand_py.successor(str(tmp_path), old)[1]
+    monkeypatch.setattr(config, "load", lambda: {"operator": "ex-operator"})
+    name("bad")
+    assert hand_py.successor(str(tmp_path), old) == (str(pins / "bad"), "placeholder fault")
+    told, looks = [], []
+
+    class Ended(Exception):
+        pass
+
+    def look(seconds):
+        looks.append(len(told))
+        if len(looks) == 4:
+            name("good")
+        if len(looks) == 9:
+            raise Ended("it never gave way")
+
+    def end(code):
+        raise Ended(code)
+    monkeypatch.setattr(hand_py.time, "sleep", look)
+    monkeypatch.setattr(hand_py.os, "_exit", end)
+    monkeypatch.setattr(board, "notice", lambda text, to, starts: told.append((to, text)))
+    with pytest.raises(Ended):
+        hand_py.keep_up(str(tmp_path), old)
+    assert looks == [0, 1, 1, 1] and "placeholder fault" in told[0][1] and told[0][0] == "ex-operator"
+
+
+def test_the_check_of_a_pin_reads_the_config_and_opens_a_door(hand):
+    run = lambda: subprocess.run([sys.executable, HAND, "--check"], cwd="/", env=hand.env, capture_output=True,
+                                 text=True)
+    doors = sorted(os.listdir(os.path.join(hand.root, "s", "doors")))
+    did = run()
+    assert (did.returncode, did.stderr) == (0, "")
+    assert sorted(os.listdir(os.path.join(hand.root, "s", "doors"))) == doors
+    with open(hand.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    with open(hand.path, "w", encoding="utf-8") as fh:
+        json.dump(dict(cfg, a_key_of_tomorrow=1), fh)
+    assert run().returncode and "a_key_of_tomorrow" in run().stderr
+
+
+def test_the_git_hooks_are_installed_again_by_their_own_shim(repo, monkeypatch, capsys):
+    """Item 5: at a new pin the hooks' own install runs and a changed text is said; a project with none gets none."""
+    import hand as hand_py
+    monkeypatch.setattr(hand_py, "_server", lambda: ([], []))
+    hooks = os.path.join(repo.root, ".git", "hooks")
+    hook = os.path.join(hooks, "reference-transaction")
+    if os.path.exists(hook):
+        os.unlink(hook)
+    hand_py.settle(repo.root)
+    assert not os.path.exists(hook)
+    import ref_hook
+    shim = os.path.join(repo.root, "shim.py")
+    text = f"#!/bin/sh\n# placeholder{ref_hook.MARKER}\ns={shim}\nexit 0\n"
+    with open(shim, "w", encoding="utf-8") as fh:
+        fh.write(f"import sys\nassert sys.argv[1:] == ['--install']\nopen({hook!r}, 'w').write({text + '# new'!r})\n")
+    os.makedirs(hooks, exist_ok=True)
+    for old, says in ((text, "their text changed"), (text + "# new", "")):
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write(old)
+        hand_py.settle(repo.root)
+        out = capsys.readouterr().out
+        assert says in out and bool(out) == bool(says)
+        with open(hook, encoding="utf-8") as fh:
+            assert fh.read() == text + "# new"
+
+
+def test_land_pys_hand_verb_asks_through_the_door(repo):
+    """`land.py hand`: with a door it asks and prints; with none, or a word missing, it says so."""
+    repo.git("branch", "done", "main", at=repo.root)
+    run = lambda *args, **env: subprocess.run([sys.executable, os.path.join(PKG, "land.py"), "hand", *args],
+                                              cwd=repo.tree, env=dict(repo.env, **env), capture_output=True, text=True)
+    door = {"MISHMERET_DOOR": repo.door(B)}
+    did = run("drop", "done", **door)
+    assert did.returncode == 0 and "dropped: done" in did.stdout, did.stdout + did.stderr
+    for args, env, says in ((("drop", "done"), door, "holds in full"), (("drop",), door, "takes a branch"),
+                            (("prune", "x"), door, "takes nothing more"),
+                            (("drop", "done"), {}, "no door to the hand")):
+        did = run(*args, **env)
+        assert did.returncode == 2 and says in did.stdout, (args, did.stdout, did.stderr)
+
+
 def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monkeypatch):
     """land.py's side: refused, it says so and main has not moved; no reply, and main at the head, it is landed."""
     import board
@@ -358,6 +561,8 @@ def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monk
         asked.append((door, what, given["sha"], given["plan"], given["because"], given["kind"]))
         if at.get("no"):
             raise ValueError(at["no"])
+        return {"landed": ["old", sha_of(given)]}
+    sha_of = lambda given: given["sha"]
     monkeypatch.setattr(board, "_ask_hand", hand)
     land._merge_by_the_hand(where, "code", "work", "new", "notes/PLAN.md", "Board #1 A")
     assert asked == [("/placeholder.sock", "land", "new", "notes/PLAN.md", "Board #1 A", "code")]
