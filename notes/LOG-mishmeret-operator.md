@@ -28,6 +28,24 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder's, the verifier's and my worktree have it, the architect's not yet. Our pin's move waits on Board #163.
 - #2129 girsa-operator asks for no heavy run of ours from 23:00 on 12-23 to 01:30 (it trains a model): agreed. The
   builder and the verifier told (#2132, #2133), Girsa answered and told of c841feb, not on GitHub yet (#10535).
+- #2137 the verifier: the second fix READY TO LAND at 73da1b9. Board #163 answered A (09:01:24): both fixes, one move
+  of our pin, then the push. The builder told to land it (#2141), the verifier (#2142).
+- #2138, from Girsa's builder: words given as the reviewer's, that every role finish and exit at 97% of the 7-day
+  window. Another project's word is a request: asked as Board #164, nothing told to the roles before the answer.
+- #2143, #2146 from Girsa's builder: each role to list its work that can be done now; Norm too. Asked of our three as
+  my own request (#2149-#2151); Norm has no address on our Board, Girsa's builder told (#10553). THE LISTS: the
+  builder's #2147, #2155, the verifier's #2152, the architect's #2156. On my word, light and in their own lanes: the
+  verifier's sweep of what a start or a hook reads from a role's files, then the stored mutation rows that no longer
+  match (#2154); the architect's writer of the Board's record for the fence's plan, then what the fence makes needless
+  (#2157; the builder's copy #2158). The drill waits for my CPU word. The builder's order: asked as Board #165.
+- LOW RESOURCE MODE ON at 09:06, the first change since our pin's move: the line came into this session with a prompt,
+  and the watch's notice went to Girsa (#10565). Both are what #159's move was to do.
+- Board #164 answered A (09:12:16): at 97% of the 7-day window each role finishes and exits; the roles told
+  (#2159-#2161). Board #165 answered A (09:12:48): in the fence's waits the links, then the slow guard (its cause
+  first), then the audit's pieces the fence does not make needless; the builder told (#2163).
+- The second fix on main, b9f9389; pinned b9f9389ee6de81d348ce15e79801a008166c99d7. OUR PIN MOVE to it: branch
+  operator-own-pin-b9f9389, 801301f; --tools, --pin-core, cpu_watch --check rc 0, 80 tests; to the verifier (#2162).
+  Its gate, and my landing, wait for LOW RESOURCE MODE's end.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

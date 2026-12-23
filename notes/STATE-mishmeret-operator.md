@@ -4,10 +4,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O24, from 2026-12-23 07:47)
 
-THE WATCH'S HOLE (Board #161 A): the fix on main, c841feb, pinned; open here till our pin moves. WITH THE REVIEWER:
-Board #163. A: our pin's move (Next 2) and THE PUSH after the builder's next small piece too; B: both now. No push
-before the answer; the builder gets it. #2125's finding stays on the Board alone till closed on main. Then Norm's
-notice names the new commit. NO HEAVY RUN 12-23 23:00 to 01:30 (Girsa's #2129).
+THE WATCH'S HOLE (Board #161 A, #163 A): both fixes on main, b9f9389, pinned. Our pin's move to it: 801301f (branch
+operator-own-pin-b9f9389) with the verifier (#2162); landed on its word, low resource mode off (Next 2). Then THE PUSH;
+then Norm's notice names the new commit, and Girsa is told. NO HEAVY RUN 12-23 23:00 to 01:30 (#2129).
+AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill waits my CPU word; the architect's list, #2157.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
@@ -42,15 +42,15 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): done through #148 A; next #163's small piece, the fence
-  (#154 A, in place of M2-1, M, F, O, R), the audit's Should
-  (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); the #item-N links; #100 A's file; the push
+- BUILDER'S ORDER (#1596; #130 A, #131 A, #133 A in my pane): done through #148 A; next the fence
+  (#154 A, in place of M2-1, M, F, O, R), in its waits (#165 A) the #item-N links, the slow guard (#2155), the audit's
+  Should less what the fence covers (#131 A; land.py's rebase stamp beside M2-6, #135 A, #1599); #100 A's file; the push
   skill's choice (#126 A 2, push-word-2026-12-20.md); job slots (#123 A); the action journal; rule reach 4. Girsa told.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (c841feb), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (b9f9389), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
