@@ -3,6 +3,10 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
+    * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
+      piece with it. Nothing asked. The worktree fast-forwarded to main 5063ff8; #2090 done; inbox 0.
+
 A41. **[2026-12-22, on call: #2016 (mishmeret-operator)]**
     * **[21:26]** Started under pi by #2016: a design, measured on scratch, for protecting the things themselves (the
       push's credential; the main clone, the guard's settings and the reviewer's files) in place of more spellings. The

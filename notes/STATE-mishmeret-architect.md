@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-23 01:58 (/finish-and-exit), under pi since 12-22 21:25 (A41). Board #154 A, both halves of
+- On call 12-23 (A42): #2090 read, our pin's move; nothing asked. A41's answers: Board #154 A, both halves of
   protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the builder's piece, conditions 1-10 (9, one
   fence for every role; 10, the lander's requests). THE PUSH KEY is a USB security key (#158 A): the reviewer buys it
   and runs push-key-steps-2026-12-22.md, the operator beside them. Inbox 0; nobody waits on me; nothing runs. Scratch
@@ -32,7 +32,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: #151 A's piece, M1-1 (#153 A), then the CPU watch's mode said by the hook (#148 A; #1796;
+- mishmeret-builder: M1-1's landing (#153 A), then the CPU watch's mode said by the hook (#148 A; #1796;
   conditions 1-6). Part 2's plan conditions 1-5. Then the fence (#154 A), in place of M2-1, M, F, O and R; then
   the audit's Should (#131 A); job slots (#919; after #100 A's file); tmux servers (#452); the secrets
   piece (conditions 1-6).
