@@ -77,7 +77,8 @@ FIELDS = {
     "cpu_watch": dict,          # cpu_watch (OPTIONAL; notes/PLAN-CPU-WATCH.md): this project runs the machine's one CPU
                                 # watch - {"also": ["<project>/<role>", ...], other projects' roles its notices reach}
     "fence": dict,              # hand (OPTIONAL; notes/PLAN-FENCE.md): {"hand": [the roles whose sessions write the
-                                # Board through hand.py, each by a door of its own]}
+                                # Board through hand.py, each by a door of its own], "roles": [those of them that run
+                                # inside a fence (fence.py); absent, none]}
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
@@ -109,7 +110,7 @@ CORE_PARTS = ("board", "landing", "sessions", "start_reads")
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "land.gate_timeout", "land.verdict", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
-            "roles.worktrees", "roles.on_call", "roles.kind",
+            "roles.worktrees", "roles.on_call", "roles.kind", "roles.branches",
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes", "guard.push_check",
@@ -140,7 +141,8 @@ START_READS = {"briefs": str, "logs": list}
 BUDGET = {"warn_percent": int}
 DRAFTS = {"pattern": str, "check": str, "passed": str, "failed": str, "timeout": int}
 ROLE_KEYS = {"name": str, "short": str, "colour": str, "page_light": str, "page_dark": str, "corner": bool,
-             "tmux": bool, "runner": str, "worktrees": list, "on_call": dict, "kind": str}
+             "tmux": bool, "runner": str, "worktrees": list, "on_call": dict, "kind": str,
+             "branches": list}      # the first letters of its branches' names, for its fence; absent, its own name
 # A ROLE'S KINDS (notes/PLAN-BRIEF-CORE.md item 3; mishmeret-architect's condition 6): the shared core's sections, one
 # file each under mishmeret/briefs/. The keys give them - the operator, land.verifier, land.planned, in this order, so a
 # role two name is both (Norm's operator is its verifier) - and a role they do not name may write its OPTIONAL `kind`
@@ -302,6 +304,8 @@ def load(p=None):
         for k, t in ROLE_KEYS.items():
             if k in r:
                 _typed(f"roles[{i}].{k}", t, r[k], p)
+        if not all(isinstance(b, str) and re.fullmatch(r"[\w.-]+", b) for b in r.get("branches", [r.get("name", "x")])):
+            raise ConfigError(f"{p}: roles[{i}].branches are the first letters of its branches' names, plain words")
         if r.get("runner", "claude") not in RUNNERS:
             raise ConfigError(f"{p}: roles[{i}].runner must be one of {', '.join(RUNNERS)}, not {r['runner']!r}")
         # NO DEFAULT FOLDER (mishmeret-architect's condition 7 on notes/PLAN-PI-PIECE2.md): a folder guessed where the
@@ -352,9 +356,12 @@ def load(p=None):
         raise ConfigError(f"{p}: cpu_watch is {{\"also\": [\"<project>/<role>\", ...]}}, each project one of "
                           "`projects`")
     fence, names = cfg.get("fence", {"hand": []}), {r["name"] for r in cfg["roles"]}      # notes/PLAN-FENCE.md
-    if not (isinstance(fence, dict) and set(fence) == {"hand"} and isinstance(fence["hand"], list)
+    if not (isinstance(fence, dict) and set(fence) - {"roles"} == {"hand"} and isinstance(fence["hand"], list)
             and all(isinstance(r, str) and r in names for r in fence["hand"])):
-        raise ConfigError(f"{p}: fence is {{\"hand\": [roles of this config]}}")
+        raise ConfigError(f"{p}: fence is {{\"hand\": [roles of this config], \"roles\": [those inside a fence]}}")
+    # inside a fence the Board's record is closed: a role with no door could write nothing
+    if not isinstance(fence.get("roles", []), list) or [r for r in fence.get("roles", []) if r not in fence["hand"]]:
+        raise ConfigError(f"{p}: fence.roles are roles that fence.hand names too: each writes by its door")
     for pattern, owners in cfg["guard"].get("tools", {}).items():     # notes/PLAN-EVERY-TOOL.md: ["*"] every role
         if not (isinstance(owners, list) and owners
                 and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):
