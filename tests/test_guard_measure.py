@@ -1,10 +1,12 @@
 """The guard-measure skill's scripts (.claude/skills/guard-measure/): extract.py reads Claude Code's and pi's
 transcripts, decide.py and compare.py are rule 45's two sides and its comparison, mutate.py takes a rule out at a
 time, probe.py judges cases on placeholder paths. Each on placeholder transcripts and trees in tmp_path."""
+import importlib.util
 import json
 import os
 import subprocess
 import sys
+import time
 
 from conftest import PKG
 
@@ -133,6 +135,32 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
     r = run("probe.py", os.path.dirname(PKG), str(cases))
     assert r.returncode == 0, r.stderr
     assert [line.split()[0] for line in r.stdout.splitlines()] == ["REFUSED", "REFUSED", "REFUSED", "let"], r.stdout
+
+
+def test_a_mutant_that_never_ends_is_a_timeout_its_children_killed_and_the_next_row_run(tmp_path, monkeypatch, capsys):
+    # one hung a sweep for 44 minutes, in silence (mishmeret-builder's #2310)
+    spec = importlib.util.spec_from_file_location("mutate_with_a_limit", os.path.join(SKILL, "mutate.py"))
+    mutate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mutate)
+    monkeypatch.setattr(mutate, "LIMIT", 10)
+    tree, child = tmp_path / "tree", tmp_path / "child"
+    (tree / "tests").mkdir(parents=True)
+    (tree / "x.py").write_text("F = 1\n")
+    (tree / "tests" / "test_x.py").write_text(
+        "import subprocess\nimport sys\n\n\ndef test_f():\n    f = open('x.py').read()\n    if 'F = 2' in f:\n"
+        "        p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])\n"
+        f"        open({str(child)!r}, 'w').write(str(p.pid))\n        p.wait()\n    assert 'F = 1' in f\n")
+    mutations = tmp_path / "m.json"
+    mutations.write_text(json.dumps([["it hangs", "F = 1", "F = 2"], ["the rule", "F = 1", "F = 3"]]))
+    rc = mutate.main(str(tree), "x.py", str(mutations), str(tmp_path / "scratch"), ["tests", "-q"])
+    lines = capsys.readouterr().out.splitlines()
+    assert rc == 1 and lines[:2] == ["BASELINE passed", "TIMEOUT it hangs  past 10 s"], lines
+    assert lines[2].startswith("RED   the rule"), lines
+    alive = lambda: subprocess.run(["ps", "-p", child.read_text()], capture_output=True).returncode == 0
+    end = time.time() + 5
+    while alive() and time.time() < end:
+        time.sleep(0.1)
+    assert not alive(), "the test's own child outlived its row"
 
 
 def test_both_scripts_judge_by_the_rules_the_hook_runs():

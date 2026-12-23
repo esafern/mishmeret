@@ -6,15 +6,17 @@ the rows' selection: the copy is neither.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
 (girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
-- its tests ran and one failed; any other exit is printed with its code. A GREEN, another exit, or an `old` not found
-exactly once makes the exit 1.
+- its tests ran and one failed; any other exit is printed with its code, and a run past LIMIT is TIMEOUT, killed with
+what it started. A GREEN, another exit, a TIMEOUT, or an `old` not found exactly once makes the exit 1.
 
     python3 -I mutate.py TREE FILE MUTATIONS SCRATCH -- PYTEST_ARGS...
 
-Prints the baseline's result, then RED, GREEN or EXIT <code> per mutation, with the first assertion or error line."""
+Prints the baseline's result, then RED, GREEN, EXIT <code> or TIMEOUT per mutation, with the first assertion or error
+line."""
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -23,6 +25,9 @@ DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
 # row missed the next file a test reads. .git would share a worktree's index; .pins/ and .venv/ are never tracked and
 # large, there only when TREE is the main clone itself.
 LEFT_OUT = (".git", ".pins", ".venv")
+# each pytest run's limit, in seconds: a mutant can make a test wait for ever (#2310; the architect's #665 (b)); the
+# whole suite serial takes about 6 minutes
+LIMIT = 1200
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
@@ -38,13 +43,29 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
         src = open(path, encoding="utf-8").read()
         open(path, "w", encoding="utf-8").write(src.replace(old, new))
     env = {k: v for k, v in os.environ.items() if k not in DROP_ENV}
-    r = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *pytest_args], cwd=work, env=env,
-                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    return r.returncode, next((ln.strip() for ln in r.stdout.splitlines() if ln.startswith("E ")), "")
+    with subprocess.Popen([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *pytest_args], cwd=work, env=env,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, stdin=subprocess.DEVNULL,
+                          start_new_session=True) as p:
+        try:
+            out, _ = p.communicate(timeout=LIMIT)
+        finally:                    # its group: a child that a test started would outlive pytest
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):    # gone, or exiting (macOS's EPERM, #687)
+                pass
+    return p.returncode, next((ln.strip() for ln in out.splitlines() if ln.startswith("E ")), "")
+
+
+def timed(*args):
+    """run(), or past LIMIT ("TIMEOUT", its words)."""
+    try:
+        return run(*args)
+    except subprocess.TimeoutExpired:
+        return "TIMEOUT", f"past {LIMIT} s"
 
 
 def main(tree, rel, mutations, scratch, pytest_args):
-    rc, first = run(tree, scratch, pytest_args)
+    rc, first = timed(tree, scratch, pytest_args)
     if rc != 0:
         print(f"BASELINE EXIT {rc}: the unmutated run must pass before a mutation means anything  {first[:150]}")
         return 1
@@ -57,8 +78,8 @@ def main(tree, rel, mutations, scratch, pytest_args):
             print(f"NOT FOUND ONCE ({count}): {name}")
             bad = 1
             continue
-        rc, first = run(tree, scratch, pytest_args, path, old, new)
-        verdict = "RED  " if rc == 1 else "GREEN" if rc == 0 else f"EXIT {rc}"
+        rc, first = timed(tree, scratch, pytest_args, path, old, new)
+        verdict = "RED  " if rc == 1 else "GREEN" if rc == 0 else rc if rc == "TIMEOUT" else f"EXIT {rc}"
         print(f"{verdict} {name}  {first[:150]}")
         bad |= rc != 1
     return bad

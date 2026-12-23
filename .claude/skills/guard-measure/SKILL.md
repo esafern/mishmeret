@@ -35,10 +35,10 @@ thought of; the record shows what sessions actually type.
 4. EACH RULE RED WITH IT TAKEN OUT: one `[name, old, new]` per rule in a JSON list, `old` the rule's own text, then
    `python3 -I mutate.py <the worktree> mishmeret/role_guard.py MUTATIONS <scratch> -- tests/test_guard.py -k "<the
    new tests>" -q -x`. It runs the selection unmutated first, and stops unless that passes. Then every line must read
-   RED, which is pytest's exit 1 alone: `EXIT 2` (a broken file) or `EXIT 5` (nothing collected) is not a rule's test
-   failing. A GREEN is answered before the piece goes on: either the tests cannot see the rule, or the rule does
-   nothing (THE MUTATION THAT DID NOT FAIL). Add the case that pins it, or delete the rule. A row may name its own
-   file as a fourth element.
+   RED, which is pytest's exit 1 alone: `EXIT 2` (a broken file), `EXIT 5` (nothing collected) or `TIMEOUT` (past
+   mutate.py's LIMIT, 20 minutes) is not a rule's test failing. A GREEN is answered before the piece goes on: either
+   the tests cannot see the rule, or the rule does nothing (THE MUTATION THAT DID NOT FAIL). Add the case that pins
+   it, or delete the rule. A row may name its own file as a fourth element.
 5. RULE 45, OLD AGAINST NEW ON THE WHOLE RECORD:
    - The old side: `git -C ~/work/mishmeret archive <main> mishmeret | tar -x -C <scratch>/old`.
    - The new side: `cp -c -R mishmeret <scratch>/new/` from the worktree. Never the worktree itself, and never a copy

@@ -55,15 +55,6 @@ SCRIPT_LIMIT = 3 * LIMIT     # a script entry runs its rows' pytest itself, a ru
 DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
 
 
-class Timed:
-    """mutate.py's `subprocess`, each run() given LIMIT: mutate.run() has none (mutate.py stays the operator's)."""
-    def __getattr__(self, name):
-        return getattr(subprocess, name)
-
-    def run(self, *args, **kwargs):
-        return subprocess.run(*args, timeout=LIMIT, **kwargs)
-
-
 def noted(xml, frozen, call):
     """(exit, line, said) of call(), which runs pytest with `--junitxml=XML`. `line`, what the result keeps, is the
     first failing test's node id: it names the test, holds no path outside the tree, and stays the same from run to
@@ -86,7 +77,7 @@ def load_run(frozen):
     operator's change to mutate.py, #662): tests read README.md, the root agents.sh and notes/ (#656)."""
     sys.path.insert(0, os.path.join(frozen, ".claude", "skills", "guard-measure"))
     import mutate
-    mutate.subprocess = Timed()
+    mutate.LIMIT = LIMIT
 
     def run(scratch, selection, rel=None, old=None, new=None):
         xml = os.path.join(os.path.abspath(scratch), "junit.xml")      # beside the copy: mutate.run clears the copy
