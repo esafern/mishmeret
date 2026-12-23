@@ -114,6 +114,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   This entry's commit rides the next push allowed.
 - Norm's notice now names 0202f5c. probe.py on 943c99a and 0202f5c: four push forms let through by the old, refused by
   the new. The earlier notice's fifth, a bash -c over two lines, the old pin refuses as I wrote it now: taken out.
+- #2091 girsa-operator: its pin moves to 0202f5c after its next release's push.
+- M1-1 LANDED 3d2f84e (#2092), pinned; not our pin's move, since our own shim is not the shipped one. The builder told
+  Girsa what to add. Norm's shim is the shipped one before it (`cmp`); the new one on a scratch copy of its config,
+  7 calls each with no pin, 943c99a and 0202f5c, all right; the `cp` line is in Norm's notice.
+- OUR OWN SHIM (#2087, #2092): with no pin, a Grep of a hard link to a listed secret passed, and a malformed input
+  exited 1, a pass. Branch operator-own-shim-2087, aeea090: 12 calls on a scratch clone, 6 wrong on main's, none on the
+  branch; 55 tests passed. With the verifier; its tests are the builder's, after the landing.
 
 ## O22. The twenty-second session, 2026-12-22 from 10:35 (the hooks' "Now:")
 
