@@ -106,6 +106,34 @@ def test_every_rule_that_asks_where_a_command_stands_reads_the_line_twice():
     assert [r for r in RULES if not hasattr(getattr(rg, r), "__wrapped__")] == ["time_refusal"]
 
 
+def test_one_judgment_asks_a_question_once_and_keeps_no_answer_for_the_next():
+    """notes/PLAN-SLOW-GUARD.md: a line of many commands searched for its cds once a reading of it, not once a command;
+    a pattern's matches in one text kept; and nothing kept from one judgment to the next."""
+    import collections
+    rg, said = _said()
+    asked = collections.Counter()
+
+    class Counted:
+        """A pattern that counts its searches of each text."""
+        def __init__(self, name):
+            self.name, self.p = name, getattr(rg, name)
+
+        def finditer(self, *args):
+            asked[(self.name, *args)] += 1
+            return self.p.finditer(*args)
+
+        def __getattr__(self, name):
+            return getattr(self.p, name)
+    for name in ("CD", "KEYWORD_CD", "GIT"):
+        setattr(rg, name, Counted(name))
+    line = "cd <T>; " + "git status; (cd <T>); " * 6 + "git log"
+    assert not said(line)
+    assert {k[0] for k in asked} == {"CD", "KEYWORD_CD", "GIT"} and set(asked.values()) == {1}, asked.most_common(3)
+    assert rg._found.cache_info().currsize and rg._in.cache_info().currsize
+    rg.check({"tool_name": "Read", "tool_input": {"file_path": "/tmp/placeholder"}, "cwd": "/tmp"}, ["g"])
+    assert not rg._found.cache_info().currsize and not rg._in.cache_info().currsize
+
+
 def test_no_refusal_is_lost_to_the_second_reading():
     """#2043 MEDIUM 1 and 2: where the cd does move the shell, and part 5 alone would say it does not."""
     _, said = _said()

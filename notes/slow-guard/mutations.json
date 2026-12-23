@@ -1,0 +1,6 @@
+[
+  ["g1 a pattern's matches found again", "@functools.lru_cache(maxsize=512)       # the rules ask one line", "@functools.lru_cache(maxsize=0)       # the rules ask one line"],
+  ["g2 a line's cds found again for each command", "for c in _in(p, s) if _bare_time", "for c in p.finditer(s) if _bare_time"],
+  ["g3 an answer kept past its judgment", "    _found.cache_clear()        # kept for one judgment (the operator's #2212)\n", ""],
+  ["g4 the cds kept past their judgment", "    _in.cache_clear()\n", ""]
+]

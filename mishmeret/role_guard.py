@@ -367,8 +367,8 @@ def scripts_run(command, masked):
     matches do not overlap, and the mask keeps a quote's newline, so a WORD begun inside a blanked multi-line quote
     could swallow the statements after it (mishmeret-verifier's MEDIUM 1 on #103's plan): SCRIPT_AT is matched at each
     statement's start too, each word read once. A shell's `-n` (any flag cluster holding n) reads, runs nothing."""
-    found = _found(SCRIPT, command, masked) + [SCRIPT_AT.match(_flat_at(command, masked, s), s)
-                                               for s, _ in _statements(command, masked)]
+    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)
+                                                 for s, _ in _statements(command, masked))]
     seen = set()
     for m in sorted((m for m in found if m), key=lambda m: m.start(5)):
         if m.span(5) in seen or re.search(r"-\w*n", m.group(3) or ""):
@@ -628,10 +628,17 @@ def _levels(command, masked):
     return tuple(out)
 
 
+@functools.lru_cache(maxsize=512)       # the rules ask one line the same patterns, and `_twice` asks each again (#2148)
 def _found(pattern, command, masked):
     """`pattern`'s matches in the command and in each substitution of its own (`_levels`), in order."""
-    return sorted((m for flat, a, b in _levels(command, masked) for m in pattern.finditer(flat, a, b)),
-                  key=lambda m: m.start())
+    return tuple(sorted((m for flat, a, b in _levels(command, masked) for m in pattern.finditer(flat, a, b)),
+                        key=lambda m: m.start()))
+
+
+@functools.lru_cache(maxsize=512)       # every command of a line looks for the cds before it (#2148)
+def _in(pattern, text):
+    """`pattern`'s matches in `text`."""
+    return tuple(pattern.finditer(text))
 
 
 def _flat_at(command, masked, at):
@@ -1552,7 +1559,7 @@ def _places_before(text, masked, at, base, keyword_cds=True):
     a bare cd home, `popd` to the stack's top, a bare `pushd` swaps the two."""
     # in the mask, and in the stretch `at` stands in as every pattern reads it (`X=$((1+2)) cd <main>`), each cd once
     seen = dict.fromkeys((_flat_at(text, masked, at)[:at], masked[:at]))
-    read = lambda p: {c.start(1): c for s in seen for c in p.finditer(s) if _bare_time(text, masked, c)}.values()
+    read = lambda p: {c.start(1): c for s in seen for c in _in(p, s) if _bare_time(text, masked, c)}.values()
     cds = sorted([(c, False) for c in read(CD)] + [(c, True) for c in read(KEYWORD_CD)] * keyword_cds,
                  key=lambda cd: cd[0].start(1))
     spans = _substitutions(text, masked, groups=True) if cds else ()
@@ -4341,6 +4348,8 @@ def heredoc_write_refusal(command, cwd):
 
 
 def check(event, argv):
+    _found.cache_clear()        # kept for one judgment (the operator's #2212)
+    _in.cache_clear()
     tool, role = event.get("tool_name") or "", role_of(event, argv)
     why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:                                     # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
