@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V431 are on main; it lands them itself, from its worktree.
+- This role's notes through V432 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
@@ -18,12 +18,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-FIRST: the forged ring's fix, if the reviewer says A on Board #161 (the builder's M86, #2113; not yet checked by me).
+FIRST: the forged ring's fix (Board #161, A; the builder's M86, #2113): one review; until it is on main, no file says
+   more of the hole than main's notes do (#2119). Then our pin's move to it.
    With the builder's next piece: test_term.py writes the environment to a temporary file (#2115), visitor row v15
    (V429); each fix is a row of ESCAPES.md.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
-0a. #148 A (the hook says the CPU watch's mode; d72c2bd) is live at our pin's move: ee770f0, READY TO LAND (V430), waits
-   for the reviewer's Board #159. After it: a live session told ON, then OFF, and its wait's end.
+0a. #148 A (the hook says the CPU watch's mode) is live (5cb2bb1, V432). Owed at the mode's next change: a live
+   session told ON, then OFF, and its wait's end - read in the transcripts.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
    operator's acts after a cd that fails, #157 A; who may write cpu_watch.json, V430). Owed: Girsa's hook; #126 A 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the

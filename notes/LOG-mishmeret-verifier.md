@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V432.** 2026-12-23 - #2121, the operator: our own pin's move landed as checked, 5cb2bb11 = ee770f0 by patch-id; my
+  answer #2123. The mode had been off since #2063, so V430's LOW 1 is met. The watch's job, the Board's server and both
+  git hooks run on the new pin. Owed: a live session told ON, then OFF, and the wait's end, at the mode's next change;
+  the hook's lines stay in the transcripts. Board #161 is A (#2119): the fix comes to me for one review.
+
 - **V431.** 2026-12-23 - The own shim's three tests are on main as checked: 01765b8 is e78bac6 by patch-id. Nothing of
   the own shim's fix is owed.
 
