@@ -28,18 +28,18 @@
 
 ## In flight
 
-- M91, the hand, `builder-hand`: #2269's round built, with the verifier; then land it (log M91). Then the fence,
-  PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
-- Then: the stamp, on the hand, `builder-stamp` (PLAN-REBASE-STAMP.md), with the verifier (#2267); the slow guard,
-  `builder-slow-guard`, its replay's two last passes to run (PLAN-SLOW-GUARD.md).
+- M94, the slow guard, `builder-slow-guard` (PLAN-SLOW-GUARD.md): with the verifier; its replay's last passes to end.
+  Then the fence, PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
+- The hand (M91) ..389fa5a7 and the stamp (M93) ..feffdb26, LANDED. The hand is off: the operator turns it on, one role
+  first, after #172; nothing heavy from me then (#2282). Untried: launchd, Linux, a true claude or pi with a door.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The hand, then the fence (M86). Asked, to drop: M1-2 (#170), S2 (#171). M2-7's REFERENCE line is on the slow
-   guard's branch. After the fence, planned again: #56 A, #100 A, #126 A 2.
+0. The fence (M86). At role_guard.py's next touch: [time-ahead] names the "Now:" line too (#2273). After the fence,
+   planned again: #56 A, #100 A, #126 A 2.
    Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.

@@ -27,8 +27,15 @@ and 0.66 s. What is left is one search of each pattern, which a kept answer cann
 
 - tests/test_shell_forms.py: a line of 13 commands and 7 cds asks each search once, and nothing is kept from one
   judgment to the next. 4 mutations, each RED (notes/slow-guard/mutations.json).
-- RULE 45. Every 100th recorded command, 436 of Mishmeret's and 2,673 of the first project's, as the role that ran
-  each: no decision differs. The whole record: TO RUN, with the commands that take over 12 seconds counted on each side.
+- RULE 45, THE WHOLE RECORD, each command as the role that ran it, main's guard at dc7c9d7 beside this one (three
+  processes, #2233). No decision differs:
+    Mishmeret's 47,897: 0 differ, 0 faults. Over 12 seconds: 1 before (14.3 s), 0 now (the longest 3.5 s).
+    The first project's 277,940: 2 differed and 8 on each side took over 12 seconds, up to 966 s. The run had been
+    paused, five times, in the middle of a judgment. Those and Mishmeret's one, 17 commands, judged again alone: 0
+    differ; one is over 12 seconds, 12.7 s before and 3.7 s now.
+    The other 325,820: 4,025 s of judging before, 3,461 s now.
+  Then every command as one role: the builder, Mishmeret's 47,897, 0 differ. The first project's builder and both
+  operators: RUNNING.
 
 ## Files
 

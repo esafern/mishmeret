@@ -417,8 +417,18 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       told again when a failed check's words differ. All built; 12 of 12 runs pass; s15, s29, l20, l21 RED. The landing
       tests run with a door that is another project's.
     * The suite inside the stricter fence: #2200, #2201.
-    * In its wait: the slow guard (#2148, #2212; PLAN-SLOW-GUARD.md), built at fc90156 on `builder-slow-guard`, its
-      replay running (#2233, three processes; held while low resource mode is on, #2261).
+    * LANDED b652354c..389fa5a7 (told #2279, #2280), READY TO LAND #2275. Pinned by the operator (#2282); our sessions'
+      move to it is asked, #172; turning it on is a question after that.
+
+- M94 (the slow guard, #2148, #2212), 2026-12-23, `builder-slow-guard`: PLAN-SLOW-GUARD.md; its replay is #2233's, held
+  while low resource mode is on (#2261). With it, a REFERENCE line naming the writers that tracked_writes does not read
+  (the audit's M2-7, #168 A), each probed on the guard.
+
+- M93 (a rebase's stamp is its own branch's, #1598), 2026-12-23, LANDED 89b038cd..feffdb26, READY TO LAND #2281:
+  PLAN-REBASE-STAMP.md. With it from the audit's list, DROPPED by the reviewer: M1-2, a message to a finished second
+  session (#170 A: 112 such messages on both Boards, all marked done), and S2, the gate's list taken from the branch
+  (#171 A: covered by the first project's lane check, our lanes and the hand).
+    * A MISS, filed: #2266 said that it met the hand's change nowhere in land.py; it did, in one place (#2267).
 
 - M92 (the 76 stale mutation rows, #2207), 2026-12-23, LANDED 4b4869d0..2f4759ba, READY TO LAND #2255: 60 aimed
   again, 15 retired, 1 mended; two missing tests; and a test that every stored row finds its text once, so the piece
