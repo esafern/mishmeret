@@ -387,6 +387,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
+- M87 (a Board row whose number is no whole number; the reviewer's #161 A, "Fix it now, then push"), 2026-12-23,
+  `builder-whole-numbers`: notes/PLAN-WHOLE-NUMBERS.md. It closes M86's FOUND. What was found is the Board's #2113.
+    * ONE CHECK, where the record is read (board._events), not in _new_work as #2113 proposed: it covers every reader.
+      It would leave out no row of the three live Boards (9,978, 41,206 and 451 rows). 11 mutations, each RED.
+    * n1 was first RED for another reason, on the row that is no object; it is now the number that is text, alone.
+    * In the same round: the first-pane test writes a pane's names alone (#2116), and visitor row v15's aim.
+    * A MISS, filed: a probe of mine printed my session's environment, keys with it, into my transcript. The reviewer
+      was told in my pane. A probe that runs a shell gets an empty environment (`env -i`).
+
 - M86 (the fence, #154 A, #157 A; the architect's conditions 1-10), begun 2026-12-23: its plan. First, condition 2's
   list, what runs outside a fence and what it reads (read, not yet run): launchd's three jobs, one of them a script in
   the Board's own folder, which commits that folder; the Board's server; the panes' shells, which source .night/start-*.
@@ -397,8 +406,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * TO ANSWER in the plan: cpu_watch.json's words now reach every session's context (M84), so a role that can write
       that file can put words there.
 
-- M85 (the shim's tests, #2104), 2026-12-23, `builder-visitor-tests`: three tests of the operator's fix cdd9212 in
-  tests/test_visitor.py, rows v19-v21, each RED.
+- M85 (the shim's tests, #2104), 2026-12-23, LANDED 17001a49..d2bf562d (told the verifier #2115, the operator #2116):
+  three tests of the operator's fix cdd9212 in tests/test_visitor.py, rows v19-v21, each RED.
     * FOUND: the deep input needs a million brackets on Python 3.15 (3.9: 1,000); at 100,000 the test passed without
       the fix.
     * FOUND and fixed: the demo's test compared every worktree of the repository before and after, and failed when
