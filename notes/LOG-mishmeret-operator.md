@@ -91,7 +91,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   kept Girsa's queue waiting since 11:08: it looks at our own runs and the CPU, not at another project's queue.
 - #2240: a probe of the verifier's stopped Girsa's Board server at 12:16:51; up again at 12:18. THE CAUSE, read in
   builder-hand's hand.py: serve() stops any board_server.py on the config's port, another project's too, and the
-  tests' config has Girsa's live port. To be mended before the hand lands (#2243, #2244).
+  tests' config has Girsa's live port. To be mended before the hand lands (#2243, #2244); agreed (#2245). #2249: the
+  hand NOT YET at dbd31af, three MEDIUMs.
+- #2250, #2257 girsa-operator: another slot; the replay held by kill -STOP from 12:38 (#2258, #2259), on again after
+  #2260 (#2261, #2262). Its first pass on Mishmeret's 47,897 commands: no decision differs.
+- The 76 stale mutation rows LANDED 2f4759b (#2263), tests and rows alone, 516 passed; pinned
+  2f4759babe5a391a8abb301b50fa926bf3ea4d1e; no move of our pin for it.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

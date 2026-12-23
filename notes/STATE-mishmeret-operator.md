@@ -5,7 +5,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 ## Now (O24, from 2026-12-23 07:47)
 
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
-AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill runs in parts (#2215).
+AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The builder's replay (#2233), then the
+drill in parts (#2215), both stopped by 22:45 and for a slot Girsa asks.
 WITH THE REVIEWER: Board #169, our pin's move to 1d47169 (#167 A's changes, the #item-N links), then the push. Made, not
 committed: branch operator-own-pin-1d47169 in ~/work/mishmeret-operator-core; on A commit it, then to the verifier.
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
@@ -15,7 +16,7 @@ Piece 1, the hand (M91, #2228): turning it on is asked of the reviewer once on m
 Piece 2 asks them for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
-Waits the reviewer: the USB key; an API key to change (#2040; the test that wrote it is mended, #2116; told);
+Waits the reviewer: the USB key; an API key to change (#2040; it can be now, told);
 `claude auth login` before 12-28; Norm's notice, not known pasted
 (.night/operator-keep/norm-env-fix-landed.txt); Remote Login off (#140 A; port 22 open, 12-23 09:28).
 
@@ -51,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (1d47169), pinned at once.
+1. First: the start reads; the inbox; every code landing since the last pin (2f4759b), pinned at once.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
