@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V431.** 2026-12-23 - The own shim's three tests are on main as checked: 01765b8 is e78bac6 by patch-id. Nothing of
+  the own shim's fix is owed.
+
 - **V430.** 2026-12-23 - #2109, the operator: our own pin 0202f5c -> d72c2bd at ee770f0, READY TO LAND (typed).
   own-pin-d72c2bd-2026-12-23.md. LOW 1: land while the mode is off, else no session hears that OFF. Every role has the
   line at the landing, its hooks being the main clone's. The word: #148 A does not name the pin, so the operator asks.

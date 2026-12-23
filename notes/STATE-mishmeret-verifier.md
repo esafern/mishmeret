@@ -22,7 +22,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Next
 
 0. M1-1 (#153 A) is on main (3d2f84e, V421). Owed, by its message (#2093): the first project's block, the second's
-   copy. Mishmeret's own shim is on main (cdd9212, V426); its three tests READY TO LAND at e78bac6 (V429).
+   copy. Mishmeret's own shim is on main (cdd9212, V426), its three tests too (01765b8, V431).
 0a. #148 A (the hook says the CPU watch's mode) is on main (d72c2bd, V427), live at our pin's move: ee770f0, READY TO
    LAND (V430). Owed after it: a live session told ON, then OFF, and its wait's end.
 00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
