@@ -1,5 +1,13 @@
 [
  {
+  "file": "notes/rebase-stamp/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "stamp_is_its_own"]
+  },
+  "how": "recorded: notes/PLAN-REBASE-STAMP.md's run (-- its selection -q)"
+ },
+ {
   "file": "notes/a12-gaps/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {

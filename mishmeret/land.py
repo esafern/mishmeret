@@ -57,6 +57,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.parse
 
 import check
 import config
@@ -577,7 +578,7 @@ def _release(main_tree, role):
     return rc
 
 
-STAMP = "land-rebase.json"
+STAMP = "land-rebase-%s.json"
 
 
 # GIRSA-BUILDER'S CODE LANDING NAMES ITS PLAN (Board Q&A #62, gate 1, the reviewer's "go" of 2026-10-27, through
@@ -745,7 +746,7 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
         _merge_by_the_hand(where, kind, branch, head, plan, because)
     else:
         _merge(where, role, kind, branch, head, tip)
-    os.unlink(os.path.join(where.git_dir, STAMP))       # landed: nothing of this branch's rebases is left to check
+    os.unlink(_stamp_path(where))       # landed: nothing of this branch's rebases is left to check
     print(f"  LANDED {tip[:8]}..{head[:8]} on {where.main_branch}:")
     print("".join(f"    {line}\n" for line in said(where.top, "log", "--oneline", f"{tip}..{head}").split("\n")), end="")
     changed = set(filter(None, said(where.top, "diff", "--name-only", tip, head).split("\n")))
@@ -820,10 +821,22 @@ def _accepted(accept):
     return out
 
 
+def _stamp_path(where):
+    """The checked-out branch's own stamp (#1598: one for the worktree held the next branch to the last one's rebase);
+    at a stopped rebase, where HEAD names no branch, the branch being rebased."""
+    ref = git(where.top, "symbolic-ref", "HEAD").stdout.strip()
+    for d in ("rebase-merge", "rebase-apply"):
+        name = os.path.join(where.git_dir, d, "head-name")
+        if not ref and os.path.exists(name):
+            with open(name, encoding="utf-8") as fh:
+                ref = fh.read().strip()
+    return os.path.join(where.git_dir, STAMP % urllib.parse.quote(ref.removeprefix("refs/heads/"), safe=""))
+
+
 def _stamp(where):
     """The stamp of this branch's last rebase while HEAD still holds what it was rebased onto, else None - a branch taken
     back before its rebase has nothing replayed to check, and its old stamp is dropped."""
-    path = os.path.join(where.git_dir, STAMP)
+    path = _stamp_path(where)
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as fh:
@@ -835,7 +848,7 @@ def _stamp(where):
 
 
 def _write_stamp(where, stamp):
-    with open(os.path.join(where.git_dir, STAMP), "w", encoding="utf-8", newline="\n") as fh:
+    with open(_stamp_path(where), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(stamp, fh, indent=1)
 
 
@@ -1050,7 +1063,7 @@ def check_conflict(files, accept=(), cwd="."):
         raise Refused("no rebase is stopped here (no REBASE_HEAD)")
     show = lambda rev, name: (lambda run: run.stdout if run.returncode == 0 else None)(
         git(where.top, "show", f"{rev}:{name}"))
-    stamp_path = os.path.join(where.git_dir, STAMP)
+    stamp_path = _stamp_path(where)
     stamp = None
     if os.path.exists(stamp_path):
         with open(stamp_path, encoding="utf-8") as fh:

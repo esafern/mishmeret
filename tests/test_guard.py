@@ -2803,7 +2803,7 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     # taken back to before its rebase, as the refusal says: it stops again, is checked at the stop, and lands
     git_dir = git(tree, "rev-parse", "--absolute-git-dir").strip()
-    with open(os.path.join(git_dir, land.STAMP), encoding="utf-8") as fh:
+    with open(os.path.join(git_dir, land.STAMP % "feature"), encoding="utf-8") as fh:
         before = json.load(fh)["before"]
     git(tree, "reset", "-q", "--hard", before)
     with pytest.raises(land.Refused, match="the rebase stopped on a conflict"):
@@ -2838,7 +2838,7 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
     assert str(tree.resolve()) in beside and any("example-land-" in p and p.endswith(os.sep + "tip") for p in beside)
     assert "example-land-" in calls["gate"][2] and calls["gate"][2].endswith(os.sep + "main")
     assert seen[-1] == (main / "rulings.jsonl").read_text(encoding="utf-8")
-    assert not os.path.exists(os.path.join(git_dir, land.STAMP))
+    assert not os.path.exists(os.path.join(git_dir, land.STAMP % "feature"))
 
 
 def test_land_releases_main_on_the_config_it_started_with_and_says_a_release_that_fails(tmp_path, monkeypatch, capsys):
@@ -3155,7 +3155,7 @@ def test_land_refuses_a_replay_reworded_at_its_stop_and_takes_a_commit_dropped_o
     with pytest.raises(land.Refused, match="conflict in placeholder.py"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     git_dir = git(tree, "rev-parse", "--absolute-git-dir").strip()
-    with open(os.path.join(git_dir, land.STAMP), encoding="utf-8") as fh:
+    with open(os.path.join(git_dir, land.STAMP % "feature"), encoding="utf-8") as fh:
         before = json.load(fh)["before"]
     (tree / "placeholder.py").write_text("def kept():\n    return 1\n\n\ndef added():\n    return 2\n", encoding="utf-8")
     git(tree, "add", "placeholder.py")
@@ -4022,6 +4022,54 @@ def test_a_clean_rebase_leaves_its_stamp_so_a_rebase_by_hand_before_the_next_cal
                        capture_output=True)
         with pytest.raises(land.Refused, match="left out by the rebase: the branch does not hold its change"):
             land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+
+
+def test_a_rebases_stamp_is_its_own_branchs(tmp_path, monkeypatch):
+    """The first project's finding of 2026-12-20 (#1598): a branch rebased cleanly and then refused left its stamp, and
+    the worktree's next branch was checked against it - refused, with advice that would have put it on the other
+    branch's commit. Each branch now has its own, so the second lands; and the first, whose conflict was resolved
+    wrongly, is still refused after it. Placeholder repos."""
+    import json
+    import subprocess
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    go = lambda: land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+
+    def main_moves(name, text):
+        (main / name).write_text(text, encoding="utf-8")
+        git(main, "add", name)
+        git(main, "commit", "-q", "-m", f"placeholder: main's {name}")
+
+    def second(name):
+        git(tree, "switch", "-q", "-c", f"placeholder/{name}", "main")          # a slash, as a branch's name may hold
+        (tree / f"{name}.txt").write_text("placeholder\n", encoding="utf-8")
+        git(tree, "add", f"{name}.txt")
+        git(tree, "commit", "-q", "-m", f"placeholder: {name}")
+        head = go()
+        assert git(main, "rev-parse", "main").strip() == head == git(tree, "rev-parse", "HEAD").strip()
+    (tree / "placeholder.py").write_text("def kept():\n    return 1\n\n\ndef added():\n    return 2\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: a function added")
+    monkeypatch.setattr(land, "run_gate", lambda t, name, *_: 1)
+    with pytest.raises(land.Red):                                       # rebased cleanly, then refused
+        go()
+    monkeypatch.setattr(land, "run_gate", lambda t, name, *_: 0)
+    main_moves("elsewhere.txt", "placeholder\n")
+    second("after-a-clean-one")
+    git(tree, "switch", "-q", "feature")
+    main_moves("placeholder.py", "def kept():\n    return 9\n")
+    with pytest.raises(land.Refused, match="the rebase stopped on a conflict"):
+        go()
+    (tree / "placeholder.py").write_text("def kept():\n    return 9\n\n\ndef added():\n    return 2\n", encoding="utf-8")
+    land.check_conflict(["placeholder.py"], ["kept"], cwd=str(tree))    # at the stop, where HEAD names no branch
+    with open(land._stamp_path(land.Where(str(tree))), encoding="utf-8") as fh:
+        assert json.load(fh)["accept"] == {"placeholder.py": ["kept"]}
+    (tree / "placeholder.py").write_text("def kept():\n    return 9\n", encoding="utf-8")     # the branch's side lost
+    git(tree, "add", "placeholder.py")
+    subprocess.run(["git", "-C", str(tree), "-c", "core.editor=true", "rebase", "--continue"], check=True,
+                   capture_output=True)
+    second("after-a-wrong-one")
+    git(tree, "switch", "-q", "feature")
+    with pytest.raises(land.Refused, match="left out by the rebase: the branch does not hold its change"):
+        go()
 
 
 def test_check_conflict_compares_three_versions_statement_by_statement():

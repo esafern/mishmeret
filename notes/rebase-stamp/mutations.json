@@ -1,0 +1,5 @@
+[
+["r1 one stamp for the worktree", "STAMP % urllib.parse.quote(ref.removeprefix(\"refs/heads/\"), safe=\"\")", "STAMP % \"\""],
+["r2 a slash in the name kept", "urllib.parse.quote(ref.removeprefix(\"refs/heads/\"), safe=\"\")", "ref.removeprefix(\"refs/heads/\")"],
+["r3 a stopped rebase's branch not read", "        if not ref and os.path.exists(name):", "        if False:"]
+]
