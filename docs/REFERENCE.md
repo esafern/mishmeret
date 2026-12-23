@@ -693,7 +693,8 @@ own rows, which come at every tool call), each landing and each small request, w
 
 When the config names a new pin, the hand runs that pin's `hand.py --check` first, and gives way only when it passes;
 when it fails the old hand stays and tells the operator once. A new hand writes the git hooks again, where the project
-has them, and starts the Board's server again from its pin; the operator is told of either that fails. The watch asks each minute whether it answers, and tells the reviewer once when it does not. THE WAY
+has them, and starts the Board's server again from its pin; the operator is told of either that fails. The watch asks
+each minute whether it answers, and tells the reviewer once when it does not. THE WAY
 BACK, in the reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence`
 stops every role's session and starts it without a door, and so does each later start, until a `--restart` without it.
 It leaves the job running, which then serves nobody.
