@@ -86,6 +86,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   hours, in parts over days. Left to go on: it gives way to a landing, a replay and the CPU mode.
 - #2228 the builder, on the hand (M91): the landing skill's wording taken with one sentence more, for a word given in a
   pane; five questions on turning it on (#2229): the key with the pin, the order, later pins, the way back, the proof.
+- #2232 the builder: the slow guard's replay, three processes in three passes (#2233, #2234). #2235 girsa-operator: a
+  slot for two browser runs; ours held as URGENT (#2236, #2237), open 12:11 (#10885), over by #2241. The drill had
+  kept Girsa's queue waiting since 11:08: it looks at our own runs and the CPU, not at another project's queue.
+- #2240: a probe of the verifier's stopped Girsa's Board server at 12:16:51; up again at 12:18. THE CAUSE, read in
+  builder-hand's hand.py: serve() stops any board_server.py on the config's port, another project's too, and the
+  tests' config has Girsa's live port. To be mended before the hand lands (#2243, #2244).
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
