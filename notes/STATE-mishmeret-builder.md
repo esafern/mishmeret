@@ -24,19 +24,19 @@
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
+- M1-1 (#153 A), LANDED ..3d2f84e (M83). Open: NOTE 1; test_visitor.py's Grep row, after the operator's fix.
 
 ## In flight
 
-- M1-1 (#153 A), branch `builder-missing-pin`: notes/PLAN-MISSING-PIN.md (log M83). Built; next its check.
+- The CPU watch's mode in the hook's line (#148 A), `builder-cpu-mode-line`: notes/PLAN-CPU-MODE-LINE.md (M84).
+  Next: its review.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. (#2047) M1-1, a clone with no pin (In flight; #2012 is its brief). Then the CPU
-   watch's mode said by the hook's line, no rings (#148 A; #1796's conditions
-   1-6; design/cpu-watch-rings-2026-12-22.md). Then the fence (#154 A, #157 A), its plan first: section 2, conditions
+0. (#2047) The CPU watch's mode (In flight). Then the fence (#154 A, #157 A), its plan first: section 2, conditions
    1-10 of design/protect-the-thing-2026-12-22.md (#2058, #2062); it replaces M2-1, M, F, O, R. Then #131 A's
    Should (M2-5, M2-6+S2+the stamp's branch #1598, M2-4, M2-7, M1-2; design/audit-2026-12-20.md); the
    #item-N links; #100 A's file; #126 A 2 (the push skill); job slots (#123 A); the action journal (#445);
