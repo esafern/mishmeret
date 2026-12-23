@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V426.** 2026-12-23 - Our own shim's fix is on main as checked: cdd4cf5 and cdd9212 are aeea090 and 8c9ce29 by
+  patch-id. Its row is in ESCAPES.md, and my miss of R16 at 39cf04a is filed: I passed that piece without a Grep of the
+  hard link itself or a malformed input. Owed: the builder's two tests, whose names go into the row.
+
 - **V425.** 2026-12-23 - #2100, the builder: #148 A's build at ba11df4 (the CPU watch's mode in the hook's line),
   READY TO LAND, no finding (typed; a copy to the operator). cpu-mode-line-plan-2026-12-23.md, The build. The ON tells
   a session how to wait for the end; the line passes the live hook for each role and ends at OFF in three shells. Not
