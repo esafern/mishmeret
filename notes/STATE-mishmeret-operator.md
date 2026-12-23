@@ -9,7 +9,8 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
 THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #175: to the slow guard (7d85535; the stamp in it), and
 on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
-#168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
+THE CORE'S LINE on `board.py wait` (my words: #2307): I land it once builder-board-reads is on main.
+#168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #175 A the builder and the verifier told before its start.
@@ -46,7 +47,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER (#2192): the fence (#154 A), begun; S2 and M1-2 dropped (#170, #171);
+- BUILDER'S ORDER (#2192): the fence (#154 A), begun;
   then job slots (#123 A), the action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 

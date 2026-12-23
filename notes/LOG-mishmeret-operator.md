@@ -15,6 +15,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   or neither (C). Tried on operator-own-pin-7d85535 with both lines in the config, then taken out until the answer:
   role_guard.py --tools, start_reading_report.py --check --pin-core, cpu_watch.py --check, hand.py --check each rc 0.
 - Seen: the demo's server (pid 23581) still up; port 22 still answers. Both wait the reviewer.
+- #2306 the builder (12-24 00:51): a line for the shared core on `board.py wait`, `held` and `show`, built on
+  builder-board-reads (459bdf12), not on main. Taken in my words (#2307): in the background "where the runner has one",
+  and exit 1 means not yet. I land it after that branch, with a verdict; not in #175's move. The branch's diff of
+  board.py read, nothing run.
+- MISS (a Board row): #2307 typed into the state before the send printed it; it was right.
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
 
