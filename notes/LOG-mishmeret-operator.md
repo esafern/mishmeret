@@ -18,6 +18,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   been sent from the new pin yet, so its own send to Girsa is not seen.
 - #2123 the verifier: the landing confirmed, no finding. Owed by it: a live session told ON, then OFF, and the wait's
   end waking one, at the mode's next change.
+- #2126 the verifier: #161's fix READY TO LAND at a5944c9 (to the builder, #2125), and a further finding that is on the
+  Board alone. ASKED as Board #162, since #161's answer did not know of it: the push after this fix, or after the next
+  small piece too. #2127 the builder recommends the second, one pin move for both: right, so #162 withdrawn and asked
+  again as Board #163, A to wait for both (recommended), B to push after the first. #2128 the builder: prepare it,
+  land it after the answer.
+- #2131 the builder: #161's fix LANDED 0113c5c6..c841feb4, the gate 510 passed; pinned
+  c841feb4be716e4d7bbe9820c7f756077fa18961. tests/test_term.py's environment test (#2116) is mended in it: the
+  builder's, the verifier's and my worktree have it, the architect's not yet. Our pin's move waits on Board #163.
+- #2129 girsa-operator asks for no heavy run of ours from 23:00 on 12-23 to 01:30 (it trains a model): agreed. The
+  builder and the verifier told (#2132, #2133), Girsa answered and told of c841feb, not on GitHub yet (#10535).
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
