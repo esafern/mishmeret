@@ -72,7 +72,7 @@ term_new() {   # session dir -> its first pane, made in dir; its id
     echo "$pane"
   fi
 }
-TERM_DROP="MISHMERET_CONFIG MISHMERET_CONFIG_BY_SHIM MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN"
+TERM_DROP="MISHMERET_CONFIG MISHMERET_CONFIG_BY_SHIM MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN MISHMERET_DOOR"
 
 term_split() {   # pane across|down dir -> a new pane beside it (across) or below it, made in dir; its id
   if [ "${MM_TERMINAL:-}" = wezterm ]; then

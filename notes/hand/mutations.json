@@ -52,5 +52,16 @@
   ["s17 the check takes no answer", "            if \"no request 'check'\" in str(e):\n                return\n            raise\n", "            raise\n"],
   ["s18 the hooks not installed again", "    if shim:  ", "    if False:  "],
   ["s19 a verb with no door", "    if not door:\n        raise Refused(\"this", "    if False:\n        raise Refused(\"this", "mishmeret/land.py"],
-  ["s20 a verb short of its word", "    if bool(key) != bool(of):", "    if False:", "mishmeret/land.py"]
+  ["s20 a verb short of its word", "    if bool(key) != bool(of):", "    if False:", "mishmeret/land.py"],
+  ["w1 no door on a start line", "  term_send \"$1\" \"cd '$DIR' && $CLEAN $(door \"$2\")$(woken)claude", "  term_send \"$1\" \"cd '$DIR' && $CLEAN $(woken)claude", "mishmeret/agents.sh"],
+  ["w2 a door for every role", "  case \" $MM_HAND \" in *\" $1 \"*) printf", "  case \" $MM_HAND \" in *) printf", "mishmeret/agents.sh"],
+  ["w3 the way back not kept", "  [ -e \"$NO_FENCE\" ] && return\n", "", "mishmeret/agents.sh"],
+  ["w4 the way back never ended", "    \"\") rm -f \"$NO_FENCE\" ;;", "    \"\") ;;", "mishmeret/agents.sh"],
+  ["w5 a word after --restart not read", "    *) echo \"agents.sh: --restart takes --no-fence or nothing, not $2\" >&2; exit 2 ;;\n", "", "mishmeret/agents.sh"],
+  ["w6 told at each pass", "      : > \"$MM_STATE_DIR/hand-down-said\"\n", "", "mishmeret/agents.sh"],
+  ["w7 told once for good", "then rm -f \"$MM_STATE_DIR/hand-down-said\"", "then :", "mishmeret/agents.sh"],
+  ["w8 the watch asks of a hand not used", "  if [ -n \"$MM_HAND\" ] && [ ! -e \"$NO_FENCE\" ]; then", "  if [ -n \"$MM_HAND\" ]; then", "mishmeret/agents.sh"],
+  ["w9 a job that ends once", "  <key>KeepAlive</key><true/>\n", "", "mishmeret/agents-morning.sh"],
+  ["w10 a job with no door to serve", "  [ -n \"$MM_HAND\" ] || {", "  true || {", "mishmeret/agents-morning.sh"],
+  ["w11 an inherited door kept", " MISHMERET_WOKEN MISHMERET_DOOR\"", " MISHMERET_WOKEN\"", "mishmeret/term.sh"]
 ]

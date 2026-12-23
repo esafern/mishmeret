@@ -576,6 +576,8 @@ def shell():
     pairs.append(("MM_PI_ROLES", " ".join(r["name"] for r in tmux if r.get("runner") == "pi")))
     # the roles the morning start leaves to their work: on call, not `morning` (notes/PLAN-RELATIONSHIPS.md step 2)
     pairs.append(("MM_CALLED", " ".join(r["name"] for r in tmux if "on_call" in r and not r["on_call"].get("morning"))))
+    # the roles whose start line gives a door to the hand (hand.py)
+    pairs.append(("MM_HAND", " ".join(cfg["fence"]["hand"]) if "fence" in cfg else ""))
     pairs += [(f"MM_NIGHT_{k.upper()}", str(v)) for k, v in cfg["night"].items()]
     return "".join(f"{k}={shlex.quote(v)}\n" for k, v in pairs)
 

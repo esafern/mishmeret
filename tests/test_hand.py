@@ -3,6 +3,7 @@ role's own. A placeholder project, a hand in a process of its own, and an empty 
 import ast
 import json
 import os
+import plistlib
 import socket
 import subprocess
 import sys
@@ -531,6 +532,100 @@ def test_the_git_hooks_are_installed_again_by_their_own_shim(repo, monkeypatch, 
         assert says in out and bool(out) == bool(says)
         with open(hook, encoding="utf-8") as fh:
             assert fh.read() == text + "# new"
+
+
+def _scripts(hand, listed="exit 1"):
+    """agents.sh and its kin run on `hand`'s project behind stubs, what is typed and what is notified in files."""
+    stub, typed, told = (os.path.join(hand.root, n) for n in ("bin", "typed", "told"))
+    os.makedirs(stub, exist_ok=True)
+    bodies = {"tmux": f"case \"$1\" in has-session) {listed} ;; new-session|split-window) echo %1 ;; "
+                      f"send-keys) echo \"$*\" >> '{typed}' ;; esac", "sleep": "exit 0", "claude": "echo '[]'",
+              "osascript": f"echo \"$*\" >> '{told}'", "launchctl": "exit 0"}
+    for name, body in bodies.items():
+        with open(os.path.join(stub, name), "w", encoding="utf-8") as fh:
+            fh.write(f"#!/bin/sh\n{body}\n")
+        os.chmod(os.path.join(stub, name), 0o755)
+    env = dict(hand.env, PATH=stub + os.pathsep + hand.env["PATH"], TERM="dumb")
+
+    def run(script, *args):
+        for path in (typed, told):
+            if os.path.exists(path):
+                os.unlink(path)
+        did = subprocess.run(["bash", os.path.join(PKG, script), *args], cwd=hand.root, env=env, capture_output=True,
+                             text=True, stdin=subprocess.DEVNULL, timeout=60)
+        out = []
+        for path in (typed, told):
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as fh:
+                    out.append(fh.read())
+            else:
+                out.append("")
+        return did, *out
+    return run
+
+
+def test_a_roles_start_line_gives_its_door_and_the_way_back_gives_none(hand):
+    """Item 7: each role of `fence.hand` gets its own door, no other role gets one; `--restart --no-fence` needs no
+    hand, and holds for the roles started after it, until a --restart without it."""
+    run = _scripts(hand)
+    door = lambda role: f"MISHMERET_DOOR='{hand.door(role)}' claude --agent {role} "
+    starts = run("agents.sh")[1]
+    assert all(door(r) in starts for r in (A, B, V)) and starts.count("MISHMERET_DOOR=") == 3, starts
+    assert " claude --agent ex-operator " in starts
+    hand.stop()
+    did, starts, _ = run("agents.sh", "--restart", "--no-fence")
+    assert did.returncode == 0 and starts.count("claude --agent") == 5 and "MISHMERET_DOOR" not in starts, starts
+    assert "MISHMERET_DOOR" not in run("agents.sh")[1], "a later start has none either"
+    did, starts, _ = run("agents.sh", "--restart", "--no-fense")
+    assert did.returncode == 2 and not starts and "MISHMERET_DOOR" not in run("agents.sh")[1]
+    assert run("agents.sh", "--restart")[1].count("MISHMERET_DOOR=") == 3
+
+
+def test_the_watch_tells_the_reviewer_once_that_the_hand_is_down(hand):
+    run = _scripts(hand)
+    assert run("agents.sh", "--watch")[2] == ""
+    hand.stop()
+    told = run("agents.sh", "--watch")[2]
+    assert "The hand does not answer" in told and "--restart --no-fence" in told, told
+    assert run("agents.sh", "--watch")[2] == ""
+    hand.start()
+    assert run("agents.sh", "--watch")[2] == ""
+    hand.stop()
+    assert "The hand does not answer" in run("agents.sh", "--watch")[2], "down again, told again"
+    run("agents.sh", "--restart", "--no-fence")
+    os.unlink(os.path.join(hand.root, "s", "hand-down-said"))
+    assert run("agents.sh", "--watch")[2] == "", "no role has a door"
+
+
+def test_the_hands_job_is_kept_running_by_the_projects_own_agents_sh(hand):
+    """--install-hand: KeepAlive, through the project's agents.sh; refused where the config gives no door."""
+    run = _scripts(hand)
+    plist = os.path.join(hand.root, "Library", "LaunchAgents", "org.example.hand.plist")
+    did = run("agents-morning.sh", "--install-hand")[0]
+    assert did.returncode == 0, did.stdout + did.stderr
+    with open(plist, "rb") as fh:
+        job = plistlib.load(fh)
+    top = os.path.dirname(os.path.dirname(hand.path))
+    assert job["ProgramArguments"] == ["/bin/bash", os.path.join(top, "agents.sh"), "--hand"]
+    assert (job["KeepAlive"], job["RunAtLoad"], job["Label"]) == (True, True, "org.example.hand")
+    assert run("agents-morning.sh", "--remove-hand")[0].returncode == 0 and not os.path.exists(plist)
+    with open(hand.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    del cfg["fence"]
+    with open(hand.path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    did = run("agents-morning.sh", "--install-hand")[0]
+    assert did.returncode == 1 and "nothing to install" in did.stderr and not os.path.exists(plist)
+
+
+def test_agents_sh_runs_the_hand(hand):
+    """`agents.sh --hand` is the hand itself, its options after it: launchd's line, and the watch's question."""
+    ask = lambda: subprocess.run(["bash", os.path.join(PKG, "agents.sh"), "--hand", "--ask"], cwd=hand.root,
+                                 env=hand.env, capture_output=True, text=True, timeout=60)
+    assert ask().returncode == 0
+    hand.stop()
+    did = ask()
+    assert did.returncode == 2 and "does not answer" in did.stderr, did.stderr
 
 
 def test_land_pys_hand_verb_asks_through_the_door(repo):

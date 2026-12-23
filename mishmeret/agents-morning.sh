@@ -43,6 +43,9 @@
 #                                               machine's one CPU watch (notes/PLAN-CPU-WATCH.md), only where the
 #                                               config names it (`cpu_watch`)
 #   bash agents-morning.sh --remove-cpu-watch   removes it
+#   bash agents-morning.sh --install-hand       launchd keeps the project's `agents.sh --hand` running: it writes the
+#                                               Board and lands for the roles of the config's `fence.hand`
+#   bash agents-morning.sh --remove-hand        removes it
 #   bash agents-morning.sh --night              the night run itself, now (launchd's command)
 #   MISHMERET_NIGHT_DRY_RUN=1 bash agents-morning.sh --night   says what it would type, types nothing, ends after one check
 #   bash agents-morning.sh --skip-tonight       tonight's run does nothing; the job stays loaded (the reviewer, 2026-10-21:
@@ -240,6 +243,43 @@ PLIST_END
 fi
 if [ "${1:-}" = "--remove-cpu-watch" ]; then
   launchctl bootout "gui/$(id -u)/$CPU_LABEL" 2>/dev/null; rm -f "$CPU_PLIST"; echo "The CPU watch removed."; exit 0
+fi
+
+# ---- THE HAND (notes/PLAN-FENCE.md, piece 1): hand.py kept running, through the project's own agents.sh, so each start
+# is the pinned commit's. It ends itself for a new pin that passes its check, and launchd starts that one.
+HAND_LABEL="$MM_LAUNCHD_PREFIX.hand"
+HAND_PLIST="$HOME/Library/LaunchAgents/$HAND_LABEL.plist"
+if [ "${1:-}" = "--install-hand" ]; then
+  [ -n "$MM_HAND" ] || { echo "$(basename "$0"): the config gives no role a door (fence.hand) - nothing to install" >&2; exit 1; }
+  "$PY" "$HERE/hand.py" --check || exit 1
+  mkdir -p "$HOME/Library/LaunchAgents" "$MM_STATE_DIR"
+  cat > "$HAND_PLIST" <<PLIST_END
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$HAND_LABEL</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/bash</string><string>$DIR/agents.sh</string><string>--hand</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>$MM_STATE_DIR/hand.out</string>
+  <key>StandardErrorPath</key><string>$MM_STATE_DIR/hand.err</string>
+</dict>
+</plist>
+PLIST_END
+  launchctl bootout "gui/$(id -u)/$HAND_LABEL" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$HAND_PLIST" || exit 1
+  echo "The hand installed ($HAND_PLIST), for: $MM_HAND. What it does is in $MM_STATE_DIR/hand.out."
+  exit 0
+fi
+if [ "${1:-}" = "--remove-hand" ]; then
+  launchctl bootout "gui/$(id -u)/$HAND_LABEL" 2>/dev/null; rm -f "$HAND_PLIST"
+  echo "The hand removed. A role with a door can write nothing now: bash agents.sh --restart --no-fence"; exit 0
 fi
 
 SKIP_DIR="$MM_STATE_DIR/night"

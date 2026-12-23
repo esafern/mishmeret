@@ -6,6 +6,7 @@ line, {"row": ...} or {"no": why}.
 
     python3 hand.py            open the doors and serve; run from a pin, give way to the next one the config names
     python3 hand.py --check    asked of a new pin before that: it reads the config, and a door of it answers
+    python3 hand.py --ask      the watch's question: does the hand that runs answer at each door
 
 The caller's side is board.py's: it sends a session's writes here when the start line gave the session a door
 (MISHMERET_DOOR), and writes by itself when not. Both take the record's own lock, so they work side by side. IT CLOSES
@@ -359,19 +360,23 @@ def _open(path, role):
     return server
 
 
+def answers(door):
+    """ValueError unless a hand answers at `door`: asked for what it does not do, it says so."""
+    try:
+        board._ask_hand(door, "check", {})
+    except ValueError as e:
+        if "no request 'check'" in str(e):
+            return
+        raise
+    raise ValueError(f"{door} answered what it refuses")
+
+
 def check():
     """`--check` (item 7): it touches nothing of the project's."""
     config.load()
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="mh-") as at:
-        door = os.path.join(at, "d.sock")
-        _open(door, "")
-        try:
-            board._ask_hand(door, "check", {})
-        except ValueError as e:
-            if "no request 'check'" in str(e):
-                return
-            raise
-    raise ValueError("a door answered what it refuses")
+        _open(os.path.join(at, "d.sock"), "")
+        answers(os.path.join(at, "d.sock"))
 
 
 def settle(top):
@@ -445,6 +450,13 @@ def main(argv=()):
         if list(argv) == ["--check"]:
             check()
             return 0
+        if list(argv) == ["--ask"]:
+            cfg = config.load()
+            for role in cfg["fence"]["hand"] if "fence" in cfg else []:
+                answers(door_of(role, cfg))
+            return 0
+        if argv:
+            raise ValueError(f"no option {' '.join(argv)}")
         servers = open_doors(config.load())
     except (ValueError, OSError) as e:
         print(f"hand: {e}", file=sys.stderr)

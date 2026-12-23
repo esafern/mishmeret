@@ -6,6 +6,10 @@
 #                              pane is back at its shell, then attach to it
 #   bash agents.sh --restart   stop the roles' running tmux session first, then start them again. This ends every role
 #                              session in it, whatever it is doing - let each finish first.
+#   bash agents.sh --restart --no-fence
+#                              the same, every role with no door to the hand (hand.py): the way back when the hand is
+#                              broken, needing neither it nor a landing. It holds until a --restart without it.
+#   bash agents.sh --hand      launchd's, kept running (agents-morning.sh --install-hand): the hand, hand.py
 #   bash agents.sh --resume    as with no option, but each role is started by RESUMING its last session, with its
 #                              context (`claude --resume <id>`) - for when the roles stopped without finishing (2026-10-11
 #                              17:51: their tmux server ended under them). A role whose last session is still running
@@ -37,6 +41,20 @@ set -u
 MODE="${1:-}"
 # THE CPU WATCH (notes/PLAN-CPU-WATCH.md): through the project's shim, so each run is the pinned commit's
 [ "$MODE" = "--cpu-watch" ] && exec "$PY" "$HERE/cpu_watch.py" "${@:2}"
+[ "$MODE" = "--hand" ] && exec "$PY" "$HERE/hand.py" "${@:2}"
+# THE DOORS (notes/PLAN-FENCE.md, item 7): a file, not a variable, so a role the watch starts later has none either
+NO_FENCE="$MM_STATE_DIR/no-fence"
+if [ "$MODE" = "--restart" ]; then
+  case "${2:-}" in
+    "") rm -f "$NO_FENCE" ;;
+    --no-fence) mkdir -p "$MM_STATE_DIR"; : > "$NO_FENCE" || exit 1 ;;
+    *) echo "agents.sh: --restart takes --no-fence or nothing, not $2" >&2; exit 2 ;;
+  esac
+fi
+door() {   # role -> the start line's word that sends its Board writes and its landings to the hand; nothing without one
+  [ -e "$NO_FENCE" ] && return
+  case " $MM_HAND " in *" $1 "*) printf "MISHMERET_DOOR='%s' " "$MM_STATE_DIR/doors/$1.sock" ;; esac
+}
 
 effort_of() {   # role -> "--effort X" for the effort its agent file names, since Claude Code does not apply an agent
                 # file's effort itself - the user settings' would win (the reviewer, 2026-10-06: "go agents.sh");
@@ -53,7 +71,7 @@ effort_of() {   # role -> "--effort X" for the effort its agent file names, sinc
 pi_line() {   # role -> the command that starts it under pi; fails, saying why, when the line cannot be made
   local line
   line=$("$PY" "$HERE/pi_start.py" "$1" 2>&1) || { echo "echo '$1: not started - pi_start.py failed: ${line//\'/}'"; return 1; }
-  echo "cd '$DIR' && $CLEAN $(woken)$line"
+  echo "cd '$DIR' && $CLEAN $(door "$1")$(woken)$line"
 }
 woken() {   # what woke the role, for its start's line: plain characters alone, since a shell reads that line (#161 A)
   [ -z "${WOKEN:-}" ] || printf "MISHMERET_WOKEN='%s' " "${WOKEN//[^A-Za-z0-9 #_-]/}"
@@ -136,14 +154,14 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
   if [ "$MODE" = "--resume" ]; then
     case "$sid" in
       ""|none) ;;                                       # no earlier session: started fresh, below
-      *) term_send "$1" "cd '$DIR' && $CLEAN claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
+      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
          return ;;
     esac
   fi
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
-  term_send "$1" "cd '$DIR' && $CLEAN $(woken)claude --agent $2 --name $2 $(effort_of "$2")"
+  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)claude --agent $2 --name $2 $(effort_of "$2")"
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it
@@ -308,6 +326,16 @@ fi
 # finish-and-exit command typed into its empty prompt, after which finish_hook.py clears and exits it as for any
 # finish. A night run going, it stands down (one actor on a pane).
 if [ "$MODE" = "--watch" ]; then
+  # IS THE HAND THERE (notes/PLAN-FENCE.md, item 7): with it down, a role with a door can write nothing. Told once,
+  # till it answers again; a night run going is no reason to keep quiet
+  if [ -n "$MM_HAND" ] && [ ! -e "$NO_FENCE" ]; then
+    if silent=$("$PY" "$HERE/hand.py" --ask 2>&1); then rm -f "$MM_STATE_DIR/hand-down-said"
+    elif [ ! -e "$MM_STATE_DIR/hand-down-said" ]; then
+      : > "$MM_STATE_DIR/hand-down-said"
+      say "the watch: the hand does not answer: $silent"
+      alert "The hand does not answer: the roles can write neither the Board nor a landing. If it stays so, in your terminal: bash agents.sh --restart --no-fence" "$MM_NICKNAME: the watch"
+    fi
+  fi
   [ -z "$(going_run)" ] || exit 0
   # board.py's own answer, held here and never read back from a file (Board #167 A; notes/PLAN-WATCH-WORDS.md)
   due=$("$PY" "$HERE/board.py" due 2>> "$MM_STATE_DIR/next.log") || { say "the watch: board.py due failed"; exit 0; }

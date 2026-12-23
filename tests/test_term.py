@@ -135,15 +135,15 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
     # - started without a project's config or a role (notes/PLAN-SESSION-FAULTS.md), each removed from the session, and
     # its first pane, made before the removal, made again (V144 LOW 1)
     drop = ["MISHMERET_CONFIG", "MISHMERET_CONFIG_BY_SHIM", "MISHMERET_AS", "CLAUDE_CODE_AGENT", "MISHMERET_ROLE",
-            "MISHMERET_WOKEN"]
+            "MISHMERET_WOKEN", "MISHMERET_DOOR"]
     out, made = term(tmp_path, "tmux", "term_new ex /d", MM_PROJECT="An #1 project at 100%", MM_NICKNAME="Ex 1",
                      **{n: "other" for n in drop})
-    assert out.stdout.strip() == "%7" and made[-11][:6] == C("tmux new-session -d -s ex -x") and \
-        made[-11][-5:] == C("-c /d -P -F #{pane_id}"), made
+    assert out.stdout.strip() == "%7" and made[-12][:6] == C("tmux new-session -d -s ex -x") and \
+        made[-12][-5:] == C("-c /d -P -F #{pane_id}"), made
     # then the terminal's title, the project's full name, and the window's, its nickname (notes/PLAN-WINDOW-TITLE.md
     # item 2) - each of this session alone, `-t`, never `-g`: the projects share one server (the verifier's LOW 1);
     # tmux reads `#` as a format and `%` as strftime's, so each is doubled (NIT 1)
-    assert made[-10:] == [C(f"tmux set-environment -t ex -r {n}") for n in drop] + [
+    assert made[-11:] == [C(f"tmux set-environment -t ex -r {n}") for n in drop] + [
         C("tmux respawn-pane -k -c /d -t %7"), C("tmux set-option -t ex set-titles on"),
         ["tmux", "set-option", "-t", "ex", "set-titles-string", "An ##1 project at 100%%"],
         ["tmux", "rename-window", "-t", "%7", "Ex 1 (tmux)"]], made
@@ -277,7 +277,7 @@ def test_the_first_pane_holds_no_project_config_on_a_server_another_started(tmp_
     if not real:
         pytest.skip("no tmux on this machine")
     drop = ["MISHMERET_CONFIG", "MISHMERET_CONFIG_BY_SHIM", "MISHMERET_AS", "CLAUDE_CODE_AGENT", "MISHMERET_ROLE",
-            "MISHMERET_WOKEN"]
+            "MISHMERET_WOKEN", "MISHMERET_DOOR"]
     bin_dir, home = tmp_path / "bin", tmp_path / "home"
     tmpdir = tempfile.mkdtemp(prefix="mmt-")        # short: a socket's path holds at most 104 bytes on macOS
     for d in (bin_dir, home):

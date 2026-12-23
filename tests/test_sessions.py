@@ -109,7 +109,7 @@ def test_the_night_run_does_not_land_a_role_waiting_for_another_roles_work(tmp_p
 
 def test_every_alerts_title_names_the_projects_nickname():
     """notes/PLAN-WINDOW-TITLE.md item 3 (the verifier's LOW 2): each alert the session scripts show is titled by the
-    project as a person reads it, $MM_NICKNAME, never its full name - the four of agents.sh and agents-morning.sh. Read
+    project as a person reads it, $MM_NICKNAME, never its full name - the five of agents.sh and agents-morning.sh. Read
     in the scripts: no test reaches three of them (a finished session told, a role outside its pane, the 06:00
     reminder); the night run's is run, in the test below."""
     titles = {}
@@ -117,7 +117,7 @@ def test_every_alerts_title_names_the_projects_nickname():
         for n, line in enumerate(open(os.path.join(PKG, name), encoding="utf-8"), 1):
             if re.search(r"\balert\b", line) and re.search(r'"\$MM_\w+: ', line):
                 titles[f"{name}:{n}"] = re.findall(r'"\$(MM_\w+): ', line)
-    assert len(titles) == 4 and all(t == ["MM_NICKNAME"] for t in titles.values()), titles
+    assert len(titles) == 5 and all(t == ["MM_NICKNAME"] for t in titles.values()), titles
 
 
 def test_the_night_run_lands_a_role_under_the_limit_and_keeps_it_uncleared():
@@ -403,12 +403,14 @@ def test_a_role_starts_with_no_project_config_inherited(tmp_path):
     starts = [line for line in typed.read_text().splitlines() if "claude --agent" in line]
     assert out.returncode == 0 and len(starts) == 5, (out.returncode, out.stderr, starts)
     assert all("&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM claude --agent ex-" in s for s in starts), starts
-    assert "$CLEAN claude --resume $sid" in open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read(), "the resume too"
+    assert '$CLEAN $(door "$2")claude --resume $sid' in open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read(), "the resume too"
     # THE RESUME LINE, the longest a Claude Code role is typed into a shell, under MAX_CANON's 1,024 bytes
     # (notes/PLAN-SESSION-FAULTS.md): its text from agents.sh, a 36-character session id, a long placeholder folder
     src = open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read()
-    resume = re.search(r'term_send "\$1" "(cd .\$DIR. && \$CLEAN claude --resume .*?)"\n', src).group(1)
-    line = (resume.replace('$(effort_of "$2")', "--effort xhigh").replace("$DIR", "/home/placeholder/work/" + "p" * 40)
+    resume = re.search(r'term_send "\$1" "(cd .\$DIR. && \$CLEAN \$\(door "\$2"\)claude --resume .*?)"\n', src).group(1)
+    line = (resume.replace('$(effort_of "$2")', "--effort xhigh")
+            .replace('$(door "$2")', "MISHMERET_DOOR='" + "d" * 103 + "' ")      # the longest path a socket has
+            .replace("$DIR", "/home/placeholder/work/" + "p" * 40)
             .replace("$CLEAN", "env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM").replace("$sid", "0" * 36)
             .replace("$2", "placeholder-project-operator"))
     assert "$" not in line and len(line.encode()) < 1024, (len(line.encode()), line)
