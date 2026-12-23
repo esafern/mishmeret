@@ -55,6 +55,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   verdict each time, lanes, settings and shim too (#2187, #2188).
 - OUR PIN MOVE LANDED 6520a597..d719c5d7, the gate 511 passed three times (20 minutes on a busy CPU). Pinned d719c5d;
   ref_hook.py --install rc 0; the Board's server pid 68561 stopped, started again, page 200; the branch deleted.
+- THE PUSH (#161 A, #163 A, #167 A, read on the Board's record): 5063ff8..c9b0fd2, 50 commits, a fast-forward; the lane
+  check with the range's messages PASS, 48 paths; secret names 0 (1, `ls -A`), key shapes 0; the new notes read for
+  what is open: message numbers alone. rc 0, ls-remote c9b0fd2, 09:47. This entry rides the next push allowed.
+- NORM'S NOTICE names b9f9389 now, with the two fixes; its guard is 0202f5c's, `git diff`, so the probes stand; --tools
+  on Norm's config rc 0. The reviewer's clipboard holds something of theirs: left alone, the file named in my pane.
+  Girsa told: b9f9389 in place of 0202f5c (#10669).
+- Board #168 answered A (09:47:37), as listed: M2-4 and M2-5 dropped, M2-6 in the hand, M2-7 a line in REFERENCE; the
+  secrets piece, #100 A and #126 A's second half planned again after the fence. The roles told (#2192-#2194).
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
