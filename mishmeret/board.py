@@ -187,7 +187,24 @@ BY_DOOR = {"set_status": "role", "set_plan": "role", "end_plan": "role", "hold":
 OUTSIDE = {"defer": "the reviewer's, by the page", "ring_event": "the watch's", "notice": "the CPU watch's",
            "_send_out": "reached through send"}
 COUNTED = {"refusal_event"}     # rows that nothing acts on: a hook never waits for a hand that is down to write one
-DOOR_TRY, DOOR_REPLY, DOOR_QUICK = 5, 30, 1     # seconds: a hand that is down is tried; a reply, and a COUNTED row's
+DOOR_TRY, DOOR_REPLY = 5, 30    # seconds: a hand that is down is tried; a reply is waited for
+SOONER = {"refusal_event": 1, "session_event": 4}       # a hook's rows: a start's hook is ended at 10, its brief unsaid
+
+
+def in_state_dir(cfg, name):
+    """`name`'s path in the main clone's state folder, where agents.sh runs the watch, whatever tree asks."""
+    return os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), name)
+
+
+def my_door():
+    """The door that this session's start line gave it, or None. It is the door of one record: a command that names a
+    scratch Board, or another project's config, writes there by itself, as with no door (the verifier's #2248, M2)."""
+    door = os.environ.get("MISHMERET_DOOR")
+    if not door or os.environ.get("MISHMERET_BOARD_DIR"):
+        return None
+    cfg, real = config.load(), os.path.realpath
+    ours = "state_dir" in cfg and real(os.path.dirname(door)) == real(in_state_dir(cfg, "doors"))
+    return door if ours else None
 
 
 def _ask_hand(door, what, given, reply=DOOR_REPLY):
@@ -198,7 +215,7 @@ def _ask_hand(door, what, given, reply=DOOR_REPLY):
     until = time.monotonic() + (0 if quick else DOOR_TRY)
     while True:
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        s.settimeout(DOOR_QUICK if quick else reply)
+        s.settimeout(SOONER.get(what, reply))
         try:
             s.connect(door)
             break
@@ -229,7 +246,7 @@ def _by_door(write):
     one way in, put round each at the end of this file; the variable only routes, it gives no right."""
     @functools.wraps(write)
     def way(*args, **kwargs):
-        door = os.environ.get("MISHMERET_DOOR")
+        door = my_door()
         if not door:
             return write(*args, **kwargs)
         given = inspect.signature(write).bind(*args, **kwargs).arguments
@@ -1184,15 +1201,16 @@ RINGING_WITHIN = 180   # seconds: three of the watch's 60-second passes (mishmer
 
 def ringing(now=None, path=None):
     """True while this project's watch rings: its `<state_dir>/rings.txt`, which the watch writes only after
-    `board.py rings` succeeds, for its age alone, modified within RINGING_WITHIN (the architect's Q2: an installed watch is not a ringing
-    one). A relative state_dir is the main clone's, where agents.sh runs the watch, so a session in a worktree reads the
-    same file. False with no sessions part, or the file unread: then nothing rings, and SendMessage is the doorbell.
+    `board.py rings` succeeds, for its age alone, modified within RINGING_WITHIN (the architect's Q2: an installed
+    watch is not a ringing one). A relative state_dir is the main clone's, where agents.sh runs the watch, so a session
+    in a worktree reads the same file. False with no sessions part, or the file unread: then nothing rings, and
+    SendMessage is the doorbell.
     `path`: another project's rings.txt (config.other_project's "rings"), by the same rule (notes/PLAN-CROSS-SEND.md)."""
     if path is None:
         cfg = config.load()
         if "state_dir" not in cfg:
             return False
-        path = os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "rings.txt")
+        path = in_state_dir(cfg, "rings.txt")
     try:
         return (now or time.time()) - os.path.getmtime(path) < RINGING_WITHIN
     except OSError:

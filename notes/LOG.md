@@ -406,6 +406,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       listener named board_server.py, so on a config that held a live port it stopped the first project's Board. The
       placeholder config in tests/conftest.py held that port. Built (#2245): only a Board that runs in this main clone
       is stopped, another is named and left; the placeholder's port is 1. Mutation s24, RED.
+    * THE CHECK: NOT YET at dbd31af (#2248), three MEDIUMs, four LOWs, five NOTEs. All built but NOTES 2 (nothing for
+      me) and 3 (told in the REFERENCE): PLAN-FENCE.md, "From the verifier's check". 10 rows added, w2 and w14 RED now.
+      The rings' path and the doors' are one function, so a stored row (watch-faults v103-v1) stands again.
     * MY CLAIM CORRECTED (#2239): at dbd31af two of the 72 rows, d4 and s17, no longer found their text. Aimed again,
       RED. Four rows of other pieces go stale with the hand (session-faults s5, window-title a4, whole-numbers n10,
       n11): aimed again once the drill's overrides.json is on main.

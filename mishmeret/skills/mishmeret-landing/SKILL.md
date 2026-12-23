@@ -37,7 +37,8 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
    same commands. land.py asks the hand for the merge, and the hand asks each question of the landing again, on main's
    own code. `--because` then begins with an item of the Board and the reviewer's answer to it, `Board #N X`, given on
    the page: words typed in a pane, or an answer that a role relayed, are refused. Where the reviewer gave the word in
-   your pane, ask it as an item (`board.py ask`), so that they give it on the page, and land after their answer. An
+   your pane, ask it as an item (`board.py ask`), so that they give it on the page, and land after their answer. Ask it
+   with options (`--option A=...`): an answer in free words has no letter to name. An
    operator with a door commits in a worktree and lands from it, as every role does, its code with the verifier's
    READY TO LAND.
 

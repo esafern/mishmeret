@@ -740,7 +740,8 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     head = said(where.top, "rev-parse", "HEAD")
     if kind == "code":
         _gate_beside_main(where, tip, because, copy)
-    if os.environ.get("MISHMERET_DOOR"):
+    import board as board_py
+    if board_py.my_door():
         _merge_by_the_hand(where, kind, branch, head, plan, because)
     else:
         _merge(where, role, kind, branch, head, tip)
@@ -761,7 +762,7 @@ def _merge_by_the_hand(where, kind, branch, head, plan, because):
     reply that did not come leaves main to say whether it landed."""
     import board as board_py
     try:
-        did = board_py._ask_hand(os.environ["MISHMERET_DOOR"], "land", {
+        did = board_py._ask_hand(board_py.my_door(), "land", {
             "branch": branch, "sha": head, "kind": kind, "plan": plan, "because": because,
             "session": board_py._session()[0]}, reply=HAND_REPLY)
         for key in sorted(set(did) - {"landed"}):
@@ -775,7 +776,7 @@ def _merge_by_the_hand(where, kind, branch, head, plan, because):
 def ask_hand(what, of=None):
     """One of the hand's small ones (hand.OWN), asked for by a session with a door."""
     import board as board_py
-    door, key = os.environ.get("MISHMERET_DOOR"), {"pin": "sha", "drop": "branch"}.get(what)
+    door, key = board_py.my_door(), {"pin": "sha", "drop": "branch"}.get(what)
     if not door:
         raise Refused("this session has no door to the hand (MISHMERET_DOOR): it does this by git itself")
     if bool(key) != bool(of):

@@ -72,6 +72,16 @@ AS BUILT, where it differs from the lines above, for the check:
   no door. The operator is told of a pin that fails; the reviewer, by a notification, of a hand that does not answer.
 - 20: `board.py quiet` says that it cannot ask, after three tries.
 
+FROM THE VERIFIER'S CHECK (#2248, NOT YET at dbd31af), each built, each rule with its mutation:
+- M1: `serve` stops only a Board that runs in this main clone. M2: a door is used for its own project's record alone,
+  so a scratch Board stays one. M3: any change of the config's text makes the hand give way, the named pin's `--check`
+  first; and the watch asks only at the doors that were made, so a role just named raises no alarm.
+- LOW 1: `--check` loads land.py, ref_hook.py and role_guard.py too. LOW 2: a session and a rule are words. LOW 3: a
+  session's row waits 4 seconds for its reply. LOW 4: w2 and w14 have their tests and their selection.
+- NOTE 1: the hand makes no landing whose caller has gone. NOTE 4: the landing skill's sentence. NOTE 5: M3 closes it.
+- NOT BUILT: NOTE 3, a pin's 14 days counted from the day a config last named it. Nothing records that day; the
+  REFERENCE says to ask for the prune a while after a pin moves.
+
 ## Piece 2: the fence
 
 8. THE PROFILE is made by mishmeret/fence.py from the config, one function for both runners. agents.sh and pi_start.py

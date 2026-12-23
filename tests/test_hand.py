@@ -1,9 +1,11 @@
 """The hand (notes/PLAN-FENCE.md, piece 1): one process outside every session writes the Board, asked by a door of each
 role's own. A placeholder project, a hand in a process of its own, and an empty environment for each session."""
 import ast
+import fcntl
 import json
 import os
 import plistlib
+import shutil
 import socket
 import subprocess
 import sys
@@ -107,6 +109,9 @@ def test_a_role_writes_as_itself_alone_and_only_what_is_on_the_list(hand):
         "a field it has not": hand.ask(B, "send", to=A, text="placeholder", loud=True),
         "a row's own field": hand.ask(B, "session_event", event="start", type="message"),
         "an object": hand.ask(B, "session_event", event="end", said={"a": 1}),
+        "a list for a finish's session": hand.ask(B, "landed", summary="placeholder", session=["s"]),
+        "a number for a session": hand.ask(B, "session_event", event="start", session=1),
+        "a list for a rule": hand.ask(B, "refusal_event", rule=["pin"]),
         "no request": hand.raw(B, b"[]\n"),
         "no JSON": hand.raw(B, b"placeholder\n"),
         "too deep": hand.raw(B, b"[" * 200000 + b"\n"),
@@ -141,6 +146,19 @@ def test_boards_own_commands_go_through_the_door_and_read_as_before(hand):
     assert asked["images"] == [pic, pic] and asked["image_options"] == ["A", None], asked
     assert held["session"] == "sid-1" and freed["type"] == "release" and "gone" not in freed, (held, freed)
     assert answered["via"] == B and withdrawn["by"] == A
+
+
+def test_a_door_is_the_door_of_its_own_record_alone(hand):
+    """M2 of #2248: a command that names a scratch Board, or another project's config, writes there, door or none."""
+    scratch, other = (os.path.join(hand.root, n) for n in ("scratch", "other"))
+    for at, env in ((scratch, {"MISHMERET_BOARD_DIR": scratch}), (os.path.join(other, "board"), {
+            "MISHMERET_CONFIG": Hand(other).path})):
+        did = hand.cli(B, "status", "--role", B, "--now", "a probe", **env)
+        assert did.returncode == 0, did.stderr
+        with open(os.path.join(at, "board.jsonl"), encoding="utf-8") as fh:
+            assert "a probe" in fh.read()
+    assert hand.rows() == []
+    assert hand.cli(B, "status", "--role", B, "--now", "true").returncode == 0 and len(hand.rows()) == 1
 
 
 def test_a_hand_that_is_down_is_said_and_a_counted_row_never_waited_for(hand):
@@ -182,6 +200,22 @@ def test_a_request_that_was_sent_is_never_sent_again(hand):
         with pytest.raises(TimeoutError):
             mute.accept()
     assert p.returncode == 2 and "it may have been written" in said, said
+
+
+def test_a_starts_row_waits_less_than_its_hooks_limit(tmp_path, monkeypatch):
+    """LOW 3 of #2248: a hand that took the row and said nothing cost a compacted session its brief - its hook is ended
+    at 10 seconds, and the row waited 30."""
+    import board
+    assert board.DOOR_TRY + board.SOONER["session_event"] < 10
+    monkeypatch.setitem(board.SOONER, "session_event", 0.2)
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="mh-") as at, \
+            socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as mute:
+        mute.bind(os.path.join(at, "d.sock"))
+        mute.listen(1)
+        began = time.monotonic()
+        with pytest.raises(ValueError, match="gave no reply"):
+            board._ask_hand(os.path.join(at, "d.sock"), "session_event", {}, reply=5)
+        assert time.monotonic() - began < 3
 
 
 def test_doors_and_direct_writes_at_once_lose_no_row_and_repeat_no_number(hand):
@@ -262,6 +296,23 @@ def test_a_landing_is_made_when_each_question_has_its_answer(repo):
     assert repo.land()["row"] == {"landed": [old, head]} and repo.main() == head
     assert os.path.exists(os.path.join(repo.root, "notes", "LOG.md")), "the main clone's files too"
     head = repo.commit("notes/LOG.md", "a note\n")
+    assert "row" in repo.land(kind="notes", plan=None) and repo.main() == head
+
+
+def test_a_landing_that_no_one_waits_for_any_more_is_not_made(repo):
+    """NOTE 1 of #2248: land.py gave up while main's lock was held, and released its hold; main moved after, no gate on
+    it."""
+    import land
+    old, head = repo.main(), repo.commit("notes/LOG.md", "a note\n")
+    ask = json.dumps({"do": "land", "with": {"branch": "work", "sha": head, "kind": "notes"}}).encode() + b"\n"
+    with open(os.path.join(repo.root, ".git", land.LOCK), "a+", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as caller:
+            caller.connect(repo.door(B))
+            caller.sendall(ask)
+            time.sleep(0.5)
+    line = next(ln for ln in iter(repo.proc.stdout.readline, "") if "asked land" in ln)
+    assert "stopped waiting" in line and repo.main() == old, line
     assert "row" in repo.land(kind="notes", plan=None) and repo.main() == head
 
 
@@ -473,16 +524,21 @@ def test_a_new_pin_is_checked_before_the_hand_gives_way(tmp_path, monkeypatch):
     name = lambda sha: named.write_text(json.dumps({"mishmeret_commit": sha}), encoding="utf-8")
     old = str(pins / "old")
     name("old")
-    assert hand_py.successor(str(tmp_path), old) == (None, None)
+    was = named.read_text(encoding="utf-8")
+    then = lambda: hand_py.successor(str(tmp_path), old, was)
+    assert then() == (None, None)
+    # the same pin, and another role in `fence.hand` (M3 of #2248): it has no door until the hand starts again
+    named.write_text(json.dumps({"mishmeret_commit": "old", "fence": {"hand": [A]}}), encoding="utf-8")
+    assert then() == (old, None)
     name("good")
-    assert hand_py.successor(str(tmp_path), old) == (str(pins / "good"), None)
+    assert then() == (str(pins / "good"), None)
     name("gone")
-    assert "hand.py" in hand_py.successor(str(tmp_path), old)[1]
+    assert "hand.py" in then()[1]
     named.write_text("no json", encoding="utf-8")
-    assert "JSONDecodeError" in hand_py.successor(str(tmp_path), old)[1]
+    assert "JSONDecodeError" in then()[1]
     monkeypatch.setattr(config, "load", lambda: {"operator": "ex-operator"})
     name("bad")
-    assert hand_py.successor(str(tmp_path), old) == (str(pins / "bad"), "placeholder fault")
+    assert then() == (str(pins / "bad"), "placeholder fault")
     told, looks = [], []
 
     class Ended(Exception):
@@ -501,7 +557,7 @@ def test_a_new_pin_is_checked_before_the_hand_gives_way(tmp_path, monkeypatch):
     monkeypatch.setattr(hand_py.os, "_exit", end)
     monkeypatch.setattr(board, "notice", lambda text, to, starts: told.append((to, text)))
     with pytest.raises(Ended):
-        hand_py.keep_up(str(tmp_path), old)
+        hand_py.keep_up(str(tmp_path), old, was)
     assert looks == [0, 1, 1, 1] and "placeholder fault" in told[0][1] and told[0][0] == "ex-operator"
 
 
@@ -517,6 +573,32 @@ def test_the_check_of_a_pin_reads_the_config_and_opens_a_door(hand):
     with open(hand.path, "w", encoding="utf-8") as fh:
         json.dump(dict(cfg, a_key_of_tomorrow=1), fh)
     assert run().returncode and "a_key_of_tomorrow" in run().stderr
+
+
+@pytest.mark.parametrize("broken", ["land.py", "ref_hook.py", "role_guard.py"])
+def test_the_check_of_a_pin_loads_what_the_hand_loads_later(hand, broken):
+    """LOW 1 of #2248: such a pin passed, and the hand started from it ended at once, each time."""
+    pin = os.path.join(hand.root, "pin")
+    shutil.copytree(PKG, pin, ignore=shutil.ignore_patterns("__pycache__"))
+    with open(os.path.join(pin, broken), "w", encoding="utf-8") as fh:
+        fh.write("raise SystemExit('placeholder fault')\n")
+    did = subprocess.run([sys.executable, os.path.join(pin, "hand.py"), "--check"], cwd="/", env=hand.env,
+                         capture_output=True, text=True)
+    assert did.returncode and "placeholder fault" in did.stderr, did
+
+
+def test_a_role_just_named_is_no_hand_that_is_down(hand):
+    """M3 of #2248: the watch asks at the doors that the hand made; a role added since gets its own when it restarts."""
+    ask = lambda: subprocess.run([sys.executable, HAND, "--ask"], cwd=hand.root, env=hand.env, capture_output=True,
+                                 text=True)
+    with open(hand.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    with open(hand.path, "w", encoding="utf-8") as fh:
+        json.dump(dict(cfg, fence={"hand": [A, B, V, "ex-operator"]}), fh)
+    assert ask().returncode == 0, ask()
+    for role in (A, B, V):
+        os.unlink(hand.door(role))
+    assert ask().returncode == 2 and "made no door" in ask().stderr
 
 
 def test_the_git_hooks_are_installed_again_by_their_own_shim(repo, monkeypatch, capsys):
@@ -606,6 +688,13 @@ def test_a_roles_start_line_gives_its_door_and_the_way_back_gives_none(hand):
     starts = run("agents.sh")[1]
     assert all(door(r) in starts for r in (A, B, V)) and starts.count("MISHMERET_DOOR=") == 3, starts
     assert " claude --agent ex-operator " in starts
+    # a role taken off the list, its door's file still there
+    with open(hand.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    for listed, doors in (([A, B], 2), ([A, B, V], 3)):
+        with open(hand.path, "w", encoding="utf-8") as fh:
+            json.dump(dict(cfg, fence={"hand": listed}), fh)
+        assert run("agents.sh")[1].count("MISHMERET_DOOR=") == doors and os.path.exists(hand.door(V)), listed
     hand.stop()
     did, starts, _ = run("agents.sh", "--restart", "--no-fence")
     assert did.returncode == 0 and starts.count("claude --agent") == 5 and "MISHMERET_DOOR" not in starts, starts
@@ -685,7 +774,7 @@ def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monk
     import board
     import land
     asked, at = [], {"main": "old"}
-    monkeypatch.setenv("MISHMERET_DOOR", "/placeholder.sock")
+    monkeypatch.setattr(board, "my_door", lambda: "/placeholder.sock")
     monkeypatch.setattr(land, "said", lambda cwd, *args: at["main"])
     where = type("Where", (), {"main_tree": str(tmp_path), "main_branch": "main"})
 

@@ -672,7 +672,8 @@ started in a fence that shuts the other ways, that role can still write the reco
 Each role has a door, the Unix socket `<state_dir>/doors/<role>.sock` (103 bytes of path at most, macOS's limit), and
 who asks is the door's role, never the request's word. `agents.sh` names the door on the role's start line
 (`MISHMERET_DOOR`), and with it `board.py`'s writes and `land.py`'s merge go to the hand; a session started without one
-writes by itself, as before. It takes a closed list of requests, never a command:
+writes by itself, as before. So does a command that sets `MISHMERET_BOARD_DIR`, or another project's config: a door is
+the door of its own project's record. It takes a closed list of requests, never a command:
 
 - the Board's writes, `board.py`'s own functions; a READY TO LAND by the verifier's door alone;
 - a landing's last step. land.py runs the rebase, the gate and the hold in the role's session as before; the hand
@@ -681,9 +682,11 @@ writes by itself, as before. It takes a closed list of requests, never a command
   covers the code, git itself remaking the rebase of the head it names, and only documents may differ. `--because`
   must begin with an item and its answer, `Board #N X`, that the reviewer gave on the page: an answer that a role
   relayed does not count, and it stands for no verdict but the verifier's own landing's. Then it moves main, and pins
-  the head of a code landing where the project keeps pins. It runs no test and no code of the branch;
+  the head of a code landing where the project keeps pins. It runs no test and no code of the branch, and makes no
+  landing that land.py has stopped waiting for;
 - `land.py hand pin SHA` (a commit on main), `hand prune` (the pins that no config of this project or one beside it
-  names, that no running command shows and that are 14 days old), `hand drop BRANCH` (one that main holds in full) and
+  names, that no running command shows and that were made 14 days ago or more, however long a config named them: ask it
+  a while after a pin moves, not at once), `hand drop BRANCH` (one that main holds in full) and
   `hand serve` (the Board's server started again: this project's own, which runs in its main clone; any other listener
   on the port, another project's Board too, is left alone and named).
 
@@ -692,12 +695,12 @@ writes by itself, as before. It takes a closed list of requests, never a command
 door, since the hand has made none. Its log, `<state_dir>/hand.out`, has a line for each Board write (but a session's
 own rows, which come at every tool call), each landing and each small request, with its door.
 
-When the config names a new pin, the hand runs that pin's `hand.py --check` first, and gives way only when it passes;
-when it fails the old hand stays and tells the operator once. A new hand writes the git hooks again, where the project
-has them, and starts the Board's server again from its pin; the operator is told of either that fails. The watch asks
-each minute whether it answers, and tells the reviewer once when it does not. THE WAY
-BACK, in the reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence`
-stops every role's session and starts it without a door, and so does each later start, until a `--restart` without it.
+When the main clone's config changes, a new pin or a role added to `fence.hand`, the hand runs the named pin's
+`hand.py --check` first, and gives way only when it passes, within a minute; when it fails the old hand stays and tells
+the operator once. A role just added has its door at its next start after that. A new hand writes the git hooks again,
+where the project has them, and starts the Board's server again from its pin; the operator is told of either that
+fails. The watch asks each minute whether it answers, and tells the reviewer once when it does not. THE WAY BACK, in the
+reviewer's own terminal, needs neither the hand nor a landing: `bash agents.sh --restart --no-fence` stops every role's session and starts it without a door, and so does each later start, until a `--restart` without it.
 It leaves the job running, which then serves nobody.
 
 Not seen by the prune: a project kept in another folder than Mishmeret's neighbors, and the pin of a program started

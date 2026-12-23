@@ -16,8 +16,10 @@ import inspect
 import json
 import os
 import re
+import select
 import shlex
 import signal
+import socket
 import socketserver
 import subprocess
 import sys
@@ -39,6 +41,17 @@ DOING = threading.Lock()        # one landing, or one of the small ones, at a ti
 WRITING = threading.Lock()      # one request at a time: the functions read the record's kept parse before its lock
 
 
+CALLER = threading.local()      # .end: the connection that this thread answers
+
+
+def _gone():
+    """Whether the caller closed its end: it has stopped waiting, or was stopped."""
+    try:
+        return bool(select.select([CALLER.end], [], [], 0)[0]) and not CALLER.end.recv(1, socket.MSG_PEEK)
+    except OSError:
+        return True
+
+
 def _say(line):
     """A line of the hand's own log, its output."""
     print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}", flush=True)
@@ -46,7 +59,7 @@ def _say(line):
 
 def door_of(role, cfg):
     """The path of `role`'s door, in the main clone's state folder."""
-    return os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "doors", role + ".sock")
+    return os.path.join(board.in_state_dir(cfg, "doors"), role + ".sock")
 
 
 def _plain(value):
@@ -131,6 +144,8 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None):
             held = board.hold_refusal(board.held(), role, session)
             if held:
                 raise ValueError(held)
+            if _gone():                         # its hold is released, and no one would run the gate on main after
+                raise ValueError("land.py stopped waiting for this landing: it is not made")
             # the token on this one git process alone, as land.py gives it (the ref hook)
             merged = lander.git(top, "merge", "--ff-only", sha, env=dict(os.environ, MISHMERET_LANDING=sha))
         if merged.returncode:
@@ -295,6 +310,10 @@ def run(door, request):
     bad = [k for k, v in given.items() if not _plain(v)]
     if bad:
         raise ValueError(f"{what}: {', '.join(bad)} is no word, number or list of them")
+    if what not in ("hold", "release"):         # theirs is a list; another row's, as one, breaks the page's readers
+        bad = [k for k in ("session", "rule") if not isinstance(given.get(k, ""), (str, type(None)))]
+        if bad:
+            raise ValueError(f"{what}: {', '.join(bad)} is a word")
     who = board.BY_DOOR.get(what, "role")
     named = given.pop(who, None)
     if named not in (None, door) and what != "answer":
@@ -338,6 +357,7 @@ class Door(socketserver.StreamRequestHandler):
             return
         if not line:
             return
+        CALLER.end = self.connection
         try:
             if len(line) > LIMIT:
                 raise ValueError(f"a request is at most {LIMIT} bytes")
@@ -387,8 +407,9 @@ def answers(door):
 
 
 def check():
-    """`--check` (item 7): it touches nothing of the project's."""
+    """`--check` (item 7): it touches nothing of the project's. It loads what the hand loads later, too."""
     config.load()
+    import land, ref_hook, role_guard   # noqa: E401, F401
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="mh-") as at:
         _open(os.path.join(at, "d.sock"), "")
         answers(os.path.join(at, "d.sock"))
@@ -436,14 +457,20 @@ def _hooks(top):
         _say(f"the git hooks are installed again: their text {'as it was' if new == old else 'changed'}")
 
 
-def successor(top, running):
-    """(the pin that the main clone's config names when it is not `running`, why it cannot take over), each or None."""
+def _text():
+    with open(config.path(), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def successor(top, running, was):
+    """(the pin that the main clone's config names, why it cannot take over), each or None: when that pin is not
+    `running`, or the config is not `was`, its text at this hand's start - a role added to it needs a door."""
     try:
-        with open(config.path(), encoding="utf-8") as fh:
-            new = os.path.join(os.path.dirname(running), json.load(fh)["mishmeret_commit"])
+        text = _text()
+        new = os.path.join(os.path.dirname(running), json.loads(text)["mishmeret_commit"])
     except (OSError, ValueError, KeyError) as e:
         return "the config's pin", f"{type(e).__name__}: {e}"
-    if new == running:
+    if new == running and text == was:
         return None, None
     try:
         did = subprocess.run([sys.executable, os.path.join(new, "mishmeret", "hand.py"), "--check"], cwd=top,
@@ -453,20 +480,20 @@ def successor(top, running):
     return new, ((did.stderr or did.stdout).strip()[-300:] or "it said nothing") if did.returncode else None
 
 
-def keep_up(top, running):
+def keep_up(top, running, was):
     """Until this hand gives way (item 7; the verifier's M6), which launchd answers by starting what the config names. A
     pin that fails its check does not take over: the operator is told, once."""
     told, operator = None, config.load()["operator"]       # read now: a config broken later is one of the faults
     while True:
         time.sleep(EVERY)
-        new, why = successor(top, running)
+        new, why = successor(top, running, was)
         if new and why:
-            if new != told:
+            if (new, why) != told:
                 _say(f"{new} does not take over: {why}")
                 with WRITING:
                     board.notice(f"The hand stays on {running}. {new} did not pass `hand.py --check`: {why}",
                                  operator, starts=True)
-                told = new
+                told = new, why
         elif new or not os.path.exists(sys.executable):     # a Python upgraded away: the git hooks name it too
             with DOING, WRITING:
                 _say(f"gives way to {new or 'a new Python'}")
@@ -483,11 +510,16 @@ def main(argv=()):
             return 0
         if list(argv) == ["--ask"]:
             cfg = config.load()
-            for role in cfg["fence"]["hand"] if "fence" in cfg else []:
-                answers(door_of(role, cfg))
+            at = [door_of(role, cfg) for role in cfg["fence"]["hand"]] if "fence" in cfg else []
+            made = [d for d in at if os.path.exists(d)]         # a role just named gets its own at the next start
+            if at and not made:
+                raise ValueError("the hand has made no door")
+            for door in made:
+                answers(door)
             return 0
         if argv:
             raise ValueError(f"no option {' '.join(argv)}")
+        was = _text()               # before it is read for the doors: a change between the two is one
         servers = open_doors(config.load())
     except (ValueError, OSError) as e:
         print(f"hand: {e}", file=sys.stderr)
@@ -498,7 +530,7 @@ def main(argv=()):
     if not running:                             # run by hand from a tree: there is nothing to give way to
         threading.Event().wait()
     settle(top)
-    keep_up(top, running)
+    keep_up(top, running, was)
 
 
 if __name__ == "__main__":
