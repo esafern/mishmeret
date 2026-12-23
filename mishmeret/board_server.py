@@ -535,10 +535,14 @@ document.addEventListener("click", e => {
   const opt = e.target.closest(".opt[data-id]"); if (opt && !opt.disabled) return send(+opt.dataset.id, opt.dataset.key);
   const s = e.target.closest("button[data-send]"); if (s) return send(+s.dataset.send, null);
 });
-// A LINK TO ONE Q&A (http://127.0.0.1:8450/#qa-N, the link a role gives in its pane) opens Your questions at it
+// A LINK TO ONE Q&A OR ITEM (http://127.0.0.1:8450/#qa-N or #item-N, the link a role gives in its pane) opens the list
+// that holds it, at it: Your questions, or the item's own - waiting, deferred, or answered and withdrawn
 function goToQA() {
-  if (!/^#qa-\d+$/.test(location.hash)) return;
-  showQA = true; showMsgs = showDone = showDeferred = false; draw();
+  const to = location.hash.match(/^#(qa|item)-(\d+)$/), it = to && data.items.find(x => x.id === +to[2]);
+  if (!to || to[1] === "item" && !it) return;
+  showQA = to[1] === "qa"; showDone = !showQA && !!(it.answer || it.withdrawn);
+  showDeferred = !showQA && !showDone && !!it.deferred;
+  showMsgs = showTokens = showLandings = showVisitors = false; draw();
   const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({block: "start"});
 }
 addEventListener("hashchange", goToQA);

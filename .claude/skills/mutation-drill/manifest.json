@@ -1177,5 +1177,13 @@
    "mishmeret/check.py": ["tests/test_check.py", "-k", "a_stop_kills"]
   },
   "how": "recorded: notes/PLAN-WATCH-WORDS.md's run (-- each target's selection -q -x)"
+ },
+ {
+  "file": "notes/item-links/mutations.json",
+  "default": "mishmeret/board_server.py",
+  "selection": {
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "a_link_to_an_item"]
+  },
+  "how": "recorded: notes/PLAN-ITEM-LINKS.md's run (-- its selection -q -x)"
  }
 ]

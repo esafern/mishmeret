@@ -1347,6 +1347,61 @@ LIST = """() => { const q = document.getElementById("qlist");
                     getComputedStyle(document.activeElement).outlineOffset]}; }"""
 
 
+def test_a_link_to_an_item_opens_the_list_that_holds_it(tmp_path, monkeypatch):
+    """Board #165 A: the #item-N link that `ask` prints did nothing. It opens the item's own list - waiting, deferred,
+    or answered and withdrawn - with the card in view, at the page's load and on a page already open, whatever view is
+    open; a link to no item changes nothing. The real page from a scratch Board, headless; skipped without
+    Playwright."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import importlib.util
+    import threading
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    for n in range(1, 13):                          # enough of each kind that the one linked is below the fold
+        bs.board.ask("ex-architect", f"placeholder {n}", "placeholder body\n" * 8)
+        if n % 3 == 0:
+            bs.board.defer(n)
+        if n % 3 == 1:
+            bs.board.withdraw(n, "placeholder")
+    bs.board.qa("ex-architect", "placeholder question", "placeholder answer")
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    seen = {}
+    look = """id => { const e = document.getElementById(id), r = e && e.getBoundingClientRect();
+        return [document.getElementById("qtitle").textContent, !!e && r.top >= 0 && r.top < innerHeight]; }"""
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1229, "height": 673})
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/#item-11", timeout=PAGE_LOAD_MS)
+            page.locator("#item-11").wait_for()
+            page.wait_for_function("document.querySelector('#item-11').getBoundingClientRect().top < innerHeight")
+            seen["at the load"] = page.evaluate(look, "item-11")
+            for name, hash_, view in (("withdrawn", "item-1", None), ("deferred", "item-12", None),
+                                      ("waiting", "item-11", "landtoggle"), ("no item", "item-99", None),
+                                      ("a question", "qa-1", "tokentoggle")):
+                if view:
+                    page.evaluate("id => document.getElementById(id).click()", view)
+                page.evaluate("""h => new Promise(r => {
+                    addEventListener("hashchange", () => setTimeout(r, 0), {once: true}); location.hash = h; })""",
+                              "#" + hash_)
+                seen[name] = page.evaluate(look, hash_)
+            browser.close()
+    finally:
+        server.shutdown()
+    assert seen == {"at the load": ["Questions for you (4)", True], "withdrawn": ["Answered and withdrawn (4)", True],
+                    "deferred": ["Deferred (4)", True], "waiting": ["Questions for you (4)", True],
+                    "no item": ["Questions for you (4)", False],
+                    "a question": ["Your questions and the answers (1)", True]}, seen
+    assert errors == []
+
+
 @pytest.mark.parametrize("size", [(1229, 673), (1864, 1033)])
 def test_a_pill_of_open_messages_lists_each_one(tmp_path, monkeypatch, size):
     """The reviewer, 2026-11-05: "agent boards show open mess [messages] w/o [without] drill-down" - the count, and no

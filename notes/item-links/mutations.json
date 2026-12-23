@@ -1,0 +1,8 @@
+[
+  ["i1 a link to an item followed nowhere", "location.hash.match(/^#(qa|item)-(\\d+)$/)", "location.hash.match(/^#(qa)-(\\d+)$/)"],
+  ["i2 an answered or withdrawn item sought among the waiting", "showDone = !showQA && !!(it.answer || it.withdrawn);", "showDone = false;"],
+  ["i3 a deferred item sought among the waiting", "showDeferred = !showQA && !showDone && !!it.deferred;", "showDeferred = false;"],
+  ["i4 the view that is open stays", "  showMsgs = showTokens = showLandings = showVisitors = false; draw();\n  const el", "  showMsgs = false; draw();\n  const el"],
+  ["i5 an item that is not there taken for one", "  if (!to || to[1] === \"item\" && !it) return;", "  if (!to) return;"],
+  ["i6 the list opened, the card out of view", "if (el) el.scrollIntoView({block: \"start\"});", ""]
+]
