@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V423.** 2026-12-23 - #2095, the operator: our own shim's two reads with the pin missing, at aeea090, READY TO LAND
+  (typed to the operator). own-shim-reads-2026-12-23.md. 952 runs beside main's shim: the Grep of a hard link and eight
+  malformed inputs are refused now, nothing else changed. LOW 1: an input nested too deep for json.loads still exits 1,
+  in `_event()`; one word closes it, run. Owed, the builder's: the two tests.
+
 - **V422.** 2026-12-23 - #2094, the builder: #148 A's plan at 5430dc5 (the CPU watch's mode in the hook's line, no
   ring), READY ONCE REVISED (typed). cpu-mode-line-plan-2026-12-23.md. MEDIUM 1: the OFF ring wakes a role that holds
   work for it (17 ON turns said so, three OFF turns at least started it: #1694, #1820, #2008), and nothing will; the ON
