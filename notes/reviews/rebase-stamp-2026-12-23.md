@@ -9,6 +9,9 @@ builder had found the same and sent ea430af. At 0c9043e it passes, no finding le
 there: land.py matches a verdict by the patch of the whole range from main, which there holds the hand too, itself NOT
 YET (hand-2026-12-23.md, "The round"). It is typed once the hand is on main and the stamp's patch is the same.
 
+**READY TO LAND** at de01bd23a2c7ea4a64505ac5db4d0b93fb3286d7 (#2278, #2281), on main with the hand: the same patch
+(`git patch-id --verbatim` 9c7084bd), alone in the range from main; the ten cases and the stamp tests again, 13 passed.
+
 ## The case
 
 Real, once on the record: a branch rebased and then refused left its stamp, and the next branch of that worktree was
