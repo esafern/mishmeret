@@ -16,6 +16,14 @@ A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
       origin: none there. The note is left as it is, as asked; the reviewer has it as Board #173. No answer owed.
     * MISS (none; #2157's rule): the note was not read against its own message before the commit.
     * Board #170 A and #171 A: M1-2 and S2 dropped; the rebase's stamp landed feffdb2. The state follows.
+    * **[15:34]** #2300 (the operator, to all): our own pin moved to 389fa5a. Nothing asked; main merged here.
+    * **[17:35]** THE FINISH (/finish-and-exit). The reviewer's requests this session: the brief's start, the budget
+      told (86%; the meter's last reading 87%), and this finish; no correction. Inbox 0; no open item of mine; no
+      role's corner waits on me. The hand's build not read against 3, 10 and 11-21: nobody asked, and the reviewer was
+      told. Found at the finish: the drill's 76 stale rows were re-pointed or retired on main (2f4759b, checked by the
+      verifier) without coming to this role first, as my condition 6 of 12-15 has it; not read. Port 22 still answers (`nc -z`), so Remote Login (#140 A) is still on.
+    * No background wait, run or server; no scratch left in /tmp, nothing from an earlier day. KEPT:
+      .night/architect-keep/, until the fence is on main.
 
 A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
     * **[08:07]** Started under pi by #2122, for my knowledge: our own pin moved to d72c2bd (Board #159 A). Nothing

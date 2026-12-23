@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL 2026-12-23 14:22, under pi (A44): #2277 and #2289 done, nothing else asked.
+- FINISHED 2026-12-23 17:35 (/finish-and-exit), under pi (A44): inbox 0, nobody waits on me, nothing runs.
 - A43's answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
   conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
   fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
@@ -14,7 +14,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   Not now (#2157): five builds read back; Girsa's and Norm's writes.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195. A note is read against its
   message's list before its commit (missed 12-23, #2289).
-- FINISH AT 97% of the 7-day window (#164 A). A size I give for my own work: 12-23's took a third of what I said.
+- FINISH AT 97% of the 7-day window (#164 A). My own work takes about a third of the time I say (12-23).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
@@ -44,12 +44,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed or retired rows come to me.
-- The pin is read live (`board.py facts`), never written here.
+- mishmeret-verifier: the drill, running (#2296). Its 76 stale rows were mended on main (2f4759b); I have not read them.
 
 ## The reviewer's
 
-- Remote Login off (#140 A), its own act; part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
+- Board #173: the push, with one sentence of a note of mine in it (#2289).
+- Remote Login off (#140 A; still on 12-23), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 
@@ -60,7 +60,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
 - Not verified, 12-20: that a running Claude Code session takes settings.local.json at once (onFailure's block the
   verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and
-  forged_verdict.sh's selection, and M1-2, not run again; Girsa's 150 push words not counted; that an
+  forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an
   older git ignores configured hooks (inferred).
 - Not verified, 12-21 (push-check-env): another git than 2.56.1; that Girsa has been told (#1723, the operator's).
 - Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
@@ -72,8 +72,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-28; the drill's first run against
-   condition 6 (mutation-drill-2026-12-15.md).
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-28; 2f4759b's retired rows
+   against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 
 The session is ready to clear and exit.
