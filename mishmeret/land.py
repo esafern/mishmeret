@@ -84,6 +84,7 @@ GATE_TIMEOUT = _LAND.get("gate_timeout", 1800)
 # a code landing needs the verifier's typed READY TO LAND (item 6; config.OPTIONAL, on when absent: the operator times
 # the pin move that brings it, once the verifier sends verdicts typed)
 LAND_VERDICT = _LAND.get("verdict", True)
+HAND_REPLY = 300        # seconds: the hand runs the lane check at each commit of a landing before it moves main
 RECORD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pytest_record")
 
 
@@ -735,6 +736,37 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     head = said(where.top, "rev-parse", "HEAD")
     if kind == "code":
         _gate_beside_main(where, tip, because, copy)
+    if os.environ.get("MISHMERET_DOOR"):
+        _merge_by_the_hand(where, kind, branch, head, plan, because)
+    else:
+        _merge(where, role, kind, branch, head, tip)
+    os.unlink(os.path.join(where.git_dir, STAMP))       # landed: nothing of this branch's rebases is left to check
+    print(f"  LANDED {tip[:8]}..{head[:8]} on {where.main_branch}:")
+    print("".join(f"    {line}\n" for line in said(where.top, "log", "--oneline", f"{tip}..{head}").split("\n")), end="")
+    changed = set(filter(None, said(where.top, "diff", "--name-only", tip, head).split("\n")))
+    loads = server_loads(where.top)
+    restart = sorted(p for p in changed if p in loads or (SERVER and p.startswith(SERVER["page"])))
+    print(f"  the servers load: {'restart - ' + ', '.join(restart) if restart else 'none of it changed'}")
+    if kind == "code":
+        _frozen_gate(where, copy)
+    return head
+
+
+def _merge_by_the_hand(where, kind, branch, head, plan, because):
+    """The merge asked of the hand (hand.land), for a session with a door: a fenced role cannot move main itself. A
+    reply that did not come leaves main to say whether it landed."""
+    import board as board_py
+    try:
+        board_py._ask_hand(os.environ["MISHMERET_DOOR"], "land", {
+            "branch": branch, "sha": head, "kind": kind, "plan": plan, "because": because,
+            "session": board_py._session()[0]}, reply=HAND_REPLY)
+    except ValueError as e:
+        if said(where.main_tree, "rev-parse", where.main_branch) != head:
+            raise Refused(f"the hand did not land it, and {where.main_branch} is not at {head[:8]}: {e}") from None
+        print(f"  the hand landed it, though its reply did not come: {e}")
+
+
+def _merge(where, role, kind, branch, head, tip):
     # the check, the merge and the check after it one step under the main tree's lock (girsa-architect, the first
     # project's 4cbfa3a3: from the check before the merge, as a commit's last check and its commit are one)
     with main_lock(where, f"{role}'s landing of {branch}"):
@@ -753,16 +785,6 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     if not holds:       # the merge ran, and main was moved back after it (2026-11-13 07:54:13, the first project)
         raise Refused(f"the merge ran and {where.main_branch} no longer holds it - another command moved it back; the "
                       f"main tree may hold this branch's files, unstaged: tell {OPERATOR}, whose tree it is")
-    os.unlink(os.path.join(where.git_dir, STAMP))       # landed: nothing of this branch's rebases is left to check
-    print(f"  LANDED {tip[:8]}..{head[:8]} on {where.main_branch}:")
-    print("".join(f"    {line}\n" for line in said(where.top, "log", "--oneline", f"{tip}..{head}").split("\n")), end="")
-    changed = set(filter(None, said(where.top, "diff", "--name-only", tip, head).split("\n")))
-    loads = server_loads(where.top)
-    restart = sorted(p for p in changed if p in loads or (SERVER and p.startswith(SERVER["page"])))
-    print(f"  the servers load: {'restart - ' + ', '.join(restart) if restart else 'none of it changed'}")
-    if kind == "code":
-        _frozen_gate(where, copy)
-    return head
 
 
 def _accepted(accept):

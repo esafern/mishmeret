@@ -21,10 +21,12 @@ SHA = "a" * 40
 class Hand:
     """A placeholder project and its hand: `ask` a door as any program can, `cli` a session's board.py."""
 
-    def __init__(self, root):
+    def __init__(self, root, at="config.json"):
         cfg = project_config(root)
         cfg.update(state_dir=os.path.join(root, "s"), fence={"hand": [A, B, V]})
-        self.root, self.path = root, os.path.join(root, "config.json")
+        cfg["land"]["verdict"], cfg["guard"]["main"] = True, "main"
+        self.root, self.path = root, os.path.join(root, at)
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh)
         self.env = {"PATH": os.environ["PATH"], "HOME": root, "MISHMERET_CONFIG": self.path}
@@ -193,6 +195,177 @@ def test_doors_and_direct_writes_at_once_lose_no_row_and_repeat_no_number(hand):
             *((r, {"MISHMERET_DOOR": hand.door(r)}) for r in (A, B, V)), ("ex-ui-steward", {}), (B, {}))]
         assert [(r.communicate(timeout=60)[1], r.returncode) for r in runs] == [(b"", 0)] * 5
     assert sorted(r["msg"] for r in hand.rows()) == list(range(1, 76))
+
+
+LANES = '''"""A stand-in lane check: ex-builder's lane is lib/ and notes/; a plan's first section is the case."""
+import subprocess, sys
+a = sys.argv[1:]
+of = lambda flag: a[a.index(flag) + 1] if flag in a else None
+names = subprocess.run(["git", "diff", "--name-only", of("--range")], capture_output=True, text=True).stdout.split()
+bad = [n for n in names if not n.startswith(("lib/", "notes/")) and not of("--because")]
+bad += [n for n in names if "--doc-only" in a and not n.endswith(".md")]
+bad += [] if not of("--plan") or "## The case" in open(of("--plan")).read() else ["the plan"]
+print("LANES", bad)
+sys.exit(bool(bad))
+'''
+
+
+@pytest.fixture
+def repo(hand):
+    """The hand's project as a repository: main, and `work`, ex-builder's branch, in a worktree of its own."""
+    hand.stop()
+    top = os.path.join(hand.root, "main")
+    h = Hand(top, ".mishmeret/config.json")
+    h.env.update({f"GIT_{who}_{k}": v for who in ("AUTHOR", "COMMITTER")
+                  for k, v in (("NAME", "placeholder"), ("EMAIL", "placeholder@example.org"))}, HOME=hand.root)
+    h.tree = os.path.join(hand.root, "tree")
+
+    def git(*args, at=None):
+        return subprocess.run(["git", "-C", at or h.tree, *args], check=True, capture_output=True, text=True,
+                              env=h.env).stdout.strip()
+
+    def commit(name, text, message="placeholder", at=None):
+        path = os.path.join(at or h.tree, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        git("add", name, at=at)
+        git("commit", "-q", "-m", message, at=at)
+        return git("rev-parse", "HEAD", at=at)
+    h.git, h.commit = git, commit
+    git("init", "-q", "-b", "main", at=top)
+    commit(".gitignore", "s/\nboard/\n.mishmeret/\n", at=top)
+    commit("tools/lanes.py", LANES, at=top)
+    commit("lib/a.py", "one = 1\n" * 9, at=top)
+    git("worktree", "add", "-q", "-b", "work", h.tree, at=top)
+    h.main = lambda: git("rev-parse", "main", at=top)
+    h.land = lambda door=B, **given: h.ask(door, "land", **{"branch": "work", "sha": git("rev-parse", "work"),
+                                                            "kind": "code", "plan": "notes/PLAN.md", **given})
+    h.verdict = lambda sha, word="READY TO LAND": h.ask(V, "send", to=B, text="placeholder", verdict=word, head=sha)
+    try:
+        yield h.start()
+    finally:
+        h.stop()
+
+
+def test_a_landing_is_made_when_each_question_has_its_answer(repo):
+    """Item 4: the verdict's head, rebased onto a main that moved, a document after it; main and its files move, and a
+    landing of notes needs no verdict."""
+    repo.commit("notes/PLAN.md", "# A plan\n\n## The case\n")
+    checked = repo.commit("lib/a.py", "one = 1\n" * 8 + "two = 2\n")
+    assert "row" in repo.verdict(checked)
+    repo.commit("lib/b.py", "other = 1\n", at=repo.root)
+    repo.git("rebase", "-q", "main")
+    head = repo.commit("notes/LOG.md", "after the verdict\n")
+    old = repo.main()
+    assert repo.land()["row"] == {"landed": [old, head]} and repo.main() == head
+    assert os.path.exists(os.path.join(repo.root, "notes", "LOG.md")), "the main clone's files too"
+    head = repo.commit("notes/LOG.md", "a note\n")
+    assert "row" in repo.land(kind="notes", plan=None) and repo.main() == head
+
+
+def test_each_question_of_a_landing_refuses_alone(repo):
+    """Item 4: main does not move for any of these, each one thing away from the landing at the end."""
+    repo.commit("notes/PLAN.md", "# A plan\n\n## The case\n")
+    repo.commit("notes/NONE.md", "# A plan\n\n## Design\n")
+    head = repo.commit("lib/a.py", "one = 1\n" * 8 + "two = 2\n")
+    old, no = repo.main(), {}
+    no["no verdict"] = repo.land()
+    repo.verdict(head, "NOT YET")
+    no["not yet"] = repo.land()
+    repo.verdict(head)
+    repo.verdict(head, "NOT YET")
+    no["taken back"] = repo.land()
+    repo.verdict(head)
+    no["another role's branch"] = repo.land(door=A)
+    no["no plan"] = repo.land(plan=None)
+    no["a plan that is not there"] = repo.land(plan="notes/OTHER.md")
+    no["a plan with no case"] = repo.land(plan="notes/NONE.md")
+    no["another sha"] = repo.land(sha=repo.git("rev-parse", "HEAD~1"))
+    no["main itself"] = repo.land(branch="main", sha=old)
+    no["code as notes"] = repo.land(kind="notes")
+    no["no kind"] = repo.land(kind="other")
+    code = repo.commit("lib/a.py", "one = 1\n" * 8 + "two = 3\n")
+    no["code after the verdict"] = repo.land()
+    repo.git("reset", "-q", "--hard", head)
+    repo.ask(A, "hold", why="placeholder", session=["s-1", None, None])
+    no["main held"] = repo.land()
+    repo.ask(A, "release", session=["s-1", None, None])
+    moved = repo.commit("lib/c.py", "other = 1\n", at=repo.root)
+    no["main moved"] = repo.land()
+    repo.git("reset", "-q", "--hard", old, at=repo.root)
+    repo.git("switch", "-q", "-c", "aside", at=repo.root)
+    repo.commit("lib/d.py", "aside = 1\n", at=repo.root)
+    no["another branch checked out"] = repo.land(branch="work")
+    repo.git("switch", "-q", "main", at=repo.root)
+    assert all("no" in r for r in no.values()), no
+    for name, words in (("no verdict", "no READY TO LAND"), ("not yet", "no READY TO LAND"),
+                        ("taken back", "no READY TO LAND"), ("another role's branch", "to ex-architect covers"),
+                        ("no plan", "names its plan"), ("a plan with no case", "['the plan']"),
+                        ("another sha", "no branch 'work' is at"), ("main itself", "no branch 'main' is at"),
+                        ("code as notes", "['lib/a.py']"), ("no kind", "not 'other'"),
+                        ("code after the verdict", f"covers {code[:8]}"), ("main held", "main is held by ex-architect"),
+                        ("main moved", f"at {moved[:8]}"), ("another branch checked out", "has aside checked out")):
+        assert words in no[name]["no"], (name, no[name])
+    assert repo.main() == old, "and not one of them moved it"
+    assert "row" in repo.land() and repo.main() == head
+
+
+def test_the_reviewers_word_is_an_answer_on_the_page(repo):
+    """Item 4e: `because` names an answered item and its answer. One not answered, answered otherwise, or relayed by a
+    role is refused; so is a commit outside the lane that does not carry the words. It stands for no verdict."""
+    repo.commit("notes/PLAN.md", "# A plan\n\n## The case\n")
+    head = repo.commit("tools/other.py", "x = 1\n", "placeholder\n\nThe reviewer's words: Board #1 A")
+    repo.ask(A, "ask", title="t", options=["A=yes", "B=no"])
+    no = {"not answered": repo.land(because="Board #1 A")}
+    repo.ask(B, "answer", item_id=1, text="A")
+    no["relayed"] = repo.land(because="Board #1 A")
+    page = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import board; "
+                           "board.answer(1, 'A', change=True)", PKG], env=repo.env, capture_output=True, text=True)
+    assert page.returncode == 0, page.stderr
+    no["another answer"] = repo.land(because="Board #1 B")
+    no["words alone"] = repo.land(because="yes, go ahead")
+    no["no verdict"] = repo.land(because="Board #1 A")
+    repo.verdict(head)
+    no["outside the lane"] = repo.land()
+    bare = repo.commit("tools/more.py", "x = 1\n")
+    repo.verdict(bare)
+    no["a commit without them"] = repo.land(because="Board #1 A")
+    repo.git("reset", "-q", "--hard", head)
+    assert all("no" in r for r in no.values()), no
+    unanswered = ("not answered", "relayed", "another answer", "words alone")
+    assert all("names no answer" in no[k]["no"] for k in unanswered), no
+    assert "no READY TO LAND" in no["no verdict"]["no"] and "tools/other.py" in no["outside the lane"]["no"]
+    assert f"without the words 'Board #1 A': {bare[:8]}" in no["a commit without them"]["no"]
+    assert "row" in repo.land(because="Board #1 A") and repo.main() == head
+
+
+def test_the_verifiers_own_code_takes_the_reviewers_answer(repo):
+    head = repo.commit("lib/a.py", "one = 2\n")
+    assert "names the reviewer's answer" in repo.land(door=V, plan=None)["no"] and repo.main() != head
+
+
+def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monkeypatch):
+    """land.py's side: refused, it says so and main has not moved; no reply, and main at the head, it is landed."""
+    import board
+    import land
+    asked, at = [], {"main": "old"}
+    monkeypatch.setenv("MISHMERET_DOOR", "/placeholder.sock")
+    monkeypatch.setattr(land, "said", lambda cwd, *args: at["main"])
+    where = type("Where", (), {"main_tree": str(tmp_path), "main_branch": "main"})
+
+    def hand(door, what, given, reply):
+        asked.append((door, what, given["sha"], given["plan"], given["because"], given["kind"]))
+        if at.get("no"):
+            raise ValueError(at["no"])
+    monkeypatch.setattr(board, "_ask_hand", hand)
+    land._merge_by_the_hand(where, "code", "work", "new", "notes/PLAN.md", "Board #1 A")
+    assert asked == [("/placeholder.sock", "land", "new", "notes/PLAN.md", "Board #1 A", "code")]
+    at["no"] = "placeholder reason"
+    with pytest.raises(land.Refused, match="main is not at new: placeholder reason"):
+        land._merge_by_the_hand(where, "code", "work", "new", None, None)
+    at["main"] = "new"
+    land._merge_by_the_hand(where, "code", "work", "new", None, None)
 
 
 @pytest.mark.parametrize("bad", [{"hand": ["ex-nobody"]}, {"hand": A}, {"hand": [A], "on": True}, {}, [A],

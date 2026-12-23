@@ -2873,7 +2873,7 @@ def test_land_releases_main_on_the_config_it_started_with_and_says_a_release_tha
     rc, output = land.board(str(tmp_path), "release", "--role", "ex-builder")
     assert rc == 2 and "ex-builder does not hold main" in output, (rc, output)
 
-    def unwritable(role):
+    def unwritable(role, session=None):
         raise OSError("placeholder: the Board's folder is not writable")
     real_release = bd.release
     monkeypatch.setattr(bd, "release", unwritable)              # a fault in the Board's own code: a status, said

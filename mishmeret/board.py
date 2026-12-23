@@ -190,7 +190,7 @@ COUNTED = {"refusal_event"}     # rows that nothing acts on: a hook never waits 
 DOOR_TRY, DOOR_REPLY, DOOR_QUICK = 5, 30, 1     # seconds: a hand that is down is tried; a reply, and a COUNTED row's
 
 
-def _ask_hand(door, what, given):
+def _ask_hand(door, what, given, reply=DOOR_REPLY):
     """The row that the hand wrote for this request, or ValueError with its words. Nothing was sent to a hand that is
     down; a request that was sent is never sent again (the architect's condition 17)."""
     import socket
@@ -198,7 +198,7 @@ def _ask_hand(door, what, given):
     until = time.monotonic() + (0 if quick else DOOR_TRY)
     while True:
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        s.settimeout(DOOR_QUICK if quick else DOOR_REPLY)
+        s.settimeout(DOOR_QUICK if quick else reply)
         try:
             s.connect(door)
             break
