@@ -478,6 +478,13 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     pi_line = [line for line in typed_lines() if " pi --" in line]
     assert f"{shipped} --skill {root}/.claude/skills/own-skill --presence" in pi_line[0], pi_line
     assert pi_line[0].count("--skill") == shipped.count("--skill") + 1, pi_line
+    # WHAT WOKE IT IS PLAIN CHARACTERS on either runner's line, since a shell reads it (Board #161 A)
+    typed.write_text("")
+    env["WOKEN"] = "message #7'; x \"$(y)`z`\\\n&|<>"
+    run(os.path.join(PKG, "agents.sh"))
+    starts = [line for line in typed_lines() if " pi --" in line or "claude --agent" in line]
+    assert len(starts) == 5 and all("BY_SHIM MISHMERET_WOKEN='message #7 x yz' " in line for line in starts), starts
+    del env["WOKEN"]
     # NEVER TWO SESSIONS UNDER ONE NAME (mishmeret-architect's condition 18): a Claude Code session named ex-builder
     # still running - a SendMessage would reach it, not the pi role - and the pi role is not started, its pane saying
     # why; the others are started as before

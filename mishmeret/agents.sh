@@ -53,7 +53,10 @@ effort_of() {   # role -> "--effort X" for the effort its agent file names, sinc
 pi_line() {   # role -> the command that starts it under pi; fails, saying why, when the line cannot be made
   local line
   line=$("$PY" "$HERE/pi_start.py" "$1" 2>&1) || { echo "echo '$1: not started - pi_start.py failed: ${line//\'/}'"; return 1; }
-  echo "cd '$DIR' && $CLEAN ${WOKEN:+MISHMERET_WOKEN='$WOKEN' }$line"
+  echo "cd '$DIR' && $CLEAN $(woken)$line"
+}
+woken() {   # what woke the role, for its start's line: plain characters alone, since a shell reads that line (#161 A)
+  [ -z "${WOKEN:-}" ] || printf "MISHMERET_WOKEN='%s' " "${WOKEN//[^A-Za-z0-9 #_-]/}"
 }
 
 # THE AGENTS' TMUX SETTINGS, LOADED EVERY TIME (the reviewer, 2026-10-11: "control-a z doesn't work today for zooming"):
@@ -140,7 +143,7 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
-  term_send "$1" "cd '$DIR' && $CLEAN ${WOKEN:+MISHMERET_WOKEN='$WOKEN' }claude --agent $2 --name $2 $(effort_of "$2")"
+  term_send "$1" "cd '$DIR' && $CLEAN $(woken)claude --agent $2 --name $2 $(effort_of "$2")"
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it

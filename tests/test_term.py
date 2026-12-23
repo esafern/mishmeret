@@ -297,14 +297,16 @@ def test_the_first_pane_holds_no_project_config_on_a_server_another_started(tmp_
         second = tmux("split-window", "-t", first, "-P", "-F", "#{pane_id}").stdout.strip()
         for pane in (first, second):
             written = tmp_path / f"env{pane[1:]}"
-            tmux("send-keys", "-t", pane, "-l", f"env > {written}.tmp && mv {written}.tmp {written}")
+            # the names alone: the values hold the reviewer's keys, and this file outlives the run (#2116)
+            tmux("send-keys", "-t", pane, "-l",
+                 f"awk 'BEGIN {{ for (k in ENVIRON) print k }}' > {written}.tmp && mv {written}.tmp {written}")
             tmux("send-keys", "-t", pane, "Enter")
             for _ in range(40):
                 if written.exists():
                     break
                 time.sleep(0.25)
-            names = {line.split("=", 1)[0] for line in written.read_text().splitlines()}
-            assert not names & set(drop), (pane, sorted(names & set(drop)))
+            names = set(written.read_text().splitlines())
+            assert "PATH" in names and not names & set(drop), (pane, sorted(names & set(drop)))
         _each_projects_session_titles_the_terminal_and_names_its_window(env, tmp_path)   # the same private server
     finally:
         tmux("kill-server")

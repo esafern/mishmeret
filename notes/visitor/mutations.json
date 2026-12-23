@@ -85,8 +85,8 @@
  ],
  [
   "v15 finish_hook.history_file reads an absent part by get() (V84 LOW 1)",
-  "\"state_dir\" not in cfg or not cfg[\"state_dir\"]",
-  "not cfg.get(\"state_dir\")",
+  "if role not in config.role_names() or \"state_dir\" not in cfg or not cfg[\"state_dir\"]:",
+  "if role not in config.role_names() or not cfg.get(\"state_dir\"):",
   "mishmeret/finish_hook.py"
  ],
  [

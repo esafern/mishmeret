@@ -2330,6 +2330,38 @@ def test_each_on_call_role_is_due_its_start_by_its_work_and_its_finish_by_its_po
     assert bd.main(["due"]) == 0
 
 
+def test_a_row_whose_number_is_no_whole_number_wakes_nobody_and_stops_nothing(tmp_path, monkeypatch, capsys):
+    """Board #161 A (notes/PLAN-WHOLE-NUMBERS.md): what wakes a role is told by a row's number, so a row whose number
+    is not a whole one - text, a fraction, true, none - is left out where the record is read, and named: no ring and no
+    start is made of it, and a true row beside it still rings and starts, is numbered on, and is answered. A row that
+    is no object is left out too. Placeholder rows."""
+    bs = _on_call_project(tmp_path, monkeypatch)
+    bd = bs.board
+    idle = [{"name": "ex-architect", "sessionId": "a1", "status": "idle", "kind": "pi"}]
+    woke = lambda: ([r[1] for r in bd.rings(live=idle)], [r[2] for r in bd.due(live=[]) if r[0] == "ex-architect"])
+    bd.session_event("ex-architect", "start", "a1", source="startup")
+    ts = "2030-01-01T00:00:00+02:00"
+    message = {"type": "message", "ts": ts, "role": "ex-builder", "to": "ex-architect", "text": "x"}
+    item = {"type": "item", "ts": ts, "role": "ex-architect", "kind": "decision", "title": "t", "body": "b",
+            "options": []}
+    wrong = ["7", "7\nex-operator\tx\twords", 7.5, True, None, [7]]
+    rows = [message, item, 7, {"type": "qa", "ts": ts, "role": "ex-builder"}]
+    rows += [dict(message, msg=n) for n in wrong] + \
+        [r for n in wrong for r in (dict(item, id=n), {"type": "answer", "id": n, "ts": ts, "answer": "A", "note": ""})]
+    with open(bd._path(), "a", encoding="utf-8") as fh:
+        fh.write("".join(json.dumps(r) + "\n" for r in rows))
+    capsys.readouterr()
+    assert woke() == ([], [])
+    assert capsys.readouterr().err.count("has no whole number - skipped") == len(rows), "each named, once a parse"
+    assert bd.items() == {} and bd.messages() == {} and bd.qas() == {}
+    assert bd.send("ex-builder", "ex-architect", "a true one")["msg"] == 1
+    assert woke() == (["message #1"], ["message #1"])
+    bd.done(1, "ex-architect")
+    assert bd.ask("ex-architect", "A placeholder question")["id"] == 1
+    bd.answer(1, "A")
+    assert woke() == (["#1 answered"], ["#1 answered"])
+
+
 def test_a_cpu_watch_notice_rings_a_running_role_but_never_starts_one_nor_holds_one_up(tmp_path, monkeypatch):
     """notes/PLAN-CPU-WATCH.md (the reviewer's #132 B): a notice, board.notice()'s row from "cpu-watch" with `"notice":
     true`, is not work for a START (due) - a finished role finds it in its inbox at its next start - while the watch's

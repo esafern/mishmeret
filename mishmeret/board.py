@@ -97,16 +97,27 @@ def _now():
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
+NUMBERS = (("id", "item"), ("msg", "message"), ("qa", "qa"))   # each series' key, and the row that must carry it
+
+
 def _events(lines, path=None):
     """The record's events; a line that is not whole (a write cut off by power loss or a full disk) is skipped and named,
-    so one stops no Board command (the audit's item 7). The record stays append-only: nothing is rewritten."""
+    so one stops no Board command (the audit's item 7). The record stays append-only: nothing is rewritten.
+    A ROW WHOSE NUMBER IS NO WHOLE NUMBER is skipped and named too (Board #161 A; notes/PLAN-WHOLE-NUMBERS.md): every
+    writer here numbers by _next, so it is no writer's of ours, and what wakes a role is told by these numbers."""
     out = []
     for n, line in enumerate(lines, 1):
         if line.strip():
             try:
-                out.append(json.loads(line))
+                row = json.loads(line)
             except ValueError:
                 print(f"board: line {n} of {path or _path()} is not whole - skipped", file=sys.stderr)
+                continue
+            if isinstance(row, dict) and all(type(row.get(key)) is int for key, kind in NUMBERS
+                                             if key in row or row.get("type") == kind):
+                out.append(row)
+            else:
+                print(f"board: line {n} of {path or _path()} has no whole number - skipped", file=sys.stderr)
     return out
 
 

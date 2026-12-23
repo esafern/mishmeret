@@ -1150,5 +1150,14 @@
    "mishmeret/cpu_watch.py": ["tests/test_cpu_watch.py"]
   },
   "how": "recorded: notes/PLAN-CPU-MODE-LINE.md's run (-- tests/test_cpu_watch.py -q -x)"
+ },
+ {
+  "file": "notes/whole-numbers/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "no_whole_number"],
+   "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "run_by_pi_starts"]
+  },
+  "how": "recorded: notes/PLAN-WHOLE-NUMBERS.md's run (-- each target's selection -q -x)"
  }
 ]

@@ -1,0 +1,13 @@
+[
+  ["n1 a number that is text is kept", "type(row.get(key)) is int for", "type(row.get(key)) in (int, str) for"],
+  ["n2 true counts as a number", "type(row.get(key)) is int for", "isinstance(row.get(key), int) for"],
+  ["n3 a row with no number is kept", "if key in row or row.get(\"type\") == kind):", "if key in row):"],
+  ["n4 a row that is no object is not looked for", "if isinstance(row, dict) and all(", "if all("],
+  ["n5 the item's number is not read", "NUMBERS = ((\"id\", \"item\"), ", "NUMBERS = ("],
+  ["n6 the message's number is not read", "(\"msg\", \"message\"), (\"qa\", \"qa\"))", "(\"qa\", \"qa\"))"],
+  ["n7 the Q&A's number is not read", ", (\"qa\", \"qa\"))   #", ")   #"],
+  ["n8 a row left out is not named", "                print(f\"board: line {n} of {path or _path()} has no whole number - skipped\", file=sys.stderr)", "                pass"],
+  ["n9 what woke it goes on the line as it came", "\"${WOKEN//[^A-Za-z0-9 #_-]/}\"", "\"$WOKEN\"", "mishmeret/agents.sh"],
+  ["n10 pi's line has no word of what woke it", "$CLEAN $(woken)$line", "$CLEAN $line", "mishmeret/agents.sh"],
+  ["n11 Claude Code's line has none", "$CLEAN $(woken)claude --agent", "$CLEAN claude --agent", "mishmeret/agents.sh"]
+]
