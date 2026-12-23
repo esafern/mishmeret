@@ -1,0 +1,325 @@
+{
+ "notes/check-wrapper/guard-mutations.json": {
+  "g6-wrapper-opaque": {
+   "retired": "the rule left the code: 45909bb"
+  },
+  "g18-python-flags-kept": {
+   "old": "rest = [w for w in words[1:] if w not in (\"-I\", \"-u\", \"-B\", \"-q\", '\"', \"'\")]",
+   "new": "rest = list(words[1:])"
+  }
+ },
+ "notes/corner-word/mutations.json": {
+  "w1 a message not to X taken (MEDIUM 2)": {
+   "old": "if (m.get(\"for\") or m[\"to\"]) != waiting_for:",
+   "new": "if False:"
+  },
+  "w6 the option not passed from the command line": {
+   "old": "args.next, args.waiting_on, me_at)",
+   "new": "args.next, None, me_at)"
+  }
+ },
+ "notes/second-sessions/mutations.json": {
+  "s8 a session's work not by its address": {
+   "old": "for m in unacted(role, events, address) if notices",
+   "new": "for m in unacted(role, events) if notices"
+  },
+  "s17 a held message keeps the role's own session up": {
+   "old": "for m in unacted(role, events, role)):",
+   "new": "for m in unacted(role, events)):"
+  }
+ },
+ "notes/cross-send/mutations.json": {
+  "c9 read_events given a folder reads this Board": {
+   "old": "path = os.path.join(folder, \"board.jsonl\") if folder else _path()",
+   "new": "path = _path()"
+  }
+ },
+ "notes/downloads/mutations.json": {
+  "h6-rsync-delete": {
+   "old": "if _within(dest, folders):",
+   "new": "if False:"
+  },
+  "h12-unreadable": {
+   "old": "if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):",
+   "new": "if False:"
+  },
+  "h16-curl-o": {
+   "old": "changed = [(CONTENT, out)] if out else []",
+   "new": "changed = []"
+  },
+  "h17-wget-O": {
+   "old": "changed = [(CONTENT, out)] if out and out != \"-\" else []",
+   "new": "changed = []"
+  },
+  "h18-tee": {
+   "old": "changed = [(CONTENT, p) for p in paths]",
+   "new": "changed = []"
+  },
+  "h19-rm": {
+   "old": "changed = [(NAMES, p) for p in paths]",
+   "new": "changed = []"
+  },
+  "h20-redirect": {
+   "old": "yield A_REDIRECT, CONTENT, os.path.join(_dir_before(command, masked, m.start(), cwd), name)",
+   "new": "pass"
+  },
+  "h21-bash-c": {
+   "retired": "held by notes/a12-gaps/mutations.json a23"
+  },
+  "h27-in-place": {
+   "old": "files = _awk_in_place_files(words) if editor == \"awk\" else _in_place_files(editor, words)",
+   "new": "files = None"
+  }
+ },
+ "notes/fresh-clone/mutations.json": {
+  "m6 the target inside the clone": {
+   "old": "    if not _inside(path, ROOT):\n        return False\n    if tool != \"Glob\":",
+   "new": "    if tool != \"Glob\":"
+  },
+  "m8 the guard's hook lets through only what _reads_pass passes": {
+   "old": "passes = bool(event) and _reads_pass(event)",
+   "new": "passes = bool(event)"
+  }
+ },
+ "notes/guard-wrappers/mutations.json": {
+  "w1-the-old-seven-alone": {
+   "old": "\"env\", \"time\", \"command\", \"builtin\", \"exec\", \"nice\", \"sudo\", \"doas\", \"xargs\", \"nohup\", \"setsid\", \"stdbuf\",\n              \"caffeinate\", \"ionice\", \"taskpolicy\", \"arch\", \"unbuffer\", \"chronic\", \"watch\")",
+   "new": "\"env\", \"time\", \"command\", \"exec\", \"nice\", \"sudo\", \"xargs\")"
+  },
+  "w2-no-timeout": {
+   "old": "(?:(?:g?timeout|chrt|flock|script)\" + _OWN",
+   "new": "(?:(?:chrt|flock|script)\" + _OWN"
+  },
+  "w6-no-path": {
+   "old": "WRAP = (r\"(?:(?!\" + SET_NAME + r\")(?:\\S*/)?(?:",
+   "new": "WRAP = (r\"(?:(?!\" + SET_NAME + r\")(?:"
+  },
+  "w11-an-argument-may-be-a-wrapper": {
+   "old": "_ARG = r\"(?!-|\" + SET_NAME + \"|\" + _EMPTY + \"|\" + _ANY_WRAPPER + \"|\"",
+   "new": "_ARG = r\"(?!-|\" + SET_NAME + \"|\" + _EMPTY + \"|\""
+  },
+  "w12-an-argument-may-be-an-assignment": {
+   "old": "_ARG = r\"(?!-|\" + SET_NAME + \"|\" + _EMPTY",
+   "new": "_ARG = r\"(?!-|\" + _EMPTY"
+  }
+ },
+ "notes/idle-limit/mutations.json": {
+  "b10-with-role-own-work": {
+   "old": "_new_work(role, events, starts[-1] if starts else None, notices=False)",
+   "new": "(None if oc.get(\"with\") else _new_work(role, events, starts[-1] if starts else None, notices=False))"
+  }
+ },
+ "notes/live-runner/mutations.json": {
+  "r7-pi-roles-the-configs-alone": {
+   "retired": "the rule left the code: effe427"
+  },
+  "r8-rings-not-given-the-live-rows": {
+   "retired": "the rule left the code: effe427"
+  },
+  "r9-pi-roles-unreadable-raises": {
+   "retired": "the rule left the code: effe427"
+  }
+ },
+ "notes/one-live-reader/mutations.json": {
+  "r1-a-second-call": {
+   "retired": "the rule left the code: 3977cd0"
+  }
+ },
+ "notes/norm-fix/mutations.json": {
+  "n6 the state folder not ignored (LOW 2)": {
+   "old": "+ ([cfg[\"state_dir\"] + \"/\"] if sessions else []):",
+   "new": ":"
+  }
+ },
+ "notes/pi-first-class/mutations.json": {
+  "p8-runner-dropped": {
+   "old": "runner=data.get(\"runner\"),",
+   "new": "runner=None,"
+  },
+  "p10-ring-every-message": {
+   "retired": "the rule left the code: effe427"
+  },
+  "p11-ring-pi-answer-dropped": {
+   "retired": "the rule left the code: effe427"
+  },
+  "p12-medium1-busy-never-idle": {
+   "old": "and role_usage.turn_ended(sid))",
+   "new": "and False)"
+  },
+  "p35-the-ring-row-a-mark-again": {
+   "old": "    after = last_start is None\n",
+   "new": "    marks = [i for i, e in enumerate(events) if e is last_start or (e.get(\"type\") == \"ring\" and e.get(\"role\") == role)]\n    events = events[marks[-1] + 1 if marks else 0:]\n    after = last_start is None or bool(marks)\n"
+  },
+  "p38-send-asks-sendmessage-of-pi": {
+   "retired": "the rule left the code: effe427"
+  }
+ },
+ "notes/pi-piece2/mutations.json": {
+  "q8-means-claude-only": {
+   "old": "        if role:\n            reqs.setdefault(role, []).extend(ts)",
+   "new": "        if False:\n            reqs.setdefault(role, []).extend(ts)"
+  },
+  "q10-every-user-message-a-request": {
+   "old": "if up is None or msg(up).get(\"role\") == \"system\" or ends_turn(up):",
+   "new": "if True:"
+  },
+  "q16-no-claude-folder-raises": {
+   "old": "return config.transcripts(config.root()) if \"claude\" in (cfg[\"transcripts\"] if \"transcripts\" in cfg else {})",
+   "new": "return config.transcripts(config.root()) if True"
+  }
+ },
+ "notes/test-audit/mutations.json": {
+  "a12 item 4: the leader alone killed": {
+   "old": "out.write(_kill_group(proc).encode())",
+   "new": "proc.kill()"
+  },
+  "a13 item 4: a timeout not said by its status": {
+   "old": "rc = 124",
+   "new": "rc = 0"
+  },
+  "a16 V167 MEDIUM 1: a group started after the stop runs on": {
+   "old": "if STOPPING: ",
+   "new": "if False: "
+  },
+  "a17 V167 MEDIUM 1: a stop in run_to_log kills the leader alone": {
+   "old": "_kill_now(proc.pid) if timeout is not None else proc.kill()",
+   "new": "proc.kill()"
+  },
+  "a18 V167 MEDIUM 1: a running group not kept for a stop": {
+   "old": "LIVE.add(proc.pid)",
+   "new": "pass"
+  },
+  "b4 item 6: the fields not on the row": {
+   "old": "\"text\": text.strip(), **extra, **typed})",
+   "new": "\"text\": text.strip(), **extra})"
+  },
+  "d4 item 7: ask not read": {
+   "old": "if verb not in (\"send\", \"ask\", \"miss\"):",
+   "new": "if verb not in (\"send\", \"miss\"):"
+  },
+  "l21 condition 3: a reader unlisted": {
+   "old": "\"PIPED_TO_SHELL\",\n                  \"PREFIX_AT\")",
+   "new": "\"PIPED_TO_SHELL\")"
+  },
+  "l22 item 3: env or sudo after another wrapper not found": {
+   "old": "lead = re.match(PREFIX, jn[k:]).group(0)\n        chdir, split, rest",
+   "new": "lead = jn[k:][:4]\n        chdir, split, rest"
+  }
+ },
+ "notes/time-corners/mutations.json": {
+  "t17 a session's own sections": {
+   "old": "if h.group(2) == sid]",
+   "new": "if h.group(2)]"
+  }
+ },
+ "notes/visitor/mutations.json": {
+  "v1 the ref hook (any hook off the list) steps aside too": {
+   "old": "event = _event() if old in VISITOR_HOOKS else None\n        if _visitor(old, event):",
+   "new": "event = _event() or {}\n        if _visitor(GUARD_HOOK, event):"
+  },
+  "v2 .pins/ present: a no-role session steps aside": {
+   "retired": "held by notes/fresh-clone/mutations.json m9"
+  },
+  "v3 MISHMERET_ROLE not a role signal": {
+   "old": "for v in (\"MISHMERET_ROLE\", \"CLAUDE_CODE_AGENT\") if",
+   "new": "for v in (\"CLAUDE_CODE_AGENT\",) if"
+  },
+  "v4 CLAUDE_CODE_AGENT not a role signal": {
+   "old": "for v in (\"MISHMERET_ROLE\", \"CLAUDE_CODE_AGENT\") if",
+   "new": "for v in (\"MISHMERET_ROLE\",) if"
+  },
+  "v6 agent_type not a role signal": {
+   "old": "if event and event.get(\"agent_type\") and not event.get(\"agent_id\"):",
+   "new": "if False:"
+  },
+  "v8 the visitor never steps aside": {
+   "old": "        if _visitor(old, event):\n            sys.exit(0)\n",
+   "new": ""
+  },
+  "v16 role_usage.pi_dir reads an absent part by get()": {
+   "old": "if \"pi\" in (cfg[\"transcripts\"] if \"transcripts\" in cfg else {})",
+   "new": "if \"pi\" in cfg.get(\"transcripts\", {})"
+  }
+ },
+ "notes/watch-faults/mutations.json": {
+  "l2-history-title": {
+   "old": " + (f\", session of {when.group(1)}\" if when else \"\")",
+   "new": ""
+  },
+  "m-ring-every-message": {
+   "old": "what = _new_work(role, events, start, rung=rung, address=name)",
+   "new": "what = _new_work(role, events, start, rung=rung, address=name) if lv.get(\"kind\") == \"pi\" or role in {r[\"name\"] for r in config.load()[\"roles\"] if r.get(\"runner\") == \"pi\"} else None"
+  },
+  "g-role-session-alone": {
+   "old": "    if role not in ROLE_NAMES:\n        return None\n    to, text",
+   "new": "    to, text"
+  },
+  "g-only-while-ringing": {
+   "old": "        if not board.ringing():\n            return None\n",
+   "new": ""
+  },
+  "g-other-projects-role": {
+   "old": "project, other = others.get(name, (None, None))",
+   "new": "project, other = None, None"
+  },
+  "g-n-exists": {
+   "old": "failed = (\"there is no message #{n} on \" + where if msg is None\n              else ",
+   "new": "msg = msg or {}\n    failed = ("
+  },
+  "g-n-this-roles": {
+   "old": "              else \"message #{n} is not this role's\" if msg.get(\"role\") != sender\n",
+   "new": ""
+  },
+  "g-n-same-receiver": {
+   "old": "              else \"message #{n} went to {to_n}, not {to}\" if (msg.get(\"for\") or msg.get(\"to\")) != name\n",
+   "new": ""
+  },
+  "g-keepalive-operators": {
+   "retired": "the rule left the code: 3977cd0"
+  },
+  "g-keepalive-one-line": {
+   "retired": "the rule left the code: 3977cd0"
+  },
+  "g-keepalive-size": {
+   "retired": "the rule left the code: 3977cd0"
+  },
+  "v103-v5-unreadable-project": {
+   "old": "            unread = True\n    return out, unread",
+   "new": "            pass\n    return out, unread"
+  },
+  "v103-nit2-one-line": {
+   "retired": "the rule left the code: 3977cd0"
+  }
+ },
+ "notes/script-behind-wrapper/mutations.json": {
+  "s1 SCRIPT reads no PREFIX": {
+   "old": "SCRIPT_RUN = (\"(\" + PREFIX + r\")(?:",
+   "new": "SCRIPT_RUN = (\"(\" + r\")(?:"
+  },
+  "s2 an assignment's .sh read as a script": {
+   "old": "\\s+)?(?!\" + SET_NAME + r\")(\"\n              + WORD + \")\")",
+   "new": "\\s+)?(\"\n              + WORD + \")\")"
+  },
+  "s3 SCRIPT not listed a PREFIX reader": {
+   "old": "\"WEZ_KILL\", \"SCRIPT\", \"SCRIPT_AT\"",
+   "new": "\"WEZ_KILL\", \"SCRIPT_AT\""
+  },
+  "s4 SOURCE unnamed": {
+   "retired": "the rule left the code: 2914f5e"
+  },
+  "s5 a name without its reason": {
+   "old": "\"KEYWORD_CD\": \"as CD, after a keyword\"}",
+   "new": "\"KEYWORD_CD\": \"\"}"
+  },
+  "s7 SCRIPT reads any .sh word": {
+   "old": "SCRIPT = re.compile(BOUNDARY + SCRIPT_RUN, re.M)",
+   "new": "SCRIPT = re.compile(SCRIPT_RUN, re.M)"
+  }
+ },
+ "notes/live-facts/mutations.json": {
+  "f15 facts not a read": {
+   "old": "\"corner\", \"misses\", \"facts\",",
+   "new": "\"corner\", \"misses\","
+  }
+ }
+}

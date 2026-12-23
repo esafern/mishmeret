@@ -105,7 +105,14 @@ def test_the_waits_pool_a_roles_pi_turns_with_its_claude_code_ones_and_a_finish_
                {"type": "message", "id": "u9", "parentId": "i2", "timestamp": "2030-01-02T14:00:01.000Z",
                 "message": {"role": "user", "content": [{"type": "text", "text":
                             "Finish this placeholder session and leave it closed.\nIts steps."}]}},
-               {"type": "message", "id": "a9", "parentId": "u9", "timestamp": "2030-01-02T14:00:30.000Z",
+               # words typed into the finish's running turn, under a tool's result: no request, so it stays no work
+               {"type": "message", "id": "t9", "parentId": "u9", "timestamp": "2030-01-02T14:00:10.000Z",
+                "message": {"role": "assistant", "stopReason": "toolUse", "content": []}},
+               {"type": "message", "id": "r9", "parentId": "t9", "timestamp": "2030-01-02T14:00:11.000Z",
+                "message": {"role": "toolResult", "content": []}},
+               {"type": "message", "id": "v9", "parentId": "r9", "timestamp": "2030-01-02T14:00:20.000Z",
+                "message": {"role": "user", "content": "and this too"}},
+               {"type": "message", "id": "a9", "parentId": "v9", "timestamp": "2030-01-02T14:00:30.000Z",
                 "message": {"role": "assistant", "stopReason": "stop", "content": []}}]
     open(os.path.join(ru.pi_dir(), "2030-01-02T14-00-00-000Z_s2.jsonl"), "w", encoding="utf-8").write(
         "".join(json.dumps(e) + "\n" for e in entries))

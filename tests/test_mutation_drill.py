@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 
+import pytest
 from conftest import PKG
 
 ROOT = os.path.dirname(PKG)
@@ -152,6 +153,17 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     time.sleep(4)
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert got["(the script)"] == ("TIMEOUT", "past 1 s") and not late.exists(), got
+
+
+def test_every_stored_row_finds_its_text_once():
+    """A piece that moves a line another piece's row names re-points that row in overrides.json, with it (76 had gone
+    unseen between two monthly drills, mishmeret-verifier's #2207). Not on the drill's mutated copies, which have no
+    .git: the row under test is not found there, and every GREEN would read RED."""
+    if not os.path.exists(os.path.join(ROOT, ".git")):
+        pytest.skip("a copy without .git: the drill's, mutated")
+    _, apart, jobs, _ = drill_module().planned(ROOT, None)
+    stale = [(r["file"], r["name"], r["line"]) for r in apart if r["line"].startswith("not found once")]
+    assert jobs and not stale, stale
 
 
 def test_the_manifest_names_every_stored_mutations_file(tmp_path):

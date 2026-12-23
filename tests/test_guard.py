@@ -4833,6 +4833,8 @@ def test_a_script_run_behind_a_wrapper_or_an_assignment_is_read_as_a_bare_one():
     assert rg.piped_check_refusal(cmd, "/work/elsewhere", read=read) is None
     assert not [p for p in asked if "=" in p], asked
     assert [path for _, path, _ in rg.scripts_run("X=a.sh bash push.sh", rg.mask("X=a.sh bash push.sh"))] == ["push.sh"]
+    for cmd in ("F=push.sh", "nohup F=push.sh", "bash F=push.sh"):      # nor where nothing follows it
+        assert not list(rg.scripts_run(cmd, rg.mask(cmd))), cmd
     # a word ending in `.sh` that the command does not run is no script, though a body is there to read
     # (mishmeret-verifier's NIT 1 on 43f3b58: with no body read, this held whatever SCRIPT read)
     push = lambda p: "git push origin main\n"

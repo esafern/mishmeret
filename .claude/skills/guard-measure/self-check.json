@@ -11,7 +11,7 @@
   ["decide: each, as the role that ran it", "who = (r.get(\"role\") or rg.NO_ROLE) if role == \"each\" else role", "who = role", ".claude/skills/guard-measure/decide.py"],
   ["decide: each Board read once", "(\"_checked_out\", \"_head\", \"board_state\")", "(\"_checked_out\", \"_head\")", ".claude/skills/guard-measure/decide.py"],
   ["rules: every rule the hook runs", "\"sensitive_refusal\", \"script_refusal\")", "\"sensitive_refusal\")", ".claude/skills/guard-measure/rules.py"],
-  ["rules: the time check run", "RULES = (\"time_refusal\", \"refusal\",", "RULES = (\"refusal\",", ".claude/skills/guard-measure/rules.py"],
+  ["rules: the time check run", "\"heredoc_write_refusal\", \"time_refusal\",", "\"heredoc_write_refusal\",", ".claude/skills/guard-measure/rules.py"],
   ["rules: the time check as a tool call", "why = rule(\"Bash\", {\"command\": command}, cwd, **more)", "why = rule(command, cwd, **more)", ".claude/skills/guard-measure/rules.py"],
   ["rules: a rule an older guard lacks", "if rule is None:\n            continue", "if False:\n            continue", ".claude/skills/guard-measure/rules.py"],
   ["probe: the decision printed", "{'REFUSED' if why else 'let through':11}", "{'let through':11}", ".claude/skills/guard-measure/probe.py"],
