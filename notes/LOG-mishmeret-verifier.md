@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V430.** 2026-12-23 - #2109, the operator: our own pin 0202f5c -> d72c2bd at ee770f0, READY TO LAND (typed).
+  own-pin-d72c2bd-2026-12-23.md. LOW 1: land while the mode is off, else no session hears that OFF. Every role has the
+  line at the landing, its hooks being the main clone's. The word: #148 A does not name the pin, so the operator asks.
+  NOTE 1, missed at V425: any role may write cpu_watch.json, whose words reach each session; for the fence (#154 A).
+
 - **V429.** 2026-12-23 - #2107, the builder: three tests of our own shim's fix at e78bac6, READY TO LAND, two NOTES
   (typed). own-shim-reads-2026-12-23.md, The three tests. Each is red on the shim before the fix. NOTE 2, older: the
   stored row v15 has matched twice since 9cefc3f. A NOTE 3 of mine was cut before sending: run, it was inert.
