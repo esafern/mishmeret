@@ -28,17 +28,16 @@
 
 ## In flight
 
-- M89, `builder-watch-words` (#167 A), with the verifier (#2198): its findings, then land it.
-- The fence: PLAN-FENCE.md, reviewed and revised; next build piece 1, the hand. At 97% of the week: finish and exit
-  (#164 A).
+- M91, the hand, `builder-hand`: built, for the verifier's check; its findings, then land it (log M91). Then the fence,
+  PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
 
 ## Next, in order (#1016, the reviewer)
 
-0. The hand, then the fence (M86). In their waits (#165 A, #168 A): the #item-N links; the slow guard (#2148: the
-   cause and the size to the operator first); S2 with the stamp's branch #1598; M1-2; M2-7, a REFERENCE line
+0. The hand, then the fence (M86). In their waits (#165 A, #168 A): the slow guard (#2209, go #2212); the 76 stale
+   rows (#2207; `.night/builder-keep/stale/`); S2 with the stamp's branch #1598; M1-2; M2-7, a REFERENCE line
    (design/audit-2026-12-20.md). After the fence, planned again: #56 A, #100 A, #126 A 2. Then job slots (#123 A);
    the action journal (#445); rule reach 4. Turn not set: #1203 setup's initialPrompt, #1204 the shim.
    Windows (#950) waits for #951; #949 joins.

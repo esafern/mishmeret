@@ -58,6 +58,20 @@ first for its check's sake, and to carry real traffic before a role depends on i
    the old hand stays and tells the operator. THE REVIEWER'S WAY BACK, one line in their own terminal, needs no hand and
    no landing: `bash agents.sh --restart --no-fence`, every role with neither door nor fence, as today.
 
+AS BUILT, where it differs from the lines above, for the check:
+- 4b: .claude/lane_check.py is not changed. The hand writes the plan it reads at the sha into a scratch file, and hands
+  the lane check that.
+- 4e: an answer that a role relayed (`via`) is refused: any door can write one, so it would let a role approve itself.
+  Of the Board's answers so far, 132 came by the page and 4 were relayed. So words typed in a role's pane no longer
+  carry a landing through the hand: the role asks on the Board. A cost to the reviewer, told to them.
+- 5: asked for by `land.py hand pin|prune|drop|serve`. The prune keeps a pin for 14 days, since ps does not show the
+  pin of a program started through a shim. The hooks and the Board's server are brought to a new pin when the hand
+  starts from it, not by the landing.
+- 7: the job is its own, `agents-morning.sh --install-hand`, not `--install-watch`. `--no-fence` leaves a file that
+  later starts read, the watch's too, until a `--restart` without it. The start lines that setup_project.py prints give
+  no door. The operator is told of a pin that fails; the reviewer, by a notification, of a hand that does not answer.
+- 20: `board.py quiet` says that it cannot ask, after three tries.
+
 ## Piece 2: the fence
 
 8. THE PROFILE is made by mishmeret/fence.py from the config, one function for both runners. agents.sh and pi_start.py

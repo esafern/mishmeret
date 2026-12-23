@@ -387,8 +387,26 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
-- M89 (the watches act on their own words; the three small changes of #2173, Board #167 A), 2026-12-23,
-  `builder-watch-words`, f5e7c30: notes/PLAN-WATCH-WORDS.md. SENT mishmeret-verifier #2198.
+- M91 (the hand, the fence's piece 1; #154 A), 2026-12-23, `builder-hand`: notes/PLAN-FENCE.md, AS BUILT.
+    * 66 mutations, each RED. GREEN or hung at first, and their tests made stronger: d2, d4, d5, d6, d14, s9, s16.
+    * THE TRIAL, on a whole scratch clone (.night/builder-keep/hand-trial.py): the real lane check and git hooks, the
+      hand from a true pin by `agents.sh --hand`. A role's own merge refused by the ref hook; no verdict, refused; with
+      it, landed in 0.8 s and pinned; `serve`; a pin that is not there, the hand stays; a good pin, it gives way and the
+      server follows. launchd itself not tried: the trial started the hand again by hand.
+    * FOUND by its test: told of a broken config, the hand would have read that config again and died. It reads the
+      operator's name at its start.
+    * The suite at db77019: 543 passed, 1 failed (a README line read as a rule's citation; reworded). My shard script
+      ended 0 over that failure; it returns its shards' codes now.
+    * A MISS, filed: two tracked files changed by a script in the shell. [in-place] does not see a path that is a
+      function's parameter: a form for the guard's list, by reach.
+    * The slow guard (#2148): its cause sent (#2209, #2210), the operator's go #2212, after the hand. The 76 stale
+      mutation rows (#2207, #2216): after it too. The suite inside the stricter fence: #2200, #2201.
+
+- M90 (the #item-N links, #165 A), 2026-12-23, LANDED 30f315d2..1d471691 (told #2224, #2225): PLAN-ITEM-LINKS.md,
+  READY TO LAND #2222. Left: its NOTES 1 and 2.
+
+- M89 (the watches act on their own words; the three small changes of #2173, Board #167 A), 2026-12-23, LANDED
+  9f5bcdf0..929d92b1 (told #2220, #2221): notes/PLAN-WATCH-WORDS.md; sent #2198, READY #2205.
     * 10 mutations, each RED; one was GREEN at first, a case made stronger. Two stored rows aimed again.
     * The suite: 513 passed, 1 failed under load, test_check.py's test of a stop: a killed orphan answers until launchd
       reaps it (9 of 60 at a first look). The test waits now. Not run whole on the final commit.
