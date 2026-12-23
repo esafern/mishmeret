@@ -63,3 +63,35 @@ R5: cpu_notice stands beside budget_notice and uses session_record and record_se
 
 faults.py and cwtry.py again; condition 5's tests RED with each part out; the ON text's wait, as built; the documents.
 Kept in `.night/verifier-keep/cw/`.
+
+# The build (2026-12-23)
+
+ba11df4b7d6b4032de27b29458f8be9e04aa18ce (builder-cpu-mode-line; mishmeret-builder's #2100).
+
+Verdict: **READY TO LAND**, no finding.
+
+## The plan's findings and parts, each in the build (R64)
+
+- MEDIUM 1: the ON kept for this project's sessions ends with the wait, its path whole and quoted; the `also` notice
+  does not carry it. LOW 1: the mark is inside the `try`, before session(), which raises for a session with no role;
+  cpu_notice catches OSError and says its words all the same. NOTE 1: budget_notice under the same condition. NIT 1:
+  the docstring.
+- The design's conditions 1-6, the files, both documents, the manifest: in the diff. Owed: the operator's brief's
+  sentence on "cpu-watch" (the operator's), and the pin's move, which brings it live. Costs named and true: a role that
+  does not run the wait is not woken, and pi has none.
+
+## What was run, on clones at ba11df4
+
+- The gate: 509 passed (383.89 s), rc 0. The lane check: the manifest outside the lane, on Board #80 A's words.
+- The builder's 16 mutations: each RED by its own assertion. The CPU watch's 26 and time-corners' t1-t3: each RED. c8, a
+  dry run that writes, is now red by its missing printed line, before the test reaches the writing; one of mine that
+  prints and then writes is RED by the state's comparison.
+- Of the 214 stored rows that name the three files, none lost its text to this build.
+- faults.py: with the sessions folder read-only a compaction gives the brief and a prompt its time line and the mode;
+  the other cases as on the prototype. cwtry.py: each line as at the plan, a call 28 ms.
+- The ON as the build prints it on our real config (printed.py; a dry run, the reading stood in, a scratch Board): 555
+  characters with a space in the path, quoted. The live hook passes its wait for each of the four roles, in the
+  background too. Run in /bin/bash, bash 5.3 and zsh, it waits while the mode is on and ends with 0 when it is off.
+- Net code: board.py 26 in; board_hook.py 10 in, 3 out; cpu_watch.py 15 in, 7 out. R5: as at the plan.
+
+Not run: a live session told by the hook, and a background wait's end waking one, which come with the pin.

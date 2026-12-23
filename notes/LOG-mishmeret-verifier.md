@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V425.** 2026-12-23 - #2100, the builder: #148 A's build at ba11df4 (the CPU watch's mode in the hook's line),
+  READY TO LAND, no finding (typed; a copy to the operator). cpu-mode-line-plan-2026-12-23.md, The build. The ON tells
+  a session how to wait for the end; the line passes the live hook for each role and ends at OFF in three shells. Not
+  run: a live session told by the hook, which comes with the pin.
+
+- **V424.** 2026-12-23 - #2099, the operator: V423's LOW 1 and NIT 1 taken in, 8c9ce29, READY TO LAND, no finding
+  (typed). The 952 runs again: the nested input refused in all seven states, no exit 1 left on the guard's hook.
+
 - **V423.** 2026-12-23 - #2095, the operator: our own shim's two reads with the pin missing, at aeea090, READY TO LAND
   (typed to the operator). own-shim-reads-2026-12-23.md. 952 runs beside main's shim: the Grep of a hard link and eight
   malformed inputs are refused now, nothing else changed. LOW 1: an input nested too deep for json.loads still exits 1,

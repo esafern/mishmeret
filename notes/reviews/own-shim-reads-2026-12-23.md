@@ -30,3 +30,13 @@ NIT 1. The changed line (:176) is 123 columns; the file's prose wraps at 120.
   Owed: read when they land. The Grep in test_visitor.py's one-way test is red on main's shim until this is there.
 
 Kept in `.night/verifier-keep/osh/`.
+
+## The round: LOW 1 and NIT 1 taken in, 8c9ce29 (#2099)
+
+8c9ce2901c91d4e01b589f0fcfd3ec53e27a51d6, one commit on aeea090, two lines: `_event()` catches RecursionError too, and
+the hard-link line's comment is shorter. **READY TO LAND**, no finding.
+
+grid.py again, main's shim beside this one: the nested input exits 2 in all seven states, where main exits 1; the
+guard's hook is left with no exit but 0 and 2; the board's and the finish hook say the missing pin's sentence on it in
+place of a traceback, with the same exit 1; everything else as at aeea090. No added line is over 120 columns.
+The gate on a clone at 8c9ce29: 507 passed (373.84 s), rc 0.
