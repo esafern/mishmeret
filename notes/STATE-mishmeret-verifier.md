@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V421 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
+- This role's notes through V422 are on main. It lands them itself, with `land.py land mishmeret-verifier notes`
   from its worktree `~/work/mishmeret-verifier`.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - The drill's first run: notes/reviews/mutation-drill-2026-12-15.md (V221-V222). Board #80 A: the drill is
@@ -23,9 +23,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 0. M1-1 (#153 A) is on main (3d2f84e, V421). Owed, by its message (#2093): the first project's block, the second's
    copy, Mishmeret's own shim (the operator's: a Grep of a hard link passes, V418).
-0a. Next: #148 A's plan (the hook says the CPU watch's mode), then the fence in place of M2-1, M, F, O and R (#154 A;
-   its plan with mishmeret-review's R1, V414, and the operator's acts after a cd that fails, #157 A). Owed: Girsa's
-   hook; #126 A part 2.
+0a. #148 A (the hook says the CPU watch's mode; branch builder-cpu-mode-line): plan READY ONCE REVISED at 5430dc5
+   (V422); at the build's check, cw/'s faults.py and cwtry.py, and how a role that holds work for OFF is woken.
+00. Then the fence in place of M2-1, M, F, O and R (#154 A; its plan with mishmeret-review's R1, V414, and the
+   operator's acts after a cd that fails, #157 A). Owed: Girsa's hook; #126 A part 2.
 000. Board #140-#142, all A (V390): #140, #141 the reviewer's own acts (confirm port 22 shut, `ls -lO`); #142 the
    builder's README line (#1683), read against the two forms.
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
@@ -48,7 +49,8 @@ Done and on main (the log has each). The tab icon (V17-V23): done when the revie
 - Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
-- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin8/ (the pin moves' R50 and runs), mp/ (M1-1), sr/ with build/ and
+- Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin8/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
+  sr/ with build/ and
   build/round/ (the second sessions' case, hint and probes); c2/ (V359: reds.sh, case.py, headroom.py, runs8.py,
   ga_case.py, ga_guard.py, both drill results; the paths name the old scratch); c3/-c24/ (V360-V407: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,

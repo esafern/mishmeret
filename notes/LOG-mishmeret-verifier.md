@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V422.** 2026-12-23 - #2094, the builder: #148 A's plan at 5430dc5 (the CPU watch's mode in the hook's line, no
+  ring), READY ONCE REVISED (typed). cpu-mode-line-plan-2026-12-23.md. MEDIUM 1: the OFF ring wakes a role that holds
+  work for it (17 ON turns said so, three OFF turns at least started it: #1694, #1820, #2008), and nothing will; the ON
+  text can say how to wait. LOW 1: a session record that cannot be written costs the brief at a compaction, and the
+  "Now:" line; the fix run on a copy. NOTE 1: budget_notice told in a subagent never reaches the parent.
+
 - **V421.** 2026-12-23 - #2093: M1-1 landed as checked, 3d2f84e = b8eb321 by patch-id (94da3496); mishmeret/, tests/ and
   docs/ the same. One row in ESCAPES.md (the audit's and the reviewer's find); no miss: the plan of 2026-12-13 named the
   gap and left it out. Sent by the builder: the operator its own shim's two gaps and the second project's copy, the
