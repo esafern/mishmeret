@@ -391,6 +391,7 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
   2026-12-23, `builder-plain-words`: notes/PLAN-PLAIN-WORDS.md. What was found is the Board's #2125.
     * AT THE SOURCE, role_sessions.py, not at two of its callers; and a name with a dash first is no session's, which
       the trial in #2125 let through. 5 mutations, each RED. It lands only after #163 is answered.
+    * SENT mishmeret-verifier #2135; READY TO LAND #2136, one NIT, the plan's sentence on quiet, mended.
 
 - M87 (a Board row whose number is no whole number; the reviewer's #161 A, "Fix it now, then push"), 2026-12-23,
   LANDED 0113c5c6..c841feb4 (READY #2125; told the verifier #2130, the operator #2131): notes/PLAN-WHOLE-NUMBERS.md.

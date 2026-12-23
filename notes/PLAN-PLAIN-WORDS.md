@@ -21,8 +21,9 @@ in `agents.sh`, at two of the callers.
    an option.
 2. `role_info`: status, id and pid, each cut to the same characters; `-` when nothing is left. Three words always.
 
-LOOKED AT, NOT CHANGED: a pi session's context and quiet, read from the same file, reach a comparison and a message
-of the night run, never an arithmetic expression nor a typed line.
+LOOKED AT, NOT CHANGED: a pi session's context and quiet, read from the same file, reach no typed line. Context
+reaches a comparison, which refuses a word, and a message of the night run. Quiet reaches an arithmetic expression too
+(agents-morning.sh:433); `pi_fact` gives it by int(), so it is a number.
 
 ## Files
 
