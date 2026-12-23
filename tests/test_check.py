@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -14,6 +15,19 @@ CHECK = os.path.join(PKG, "check.py")
 def check(tmp_path, *args):
     return subprocess.run([sys.executable, CHECK, str(tmp_path / "log"), *args], capture_output=True, text=True,
                           timeout=60)
+
+
+def gone(pid):
+    """Whether `pid` is gone within 5 seconds: a killed orphan answers until launchd reaps it (9 of 60 at a first look,
+    7 ms at the longest); one that was not killed sleeps 60."""
+    end = time.monotonic() + 5
+    while time.monotonic() < end:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return True
+        time.sleep(0.02)
+    return False
 
 
 def test_the_wrapper_exits_with_the_commands_own_status_and_prints_it_last(tmp_path):
@@ -164,8 +178,7 @@ def test_a_check_past_its_time_limit_is_killed_with_its_process_group(tmp_path):
     assert rc == 124 and time.monotonic() - started < 20, rc
     text = open(log, encoding="utf-8").read()
     assert "timed out after 1 s: its process group killed" in text and "SURVIVED" not in text, text
-    with pytest.raises(ProcessLookupError):
-        os.kill(int(kid.read_text()), 0)                    # the background child went with the group
+    assert gone(int(kid.read_text()))                       # the background child went with the group
     os.unlink(log)
     rc, log = check_py.run_to_log(["sh", "-c", "exit 3"], timeout=30)
     assert rc == 3
@@ -223,8 +236,7 @@ def test_a_stop_kills_every_group_of_its_own_in_flight_and_any_started_after_it(
     check_py.stop_all()
     beside.join(timeout=20)
     assert not beside.is_alive() and time.monotonic() - started < 5 and done["rc"] == 128 + 9, done
-    with pytest.raises(ProcessLookupError):
-        os.kill(int(kid.read_text()), 0)
+    assert gone(int(kid.read_text()))
     assert check_py.LIVE == set()
     started = time.monotonic()                  # after the stop: killed as it starts
     rc, log = check_py.run_to_log(["sleep", "60"], timeout=600)
@@ -242,9 +254,7 @@ def test_a_stop_kills_every_group_of_its_own_in_flight_and_any_started_after_it(
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, old)
-    time.sleep(0.3)
-    with pytest.raises(ProcessLookupError):
-        os.kill(int(kid.read_text()), 0)
+    assert gone(int(kid.read_text()))
 
 
 def test_a_log_it_cannot_write_is_said_and_nothing_runs(tmp_path):

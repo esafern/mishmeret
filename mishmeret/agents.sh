@@ -309,8 +309,10 @@ fi
 # finish. A night run going, it stands down (one actor on a pane).
 if [ "$MODE" = "--watch" ]; then
   [ -z "$(going_run)" ] || exit 0
-  "$PY" "$HERE/board.py" due > "$MM_STATE_DIR/due.txt" 2>> "$MM_STATE_DIR/next.log" || { say "the watch: board.py due failed"; exit 0; }
+  # board.py's own answer, held here and never read back from a file (Board #167 A; notes/PLAN-WATCH-WORDS.md)
+  due=$("$PY" "$HERE/board.py" due 2>> "$MM_STATE_DIR/next.log") || { say "the watch: board.py due failed"; exit 0; }
   while IFS=$'\t' read -r role what why; do
+    [ -n "$role" ] || continue            # nothing due: one empty line
     # A FINISH GOES ONLY TO THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md; mishmeret-verifier's MEDIUM 1):
     # the pane whose shell is its claude's parent (pane_of, as the night run finds it) and tagged for it. Else it runs
     # elsewhere - its own terminal, or its pane back at its shell or holding another session: no pane made, nothing
@@ -357,18 +359,19 @@ if [ "$MODE" = "--watch" ]; then
     else
       echo "$sid" > "$MM_STATE_DIR/$role.finish-typed" && say "the watch: its finish typed ($why)"
     fi
-  done < "$MM_STATE_DIR/due.txt"
+  done < <(printf '%s\n' "$due")
   # THE RING (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-17): a running, idle role is
   # told of each Board message or answer to it - every one since #124, the one doorbell - once for each wake
   # (`board.py rings`; a ring row names the wake it rang, skipped in that session). Typed only in its own pane, into an
   # empty prompt (type_to); not typed, the next pass looks again. A role outside its pane gets it at its next turn or
-  # start. rings.txt is moved into place only when board.py succeeds: its age is the guard's sign that the watch rings
-  # (board.ringing(); the architect's condition 6) - truncated first, a failed pass left it fresh
+  # start. rings.txt is touched only when board.py succeeds: its age is the guard's sign that the watch rings
+  # (board.ringing(); the architect's condition 6), and nothing reads its text
   role=""
-  "$PY" "$HERE/board.py" rings > "$MM_STATE_DIR/rings.txt.$$" 2>> "$MM_STATE_DIR/next.log" \
-    || { rm -f "$MM_STATE_DIR/rings.txt.$$"; say "the watch: board.py rings failed"; exit 0; }
-  mv -f "$MM_STATE_DIR/rings.txt.$$" "$MM_STATE_DIR/rings.txt"
+  rings=$("$PY" "$HERE/board.py" rings 2>> "$MM_STATE_DIR/next.log") \
+    || { say "the watch: board.py rings failed"; exit 0; }
+  touch "$MM_STATE_DIR/rings.txt"
   while IFS=$'\t' read -r role what words; do
+    [ -n "$role" ] || continue            # nothing to ring
     read -r _ sid pid < <(role_info "$role")
     pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
     if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then continue; fi
@@ -377,7 +380,7 @@ if [ "$MODE" = "--watch" ]; then
         || say "the watch: its ring's Board row could not be written"
       say "the watch: rang it ($what)"
     else say "the watch: a ring due ($what), not typed ($not) - the next pass looks again"; fi
-  done < "$MM_STATE_DIR/rings.txt"
+  done < <(printf '%s\n' "$rings")
   exit 0
 fi
 
@@ -405,8 +408,8 @@ if term_has "$SESSION"; then
     # i had to manually start each agent" - the night run had closed the roles and left the session and its panes)
     started=""
     while read -r pane role cmd; do
-      [ -n "$role" ] || continue
-      is_called "$role" && continue        # on call: its work starts it (the watch), or `bash agents.sh ROLE`
+      case " $ROLES " in *" $role "*) ;; *) continue ;; esac     # a pane's tag that is no role's: left alone
+      is_called "$role" && continue       # on call: its work starts it (the watch), or `bash agents.sh ROLE`
       case "$cmd" in
         zsh|-zsh|bash|-bash|sh|-sh) start_role "$pane" "$role" "$(term_tag_of "$pane" colour)" && started="$started $role" ;;
       esac

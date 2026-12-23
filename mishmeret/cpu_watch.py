@@ -30,6 +30,7 @@ LOW, HIGH = 15.0, 30.0      # idle %: on under LOW, off over HIGH (the machine-l
 LEAST, MOST = 45, board.CPU_STALE   # seconds between a pair's readings: a hand run beside the job's pairs nothing (the
                                     # verifier's LOW 2 on the plan), nor a sleeping machine's gap
 FAILS = 5
+WORD = 60       # characters of a process's name, or its folder, in the ON's words
 
 
 def read_idle():
@@ -46,7 +47,9 @@ def read_idle():
 
 def busiest(n=3):
     """The n busiest processes, each "name (pcpu%, in its working folder)" - the folder tells whose job it is; a
-    process whose folder cannot be read (a system one's) is named alone."""
+    process whose folder cannot be read (a system one's) is named alone. Anyone names a process and a folder, and these
+    go into every session's context: plain characters alone, each cut to WORD (Board #167 A)."""
+    plain = lambda text: re.sub(r"[^A-Za-z0-9._/~+-]+", "_", text)[:WORD]
     try:
         rows = subprocess.run(["ps", "-Ao", "pid,pcpu,comm", "-r"], capture_output=True, text=True,
                               timeout=10).stdout.splitlines()[1:n + 1]
@@ -64,7 +67,7 @@ def busiest(n=3):
             ).stdout.splitlines() if line.startswith("n")), "")
         except (OSError, subprocess.SubprocessError):
             cwd = ""
-        out.append(f"{os.path.basename(comm.strip())} ({pcpu}%" + (f", in {tilde(cwd)})" if cwd else ")"))
+        out.append(f"{plain(os.path.basename(comm.strip()))} ({pcpu}%" + (f", in {plain(tilde(cwd))})" if cwd else ")"))
     return out
 
 

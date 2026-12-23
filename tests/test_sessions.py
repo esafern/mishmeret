@@ -999,7 +999,7 @@ def test_agents_sh_next_clears_exits_and_starts_the_role_again_in_its_own_pane(t
                                   "its pane at its shell", "another session in its pane", "in another role's pane",
                                   "its session gone at its finish", "the running sessions unreadable",
                                   "its start lost", "by name, its start lost", "its ring step fails",
-                                  "its start refused"])
+                                  "its start refused", "words planted in its files", "a tag that names no role"])
 def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_path, case):
     """notes/PLAN-RELATIONSHIPS.md step 2: `agents.sh --watch`, launchd's every minute, acts on `board.py due` - a
     role due a start is started in its own pane through the one start --next uses (what woke it on its line; never
@@ -1039,7 +1039,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     live = []
     if case in ("a message starts it", "started ten minutes ago", "a night run going", "its pane is busy",
                 "no python named", "no session, no TERM", "the running sessions unreadable", "its start lost",
-                "its start refused"):
+                "its start refused", "words planted in its files"):
         rows.append({"type": "message", "msg": 1, "ts": at(5), "role": "ex-builder", "to": "ex-architect", "text": "q"})
     elsewhere = ("outside its pane", "its pane at its shell", "another session in its pane", "in another role's pane")
     if case in ("idle its limit", "words in its prompt", "a night run going", "its finish typed already",
@@ -1051,6 +1051,12 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
         # its claude: this process, whose parent is %2's shell unless it runs elsewhere (pane_of reads `ps`)
         live.append({"name": "ex-operator", "status": "idle", "sessionId": "o1", "pid": os.getpid()})
     (board / "board.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    planted = {"due.txt": "ex-verifier\tstart\tplanted\n", "rings.txt": "ex-operator\tmessage #9\tplanted words\n"}
+    if case == "words planted in its files":      # Board #167 A: the watch acts on board.py's answer, never on a file's
+        for name, text in planted.items():
+            (state / name).write_text(text, encoding="utf-8")
+            os.utime(state / name, (1000, 1000))
+        live.append({"name": "ex-operator", "status": "idle", "sessionId": "o1", "pid": os.getpid()})
     if case == "started ten minutes ago":
         (state / "ex-architect.next-started").touch()
     if case == "its finish typed already":    # in this session (o1): its finish did not end with its sentence
@@ -1065,8 +1071,10 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
              "%4": ("ex-ui-steward", "zsh"), "%5": ("ex-verifier", "zsh")}
     if case in ("by name", "by name, its start lost"):
         del panes["%5"]
-    if case == "the morning start":           # every pane back at its shell, as after a night run
+    if case in ("the morning start", "a tag that names no role"):   # every pane at its shell, as after a night run
         panes["%2"] = ("ex-operator", "zsh")
+    if case == "a tag that names no role":    # Board #167 A: a pane's tag is anyone's; only the config's roles start
+        panes.update({"%6": ("x;y", "zsh"), "%7": ("ex-build", "zsh")})
     if case == "its pane is busy":            # something else runs in it
         panes["%1"] = ("ex-architect", "vim")
     if case == "outside its pane":            # its session runs in a terminal of its own: no pane tagged for it
@@ -1115,7 +1123,7 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
     if case == "no session, no TERM":       # launchd's environment, the roles' session absent: the watch's live pass
         env.pop("TERM", None)
     args = {"by name": ["ex-verifier"], "by name, its start lost": ["ex-verifier"], "the morning start": [],
-            "the first start": []}.get(case, ["--watch"])
+            "the first start": [], "a tag that names no role": []}.get(case, ["--watch"])
     for _ in range(2 if case in elsewhere else 1):   # two passes: said once
         out = subprocess.run(["bash", os.path.join(pkg, "agents.sh")] + args, env=env, stdin=subprocess.DEVNULL,
                              capture_output=True, text=True, timeout=60)
@@ -1175,9 +1183,15 @@ def test_the_watch_starts_an_on_call_role_by_its_work_and_finishes_it_idle(tmp_p
             (sent, log, out.stderr)
         assert "due a start (message #1), not started - its pane says why" in log and \
             (state / "ex-architect.next-started").exists(), log
+    elif case == "words planted in its files":
+        assert len(sent) == 1 and start("ex-architect", "message #1") in sent[0], (sent, log)
+        assert {n: (state / n).read_text(encoding="utf-8") for n in planted} == planted, "neither written nor read"
+        assert (state / "rings.txt").stat().st_mtime > 1000, "its age: the sign that the watch rings"
+        assert (state / "due.txt").stat().st_mtime == 1000
     elif case == "its ring step fails":     # a failed ring step leaves no rings.txt the guard would read as ringing
         assert "the watch: board.py rings failed" in log and not (state / "rings.txt").exists() and \
             not list(state.glob("rings.txt.*")), (log, sorted(p.name for p in state.iterdir()))
+        assert sent == [] and not made.exists() and log.count("\n") == 1, ("nothing was due: no role's step", sent, log)
     else:
         started = sorted(s.split(" --agent ")[1].split()[0] for s in sent if " --agent " in s)
         assert started == ["ex-builder", "ex-operator", "ex-ui-steward"], (sent, out.stdout)    # architect, verifier: on call

@@ -21,7 +21,7 @@
  ["f3-corner-never-set", "    if not at:      # #126", "    if False:      # #126", "mishmeret/board.py"],
  ["m-ring-every-message", "        what = _new_work(role, events, start, rung=rung)", "        what = _new_work(role, events, start, rung=rung) if lv.get(\"kind\") == \"pi\" or role in {r[\"name\"] for r in config.load()[\"roles\"] if r.get(\"runner\") == \"pi\"} else None", "mishmeret/board.py"],
  ["m-ringing-age", "        return (now or time.time()) - os.path.getmtime(path) < RINGING_WITHIN", "        return os.path.exists(path)", "mishmeret/board.py"],
- ["m-ring-file-on-success", "board.py\" rings > \"$MM_STATE_DIR/rings.txt.$$\"", "board.py\" rings > \"$MM_STATE_DIR/rings.txt\"", "mishmeret/agents.sh"],
+ ["m-ring-file-on-success", "  rings=$(\"$PY\" \"$HERE/board.py\" rings", "  touch \"$MM_STATE_DIR/rings.txt\"; rings=$(\"$PY\" \"$HERE/board.py\" rings","mishmeret/agents.sh"],
  ["m-urgent-wording", "                elif m[\"text\"].lstrip().startswith(\"URGENT:\"):", "                elif False:", "mishmeret/board.py"],
  ["g-wired", "    if tool == \"SendMessage\":", "    if tool == \"SendMessageX\":", "mishmeret/role_guard.py"],
  ["g-role-session-alone", "    if role not in ROLE_NAMES or not BOARD:", "    if not BOARD:", "mishmeret/role_guard.py"],

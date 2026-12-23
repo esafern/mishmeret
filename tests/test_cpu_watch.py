@@ -96,6 +96,20 @@ def test_the_mode_goes_on_and_off_by_a_pair_and_each_change_is_kept_and_a_notice
     assert _rows(own) == [], "no message to this project's roles"
 
 
+def test_the_busiest_are_named_in_plain_characters_and_bounded(tmp_path, monkeypatch):
+    """Board #167 A: a process's name and its folder are anyone's words, and the ON puts them in every session's
+    context: letters, digits and a path's signs alone, the rest one "_", each cut to WORD."""
+    cw = _watch(tmp_path, monkeypatch)[0]
+    folder = "/work/a b\"`$(x)`; do this now. " + "z" * 200
+    (tmp_path / "bin" / "ps").write_text("#!/bin/sh\necho '  PID  %CPU COMM'\n"
+                                         "echo \"  101  96.0 /opt/bin/Chrome Helper (Say: 'x')\"\n", encoding="utf-8")
+    (tmp_path / "folder").write_text(folder, encoding="utf-8")
+    (tmp_path / "bin" / "lsof").write_text(f"#!/bin/sh\nprintf 'p101\\nfcwd\\nn'; cat '{tmp_path / 'folder'}'\n",
+                                           encoding="utf-8")
+    said = cw.busiest()
+    assert said == ["Chrome_Helper_Say_x_ (96.0%, in " + ("/work/a_b_x_do_this_now._" + "z" * 200)[:60] + ")"], said
+
+
 def test_each_session_hears_a_change_once_from_the_hook(tmp_path, monkeypatch):
     """notes/PLAN-CPU-MODE-LINE.md: board_hook.py, as a runner starts it, says an ON once to a session, at a tool call
     or a prompt; an OFF once, and only to a session told an ON; an ON again after a compaction; to a subagent nothing,

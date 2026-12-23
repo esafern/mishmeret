@@ -1167,5 +1167,15 @@
    "mishmeret/role_sessions.py": ["tests/test_sessions.py", "-k", "in_plain_characters"]
   },
   "how": "recorded: notes/PLAN-PLAIN-WORDS.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/watch-words/mutations.json",
+  "default": "mishmeret/agents.sh",
+  "selection": {
+   "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "test_the_watch_starts_an_on_call_role"],
+   "mishmeret/cpu_watch.py": ["tests/test_cpu_watch.py"],
+   "mishmeret/check.py": ["tests/test_check.py", "-k", "a_stop_kills"]
+  },
+  "how": "recorded: notes/PLAN-WATCH-WORDS.md's run (-- each target's selection -q -x)"
  }
 ]

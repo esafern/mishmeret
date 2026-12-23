@@ -1,0 +1,12 @@
+[
+  ["k1 what is due read from a file", "  done < <(printf '%s\\n' \"$due\")", "  done < \"$MM_STATE_DIR/due.txt\""],
+  ["k2 what to ring read from a file", "  done < <(printf '%s\\n' \"$rings\")", "  done < \"$MM_STATE_DIR/rings.txt\""],
+  ["k3 the sign that the watch rings not kept", "  touch \"$MM_STATE_DIR/rings.txt\"", "  :"],
+  ["k4 any tag of a pane started", "      case \" $ROLES \" in *\" $role \"*) ;; *) continue ;; esac     # a pane's tag", "      [ -n \"$role\" ] || continue     # a pane's tag"],
+  ["k5 a name and a folder as they came", "re.sub(r\"[^A-Za-z0-9._/~+-]+\", \"_\", text)[:WORD]", "text[:WORD]", "mishmeret/cpu_watch.py"],
+  ["k6 of any length", "\"_\", text)[:WORD]", "\"_\", text)", "mishmeret/cpu_watch.py"],
+  ["k7 the folder as it came", "{plain(tilde(cwd))}", "{tilde(cwd)}", "mishmeret/cpu_watch.py"],
+  ["k8 the name as it came", "{plain(os.path.basename(comm.strip()))}", "{os.path.basename(comm.strip())}", "mishmeret/cpu_watch.py"],
+  ["k9 nothing due taken for a role", "    [ -n \"$role\" ] || continue            # nothing due: one empty line\n", ""],
+  ["g1 a stop kills the leader alone", "        os.killpg(pgid, signal.SIGKILL)", "        os.kill(pgid, signal.SIGKILL)", "mishmeret/check.py"]
+]
