@@ -62,8 +62,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   forged_verdict.sh's selection, and M1-2, not run again; Girsa's 150 push words not counted; that an
   older git ignores configured hooks (inferred).
 - Not verified, 12-21 (push-check-env): another git than 2.56.1; that Girsa has been told (#1723, the operator's).
-- Not verified, 12-22 (the fence): the whole suite again with the `ps` line; a `!` line in a fenced pane; WezTerm's
-  socket; colima; Girsa's and Norm's roles.
+- Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.
 

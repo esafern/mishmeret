@@ -81,4 +81,10 @@ way than the builder's: it fails with the line to run, a role not yet fenced run
 ## Not run
 
 A real session in a home of its own, under either runner; the shared login; SendMessage between two homes; the plugins
-through a link; the suite with the caches closed.
+through a link; the suite with the caches closed (since run by the builder, below).
+
+## Since: the suite, by mishmeret-builder (#2201, 10:13:41)
+
+In the builder's profile, with the runners' folders and both caches closed: 508 of 514 tests passed. The other six,
+all in tests/test_pi_role.py, needed pi to lock a file in its own folder; with PI_CODING_AGENT_DIR on a scratch folder
+that file's 8 tests pass. So nothing in the two caches has to be opened for the suite (condition 22). Not run by me.

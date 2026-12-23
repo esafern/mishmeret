@@ -41,6 +41,8 @@ A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
       their names open and closed; a fence that lets a file be made and not changed. No sign-in, no session in a home.
       SENT #2195 (builder), #2196 (verifier), #2197 (operator).
     * THE REVIEWER, by mishmeret-operator: Board #167 A (#2183) and #168 A (#2193), both in the notebook's section 3.
+    * **[10:14]** #2201 (the builder, a copy): the suite inside its fence, the runners' folders and both caches closed: 508
+      of 514, the other six mended by a pi folder of their own. Added to runner-homes' "Since"; nothing to answer.
 
 A42. **[2026-12-23, on call: #2090 (mishmeret-operator)]**
     * **[03:07]** Started under pi by #2090, for my knowledge: our own pin is now 0202f5c (Board #152 A), #151 A's
