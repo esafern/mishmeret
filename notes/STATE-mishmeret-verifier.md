@@ -18,8 +18,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-FIRST: our pin's move to #161 A's fix, on main (63b1004, V434): the operator sends it before it lands. Then #2125's
-   MEDIUM 1, the builder's next small piece: no file says what it is until it is closed.
+NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
+FIRST: #2125's MEDIUM 1, the builder building its fix (#2130): one review, landed after Board #163's answer; no file
+   says what it is until it is closed. Then our pin's move, to it or to #161 A's fix alone (63b1004, V434), by #163.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 0a. #148 A (the hook says the CPU watch's mode) is live (5cb2bb1, V432). Owed at the mode's next change: a live
    session told ON, then OFF, and its wait's end - read in the transcripts.
