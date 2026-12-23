@@ -10,8 +10,9 @@ START READS: notes/STATE-mishmeret-operator.md, README.md, .claude/briefs/core.m
 HERE: the Board is on port 8451; its tools are `.claude/board/board.py`, `.claude/land.py` and `.claude/check.py`, each
 run by `python3`. At a start, beside the core's list: `git -C ~/work/mishmeret rev-list --count origin/main..main` (said
 "not fetched" unless fetched in that turn). THE CPU WATCH (#431, #124 A; notes/PLAN-CPU-WATCH.md) runs under launchd,
-com.mishmeret.cpu-watch, outside any session: LOW RESOURCE MODE's notices come from "cpu-watch"; a message from it
-about failed reads is yours to mend. Its state: `.pins/<the pin>/mishmeret/cpu_watch.py --status` with
+com.mishmeret.cpu-watch, outside any session: LOW RESOURCE MODE comes as a line beside "Now:", once per change, with no
+message (#148 A; Girsa's operator alone gets a notice). A message to you from "cpu-watch" is about failed reads, yours
+to mend. Its state: `.pins/<the pin>/mishmeret/cpu_watch.py --status` with
 MISHMERET_CONFIG=.claude/mishmeret.json (the guard refuses `agents.sh` in a session). Your log is
 `notes/LOG-mishmeret-operator.md`.
 
