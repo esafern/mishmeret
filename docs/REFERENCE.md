@@ -251,7 +251,10 @@ new or untracked file, scratch, a Python path with no readable start (`sys.argv[
 value), and a file under one of the part's `generated` globs (paths from the repository's top, `*` within one
 folder), which any writer may change, an in-place edit too: the files a program writes on purpose (a mutation file,
 a script's kept output). Not read: a script file's own write;
-`open(sys.argv[1], "w")` given a tracked file passes (none on the record). The first project does not list it: its
+`open(sys.argv[1], "w")` given a tracked file passes (none on the record). NOR ARE THESE WRITERS, which pass in a role's
+own worktree: mv, ln, ditto, patch, `git apply`, `git checkout <commit> -- FILE`, tar -x, unzip, `sort -o`, split,
+ex and vim, awk's own `>`, the redirect `<>`, and rm (probed 2026-12-23; the audit's M2-7). There the rule keeps a
+habit, and the diff and the verifier see what it misses; no reader is built for them. The first project does not list it: its
 evidence files are written by programs on purpose. Python's paths read whole are the one write reader's
 (`write_targets`), so in every project, the part listed or not, the in-place rule, [handover] and [pin] judge them:
 a Python write by any value its name is given into a tracked file, a hand-over folder's file or a pin is refused. A
