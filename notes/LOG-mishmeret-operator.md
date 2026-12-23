@@ -122,7 +122,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   operator-own-pin-389fa5a and -1d47169 deleted, both whole on main.
 - #2301 the verifier's live look: the links open all 173 items and 9 Q&As, the watch rings on the new pin; the drill
   begun 15:35, stopped for a slot by the empty file STOP that it names. Two test servers left running, pids 23581 and
-  85798, neither mine; the verifier asks the builder.
+  85798, neither mine; the verifier asks the builder. At the finish 85798 was gone, 23581 still up.
+- THE FINISH (/finish-and-exit, 17:38). The reviewer's requests: the brief followed; "the showcase greeting's locale?"
+  answered; this finish. Board answers this session: #159, #161, #163, #164, #165, #167, #168, #172, each acted on.
+  #173 open: it holds the push. No correction.
+- Read at the end: main 59 past origin/main c9b0fd2 (fetched); 8450 and 8451 answer; port 22 answers; the inbox empty;
+  no background task of mine. The scan of the push's range was on 3e51bd5: it is run again before the push.
+- Norm's move to b9f9389 is committed in its own scratch worktree (ef88ef3, 14:22), not landed: its notice reached it.
+- Deleted: O23's scratchpad (.../s/069806653302), looked at; two clipboard texts of the reviewer's in it kept first in
+  .night/operator-keep/. O24's scratchpad: disposable.
+- MISS (a Board row): two times typed ahead of the clock in the state, taken out.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 

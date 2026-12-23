@@ -2,12 +2,12 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O24, from 2026-12-23 07:47)
+## Now (O24 finished, 2026-12-23)
 
 NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-#172 A: our pin moved; THE PUSH waits on Board #173 (two skips, one sentence); on A the lane check with `--because`.
+THE PUSH waits on Board #173 (two skips, one sentence); on A: scan again, the lane check with `--because`, then Girsa.
 OUR NEXT MOVE, to be asked with turning the hand on: the stamp (feffdb2) and the slow guard (7d85535).
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
@@ -17,9 +17,9 @@ first); their pane words then land nothing.
 Piece 2 asks them for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
-Waits the reviewer: the USB key; an API key to change (#2040; it can be now, told);
-`claude auth login` before 12-28; Norm's notice, not known pasted
-(.night/operator-keep/norm-env-fix-landed.txt); Remote Login off (#140 A; port 22 open, 12-23 09:28).
+Waits the reviewer: the USB key; an API key to change (#2040, told);
+`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O24's end); may I stop the demo's
+server (O24, the log)? Norm's own move to b9f9389 is committed there, not landed (ef88ef3).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -53,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; every code landing since the last pin (6ea2759), pinned at once.
+1. First: the start reads; the inbox; #173's answer; every code landing since the last pin (6ea2759) pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
@@ -69,8 +69,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: O23's scratchpad, .../s/069806653302/scratchpad. Kept in .night/operator-keep/: Norm's two texts, the push's
-pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's clipboard text of 12-22. Look at the
+Disposable: O24's scratchpad, .../s/642360104832/scratchpad. Kept in .night/operator-keep/: Norm's two texts, the push's
+pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three clipboard texts of 12-22. Look at the
 clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
