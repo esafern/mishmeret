@@ -387,6 +387,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND, not fixed: two of tests/test_ref_hook.py's tests (the two names that differ; no imported function) fail
       when run without the file's earlier tests, on main too: they lean on the shared fixture's state.
 
+- M89 (the watches act on their own words; the three small changes of #2173, Board #167 A), 2026-12-23,
+  `builder-watch-words`, f5e7c30: notes/PLAN-WATCH-WORDS.md. SENT mishmeret-verifier #2198.
+    * 10 mutations, each RED; one was GREEN at first, a case made stronger. Two stored rows aimed again.
+    * The suite: 513 passed, 1 failed under load, test_check.py's test of a stop: a killed orphan answers until launchd
+      reaps it (9 of 60 at a first look). The test waits now. Not run whole on the final commit.
+    * A MISS, filed: I told the reviewer twice that the suite was running when it was queued, and it never began.
+
 - M88 (a session told in plain characters; the verifier's #2125, MEDIUM 1; the push waited for it, #163 A),
   2026-12-23, LANDED 40d18354..b9f9389e (told the operator #2164, the verifier #2165): notes/PLAN-PLAIN-WORDS.md.
     * SENT Girsa/girsa-verifier #10571: its #2148 reproduced, the guard slow on a long script (6.36 s on 40d1835 for
@@ -413,6 +420,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       hook never waits for the hand; a role's branches by their first letters; port 22 closed.
     * The prototype, on scratch (fence/proto/: fence.py, trial.py): 24 acts refused inside and done without, 10 kinds
       of a role's own work passing.
+    * REVIEWED (mishmeret-verifier #2184, READY ONCE REVISED: 7 MEDIUMs, 5 LOWs, 3 NOTEs) and revised, all taken (told
+      #2189-#2191). The verdict is matched by git's own remake of the rebase, not by land.py's patch id, which lost 4 of
+      100. The operator's code gets a verdict each time (#2187). A home for each role, conditions 22-28 (the
+      architect's #2195); added: the role's memory is copied into it. Board #168 A settled the architect's list.
     * FOUND, for the plan to close: the watch types what `board.py rings` prints, one line a ring, and a message's
       number is printed as it stands in the record. A row written straight into board.jsonl, its number a text with a
       line break and tabs, gives lines of its own: any words, to any role (run on a placeholder Board, nothing typed).
