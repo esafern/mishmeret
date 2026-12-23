@@ -3,6 +3,15 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
+    * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my
+      state's list of what waits on them. Nothing real stands behind it: it is a made-up question of the demo's day
+      (mishmeret/demo.py:213), and no item of our Board asks it. I wrote it at 978f9d8 (12-16), four hours after the
+      showcase's commit (a52a5fd). Taken out of the state; no answer owed.
+    * MISS (A QUESTION THE REVIEWER CAN DECIDE): a line with no item and no words of its own stood a week in the
+      reviewer's list. A line there names its Board item, or says what is to be decided.
+    * The plan's 7-day budget at 86%, resetting Sun 15:00: told to the reviewer in my pane.
+
 A43. **[2026-12-23, on call: #2122 and #2151 (mishmeret-operator)]**
     * **[08:07]** Started under pi by #2122, for my knowledge: our own pin moved to d72c2bd (Board #159 A). Nothing
       asked; done.

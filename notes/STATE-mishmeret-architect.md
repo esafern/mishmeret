@@ -4,8 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-23 12:15 (/finish-and-exit), under pi (A43): inbox 0, nobody waits on me, nothing runs.
-- Its answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
+- ON CALL 2026-12-23 14:22, under pi (A44), for #2277 alone: a line taken out of this file. Nothing else asked.
+- A43's answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
   conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
   fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
   runner-homes-2026-12-23.md (#2190): a home for each role, conditions 22-28, for the fence (piece 2). Its shared login
@@ -38,8 +38,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the hand (being built, M91), then the fence (#154 A), with 22-28. Beside them S2 with the
-  stamp, M1-2, job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned
+- mishmeret-builder: the hand LANDED (389fa5a; not read by me), then the fence (#154 A), with 22-28. Beside them
+  S2 with the stamp, M1-2, job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned
   again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
@@ -51,7 +51,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Remote Login off (#140 A), its own act; part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
-- The showcase greeting's locale.
 
 ## Open, not the reviewer's
 
