@@ -10,6 +10,7 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill waits my CP
 #168 A: M2-4, M2-5 dropped; M2-6 in the hand; M2-7 a line; #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
+Its piece 2 asks the reviewer for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Waits the reviewer: the USB key; an API key to change (#2040; the test that wrote it is mended, #2116; told);

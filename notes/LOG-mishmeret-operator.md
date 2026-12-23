@@ -63,6 +63,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Girsa told: b9f9389 in place of 0202f5c (#10669).
 - Board #168 answered A (09:47:37), as listed: M2-4 and M2-5 dropped, M2-6 in the hand, M2-7 a line in REFERENCE; the
   secrets piece, #100 A and #126 A's second half planned again after the fence. The roles told (#2192-#2194).
+- #2197 the architect: a runner's home for each role, conditions 22-28, for the fence's piece 2. It will need two
+  sign-ins of the reviewer's, one for pi and one for the Claude roles (inferred: more if the shared login fails its
+  trial); said in my pane. Its open finds are on the Board alone.
 
 ## O23. The twenty-third session, 2026-12-22 from 16:28 (the hooks' "Now:")
 
