@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V452.** 2026-12-24 - #2303/#2305, the builder: the fence for pi roles (M95) at a621f09f, NOT YET (typed #2313, copy
+  #2314), one MEDIUM. fence-2026-12-24.md; scripts c30/ways.py, fence_check.sh. Suite 589 + test_fence 28; 27 mutations
+  each RED (12/5/1/9). MEDIUM 1: a Board page reachable inside by ::ffff:0.0.0.0, the port deny misses it (REFERENCE
+  says closed). LOW 1: own settings.local.json by a folder renamed. NOTE 1: the own-tty path (TIOCSTI), modeled not on
+  real pi. NOTE 2: top no-sandbox, unshown. The #174 A skip read clean. A code round comes back once. Also: I marked
+  M96 (#2309, builder-board-reads a0b9cd5d) done by a slip - still owed, after the drill.
+
 - **V451.** 2026-12-23 - #2299, the operator: our own pin landed (6ea27593, a2eaffad by patch-id) and the Board's server
   started again. The live look (#2301): the links and the watch work; the review's last part. Two servers left by test
   runs, told to the builder (#2302), no fault in the tests on main. The drill's time, 50 s a row and some 8 hours with

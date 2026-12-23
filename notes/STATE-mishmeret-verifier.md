@@ -18,13 +18,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-NO HEAVY RUN (suite, gate, replay, mutations) in the hours of the operator's #2133, nor one still going when they begin.
-AT 97% of the 7-day window (Board #164 A): finish what is critical, begin nothing, commit, /finish-and-exit.
-FIRST, THE DRILL (#2215, #2296, V451): c26/parts.py run <a clone at 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480
-   --wait, 2 workers, until 22:45 each day, never after 01:30; `plan` says what is left; a file STOP in drill-1f2ad1c/
-   for a slot. Then `again`, `report`; one GREEN so far (findings.md there). Its stale rows are mended on main.
-   Our own pin is moved (V450, V451). The next move brings the slow guard (7d85535b) and the
-   rebase's stamp (feffdb26: look for old stamps), with the hand turned on: a look at its first start.
+NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
+finish the critical, begin nothing, commit, /finish-and-exit.
+THE FENCE (M95, #2303/5) at a621f09f: NOT YET (V452, #2313), MEDIUM 1 - a Board page reachable inside by ::ffff:0.0.0.0;
+   a code round comes back once (fence-2026-12-24.md, c30/). FIRST NOW, THE DRILL (#2215, #2296, V451): c26/parts.py run
+   <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers, 01:30-22:45; `again` (3 GREEN in
+   findings.md), `report`; 251 left. THEN M96 (#2309 at a0b9cd5d, board.py show/held/wait, plan+build in one; marked
+   done by slip, owed). Our pin is moved (V450/1); next move brings the slow guard (7d85535b) + stamp (feffdb26: old
+   stamps), the hand on: its first start.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    Owed: Girsa's hook; #126 A 2.
@@ -41,7 +42,6 @@ FIRST, THE DRILL (#2215, #2296, V451): c26/parts.py run <a clone at 1f2ad1c> dri
    the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4).
-Done and on main: the tab icon (V17-V23): done when the reviewer's tab shows it.
 
 ## Scratch
 
