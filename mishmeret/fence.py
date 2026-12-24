@@ -150,10 +150,10 @@ def profile(cfg, role):
             for p in (t, f"{t}/.claude", f"{t}/.claude/settings.local.json", f"{t}/.git",
                       g, f"{g}/commondir", f"{g}/gitdir", f"{g}/config.worktree")]
     deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})",
-            # where Claude Code's daemon, its running sessions and its way to the browser listen, by the names in its
-            # program (2.1.358): one put in place of theirs would be taken for it by the watch, by background.py, by the
-            # reviewer's own `claude attach` and by another session's steps in the browser
-            rx("^/private/tmp/(cc-(daemon|socks)|claude-mcp-browser-bridge|srt-obs)")]
+            # where Claude Code's daemon, its running sessions and its way to the browser listen, by how the names begin
+            # (2.1.358): a socket put in place of theirs would be taken for it by the watch, by background.py, by the
+            # reviewer's own `claude attach` and by another session's steps in the browser. `claude-<uid>` is scratch
+            rx("^/private/tmp/(ccd?-|claude-[a-z]|srt-obs)")]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
                f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]
@@ -163,6 +163,8 @@ def profile(cfg, role):
              f"(allow file-write-data (literal {q(f'{git}/{LOCK}')}))",
              # a program outside is reached by none of these; a name is still looked up, a child still stopped
              "(deny signal)", "(allow signal (target same-sandbox))",
+             # it asks whether a process lives, and sends nothing: refused, Claude Code takes each session for ended
+             "(allow signal (signal-number 0))",
              "(deny network-outbound (remote unix-socket))",
              "(allow network-outbound", *("  " + s for s in sockets), ")",
              # at every address: a profile names no one host but `localhost`, and that misses names of this one

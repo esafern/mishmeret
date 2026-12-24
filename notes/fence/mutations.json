@@ -21,8 +21,10 @@
 ["f20 the record's gitdir open", "f\"{g}/gitdir\", ", ""],
 ["f21 the record's config.worktree open", ", f\"{g}/config.worktree\")]", ")]"],
 ["f22 the record may be put aside", "                      g, f\"", "                      f\""],
-["f23 the folder of Claude Code's daemon open", "cc-(daemon|socks)", "cc-(socks)"],
-["f24 the folder of its sessions' sockets open", "cc-(daemon|socks)", "cc-(daemon)"],
-["f25 the folder of its way to the browser open", "|claude-mcp-browser-bridge|", "|"],
-["f26 the last of the names in its program open", "|srt-obs)", ")"]
+["f23 the folders of Claude Code's daemon and sessions open", "(ccd?-|", "(ccd-|"],
+["f24 the folders that begin with ccd- open", "(ccd?-|", "(cc-|"],
+["f25 the folder of its way to the browser open", "|claude-[a-z]|", "|"],
+["f26 the last of the names in its program open", "|srt-obs)", ")"],
+["f27 whether a process lives not told", "             \"(allow signal (signal-number 0))\",\n", ""],
+["f28 every signal let through", "(allow signal (signal-number 0))", "(allow signal)"]
 ]

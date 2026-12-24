@@ -242,11 +242,13 @@ def test_words_typed_from_inside_do_not_reach_the_shell_that_started_the_runner(
         p.run(f"rm -f {p.own}/a.ran")
 
 
-@pytest.mark.parametrize("name", ("cc-daemon-", "cc-socks", "claude-mcp-browser-bridge-", "srt-obs-"))
+@pytest.mark.parametrize("name", ("cc-daemon-", "cc-socks", "ccd-ssh.", "claude-host-", "claude-mcp-browser-bridge-",
+                                  "srt-obs-"))
 def test_no_socket_is_put_in_place_of_claude_codes(place, name):
-    """The folders in /private/tmp where Claude Code's daemon, its sessions and its way to the browser listen (#2409, 29;
-    #2435): its socket put aside, one of the role's own bound, the folder put aside, and one made where there was none.
-    Placeholder folders, named as those are and never one of them; each act done with no fence, refused inside."""
+    """The folders in /private/tmp where Claude Code's daemon, its sessions and its way to the browser listen, and three
+    more so named (#2409, 29; #2435; #2439): its socket put aside, one of the role's own bound, the folder put aside,
+    and one made where there was none. Placeholder folders, named as those are and never one of them; each act done with
+    no fence, refused inside."""
     import shutil
     import socket
     p = Project(place)
@@ -269,7 +271,8 @@ def test_no_socket_is_put_in_place_of_claude_codes(place, name):
 
 def test_no_program_outside_is_reached(place):
     """A signal, another program's socket and a Board's page by each address of this machine, each reached with no fence
-    and refused inside; `top`, which can signal any program, is not run there."""
+    and refused inside; `top`, which can signal any program, is not run there. Signal 0 alone passes: Claude Code asks
+    by it whether a session lives (#2439, 32)."""
     import socket
     p = Project(place)
     outside = subprocess.Popen(["sleep", "60"])
@@ -286,7 +289,10 @@ def test_no_program_outside_is_reached(place):
         with open(p.profile, "w", encoding="utf-8") as fh:
             fh.write(fenced)
         ask = f"{sys.executable} -c \"import socket; s = socket.socket(socket.AF_%s); s.connect(%s)\""
-        for name, cmd in (("a signal", f"kill -0 {outside.pid}"), ("launchd", "/bin/launchctl version"),
+        assert p.run(f"kill -0 {outside.pid}", fenced=True).returncode == 0, "whether it lives"
+        for n in (9, 15):
+            assert p.run(f"kill -{n} {outside.pid}", fenced=True).returncode != 0 and outside.poll() is None, n
+        for name, cmd in (("a signal", f"kill -CONT {outside.pid}"), ("launchd", "/bin/launchctl version"),
                           ("top", "/usr/bin/top -l 1 -n 0"),
                           ("a program's socket", "cd ..; " + ask % ("UNIX", "'other.sock'")),
                           *((f"a Board's page at {at}", ask % ("INET6" if ":" in at else "INET", f"('{at}', {port})"))
