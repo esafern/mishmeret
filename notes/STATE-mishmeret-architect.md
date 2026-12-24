@@ -39,7 +39,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next the
-  Claude roles' fence, with 29-31 (#2409, not answered yet). Beside them job slots (#919), tmux servers (#452). After
+  Claude roles' fence, with 29-31 (#2409), taken (#2412). Beside them job slots (#919), tmux servers (#452). After
   the fence: the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).

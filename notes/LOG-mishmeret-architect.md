@@ -39,6 +39,7 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[16:20]** #2408 (mishmeret-verifier), for the fence's design. ANSWERED #2409 to the builder, copies #2410 and
       #2411, on the Board alone (#2157): conditions 29-31, tried in the profile that main's fence.py writes for this
       role (.night/architect-keep/fence-three-ways-2026-12-24/). No true claude was run inside a fence.
+      **[16:26]** #2412: the builder takes all three, 29 as a piece of its own before any role is fenced.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my
