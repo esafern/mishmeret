@@ -5,7 +5,7 @@
   "selection": {
    "mishmeret/background.py": ["tests/test_background.py", "-k", "typed or visit or clears or beside or resumed or view"],
    "mishmeret/config.py": ["tests/test_config.py", "-k", "background_names"],
-   "mishmeret/agents.sh": ["tests/test_background.py", "-k", "next_stops or window or restart_starts"],
+   "mishmeret/agents.sh": ["tests/test_background.py", "-k", "next_stops or window or restart_starts or beside"],
    "mishmeret/agents-morning.sh": ["tests/test_background.py", "-k", "night_run"],
    "mishmeret/agents-lib.sh": ["tests/test_background.py", "tests/test_pi_piece.py", "-k", "night_run"],
    "mishmeret/finish_hook.py": ["tests/test_background.py", "-k", "stop_hook"],

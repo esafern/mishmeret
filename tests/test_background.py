@@ -43,12 +43,11 @@ elif a[:1] == ["stop"]:
     write(r)
 elif a[:1] == ["attach"]:
     note("attach", a[1])
-    if os.path.exists(HOME + "/blank"): time.sleep(30)
     draft = open(HOME + "/draft").read() if os.path.exists(HOME + "/draft") else ""
     tty.setraw(0)
     out = lambda s: (sys.stdout.write(s), sys.stdout.flush())
     out("\x1b[H\u276f \x1b[38;5;231mwords sent before\x1b[39m\r\x1b[2B\u23fa\x1b[3GThe\x1b[7Gsession\x1b[15Gis\x1b[18Gready\x1b[24Gto\x1b[27Gclear.\r\x1b[1B")
-    out("\u276f\u00a0" + draft + "\r\x1b[1B\x1b[38;5;244m" + "\u2500" * 40)
+    if not os.path.exists(HOME + "/blank"): out("\u276f\u00a0" + draft + "\r\x1b[1B\x1b[38;5;244m" + "\u2500" * 40)
     signal.signal(signal.SIGTERM, signal.SIG_IGN if os.path.exists(HOME + "/stubborn") else signal.SIG_DFL)
     while True:
         got = os.read(0, 4096)
