@@ -19,13 +19,12 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer's --install-hand, on the operator's
-   word: the hand's first start, the architect's first door.
-THE BACKGROUND BUILD (V462, V468): its LOWs' round READY TO LAND at 20ad85ad. Owed before a project's key: #181 A
-   (its plan READY ONCE REVISED, #2406; the build is checked against it) and V468's two LOWs.
-#2360 and #180: on main, 1de75f93 and e777e542, reviewed (V467); what is open of #2360 is on the Board alone (#2385).
-   The drill's result as a .md once drill.py writes one (#2395); the .json kept till then. The reviewer's: closing
-   vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
+THE OWN PIN'S MOVE to 902d35f5 (V470): READY TO LAND at bf376b65 (#2422). Owed on the operator's LANDED: hand.out (it
+   gives way, serves again), the live hooks. The hand's first start: seen, nothing found.
+THE BACKGROUND BUILD (V462, V468): on main. Owed before a project's key: #181 A (its plan READY ONCE REVISED, #2406;
+   its build is checked against it and #185 A) and V468's two LOWs.
+#2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
+   drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, #2410, conditions 22-31.
@@ -51,8 +50,9 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
-  night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py; suite3.sh, the suite in three parts),
-  audit/ (V461), bgb/ and bg2/ (V462, V468: trial.py, prompts3.py run real sessions).
+  night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
+  suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
+  bg2/ (V462, V468: trial.py, prompts3.py run real sessions).
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume

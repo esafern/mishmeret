@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V470.** 2026-12-24 - #2421, the operator: our own pin 57c9d36 -> 902d35f5 at bf376b65, READY TO LAND (typed #2422),
+  no finding. own-pin-902d35f5-2026-12-24.md. The suite 657 of 657. The pin moved under a running hand, on a clone: it
+  follows in 16 seconds, no write lost. THE HAND'S FIRST START, live, looked at: nothing found; the architect landed
+  3bdd7ab1 by its door. To see after the landing: launchd's own restart of the hand. The reviewer's word that the
+  plan's usage was reset went to all roles (#2418-#2420, Girsa's #11414). Probes: pin13/.
+
 - **V469.** 2026-12-24 - #2402, #181's plan at ee97d30a: READY ONCE REVISED (#2406, the operator's copy #2407). The
   review: guard-181-plan-2026-12-24.md; its findings on the Board alone (#2157). What the piece leaves open went to the
   architect for the fence (#2408). The revision is read at the build's check, with #2404's two LOWs if they ride there.
