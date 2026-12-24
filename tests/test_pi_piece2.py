@@ -206,6 +206,18 @@ def test_a_session_in_a_roles_own_home_is_found_by_every_reader(proj, capsys):
     assert rg._whose("s-tree", True, ["ex-builder", "ex-verifier"]) == {"ex-builder"}
 
 
+def test_a_project_with_no_state_folder_has_no_homes_and_its_sessions_are_read(proj, monkeypatch):
+    """The demo's project (#123): a transcripts folder and no sessions part. Asking whose home a file is in raised."""
+    claude_transcript(proj, "s1", "ex-builder", *turns("ex-builder", "yes"))
+    path = proj / ".claude" / "mishmeret.json"
+    part = ("tmux_session", "tmux_conf", "transcripts", "agent_files", "launchd_prefix", "state_dir", "night")
+    cfg = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k not in part}
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    ru, rs = load("role_usage"), load("role_sessions")
+    found = ru.transcript("s1", "ex-builder")
+    assert rs.role_of(found) == "ex-builder" and list(ru.role_usage(DAY)) == ["ex-builder"], "homes, with no state folder"
+
+
 def homed(role, sid, *records, runner="projects"):
     """A session file in the home of `role`."""
     tree = "tx" if runner == "projects" else os.path.basename(load("role_usage").pi_dir())
@@ -217,7 +229,7 @@ def homed(role, sid, *records, runner="projects"):
     return fh.name
 
 
-def turns(role, words, spent=7):
+def turns(role, words, spent=7, name=None):
     """A Claude Code session's records: `role` named, two requests ten minutes apart, `words` its last message."""
     at = lambda hm: f"2030-01-02T{hm}:00.000Z"
     said = lambda hm, text: {"type": "assistant", "timestamp": at(hm), "message": {
@@ -225,7 +237,7 @@ def turns(role, words, spent=7):
         "usage": {"input_tokens": spent, "output_tokens": 0}}}
     ended = lambda hm: {"type": "system", "subtype": "turn_duration", "timestamp": at(hm)}
     asked = lambda hm: {"type": "user", "timestamp": at(hm), "message": {"content": "a question"}}
-    return ({"type": "agent-setting", "agentSetting": role}, {"type": "agent-name", "agentName": role},
+    return ({"type": "agent-setting", "agentSetting": role}, {"type": "agent-name", "agentName": name or role},
             asked("12:00"), said("12:01", "yes"), ended("12:01"), asked("12:11"), said("12:12", words), ended("12:12"))
 
 
@@ -254,11 +266,13 @@ def test_a_look_by_id_reads_the_roles_own_home_and_no_other_roles(proj, monkeypa
     assert ru.transcript(SID, PI_ROLE) is None and ask(SID, PI_ROLE) == "not"
 
 
-def test_a_file_in_a_home_is_that_roles_whatever_it_names(proj, capsys):
-    """Condition 33, a: the tokens, the idle waits, --resume's reader and the guard, for both runners."""
+def test_a_file_in_a_home_counts_for_no_other_role(proj, capsys):
+    """Condition 33, a: the tokens, the idle waits and --resume's reader, for both runners; the guard takes both words."""
     ru, rs, rg = load("role_usage"), load("role_sessions"), load("role_guard")
-    homed("ex-builder", "s-other", *turns("ex-verifier", READY))
-    homed("ex-builder", "s-two", *turns("ex-builder-2", READY, spent=5))
+    true = homed("ex-builder", "s-true", *turns("ex-builder", READY))
+    os.utime(true, (LATER - 60, LATER - 60))
+    homed("ex-builder", "s-other", *turns("ex-verifier", READY, spent=100))     # written last, and not resumed
+    homed("ex-builder", "s-two", *turns("ex-builder", READY, spent=5, name="ex-builder-2"))
     homed(PI_ROLE, "0_s-pi", {"type": "session_info", "id": "n", "name": "ex-verifier"},
           {"type": "message", "id": "a", "parentId": "n", "timestamp": "2030-01-02T12:00:00.000Z",
            "message": {"role": "user", "content": "q"}},
@@ -266,11 +280,12 @@ def test_a_file_in_a_home_is_that_roles_whatever_it_names(proj, capsys):
               "role": "assistant", "stopReason": "stop", "content": [], "usage": {"input": 3}}},
           {"type": "message", "id": "c", "parentId": "b", "timestamp": "2030-01-02T12:11:00.000Z",
            "message": {"role": "user", "content": "q"}}, runner="sessions")
-    assert {r: v["main"]["inp"] for r, v in ru.role_usage(DAY).items()} == {"ex-builder": 14, "ex-builder-2": 10, PI_ROLE: 3}
-    assert ru.request_waits() == {"ex-builder": [600], PI_ROLE: [600]}
+    spent = {r: v["main"]["inp"] for r, v in ru.role_usage(DAY).items()}
+    assert spent == {"ex-builder": 14, "ex-builder-2": 10, "(no role)": 203}
+    assert ru.request_waits() == {"ex-builder": [600]}
     rs._claude_rows = lambda *more, **kw: []
     rs.main(["ex-builder", "ex-verifier"])
-    assert [ln.split("\t")[1] for ln in capsys.readouterr().out.splitlines()] == ["s-other", "none"]
+    assert [ln.split("\t")[1] for ln in capsys.readouterr().out.splitlines()] == ["s-true", "none"]
     names = ["ex-builder", "ex-verifier"]
     assert rg._whose("s-other", True, names) == set(names), "the guard: the home's role, and the one that the file names"
     claude_transcript(proj, "s-far", "ex-verifier", *turns("ex-verifier", "yes"))
@@ -279,14 +294,18 @@ def test_a_file_in_a_home_is_that_roles_whatever_it_names(proj, capsys):
 
 
 def test_nothing_that_a_role_puts_in_its_home_stops_a_reader(proj, capsys):
-    """mishmeret-verifier's MEDIUM 1 on 16b1838b: a link that leads nowhere, a folder, a pipe (it hung each reader), bytes
-    that are no UTF-8 and records of another shape, each named as a session is."""
+    """mishmeret-verifier's MEDIUM 1 on 16b1838b and the architect's condition 34: a link that leads nowhere, a folder, a
+    pipe (it hung each reader), a file with no right to read, in a Claude Code home and in a pi one; bytes that are no
+    UTF-8 and records of another shape; each named as a session is."""
     ru, rs, bs = load("role_usage"), load("role_sessions"), load("board_server")
     good = homed("ex-builder", "s-good", *turns("ex-builder", "yes"))
     at = lambda name: os.path.join(os.path.dirname(good), name + ".jsonl")
-    os.symlink("nowhere", at("s-link"))
-    os.mkdir(at("s-dir"))
-    os.mkfifo(at("s-pipe"))
+    for shut in (homed("ex-builder", "s-shut"), homed(PI_ROLE, "0_s-shut", runner="sessions")):
+        os.symlink("nowhere", shut.replace("s-shut", "s-link"))
+        os.mkdir(shut.replace("s-shut", "s-dir"))
+        os.mkfifo(shut.replace("s-shut", "s-pipe"))
+        os.chmod(shut, 0)
+        os.utime(shut, (LATER + 180, LATER + 180))
     with open(at("s-bytes"), "wb") as fh:
         fh.write(b'\xff\xfe"agent-setting"\n')
     os.utime(at("s-bytes"), (LATER + 120, LATER + 120))
@@ -298,6 +317,7 @@ def test_nothing_that_a_role_puts_in_its_home_stops_a_reader(proj, capsys):
     assert ru.role_usage(DAY)["ex-builder"]["main"]["inp"] == 14 and ru.request_waits() == {"ex-builder": [600]}
     assert ru.turn_ended("s-odd", "ex-builder") is False and ru.last_work_end("s-odd", "ex-builder") is None
     assert bs.last_prompt("s-odd", "ex-builder") is None and odd in capsys.readouterr().err
+    assert ru.last_work_end("s-shut", "ex-builder") is None and ru.session_facts("s-shut", PI_ROLE) == {}
     rs._claude_rows = lambda *more, **kw: []
     os.utime(good, (LATER + 60, LATER + 60))
     rs.main(["ex-builder"])

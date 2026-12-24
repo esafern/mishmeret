@@ -48,15 +48,28 @@ def transcript(session_id, role=None, any_tree=False):
 
 
 @functools.lru_cache       # main_clone asks git, 10 ms, and the page looks for a transcript many times
-def _homes(state_dir, root):
+def _homes_at(state_dir, root):
     return os.path.join(config.expand(state_dir, config.main_clone(root)), "homes")
 
 
+def _homes():
+    """The folder of the roles' homes, or None in a project with no sessions part (#123)."""
+    cfg = config.load()
+    return _homes_at(cfg["state_dir"], config.root()) if "state_dir" in cfg else None
+
+
 def home_role(path):
-    """The role in whose own home `path` is, or None. A HOME IS ITS ROLE'S TO WRITE, and no other's: a session file
-    there is that role's, whatever role it names (the architect's condition 33)."""
-    homes = _homes(config.load()["state_dir"], config.root()) + os.sep
-    return path[len(homes):].split(os.sep)[0] if path.startswith(homes) else None
+    """The role in whose own home `path` is, or None."""
+    homes = _homes()
+    return path[len(homes) + 1:].split(os.sep)[0] if homes and path.startswith(homes + os.sep) else None
+
+
+def whose(path, named):
+    """`named`, the role or ROLE-<n> that a session file names, or None where the file lies in another role's home. A
+    HOME IS ITS ROLE'S TO WRITE, so a file there counts for no other (the architect's condition 33)."""
+    import role_sessions
+    home = home_role(path)
+    return named if home is None or named == role_sessions.address(home, named) else None
 
 
 def _plain(path):
@@ -74,9 +87,8 @@ def _files(runner_folder, theirs, tree, name, role):
     """One runner's session files by the pattern `name`, of sessions started in `tree`: `theirs`, the reviewer's folder,
     first, then the homes of the roles that have one (fence.py; condition 26) - each role's for EVERY, else `role`'s."""
     import board
-    mine = "*" if role is EVERY else glob.escape(board.address_role(role) or "")
-    homes = glob.escape(_homes(config.load()["state_dir"], config.root()))
-    folders = [glob.escape(theirs)] + ([os.path.join(homes, mine, runner_folder)] if mine else [])
+    mine, homes = "*" if role is EVERY else glob.escape(board.address_role(role) or ""), _homes()
+    folders = [glob.escape(theirs)] + ([os.path.join(glob.escape(homes), mine, runner_folder)] if mine and homes else [])
     return [p for f in folders for p in glob.glob(os.path.join(f, tree, name))]
 
 
@@ -448,7 +460,7 @@ def request_waits():
     reqs, ends, fin = {}, {}, finishes()
     for path, reader in [(p, _claude_requests) for p in claude_files()] + [(p, _pi_requests) for p in pi_files()]:
         role, ts, es = reader(path, fin)
-        role = home_role(path) or role
+        role = whose(path, role)
         if role and (ts or es):
             reqs.setdefault(role, []).extend(ts)
             ends.setdefault(role, []).extend(es)
@@ -623,10 +635,9 @@ def _parsed(path, reader=None):
     st = os.stat(path)
     key = (st.st_size, st.st_mtime)
     if path not in _CACHE or _CACHE[path][0] != key:
-        read, mine = (reader or _parse)(path), home_role(path)
-        if mine:
-            import role_sessions
-            read = _Read(role_sessions.address(mine, read[0]), read[1], read.timeline)
+        read = (reader or _parse)(path)
+        if isinstance(read, _Read):                 # a session file's; the Board's events are kept here too
+            read = _Read(whose(path, read[0]), read[1], read.timeline)
         _CACHE[path] = (key, read)
     return _CACHE[path][1]
 

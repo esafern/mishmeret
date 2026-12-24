@@ -27,13 +27,15 @@ this step with mishmeret-verifier's MEDIUM 1):
 - A LOOK BY ID NAMES THE ROLE, and reads the reviewer's folder, then that role's home and no other's: a file there can
   bear another session's id. Without a role, the reviewer's folder alone. A pi session's id is not found among the
   Claude Code files of another role's home, so its presence is asked.
-- WHOSE A FILE IS, in a home, is the home's role, or its second session's by the name ROLE-<n>, whatever it says
-  (home_role): the tokens, the idle waits, --resume's reader. One that names no role is not resumed, as before.
+- A FILE IN A HOME COUNTS only when it names the home's role, or its second session ROLE-<n>; any other is nobody's
+  (whose): the tokens, where it shows as "(no role)", the idle waits, --resume's reader.
 - THE GUARD takes both words, the home's and the file's, and every file, links too: what it does not count, it lets
   through.
-- ONLY A PLAIN FILE IS READ (_plain): a link, a folder or a pipe stopped or hung the readers. A file that a reader fails
-  on is said on stderr and passed over (or_else), in the reviewer's folder too: one file stops no other role's figures,
-  and not the watch.
+- A FILE THAT CANNOT BE READ STOPS NO READER (condition 34): only a plain file is opened (_plain), since a link, a
+  folder or a pipe stopped or hung the readers; and one that a reader fails on, with no right to read it or a record of another
+  shape, is said on stderr and passed over (or_else), in the reviewer's folder too. A file changed between the look
+  and the read is left open.
+- A PROJECT WITH NO SESSIONS PART (the demo's) has no homes, and its sessions are read as before.
 
 GONE WITH IT: request_waits' unused argument, and MM_PROJECTS, which only transcript_of read.
 

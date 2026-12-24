@@ -41,9 +41,9 @@ HEAD_LINES = 200        # the agent-setting record is among a transcript's first
 
 
 def _head(path):
-    """named(path), the role of a file in a role's own home that role, whatever it names (role_usage.home_role)."""
+    """named(path), with no role where the file lies in another role's home (role_usage.whose)."""
     role, name = named(path)
-    return role and (role_usage.home_role(path) or role), name
+    return role_usage.whose(path, role), name
 
 
 def named(path):

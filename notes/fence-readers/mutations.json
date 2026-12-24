@@ -1,5 +1,5 @@
 [
- ["r1 no role's home looked in", " + ([os.path.join(homes, mine, runner_folder)] if mine else [])", ""],
+ ["r1 no role's home looked in", " + ([os.path.join(glob.escape(homes), mine, runner_folder)] if mine and homes else [])", ""],
  ["r2 the reviewer's folder not looked in", "    folders = [glob.escape(theirs)] + ([", "    folders = [] + (["],
  ["r3 another tree's session taken for the project's", "\"*\" if any_tree else glob.escape(tree)", "\"*\""],
  ["r4 only the project's tree looked in", "\"*\" if any_tree else glob.escape(tree)", "glob.escape(tree)"],
@@ -11,9 +11,9 @@
  ["r10 the homes before the reviewer's folder", "    return [p for f in folders for p in", "    return [p for f in folders[::-1] for p in", null, "the reviewer's folder first"],
  ["r11 a look by id reads every role's home", "}.jsonl\", any_tree, role)", "}.jsonl\", any_tree)"],
  ["r12 a session's name read as a pattern", "glob.escape(board.address_role(role) or \"\")", "(board.address_role(role) or role or \"\")"],
- ["r13 the tokens go to the role that a home's file names", "        if mine:\n            import role_sessions", "        if False:\n            import role_sessions"],
- ["r14 the waits go to the role that a home's file names", "        role = home_role(path) or role\n", ""],
- ["r15 a resume takes the role that a home's file names", "    return role and (role_usage.home_role(path) or role), name", "    return role, name", "mishmeret/role_sessions.py"],
+ ["r13 the tokens go to the role that a home's file names", "            read = _Read(whose(path, read[0]), read[1], read.timeline)", "            pass"],
+ ["r14 the waits go to the role that a home's file names", "        role = whose(path, role)\n", ""],
+ ["r15 a resume takes the role that a home's file names", "    return role_usage.whose(path, role), name", "    return role, name", "mishmeret/role_sessions.py"],
  ["r16 the guard asks the home alone", "for r in (role_usage.home_role(p), role_sessions.named(p)[0]))", "for r in (role_usage.home_role(p) or role_sessions.named(p)[0],))", "mishmeret/role_guard.py"],
  ["r17 the guard asks the file alone", "for r in (role_usage.home_role(p), role_sessions.named(p)[0]))", "for r in (role_sessions.named(p)[0],))", "mishmeret/role_guard.py"],
  ["r18 the guard passes over a link", "any_tree=True, plain=False)", "any_tree=True)", "mishmeret/role_guard.py"],
@@ -24,5 +24,9 @@
  ["r23 a time with no offset stops the waits", "    return t if t.tzinfo else None", "    return t"],
  ["r24 the page asks without the role", "role_usage.turn_ended(row.get(\"sessionId\"), row[\"name\"])", "role_usage.turn_ended(row.get(\"sessionId\"))", "mishmeret/board_server.py"],
  ["r25 the night run asks without the role", "  local f; f=$(transcript_of \"$1\" \"$2\")", "  local f; f=$(transcript_of \"$1\")", "mishmeret/agents-lib.sh"],
- ["r26 a second session's role asked without its name", "    path = role_usage.transcript(session, name)", "    path = role_usage.transcript(session)", "mishmeret/board.py"]
+ ["r26 a second session's role asked without its name", "    path = role_usage.transcript(session, name)", "    path = role_usage.transcript(session)", "mishmeret/board.py"],
+ ["r27 a role's second session is nobody's", "    return named if home is None or named == role_sessions.address(home, named) else None", "    return named if home is None or named == home else None"],
+ ["r28 pi's link, folder or pipe is read", "glob.escape(tree), name, role) if _plain(p)]", "glob.escape(tree), name, role)]"],
+ ["r29 a file with no right to read stops the readers", "            except Exception as e:  # noqa: BLE001 (a file can hold anything)", "            except (AttributeError, TypeError, ValueError) as e:"],
+ ["r30 a project with no state folder", "    return _homes_at(cfg[\"state_dir\"], config.root()) if \"state_dir\" in cfg else None", "    return _homes_at(cfg[\"state_dir\"], config.root())"]
 ]

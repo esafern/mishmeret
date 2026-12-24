@@ -452,7 +452,7 @@
  },
  "notes/fence/mutations-readers.json": {
   "u1 pi's sessions read from the reviewer's folder alone": {
-   "old": " + ([os.path.join(homes, mine, runner_folder)] if mine else [])",
+   "old": " + ([os.path.join(glob.escape(homes), mine, runner_folder)] if mine and homes else [])",
    "new": ""
   }
  },

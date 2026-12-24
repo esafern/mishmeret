@@ -449,6 +449,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * OLDER ROWS WENT STALE with the lines they name, eleven in all, found by test_every_stored_row before each commit.
     * NOT YET #2481, and the architect's 33 (#2471): a home's file could speak for another role. My own question to the
       verifier had named it; the build should have answered it. 33's cure taken, and the verifier's plain files.
+    * TWO RED AT 0bea7f99, the demo's: its project has no state folder, and whose home a file is in was asked there.
+    * 33 (a) CHANGED AND 34 ADDED (#2488) after that commit: a file of another name is nobody's, no more the home's.
     * A STAR FOR "every role" would have been a session's name too: the test asked with "*" and found it; now EVERY.
 - M105 (Board #176 A), 2026-12-24, LANDED 2fa55435..3b3092b7: mutate.py shipped, PLAN-MUTATE-SHIPPED.md; READY TO LAND
   #2458 and #2462; told #2464.
