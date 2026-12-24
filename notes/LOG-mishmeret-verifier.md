@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V456.** 2026-12-24 - #2309/#2329, the builder: M96, board.py show/held/wait (five things), at bbe5ceee (rebased on
+  the fence landing b938e8a3; patch-id 525d87a5638a = a0b9cd5d, code unchanged), READY TO LAND (typed #2330, copy
+  #2331), no finding. board-reads-2026-12-24.md; c30/m96_check.sh. Tests 9 passed (6.6s, sleep stubbed, no hang);
+  mutations.json 18 rows each RED, baseline first. Case large (3,158 wait-loops, 851k tokens; I write them myself).
+  R5: told() one printer for inbox+show. R64 item 5 (core.md one line naming the three) is the operator's, NOT in this
+  build - carried owed until it lands (told the operator #2331, asked the builder #2330). (#2309 was marked done by a
+  slip earlier; this is the real check.)
+
 - **V455.** 2026-12-24 - #2320, the operator: mutate.py copies a link as a link (#2319) at 94dc196b, READY TO LAND
   (typed #2325, copy #2326), one non-blocking NOTE. mutate-symlink-2026-12-24.md; c30/sc_check.sh. The two test files 9
   passed; self-check.json 26 rows each RED, the two new at "the text behind a link was copied" (symlinks=True->False)
