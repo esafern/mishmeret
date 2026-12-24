@@ -509,6 +509,81 @@ def test_the_night_run_types_over_no_words_and_goes_on_when_they_are_gone(p, sen
         assert typed == [] and "1 left open for you" in said, (typed, said)
 
 
+def test_a_role_left_open_is_taken_off_the_nights_count_once(p):
+    """mishmeret-verifier's LOW 2 (#2404): at the plan's limit a role left open for its words, which is off the count, was
+    taken off it again, and the run ended while another role was at work."""
+    tx = p.tmp / "projects" / "x"
+    tx.mkdir(parents=True)
+    said = {"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}}
+    for sid in ("aaaa0001-s", "bbbb0002-s"):
+        (tx / (sid + ".jsonl")).write_text(json.dumps(said) + "\n", encoding="utf-8")
+        os.utime(tx / (sid + ".jsonl"), (time.time() - 3600,) * 2)
+    p.sessions(bg(), bg("ex-verifier", "bbbb0002", status="busy"))
+    (p.tmp / "draft").write_text("half a line", encoding="utf-8")
+    (p.tmp / "board").mkdir(exist_ok=True)
+    (p.tmp / "full.json").write_text(json.dumps({"seven_day": {"used_percentage": 100, "resets_at": time.time() + 9000}}))
+    # the window fills after the first pass; ex-verifier ends after the third
+    p.stub("sleep", f"#!/bin/sh\necho x >> '{p.tmp}/slept'\n[ ! -e '{p.tmp}/full.json' ] || mv '{p.tmp}/full.json' "
+           f"'{p.tmp}/board/usage.json'\n[ $(wc -l < '{p.tmp}/slept') -lt 3 ] || echo '[]' > '{p.tmp}/sessions.json'\n")
+    p.stub("ioreg", "#!/bin/sh\necho '  \"HIDIdleTime\" = 9000000000000'\n")
+    p.stub("caffeinate", "#!/bin/sh\nexit 0\n")
+    p.run("--night", script="agents-morning.sh")
+    log = "".join(f.read_text(encoding="utf-8") for f in p.state.rglob("log.txt"))
+    assert "not finished - limit" in log and p.text("slept").count("x") == 3, (p.text("slept"), log)
+
+
+def test_a_draft_that_begins_with_a_blank_line_is_words(p):
+    """mishmeret-verifier's LOW 1 (#2404): a blank line and then words, drawn under the prompt's own line and above the rule
+    (measured), were read as an empty prompt, in the background and in a pane, and sent with the line typed after them."""
+    p.sessions(bg())
+    (p.tmp / "draft").write_text("\r\x1b[2C\x1b[1Bmy\x1b[6Ghalf", encoding="utf-8")
+    assert p.run("type", "ex-builder", "line", script="background.py").returncode == 3 and p.calls("typed") == []
+    assert "myhalf" in p.run("screen", "ex-builder", script="background.py").stdout
+    text = open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read()
+    reader = text[text.index("in_prompt() {"):text.index("\nCLOSE_IT=")]
+    rule = "\u2500" * 9
+    for shown, stands in ((f"\u276f\u00a0\n  my half\n{rule}\n  medium", "my half"), (f"\u276f\u00a0\n{rule}\n  medium", ""),
+                          (f"\u276f\u00a0one\n{rule}\n", "one"), (f"\u276f sent\n{rule}\n", "?"),
+                          (f"\u276f\u00a0\x1b[2mTry this\x1b[22m\n{rule}\n", "")):
+        out = subprocess.run(["bash", "-c", 'pane=x; term_capture() { printf %s "$SHOWN"; }\n' + reader + "\nin_prompt"],
+                             env=dict(os.environ, SHOWN=shown), capture_output=True, text=True, timeout=30)
+        assert out.stdout.strip() == stands, (shown, out)
+
+
+def test_the_guard_asks_the_list_in_time(p, monkeypatch):
+    """mishmeret-verifier's LOW 3 (#2406): a `claude` that hangs is a list not read, said inside the hook's own time."""
+    import role_sessions
+    p.stub("claude", "#!/bin/sh\nexec sleep 30\n")
+    monkeypatch.setenv("PATH", f"{p.bin}{os.pathsep}{os.environ['PATH']}")
+    began = time.monotonic()
+    with pytest.raises(role_sessions.Unreadable, match="TimeoutExpired"):
+        role_sessions._claude_rows("--all", timeout=1)
+    assert time.monotonic() - began < 8
+
+
+def test_no_roles_session_stops_or_types_into_anothers(p):
+    """Board #181 A: background.py refuses by itself, whatever script called it, each step on another role's session; the
+    scripts that would act on one say so and do nothing. A role's own finish, a start, and a run from no role's go on."""
+    p.sessions(bg(), bg("ex-verifier", "bbbb0002"))
+    step = lambda *a, me="ex-verifier", **env: p.run(*a, script="background.py", CLAUDE_CODE_AGENT=me, **env)
+    for args in (("stop", "ex-builder"), ("type", "ex-builder", "x"), ("screen", "ex-builder"), ("view", "ex-builder"),
+                 ("resume", "ex-architect", "s1", "go on")):
+        out = step(*args)
+        assert out.returncode == 4 and "ex-verifier's session" in out.stderr and p.calls() == [], (args, out)
+    assert step("running", "ex-builder").returncode == 0
+    assert step("start", "ex-architect").returncode == 0 and p.calls("bg")
+    assert step("stop", "ex-verifier").returncode == 0 and p.calls("stop") == [["bbbb0002"]]
+    (p.tmp / "calls").unlink()
+    p.sessions(bg(), bg("ex-verifier", "bbbb0002"))
+    for args, script in ((["--restart"], "agents.sh"), (["--resume"], "agents.sh"), (["--watch"], "agents.sh"),
+                         (["--next", "ex-builder", "bg.ex-builder"], "agents.sh"), (["--night"], "agents-morning.sh"),
+                         ([], "agents-morning.sh")):
+        out = p.run(*args, script=script, CLAUDE_CODE_AGENT="ex-verifier")
+        assert out.returncode == 1 and "this is ex-verifier's session, and ex-" in out.stderr, (args, out)
+        assert p.calls() == [] and "words" not in out.stderr + p.log + p.text("shown"), (args, p.calls())
+    assert "this is" not in p.run("--next", "ex-verifier", "bg.ex-verifier", CLAUDE_CODE_AGENT="ex-verifier").stderr
+
+
 def test_the_morning_run_says_sent_only_when_it_was_typed(p):
     """LOW 5 of #2362: a role whose prompt holds words is not told to finish, and the morning says so."""
     p.sessions(bg(), bg("ex-verifier", "bbbb0002"))

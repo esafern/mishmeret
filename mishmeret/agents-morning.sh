@@ -308,6 +308,7 @@ fi
 
 if [ "${1:-}" = "--night" ]; then
   need_command "$FINISH_EXIT" finish_exit_command
+  [ -n "$DRY" ] || only_its_own || exit 1
   # A RUN HELD BY --skip OR --skip-tonight ends before it looks at anything; one already going, at its next look
   RUN_DATE=$(date +%F)
   if f=$(skip_file "$RUN_DATE"); then
@@ -333,7 +334,8 @@ if [ "${1:-}" = "--night" ]; then
     say "$r: its extension did not take the $1 ($a) - looked at again next pass"; return 1
   }
   ask_in() {    # pane text -> typed, or sent to a pi role; 1 when a pi role's extension did not take it, or a background
-                # role's prompt holds words or was not found: said once, left open for you, and tried again next pass
+                # role's prompt holds words or was not found: said once, left open for you; its finish command is tried
+                # again next pass, the ask to report back is not
     if is_pi "$r"; then
       if [ -n "$DRY" ]; then say "(dry run) would send $2 to $r's extension"; return 0; fi
       pi_said command "$2"
@@ -510,7 +512,8 @@ if [ "${1:-}" = "--night" ]; then
       { [ "$st" = "idle" ] && [ "$q" -ge "$ROLE_IDLE" ]; } || continue
       if [ -z "$pane" ]; then
         [ -e "$NIGHT/$r.nopane" ] || { notify "$r: its tmux pane was not found - not finished"; touch "$NIGHT/$r.nopane"; }
-        pending=$((pending - 1)); continue      # nothing more this run can do for it
+        # nothing more this run can do for it; one left open is off the count already (#2404, LOW 2)
+        [ -e "$NIGHT/$r.left" ] || pending=$((pending - 1)); continue
       fi
       # A PANE HOLDING ONLY A /clear HAS NOTHING TO LAND (2026-11-04, the architect's finding: a pane cleared by hand and
       # left open was sent a whole /land, "its context could not be read"): no assistant turn in its transcript - /exit,
@@ -526,7 +529,7 @@ if [ "${1:-}" = "--night" ]; then
       lim=$("$PY" "$HERE/board.py" at-limit 2>/dev/null)
       if [ -n "$lim" ]; then
         [ -e "$NIGHT/$r.limit" ] || { notify "$r: not finished - limit, $lim; the next night run tries again"; touch "$NIGHT/$r.limit"; }
-        pending=$((pending - 1)); continue
+        [ -e "$NIGHT/$r.left" ] || pending=$((pending - 1)); continue
       fi
       # WAITING FOR ANOTHER ROLE'S WORK (the comment at the top): that role still running, and not kept, left open or
       # closed by this run - so work may still come; tonight 2026-10-11 the builder's HANDOFF reached the verifier 37 s
@@ -610,6 +613,7 @@ wait_all_idle() {   # $1 = seconds every running role must stay idle in a row; $
   echo
 }
 
+only_its_own || exit 1
 echo "Step 1 - waiting until all the roles are idle."
 wait_all_idle 30 start
 echo

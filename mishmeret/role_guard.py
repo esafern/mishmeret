@@ -119,8 +119,8 @@ REDIR_AT = re.compile(r"(?<![^\s;&|(])" + REDIR)
 # mishmeret-architect's #1294 condition 3: `"builtin" cd`, `"source" push.sh`, `\source push.sh` had been let through).
 # A test holds it to WRAP_NAMES and SCRIPT's heads
 SHELLS = ("bash", "sh", "zsh", "dash", "ksh")
-NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", *SHELLS, "eval", "trap", "env",
-         "time", "command", "builtin", "exec", "nice", "sudo", "xargs",    # land.py and board.py: _calls reads them
+NAMES = ("git", "tmux", "wezterm", "claude", "pi", "pkill", "killall", "taskkill", "cp", "cd",
+         *SHELLS, "eval", "trap", "env", "time", "command", "builtin", "exec", "nice", "sudo", "xargs",    # land.py and board.py: _calls reads them
          "doas", "nohup", "setsid", "stdbuf", "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic",
          "watch", "timeout", "gtimeout", "chrt", "flock", "script", "source", ".")
 # MISHMERET'S OWN RUNNERS (mishmeret-verifier's #907; mishmeret-architect's #913 conditions 1-2;
@@ -193,7 +193,7 @@ PREFIX = r"(?:(?:" + SET + "|" + _EMPTY + "|" + WRAP + "|" + REDIR + r")\s+)*"
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
 # (_wrapped, through shell_c), a role variable set (_sets), and board.py's and land.py's calls (_calls).
 PREFIX_READERS = ("GIT", "DASHED", "CP", "HANDOVER_PROG", "INTERPRETER", "READS_UNDER", "CLAUDE_MCP", "RUNS",
-                  "TMUX_KILL", "PKILL", "WEZ_KILL", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL",
+                  "TMUX_KILL", "PKILL", "WEZ_KILL", "CLAUDE", "SCRIPT", "SCRIPT_AT", "SOURCE", "STDIN_SHELL", "PIPED_TO_SHELL",
                   "PREFIX_AT")
 # THE PATTERNS ON A COMMAND'S START THAT DO NOT READ PREFIX, each with its reason (notes/PLAN-SCRIPT-BEHIND-WRAPPER.md
 # item 2; #938 condition 2): the test that holds PREFIX_READERS fails on a pattern built on a boundary in neither
@@ -3376,12 +3376,13 @@ def _own_tmux_folder(word, command, masked, at, cwd):
     place = lambda w, i: os.path.realpath(os.path.join(_dir_before(command, masked, i, cwd), _expand(w, command[:i])))
     said = re.sub(r"\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})", lambda v: v.group(0) if re.search(
         r"(?<![\w$])(?<!\$\{)%s\b" % (v.group(1) or v.group(2)), command[:at]) else "", _expand(_word(word), command[:at]))
-    if re.search(r"[$`]", said):
-        return True
-    folder = place(said, at)
+    unread = bool(re.search(r"[$`]", said))     # mktemp's: there, till a removal or a move names it in the same words
+    if unread:
+        place = lambda w, i: re.sub(r"\$\{(\w+)\}", r"$\1", _word(w))
+    folder = place(word if unread else said, at)
     if not said or _live_tmux(os.path.join(folder, f"tmux-{getattr(os, 'getuid', int)()}", "default")):
         return False
-    there, up = os.path.isdir(folder), [folder]
+    there, up = unread or os.path.isdir(folder), [folder]
     while up[-1] != os.path.dirname(up[-1]):
         up.append(os.path.dirname(up[-1]))
     for start, words in _statements(command, masked):
@@ -3390,7 +3391,9 @@ def _own_tmux_folder(word, command, masked, at, cwd):
         paths = [place(w, start) for w in words[1:] if not w.startswith("-")]
         if start >= at:
             continue
-        if verb == "mkdir":
+        if unread and words and re.match(re.escape(words[0].split("=")[0]) + r"(?!\w)", folder[1:]) and "=" in words[0]:
+            there = True                        # its variable given another folder
+        elif verb == "mkdir":
             there = there or any((p + os.sep).startswith(folder + os.sep) for p in paths)
         elif verb in ("rmdir", "mv") or verb == "rm" and any(re.match(r"-\w*[rR]|--recursive", w) for w in words):
             gone = paths[:-1] if verb == "mv" else paths            # one of them the folder, or a folder it is in
@@ -3594,6 +3597,135 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                     return f"{why} (in the script {path})"
     for m in shell_c(command, masked):
         why = tmux_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), read, own_env, depth, own_wez)
+        if why:
+            return why
+    return None
+
+
+# ANOTHER ROLE'S SESSION IS ITS OWN, IN THE BACKGROUND TOO (the reviewer, Board #181 A: "The guard refuses all of it: stop,
+# rm, attach and background.py on another role's session"; notes/PLAN-181.md). Refused for every role, the operator too:
+# claude's verbs that end a background session, start it again or open it to typing; a stopped session given words by
+# `--resume`; background.py's steps, which background.py refuses by itself as well, since a script hides its text. A
+# TARGET THAT CANNOT BE READ IS REFUSED ON EVERY DAY ALIKE (mishmeret-verifier's #2406): asked only while a role had such
+# a session, one command would pass or not by what an old row of the list happened to say.
+# NOR IS A SESSION STARTED UNDER ANOTHER ROLE'S NAME (the reviewer, Board #185 A): the guard and git's hooks take a
+# session's role from it. claude's --agent, pi's --role, and background.py's start, which agents.sh runs for the watch
+# and the reviewer: there the role is a variable, so a script's is let through.
+CLAUDE = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M)
+SESSION_VERBS = ("stop", "kill", "rm", "attach", "respawn")
+BACKGROUND_STEPS = ("stop", "type", "screen", "view", "resume", "start")
+RESUMES = re.compile(r"-p*(?:(c)|r(\S*))|--(?:(continue)|resume(?:=(.*))?)", re.S)
+LIST_TIME = 5       # seconds for the list of sessions: the hook itself has 15, and a refusal is said inside it
+
+
+def _resumed(words):
+    """The session `claude WORDS` goes on with, by id or name; "" for the folder's last one (-c); None for none."""
+    for i, w in enumerate(words):
+        m = RESUMES.fullmatch(w)
+        if w == "--":
+            break
+        if m:
+            given = m.group(2) or m.group(4) or next((x for x in words[i + 1:i + 2] if not x.startswith("-")), None)
+            return "" if m.group(1) or m.group(3) else given
+    return None
+
+
+def _started_as(words, flag):
+    """Each name that `claude WORDS` or `pi WORDS` gives its session's role with `flag`."""
+    words = words[:words.index("--")] if "--" in words else words
+    return [w[len(flag) + 1:] for w in words if w.startswith(flag + "=")] + [
+        b for a, b in zip(words, words[1:]) if a == flag]
+
+
+def _role_named(name, names):
+    """The role of `names` that a session called `name` is of: its own name, or a second session's (ROLE-2); or None."""
+    import role_sessions
+    return next((r for r in names if name == role_sessions.address(r, name)), None)
+
+
+def _whose(target, resumed, names):
+    """The roles whose sessions `target` can reach: a background session's id or session id by its start, or a part of
+    its name, as Claude Code reads one (None: all of them); for one `resumed`, by its transcript too, since a session
+    that ended in a pane is in no list."""
+    import role_sessions
+    import role_usage
+    out = set()
+    for r in role_sessions._claude_rows("--all", timeout=LIST_TIME):
+        name = str(r.get("name") or "")
+        if r.get("kind") == "background" and (target is None or target.casefold() in name.casefold() or any(
+                str(r.get(k) or "").startswith(target) for k in ("id", "sessionId"))):
+            out.add(_role_named(name, names))
+    if resumed:
+        out.add(_role_named(target, names))
+        folder = role_usage.project_dir()       # one of Claude Code's folders, a project's each: the id is in any
+        found = glob.glob(os.path.join(os.path.dirname(folder), "*", glob.escape(target) + ".jsonl")) if folder else ()
+        out.update(_role_named(role_sessions.role_of(p) or "", names) for p in found)
+    return out - {None}
+
+
+@_twice
+def session_refusal(command, cwd, role=None, read=_read, depth=0):
+    """None, or the reason to refuse `role` the command: it stops, or types into, another role's background session, or
+    starts one under another role's name (the comment above)."""
+    masked, acts = mask(command), []            # (what it runs, its target or None for all, a resume, claude's own)
+    starts = ("claude --agent", "pi --role", "background.py start")
+    for m in _found(CLAUDE, command, masked):
+        a = re.compile(r"\S*").match(command, m.start(3)).end()     # past the quote `"claude"` ends with
+        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]
+        if m.group(2) == "pi":
+            acts += [("pi --role", name, False, True) for name in _started_as(words, "--role")]
+            continue
+        acts += [("claude --agent", name, False, True) for name in _started_as(words, "--agent")]
+        if words[:1] and words[0] in SESSION_VERBS:
+            if {"-h", "--help"} & set(words):
+                continue
+            first = next((w for w in words[1:] if not w.startswith("-")), None)
+            if first is not None or "--all" in words:
+                acts.append((f"claude {words[0]}", None if "--all" in words else first, False, True))
+        elif _resumed(words) is not None:
+            acts.append(("claude --resume", _resumed(words), True, True))
+    acts += [(f"background.py {verb}", rest[0], False, False) for _, verb, rest in _calls(command, masked, "background.py")
+             if verb in BACKGROUND_STEPS and rest]
+    others, unread = _other_projects() if acts else ({}, False)
+    names = ROLE_NAMES | set(others)
+    for what, target, resumed, claudes in acts:
+        if target is not None and (not target or re.search(r"[$`{*?\[]", target)):
+            if not claudes and depth:           # background.py asks for itself, whatever its text said
+                continue
+            if what in starts:
+                return (f"refused by the role guard [session-unread]: the role `{what}` gives its session cannot be "
+                        "read here, and it can be another role's - name it outright")
+            return (f"refused by the role guard [session-unread]: which session `{what}` reaches cannot be read here, and it "
+                    "can be another role's - name it outright, by its id (`claude agents --json --all` lists them)")
+        import role_sessions
+        try:
+            if unread:
+                raise role_sessions.Unreadable("a project in the config's `projects` could not be read, nor its roles")
+            whose = (_whose(target, resumed, names) if claudes and what not in starts else
+                     {_role_named(target, names)} - {None})
+        except role_sessions.Unreadable as e:
+            return (f"refused by the role guard [session-unread]: whose session `{what}` reaches is not known ({e}) - run it "
+                    "again when the sessions can be read")
+        whose = sorted(whose - {role})
+        if whose and what in starts:
+            return (f"refused by the role guard [others-name]: `{what}` here starts a session as {whose[0]}, with its "
+                    "name and its authority - a role is started by the watch, `agents.sh` or the reviewer; what you need "
+                    f"of it goes on the Board (`board.py send --to {whose[0]}`), and a test's session takes a name that "
+                    "is no role's")
+        if whose:
+            return (f"refused by the role guard [others-session]: `{what}` here can reach the background session of "
+                    f"{', '.join(whose)} - a role's session is stopped and typed into by the watch, its own finish or the "
+                    f"reviewer, in a terminal of their own; what you need of it goes on the Board (`board.py send --to "
+                    f"{whose[0]}`). A session that you started yourself is reached by its whole id")
+    if depth == 0:
+        for m, path, a in scripts_run(command, masked):
+            here = _dir_before(command, masked, a, cwd)
+            body = _as_run(_script(here, path, read), m, command)
+            why = body and session_refusal(body, here, role, read, 1)
+            if why:
+                return f"{why} (in the script {path})"
+    for m in shell_c(command, masked):
+        why = session_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), role, read, depth)
         if why:
             return why
     return None
@@ -4425,7 +4557,8 @@ def check(event, argv):
         return 0
     command = (event.get("tool_input") or {}).get("command") or ""
     cwd = event.get("cwd") or os.getcwd()
-    why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
+    why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or session_refusal(command, cwd, role)
+           or copy_refusal(command, cwd)
            or inplace_refusal(command, cwd) or handover_refusal(command, cwd) or pin_command_refusal(command, cwd, role)
            or check_status_refusal(command, cwd)
            or piped_check_refusal(command, cwd) or sensitive_refusal(command, cwd, role)

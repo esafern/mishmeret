@@ -209,6 +209,21 @@ def test_every_rule_reads_behind_the_same_words(tmp_path):
         assert not said(fine), fine
 
 
+def test_each_reader_reads_a_nested_or_an_empty_start_by_itself():
+    """The drill of 2026-12-24's five GREEN rows: another reader does each line's work in the rules' answers, so no rule's
+    test saw it go. Each is asked of its own reader here: a script inside a substitution, a program behind an expansion
+    that may be empty (both ways), a git command by its file behind one, and a string's escaped quotes."""
+    rg, _ = _guard()
+    mask = rg.mask
+    programs = lambda c: [c[m.start(2):m.end(2)] for m in rg.RUNS.finditer(mask(c))]
+    assert "./b.sh" in programs("./a.sh $(./b.sh)") and programs("$X ./a.sh") == ["./a.sh"]
+    assert [w[0] for _, w in rg._statements("$X git push", mask("$X git push"))] == ["$X", "git"]
+    dashed = "$(git --exec-path)/git-push origin x"
+    assert [m.group(m.lastindex) for m in rg.DASHED.finditer(mask(dashed))] == ["$(git --exec-path)/git-push"]
+    string = 'bash -c "git commit -m \\"x\\" a\\b"'
+    assert rg.shell_arg(rg.SHELL_C.search(string)) == 'git commit -m "x" a\\b'
+
+
 def test_a_repeated_word_parses_one_way():
     """A word two of PREFIX's parts can take doubles the time with each repeat, and past the guard's deadline a call is
     refused unread. In a child with a limit: such a parse would run for hours at 40."""

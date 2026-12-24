@@ -174,10 +174,10 @@ def running():
     return _claude_rows() + pi_rows()
 
 
-def _claude_rows(*more):      # more: `--all`, for `was_background` alone
+def _claude_rows(*more, timeout=AGENTS_TIMEOUT):      # more: `--all`, for `was_background` and the role guard alone
     exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     try:
-        r = subprocess.run([exe, "agents", "--json", *more], capture_output=True, text=True, timeout=AGENTS_TIMEOUT,
+        r = subprocess.run([exe, "agents", "--json", *more], capture_output=True, text=True, timeout=timeout,
                            stdin=subprocess.DEVNULL)
         if r.returncode:
             raise Unreadable(f"claude agents exited {r.returncode}: {r.stderr.strip()[:200]}")

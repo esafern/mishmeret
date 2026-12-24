@@ -17,7 +17,9 @@ config entry names `runner: pi` starts under pi with Mishmeret's guard extension
 never resumed; with the extension missing it is not started, and its pane says why.
 With the config's `background: true` the Claude Code roles run in background sessions: each pane is a view, closing the
 window stops no role, and why one was not started is in `<state_dir>/next.log` (docs/REFERENCE.md, Roles in the
-background). Another role's session is not yours to `claude stop`.
+background). Another role's session is not yours to stop, resume or type into, nor to start by `claude --agent` or `pi
+--role` (`agents.sh ROLE` does), and the role guard refuses it; name a test session of your own by its id, not by a
+variable, and give it no role's name.
 
 **Ending a session:** the project's two commands, never written in a script - the config's `night.finish_command`
 ends with "The session is ready to clear." (the role is cleared and started again in its pane by

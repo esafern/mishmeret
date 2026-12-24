@@ -1804,7 +1804,11 @@ def test_a_test_servers_folder_is_there_or_tmux_goes_to_the_live_one(tmp_path, m
                     f"cd {tmp_path} && rm -rf ./*; {e}THERE tmux kill-server", f"(rm -rf THERE); {e}THERE tmux kill-server",
                     f"( rm -rf THERE ); {e}THERE tmux kill-server", f"command rm -rf THERE; {e}THERE tmux kill-server",
                     f"rm --recursive THERE; {e}THERE tmux kill-server", f"rmdir THERE; {e}THERE tmux kill-server",
-                    f"mv THERE NO; {e}THERE tmux kill-server", f"mkdir -p NO/s; rm -rf NO; {e}NO/s tmux kill-server"):
+                    f"mv THERE NO; {e}THERE tmux kill-server", f"mkdir -p NO/s; rm -rf NO; {e}NO/s tmux kill-server",
+                    # a folder from mktemp, its name unread: a removal in the same words
+                    f'D=$(mktemp -d); rm -rf "$D"; {e}"$D" tmux kill-server', f"D=$(mktemp -d); rm -rf ${{D}}; {e}$D bash k.sh",
+                    f"D=$(mktemp -d); mkdir $D/s; rm -r $D; {e}$D/s tmux kill-server", f"D=$(mktemp -d); mv $D NO; {e}$D tmux kill-server",
+                    f"DIR=$(mktemp -d); rm -rf $DIR; D=x; {e}$DIR tmux kill-server"):
         said = why(refused)
         assert said and "LIVE tmux server" in said and "made first" in said, refused
     for fine in (f"{e}THERE tmux kill-server", f'{e}"THERE" bash k.sh', f"{e}there tmux kill-server",
@@ -1812,10 +1816,134 @@ def test_a_test_servers_folder_is_there_or_tmux_goes_to_the_live_one(tmp_path, m
                  f"mkdir -p NO/bin; {e}NO bash k.sh", f"rm -rf NO; mkdir NO; {e}NO tmux kill-server",
                  f"rm -f THERE/s; {e}THERE tmux kill-server", f"{e}THERE tmux kill-server; rm -rf THERE",
                  "unset TMUX; export TMUX_TMPDIR=NO; export TMUX_TMPDIR=THERE; tmux kill-server",
-                 f"X=$(mktemp -d); {e}$X tmux kill-server", f"{e}NO tmux -L own kill-server", "tmux -S NO/s kill-server",
+                 f"X=$(mktemp -d); {e}$X tmux kill-server", f"X=$(mktemp -d); {e}$X tmux kill-server; rm -rf $X",
+                 f"X=$(mktemp -d); Y=$(mktemp -d); rm -rf $X; {e}$Y tmux kill-server", f"X=$(mktemp -d); rm -rf $X/*; {e}$X tmux kill-server",
+                 f"{e}$(mktemp -d) tmux kill-server", f"export X=$(mktemp -d); {e}$X tmux kill-server",
+                 f"X=$(mktemp -d); rm -rf $X; mkdir $X; {e}$X tmux kill-server",
+                 f"X=$(mktemp -d); rm -rf $X; X=$(mktemp -d); {e}$X tmux kill-server", f"{e}NO tmux -L own kill-server", "tmux -S NO/s kill-server",
                  f"X=THERE; {e}${{X}} tmux kill-server", f"rm -rf THERE/*; {e}THERE tmux kill-server",
                  f"rm -f {tmp_path}/*; {e}THERE tmux kill-server", f"mv NO THERE; {e}THERE tmux kill-server"):
         assert why(fine) is None, fine
+
+
+def test_no_role_stops_or_types_into_another_roles_background_session(tmp_path, monkeypatch):
+    """Board #181 A; notes/PLAN-181.md: claude's stop, kill, rm, attach and respawn, a --resume, and background.py's steps
+    are refused on another role's background session, by its id, its session id or a part of its name; and on a target
+    that cannot be read, whatever the list holds. A role's own session and a test's are let through."""
+    import importlib.util
+    import role_sessions
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    row = lambda i, name, kind="background": {"id": i, "sessionId": i + "-1111-2222", "name": name, "kind": kind}
+    rows = [row("aaaa1111", "ex-verifier"), row("bbbb2222", "ex-architect-2"), row("cccc3333", "ex-builder"),
+            row("dddd4444", "try-one"), row("eeee5555", "ex-operator", "interactive"), row("ffff6666", "far-builder")]
+    asked = []
+
+    def listed(*more, timeout=None):
+        asked.append((more, timeout))
+        if isinstance(rows, Exception):
+            raise rows
+        return rows
+    monkeypatch.setattr(role_sessions, "_claude_rows", listed)
+    projects = tmp_path / "projects"
+    (projects / "a").mkdir(parents=True)
+    (projects / "b").mkdir()
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(projects / "a"))
+    for folder, sid, role in (("a", "s-verifier", "ex-verifier"), ("b", "s-builder", "ex-builder"), ("b", "s-far", "ex-architect"),
+                              ("a", "s-none", None)):
+        (projects / folder / (sid + ".jsonl")).write_text(
+            json.dumps({"type": "agent-setting", "agentSetting": role} if role else {"type": "user"}) + "\n")
+    body = {"one.sh": 'claude stop "$1"\n', "go.sh": 'claude --resume "$1" -p x\n', "named.sh": "claude stop aaaa1111\n",
+            "bg.sh": 'python3 background.py stop "$1"\n', "bgn.sh": "python3 background.py stop ex-verifier\n"}
+    why = lambda cmd, role="ex-builder": rg.session_refusal(cmd, "/work/elsewhere", role, lambda p: body.get(os.path.basename(p)))
+    for refused in ("claude stop aaaa1111", "claude stop aaaa", "claude kill aaaa1111", "claude rm aaaa1111", "claude attach ex-verifier",
+                    "claude attach verif", "claude attach EX-VERIFIER", "claude respawn aaaa1111", "claude respawn --all",
+                    "claude rm aaaa1111-1111-2222", "claude rm --force-remove-worktree w aaaa1111; claude stop aaaa1111",
+                    "claude stop bbbb2222", "nohup claude stop aaaa1111", "/usr/bin/claude stop aaaa1111", '"claude" stop aaaa1111',
+                    "true && claude stop aaaa1111", "S=aaaa1111; claude stop $S", "bash -c 'claude stop aaaa1111'", "bash named.sh",
+                    "claude stop aaaa1111 cccc3333", "claude stop aaaa1111 > /tmp/o 2>&1",
+                    "claude --resume aaaa1111 --bg 'go on'", "claude --bg --resume=s-verifier -- 'go on'", "claude -p -r s-far 'go on'",
+                    "claude -pr s-verifier x", "claude -rs-verifier x", "claude --resume ex-verifier x",
+                    "claude --resume ex-operator x",        # it runs in a pane: no background row names it
+                    "python3 background.py stop ex-verifier", "python3 mishmeret/background.py type ex-verifier '/exit'",
+                    "python3 background.py screen ex-verifier", "python3 background.py view ex-architect-2",
+                    "python3 background.py resume ex-verifier s1 'go on'", "bash bgn.sh"):
+        said = why(refused)
+        assert said and "[others-session]" in said and "board.py send --to ex-" in said, (refused, said)
+    for unread in ("claude stop $NOT_SET_X", "claude rm $(cat f)", "claude stop `cat f`", "claude stop {aaaa,cccc}1", "claude attach ex-ver*", 'for i in a b; do claude stop "$i"; done', "claude stop ''",
+                   "claude --resume $NOT_SET_X -p x", "claude -c -p x", "claude --continue x", "claude -pc x", "bash one.sh aaaa1111",
+                   "bash go.sh s-none", "python3 background.py stop $NOT_SET_X"):
+        said = why(unread)
+        assert said and "[session-unread]" in said and "by its id" in said, (unread, said)
+    fine = ("claude stop cccc3333", "claude stop dddd4444", "claude attach try-one", "claude stop dddd4444 aaaa1111", "claude rm --help",
+            "claude stop -h aaaa1111", "claude logs aaaa1111", "claude agents --json --all", "claude stop eeee5555", "claude attach far-builder",
+            "claude --resume s-builder -p x", "claude --resume s-none -p x", "claude -p 'stop aaaa1111'", "claude --bg -- --resume s-verifier",
+            "echo claude stop aaaa1111", "grep -n 'claude stop aaaa1111' f", "git commit -m 'claude stop aaaa1111'", "claude-x stop aaaa1111",
+            "claude", "claude --resume", "claude update", "python3 background.py running ex-verifier",
+            "python3 background.py stop ex-builder", "python3 background.py stop try-one", "bash bg.sh ex-verifier")
+    for cmd in fine:
+        assert why(cmd) is None, cmd
+    # the operator too; a session with no role; and each its own
+    assert why("claude stop cccc3333", "ex-operator") and why("claude stop aaaa1111", None)
+    assert why("claude stop aaaa1111", "ex-verifier") is None and why("claude stop bbbb2222", "ex-architect") is None
+    assert asked and set(asked) == {(("--all",), rg.LIST_TIME)} and rg.LIST_TIME < 15
+    asked.clear()
+    assert why("git status; ls") is None and why("claude stop $NOT_SET_X") and not asked, "the list is read for a target alone"
+    # another project's roles are roles; while one cannot be read, its roles' names are not known
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({"far-builder": ("Far", {})}, False))
+    assert "far-builder" in why("claude attach far-builder")
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({}, True))
+    assert "is not known" in why("claude stop dddd4444")
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({}, False))
+    rows = role_sessions.Unreadable("claude agents: TimeoutExpired")
+    assert "TimeoutExpired" in why("claude stop dddd4444") and why("python3 background.py stop ex-builder") is None
+    # the hook itself asks it
+    rows = [row("aaaa1111", "ex-verifier")]
+    assert rg.check({"tool_name": "Bash", "cwd": str(tmp_path), "agent_type": "ex-builder",
+                     "tool_input": {"command": "claude stop aaaa1111"}}, []) == 2
+
+
+def test_no_session_is_started_under_another_roles_name(monkeypatch):
+    """Board #185 A: the guard and git's hooks take a session's role from its name, so `claude --agent`, `pi --role` and
+    background.py's start are refused for another role - and for a name that cannot be read, but in a script's
+    background.py, as agents.sh has it. The caller's own name and one that is no role's are let through."""
+    import importlib.util
+    import role_sessions
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    # a start is judged by its name alone: of the roles below, the list holds ex-verifier's session only
+    monkeypatch.setattr(role_sessions, "_claude_rows", lambda *a, **k: [
+        {"id": "aaaa1111", "sessionId": "aaaa1111-2", "name": "ex-verifier", "kind": "background"}])
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({"far-builder": ("Far", {})}, False))
+    body = {"one.sh": 'claude --agent "$1" -p x\n', "named.sh": "claude --agent ex-verifier\n", "pi.sh": 'pi --role "$1"\n',
+            "bg.sh": 'python3 background.py start "$1"\n'}
+    why = lambda cmd, role="ex-builder": rg.session_refusal(cmd, "/work/elsewhere", role, lambda p: body.get(os.path.basename(p)))
+    for refused in ("claude --agent ex-verifier 'do this'", "claude -p 'do this' --agent ex-operator --model haiku",
+                    "claude --agent=ex-verifier", "claude --bg --agent ex-verifier --name try-one -- x",
+                    "R=ex-verifier; claude --agent $R -p x", "claude --agent far-builder -p x",
+                    "claude --agent ex-builder --agent ex-verifier", "claude --agents '{}' --agent 'ex-verifier' -p x",
+                    "nohup claude --agent ex-verifier", "bash -c 'claude --agent ex-verifier'", "bash named.sh",
+                    "pi --no-extensions --name x --role ex-verifier -e g.ts", "/opt/bin/pi --role=ex-verifier go",
+                    '"pi" --role ex-verifier go',
+                    "python3 background.py start ex-verifier", "python3 mishmeret/background.py start ex-verifier --effort high"):
+        said = why(refused)
+        assert said and "[others-name]" in said and "board.py send --to " in said, (refused, said)
+    for unread in ("claude --agent $NOT_SET_X -p x", "for r in a b; do claude --agent $r -p x; done", "claude --agent $(cat f)",
+                   "bash one.sh ex-verifier", "pi --role $NOT_SET_X", "bash pi.sh ex-verifier",
+                   "python3 background.py start $NOT_SET_X"):
+        said = why(unread)
+        assert said and "[session-unread]" in said and "gives its session cannot be read" in said, (unread, said)
+    for fine in ("claude --agent ex-builder -p x", "claude --agent try-one -p x", "claude --agent", "claude --agents '{}' -p x",
+                 "claude -p -- --agent ex-verifier", "claude -p 'start --agent ex-verifier'", "echo claude --agent ex-verifier",
+                 "git commit -m 'claude --agent ex-verifier'", "claude --role ex-verifier", "pi --agent ex-verifier",
+                 "pi --role ex-builder", "pi rm ex-verifier", "pip --role ex-verifier", "python3 background.py start ex-builder",
+                 "bash bg.sh ex-verifier"):
+        assert why(fine) is None, fine
+    assert why("claude --agent ex-builder", "ex-operator") and why("claude --agent ex-builder", None)
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({}, True))
+    assert "is not known" in why("claude --agent try-one")
 
 
 def test_the_role_guard_keeps_every_role_off_the_live_tmux_server(tmp_path):

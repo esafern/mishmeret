@@ -12,6 +12,9 @@ prompt and types into it by a visit - `claude attach` on a pseudo-terminal of it
     background.py stop ROLE            `claude stop`, and the wait till it is not listed
     background.py view ROLE            a pane's: attached to the role's session, and to its next, till the pane closes
 
+NO ROLE'S SESSION STOPS OR TYPES INTO ANOTHER'S (Board #181 A; notes/PLAN-181.md): run from one, every step on another
+role but `running` and `start` exits 4. The role guard reads the command typed; this holds a script's too.
+
 ONE SESSION OF A NAME (the plan's item 4): a resume or a start beside a running session makes a second one of the role,
 so a start is refused while any session of the name runs, or while the list cannot be read.
 
@@ -77,10 +80,12 @@ def _leave(pid, fd):
 
 
 def standing(out):
-    """What stands in the prompt that `out` drew last, its colors kept: that line, up to where the cursor leaves it, the
-    moves along it taken out. A redraw is full of them, and each read as a word typed there."""
-    line = re.split(rb"[\r\n]|\x1b\[[0-9;]*[ABEFHdf]", out.rsplit(MARK, 1)[1])[0]
-    return re.sub(rb"\x1b\[[0-9;?]*[A-Za-ln-z]", b"", line)
+    """What stands in the prompt that `out` drew last, its colors kept: the box down to the rule under it, since a draft may
+    begin with a blank line (mishmeret-verifier's LOW 1, #2404); with no rule drawn, that line alone, up to where the
+    cursor leaves it. The moves along it are taken out: a redraw is full of them, and each read as a word typed there."""
+    box, rule, _ = out.rsplit(MARK, 1)[1].partition("\u2500".encode())
+    line = re.split(rb"\x1b\[[0-9;]*[AEFHdf]" if rule else rb"[\r\n]|\x1b\[[0-9;]*[ABEFHdf]", box)[0]
+    return re.sub(rb"[\r\n]+", b" ", re.sub(rb"\x1b\[[0-9;?]*[A-Za-ln-z]", b"", line))
 
 
 def words(out):
@@ -193,6 +198,11 @@ def main(argv):
         print(__doc__.split("\n\n")[1], file=sys.stderr)
         return 2
     what, role, rest = argv[0], argv[1], argv[2:]
+    me = config.session_role()
+    if me and me != role and what not in ("running", "start"):
+        print(f"background: this is {me}'s session: it does not stop, read or type into {role}'s. The watch, {role}'s own "
+              "finish or the reviewer does, in a terminal of their own", file=sys.stderr)
+        return 4
     try:
         if what == "view":
             return view(role)

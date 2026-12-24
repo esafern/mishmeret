@@ -116,6 +116,19 @@ said_ready() {
 
 is_bg() { case " ${MM_BACKGROUND:-} " in *" $1 "*) return 0 ;; esac; return 1; }   # run in the background, by the config
 
+only_its_own() {   # [ROLE] -> fails, saying so, when a role's session runs this and it would stop or type into another
+  # role's background session (ROLE's; with none, any). background.py refuses each (Board #181 A), and what the scripts
+  # say of a step that failed - words in its prompt, still running - would name another cause (#2406, LOW 2)
+  local me="${MISHMERET_ROLE:-${CLAUDE_CODE_AGENT:-}}" r
+  [ -n "$me" ] || return 0
+  for r in ${1:-${MM_BACKGROUND:-}}; do
+    is_bg "$r" && [ "$r" != "$me" ] || continue
+    echo "$(basename "$0"): this is $me's session, and $r runs in the background: no role stops or types into another's" \
+         "session. The watch does it, or the reviewer in a terminal of their own" >&2
+    return 1
+  done
+}
+
 place_of() {   # role pid -> where the scripts reach its session: its pane in the roles' session (its claude process is a
                # child of the pane's shell), or bg.<role> for one in the background (term.sh); or nothing
   [ "${2:--}" = "-" ] && return

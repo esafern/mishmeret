@@ -37,8 +37,8 @@ Two places, since a command's text shows only what is typed. Revised after mishm
    script a role that cannot be read passes, since the second place holds it.
    REFUSED, AND SAID SO: the list cannot be read, or a project in `projects` cannot (its roles' names are unknown). This
    one read has 5 seconds, not role_sessions' 15: the hook itself has 15.
-   WHAT PASSES: `claude logs`, `claude agents`, `background.py running` (reads); `background.py start` (it refuses a
-   running session); the caller's own sessions; a session with no role's name.
+   WHAT PASSES: `claude logs`, `claude agents`, `background.py running` (reads); the caller's own sessions; a session
+   with no role's name. (`background.py start` passed here until #185 A, below.)
 2. background.py ITSELF: `stop`, `type`, `screen`, `view` and `resume` refuse when `config.session_role()` names a role
    and it is not the session's own: exit 4, said as what it is. agents.sh, agents-morning.sh and term.sh say that too,
    and not "words are standing in its prompt"; term_send's /exit gives the stop's exit back. launchd's jobs, the
@@ -49,12 +49,29 @@ role's own finish; a role stopping a test session it started, one that has no ro
 
 A COST, in REFERENCE: the reviewer's `!` command in a role's pane carries that role, and is refused in the second place.
 
+## A session under another role's name (Board #185 A)
+
+The reviewer's answer: "the guard refuses starting a session under another role's name". The guard and git's hooks take
+a session's role from that name. In the same function: `claude ... --agent ROLE` (or `--agent=ROLE`; each one given),
+`pi ... --role ROLE`, and `background.py start ROLE [ARG...]`, whose ARG can be words for the new session. Refused for
+any role but the caller's own, the other projects' roles too, and for a name that cannot be read, in a script too; but a
+script's `background.py start "$1"` passes, since that is how agents.sh starts a role for the watch, the reviewer or an
+operator.
+Claude Code finds an agent by its exact name (tried: another case is "not found"), so the name is compared as it is.
+
+ON THE RECORD, read by the guard's own reader: the first project's operator started its builder's agent for bench tests
+(26 runs of 8 forms): refused now, a bench's session takes an agent that is no role's. This builder started another
+project's builder once, and that still passes: the project is not in Mishmeret's `projects`, so its roles are not known
+here. The probes under names of their own pass.
+
 ## With this touch of the guard, each a commit of its own
 
 - #2404's two LOWs: a draft whose first line is blank, read by the box down to its rule, in `words` and in in_prompt;
   the night run's count at the plan's limit, a role left open not taken off twice (both lines). Its NOTE 1: the comment.
-- The drill's five GREEN rows (notes/reviews/mutation-drill-2026-12-24.md): each line goes when rule 45's replay shows
-  nothing changed; else the form that changed becomes its test. Its three selections widened.
+- The drill's five GREEN rows (notes/reviews/mutation-drill-2026-12-24.md): no line goes. Each changes what
+  its own reader reads, and another reader does the same work in the rule's answer. Three (g2, r5d, r5e) were taken out
+  one by one on the recorded commands they can change: no decision changed; r5d and r5e together, one did. The other two
+  were not replayed so. Each has its case at its reader, in tests/test_env_gap.py. Its three selections widened.
 - #2385's LOW 1, and what Board #184 answers.
 
 ## Files
@@ -62,7 +79,7 @@ A COST, in REFERENCE: the reviewer's `!` command in a role's pane carries that r
 - mishmeret/role_guard.py, mishmeret/background.py, mishmeret/role_sessions.py (the list's time given)
 - mishmeret/agents.sh, mishmeret/agents-morning.sh, mishmeret/agents-lib.sh, mishmeret/term.sh
 - .claude/skills/guard-measure/rules.py (RULES), .claude/skills/mutation-drill/manifest.json, overrides.json
-- tests/test_guard.py, tests/test_background.py
+- tests/test_guard.py, tests/test_background.py, tests/test_env_gap.py
 - docs/REFERENCE.md, mishmeret/skills/mishmeret-sessions/SKILL.md
 - notes/role-sessions/mutations.json, notes/background/mutations.json
 - notes/PLAN-181.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
@@ -75,4 +92,13 @@ A COST, in REFERENCE: the reviewer's `!` command in a role's pane carries that r
 - Each rule RED with it taken out. A `claude` that hangs: the refusal is said inside the hook's time.
 - Live, with two placeholder roles as in the last trial, from the one's environment at the other: stop, type, resume,
   `agents.sh --restart`, a script with `claude stop "$1"`, and agents-morning.sh, whose words are read; each refused,
-  its own finish still working.
+  its own finish still working. (Run on 9a6af7fc, before #185 A's rule.)
+
+THE BUILD'S RUN OF RULE 45, 94c556b7 against main 3bdd7ab1: of 337,677 commands, the 24,442 different ones that hold a
+word a changed line reads (claude, pi, background.py, a script, TMUX_TMPDIR), each as the role that ran it, every role
+in the background. 32 newly refused, each read; none newly let through; no fault.
+- 26, `claude --agent <the first project's builder>` by its operator, for a bench: #185 A's named cost.
+- 6, a name or a session in a variable: a loop over `--agent $r`, a bench's script with `--agent "$AGENT"` (2), and
+  loops over `claude rm $s`, `claude stop $i` and `background.py stop $r`.
+The suite on 94c556b7: 664 passed, 0 failed. notes/role-sessions/mutations.json: 56 rows, 56 RED. The drill's eight rows
+by their manifest selections: RED.

@@ -69,6 +69,7 @@
   "default": "mishmeret/role_guard.py",
   "selection": {
    "mishmeret/role_guard.py": [
+    "tests/test_env_gap.py",
     "tests/test_config.py",
     "tests/test_guard.py",
     "tests/test_guard_measure.py",
@@ -210,10 +211,10 @@
    "mishmeret/role_guard.py": [
     "tests/test_guard.py",
     "-k",
-    "hand_over"
+    "hand_over or in_place"
    ]
   },
-  "how": "recorded: notes/PLAN-DOWNLOADS.md's run (-- tests/test_guard.py -q -k hand_over); the default derived"
+  "how": "recorded: notes/PLAN-DOWNLOADS.md's run (-- tests/test_guard.py -q -k hand_over), in_place added after the drill of 2026-12-24; the default derived"
  },
  {
   "file": "notes/fresh-clone/mutations.json",
@@ -285,6 +286,7 @@
     "tests/test_visitor.py"
    ],
    "mishmeret/role_guard.py": [
+    "tests/test_env_gap.py",
     "tests/test_config.py",
     "tests/test_guard.py",
     "tests/test_guard_measure.py",
@@ -698,6 +700,7 @@
     "tests/test_visitor.py"
    ],
    "mishmeret/role_guard.py": [
+    "tests/test_env_gap.py",
     "tests/test_config.py",
     "tests/test_guard.py",
     "tests/test_guard_measure.py",
@@ -889,7 +892,8 @@
     "tests/test_pi_piece.py",
     "tests/test_pi_piece2.py",
     "tests/test_sessions.py",
-    "tests/test_usage_help.py"
+    "tests/test_usage_help.py",
+    "tests/test_visitor.py"
    ],
    "mishmeret/term.sh": [
     "tests/test_term.py",
@@ -1178,9 +1182,9 @@
   "file": "notes/push-hook/mutations-guard.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
-   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "ref_is_judged_by_the_repository or pin_is_kept"]
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "tests/test_env_gap.py", "-k", "ref_is_judged_by_the_repository or pin_is_kept or empty_start"]
   },
-  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_guard.py -q -x -k 'ref_is_judged_by_the_repository or pin_is_kept')"
+  "how": "recorded: notes/PLAN-PUSH-HOOK.md's run (-- tests/test_guard.py -q -x -k 'ref_is_judged_by_the_repository or pin_is_kept'), test_env_gap.py's empty_start added after the drill of 2026-12-24"
  },
  {
   "file": "notes/env-gap/mutations.json",
@@ -1297,5 +1301,17 @@
    "mishmeret/hand.py": ["tests/test_hand.py", "-k", "taken_back or landing_refuses"]
   },
   "how": "recorded: notes/PLAN-180.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/role-sessions/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "another_roles_background or another_roles_name or folder_is_there"],
+   "mishmeret/role_sessions.py": ["tests/test_background.py", "-k", "asks_the_list_in_time"],
+   "mishmeret/background.py": ["tests/test_background.py", "-k", "anothers or blank_line"],
+   "mishmeret/agents.sh": ["tests/test_background.py", "-k", "anothers or blank_line"],
+   "mishmeret/agents-morning.sh": ["tests/test_background.py", "-k", "anothers or once"]
+  },
+  "how": "recorded: notes/PLAN-181.md's run (-- its selection -q -x); macOS or Linux, a pseudo-terminal"
  }
 ]

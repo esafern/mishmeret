@@ -42,6 +42,7 @@ MODE="${1:-}"
 # THE CPU WATCH (notes/PLAN-CPU-WATCH.md): through the project's shim, so each run is the pinned commit's
 [ "$MODE" = "--cpu-watch" ] && exec "$PY" "$HERE/cpu_watch.py" "${@:2}"
 [ "$MODE" = "--hand" ] && exec "$PY" "$HERE/hand.py" "${@:2}"
+case "$MODE" in --restart|--resume|--watch) only_its_own || exit 1 ;; --next) only_its_own "${2:-}" || exit 1 ;; esac
 # THE DOORS (notes/PLAN-FENCE.md, item 7): a file, not a variable, so a role the watch starts later has none either
 NO_FENCE="$MM_STATE_DIR/no-fence"
 if [ "$MODE" = "--restart" ]; then
@@ -213,8 +214,8 @@ in_prompt() {   # -> what stands in the pane's prompt, typed and not sent: nothi
   term_capture "$pane" -e | python3 -c '
 import re, sys
 mark = chr(0x276f) + chr(0xa0)
-lines = [line for line in sys.stdin.buffer.read().decode("utf-8", "replace").splitlines() if mark in line]
-rest = lines[-1].split(mark, 1)[1] if lines else "?"
+text = sys.stdin.buffer.read().decode("utf-8", "replace")     # the box down to its rule: a draft may begin with a blank line
+rest = text.rsplit(mark, 1)[1].split(chr(0x2500), 1)[0] if mark in text else "?"
 print("" if rest.startswith(chr(27) + "[2m") else re.sub(chr(27) + "[^m]*m", "", rest).strip())'
 }
 CLOSE_IT="type /clear and /exit there"     # by hand; --next's background form is below

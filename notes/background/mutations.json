@@ -31,7 +31,7 @@
   ["b30 a pi role's sentence not read at night (was pi-first-class p24)", "[ -n \"$(\"$PY\" \"$HERE/role_sessions.py\" --pi \"$1\" said 2>/dev/null)\" ]; return; }", "false; return; }", "mishmeret/agents-lib.sh"],
   ["b31 typed over words that stand in the prompt", "        if text and not words(out):", "        if text:"],
   ["b32 a redraw read past the prompt's line", "[\\r\\n]|\\x1b\\[[0-9;]*[ABEFHdf]\"", "[\\r\\n]\""],
-  ["b33 moves along the line read as words", "    return re.sub(rb\"\\x1b\\[[0-9;?]*[A-Za-ln-z]\", b\"\", line)", "    return line"],
+  ["b33 moves along the line read as words", "b\" \", re.sub(rb\"\\x1b\\[[0-9;?]*[A-Za-ln-z]\", b\"\", line))", "b\" \", line)"],
   ["b34 Claude Code's own suggestion read as words", "not rest.startswith(b\"\\x1b[2m\") and ", ""],
   ["b35 words said as typed", "3 if what == \"type\" and words(seen) else 0", "0"],
   ["b36 a role rung in the pass that started it", "    case \" $fresh \" in *\" $role \"*) continue ;; esac\n", "", "mishmeret/agents.sh"],

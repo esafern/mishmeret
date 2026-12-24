@@ -919,8 +919,20 @@ variables as empty in the session's settings, and what woke it as its own. Not c
 `MISHMERET_<FIELD>` override, so none may be set in a shell that starts roles.
 
 Its costs: a view is drawn again, for a moment at 200 columns, when a script reads or types; each waiting view asks for
-the running sessions every ten seconds (0.17 s of CPU). The role guard does not refuse `claude stop`, `claude rm` or
-`claude attach` on another role's session, nor `background.py`'s own steps.
+the running sessions every ten seconds (0.17 s of CPU).
+
+ANOTHER ROLE'S SESSION IS NOT A ROLE'S TO STOP OR TYPE INTO. The role guard refuses `claude stop`, `kill`, `rm`, `attach`
+and `respawn`, a `claude --resume`, and `background.py`'s steps, on a session of another role; and on a target that it
+cannot read (`claude stop $ID`, `claude -c`): name the session by its id. `background.py` refuses the same by itself
+when a role's session runs it, and `agents.sh --restart`, `--resume` and `--watch` and the night and morning runs then
+say so and do nothing. They stay the watch's, a role's own finish's, and yours in a terminal of your own; a `!` command
+typed in a role's pane is that role's. A test session that a role started, under no role's name, is its own to stop.
+
+NOR DOES A ROLE START A SESSION UNDER ANOTHER ROLE'S NAME: the guard and git's hooks take a session's role from it. The
+role guard refuses `claude --agent ROLE`, `pi --role ROLE` and `background.py start ROLE` for any role but the caller's
+own, those of the projects in `projects` too, and a name that it cannot read. `agents.sh ROLE` starts a role as before,
+and a test's session takes an agent that is no role's. It reads the command as it is written, one level into a script:
+a guard on the ordinary forms (README, Limits).
 
 Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by launchd's own job, as `--install-watch` writes
 it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.

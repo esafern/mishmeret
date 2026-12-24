@@ -11,8 +11,8 @@ import inspect
 # were ahead when written; a replay on that day before that time refuses each - mishmeret-verifier's #1299)
 # THE HEREDOC WRITE, FIRST (notes/PLAN-GUARD-TIMEOUT.md, design 2; mishmeret-verifier's NOTE 1): cat or tee copying a
 # heredoc's own text into a file, every role, ahead of the time check as in check()
-RULES = ("heredoc_write_refusal", "time_refusal", "refusal", "tmux_refusal", "copy_refusal", "inplace_refusal",
-         "handover_refusal",
+RULES = ("heredoc_write_refusal", "time_refusal", "refusal", "tmux_refusal", "session_refusal", "copy_refusal",
+         "inplace_refusal", "handover_refusal",
          "pin_command_refusal", "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
 LEFT_OUT = {"sensitive_tool_refusal":

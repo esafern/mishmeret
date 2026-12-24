@@ -368,8 +368,8 @@
    "new": "\\s+)?(\"\n              + WORD + \")\")"
   },
   "s3 SCRIPT not listed a PREFIX reader": {
-   "old": "\"WEZ_KILL\", \"SCRIPT\", \"SCRIPT_AT\"",
-   "new": "\"WEZ_KILL\", \"SCRIPT_AT\""
+   "old": "\"WEZ_KILL\", \"CLAUDE\", \"SCRIPT\", \"SCRIPT_AT\"",
+   "new": "\"WEZ_KILL\", \"CLAUDE\", \"SCRIPT_AT\""
   },
   "s4 SOURCE unnamed": {
    "retired": "the rule left the code: 2914f5e"
@@ -419,6 +419,20 @@
   "f14 SCRIPT over the mask": {
    "old": "    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)",
    "new": "    found = [*SCRIPT.finditer(masked), *(SCRIPT_AT.match(masked, s)"
+  }
+ },
+ "notes/tmux-folder/mutations.json": {
+  "t1 a folder that is not there is a server of its own": {
+   "old": "    there, up = unread or os.path.isdir(folder), [folder]\n",
+   "new": "    there, up = True, [folder]\n"
+  },
+  "t6 a mkdir after it counts": {
+   "old": "        if start >= at:\n            continue\n        if unread and",
+   "new": "        if False:\n            continue\n        if unread and"
+  },
+  "t10 a folder from mktemp refused": {
+   "old": "    there, up = unread or os.path.isdir(folder), [folder]\n",
+   "new": "    there, up = os.path.isdir(folder), [folder]\n"
   }
  },
  "notes/live-facts/mutations.json": {

@@ -439,6 +439,19 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M101 (Board #181 A, with #185 A), 2026-12-24, `builder-181`: PLAN-181.md. Its plan READY ONCE REVISED (#2406).
+    * THE CRASH, 17:29: the session was cut mid-turn. Six edits of the drill's manifest.json had not reached the disk;
+      made again from the transcript (the operator's #2417 names them too).
+    * #185 A came in this piece: one replay for both (#2416).
+    * A SLIP, mine: I read the new test file's "8 passed" as the drill's eight rows, said they were RED, and wrote so in
+      57e790a9's message. Six had measured nothing: my runner left out the manifest's `--deselect`, and their baseline
+      failed. Run again with it: all eight RED. A row's word is read from its own line, never from a count beside it.
+    * A MISS, filed: role_guard.py changed by a scratch script, not the Edit tool, as in M98; the diff read again whole.
+    * CORRECTED before it was sent: the plan said that this role's one start of another project's builder would be
+      refused. The replay let it through: that project is not in Mishmeret's `projects`, whose entry waits on the
+      reviewer (the state).
+    * The measure is the plan's last section. The crash's other case, #424's second (#2417), is for the tmux servers.
+
 - M100 (Board #180 A), 2026-12-24, `builder-180`: PLAN-180.md; NOT YET #2381, READY TO LAND #2387.
     * READ ONCE, BEFORE THE LONG STEP: the first build read the verdict before the hold alone, and the gate after it is
       most of a landing's time. The verifier's finding; land.py asks again straight before the merge.
