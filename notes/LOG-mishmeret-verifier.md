@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V454.** 2026-12-24 - #2315, the builder: the fence round at a80ddbdb (seven commits, rebased on 4bdd520d; the round
+  the last), READY TO LAND (typed #2323, copy #2324), no new finding. fence-2026-12-24.md "The round"; c30/fence_round.sh
+  Suite 597; mutations.json 22 rows each RED, baseline first - f13 (`*`->`localhost`) RED on "a Board's page at
+  ::ffff:0.0.0.0", my MEDIUM 1, closed on the real profile. NOTE 1 (TIOCSTI) f14, NOTE 2 (top dropped) f15, LOW 1 + two
+  more (tree/.claude/.git/record files) f16-f22, each RED. Also answered the hand (#175) to the operator (#2322): no
+  reason to wait, #2314 corrected - `fence.hand` for the architect alone is a door not a sandbox; `fence.roles` is not
+  valid on main (config.py set(fence)=={"hand"}).
+
 - **V453.** 2026-12-24 - #2311, the operator: mutate.py's time limit (LIMIT 1200 s, a process group killed with its
   children) at 96c9468b, READY TO LAND (typed #2317, copy #2318), no finding. mutate-limit-2026-12-24.md;
   c30/sc_check.sh. test_guard_measure + test_mutation_drill 8 passed; self-check.json all 24 RED, the 3 new rows at

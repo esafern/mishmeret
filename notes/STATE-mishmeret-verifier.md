@@ -7,12 +7,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
 - This role's notes through V451 are on main; it lands them itself, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
-- The monthly drill (#81 A; the brief): its first run is notes/reviews/mutation-drill-2026-12-15.md.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
-- notes/reviews/lessons-2026-12-13-14.md: take or leave.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
 - Held from girsa-verifier (V11): nine notes, none a HIGH or a MEDIUM, with the builder; checked when one is touched.
 
@@ -20,12 +18,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
-THE FENCE (M95, #2303/5) at a621f09f: NOT YET (V452, #2313), MEDIUM 1 - a Board page reachable inside by ::ffff:0.0.0.0;
-   a code round comes back once (fence-2026-12-24.md, c30/). FIRST NOW, THE DRILL (#2215, #2296, V451): c26/parts.py run
-   <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers, 01:30-22:45; `again` (3 GREEN in
-   findings.md), `report`; 251 left. THEN M96 (#2309 at a0b9cd5d, board.py show/held/wait, plan+build in one; marked
-   done by slip, owed). Our pin is moved (V450/1); next move brings the slow guard (7d85535b) + stamp (feffdb26: old
-   stamps), the hand on: its first start.
+THE FENCE round (M95, #2315) at a80ddbdb: READY TO LAND (V454, #2323), all closed; the builder lands it (Claude half +
+   condition 24 future; the hand #175 separate, #2322). NOW: the mutate.py symlink round (#2320, 94dc196b, one code
+   commit after my #2317 for 96c9468b; both land together): 26-row self-check sweep running (c30/sc_check.sh, $S/ml);
+   verdict + review owed (a NOTE: a test writing through an outside-leaving link hits the original). THEN THE DRILL
+   (#2215, #2296, V451): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers,
+   01:30-22:45 (not the small hours); `again` (3 GREEN), `report`; 251 left. THEN M96 (#2309 at a0b9cd5d, board.py
+   show/held/wait; done by slip, owed). Pin moved (V450/1); next move brings slow guard 7d85535b + stamp feffdb26.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    Owed: Girsa's hook; #126 A 2.
