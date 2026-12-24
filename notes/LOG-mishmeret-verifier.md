@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V480.** 2026-12-24 - #2466, our readers find a Claude Code session in a role's own home (the fence's second half,
+  step 1), its plan and build in one at 16b1838b: NOT YET (typed #2481). fence-readers-2026-12-24.md. MEDIUM 1, the
+  answer to the builder's second question, on the Board alone (#2157); LOW 1, the folders' order pinned by no test; LOW
+  2, rule 45's record names no home. 674 passed; its nine mutations and the five older rows aimed again RED; the real
+  record read the same by main and the build. The first form of the fix I tried opened a gap in the guard, seen by its
+  probe before anything was sent (R37). Probes: fr/.
+
 - **V479.** 2026-12-24 - #2460, the operator: our own pin 902d35f5 -> 6df3db92 at a8ff2bc6 (Board #188 A), READY TO LAND
   (typed #2463), no finding. own-pin-6df3db92-2026-12-24.md. The suite 672 of 672; the day's 6,644 commands of our
   sessions by both pins, one newly refused, by #181's rule; the architect's and the builder's starts the same lines; the
