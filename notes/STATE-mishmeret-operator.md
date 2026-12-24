@@ -10,7 +10,7 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#
 THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and
 on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
 The core is full (test_shipped_core.py): a new line takes an old one out.
-A landing's last gate across 03:35 can go red: macOS clears its folder (#2337, the builder's). Gate main again.
+Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337, macOS's cleaner): gate main again.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -54,7 +54,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #178's answer; every code landing since the last pin (c77cc5e) pinned.
+1. First: the start reads; the inbox; #178's answer; every code landing since the last pin (57c9d36) pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.

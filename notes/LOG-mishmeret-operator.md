@@ -59,6 +59,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   verifier (#2338). Girsa told of both landings and the fault (#11241 there).
 - #175 withdrawn, unanswered, and asked again as Board #178: one move of our pin to c77cc5e, not 7d85535, with the
   hand for the architect. The four checks on that pin with both lines in the config: rc 0; the lines taken out again.
+- #2341, #2342: THE CLEANER'S FAULT MENDED, LANDED 19b32a16..57c9d360 (608 passed): the frozen copy's files are marked
+  as just read. Pinned 57c9d360ef1b197a41e73d7df7f3490bc972c75b; Girsa told (#11242 there). Proven only after the next
+  03:35, by the builder's four placeholder files (mh-dates-placeholder), left alone. Not in #178, which need not wait.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
