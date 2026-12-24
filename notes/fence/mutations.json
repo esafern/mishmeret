@@ -20,5 +20,7 @@
 ["f19 the record's commondir open", "f\"{g}/commondir\", ", ""],
 ["f20 the record's gitdir open", "f\"{g}/gitdir\", ", ""],
 ["f21 the record's config.worktree open", ", f\"{g}/config.worktree\")]", ")]"],
-["f22 the record may be put aside", "                      g, f\"", "                      f\""]
+["f22 the record may be put aside", "                      g, f\"", "                      f\""],
+["f23 the folder of Claude Code's daemon open", "cc-(daemon|socks)", "cc-(socks)"],
+["f24 the folder of its sessions' sockets open", "cc-(daemon|socks)", "cc-(daemon)"]
 ]

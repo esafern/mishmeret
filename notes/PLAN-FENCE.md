@@ -159,6 +159,13 @@ above:
   closed; and so are, in the role's own tree, the files and folders by which git or the guard outside finds its
   settings.
 - 37 mutations (notes/fence/), each RED.
+- ADDED BEFORE `fence.roles` NAMES ANYONE, the architect's condition 29 (#2409), 2026-12-24. The case: Claude Code's
+  daemon and its sessions listen in `/private/tmp/cc-daemon-<uid>` and `cc-socks`, inside the scratch that a fence
+  opens; from inside, the architect's trial put the daemon's socket aside and its own in its place, so the watch,
+  background.py and the reviewer's `claude attach` would have talked to a program of the role's. Both are closed to
+  writing as tmux's folder is, by one line. Two mutations, f23 and f24. Its cost: a `claude` run from inside a pi
+  role's fence cannot make its own socket there; what it does then is not tried. A Claude role's own folder for them
+  (CLAUDE_CODE_TMPDIR) is tried in the second half, with condition 30.
 
 THE SECOND HALF BEGINS WITH THE TRIAL OF 24. Read and run on Claude Code 2.1.357, 2026-12-24: the variable that names
 the folder of the login alone is in this version and the five before it; `claude auth login` signs in with no other

@@ -242,6 +242,31 @@ def test_words_typed_from_inside_do_not_reach_the_shell_that_started_the_runner(
         p.run(f"rm -f {p.own}/a.ran")
 
 
+@pytest.mark.parametrize("name", ("cc-daemon-", "cc-socks"))
+def test_no_socket_is_put_in_place_of_claude_codes(place, name):
+    """The folders in /private/tmp where Claude Code's daemon and its sessions listen (#2409, 29): its socket put aside,
+    one of the role's own bound, the folder put aside, and one made where there was none. Placeholder folders, named as
+    those are and never one of them; each act done with no fence, refused inside."""
+    import shutil
+    import socket
+    p = Project(place)
+    at = tempfile.mkdtemp(prefix=f"{name}mh-", dir="/private/tmp")
+    bind = f"{sys.executable} -c \"import socket; socket.socket(socket.AF_UNIX).bind('%s')\""
+    acts = {"a socket put aside": f"mv {at}/a.sock {at}/b.sock", "a socket of its own": bind % f"{at}/c.sock",
+            "the folder put aside": f"mv {at} {at}-x && mv {at}-x {at}", "a folder made": f"mkdir {at}-new"}
+    listener = socket.socket(socket.AF_UNIX)
+    try:
+        listener.bind(f"{at}/a.sock")
+        for act, cmd in acts.items():
+            assert p.run(cmd, fenced=True).returncode != 0, act
+            did = p.run(cmd)
+            assert did.returncode == 0, (act, did.stderr)
+    finally:
+        listener.close()
+        for d in (at, f"{at}-x", f"{at}-new"):
+            shutil.rmtree(d, ignore_errors=True)
+
+
 def test_no_program_outside_is_reached(place):
     """A signal, another program's socket and a Board's page by each address of this machine, each reached with no fence
     and refused inside; `top`, which can signal any program, is not run there."""

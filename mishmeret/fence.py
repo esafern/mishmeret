@@ -149,7 +149,10 @@ def profile(cfg, role):
     kept = [p for t in trees for g in [Where(t).git_dir]
             for p in (t, f"{t}/.claude", f"{t}/.claude/settings.local.json", f"{t}/.git",
                       g, f"{g}/commondir", f"{g}/gitdir", f"{g}/config.worktree")]
-    deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})"]
+    deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})",
+            # Claude Code's daemon and its running sessions listen there: a socket put in place of one would be answered
+            # as it by the watch, background.py and the reviewer's own `claude attach`
+            rx("^/private/tmp/cc-(daemon|socks)")]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
                f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]
