@@ -28,8 +28,13 @@ in the one folder that all of them, and the reviewer's own sessions, share.
    name, which is the list that the fence opens.
 3. Two sessions with a temp folder each: SendMessage both ways, `claude agents`, `claude attach`, a role in the
    background; then the same inside a fence.
-4. The memory folder. The plan was to copy it once into the new home (PLAN-FENCE.md, 10). Since 12-25 Claude Code may
-   keep a folder's memories in the reviewer's account and not in files: what a new home then shows is to be seen.
+   A fenced role's sockets are in its own folder, and no other role's fence opens them (the architect's condition 40):
+   a connection there is words put into its session. If SendMessage then fails between two roles, the watch rings an
+   URGENT message at its next pass, the receiver at work or not. First: what a line typed into a session at work does.
+4. Claude Code's memory, which moved from files to the reviewer's account on 12-25. No folder is copied into a home
+   (35, in place of PLAN-FENCE.md's "ADDED TO 22"). If the reviewer chooses our own files, the memory is switched off
+   (36): `"autoMemoryEnabled": false` took its tools from a `claude -p` session (2.1.358); a session in a pane, and its
+   instructions, are not tried. One of 36 and 37 is on main before the first Claude Code role is fenced (38).
 
 ## The build, as far as it is known
 
@@ -39,13 +44,14 @@ in the one folder that all of them, and the reviewer's own sessions, share.
   session from the hand's own start rows (14). background.py and role_sessions.py read the running sessions with a
   role's home (25).
 - The guard's look for whose session a `--resume` names covers the homes of the projects that ours names (#2471, 3).
-- start_reading_report.py: `auto_loaded` counts the role's own memory index.
-- A login that ends within some days is said ahead. By whom, and how early: to be settled.
+- start_reading_report.py: `auto_loaded` no longer counts a memory index, if the memory is switched off.
+- The login's end is a row of `expiring`, which reminds 7 days and 1 day before (39): a source beside `date`, `jwt` and
+  `tls` that reads `loginExpiresAt`.
 - NOT IN IT: a role put in `fence.roles`. That is the operator's, on the reviewer's word, one role at a time.
 
 ## Files
 
 - mishmeret/fence.py, agents.sh, agents-lib.sh, background.py, role_sessions.py, role_guard.py,
-  start_reading_report.py; docs/REFERENCE.md
-- tests/test_fence.py, test_background.py, test_sessions.py, test_guard.py; notes/fence/mutations.json
+  start_reading_report.py, expiring.py, config.py; docs/REFERENCE.md
+- tests/test_fence.py, test_expiring.py, test_background.py, test_sessions.py, test_guard.py; notes/fence/mutations.json
 - notes/PLAN-FENCE-HOMES.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
