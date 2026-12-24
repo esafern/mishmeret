@@ -459,6 +459,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       fourth. The diff was read again whole.
     * STILL TO DO before any project turns the key on: launchd's own job tried; the reviewer's word on the guard and
       `claude stop` on another role's session.
+    * THE NEXT ROUND, `builder-background-2`: the six LOWs, and launchd's own job tried (the plan). Board #181 A is the
+      reviewer's word on the guard: a piece of its own, next.
 
 - M97 (a landing's frozen copy and macOS's cleaner, #2337), 2026-12-24, LANDED 19b32a16..57c9d360, READY TO LAND #2340:
   PLAN-LAND-DATES.md. A fault met by the operator's landing, mended at once. TO READ after the next 03:35: which of the

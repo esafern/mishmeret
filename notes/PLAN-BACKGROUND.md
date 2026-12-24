@@ -44,7 +44,8 @@ Gone from the code since: the keep-alive (G7), and `--all` in the session reader
    it; the window's server killed, both roles still running. By `agents.sh --watch` under `env -i` with the plist's PATH
    and no TERM: a start on a message, its ring, and a finish idle past the limit, `said: exit`, nothing started.
 
-NOT MEASURED: a start by launchd's own job; a logout or a restart; Linux; Windows; WezTerm showing the views.
+NOT MEASURED: a start by launchd's own job (tried in the next round, below); a logout or a restart; Linux; Windows;
+WezTerm showing the views.
 
 ## The design
 
@@ -107,6 +108,11 @@ that types, by a reader that leaves out a redraw's cursor moves, and exits 3 whe
 attach, not two, and the night run and the morning no longer type over words either. The night run says it once and
 leaves the role open, looks again each pass, and waits for a role that it could type to at last. 1: the watch's pass
 keeps the names it started. 3: one line, by name. 6: a test for each.
+
+LAUNCHD'S OWN JOB, TRIED 2026-12-24 with two placeholder roles on Haiku: `--install-watch`, its label a placeholder's
+and its file in a scratch home. Four passes, a minute apart: a start for message 1; a ring for message 2 alone; a look
+with nothing due; at one minute idle the finish typed, its sentence read, the session stopped. watch.err stayed empty.
+Then `--remove-watch`, no job and no session left. launchd gave the job no TERM and no LANG.
 
 ## What it does not do
 

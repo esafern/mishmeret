@@ -922,9 +922,9 @@ Its costs: a view is drawn again, for a moment at 200 columns, when a script rea
 the running sessions every ten seconds (0.17 s of CPU). The role guard does not refuse `claude stop`, `claude rm` or
 `claude attach` on another role's session, nor `background.py`'s own steps.
 
-Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by `agents.sh --watch` in the environment launchd
-gives it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.
-Not measured: launchd's own job, a logout or a restart of the machine, Linux, Windows, a view in WezTerm;
+Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by launchd's own job, as `--install-watch` writes
+it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.
+Not measured: a logout or a restart of the machine, Linux, Windows, a view in WezTerm;
 `claude update` while such sessions run. The status line, which writes the budget meter, is drawn with nobody attached
 while a turn runs, and not between turns. A resumed session keeps the MISHMERET_WOKEN of its first start.
 
