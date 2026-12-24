@@ -62,6 +62,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2341, #2342: THE CLEANER'S FAULT MENDED, LANDED 19b32a16..57c9d360 (608 passed): the frozen copy's files are marked
   as just read. Pinned 57c9d360ef1b197a41e73d7df7f3490bc972c75b; Girsa told (#11242 there). Proven only after the next
   03:35, by the builder's four placeholder files (mh-dates-placeholder), left alone. Not in #178, which need not wait.
+- THE FINISH (/finish-and-exit, 06:11). The reviewer's requests: the brief followed; this finish. No correction. Board
+  #173 answered A and acted on; #178 open. The rest of the session was the roles' messages (#2306 to #2342), each done.
+- Read at the end: main 31 past origin/main aeec560 (fetched); 8450 and 8451 answer, port 22 too; the demo's server
+  (pid 23581) up; the inbox empty; no background task of mine. The next push is not asked: its scan is to run then.
+- Deleted: O24's scratchpad (.../s/642360104832), looked at. O25's: disposable, its secret-names.txt already deleted.
+- MISS (a Board row): I told the reviewer that #176 asks what the builder does next, from its corner's words; it asks
+  when mutate.py is shipped to the other projects. Told right in the finish's report.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")

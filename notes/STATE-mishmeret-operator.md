@@ -2,12 +2,12 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O25, begun 2026-12-23)
+## Now (O25 finished, 2026-12-24)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and
+THE NEXT PUSH: not asked yet. OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and
 on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337, macOS's cleaner): gate main again.
@@ -15,11 +15,11 @@ Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #178 A the builder and the verifier told before its start.
-Piece 2 asks them for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
+Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Claude's waits on the builder's #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Waits the reviewer: the USB key; an API key to change (#2040, told);
-`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O24's end); may I stop the demo's
+`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O25's end); may I stop the demo's
 server (O24, the log)? Norm's own move to b9f9389 is committed there, not landed (ef88ef3).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
@@ -70,7 +70,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: the scratchpads .../s/642360104832 (O24) and .../s/343123207712 (O25). Kept in .night/operator-keep/:
+Disposable: O25's scratchpad, .../s/343123207712/scratchpad. Kept in .night/operator-keep/:
 Norm's two texts, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
