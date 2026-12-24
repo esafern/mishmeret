@@ -56,6 +56,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   70bbac388f70fbacf15efc4b99d8724d75d4525f. Girsa told (#11478 there). #187 withdrawn, out of date; our pin's move to
   70bbac38, all three pieces at once, asked as #188. The builder's word: `fence.roles` may name a role run by pi once
   our pin holds 70bbac38; asked after the move.
+- #2454, #2455: finished sessions' facts kept on disk (Girsa's report, #2370) LANDED 7215d2a9..6df3db92, 672 passed;
+  pinned 6df3db92a5c3ab771279cacc7d487bba42b3adbc; Girsa told. At #188's A the move takes it too, and the Board's
+  first answer after that move is slow once. Next from the builder: mutate.py shipped (#176 A).
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 

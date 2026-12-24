@@ -7,8 +7,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
-LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32).
-Our pin's move to 70bbac38: #188. Norm's note of these and of 902d35f5: not given yet.
+LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
+6df3db92 (the Board quick after a restart). Our pin's move: #188, at A to 6df3db92. Norm's note of these: not given.
 THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
