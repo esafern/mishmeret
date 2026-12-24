@@ -4,6 +4,7 @@
  ["g3 an edited copy gated", "    if edited:\n", "    if False:\n"],
  ["g4 a link out of the worktree as it was", "os.symlink(os.path.normpath(os.path.join(at, to)), p)", "os.symlink(to, p)"],
  ["g5 a link inside the worktree led back to it", "                if not os.path.normpath(os.path.join(d, to)).startswith(folder + os.sep):", "                if True:"],
+ ["g8 a link below the top led out from the top", "at = os.path.join(where.top, os.path.relpath(d, folder))", "at = where.top"],
  ["g6 the copy on the worktree's own index", "    os.unlink(os.path.join(folder, \".git\"))\n    said(os.path.dirname(folder), \"clone\", \"-q\", \"-s\", \"--no-checkout\", where.main_tree, folder + \"-git\")\n    os.rename(os.path.join(folder + \"-git\", \".git\"), os.path.join(folder, \".git\"))\n    said(folder, \"update-ref\", \"--no-deref\", \"HEAD\", head)\n    said(folder, \"reset\", \"-q\")\n", ""],
  ["g7 the copy's HEAD left at main's", "    said(folder, \"update-ref\", \"--no-deref\", \"HEAD\", head)\n", ""]
 ]

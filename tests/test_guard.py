@@ -2992,11 +2992,12 @@ def test_the_branch_is_gated_on_a_copy_that_no_one_edits(tmp_path, monkeypatch):
     land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
     (tmp_path / "beside").mkdir()
     (tmp_path / "beside" / "data.txt").write_text("outside\n", encoding="utf-8")
-    (tree / ".gitignore").write_text("/cache.txt\n/out\n/in\n", encoding="utf-8")
+    (tree / ".gitignore").write_text("/cache.txt\n/deep\n/in\n", encoding="utf-8")
     git(tree, "add", ".gitignore")
     git(tree, "commit", "-q", "-m", "placeholder: what git ignores")
     (tree / "cache.txt").write_text("ignored\n", encoding="utf-8")
-    (tree / "out").symlink_to("../beside/data.txt")
+    (tree / "deep").mkdir()
+    (tree / "deep" / "out").symlink_to("../../beside")          # below the top, as the case's own are (#2444, LOW 1)
     (tree / "in").symlink_to("cache.txt")
     head, seen = git(tree, "rev-parse", "HEAD").strip(), []
 
@@ -3007,7 +3008,7 @@ def test_the_branch_is_gated_on_a_copy_that_no_one_edits(tmp_path, monkeypatch):
             (tree / "placeholder.py").write_text("edited = True\n", encoding="utf-8")
             with open(os.path.join(t, "placeholder.py"), encoding="utf-8") as fh:
                 seen.append(fh.read())
-            for n in ("cache.txt", "out", "in"):
+            for n in ("cache.txt", "deep/out/data.txt", "in"):
                 with open(os.path.join(t, n), encoding="utf-8") as fh:
                     seen.append(fh.read())
             seen.append((git(t, "rev-parse", "HEAD").strip(), git(t, "status", "--porcelain"), os.readlink(f"{t}/in")))

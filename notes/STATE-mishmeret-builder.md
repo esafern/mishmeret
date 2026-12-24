@@ -29,11 +29,11 @@
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
-- NOW: the fence's condition 29 (#2409, #2412), small, `builder-fence-29`; its text on the Board alone until it lands.
-  Then #182 A: the gate before the merge on a frozen copy. Then sessions' facts kept on disk (#2403).
+- #182 A (M103) and the fence's 29 and 32 (M102), LANDED ..70bbac38, told #2451. #2447 is for condition 30.
+- NOW: finished sessions' facts kept on disk (#2403), `builder-kept-facts`, PLAN-KEPT-FACTS.md, with #2444's LOW 1.
   Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - Board #176, #177: the log, FINISHED 12-24. M97: after 03:35 on 12-25 read its files.
-- On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
+- On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
 

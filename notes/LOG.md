@@ -439,6 +439,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M103 (Board #182 A), 2026-12-24, LANDED a9afdf09..15a9dd5f: PLAN-182.md; READY TO LAND #2444, its LOW 1 (no test held
+  a link below the top folder) with the next piece. Not a clone: 6 of the first project's tests are skipped in one.
+- M102 (the fence's conditions 29 and 32), 2026-12-24, LANDED 46ad05c0..70bbac38: PLAN-FENCE.md, "ADDED BEFORE"; NOT YET
+  #2435 and #2443, READY TO LAND #2449. The operator told of both pieces, #2451.
+    * A PATTERN WIDENED WITHOUT ITS OTHER SIDE: closed by the beginnings of the names, it closed a file that Claude Code
+      writes after each shell command. The test had the names to close and none that must stay open; it has one now.
+    * A CHECK PRINTED BESIDE ITS COMMIT CHECKS NOTHING: a round of line wraps was committed in the call that showed two
+      lines still long, so it took a second commit.
 - M101 (Board #181 A, with #185 A), 2026-12-24, LANDED 09060108..22518f66: PLAN-181.md. Its plan READY ONCE REVISED
   (#2406); NOT YET #2427, READY TO LAND #2430. The hashes below and in the plan are the branch's, before its rebase.
     * THE CRASH, 17:29: the session was cut mid-turn. Six edits of the drill's manifest.json had not reached the disk;

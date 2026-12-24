@@ -1302,6 +1302,14 @@
   "how": "recorded: notes/PLAN-182.md's run (-- its selection -q -x); macOS alone, as the frozen copy's"
  },
  {
+  "file": "notes/kept-facts/mutations.json",
+  "default": "mishmeret/board_server.py",
+  "selection": {
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "restarted_server"]
+  },
+  "how": "recorded: notes/PLAN-KEPT-FACTS.md's run (-- its selection -q -x)"
+ },
+ {
   "file": "notes/last-word/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {

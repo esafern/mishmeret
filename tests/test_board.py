@@ -2014,6 +2014,41 @@ def test_the_first_answers_asked_at_once_parse_each_landed_session_once(tmp_path
     assert len(answers) == 8 and all(sorted(l["marker"] for l in a["landings"]) == ["s1", "s2", "s3"] for a in answers)
 
 
+def test_a_restarted_server_reads_no_transcript_of_a_session_that_it_knows(tmp_path, monkeypatch):
+    """notes/PLAN-KEPT-FACTS.md (#2370): each restart of the server had read every finished session's transcript again,
+    31 s on the first project's record. Its facts are kept in the Board's folder and read back; a session with none is
+    asked again; a file that cannot be read, or written, costs that reading and never the answer. Placeholder sessions
+    in a temporary board; the facts a stub."""
+    import importlib.util
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    known = {"s1": {"started": "2030-01-02T09:00:00+02:00", "nth_today": 2}}
+
+    def answer():
+        """A new server's: ({session: its number that day}, the sessions whose transcripts it read)."""
+        spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+        bs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bs)
+        asked = []
+        monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+        monkeypatch.setattr(bs.role_usage, "session_facts", lambda sid: asked.append(sid) or known.get(sid, {}))
+        if not bs.board.landings():
+            for sid in ("s1", "s2"):
+                bs.board.landed("ex-builder", f"- built {sid}", sid)
+        return {l["session"]: l.get("nth_words") for l in bs.board_view()["landings"]}, sorted(asked)
+    words, kept = {"s1": "session 2 of the day", "s2": None}, tmp_path / "board" / "session_facts.json"
+    assert answer() == (words, ["s1", "s2"])
+    assert json.loads(kept.read_text(encoding="utf-8")) == known, "s2 has none: not kept"
+    assert answer() == (words, ["s2"])
+    for broken in ('{"s1": {"started', "[]", '{"s1": {}}', '{"s1": null}'):
+        kept.write_text(broken, encoding="utf-8")
+        assert answer() == (words, ["s1", "s2"]), broken
+        assert json.loads(kept.read_text(encoding="utf-8")) == known, "whole again"
+    kept.unlink()
+    kept.mkdir()
+    assert answer() == (words, ["s1", "s2"])
+
+
 def test_a_landing_shows_on_its_corner_until_the_next_session_and_stays_in_the_history(tmp_path, monkeypatch):
     """The reviewer, 2026-10-25: a session's landing summary goes on the Board - its corner says Landed, not Not running,
     and shows the summary until the role's next session starts; every landing is kept, newest first under Landings; and

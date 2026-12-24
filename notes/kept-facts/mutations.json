@@ -1,0 +1,8 @@
+[
+ ["k1 the kept facts not read", "            FACTS.update(_kept_facts())", "            pass"],
+ ["k2 the facts not kept", "                _keep_facts()", "                pass"],
+ ["k3 a session with none kept", "json.dump({sid: f for sid, f in FACTS.items() if f}, fh)", "json.dump(FACTS, fh)"],
+ ["k4 a row with no facts taken for them", " if f[\"started\"] and f[\"nth_today\"]}", "}"],
+ ["k5 a broken file stops the answer", "    except (OSError, ValueError, TypeError, KeyError, AttributeError):\n        return {}", "    except OSError:\n        return {}"],
+ ["k6 a file that cannot be written stops the answer", "    except OSError:\n        pass            # the page", "    except ZeroDivisionError:\n        pass            # the page"]
+]

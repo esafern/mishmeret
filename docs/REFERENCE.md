@@ -549,7 +549,9 @@ its start set one) - and each end - Claude Code's `reason`, the closing sentence
 and its last words (300 characters) when it holds none. `agents.sh --next` writes one for a finished role it did not
 start again, and why. A role's corner, while no session of it runs, says "Left 14:32 without finishing" with its last
 words, or "Gone since 14:32, no end recorded" (a start with no end: its process killed, or the Mac stopped); the
-Finished sessions list keeps each end without the sentence, marked. Whether a role has started since its last finish
+Finished sessions list keeps each end without the sentence, marked. How long each finished session ran, and which of
+its day it was, are read once from the transcripts and kept in `<board_dir>/session_facts.json`: delete the file and
+restart the server to have them read again. Whether a role has started since its last finish
 is read from the start rows. A session that said nothing (the one `/clear` leaves between a finish and its `/exit`) is
 left out.
 

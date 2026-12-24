@@ -812,13 +812,44 @@ FACTS = {}   # session id: its start and its number that day - fixed once the se
 FACTS_LOCK = threading.Lock()
 
 
+def _facts_path():
+    return os.path.join(board.board_dir(), "session_facts.json")
+
+
+def _kept_facts():
+    """FACTS as an earlier server kept them; {} where no file is, or none that can be read: they are read from the
+    transcripts again."""
+    try:
+        with open(_facts_path(), encoding="utf-8") as fh:
+            return {sid: f for sid, f in json.load(fh).items() if f["started"] and f["nth_today"]}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {}
+
+
+def _keep_facts():
+    """FACTS kept in the Board's folder (#2370; notes/PLAN-KEPT-FACTS.md): at each restart the server had read every
+    finished session's transcript again, and those of its day, before its first answer. A session with none is left
+    out: its transcript may be found later."""
+    tmp = f"{_facts_path()}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({sid: f for sid, f in FACTS.items() if f}, fh)
+        os.replace(tmp, _facts_path())
+    except OSError:
+        pass            # the page is answered all the same; the next server reads the transcripts
+
+
 def with_facts(landing):
     """A landing with how long its session ran and which of its role's sessions that day it was (the reviewer,
     2026-10-25: "include session length alongside completion time - and number of sessions today")."""
     sid = landing.get("session")
     with FACTS_LOCK:
+        if not FACTS:
+            FACTS.update(_kept_facts())
         if sid and sid not in FACTS:
             FACTS[sid] = role_usage.session_facts(sid)
+            if FACTS[sid]:
+                _keep_facts()
     f = FACTS.get(sid) or {}
     out = dict(landing, **f)
     if f.get("started"):
