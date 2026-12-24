@@ -34,6 +34,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   landing for both. A test that writes through such a link still writes the original.
 - Girsa's 2, 4, 5 and 6 (the failing test's name on each row, mutate.py shipped to projects, a clone for each row, a
   docstring line): the builder's, which asks the reviewer for a turn (#2321). Girsa told of the commit at the landing.
+- #2322 the verifier corrects its #2314: no reason for the hand to wait on the pi fence's fix. The links' check comes
+  after its sweep of the fence's round. #2324: that round READY TO LAND at a80ddbd, the builder's to land; pinned then.
+- #2325 the verifier: mutate.py's links READY TO LAND at 94dc196, both commits together. Its NOTE 1, kept here: if a
+  row's selection ever holds a test that writes or reads through a link that leaves the tree, such links are left out
+  of the copy instead.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
