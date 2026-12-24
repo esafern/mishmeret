@@ -34,6 +34,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2350 the verifier, mine when the background piece is built: its part in the mishmeret-sessions skill, which the
   plan's Files lack; and before any project turns the key on, a start, a ring and a finish by a placeholder launchd
   job, looked at a minute later.
+- #2351 the architect: STEP 7 MENDED, 88dcd251, landed; read. After it each release is the reviewer's, on GitHub's page
+  from a link the operator gives; the token takes Girsa's second book too, and its pull requests, read-only. Its item 4
+  and Board #179, the reviewer's, are kept on the Board alone.
+- Norm's own note, found on the reviewer's clipboard, addressed to me: its pin's move (24e0b50, pushed), start_reads not
+  taken, and the release question. My answer, with the architect's words for docs/RELEASING.md, on the clipboard in its
+  place for the reviewer to relay.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
