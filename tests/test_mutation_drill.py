@@ -1,6 +1,7 @@
 """The mutation drill (notes/PLAN-MUTATION-DRILL.md; notes/design/mutation-drill-2026-12-15.md): every stored mutation
-run again on a frozen head, through guard-measure's mutate.py run(); its result kept and compared with the last. On a
-placeholder tree in tmp_path, never Mishmeret's own; and the manifest held to the stored files (condition 4)."""
+run again on a frozen head, through mishmeret-mutations' mutate.py run(); its result kept and compared with the
+last. On a placeholder tree in tmp_path, never Mishmeret's own; and the manifest held to the
+stored files (condition 4)."""
 import importlib.util
 import json
 import os
@@ -59,10 +60,11 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     put(frozen, "README.md", "THE ROOT\n")
     put(frozen, "tests/test_readme.py", "import os\n\n\ndef test_readme():\n    assert 'ROOT' in open(os.path.join("
         "os.path.dirname(__file__), '..', 'README.md')).read()\n")
-    os.makedirs(os.path.join(frozen, ".claude", "skills", "guard-measure"))
-    shutil.copy(os.path.join(ROOT, ".claude", "skills", "guard-measure", "mutate.py"),
-                os.path.join(frozen, ".claude", "skills", "guard-measure", "mutate.py"))
-    put(frozen, "notes/a/mutations.json", [["a1 f's step", "x + 1", "x + 2"], ["a2 g's factor", "x * 2", "x * 3"],
+    skill = os.path.join("mishmeret", "skills", "mishmeret-mutations")
+    os.makedirs(os.path.join(frozen, skill))
+    shutil.copy(os.path.join(ROOT, skill, "mutate.py"), os.path.join(frozen, skill, "mutate.py"))
+    put(frozen, "notes/a/mutations.json", [["a1 f's step", "x + 1", "x + 2", None, "test_f"],
+["a2 g's factor", "x * 2", "x * 3"],
                                            ["a3 gone", "x - 1", "x"], ["a4 apart", "x + 1", "x"],
                                            ["a5 moved", "x + 9", "x"], ["a6 retired", "x + 1", "x + 5"],
                                            ["a7 k's step", "x - 7", "x - 8"],
@@ -182,5 +184,5 @@ def test_the_manifest_names_every_stored_mutations_file(tmp_path):
         assert os.path.exists(os.path.join(ROOT, e["file"])), e["file"]
         if e.get("script"):
             continue
-        targets = {r[3] if len(r) > 3 else e["default"] for r in json.load(open(os.path.join(ROOT, e["file"])))}
+        targets = {(r + [None])[3] or e["default"] for r in json.load(open(os.path.join(ROOT, e["file"])))}
         assert None not in targets and targets <= set(e["selection"]), (e["file"], targets - set(e["selection"]))

@@ -1061,7 +1061,7 @@
    ".claude/skills/guard-measure/compare.py": ["tests/test_guard_measure.py"],
    ".claude/skills/guard-measure/decide.py": ["tests/test_guard_measure.py"],
    ".claude/skills/guard-measure/extract.py": ["tests/test_guard_measure.py"],
-   ".claude/skills/guard-measure/mutate.py": ["tests/test_guard_measure.py"],
+   "mishmeret/skills/mishmeret-mutations/mutate.py": ["tests/test_guard_measure.py"],
    ".claude/skills/guard-measure/probe.py": ["tests/test_guard_measure.py"],
    ".claude/skills/guard-measure/rules.py": ["tests/test_guard_measure.py"]
   },

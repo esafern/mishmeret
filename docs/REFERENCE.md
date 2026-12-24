@@ -951,8 +951,9 @@ while a turn runs, and not between turns. A resumed session keeps the MISHMERET_
 
 ## Skills shipped to every project
 
-`mishmeret/skills/` holds five Claude Code skills, Mishmeret's general procedures, pinned with the code they describe:
-`mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions`, `mishmeret-push-and-pin` and `mishmeret-review`
+`mishmeret/skills/` holds six Claude Code skills, Mishmeret's general procedures, pinned with the code they describe:
+`mishmeret-status-report`, `mishmeret-landing`, `mishmeret-sessions`, `mishmeret-push-and-pin`, `mishmeret-mutations`
+(its `mutate.py` takes one rule out at a time and names the test that fails) and `mishmeret-review`
 (notes/PLAN-REVIEW-SKILL.md: the verifier's check, its rules numbered R1, R2 ..., run by the role `land.verifier`
 names, else the one the reviewer asks - typed elsewhere, it sends that role a REQUEST; where a project does not land
 through `land.py`, the parts of the rules naming it or its gate are skipped and the rest holds; a project's own
@@ -961,12 +962,12 @@ review skill maps its numbers to these, and lessons are cited by name). Before e
 `.claude/skills/` of the folder the session starts in, from the pin, so a pin bump moves them at the next start:
 `agents.sh` runs it for the main clone, and each start line `setup_project.py` prints runs it first through the
 project's shim, `.claude/link_skills.py`. Its table names each skill's parts: landing the landing part, sessions the
-sessions part, status-report the board, sizes and start_reads parts, push-and-pin and review none - so a guard-only
-project gets those two. It replaces or removes only a link - one to a skill the pin no longer ships, or whose parts the
-config lacks, is removed - and never a file or folder of the project's own; a fault is said and the start goes on. The
-links hold this machine's path and are not committed: the project's `.gitignore` lists `.claude/skills/mishmeret-*`,
-below any line that un-ignores the folder (setup_project.py adds the line). A role run by pi gets the same skills by
-`--skill`, each by its path in the pin, and the project's own skills one by one. A project's own skill holds its
+sessions part, status-report the board, sizes and start_reads parts, push-and-pin, review and mutations none - so a
+guard-only project gets those three. It replaces or removes only a link - one to a skill the pin no longer ships, or
+whose parts the config lacks, is removed - and never a file or folder of the project's own; a fault is said and the
+start goes on. The links hold this machine's path and are not committed: the project's `.gitignore` lists
+`.claude/skills/mishmeret-*`, below any line that un-ignores the folder (setup_project.py adds the line). A role
+run by pi gets the same skills by `--skill`, each by its path in the pin, and the project's own skills one by one. A project's own skill holds its
 particulars and points to the shipped one for the rest. Its costs: a session started without the link step - a bare
 `claude --agent R` - keeps the last start's links, an older pin's after a bump. A SessionStart hook cannot do it:
 measured on Claude Code 2.1.334, a session reads its skills before that hook runs, and one relinked there still sends

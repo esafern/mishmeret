@@ -1,6 +1,7 @@
 """The guard-measure skill's scripts (.claude/skills/guard-measure/): extract.py reads Claude Code's and pi's
-transcripts, decide.py and compare.py are rule 45's two sides and its comparison, mutate.py takes a rule out at a
-time, probe.py judges cases on placeholder paths. Each on placeholder transcripts and trees in tmp_path."""
+transcripts, decide.py and compare.py are rule 45's two sides and its comparison, probe.py judges cases on placeholder
+paths; and the mishmeret-mutations skill's mutate.py, which takes a rule out at a time. Each on placeholder
+transcripts and trees in tmp_path."""
 import importlib.util
 import json
 import os
@@ -13,6 +14,7 @@ import pytest
 from conftest import PKG
 
 SKILL = os.path.join(os.path.dirname(PKG), ".claude", "skills", "guard-measure")
+MUTATE = os.path.join(PKG, "skills", "mishmeret-mutations", "mutate.py")
 run = lambda *a, **kw: subprocess.run([sys.executable, os.path.join(SKILL, a[0]), *a[1:]], capture_output=True,
                                       text=True, stdin=subprocess.DEVNULL, **kw)
 
@@ -81,7 +83,7 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
 
     def mutate(*rows, select=("tests", "-q")):
         mutations.write_text(json.dumps(list(rows)))
-        r = run("mutate.py", str(tree), "mishmeret/x.py", str(mutations), str(tmp_path / "scratch"), "--", *select)
+        r = run(MUTATE,str(tree), "mishmeret/x.py", str(mutations), str(tmp_path / "scratch"), "--", *select)
         return r.returncode, r.stdout.splitlines()
     red, green, absent = ["the rule", "return 1", "return 2"], ["a comment", "# the rule", "# a word"], ["absent", "nowhere", "x"]
     rc, lines = mutate(red)
@@ -107,7 +109,7 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
                                                  "    assert open(os.path.join(d, 'mishmeret.json')).read()\n"
                                                  "    assert 'SHIM = 1' in open(os.path.join(d, 'mishmeret_shim.py')).read()\n")
     mutations.write_text(json.dumps([["the shim's rule", "SHIM = 1", "SHIM = 2"]]))
-    r = run("mutate.py", str(tree), ".claude/mishmeret_shim.py", str(mutations), str(tmp_path / "scratch"), "--",
+    r = run(MUTATE,str(tree), ".claude/mishmeret_shim.py", str(mutations), str(tmp_path / "scratch"), "--",
             "tests/test_shim.py", "-q")
     assert r.returncode == 0 and r.stdout.splitlines()[1].startswith("RED   the shim's rule"), r.stdout
     (tree / "tests" / "test_shim.py").unlink()
@@ -125,7 +127,7 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
         "    assert open(os.path.join(ROOT, 'notes', 'BRIEF.md')).read()\n"
         "    assert not [d for d in ('.git', '.pins', '.venv', 'scratch') if os.path.exists(os.path.join(ROOT, d))]\n")
     mutations.write_text(json.dumps([["the readme's count", "COUNT = 3", "COUNT = 4"]]))
-    r = run("mutate.py", str(tree), "README.md", str(mutations), str(tree / "scratch"), "--", "tests/test_root.py", "-q")
+    r = run(MUTATE,str(tree), "README.md", str(mutations), str(tree / "scratch"), "--", "tests/test_root.py", "-q")
     assert r.returncode == 0 and r.stdout.splitlines()[1].startswith("RED   the readme's count"), r.stdout
     (tree / "tests" / "test_root.py").unlink()
     # the probe asks every Bash rule the hook runs (its LOW 1: a piped check had read as let through)
@@ -141,10 +143,34 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
 
 def mutate_module():
     """This tree's mutate.py under a name of its own: the drill's tests import a frozen tree's as `mutate`."""
-    spec = importlib.util.spec_from_file_location("mutate_here", os.path.join(SKILL, "mutate.py"))
+    spec = importlib.util.spec_from_file_location("mutate_here", MUTATE)
     mutate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mutate)
     return mutate
+
+
+def test_a_row_that_names_where_it_goes_red_is_red_there_alone(tmp_path, capsys):
+    # a row of this project's went red in its own test, at another check's line (#2319; Board #176 A)
+    mutate, tree, rows = mutate_module(), tmp_path / "tree", tmp_path / "m.json"
+    (tree / "tests").mkdir(parents=True)
+    (tree / "x.py").write_text("F = 1\nG = 1\nH = 1\n")
+    # its output holds a summary's words, as a test that runs pytest does
+    (tree / "tests" / "test_x.py").write_text(
+        "def test_f():\n    s = open('x.py').read()\n    print('FAILED tests/test_no.py::test_no - x')\n"
+        "    assert 'F = 1' in s, 'the first check'\n    assert 'G = 1' in s, 'the second check'\n\n\n"
+        "def test_h():\n    assert 'H = 1' in open('x.py').read()\n")
+
+    def said(old, new, where):
+        rows.write_text(json.dumps([["r", old, new, None, where]]))
+        rc = mutate.main(str(tree), "x.py", str(rows), str(tmp_path / "scratch"), ["tests", "-q"])
+        return rc, capsys.readouterr().out.splitlines()[1]
+    rc, line = said("G = 1", "G = 2", "the second check")
+    assert rc == 0 and line.startswith("RED   r  tests/test_x.py::test_f  E "), line      # by its words
+    assert said("G = 1", "G = 2", "test_f")[0] == 0                                       # by its test
+    rc, line = said("F = 1", "F = 2", "the second check")
+    assert rc == 1 and line.startswith("ELSEWHERE (not 'the second check' alone) r  tests/test_x.py::test_f"), line
+    rc, line = said("F = 1\nG = 1\nH = 1", "none", "test_f")                              # it, and another with it
+    assert rc == 1 and line.startswith("ELSEWHERE") and "::test_f  tests/test_x.py::test_h  E " in line, line
 
 
 def test_a_link_is_copied_as_a_link_and_no_row_writes_through_one(tmp_path):

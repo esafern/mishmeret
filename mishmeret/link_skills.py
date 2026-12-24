@@ -25,7 +25,8 @@ SKILLS = os.path.join(HERE, "skills")
 # so a guard-only project is not handed a procedure for a script it does not have (the architect's condition 2)
 NEEDS = {"mishmeret-landing": ("landing",), "mishmeret-sessions": ("sessions",),
          "mishmeret-status-report": ("board", "sizes", "start_reads"), "mishmeret-push-and-pin": (),
-         "mishmeret-review": ()}    # its rules hold without land.py, the parts naming it said (#27; MEDIUM 1)
+         "mishmeret-review": (),    # its rules hold without land.py, the parts naming it said (#27; MEDIUM 1)
+         "mishmeret-mutations": ()}
 
 
 def taken(cfg):

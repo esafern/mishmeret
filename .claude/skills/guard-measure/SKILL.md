@@ -32,11 +32,12 @@ thought of; the record shows what sessions actually type.
    leaves it to the fence (Board #154 A, #157 A).
 3. THE BUILD AND ITS TESTS: each form of the plan as a refused case, each let-through form as a fine one, in
    tests/test_guard.py, on placeholder paths.
-4. EACH RULE RED WITH IT TAKEN OUT: one `[name, old, new]` per rule in a JSON list, `old` the rule's own text, then
-   `python3 -I mutate.py <the worktree> mishmeret/role_guard.py MUTATIONS <scratch> -- tests/test_guard.py -k "<the
-   new tests>" -q -x`. It runs the selection unmutated first, and stops unless that passes. Then every line must read
-   RED, which is pytest's exit 1 alone: `EXIT 2` (a broken file), `EXIT 5` (nothing collected) or `TIMEOUT` (past
-   mutate.py's LIMIT, 20 minutes) is not a rule's test failing. A GREEN is answered before the piece goes on: either
+4. EACH RULE RED WITH IT TAKEN OUT (the mishmeret-mutations skill, which holds mutate.py): one `[name, old, new]` per
+   rule in a JSON list, `old` the rule's own text, then `python3 -I mutate.py <the worktree> mishmeret/role_guard.py
+   MUTATIONS <scratch> -- tests/test_guard.py -k "<the new tests>" -q -x`. It runs the selection
+   unmutated first, and stops unless that passes. Then every line must read RED, which is
+   pytest's exit 1 alone: `EXIT 2` (a broken file), `EXIT 5` (nothing collected) or `TIMEOUT` (past mutate.py's LIMIT,
+   20 minutes) is not a rule's test failing. A GREEN is answered before the piece goes on: either
    the tests cannot see the rule, or the rule does nothing (THE MUTATION THAT DID NOT FAIL). Add the case that pins
    it, or delete the rule. A row may name its own file as a fourth element.
 5. RULE 45, OLD AGAINST NEW ON THE WHOLE RECORD:

@@ -228,7 +228,7 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
                           f"git -C {root} worktree add {pi_tree} -b ex-pi"], lines
     assert lines[5] == f"cd {root} && python3 .claude/hooks/ref_hook.py --install", lines
     # --name, as agents.sh starts one; each Claude Code start links the shipped skills first, from the pin, and a pi
-    # start names them - a guard-only config takes push-and-pin and review (notes/PLAN-SKILLS-REACH.md,
+    # start names them - a guard-only config takes push-and-pin, review and mutations (notes/PLAN-SKILLS-REACH.md,
     # notes/PLAN-REVIEW-SKILL.md). The pi line is pi_start.py's, agents.sh's one (mishmeret-architect's condition 14):
     # its agent file appended, as its worktree will hold it
     assert lines[6:] == [f"cd {root} && {{ python3 .claude/link_skills.py; claude --agent ex-operator --name ex-operator; }}",
@@ -236,7 +236,8 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
                          "--name ex-builder; }", f"cd {pi_tree} && pi --no-extensions --name ex-pi --role ex-pi -e "
                          f"{pin}/mishmeret/pi_guard.ts --append-system-prompt {pi_tree}/.claude/agents/ex-pi.md "
                          f"--skill {pin}/mishmeret/skills/mishmeret-push-and-pin "
-                         f"--skill {pin}/mishmeret/skills/mishmeret-review"], lines
+                         f"--skill {pin}/mishmeret/skills/mishmeret-review "
+                         f"--skill {pin}/mishmeret/skills/mishmeret-mutations"], lines
     # A FAILED CD STARTS NOTHING (mishmeret-verifier's LOW 1): the builder's line run as printed, its worktree not made
     # yet, a stand-in claude first on PATH
     stub = tmp_path / "stub"
@@ -331,7 +332,8 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
                            text=True, timeout=60)
         assert r.returncode == 0 and r.stderr == "", r.stderr
         skills = tree / ".claude" / "skills"
-        assert sorted(os.listdir(skills)) == ["mishmeret-push-and-pin", "mishmeret-review"], os.listdir(skills)
+        assert sorted(os.listdir(skills)) == ["mishmeret-mutations", "mishmeret-push-and-pin", "mishmeret-review"], \
+            os.listdir(skills)
         for name in os.listdir(skills):
             assert os.path.realpath(skills / name) == \
                 os.path.realpath(os.path.join(PKG, "skills", name))     # the pin (here, this tree)

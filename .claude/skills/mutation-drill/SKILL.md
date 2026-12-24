@@ -1,6 +1,6 @@
 ---
 name: mutation-drill
-description: Run every stored mutation again on one head of Mishmeret's main - each row through guard-measure's mutate.py on a frozen copy, each GREEN checked on the whole suite and a clone, the dated result compared with the last - and report what changed; the monthly drill (notes/PLAN-MUTATION-DRILL.md), for the role that runs it (Board #81).
+description: Run every stored mutation again on one head of Mishmeret's main - each row through mishmeret-mutations' mutate.py on a frozen copy, each GREEN checked on the whole suite and a clone, the dated result compared with the last - and report what changed; the monthly drill (notes/PLAN-MUTATION-DRILL.md), for the role that runs it (Board #81).
 ---
 
 The reviewer, Board #80 A: the monthly mutation drill lives here. Its plan is notes/PLAN-MUTATION-DRILL.md; its design

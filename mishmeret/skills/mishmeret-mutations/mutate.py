@@ -1,19 +1,24 @@
 """Each rule taken out, one at a time: for every [name, old, new] in MUTATIONS (a JSON list; a fourth element names the
-row's own file, else FILE), the file (a path inside TREE) with `old` replaced by `new` - exactly once - on a fresh copy
-of TREE whole, less .git, .pins/ and .venv/ (never the tree itself; a worktree's .git would share its index), then
-pytest run there with PYTEST_ARGS. A test that needs a git repository or a clone (the visitor's demo) is left out of
-the rows' selection: the copy is neither. A link is copied as a link, so a test that writes through one that leaves TREE
-writes the original; a row whose own file is behind such a link is refused.
+row's own file, else, or with null, FILE), the file (a path inside TREE) with `old` replaced by `new` - exactly once -
+on a fresh copy of TREE whole, less .git, .pins/ and .venv/ (never the tree itself; a worktree's .git would share its
+index), then pytest run there with PYTEST_ARGS, by the Python that runs this script. A test that needs a git repository
+or a clone (the visitor's demo) is left out of the rows' selection: the copy is neither. A link is copied as a link, so
+a test that writes through one that leaves TREE writes the original; a row whose own file is behind such a link is
+refused.
+
+A fifth element says where the row must go red (Board #176 A): a text, the test's name or words of its failure. The row
+is RED only if one test failed, that one alone, and its id or its first `E ` line holds the text; else it is ELSEWHERE.
+With `-x` in PYTEST_ARGS no second failure is seen.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
 (girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
 - its tests ran and one failed; any other exit is printed with its code, and a run past LIMIT is TIMEOUT, killed with
-what it started. A GREEN, another exit, a TIMEOUT, or an `old` not found exactly once makes the exit 1.
+what it started. A GREEN, an ELSEWHERE, another exit, a TIMEOUT, or an `old` not found exactly once makes the exit 1.
 
     python3 -I mutate.py TREE FILE MUTATIONS SCRATCH -- PYTEST_ARGS...
 
-Prints the baseline's result, then RED, GREEN, EXIT <code> or TIMEOUT per mutation, with the first assertion or error
-line."""
+Prints the baseline's result, then RED, GREEN, ELSEWHERE, EXIT <code> or TIMEOUT per mutation, with each test that
+failed and the first assertion or error line."""
 import json
 import os
 import shutil
@@ -32,7 +37,8 @@ LIMIT = 1200
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
-    """pytest's exit and its first `E ` line, on a fresh copy of `tree` with `rel`'s `old` replaced by `new`."""
+    """(pytest's exit, its first `E ` line, the ids of the tests that failed) on a fresh copy of `tree` with `rel`'s
+    `old` replaced by `new`."""
     work = os.path.join(scratch, "mutant")
     shutil.rmtree(work, ignore_errors=True)
     top, keep_out = os.path.abspath(tree), os.path.abspath(scratch)       # a scratch inside the tree is not copied
@@ -57,35 +63,41 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
                 os.killpg(p.pid, signal.SIGKILL)
             except (ProcessLookupError, PermissionError):    # gone, or exiting (macOS's EPERM, #687)
                 pass
-    return p.returncode, next((ln.strip() for ln in out.splitlines() if ln.startswith("E ")), "")
+    # after pytest's last summary heading alone: a test's own output may hold such lines
+    summary = out.rpartition(" short test summary info ")[2].splitlines()
+    failed = [ln.split(" ", 1)[1].split(" - ")[0] for ln in summary if ln.startswith(("FAILED ", "ERROR "))]
+    return p.returncode, next((ln.strip() for ln in out.splitlines() if ln.startswith("E ")), ""), failed
 
 
 def timed(*args):
-    """run(), or past LIMIT ("TIMEOUT", its words)."""
+    """run(), or past LIMIT ("TIMEOUT", its words, no test)."""
     try:
         return run(*args)
     except subprocess.TimeoutExpired:
-        return "TIMEOUT", f"past {LIMIT} s"
+        return "TIMEOUT", f"past {LIMIT} s", []
 
 
 def main(tree, rel, mutations, scratch, pytest_args):
-    rc, first = timed(tree, scratch, pytest_args)
+    rc, first, _ = timed(tree, scratch, pytest_args)
     if rc != 0:
         print(f"BASELINE EXIT {rc}: the unmutated run must pass before a mutation means anything  {first[:150]}")
         return 1
     print("BASELINE passed")
     bad = 0
     for row in json.load(open(mutations, encoding="utf-8")):
-        name, old, new, path = (row + [rel])[:4]
+        name, old, new, path, where = (row + [None, None])[:5]
+        path = path or rel
         count = open(os.path.join(tree, path), encoding="utf-8").read().count(old)
         if count != 1:
             print(f"NOT FOUND ONCE ({count}): {name}")
             bad = 1
             continue
-        rc, first = timed(tree, scratch, pytest_args, path, old, new)
+        rc, first, failed = timed(tree, scratch, pytest_args, path, old, new)
         verdict = "RED  " if rc == 1 else "GREEN" if rc == 0 else rc if rc == "TIMEOUT" else f"EXIT {rc}"
-        print(f"{verdict} {name}  {first[:150]}")
-        bad |= rc != 1
+        if rc == 1 and where and not (len(failed) == 1 and (where in failed[0] or where in first)):
+            verdict = f"ELSEWHERE (not {where!r} alone)"
+        print(f"{verdict} {name}  {''.join(f + '  ' for f in failed)}{first[:150]}")
+        bad |= not verdict.startswith("RED")
     return bad
 
 

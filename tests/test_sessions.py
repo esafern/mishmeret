@@ -562,8 +562,8 @@ def test_agents_sh_links_the_shipped_skills_and_only_ever_a_link(tmp_path):
                          stdin=subprocess.DEVNULL, timeout=60)
     assert out.returncode == 0, out.stderr
     shipped = sorted(os.listdir(os.path.join(PKG, "skills")))
-    assert shipped == ["mishmeret-landing", "mishmeret-push-and-pin", "mishmeret-review", "mishmeret-sessions",
-                       "mishmeret-status-report"]
+    assert shipped == ["mishmeret-landing", "mishmeret-mutations", "mishmeret-push-and-pin", "mishmeret-review",
+                       "mishmeret-sessions", "mishmeret-status-report"]
     for name in shipped:
         if name != "mishmeret-sessions":
             assert (skills / name).is_symlink(), name

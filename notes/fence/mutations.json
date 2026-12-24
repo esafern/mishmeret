@@ -11,7 +11,7 @@
 ["f10 main's lock open whole", "(allow file-write-data (literal {q(f'{git}/{LOCK}')}))", "(allow file-write* (literal {q(f'{git}/{LOCK}')}))"],
 ["f11 main's lock closed", "             f\"(allow file-write-data (literal {q(f'{git}/{LOCK}')}))\",\n", ""],
 ["f12 launchctl open", "             '(deny process-exec (literal \"/bin/launchctl\"))',", "            "],
-["f13 the ports closed by the name localhost", "(remote tcp \"*:{p}\")", "(remote tcp \"localhost:{p}\")"],
+["f13 the ports closed by the name localhost", "(remote tcp \"*:{p}\")", "(remote tcp \"localhost:{p}\")", null, "::ffff:0.0.0.0"],
 ["f14 words typed into the terminal", "             \"(deny file-ioctl (ioctl-command TIOCSTI))\",", "            "],
 ["f15 top let through as ps is", "             '(allow process-exec (literal \"/bin/ps\") (with no-sandbox))']", "             '(allow process-exec (literal \"/bin/ps\") (literal \"/usr/bin/top\") (with no-sandbox))']"],
 ["f16 its tree's .claude may be put aside", "f\"{t}/.claude\", ", ""],

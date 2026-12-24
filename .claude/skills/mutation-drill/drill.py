@@ -5,8 +5,9 @@ that no longer sees its rule - a finding.
     python3 -I drill.py FROZEN RUNS SCRATCH [--workers N] [--only FILE ...]
 
 FROZEN is a copy of main's head that no one edits (`git clone -s <main clone> <scratch>/frozen`: it has a HEAD, and
-no session works in it). Each JSON file's rows go through FROZEN's .claude/skills/guard-measure/mutate.py `run()`,
-unchanged (the operator's #610), with the manifest's selection for the row's target - FROZEN's
+no session works in it). Each JSON file's rows go through FROZEN's mishmeret/skills/mishmeret-mutations/mutate.py
+`run()`, unchanged (the operator's #610), with the manifest's selection for the row's target; a row's fifth element,
+where it must go red, is not read here. The manifest is FROZEN's
 .claude/skills/mutation-drill/manifest.json - and each selection run once unmutated first. A row whose `old` is not found
 exactly once in its target is listed apart, not run; so is one the manifest marks not run here, and one whose
 selection fails unmutated (which fails the run). A row green under its selection runs again on the whole suite, then
@@ -75,13 +76,14 @@ def noted(xml, frozen, call):
 def load_run(frozen):
     """FROZEN's mutate.run, which copies the tree whole less .git (condition 2 as settled, the architect's #659; the
     operator's change to mutate.py, #662): tests read README.md, the root agents.sh and notes/ (#656)."""
-    sys.path.insert(0, os.path.join(frozen, ".claude", "skills", "guard-measure"))
+    sys.path.insert(0, os.path.join(frozen, "mishmeret", "skills", "mishmeret-mutations"))
     import mutate
     mutate.LIMIT = LIMIT
 
     def run(scratch, selection, rel=None, old=None, new=None):
         xml = os.path.join(os.path.abspath(scratch), "junit.xml")      # beside the copy: mutate.run clears the copy
-        return noted(xml, frozen, lambda: mutate.run(frozen, scratch, [*selection, "--junitxml=" + xml], rel, old, new))
+        args = [*selection, "--junitxml=" + xml]
+        return noted(xml, frozen, lambda: mutate.run(frozen, scratch, args, rel, old, new)[:2])
     return run
 
 
@@ -115,7 +117,7 @@ def rows_of(frozen, entry, overrides):
     out = []
     for r in rows:
         name, old, new = r[:3]
-        target = r[3] if len(r) > 3 else entry.get("default")
+        target = (r[3] if len(r) > 3 else None) or entry.get("default")
         key = name.split()[0]
         o = mine.get(name) or mine.get(key) or {}
         if "retired" in o:
