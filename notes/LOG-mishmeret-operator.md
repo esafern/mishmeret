@@ -58,6 +58,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   nearly two minutes: to the builder (#2370), no hurry.
 - #2372 the verifier: Board #180 answered A, the builder's right after #2360. The background roles (#6) merged,
   72b960c3..d9ea29f7, off with no key; the builder's last gate still ran when this was written.
+- #2374 the builder: that gate, 639 passed. It mends `agents.sh --restart`, which did not start again the roles it had
+  stopped: on our pin the hand's way back wants `bash agents.sh` after it, for my own session; the reviewer told, and
+  Girsa (#11323 there). The week at 94% at 13:43, by the builder.
+- #181 answered A. #2378, #2382 the verifier: the fixes of #2360 and #180 NOT YET, one MEDIUM each, back to it once.
+  Asked whether REFERENCE may name what stays open of #2360: no, the safe use alone (#2379, #2380). Until #180's fix is
+  pinned, a NOT YET sent while a landing of mine runs: I stop the landing myself.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
