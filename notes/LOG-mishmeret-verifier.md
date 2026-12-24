@@ -8,7 +8,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   A's LOW 1: READY TO LAND (typed #2453, the operator's copy #2454), no finding. kept-facts-2026-12-24.md. Live servers
   on copies of the first project's Board folder: 39.6 s before, 0.29 s at a restart, 571 rows the same; two at once and
   one killed mid-reading, no fault. No finished session's facts changed after its finish, 512 and 59 counted. 672
-  passed, 14 mutations of 14 RED. Owed: a look at the landing. Probes: kf/.
+  passed, 14 mutations of 14 RED. LANDED as 6df3db92, the commit checked, by patch-id. Probes: kf/.
 
 - **V476.** 2026-12-24 - #2448, the fence's conditions 29 and 32 at 7f31461a: READY TO LAND (typed #2449, the
   operator's copy #2450), no finding. fence-29-2026-12-24.md, its last section. 42 passed in test_fence.py, 29 mutations
