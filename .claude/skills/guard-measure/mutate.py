@@ -2,7 +2,8 @@
 row's own file, else FILE), the file (a path inside TREE) with `old` replaced by `new` - exactly once - on a fresh copy
 of TREE whole, less .git, .pins/ and .venv/ (never the tree itself; a worktree's .git would share its index), then
 pytest run there with PYTEST_ARGS. A test that needs a git repository or a clone (the visitor's demo) is left out of
-the rows' selection: the copy is neither.
+the rows' selection: the copy is neither. A link is copied as a link, so a test that writes through one that leaves TREE
+writes the original; a row whose own file is behind such a link is refused.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
 (girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
@@ -35,11 +36,14 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     work = os.path.join(scratch, "mutant")
     shutil.rmtree(work, ignore_errors=True)
     top, keep_out = os.path.abspath(tree), os.path.abspath(scratch)       # a scratch inside the tree is not copied
-    shutil.copytree(top, work, ignore=lambda d, names: [
+    # a link stays a link: what is behind one, a credentials file say, is not copied (#2319)
+    shutil.copytree(top, work, symlinks=True, ignore=lambda d, names: [
         n for n in names
         if (os.path.abspath(d) == top and n in LEFT_OUT) or os.path.join(os.path.abspath(d), n) == keep_out])
     if rel:
-        path = os.path.join(work, rel)
+        path = os.path.realpath(os.path.join(work, rel))
+        if not path.startswith(os.path.realpath(work) + os.sep):
+            raise ValueError(f"{rel} is behind a link that leaves the tree: the row would change the original")
         src = open(path, encoding="utf-8").read()
         open(path, "w", encoding="utf-8").write(src.replace(old, new))
     env = {k: v for k, v in os.environ.items() if k not in DROP_ENV}

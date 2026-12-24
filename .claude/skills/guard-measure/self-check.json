@@ -22,5 +22,7 @@
   ["mutate: found exactly once", "if count != 1:", "if False:", ".claude/skills/guard-measure/mutate.py"],
   ["mutate: each run's limit", "p.communicate(timeout=LIMIT)", "p.communicate()", ".claude/skills/guard-measure/mutate.py"],
   ["mutate: the rows after a timeout run", "    except subprocess.TimeoutExpired:", "    except ZeroDivisionError:", ".claude/skills/guard-measure/mutate.py"],
-  ["mutate: a run's children killed with it", "os.killpg(p.pid, signal.SIGKILL)", "p.kill()", ".claude/skills/guard-measure/mutate.py"]
+  ["mutate: a run's children killed with it", "os.killpg(p.pid, signal.SIGKILL)", "p.kill()", ".claude/skills/guard-measure/mutate.py"],
+  ["mutate: a link copied as a link", "symlinks=True", "symlinks=False", ".claude/skills/guard-measure/mutate.py"],
+  ["mutate: no row written through a link", "if not path.startswith(os.path.realpath(work) + os.sep):", "if False:", ".claude/skills/guard-measure/mutate.py"]
 ]

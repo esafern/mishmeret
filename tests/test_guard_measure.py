@@ -8,6 +8,8 @@ import subprocess
 import sys
 import time
 
+import pytest
+
 from conftest import PKG
 
 SKILL = os.path.join(os.path.dirname(PKG), ".claude", "skills", "guard-measure")
@@ -137,11 +139,36 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
     assert [line.split()[0] for line in r.stdout.splitlines()] == ["REFUSED", "REFUSED", "REFUSED", "let"], r.stdout
 
 
-def test_a_mutant_that_never_ends_is_a_timeout_its_children_killed_and_the_next_row_run(tmp_path, monkeypatch, capsys):
-    # one hung a sweep for 44 minutes, in silence (mishmeret-builder's #2310)
-    spec = importlib.util.spec_from_file_location("mutate_with_a_limit", os.path.join(SKILL, "mutate.py"))
+def mutate_module():
+    """This tree's mutate.py under a name of its own: the drill's tests import a frozen tree's as `mutate`."""
+    spec = importlib.util.spec_from_file_location("mutate_here", os.path.join(SKILL, "mutate.py"))
     mutate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mutate)
+    return mutate
+
+
+def test_a_link_is_copied_as_a_link_and_no_row_writes_through_one(tmp_path):
+    # a worktree's link to a credentials file had its text copied into the scratch, for each row (#2319)
+    mutate, tree, outside = mutate_module(), tmp_path / "tree", tmp_path / "outside.txt"
+    (tree / "tests").mkdir(parents=True)
+    (tree / "tests" / "test_x.py").write_text("def test_f():\n    assert True\n")
+    (tree / "x.py").write_text("F = 1\n")
+    outside.write_text("placeholder text\n")
+    (tree / "out.txt").symlink_to(outside)
+    (tree / "in.py").symlink_to("x.py")
+    copy = tmp_path / "scratch" / "mutant"
+    run_row = lambda rel, old, new: mutate.run(str(tree), str(tmp_path / "scratch"), ["tests", "-q"], rel, old, new)
+    assert run_row("in.py", "F = 1", "F = 2")[0] == 0
+    assert (copy / "out.txt").is_symlink(), "the text behind a link was copied"
+    assert (copy / "x.py").read_text() == "F = 2\n" and (tree / "x.py").read_text() == "F = 1\n"
+    with pytest.raises(ValueError, match="out.txt"):
+        run_row("out.txt", "placeholder", "changed")
+    assert outside.read_text() == "placeholder text\n"
+
+
+def test_a_mutant_that_never_ends_is_a_timeout_its_children_killed_and_the_next_row_run(tmp_path, monkeypatch, capsys):
+    # one hung a sweep for 44 minutes, in silence (mishmeret-builder's #2310)
+    mutate = mutate_module()
     monkeypatch.setattr(mutate, "LIMIT", 10)
     tree, child = tmp_path / "tree", tmp_path / "child"
     (tree / "tests").mkdir(parents=True)
