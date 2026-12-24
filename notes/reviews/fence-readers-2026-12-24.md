@@ -71,3 +71,19 @@ SIZE: mishmeret/ +216 -125, tests +164 -14, against 3b3092b7. R5's search: `exce
 `S_ISREG`, `islink`, `isfile(`: no helper that `or_else` or `_plain` repeats.
 
 Scripts: `.night/verifier-keep/rr/`.
+
+## After it: four small repairs (2026-12-25, #2503, for Board #192 A)
+
+6a64d66fe79ad2ab38a5aa40dfada63a904811a9 (builder-fence-small, one commit on 21c484be). Verdict: **READY TO LAND**
+(typed #2504), no finding. It takes #2495's two LOW and the two of fence-architect-2026-12-25.md.
+
+- A first fenced start in a trial project where pi never ran, the real pi, this head as the pin: the folder is made, the
+  presence written from inside the fence, and the watch rings the role.
+- What the two new lines of `_count` could cost is a true file passed over whole. Counted: our record, 180 files, 94,358
+  calls, none refused; a sample of the first project's, 43 files, 13,112 calls, none.
+- REFERENCE.md's three lines are those that were run.
+- The suite: 683 passed, 0 failed. notes/fence-readers/mutations.json: 32 RED of 32; f30 RED. The lane check passes.
+
+NOT RUN: a true sign-in; the other rows of notes/fence/mutations.json. SIZE: mishmeret/ +5 -2, tests +17 -1.
+
+Scripts: `.night/verifier-keep/sm/`.
