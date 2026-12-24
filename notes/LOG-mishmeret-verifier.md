@@ -6,7 +6,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 
 - **V476.** 2026-12-24 - #2448, the fence's conditions 29 and 32 at 7f31461a: READY TO LAND (typed #2449, the
   operator's copy #2450), no finding. fence-29-2026-12-24.md, its last section. 42 passed in test_fence.py, 29 mutations
-  of 29 RED. Owed: a look at the landing, by patch-id. Probe: f29/cwd3.py.
+  of 29 RED. LANDED 46ad05c0..70bbac38: its seven commits are those checked, by patch-id. Probe: f29/cwd3.py.
 
 - **V475.** 2026-12-24 - #2441, the fence's condition 29 with 32, the round at 17fc90cb: NOT YET (typed #2443, the
   architect's copy #2445). fence-29-2026-12-24.md, its last section; one MEDIUM and one NIT on the Board alone. What
