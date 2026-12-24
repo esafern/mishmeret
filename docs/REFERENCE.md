@@ -731,7 +731,8 @@ own tree: `.claude/settings.local.json` and the files that tell git where the tr
 the folders where tmux and Claude Code (its daemon, its sessions, its way to the browser) keep their sockets. Closed
 too: a signal to a program outside (but the question whether it lives, signal 0), another program's socket, the
 Boards' ports and port 22 at every address, words typed into its terminal for the shell outside, launchd, `open`,
-Apple events and `top` (it runs as root and can signal any program: a role in a fence reads the CPU's last figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
+Apple events and `top` (it runs as root and can signal any program: a role in a fence reads the CPU's last
+figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
 
 ITS HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
 `AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its
