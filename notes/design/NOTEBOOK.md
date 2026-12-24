@@ -235,6 +235,9 @@ At start read section 1 alone; the rest by section, on demand.
 - A RECORD KEEPS WHAT ITS COMMIT CANNOT GIVE BACK. A run's record names its commit, its outcomes and what decided each;
   what can be read again at that commit is a second copy. And a place is proposed for a record only once the very step
   that puts it there has been run: I read the lane, not the notes landing's own rule (drill-record-2026-12-24.md).
+- WHAT A FENCE CAN SAY IS READ IN APPLE'S OWN PROFILES. I know of no manual for the language, and a filter's name
+  guessed wrong looks like a filter that is not there. /System/Library/Sandbox/Profiles shows each one in use, often with its
+  reason beside it (2026-12-24, condition 32).
 
 ## 2. Questions and answers
 

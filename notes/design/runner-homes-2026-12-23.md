@@ -88,3 +88,7 @@ through a link; the suite with the caches closed (since run by the builder, belo
 In the builder's profile, with the runners' folders and both caches closed: 508 of 514 tests passed. The other six,
 all in tests/test_pi_role.py, needed pi to lock a file in its own folder; with PI_CODING_AGENT_DIR on a scratch folder
 that file's 8 tests pass. So nothing in the two caches has to be opened for the suite (condition 22). Not run by me.
+
+## Since: the running sessions, read from inside (2026-12-24)
+
+Condition 25 was tried with no fence. Inside one, the list is read right only with condition 32 (#2439).

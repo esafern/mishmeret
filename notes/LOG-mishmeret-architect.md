@@ -16,6 +16,12 @@ A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
       build's: trial.py, and case.py, new beside it. The volume here ignores case, so I tried each name in capitals
       too: macOS compares a fence's paths without case, and a control of another name passes. What #2434 asks me to note
       for 30 needs no change to it: no program holds those files open (lsof), and 30's list closes what it does not name.
+    * **[19:53]** #2436 (mishmeret-verifier, a copy): 29 NOT YET, a MEDIUM, and a LOW of main's own for me to place.
+      ANSWERED #2439 to the builder, copy #2440, on the Board alone (#2157): 29's line in another form, and the LOW as
+      condition 32, both for 29's fixed head and not beside 30. Each run in the build's fence, on placeholders and by
+      reading the list of the running sessions: names.py and alive.py, beside trial.py.
+    * So "what I meant" above was too quick: what I meant was too narrow. MISS (WHERE YOU LOOKED, NOT WHERE IT IS), a
+      row on the Board, dated by #2409.
 
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
