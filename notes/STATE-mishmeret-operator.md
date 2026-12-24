@@ -9,7 +9,8 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
 THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #175: to the slow guard (7d85535; the stamp in it), and
 on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
-THE CORE'S LINE on `board.py wait` (my words: #2307): I land it once builder-board-reads is on main.
+THE CORE'S LINE on `board.py wait` (#2307): operator-core-waits; lands on a verdict, after the builder's.
+With it the core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -43,7 +44,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
   subfolder's file not covered). Condition 7, the runners' login files in the pinned
   code (notes/design/secrets-homes-2026-12-14.md): the reviewer's A (#56), the builder #383; turn not set.
-- MINE, operator-mutate-limit (#2320): mutate.py's limit, links; lands on a verdict.
 - Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux HELD, #97 A). Disused ones deleted on the
@@ -54,7 +54,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #175's answer; every code landing since the last pin (7d85535) pinned.
+1. First: the start reads; the inbox; #175's answer; every code landing since the last pin (b55e951) pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.

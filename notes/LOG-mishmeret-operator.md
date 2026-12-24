@@ -39,6 +39,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2325 the verifier: mutate.py's links READY TO LAND at 94dc196, both commits together. Its NOTE 1, kept here: if a
   row's selection ever holds a test that writes or reads through a link that leaves the tree, such links are left out
   of the copy instead.
+- #2327: THE FENCE FOR PI ROLES LANDED b938e8a (597 passed), inert with no `fence.roles`; pinned
+  b938e8a3d968c5d91061ffb53c0417eaeb5b2be8. Turning it on is a question after the hand's: a pin that holds it, the role
+  in both lists, the hand running, one `/login` of the reviewer's in the architect's pane; the builder told before the
+  first start. Not in #175.
+- MUTATE.PY'S TWO FIXES LANDED b938e8a3..b55e9513, 599 passed on main after (03:06); pinned
+  b55e9513f6cea3fb36d65f64484dfaa9650172e4. Girsa told of both landings, and to look for a credentials file's text in
+  old scratch folders (#11238 there).
+- #2331 the verifier: builder-board-reads READY TO LAND at bbe5cee; the core's line is mine, on operator-core-waits:
+  2ab5fc9, to the verifier (#2332). It did not fit as written in #2307: a role of two kinds gets the core back whole
+  only under 9,500 characters, and about 100 were free. Shorter now, three sentences of the core shortened too; 5 left.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
