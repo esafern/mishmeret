@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V472.** 2026-12-24 - #2429, #181 A's round: READY TO LAND at 2eb4315a (typed #2430, the operator's copy #2431). The
+  same review, its last section. 664 passed, 92 mutations of 92 RED and four older ones; 41,112 recorded commands, no
+  answer changed. One NOTE of forms still open, on the Board alone (#2430), with #2427's NOTE 1: for the list of known
+  gaps. Owed after the landing: the landed commit against 2eb4315a by patch-id. Probes: b181/round/.
+
 - **V471.** 2026-12-24 - #2423, #181 A with #185 A, the build at e06c01a7: NOT YET (typed #2427, the operator's copy
   #2428). guard-181-build-2026-12-24.md; two MEDIUMs and what stays open on the Board alone (#2157), with a fix of 7
   lines run on a copy. 664 passed, 84 mutations of 84 RED, rule 45 as the builder's (32 newly refused, 0 let through).
