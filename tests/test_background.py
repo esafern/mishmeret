@@ -85,7 +85,7 @@ class Project:
         return [r["sessionId"] for r in json.loads((self.tmp / "sessions.json").read_text()) if r["pid"]]
 
     def env(self, **more):
-        env = dict(os.environ, MISHMERET_CONFIG=self.cfg, MISHMERET_TRANSCRIPTS=str(self.tmp / "projects" / "x"),
+        env = dict(os.environ, MISHMERET_CONFIG=self.cfg, MISHMERET_TRANSCRIPTS=str(self.tmp / "tx"),
                    PATH=f"{self.bin}{os.pathsep}{os.environ['PATH']}", **more)
         for n in ("TMUX_PANE", "WEZTERM_PANE", "TERM"):
             if n not in more:
@@ -470,8 +470,7 @@ def test_the_night_run_stops_a_background_role_that_said_its_sentence_once_it_is
     are placed by column, and it is in no line there - and the stop, which cuts a turn, waits till the role is idle.
     Nothing is typed and nothing started. A whole night run behind stubs; its first sleep ends the role's turn."""
     said = {"type": "assistant", "message": {"content": [{"type": "text", "text": "The session is ready to clear."}]}}
-    tx = p.tmp / "projects" / "x"
-    tx.mkdir(parents=True)
+    tx = p.tmp / "tx"
     (tx / "aaaa0001-s.jsonl").write_text(json.dumps(said) + "\n", encoding="utf-8")
     os.utime(tx / "aaaa0001-s.jsonl", (time.time() - 1200,) * 2)
     p.sessions(bg(status="busy"))
@@ -489,8 +488,7 @@ def test_the_night_run_stops_a_background_role_that_said_its_sentence_once_it_is
 def test_the_night_run_types_over_no_words_and_goes_on_when_they_are_gone(p, sends_it):
     """LOW 4 of #2362 at night: words standing in a background role's prompt are not sent with the finish command: said
     once, the role left open. Gone by the next look, the command is typed, and the run waits for the role again."""
-    tx = p.tmp / "projects" / "x"
-    tx.mkdir(parents=True)
+    tx = p.tmp / "tx"
     rows = [{"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}}]
     (tx / "aaaa0001-s.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     os.utime(tx / "aaaa0001-s.jsonl", (time.time() - 3600,) * 2)
@@ -512,8 +510,7 @@ def test_the_night_run_types_over_no_words_and_goes_on_when_they_are_gone(p, sen
 def test_a_role_left_open_is_taken_off_the_nights_count_once(p):
     """mishmeret-verifier's LOW 2 (#2404): at the plan's limit a role left open for its words, which is off the count, was
     taken off it again, and the run ended while another role was at work."""
-    tx = p.tmp / "projects" / "x"
-    tx.mkdir(parents=True)
+    tx = p.tmp / "tx"
     said = {"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}}
     for sid in ("aaaa0001-s", "bbbb0002-s"):
         (tx / (sid + ".jsonl")).write_text(json.dumps(said) + "\n", encoding="utf-8")
