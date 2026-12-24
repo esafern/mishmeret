@@ -439,6 +439,19 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M105 (Board #176 A), 2026-12-24: mutate.py shipped, PLAN-MUTATE-SHIPPED.md, on `builder-mutate-shipped`.
+    * A SKILL OF ITS OWN, not mishmeret-review's folder: that is outside this role's lane, and #176's words name the
+      operator's folder alone.
+    * A TEXT, NOT A TEST'S NAME ALONE, says where a row goes red: f13 had failed in its own test, at another line.
+    * THE SUITE FOUND A SIXTH LIST of the shipped skills, in test_sessions.py, which my search for one skill's name had
+      missed: that list builds the names from their ends.
+    * MY suite.sh EXITED 0 WITH A RED SHARD, its figures alone telling: it exits by its parts now.
+- M104 (#2370, #2403), 2026-12-24, LANDED 7215d2a9..6df3db92: PLAN-KEPT-FACTS.md; READY TO LAND #2453; told #2455.
+    * A LANDING RED ON WHAT ANOTHER BRANCH LEFT: mishmeret-mutations/ held only a `__pycache__`, which git ignores and
+      `git status` does not show, and three tests list that folder. Ten minutes of main's hold lost. After a switch
+      from a branch with a new folder: `git status --short --ignored mishmeret`.
+- ON #177: one login, made in one home, is seen signed in from a second home too, and not with an empty login folder
+  (2026-12-24 21:13, ten hours after it was made). Not yet: a session run on it, and the status once it has renewed.
 - M103 (Board #182 A), 2026-12-24, LANDED a9afdf09..15a9dd5f: PLAN-182.md; READY TO LAND #2444, its LOW 1 (no test held
   a link below the top folder) with the next piece. Not a clone: 6 of the first project's tests are skipped in one.
 - M102 (the fence's conditions 29 and 32), 2026-12-24, LANDED 46ad05c0..70bbac38: PLAN-FENCE.md, "ADDED BEFORE"; NOT YET
