@@ -28,5 +28,20 @@
   ["b27 another session's start takes it", "            places.append((f\"bg.{role}\", True))", "            places.append((f\"bg.{role}\", False))", "mishmeret/board_hook.py"],
   ["b28 /exit typed, not a stop", "    if [ \"$2\" = /exit ]; then term_bg stop", "    if false; then term_bg stop", "mishmeret/term.sh"],
   ["b29 a background role's session not found", "= background ]; then echo \"bg.$1\"", "= none ]; then echo \"bg.$1\"", "mishmeret/agents-lib.sh"],
-  ["b30 a pi role's sentence not read at night (was pi-first-class p24)", "[ -n \"$(\"$PY\" \"$HERE/role_sessions.py\" --pi \"$1\" said 2>/dev/null)\" ]; return; }", "false; return; }", "mishmeret/agents-lib.sh"]
+  ["b30 a pi role's sentence not read at night (was pi-first-class p24)", "[ -n \"$(\"$PY\" \"$HERE/role_sessions.py\" --pi \"$1\" said 2>/dev/null)\" ]; return; }", "false; return; }", "mishmeret/agents-lib.sh"],
+  ["b31 typed over words that stand in the prompt", "        if text and not words(out):", "        if text:"],
+  ["b32 a redraw read past the prompt's line", "[\\r\\n]|\\x1b\\[[0-9;]*[ABEFHdf]\"", "[\\r\\n]\""],
+  ["b33 moves along the line read as words", "    return re.sub(rb\"\\x1b\\[[0-9;?]*[A-Za-ln-z]\", b\"\", line)", "    return line"],
+  ["b34 Claude Code's own suggestion read as words", "not rest.startswith(b\"\\x1b[2m\") and ", ""],
+  ["b35 words said as typed", "3 if what == \"type\" and words(seen) else 0", "0"],
+  ["b36 a role rung in the pass that started it", "    case \" $fresh \" in *\" $role \"*) continue ;; esac\n", "", "mishmeret/agents.sh"],
+  ["b37 words in the prompt taken for a ring", "3) echo words ;;", "3) return 0 ;;", "mishmeret/agents.sh"],
+  ["b38 no prompt found taken for a ring", "    case $? in 0) return 0 ;; 3)", "    case $? in 0|1) return 0 ;; 3)", "mishmeret/agents.sh"],
+  ["b39 a window that still stands: its background roles as panes", "      if is_bg \"$role\"; then              # its pane", "      if false; then              # its pane", "mishmeret/agents.sh"],
+  ["b40 a role on call started with the window", "  is_called \"$1\" && return 1\n", "", "mishmeret/agents.sh"],
+  ["b41 a role that did not stop left unsaid", "[ \"$n\" -le 10 ] || {\n", "[ \"$n\" -le 10 ] || { break\n", "mishmeret/agents.sh"],
+  ["b42 the night's command said as typed over words", "      if type_in \"$1\" \"$2\"; then      #", "      if type_in \"$1\" \"$2\"; true; then      #", "mishmeret/agents-morning.sh"],
+  ["b43 a role typed to at last not waited for", "rm -f \"$NIGHT/$r.left\"; pending=$((pending + 1)); }", "rm -f \"$NIGHT/$r.left\"; }", "mishmeret/agents-morning.sh"],
+  ["b44 not typed said at each pass", "      [ -e \"$NIGHT/$r.left\" ] || notify \"$r: $2 not typed", "      notify \"$r: $2 not typed", "mishmeret/agents-morning.sh"],
+  ["b45 the morning says sent, whatever was typed", "      if term_send \"$pane\" \"$FINISH\"; then", "      if term_send \"$pane\" \"$FINISH\"; true; then", "mishmeret/agents-morning.sh"]
 ]

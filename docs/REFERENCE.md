@@ -896,13 +896,15 @@ config, and run `bash agents.sh`.
 What stays the same: the watch's starts, rings and finishes, `bash agents.sh ROLE`, the closing sentences, the night
 run, `--resume`. The scripts read a session's prompt and type into it through `background.py`, by a `claude attach` on a
 pseudo-terminal of its own, a second or two each; the session is never stopped for that. Words standing in its prompt are
-never typed over.
+never typed over, by the watch, the night run or the morning: the attach that types reads the prompt first. The night
+run says so once and leaves the role open; it looks again while it waits for another.
 
 What differs:
 - `bash agents.sh` still opens the window, in tmux or WezTerm. Each pane is a VIEW of its role (`background.py view`):
   you read it and type in it as before, and it goes on to the role's next session. Closing the window stops no role;
   `bash agents.sh` opens it again. One role alone: `claude attach` with the id that `claude agents` lists.
-- `bash agents.sh --restart` stops the background roles too, with the window open or closed.
+- `bash agents.sh --restart` stops the background roles too, with the window open or closed. A role that still runs ten
+  seconds later is named, and left as it is.
 - A finish is `claude stop`. It cuts a turn, so it goes only to the session that said the sentence, idle, with its
   prompt empty. A Bash command that session left running in the background runs on (measured, 20 s).
 - What a start could not do is in `<state_dir>/next.log`: there is no pane to say it in.
@@ -922,8 +924,9 @@ the running sessions every ten seconds (0.17 s of CPU). The role guard does not 
 
 Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by `agents.sh --watch` in the environment launchd
 gives it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.
-Not measured: launchd's own job, a logout or a restart of the machine, Linux, Windows, a view in WezTerm; whether the
-status line, which writes the budget meter, is drawn with nobody attached; `claude update` while such sessions run.
+Not measured: launchd's own job, a logout or a restart of the machine, Linux, Windows, a view in WezTerm;
+`claude update` while such sessions run. The status line, which writes the budget meter, is drawn with nobody attached
+while a turn runs, and not between turns. A resumed session keeps the MISHMERET_WOKEN of its first start.
 
 ## Skills shipped to every project
 

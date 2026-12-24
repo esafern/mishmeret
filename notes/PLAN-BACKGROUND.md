@@ -102,6 +102,12 @@ Six LOWs, none blocking while no project has the key; each is due before the fir
 NOTES: "never typed over" is the watch's and --next's, not the night run's; a resumed session keeps its first start's
 MISHMERET_WOKEN; the status line is drawn with nobody attached, in a turn.
 
+BUILT on `builder-background-2`, one round. 2 and 4 are one change: `background.py type` reads the prompt in the visit
+that types, by a reader that leaves out a redraw's cursor moves, and exits 3 when words stand there; so a ring is one
+attach, not two, and the night run and the morning no longer type over words either. The night run says it once and
+leaves the role open, looks again each pass, and waits for a role that it could type to at last. 1: the watch's pass
+keeps the names it started. 3: one line, by name. 6: a test for each.
+
 ## What it does not do
 
 - No project is moved, Mishmeret's own neither (the reviewer).
