@@ -2,13 +2,14 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O25 finished, 2026-12-24)
+## Now (O26, 2026-12-24)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-THE NEXT PUSH: not asked yet. OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and
-on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
+THE PUSH through 99f4c986 done (O26); the next: not asked.
+OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and on A in the same commit
+`"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337, macOS's cleaner): gate main again.
 #168 A: #56, #100 and #126's second half planned after the fence.
