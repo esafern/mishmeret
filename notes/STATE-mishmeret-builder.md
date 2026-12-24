@@ -29,9 +29,9 @@
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157): its LOW 1 at the guard's next touch, the rest asked of the reviewer. With that touch the drill's five
   GREEN rows and three selections (#2389).
-- NEXT: M98's next round (`builder-background-2`: its six LOWs built, launchd's own job tried; with the verifier), then
-  #181 A in the guard, with #184's answer. No project has the key before. Then #182 A: the gate before the merge on a
-  frozen copy. #2370: a cold first /api/board, by both pins. Before 01-15 the drill's record as a .md
+- M98's next round: LANDED with this (#2404). NEXT: #181 A (`builder-181`, PLAN-181.md; #2402), with #184's answer and
+  #2404's LOWs 1-2, NOTES 1-2. No project has the key before. Then #182 A: the gate before the merge on a frozen copy.
+  Then sessions' facts kept on disk (#2403). Before 01-15 the drill's record as a .md
   (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - Board #176, #177: the log, FINISHED 12-24. M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
