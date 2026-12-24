@@ -26,9 +26,10 @@
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT). Next its Claude roles' half; #176
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
-- THE ORDER: 1 #2360 (M99, `builder-2360`; #2385 READY TO LAND; what is left: on the Board). 2 #180 (`builder-180`,
-  #2384). The push waits for both; what is open on main is named by its number alone (#2157).
-- 3 M98's next round (`builder-background-2`, its six LOWs built; to do: the suite, launchd's own job tried, the
+- #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
+  alone (#2157): its LOW 1 at the guard's next touch, the rest asked of the reviewer. With that touch the drill's five
+  GREEN rows and three selections (#2389).
+- NEXT: M98's next round (`builder-background-2`, its six LOWs built; to do: the suite, launchd's own job tried, the
   verifier), then #181 A in the guard. No project has the key before. 4 #182 A: the gate before the merge on a frozen
   copy. 5 #2370: a cold first /api/board, by both pins.
 - Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
