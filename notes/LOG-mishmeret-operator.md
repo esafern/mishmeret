@@ -47,6 +47,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   alone (#2157). Of 24,442 recorded commands the rule newly refuses 32, and 26 of them are girsa-operator starting its
   builder's agent for a bench test: at its landing Girsa is told that a bench needs an agent under no role's name.
   The pin's move and the hand after it: read by the verifier, nothing found.
+- #2431, #2432: #181 A with #185 A LANDED 09060108..22518f66 (664 passed); pinned
+  22518f66900d784fc8d79c8918ca5027fa85c8b3. Girsa told (#11471 there), its bench first. Our pin's move to it: #187. No
+  role in `fence.roles` till the builder says condition 29 is on main. Norm's note waits: the clipboard holds the
+  reviewer's own text.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 

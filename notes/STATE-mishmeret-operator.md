@@ -9,8 +9,8 @@ The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
 OUR PIN'S MOVE (#186 B) LANDED, 3c6bed0e.
-WHEN #181 A LANDS (with #185 A; NOT YET at e06c01a7, #2428): tell girsa-operator that a bench needs an agent under no
-role's name; the rule refuses its way (26 recorded commands).
+#181 A with #185 A LANDED, 22518f66, pinned; Girsa told of its bench. Our pin's move to it: #187.
+Norm's note of it and of 902d35f5: not given yet.
 THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
