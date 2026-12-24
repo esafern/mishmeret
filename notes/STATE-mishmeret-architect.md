@@ -7,7 +7,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - A46, started 2026-12-24 17:41 under pi by #2420 (the plan's usage reset): done, inbox 0, nothing runs.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390). The
-  fence's 29-31 (#2409); Board #185 A: its number 2 goes into the guard with #181.
+  fence's 29-31 (#2409): 29 is built, with the verifier (#2434), and is what I meant.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
   Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);

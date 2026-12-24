@@ -11,6 +11,11 @@ A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
     * Board #185, A: number 2 of #2409 goes into the guard with #181, the builder's. Nothing for me in it.
     * **[18:38]** #2426 (the operator, to every role): our own pin moved (Board #186 B), 3c6bed0e. Nothing asked; main
       merged here.
+    * **[19:45]** #2434 (the builder, a copy): condition 29 is built, for the verifier's check; an answer from me only if
+      it is not what I meant. IT IS WHAT I MEANT, so none is sent. Tried on placeholders, main's fence.py beside the
+      build's: trial.py, and case.py, new beside it. The volume here ignores case, so I tried each name in capitals
+      too: macOS compares a fence's paths without case, and a control of another name passes. What #2434 asks me to note
+      for 30 needs no change to it: no program holds those files open (lsof), and 30's list closes what it does not name.
 
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
