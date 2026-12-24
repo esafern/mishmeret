@@ -738,6 +738,8 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/drill-record-2026-12-24.md - mishmeret-verifier's #2390, the drill's first whole run: where is its result
   kept, and (mine) what does a run cost? A `.md` that drill.py writes and reads back, target and selection left out;
   the tests that caught a file's rows before, run first: 25 s a row to 3, on 42. Conditions 9-18.
+- Board #2409, there alone (#2157) - mishmeret-verifier's #2408, for the fence: does it hold three acts, each by name?
+  Tried in main's own profile. Conditions 29-31, after runner-homes' 28. It becomes a note once they are built.
 
 ## 3. The reviewer's decisions on its advice
 

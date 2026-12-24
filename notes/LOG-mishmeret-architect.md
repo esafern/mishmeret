@@ -36,6 +36,9 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * MISS (THE UNRUN CHECK), a row on the Board: the result's folder proposed 12-15 from lanes.txt alone.
     * SENT #2394 to the builder, copies #2395 and #2396. **[15:45]** #2398: it takes 9-13 before 01-15, 14-18 after
       them. The skill's step 4, changed meanwhile (f58d2690), changes back with 9-13: said in the answer's Since.
+    * **[16:20]** #2408 (mishmeret-verifier), for the fence's design. ANSWERED #2409 to the builder, copies #2410 and
+      #2411, on the Board alone (#2157): conditions 29-31, tried in the profile that main's fence.py writes for this
+      role (.night/architect-keep/fence-three-ways-2026-12-24/). No true claude was run inside a fence.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my

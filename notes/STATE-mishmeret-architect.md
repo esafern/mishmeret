@@ -13,8 +13,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Scripts: my worktree's .night/architect-keep/, kept until
   the Claude roles' fence. Not now (#2157): five builds read back; Girsa's and Norm's writes.
-- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363
-  (read them at start). A note is read against its message's list before its commit (#2289).
+- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
+  #2409 (read them at start). A note is read against its message's list before its commit (#2289).
 - FINISH AT 97% of the 7-day window (#164 A). My own work takes about a third of the time I say (12-23).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
@@ -39,8 +39,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next the
-  Claude roles' fence. Beside them job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's
-  second half are planned again after the fence (#168 A).
+  Claude roles' fence, with 29-31 (#2409, not answered yet). Beside them job slots (#919), tmux servers (#452). After
+  the fence: the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, all taken by the builder (#2398); 9-13 before
@@ -71,7 +71,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer).
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-28; 2f4759b's retired rows
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-31; 2f4759b's retired rows
    against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 
