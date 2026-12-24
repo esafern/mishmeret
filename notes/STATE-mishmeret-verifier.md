@@ -4,7 +4,6 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
@@ -19,8 +18,9 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE FENCE'S 29 (V473): NOT YET at 5b283678 (#2435). NEXT: the fixed head, once: f29/ways.py with #2435's names, the
-   suite, its rows (f29/muts.py). LOW 1 there is main's, the architect's to place.
+THE FENCE'S 29 AND 32 (V475): NOT YET at 17fc90cb (#2443). NEXT: the fixed head: the line, its row, its mutation,
+   test_fence.py, f29/cwd2.py; nothing else again.
+#182 A (V474): READY TO LAND at fc2ada33 (#2444). NEXT: landed as checked; LOW 1's test, when it comes.
 #181 A WITH #185 A (V472): landed as checked. Next, our own pin's move past it, on the operator's REQUEST:
    the rule asked through the live hook then. Open: #2427's NOTE 1, #2430's NOTE.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
@@ -52,7 +52,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/.
+  bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
