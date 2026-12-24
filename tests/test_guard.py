@@ -3059,6 +3059,30 @@ def test_the_gate_after_a_landing_takes_the_main_tree_whole_with_its_uncommitted
         frozen()
 
 
+def test_the_frozen_copys_files_read_as_new_to_the_cleaner_of_temporary_folders(tmp_path, monkeypatch):
+    """notes/PLAN-LAND-DATES.md (#2337): the copy keeps each file's dates, and macOS's cleaner took its .git/HEAD in the
+    middle of a gate. At the gate each file of the copy was read now and written when its original was; what a link
+    points to, outside the copy, is not touched. Placeholder repository."""
+    import time
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    old, began = 1_000_000_000, time.time() - 5
+    outside = tmp_path / "outside.txt"
+    outside.write_text("placeholder\n", encoding="utf-8")
+    (main / "kept").mkdir()
+    (main / "kept" / "file.txt").write_text("placeholder\n", encoding="utf-8")
+    (main / "kept" / "link").symlink_to(outside)
+    aged = ("kept/file.txt", ".git/HEAD")
+    for p in (outside, *(main / n for n in aged)):
+        os.utime(p, (old, old))
+    seen = {}
+    monkeypatch.setattr(land, "run_gate",
+                        lambda t, name: seen.update({n: os.lstat(os.path.join(t, n)) for n in aged}) or 0)
+    (tmp_path / "copy").mkdir()
+    land._frozen_gate(land.Where(str(main)), str(tmp_path / "copy"))
+    assert {n: (s.st_atime >= began, s.st_mtime) for n, s in seen.items()} == {n: (True, old) for n in aged}
+    assert outside.stat().st_mtime == old and os.lstat(outside).st_atime == old
+
+
 @pytest.mark.skipif(sys.platform != "darwin", reason="the copy is cp -c -R on macOS alone; Linux's copytree untried")
 def test_the_gate_after_a_landing_takes_a_copy_past_a_file_gone_mid_copy(tmp_path, monkeypatch, capsys):
     """notes/PLAN-FROZEN-COPY.md (#642; Girsa's #6921): the watch writes its ring record by a temp and a rename, and a

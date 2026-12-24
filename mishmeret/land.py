@@ -966,6 +966,16 @@ def _copy_whole(src, dst):
     return gone
 
 
+def _just_read(tree):
+    """Every file under `tree` marked as read now, the time it was written kept: a file's copy has its original's dates,
+    and macOS removes from its temporary folders, at 03:35 and at midnight, what was not read for 3 days - the copy's
+    .git/HEAD in the middle of a gate (#2337; notes/PLAN-LAND-DATES.md)."""
+    now = time.time_ns()
+    for d, _, names in os.walk(tree):
+        for p in (os.path.join(d, n) for n in names):
+            os.utime(p, ns=(now, os.lstat(p).st_mtime_ns), follow_symlinks=False)
+
+
 def _frozen_gate(where, copy):
     """The gate in main after a code landing, on a frozen copy of the main clone TAKEN WHOLE - the files the review
     server serves: its live rulings with the book files they were applied to, one pair (notes/PLAN-FROZEN-GATE.md; the
@@ -983,6 +993,7 @@ def _frozen_gate(where, copy):
             print(f"  gone from the main tree while it was copied, so not in the copy: {', '.join(gone)}")
     else:
         shutil.copytree(where.main_tree, tree, symlinks=True)                        # untried on Linux (0II)
+    _just_read(tree)
     theirs, seen = _uncommitted(where.main_tree), {}
     for rel in sorted(theirs | _uncommitted(tree) | ({LEDGER} if LEDGER else set())):
         seen[rel] = _content(os.path.join(where.main_tree, rel))

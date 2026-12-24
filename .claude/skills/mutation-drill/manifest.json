@@ -1257,5 +1257,13 @@
    "mishmeret/board.py": ["tests/test_board.py", "-k", "shown_by_its_number or a_wait_ or old_corner_to"]
   },
   "how": "recorded: notes/PLAN-BOARD-READS.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/land-dates/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "frozen_copys"]
+  },
+  "how": "recorded: notes/PLAN-LAND-DATES.md's run (-- its selection -q -x)"
  }
 ]
