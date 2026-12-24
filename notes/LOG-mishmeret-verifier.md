@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V477.** 2026-12-24 - #2452, finished sessions' facts kept on disk, its plan and build in one at 6fb0fa54, with #182
+  A's LOW 1: READY TO LAND (typed #2453, the operator's copy #2454), no finding. kept-facts-2026-12-24.md. Live servers
+  on copies of the first project's Board folder: 39.6 s before, 0.29 s at a restart, 571 rows the same; two at once and
+  one killed mid-reading, no fault. No finished session's facts changed after its finish, 512 and 59 counted. 672
+  passed, 14 mutations of 14 RED. Owed: a look at the landing. Probes: kf/.
+
 - **V476.** 2026-12-24 - #2448, the fence's conditions 29 and 32 at 7f31461a: READY TO LAND (typed #2449, the
   operator's copy #2450), no finding. fence-29-2026-12-24.md, its last section. 42 passed in test_fence.py, 29 mutations
   of 29 RED. LANDED 46ad05c0..70bbac38: its seven commits are those checked, by patch-id. Probe: f29/cwd3.py.

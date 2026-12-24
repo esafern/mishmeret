@@ -18,8 +18,8 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE FENCE'S 29 AND 32 (V476) and #182 A (V474): landed as checked. Owed by the builder: #182's LOW 1, a nested link in
-   its test, at the next touch of tests/test_guard.py.
+THE FENCE'S 29 AND 32 (V476) and #182 A (V474): landed as checked. FINISHED SESSIONS' FACTS KEPT (V477), with #182's
+   LOW 1: READY TO LAND at 6fb0fa54 (#2453). NEXT: landed as checked.
 #181 A WITH #185 A (V472): landed as checked. Next, our own pin's move past it, on the operator's REQUEST:
    the rule asked through the live hook then. Open: #2427's NOTE 1, #2430's NOTE.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
@@ -51,7 +51,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/.
+  bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/, kf/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
