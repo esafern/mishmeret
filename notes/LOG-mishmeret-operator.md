@@ -12,6 +12,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   messages fails on one line alone, the fence's tests skipped where the machine is no Mac, the reviewer's Board #174 A,
   and passes with `--because "Board #174 A"`; the range's notes searched for a find still open: none seen, the
   fence's open points by number only. rc 0, ls-remote 99f4c986, 08:08. Girsa told (#11244 there).
+- The reviewer's "start all roles" (08:11): NOT DONE by me, the guard refuses `agents.sh` in a session. Told the two
+  ways, the page's Start in a corner and `bash agents.sh ROLE` in their own terminal, for the builder and the
+  architect (the watch starts the verifier with the builder), and that none has much to do before #176 and #177 are
+  answered. At 10:21 none was started: three panes at a shell, no line in next.log.
+- THE FINISH (/finish-and-exit, typed by the watch at 10:16, idle 124 min). The reviewer's requests: the brief
+  followed; the push, done and read back; the roles' start, above. No correction. #178 open, unanswered.
+- Read at the end: main 1 past origin/main 99f4c98 (fetched), this session's notes; no code landing to pin; 8450, 8451
+  and port 22 answer; the demo's server (pid 23581, port 58669) up; the inbox empty; low resource mode off; no
+  background task of mine.
+- Deleted: O25's scratchpad (.../s/343123207712/scratchpad), looked at. O26's is disposable; its secret-names.txt is
+  already deleted.
 
 ## O25. The twenty-fifth session, 2026-12-23 from 23:41 (the hooks' "Now:")
 

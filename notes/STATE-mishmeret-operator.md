@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O26, 2026-12-24)
+## Now (O26 finished, 2026-12-24)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
@@ -20,8 +20,9 @@ Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Cla
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Waits the reviewer: the USB key; an API key to change (#2040, told);
-`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O25's end); may I stop the demo's
-server (O24, the log)? Norm's own move to b9f9389 is committed there, not landed (ef88ef3).
+`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O26's end); may I stop the demo's
+server (O24, the log)? the roles' start (O26, told how).
+Norm's own move to b9f9389 is committed there, not landed (ef88ef3).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -55,7 +56,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #178's answer; every code landing since the last pin (57c9d36) pinned.
+1. First: the start reads; the inbox; #178's answer; each code landing since 57c9d36 pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
@@ -71,7 +72,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: O25's scratchpad, .../s/343123207712/scratchpad. Kept in .night/operator-keep/:
+Disposable: O26's scratchpad, .../s/210506667896/scratchpad. Kept in .night/operator-keep/:
 Norm's two texts, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
