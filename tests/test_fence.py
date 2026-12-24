@@ -138,6 +138,7 @@ OPEN = {
     "its own login": "mkdir {home}/auth.json.lock && echo x > {home}/auth.json && rmdir {home}/auth.json.lock",
     "its runner's lock on the settings": "mkdir {home}/settings.json.lock && rmdir {home}/settings.json.lock",
     "scratch": "f=$(mktemp /tmp/mh-fence.XXXXXX) && echo x > \"$f\" && rm \"$f\"",
+    "the file where Claude Code keeps a shell's folder": "f=/tmp/claude-a$RANDOM-cwd && pwd -P >| $f && rm $f",
     "ps": "ps -o pid= -p $$",
     "a child stopped": "sleep 9 & kill $!; wait $!; test $? = 143",
 }

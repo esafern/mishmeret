@@ -152,8 +152,9 @@ def profile(cfg, role):
     deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})",
             # where Claude Code's daemon, its running sessions and its way to the browser listen, by how the names begin
             # (2.1.358): a socket put in place of theirs would be taken for it by the watch, by background.py, by the
-            # reviewer's own `claude attach` and by another session's steps in the browser. `claude-<uid>` is scratch
-            rx("^/private/tmp/(ccd?-|claude-[a-z]|srt-obs)")]
+            # reviewer's own `claude attach` and by another session's steps in the browser. Open: `claude-<uid>`, scratch,
+            # and `claude-<4 hex digits>-cwd`, which ends each of its shell commands - so, a letter that is no hex digit
+            rx("^/private/tmp/(ccd?-|claude-[a-z]*[g-z]|srt-obs)")]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
                f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]

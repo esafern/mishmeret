@@ -23,7 +23,8 @@
 ["f22 the record may be put aside", "                      g, f\"", "                      f\""],
 ["f23 the folders of Claude Code's daemon and sessions open", "(ccd?-|", "(ccd-|"],
 ["f24 the folders that begin with ccd- open", "(ccd?-|", "(cc-|"],
-["f25 the folder of its way to the browser open", "|claude-[a-z]|", "|"],
+["f25 the folder of its way to the browser open", "|claude-[a-z]*[g-z]|", "|"],
+["f29 the file that ends each shell command closed", "claude-[a-z]*[g-z]", "claude-[a-z]"],
 ["f26 the last of the names in its program open", "|srt-obs)", ")"],
 ["f27 whether a process lives not told", "             \"(allow signal (signal-number 0))\",\n", ""],
 ["f28 every signal let through", "(allow signal (signal-number 0))", "(allow signal)"]

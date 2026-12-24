@@ -165,8 +165,9 @@ above:
   background.py and the reviewer's `claude attach` would have talked to a program of the role's. Four more
   such names (#2435, the verifier's; #2439, the architect's): `claude-mcp-browser-bridge-<user>`, Claude Code's way to
   the browser; `srt-obs-...`, `claude-host-<uid>` and `ccd-ssh.<uid>`, whose use was not found. All are closed to
-  writing as tmux's folder is, by one line, by how the names begin; `claude-<uid>`, scratch, stays open. Mutations
-  f23-f26. A name found after this goes to 30, whose pass list ends the search. Its cost: a `claude` run from inside a
+  writing as tmux's folder is, by one line, by how the names begin. Open stay
+  `claude-<uid>`, scratch, and `claude-<4 hex digits>-cwd`, which Claude Code writes at the end of each shell command
+  (#2443: with it closed, 6 commands of 16 ended red). Mutations f23-f26 and f29. A name found after this goes to 30, whose pass list ends the search. Its cost: a `claude` run from inside a
   pi role's fence cannot make its own socket there; what it does then is not tried. A Claude role's own folder for them
   (CLAUDE_CODE_TMPDIR) is tried in the second half, with 30.
 - SIGNAL 0 IS LET THROUGH, the architect's condition 32 (#2439; the verifier's LOW 1, #2435): Claude Code asks by it
