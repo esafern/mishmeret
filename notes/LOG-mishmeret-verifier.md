@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V476.** 2026-12-24 - #2448, the fence's conditions 29 and 32 at 7f31461a: READY TO LAND (typed #2449, the
+  operator's copy #2450), no finding. fence-29-2026-12-24.md, its last section. 42 passed in test_fence.py, 29 mutations
+  of 29 RED. Owed: a look at the landing, by patch-id. Probe: f29/cwd3.py.
+
 - **V475.** 2026-12-24 - #2441, the fence's condition 29 with 32, the round at 17fc90cb: NOT YET (typed #2443, the
   architect's copy #2445). fence-29-2026-12-24.md, its last section; one MEDIUM and one NIT on the Board alone. What
   #2435 found is closed; signal 0 gives nothing beyond `ps`. 670 passed, 28 mutations of 28 RED. Owed by the builder:
@@ -13,7 +17,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   in one at fc2ada33: READY TO LAND (typed #2444, the operator's copy #2446). gate-copy-182-2026-12-24.md. A true
   landing on a placeholder repository; the first project's gate in such a copy, 2,528 passed and none skipped; 665
   passed, 19 mutations of 19 RED. LOW 1, a nested link held by no test, the builder's, before the landing or at its next
-  touch. My own miss: a probe's config without the shim's mark (R28), caught before it was sent. Probes: g182/.
+  touch. My own miss: a probe's config without the shim's mark (R28), caught before it was sent. LANDED
+  as 15a9dd5f, the commit checked, by patch-id. Probes: g182/.
 
 - **V473.** 2026-12-24 - #2433, the fence's condition 29 at 5b283678: NOT YET (typed #2435, the architect's copy #2436).
   fence-29-2026-12-24.md; MEDIUM 1 and LOW 1 on the Board alone. The line itself holds; 666 passed, 24 mutations of 24

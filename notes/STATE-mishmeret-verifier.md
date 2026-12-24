@@ -18,9 +18,8 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE FENCE'S 29 AND 32 (V475): NOT YET at 17fc90cb (#2443). NEXT: the fixed head: the line, its row, its mutation,
-   test_fence.py, f29/cwd2.py; nothing else again.
-#182 A (V474): READY TO LAND at fc2ada33 (#2444). NEXT: landed as checked; LOW 1's test, when it comes.
+THE FENCE'S 29 AND 32 (V476): READY TO LAND at 7f31461a (#2449). NEXT: landed as checked.
+#182 A (V474): landed as checked. NEXT: LOW 1's test, when it comes.
 #181 A WITH #185 A (V472): landed as checked. Next, our own pin's move past it, on the operator's REQUEST:
    the rule asked through the live hook then. Open: #2427's NOTE 1, #2430's NOTE.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
