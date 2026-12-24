@@ -3,6 +3,14 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
+
+- START: inbox 0 open; main 2 past origin/main 99f4c98 (fetched), both my notes; no code landing since the last pin,
+  57c9d36. The plan's 7-day meter 91%. Low resource mode off. Board #176, #177 and #178 open.
+- The reviewer's "push" in this pane (10:38). THE PUSH: 99f4c986..777df8b6, 2 commits, notes alone, a fast-forward,
+  after a fetch; secret names 0 (1), key shapes 0; the lane check with the range's messages passes. rc 0, ls-remote
+  777df8b6, 10:38. Girsa not told: it brings no code.
+
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
 - START: inbox 0 open; main 34 past origin/main aeec560 (fetched); no code landing since the last pin, 57c9d36. The
