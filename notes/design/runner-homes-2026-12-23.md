@@ -100,14 +100,19 @@ the role guard's look for whose session a `--resume` names (the builder's find),
 the folders that extract.py is given. With the skill's folders alone, a homed role's commands are not in the record and
 nothing says so (run on placeholders). Its cure is a line in the skill, before the first role is fenced.
 
-33. IN A HOME, THE ROLE IS THE HOME'S NAME, NOT WHAT THE FILE SAYS. The fence lets one role alone write in a home, so
-    the folder cannot be forged and the file's words can.
-    a. Where a reader asks whose a file is (the tokens, the idle waits, `--resume`, the guard), a file under
-       `homes/<role>/` is that role's, or its second session's by the name ROLE-<n>.
+33. A FILE IN A HOME SPEAKS FOR THAT HOME'S ROLE ALONE. The fence lets one role alone write in a home, so the folder
+    cannot be forged and the file's words can.
+    a. For the tokens, the idle waits and `--resume`'s list, a file under `homes/<role>/` counts only when it names
+       that role, or its second session ROLE-<n>. Any other is nobody's: a trial session that the role starts in there
+       is not its last session. For the guard both words count, the home's role and the one the file names, since each
+       can only add a refusal. (As first written the home's name won everywhere; mishmeret-verifier ran that in the
+       guard, and it let a call through: #2484.)
     b. Where a reader looks by a session's id, it is given the role too, and looks in the reviewer's folder and that
        role's home alone. For a pi role: its home's pi files and its presence, never a Claude Code file.
     c. The test is the cases of #2471, (a) and (b) each red when taken out.
     Before the first Claude Code role is fenced. A fenced pi role cannot write a `projects` folder in its home
-    (fence.py's HOMES, read); its own session files feed figures alone.
+    (fence.py's HOMES, read).
+
+34. On the Board alone (#2488) until it is on main.
 
 Run on 16b1838b with placeholder homes; the cases are on the Board (#2471). The reviewer's folder stays first.

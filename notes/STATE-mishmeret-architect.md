@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A47 (2026-12-24): condition 26's readers read at 16b1838b; #2471: guard-measure's step 2 was missed, and
-  condition 33: in a home, the role is the home's name; due before the first Claude Code role (#2478).
-- Board #189 (open) asks to fence me, the first role: then the reviewer types /login in my pane.
+- A47 (2026-12-24): condition 26's readers read at 16b1838b; guard-measure's step 2 was missed (#2471). Conditions
+  33 and 34 (#2488), the builder's in one round.
+- Board #191 (open) asks to fence me, the first role: then the reviewer types /login in my pane.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
@@ -17,7 +17,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   back; Girsa's and Norm's writes.
 - KEPT in my worktree's .night/architect-keep/, each until what A46's and A47's ends name.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439, #2447, #2471 (read them at start). A note is read against its message's list before its commit (#2289).
+  #2409, #2439, #2447, #2471, #2481, #2488 (read at start). A note is read against its message's list before its
+  commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
   10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
   push-key-steps-2026-12-22.md, the operator beside them.
@@ -41,7 +42,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
-  the Claude roles' fence, with 30 (#2447) and 33. Beside them job slots (#919), tmux servers (#452). After it:
+  the Claude roles' fence, with 30 (#2447), 33, 34. Beside them job slots (#919), tmux servers (#452). After it:
   the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: guard-measure's line (taken, #2474); #1387 (start me 2027-01-01 for #112 B's count);
   #1723 for Girsa (guard.push_check only once its pin reaches 9261002 and the install has run there;
@@ -74,7 +75,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-33; 2f4759b's retired rows
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-34; 2f4759b's retired rows
    against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 

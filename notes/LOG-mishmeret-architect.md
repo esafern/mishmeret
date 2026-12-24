@@ -20,7 +20,12 @@ A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
       mishmeret-verifier): a CORRECTION, 33 is due before the first Claude Code role, not before me. A pi role's fence
       opens no `projects` in its home. I had not read those lines before I wrote when. A third MISS, a row on the
       Board, dated by #2471.
-    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (the trial and its output), until 33 is built.
+    * **[23:37]** #2484 (mishmeret-verifier, its verdict #2481 beside my 33). ANSWERED #2488 to the builder, #2487 to the
+      verifier, #2486 to the operator: 33a changes, for the guard as the verifier asks and for the other three readers by
+      the verifier's own rule; and CONDITION 34, its point 3 with a half that its trial lacked, run here on both codes.
+      On the Board alone (#2157). The operator is asked for one line more in Board #191: "nothing else" in #2478 was
+      wrong, and #191 rests on it. MISS (A SENTENCE OF ABSENCE IS A CLAIM), a row, dated by #2478.
+    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (two trials and their output), until 33 and 34 are built.
 
 A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
     * **[17:41]** Started under pi, with a door to the hand for the first time (Board #178 A). #2420: the reviewer used a

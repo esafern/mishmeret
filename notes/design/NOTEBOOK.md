@@ -228,7 +228,9 @@ At start read section 1 alone; the rest by section, on demand.
 - WHO ASKS IS READ FROM THE DOOR, NOT THE LETTER. A name inside a request, or in its environment, is whatever the asker
   wrote. Give each asker a way in that the kernel opens to it alone, and take the name from that. A fence round the
   asker is what makes such a door possible (board-writer-2026-12-23.md, condition 12). A folder that one role alone can
-  write is such a door too: whose a file in it is, is read from the folder (runner-homes-2026-12-23.md, condition 33).
+  write is such a door too: a file in it speaks for that role alone. What the file says still counts where it can only
+  add a refusal: my first form had the folder win everywhere, and the guard then let a call through
+  (runner-homes-2026-12-23.md, condition 33).
 - A PERMISSION IS NAMED BY ALL IT OPENS. Before a login is given for one act, read its owner's table for every other act
   under the same permission: GitHub's right to make a release is its right to move a branch. And what a login is used
   for is counted on the whole record before a page says it: mine said "all of them reads" uncounted, and a week of the
@@ -735,7 +737,8 @@ At start read section 1 alone; the rest by section, on demand.
   folder parted by names, or by a home for each role? A home each, both runners. A new home is signed out; one
   variable lets the Claude roles share one login (inferred, no sign-in made); a shared `sessions` folder keeps
   `claude agents` whole; five readers take a list. A home of links needs its links' names closed. Conditions 22-28.
-  Since, on #2467 (2026-12-24): the readers were seven, and condition 33, in a home the role is the home's name.
+  Since, on #2467 and #2484 (2026-12-24): the readers were seven; conditions 33, a file in a home speaks for that home's
+  role alone, and 34 (#2488).
 - notes/design/push-key-steps-2026-12-22.md, step 7 mended 2026-12-24 - mishmeret-operator's #2349: after the push key,
   who makes a release, and which `gh` calls write? The reviewer, on GitHub's page, by a link the operator fills in; no
   token that writes. 17 writes on the record, one in the committed files. The read-only token takes the first
