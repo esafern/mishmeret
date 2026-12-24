@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- 2026-12-24, operator's copy #2338 (the builder's fault, FYI, for my gate reproductions): a code landing's frozen
+  gate running across 03:35 can go falsely red - macOS dirhelper clears old-dated files from the /var/folders copy
+  (`cp -c -R` keeps dates; .git/HEAD is of Nov 1), giving tests/test_visitor.py "fatal: not a git repository". Not a
+  real red; the builder owns the fix. Re-run on a fresh copy if I meet it.
+
 - **V457.** 2026-12-24 - #2332, the operator: the shared core's line naming board.py wait/held/show (item 5 of M96's
   plan) at 2ab5fc9f (core.md alone, on b55e9513), READY TO LAND (typed #2333, copy #2334), no finding.
   core-waits-line-2026-12-24.md. Three sentences shortened to fit the 9,500-char cap (both of Norm's operator's kinds
