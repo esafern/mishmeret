@@ -4,21 +4,23 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A45 (12-24, under pi): #2349 answered (#2351) - push-key-steps' step 7 mended, 88dcd251: no token that writes; a
-  release is the reviewer's, on GitHub's page. Board #179 A: nothing built, step 7 the same day as step 6, which the
-  operator offers the reviewer; a `gh` read that fails after it comes to me. Nothing runs.
+- FINISHED 2026-12-24 17:01 (/finish-and-exit), under pi (A45): inbox 0, nobody waits on me, nothing runs.
+- A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
+  Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390). The
+  fence's 29-31 (#2409); its three acts are now the reviewer's Board #185, the operator's.
 - Once #178 A is installed, I write through the hand's door from my next start, and --because takes only an answer
   given on the Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
-  PLAN-FENCE.md read at ae61300, not its revision f27e07a. Scripts: my worktree's .night/architect-keep/, kept until
-  the Claude roles' fence. Not now (#2157): five builds read back; Girsa's and Norm's writes.
+  PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
+  back; Girsa's and Norm's writes.
+- KEPT in my worktree's .night/architect-keep/, each until what A45's end names: scripts alone; the rest disposable.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409 (read them at start). A note is read against its message's list before its commit (#2289).
-- FINISH AT 97% of the 7-day window (#164 A). My own work takes about a third of the time I say (12-23).
-- A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
-  builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
-  security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
+- FINISH AT 97% of the 7-day window (#164 A).
+- A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
+  10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
+  push-key-steps-2026-12-22.md, the operator beside them.
   Scripts: scripts-2026-12-22.md.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
@@ -48,7 +50,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Remote Login off (#140 A; still on 12-23), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
+- Remote Login off (#140 A; still on 12-24), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 
@@ -61,7 +63,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and
   forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an
   older git ignores configured hooks (inferred).
-- Not verified, 12-21 (push-check-env): another git than 2.56.1; that Girsa has been told (#1723, the operator's).
+- Not verified, 12-24: step 7's release link and its token in `gh`; a true claude in the fence, its own socket folder.
 - Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.

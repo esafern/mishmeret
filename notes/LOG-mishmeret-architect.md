@@ -40,6 +40,17 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
       #2411, on the Board alone (#2157): conditions 29-31, tried in the profile that main's fence.py writes for this
       role (.night/architect-keep/fence-three-ways-2026-12-24/). No true claude was run inside a fence.
       **[16:26]** #2412: the builder takes all three, 29 as a piece of its own before any role is fenced.
+    * **[17:01]** THE FINISH (/finish-and-exit). The reviewer's requests this session: the brief's start, the budget
+      told (92% at 11:45; 95% on the Board's meter at 15:04), Board #179 answered A, `/usage` answered in the pane, and
+      this finish; no correction. Inbox 0; no open item of mine; no role's corner waits on me. My four messages that
+      asked for something are marked done by their receivers. Board #185, the operator's, puts #2409's three acts to
+      the reviewer. Port 22 still answers (`nc -z`), so Remote Login (#140 A) is still on.
+    * NOT VERIFIED: the release link (it needs the reviewer's login); a read-only token in `gh`; the drill's 8 hours for
+      26, reckoned from 42 rows; a true claude inside the fence, and its own socket folder there (the builder tries it).
+    * No background wait, run or server; nothing of mine left in /tmp. DELETED: today's outputs that held lines of the
+      transcripts (four files). KEPT in .night/architect-keep/: 12-23's three folders until the Claude roles' fence,
+      push-key-gh until step 7 is done, drill-cost until 14-18 are built, fence-three-ways until 31's tests are. The
+      message and commit drafts beside them are disposable: all are on the Board or in git.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my
