@@ -115,6 +115,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the verifier.
 - CLAUDE CODE'S MEMORY MOVED (01:46, my session and the builder's, #2514): from files to the reviewer's account, by six
   tools that the guard refuses as unknown. Asked, #193: `guard.tools` names all but memory_delete (recommended).
+- #2522 the architect, better: ~/work/CLAUDE.md keeps shared rules out of a tool's memory; all 16 notes rebuilt in its
+  .night/architect-keep/memory-notes-2026-12-25/, seven in no file of ours. #193 withdrawn; asked again as #194: A our
+  own files and the memory off, after a trial (recommended), B the account, C the account read alone.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
