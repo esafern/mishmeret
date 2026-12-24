@@ -40,6 +40,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Norm's own note, found on the reviewer's clipboard, addressed to me: its pin's move (24e0b50, pushed), start_reads not
   taken, and the release question. My answer, with the architect's words for docs/RELEASING.md, on the clipboard in its
   place for the reviewer to relay.
+- #2352 the verifier: READY TO LAND, the suite whole 608 passed; no older pin refuses the config's `fence` key. Its NOTE
+  1, the hooks under .venv's Python, into my brief. OUR PIN MOVE AND THE HAND'S KEY LANDED d3ba4cac..80d64473, 608
+  passed three times. Pinned 80d6447308098ee25f90d90cbe7c011f4028c079; ref_hook.py --install rc 0; the Board's server
+  pid 71891 stopped, started again (41475, page 200); hand.py --check rc 0, --ask rc 2, no door until the install. The
+  branch deleted. The roles told (#2354-#2356); Girsa not, the landing brings it no code.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

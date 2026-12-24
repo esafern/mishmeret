@@ -8,14 +8,13 @@ The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
 THE PUSH through 777df8b6 done (O27); the next: not asked.
-OUR MOVE to 57c9d36 with the hand (#178 A): a2c83ba on operator-own-pin-57c9d36, with the verifier (#2345). Landed, the
-reviewer's `--install-hand`.
+OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
+.night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.
-Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337, macOS's cleaner): gate main again.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #178 A the builder and the verifier told before its start.
+Piece 1, the hand (REFERENCE, "The hand"; my brief): above.
 Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Claude's waits on the builder's #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
@@ -55,7 +54,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #178's answer; each code landing since 57c9d36 pinned.
+1. First: the start reads; the inbox; the hand; each code landing since 80d64473 pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
