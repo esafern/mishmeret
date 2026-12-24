@@ -19,9 +19,9 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 #176 A, mutate.py shipped (V478): landed as checked, 3b3092b7; nothing owed. Its new path: mishmeret-mutations.
-OUR OWN PIN'S MOVE to 6df3db92 (V479, #188 A): READY TO LAND at a8ff2bc6. After its landing: the hand's restart
-   (hand.out, hand.err), #181's rule asked through the live hook, and the first code landing by #182's copy.
-   Open of #181: #2427's NOTE 1, #2430's NOTE.
+OUR OWN PIN'S MOVE to 6df3db92 (V479, #188 A): landed as checked; the hand's restart and #181's rule seen live. Next:
+   our first code landing by #182's copy, read; the move past 3b3092b7 on a REQUEST. Open of #181: #2427's NOTE 1,
+   #2430's NOTE.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.

@@ -7,8 +7,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V479.** 2026-12-24 - #2460, the operator: our own pin 902d35f5 -> 6df3db92 at a8ff2bc6 (Board #188 A), READY TO LAND
   (typed #2463), no finding. own-pin-6df3db92-2026-12-24.md. The suite 672 of 672; the day's 6,644 commands of our
   sessions by both pins, one newly refused, by #181's rule; the architect's and the builder's starts the same lines; the
-  pin moved under a running hand, no write lost. Two waits in low resource mode. To see after the landing: the hand's
-  restart by launchd, and the first code landing through #182's copy. Probes: pin14/.
+  pin moved under a running hand, no write lost. Two waits in low resource mode. LANDED as cd6278de, the commit checked,
+  by patch-id. LIVE after it: launchd started the hand again on the new pin in 2 seconds, hand.err empty, the git hooks'
+  text as it was; the live hook refuses another role's name and session, and passes our daily commands; the Board's
+  first answer took 25 s, once, the next 0.3 s, and 93 finished sessions' facts are kept. Still to see: the first code
+  landing through #182's copy. Probes: pin14/.
 
 - **V478.** 2026-12-24 - #2457, Board #176 A, mutate.py shipped to every project and a row that says where it goes red,
   its plan and build in one at 34c896bc: READY TO LAND (typed #2458, the operator's copy #2459).
