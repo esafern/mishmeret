@@ -4,8 +4,8 @@
  ["f3 cp in the caller's locale", "capture_output=True, text=True, env={**os.environ, \"LC_ALL\": \"C\"})", "capture_output=True, text=True)"],
  ["f4 the copy's path form not read (#805 LOW 1)", "for root in (src, dst)", "for root in (src,)"],
  ["f5 \"clonefile failed:\" not read", "_GONE = re.compile(r\"cp: (.+?): (?:clonefile failed: )?No such file or directory\")", "_GONE = re.compile(r\"cp: (.+?): No such file or directory\")"],
- ["f6 the gone files not said", "            print(f\"  gone from the main tree while it was copied, so not in the copy: {', '.join(gone)}\")", "            pass"],
+ ["f6 the gone files not said", "            print(f\"  gone from {name} while it was copied, so not in the copy: {', '.join(gone)}\")", "            pass"],
  ["f8 a failure without a word taken (#825 MEDIUM 1)", "    if not gone:                # failed", "    if False:                # failed"],
  ["f9 a path beside the source's read as under it (#825 NIT 1, its probe q1)", "if m.group(1).startswith(root + os.sep)), None)", "if m.group(1).startswith(root)), None)"],
- ["f7 the copy as before, check=True", "        gone = _copy_whole(where.main_tree, tree)", "        gone = subprocess.run([\"cp\", \"-c\", \"-R\", where.main_tree, tree], check=True) and []"]
+ ["f7 the copy as before, check=True", "        gone = _copy_whole(src, dst)", "        gone = subprocess.run([\"cp\", \"-c\", \"-R\", src, dst], check=True) and []"]
 ]

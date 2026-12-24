@@ -27,8 +27,8 @@ committed); a code landing, the verifier's READY TO LAND typed on the Board for 
 before the hold (code: a test the branch removed, by a collection, refused before main is held); the hold
 (code); the rebase as its own step - stopped, the rule printed; every commit the rebase replayed
 checked against the three versions git merged it from, however the rebase was continued; the base on main's tip; the
-range's lane check, with the plan (its `## The case`); the landing gate, main's beside it and compared test by test
-(code); `git merge --ff-only` in the main
+range's lane check, with the plan (its `## The case`); the landing gate on a copy of the worktree, main's beside it
+and compared test by test (code); `git merge --ff-only` in the main
 clone; then the gate again on a frozen copy of the main clone taken whole, the config's live rulings file with it
 (code); the hold released.
 `check-conflict`: at a stopped rebase, each resolved file compared statement by statement with the three versions git
@@ -266,7 +266,7 @@ def _gate_beside_main(where, tip, because, copy):
     xfailed, deselected or not collected on it - narrowing in any form, an ini's `-k`, a conftest's skip, a file
     renamed out of pytest's pattern alike. A stop in this gate kills main's too (check.stop_all). Same machine, both
     runs: no tolerance (condition 11)."""
-    base = _clone_at(where, os.path.join(copy, "tip"), tip)
+    base, own = _clone_at(where, os.path.join(copy, "tip"), tip), _branch_copy(where, os.path.join(copy, "branch"))
     on_main, on_branch, main_side = {}, {}, {}
 
     def run_main():
@@ -277,14 +277,14 @@ def _gate_beside_main(where, tip, because, copy):
     beside = threading.Thread(target=run_main)
     beside.start()
     try:
-        rc = run_gate(where.top, "landing", on_branch)
+        rc = run_gate(own, "landing", on_branch)
     except BaseException:
         check.stop_all()        # main's gate too, before the join waits on it (V167 MEDIUM 1)
         raise
     finally:
         beside.join()
     if rc:
-        raise Red(f"the landing gate is red in {where.top}")
+        raise Red(f"the landing gate is red on the copy of {where.top}")
     if "error" in main_side:
         raise Refused(f"main's gate at {tip[:8]}, run beside the branch's, did not finish: {main_side['error']}")
     if main_side["rc"] and not on_main:
@@ -304,6 +304,33 @@ def _clone_at(where, folder, sha):
     before the hold's, one way made (mishmeret-verifier's #1048 NOTE 2)."""
     said(os.path.dirname(folder), "clone", "-q", "-s", "--no-checkout", where.main_tree, folder)
     said(folder, "checkout", "-q", "--detach", sha)
+    return folder
+
+
+def _branch_copy(where, folder):
+    """THE BRANCH GATED ON A COPY THAT NO ONE EDITS (Board #182 A; notes/PLAN-182.md): an edit made in the worktree while
+    its gate ran was read by the tests that came later, and a pass was then of no commit. The worktree taken whole into
+    `folder`, not a clone of the branch: a clone lacks what git ignores, and the tests that read it are skipped there.
+    Refused where a tracked file of the copy is not HEAD's: edited since `land` found the worktree clean."""
+    head = said(where.top, "rev-parse", "HEAD")
+    _whole(where.top, folder, "the worktree")
+    # a worktree's .git is a file that leads to its own index and HEAD: the copy has a repository of its own instead
+    os.unlink(os.path.join(folder, ".git"))
+    said(os.path.dirname(folder), "clone", "-q", "-s", "--no-checkout", where.main_tree, folder + "-git")
+    os.rename(os.path.join(folder + "-git", ".git"), os.path.join(folder, ".git"))
+    said(folder, "update-ref", "--no-deref", "HEAD", head)
+    said(folder, "reset", "-q")
+    edited = said(folder, "diff", "--name-only", "HEAD").splitlines()
+    if edited:
+        raise Refused(f"{', '.join(edited)} edited in the worktree before the gate had its copy: commit it or set it "
+                      "aside in a patch, then land again")
+    for d, dirs, names in os.walk(folder):      # a link that leaves the worktree by a relative path leads there still
+        at = os.path.join(where.top, os.path.relpath(d, folder))
+        for p, n in ((os.path.join(d, n), n) for n in dirs + names):
+            if os.path.islink(p) and not os.path.isabs(to := os.readlink(p)):
+                if not os.path.normpath(os.path.join(d, to)).startswith(folder + os.sep):
+                    os.unlink(p)
+                    os.symlink(os.path.normpath(os.path.join(at, to)), p)
     return folder
 
 
@@ -979,10 +1006,10 @@ def _copy_whole(src, dst):
         rel = m and next((os.path.relpath(m.group(1), root) for root in (src, dst)
                           if m.group(1).startswith(root + os.sep)), None)
         if not rel or os.path.lexists(os.path.join(src, rel)):
-            raise Refused(f"the copy of the main tree for the gate failed: {r.stderr.strip()}")
+            raise Refused(f"the copy of {src} for the gate failed: {r.stderr.strip()}")
         gone.append(rel)
     if not gone:                # failed without a word, or killed: never a whole copy (the verifier's MEDIUM 1, #825)
-        raise Refused(f"the copy of the main tree for the gate failed: cp exited {r.returncode}, saying nothing")
+        raise Refused(f"the copy of {src} for the gate failed: cp exited {r.returncode}, saying nothing")
     return gone
 
 
@@ -996,6 +1023,17 @@ def _just_read(tree):
             os.utime(p, ns=(now, os.lstat(p).st_mtime_ns), follow_symlinks=False)
 
 
+def _whole(src, dst, name):
+    """`src`, which `name` says in words, copied whole to `dst` for a gate, each file of the copy just read."""
+    if sys.platform == "darwin":
+        gone = _copy_whole(src, dst)
+        if gone:
+            print(f"  gone from {name} while it was copied, so not in the copy: {', '.join(gone)}")
+    else:
+        shutil.copytree(src, dst, symlinks=True)                        # untried on Linux (0II)
+    _just_read(dst)
+
+
 def _frozen_gate(where, copy):
     """The gate in main after a code landing, on a frozen copy of the main clone TAKEN WHOLE - the files the review
     server serves: its live rulings with the book files they were applied to, one pair (notes/PLAN-FROZEN-GATE.md; the
@@ -1007,13 +1045,7 @@ def _frozen_gate(where, copy):
     which the red names (girsa-architect, the first project's 76974084). `copy`: an empty folder, removed by `land`
     after the hold is released (girsa-verifier's MEDIUM 1 on PLAN-LAND-SIGNAL.md)."""
     tree = os.path.join(copy, "main")
-    if sys.platform == "darwin":
-        gone = _copy_whole(where.main_tree, tree)
-        if gone:
-            print(f"  gone from the main tree while it was copied, so not in the copy: {', '.join(gone)}")
-    else:
-        shutil.copytree(where.main_tree, tree, symlinks=True)                        # untried on Linux (0II)
-    _just_read(tree)
+    _whole(where.main_tree, tree, "the main tree")
     theirs, seen = _uncommitted(where.main_tree), {}
     for rel in sorted(theirs | _uncommitted(tree) | ({LEDGER} if LEDGER else set())):
         seen[rel] = _content(os.path.join(where.main_tree, rel))

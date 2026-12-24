@@ -2984,6 +2984,47 @@ def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypa
     assert time.monotonic() - started < 10 and seen and check_py.LIVE == set(), (seen, check_py.LIVE)
 
 
+def test_the_branch_is_gated_on_a_copy_that_no_one_edits(tmp_path, monkeypatch):
+    """Board #182 A (notes/PLAN-182.md): the gate before the merge ran in the worktree, and a test read what the role
+    had edited since. It runs in a copy: what git ignores is there, a link that leaves the worktree leads where it did,
+    an edit or a commit in the worktree does not reach it, nor does git in the copy the worktree's index. An edit made
+    before the copy is refused. Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    (tmp_path / "beside").mkdir()
+    (tmp_path / "beside" / "data.txt").write_text("outside\n", encoding="utf-8")
+    (tree / ".gitignore").write_text("/cache.txt\n/out\n/in\n", encoding="utf-8")
+    git(tree, "add", ".gitignore")
+    git(tree, "commit", "-q", "-m", "placeholder: what git ignores")
+    (tree / "cache.txt").write_text("ignored\n", encoding="utf-8")
+    (tree / "out").symlink_to("../beside/data.txt")
+    (tree / "in").symlink_to("cache.txt")
+    head, seen = git(tree, "rev-parse", "HEAD").strip(), []
+
+    def gate(t, name, record=None, label=None):
+        if t.endswith(os.sep + "main"):
+            return 0
+        if t.endswith(os.sep + "branch"):
+            (tree / "placeholder.py").write_text("edited = True\n", encoding="utf-8")
+            with open(os.path.join(t, "placeholder.py"), encoding="utf-8") as fh:
+                seen.append(fh.read())
+            for n in ("cache.txt", "out", "in"):
+                with open(os.path.join(t, n), encoding="utf-8") as fh:
+                    seen.append(fh.read())
+            seen.append((git(t, "rev-parse", "HEAD").strip(), git(t, "status", "--porcelain"), os.readlink(f"{t}/in")))
+            git(t, "rm", "-q", "--cached", "plan.md")
+            seen.append(git(tree, "diff", "--cached", "--name-only"))
+        record["a"] = "passed"
+        return 0
+    monkeypatch.setattr(land, "run_gate", gate)
+    land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert seen == ["def kept():\n    return 1\n", "ignored\n", "outside\n", "ignored\n", (head, "", "cache.txt"), ""]
+    assert git(main, "rev-parse", "main").strip() == head
+    assert (tree / "placeholder.py").read_text(encoding="utf-8") == "edited = True\n", "the role's edit stays"
+    (tmp_path / "copy").mkdir()
+    with pytest.raises(land.Refused, match="^placeholder.py edited in the worktree before the gate had its copy"):
+        land._branch_copy(land.Where(str(tree)), str(tmp_path / "copy" / "branch"))
+
+
 def test_land_refuses_a_main_clone_holding_another_branch_than_the_configs_main(tmp_path, monkeypatch):
     """One definition of main's branch (girsa-architect, the first project's ae09078f5, on notes/PLAN-REF-HOOK.md):
     where `guard.main` names it, a landing is refused while the main clone holds another - a wrong or stale name met
@@ -3075,10 +3116,10 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
     head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
     assert "  the servers load: restart - page/look.js\n" in capsys.readouterr().out
-    # the worktree and main's tip beside it (in either order: a thread), then main's frozen copy
+    # the worktree's copy and main's tip beside it (in either order: a thread), then main's frozen copy
     assert calls["board"][-2:] == ["hold", "release"] and len(calls["gate"]) == 3
     beside = calls["gate"][:2]
-    assert str(tree.resolve()) in beside and any("example-land-" in p and p.endswith(os.sep + "tip") for p in beside)
+    assert {os.path.basename(p) for p in beside if "example-land-" in p} == {"branch", "tip"}, beside
     assert "example-land-" in calls["gate"][2] and calls["gate"][2].endswith(os.sep + "main")
     assert seen[-1] == (main / "rulings.jsonl").read_text(encoding="utf-8")
     assert not os.path.exists(os.path.join(git_dir, land.STAMP % "feature"))
@@ -3367,11 +3408,11 @@ def test_the_gate_after_a_landing_takes_a_copy_past_a_file_gone_mid_copy(tmp_pat
                   ["cp: /elsewhere/rings.txt.1: No such file or directory"],       # neither tree's path
                   ["cp: SRC-beside/rings.txt.1: No such file or directory"],       # beside it (#825 NIT 1)
                   ["cp: SRC/.night/rings.txt.1: No such file or directory (in a sentence)"]):
-        with pytest.raises(land.Refused, match="the copy of the main tree for the gate failed: cp: "):
+        with pytest.raises(land.Refused, match="the copy of .*/main for the gate failed: cp: "):
             frozen(lines)
     # A FAILURE WITHOUT A WORD (the verifier's MEDIUM 1, #825): exit 1 saying nothing, or killed - never a whole copy
     for lines, rc in ((["SILENT"], 1), (["KILLED"], -9)):
-        with pytest.raises(land.Refused, match=f"the copy of the main tree for the gate failed: cp exited {rc}, "
+        with pytest.raises(land.Refused, match=f"the copy of .*/main for the gate failed: cp exited {rc}, "
                                                f"saying nothing$"):
             frozen(lines)
     assert len(gated) == 1, "a refused copy runs no gate"

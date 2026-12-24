@@ -1294,6 +1294,14 @@
   "how": "recorded: notes/PLAN-LAND-DATES.md's run (-- its selection -q -x)"
  },
  {
+  "file": "notes/gate-copy/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "no_one_edits"]
+  },
+  "how": "recorded: notes/PLAN-182.md's run (-- its selection -q -x); macOS alone, as the frozen copy's"
+ },
+ {
   "file": "notes/last-word/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {

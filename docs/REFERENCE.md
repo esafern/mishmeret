@@ -327,7 +327,9 @@ taken as done) and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that
 `--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). Given more than
 once, every `--tests` is run, all in one pytest run; `none`, an option (`-k` would narrow them all) or an unclosed
 quote beside a second is refused, exit 2, before anything is staged. A code landing
-runs main's gate beside the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer
+runs the branch's gate on a copy of the worktree taken whole, what git ignores with it, so an edit made there meanwhile
+is not tested (a commit made there still refuses the merge; notes/PLAN-182.md); and
+main's gate beside it, in parallel on a clone of main's tip, and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
 included), unless `--because` carries the reviewer's words. Before the hold, it collects the landing set without
 running it (`--collect-only`) at the branch's head, at its merge base with main, and - when the base collects a test

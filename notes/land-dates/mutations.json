@@ -1,5 +1,5 @@
 [
- ["d1 the copy keeps its original's dates", "    _just_read(tree)\n", ""],
+ ["d1 the copy keeps its original's dates", "    _just_read(dst)\n", ""],
  ["d2 the time of writing lost", "ns=(now, os.lstat(p).st_mtime_ns)", "ns=(now, now)"],
  ["d3 a link followed out of the copy", "st_mtime_ns), follow_symlinks=False)", "st_mtime_ns))"]
 ]
