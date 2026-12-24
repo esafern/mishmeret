@@ -8,9 +8,8 @@ THE CRASH (O28, the log): the builder cut mid-turn on #181 A, started fresh; tol
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
-OUR PIN'S MOVE to 902d35f5 (#186 B): bf376b65 on operator-own-pin-902d35f5, with the verifier (#2421). At its READY TO
-LAND: land it, pin main's head, read back the hand (it follows in a minute: the hooks, the Board), tell the roles.
-THE HAND RUNS (#178 A), installed 17:38, read back; the architect's next start has a door, the verifier checks it.
+OUR PIN'S MOVE to 902d35f5 (#186 B) LANDED, 3c6bed0e; the roles told.
+THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
