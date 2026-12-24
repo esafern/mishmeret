@@ -59,6 +59,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2454, #2455: finished sessions' facts kept on disk (Girsa's report, #2370) LANDED 7215d2a9..6df3db92, 672 passed;
   pinned 6df3db92a5c3ab771279cacc7d487bba42b3adbc; Girsa told. At #188's A the move takes it too, and the Board's
   first answer after that move is slow once. Next from the builder: mutate.py shipped (#176 A).
+- #2459 the verifier: mutate.py shipped READY TO LAND, the builder's to land.
+- #188 answered A (22:08). OUR PIN'S MOVE 902d35f5 to 6df3db92: a8ff2bc6 on operator-own-pin-6df3db92; --tools,
+  --pin-core, cpu_watch --check, hand.py --check rc 0; 106 tests. To the verifier.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
