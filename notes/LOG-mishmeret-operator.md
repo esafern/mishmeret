@@ -62,6 +62,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2459 the verifier: mutate.py shipped READY TO LAND, the builder's to land.
 - #188 answered A (22:08). OUR PIN'S MOVE 902d35f5 to 6df3db92: a8ff2bc6 on operator-own-pin-6df3db92; --tools,
   --pin-core, cpu_watch --check, hand.py --check rc 0; 106 tests. To the verifier.
+- #2463 the verifier: a8ff2bc6 READY TO LAND, no finding. Its landing waits for main and LOW RESOURCE MODE.
+- A CLOUD SESSION ON A FRESH COPY, every command refused (the reviewer, 22:42). The guard's hook run on fresh copies, no
+  Mishmeret there: Girsa's origin/main and main refuse all, reads too - its shim lacks M1-1's rule (3d2f84ed), which a
+  pin's move does not bring; Norm's passes reads; ours, visitor mode, refuses nothing but with a role signal or a
+  `.pins/`. Whether a cloud session carries such a signal: not known. With Mishmeret and the pin on the machine, Girsa's
+  copy passes commands and reads, and refuses a commit, a push and a write. On the reviewer's "yes" (22:44): the
+  shim's fix to girsa-operator, a REQUEST; the setup's two lines to the reviewer. No true cloud session was run.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
