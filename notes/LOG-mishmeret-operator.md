@@ -64,6 +64,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #181 answered A. #2378, #2382 the verifier: the fixes of #2360 and #180 NOT YET, one MEDIUM each, back to it once.
   Asked whether REFERENCE may name what stays open of #2360: no, the safe use alone (#2379, #2380). Until #180's fix is
   pinned, a NOT YET sent while a landing of mine runs: I stop the landing myself.
+- #2386, #2388 the verifier: both fixes READY TO LAND, the builder's to land, #2360's first. ASKED as Board #183: our
+  pin's move to them, then the push.
+- #2391 the verifier: THE DRILL'S FIRST WHOLE RUN, on 1f2ad1c: 1342 rows, 1259 RED, 5 GREEN, 78 apart, no fault; the five
+  are the builder's. MINE, with our pin's next move: the mutation-drill skill's step 4 keeps the result "committed", and
+  a notes landing takes no .json. It is to say: the review, a .md, holds the counts and each row that is not RED; the
+  .json stays in the verifier's keep folder for the next comparison.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
