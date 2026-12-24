@@ -865,6 +865,10 @@ the operator too, unless the command sets `WEZTERM_UNIX_SOCKET` to a socket of i
 naming wezterm is refused outright (a private server is stopped by its pid). It reads a script with the `.sh` files
 it sources, a library's function where what runs names it - so a test run of `agents.sh`, whose `term.sh` holds both
 kills, names a private server for each: `env -u TMUX TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`.
+The folder is made first: with one that is not there tmux says nothing and goes to the live server, so the guard
+refuses a tmux kill whose folder is neither there nor made earlier in the same command, one with an empty value or the
+live server's own folder, and `-S` with the live server's socket. So, for a test's tmux server: make its folder and set
+its variable in the same command as the kill, or name its socket with `tmux -S`.
 
 Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
 that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's

@@ -388,6 +388,10 @@
   }
  },
  "notes/script-and-cd/mutations.json": {
+  "s16 the tmux prefix past its newline": {
+   "old": "    head, prefix = _prefix_line(prefix)\n    before = masked[:at] + head\n",
+   "new": "    head, before = \"\", masked[:at]\n"
+  },
   "s7 no statement starts": {
    "old": "    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)\n                                                 for s, _ in _statements(command, masked))]",
    "new": "    found = _found(SCRIPT, command, masked)"

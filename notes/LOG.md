@@ -439,7 +439,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M98 (roles in Claude Code's background sessions, Board #6), 2026-12-24, `builder-background`: PLAN-BACKGROUND.md; the
+- M99 (#2360), 2026-12-24, `builder-2360`: PLAN-2360.md.
+    * A MISS, filed: my state said in words what #2360 is while it was open on main (d9ea29f7); the push is held for it.
+
+- M98 (roles in Claude Code's background sessions, Board #6), 2026-12-24, LANDED 72b960c3..d9ea29f7 (told #2374), READY TO
+  LAND #2362, its six LOWs the next round, with Board #181 A: PLAN-BACKGROUND.md; the
   reviewer's questions answered in Q&A #10. The plan reviewed READY ONCE REVISED (#2347), folded in. Mishmeret's own
   config is not changed.
     * A BUG OF MAIN'S, mended with it: `--restart` killed the running roles and then left them, "still running elsewhere".

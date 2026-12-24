@@ -1772,7 +1772,53 @@ def test_the_commit_check_refuses_a_time_typed_ahead_in_any_commit(tmp_path):
     assert commit("OTHER.md", f"{ahead}\n").returncode == 0, "a tree without the script commits"
 
 
-def test_the_role_guard_keeps_every_role_off_the_live_tmux_server():
+def test_a_test_servers_folder_is_there_or_tmux_goes_to_the_live_one(tmp_path, monkeypatch):
+    """#2360, measured on tmux itself: with a TMUX_TMPDIR that is not there, an empty one, or /tmp, tmux says nothing and
+    takes the live server's socket. So a kill is let through only with a folder that is there when it is judged, or made
+    earlier in the command and not removed since; and -S names a private server unless its socket is the live one's."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    monkeypatch.setenv("TMUX", f"{tmp_path}/live/tmux-9/other,1,0")      # a live server not at the default folder
+    there, no = tmp_path / "there", tmp_path / "no"
+    there.mkdir()
+    body = {"k.sh": "tmux kill-server\n", "own.sh": f"export TMUX_TMPDIR={no}\nunset TMUX\ntmux kill-server\n"}
+    why = lambda cmd: rg.tmux_refusal(cmd.replace("THERE", str(there)).replace("NO", str(no)), str(tmp_path),
+                                      lambda p: body.get(os.path.basename(p)))
+    e, uid = "env -u TMUX TMUX_TMPDIR=", os.getuid()
+    for refused in (f"{e}NO tmux kill-server", f"{e}NO tmux kill-session -t ex", f"{e}NO bash k.sh", f"{e}'' tmux kill-server",
+                    f'{e}"" tmux kill-server', f"{e}/tmp tmux kill-server", f"{e}/private/tmp/ tmux kill-server"
+                    if sys.platform == "darwin" else f"{e}/tmp/ tmux kill-server", f"{e}no tmux kill-server",
+                    f"{e}NO:THERE tmux kill-server", f"D=NO; {e}$D tmux kill-server", f"{e}NO tmux -L default kill-server",
+                    "unset TMUX; export TMUX_TMPDIR=NO; tmux kill-server", "bash own.sh",
+                    "unset TMUX; export TMUX_TMPDIR=THERE; export TMUX_TMPDIR=NO; tmux kill-server",
+                    f"rm -rf THERE; {e}THERE tmux kill-server", f"mkdir NO && rm -r NO; {e}NO tmux kill-server",
+                    f"{e}NO tmux kill-server; mkdir -p NO", f"mkdir -p NOT; {e}NO tmux kill-server",
+                    f"tmux -S /tmp/tmux-{uid}/default kill-server", f"{e}THERE tmux -S /tmp/tmux-{uid}/default kill-server",
+                    f"cd /tmp && tmux -S tmux-{uid}/default kill-server", f"tmux -S {tmp_path}/live/tmux-9/other kill-server",
+                    # a variable that nothing before it sets is empty: set in the last command, it is not in this one's shell
+                    f"{e}$UNSET_X tmux kill-server", f'{e}"$UNSET_X/s" tmux kill-server', f"{e}${{UNSET_X}} bash k.sh",
+                    f"{e}$UNSET_X tmux kill-server; UNSET_X=THERE",
+                    f"rm -rf {tmp_path}/*; {e}THERE tmux kill-server", f"rm -rf {tmp_path}/th*; {e}THERE tmux kill-server",
+                    f"cd {tmp_path} && rm -rf ./*; {e}THERE tmux kill-server", f"(rm -rf THERE); {e}THERE tmux kill-server",
+                    f"( rm -rf THERE ); {e}THERE tmux kill-server", f"command rm -rf THERE; {e}THERE tmux kill-server",
+                    f"rm --recursive THERE; {e}THERE tmux kill-server", f"rmdir THERE; {e}THERE tmux kill-server",
+                    f"mv THERE NO; {e}THERE tmux kill-server", f"mkdir -p NO/s; rm -rf NO; {e}NO/s tmux kill-server"):
+        said = why(refused)
+        assert said and "LIVE tmux server" in said and "made first" in said, refused
+    for fine in (f"{e}THERE tmux kill-server", f'{e}"THERE" bash k.sh', f"{e}there tmux kill-server",
+                 f"cd /; {e}THERE tmux kill-server", f"mkdir -p NO && {e}NO tmux kill-server", f"D=NO; mkdir $D; {e}$D tmux kill-server",
+                 f"mkdir -p NO/bin; {e}NO bash k.sh", f"rm -rf NO; mkdir NO; {e}NO tmux kill-server",
+                 f"rm -f THERE/s; {e}THERE tmux kill-server", f"{e}THERE tmux kill-server; rm -rf THERE",
+                 "unset TMUX; export TMUX_TMPDIR=NO; export TMUX_TMPDIR=THERE; tmux kill-server",
+                 f"X=$(mktemp -d); {e}$X tmux kill-server", f"{e}NO tmux -L own kill-server", "tmux -S NO/s kill-server",
+                 f"X=THERE; {e}${{X}} tmux kill-server", f"rm -rf THERE/*; {e}THERE tmux kill-server",
+                 f"rm -f {tmp_path}/*; {e}THERE tmux kill-server", f"mv NO THERE; {e}THERE tmux kill-server"):
+        assert why(fine) is None, fine
+
+
+def test_the_role_guard_keeps_every_role_off_the_live_tmux_server(tmp_path):
     """The reviewer, 2026-10-11, the Board #14: "A - Add the guard". Every role runs in a pane of the roles' tmux
     server, where $TMUX is set and tmux follows it ahead of TMUX_TMPDIR: a test's `TMUX_TMPDIR=<folder> tmux
     kill-server` stopped the live server and all five roles. Refused for every role, the operator too: kill-server, and
@@ -1794,24 +1840,24 @@ def test_the_role_guard_keeps_every_role_off_the_live_tmux_server():
                     "tmux kill-session -t =ex", "env -u TMUX tmux kill-server", "tmux -L default kill-server",
                     "bash roles.sh --restart", "TMUX_TMPDIR=/tmp/x bash ./roles.sh", "bash -c 'tmux kill-server'",
                     "cd /tmp && /usr/bin/tmux kill-server", 'TMUX_TMPDIR=/tmp/x tmux -2 kill-session -t "$T"'):
-        why = no(refused)
+        why = no(re.sub("/tmp/x(/sock)?", str(tmp_path), refused))      # there: refused for $TMUX alone (#2360)
         assert why and "LIVE tmux server" in why, refused
     for fine in ("env -u TMUX TMUX_TMPDIR=/tmp/x tmux kill-server", "tmux -S /tmp/x/sock kill-server",
                  "tmux -L testsock kill-server", "env -u TMUX TMUX_TMPDIR=/tmp/x bash roles.sh --restart",
-                 "unset TMUX; export TMUX_TMPDIR=/tmp/x; tmux kill-server", 'TMUX= TMUX_TMPDIR="$T/s" tmux kill-server',
+                 "unset TMUX; export TMUX_TMPDIR=/tmp/x; tmux kill-server", 'T=/tmp/x; TMUX= TMUX_TMPDIR="$T" tmux kill-server',
                  "tmux kill-session -t scratch-test", "tmux list-sessions", "echo 'tmux kill-server'",
                  "grep -n 'kill-server' x.py", 'git commit -m "never tmux kill-server"',
                  "cat <<'EOF'\ntmux kill-server\nEOF\n", 'cat <<"EOF"\ntmux kill-server\nEOF\n',
                  "bash -n roles.sh", "echo x  # then tmux kill-server"):
-        assert no(fine) is None, fine
+        assert no(fine.replace("/tmp/x", str(tmp_path))) is None, fine       # a folder that is there (#2360)
     # the repository's own agents.sh, read from disk: run against the live server it is refused (its --restart kills
     # the roles' session); in a test server's environment, or only syntax-checked, it runs
     assert "in the script agents.sh" in rg.tmux_refusal("bash agents.sh --resume", PKG)
     # its kill is term.sh's, which agents-lib.sh sources (notes/PLAN-TERMINAL-ADAPTER.md): each terminal's refused with
     # the other's private environment set (girsa-verifier's NOTE 2 on the plan), and a run with both let through
-    assert "WezTerm's LIVE panes" in rg.tmux_refusal("env -u TMUX TMUX_TMPDIR=/tmp/x bash agents.sh --resume", PKG)
+    assert "WezTerm's LIVE panes" in rg.tmux_refusal(f"env -u TMUX TMUX_TMPDIR={tmp_path} bash agents.sh --resume", PKG)
     assert "LIVE tmux server" in rg.tmux_refusal("WEZTERM_UNIX_SOCKET=/tmp/x/w bash agents.sh --resume", PKG)
-    assert rg.tmux_refusal("env -u TMUX TMUX_TMPDIR=/tmp/x WEZTERM_UNIX_SOCKET=/tmp/x/w bash agents.sh --resume",
+    assert rg.tmux_refusal(f"env -u TMUX TMUX_TMPDIR={tmp_path} WEZTERM_UNIX_SOCKET=/tmp/x/w bash agents.sh --resume",
                            PKG) is None
     assert rg.tmux_refusal("bash -n agents.sh", PKG) is None
     # the morning run sources term.sh for its capture and never calls its kill: not refused (rule 45: 20 such runs)
@@ -1828,7 +1874,7 @@ def test_the_role_guard_keeps_every_role_off_the_live_tmux_server():
         assert why and "LIVE tmux server" in why, refused
     for fine in ("tmux kill-pane -t scratch:0.1", "pkill -f review_server.py", "env -u TMUX TMUX_TMPDIR=/tmp/x tmux killw",
                  "./venv/bin/python - <<'EOF'\ntmux kill-server\nEOF\n"):
-        assert no(fine) is None, fine
+        assert no(fine.replace("/tmp/x", str(tmp_path))) is None, fine
     for refused in ("bash <<'EOF'\ngit push origin b\nEOF\n", "sh -s <<'EOF'\ngit push origin b\nEOF\n",
                     "bash <<EOF\ngit push origin b\nEOF\n", "bash <<< 'git push origin b'", "echo a\\ #b; git push origin b"):
         assert rg.refusal("ex-builder", refused, "/work/book-builder", main_tree=lambda p: False,
@@ -1877,8 +1923,8 @@ def test_the_guard_reads_what_a_script_sources_and_keeps_every_role_off_wezterms
     why = at("bash roles.sh")
     assert why and "WezTerm's LIVE panes" in why and "(in the script roles.sh)" in why
     assert "LIVE tmux server" in at("WEZTERM_UNIX_SOCKET=/tmp/x/w bash roles.sh")
-    assert "WezTerm's LIVE panes" in at("env -u TMUX TMUX_TMPDIR=/tmp/x bash roles.sh")
-    assert at("env -u TMUX TMUX_TMPDIR=/tmp/x WEZTERM_UNIX_SOCKET=/tmp/x/w bash roles.sh") is None
+    assert "WezTerm's LIVE panes" in at(f"env -u TMUX TMUX_TMPDIR={PKG} bash roles.sh")      # a folder that is there
+    assert at(f"env -u TMUX TMUX_TMPDIR={PKG} WEZTERM_UNIX_SOCKET=/tmp/x/w bash roles.sh") is None
     assert at("bash rel.sh") and at("bash -n roles.sh") is None
     assert at("bash loop.sh") is None and at("bash doc.sh") is None        # a loop ends; a heredoc's body is words
     assert at("bash act.sh") is None and "/dev/stdin" not in asked and not any("activate" in p for p in asked)
@@ -5053,14 +5099,14 @@ def test_a_prefix_ends_at_a_newline_for_the_own_environment_tests():
     tmux = lambda cmd: rg.tmux_refusal(cmd, "/work/book-builder", read=read)
     for cmd in ("env -u TMUX TMUX_TMPDIR=/tmp/t1\ntmux kill-server", "TMUX= TMUX_TMPDIR=/tmp/t1\ntmux kill-server",
                 "WEZTERM_UNIX_SOCKET=/tmp/w1\nwezterm cli kill-pane"):
-        assert tmux(cmd), cmd
+        assert tmux(cmd.replace("/tmp/t1", PKG)), cmd           # a folder that is there: refused for the newline
     for cmd in ("env -u TMUX TMUX_TMPDIR=/tmp/t1 tmux kill-server", "export TMUX_TMPDIR=/tmp/t1; unset TMUX\n"
                 "tmux kill-server", "WEZTERM_UNIX_SOCKET=/tmp/w1 wezterm cli kill-pane",
                 # a line continued by `\` is one line to the shell (mishmeret-verifier's LOW 1 on f2c968a)
                 "env -u TMUX TMUX_TMPDIR=/tmp/t1 \\\ntmux kill-server",
                 "TMUX= TMUX_TMPDIR=/tmp/t1 \\\ntmux kill-server",
                 "WEZTERM_UNIX_SOCKET=/tmp/w1 \\\nwezterm cli kill-pane"):
-        assert tmux(cmd) is None, cmd
+        assert tmux(cmd.replace("/tmp/t1", PKG)) is None, cmd              # a folder that is there (#2360)
 
 
 def _hook(rg, monkeypatch, event):

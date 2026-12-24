@@ -38,8 +38,9 @@ agents.sh`; its corner's Start, or `bash agents.sh ROLE` in the reviewer's termi
 **A test server:** tmux only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S <its own socket>
 ...`; WezTerm only with `WEZTERM_UNIX_SOCKET=<its own socket>` set, a private server stopped by its pid. agents.sh holds
 both terminals' kills, so a test of it names both: `env -u TMUX TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket>
-bash agents.sh`. The role guard refuses a kill that would reach the live server, the roles' session or WezTerm's live
-panes, for every role.
+bash agents.sh`. MAKE THE FOLDER AND SET ITS VARIABLE IN THE SAME COMMAND as the kill: with one that is not there, or
+an empty value, tmux says nothing and goes to the live server. The role guard refuses a kill that would reach the live
+server, the roles' session or WezTerm's live panes, for every role.
 
 **The rules:**
 - A pane's words standing at its prompt are never typed over (`agents.sh --next` checks first).

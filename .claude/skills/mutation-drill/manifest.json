@@ -1,5 +1,13 @@
 [
  {
+  "file": "notes/tmux-folder/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "folder_is_there"]
+  },
+  "how": "recorded: notes/PLAN-2360.md's run (-- its selection -q -x)"
+ },
+ {
   "file": "notes/background/mutations.json",
   "default": "mishmeret/background.py",
   "selection": {

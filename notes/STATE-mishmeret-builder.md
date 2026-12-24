@@ -14,9 +14,8 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: NOTE 1 (y7 GREEN), NIT 1.
 - Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
-- Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
-- Second sessions' request, LANDED ..6245240c (#1510). Open: NIT 2, the status hint names the caller's own
-  session when it waits on its own role.
+- Rule reach 1b (#95 A) ..d4233f7. Open: a12-gaps' a2 GREEN (A12's).
+- Second sessions' request (#1510). Open: NIT 2.
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
@@ -27,9 +26,11 @@
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT). Next its Claude roles' half; #176
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
-- FIRST: M98, roles in the background (Board #6), `builder-background`, PLAN-BACKGROUND.md. READY TO LAND
-  98bab482 (#2362). Next: its six LOWs (the plan's list), one round, back to the verifier; launchd's own job tried.
-- THE GUARD, HIGH (#2360): a tmux kill with a TMUX_TMPDIR that does not exist reaches the live server.
+- FIRST: #2360 (M99), `builder-2360`, PLAN-2360.md: built, with the verifier. Then #180 (#2371), its own branch. What is
+  open on main is named here by its number alone (#2157); the push waits for both.
+- M98, roles in the background (Board #6), LANDED ..d9ea29f7, PLAN-BACKGROUND.md. Next: its six LOWs (the plan's list)
+  and #181 A, the guard's; then launchd's own job tried. No project has the key before.
+- #2370 a cold first /api/board, by both pins. #2373 the first project's audit findings 2, 4, 5.
 - Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).

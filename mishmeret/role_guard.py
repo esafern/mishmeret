@@ -3314,9 +3314,10 @@ def script_refusal(command, cwd, role=None, scripts=None):
 # throwaway server, and stopped the live one with all five roles in it, none landed. Refused for every role: tmux
 # kill-server, and kill-session or kill-window on the "girsa" session (or with no target, which is the pane's own
 # session; or a target this guard cannot read, as "$SESSION") - unless the command reaches a server of its own: a socket
-# named with -S or -L (not -L default), or $TMUX cleared (`env -u TMUX`, `TMUX=`, an earlier `unset TMUX`) AND
-# TMUX_TMPDIR set for it (as a prefix, or an earlier `export`). One level into a script the command runs, which inherits
-# that command's environment (`env -u TMUX TMUX_TMPDIR=<folder> bash agents.sh` may test agents.sh --restart).
+# named with -S or -L (not -L default, nor -S the live one), or $TMUX cleared (`env -u TMUX`, `TMUX=`, an earlier `unset
+# TMUX`) AND TMUX_TMPDIR set for it (as a prefix, or an earlier `export`) to a folder that is there. One level into a
+# script the command runs, which inherits that command's environment (`env -u TMUX TMUX_TMPDIR=<folder> bash agents.sh`
+# may test agents.sh --restart).
 # The forms tmux itself takes count (girsa-verifier's LOW on bba1587e): the aliases killw and killp, a unique prefix
 # (kill-serv, kill-sess), kill-pane (one role's pane); a target is read as another session only when it names one outright
 # (not %N, @N, $N or ":1", which point into the server the command reaches). `pkill` / `killall` naming tmux is refused
@@ -3359,18 +3360,58 @@ def _prefix_line(prefix):
     return (prefix[:cut[-1]], prefix[cut[-1]:]) if cut else ("", prefix)
 
 
-def _own_tmux_env(prefix, before):
-    """True when a command with this `prefix` (its assignments and env), after the text `before` it, runs tmux with
-    $TMUX cleared AND TMUX_TMPDIR set - so it reaches a server in that folder, never the roles' one. The prefix's own
-    line alone; the lines before it are `before` (an `export` or `unset` there still counts)."""
+def _live_tmux(path):
+    """True when the socket `path` is the live tmux server's: the default folder's, or the one $TMUX names."""
+    uid = getattr(os, "getuid", int)()
+    live = [f"/tmp/tmux-{uid}/default", os.environ.get("TMUX", "").split(",")[0]]
+    return os.path.realpath(path) in [os.path.realpath(p) for p in live if p]
+
+
+def _own_tmux_folder(word, command, masked, at, cwd):
+    """True when TMUX_TMPDIR=`word` gives the command at `at` a server of its own. TMUX SAYS NOTHING OF A FOLDER THAT IS
+    NOT THERE and goes to /tmp, the live server (#2360, measured: a missing one, an empty value, a list of two): so it is
+    there when the command is judged, or made by a `mkdir` before it, and not removed since; nor is it the live server's
+    own. A variable that nothing before it names is empty: each command has a shell of its own, and one set in the last
+    command is not set in this one (mishmeret-verifier's MEDIUM 1, #2377)."""
+    place = lambda w, i: os.path.realpath(os.path.join(_dir_before(command, masked, i, cwd), _expand(w, command[:i])))
+    said = re.sub(r"\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})", lambda v: v.group(0) if re.search(
+        r"(?<![\w$])(?<!\$\{)%s\b" % (v.group(1) or v.group(2)), command[:at]) else "", _expand(_word(word), command[:at]))
+    if re.search(r"[$`]", said):
+        return True
+    folder = place(said, at)
+    if not said or _live_tmux(os.path.join(folder, f"tmux-{getattr(os, 'getuid', int)()}", "default")):
+        return False
+    there, up = os.path.isdir(folder), [folder]
+    while up[-1] != os.path.dirname(up[-1]):
+        up.append(os.path.dirname(up[-1]))
+    for start, words in _statements(command, masked):
+        words = [w for w in (x.strip("()") for x in words) if w not in ("", "{", "command")]
+        verb = os.path.basename(words[0]) if words else ""
+        paths = [place(w, start) for w in words[1:] if not w.startswith("-")]
+        if start >= at:
+            continue
+        if verb == "mkdir":
+            there = there or any((p + os.sep).startswith(folder + os.sep) for p in paths)
+        elif verb in ("rmdir", "mv") or verb == "rm" and any(re.match(r"-\w*[rR]|--recursive", w) for w in words):
+            gone = paths[:-1] if verb == "mv" else paths            # one of them the folder, or a folder it is in
+            there = there and not any(fnmatch.fnmatchcase(u, p) or u == p for u in up for p in gone)
+    return there
+
+
+def _own_tmux_env(prefix, command, masked, at, cwd):
+    """True when the command at `at`, with this `prefix` (its assignments and env), runs tmux with $TMUX cleared AND
+    TMUX_TMPDIR set to a folder of its own (_own_tmux_folder) - so it reaches a server there, never the roles' one. The
+    prefix's own line alone; in the lines before it an `export` or `unset` still counts."""
     head, prefix = _prefix_line(prefix)
-    before += head
+    before = masked[:at] + head
     cleared = (re.search(r"(?<![\w-])env\s+(?:-\S+\s+)*-u\s*TMUX(?!\w)", prefix)
                or re.search(r"(?<![\w$])TMUX=(?:\s|$|\"\"|'')", prefix)
                or re.search(r"(?<![\w-])unset\s+(?:-v\s+)?TMUX(?!\w)", before))
-    tmpdir = (re.search(r"(?<![\w$])TMUX_TMPDIR=\S", prefix)
-              or re.search(r"(?<![\w-])export\s+TMUX_TMPDIR=\S", before))
-    return bool(cleared and tmpdir)
+    exports = [WORD_AT.match(command[:at] + head, e.end())
+               for e in re.finditer(r"(?<![\w-])export\s+TMUX_TMPDIR=", before)]
+    sets = (re.findall(r"(?<![\w$])TMUX_TMPDIR=(" + WORD + ")?", prefix)
+            or [x.group(0) if x else "" for x in exports])
+    return bool(cleared and sets and _own_tmux_folder(sets[-1], command, masked, at, cwd))
 
 
 def _own_wez_env(prefix, command, masked, at):
@@ -3509,13 +3550,17 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                     "close")
     for m in _found(TMUX_KILL, command, masked):
         prefix, opts = command[m.start(1):m.end(1)], command[m.start(2):m.end(2)]
-        before, verb, rest = masked[:m.start()], _kill_verb(m.group(3)), command[m.start(4):m.end(4)]
+        verb, rest = _kill_verb(m.group(3)), command[m.start(4):m.end(4)]
         if not verb:
             continue
         sock = re.search(r"-([LS])\s*(\S+)", opts)
-        if sock and not (sock.group(1) == "L" and _unquote(sock.group(2)) == "default"):
+        if sock and sock.group(1) == "S":           # its socket named: a private one, unless that is the live server's
+            if not _live_tmux(os.path.join(_dir_before(command, masked, m.start(), cwd),
+                                           _expand(_word(sock.group(2)), command[:m.start()]))):
+                continue
+        elif sock and _unquote(sock.group(2)) != "default":
             continue
-        if own_env or _own_tmux_env(prefix, before):
+        elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):
             continue
         if verb != "kill-server":
             target = re.search(r"-t\s*(\S+)", rest)
@@ -3524,8 +3569,8 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                 continue                    # another session on the live server, named outright: not the roles'
         return (f"refused by the role guard [tmux-live]: `tmux {verb}` here would reach the LIVE tmux server - the one every "
                 f"role's session runs in. "
-                "A test server is reached only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...` or `tmux -S "
-                f"<its own socket> ...`; "
+                "A test server is reached only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...`, the folder made "
+                "first (tmux goes to the live server when it is not there), or `tmux -S <its own socket> ...`; "
                 + (f"the live server and the {ROLES_SESSION} session are" if ROLES_SESSION else "the live server is")
                 + " the reviewer's to stop")
     for m in _found(PKILL, command, masked):
@@ -3542,7 +3587,8 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
             body = _as_run(_script(here, path, read), m, command)
             if body:
                 prefix = command[m.start(1):m.end(1)]
-                why = tmux_refusal(body, here, read, own_env or _own_tmux_env(prefix, masked[:m.start()]), 1,
+                why = tmux_refusal(body, here, read,
+                                   own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd), 1,
                                    own_wez or _own_wez_env(prefix, command, masked, m.start()))
                 if why:
                     return f"{why} (in the script {path})"
@@ -3924,7 +3970,7 @@ def future_time_refusal(text, now=None):
                 t = t.replace(tzinfo=now.tzinfo)
             if t > now + timedelta(minutes=1):
                 return (f"refused by the role guard [time-ahead]: {written!r} is later than the clock ({now:%H:%M}) - a time is "
-                        "read from `date` or a record, never typed ahead; tell events in order and by their record "
+                        "read from the hooks' \"Now:\" line, `date` or a record, never typed ahead; tell events in order and by their record "
                         "(a commit, a ruling, a Board item), and write a plan's time without the date")
     return None
 
