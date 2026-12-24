@@ -21,8 +21,8 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 2026-12-24 ALL CHECKED: fence round (V454, b938e8a3), mutate.py time limit (V453) + symlink (V455), M96 (V456,
    5524981b), the core's wait/held/show line (V457, item 5 done, on main), M97 land.py frozen-copy just-read (V458,
    #2340) - all READY TO LAND, my reviews on main, branch clear, nothing owed. hand #175 answered (#2322). The new core
-   rule "never a loop by hand": my waiters become board.py wait --gone/--main (on main now). M97's last proof: the
-   builder's placeholder files at next 03:35. THE DRILL (#2215, #2296, V451) is the only open work, for the daytime
+   rule "never a loop by hand": my waiters become board.py wait --gone/--main (on main now). THE DRILL (#2215, #2296,
+   V451) is the only open work, daytime
    (01:30-22:45, NOT the small hours): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2
    workers; `again` (3 GREEN), `report`; 251 left. Pin moved (V450/1); next move brings slow guard 7d85535b + stamp
    feffdb26.
@@ -49,9 +49,10 @@ finish the critical, begin nothing, commit, /finish-and-exit.
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
-  sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c29/ (V360-V449: each
+  sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
-  c23/vreal_ask.py asks the live pin's hook or a copy's about a command).
+  c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
+  night's fence/mutate/M96/M97 scripts).
 - osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.
 
 ## How to resume
