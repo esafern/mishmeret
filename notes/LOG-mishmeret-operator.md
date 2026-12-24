@@ -48,6 +48,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2358 the verifier: the live hooks, the guard, the watch and the Board's server on the new pin, nothing found. #2359
   the architect: Board #179 answered A, nothing built; step 7 to be offered the day step 6 passes, then a `gh` read as
   each project's operator does.
+- #2361 the verifier: the background roles' build (#6) READY TO LAND at 98bab48, 639 passed, the builder's to land; six
+  LOWs due before a project turns it on. Its second point (#2360) is on the Board alone: the architect and Girsa told.
+  Its third: an empty session, vbg-trial, left on the live tmux server, the reviewer's to close.
+- #2365 the architect: main's notes say more of #2360 than its number, none of it on GitHub. THE NEXT PUSH HELD till its
+  fix is on main and pinned; the verifier told and asked which of its audit's finds (V461) hold it too.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

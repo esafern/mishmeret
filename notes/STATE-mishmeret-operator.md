@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-THE PUSH through 777df8b6 done (O27); the next: not asked.
+PUSHED through 777df8b6. THE NEXT IS HELD till #2360's fix is on main and pinned (#2365).
 OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
 .night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.
