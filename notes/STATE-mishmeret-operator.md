@@ -10,7 +10,7 @@ PUSHED through 0eba7473 (17:35).
 LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
 6df3db92 (the Board quick), 3b3092b7 (mutate.py), e2464a15 (readers in a home). Norm's note: not given.
 #191 A LANDED, fb0e9839: the architect's next start is fenced, and waits for the reviewer's sign-in.
-#192: our pin to e2464a15 now (B), or with the small piece after it (A).
+#192 A: our pin moves once the builder's small piece lands, to that head.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
