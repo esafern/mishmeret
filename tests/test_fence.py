@@ -242,11 +242,11 @@ def test_words_typed_from_inside_do_not_reach_the_shell_that_started_the_runner(
         p.run(f"rm -f {p.own}/a.ran")
 
 
-@pytest.mark.parametrize("name", ("cc-daemon-", "cc-socks"))
+@pytest.mark.parametrize("name", ("cc-daemon-", "cc-socks", "claude-mcp-browser-bridge-", "srt-obs-"))
 def test_no_socket_is_put_in_place_of_claude_codes(place, name):
-    """The folders in /private/tmp where Claude Code's daemon and its sessions listen (#2409, 29): its socket put aside,
-    one of the role's own bound, the folder put aside, and one made where there was none. Placeholder folders, named as
-    those are and never one of them; each act done with no fence, refused inside."""
+    """The folders in /private/tmp where Claude Code's daemon, its sessions and its way to the browser listen (#2409, 29;
+    #2435): its socket put aside, one of the role's own bound, the folder put aside, and one made where there was none.
+    Placeholder folders, named as those are and never one of them; each act done with no fence, refused inside."""
     import shutil
     import socket
     p = Project(place)

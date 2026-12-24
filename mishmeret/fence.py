@@ -150,9 +150,10 @@ def profile(cfg, role):
             for p in (t, f"{t}/.claude", f"{t}/.claude/settings.local.json", f"{t}/.git",
                       g, f"{g}/commondir", f"{g}/gitdir", f"{g}/config.worktree")]
     deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})",
-            # Claude Code's daemon and its running sessions listen there: a socket put in place of one would be answered
-            # as it by the watch, background.py and the reviewer's own `claude attach`
-            rx("^/private/tmp/cc-(daemon|socks)")]
+            # where Claude Code's daemon, its running sessions and its way to the browser listen, by the names in its
+            # program (2.1.358): one put in place of theirs would be taken for it by the watch, by background.py, by the
+            # reviewer's own `claude attach` and by another session's steps in the browser
+            rx("^/private/tmp/(cc-(daemon|socks)|claude-mcp-browser-bridge|srt-obs)")]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
                f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]
