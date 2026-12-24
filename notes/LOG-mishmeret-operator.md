@@ -67,7 +67,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2386, #2388 the verifier: both fixes READY TO LAND, the builder's to land, #2360's first. ASKED as Board #183: our
   pin's move to them, then the push.
 - #2391 the verifier: THE DRILL'S FIRST WHOLE RUN, on 1f2ad1c: 1342 rows, 1259 RED, 5 GREEN, 78 apart, no fault; the
-  five are the builder's. MINE, with our pin's next move: the mutation-drill skill's step 4 keeps the result "committed", and
+  five are the builder's. MINE, with our pin's next move: the mutation-drill skill's step 4 keeps the result "committed",
+  and
   a notes landing takes no .json. It is to say: the review, a .md, holds the counts and each row that is not RED; the
   .json stays in the verifier's keep folder for the next comparison.
 - BOTH FIXES LANDED: #2360 94d4cff7..d89c6b4a, #180 4f5afee1..610f9e84 (642 passed, the builder's #2397); pinned, and
@@ -75,7 +76,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Girsa told (#11390 there); a note for Norm given to the reviewer.
 - #2396 the architect: the drill's record is to be a .md that drill.py writes, before the run of 2027-01-15, conditions
   9-18 of notes/design/drill-record-2026-12-24.md; its place in the builder's order is to ask the reviewer. My step 4
-  above holds till then.
+  above holds till then. #2400 the builder: after #182 A; the reviewer told.
+- #2403 the builder: the slow first /api/board (#2369) is the finished sessions' facts, read whole at each restart, not
+  the pin's move; a small piece after #182 A. Girsa told (#11400 there).
+- #2405, #2407 the verifier: #6's second round READY TO LAND at 20ad85a; #181's plan READY ONCE REVISED.
+- #2411 the architect: kept on the Board alone; its condition 29 comes before `fence.roles` names anyone. ASKED as Board
+  #185, what of it #167 A does not cover.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

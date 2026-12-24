@@ -15,7 +15,7 @@ The core is full (test_shipped_core.py): a new line takes an old one out.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
 Piece 1, the hand (REFERENCE, "The hand"; my brief): above.
-Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Claude's waits on the builder's #177.
+Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs and #2411's 29; Claude's on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
