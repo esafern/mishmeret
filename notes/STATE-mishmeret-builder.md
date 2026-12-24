@@ -28,9 +28,9 @@
 - The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
-- M98's next round, LANDED ..902d35f5. NOW: #181 A with #185 A (M101, `builder-181`, PLAN-181.md): built and measured,
-  with the verifier. No project has the `background` key before it lands. Then the fence's condition 29, small (#2412);
-  then #182 A: the gate before the merge on a frozen copy. Then sessions' facts kept on disk (#2403).
+- #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
+- NOW: the fence's condition 29 (#2409, #2412), small, `builder-fence-29`; its text on the Board alone until it lands.
+  Then #182 A: the gate before the merge on a frozen copy. Then sessions' facts kept on disk (#2403).
   Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - Board #176, #177: the log, FINISHED 12-24. M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.

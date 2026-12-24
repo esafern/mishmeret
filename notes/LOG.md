@@ -439,7 +439,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M101 (Board #181 A, with #185 A), 2026-12-24, `builder-181`: PLAN-181.md. Its plan READY ONCE REVISED (#2406).
+- M101 (Board #181 A, with #185 A), 2026-12-24, LANDED 09060108..22518f66: PLAN-181.md. Its plan READY ONCE REVISED
+  (#2406); NOT YET #2427, READY TO LAND #2430. The hashes below and in the plan are the branch's, before its rebase.
     * THE CRASH, 17:29: the session was cut mid-turn. Six edits of the drill's manifest.json had not reached the disk;
       made again from the transcript (the operator's #2417 names them too).
     * #185 A came in this piece: one replay for both (#2416).
