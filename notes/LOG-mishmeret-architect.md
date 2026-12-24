@@ -16,7 +16,9 @@ A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory move
       end is a row of `expiring`) and 40 (no role's fence opens another's sockets), in the same file and message.
     * #2524 (the operator): #193 withdrawn and asked again as Board #194, with these three choices, mine recommended. At
       A: its brief's line is its own, the core's lines and the setting's trial the builder's.
-    * NOT RUN: any memory tool; whether the setting switches off the account's memory too.
+    * #2528 (the builder): it takes 35-40, and takes back its own advice. The setting takes away the memory's tools in
+      `claude -p` (its run); a session in a pane is the trial's other half.
+    * NOT RUN by me: any memory tool; the setting.
 
 A48. **[2026-12-25, started by hand: my first session inside the fence (Board #191 A)]**
     * **[01:16]** Started under pi, signed in, inbox 0. The fence tried with my own work, nothing forced: the state's

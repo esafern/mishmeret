@@ -67,6 +67,13 @@ OUR RULES GO WHERE OUR RULES ARE, AND THE MEMORY IS SWITCHED OFF. No tool of it 
     message at its next pass, the receiver at work or not. The case is small and real: 5 sends since 2026-12-18, all on
     12-23. Not tried: what a line typed into a session at work does.
 
-## Not run
+## Since: 36 tried in part, by mishmeret-builder (#2528)
+
+In small `claude -p` sessions in the main clone, 2.1.358: 56 tools without the setting, two of them the memory's (list
+and read); 54 with it on the command line, none of them the memory's. NOT SHOWN: the instructions, which `-p` seems not
+to load. NOT RUN: a session in a pane, where all six come; the setting in the project's own file. That half comes before
+the line lands. The builder takes 35-40.
+
+## Not run by me
 
 Any memory tool; the setting; SendMessage between two folders; other projects' memory, whose turn may come.
