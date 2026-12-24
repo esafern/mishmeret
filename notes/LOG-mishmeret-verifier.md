@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V463.** 2026-12-24 - a gap in the role guard, on main and in pin 57c9d360, found by a slip of mine: with TMUX_TMPDIR
+  naming a folder that does not exist tmux goes to /tmp, the live server, and the guard lets `kill-server` through in
+  that form (role_guard.py:3364). Sent to the builder as #2360, to the operator in #2361. The slip: the probe of
+  `--resume` opened a session vbg-trial on the live server (a miss, R26); its two views stopped, the empty session the
+  reviewer's to close. An ESCAPES row is due when the fix lands. Probe: bgb/tmpdir_gap.py.
+
+- **V462.** 2026-12-24 - #2353, the builder: roles in Claude Code's background sessions (Board #6), at 98bab482, READY
+  TO LAND (typed #2362, plain copy #2361), six LOWs, four NOTES. background-build-2026-12-24.md. The suite 639 of 639,
+  36 mutations RED, a trial with real sessions and a window. LOW 1: a role is rung in the pass that started it. The LOWs
+  are due before any project turns the key on. Probes: bgb/. The answer to #2354, the live hooks and the watch under
+  the new pin: nothing found (#2358). A miss of R56, a review changed by a script.
+
 - **V461.** 2026-12-24 - the reviewer's `/ponytail:ponytail-audit` in this pane: the whole repository at 80be5293, a
   report alone (repo-audit-2026-12-24.md, twelve findings, given in the reply). Sent to nobody: the reviewer picks by
   number. Its first: land.py's `verdict_refusal` ignores a READY TO LAND taken back, where hand.py keeps the last word

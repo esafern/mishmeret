@@ -5,14 +5,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role lands its own notes, from its worktree.
-- The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
+- The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
-- Held from girsa-verifier (V11): nine notes, none a HIGH or a MEDIUM, with the builder; checked when one is touched.
+- Held from girsa-verifier (V11): nine notes with the builder; checked when one is touched.
 
 ## Next
 
@@ -21,9 +20,12 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (#2215, #2296, V451), daytime (01:30-22:45): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch>
    --minutes 480 --wait, 2 workers; then `again` (its GREEN rows), `report`; the result to the builder and the operator,
    against the last drill's. A STOP file in drill-1f2ad1c/ holds it. a12-gaps' a2 GREEN so far.
-THE OWN PIN'S MOVE (V460, a2c83baf READY TO LAND): after its LANDED and the reviewer's --install-hand, look at the live
-   hooks, the watch, the hand's first start and the architect's first door.
-THE BACKGROUND PLAN (V459): READY ONCE REVISED; its build checked once. THE AUDIT (V461): with the reviewer, by number.
+THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer's --install-hand, on the operator's
+   word: the hand's first start, the architect's first door.
+THE BACKGROUND BUILD (V462): READY TO LAND at 98bab482; its LOWs' round comes back once. Owed before a project's key:
+   launchd's own job, the reviewer's answer on the guard and claude stop, rm, attach.
+THE GUARD GAP (V463, #2360): its fix checked once, then an ESCAPES row. The reviewer's: closing vbg-trial on the live
+   tmux server. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
@@ -37,9 +39,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37); its rewrite on #20 A and #21 A is read here once.
-3. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); Board #97 A (#1216): HELD,
-   the reviewer's #6 questions answered when the tmux-servers piece (d4c6d87) is planned, the route asked then.
-4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
+3. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4).
 
 ## Scratch
@@ -52,8 +52,8 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py; suite3.sh, the suite in three parts),
-  audit/ (V461).
-- osh/ (the own shim's grid; plant.py). The scratchpads of sessions past are disposable.
+  audit/ (V461), bgb/ (V462, V463: trial.py runs real sessions).
+- osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
 
@@ -63,11 +63,12 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
   uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.
-- A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
+- A `git clone` copy has no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths`: such a message or note
   goes as a file (`--text-file`, `-F`).
 - A probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch folder (V166), and runs without `-I`.
-- Running agents.sh in a probe: `env -u TMUX TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch>` first (V205).
+- Running agents.sh in a probe: `env -u TMUX TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch>` first (V205), the
+  folder made before it: a missing one means the LIVE server (V463).
 - A probe's project gets a port of its own: the fixture's 8450 is the first project's live Board (V443).
 - A pin folder is read by absolute paths, never `cd` (V137, V158).
 - The guard refuses a command setting MISHMERET_ROLE ([role-variable], R29): run `board.py` with no role variable
