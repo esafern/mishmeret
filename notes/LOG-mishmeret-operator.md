@@ -27,6 +27,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2314 the verifier, a copy (01:54): the fence for pi roles NOT YET; its finds on the Board alone. It has the hand's
   first turn wait on that fix too. Read against the branch: `fence.hand` and `fence.roles` are two keys, and hand.py is
   not in its diff, so #175 stands as asked. To be said in the request for the move's check.
+- #2317 the verifier: the time limit READY TO LAND at 96c9468, no finding. Not landed yet: #2319 the builder, with
+  Girsa's list on mutate.py. Its 1, a fault: the copy followed links, so the text behind a worktree's link to a
+  credentials file went into the scratch for each row. Mended at 94dc196: a link stays a link, and a row behind one
+  that leaves the tree is refused; 9 tests passed, self-check.json's 26 rows RED. Back to the verifier (#2320); one
+  landing for both. A test that writes through such a link still writes the original.
+- Girsa's 2, 4, 5 and 6 (the failing test's name on each row, mutate.py shipped to projects, a clone for each row, a
+  docstring line): the builder's, which asks the reviewer for a turn (#2321). Girsa told of the commit at the landing.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
