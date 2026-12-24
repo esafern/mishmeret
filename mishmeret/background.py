@@ -3,8 +3,9 @@
 `background`; notes/PLAN-BACKGROUND.md; the reviewer's Board #6). No terminal is needed: a script reads the session's
 prompt and types into it by a visit - `claude attach` on a pseudo-terminal of its own - and never stops it for that.
 
-    background.py screen ROLE          what an attach shows at first, for agents.sh's in_prompt; nothing when unreadable
-    background.py type ROLE TEXT       TEXT typed, then Enter in a write of its own, as term_send does in a pane
+    background.py screen ROLE          the line of its prompt, for agents.sh's in_prompt; nothing when unreadable
+    background.py type ROLE TEXT       TEXT typed, then Enter in a write of its own, as term_send does in a pane; exit 3,
+                                       nothing typed, when words stand in its prompt; 1 when no prompt was found
     background.py running ROLE         exit 0 while a session of the name runs, 1 when none does, 2 when unread
     background.py start ROLE [ARG...]  `claude --bg --agent ROLE --name ROLE` with ARG after it
     background.py resume ROLE SESSION PROMPT [ARG...]   its stopped SESSION gone on with, given PROMPT
@@ -75,8 +76,22 @@ def _leave(pid, fd):
     os.close(fd)
 
 
+def standing(out):
+    """What stands in the prompt that `out` drew last, its colors kept: that line, up to where the cursor leaves it, the
+    moves along it taken out. A redraw is full of them, and each read as a word typed there."""
+    line = re.split(rb"[\r\n]|\x1b\[[0-9;]*[ABEFHdf]", out.rsplit(MARK, 1)[1])[0]
+    return re.sub(rb"\x1b\[[0-9;?]*[A-Za-ln-z]", b"", line)
+
+
+def words(out):
+    """True when words stand in it: not empty, nor Claude Code's own suggestion, which is dim (as in_prompt reads it)."""
+    rest = standing(out)
+    return not rest.startswith(b"\x1b[2m") and bool(re.sub(rb"\x1b\[[0-9;]*m", b"", rest).strip())
+
+
 def visit(ident, text=None):
-    """What an attach to session `ident` shows at first, b"" when no prompt was drawn; `text` typed there."""
+    """What an attach to session `ident` shows at first, b"" when no prompt was drawn; `text` typed there, unless words
+    stand in its prompt."""
     pid, fd = pty.fork()
     if pid == 0:
         os.environ["TERM"] = "xterm-256color"       # launchd's watch has none
@@ -92,7 +107,7 @@ def visit(ident, text=None):
         if MARK not in out:
             return b""
         out += _pull(fd, 0.5, 2)
-        if text:
+        if text and not words(out):                 # looked at by the visit that types: nothing comes between
             os.write(fd, text.encode())
             _pull(fd, 0.5, 0.5)                     # Enter apart from its line: together they are read as a paste
             os.write(fd, b"\r")
@@ -190,9 +205,9 @@ def main(argv):
             return rc
         row = session(role)
         seen = visit(row["id"], *rest[:1]) if row else b""
-        if what == "screen":
-            sys.stdout.buffer.write(seen)
-        return 0 if seen else 1
+        if what == "screen" and seen:
+            sys.stdout.buffer.write(MARK + standing(seen) + b"\n")
+        return 1 if not seen else 3 if what == "type" and words(seen) else 0
     except (role_sessions.Unreadable, ValueError, OSError, subprocess.SubprocessError) as e:
         print(f"background: {type(e).__name__}: {e}", file=sys.stderr)
         return 2

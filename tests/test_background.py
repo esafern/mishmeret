@@ -5,6 +5,7 @@ stand-in that keeps its sessions in a file, draws a prompt on the terminal an at
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -47,7 +48,8 @@ elif a[:1] == ["attach"]:
     tty.setraw(0)
     out = lambda s: (sys.stdout.write(s), sys.stdout.flush())
     out("\x1b[H\u276f \x1b[38;5;231mwords sent before\x1b[39m\r\x1b[2B\u23fa\x1b[3GThe\x1b[7Gsession\x1b[15Gis\x1b[18Gready\x1b[24Gto\x1b[27Gclear.\r\x1b[1B")
-    if not os.path.exists(HOME + "/blank"): out("\u276f\u00a0" + draft + "\r\x1b[1B\x1b[38;5;244m" + "\u2500" * 40)
+    if os.path.exists(HOME + "/redraw"): out("\u276f\u00a0" + draft + "\x1b[39m\x1b[K\x1b[12;1H\x1b[?25hmedium \u00b7 /effort")
+    elif not os.path.exists(HOME + "/blank"): out("\u276f\u00a0" + draft + "\r\x1b[1B\x1b[38;5;244m" + "\u2500" * 40)
     signal.signal(signal.SIGTERM, signal.SIG_IGN if os.path.exists(HOME + "/stubborn") else signal.SIG_DFL)
     while True:
         got = os.read(0, 4096)
@@ -130,6 +132,25 @@ def test_a_line_is_typed_into_a_running_session_and_enter_in_a_write_of_its_own(
     assert p.run("type", "ex-architect", "x", script="background.py").returncode == 1 and len(p.calls()) == 3
     p.sessions(bg(kind="interactive"))
     assert p.run("type", "ex-builder", "x", script="background.py").returncode == 1 and len(p.calls()) == 3
+
+
+@pytest.mark.parametrize("drawn", ["at first", "redraw"])
+@pytest.mark.parametrize("draft, stands", [("", ""), ("\x1b[2mTry \"fix it\"\x1b[22m", ""), ("my\x1b[6Ghalf\x1b[11Gtyped", "myhalftyped"),
+                                           ("\x1b[38;5;231m/\x1b[39m", "/")])
+def test_nothing_is_typed_over_words_and_a_redraw_is_no_word(p, drawn, draft, stands):
+    """mishmeret-verifier's LOWs 2 and 4 (#2362): the visit that types reads the prompt itself, so words typed after an
+    earlier look are not sent with the line; a redraw's cursor moves, and what it draws elsewhere, are no words, nor is
+    Claude Code's own dim suggestion. `screen` gives in_prompt the prompt's line alone."""
+    p.sessions(bg())
+    (p.tmp / "draft").write_text(draft, encoding="utf-8")
+    if drawn == "redraw":
+        (p.tmp / "redraw").touch()
+    out = p.run("type", "ex-builder", "line", script="background.py")
+    assert out.returncode == (3 if stands else 0), out.stderr
+    assert [t[1] for t in p.calls("typed")] == ([] if stands else ["line", "\r"])
+    line = p.run("screen", "ex-builder", script="background.py").stdout
+    assert line.startswith("\u276f\u00a0") and line.count("\n") == 1 and "effort" not in line, repr(line)
+    assert re.sub(r"\x1b\[[0-9;]*m", "", line[2:]).strip() == (stands or ("Try \"fix it\"" if draft else ""))
 
 
 def test_a_visit_ends_though_no_prompt_comes_or_the_attach_does_not_heed_its_end(p, monkeypatch):
@@ -284,8 +305,70 @@ def test_the_watch_starts_rings_and_finishes_a_background_role_with_no_terminal(
     for ident, what in p.calls("typed"):
         typed[ident] = typed.get(ident, "") + what
     assert typed["aaaa0001"] == "/done-and-out\r" and "#2" in typed["bbbb0002"], (typed, p.log)
+    assert set(typed) == {"aaaa0001", "bbbb0002"}, "a role is not rung in the pass that started it (LOW 1, #2362)"
     assert "ex-architect: the watch: started in bg.ex-architect (message #1)" in p.log, p.log
     assert p.text("tmux") == "" and p.calls("stop") == [], p.text("tmux")
+
+
+@pytest.mark.parametrize("case", ["words", "no prompt"])
+def test_a_ring_that_was_not_typed_is_no_ring(p, case):
+    """LOW 6 of #2362: words standing in the prompt, or none drawn: nothing typed, said, and no ring's row on the Board, so
+    the next pass rings again. One visit, not a look and then another."""
+    (p.tmp / "board").mkdir()
+    (p.tmp / "board" / "board.jsonl").write_text(json.dumps(
+        {"type": "message", "msg": 1, "ts": "2026-01-01T10:00:00+00:00", "role": "ex-verifier", "to": "ex-builder",
+         "text": "q"}) + "\n", encoding="utf-8")
+    p.sessions(bg())
+    (p.tmp / "tx" / "aaaa0001-s.jsonl").write_text(json.dumps(
+        {"type": "system", "subtype": "turn_duration", "timestamp": "2026-01-01T09:00:00Z"}) + "\n", encoding="utf-8")
+    if case == "words":
+        (p.tmp / "draft").write_text("half a line", encoding="utf-8")
+    else:
+        (p.tmp / "blank").touch()
+    p.run("--watch")
+    assert f"not typed ({'words' if case == 'words' else '?'}) - the next pass looks again" in p.log, p.log
+    assert p.calls("typed") == [] and len(p.calls("attach")) == 1, p.calls()
+    assert '"ring"' not in p.text("board/board.jsonl")
+    for f in ("draft", "blank"):
+        (p.tmp / f).unlink(missing_ok=True)
+    p.run("--watch")
+    assert "rang it" in p.log and '"ring"' in p.text("board/board.jsonl"), p.log
+
+
+def test_a_window_that_still_stands_starts_the_roles_that_do_not_run_and_none_on_call(p):
+    """LOW 6 of #2362: `bash agents.sh` with the window open: a view left at its shell is given again, one that stands is
+    not; each role that does not run is started, but one on call is left to its work."""
+    cfg = json.loads(open(p.cfg, encoding="utf-8").read())
+    next(r for r in cfg["roles"] if r["name"] == "ex-architect")["on_call"] = {"idle": 60}
+    with open(p.cfg, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    p.sessions(bg())
+    p.stub("tmux", f"#!/bin/sh\ncase \"$1\" in list-panes) printf '%%1 ex-builder\\n%%2 ex-verifier\\n%%3 ex-architect\\n' ;;\n"
+                   f" display-message) case \"$4\" in %2) {tty_of('node')} ;; *) {tty_of('zsh')} ;; esac ;;\n"
+                   f" send-keys) {TYPED} >> '{p.tmp}/tmux' ;; kill-session) echo killed >> '{p.tmp}/tmux' ;; esac\n")
+    out = p.run()
+    views = [x.split("' view ")[1].split()[0] for x in p.text("tmux").splitlines() if "' view " in x]
+    started = [c[0][2] for c in p.calls("bg")]
+    assert "is already running" in out.stdout and "killed" not in p.text("tmux"), out
+    assert started == ["ex-verifier"] and sorted(views) == ["ex-architect", "ex-builder"], (started, views, out)
+
+
+def test_restart_names_a_role_that_did_not_stop(p):
+    """LOW 3 of #2362: ten seconds after --restart's stop a role still listed is left, and said by name."""
+    p.sessions(bg())
+    (p.tmp / "tx" / "aaaa0001-s.jsonl").write_text(json.dumps(
+        {"type": "agent-setting", "agentSetting": "ex-builder"}) + "\n", encoding="utf-8")
+    (p.tmp / "deaf").touch()
+    p.stub("sleep", "#!/bin/sh\nexit 0\n")
+    pkg = p.tmp / "m"           # background.py's own minute cut to a second, in a copy
+    import shutil
+    shutil.copytree(PKG, pkg, ignore=shutil.ignore_patterns("__pycache__"))
+    src = (pkg / "background.py").read_text(encoding="utf-8")
+    assert src.count("STOPPED = 60") == 1
+    (pkg / "background.py").write_text(src.replace("STOPPED = 60", "STOPPED = 1"), encoding="utf-8")
+    out = p.run("--restart", script=str(pkg / "agents.sh"))
+    assert "each left as it is, with its old config: ex-builder. End it" in out.stderr, out
+    assert "ex-builder" not in [c[0][2] for c in p.calls("bg")]
 
 
 @pytest.mark.parametrize("args", [[], ["--restart"]])
@@ -400,6 +483,45 @@ def test_the_night_run_stops_a_background_role_that_said_its_sentence_once_it_is
     said = out.stdout + out.stderr + "".join(f.read_text(encoding="utf-8") for f in p.state.rglob("log.txt"))
     assert p.calls("stop") == [["aaaa0001"]] and p.calls("typed") == [] and p.calls("bg") == [], (p.calls(), said)
     assert said.index("ex-builder: at work again") < said.index("ex-builder: not running - closed by this run"), said
+
+
+@pytest.mark.parametrize("sends_it", [False, True])
+def test_the_night_run_types_over_no_words_and_goes_on_when_they_are_gone(p, sends_it):
+    """LOW 4 of #2362 at night: words standing in a background role's prompt are not sent with the finish command: said
+    once, the role left open. Gone by the next look, the command is typed, and the run waits for the role again."""
+    tx = p.tmp / "projects" / "x"
+    tx.mkdir(parents=True)
+    rows = [{"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}}]
+    (tx / "aaaa0001-s.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    os.utime(tx / "aaaa0001-s.jsonl", (time.time() - 3600,) * 2)
+    p.sessions(bg())
+    (p.tmp / "draft").write_text("half a line", encoding="utf-8")
+    p.stub("sleep", f"#!/bin/sh\n[ ! -e '{p.tmp}/draft' ] || {'rm' if sends_it else ':'} '{p.tmp}/draft'\n")
+    p.stub("ioreg", "#!/bin/sh\necho '  \"HIDIdleTime\" = 9000000000000'\n")
+    p.stub("caffeinate", "#!/bin/sh\nexit 0\n")
+    out = p.run("--night", script="agents-morning.sh")
+    said = out.stdout + out.stderr + "".join(f.read_text(encoding="utf-8") for f in p.state.rglob("log.txt"))
+    assert said.count("words are standing in its prompt, or none was found; left open for you") == 1, said
+    typed = [t[1] for t in p.calls("typed")]
+    if sends_it:
+        assert typed[:2] == ["/done-and-out", "\r"] and "it did not reach the session" in said, (typed, said)
+    else:
+        assert typed == [] and "1 left open for you" in said, (typed, said)
+
+
+def test_the_morning_run_says_sent_only_when_it_was_typed(p):
+    """LOW 5 of #2362: a role whose prompt holds words is not told to finish, and the morning says so."""
+    p.sessions(bg(), bg("ex-verifier", "bbbb0002"))
+    body = (p.bin / "claude").read_text(encoding="utf-8")
+    p.stub("claude", body.replace('if os.path.exists(HOME + "/draft") else ""',
+                                  'if os.path.exists(HOME + "/draft") and a[1] == "aaaa0001" else ""'))
+    (p.tmp / "draft").write_text("half a line", encoding="utf-8")
+    p.stub("sleep", "#!/bin/sh\nexit 0\n")
+    out = subprocess.run(["bash", os.path.join(PKG, "agents-morning.sh")], env=p.env(), input="yes\n", text=True,
+                         capture_output=True, timeout=60)
+    assert "sent to ex-verifier (bg.ex-verifier)" in out.stdout and "sent to ex-builder" not in out.stdout, out
+    assert "ex-builder: /done-for-now was not typed - words are standing" in out.stdout, out.stdout
+    assert {t[0] for t in p.calls("typed")} == {"bbbb0002"}, p.calls("typed")
 
 
 def test_a_view_shows_the_role_and_then_its_next_session(p, monkeypatch, capsys):

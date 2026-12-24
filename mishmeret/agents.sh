@@ -233,6 +233,10 @@ typed_then() {   # the line to type: typed only into an empty prompt; fails, say
 type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: sent by its extension, idle, editor empty);
               # else 1, why on stdout: "words", "busy", "?" (no prompt read, no answer), "held", "stale"
   if is_pi "$1"; then local a; a=$(pi_ask "$1" command "$2"); [ "$a" = sent ] && return 0; echo "$a"; return 1; fi
+  case "$pane" in bg.*)     # the visit that types looks at the prompt: words typed between two visits went with the line
+    term_send "$pane" "$2"
+    case $? in 0) return 0 ;; 3) echo words ;; *) echo "?" ;; esac; return 1 ;;
+  esac
   local has; has=$(in_prompt)
   if [ "$has" = "?" ]; then echo "?"; return 1; fi
   if [ -n "$has" ]; then echo words; return 1; fi
@@ -400,6 +404,7 @@ if [ "$MODE" = "--watch" ]; then
   [ -z "$(going_run)" ] || exit 0
   # board.py's own answer, held here and never read back from a file (Board #167 A; notes/PLAN-WATCH-WORDS.md)
   due=$("$PY" "$HERE/board.py" due 2>> "$MM_STATE_DIR/next.log") || { say "the watch: board.py due failed"; exit 0; }
+  fresh=""     # the roles this pass starts: not rung in it, or a role is told again of the message that started it
   while IFS=$'\t' read -r role what why; do
     [ -n "$role" ] || continue            # nothing due: one empty line
     # A FINISH GOES ONLY TO THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md; mishmeret-verifier's MEDIUM 1):
@@ -427,7 +432,7 @@ if [ "$MODE" = "--watch" ]; then
       at_shell || { say "the watch: due a start ($why), but its pane is not at its shell - nothing typed"; continue; }
       start_bounded "$pane" "$role" "$(colour_of "$role")" "$why"; rc=$?
       case $rc in    # each code said (#47: a lost start said nothing)
-        0) say "the watch: started in $pane ($why)" ;;
+        0) say "the watch: started in $pane ($why)"; fresh="$fresh $role" ;;
         1) say "the watch: due a start ($why), not started - $(says_why "$pane")" ;;
         2) say "the watch: due a start ($why), but a night run is going ($lock) - not started" ;;
         3) say "the watch: due a start ($why), but started here in the last ten minutes - not started" ;;
@@ -461,6 +466,7 @@ if [ "$MODE" = "--watch" ]; then
   touch "$MM_STATE_DIR/rings.txt"
   while IFS=$'\t' read -r role what words; do
     [ -n "$role" ] || continue            # nothing to ring
+    case " $fresh " in *" $role "*) continue ;; esac
     read -r _ sid pid < <(role_info "$role")
     pane=$(place_of "$role" "$pid")
     if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then continue; fi
@@ -529,7 +535,9 @@ if [ "$MODE" = "--restart" ]; then
     SESSIONS=$("$PY" "$HERE/role_sessions.py" $ROLES) || {
       echo "agents.sh: stopped, but the running sessions could not be read again - nothing started. Once that is fixed: bash agents.sh" >&2; exit 1; }
     case "$SESSIONS" in *$'\tlive\t'*) ;; *) break ;; esac
-    n=$((n + 1)); [ "$n" -le 10 ] || break
+    n=$((n + 1)); [ "$n" -le 10 ] || {
+      echo "agents.sh: still running ten seconds after the stop, each left as it is, with its old config:$(
+        printf '%s\n' "$SESSIONS" | awk -F'\t' '$2 == "live" {printf " %s", $1}'). End it, then: bash agents.sh" >&2; break; }
     sleep 1
   done
 fi

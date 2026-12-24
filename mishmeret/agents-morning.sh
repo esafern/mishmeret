@@ -332,10 +332,18 @@ if [ "${1:-}" = "--night" ]; then
     [ "$a" = sent ] && return 0
     say "$r: its extension did not take the $1 ($a) - looked at again next pass"; return 1
   }
-  ask_in() {    # pane text -> typed, or sent to a pi role; 1 when a pi role's extension did not take it
+  ask_in() {    # pane text -> typed, or sent to a pi role; 1 when a pi role's extension did not take it, or a background
+                # role's prompt holds words or was not found: said once, left open for you, and tried again next pass
     if is_pi "$r"; then
       if [ -n "$DRY" ]; then say "(dry run) would send $2 to $r's extension"; return 0; fi
       pi_said command "$2"
+    elif [ "$1" = "bg.$r" ]; then
+      if type_in "$1" "$2"; then      # left open before, it was not counted: the run waits for it again
+        [ ! -e "$NIGHT/$r.left" ] || { rm -f "$NIGHT/$r.left"; pending=$((pending + 1)); }
+        return 0
+      fi
+      [ -e "$NIGHT/$r.left" ] || notify "$r: $2 not typed - words are standing in its prompt, or none was found; left open for you"
+      touch "$NIGHT/$r.left"; return 1
     else type_in "$1" "$2"; fi
   }
   close_in() {  # pane -> Claude Code's /clear and /exit, or a pi role closed by its extension; 1 when it did not take it
@@ -619,7 +627,9 @@ send_land() {   # roles...
       a=$(pi_ask "$r" command "$FINISH")
       if [ "$a" = sent ]; then echo "         sent to $r (its pi extension)"
       else echo "         $r: its extension did not take $FINISH ($a) - type it in its pane yourself"; fi
-    elif [ -n "$pane" ]; then term_send "$pane" "$FINISH"; echo "         sent to $r ($pane)"
+    elif [ -n "$pane" ]; then
+      if term_send "$pane" "$FINISH"; then echo "         sent to $r ($pane)"
+      else echo "         $r: $FINISH was not typed - words are standing in its prompt, or none was found; type it there yourself"; fi
     elif [ "$(role_info "$r" | cut -d' ' -f1)" = unknown ]; then
       echo "         $r: its session could not be read (claude agents) - type $FINISH in its pane yourself"
     else echo "         $r: its pane was not found - type $FINISH in it yourself"; fi
