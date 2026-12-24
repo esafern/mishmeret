@@ -4,12 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V479.** 2026-12-24 - #2460, the operator: our own pin 902d35f5 -> 6df3db92 at a8ff2bc6 (Board #188 A), READY TO LAND
+  (typed #2463), no finding. own-pin-6df3db92-2026-12-24.md. The suite 672 of 672; the day's 6,644 commands of our
+  sessions by both pins, one newly refused, by #181's rule; the architect's and the builder's starts the same lines; the
+  pin moved under a running hand, no write lost. Two waits in low resource mode. To see after the landing: the hand's
+  restart by launchd, and the first code landing through #182's copy. Probes: pin14/.
+
 - **V478.** 2026-12-24 - #2457, Board #176 A, mutate.py shipped to every project and a row that says where it goes red,
   its plan and build in one at 34c896bc: READY TO LAND (typed #2458, the operator's copy #2459).
   mutate-shipped-176-2026-12-24.md. LOW 1, the text also found in the test file's path; LOW 2, a set-up's failure read
   from the progress line; each a one-line fix, run, the builder's at the script's next touch or before the landing. A
   NOTE: the gate's pytest_record plugin records the same fact, tried. 673 passed, 60 stored mutations of 60 RED; tried
-  in a scratch clone of the first project. Probes: ms/.
+  in a scratch clone of the first project. Probes: ms/. #2461: both LOWs taken at 934397f8, READY TO LAND (typed #2462),
+  no finding; the fix I had sent for LOW 2 dropped a true failure line too, which the builder's row showed (my miss,
+  R37, on the Board).
 
 - **V477.** 2026-12-24 - #2452, finished sessions' facts kept on disk, its plan and build in one at 6fb0fa54, with #182
   A's LOW 1: READY TO LAND (typed #2453, the operator's copy #2454), no finding. kept-facts-2026-12-24.md. Live servers

@@ -56,3 +56,16 @@ SIZE: the package's and the drill's Python +38 -23; SKILL.md 21 lines. R5's sear
 summary`; what it found is in the NOTE, and land.py's gate prints pytest's FAILED lines whole.
 
 Scripts and the two tried changes as patches: `.night/verifier-keep/ms/`.
+
+## The two LOWs taken, at 934397f8b305b80df0d48d6b9d8f18a6103b3ba5 (#2461)
+
+Verdict: **READY TO LAND** (typed #2462). No finding. `git diff 34c896bc 934397f8` alone was read.
+
+- LOW 1 closed as sent. LOW 2 closed by the builder's own form, the better one: the progress line matched whole. The fix
+  above also dropped a true failure line that ends in "%]", which this role had not tried (its miss, R37, on the
+  Board); the new row's fifth element showed it to the builder.
+- The two new rows through the new mutate.py: RED, each at the words it names. The 15 forms print what the patched copy
+  printed. tests/test_guard_measure.py, test_mutation_drill.py and test_shipped_skills.py: 18 passed. 1,645 stored
+  rows, the seven new ones found once, none of main's lost. The lane check passes; main merges clean.
+- Not run again here: the whole suite (the builder's: 673 passed) and mutate.py's other 14 rows (the builder's: RED).
+- The NOTE: not taken, agreed.
