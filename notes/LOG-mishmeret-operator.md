@@ -28,6 +28,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   secret names 0 (1 looked for), key shapes 0; the lane check with the range's messages passes; what is open on main is
   named by number alone. rc 0, ls-remote 0eba7473. It went before our pin's move, #183's option C, so #183 is withdrawn
   and the move asked alone.
+- MINE: #184 was the builder's item, and I listed it for the reviewer to answer before the builder was resumed. The
+  answer (17:36) had the watch start the builder fresh at 17:37: an answer starts a role as a message does. Its six lost
+  edits, read from the cut session's transcript, sent with where it stood and #185 A (#2417).
+- #185 answered A: the guard rule goes into #181's piece, the builder's. #186 answered B: OUR PIN'S MOVE now, 57c9d36
+  to 902d35f5: bf376b65 on operator-own-pin-902d35f5; --tools, --pin-core, cpu_watch --check, hand.py --check rc 0;
+  106 tests. To the verifier.
+- THE HAND INSTALLED by the reviewer (17:38). Read back: --ask rc 0, one door (the architect's), both git hooks written
+  again, the Board's server from our pin, page 200. The verifier told.
+- #2419 the verifier: the reviewer used a reset of the plan's usage; usage.json reads 0% (17:32). The 96% above is over.
+- #2422 the verifier: bf376b65 READY TO LAND, the suite whole 657 passed; the hand's first start, by the architect
+  (3bdd7ab1), nothing found. LOW RESOURCE MODE on (18:01, idle 0%): the landing's gate waits for its end.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
