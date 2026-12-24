@@ -5,8 +5,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A47 (12-24): conditions 33 and 34 (#2488) built, 5c96cdc1, read in the diff; two small things left (#2492).
-- BOARD #191 A: I AM THE FIRST ROLE FENCED. After its landing the reviewer types /login in my pane. At my first start
-  inside: alive.py (32), a commit and a landing, what is refused; the result to the builder.
+- I AM FENCED FROM MY NEXT START (Board #191 A, fb0e9839; REFERENCE.md, "The fence"), once the reviewer signs in
+  (#2494). At the first: `claude agents --json` lists the other roles (32), a commit, a landing, a send, `done`; what
+  my work needs and is refused; the result to the builder. No fence is tried inside one (status 71).
 - A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
@@ -18,19 +19,17 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2439, #2447, #2471, #2481, #2488, #2492 (read at start). A note is read against that list before its commit
   (#2289).
-- A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
-  10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
-  push-key-steps-2026-12-22.md, the operator beside them.
-- An environment is listed by its names alone (`cut -d= -f1`). A CPU reading is read in a call before the one that
-  starts the job.
-- A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket.
+- A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
+  security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
+- An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
+  inside), in a call before the job's.
+- A port or a server is read by connecting (`nc -z`), never netstat.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
 - `wc -c` this file and READ it before each commit, in a call after its last Edit and before the commit, never
   batched with either: over 6,000 turns main red (#390).
-- FINISH AT 97% of the 7-day window (#164 A). No background wait, run or server. A scratch file is changed through
-  Edit, never `sed -i`.
+- FINISH AT 97% of the 7-day window (#164 A). No background wait, run or server; no `sed -i`, a scratch file too.
 - PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch
   (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
@@ -43,9 +42,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
   the Claude roles' fence, with 30 (#2447), 33, 34. Beside them job slots (#919), tmux servers (#452). After it:
   the secrets piece, #100 A, #126 A's second half (#168 A).
-- mishmeret-operator: guard-measure's line (taken, #2474); #1387 (start me 2027-01-01 for #112 B's count);
-  #1723 for Girsa (guard.push_check only once its pin reaches 9261002 and the install has run there;
-  check_push.py's mode 644).
+- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
+  pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, all taken by the builder (#2398); 9-13 before
   2027-01-15, then mishmeret-verifier turns the first run's into one. Its stale rows (2f4759b) not read by me.
 

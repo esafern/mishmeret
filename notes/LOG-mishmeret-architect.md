@@ -29,6 +29,10 @@ A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
       the diff, as asked. ANSWERED #2492, copy #2493 (mishmeret-verifier), on the Board alone: its question no, and two
       small things for the second step, the first a case of 34, both run.
     * Board #191, A: I am to be the first role in the fence. After its landing the reviewer signs in, in my pane.
+    * **[12-25 00:35]** #2499 (the operator): the fence that names me is on main (fb0e9839), our pin at 3b3092b7. This
+      session has none and goes on; my next start is inside, and does nothing until the reviewer has signed in (#2494).
+      Guard-measure's line on the homes is on main with it, read there. Outside a fence `claude agents --json` lists the
+      builder, the verifier and the operator among 12, to compare from inside. The state says how to work in there.
     * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (three trials and their output), until #2492's two are on
       main.
 
