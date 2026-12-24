@@ -10,6 +10,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer's "push" in this pane (10:38). THE PUSH: 99f4c986..777df8b6, 2 commits, notes alone, a fast-forward,
   after a fetch; secret names 0 (1), key shapes 0; the lane check with the range's messages passes. rc 0, ls-remote
   777df8b6, 10:38. Girsa not told: it brings no code.
+- The reviewer's "yes" (10:43): THE OLD DEMO SERVER STOPPED (pid 23581, port 58669, up since 12-22 00:56); 8450 and
+  8451 answer 200. Its folder left in place, `$TMPDIR/mishmeret-demo-2cl09nsp`.
+  THE LIKELY CAUSE, read in demo.py, not reproduced: the server's stop and the folder's removal are both in `finally`
+  blocks, and demo.py handles no signal, so a kill or a closed terminal skips both. That the folder is still there
+  fits (or `--keep` with a kill). A fix is small, SIGTERM and SIGHUP turned into an exit; the builder's,
+  asked in my pane.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
