@@ -307,6 +307,20 @@ def test_the_window_shows_each_role_and_restart_stops_them(p, args):
     assert p.calls("stop") == ([["aaaa0001"]] if args else [])
 
 
+def test_resume_goes_on_with_a_roles_last_session_in_the_background(p):
+    """Item 7: `agents.sh --resume` hands background.py the role's last session and the whole of its one prompt; a role
+    with no session is started fresh."""
+    (p.tmp / "tx" / "b1.jsonl").write_text(json.dumps({"type": "agent-setting", "agentSetting": "ex-builder"}) + "\n",
+                                           encoding="utf-8")
+    p.stub("tmux", f"#!/bin/sh\ncase \"$1\" in has-session) exit 1 ;; new-session|split-window) echo %9 ;;\n"
+                   f" display-message) {tty_of('zsh')} ;; esac\n")
+    out = p.run("--resume")
+    resumed = [c[0] for c in p.calls("bg") if "--resume" in c[0]]
+    assert len(resumed) == 1 and resumed[0][:3] == ["--bg", "--resume", "b1"], (p.calls("bg"), out)
+    assert resumed[0][-2] == "--" and resumed[0][-1].startswith("agents.sh --resume: this session stopped without")
+    assert resumed[0][-1].endswith("before you go on.") and len(p.calls("bg")) == 5, resumed
+
+
 def test_restart_starts_the_roles_that_were_running_in_their_panes(tmp_path):
     """Item 8, on main before this piece: the running sessions were read before the kill, so --restart killed a running
     role and then left it, "still running elsewhere". Panes, no `background`."""
