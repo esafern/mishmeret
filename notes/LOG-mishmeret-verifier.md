@@ -9,6 +9,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   (`cp -c -R` keeps dates; .git/HEAD is of Nov 1), giving tests/test_visitor.py "fatal: not a git repository". Not a
   real red; the builder owns the fix. Re-run on a fresh copy if I meet it.
 
+- **V458.** 2026-12-24 - #2337/#2339, the builder: M97, land.py marks the frozen copy just-read so macOS's 03:35
+  cleaner spares it, at b69b90fd (on 7e2fd418), READY TO LAND (typed #2340, copy #2341), no finding.
+  land-dates-2026-12-24.md. Premise confirmed, not just inferred: cp -c -R keeps the old atime (probe); 21 TMPDIR files
+  old-mtime/recent-atime survived this morning's 03:35 (my find) - the cleaner spares a recent atime; even if wrong it
+  is a harmless no-op (mtime kept). test_guard.py -k frozen_copys 3 passed; 3 mutations RED (d1 call, d2 mtime kept, d3
+  link not followed). No st_atime reader in-repo. Placeholder files prove it at the next 03:35 (the builder's).
+
 - **V457.** 2026-12-24 - #2332, the operator: the shared core's line naming board.py wait/held/show (item 5 of M96's
   plan) at 2ab5fc9f (core.md alone, on b55e9513), READY TO LAND (typed #2333, copy #2334), no finding.
   core-waits-line-2026-12-24.md. Three sentences shortened to fit the 9,500-char cap (both of Norm's operator's kinds
