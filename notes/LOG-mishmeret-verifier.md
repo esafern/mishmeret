@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V471.** 2026-12-24 - #2423, #181 A with #185 A, the build at e06c01a7: NOT YET (typed #2427, the operator's copy
+  #2428). guard-181-build-2026-12-24.md; two MEDIUMs and what stays open on the Board alone (#2157), with a fix of 7
+  lines run on a copy. 664 passed, 84 mutations of 84 RED, rule 45 as the builder's (32 newly refused, 0 let through).
+  Owed by the builder: the fixed head, looked at once more. My miss at #2406, a form seen and not named (R16). #2424:
+  the hand after our pin's move: it gave way at 18:26:01, served again at 18:26:02, one door open, and landed 74d7c140
+  from the new pin; hand.err empty. Nothing found. A harness fault of mine: a script that exports `N` turns one guard
+  test red (NOTE 3). Probes: b181/.
+
 - **V470.** 2026-12-24 - #2421, the operator: our own pin 57c9d36 -> 902d35f5 at bf376b65, READY TO LAND (typed #2422),
   no finding. own-pin-902d35f5-2026-12-24.md. The suite 657 of 657. The pin moved under a running hand, on a clone: it
   follows in 16 seconds, no write lost. THE HAND'S FIRST START, live, looked at: nothing found; the architect landed

@@ -19,10 +19,9 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE OWN PIN'S MOVE to 902d35f5 (V470): READY TO LAND at bf376b65 (#2422). Owed on the operator's LANDED: hand.out (it
-   gives way, serves again), the live hooks. The hand's first start: seen, nothing found.
-THE BACKGROUND BUILD (V462, V468): on main. Owed before a project's key: #181 A (its plan READY ONCE REVISED, #2406;
-   its build is checked against it and #185 A) and V468's two LOWs.
+#181 A WITH #185 A (V471): NOT YET at e06c01a7 (#2427). NEXT: the fixed head, once: #2427's forms (b181/forms_final.py),
+   what else that commit changes, the suite, its new mutation rows; rule 45 on b181/cont.py's commands.
+THE BACKGROUND BUILD (V462, V468): on main. Owed before a project's key: #181 A, V468's two LOWs in it.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
@@ -52,7 +51,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py, prompts3.py run real sessions).
+  bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471).
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
