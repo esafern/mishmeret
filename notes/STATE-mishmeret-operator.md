@@ -8,22 +8,22 @@ The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
 LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
-6df3db92 (the Board quick), 3b3092b7 (mutate.py), e2464a15 (readers in a home). Norm's note: not given.
+6df3db92 (the Board), 3b3092b7 (mutate.py), e2464a15 and c61cc90d (the fence). Norm's note: not given.
 #191 A LANDED, fb0e9839: the architect works in the fence, signed in 12-25 01:14.
-#192 A: our pin moves once the builder's small piece (6a64d66f, #2503) lands, to that head.
+#192 A: c14403fc on operator-own-pin-c61cc90d, our pin to c61cc90d, with the verifier.
+#193: the memory tools, refused as unknown; at a yes `guard.tools` names them, tried on the new pin.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 2, pi's half (#191): `claude agents --json` inside and a refused write asked of the architect, once.
-Claude's half on #177.
+Piece 2, pi's half (#191) holds (#2509); not yet seen: a compaction, a finish. Claude's half on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
 Waits the reviewer: the USB key; an API key to change (#2040, told);
-`claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O27).
+`claude auth login` before 12-28; Remote Login off (#140 A).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 

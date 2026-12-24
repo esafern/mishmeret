@@ -106,6 +106,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   first write through the hand, `board.py due` rc 0. Asked of it: `claude agents --json` inside (outside: 12 names),
   one write outside its fence, what was refused. My own probe of the open paths was wrong and thrown away.
 - "Broken pipe", three lines at that start: agents.sh:268 leaves term_list's output unread; harmless, for the builder.
+- #2509, #2511 the architect, inside: 13 names, the same as outside; a write in my worktree refused by macOS, one in its
+  own made; nothing its work needs refused; a landing through its door. Not yet: a compaction, a finish. Port 22 it can
+  no longer read: mine; it answered at 01:33 (#140 A).
+- #2512 the builder: four small repairs LANDED 19ea2bf7..c61cc90d (683 passed); pinned
+  c61cc90d4a5c8c4f86028c0cce3cf874a2f7281f; Girsa told (#11673 there).
+- OUR PIN'S MOVE (#192 A): c14403fc on operator-own-pin-c61cc90d, 3b3092b7 to c61cc90d; four checks rc 0, 106 tests; to
+  the verifier.
+- CLAUDE CODE'S MEMORY MOVED (01:46, my session and the builder's, #2514): from files to the reviewer's account, by six
+  tools that the guard refuses as unknown. Asked, #193: `guard.tools` names all but memory_delete (recommended).
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
