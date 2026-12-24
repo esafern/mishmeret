@@ -23,9 +23,9 @@ THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer'
    word: the hand's first start, the architect's first door.
 THE BACKGROUND BUILD (V462): READY TO LAND at 98bab482; its LOWs' round comes back once. Owed before a project's key:
    launchd's own job, the reviewer's answer on the guard and claude stop, rm, attach.
-#2360 and #180: READY TO LAND at 1de75f93 and b3761aa5 (V465). Owed once both are on main: a review and an ESCAPES row
-   each; R26's words (#2375) asked of the reviewer. No word of either in a note till then (#2157). The reviewer's:
-   closing vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
+#2360 and #180: on main, 1de75f93 and e777e542, reviewed (V467); what is open of #2360 is on the Board alone (#2385).
+   The drill's result as a .md once drill.py writes one (#2395); the .json kept till then. The reviewer's: closing
+   vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.

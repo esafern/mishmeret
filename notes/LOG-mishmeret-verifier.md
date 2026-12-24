@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V467.** 2026-12-24 - #2360's and #180's fixes on main as checked: 1de75f93 the sha itself, e777e542 = b3761aa5 by
+  patch-id. The reviews tmux-folder-2026-12-24.md and last-word-2026-12-24.md, three ESCAPES rows, my miss at V172 on
+  the Board. R26 makes the folder first (f58d2690, my words, #2392). #2395, the architect: the drill's record becomes a
+  .md before 2027-01-15, and I turn this month's result into one then. The drill's report sent: #2389-#2391.
+
 - **V466.** 2026-12-24 - THE MUTATION DRILL's first whole run, on 1f2ad1c6d: 1342 rows, 1259 RED, 5 GREEN, 78 apart.
   mutation-drill-2026-12-24.md; the result in keep, drill-1f2ad1c/ (a notes landing takes no .json: NOTE 1). The five
   GREEN again alone, and each line broken over 43 forms: no refusal lost, so LOW 1, the builder's per row. 61 of the 78
