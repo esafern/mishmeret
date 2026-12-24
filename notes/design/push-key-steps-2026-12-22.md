@@ -68,15 +68,30 @@ asks or for what. A blink you do not expect: leave it, and tell the operator.
 
 ## 7. Only now, take the saved login away
 
-What still reads GitHub after this: Girsa's fetches (its repository is private; Mishmeret's and Norm's are public and
-need no login), Girsa's own push check, which asks `gh` whether the repository is private, and the operator's `gh` calls,
-all of them reads. No launchd job of the three projects reads GitHub: Girsa's traffic job reads its web host. NOT CHECKED:
-your other private repositories, if any. Their fetches over https stop here; give them the `ssh://github.com/` address,
-and each fetch asks for a touch.
+WHAT GOES ON: every read. Girsa's fetches and its second book's (both repositories are private; Mishmeret's and Norm's
+are public and need no login), Girsa's own push check, which asks `gh` whether the repository is private, and the
+operators' other `gh` reads. No launchd job of the three projects reads GitHub: Girsa's traffic job reads its web host.
+
+WHAT STOPS: every write through `gh`. Sessions have run 17 since September, on all three projects' repositories, three
+releases and two rulesets among them. No token is made for them. To GitHub, the right to make a release and the right to
+move a branch are one permission (Contents, write), so a token that can do the first can do the second, with no touch.
+From here on these are yours, on GitHub's page, and nobody else's:
+
+- A RELEASE. The operator pushes the tag (you touch the key), sees that GitHub has it, puts the release's notes on your
+  clipboard, and gives you a link with the tag and the title filled in:
+  `https://github.com/<owner>/<repository>/releases/new?tag=<tag>&title=<title>`. You paste the notes, see that the form
+  takes the tag as one that exists, and press Publish release. If it offers to create the tag, stop and tell the
+  operator: publishing would make a tag that never passed the key.
+- ANYTHING ELSE THAT WRITES (a ruleset, a description, a pull request, a failed check run again): the operator gives you
+  the page and what to enter or press.
+
+Your other private repositories: their fetches over https stop here too. Give each the `ssh://github.com/` address, and
+each fetch asks for a touch.
 
 a. On GitHub: Settings, Developer settings, Fine-grained tokens, Generate. Resource owner: the organization that owns
-   Girsa's repository. Repository access: that repository alone. Permissions: Contents, Read-only; Metadata comes with
-   it. Every such token also reads all public repositories. Its last day is a date for `expiring.py`.
+   Girsa's repository. Repository access: only select repositories, Girsa's and its second book's. Permissions: Contents,
+   Read-only; Pull requests, Read-only (Girsa's operator lists them); Metadata comes with them. Nothing that says write.
+   Every such token also reads all public repositories. Its last day is a date for `expiring.py`.
 b. Copy the token, then:
 
         gh auth logout --hostname github.com
@@ -86,11 +101,12 @@ b. Copy the token, then:
 
    You see: the first says it logged out, and takes git's saved login with it; so the second may say the item could not
    be found, which is right. The last two say nothing.
-c. Check: `gh auth status` shows the new token, `github_pat_...`. In Girsa's clone, `git fetch origin` passes.
+c. Check: `gh auth status` shows the new token, `github_pat_...`. In Girsa's clone and in its second book's, `git fetch
+   origin` passes and `gh repo view --json visibility` says PRIVATE.
 d. Copy something else, so the token leaves the clipboard.
 
 A role can now fetch with that login and cannot push with it (GitHub's rule for a read-only token; not tried here).
-gh's manual warns that such a token can behave oddly in `gh`; the operator's calls are plain reads.
+gh's manual warns that such a token can behave oddly in `gh`: a read that fails after this goes to the operator.
 
 ## The way back
 
@@ -110,5 +126,11 @@ Then delete the key on GitHub (Settings, SSH and GPG keys), and the token.
   which Girsa's push check will now hand it (it answers); step 4's lines, as Apple's ssh reads them (`ssh -G`); that
   Apple's ssh has no USB key support; a key that asks at each use, on a scratch server
   (protect-the-thing-2026-12-22.md).
+- READ 2026-12-24, for step 7 (#2349; it had said that every `gh` call of the operator's was a read, which was not
+  counted, and was wrong): every shell command in the three projects' transcripts kept on this Mac, for `gh` calls that
+  write (17); the three projects' committed files, for `gh` (one that writes: Norm's release page); GitHub's table of
+  what each permission opens, and its page on a release form filled in by a link. That reading does not see a `gh` call
+  inside a script file, and it misses at least one act: Norm's first release is on GitHub and in no transcript. The
+  release link was not opened: it needs your login.
 - NOT TRIED: a USB key (none was here), Homebrew's ssh (not installed), GitHub's side, and every line that changes
   something. They are the reviewer's. That Homebrew's ssh stops at `UseKeychain` is from memory.
