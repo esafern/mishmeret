@@ -160,6 +160,13 @@ above:
   settings.
 - 37 mutations (notes/fence/), each RED.
 
+THE SECOND HALF BEGINS WITH THE TRIAL OF 24. Read and run on Claude Code 2.1.357, 2026-12-24: the variable that names
+the folder of the login alone is in this version and the five before it; `claude auth login` signs in with no other
+question asked, so a home needs no first start by hand for its login (27 still holds for the rest); `claude auth status`
+says signed in or not, by its exit, and two empty homes with one login folder both say not. Next: the reviewer's one
+sign-in, in the folders the roles will have (`<state_dir>/homes/<role>`, `<state_dir>/homes/claude-login`), so that it
+is not made twice; then the status from two homes, and again once the login has renewed itself.
+
 ## The prototypes
 
 - The fence, this plan's: about 50 lines and a trial, on a placeholder project. 24 acts each done with no fence and

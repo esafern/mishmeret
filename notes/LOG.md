@@ -433,13 +433,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A LANDING TAKES ONE LINE OF THE REVIEWER'S WORDS: a branch that needs two has its commits outside the lane made
       one, under a line that says which answer covers what (here #80 A and #174 A), or one covers for the other (#2288).
 
-- M96 (a message by its number, who holds main, one wait), 2026-12-23, `builder-board-reads`: PLAN-BOARD-READS.md, from
-  rows 1 and 2 of a report on the agents' one-time scripts, on the reviewer's yes in the builder's pane.
+- M96 (a message by its number, who holds main, one wait), 2026-12-24, LANDED b55e9513..5524981b (told #2335, #2336),
+  READY TO LAND #2330: PLAN-BOARD-READS.md, from rows 1 and 2 of a report on the agents' one-time scripts, on the
+  reviewer's yes in the builder's pane. The core's line is the operator's (#2307, #2334).
     * MY FIRST ANSWER LEFT THE WAIT OUT, on the wrong count (1,655, the scripts whose main purpose is a wait; the
       report's row 2 has 3,133). The reviewer asked again; the loops, counted by what they wait for, are in the plan.
     * Two faults its own tests found: `^` did not stand at each line, and a test of a silent port hung on macOS.
     * Two mutants that wait on hung my runs, one for 44 minutes, seen by Girsa's girsa-operator (#2308): the two tests
-      now fail at a sleep. Open, the operator's lane: guard-measure's mutate.py has no limit for a row; drill.py has one.
+      now fail at a sleep. mutate.py has a limit for a row since, and copies a link as a link (the operator's, #2312,
+      #2321). Girsa's list on it (#2316): what is left is asked, #176.
     * Sent to Girsa's girsa-operator, its #11198: eight scripts in regular use that are not in git, mutate.py unused
       there, and a lookup command to weigh. Left out here: a newer shell (this project's settings choose /bin/bash, on
       which the guard is measured), a REPL, a JSON compare, `land.py landed`, a transcript reader.
