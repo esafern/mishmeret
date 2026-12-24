@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V453.** 2026-12-24 - #2311, the operator: mutate.py's time limit (LIMIT 1200 s, a process group killed with its
+  children) at 96c9468b, READY TO LAND (typed #2317, copy #2318), no finding. mutate-limit-2026-12-24.md;
+  c30/sc_check.sh. test_guard_measure + test_mutation_drill 8 passed; self-check.json all 24 RED, the 3 new rows at
+  the new test's assertions; the new test run at LIMIT 10 s (TIMEOUT, child killed, next row RED). parts.py: no `Timed`.
+
 - **V452.** 2026-12-24 - #2303/#2305, the builder: the fence for pi roles (M95) at a621f09f, NOT YET (typed #2313, copy
   #2314), one MEDIUM. fence-2026-12-24.md; scripts c30/ways.py, fence_check.sh. Suite 589 + test_fence 28; 27 mutations
   each RED (12/5/1/9). MEDIUM 1: a Board page reachable inside by ::ffff:0.0.0.0, the port deny misses it (REFERENCE
