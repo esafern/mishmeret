@@ -10,7 +10,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   rows RED; our record the same by main and the build. For a next check: `board.py due` reads the transcripts only after
   06:00, so a probe of it at night calls board.waits(refresh=True, now=...); rule 45 on the resuming commands reached
   the changed line nine times in 1,880, so the look by id carries the weight. My miss, R8, on the Board: a result typed
-  into a draft before its run was read, twice, caught before sending. Probes: rr/.
+  into a draft before its run was read, twice, caught before sending. LANDED fb0e9839..e2464a15:
+  its five commits are those checked, by patch-id; not live until our pin moves past it. Not yet #182's copy: the
+  branch held the pin before it, so its land.py ran the branch's tests in the worktree. Probes: rr/.
 
 - **V481.** 2026-12-25 - #2489, the operator: the architect in the fence, its first role, and our own pin 6df3db92 ->
   3b3092b7 at a86f472d (Board #191 A), READY TO LAND (typed #2494). fence-architect-2026-12-25.md. Run in a trial

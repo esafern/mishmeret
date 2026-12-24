@@ -18,10 +18,11 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE FENCE'S READERS (V482): READY TO LAND (#2495); its landing read by patch-id. The second step takes its LOWs.
+THE FENCE'S READERS (V482): landed as checked (e2464a15). The second step takes #2495's LOWs and NOTE.
 #176 A (V478): landed, nothing owed; mutate.py's path is mishmeret-mutations.
 OUR OWN PIN'S MOVE to 3b3092b7, the architect in the fence (V481, #191 A): landed as checked. Owed: its first fenced
-   start live; our first code landing by #182's copy. Of #181: #2427's NOTE 1, #2430's.
+   start live, after the reviewer's sign-in; our first code landing by #182's copy (a branch cut past 1eba8a55). Of
+   #181: #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
