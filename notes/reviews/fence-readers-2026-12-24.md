@@ -46,3 +46,28 @@ SIZE: mishmeret/ +54 -39, tests +40 -11. R5's search: `homes`, `project_dir`, `p
 takes the place of pi_files' own copy; `_homes()` repeats one line of fence.py:50, nothing asked.
 
 Scripts: `.night/verifier-keep/fr/`.
+
+## The round, with the architect's conditions 33 and 34 (2026-12-25, #2490)
+
+5c96cdc1f4c3d6a54c74f336bf6d4fd73c7cdf32, two commits more. Verdict: **READY TO LAND**, typed. MEDIUM 1 and LOW 1 are
+closed, LOW 2 landed as 874325c8. Two LOW of the round, one of them the architect's (#2493), and a NOTE for the second
+step: on the Board alone, in the typed verdict, until they are fixed; neither holds the head.
+
+- The suite: 678 passed, 0 failed, 28 files of 28.
+- notes/fence-readers/mutations.json: 30 RED of 30. Nine older rows (q7, q8, q11, q12, u1, b8, p12, s13,
+  s14), over the test files nearest to each: RED; w1 not run again.
+- The ten cases of the first check and eight new ones, each file alone in one role's home, the waits read as `due` reads
+  them after 06:00.
+- Our real record, read only, main against the build: 140 sessions' file, role, address, turn's end, last work and
+  facts, 40 pi files' facts, the latest sessions, the waits, 17 days' tokens, 383 session lines: no difference.
+- The guard: its answer for each of the 140 ids and for 152 of any project's the same. Rule 45 on the 1,880 recorded
+  commands that can resume a session: none judged otherwise; nine of them reach the changed line, none for a role's.
+- Every caller in mishmeret/ of the look by id gives the role. The lane check passes with --because "Board #80 A"; main
+  merges clean.
+
+NOT RUN: a true session in a home; the night run outside its tests; the older rows over their whole selections.
+
+SIZE: mishmeret/ +216 -125, tests +164 -14, against 3b3092b7. R5's search: `except Exception`, `functools.wraps`,
+`S_ISREG`, `islink`, `isfile(`: no helper that `or_else` or `_plain` repeats.
+
+Scripts: `.night/verifier-keep/rr/`.

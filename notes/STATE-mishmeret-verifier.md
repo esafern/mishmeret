@@ -18,10 +18,10 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-THE FENCE'S READERS (V480): NOT YET (#2481, #2483); comes back once, condition 33 in it: fr/home.py CODE SCRATCH.
+THE FENCE'S READERS (V482): READY TO LAND (#2495); its landing read by patch-id. The second step takes its LOWs.
 #176 A (V478): landed, nothing owed; mutate.py's path is mishmeret-mutations.
-OUR OWN PIN'S MOVE to 3b3092b7, the architect in the fence (V481, #191 A): READY TO LAND (#2494). Owed: its landing by
-   patch-id, the first fenced start live; our first code landing by #182's copy. Of #181: #2427's NOTE 1, #2430's.
+OUR OWN PIN'S MOVE to 3b3092b7, the architect in the fence (V481, #191 A): landed as checked. Owed: its first fenced
+   start live; our first code landing by #182's copy. Of #181: #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
@@ -52,7 +52,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/, kf/, ms/, pin14/, pin15/,
-  fr/, fa/.
+  fr/, fa/, rr/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
