@@ -462,10 +462,10 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
                MISHMERET_CONFIG=str(root / ".claude" / "mishmeret.json"))
     run = lambda script, *mode: subprocess.run(["bash", script, *mode], env=env, capture_output=True, text=True,
                                                stdin=subprocess.DEVNULL, timeout=60)
-    # each shipped skill by its own path, as the config's parts take them - this config has every part, so all four
+    # each shipped skill by its own path, as the config's parts take them - this config has every part, so all
     # (notes/PLAN-SKILLS-REACH.md; a guard-only config's are in test_setup_project.py)
     shipped = " ".join(f"--skill {PKG}/skills/mishmeret-{n}" for n in ("landing", "sessions", "status-report",
-                                                                       "push-and-pin", "review"))
+                                                                       "push-and-pin", "review", "mutations"))
     state = root / "scratch" / "state"
 
     def typed_lines():
