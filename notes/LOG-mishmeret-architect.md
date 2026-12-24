@@ -21,6 +21,10 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * ANSWERED #2351, with the words for Norm's release page. ASKED the reviewer, Board #179: the days until step 7.
       What it is about is on the Board alone (#2157's rule).
     * MISS (A SENTENCE OF ABSENCE IS A CLAIM), a row on the Board: "all of them reads", written 12-22, not counted.
+    * **[12:49]** #2356 (the operator, to the builder and me): our own pin moved (#178 A); the hand is the reviewer's to
+      install. Nothing asked; main merged here.
+    * **[12:59]** Board #179, A, no note: left to step 7, nothing built. SENT #2359 to the operator: offer step 7 the
+      same day as step 6, and try one `gh` read for each project after it.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my

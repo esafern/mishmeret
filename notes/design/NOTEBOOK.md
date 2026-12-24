@@ -830,6 +830,8 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #168, A "Yes, as listed" (2026-12-23, no note; mishmeret-operator's #2193), on fence-queue-2026-12-23.md: M2-4
   and M2-5 dropped; M2-6 folded into the hand; M2-7 a line in REFERENCE; the secrets piece, #100 A and #126 A's second
   half planned again after the fence. Uv was not in the item: nothing is decided on it.
+- Board #179, A (2026-12-24 12:59:21, no note): the days until the push-key page's step 7 are left to it, as
+  recommended; nothing is built (push-key-steps-2026-12-22.md). What it is about is on the Board alone.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

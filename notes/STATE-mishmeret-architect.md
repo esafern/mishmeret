@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A45 (12-24, under pi): #2349 answered (#2351) - push-key-steps' step 7 mended, 88dcd251: no token that writes; a
-  release is the reviewer's, on GitHub's page. WAITS on Board #179: its answer goes in the notebook's section 3, and
-  to mishmeret-builder if B. Nothing runs.
+  release is the reviewer's, on GitHub's page. Board #179 A: nothing built, step 7 the same day as step 6, which the
+  operator offers the reviewer; a `gh` read that fails after it comes to me. Nothing runs.
 - Once #178 A is installed, I write through the hand's door from my next start, and --because takes only an answer
   given on the Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
@@ -48,7 +48,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #179 (mine): the days until the push-key page's step 7; A recommended.
 - Remote Login off (#140 A; still on 12-23), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
