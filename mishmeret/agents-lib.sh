@@ -103,10 +103,27 @@ sys.exit(0 if role_usage.turn_ended(sys.argv[2]) else 1)' "$HERE" "$sid" 2>/dev/
   echo "$st"
 }
 
-pane_of() {   # role -> its pane in the roles' session, or nothing (its claude process is a child of the pane's shell)
-  local pid; pid=$(role_info "$1" | cut -d' ' -f3)
-  [ "$pid" = "-" ] || term_pane_of_pid "$SESSION" "$pid"
+# ITS LAST MESSAGE SAYS IT IS READY TO CLEAR (the reviewer, 2026-10-11, Board #12: "If the last thing in an agent's
+# transcript is landed or ready to clear, don't wait for it to be idle"): sessionId -> success when the last thing in
+# its transcript - after any prompt put to it - is its own message saying so: either closing sentence, the rule and
+# its reader role_usage.py's (closing, said_closing), which the day's Stop hook asks too. At night both mean the same:
+# cleared and exited, nothing started.
+said_ready() {
+  local f; f=$(transcript_of "$1")
+  [ -n "$f" ] || { [ -n "$("$PY" "$HERE/role_sessions.py" --pi "$1" said 2>/dev/null)" ]; return; }
+  "$PY" "$HERE/role_usage.py" closing "$f" >/dev/null 2>&1
 }
+
+is_bg() { case " ${MM_BACKGROUND:-} " in *" $1 "*) return 0 ;; esac; return 1; }   # run in the background, by the config
+
+place_of() {   # role pid -> where the scripts reach its session: its pane in the roles' session (its claude process is a
+               # child of the pane's shell), or bg.<role> for one in the background (term.sh); or nothing
+  [ "${2:--}" = "-" ] && return
+  if is_bg "$1" && [ "$("$PY" "$HERE/role_sessions.py" --kind "$1" 2>/dev/null)" = background ]; then echo "bg.$1"
+  else term_pane_of_pid "$SESSION" "$2"; fi
+}
+
+pane_of() { place_of "$1" "$(role_info "$1" | cut -d' ' -f3)"; }   # role -> that, its session looked up
 
 run_going() {   # a night run's lock folder -> success unless the run that wrote its process id there is gone (a lock
                 # with no id counts as going, as every lock did before the id was kept)

@@ -174,10 +174,10 @@ def running():
     return _claude_rows() + pi_rows()
 
 
-def _claude_rows():
+def _claude_rows(*more):      # more: `--all`, for `was_background` alone
     exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
     try:
-        r = subprocess.run([exe, "agents", "--json"], capture_output=True, text=True, timeout=AGENTS_TIMEOUT,
+        r = subprocess.run([exe, "agents", "--json", *more], capture_output=True, text=True, timeout=AGENTS_TIMEOUT,
                            stdin=subprocess.DEVNULL)
         if r.returncode:
             raise Unreadable(f"claude agents exited {r.returncode}: {r.stderr.strip()[:200]}")
@@ -204,6 +204,17 @@ def role_info(role):
     plain = lambda word: re.sub(r"[^A-Za-z0-9_-]", "", str(word)) or "-"
     return "absent - -" if a is None else " ".join(plain(w) for w in (a.get("status"), a.get("sessionId") or "-",
                                                                       a.get("pid") or "-"))
+
+
+def kind_of(role):
+    """The `kind` of the running session role_info reads - "interactive", "background", "pi" - or "absent"."""
+    return next((str(r.get("kind")) for r in running() if r.get("name") == role), "absent")
+
+
+def was_background(sid):
+    """True when session `sid`, not running, was in the background before: Claude Code keeps such a one's own options.
+    Raises Unreadable."""
+    return any(r.get("sessionId") == sid and r.get("kind") == "background" for r in _claude_rows("--all"))
 
 
 # A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's Board #29 A; notes/PLAN-LIVE-RUNNER.md): a role the config
@@ -272,12 +283,12 @@ def main(argv):
             print(f"role_sessions: could not read the running sessions - {e}", file=sys.stderr)
             return 1
         return 0
-    if argv[:1] == ["--running"]:
+    if argv[:1] in (["--running"], ["--kind"]):       # --kind: agents-lib.sh's place_of
         if len(argv) != 2:
-            print("usage: role_sessions.py --running ROLE", file=sys.stderr)
+            print(f"usage: role_sessions.py {argv[0]} ROLE", file=sys.stderr)
             return 2
         try:
-            print(role_info(argv[1]))
+            print(role_info(argv[1]) if argv[0] == "--running" else kind_of(argv[1]))
         except Unreadable as e:
             print("unknown - -")
             print(f"role_sessions: could not read the running sessions - {e}", file=sys.stderr)

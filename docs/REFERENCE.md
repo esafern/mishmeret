@@ -73,6 +73,7 @@ has the Board or the sessions part.
 | Field | What it is |
 |---|---|
 | `terminal` | `"tmux"` (absent) or `"wezterm"` (The terminal, below) |
+| `background` | `true`: the roles run in Claude Code's background sessions, with no terminal needed (Roles in the background, below); absent, `false`: each in its pane |
 | `nickname` | The project as a person reads it, for a long name: the Board's and a history page's titles, the calendar's name, the alerts, the tmux window `"<nickname> (tmux)"`; absent, `project`; never empty. A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `python` | The project's Python, relative to the root, for the roles' panes; land.py's gate and `--tests` run pytest under it, from the main clone (a named one missing is refused); with none, under the Python that started land.py |
 | `drafts` | Which written files are drafts, the check run on each, its two notes and its timeout |
@@ -879,6 +880,45 @@ measured: WezTerm's window (attaching, a start from inside one), Claude Code's o
 and Windows - the case WezTerm is here for, where the scripts would run under Git Bash and a pane is a ConPTY (a pane's
 command and a process's pane read its tty): the reviewer's own run on the Windows machine, before the case is called
 done.
+
+## Roles in the background
+
+With the config's OPTIONAL `"background": true` each role that has a pane (`tmux`) and is run by Claude Code runs in one
+of Claude Code's background sessions (`claude --bg`), and no terminal is needed for it (notes/PLAN-BACKGROUND.md). A
+role run by pi keeps its pane. Absent or `false`, nothing changes. To turn it on or off, finish the roles, change the
+config, and run `bash agents.sh`.
+
+What stays the same: the watch's starts, rings and finishes, `bash agents.sh ROLE`, the closing sentences, the night
+run, `--resume`. The scripts read a session's prompt and type into it through `background.py`, by a `claude attach` on a
+pseudo-terminal of its own, a second or two each; the session is never stopped for that. Words standing in its prompt are
+never typed over.
+
+What differs:
+- `bash agents.sh` still opens the window, in tmux or WezTerm. Each pane is a VIEW of its role (`background.py view`):
+  you read it and type in it as before, and it goes on to the role's next session. Closing the window stops no role;
+  `bash agents.sh` opens it again. One role alone: `claude attach` with the id that `claude agents` lists.
+- `bash agents.sh --restart` stops the background roles too, with the window open or closed.
+- A finish is `claude stop`. It cuts a turn, so it goes only to the session that said the sentence, idle, with its
+  prompt empty. A Bash command that session left running in the background runs on (measured, 20 s).
+- What a start could not do is in `<state_dir>/next.log`: there is no pane to say it in.
+
+ONE SESSION OF A NAME. A role is not started while any session of its name runs, or while the running sessions cannot be
+read. A session that was in the background is resumed with its own saved options, since any others make Claude Code
+start a copy; a copy made all the same is stopped, and said.
+
+THE ENVIRONMENT IS SHARED. All of a user's background sessions, every project's, take their environment from one
+process of Claude Code's: that of whoever started the first. A start gives the config's, the role's and the panes'
+variables as empty in the session's settings, and what woke it as its own. Not cleared: `PATH` and the rest, and a
+`MISHMERET_<FIELD>` override, so none may be set in a shell that starts roles.
+
+Its costs: a view is drawn again, for a moment at 200 columns, when a script reads or types; each waiting view asks for
+the running sessions every ten seconds (0.17 s of CPU). The role guard does not refuse `claude stop`, `claude rm` or
+`claude attach` on another role's session, nor `background.py`'s own steps.
+
+Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by `agents.sh --watch` in the environment launchd
+gives it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.
+Not measured: launchd's own job, a logout or a restart of the machine, Linux, Windows, a view in WezTerm; whether the
+status line, which writes the budget meter, is drawn with nobody attached; `claude update` while such sessions run.
 
 ## Skills shipped to every project
 

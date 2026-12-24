@@ -127,12 +127,26 @@ session_of() { printf '%s\n' "$SESSIONS" | awk -F'\t' -v r="$1" '$1 == r { print
 # config is its own tree's, set by its own shim; a pane's shell holds the tmux server's environment, which is nobody's
 # hand - an unmarked config there was kept by the shim in every role's worktree (the first project's 2026-11-05)
 CLEAN="env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM"
+said_at() {   # place role words -> said where it would have started: its pane; in the background, here and in next.log
+  local role="$2"
+  case "$1" in bg.*) echo "agents.sh: $2: $3" >&2; say "$3" ;; *) term_send "$1" "echo '$2: $3'" ;; esac
+}
+says_why() { case "$1" in bg.*) echo "$MM_STATE_DIR/next.log says why" ;; *) echo "its pane says why" ;; esac; }
+RESUMED="agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on."
+view_in() {   # pane role colour -> the pane shows its background role, now and after each start (background.py, view)
+  term_tag "$1" role "$2"; term_tag "$1" colour "$3"
+  term_send "$1" "cd '$DIR' && $CLEAN MISHMERET_CONFIG='$MISHMERET_CONFIG' '$PY' '$HERE/background.py' view $2"
+}
+bg_up() {   # role colour -> a background role started, unless it runs or is left to its work; fails when it was not
+  is_called "$1" && return 1
+  [ "$(role_info "$1")" = "absent - -" ] && start_role "bg.$1" "$1" "$2"
+}
 start_role() {   # pane-id role colour; fails when the role is left alone (its last session is running elsewhere)
   term_tag "$1" role "$2"
   term_tag "$1" colour "$3"
   local sid; sid=$(session_of "$2")
   if [ "$sid" = "live" ]; then
-    term_send "$1" "echo '$2: its last session is still running elsewhere - not started again here'"
+    said_at "$1" "$2" "its last session is still running elsewhere - not started again here"
     return 1
   fi
   if config_pi "$2"; then   # started fresh, never resumed: its sessions are pi's, not in Claude Code's transcripts
@@ -161,11 +175,20 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
   fi
   # a Claude Code role has no home of its own yet, so one that the config fences is not started (fence.py says so)
   local inside; inside=$(fenced "$2") || {
-    term_send "$1" "echo '$2: not started - its fence could not be made: ${inside//\'/}'"; return 1; }
+    said_at "$1" "$2" "not started - its fence could not be made: ${inside//\'/}"; return 1; }
+  # IN THE BACKGROUND (notes/PLAN-BACKGROUND.md): the same start with no pane, its values by its session's settings.
+  # Both given each time: a --next has its last session's in its own environment
+  case "$1" in bg.*)
+    local out how='start "$2"'
+    [ "$MODE" = "--resume" ] && case "$sid" in ""|none) ;; *) how='resume "$2" "$sid" "$RESUMED"' ;; esac
+    out=$(cd "$DIR" && eval "MISHMERET_WOKEN= MISHMERET_DOOR= $(door "$2")$(woken)term_bg $how $(effort_of "$2")" 2>&1) \
+      || { said_at "$1" "$2" "not started - $out"; return 1; }
+    return 0 ;;
+  esac
   if [ "$MODE" = "--resume" ]; then
     case "$sid" in
       ""|none) ;;                                       # no earlier session: started fresh, below
-      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
+      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") '$RESUMED'"
          return ;;
     esac
   fi
@@ -194,10 +217,17 @@ lines = [line for line in sys.stdin.buffer.read().decode("utf-8", "replace").spl
 rest = lines[-1].split(mark, 1)[1] if lines else "?"
 print("" if rest.startswith(chr(27) + "[2m") else re.sub(chr(27) + "[^m]*m", "", rest).strip())'
 }
+CLOSE_IT="type /clear and /exit there"     # by hand; --next's background form is below
 typed_then() {   # the line to type: typed only into an empty prompt; fails, saying why, when it is not
   local has; has=$(in_prompt)
   if [ "$has" = "?" ]; then tell prompt "its prompt could not be read - $1 not typed; finish closing it by hand, then: bash agents.sh"; return 1; fi
-  if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; type /clear and /exit there, then: bash agents.sh"; return 1; fi
+  if [ -n "$has" ]; then tell words "words are standing in its prompt - $1 not typed over them; $CLOSE_IT, then: bash agents.sh"; return 1; fi
+  # A STOP CUTS A TURN that a pane's /clear waits for (mishmeret-verifier's MEDIUM 2, #2347): work given since the sentence
+  # is the same session's, so it is looked for last of all - its close file, then whether it is idle
+  case "$pane" in bg.*)
+    own_close || stood_down
+    [ "$(role_state "$role")" = idle ] || { tell busy "it is working again, or could not be read - not stopped; when it is done, claude stop it, then: bash agents.sh $role"; return 1; } ;;
+  esac
   term_send "$pane" "$1"
 }
 type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: sent by its extension, idle, editor empty);
@@ -206,7 +236,7 @@ type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: 
   local has; has=$(in_prompt)
   if [ "$has" = "?" ]; then echo "?"; return 1; fi
   if [ -n "$has" ]; then echo words; return 1; fi
-  term_send "$pane" "$2"
+  term_send "$pane" "$2" || { echo "?"; return 1; }
 }
 # THE ONE START (notes/PLAN-RELATIONSHIPS.md step 2; girsa-architect's D1: --next's bounds, one function that --next,
 # --watch and a role started by name call): never while a night run is going (one actor on a pane), never twice in ten
@@ -229,6 +259,7 @@ start_bounded() {   # pane role colour woken -> 0 started; 1 not started, said i
 }
 pane_for_role() {   # role -> its pane in the roles' session (the one agents.sh tagged), made - and the session - when missing
   local p r c
+  is_bg "$1" && { echo "bg.$1"; return; }          # none needed: a window that shows it is `bash agents.sh`'s
   while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done < <(term_has "$SESSION" && term_list "$SESSION")
   if term_has "$SESSION"; then
     p=$(term_list "$SESSION" | tail -1 | cut -d' ' -f1)
@@ -267,11 +298,12 @@ is_called() { case " $MM_CALLED " in *" $1 "*) return 0 ;; esac; return 1; }   #
 #   and never removed here (mishmeret-architect's condition 3). A close with no token (started by hand) acts as before.
 if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
+  case "$pane" in bg.*) CLOSE_IT="it runs in the background: send or clear them there (claude attach $role), end it with claude stop" ;; esac
   own_close() {
     [ -n "${MM_CLOSE_TOKEN:-}" ] || return 0
     local token="" file="$MM_STATE_DIR/closing/$pane"
     case " $MM_FENCED " in *" $role "*) file="$MM_STATE_DIR/closing/$role/$pane" ;; esac    # finish_hook.close_file
-    [ -f "$file" ] && read -r _ token < "$file"
+    [ -f "$file" ] && read -r closing token < "$file"
     [ "$token" = "$MM_CLOSE_TOKEN" ]
   }
   stood_down() { say "a later close, or a turn of its own after its closing sentence, took it over - nothing typed"
@@ -290,20 +322,24 @@ if [ "$MODE" = "--next" ]; then
   # night.finish_pause seconds (120 when absent, 0 none) before the close - none at night, which stood down above. A
   # Claude Code pane's prompt is read each second: words typed there stand it down, as words before /clear do. pi has
   # no screen read: a plain wait, its extension's close then answering "words" (in its editor) or "busy" (sent).
-  pause="${MM_NIGHT_FINISH_PAUSE:-120}"; pi=""; is_pi "$role" && pi=1
+  # Nor is a background role's read each second: each look draws its screen again for whoever watches it
+  pause="${MM_NIGHT_FINISH_PAUSE:-120}"; pi=""; { is_pi "$role" || [ "$pane" = "bg.$role" ]; } && pi=1
   [ "$pause" -gt 0 ] && say "pausing $pause s before its close, so its closing message can be read"
   i=0; while [ "$i" -lt "$pause" ]; do
     own_close || stood_down
     if [ -z "$pi" ]; then
       has=$(in_prompt)
       if [ -n "$has" ] && [ "$has" != "?" ]; then
-        tell words "words are standing in its prompt - /clear not typed over them; type /clear and /exit there, then: bash agents.sh"; exit 0
+        tell words "words are standing in its prompt - /clear not typed over them; $CLOSE_IT, then: bash agents.sh"; exit 0
       fi
     fi
     sleep 1; i=$((i + 1))
   done
   [ "$pause" -gt 0 ] && night_going && exit 0     # a night run begun within the pause closes it itself
   own_close || stood_down                          # the last read: after /clear the file is its own start's to remove
+  # in the background the session that said the sentence, no other: one started since took no pane's file away. None, or
+  # none read ("-"), goes on: its prompt is not found, and that is said
+  case "$pane" in bg.*) case "$(role_info "$role" | cut -d' ' -f2)" in -|"${closing:-}") ;; *) stood_down ;; esac ;; esac
   if is_pi "$role"; then   # A ROLE RUN BY PI IS CLOSED BY ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): pi's /new
                            # cannot be sent from a script (measured), so a clear is a close and the one start below
     a=$(pi_ask "$role" close)
@@ -313,8 +349,9 @@ if [ "$MODE" = "--next" ]; then
       busy) tell busy "it is working again (a prompt came after its closing sentence) - not closed; when it is done: bash agents.sh"; exit 0 ;;
       *) tell prompt "its extension did not answer ($a) - not closed; quit it there (/quit), then: bash agents.sh"; exit 0 ;;
     esac
-  else
-    typed_then "/clear" || exit 0; sleep "$MM_NIGHT_GAP"; typed_then "/exit" || exit 0
+  else     # in the background the stop is both: nothing to clear, and no gap for a turn to begin in
+    [ "$pane" = "bg.$role" ] || { typed_then "/clear" || exit 0; sleep "$MM_NIGHT_GAP"; }
+    typed_then "/exit" || exit 0
   fi
   n=0; until at_shell; do
     n=$((n + 1)); [ "$n" -le 60 ] || { tell shell "cleared, but its pane is not back at its shell a minute after /exit - not started again"; exit 0; }
@@ -328,7 +365,7 @@ if [ "$MODE" = "--next" ]; then
     2) tell night "cleared and exited; a night run began meanwhile ($lock) - not started again; bash agents.sh starts it"; exit 0 ;;
     3) tell twice "finished again within ten minutes of being started here - cleared and exited, not started a second time; bash agents.sh starts it"; exit 0 ;;
     4) tell shell "cleared and exited; its start was typed, and its pane is still at its shell ${MM_START_WAIT:-15} s on - not started; bash agents.sh starts it"; exit 0 ;;
-    *) tell prompt "cleared and exited; not started - its pane says why; bash agents.sh starts it"; exit 0 ;;
+    *) tell prompt "cleared and exited; not started - $(says_why "$pane"); bash agents.sh starts it"; exit 0 ;;
   esac
   say "cleared, exited and started again in $pane"
   exit 0
@@ -355,7 +392,7 @@ if [ "$MODE" = "--watch" ]; then
     case "$file" in *.part) continue ;; esac
     [ -f "$file" ] && [ ! -L "$file" ] && ! grep -qxF -- "$(head -1 "$file")" "$MM_STATE_DIR/closing/$role.taken" 2>/dev/null || continue
     read -r _ sid pid < <(role_info "$role")
-    pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
+    pane=$(place_of "$role" "$pid")
     said=$("$PY" "$HERE/finish_hook.py" --take "$role" "$file" "$sid" "$pane" 2>&1) \
       || say "the watch: its finish was not taken: ${said##*$'\n'}"
   done; done
@@ -374,7 +411,7 @@ if [ "$MODE" = "--watch" ]; then
     # notification or mark (mishmeret-verifier's LOW 1 on be87822)
     if [ "$what" = "finish" ]; then
       read -r _ sid pid < <(role_info "$role")
-      pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
+      pane=$(place_of "$role" "$pid")
       if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then
         if [ "${sid:--}" = "-" ]; then say "the watch: due its finish ($why), but its session could not be read - nothing done"; continue; fi
         [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
@@ -391,7 +428,7 @@ if [ "$MODE" = "--watch" ]; then
       start_bounded "$pane" "$role" "$(colour_of "$role")" "$why"; rc=$?
       case $rc in    # each code said (#47: a lost start said nothing)
         0) say "the watch: started in $pane ($why)" ;;
-        1) say "the watch: due a start ($why), not started - its pane says why" ;;
+        1) say "the watch: due a start ($why), not started - $(says_why "$pane")" ;;
         2) say "the watch: due a start ($why), but a night run is going ($lock) - not started" ;;
         3) say "the watch: due a start ($why), but started here in the last ten minutes - not started" ;;
         4) say "the watch: due a start ($why), typed, but its pane is still at its shell ${MM_START_WAIT:-15} s on - the next pass tries again" ;;
@@ -425,7 +462,7 @@ if [ "$MODE" = "--watch" ]; then
   while IFS=$'\t' read -r role what words; do
     [ -n "$role" ] || continue            # nothing to ring
     read -r _ sid pid < <(role_info "$role")
-    pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
+    pane=$(place_of "$role" "$pid")
     if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then continue; fi
     if not=$(type_to "$role" "$words"); then
       "$PY" "$HERE/board.py" ring --role "$role" --session "$sid" --what "$what" >/dev/null 2>&1 \
@@ -448,10 +485,16 @@ if [ -n "$MODE" ] && [ "${MODE#--}" = "$MODE" ]; then
     2) echo "$role: a night run is going ($lock) - not started" >&2; exit 1 ;;
     3) echo "$role: started here in the last ten minutes - not started again" >&2; exit 1 ;;
     4) echo "$role: its start was typed in $pane, and the pane is still at its shell ${MM_START_WAIT:-15} s on - not started" >&2; exit 1 ;;
-    *) echo "$role: not started - its pane $pane says why" >&2; exit 1 ;;
+    *) case "$pane" in bg.*) ;; *) echo "$role: not started - its pane $pane says why" >&2 ;; esac   # said_at's is the why
+       exit 1 ;;
   esac
 fi
 
+if [ "$MODE" = "--restart" ]; then
+  for role in ${MM_BACKGROUND:-}; do      # no pane holds them, so the kill below does not end them
+    [ "$(role_info "$role")" = "absent - -" ] || term_send "bg.$role" /exit
+  done
+fi
 if term_has "$SESSION"; then
   if [ "${1:-}" = "--restart" ]; then
     term_kill "$SESSION"
@@ -461,6 +504,11 @@ if term_has "$SESSION"; then
     started=""
     while read -r pane role cmd; do
       case " $ROLES " in *" $role "*) ;; *) continue ;; esac     # a pane's tag that is no role's: left alone
+      if is_bg "$role"; then              # its pane is a view, given again when it was left; the role by itself
+        case "$cmd" in zsh|-zsh|bash|-bash|sh|-sh) view_in "$pane" "$role" "$(colour_of "$role")" ;; esac
+        bg_up "$role" "$(colour_of "$role")" && started="$started $role"
+        continue
+      fi
       is_called "$role" && continue       # on call: its work starts it (the watch), or `bash agents.sh ROLE`
       case "$cmd" in
         zsh|-zsh|bash|-bash|sh|-sh) start_role "$pane" "$role" "$(term_tag_of "$pane" colour)" && started="$started $role" ;;
@@ -471,6 +519,19 @@ if term_has "$SESSION"; then
     load_tmux_conf
     term_attach "$SESSION"
   fi
+fi
+# THE LIST READ AGAIN AFTER A RESTART'S KILL (notes/PLAN-BACKGROUND.md, item 8): SESSIONS was read before it, so each role
+# that had been running read "still running elsewhere" and was not started. Ten seconds for them to leave the list; a
+# role still on it then runs elsewhere, and is left
+if [ "$MODE" = "--restart" ]; then
+  n=0
+  while :; do
+    SESSIONS=$("$PY" "$HERE/role_sessions.py" $ROLES) || {
+      echo "agents.sh: stopped, but the running sessions could not be read again - nothing started. Once that is fixed: bash agents.sh" >&2; exit 1; }
+    case "$SESSIONS" in *$'\tlive\t'*) ;; *) break ;; esac
+    n=$((n + 1)); [ "$n" -le 10 ] || break
+    sleep 1
+  done
 fi
 
 # Each pane is addressed by the id tmux returns when it is made, so a later split never moves a role to another pane.
@@ -493,7 +554,9 @@ for role in $MM_LAYOUT; do
 done
 pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done; }
 for role in $ROLES; do
-  if is_called "$role"; then          # on call: its pane made and tagged, the role left to its work (the watch)
+  if is_bg "$role"; then
+    view_in "$(pane_for "$role")" "$role" "$(colour_of "$role")"; bg_up "$role" "$(colour_of "$role")"
+  elif is_called "$role"; then        # on call: its pane made and tagged, the role left to its work (the watch)
     term_tag "$(pane_for "$role")" role "$role"; term_tag "$(pane_for "$role")" colour "$(colour_of "$role")"
   else
     start_role "$(pane_for "$role")" "$role" "$(colour_of "$role")"

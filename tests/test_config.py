@@ -27,7 +27,7 @@ def sample():
             {"name": "ex-helper", "short": "helper", "colour": "", "page_light": "", "page_dark": "",
              "corner": False, "tmux": False}],
         "page_order": ["builder", "operator"], "operator": "ex-operator", "board_dir": "~/board",
-        "board_port": 9450, "terminal": "tmux", "tmux_session": "ex", "tmux_conf": "~/.tmux-ex.conf",
+        "board_port": 9450, "terminal": "tmux", "background": False, "tmux_session": "ex", "tmux_conf": "~/.tmux-ex.conf",
         "claude_projects": "~/.claude/projects",
         "agent_files": ".claude/agents/{role}.md", "python": "venv/bin/python", "launchd_prefix": "org.example", "state_dir": "scratch/state",
         "night": {"check_every": 1, "you_idle": 2, "role_idle": 3, "landed_quiet": 4, "poll": 5, "context_limit": 6,
@@ -341,6 +341,29 @@ def test_the_terminal_is_tmux_or_wezterm_and_the_shell_form_names_it(write):
         write(dict(sample(), terminal=bad))
         with pytest.raises(config.ConfigError, match="terminal"):
             config.load()
+
+
+def test_background_names_the_roles_run_by_claude_code_and_no_others(write):
+    """notes/PLAN-BACKGROUND.md, item 1: an OPTIONAL top-level `background`, true or false. The shell form names each role
+    with a pane that Claude Code runs - not pi's, which has no background session, nor one with no pane; absent or
+    false, none. A value that is not true or false is refused by name."""
+    named = lambda: next(x for x in config.shell().splitlines() if x.startswith("MM_BACKGROUND="))
+    cfg = sample()
+    del cfg["background"]
+    write(cfg)
+    assert named() == "MM_BACKGROUND=''"
+    write(dict(sample(), background=False))
+    assert named() == "MM_BACKGROUND=''"
+    cfg = dict(sample(), background=True)
+    write(cfg)
+    assert named() == "MM_BACKGROUND='ex-operator ex-builder'"
+    cfg["roles"][0]["runner"] = "pi"
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": "~/pi"}
+    write(cfg)
+    assert named() == "MM_BACKGROUND=ex-builder"
+    write(dict(sample(), background="yes"))
+    with pytest.raises(config.ConfigError, match="background"):
+        config.load()
 
 
 def test_the_refs_owners_and_the_roles_worktrees_are_checked(write):

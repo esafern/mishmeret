@@ -188,6 +188,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started. One
   close per pane: a prompt or a second closing sentence within the close's pause stands it down
   (`<state_dir>/closing/<pane>`, in the project's git-ignored state folder).
+- **Roles in the background** (`background.py`, the config's OPTIONAL `background`): the roles run in Claude Code's
+  background sessions, no terminal needed; the window's panes are views, and closing it stops no role.
 - **Roles on call**: a role started by its work and finished when idle, by a fixed cap or the smaller of the cap and
   a percentile of its own idle waits. Nothing keeps an idle role up: the guard refuses a keep-alive.
 - **The CPU watch** (`cpu_watch.py`, launchd every minute): LOW RESOURCE MODE on at two readings under 15% idle and
@@ -358,6 +360,7 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 - [Messages between roles](docs/REFERENCE.md#messages-between-roles) and
   [between projects](docs/REFERENCE.md#messages-between-projects)
 - [The terminal: tmux or WezTerm](docs/REFERENCE.md#the-terminal-tmux-or-wezterm)
+- [Roles in the background](docs/REFERENCE.md#roles-in-the-background)
 - [Skills shipped to every project](docs/REFERENCE.md#skills-shipped-to-every-project)
 - [A role run by pi](docs/REFERENCE.md#a-role-run-by-pi)
 - [How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)

@@ -16,6 +16,11 @@
 # THE KILL IS WRITTEN OUT, never behind a variable or a shell function: the role guard reads a script with what it
 # sources (role_guard.py, _sourced) and refuses either terminal's kill on its live panes.
 
+# A BACKGROUND ROLE'S PLACE IS `bg.<role>` (notes/PLAN-BACKGROUND.md; the config's `background`): a role in one of Claude
+# Code's background sessions has no pane, and the scripts hand this in a pane's stead. The steps they take with a role
+# - type, read its screen, its command, its tag - have a third form here, background.py's, whatever the terminal.
+term_bg() { MISHMERET_CONFIG="$MISHMERET_CONFIG" "${MM_PYTHON:-python3}" "$(dirname "${BASH_SOURCE[0]}")/background.py" "$@"; }
+
 term_tags_file() { echo "$MM_STATE_DIR/panes-$1.tsv"; }   # session -> WezTerm's tags file
 
 term_wez_panes() {   # session -> "pane_id cols tty_name" for each of its panes (WezTerm)
@@ -87,6 +92,12 @@ term_split() {   # pane across|down dir -> a new pane beside it (across) or belo
 term_send() {   # pane text -> the text typed into the pane, then Enter
   # ENTER IN A CALL OF ITS OWN, HALF A SECOND LATER (message #79; notes/PLAN-WATCH-RING.md): Claude Code reads a long
   # line and its Enter, arriving together, as one paste, and the Enter stays in it - the line stands unsent
+  # In the background /exit is `claude stop`, since Claude Code's own does not end such a session; it cuts a turn that
+  # is going, so its caller looks first whether it is idle, and after it whether it left
+  case "$1" in bg.*)
+    if [ "$2" = /exit ]; then term_bg stop "${1#bg.}" >/dev/null 2>&1; return 0; fi
+    term_bg type "${1#bg.}" "$2"; return ;;
+  esac
   if [ "${MM_TERMINAL:-}" = wezterm ]; then
     wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste "$2"; sleep 0.5
     wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste $'\r'
@@ -94,6 +105,8 @@ term_send() {   # pane text -> the text typed into the pane, then Enter
 }
 
 term_capture() {   # pane -e|lines -> its screen with its colours (-e), or its last LINES lines, each wrapped line joined
+  # in the background what an attach writes, its words placed by column: for in_prompt alone, no text is found in it
+  case "$1" in bg.*) term_bg screen "${1#bg.}" 2>/dev/null; return ;; esac
   if [ "${MM_TERMINAL:-}" = wezterm ]; then
     if [ "$2" = -e ]; then wezterm cli --no-auto-start get-text --pane-id "$1" --escapes; return; fi
     local cols; cols=$(term_wez_panes "$SESSION" | awk -v p="$1" '$1 == p {print $2}')
@@ -112,6 +125,8 @@ if held:
 }
 
 term_cmd() {   # pane -> the command in its foreground: the shell's own name while it is at its prompt
+  # a background place is "at its shell" when no session of its role runs; unread, it is not
+  case "$1" in bg.*) term_bg running "${1#bg.}" 2>/dev/null; [ $? = 1 ] && echo sh || echo claude; return ;; esac
   # BY THE TTY'S FOREGROUND PROCESS, for tmux as for WezTerm (#47): tmux's #{pane_current_command} named the shell while
   # `git diff | more` stood in the pane - git had exited, the pager ran on - and a start line was typed into the pager
   local tty
@@ -133,11 +148,13 @@ term_pane_of_pid() {   # session pid -> the pane whose shell is the process's pa
 }
 
 term_tag() {   # pane key value -> the pane tagged (tmux: its own option @key; WezTerm: a line of the session's tags file)
+  case "$1" in bg.*) return 0 ;; esac                    # its name says its role
   if [ "${MM_TERMINAL:-}" = wezterm ]; then printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$(term_tags_file "$SESSION")"
   else tmux set-option -p -t "$1" "@$2" "$3"; fi
 }
 
 term_tag_of() {   # pane key -> its tag, the latest given; nothing when it has none
+  case "$1" in bg.*) [ "$2" = role ] && echo "${1#bg.}"; return 0 ;; esac
   if [ "${MM_TERMINAL:-}" = wezterm ]; then
     awk -F'\t' -v p="$1" -v k="$2" '$1 == p && $2 == k {v = $3} END {print v}' "$(term_tags_file "$SESSION")" 2>/dev/null
   else

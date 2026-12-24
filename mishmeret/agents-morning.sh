@@ -342,6 +342,9 @@ if [ "${1:-}" = "--night" ]; then
     if is_pi "$r"; then
       if [ -n "$DRY" ]; then say "(dry run) would ask $r's extension to close it"; return 0; fi
       pi_said close || return 1
+    elif [ "$1" = "bg.$r" ]; then     # one stop, which cuts a turn that /clear would wait for: idle, looked at again
+      [ "$(role_state "$r")" = idle ] || { say "$r: at work again - looked at again next pass"; return 1; }
+      type_in "$1" "/exit"
     else type_in "$1" "/clear"; sleep "$GAP"; type_in "$1" "/exit"; fi
     sleep "$GAP"
   }
@@ -376,16 +379,6 @@ if [ "${1:-}" = "--night" ]; then
   keep_landed() {
     say "$1: finished, context under ${CONTEXT_LIMIT} - kept running, not cleared"
     rm -f "$NIGHT/$1.land-sent" "$NIGHT/$1.land-only" "$NIGHT/$1.asked"; touch "$NIGHT/$1.kept" "$NIGHT/$1.landed-kept"
-  }
-  # ITS LAST MESSAGE SAYS IT IS READY TO CLEAR (the reviewer, 2026-10-11, Board #12: "If the last thing in an agent's
-  # transcript is landed or ready to clear, don't wait for it to be idle"): sessionId -> success when the last thing in
-  # its transcript - after any prompt put to it - is its own message saying so: either closing sentence, the rule and
-  # its reader role_usage.py's (closing, said_closing), which the day's Stop hook asks too. At night both mean the same:
-  # cleared and exited, nothing started.
-  said_ready() {
-    local f; f=$(transcript_of "$1")
-    [ -n "$f" ] || { [ -n "$("$PY" "$HERE/role_sessions.py" --pi "$1" said 2>/dev/null)" ]; return; }
-    "$PY" "$HERE/role_usage.py" closing "$f" >/dev/null 2>&1
   }
   # STARTED BY HAND, IT DOES NOT WAIT FOR YOU TO BE IDLE (the reviewer, 2026-10-11, Board #12: "If I start any of the
   # agents scripts, don't wait for me to be idle"): launchd gives the run no terminal; one means you started it.
@@ -434,7 +427,7 @@ if [ "${1:-}" = "--night" ]; then
         rm -f "$NIGHT/$r.closed" "$NIGHT/$r.outside" "$NIGHT/$r.land-sent" "$NIGHT/$r.land-only" "$NIGHT/$r.landed-kept" "$NIGHT/$r.left" "$NIGHT/$r.asked" "$NIGHT/$r.kept" "$NIGHT/$r.nopane" "$NIGHT/$r.cleared"; say "$r: running again after it was closed - its finish starts over"
         pending=$((pending + 1)); continue
       fi
-      pane=$(term_pane_of_pid "$SESSION" "$pid")
+      pane=$(place_of "$r" "$pid")
       bw=""   # a Board wait only is not work (only_board_waits, above)
       if [ "$st" = "busy" ] && only_board_waits "$pid"; then st=idle; bw=" (only a Board wait running)"; fi
       if [ -e "$NIGHT/$r.cleared" ]; then   # cleared and sent /exit: waiting for it to close, five minutes at most
@@ -486,7 +479,7 @@ if [ "${1:-}" = "--night" ]; then
           # said "ready to clear" and were left open - the phrase had scrolled above the visible pane, or a narrow pane
           # broke it across two lines; the steward wrote "can be cleared")
           # (a pi role's from its presence, never off its screen: mishmeret-verifier's NIT 1 on f9ce22e)
-          if [ -n "$pane" ] && if is_pi "$r"; then said_ready "$sid"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
+          if [ -n "$pane" ] && if is_pi "$r" || [ "$pane" = "bg.$r" ]; then said_ready "$sid"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
             if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
             say "$r: finished and says it is ready to clear - /clear, /exit"
             close_in "$pane" || continue
@@ -669,6 +662,9 @@ for r in $ROLES; do
   elif [ "$was" = "?" ]; then
     echo "         $r: its session before step 2 could not be read (claude agents) - look at its pane"
   elif [ "$now" != "$was" ]; then echo "         $r: finished, and started again in a new session"
+  elif is_bg "$r" && said_ready "$now"; then
+    echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"
+    echo "           the Stop hook (finish_hook.py), or it could not run agents.sh --next. claude stop it, then: bash agents.sh $r"
   elif ! is_pi "$r" && pane=$(pane_of "$r") && [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then
     # (Claude Code's alone: a pi role is not read off its screen, nor told Claude Code's commands - NIT 1 on f9ce22e)
     echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"

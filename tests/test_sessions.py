@@ -409,6 +409,7 @@ def test_a_role_starts_with_no_project_config_inherited(tmp_path):
     src = open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read()
     resume = re.search(r'term_send "\$1" "(cd .\$DIR. && \$CLEAN \$\(door "\$2"\)claude --resume .*?)"\n', src).group(1)
     line = (resume.replace('$(effort_of "$2")', "--effort xhigh")
+            .replace("$RESUMED", re.search(r'^RESUMED="(.*)"$', src, re.M).group(1))
             .replace('$(door "$2")', "MISHMERET_DOOR='" + "d" * 103 + "' ")      # the longest path a socket has
             .replace("$DIR", "/home/placeholder/work/" + "p" * 40)
             .replace("$CLEAN", "env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM").replace("$sid", "0" * 36)

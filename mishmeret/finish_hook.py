@@ -40,6 +40,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # config.py and role_usage.py are beside it
 import config  # noqa: E402
+import role_sessions  # noqa: E402
 import role_usage  # noqa: E402
 
 
@@ -91,6 +92,23 @@ def sessions(role):
 def fenced(role):
     cfg = config.load()
     return "fence" in cfg and role in cfg["fence"].get("roles", ())
+
+
+def place_of(role, sid):
+    """Where the close of session `sid` is done: its pane, by the config's terminal's variable, or None. In a project
+    with `background` (notes/PLAN-BACKGROUND.md, item 5) the session's own `kind` says it first: a background session is
+    at `bg.<role>`, agents.sh's name for that, and its pane variable may be another role's, held by whoever started the
+    process that such sessions share. A second session of the role has another name and is closed by hand."""
+    cfg = config.load()
+    if cfg.get("background"):
+        try:
+            row = next((r for r in role_sessions.running() if sid and r.get("sessionId") == sid), {})
+        except role_sessions.Unreadable as e:
+            _logged(role, f"its session could not be found ({e}) - no close started")
+            return None
+        if row.get("kind") == "background":
+            return f"bg.{role}" if row.get("name") == role else None
+    return os.environ.get(config.TERMINALS[cfg.get("terminal", "tmux")])
 
 
 def close_file(pane, role=None):
@@ -168,16 +186,17 @@ def main():
     role = config.session_role()
     try:
         if said and fenced(role):          # all that it may write; the watch does the rest within a minute (take)
-            pane = os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")])
-            begin_close(pane, data.get("session_id"), role, message)
+            begin_close(place_of(role, data.get("session_id")), data.get("session_id"), role, message)
             return
         if said:
             keep(role, data.get("session_id"), message)
     except (config.ConfigError, OSError):
         pass
     try:
-        pane = os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")])    # the pane, by its terminal
-        if not said or not pane or role not in config.role_names(tmux=True):
+        if not said or role not in config.role_names(tmux=True):
+            return
+        pane = place_of(role, data.get("session_id"))
+        if not pane:
             return
     except config.ConfigError:
         return

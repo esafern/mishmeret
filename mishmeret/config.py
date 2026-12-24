@@ -43,6 +43,8 @@ FIELDS = {
     "board_dir": str,           # board: the Board's record and its files
     "board_port": int,          # board, board_server: the Board's page
     "terminal": str,            # term.sh (OPTIONAL): the session scripts' terminal, one of TERMINALS - tmux when absent
+    "background": bool,         # agents, term.sh, finish_hook (OPTIONAL; notes/PLAN-BACKGROUND.md): true, the roles run by
+                                # Claude Code run in its background sessions, a pane only showing one; absent, in panes
     "tmux_session": str,        # agents, agents-lib, agents-morning
     "tmux_conf": str,           # agents
     "transcripts": dict,        # role_usage, agents-lib: each runner's transcripts folder, by its RUNNERS name
@@ -114,7 +116,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes", "guard.push_check",
-            "guard.retired_remotes", "guard.checks", "terminal", "nickname", "cpu_watch", "fence",
+            "guard.retired_remotes", "guard.checks", "terminal", "background", "nickname", "cpu_watch", "fence",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -581,6 +583,9 @@ def shell():
     pairs.append(("MM_LAYOUT", " ".join(by_short[s]["name"] for s in order if s in by_short)))
     pairs.append(("MM_COLOURS", " ".join(f"{r['name']}={r['colour']}" for r in tmux)))
     pairs.append(("MM_PI_ROLES", " ".join(r["name"] for r in tmux if r.get("runner") == "pi")))
+    # the roles that run in Claude Code's background sessions (background.py): pi has none
+    pairs.append(("MM_BACKGROUND", " ".join(r["name"] for r in tmux if r.get("runner") != "pi")
+                  if cfg.get("background") else ""))
     # the roles the morning start leaves to their work: on call, not `morning` (notes/PLAN-RELATIONSHIPS.md step 2)
     pairs.append(("MM_CALLED", " ".join(r["name"] for r in tmux if "on_call" in r and not r["on_call"].get("morning"))))
     # the roles whose start line gives a door to the hand (hand.py)

@@ -135,21 +135,30 @@ def stand_down_close(data, event):
     """A TURN AFTER THE CLOSING SENTENCE STANDS ITS CLOSE DOWN (notes/PLAN-SECOND-CLOSE.md, item 3; #1110): the pane's
     close file (finish_hook.close_file) removed at a prompt of the session it names - a ring, words sent - or at any
     start in that pane (one started by hand, a /clear, the close's own /clear after its last read). A subagent's
-    event, another pane's file: left alone. Silent; a fault leaves the file, as before this hook."""
+    event, another pane's file: left alone. Silent; a fault leaves the file, as before this hook. A background role's
+    file (`bg.<role>`, finish_hook.place_of) goes at its own session's events alone: a second session of the role starts
+    under the same role, and --next looks which session runs."""
     if data.get("agent_id"):
         return
     try:
-        path = finish_hook.close_file(os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")]),
-                                      config.session_role())
-        if not path:
-            return
-        if event == "UserPromptSubmit":
-            with open(path, encoding="utf-8") as fh:
-                if fh.read().split()[:1] != [data.get("session_id")]:
-                    return
-        os.remove(path)
-    except (config.ConfigError, OSError, KeyError):     # no file (none pending), no config: nothing to stand down
+        cfg, role = config.load(), config.session_role()
+        places = [(os.environ.get(config.TERMINALS[cfg.get("terminal", "tmux")]), event == "UserPromptSubmit")]
+        if cfg.get("background") and role:
+            places.append((f"bg.{role}", True))
+    except (config.ConfigError, KeyError):              # no config: nothing to stand down
         return
+    for place, only_its_own in places:
+        try:
+            path = finish_hook.close_file(place, role)
+            if not path:
+                continue
+            if only_its_own:
+                with open(path, encoding="utf-8") as fh:
+                    if fh.read().split()[:1] != [data.get("session_id")]:
+                        continue
+            os.remove(path)
+        except (config.ConfigError, OSError, KeyError):     # no file: none pending
+            continue
 
 
 def compacted(data):

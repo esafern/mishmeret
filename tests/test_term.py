@@ -264,6 +264,9 @@ def test_no_session_script_names_a_terminal_outside_term_sh():
         text = open(os.path.join(PKG, name), encoding="utf-8").read()
         found = [m.group(0) for m in re.finditer(r"(?<![\w.-])(tmux|wezterm)(?![\w-])", role_guard.mask(text))]
         assert found == [], (name, found)
+        # nor a background session's own commands, which are background.py's (notes/PLAN-BACKGROUND.md)
+        found = re.findall(r"claude (?:--bg|attach|stop|logs|rm)\b", role_guard.mask(text))
+        assert found == [], (name, found)
     assert 'term_kill() {' in open(os.path.join(PKG, "term.sh"), encoding="utf-8").read()
 
 

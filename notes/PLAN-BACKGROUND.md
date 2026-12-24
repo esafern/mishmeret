@@ -37,6 +37,13 @@ Gone from the code since: the keep-alive (G7), and `--all` in the session reader
 8. AN ATTACH ENDED WITHOUT READING WHAT IT STILL WRITES never ends: my first two probes hung there. The visit drains it,
    TERM then KILL, each with a limit.
 
+9. A RESUME of a session that was in the background, given any options, makes a copy; given none it wakes with its own,
+   under the same id. One that ran in a pane, given its options, keeps its id.
+10. THE BUILD'S TRIAL, two placeholder roles, the hooks of this branch: a start by name; `bash agents.sh` on a private
+   tmux server, both views drawn; a closing sentence, its session stopped and a fresh one started, its view going on to
+   it; the window's server killed, both roles still running. By `agents.sh --watch` under `env -i` with the plist's PATH
+   and no TERM: a start on a message, its ring, and a finish idle past the limit, `said: exit`, nothing started.
+
 NOT MEASURED: a start by launchd's own job; a logout or a restart; Linux; Windows; WezTerm showing the views.
 
 ## The design
@@ -63,7 +70,25 @@ do not branch, as the architect's 1.2 asks; `terminal` keeps its two values (1.1
 6. THE WINDOW: `bash agents.sh` makes the panes it makes today, in tmux or WezTerm. A background role's pane runs
    `background.py view ROLE`, which attaches to the role's session, waits when there is none, and attaches again to the
    next. Closing the window stops no role. `--restart` stops the background roles too, as it ends every pane's.
-7. `--resume`: as today's, in the background, for a session that is not running.
+7. `--resume`: as today's, in the background, for a session that is not running; one that was in the background before is
+   given no options (measure 9). A copy that Claude Code makes all the same is stopped, and said.
+8. A BUG FOUND ON THE WAY, on main, fixed here: `--restart` read the running sessions before its kill, so each role that
+   had been running was taken as "still running elsewhere" and not started (a probe on a stub). The list is read again
+   after the kill, ten seconds at most.
+
+## The plan's review, folded in (mishmeret-verifier's #2347: READY ONCE REVISED)
+
+- MEDIUM 1: what a start says goes to the caller's output and next.log (said_at), never into a session. A role's place is
+  `bg.<role>` for pane_for_role and place_of; its view's pane is known only to the window's own loops, which type the
+  view's line there and nothing else. term_pane_of_pid is not asked for a background session.
+- MEDIUM 2: board_hook goes by the session id in the file, no list read; --next stops only a session that role_state calls
+  idle, its prompt read before and its close file after; the night run the same, with no close file.
+- MEDIUM 3: the night run and the morning ask said_ready for a background role; a capture serves in_prompt alone.
+- MEDIUM 4: --restart stops the background roles outside `term_has`, each waited for. MEDIUM 5: measure 10; launchd's
+  own job is still to do before any project turns the key on.
+- LOW 1: tcflush before each attach. LOW 2: ten seconds.
+- NOTES 1 to 3: in REFERENCE's costs and its not-measured list; NOTE 1 is in the question to the reviewer too. NOTE 4: a row
+  with no pid is not absent, so nothing starts beside it; the next pass looks again. NOTE 5: the skill is in the Files.
 
 ## What it does not do
 
@@ -77,7 +102,8 @@ do not branch, as the architect's 1.2 asks; `terminal` keeps its two values (1.1
 ## Files
 
 mishmeret/background.py, mishmeret/config.py, mishmeret/term.sh, mishmeret/agents.sh, mishmeret/agents-lib.sh,
-mishmeret/agents-morning.sh, mishmeret/finish_hook.py, mishmeret/board_hook.py, tests/test_background.py,
-tests/test_config.py, tests/test_term.py, notes/background/mutations.json,
+mishmeret/agents-morning.sh, mishmeret/finish_hook.py, mishmeret/board_hook.py, mishmeret/role_sessions.py,
+mishmeret/skills/mishmeret-sessions/SKILL.md, tests/test_background.py, tests/test_config.py, tests/test_term.py,
+tests/test_sessions.py, notes/background/mutations.json,
 .claude/skills/mutation-drill/manifest.json, docs/REFERENCE.md, README.md, notes/LOG.md,
 notes/STATE-mishmeret-builder.md
