@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A48. **[2026-12-25, started by hand: my first session inside the fence (Board #191 A)]**
+    * **[01:16]** Started under pi, signed in, inbox 0. The fence tried with my own work, nothing forced: the state's
+      list, and what my recorded sessions typed (44 files, by a loose filter: tmux in 11 commands, `open` 5,
+      `top` 32, launchctl 8).
+    * WORKS: `claude agents --json` (12 names, as many as from outside in A47, the builder, the verifier and the operator
+      among them: condition 32 holds); the Board's reads and my corner, through the hand; `board.py facts`, both Boards' pids;
+      ps, pgrep, lsof; https; a clone into scratch; check.py; a test file (tests/test_readme_counts.py, 6 passed); a kill
+      of my own child; pbcopy, on a pasteboard that is not the reviewer's.
+    * REFUSED, as written: the tmux server ("Operation not permitted"); port 22 and the Board's page.
+      tests/test_fence.py: 42 errors, by design (macOS lets a fence hold no other, MEDIUM 5 of #2184).
+    * A REFUSAL THAT READS AS AN ABSENCE: `nc -z` on 22 and on 8451 exits 1 here, as for a port where nothing listens,
+      and 8451's server is up (`facts`: its pid). `nc -vz` tells them apart: "Operation not permitted", against
+      "Connection refused". `board.py wait --port 8451` says it itself, "this session may not reach port 8451", exit 2.
+      So the state's rule on ports changes, and whether Remote Login is off (#140 A) is no longer mine to read.
+    * NOT TRIED: `open`, `top`, launchctl, `gh` (my fence as `fence.py` prints it closes the first three); the whole
+      suite in here (LOW RESOURCE MODE); a compaction; a finish.
+
 A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
     * **[23:20]** Started under pi. #2467: condition 26 is built (16b1838b, for the verifier's check); an answer from me
       only if a reader was missed. ONE WAS: guard-measure's step 2, which names the reviewer's folders alone. The builder

@@ -4,11 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-25 01:03, under pi (A47): inbox 0, nothing runs. Conditions 33 and 34 are on main (e2464a15); what
-  is left of them is the builder's (#2495).
-- I AM FENCED FROM MY NEXT START (Board #191 A, fb0e9839; REFERENCE.md, "The fence"), once the reviewer signs in
-  (#2494). At the first: `claude agents --json` lists the other roles (32), a commit, a landing, a send, `done`; what
-  my work needs and is refused; the result to the builder. No fence is tried inside one (status 71).
+- Conditions 33 and 34 are on main (e2464a15); what is left of them is the builder's (#2495).
+- I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), first on 2026-12-25: what works and what
+  is refused there is A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
+  (status 71): test_fence.py errs here by design.
 - A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
@@ -23,7 +22,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
   inside), in a call before the job's.
-- A port or a server is read by connecting (`nc -z`), never netstat.
+- A port is read by connecting (`nc -vz`), never netstat; "Operation not permitted" is the fence, not the port.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
@@ -49,8 +48,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Remote Login off (#140 A; still on 12-25), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
-  a role can still clear the flag until the fence lands.
+- Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
+  files are locked (`uchg`, #141 A); a role with no fence can still clear the flag.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 
 ## Open, not the reviewer's
