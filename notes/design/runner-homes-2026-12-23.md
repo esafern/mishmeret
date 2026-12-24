@@ -92,3 +92,21 @@ that file's 8 tests pass. So nothing in the two caches has to be opened for the 
 ## Since: the running sessions, read from inside (2026-12-24)
 
 Condition 25 was tried with no fence. Inside one, the list is read right only with condition 32 (#2439).
+
+## Since: the readers, built, and condition 33 (2026-12-24, #2467)
+
+mishmeret-builder built 26 as one function, `role_usage.claude_files` (16b1838b). "Five places" above was short by two:
+the role guard's look for whose session a `--resume` names (the builder's find), and guard-measure's step 2, which names
+the folders that extract.py is given. With the skill's folders alone, a homed role's commands are not in the record and
+nothing says so (run on placeholders). Its cure is a line in the skill, before the first role is fenced.
+
+33. IN A HOME, THE ROLE IS THE HOME'S NAME, NOT WHAT THE FILE SAYS. The fence lets one role alone write in a home, so
+    the folder cannot be forged and the file's words can.
+    a. Where a reader asks whose a file is (the tokens, the idle waits, `--resume`, the guard), a file under
+       `homes/<role>/` is that role's, or its second session's by the name ROLE-<n>.
+    b. Where a reader looks by a session's id, it is given the role too, and looks in the reviewer's folder and that
+       role's home alone. For a pi role: its home's pi files and its presence, never a Claude Code file.
+    c. The test is the cases of #2471, (a) and (b) each red when taken out.
+    Best before the first role is fenced; at the latest before the second.
+
+Run on 16b1838b with placeholder homes; the cases are on the Board (#2471). The reviewer's folder stays first.

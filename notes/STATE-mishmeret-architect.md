@@ -4,35 +4,35 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-24 22:17 (/finish-and-exit), under pi (A46): inbox 0, nobody waits on me, nothing runs.
-- A46: the fence's 29, 31 and 32 are on main (70bbac38), the two lines read there. For 30: #2447.
+- A47 (2026-12-24, under pi): condition 26's readers read at 16b1838b; ANSWERED #2471: guard-measure's step 2 was
+  missed, and condition 33 (runner-homes-2026-12-23.md): in a home, the role is the home's name.
+- A46: the fence's 29, 31 and 32 are on main (70bbac38). For 30: #2447.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
-  Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390).
+  Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
   Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
-  runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
+  runner-homes-2026-12-23.md (22-28, 33; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in my worktree's .night/architect-keep/, each until what A46's end names: scripts alone; the rest disposable.
+- KEPT in my worktree's .night/architect-keep/, each until what A46's and A47's ends name.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439, #2447 (read them at start). A note is read against its message's list before its commit (#2289).
+  #2409, #2439, #2447, #2471 (read them at start). A note is read against its message's list before its commit (#2289).
 - FINISH AT 97% of the 7-day window (#164 A).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
   10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
   push-key-steps-2026-12-22.md, the operator beside them.
-  Scripts: scripts-2026-12-22.md.
-- An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
-  in a call before the one that starts the job.
-- A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
+- An environment is listed by its names alone (`cut -d= -f1`). A CPU reading is read in a call before the one that
+  starts the job.
+- A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
 - `wc -c` this file and READ it before each commit, in a call after its last Edit and before the commit, never
-  batched with either (missed three times on 12-21): over 6,000 turns main red (#390).
+  batched with either: over 6,000 turns main red (#390).
 - No background wait, run or server. A scratch file is changed through Edit, never `sed -i`.
 - PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch
-  (a look before a delete too: missed 12-21 17:17);
+  (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
 - Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first
   (`git merge --ff-only main`); a landing refused while main is held is run again after the release.
@@ -41,10 +41,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
-  the Claude roles' fence, with 30 (#2412, #2447). Beside them job slots (#919), tmux servers (#452). After
-  the fence: the secrets piece, #100 A, #126 A's second half (#168 A).
-- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
-  its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
+  the Claude roles' fence, with 30 (#2447) and 33. Beside them job slots (#919), tmux servers (#452). After it:
+  the secrets piece, #100 A, #126 A's second half (#168 A).
+- mishmeret-operator: guard-measure's line on the homes (#2473); #1387 (start me 2027-01-01 for #112 B's count);
+  #1723 for Girsa (guard.push_check only once its pin reaches 9261002 and the install has run there;
+  check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, all taken by the builder (#2398); 9-13 before
   2027-01-15, then mishmeret-verifier turns the first run's into one. Its stale rows (2f4759b) not read by me.
 
@@ -71,9 +72,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Next
 
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
-   active day, before and after; a rise to the reviewer).
+   active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-32; 2f4759b's retired rows
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-33; 2f4759b's retired rows
    against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 

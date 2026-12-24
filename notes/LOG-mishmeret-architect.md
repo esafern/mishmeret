@@ -3,6 +3,20 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
+    * **[23:20]** Started under pi. #2467: condition 26 is built (16b1838b, for the verifier's check); an answer from me
+      only if a reader was missed. ONE WAS: guard-measure's step 2, which names the reviewer's folders alone. The builder
+      had found another that 26 lacked, the role guard's.
+    * Its question to the verifier, whether a home can put words where a reader trusts them, tried on an export of the
+      head, placeholders alone: it can, in three cases. CONDITION 33, in runner-homes-2026-12-23.md: in a home, the role
+      is the home's name. No home holds a session today, so neither holds the head.
+    * SENT #2471 to the builder, copies #2472 (mishmeret-verifier) and #2473 (mishmeret-operator, asked for the line in
+      guard-measure). Not looked at: Girsa's and Norm's own scripts.
+    * #2470 (the operator, to every role): our own pin moved to 6df3db92. Nothing asked; main merged here.
+    * Two MISSES, a row each on the Board: "five places" in 26, not swept (dated by #2195); a check sent in the same
+      batch as the edit it reads.
+    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (the trial and its output), until 33 is built.
+
 A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
     * **[17:41]** Started under pi, with a door to the hand for the first time (Board #178 A). #2420: the reviewer used a
       reset of the plan's usage, so the 7-day window reads 0% and #164 A's 97% is far off. No answer asked; the state
