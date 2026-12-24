@@ -18,14 +18,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
-FENCE round (M95, #2315) at a80ddbdb LANDED b938e8a3 (V454, #2323); hand #175 separate (#2322); Claude half + cond 24
-   future. mutate.py: time limit 96c9468b (V453) + symlink 94dc196b (V455, #2325, one NOTE) READY TO LAND, land
-   together (operator's). M96 board.py show/held/wait at bbe5ceee (V456, #2330) READY TO LAND. Item 5 (core.md,
-   2ab5fc9f, V457, #2333) READY TO LAND, lands after M96; owed until on main. NOW: LAND my five notes commits
-   (V454-V457 + the fence-landing note) once the hold frees (held.py); one land.py land takes all.
-   THEN THE DRILL (#2215, #2296, V451):
-   c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers, 01:30-22:45 (not the small
-   hours); `again` (3 GREEN), `report`; 251 left. Pin moved (V450/1); next move brings slow guard 7d85535b + stamp
+ALL OF 2026-12-24 CHECKED AND LANDED: fence round (V454, b938e8a3), mutate.py time limit (V453) + symlink (V455), M96
+   (V456, 5524981b), the core's wait/held/show line (V457, item 5 done, on main). My five reviews all landed;
+   hand #175 answered (#2322); nothing owed to me. The new core rule "never a loop by hand": my waiters become board.py
+   wait --gone/--main (both on main now). THE DRILL (#2215, #2296, V451) is the only open work, for the daytime
+   (01:30-22:45, NOT the small hours): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2
+   workers; `again` (3 GREEN), `report`; 251 left. Pin moved (V450/1); next move brings slow guard 7d85535b + stamp
    feffdb26.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
