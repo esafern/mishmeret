@@ -41,7 +41,9 @@ AT EACH LANDING of code on main:
   runs it, com.mishmeret.hand. `.pins/<the pin>/mishmeret/hand.py --ask`, with MISHMERET_CONFIG as above: rc 0, its
   doors answer; its log is `.night/hand.out`. After a pin bump it follows within a minute, writes the hooks and starts
   the Board's server: read each back, and do by hand what it did not. THE WAY BACK, the reviewer's own terminal:
-  `bash agents.sh --restart --no-fence`, which restarts every role.
+  `bash agents.sh --restart --no-fence`, which restarts every role. The hooks it writes run the main clone's
+  `.venv/bin/python`: with .venv gone or made again, every commit and branch move is refused, rc 128 (#2352). Then make
+  .venv again (README, "Getting started"), or `python3 .claude/hooks/ref_hook.py --install`; neither needs git.
 - THE MONTHLY AUDIT (Board #79 A): on the 15th of each month, a REQUEST on the Board to mishmeret-architect for the
   month's whole-repository audit (its brief, WHEN YOU RUN), and one to mishmeret-verifier for the mutation drill
   (#81 A), after the CPU check; the next date is in your state.
