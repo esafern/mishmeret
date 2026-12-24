@@ -26,6 +26,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   reads Girsa's repository alone. The page's "all of them reads", of the operator's `gh` calls, missed it. A token that
   may write a release may push too, so the likely way is GitHub's own release page after the tag's push: the
   architect's to settle, before the reviewer takes step 7.
+- The reviewer's answers this morning: #6 (roles kept running with no terminal: build it, Mishmeret's own stay in tmux),
+  #176 A, #177 A, the builder's. Their "status report open items loose ends": Q&A #11.
+- SENT: #2348 to the builder, the hand about to start, and demo.py's fix at its next touch. #2349 to the architect, step
+  7 mended and the words for Norm's page, on the reviewer's "arch is not running"; the watch started it, 11:45.
+- LOW RESOURCE MODE off, 11:52; the verifier's whole suite on a2c83ba runs (#2350).
+- #2350 the verifier, mine when the background piece is built: its part in the mishmeret-sessions skill, which the
+  plan's Files lack; and before any project turns the key on, a start, a ring and a finish by a placeholder launchd
+  job, looked at a minute later.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
