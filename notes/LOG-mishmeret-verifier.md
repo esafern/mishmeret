@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V481.** 2026-12-25 - #2489, the operator: the architect in the fence, its first role, and our own pin 6df3db92 ->
+  3b3092b7 at a86f472d (Board #191 A), READY TO LAND (typed #2494). fence-architect-2026-12-25.md. Run in a trial
+  project with a real hand and the real pi: the start by name and by the watch, four fences that cannot be made, the
+  landing under a session with no fence, both finishes, two hours idle with no login. LOW 1: after `/login` the session
+  keeps a model of amazon-bedrock's and the next prompt fails; three lines for the reviewer in place of one. LOW 2, the
+  builder's: `--start` does not make `pi-sessions/`. 673 passed; the pin's move run again as at V479. A slip of mine,
+  told in the verdict: a trial start with a made-up key sent one request to the model's API, refused (401). Owed: its
+  landing by patch-id, the architect's first fenced start seen live. Probes: fa/, pin15/.
+
 - **V480.** 2026-12-24 - #2466, our readers find a Claude Code session in a role's own home (the fence's second half,
   step 1), its plan and build in one at 16b1838b: NOT YET (typed #2481). fence-readers-2026-12-24.md. MEDIUM 1, the
   answer to the builder's second question, on the Board alone (#2157); LOW 1, the folders' order pinned by no test; LOW
