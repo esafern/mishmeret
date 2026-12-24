@@ -4,16 +4,17 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-23 17:35 (/finish-and-exit), under pi (A44): inbox 0, nobody waits on me, nothing runs.
-- A43's answers. board-writer-2026-12-23.md: the outside hand alone writes the Board's record, a door for each role;
-  conditions 11-21, which the builder's plan takes whole, the hand its first piece (#2170).
-  fence-queue-2026-12-23.md: what of the queue to drop or shrink once fenced; taken, Board #168 A.
-  runner-homes-2026-12-23.md (#2190): a home for each role, conditions 22-28, for the fence (piece 2). Its shared login
-  is inferred: the reviewer's sign-in is the trial's first step. PLAN-FENCE.md read at ae61300, not its
-  revision f27e07a, which takes 22-28. Scripts: my worktree's .night/architect-keep/, kept until the fence is on main.
-  Not now (#2157): five builds read back; Girsa's and Norm's writes.
-- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195. A note is read against its
-  message's list before its commit (missed 12-23, #2289).
+- A45 (12-24, under pi): #2349 answered (#2351) - push-key-steps' step 7 mended, 88dcd251: no token that writes; a
+  release is the reviewer's, on GitHub's page. WAITS on Board #179: its answer goes in the notebook's section 3, and
+  to mishmeret-builder if B. Nothing runs.
+- Once #178 A is installed, I write through the hand's door from my next start, and --because takes only an answer
+  given on the Board's page.
+- A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
+  runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
+  PLAN-FENCE.md read at ae61300, not its revision f27e07a. Scripts: my worktree's .night/architect-keep/, kept until
+  the Claude roles' fence. Not now (#2157): five builds read back; Girsa's and Norm's writes.
+- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351. A note is read
+  against its message's list before its commit (missed 12-23, #2289).
 - FINISH AT 97% of the 7-day window (#164 A). My own work takes about a third of the time I say (12-23).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
@@ -23,7 +24,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
 - A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
-- 12-20's answers: push-word-2026-12-20.md (8061460) and audit-2026-12-20.md (5427bf5, 3c58f36).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. A secret is named by its folder.
 - The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off, nor probed
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
@@ -39,16 +39,16 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the hand LANDED (389fa5a; not read by me), then the fence (#154 A), with 22-28. Beside them
-  job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's second half are planned again after
-  the fence (#168 A).
+- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next the
+  Claude roles' fence. Beside them job slots (#919), tmux servers (#452). The secrets piece, #100 A and #126 A's
+  second half are planned again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - mishmeret-verifier: the drill, running (#2296). Its 76 stale rows were mended on main (2f4759b); I have not read them.
 
 ## The reviewer's
 
-- Board #173: the push, with one sentence of a note of mine in it (#2289).
+- Board #179 (mine): the days until the push-key page's step 7; A recommended.
 - Remote Login off (#140 A; still on 12-23), part of the fence too. Both CLAUDE.md files are locked (`uchg`, #141 A);
   a role can still clear the flag until the fence lands.
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).

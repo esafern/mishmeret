@@ -3,6 +3,25 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
+    * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
+      operator's reads, and Norm's release page has one that writes. The plan's 7-day budget at 92%, resetting Sun
+      15:00.
+    * COUNTED (ghverbs.py, readwrites.py, on guard-measure's own reader; kept in
+      .night/architect-keep/push-key-gh-2026-12-24/): `gh` calls that write, on every transcript kept here - 17: Norm's
+      repository 7, the first project's 7, ours 3. In the committed files one, Norm's docs/RELEASING.md. A week of the
+      first project's record said none; its whole record, read once LOW RESOURCE MODE was off, 12, two of them to
+      Norm's repository and three to ours. Two faults of my own readers, caught before use: `\b` in `git grep -E` finds
+      nothing here, and `-X` was read as the verb's second word. NOT SEEN: a call inside a script file; Norm's first
+      release, on GitHub and in no transcript.
+    * READ: GitHub's permissions table - a release and a branch's move are both Contents, write.
+    * THE PAGE MENDED, landed 88dcd251: no token that writes; a release and any other write are the reviewer's, on
+      GitHub's page, by a link the operator fills in; the read-only token takes the second book's repository and pull
+      requests to read, both left out before.
+    * ANSWERED #2351, with the words for Norm's release page. ASKED the reviewer, Board #179: the days until step 7.
+      What it is about is on the Board alone (#2157's rule).
+    * MISS (A SENTENCE OF ABSENCE IS A CLAIM), a row on the Board: "all of them reads", written 12-22, not counted.
+
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my
       state's list of what waits on them. Nothing real stands behind it: it is a made-up question of the demo's day
