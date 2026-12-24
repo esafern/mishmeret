@@ -4,17 +4,17 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A46, started 2026-12-24 17:41 under pi by #2420 (the plan's usage reset): done, inbox 0, nothing runs.
+- FINISHED 2026-12-24 22:17 (/finish-and-exit), under pi (A46): inbox 0, nobody waits on me, nothing runs.
+- A46: the fence's 29, 31 and 32 are on main (70bbac38), the two lines read there. For 30: #2447.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
-  Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390). The
-  fence's 29-31 (#2409). A46: 29 mended and 32 new, both for 29's fixed head (#2439), the builder's.
+  Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390).
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
   Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in my worktree's .night/architect-keep/, each until what A45's end names: scripts alone; the rest disposable.
+- KEPT in my worktree's .night/architect-keep/, each until what A46's end names: scripts alone; the rest disposable.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2439, #2447 (read them at start). A note is read against its message's list before its commit (#2289).
 - FINISH AT 97% of the 7-day window (#164 A).
@@ -40,8 +40,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next 29
-  with 32 (#2439), then the Claude roles' fence, with 30-31 (#2412). Beside them job slots (#919), tmux servers (#452). After
+- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
+  the Claude roles' fence, with 30 (#2412, #2447). Beside them job slots (#919), tmux servers (#452). After
   the fence: the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).

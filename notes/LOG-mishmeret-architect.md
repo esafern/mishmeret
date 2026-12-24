@@ -28,6 +28,18 @@ A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
       verifier's own pattern checked here over all 65,536 names of that form and the six folders: no fault in it. SENT
       #2447 to the builder: take it, and a limit on 30 that follows, on the Board alone (#2157). MISS (THE FILTER THAT
       HIDES), a row on the Board, dated by #2439.
+    * **[22:17]** THE FINISH (/finish-and-exit). The reviewer's requests this session: the brief's start, and this
+      finish; no correction. Inbox 0; no open item of mine; no role's corner waits on me. #2439, #2440 and #2447 are
+      marked done by their receivers. 29, 31 and 32 are on main (70bbac38, with 31f6cabe and bf5ec478); the two lines
+      read there, the verifier's pattern among them. LOW RESOURCE MODE on at 22:14; nothing of mine runs. The 7-day
+      window at 2% on the Board's meter. Port 22 still answers (`nc -z`), so Remote Login (#140 A) is still on.
+    * NOT VERIFIED: a true claude inside the fence; what #2447 infers of 30; what the two folders are for that #2439
+      adds to 29.
+    * No background wait, run or server; nothing of mine left in /tmp. DELETED: nothing; no file of an earlier day was
+      named disposable. KEPT in .night/architect-keep/: 12-23's three folders until the Claude roles' fence;
+      push-key-gh until step 7 is done; drill-cost until 14-18 are built; fence-three-ways until the first role is
+      fenced, for alive.py, which is run then. The message and commit drafts beside them, and fence-three-ways' other
+      scripts, are disposable.
 
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
