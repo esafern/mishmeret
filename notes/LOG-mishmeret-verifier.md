@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V469.** 2026-12-24 - #2402, #181's plan at ee97d30a: READY ONCE REVISED (#2406, the operator's copy #2407). The
+  review: guard-181-plan-2026-12-24.md; its findings on the Board alone (#2157). What the piece leaves open went to the
+  architect for the fence (#2408). The revision is read at the build's check, with #2404's two LOWs if they ride there.
+
 - **V468.** 2026-12-24 - #2401, the background roles' second round: READY TO LAND at 20ad85ad (#2404, the operator's
   copy #2405). The review: background-round-2-2026-12-24.md. LOW 1, a draft with a blank first line is read as empty (0
   of 4,328 on the record; in_prompt too); LOW 2, a role left open is taken off the count twice at the plan's limit. My

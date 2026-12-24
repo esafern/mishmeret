@@ -22,7 +22,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
 THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer's --install-hand, on the operator's
    word: the hand's first start, the architect's first door.
 THE BACKGROUND BUILD (V462, V468): its LOWs' round READY TO LAND at 20ad85ad. Owed before a project's key: #181 A
-   (its plan #2402, read here once) and V468's two LOWs.
+   (its plan READY ONCE REVISED, #2406; the build is checked against it) and V468's two LOWs.
 #2360 and #180: on main, 1de75f93 and e777e542, reviewed (V467); what is open of #2360 is on the Board alone (#2385).
    The drill's result as a .md once drill.py writes one (#2395); the .json kept till then. The reviewer's: closing
    vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
