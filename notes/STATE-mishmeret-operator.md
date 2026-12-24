@@ -9,13 +9,13 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
 LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
 6df3db92 (the Board quick after a restart), 3b3092b7 (mutate.py shipped). Norm's note of these: not given.
-#190: the architect fenced, our pin moved: A once 33 is on main (#2476), B now.
+#191: the architect fenced, our pin to 3b3092b7 (33 need not come first, #2478).
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 2, pi's half (#190): #2473's line in guard-measure's SKILL.md in the same commit; the reviewer's `/login`
+Piece 2, pi's half (#191): #2473's line in guard-measure's SKILL.md in the same commit; the reviewer's `/login`
 in the architect's pane; `claude agents --json` compared inside and outside once. Claude's half on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.

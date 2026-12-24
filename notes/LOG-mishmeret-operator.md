@@ -81,6 +81,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the first unless it says so; the builder asked when 33 comes.
 - #2476 the builder: 33 within a day, an estimate, on step 1's lines (#2466, with the verifier). #189 withdrawn: it did
   not offer the wait; asked again as #190: A once 33 is in (recommended), B now, C the pin alone, D nothing yet.
+- #2478 the architect corrects itself: 33 is due before the first Claude Code role, not before a pi role; the fence lets
+  a pi role write its login files, `sessions` and `tmp` alone in its home (fence.py:33, read at 3b3092b7). #190
+  withdrawn, its reason to wait wrong; asked again as #191, A now.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
