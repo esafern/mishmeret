@@ -601,8 +601,9 @@ def test_the_agents_scripts_share_one_clone_one_role_list_and_one_pane_lookup():
     for gone in ("create window", "Go starts", 'buttons {\\"Not today\\"', 'agents.sh" --restart'):
         assert gone not in night, f"the night run and the morning run start nothing: {gone!r}"
     # ONE HOME FOR THE CLOSING SENTENCE'S RULE (girsa-architect, 2026-11-10): role_usage.py's, asked by the night run
-    # here and by the Stop hook - no second copy of the transcript reader in the shell
-    assert '"$PY" "$HERE/role_usage.py" closing "$f"' in night and "READY_END" not in night
+    # (said_ready, agents-lib.sh's) and by the Stop hook - no second copy of the transcript reader in the shell
+    asks = '"$HERE/role_usage.py" closing '
+    assert lib.count(asks) == 1 and asks not in night + start and "said_ready " in night and "READY_END" not in night
     assert "role_usage.closing(" in read("finish_hook.py")
 
 
