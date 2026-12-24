@@ -4,21 +4,20 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A47 (2026-12-24): condition 26's readers read at 16b1838b; guard-measure's step 2 was missed (#2471). Conditions
-  33 and 34 (#2488), the builder's in one round.
-- Board #191 (open) asks to fence me, the first role: then the reviewer types /login in my pane.
-- A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
+- A47 (12-24): conditions 33 and 34 (#2488) built, 5c96cdc1, read in the diff; two small things left (#2492).
+- BOARD #191 A: I AM THE FIRST ROLE FENCED. After its landing the reviewer types /login in my pane. At my first start
+  inside: alive.py (32), a commit and a landing, what is refused; the result to the builder.
+- A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
-- I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
-  Board's page.
+- I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, 33; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
 - KEPT in my worktree's .night/architect-keep/, each until what A46's and A47's ends name.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439, #2447, #2471, #2481, #2488 (read at start). A note is read against its message's list before its
-  commit (#2289).
+  #2409, #2439, #2447, #2471, #2481, #2488, #2492 (read at start). A note is read against that list before its commit
+  (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
   10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
   push-key-steps-2026-12-22.md, the operator beside them.

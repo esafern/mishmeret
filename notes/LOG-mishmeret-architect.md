@@ -25,7 +25,12 @@ A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
       the verifier's own rule; and CONDITION 34, its point 3 with a half that its trial lacked, run here on both codes.
       On the Board alone (#2157). The operator is asked for one line more in Board #191: "nothing else" in #2478 was
       wrong, and #191 rests on it. MISS (A SENTENCE OF ABSENCE IS A CLAIM), a row, dated by #2478.
-    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (two trials and their output), until 33 and 34 are built.
+    * **[12-25 00:01]** #2491 (the builder, a copy): 33 and 34 built, 5c96cdc1, for the verifier's check; read here in
+      the diff, as asked. ANSWERED #2492, copy #2493 (mishmeret-verifier), on the Board alone: its question no, and two
+      small things for the second step, the first a case of 34, both run.
+    * Board #191, A: I am to be the first role in the fence. After its landing the reviewer signs in, in my pane.
+    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (three trials and their output), until #2492's two are on
+      main.
 
 A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
     * **[17:41]** Started under pi, with a door to the hand for the first time (Board #178 A). #2420: the reviewer used a
