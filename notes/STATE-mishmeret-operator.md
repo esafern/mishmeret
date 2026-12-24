@@ -4,19 +4,18 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O28, 2026-12-24)
 
-THE CRASH (O28, the log): the builder cut mid-turn on #181 A, started fresh; told where it stood, with #185 A (#2417).
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
-OUR PIN'S MOVE (#186 B) LANDED, 3c6bed0e.
-#181 A with #185 A LANDED, 22518f66, pinned; Girsa told of its bench. Our pin's move to it: #187.
-Norm's note of it and of 902d35f5: not given yet.
+LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32).
+Our pin's move to 70bbac38: #188. Norm's note of these and of 902d35f5: not given yet.
 THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs and #2411's 29; Claude's on #177.
+Piece 2, pi's half on main, off: the architect in `fence.roles`, ASK it once #188's move is in (cleared, #2451): the
+reviewer's `/login` in its pane; `claude agents --json` compared inside and outside once. Claude's half on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each

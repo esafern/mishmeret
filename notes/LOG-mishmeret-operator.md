@@ -51,6 +51,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   22518f66900d784fc8d79c8918ca5027fa85c8b3. Girsa told (#11471 there), its bench first. Our pin's move to it: #187. No
   role in `fence.roles` till the builder says condition 29 is on main. Norm's note waits: the clipboard holds the
   reviewer's own text.
+- #2437, #2446, #2450 the verifier, #2451 the builder: LANDED #182 A, a9afdf09..15a9dd5f (665 passed), and the fence's
+  conditions 29 and 32, 46ad05c0..70bbac38 (671 passed). Pinned 15a9dd5f2ad2484afa98150f6ae06f42861ee7a1 and
+  70bbac388f70fbacf15efc4b99d8724d75d4525f. Girsa told (#11478 there). #187 withdrawn, out of date; our pin's move to
+  70bbac38, all three pieces at once, asked as #188. The builder's word: `fence.roles` may name a role run by pi once
+  our pin holds 70bbac38; asked after the move.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
