@@ -112,7 +112,7 @@ def or_else(empty):
             try:
                 return read(*a, **kw)
             except Exception as e:  # noqa: BLE001 (a file can hold anything)
-                print(f"role_usage: {read.__name__} {a[0]}: {type(e).__name__}: {e}", file=sys.stderr)
+                print(f"role_usage: {read.__name__} {a[0]!r}: {type(e).__name__}: {e}", file=sys.stderr)
                 return empty
         return safe
     return wrap
@@ -492,6 +492,8 @@ def _blank():
 
 
 def _count(t, inp, cw, cw5, cr, out):
+    if not all(0 <= n < 10 ** 12 for n in (inp, cw, cw5, cr, out)):      # Infinity, NaN: the weighing would stop
+        raise ValueError("a number of tokens that no call spends")
     t["calls"] += 1
     t["inp"] += inp
     t["cw"] += cw

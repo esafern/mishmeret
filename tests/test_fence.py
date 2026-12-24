@@ -37,7 +37,7 @@ class Project:
                     **{f"GIT_{a}_{b}": "placeholder@example.org"
                        for a in ("AUTHOR", "COMMITTER") for b in ("NAME", "EMAIL")}}
         for d in (os.path.dirname(self.path), f"{self.main}/.claude/hooks", f"{self.state}/closing/{B}",
-                  f"{self.state}/closing/{V}", f"{self.state}/pi-sessions", f"{self.state}/doors",
+                  f"{self.state}/closing/{V}", f"{self.state}/doors",
                   f"{self.board}/sessions", f"{root}/.claude", f"{root}/.pi/agent", f"{root}/.cache", self.tmp):
             os.makedirs(d, exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:

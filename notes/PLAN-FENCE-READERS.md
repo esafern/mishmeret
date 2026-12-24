@@ -32,9 +32,9 @@ this step with mishmeret-verifier's MEDIUM 1):
 - THE GUARD takes both words, the home's and the file's, and every file, links too: what it does not count, it lets
   through.
 - A FILE THAT CANNOT BE READ STOPS NO READER (condition 34): only a plain file is opened (_plain), since a link, a
-  folder or a pipe stopped or hung the readers; and one that a reader fails on, with no right to read it or a record of another
-  shape, is said on stderr and passed over (or_else), in the reviewer's folder too. A file changed between the look
-  and the read is left open.
+  folder or a pipe stopped or hung the readers; and one that a reader fails on, with no right to read it or a record of
+  another shape, is said on stderr and passed over (or_else), in the reviewer's folder too. A file changed between the
+  look and the read is left open.
 - A PROJECT WITH NO SESSIONS PART (the demo's) has no homes, and its sessions are read as before.
 
 GONE WITH IT: request_waits' unused argument, and MM_PROJECTS, which only transcript_of read.
@@ -46,6 +46,18 @@ asks git.
 FOR THE SECOND STEP, not here: the running sessions (25), the memory index that the start-reading report counts, an old
 session of a role, which its new home does not resume, and another project's homes for the guard's look (#2471, 3).
 The folders that guard-measure's extract.py is given are the operator's, in the first fence's commit (#2475).
+
+## After it: four small repairs, on `builder-fence-small`
+
+The first role is in the fence since 2026-12-25 (Board #191 A), and each of these is met there:
+- one number that no call spends, Infinity, NaN, one of 400 digits or one below zero, in one role's file stopped every
+  role's day in the token report, and the page's week (#2492, #2495): _count refuses it, and that file is passed over;
+- a file's name with a line break in it came out of or_else as two lines, the second like the watch's own (#2492): said
+  by its repr;
+- a fenced start did not make `<state_dir>/pi-sessions/`, which the role cannot make from inside, so in a project where
+  pi never ran the watch did not see it (#2494): made with the role's other folders;
+- REFERENCE.md gave the sign-in one line, and it takes three (#2494).
+Files: role_usage.py, fence.py, their tests, REFERENCE.md, notes/fence/mutations.json and notes/fence-readers/'s.
 
 ## Files
 

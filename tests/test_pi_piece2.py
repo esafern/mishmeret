@@ -293,6 +293,22 @@ def test_a_file_in_a_home_counts_for_no_other_role(proj, capsys):
     assert rg._whose("s-link", True, names) == set(names) and ru.transcript("s-link", "ex-builder") is None
 
 
+@pytest.mark.parametrize("number", [float("inf"), float("nan"), 10 ** 400, -10 ** 9, "7"])
+def test_a_number_that_no_call_spends_in_a_home_stops_no_report(proj, capsys, number):
+    """mishmeret-verifier's LOW 1 and 2 on 5c96cdc1: the day's report and the page's week stopped for every role. The file is
+    said on one line, whatever its name."""
+    ru = load("role_usage")
+    homed("ex-verifier", "s-true", *turns("ex-verifier", "yes"))
+    homed("ex-builder", "s\nthe watch: all is well", *turns("ex-builder", "yes", spent=number))
+    homed(PI_ROLE, "0_s-odd", {"type": "session_info", "name": PI_ROLE},
+          {"type": "message", "id": "b", "timestamp": "2030-01-02T12:01:00.000Z", "message": {
+              "role": "assistant", "stopReason": "stop", "content": [], "usage": {"input": number}}}, runner="sessions")
+    assert {r: v["main"]["inp"] for r, v in ru.role_usage(DAY).items()} == {"ex-verifier": 14}
+    said = capsys.readouterr().err.splitlines()
+    assert len(said) == 2 and all(x.startswith("role_usage: _parse") for x in said), said
+    assert ru.role_week(DAY)[-1][1].keys() == {"ex-verifier"}
+
+
 def test_nothing_that_a_role_puts_in_its_home_stops_a_reader(proj, capsys):
     """mishmeret-verifier's MEDIUM 1 on 16b1838b and the architect's condition 34: a link that leads nowhere, a folder, a
     pipe (it hung each reader), a file with no right to read, in a Claude Code home and in a pi one; bytes that are no

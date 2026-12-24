@@ -738,8 +738,10 @@ figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
 
 ITS HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
 `AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its
-own, so it needs one sign-in: the reviewer types `/login` in the role's own pane, where pi runs inside the fence. Never
-start pi on that folder outside the fence: its login file can hold a command that pi runs, and the role writes that
+own, so it needs one sign-in, the reviewer's, in the role's own pane, where pi runs inside the fence. It takes three
+lines: `/login`; `/model` with the provider and the model, `anthropic/<the model of the role's last session>`, since pi
+took another provider's when it found no login; and the role's opening words, which were refused with that. Never start
+pi on that folder outside the fence: its login file can hold a command that pi runs, and the role writes that
 file. The usage figures, the page, the scripts and the guard read each home's sessions, pi's and Claude Code's, beside
 the reviewer's own folder.
 

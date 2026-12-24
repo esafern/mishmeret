@@ -439,8 +439,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M106 (the fence's Claude half, step 1), 2026-12-24: our readers look in a role's own home, PLAN-FENCE-READERS.md, on
-  `builder-fence-readers`.
+- M107 (four small repairs for the fence), 2026-12-25: PLAN-FENCE-READERS.md, "After it", on `builder-fence-small`.
+- M106 (the fence's Claude half, step 1), 2026-12-24, LANDED fb0e9839..e2464a15 on 12-25: our readers look in a role's
+  own home, PLAN-FENCE-READERS.md; READY TO LAND #2495; told #2500.
     * A SIXTH READER, the role guard's for `--resume`, was in no list: found by grepping every use of the one folder.
     * A LOOK WENT FROM 0.3 TO 16 ms, since the homes' folder is found by asking git; kept for the process, 0.6.
     * FIVE RED IN THE SUITE at 939ca90b, all tests of the scripts' look that my choice of tests had left out: a fixture

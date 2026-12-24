@@ -28,5 +28,7 @@
  ["r27 a role's second session is nobody's", "    return named if home is None or named == role_sessions.address(home, named) else None", "    return named if home is None or named == home else None"],
  ["r28 pi's link, folder or pipe is read", "glob.escape(tree), name, role) if _plain(p)]", "glob.escape(tree), name, role)]"],
  ["r29 a file with no right to read stops the readers", "            except Exception as e:  # noqa: BLE001 (a file can hold anything)", "            except (AttributeError, TypeError, ValueError) as e:"],
- ["r30 a project with no state folder", "    return _homes_at(cfg[\"state_dir\"], config.root()) if \"state_dir\" in cfg else None", "    return _homes_at(cfg[\"state_dir\"], config.root())"]
+ ["r30 a project with no state folder", "    return _homes_at(cfg[\"state_dir\"], config.root()) if \"state_dir\" in cfg else None", "    return _homes_at(cfg[\"state_dir\"], config.root())"],
+ ["r31 any number counted", "    if not all(0 <= n < 10 ** 12 for n in (inp, cw, cw5, cr, out)):", "    if False:"],
+ ["r32 a file's name printed as it stands", "{read.__name__} {a[0]!r}:", "{read.__name__} {a[0]}:"]
 ]

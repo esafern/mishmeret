@@ -27,5 +27,6 @@
 ["f29 the file that ends each shell command closed", "claude-[a-z]*[g-z]", "claude-[a-z]"],
 ["f26 the last of the names in its program open", "|srt-obs)", ")"],
 ["f27 whether a process lives not told", "             \"(allow signal (signal-number 0))\",\n", ""],
-["f28 every signal let through", "(allow signal (signal-number 0))", "(allow signal)"]
+["f28 every signal let through", "(allow signal (signal-number 0))", "(allow signal)"],
+["f30 the folder of its presence not made", "    for folder in (\"fences\", \"pi-sessions\"):", "    for folder in (\"fences\",):"]
 ]

@@ -106,7 +106,8 @@ def start(cfg, role):
     with open(os.path.join(config.main_clone(config.root()), ".git", LOCK), "a", encoding="utf-8"):
         pass                               # made here, since no fence lets a role make it
     os.makedirs(os.path.join(state, "closing", role), exist_ok=True)
-    os.makedirs(os.path.join(state, "fences"), exist_ok=True)
+    for folder in ("fences", "pi-sessions"):        # its presence goes in the second, which it cannot make inside
+        os.makedirs(os.path.join(state, folder), exist_ok=True)
     at = os.path.join(state, "fences", f"{role}.sb")
     with open(at + ".new", "w", encoding="utf-8") as fh:
         fh.write(profile(cfg, role))
