@@ -52,7 +52,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   LOWs due before a project turns it on. Its second point (#2360) is on the Board alone: the architect and Girsa told.
   Its third: an empty session, vbg-trial, left on the live tmux server, the reviewer's to close.
 - #2365 the architect: main's notes say more of #2360 than its number, none of it on GitHub. THE NEXT PUSH HELD till its
-  fix is on main and pinned; the verifier told and asked which of its audit's finds (V461) hold it too.
+  fix is on main and pinned; the verifier told and asked which of its audit's finds (V461) hold it too. #2367: one does,
+  Board #180, the reviewer's.
+- #2369 girsa-operator: its roles told of #2360; Girsa runs 57c9d36. Its Board's first /api/board after the restart took
+  nearly two minutes: to the builder (#2370), no hurry.
+- #2372 the verifier: Board #180 answered A, the builder's right after #2360. The background roles (#6) merged,
+  72b960c3..d9ea29f7, off with no key; the builder's last gate still ran when this was written.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

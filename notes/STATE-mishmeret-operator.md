@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-PUSHED through 777df8b6. THE NEXT IS HELD till #2360's fix is on main and pinned (#2365).
+PUSHED through 777df8b6. THE NEXT IS HELD till the fixes of #2360 and #180 are pinned.
 OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
 .night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.
@@ -27,7 +27,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
-  notes/design/audit-2026-12-20.md; picked (#130 A, #131 A): the builder's order below.
+  notes/design/audit-2026-12-20.md; picked: #130 A, #131 A.
 - #100 A (12-19): a local, uncommitted config file adding to guard.foreign only - the builder's piece (#1486);
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
@@ -49,13 +49,13 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: background roles (#6; mine #2350: the sessions skill, a launchd trial), mutate.py shipped (#176 A),
-  Claude's fence (#177 A), job slots (#123 A), the action journal, rule reach 4.
+- BUILDER'S ORDER: #2360, #180 A, #6's LOWs (#6 on main, off; mine #2350: the sessions skill, a launchd trial),
+  mutate.py shipped (#176 A), Claude's fence (#177 A), job slots (#123 A), the action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; the hand; each code landing since 80d64473 pinned.
+1. First: the start reads; the inbox; the hand; each code landing since d9ea29f7 pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
