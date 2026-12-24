@@ -13,8 +13,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Scripts: my worktree's .night/architect-keep/, kept until
   the Claude roles' fence. Not now (#2157): five builds read back; Girsa's and Norm's writes.
-- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351. A note is read
-  against its message's list before its commit (missed 12-23, #2289).
+- WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363
+  (read them at start). A note is read against its message's list before its commit (#2289).
 - FINISH AT 97% of the 7-day window (#164 A). My own work takes about a third of the time I say (12-23).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE round each role's process is the
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB

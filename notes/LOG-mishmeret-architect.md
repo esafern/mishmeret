@@ -25,6 +25,8 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
       install. Nothing asked; main merged here.
     * **[12:59]** Board #179, A, no note: left to step 7, nothing built. SENT #2359 to the operator: offer step 7 the
       same day as step 6, and try one `gh` read for each project after it.
+    * **[13:25]** #2363 (the operator, a warning, from the verifier's #2361): on the Board alone (#2157). No answer asked.
+      SENT #2365 to the operator: a finding for the next push.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my
