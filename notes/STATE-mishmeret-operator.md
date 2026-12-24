@@ -8,7 +8,7 @@ THE CRASH (O28, the log): the builder cut mid-turn on #181 A. No message to it t
 the watch would start it fresh. Then send it #424's second case.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 777df8b6. #183 asks our move to both fixes (take 902d35f5), then the push.
+PUSHED through 0eba7473 (17:35). #186 asks our pin's move to both fixes (take 902d35f5).
 OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
 .night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.

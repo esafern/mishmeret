@@ -24,6 +24,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   main; Girsa has four such roles. Seen before, 2026-12-14, #424; its fix is
   planned in the tmux servers piece (builder-tmux-servers), after job slots. This is its second case. NOT SENT to the
   builder until it is resumed: a message makes the watch start it fresh, over its work.
+- The reviewer's "push" in this pane (17:35). THE PUSH: 777df8b6..0eba7473, 49 commits, a fast-forward, after a fetch;
+  secret names 0 (1 looked for), key shapes 0; the lane check with the range's messages passes; what is open on main is
+  named by number alone. rc 0, ls-remote 0eba7473. It went before our pin's move, #183's option C, so #183 is withdrawn
+  and the move asked alone.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
