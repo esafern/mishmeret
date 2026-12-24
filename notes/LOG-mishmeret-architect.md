@@ -22,6 +22,8 @@ A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
       reading the list of the running sessions: names.py and alive.py, beside trial.py.
     * So "what I meant" above was too quick: what I meant was too narrow. MISS (WHERE YOU LOOKED, NOT WHERE IT IS), a
       row on the Board, dated by #2409.
+    * **[20:07]** #2442 (the builder, a copy): both taken, 17fc90cb on builder-fence-29, for the verifier's check. Its
+      lines, tests and mutation rows read here against #2439: as asked. Nothing sent.
 
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
