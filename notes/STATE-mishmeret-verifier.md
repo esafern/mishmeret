@@ -19,8 +19,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
 2026-12-24 ALL CHECKED: fence round (V454, b938e8a3), mutate.py time limit (V453) + symlink (V455), M96 (V456,
-   5524981b), the core's wait/held/show line (V457, item 5 done, on main) - all landed, my reviews on main. M97 land.py
-   frozen-copy marked just-read (V458, #2340) READY TO LAND; my review to land. hand #175 answered (#2322). The new core
+   5524981b), the core's wait/held/show line (V457, item 5 done, on main), M97 land.py frozen-copy just-read (V458,
+   #2340) - all READY TO LAND, my reviews on main, branch clear, nothing owed. hand #175 answered (#2322). The new core
    rule "never a loop by hand": my waiters become board.py wait --gone/--main (on main now). M97's last proof: the
    builder's placeholder files at next 03:35. THE DRILL (#2215, #2296, V451) is the only open work, for the daytime
    (01:30-22:45, NOT the small hours): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2
