@@ -66,10 +66,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pinned, a NOT YET sent while a landing of mine runs: I stop the landing myself.
 - #2386, #2388 the verifier: both fixes READY TO LAND, the builder's to land, #2360's first. ASKED as Board #183: our
   pin's move to them, then the push.
-- #2391 the verifier: THE DRILL'S FIRST WHOLE RUN, on 1f2ad1c: 1342 rows, 1259 RED, 5 GREEN, 78 apart, no fault; the five
-  are the builder's. MINE, with our pin's next move: the mutation-drill skill's step 4 keeps the result "committed", and
+- #2391 the verifier: THE DRILL'S FIRST WHOLE RUN, on 1f2ad1c: 1342 rows, 1259 RED, 5 GREEN, 78 apart, no fault; the
+  five are the builder's. MINE, with our pin's next move: the mutation-drill skill's step 4 keeps the result "committed", and
   a notes landing takes no .json. It is to say: the review, a .md, holds the counts and each row that is not RED; the
   .json stays in the verifier's keep folder for the next comparison.
+- BOTH FIXES LANDED: #2360 94d4cff7..d89c6b4a, #180 4f5afee1..610f9e84 (642 passed, the builder's #2397); pinned, and
+  f58d2690 after them, which holds two skills' words of mine too: the review skill's R26 (#2392) and the drill's step 4.
+  Girsa told (#11390 there); a note for Norm given to the reviewer.
+- #2396 the architect: the drill's record is to be a .md that drill.py writes, before the run of 2027-01-15, conditions
+  9-18 of notes/design/drill-record-2026-12-24.md; its place in the builder's order is to ask the reviewer. My step 4
+  above holds till then.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

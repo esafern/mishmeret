@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-PUSHED through 777df8b6. THE NEXT IS HELD till the fixes of #2360 and #180 are pinned.
+PUSHED through 777df8b6. #183 asks our move to f58d2690 (both fixes), then the push.
 OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
 .night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.
@@ -49,13 +49,13 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #2360, #180 A, #6's LOWs (#6 on main, off; mine #2350: the sessions skill, a launchd trial),
-  mutate.py shipped (#176 A), Claude's fence (#177 A), job slots (#123 A), the action journal, rule reach 4.
+- BUILDER'S ORDER: #6's LOWs, #181 A (off; mine #2350: a launchd trial), #182 A, mutate.py shipped (#176 A), the
+  drill's record by 01-15 (#2396; to ask), Claude's fence (#177 A), job slots (#123 A), action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; the hand; each code landing since d9ea29f7 pinned.
+1. First: the start reads; the inbox; the hand; each code landing since 610f9e84 pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
