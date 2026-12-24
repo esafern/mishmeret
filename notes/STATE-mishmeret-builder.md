@@ -15,7 +15,6 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
   (`_shipped`'s LESSONS.md with the core linked).
-- Done: the core's gate (#125 A) ..b443f8a5; the CPU watch ..c9bd423c; M2-2 ..1d97e9e4; #137 A ..3c55d5b3.
 - Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
@@ -32,7 +31,8 @@
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED, and the fence are off: the operator turns them on, the architect first; nothing heavy from me
   then (#2282). Untried: launchd, Linux.
-- M96 LANDED ..5524981b. M97 LANDED ..57c9d360: after 03:35 on 12-25 read its four files (the log). #177: the sign-in.
+- FIRST: Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
+- On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
@@ -47,7 +47,7 @@
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
    :173, role_guard.py:64, land.py:59); #521 land.py's refusal lines; #683 the index after a commit; #547.
-1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244). V122: a killed call's own line.
+1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.
 2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. Audit findings 2, 4, 5 (M31). The secrets piece (#56

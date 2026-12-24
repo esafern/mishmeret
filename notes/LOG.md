@@ -420,6 +420,25 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * LANDED b652354c..389fa5a7 (told #2279, #2280), READY TO LAND #2275. Pinned by the operator (#2282); our sessions'
       move to it is asked, #172; turning it on is a question after that.
 
+- FINISHED 2026-12-24 (finish-and-exit). Nothing in flight, nothing with the verifier, nothing running.
+    * ON #176: A, a small piece from main: guard-measure's mutate.py moved to `mishmeret/skills/`, shipped to every
+      project; the failed tests printed on every row; an optional fifth element of a row, the tests meant to fail (exit
+      1 where others do); a line that pytest runs under the python that started it. The drill, self-check.json, the
+      manifest and the tests follow the path. The operator agrees (#2321); the answer is the word for its folder. Then
+      tell Girsa's girsa-operator the commit; its speed is weighed only with a time measured here. B, after the fence.
+    * ON #177: A, the status from two homes with the one login, and again a day later (PLAN-FENCE.md, THE SECOND HALF);
+      then the plan of the Claude roles' half: 24, 25, 27, 28, the Claude half of 26, item 14, and the start line by
+      file (a typed line holds 1,024 bytes).
+    * NOT VERIFIED: a true login in a home, pi's or Claude's; pi's window in a pane and its close there; the watch under
+      launchd starting that close; a compaction inside the fence; a debugger on the hand; Linux; a wait's full 55
+      minutes; the 03:35 cleaner's date (M97).
+    * LEFT ON THIS MAC: launchd's list of enabled jobs names a placeholder of mine, `org.example.mh-fence-act`; no job
+      of that name exists. `mh-dates-placeholder` in the user's temporary folder, until it is read.
+    * SCRIPTS KEPT in `.night/builder-keep` (untracked): the suite in four parts (suite.sh, shards.py), the fence's
+      tests and mutations, dates_red.sh, land-paused.sh, survivors.py. One with an `S=` line
+      names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
+    * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
+
 - M97 (a landing's frozen copy and macOS's cleaner, #2337), 2026-12-24, LANDED 19b32a16..57c9d360, READY TO LAND #2340:
   PLAN-LAND-DATES.md. A fault met by the operator's landing, mended at once. TO READ after the next 03:35: which of the
   four files are left in `mh-dates-placeholder` of the user's temporary folder; then remove it.
