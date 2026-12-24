@@ -610,37 +610,52 @@ def _patch_id(top, base, head):
     return pid.stdout.split()[0] if pid.returncode == 0 and pid.stdout.strip() else None
 
 
-def verdict_refusal(where, role, because):
+def verdict_refusal(where, role, because, head="HEAD"):
     """A CODE LANDING NEEDS THE VERIFIER'S WORD (notes/PLAN-TEST-AUDIT-CODE.md item 6; mishmeret-architect's conditions
     5 and 7): the Board's READY TO LAND (board.LANDS) from `land.verifier` to ROLE, typed with its head. It matches the
     newest commit C of the branch it can, by `git patch-id --verbatim` of the range from main up to it - the verified
     head itself, or the same change after a clean hand rebase - and every commit after C passes the lane check's
     doc-only test (V162 MEDIUM 2: a state or
-    log commit after the verdict passes; a code fix goes back). The verifier's own code landing takes the reviewer's
-    words instead: no role verifies itself. `land.verdict` false: no check. None, or the refusal."""
+    log commit after the verdict passes; a code fix goes back). THE LAST WORD COUNTS (Board #180 A): of the verifier's
+    words that cover the branch so, whatever sha each names, the newest is READY TO LAND, or nothing lands. The
+    verifier's own code landing takes the reviewer's words instead: no role verifies itself. `land.verdict` false: no
+    check. None, or the refusal."""
     if not LAND_VERDICT:
         return None
     if role == VERIFIER:
         return None if because else (f"{role} verifies the others' code, not its own: land it with the reviewer's "
                                      f"words (--because '<their words>')")
     import board as board_py
-    heads = [m["head"] for _, m in sorted(board_py.messages().items(), reverse=True)
-             if m.get("role") == VERIFIER and m.get("to") == role and m.get("verdict") == board_py.LANDS]
-    base = said(where.top, "merge-base", "HEAD", where.main_branch)
-    commits = said(where.top, "rev-list", f"{base}..HEAD").split()          # newest first
-    ids = {}
+    words = [(n, m["head"], m["verdict"]) for n, m in sorted(board_py.messages().items(), reverse=True)
+             if m.get("role") == VERIFIER and m.get("to") == role and m.get("head")]                # newest first
+    base = said(where.top, "merge-base", head, where.main_branch)
+    commits = said(where.top, "rev-list", f"{base}..{head}").split()        # newest first
+    ids, code, passed = {}, {}, None
     for at, c in enumerate(commits):
-        pid = _patch_id(where.top, base, c)         # the verdict's own head has the same: one rule, no sha shortcut
-        for h in heads:
-            if h not in ids:
-                known = git(where.top, "merge-base", h, where.main_branch)
-                ids[h] = _patch_id(where.top, known.stdout.strip(), h) if known.returncode == 0 else None
-        if pid and pid in ids.values():
-            past = [x[:8] for x in commits[:at] if lane_check(where.top, role, doc_only=True, rng=f"{x}^..{x}")[0]]
-            if not past:
-                return None
-            return (f"{VERIFIER}'s READY TO LAND names {c[:8]}, and {', '.join(past)} after it change(s) more than "
-                    f"documents: send {VERIFIER} the new head for its verdict")
+        ids.setdefault(_patch_id(where.top, base, c), at)
+    for n, h, word in words:
+        known = git(where.top, "merge-base", h, where.main_branch)
+        since = known.stdout.strip()
+        pid = known.returncode == 0 and _patch_id(where.top, since, h)
+        if pid and pid not in ids:                  # documents on top of the code it names, written again since
+            under = said(where.top, "rev-list", "-1", f"{since}..{h}", "--", ".", ":(exclude)*.md")
+            pid = under and _patch_id(where.top, since, under)
+        if not pid or pid not in ids:               # the verdict's own head has the same: one rule, no sha shortcut
+            continue
+        at = ids[pid]
+        for x in commits[:at]:
+            if x not in code:
+                code[x] = lane_check(where.top, role, doc_only=True, rng=f"{x}^..{x}")[0]
+        past = [x[:8] for x in commits[:at] if code[x]]
+        if not past:
+            return None if word == board_py.LANDS else (
+                f"no READY TO LAND stands for this change: {VERIFIER}'s last word on it is {word} (#{n}, on {h[:8]}) - "
+                f"answer #{n}, and send {VERIFIER} the head for its verdict")
+        if word == board_py.LANDS and not passed:
+            passed = (f"{VERIFIER}'s READY TO LAND names {commits[at][:8]}, and {', '.join(past)} after it change(s) "
+                      f"more than documents: send {VERIFIER} the new head for its verdict")
+    if passed:
+        return passed
     return (f"no READY TO LAND from {VERIFIER} names this branch's head or a commit under it: a code landing needs "
             f"it - {VERIFIER} sends it typed: board.py send --role {VERIFIER} --to {role} --text-file F --verdict "
             f"'READY TO LAND' --head $(git rev-parse HEAD)")
@@ -741,6 +756,11 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     head = said(where.top, "rev-parse", "HEAD")
     if kind == "code":
         _gate_beside_main(where, tip, because, copy)
+        # A WORD SENT WHILE THE GATE RAN, most of a landing's time (mishmeret-verifier's MEDIUM 1, #2381). Asked of the
+        # head before the rebase, the one the first read passed: a clean rebase may change the patch-id
+        refusal = verdict_refusal(where, role, because, stamp["before"])
+        if refusal:
+            raise Refused(refusal)
     import board as board_py
     if board_py.my_door():
         _merge_by_the_hand(where, kind, branch, head, plan, because)

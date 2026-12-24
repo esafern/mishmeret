@@ -80,22 +80,26 @@ def _answered(because):
 
 def _verified(lander, role, tip, sha, because):
     """ValueError unless the verifier's READY TO LAND to `role` covers `sha` on `tip`: git remakes the rebase of a head
-    that the verdict names, and what it makes is `sha`'s own tree, or differs from it in documents alone."""
+    that the verdict names, and what it makes is `sha`'s own tree, or differs from it in documents alone. Of the words
+    that cover `sha` so, whatever head each names, the newest counts (Board #180 A)."""
     if role == lander.VERIFIER:
         if not because:
             raise ValueError(f"{role} verifies the others' code, not its own: its landing names the reviewer's answer")
         return
-    last = {m["head"]: m["verdict"] for _, m in sorted(board.messages().items())        # a later word on a head counts
-            if m.get("role") == lander.VERIFIER and m.get("to") == role and m.get("head")}
+    words = [(m["head"], m["verdict"]) for _, m in sorted(board.messages().items(), reverse=True)
+             if m.get("role") == lander.VERIFIER and m.get("to") == role and m.get("head")]
     top = config.main_clone(config.root())
-    for head in [h for h, word in reversed(last.items()) if word == board.LANDS]:
+    for head, word in words:
         base = lander.git(top, "merge-base", head, tip)
         made = base.returncode == 0 and lander.git(top, "merge-tree", "--write-tree", "--merge-base",
                                                    base.stdout.strip(), tip, head)
         if made and made.returncode == 0:       # 1: a conflict, solved by hand in the branch - the verifier's again
             other = lander.said(top, "diff", "--name-only", "--no-renames", made.stdout.split()[0], sha).split("\n")
             if all(f.endswith(".md") for f in other if f):
-                return
+                if word == board.LANDS:
+                    return
+                raise ValueError(f"no READY TO LAND from {lander.VERIFIER} to {role} stands for {sha[:8]}: its last "
+                                 f"word on this change is {word}, on {head[:8]}")
     raise ValueError(f"no READY TO LAND from {lander.VERIFIER} to {role} covers {sha[:8]}: rebased by git on main, no "
                      f"head it names gives this code - send {lander.VERIFIER} this head")
 

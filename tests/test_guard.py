@@ -2741,6 +2741,26 @@ def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_
     git(tree, "rebase", "-q", "main")
     assert head not in git(tree, "rev-list", "main..HEAD").split()
     assert land.verdict_refusal(where, "ex-builder", None) is None
+    # THE LAST WORD COUNTS (Board #180 A): a NOT YET after the READY TO LAND takes it back, on the same head, on the same
+    # change under a new sha, or on a later commit of documents alone; one on a change the branch no longer has does not
+    said = lambda word, sha: board.send("ex-verifier", "ex-builder", "placeholder word", word, sha)
+    rebased, noted = git(tree, "rev-list", "main..HEAD~1").split()[0], git(tree, "rev-parse", "HEAD").strip()
+    for taken in (head, rebased, noted):
+        said("NOT YET", taken)
+        why = land.verdict_refusal(where, "ex-builder", None)
+        assert why and "no READY TO LAND stands" in why and f"is NOT YET (#{max(board.messages())}, on {taken[:8]})" in why
+        with pytest.raises(land.Refused, match="last word on it is NOT YET"):
+            land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+        said("READY TO LAND", head)
+        assert land.verdict_refusal(where, "ex-builder", None) is None, taken
+    said("NOT YET", git(tree, "rev-parse", nit).strip())        # the NIT that was taken out of the branch
+    assert land.verdict_refusal(where, "ex-builder", None) is None
+    said("NOT YET", noted)                       # its document written again since: the word is on the code under it
+    git(tree, "commit", "-q", "--amend", "--allow-empty", "-m", "placeholder: the state again")
+    (tree / "notes.md").write_text("placeholder state, again\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-a", "--amend", "-m", "placeholder: the state again")
+    assert f"is NOT YET (#{max(board.messages())}" in land.verdict_refusal(where, "ex-builder", None)
+    said("READY TO LAND", head)
     # no role verifies itself; the switch off
     assert "verifies the others' code, not its own" in land.verdict_refusal(where, "ex-verifier", None)
     assert land.verdict_refusal(where, "ex-verifier", "placeholder words") is None
@@ -2757,6 +2777,40 @@ def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_
     (main / "placeholder.py").write_text("def kept():\n    return 4\n", encoding="utf-8")
     with pytest.raises(land.Refused, match="a code commit in the main tree has no head for ex-verifier's verdict"):
         land.commit("ex-operator", "code", str(message), ["placeholder.py"], cwd=str(main))
+
+
+def test_a_verdict_taken_back_while_the_gate_runs_stops_the_landing(tmp_path, monkeypatch):
+    """Board #180 A; mishmeret-verifier's MEDIUM 1 (#2381): a NOT YET sent while the landing's gate runs is read before
+    main moves. It is asked of the head as it was before the rebase: main changed a line beside the branch's, so the
+    rebased change has another patch-id, and a landing that no word stops still lands. Placeholder repository, Board."""
+    import board
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "LAND_VERDICT", True)
+    lines = [f"n{i} = {i}\n" for i in range(1, 10)]
+    write = lambda at, n: (at / "n.py").write_text("".join(lines[:n - 1] + [f"n{n} = 0\n"] + lines[n:]), encoding="utf-8")
+    (main / "n.py").write_text("".join(lines), encoding="utf-8")
+    git(main, "add", "n.py")
+    git(main, "commit", "-q", "-m", "placeholder: the lines")
+    git(tree, "rebase", "-q", "main")
+    write(tree, 5)
+    git(tree, "commit", "-q", "-am", "placeholder: the change")
+    head = git(tree, "rev-parse", "HEAD").strip()
+    write(main, 2)
+    git(main, "commit", "-q", "-am", "placeholder: a line beside it")
+    old = git(main, "rev-parse", "main").strip()
+    said = lambda word: board.send("ex-verifier", "ex-builder", "placeholder word", word, head)
+    said("READY TO LAND")
+    quiet = land.run_gate
+    monkeypatch.setattr(land, "run_gate", lambda *a: said("NOT YET") and quiet(*a))
+    with pytest.raises(land.Refused, match="last word on it is NOT YET"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert calls["gate"] and calls["board"][-1] == "release" and git(main, "rev-parse", "main").strip() == old
+    git(tree, "reset", "-q", "--hard", head)
+    said("READY TO LAND")
+    monkeypatch.setattr(land, "run_gate", quiet)
+    landed = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    top = lambda sha: land._patch_id(str(tree), f"{sha}^", sha)
+    assert git(main, "rev-parse", "main").strip() == landed != head and top(landed) != top(head)
 
 
 def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypatch):

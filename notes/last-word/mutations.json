@@ -1,0 +1,12 @@
+[
+ ["w1 land.py: a NOT YET that covers the branch passed over", "            return None if word == board_py.LANDS else (", "            if word != board_py.LANDS:\n                continue\n            return None if word == board_py.LANDS else ("],
+ ["w2 land.py: the oldest word counts", "for n, m in sorted(board_py.messages().items(), reverse=True)\n             if m.get(\"role\") == VERIFIER", "for n, m in sorted(board_py.messages().items())\n             if m.get(\"role\") == VERIFIER"],
+ ["w3 land.py: a word on the newest commit alone", "        ids.setdefault(_patch_id(where.top, base, c), at)", "        ids.setdefault(_patch_id(where.top, base, c) if at == 0 else at, at)"],
+ ["w4 land.py: a word on a change the branch does not have", "        if not pid or pid not in ids:", "        if word != board_py.LANDS:\n            return \"no READY TO LAND stands\"\n        if not pid or pid not in ids:"],
+ ["w8 land.py: a word sent while the gate ran not read", "        refusal = verdict_refusal(where, role, because, stamp[\"before\"])\n", "        refusal = None\n"],
+ ["w9 land.py: asked of the head after the rebase", "because, stamp[\"before\"])\n", "because)\n"],
+ ["w10 land.py: a word on a document written again since", "        if pid and pid not in ids:  ", "        if False:  "],
+ ["w5 hand.py: a NOT YET that covers the sha passed over", "                raise ValueError(f\"no READY TO LAND from {lander.VERIFIER} to {role} stands", "                continue\n                raise ValueError(f\"no READY TO LAND from {lander.VERIFIER} to {role} stands", "mishmeret/hand.py"],
+ ["w6 hand.py: the oldest word counts", "sorted(board.messages().items(), reverse=True)\n             if m.get(\"role\") == lander.VERIFIER", "sorted(board.messages().items())\n             if m.get(\"role\") == lander.VERIFIER", "mishmeret/hand.py"],
+ ["w7 hand.py: a word on other code counts", "            if all(f.endswith(\".md\") for f in other if f):", "            if word != board.LANDS or all(f.endswith(\".md\") for f in other if f):", "mishmeret/hand.py"]
+]

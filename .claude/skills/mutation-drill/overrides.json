@@ -209,7 +209,25 @@
    "new": "return config.transcripts(config.root()) if True"
   }
  },
+ "notes/hand/mutations.json": {
+  "l7 a verdict taken back": {
+   "old": "                if word == board.LANDS:\n                    return\n",
+   "new": "                return\n"
+  }
+ },
  "notes/test-audit/mutations.json": {
+  "c1 item 6: the patch-id never matches": {
+   "old": "        if not pid or pid not in ids:",
+   "new": "        if True:"
+  },
+  "c2 item 6: a code commit after the verdict passes": {
+   "old": "        past = [x[:8] for x in commits[:at] if code[x]]\n",
+   "new": "        past = []\n"
+  },
+  "c6 item 6: any verdict word lands": {
+   "old": "            return None if word == board_py.LANDS else (",
+   "new": "            return None if word else ("
+  },
   "a12 item 4: the leader alone killed": {
    "old": "out.write(_kill_group(proc).encode())",
    "new": "proc.kill()"

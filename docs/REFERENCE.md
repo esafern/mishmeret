@@ -123,7 +123,7 @@ has the Board or the sessions part.
 | `lane_check` | The project's lane check: a script run with ROLE, `--doc-only`, `--range`, `--because` and `--plan`, read by its exit status |
 | `gate_sets`, `gate_env`, `hand_run` | The gate's test sets, each set's environment, and the test files no gate runs, each with why |
 | `gate_timeout` (optional) | Seconds before a gate's or `--tests`' pytest is killed with its process group (exit 124); 1,800 when absent |
-| `verdict` (optional) | A code landing needs the verifier's READY TO LAND typed on the Board (`board.py send --verdict --head`) for the branch's head, or a commit under it with only documents after it; the verifier's own code landing and a main-tree code commit take the reviewer's words. On when absent; `false` turns it off |
+| `verdict` (optional) | A code landing needs the verifier's READY TO LAND typed on the Board (`board.py send --verdict --head`) for the branch's head, or a commit under it with only documents after it. The verifier's newest word on the change counts, whatever sha it names: a NOT YET after it takes it back. The verifier's own code landing and a main-tree code commit take the reviewer's words. On when absent; `false` turns it off |
 | `ledger` (optional) | The live rulings file |
 | `server` (optional) | What a review server loads |
 
@@ -684,7 +684,8 @@ the door of its own project's record. It takes a closed list of requests, never 
 - a landing's last step. land.py runs the rebase, the gate and the hold in the role's session as before; the hand
   then asks again, with main's own code, lanes and record: the branch is at the sha and holds main's tip; a code
   landing of the `land.planned` role names a plan with its case; the lane check passes; the verifier's READY TO LAND
-  covers the code, git itself remaking the rebase of the head it names, and only documents may differ. `--because`
+  covers the code, git itself remaking the rebase of the head it names, and only documents may differ; the newest word
+  that covers it counts, so a later NOT YET takes it back. `--because`
   must begin with an item and its answer, `Board #N X`, that the reviewer gave on the page: an answer that a role
   relayed does not count, and it stands for no verdict but the verifier's own landing's. Then it moves main, and pins
   the head of a code landing where the project keeps pins. It runs no test and no code of the branch, and makes no

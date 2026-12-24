@@ -1288,5 +1288,14 @@
    "mishmeret/land.py": ["tests/test_guard.py", "-k", "frozen_copys"]
   },
   "how": "recorded: notes/PLAN-LAND-DATES.md's run (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/last-word/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "typed_ready_to_land or taken_back"],
+   "mishmeret/hand.py": ["tests/test_hand.py", "-k", "taken_back or landing_refuses"]
+  },
+  "how": "recorded: notes/PLAN-180.md's run (-- its selection -q -x)"
  }
 ]

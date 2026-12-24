@@ -55,6 +55,7 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 - A landing goes to the config's `land.verifier` first; its findings are fixed in one round. A code landing needs
   its READY TO LAND typed on the Board (`board.py send --verdict "READY TO LAND" --head <full sha>`), naming the
   branch's head or a commit under it with only documents after it; a code change after the verdict goes back to it.
+  Its newest word on the change counts, whatever sha it names: a NOT YET takes the READY TO LAND back.
   Its own code landing, and a code commit in the main tree, take the reviewer's words (`--because`) instead.
   `land.verdict: false` turns the check off.
 - A landing is a moment of the role's corner (`board.py status`): land.py shows the corner when it was set before the

@@ -365,6 +365,26 @@ def test_each_question_of_a_landing_refuses_alone(repo):
     assert "row" in repo.land() and repo.main() == head
 
 
+def test_a_verdict_taken_back_under_another_sha_does_not_land(repo):
+    """Board #180 A: of the verifier's words on one change the newest counts, whatever sha each names - the same change
+    committed again, or a document after it; a NOT YET on other code does not count."""
+    repo.commit("notes/PLAN.md", "# A plan\n\n## The case\n")
+    first = repo.commit("lib/a.py", "one = 1\n" * 8 + "two = 2\n")
+    repo.verdict(first)
+    repo.git("commit", "-q", "--amend", "-m", "placeholder: the same change, a new sha")
+    again = repo.git("rev-parse", "HEAD")
+    noted, old = repo.commit("notes/LOG.md", "a note\n"), repo.main()
+    assert first != again
+    for taken in (again, noted):
+        repo.verdict(taken, "NOT YET")
+        assert f"is NOT YET, on {taken[:8]}" in repo.land()["no"] and repo.main() == old
+        repo.verdict(first)
+    other = repo.commit("lib/a.py", "one = 1\n" * 8 + "two = 3\n")
+    repo.verdict(other, "NOT YET")
+    repo.git("reset", "-q", "--hard", noted)
+    assert "row" in repo.land() and repo.main() == noted
+
+
 def test_the_reviewers_word_is_an_answer_on_the_page(repo):
     """Item 4e: `because` names an answered item and its answer. One not answered, answered otherwise, or relayed by a
     role is refused; so is a commit outside the lane that does not carry the words. It stands for no verdict."""
