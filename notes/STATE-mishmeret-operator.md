@@ -2,14 +2,14 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O26 finished, 2026-12-24)
+## Now (O27, 2026-12-24)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
 THE PUSH through 777df8b6 done (O27); the next: not asked.
-OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and on A in the same commit
-`"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
+OUR MOVE to 57c9d36 with the hand (#178 A): a2c83ba on operator-own-pin-57c9d36, with the verifier (#2345); its landing
+after low resource mode. Then the reviewer's `--install-hand`.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 Till our pin holds 57c9d36, a landing's last gate across 03:35 can go red (#2337, macOS's cleaner): gate main again.
 #168 A: #56, #100 and #126's second half planned after the fence.
@@ -19,10 +19,10 @@ Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #178 A the builder a
 Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Claude's waits on the builder's #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
+Step 7 stops Norm's `gh release create` (O27): to the architect, after the hand's start.
 Waits the reviewer: the USB key; an API key to change (#2040, told);
 `claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O27); demo.py's
 leftover server, to the builder (O27)? the roles' start (O26, told how).
-Norm's own move to b9f9389 is committed there, not landed (ef88ef3).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 

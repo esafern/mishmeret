@@ -16,6 +16,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   blocks, and demo.py handles no signal, so a kill or a closed terminal skips both. That the folder is still there
   fits (or `--keep` with a kill). A fix is small, SIGTERM and SIGHUP turned into an exit; the builder's,
   asked in my pane.
+- Board #178 answered A (10:48). OUR PIN MOVE to 57c9d36, main's newest code as its title asks (its body was written on
+  c77cc5e), with `fence.hand` for the architect and my brief's lines on the hand: a2c83ba on
+  operator-own-pin-57c9d36; --tools, --pin-core, cpu_watch --check and hand.py --check rc 0; 66 tests. To the verifier
+  (#2345). LOW RESOURCE MODE on at 10:48: the gate waits.
+- #2344 the verifier: the drill goes on, 251 rows left, between the mode, the holds and the slots.
+- NORM'S NOTE, by the reviewer in my pane (11:03): it runs b9f9389 (read: its main, 24e0b50); and `gh release create`,
+  step 3 of its docs/RELEASING.md, stops with the read-only login of the push key's step 7. True by the page: its token
+  reads Girsa's repository alone. The page's "all of them reads", of the operator's `gh` calls, missed it. A token that
+  may write a release may push too, so the likely way is GitHub's own release page after the tag's push: the
+  architect's to settle, before the reviewer takes step 7.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 
