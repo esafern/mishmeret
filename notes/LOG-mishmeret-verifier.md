@@ -7,7 +7,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V483.** 2026-12-25 - #2503, four small repairs for the fence, at 6a64d66f (for our pin's move, Board #192 A): READY
   TO LAND (typed #2504, the operator's copy after it), no finding. fence-readers-2026-12-24.md, its third part. It takes
   V481's and V482's LOWs. A first fenced start where pi never ran, tried: the watch sees the role. 683 passed, 33
-  mutations RED. Owed: its landing by patch-id; the pin's move, on a REQUEST. Probes: sm/.
+  mutations RED. LANDED as c61cc90d, by patch-id: the first code landing here on #182's copy, the branch's tests in the
+  landing's own folder, 683 passed, read in the builder's record. Owed: the pin's move, on a REQUEST. Probes: sm/.
+  THE ARCHITECT IN THE FENCE, seen live from outside at 01:16, signed in by the reviewer: its process sandboxed, its
+  start line the one tried, claude-opus-5-6 answering, its corner set through the hand, hand.err empty (V481 closed).
 
 - **V482.** 2026-12-25 - #2490, the readers' round with the architect's conditions 33 and 34, at 5c96cdc1: READY TO LAND
   (typed #2495, the operator's copy after it). fence-readers-2026-12-24.md, its second part. V480's MEDIUM 1 and LOW 1
