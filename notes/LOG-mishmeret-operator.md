@@ -99,7 +99,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2500 the builder: our readers in a role's own home, conditions 33 and 34, LANDED fb0e9839..e2464a15 (678 passed);
   pinned e2464a1538e69ec746426ff2f3d9c827766d0f9b; Girsa told (#11627 there), its live code uses nothing that went.
 - ASKED, #192: our pin's move to it, which closes #2482's gap for the watch: A with the builder's next small piece
-  (recommended), B now, C not yet. Answered A (01:04); the builder told, to keep that piece small.
+  (recommended), B now, C not yet. Answered A (01:04); the builder told, to keep that piece small. It is 6a64d66f, with
+  the verifier (#2503).
+- THE ARCHITECT IN THE FENCE: started by the reviewer at 01:07, signed in at 01:14 by the three lines. From outside at
+  01:15: its process sandboxed (sandbox_check by pid), its login and session file in its home, claude-opus-5-6, its
+  first write through the hand, `board.py due` rc 0. Asked of it: `claude agents --json` inside (outside: 12 names),
+  one write outside its fence, what was refused. My own probe of the open paths was wrong and thrown away.
+- "Broken pipe", three lines at that start: agents.sh:268 leaves term_list's output unread; harmless, for the builder.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
