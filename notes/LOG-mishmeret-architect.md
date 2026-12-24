@@ -33,8 +33,19 @@ A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
       session has none and goes on; my next start is inside, and does nothing until the reviewer has signed in (#2494).
       Guard-measure's line on the homes is on main with it, read there. Outside a fence `claude agents --json` lists the
       builder, the verifier and the operator among 12, to compare from inside. The state says how to work in there.
-    * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (three trials and their output), until #2492's two are on
-      main.
+    * **[01:03]** THE FINISH (/finish-and-exit). The reviewer's requests this session: the brief's start, and this
+      finish; no correction. Inbox 0; no open item of mine; my messages are all marked done; no role's corner waits on
+      me. 33 and 34 are on main (e2464a15; READY TO LAND #2495). There the verifier shows that my cure for the first of
+      #2492's two misses a case, and gives a better one; both are in the small piece that the builder's corner names.
+    * Board #192 (open) is the operator's: when our pin moves to e2464a15's code. Port 22 still answers (`nc -z`), so
+      Remote Login (#140 A) is still on. The 7-day window at 4% on the Board's meter.
+    * NOT VERIFIED: a true session of mine inside the fence, and the sign-in there; whether the fence lets a role take
+      away its own file's right to be read (34, inferred); the guard's look into another project's homes (read, not
+      run); Girsa's and Norm's own scripts.
+    * No background wait, run or server; nothing of mine left in /tmp. DELETED, of 12-24, named disposable by A46: 18
+      drafts of messages and commits, case.py, names.py and a __pycache__. KEPT in .night/architect-keep/: 12-23's three
+      folders, and fence-three-ways (trial.py, for 30's act; alive.py), until the Claude roles' fence; push-key-gh until
+      step 7 is done; drill-cost until 14-18 are built; fence-readers until #2495's LOWs are on main.
 
 A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
     * **[17:41]** Started under pi, with a door to the hand for the first time (Board #178 A). #2420: the reviewer used a

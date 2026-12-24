@@ -113,6 +113,9 @@ nothing says so (run on placeholders). Its cure is a line in the skill, before t
     Before the first Claude Code role is fenced. A fenced pi role cannot write a `projects` folder in its home
     (fence.py's HOMES, read).
 
-34. On the Board alone (#2488) until it is on main.
+34. A FILE IN A HOME THAT CANNOT BE READ STOPS NO READER. It is passed over when it is no plain file (lstat, before any
+    open, since a pipe hangs) and when it is plain and does not open.
+
+Both on main, e2464a15; what is left of them is #2495's, for the second step.
 
 Run on 16b1838b with placeholder homes; the cases are on the Board (#2471). The reviewer's folder stays first.
