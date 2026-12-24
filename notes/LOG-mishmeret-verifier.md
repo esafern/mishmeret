@@ -17,7 +17,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   NOTE: the gate's pytest_record plugin records the same fact, tried. 673 passed, 60 stored mutations of 60 RED; tried
   in a scratch clone of the first project. Probes: ms/. #2461: both LOWs taken at 934397f8, READY TO LAND (typed #2462),
   no finding; the fix I had sent for LOW 2 dropped a true failure line too, which the builder's row showed (my miss,
-  R37, on the Board).
+  R37, on the Board). LANDED 2fa55435..3b3092b7: its four commits are those checked, by patch-id.
 
 - **V477.** 2026-12-24 - #2452, finished sessions' facts kept on disk, its plan and build in one at 6fb0fa54, with #182
   A's LOW 1: READY TO LAND (typed #2453, the operator's copy #2454), no finding. kept-facts-2026-12-24.md. Live servers

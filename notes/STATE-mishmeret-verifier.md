@@ -18,7 +18,7 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-#176 A, mutate.py shipped (V478): READY TO LAND at 934397f8; next its landing, by patch-id.
+#176 A, mutate.py shipped (V478): landed as checked, 3b3092b7; nothing owed. Its new path: mishmeret-mutations.
 OUR OWN PIN'S MOVE to 6df3db92 (V479, #188 A): READY TO LAND at a8ff2bc6. After its landing: the hand's restart
    (hand.out, hand.err), #181's rule asked through the live hook, and the first code landing by #182's copy.
    Open of #181: #2427's NOTE 1, #2430's NOTE.
