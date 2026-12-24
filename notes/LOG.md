@@ -439,7 +439,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M99 (#2360), 2026-12-24, `builder-2360`: PLAN-2360.md.
+- M99 (#2360), 2026-12-24, `builder-2360`: PLAN-2360.md; NOT YET #2377, READY TO LAND #2385.
+    * AN OLDER ROW HIDDEN BY A NEW RULE: an older test's refused cases named a folder that is not there, so the new rule
+      refused them first and their own stored row went GREEN. Seen by running that part's older rows again.
+    * The audit of November's findings 4 and 5: closed by rules on main; 2 is #182 A (#2373 answered).
     * A MISS, filed: my state said in words what #2360 is while it was open on main (d9ea29f7); the push is held for it.
 
 - M98 (roles in Claude Code's background sessions, Board #6), 2026-12-24, LANDED 72b960c3..d9ea29f7 (told #2374), READY TO

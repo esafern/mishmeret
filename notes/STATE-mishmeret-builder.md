@@ -26,11 +26,11 @@
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT). Next its Claude roles' half; #176
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
-- FIRST: #2360 (M99), `builder-2360`, PLAN-2360.md: built, with the verifier. Then #180 (#2371), its own branch. What is
-  open on main is named here by its number alone (#2157); the push waits for both.
-- M98, roles in the background (Board #6), LANDED ..d9ea29f7, PLAN-BACKGROUND.md. Next: its six LOWs (the plan's list)
-  and #181 A, the guard's; then launchd's own job tried. No project has the key before.
-- #2370 a cold first /api/board, by both pins. #2373 the first project's audit findings 2, 4, 5.
+- THE ORDER: 1 #2360 (M99, `builder-2360`; #2385 READY TO LAND; what is left: on the Board). 2 #180 (`builder-180`,
+  #2384). The push waits for both; what is open on main is named by its number alone (#2157).
+- 3 M98's next round (`builder-background-2`, its six LOWs built; to do: the suite, launchd's own job tried, the
+  verifier), then #181 A in the guard. No project has the key before. 4 #182 A: the gate before the merge on a frozen
+  copy. 5 #2370: a cold first /api/board, by both pins.
 - Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
@@ -39,7 +39,7 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. The fence (M86). At role_guard.py's next touch: [time-ahead] names the "Now:" line too (#2273). After the fence,
+0. The fence (M86). After it,
    planned again: #56 A, #100 A, #126 A 2.
    Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
@@ -51,8 +51,8 @@
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.
 2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
-- To-do, turn not set: #107 + #111 + #123 starter briefs. Audit findings 2, 4, 5 (M31). The secrets piece (#56
-  A; #383). #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
+- To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
+  #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
 
 ## Waiting on the reviewer's own word
 
