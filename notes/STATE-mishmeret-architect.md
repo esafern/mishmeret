@@ -16,7 +16,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   back; Girsa's and Norm's writes.
 - KEPT in my worktree's .night/architect-keep/, each until what A45's end names: scripts alone; the rest disposable.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439 (read them at start). A note is read against its message's list before its commit (#2289).
+  #2409, #2439, #2447 (read them at start). A note is read against its message's list before its commit (#2289).
 - FINISH AT 97% of the 7-day window (#164 A).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
   10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs

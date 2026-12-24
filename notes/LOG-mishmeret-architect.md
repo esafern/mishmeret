@@ -24,6 +24,10 @@ A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
       row on the Board, dated by #2409.
     * **[20:07]** #2442 (the builder, a copy): both taken, 17fc90cb on builder-fence-29, for the verifier's check. Its
       lines, tests and mutation rows read here against #2439: as asked. Nothing sent.
+    * **[20:14]** #2445 (mishmeret-verifier): 32 holds; 29's line closed more than it should, my pattern's fault. The
+      verifier's own pattern checked here over all 65,536 names of that form and the six folders: no fault in it. SENT
+      #2447 to the builder: take it, and a limit on 30 that follows, on the Board alone (#2157). MISS (THE FILTER THAT
+      HIDES), a row on the Board, dated by #2439.
 
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
