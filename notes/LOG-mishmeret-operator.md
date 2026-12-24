@@ -76,6 +76,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   1eba8a55ab1b887baff1c303addaf2b38419fa78; the branch deleted. The hand gave way at 23:08:10, the hooks' text as it
   was, the Board served at 23:08:12; /api/board 0.33 s. The three roles told (#2468-#2470).
 - ASKED, #189: the architect in `fence.roles`, with our pin's move to 3b3092b7 in the same landing.
+- #2473 the architect: a line due in guard-measure's SKILL.md before the first role is fenced: mine, taken into #189's
+  commit; and its condition 33, best before the first, due before the second. Answered #2474, #2475: 33 does not hold
+  the first unless it says so; the builder asked when 33 comes.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
