@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V466.** 2026-12-24 - THE MUTATION DRILL's first whole run, on 1f2ad1c6d: 1342 rows, 1259 RED, 5 GREEN, 78 apart.
+  mutation-drill-2026-12-24.md; the result in keep, drill-1f2ad1c/ (a notes landing takes no .json: NOTE 1). The five
+  GREEN again alone, and each line broken over 43 forms: no refusal lost, so LOW 1, the builder's per row. 61 of the 78
+  run again on 94d4cff7. Probes: drill-greens/ in keep.
+
+- **V465.** 2026-12-24 - #2360's fix: NOT YET at 9c107824 (#2375, typed #2377), READY TO LAND at 1de75f93 (#2383, typed
+  #2385). #180's: NOT YET at 8b62b363 (#2376, typed #2381), READY TO LAND at b3761aa5 (#2384, typed #2387). One MEDIUM
+  each, closed. Their reviews and ESCAPES rows are written once both are on main (#2157). A miss of mine (R19): a
+  probe emptied its own scratch folder; nothing else was in it. Probes: g2360/, g2360b/, v180/.
+
 - **V464.** 2026-12-24 - #2366, the operator: the next push is held for what my notes say of an open item. Answered in
   #2367, the audit's findings read one by one; its first is Board #180, asked of the reviewer. A miss of mine, on the
   Board. The builder told (#2368). #2364: the builder takes #2360 next, then the LOWs of V462.

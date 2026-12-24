@@ -17,14 +17,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
-THE DRILL (#2215, #2296, V451), daytime (01:30-22:45): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch>
-   --minutes 480 --wait, 2 workers; then `again` (its GREEN rows), `report`; the result to the builder and the operator,
-   against the last drill's. A STOP file in drill-1f2ad1c/ holds it. a12-gaps' a2 GREEN so far.
+THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
+   compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer's --install-hand, on the operator's
    word: the hand's first start, the architect's first door.
 THE BACKGROUND BUILD (V462): READY TO LAND at 98bab482; its LOWs' round comes back once. Owed before a project's key:
    launchd's own job, the reviewer's answer on the guard and claude stop, rm, attach.
-#2360 and #180: each checked once, then an ESCAPES row; no word of either in a note till then (#2157). The reviewer's:
+#2360 and #180: READY TO LAND at 1de75f93 and b3761aa5 (V465). Owed once both are on main: a review and an ESCAPES row
+   each; R26's words (#2375) asked of the reviewer. No word of either in a note till then (#2157). The reviewer's:
    closing vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
