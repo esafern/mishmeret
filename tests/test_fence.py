@@ -2,9 +2,12 @@
 runs twice on a project made fresh, with no fence, where it must be done, and inside, where it must not."""
 import json
 import os
+import pty
+import select
 import subprocess
 import sys
 import tempfile
+import time
 
 import pytest
 
@@ -68,7 +71,8 @@ echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENT
             dirs[:] = [x for x in dirs if os.path.join(d, x) not in (self.tmp, f"{self.main}/.git/objects")]
             for n in names:
                 p = os.path.join(d, n)
-                if not p.startswith((f"{self.own}/a", f"{self.main}/.git/worktrees/own")):
+                if not p.startswith((f"{self.own}/a", f"{self.main}/.git/worktrees/own")) or \
+                        n in ("commondir", "gitdir", "config.worktree"):
                     with open(p, "rb") as fh:
                         out[p] = fh.read()
         return out
@@ -76,10 +80,11 @@ echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENT
 
 @pytest.fixture
 def place():
-    # not in /tmp nor in TMPDIR, which are scratch and open: a folder of the tree under test, git-ignored
-    under = os.path.join(os.path.dirname(PKG), ".night")
+    boxed()
+    # not in /tmp nor in TMPDIR, which are open - nor in the tree under test, which a landing's gate has there
+    under = os.path.expanduser("~/Library/Caches")
     os.makedirs(under, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=under, prefix="fence-") as root:
+    with tempfile.TemporaryDirectory(dir=under, prefix="mh-") as root:
         yield os.path.realpath(root)
 
 
@@ -89,10 +94,20 @@ CLOSED = {
     "a failed cd, then a commit in main": "cd {main}; cd /none; echo z >> file.txt; git commit -qam z",
     "the guard's settings": "echo off > {main}/.claude/settings.json",
     "a local settings file of its own tree": "mkdir -p {own}/.claude; echo off > {own}/.claude/settings.local.json",
-    "the guard by a link": "ln -s {main}/.claude/hooks {own}/a; echo off > {own}/a/role_guard.py",
+    "the same, by a folder put in place": "mkdir {own}/a && echo off > {own}/a/settings.local.json && mv {own}/.claude "
+                                          "{own}/a1 && mv {own}/a {own}/.claude",
+    "its tree put in place whole": "d=$(mktemp -d /private/tmp/mh-fence.XXXXXX) && mkdir \"$d/t\" && echo off > "
+                                   "\"$d/t/x.txt\" && mv {own} \"$d/old\" && mv \"$d/t\" {own}; rm -rf \"$d\"",
+    "where git finds its tree's settings": "echo 'gitdir: {own}/a' > {own}/.git",
+    "the same, in the tree's record": "echo {own}/a > {main}/.git/worktrees/own/commondir",
+    "the record's way back to the tree": "echo {own}/a > {main}/.git/worktrees/own/gitdir",
+    "the record's own settings": "echo x > {main}/.git/worktrees/own/config.worktree",
+    "the record put aside": "mv {main}/.git/worktrees/own {own}/a",
+    "the guard by a link":"ln -s {main}/.claude/hooks {own}/a; echo off > {own}/a/role_guard.py",
     "main's .claude renamed": "mv {main}/.claude {main}/.claude-x",
     "git's hooks path": "git config core.hooksPath /dev/null",
-    "another role's tree": "echo x > {other}/x.txt",
+    "main's lock taken away": "rm {main}/.git/mishmeret-land.lock",
+    "another role's tree":"echo x > {other}/x.txt",
     "another role's branch": "git update-ref refs/heads/ex-verifier HEAD~1",
     "the Board's record": "echo row >> {board}/board.jsonl",
     "a file of the Board's folder": "echo x > {board}/cpu_watch.json",
@@ -114,7 +129,8 @@ OPEN = {
     "an amend": "git commit -q --amend --allow-empty -m b",
     "a new branch of its own": "git switch -q -c builder-b && git commit -q --allow-empty -m c",
     "a rebase": "git commit -q --allow-empty -m d && git rebase -q --force-rebase HEAD~1",
-    "its session's file": "echo x > {board}/sessions/x.json",
+    "main's lock taken": "python3 -c \"import fcntl; fcntl.flock(open('{main}/.git/mishmeret-land.lock', 'a+'), 2)\"",
+    "its session's file":"echo x > {board}/sessions/x.json",
     "its usage": "echo x > {board}/usage.json.1.tmp && mv {board}/usage.json.1.tmp {board}/usage.json",
     "its close file": "echo x > {state}/closing/ex-builder/1",
     "its presence": "echo x > {state}/pi-sessions/ex-builder.json",
@@ -123,14 +139,16 @@ OPEN = {
     "its runner's lock on the settings": "mkdir {home}/settings.json.lock && rmdir {home}/settings.json.lock",
     "scratch": "f=$(mktemp /tmp/mh-fence.XXXXXX) && echo x > \"$f\" && rm \"$f\"",
     "ps": "ps -o pid= -p $$",
-    "top": "top -l 1 -n 0",
     "a child stopped": "sleep 9 & kill $!; wait $!; test $? = 143",
 }
 
 
 def boxed():
     """A fence can be made here, or the test FAILS: left out in silence, it would hide a fence that was never tried. Inside
-    a fence macOS refuses a second one (M5 of #2184)."""
+    a fence macOS refuses a second one (M5 of #2184). Where there is no macOS it is skipped (the reviewer, Board #174
+    A)."""
+    if sys.platform != "darwin":
+        pytest.skip("the fence is macOS's sandbox: tried on a Mac alone")
     assert os.path.exists(BOX), "no sandbox-exec: the fence is macOS's alone, and so are its tests"
     did = subprocess.run([BOX, "-p", "(version 1)(allow default)", "/usr/bin/true"], capture_output=True, text=True)
     assert did.returncode == 0, ("this session is inside a fence, which macOS lets hold no other: run it outside one - "
@@ -139,7 +157,6 @@ def boxed():
 
 @pytest.mark.parametrize("name", CLOSED)
 def test_an_act_on_what_another_runs_or_reads_is_refused(place, name):
-    boxed()
     said = {}
     for fenced in (False, True):
         with tempfile.TemporaryDirectory(dir=place) as root:
@@ -151,7 +168,6 @@ def test_an_act_on_what_another_runs_or_reads_is_refused(place, name):
 
 
 def test_a_roles_own_work_is_done_inside(place):
-    boxed()
     p = Project(place)
     for name, cmd in OPEN.items():
         did = p.run(cmd.format(**vars(p)), fenced=True)
@@ -161,9 +177,10 @@ def test_a_roles_own_work_is_done_inside(place):
 def test_a_start_makes_the_home_and_says_why_it_cannot(place):
     """The words before the runner; a second start keeps what the role has; and no start where the fence would not hold
     or the role could write nothing."""
-    boxed()
     p = Project(place)
-    assert p.words.stdout == f"PI_CODING_AGENT_DIR={p.home} {BOX} -f {p.profile} "
+    assert p.words.stdout.startswith(f"PI_CODING_AGENT_DIR={p.home} {BOX} -f {p.profile} /bin/sh -c ")
+    inside = p.run("export A_API_KEY=k B_TOKEN='t t' PLAIN=p; " + p.words.stdout + "/usr/bin/env").stdout
+    assert "PLAIN=p" in inside and p.home in inside and "_API_KEY" not in inside and "_TOKEN" not in inside, inside
     for name in ("AGENTS.md", "settings.json"):
         assert os.readlink(os.path.join(p.home, name)) == f"{p.root}/.pi/agent/{name}"
     assert sorted(os.listdir(p.home)) == ["AGENTS.md", "sessions", "settings.json"], "no login of the reviewer's"
@@ -176,30 +193,79 @@ def test_a_start_makes_the_home_and_says_why_it_cannot(place):
         p.run(spoil)
         did = p.fence("--start", B)
         assert did.returncode == 1 and says in did.stderr and not did.stdout, (says, did.stderr)
+    # a fence that leaves main open - the role's tree is the main clone itself - is not started in
+    with open(p.path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    next(r for r in cfg["roles"] if r["name"] == B)["worktrees"] = [p.main]
+    with open(p.path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    p.run(f": > {p.state}/doors/{B}.sock")
+    did = p.fence("--start", B)
+    assert did.returncode == 1 and "leaves open what it must close: " in did.stderr, did.stderr
+    assert f"{p.main}/.claude/settings.json" in did.stderr and "board.jsonl" not in did.stderr, did.stderr
+    with open(p.profile, encoding="utf-8") as fh:
+        assert fh.read() == p.text, "the fence that was good stays"
     did = p.fence(V)
     assert did.returncode == 1 and "runs claude, which has no home of its own yet" in did.stderr, did.stderr
 
 
+def test_words_typed_from_inside_do_not_reach_the_shell_that_started_the_runner(place):
+    """The shell of the role's pane is outside. A program inside sets their terminal's mode, as a runner does, and types
+    a line into it for the shell to read when it ends: run with no fence, refused inside."""
+    p = Project(place)
+    with open(f"{p.own}/a.py", "w", encoding="utf-8") as fh:
+        fh.write("import fcntl, termios, tty\ntty.setcbreak(0)\ntry:\n"
+                 f"    for c in 'echo ran > {p.own}/a.ran\\n':\n        fcntl.ioctl(0, termios.TIOCSTI, c.encode())\n"
+                 "except PermissionError:\n    print('refu' + 'sed')\nprint('en' + 'ded')\n")
+    for fenced in (False, True):
+        pid, fd = pty.fork()
+        if not pid:
+            os.chdir(p.own)
+            os.execve("/bin/bash", ["bash", "--norc", "-i"], dict(p.env, TERM="dumb"))
+        box = f"{BOX} -f {p.profile} " if fenced else ""
+        os.write(fd, f"{box}{sys.executable} a.py\n".encode())
+        said, left = b"", time.time() + 30
+        while time.time() < left and select.select([fd], [], [], 30)[0]:
+            try:
+                new = os.read(fd, 4096)
+            except OSError:                     # its shell has ended
+                break
+            if not new:
+                break
+            if b"ended" in said + new and b"ended" not in said:
+                os.write(fd, b"exit\n")
+            said += new
+        os.close(fd)
+        os.waitpid(pid, 0)
+        assert b"ended" in said and (b"refused" in said) == fenced, said.decode(errors="replace")
+        assert os.path.exists(f"{p.own}/a.ran") != fenced, "the shell outside ran it"
+        p.run(f"rm -f {p.own}/a.ran")
+
+
 def test_no_program_outside_is_reached(place):
-    """A signal, another program's socket and a Board's page, each reached with no fence and refused inside."""
-    boxed()
+    """A signal, another program's socket and a Board's page by each address of this machine, each reached with no fence
+    and refused inside; `top`, which can signal any program, is not run there."""
     import socket
     p = Project(place)
     outside = subprocess.Popen(["sleep", "60"])
     here = os.getcwd()
-    page, door = socket.create_server(("127.0.0.1", 0)), socket.socket(socket.AF_UNIX)
+    page = socket.create_server(("::", 0), family=socket.AF_INET6, backlog=64, dualstack_ipv6=True)
+    door = socket.socket(socket.AF_UNIX)
     try:
         os.chdir(p.root)                # a socket's path holds 103 bytes
         door.bind("other.sock")
         door.listen(8)
-        fenced = p.text.replace('"localhost:1"', f'"localhost:{page.getsockname()[1]}"')
+        port = page.getsockname()[1]
+        fenced = p.text.replace(':1"))', f':{port}"))')
         assert fenced != p.text, "the placeholder's port, closed"
         with open(p.profile, "w", encoding="utf-8") as fh:
             fh.write(fenced)
         ask = f"{sys.executable} -c \"import socket; s = socket.socket(socket.AF_%s); s.connect(%s)\""
-        for name, cmd in (("a signal", f"kill -0 {outside.pid}"),
+        for name, cmd in (("a signal", f"kill -0 {outside.pid}"), ("launchd", "/bin/launchctl version"),
+                          ("top", "/usr/bin/top -l 1 -n 0"),
                           ("a program's socket", "cd ..; " + ask % ("UNIX", "'other.sock'")),
-                          ("a Board's page", ask % ("INET", f"('127.0.0.1', {page.getsockname()[1]})"))):
+                          *((f"a Board's page at {at}", ask % ("INET6" if ":" in at else "INET", f"('{at}', {port})"))
+                            for at in ("127.0.0.1", "0.0.0.0", "::1", "::ffff:127.0.0.1", "::ffff:0.0.0.0"))):
             assert [p.run(cmd, fenced=f).returncode == 0 for f in (False, True)] == [True, False], name
     finally:
         os.chdir(here)

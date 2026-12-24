@@ -28,10 +28,10 @@
 
 ## In flight
 
-- M94, the slow guard, `builder-slow-guard` (PLAN-SLOW-GUARD.md): with the verifier; its replay's last passes to end.
-  Then the fence, PLAN-FENCE.md's piece 2. At 97% of the week: finish and exit (#164 A).
-- The hand (M91) ..389fa5a7 and the stamp (M93) ..feffdb26, LANDED. The hand is off: the operator turns it on, one role
-  first, after #172; nothing heavy from me then (#2282). Untried: launchd, Linux, a true claude or pi with a door.
+- M95, the fence for roles run by pi, `builder-fence-build` (PLAN-FENCE.md, AS BUILT): the skip on no Mac, #174, then
+  the verifier. Then the Claude roles' half. At 97% of the week: finish and exit (#164 A).
+- The hand (M91), the stamp (M93), the slow guard (M94) ..7d85535, LANDED. The hand is off: the operator turns it on,
+  one role first; nothing heavy from me then (#2282). Untried: launchd, Linux.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).

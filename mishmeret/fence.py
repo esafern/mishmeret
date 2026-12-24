@@ -75,22 +75,46 @@ def make_home(cfg, role):
     return home
 
 
+# Run inside the fence before the runner: it signs in by its own home's login, so no key or token of the pane's shell
+# goes with it (item 15). By their names alone; `exec`, so that the runner is still the pane's own child
+KEYLESS = ("/bin/sh -c 'unset $(env | sed -nE \"s/^([A-Za-z0-9_]*(_API_KEY|_TOKEN|_SECRET))=.*/\\1/p\"); "
+           "exec \"$@\"' sh ")
+
+
+def open_inside(cfg, role, at):
+    """Of the files that no fence may leave open, those that `role`'s fence at `at` does: each opened for appending
+    inside it, nothing written."""
+    main, home = config.main_clone(config.root()), home_of(cfg, role)
+    files = [os.path.join(config.expand(cfg["board_dir"]), "board.jsonl"), config.path(), at,
+             *(os.path.join(main, p) for p in (".git/HEAD", ".git/config", ".claude/settings.json")),
+             *(os.path.join(home, n) for n in runner_home(cfg, role)[2])]
+    tries = 'for f; do (: >> "$f") 2>/dev/null && echo "$f"; done; :'
+    did = subprocess.run([BOX, "-f", at, "/bin/sh", "-c", tries, "sh", *filter(os.path.isfile, files)],
+                         capture_output=True, text=True)
+    if did.returncode:
+        raise ValueError(f"macOS does not take {role}'s fence: {did.stderr.strip()}")
+    return did.stdout.split("\n")[:-1]
+
+
 def start(cfg, role):
     """The words that go before the runner on `role`'s start line, its home and its fence made. A fence that macOS does
-    not take is an error here, before anything starts."""
+    not take, or that leaves open what it must close, is an error here, before anything starts."""
     home, state = make_home(cfg, role), os.path.dirname(os.path.dirname(home_of(cfg, role)))
     if not os.path.exists(os.path.join(state, "doors", f"{role}.sock")):
         raise ValueError(f"the hand has made no door for {role}, which could write nothing from inside a fence")
+    from land import LOCK
+    with open(os.path.join(config.main_clone(config.root()), ".git", LOCK), "a", encoding="utf-8"):
+        pass                               # made here, since no fence lets a role make it
     os.makedirs(os.path.join(state, "closing", role), exist_ok=True)
     os.makedirs(os.path.join(state, "fences"), exist_ok=True)
     at = os.path.join(state, "fences", f"{role}.sb")
     with open(at + ".new", "w", encoding="utf-8") as fh:
         fh.write(profile(cfg, role))
-    did = subprocess.run([BOX, "-f", at + ".new", "/usr/bin/true"], capture_output=True, text=True)
-    if did.returncode:
-        raise ValueError(f"macOS does not take {role}'s fence: {did.stderr.strip()}")
+    left = open_inside(cfg, role, at + ".new")
+    if left:
+        raise ValueError(f"{role}'s fence leaves open what it must close: {', '.join(left)}")
     os.replace(at + ".new", at)
-    return f"{runner_home(cfg, role)[0]}={shlex.quote(home)} {BOX} -f {shlex.quote(at)} "
+    return f"{runner_home(cfg, role)[0]}={shlex.quote(home)} {BOX} -f {shlex.quote(at)} {KEYLESS}"
 
 
 def ports(cfg):
@@ -105,7 +129,7 @@ def ports(cfg):
 
 def profile(cfg, role):
     """The text of `role`'s fence, every path as macOS sees it, links followed."""
-    from land import Where
+    from land import LOCK, Where
     me = next(r for r in cfg["roles"] if r["name"] == role)
     real, e = os.path.realpath, re.escape
     main = real(config.main_clone(config.root()))
@@ -120,22 +144,30 @@ def profile(cfg, role):
               rx(f"^{e(git)}/(logs/)?refs/heads/({names})[^/]*$"),
               rx(f"^{e(state)}/pi-sessions/{e(role)}\\.(json|request|answer)"),
               rx(f"^{e(board)}/(budget_told|usage)\\.json(\\.|$)")]
-    # a settings file that would switch the role's guard off
-    deny = [*(f"(literal {q(t + '/.claude/settings.local.json')})" for t in trees), f"(subpath {q(tmux)})"]
+    # in its own tree: a settings file that would switch its guard off; the files by which git, run there from outside,
+    # finds its settings; and the folders that hold them, or another could be put in their place
+    kept = [p for t in trees for g in [Where(t).git_dir]
+            for p in (t, f"{t}/.claude", f"{t}/.claude/settings.local.json", f"{t}/.git",
+                      g, f"{g}/commondir", f"{g}/gitdir", f"{g}/config.worktree")]
+    deny = [*(f"(literal {q(p)})" for p in kept), f"(subpath {q(tmux)})"]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
                f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]
     lines = ["(version 1)", "(allow default)", "(deny file-write*)",
              "(allow file-write*", *("  " + a for a in allow), ")", "(deny file-write*", *("  " + d for d in deny), ")",
+             # land.py's lock on the main tree: taken, never removed (one put in its place would exclude nobody)
+             f"(allow file-write-data (literal {q(f'{git}/{LOCK}')}))",
              # a program outside is reached by none of these; a name is still looked up, a child still stopped
              "(deny signal)", "(allow signal (target same-sandbox))",
              "(deny network-outbound (remote unix-socket))",
              "(allow network-outbound", *("  " + s for s in sockets), ")",
-             *(f'(deny network-outbound (remote tcp "localhost:{p}"))' for p in ports(cfg)),
-             '(deny network-outbound (remote tcp "*:22"))',         # a profile names no one host but this one
+             # at every address: a profile names no one host but `localhost`, and that misses names of this one
+             *(f'(deny network-outbound (remote tcp "*:{p}"))' for p in (*ports(cfg), 22)),
+             "(deny file-ioctl (ioctl-command TIOCSTI))",           # words typed for the shell that started the runner
              "(deny job-creation)", "(deny lsopen)", "(deny appleevent-send)",
-             # both run as root, which no fence lets through otherwise
-             *(f"(allow process-exec (literal {q(p)}) (with no-sandbox))" for p in ("/bin/ps", "/usr/bin/top"))]
+             '(deny process-exec (literal "/bin/launchctl"))',      # launchd itself lets some of its verbs through
+             # it runs as root, which no fence lets through otherwise; `top` does too, but it can signal any program
+             '(allow process-exec (literal "/bin/ps") (with no-sandbox))']
     return "\n".join(lines) + "\n"
 
 

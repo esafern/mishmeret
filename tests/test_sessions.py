@@ -1487,16 +1487,19 @@ def test_the_stop_hook_writes_its_panes_close_file_whole_and_hands_the_close_its
     assert "ex-builder: its close file could not be written (" in (state / "next.log").read_text(encoding="utf-8")
 
 
-def _closes(tmp_path, at_third_second, closes, second=3):
+def _closes(tmp_path, at_third_second, closes, second=3, fenced=None):
     """THE SECOND CLOSE (notes/PLAN-SECOND-CLOSE.md): a role's session in pane %3 ends with its closing sentence - the
     real Stop hook starts the real `--next` - and at its 6-second pause's third second (or `second`; the stub `sleep`
     as the clock) the shell lines `at_third_second` run, once: hooks run as Claude Code runs them, with the pane's
-    environment. Waits for the `closes` started to end (each ends with one line in next.log).
+    environment. Waits for the `closes` started to end (each ends with one line in next.log). `fenced`, the id of the
+    role's live session in %3: the role is a fenced one, and two passes of the real watch come after its hook.
     -> (typed lines, next.log, the pause's seconds slept)."""
     import time
     from conftest import project_config, write_project
     night = dict(project_config(tmp_path)["night"], finish_pause=6)
-    cfg = write_project(tmp_path, night=night)
+    fence = {"fence": {"hand": ["ex-builder"], "roles": ["ex-builder"]}} if fenced else {}
+    cfg = write_project(tmp_path, night=night, **fence)
+    live = [{"name": "ex-builder", "status": "idle", "sessionId": fenced, "pid": os.getpid()}] if fenced else []
     state = tmp_path / "scratch" / "state"
     typed, slept, done = tmp_path / "typed.txt", tmp_path / "slept.txt", tmp_path / "events-done"
     empty = r"\033[39m\342\235\257\302\240\033[2mTry something\033[0m\n"
@@ -1516,10 +1519,11 @@ def _closes(tmp_path, at_third_second, closes, second=3):
                      f" display-message) {tty_of('zsh', typed)} ;;\n"
                      f" capture-pane) printf '{empty}' ;;\n"
                      f" send-keys) {TYPED} >> '{typed}' ;;\n"
+                     f" list-panes) echo '{os.getppid()} %3' ;;\n"
                      "esac",
              "sleep": f"echo \"$1\" >> '{slept}'; if [ \"$(grep -c '^1$' '{slept}')\" -ge {second} ] && mkdir '{done}' "
                       f"2>/dev/null; then {events}; fi; exit 0",
-             "claude": "echo '[]'", "osascript": "exit 0"}
+             "claude": f"echo '{json.dumps(live)}'", "osascript": "exit 0"}
     (tmp_path / "bin").mkdir()
     for name, body in stubs.items():
         (tmp_path / "bin" / name).write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
@@ -1531,6 +1535,11 @@ def _closes(tmp_path, at_third_second, closes, second=3):
         out = subprocess.run([sys.executable, os.path.join(PKG, "finish_hook.py")], env=env, stdin=fh,
                              capture_output=True, text=True, timeout=30)
     assert out.returncode == 0, out.stderr
+    for _ in range(2 if fenced else 0):
+        assert not typed.exists() and os.listdir(state / "closing" / "ex-builder") == ["%3"], "the hook's one file"
+        watch = subprocess.run(["bash", os.path.join(PKG, "agents.sh"), "--watch"], env=env, cwd=tmp_path, timeout=60,
+                               stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        assert watch.returncode == 0, watch.stderr
     ends = re.compile(r"ex-builder: (cleared, exited and started again|told you:|.*nothing typed|cleared and exited)")
     log, began = "", time.time()
     while time.time() - began < 90:
@@ -1540,7 +1549,42 @@ def _closes(tmp_path, at_third_second, closes, second=3):
         time.sleep(0.2)
     time.sleep(0.5)             # a close's last typed line, after its log line
     sent = [s.split("send-keys ")[1] for s in typed.read_text().splitlines()] if typed.exists() else []
-    return sent, log, slept.read_text().splitlines().count("1")
+    return sent, log, slept.read_text().splitlines().count("1") if slept.exists() else 0
+
+
+@pytest.mark.parametrize("case", ["its finish", "a ring in its pause", "a second session's"])
+def test_a_fenced_roles_finish_is_taken_once_by_the_watch(tmp_path, case):
+    """notes/PLAN-FENCE.md, item 13: the hook writes the close file alone; the watch puts the message in the history and
+    starts the close, once over two passes, in the pane of the session that the file names; a ring still stands it
+    down, and a second session's finish closes nothing."""
+    sent, log, _ = _closes(tmp_path, "{board} < '{dir}/ring.json' >/dev/null" if case == "a ring in its pause" else ":",
+                           closes=case != "a second session's", fenced="s-2" if case == "a second session's" else "s-1")
+    typed = [s for s in sent if " /" in s and "echo" not in s]
+    assert typed == (["-t %3 /clear Enter", "-t %3 /exit Enter"] if case == "its finish" else []), (sent, log)
+    assert log.count("pausing 6 s") == (case != "a second session's"), log
+    assert ("took it over - nothing typed" in log) == (case == "a ring in its pause"), log
+    history = (tmp_path / "scratch" / "state" / "history" / "ex-builder.md").read_text(encoding="utf-8")
+    assert history.count("- session s-1\n\nAll landed.\n" + SHORT) == 1, history
+
+
+def test_the_watch_follows_no_link_and_waits_on_no_pipe_of_a_fenced_role(tmp_path):
+    from conftest import write_project
+    env = dict(os.environ, MISHMERET_CONFIG=write_project(tmp_path, fence={"hand": ["ex-builder"],
+                                                                          "roles": ["ex-builder"]}))
+    folder = tmp_path / "scratch" / "state" / "closing" / "ex-builder"
+    folder.mkdir(parents=True)
+    (tmp_path / "told").write_text(f"s-1 {'a' * 32}\nAll landed.\n{SHORT}", encoding="utf-8")
+    take = lambda name: subprocess.run([sys.executable, os.path.join(PKG, "finish_hook.py"), "--take", "ex-builder",
+                                        str(folder / name), "-", ""], env=env, capture_output=True, timeout=20)
+    os.symlink(tmp_path / "told", folder / "link")
+    os.mkfifo(folder / "pipe")
+    (folder / "bad").write_text("s-1 no-token\nAll landed.\n" + SHORT, encoding="utf-8")
+    for name in ("link", "pipe", "bad"):
+        assert take(name).returncode == 1, name
+    history = tmp_path / "scratch" / "state" / "history" / "ex-builder.md"
+    assert not history.exists()
+    (folder / "%3").write_text((tmp_path / "told").read_text(encoding="utf-8"), encoding="utf-8")
+    assert take("%3").returncode == 0 and "- session s-1\n" in history.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("case", ["a ring and a second closing sentence", "a ring alone", "a start in its pane",

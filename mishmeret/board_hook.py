@@ -139,7 +139,8 @@ def stand_down_close(data, event):
     if data.get("agent_id"):
         return
     try:
-        path = finish_hook.close_file(os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")]))
+        path = finish_hook.close_file(os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")]),
+                                      config.session_role())
         if not path:
             return
         if event == "UserPromptSubmit":

@@ -4,6 +4,21 @@
 ["f3 a start with no door", "if not os.path.exists(os.path.join(state, \"doors\", f\"{role}.sock\")):", "if False:"],
 ["f4 the runner's lock on its settings closed", "|settings\\.json\\.lock|", "|"],
 ["f5 a runner with no home fenced", "    if runner not in HOMES:", "    if False:"],
-["f6 a local settings file of its tree open", "*(f\"(literal {q(t + '/.claude/settings.local.json')})\" for t in trees), ", ""],
-["f7 the reviewer's settings not linked", "            os.symlink(to, at)", "            pass"]
+["f6 a local settings file of its tree open", "f\"{t}/.claude/settings.local.json\", ", ""],
+["f7 the reviewer's settings not linked", "            os.symlink(to, at)", "            pass"],
+["f8 a key of the pane's shell goes in", "unset $(env |", "true $(env |"],
+["f9 a fence that leaves main open started in", "    if left:", "    if False:"],
+["f10 main's lock open whole", "(allow file-write-data (literal {q(f'{git}/{LOCK}')}))", "(allow file-write* (literal {q(f'{git}/{LOCK}')}))"],
+["f11 main's lock closed", "             f\"(allow file-write-data (literal {q(f'{git}/{LOCK}')}))\",\n", ""],
+["f12 launchctl open", "             '(deny process-exec (literal \"/bin/launchctl\"))',", "            "],
+["f13 the ports closed by the name localhost", "(remote tcp \"*:{p}\")", "(remote tcp \"localhost:{p}\")"],
+["f14 words typed into the terminal", "             \"(deny file-ioctl (ioctl-command TIOCSTI))\",", "            "],
+["f15 top let through as ps is", "             '(allow process-exec (literal \"/bin/ps\") (with no-sandbox))']", "             '(allow process-exec (literal \"/bin/ps\") (literal \"/usr/bin/top\") (with no-sandbox))']"],
+["f16 its tree's .claude may be put aside", "f\"{t}/.claude\", ", ""],
+["f17 its tree may be put aside", "for p in (t, ", "for p in ("],
+["f18 its tree's .git file open", ", f\"{t}/.git\",\n", ",\n"],
+["f19 the record's commondir open", "f\"{g}/commondir\", ", ""],
+["f20 the record's gitdir open", "f\"{g}/gitdir\", ", ""],
+["f21 the record's config.worktree open", ", f\"{g}/config.worktree\")]", ")]"],
+["f22 the record may be put aside", "                      g, f\"", "                      f\""]
 ]

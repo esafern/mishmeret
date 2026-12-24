@@ -1,0 +1,11 @@
+[
+["h1 a fenced role's hook starts the close itself", "        if said and fenced(role):", "        if False:"],
+["h2 a second session's finish closes the first", "    if pane and sid == live:", "    if pane:"],
+["h3 a link followed", "os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK", "os.O_RDONLY | os.O_NONBLOCK"],
+["h4 a pipe waited on", "os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK", "os.O_RDONLY | os.O_NOFOLLOW"],
+["h5 a file with no token acted on", "    if not said or not re.fullmatch(r\"[0-9a-f]{32}\", token):", "    if not said:"],
+["h6 what was taken not kept", "        fh.write(first + \"\\n\")", "        pass"],
+["h7 the message not put in the history", "    keep(role, sid.strip(\"-\"), message)\n    if pane", "    if pane"],
+["h8 the close reads the file by its pane alone", "file=\"$MM_STATE_DIR/closing/$role/$pane\" ;; esac", ";; esac", "mishmeret/agents.sh"],
+["h9 a prompt leaves a fenced role's file", "                                      config.session_role())", "                                      None)", "mishmeret/board_hook.py"]
+]

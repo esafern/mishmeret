@@ -420,9 +420,20 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * LANDED b652354c..389fa5a7 (told #2279, #2280), READY TO LAND #2275. Pinned by the operator (#2282); our sessions'
       move to it is asked, #172; turning it on is a question after that.
 
-- M94 (the slow guard, #2148, #2212), 2026-12-23, `builder-slow-guard`: PLAN-SLOW-GUARD.md; its replay is #2233's, held
-  while low resource mode is on (#2261). With it, a REFERENCE line naming the writers that tracked_writes does not read
-  (the audit's M2-7, #168 A), each probed on the guard.
+- M95 (the fence, piece 2, its first half: roles run by pi), 2026-12-23, `builder-fence-build`: PLAN-FENCE.md, AS BUILT.
+    * Its trial on a scratch clone found what no test had: a role in a fence could not take main's landing lock.
+    * THE TESTS' PLACE: a project in /private/tmp or TMPDIR is open in every fence, and a landing's gate runs there. The
+      tests' projects are made in ~/Library/Caches.
+    * launchctl's verbs, tried from inside on a placeholder's job (#2184's NOTE 3): one of them needed a line of its own.
+    * THE CHECK: NOT YET at a621f09f (#2313). Its MEDIUM 1, LOW 1 and NOTE 1 are closed; its NOTE 2, which it could not
+      show, was so, and is closed; two more found here, one in each of the first two's class. f13-f22.
+    * A MISS, twice, filed: a commit broke a test in a file not run for it, tests/test_sessions.py (a typed line's
+      limit) and then tests/test_hand.py; each mended in the next. One script now runs the fence's files, all of them.
+
+- M94 (the slow guard, #2148, #2212), 2026-12-23, LANDED 87e7221b..7d85535b (told #2292, #2293), READY TO LAND #2290:
+  PLAN-SLOW-GUARD.md; its replay (#2233) stopped on the operator's word (#2295), 0 differ in what ran. With it, a
+  REFERENCE line naming the writers that tracked_writes does not read (the audit's M2-7, #168 A), each probed on the
+  guard.
 
 - M93 (a rebase's stamp is its own branch's, #1598), 2026-12-23, LANDED 89b038cd..feffdb26, READY TO LAND #2281:
   PLAN-REBASE-STAMP.md. With it from the audit's list, DROPPED by the reviewer: M1-2, a message to a finished second

@@ -14,7 +14,7 @@ import time
 import pytest
 
 from conftest import PKG, project_config, write_project
-from test_fence import Project, boxed, place  # noqa: F401 (place is a fixture)
+from test_fence import Project, place  # noqa: F401 (place is a fixture)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PI = shutil.which("pi")
@@ -341,7 +341,6 @@ def test_a_prompts_hook_text_reaches_the_pi_model(tmp_path):
 def test_pi_works_inside_its_fence_from_its_own_home(tmp_path, place):
     """notes/PLAN-FENCE.md, items 8 and 10: a true pi, started by fence.py's own words, its project's hook letting all
     through, so that the fence alone refuses. Its session is in its home, and is read from there."""
-    boxed()
     p = Project(place)
     with open(os.path.join(p.main, ".claude", "hooks", "role_guard.py"), "w", encoding="utf-8") as fh:
         fh.write("import sys\nsys.stdin.read()\n")

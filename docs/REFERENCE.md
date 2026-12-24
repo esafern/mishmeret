@@ -79,7 +79,7 @@ has the Board or the sessions part.
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |
 | `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its changes told to its own sessions by the hook and, as notices, to the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
-| `fence` | `{"hand": ["<role>", ...]}`: the roles whose Board writes and landings go to the hand (The hand, below). A config gains it in the pin move to a commit that reads it, never before |
+| `fence` | `{"hand": ["<role>", ...], "roles": ["<role>", ...]}`: the roles whose Board writes and landings go to the hand (The hand, below), and those of them that run inside a fence (The fence, below; absent, none). A config gains it in the pin move to a commit that reads it, never before |
 | `favicon` | The Board tab's icon: a PNG, by its path from the project's root; Mishmeret's own when absent. Read at the server's start, and linked as `/favicon.png?v=<its hash>` so a changed icon shows once the server restarts |
 | `claude_projects` | The old name of `transcripts`, Claude Code's folder alone; read until both projects' configs move |
 
@@ -91,6 +91,7 @@ has the Board or the sessions part.
 | `short`, `colour`, `page_light`, `page_dark`, `corner`, `tmux` | Its short name, its tmux pane's color (`""` when it has no pane), its corner's two colors on the page (`""` when it has no corner), and whether it has a corner and a pane |
 | `runner` (optional) | `"claude"` (absent) or `"pi"` (A role run by pi, below) |
 | `worktrees` (optional) | Its worktrees' paths: each, and the branch checked out there, are the role's own |
+| `branches` (optional) | The beginnings of its branches' names, those its fence leaves open to it (The fence, below); absent, its own name |
 | `on_call` (optional) | `{"idle": seconds, "percentile": 50-99, "morning": true, "with": "<role>"}`: started by its work, finished when idle (A role on call, below); absent, always on. `"mean"` is retired and refused |
 
 **The guard** (`guard`, every key optional)
@@ -709,6 +710,39 @@ the job running, which then serves nobody.
 
 Not seen by the prune: a project kept in another folder than Mishmeret's neighbors, and the pin of a program started
 through a project's shim; the shim's own words give the line that makes a pin again.
+
+## The fence
+
+notes/PLAN-FENCE.md, piece 2. macOS's sandbox (`sandbox-exec`) round the whole session of each role that the config's
+`fence.roles` names, each of them in `fence.hand` too. The guard judges a command's words; the fence holds the act,
+whatever its spelling. TODAY FOR A ROLE RUN BY PI ALONE: a Claude Code role named there is not started, and its pane
+says so. A Mac's alone.
+
+`fence.py ROLE` prints a role's fence, made from the config. Writing is closed but for: its `worktrees`, scratch
+(`/private/tmp`, `/private/var/folders`), git's objects, its own worktree's record and its own branches (`branches`, the
+beginnings of their names; absent, the role's name), main's landing lock, its own sessions' rows and usage files, its
+presence, its close files (`<state_dir>/closing/<role>/`) and, in its home, pi's own files. The Board's record, main,
+the settings, the config and another role's tree are in no list: the hand writes the first two for it. Closed in its
+own tree: `.claude/settings.local.json` and the files that tell git where the tree's settings are. Closed too: a signal
+to a program outside, another program's socket, the Boards' ports and port 22 at every address, words typed into its
+terminal for the shell outside, launchd, `open`, Apple events and `top` (it runs as root and can signal any program: a
+role in a fence reads the CPU's last figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
+
+ITS HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
+`AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its
+own, so it needs one sign-in: the reviewer types `/login` in the role's own pane, where pi runs inside the fence. Never
+start pi on that folder outside the fence: its login file can hold a command that pi runs, and the role writes that
+file. The usage figures read each home's sessions.
+
+ITS START: `agents.sh` has `fence.py --start ROLE` make the home and the fence, then try the fence: the record, main's
+git files, the settings, the config, the fence itself and the home's links are each opened for appending inside it,
+nothing written. Where one opens, macOS does not take the fence, or the hand has made the role no door, the role is not
+started and its pane says why. Variables named `*_API_KEY`, `*_TOKEN` and `*_SECRET` do not go in with it.
+`bash agents.sh --restart --no-fence` starts every role with neither door nor fence, from the reviewer's own pi folder.
+
+ITS FINISH: the Stop hook writes the close file alone, the closing message in it. The watch, within a minute, puts the
+message in the history and closes the session. A prompt in that minute stands the close down, and that message is then
+in no history.
 
 ## Messages between roles
 

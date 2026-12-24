@@ -20,6 +20,10 @@ and hands the close its token (MM_CLOSE_TOKEN). The close acts only while the fi
 line replaces it, and board_hook.py removes it at a prompt of that session or a start in that pane. The close never
 removes it. A write that fails is said in next.log, and no close is started.
 
+A FENCED ROLE (the config's `fence.roles`; notes/PLAN-FENCE.md, item 13) writes its close file alone, the message in it,
+and starts nothing: the watch puts the message in the history and starts the close (`--take`), within a minute. A prompt
+in that minute removes the file, as it stands any close down, and that message is then in no history.
+
 THE HISTORY (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): every role's finish - a closing sentence, a pane
 or not - appends its whole closing message to `<state_dir>/history/<role>.md` under "## <date> <HH:MM> - session
 <id>", the id the Board's finished row carries; not committed (a hook commits nothing). The Board's server serves a
@@ -84,26 +88,35 @@ def sessions(role):
     return sorted({sid for _, sid in re.findall(HEADER, _read(role))})
 
 
-def close_file(pane):
-    """The pane's close file, `<state_dir>/closing/<pane>`; None with no state_dir or a pane name that is no plain
-    word (tmux's %3, WezTerm's 3)."""
+def fenced(role):
     cfg = config.load()
-    if "state_dir" not in cfg or not cfg["state_dir"] or not re.fullmatch(r"[\w%.-]+", pane or ""):
+    return "fence" in cfg and role in cfg["fence"].get("roles", ())
+
+
+def close_file(pane, role=None):
+    """The pane's close file, `<state_dir>/closing/<pane>`; None with no state_dir or a pane name that is no plain
+    word (tmux's %3, WezTerm's 3). A fenced role's is in the folder it can write, `closing/<role>/<pane>`, "-" for no
+    pane."""
+    cfg = config.load()
+    own = [role] if fenced(role) else []
+    pane = pane or ("-" if own else "")
+    if "state_dir" not in cfg or not cfg["state_dir"] or not re.fullmatch(r"[\w%.-]+", pane):
         return None
-    return os.path.join(config.expand(cfg["state_dir"]), "closing", pane)
+    return os.path.join(config.expand(cfg["state_dir"]), "closing", *own, pane)
 
 
-def begin_close(pane, sid):
+def begin_close(pane, sid, role=None, message=""):
     """The pane's close is this one: "<sid> <token>" written whole over what was there (renamed over it, so a close
-    reading each second never reads half a line), its folder made first. -> the token."""
-    path = close_file(pane)
+    reading each second never reads half a line), its folder made first; a fenced role's `message` after it. -> the
+    token."""
+    path = close_file(pane, role)
     if not path:
         raise OSError(f"no close file for pane {pane!r}")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     token = uuid.uuid4().hex
     part = f"{path}.{token}.part"
     with open(part, "w", encoding="utf-8") as fh:
-        fh.write(f"{sid or '-'} {token}\n")
+        fh.write(f"{sid or '-'} {token}\n{message}")
     os.replace(part, path)
     return token
 
@@ -118,7 +131,34 @@ def _logged(role, text):
         pass
 
 
+def start_close(role, pane, token, said):
+    subprocess.Popen(["bash", os.path.join(HERE, "agents.sh"), "--next", role, pane] + ["exit"] * (said == "exit"),
+                     start_new_session=True,    # its own session: it outlives the session it exits
+                     env=dict(os.environ, MM_CLOSE_TOKEN=token),
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def take(role, path, live, pane):
+    """THE WATCH'S HALF OF A FENCED ROLE'S FINISH (notes/PLAN-FENCE.md, item 13): its close file `path` read once - its
+    first line kept in `closing/<role>.taken`, which no role writes - its message put in the history, and the close
+    started in `pane` where the session is `live`: both the watch's own finding, as the role is the folder's name."""
+    # the role writes this file: a link in its place is an error, and a pipe is not waited on and reads as nothing
+    with open(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), encoding="utf-8", errors="replace") as fh:
+        first, _, message = fh.read(1 << 20).partition("\n")
+    with open(os.path.dirname(path) + ".taken", "a", encoding="utf-8") as fh:
+        fh.write(first + "\n")
+    sid, _, token = first.partition(" ")
+    said = role_usage.closing(message)
+    if not said or not re.fullmatch(r"[0-9a-f]{32}", token):
+        raise ValueError(f"{path} holds no finish")
+    keep(role, sid.strip("-"), message)
+    if pane and sid == live:          # a second session of the role is closed by hand, as today
+        start_close(role, pane, token, said)
+
+
 def main():
+    if sys.argv[1:2] == ["--take"]:
+        return take(*sys.argv[2:])
     try:
         data = json.load(sys.stdin)
     except ValueError:
@@ -127,6 +167,10 @@ def main():
     said = role_usage.closing(message) if isinstance(message, str) else None
     role = config.session_role()
     try:
+        if said and fenced(role):          # all that it may write; the watch does the rest within a minute (take)
+            pane = os.environ.get(config.TERMINALS[config.load().get("terminal", "tmux")])
+            begin_close(pane, data.get("session_id"), role, message)
+            return
         if said:
             keep(role, data.get("session_id"), message)
     except (config.ConfigError, OSError):
@@ -143,10 +187,7 @@ def main():
         _logged(role, f"its close file could not be written ({type(e).__name__}: {e}) - no close started; type /clear "
                       f"and /exit in its pane, then: bash agents.sh")
         return
-    subprocess.Popen(["bash", os.path.join(HERE, "agents.sh"), "--next", role, pane] + ["exit"] * (said == "exit"),
-                     start_new_session=True,    # its own session: it outlives the session it exits
-                     env=dict(os.environ, MM_CLOSE_TOKEN=token),
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    start_close(role, pane, token, said)
 
 
 if __name__ == "__main__":

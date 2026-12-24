@@ -1,5 +1,39 @@
 [
  {
+  "file": "notes/fence/mutations.json",
+  "default": "mishmeret/fence.py",
+  "selection": {
+   "mishmeret/fence.py": ["tests/test_fence.py", "-k", "inside or home or program or settings or lock or put or record"]
+  },
+  "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- its selection -q -x); a Mac's, and outside any fence"
+ },
+ {
+  "file": "notes/fence/mutations-start.json",
+  "default": "mishmeret/agents.sh",
+  "selection": {
+   "mishmeret/agents.sh": ["tests/test_hand.py", "-k", "fenced_role"]
+  },
+  "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- its selection -q -x); a Mac's, and outside any fence"
+ },
+ {
+  "file": "notes/fence/mutations-readers.json",
+  "default": "mishmeret/role_usage.py",
+  "selection": {
+   "mishmeret/role_usage.py": ["tests/test_pi_role.py", "-k", "inside_its_fence"]
+  },
+  "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- its selection -q -x); needs pi, a Mac, and no fence round it"
+ },
+ {
+  "file": "notes/fence/mutations-finish.json",
+  "default": "mishmeret/finish_hook.py",
+  "selection": {
+   "mishmeret/finish_hook.py": ["tests/test_sessions.py", "-k", "fenced_roles_finish or follows_no_link"],
+   "mishmeret/agents.sh": ["tests/test_sessions.py", "-k", "fenced_roles_finish"],
+   "mishmeret/board_hook.py": ["tests/test_sessions.py", "-k", "fenced_roles_finish"]
+  },
+  "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- the first selection -q -x)"
+ },
+ {
   "file": "notes/rebase-stamp/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {

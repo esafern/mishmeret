@@ -154,7 +154,21 @@
    "retired": "the rule left the code: effe427"
   }
  },
+ "notes/second-close/mutations.json": {
+  "s6 any pane name taken": {
+   "old": " or not re.fullmatch(r\"[\\w%.-]+\", pane):",
+   "new": " or not pane:"
+  },
+  "s9 any line taken as its own": {
+   "old": "    [ \"$token\" = \"$MM_CLOSE_TOKEN\" ]",
+   "new": "    [ -n \"$token\" ]"
+  }
+ },
  "notes/pi-piece2/mutations.json": {
+  "q7-report-claude-only": {
+   "old": "            [(p, _parse_pi) for p in pi_files()])",
+   "new": "            [])"
+  },
   "q8-means-claude-only": {
    "old": "        if role:\n            reqs.setdefault(role, []).extend(ts)",
    "new": "        if False:\n            reqs.setdefault(role, []).extend(ts)"
@@ -330,8 +344,8 @@
  },
  "notes/whole-numbers/mutations.json": {
   "n10 pi's line has no word of what woke it": {
-   "old": "$(door \"$1\")$(woken)$line",
-   "new": "$(door \"$1\")$line"
+   "old": "$(door \"$1\")$(woken)$inside$line",
+   "new": "$(door \"$1\")$inside$line"
   },
   "n11 Claude Code's line has none": {
    "old": "$(door \"$2\")$(woken)claude --agent",

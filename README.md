@@ -257,7 +257,8 @@ worked, so what follows is judged in its folder though the shell never moved: on
 /tmp/none; git reset --hard`), one never reached (`false && cd /tmp`), and one not first in a body that a pipe or an
 `&` runs apart, or that does not run (`{ ls; cd /tmp; } | cat`, a function never called, `if false`).
 The hand (docs/REFERENCE.md#the-hand) checks what comes through its doors and closes nothing else: a role not started in
-a fence can still write the record and move main beside it.
+a fence can still write the record and move main beside it. The fence (docs/REFERENCE.md#the-fence) is a Mac's, and for
+roles run by pi; it closes writing, not reading, and scratch stays open to every role.
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it close it. A model session a role starts runs

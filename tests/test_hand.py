@@ -15,6 +15,7 @@ import time
 import pytest
 
 from conftest import PKG, project_config
+from test_fence import place  # noqa: F401 (a fixture)
 
 BOARD, HAND = os.path.join(PKG, "board.py"), os.path.join(PKG, "hand.py")
 A, B, V = "ex-architect", "ex-builder", "ex-verifier"
@@ -711,9 +712,18 @@ def test_a_roles_start_line_gives_its_door_and_the_way_back_gives_none(hand):
     assert "MISHMERET_DOOR" not in run("agents.sh")[1] and run("agents.sh", "--watch")[2] == ""
 
 
-def test_a_fenced_role_starts_inside_its_fence_or_not_at_all(hand):
+def test_a_fenced_role_starts_inside_its_fence_or_not_at_all(place):
     """Items 8 and 16: the words of fence.py stand right before the runner; a role whose fence cannot be made is not
     started, and its pane says why; `--no-fence` starts it with none; another role's line is as it was."""
+    subprocess.run(["git", "init", "-q", place], check=True)
+    hand = Hand(place, at=".mishmeret/config.json")          # the project's root is the place itself
+    try:
+        _fenced_starts(hand.start())
+    finally:
+        hand.stop()
+
+
+def _fenced_starts(hand):
     run = _scripts(hand)
     with open(hand.path, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -721,7 +731,8 @@ def test_a_fenced_role_starts_inside_its_fence_or_not_at_all(hand):
     os.makedirs(os.path.join(hand.root, ".claude", "agents"))
     with open(os.path.join(hand.root, ".claude", "agents", f"{B}.md"), "w", encoding="utf-8") as fh:
         fh.write(f"---\nname: {B}\ndescription: placeholder\n---\nplaceholder\n")
-    own = f"PI_CODING_AGENT_DIR={hand.root}/s/homes/{B} /usr/bin/sandbox-exec -f {hand.root}/s/fences/{B}.sb pi "
+    s = f"{hand.root}/s"
+    own = f"PI_CODING_AGENT_DIR={s}/homes/{B} /usr/bin/sandbox-exec -f {s}/fences/{B}.sb /bin/sh -c '"
 
     def started(runner):
         for r in cfg["roles"]:
@@ -733,7 +744,7 @@ def test_a_fenced_role_starts_inside_its_fence_or_not_at_all(hand):
         with open(os.path.join(hand.root, "s", f"start-{B}.sh"), encoding="utf-8") as fh:
             return typed, fh.read() if runner == "pi" else ""
     typed, line = started("pi")
-    assert own in line and f"MISHMERET_DOOR='{hand.door(B)}' " in line, (typed, line)
+    assert own in line and "\"$@\"' sh pi " in line and f"MISHMERET_DOOR='{hand.door(B)}' " in line, (typed, line)
     assert "sandbox-exec" not in typed and f"claude --agent {A} " in typed
     typed, _ = started("claude")
     assert f"{B}: not started - its fence could not be made: {B} runs claude" in typed, typed

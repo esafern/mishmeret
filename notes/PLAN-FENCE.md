@@ -125,6 +125,41 @@ FROM THE VERIFIER'S CHECK (#2248, NOT YET at dbd31af), each built, each rule wit
     operator (6). A listed role whose start line finds no door is told of (the verifier's NOTE, #2269): with no fence it
     writes by itself, and in one it could not.
 
+AS BUILT, THE FIRST HALF: ROLES RUN BY PI (the architect goes first). The Claude Code roles are a second landing: their
+one login is tried with the reviewer before anything is built on it (24), and 25, 14 and the Claude half of 26 and 27 go
+with it. Till then such a role in `fence.roles` is not started, and its pane says so. Where it differs from the lines
+above:
+- 8: agents.sh writes the profile as it starts the role, by `fence.py --start`, whoever runs it: the watch, or the
+  reviewer. Never the role, whose fence closes `fences/`.
+- 10: the role's sessions, login and pi's own files are open in its home by name, and nothing else there: an extension
+  or a prompt left in it would be a word to the next session. pi's program is run from the reviewer's folder, read only.
+- 10: main's landing lock (`.git/mishmeret-land.lock`) is open to writing inside it, never to its removal. Found by the
+  trial: without it a role in a fence cannot land.
+- 13: a close file for each pane, `closing/<role>/<pane>`, so a second session's finish does not close the first. The
+  watch keeps what it took in `closing/<role>.taken`, and closes only the session that it finds running itself. Its
+  cost: a prompt within the minute before the watch's pass takes the message out of the history.
+- 15: variables named *_API_KEY, *_TOKEN or *_SECRET are unset inside. No list of those a role may keep.
+- THE TRIAL BEFORE A START (M5) is short: eight files that must be closed, each opened for appending inside, nothing
+  written. One that opens, and the role is not started; the last good profile stays in its place. The long trial is
+  tests/test_fence.py.
+- THE TRIAL ON A WHOLE CLONE, 2026-12-23: a true pi with a scripted model, by fence.py's own words and pi_start.py's own
+  line, with the real hand, hooks and guard: it read its inbox, sent a message, set its corner, wrote a note, committed
+  it, landed it over a main that had moved, and finished; main's file and the record refused.
+- LAUNCHD (#2184's NOTE 3), on a placeholder's job: from inside, its kill, restart, bootout and removal are refused;
+  `launchctl` itself is closed for the verbs that launchd lets through, and macOS kills a copy of it. A program that
+  speaks to launchd by itself: not tried.
+- THE SIGN-IN is made in the role's own pane, inside the fence: pi's login file can hold a command (#2195).
+- NOT TRIED: a debugger attached to the hand (developer mode is off on this Mac, and turning it on is the reviewer's); a
+  true login in a home; pi's own window in a pane, and its close by the extension there; the watch under
+  launchd starting the close; a compaction inside the fence.
+- The tests of the fence itself are skipped where the machine is no Mac (Board #174 A), and fail on a Mac where no fence
+  can be made.
+- 12: `top` is NOT let through, against the line above: it can signal any program (#2313). The CPU's last figures are
+  in the watch's cpu_watch.json. The ports are closed at every address; the call that types words into a terminal is
+  closed; and so are, in the role's own tree, the files and folders by which git or the guard outside finds its
+  settings.
+- 37 mutations (notes/fence/), each RED.
+
 ## The prototypes
 
 - The fence, this plan's: about 50 lines and a trial, on a placeholder project. 24 acts each done with no fence and

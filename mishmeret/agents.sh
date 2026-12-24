@@ -159,19 +159,20 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
     term_send "$1" ". '$file'"
     return $rc
   fi
+  # a Claude Code role has no home of its own yet, so one that the config fences is not started (fence.py says so)
   local inside; inside=$(fenced "$2") || {
     term_send "$1" "echo '$2: not started - its fence could not be made: ${inside//\'/}'"; return 1; }
   if [ "$MODE" = "--resume" ]; then
     case "$sid" in
       ""|none) ;;                                       # no earlier session: started fresh, below
-      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")${inside}claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
+      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") 'agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on.'"
          return ;;
     esac
   fi
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
-  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)${inside}claude --agent $2 --name $2 $(effort_of "$2")"
+  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)claude --agent $2 --name $2 $(effort_of "$2")"
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it
@@ -268,8 +269,10 @@ if [ "$MODE" = "--next" ]; then
   role="${2:-}"; pane="${3:-}"; how="${4:-}"
   own_close() {
     [ -n "${MM_CLOSE_TOKEN:-}" ] || return 0
-    local line; line=$(cat "$MM_STATE_DIR/closing/$pane" 2>/dev/null) || return 1
-    [ "${line##* }" = "$MM_CLOSE_TOKEN" ]
+    local token="" file="$MM_STATE_DIR/closing/$pane"
+    case " $MM_FENCED " in *" $role "*) file="$MM_STATE_DIR/closing/$role/$pane" ;; esac    # finish_hook.close_file
+    [ -f "$file" ] && read -r _ token < "$file"
+    [ "$token" = "$MM_CLOSE_TOKEN" ]
   }
   stood_down() { say "a later close, or a turn of its own after its closing sentence, took it over - nothing typed"
                  exit 0; }
@@ -346,6 +349,17 @@ if [ "$MODE" = "--watch" ]; then
       alert "The hand does not answer: the roles can write neither the Board nor a landing. If it stays so, in your terminal: bash agents.sh --restart --no-fence" "$MM_NICKNAME: the watch"
     fi
   fi
+  # A FENCED ROLE'S FINISH (notes/PLAN-FENCE.md, item 13): its hook wrote its close file and could do no more; each file
+  # is taken once (its first line is then in <role>.taken), the pane found here. A night run going: --next's to say
+  for role in $MM_FENCED; do for file in "$MM_STATE_DIR/closing/$role"/*; do
+    case "$file" in *.part) continue ;; esac
+    [ -f "$file" ] && [ ! -L "$file" ] && ! grep -qxF -- "$(head -1 "$file")" "$MM_STATE_DIR/closing/$role.taken" 2>/dev/null || continue
+    read -r _ sid pid < <(role_info "$role")
+    pane=""; [ "${pid:--}" = "-" ] || pane=$(term_pane_of_pid "$SESSION" "$pid")
+    said=$("$PY" "$HERE/finish_hook.py" --take "$role" "$file" "$sid" "$pane" 2>&1) \
+      || say "the watch: its finish was not taken: ${said##*$'\n'}"
+  done; done
+  role=""
   [ -z "$(going_run)" ] || exit 0
   # board.py's own answer, held here and never read back from a file (Board #167 A; notes/PLAN-WATCH-WORDS.md)
   due=$("$PY" "$HERE/board.py" due 2>> "$MM_STATE_DIR/next.log") || { say "the watch: board.py due failed"; exit 0; }
