@@ -92,6 +92,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2494 the verifier: a86f472d READY TO LAND, 673 passed; it lands with the architect running, whose session goes on
   unfenced to its finish. LOW 1: the sign-in is three lines, not `/login` alone (my brief mended). LOW 2, fence.py's
   missing pi-sessions/ folder, the builder's.
+- THE ARCHITECT'S FENCE AND OUR PIN'S MOVE LANDED eee853f6..fb0e9839, 673 passed three times; pinned
+  fb0e9839202ae6aaddf46f51b27445a30b357e1b; the branch deleted. The hand gave way at 00:22:49 (12-25), the Board served
+  at 00:22:50, --ask rc 0, page 200. The three roles told. The architect ran on, unfenced; the sign-in's steps given to
+  the reviewer. #2496: the readers' round READY TO LAND, the builder's.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
