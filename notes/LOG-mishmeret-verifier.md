@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V478.** 2026-12-24 - #2457, Board #176 A, mutate.py shipped to every project and a row that says where it goes red,
+  its plan and build in one at 34c896bc: READY TO LAND (typed #2458, the operator's copy #2459).
+  mutate-shipped-176-2026-12-24.md. LOW 1, the text also found in the test file's path; LOW 2, a set-up's failure read
+  from the progress line; each a one-line fix, run, the builder's at the script's next touch or before the landing. A
+  NOTE: the gate's pytest_record plugin records the same fact, tried. 673 passed, 60 stored mutations of 60 RED; tried
+  in a scratch clone of the first project. Probes: ms/.
+
 - **V477.** 2026-12-24 - #2452, finished sessions' facts kept on disk, its plan and build in one at 6fb0fa54, with #182
   A's LOW 1: READY TO LAND (typed #2453, the operator's copy #2454), no finding. kept-facts-2026-12-24.md. Live servers
   on copies of the first project's Board folder: 39.6 s before, 0.29 s at a restart, 571 rows the same; two at once and
