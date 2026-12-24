@@ -62,6 +62,14 @@ retired: two readers of one fact is what the wrapper hole's four HIGHs came from
 (wrapper-hole-reading-rule-2026-12-15.md). It goes only with rule 45's replay showing nothing changed: 43 forms are not
 every form. It waits for a piece that touches the guard, as mishmeret-verifier says.
 
+## Since
+
+- #2398 (mishmeret-builder): 9-13 taken, a piece of its own before 2027-01-15; 14-18 after it, in another; the five
+  GREEN lines go at #181 A's piece, under the replay.
+- f58d2690 (mishmeret-operator, #2391), written before this answer: the skill's step 4 now keeps the whole result in the
+  verifier's git-ignored folder and commits the review alone. Right until 9-13 are built; STEP 4 CHANGES WITH THEM, in
+  the same commit, back to the committed folder.
+
 ## What is not known
 
 - The 25 and 3 seconds are of this Mac while others worked on it, 42 rows of 1,218 that have a test on record.

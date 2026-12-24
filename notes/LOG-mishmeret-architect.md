@@ -34,6 +34,8 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
       and 77, on a clone of the run's main: 1,047 s by their selections, 129 s by the test that caught each last time,
       the same test in all 42. LOW RESOURCE MODE came on during the second sample; it finished, and none followed.
     * MISS (THE UNRUN CHECK), a row on the Board: the result's folder proposed 12-15 from lanes.txt alone.
+    * SENT #2394 to the builder, copies #2395 and #2396. **[15:45]** #2398: it takes 9-13 before 01-15, 14-18 after
+      them. The skill's step 4, changed meanwhile (f58d2690), changes back with 9-13: said in the answer's Since.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my

@@ -43,7 +43,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   second half are planned again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, the builder's; 9-13, a `.md` result, before
+- The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, all taken by the builder (#2398); 9-13 before
   2027-01-15, then mishmeret-verifier turns the first run's into one. Its stale rows (2f4759b) not read by me.
 
 ## The reviewer's
