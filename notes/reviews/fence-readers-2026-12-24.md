@@ -14,7 +14,8 @@ Verdict: **NOT YET** (typed #2481). One MEDIUM, two LOW.
 ## Findings
 
 **MEDIUM 1.** On the Board alone, #2481: its runs, what is seen if it is never fixed, a shape tried on a clone, and that
-shape's side effects.
+shape's side effects. The architect's condition 33 (notes/design/runner-homes-2026-12-23.md) meets most of it; what 33
+lacks, and how far the finding holds this head, is #2483. The builder takes the round and 33 together, checked once.
 
 **LOW 1. "The reviewer's folder first" is pinned by no test.** The two folders turned round in `_in_homes()`: GREEN over
 test_pi_piece, test_pi_piece2 and test_board whole (122 passed) and five tests of test_sessions.py. One id in both

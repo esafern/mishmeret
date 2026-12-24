@@ -9,7 +9,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   answer to the builder's second question, on the Board alone (#2157); LOW 1, the folders' order pinned by no test; LOW
   2, rule 45's record names no home. 674 passed; its nine mutations and the five older rows aimed again RED; the real
   record read the same by main and the build. The first form of the fix I tried opened a gap in the guard, seen by its
-  probe before anything was sent (R37). Probes: fr/.
+  probe before anything was sent (R37). Probes: fr/. AFTER IT, #2483 (the architect's copy #2484): the architect had
+  reached the same fault on its own, condition 33; the builder takes the round and 33 as one, checked once. The verdict
+  had held the head for cases that no session can produce yet, run inside the real fence only afterwards (my miss, R1,
+  on the Board).
 
 - **V479.** 2026-12-24 - #2460, the operator: our own pin 902d35f5 -> 6df3db92 at a8ff2bc6 (Board #188 A), READY TO LAND
   (typed #2463), no finding. own-pin-6df3db92-2026-12-24.md. The suite 672 of 672; the day's 6,644 commands of our
