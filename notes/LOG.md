@@ -445,6 +445,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A TEXT, NOT A TEST'S NAME ALONE, says where a row goes red: f13 had failed in its own test, at another line.
     * THE SUITE FOUND A SIXTH LIST of the shipped skills, in test_sessions.py, which my search for one skill's name had
       missed: that list builds the names from their ends.
+    * READY TO LAND #2458 at 34c896bc, its two LOWs taken before the landing: the text is looked for in the test's name
+      and not its file's, and a failed set-up's own words are read. The line it gave for the second dropped any failure
+      that ends in "%]": the new row's fifth element showed it, ELSEWHERE where RED was expected. Its NOTE, not taken:
+      which test failed, by pytest_record in place of the summary's text.
     * MY suite.sh EXITED 0 WITH A RED SHARD, its figures alone telling: it exits by its parts now.
 - M104 (#2370, #2403), 2026-12-24, LANDED 7215d2a9..6df3db92: PLAN-KEPT-FACTS.md; READY TO LAND #2453; told #2455.
     * A LANDING RED ON WHAT ANOTHER BRANCH LEFT: mishmeret-mutations/ held only a `__pycache__`, which git ignores and

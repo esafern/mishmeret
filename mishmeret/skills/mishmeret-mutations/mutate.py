@@ -7,7 +7,8 @@ a test that writes through one that leaves TREE writes the original; a row whose
 refused.
 
 A fifth element says where the row must go red (Board #176 A): a text, the test's name or words of its failure. The row
-is RED only if one test failed, that one alone, and its id or its first `E ` line holds the text; else it is ELSEWHERE.
+is RED only if one test failed, that one alone, and its name (not its file's) or its first `E ` line holds the text;
+else it is ELSEWHERE.
 With `-x` in PYTEST_ARGS no second failure is seen.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
@@ -21,6 +22,7 @@ Prints the baseline's result, then RED, GREEN, ELSEWHERE, EXIT <code> or TIMEOUT
 failed and the first assertion or error line."""
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -66,7 +68,9 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     # after pytest's last summary heading alone: a test's own output may hold such lines
     summary = out.rpartition(" short test summary info ")[2].splitlines()
     failed = [ln.split(" ", 1)[1].split(" - ")[0] for ln in summary if ln.startswith(("FAILED ", "ERROR "))]
-    return p.returncode, next((ln.strip() for ln in out.splitlines() if ln.startswith("E ")), ""), failed
+    # under -q a set-up that fails is a letter E on the progress line, "E    [100%]": no failure's words
+    words = [ln.strip() for ln in out.splitlines() if ln.startswith("E ") and not re.fullmatch(r"E +\[ *\d+%\]", ln)]
+    return p.returncode, words[0] if words else "", failed
 
 
 def timed(*args):
@@ -94,7 +98,7 @@ def main(tree, rel, mutations, scratch, pytest_args):
             continue
         rc, first, failed = timed(tree, scratch, pytest_args, path, old, new)
         verdict = "RED  " if rc == 1 else "GREEN" if rc == 0 else rc if rc == "TIMEOUT" else f"EXIT {rc}"
-        if rc == 1 and where and not (len(failed) == 1 and (where in failed[0] or where in first)):
+        if rc == 1 and where and not (len(failed) == 1 and (where in failed[0].partition("::")[2] or where in first)):
             verdict = f"ELSEWHERE (not {where!r} alone)"
         print(f"{verdict} {name}  {''.join(f + '  ' for f in failed)}{first[:150]}")
         bad |= not verdict.startswith("RED")

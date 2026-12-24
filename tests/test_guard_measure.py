@@ -171,6 +171,13 @@ def test_a_row_that_names_where_it_goes_red_is_red_there_alone(tmp_path, capsys)
     assert rc == 1 and line.startswith("ELSEWHERE (not 'the second check' alone) r  tests/test_x.py::test_f"), line
     rc, line = said("F = 1\nG = 1\nH = 1", "none", "test_f")                              # it, and another with it
     assert rc == 1 and line.startswith("ELSEWHERE") and "::test_f  tests/test_x.py::test_h  E " in line, line
+    assert said("F = 1", "F = 2", "test_x")[1].startswith("ELSEWHERE"), "the words of its file's name (#2458, LOW 1)"
+    # a set-up that fails: its own words, not the progress line's letter E (LOW 2)
+    (tree / "tests" / "test_x.py").write_text(
+        "def setup_function():\n    assert 'F = 1' in open('x.py').read(), 'the set-up, at [90%]'\n\n\n"
+        "def test_s():\n    pass\n")
+    rc, line = said("F = 1", "F = 2", "the set-up")
+    assert rc == 0 and line.startswith("RED   r  tests/test_x.py::test_s  E       AssertionError: the set-up"), line
 
 
 def test_a_link_is_copied_as_a_link_and_no_row_writes_through_one(tmp_path):

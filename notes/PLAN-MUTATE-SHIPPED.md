@@ -20,7 +20,7 @@ Every role sees a skill's description at its start, and that is what was missing
 WHICH TEST: each row's line names the tests that failed, read from pytest's last summary, then the first `E ` line.
 
 WHERE IT MUST GO RED: an optional fifth element, a text - the test's name, or words of its failure. The row is RED only
-when one test failed, alone, and its id or its first `E ` line holds the text. Else it is ELSEWHERE, and the exit is 1.
+when one test failed, alone, and its name or its first `E ` line holds the text. Else it is ELSEWHERE, exit 1.
 - A text and not a list of tests, as #2319 sketched it: f13 went red in its own test, so a test's name would have passed
   it.
 - The fourth element may be null, for FILE. f13 names its words now. No other stored row changes.

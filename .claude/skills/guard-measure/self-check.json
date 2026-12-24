@@ -23,6 +23,8 @@
   ["mutate: the one test alone", "len(failed) == 1 and ", "", "mishmeret/skills/mishmeret-mutations/mutate.py"],
   ["mutate: the failure's words", " or where in first", "", "mishmeret/skills/mishmeret-mutations/mutate.py"],
   ["mutate: the failed tests from the summary alone", "out.rpartition(\" short test summary info \")[2]", "out", "mishmeret/skills/mishmeret-mutations/mutate.py"],
+  ["mutate: the test's name, not its file's", "failed[0].partition(\"::\")[2]", "failed[0]", "mishmeret/skills/mishmeret-mutations/mutate.py", "the words of its file's name"],
+  ["mutate: a set-up's own words", " and not re.fullmatch(r\"E +\\[ *\\d+%\\]\", ln)", "", "mishmeret/skills/mishmeret-mutations/mutate.py", "ELSEWHERE (not 'the set-up' alone)"],
   ["mutate: a null file is FILE", "path = path or rel", "pass", "mishmeret/skills/mishmeret-mutations/mutate.py"],
   ["mutate: found exactly once", "if count != 1:", "if False:", "mishmeret/skills/mishmeret-mutations/mutate.py"],
   ["mutate: each run's limit", "p.communicate(timeout=LIMIT)", "p.communicate()", "mishmeret/skills/mishmeret-mutations/mutate.py"],
