@@ -68,7 +68,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pin's move does not bring; Norm's passes reads; ours, visitor mode, refuses nothing but with a role signal or a
   `.pins/`. Whether a cloud session carries such a signal: not known. With Mishmeret and the pin on the machine, Girsa's
   copy passes commands and reads, and refuses a commit, a push and a write. On the reviewer's "yes" (22:44): the
-  shim's fix to girsa-operator, a REQUEST; the setup's two lines to the reviewer. No true cloud session was run.
+  shim's fix to girsa-operator, a REQUEST (#11531 there); the setup's two lines to the reviewer. No true cloud session
+  was run.
+- #2464 the builder: mutate.py shipped LANDED 2fa55435..3b3092b7 (673 passed); pinned
+  3b3092b7dc7bffca0e34006fbff277d0dfe0bf73; Girsa told (#11537 there), its verifier's old path ends with it.
+- OUR PIN'S MOVE TO 6df3db92 LANDED 4e8bbbd6..1eba8a55, 673 passed three times; pinned
+  1eba8a55ab1b887baff1c303addaf2b38419fa78; the branch deleted. The hand gave way at 23:08:10, the hooks' text as it
+  was, the Board served at 23:08:12; /api/board 0.33 s. The three roles told (#2468-#2470).
+- ASKED, #189: the architect in `fence.roles`, with our pin's move to 3b3092b7 in the same landing.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 

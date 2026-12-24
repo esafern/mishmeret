@@ -8,14 +8,15 @@ The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473 (17:35).
 LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
-6df3db92 (the Board quick after a restart). Norm's note of these: not given.
-OUR PIN'S MOVE to 6df3db92 (#188 A): a8ff2bc6 on operator-own-pin-6df3db92, with the verifier; then land it.
+6df3db92 (the Board quick after a restart), 3b3092b7 (mutate.py shipped). Norm's note of these: not given.
+Our pin's move to 6df3db92 landed, 1eba8a55. #189: the architect fenced, with our pin to 3b3092b7, one landing.
+A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A), the architect through its door; after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 2, pi's half on main, off: the architect in `fence.roles`, ASK it once #188's move is in (cleared, #2451): the
-reviewer's `/login` in its pane; `claude agents --json` compared inside and outside once. Claude's half on #177.
+Piece 2, pi's half: at #189's A, the reviewer's `/login` in the architect's pane; `claude agents --json` compared
+inside and outside once. Claude's half on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
@@ -49,8 +50,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #6's LOWs, #181 A (off; mine #2350: a launchd trial), #182 A, mutate.py shipped (#176 A), the
-  drill's record by 01-15 (#2396; to ask), Claude's fence (#177 A), job slots (#123 A), action journal, rule reach 4.
+- BUILDER'S ORDER: the drill's record by 01-15 (#2396; to ask), Claude's fence (#177 A), job slots (#123 A), action
+  journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
