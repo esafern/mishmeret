@@ -18,7 +18,8 @@ row GREEN now is that finding.
    pass unmutated; a red one is fixed (or its tests named) before the run.
 4. THE RUN: the same without `--baselines` (`--workers N` sized to the free cores; `--only FILE ...` for a part). Its
    output to a file, its status read. It writes `<runs>/<date>-<main's short sha>.json` and compares it with the
-   newest earlier one there; the results are kept in notes/reviews/mutation-drill/, committed.
+   newest earlier one there, so `<runs>` is a kept folder, the verifier's `.night/verifier-keep/`. What is committed is
+   the review, notes/reviews/mutation-drill-<date>.md: the counts, and each row that is not RED (#2391).
 5. READ EACH LINE: a GREEN is a finding - its test no longer sees its rule (once fixed, a row of
    notes/reviews/ESCAPES.md, the verifier's). A row "seen only by the whole suite or a clone" has its selection
    widened in manifest.json before the next run. A row not found once is re-pointed or retired in overrides.json

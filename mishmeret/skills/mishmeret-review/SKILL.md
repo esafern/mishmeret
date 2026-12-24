@@ -96,8 +96,9 @@ other rule holds in any project.
 - (R25) A probe's constructed input takes its times from the clock; a probe comparing two states of a setting runs
   each in its own process and calls the function as the served path does, with its arguments.
 - (R26) A case runs in its job's own environment (a launchd job's: `env -i`, its plist's PATH, no TERM) and stubs
-  nothing on the path the case is for. tmux runs real on a private server (`env -u TMUX TMUX_TMPDIR=<a short folder>
-  WEZTERM_UNIX_SOCKET=<a socket of its own>`; its panes a profile-less shell, the stubs first), never the live one.
+  nothing on the path the case is for. tmux runs real on a private server (`mkdir -p <a short folder> && env -u TMUX
+  TMUX_TMPDIR=<that folder> WEZTERM_UNIX_SOCKET=<a socket of its own>`, in one command: with a folder that is not there
+  tmux goes to the live server; its panes a profile-less shell, the stubs first), never the live one.
 - (R27) A probe calls the path the product runs (its entry point, its arguments), not a helper beside it; a probe's
   commit in a copy runs git's hooks, so the probe's environment goes on that commit too.
 - (R28) A probe that calls a Mishmeret module from outside its shim sets `MISHMERET_CONFIG` with
