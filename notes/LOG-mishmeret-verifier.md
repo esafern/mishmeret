@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V461.** 2026-12-24 - the reviewer's `/ponytail:ponytail-audit` in this pane: the whole repository at 80be5293, a
+  report alone (repo-audit-2026-12-24.md, twelve findings, given in the reply). Sent to nobody: the reviewer picks by
+  number. Its first: land.py's `verdict_refusal` ignores a READY TO LAND taken back, where hand.py keeps the last word
+  (a probe red; 0 of 184 on the record) - V-checks of the hand's landing did not compare the two. Probes: audit/.
+
+- **V460.** 2026-12-24 - #2345, the operator: our own pin 389fa5a -> 57c9d36 with `fence.hand` for the architect, at
+  a2c83baf, READY TO LAND (typed #2352), two NOTES (the hand writes the git hooks with .venv's Python; the Board's
+  server starts again once). own-pin-57c9d36-2026-12-24.md. The suite 608 of 608. Not run by anyone: launchd starting
+  the hand, a true pi session with a door - both looked at after the landing. Probes: pin12/.
+
+- **V459.** 2026-12-24 - #2346, the builder: PLAN-BACKGROUND.md at 2696c29f, READY ONCE REVISED (typed #2347, plain copy
+  #2350): five MEDIUMs, two LOWs, five NOTEs. background-plan-2026-12-24.md. Two placeholder sessions run and removed.
+  Its build is checked once, at its final commit.
+
 - 2026-12-24, operator's copy #2338 (the builder's fault, FYI, for my gate reproductions): a code landing's frozen
   gate running across 03:35 can go falsely red - macOS dirhelper clears old-dated files from the /var/folders copy
   (`cp -c -R` keeps dates; .git/HEAD is of Nov 1), giving tests/test_visitor.py "fatal: not a git repository". Not a

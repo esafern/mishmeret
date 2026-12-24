@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V451 are on main; it lands them itself, from its worktree.
+- This role lands its own notes, from its worktree.
 - The own pin is read live, from `.claude/mishmeret.json` on main, never from this file.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
@@ -18,14 +18,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
-2026-12-24 ALL CHECKED: fence round (V454, b938e8a3), mutate.py time limit (V453) + symlink (V455), M96 (V456,
-   5524981b), the core's wait/held/show line (V457, item 5 done, on main), M97 land.py frozen-copy just-read (V458,
-   #2340) - all READY TO LAND, my reviews on main, branch clear, nothing owed. hand #175 answered (#2322). The new core
-   rule "never a loop by hand": my waiters become board.py wait --gone/--main (on main now). THE DRILL (#2215, #2296,
-   V451) is the only open work, daytime
-   (01:30-22:45, NOT the small hours): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2
-   workers; `again` (3 GREEN), `report`; 251 left. Pin moved (V450/1); next move brings slow guard 7d85535b + stamp
-   feffdb26.
+THE DRILL (#2215, #2296, V451), daytime (01:30-22:45): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch>
+   --minutes 480 --wait, 2 workers; then `again` (its GREEN rows), `report`; the result to the builder and the operator,
+   against the last drill's. A STOP file in drill-1f2ad1c/ holds it. a12-gaps' a2 GREEN so far.
+THE OWN PIN'S MOVE (V460, a2c83baf READY TO LAND): after its LANDED and the reviewer's --install-hand, look at the live
+   hooks, the watch, the hand's first start and the architect's first door.
+THE BACKGROUND PLAN (V459): READY ONCE REVISED; its build checked once. THE AUDIT (V461): with the reviewer, by number.
+Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    Owed: Girsa's hook; #126 A 2.
@@ -52,8 +51,9 @@ finish the critical, begin nothing, commit, /finish-and-exit.
   sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
-  night's fence/mutate/M96/M97 scripts).
-- osh/ (the own shim's grid; plant.py, the demo's leftovers). The scratchpads of sessions past are disposable.
+  night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py; suite3.sh, the suite in three parts),
+  audit/ (V461).
+- osh/ (the own shim's grid; plant.py). The scratchpads of sessions past are disposable.
 
 ## How to resume
 
