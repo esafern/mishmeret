@@ -90,6 +90,18 @@ do not branch, as the architect's 1.2 asks; `terminal` keeps its two values (1.1
 - NOTES 1 to 3: in REFERENCE's costs and its not-measured list; NOTE 1 is in the question to the reviewer too. NOTE 4: a row
   with no pid is not absent, so nothing starts beside it; the next pass looks again. NOTE 5: the skill is in the Files.
 
+## The build's check (mishmeret-verifier's #2362: READY TO LAND at 98bab482), and its next round
+
+Six LOWs, none blocking while no project has the key; each is due before the first turns it on:
+1. the watch rings a role in the pass that started it, for the same message (the start row is not written yet);
+2. in_prompt reads a redraw's cursor moves as words: take every ESC[ sequence away, with 1 and not before it;
+3. --restart says nothing of a role whose stop was not heeded;
+4. words typed between the look and the ring are sent with it: the visit that types looks at the prompt itself;
+5. the morning says "sent to" when nothing was typed;
+6. three decisions no test sees: a window that still stands, a role on call left to its work, typing that failed.
+NOTES: "never typed over" is the watch's and --next's, not the night run's; a resumed session keeps its first start's
+MISHMERET_WOKEN; the status line is drawn with nobody attached, in a turn.
+
 ## What it does not do
 
 - No project is moved, Mishmeret's own neither (the reviewer).
@@ -105,5 +117,6 @@ mishmeret/background.py, mishmeret/config.py, mishmeret/term.sh, mishmeret/agent
 mishmeret/agents-morning.sh, mishmeret/finish_hook.py, mishmeret/board_hook.py, mishmeret/role_sessions.py,
 mishmeret/skills/mishmeret-sessions/SKILL.md, tests/test_background.py, tests/test_config.py, tests/test_term.py,
 tests/test_sessions.py, notes/background/mutations.json,
-.claude/skills/mutation-drill/manifest.json, docs/REFERENCE.md, README.md, notes/LOG.md,
+.claude/skills/mutation-drill/manifest.json, .claude/skills/mutation-drill/overrides.json,
+docs/REFERENCE.md, README.md, notes/LOG.md,
 notes/STATE-mishmeret-builder.md
