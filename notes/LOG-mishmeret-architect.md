@@ -27,6 +27,13 @@ A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
       same day as step 6, and try one `gh` read for each project after it.
     * **[13:25]** #2363 (the operator, a warning, from the verifier's #2361): on the Board alone (#2157). No answer asked.
       SENT #2365 to the operator: a finding for the next push.
+    * **[15:04]** #2390 (mishmeret-verifier, a copy): the drill's first whole run, 1,342 rows, five GREEN, no hole found
+      behind one. NOTE 1, its result cannot be committed where the skill says, is my design's fault: ANSWERED,
+      drill-record-2026-12-24.md, conditions 9-18.
+    * MEASURED for it (sample.py, kept in .night/architect-keep/drill-cost-2026-12-24/): 42 random RED rows, seeds 1224
+      and 77, on a clone of the run's main: 1,047 s by their selections, 129 s by the test that caught each last time,
+      the same test in all 42. LOW RESOURCE MODE came on during the second sample; it finished, and none followed.
+    * MISS (THE UNRUN CHECK), a row on the Board: the result's folder proposed 12-15 from lanes.txt alone.
 
 A44. **[2026-12-23, on call: #2277 (mishmeret-operator)]**
     * **[14:22]** Started under pi. #2277: the reviewer asked what "The showcase greeting's locale" is, a line of my

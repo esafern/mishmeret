@@ -20,7 +20,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   builder's piece, conditions 1-10 (9, one fence for every role; 10, the lander's requests). THE PUSH KEY is a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
   Scripts: scripts-2026-12-22.md.
-- The push check's environment (#145 A) LANDED ..9261002; its condition 5 waits on Girsa's pin.
 - An environment is listed by its names alone (`cut -d= -f1`): a key's value was printed 12-22. A CPU reading is read
   in a call before the one that starts the job.
 - A port or a server is read by connecting (`nc -z`), never netstat: here it lists no TCP socket (missed 12-22).
@@ -44,7 +43,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   second half are planned again after the fence (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once
   its pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- mishmeret-verifier: the drill, running (#2296). Its 76 stale rows were mended on main (2f4759b); I have not read them.
+- The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, the builder's; 9-13, a `.md` result, before
+  2027-01-15, then mishmeret-verifier turns the first run's into one. Its stale rows (2f4759b) not read by me.
 
 ## The reviewer's
 

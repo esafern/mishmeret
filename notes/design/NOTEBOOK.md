@@ -232,6 +232,9 @@ At start read section 1 alone; the rest by section, on demand.
   under the same permission: GitHub's right to make a release is its right to move a branch. And what a login is used
   for is counted on the whole record before a page says it: mine said "all of them reads" uncounted, and a week of the
   first project's record then said none where the whole held 12 (push-key-steps-2026-12-22.md, step 7).
+- A RECORD KEEPS WHAT ITS COMMIT CANNOT GIVE BACK. A run's record names its commit, its outcomes and what decided each;
+  what can be read again at that commit is a second copy. And a place is proposed for a record only once the very step
+  that puts it there has been run: I read the lane, not the notes landing's own rule (drill-record-2026-12-24.md).
 
 ## 2. Questions and answers
 
@@ -732,6 +735,9 @@ At start read section 1 alone; the rest by section, on demand.
   who makes a release, and which `gh` calls write? The reviewer, on GitHub's page, by a link the operator fills in; no
   token that writes. 17 writes on the record, one in the committed files. The read-only token takes the first
   project's second book's repository too, and pull requests to read: the page had left both out.
+- notes/design/drill-record-2026-12-24.md - mishmeret-verifier's #2390, the drill's first whole run: where is its result
+  kept, and (mine) what does a run cost? A `.md` that drill.py writes and reads back, target and selection left out;
+  the tests that caught a file's rows before, run first: 25 s a row to 3, on 42. Conditions 9-18.
 
 ## 3. The reviewer's decisions on its advice
 

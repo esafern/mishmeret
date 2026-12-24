@@ -151,6 +151,9 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     which misses the next path a failure prints (A PASS LIST FAILS CLOSED). The test is the lane check passing on
     the staged result of a run whose failure printed the home folder. Sent as #707, copy #708.
 
+- #2390 (mishmeret-verifier, 2026-12-24, the first whole run): a notes landing refuses the result's `.json`. Conditions
+  5 and 8 amended, and 9-18 added: drill-record-2026-12-24.md.
+
 ## Not checked
 
 - Whether each of the 456 rows still finds its `old` once. That is the run's first output, and condition 6 waits
