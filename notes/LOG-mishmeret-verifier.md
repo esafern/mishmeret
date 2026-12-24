@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V468.** 2026-12-24 - #2401, the background roles' second round: READY TO LAND at 20ad85ad (#2404, the operator's
+  copy #2405). The review: background-round-2-2026-12-24.md. LOW 1, a draft with a blank first line is read as empty (0
+  of 4,328 on the record; in_prompt too); LOW 2, a role left open is taken off the count twice at the plan's limit. My
+  keep's bgb/trial.py could have ended the live tmux server: its private folder was gone, and its cleanup kills the
+  server. It now makes the folder and names its socket; not run in between.
+
 - **V467.** 2026-12-24 - #2360's and #180's fixes on main as checked: 1de75f93 the sha itself, e777e542 = b3761aa5 by
   patch-id. The reviews tmux-folder-2026-12-24.md and last-word-2026-12-24.md, three ESCAPES rows, my miss at V172 on
   the Board. R26 makes the folder first (f58d2690, my words, #2392). #2395, the architect: the drill's record becomes a

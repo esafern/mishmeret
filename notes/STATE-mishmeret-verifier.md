@@ -21,8 +21,8 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer's --install-hand, on the operator's
    word: the hand's first start, the architect's first door.
-THE BACKGROUND BUILD (V462): READY TO LAND at 98bab482; its LOWs' round comes back once. Owed before a project's key:
-   launchd's own job, the reviewer's answer on the guard and claude stop, rm, attach.
+THE BACKGROUND BUILD (V462, V468): its LOWs' round READY TO LAND at 20ad85ad. Owed before a project's key: #181 A
+   (its plan #2402, read here once) and V468's two LOWs.
 #2360 and #180: on main, 1de75f93 and e777e542, reviewed (V467); what is open of #2360 is on the Board alone (#2385).
    The drill's result as a .md once drill.py writes one (#2395); the .json kept till then. The reviewer's: closing
    vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
@@ -52,7 +52,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py; suite3.sh, the suite in three parts),
-  audit/ (V461), bgb/ (V462, V463: trial.py runs real sessions).
+  audit/ (V461), bgb/ and bg2/ (V462, V468: trial.py, prompts3.py run real sessions).
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
