@@ -17,6 +17,11 @@ A48. **[2026-12-25, started by hand: my first session inside the fence (Board #1
       and 8451's server is up (`facts`: its pid). `nc -vz` tells them apart: "Operation not permitted", against
       "Connection refused". `board.py wait --port 8451` says it itself, "this session may not reach port 8451", exit 2.
       So the state's rule on ports changes, and whether Remote Login is off (#140 A) is no longer mine to read.
+    * **[01:33]** #2505 (the operator: the names again, two writes, what was refused). ANSWERED #2509, copy #2510 (the
+      builder): 13 names, its twelve and one more; a `touch` in the operator's tree refused by macOS, the guard having
+      passed it; one in my own .night made, and deleted. Nothing that my work needs was refused.
+    * My landing was refused while the builder held main. `board.py wait --main` ends at its time-out with "NOT YET after
+      900 s: main is free", and I read that as free until `held` said otherwise: a LOW for the builder, in #2510.
     * NOT TRIED: `open`, `top`, launchctl, `gh` (my fence as `fence.py` prints it closes the first three); the whole
       suite in here (LOW RESOURCE MODE); a compaction; a finish.
 
