@@ -40,9 +40,9 @@ Two places, since a command's text shows only what is typed. Revised after mishm
    WHAT PASSES: `claude logs`, `claude agents`, `background.py running` (reads); the caller's own sessions; a session
    with no role's name. (`background.py start` passed here until #185 A, below.)
 2. background.py ITSELF: `stop`, `type`, `screen`, `view` and `resume` refuse when `config.session_role()` names a role
-   and it is not the session's own: exit 4, said as what it is. agents.sh, agents-morning.sh and term.sh say that too,
-   and not "words are standing in its prompt"; term_send's /exit gives the stop's exit back. launchd's jobs, the
-   reviewer's terminal and the panes' views carry no role (term.sh's TERM_DROP). A role's own finish names itself.
+   and it is not the session's own: exit 4, said as what it is. agents.sh and agents-morning.sh say that too, and
+   not "words are standing in its prompt". A stop that failed for another reason is not said by term_send: its caller
+   looks whether the role left, and --restart names one that did not. launchd's jobs, the reviewer's terminal and the panes' views carry no role (term.sh's TERM_DROP). A role's own finish names itself.
 
 WHAT STAYS POSSIBLE, as the item says: the reviewer in a terminal of their own (`agents.sh --resume` too); the watch; a
 role's own finish; a role stopping a test session it started, one that has no role's name, by its id.
@@ -77,7 +77,7 @@ here. The probes under names of their own pass.
 ## Files
 
 - mishmeret/role_guard.py, mishmeret/background.py, mishmeret/role_sessions.py (the list's time given)
-- mishmeret/agents.sh, mishmeret/agents-morning.sh, mishmeret/agents-lib.sh, mishmeret/term.sh
+- mishmeret/agents.sh, mishmeret/agents-morning.sh, mishmeret/agents-lib.sh
 - .claude/skills/guard-measure/rules.py (RULES), .claude/skills/mutation-drill/manifest.json, overrides.json
 - tests/test_guard.py, tests/test_background.py, tests/test_env_gap.py
 - docs/REFERENCE.md, mishmeret/skills/mishmeret-sessions/SKILL.md

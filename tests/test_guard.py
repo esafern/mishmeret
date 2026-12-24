@@ -936,7 +936,7 @@ REF_CASES = [
 ]
 
 
-def test_a_ref_is_judged_by_the_repository_not_the_folder():
+def test_a_ref_is_judged_by_the_repository_not_the_folder(monkeypatch):
     """notes/PLAN-PROTECTED-REFS.md (the first project's Board #304 A, #310 A): a command that moves a ref is judged by
     the ref it moves, wherever in the shared repository it runs - main's branch the operator's, a `guard.refs` ref its
     owner's alone, the branch checked out in a role's worktree that role's and the operator's, and the worktree too; the
@@ -946,6 +946,7 @@ def test_a_ref_is_judged_by_the_repository_not_the_folder():
     a split value, `$@`, xargs), LOW 2 (an unreadable worktree list refused) and NIT 1 (a copy reads its first name);
     and a function's body, read at last. Each case of REF_CASES, as the probe judged it."""
     import importlib.util
+    monkeypatch.delenv("N", raising=False)      # `a$N` is a name that cannot be read (#2427, NOTE 3)
     spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
     rg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rg)
@@ -1708,7 +1709,8 @@ def test_a_listed_script_is_run_by_its_roles_alone_by_any_name_for_it(tmp_path, 
                "env A=1 python3.12 tools/x.py", "(python3 tools/x.py)", "(cd tools; python3 x.py)",   # V134 MEDIUM 1
                "x=$(python3 tools/x.py)", "echo \"$(python3 tools/x.py)\"", "echo `python3 tools/x.py`",
                "python3 -Wignore::DeprecationWarning tools/x.py", "python3 -Xpycache_prefix=/tmp tools/x.py",  # NOTE 2
-               "python3 2>/dev/null tools/x.py", "python3 tools/x.py 2>&1 | tail -3"]     # a redirect, the round's
+               "python3 2>/dev/null tools/x.py", "python3 tools/x.py 2>&1 | tail -3",     # a redirect, the round's
+               "python3 \\\n tools/x.py", "python3 -u \\\n  tools/x.py"]                  # a line continued (#2427)
     fine = ["cat tools/x.py", "python3 tools/y.py", "python3 -c 'import tools.x'", "python3 -m pytest", "git add tools/x.py",
             "ls tools"]
     for cmd in refused:
@@ -1868,12 +1870,19 @@ def test_no_role_stops_or_types_into_another_roles_background_session(tmp_path, 
                     "claude --resume ex-operator x",        # it runs in a pane: no background row names it
                     "python3 background.py stop ex-verifier", "python3 mishmeret/background.py type ex-verifier '/exit'",
                     "python3 background.py screen ex-verifier", "python3 background.py view ex-architect-2",
-                    "python3 background.py resume ex-verifier s1 'go on'", "bash bgn.sh"):
+                    "python3 background.py resume ex-verifier s1 'go on'", "bash bgn.sh",
+                    # a line continued (#2427, MEDIUM 1); the daemon's stop ends every session (MEDIUM 2)
+                    "claude stop \\\n aaaa1111", "claude rm \\\n  aaaa1111", "claude \\\n stop aaaa1111",
+                    "claude --resume \\\n aaaa1111 -p x", "claude daemon stop", "claude daemon stop --any",
+                    "claude daemon uninstall"):
         said = why(refused)
         assert said and "[others-session]" in said and "board.py send --to ex-" in said, (refused, said)
     for unread in ("claude stop $NOT_SET_X", "claude rm $(cat f)", "claude stop `cat f`", "claude stop {aaaa,cccc}1", "claude attach ex-ver*", 'for i in a b; do claude stop "$i"; done', "claude stop ''",
                    "claude --resume $NOT_SET_X -p x", "claude -c -p x", "claude --continue x", "claude -pc x", "bash one.sh aaaa1111",
-                   "bash go.sh s-none", "python3 background.py stop $NOT_SET_X"):
+                   "bash go.sh s-none", "python3 background.py stop $NOT_SET_X",
+                   "claude agents --json --all | jq -r '.[].id' | xargs -n1 claude stop", "cat ids | xargs claude rm",
+                   "cat ids | xargs -I{} claude stop {}", "cat ids | xargs claude --resume",
+                   "cat names | xargs -n1 python3 background.py stop"):
         said = why(unread)
         assert said and "[session-unread]" in said and "by its id" in said, (unread, said)
     fine = ("claude stop cccc3333", "claude stop dddd4444", "claude attach try-one", "claude stop dddd4444 aaaa1111", "claude rm --help",
@@ -1881,6 +1890,8 @@ def test_no_role_stops_or_types_into_another_roles_background_session(tmp_path, 
             "claude --resume s-builder -p x", "claude --resume s-none -p x", "claude -p 'stop aaaa1111'", "claude --bg -- --resume s-verifier",
             "echo claude stop aaaa1111", "grep -n 'claude stop aaaa1111' f", "git commit -m 'claude stop aaaa1111'", "claude-x stop aaaa1111",
             "claude", "claude --resume", "claude update", "python3 background.py running ex-verifier",
+            "claude stop \\\n cccc3333", "claude -p 'claude stop \\\n aaaa1111'", "claude daemon status", "claude daemon logs",
+            "claude daemon stop --help", "cat f | xargs claude -p", "cat f | xargs claude stop dddd4444",
             "python3 background.py stop ex-builder", "python3 background.py stop try-one", "bash bg.sh ex-verifier")
     for cmd in fine:
         assert why(cmd) is None, cmd
@@ -1926,20 +1937,23 @@ def test_no_session_is_started_under_another_roles_name(monkeypatch):
                     "claude --agent ex-builder --agent ex-verifier", "claude --agents '{}' --agent 'ex-verifier' -p x",
                     "nohup claude --agent ex-verifier", "bash -c 'claude --agent ex-verifier'", "bash named.sh",
                     "pi --no-extensions --name x --role ex-verifier -e g.ts", "/opt/bin/pi --role=ex-verifier go",
-                    '"pi" --role ex-verifier go',
+                    '"pi" --role ex-verifier go', "claude --agent \\\n ex-verifier", "pi --role \\\n ex-verifier",
+                    "claude --name ex-verifier -p x", "claude --agent ex-builder -n ex-verifier-2", "claude --name=ex-verifier",
                     "python3 background.py start ex-verifier", "python3 mishmeret/background.py start ex-verifier --effort high"):
         said = why(refused)
         assert said and "[others-name]" in said and "board.py send --to " in said, (refused, said)
     for unread in ("claude --agent $NOT_SET_X -p x", "for r in a b; do claude --agent $r -p x; done", "claude --agent $(cat f)",
                    "bash one.sh ex-verifier", "pi --role $NOT_SET_X", "bash pi.sh ex-verifier",
-                   "python3 background.py start $NOT_SET_X"):
+                   "python3 background.py start $NOT_SET_X", "cat names | xargs claude -p x --agent",
+                   "cat names | xargs -n1 python3 background.py start"):
         said = why(unread)
         assert said and "[session-unread]" in said and "gives its session cannot be read" in said, (unread, said)
     for fine in ("claude --agent ex-builder -p x", "claude --agent try-one -p x", "claude --agent", "claude --agents '{}' -p x",
                  "claude -p -- --agent ex-verifier", "claude -p 'start --agent ex-verifier'", "echo claude --agent ex-verifier",
                  "git commit -m 'claude --agent ex-verifier'", "claude --role ex-verifier", "pi --agent ex-verifier",
                  "pi --role ex-builder", "pi rm ex-verifier", "pip --role ex-verifier", "python3 background.py start ex-builder",
-                 "bash bg.sh ex-verifier"):
+                 "bash bg.sh ex-verifier", "claude --agent ex-builder --name ex-builder-4", "claude --name try-one -p x",
+                 "claude --name $NOT_SET_X -p x", "cat f | xargs claude -p x --name"):
         assert why(fine) is None, fine
     assert why("claude --agent ex-builder", "ex-operator") and why("claude --agent ex-builder", None)
     monkeypatch.setattr(rg, "_other_projects", lambda: ({}, True))

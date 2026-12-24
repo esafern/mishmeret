@@ -869,7 +869,8 @@ kills, names a private server for each: `env -u TMUX TMUX_TMPDIR=<folder> WEZTER
 The folder is made first: with one that is not there tmux says nothing and goes to the live server, so the guard
 refuses a tmux kill whose folder is neither there nor made earlier in the same command, one with an empty value or the
 live server's own folder, and `-S` with the live server's socket. So, for a test's tmux server: make its folder and set
-its variable in the same command as the kill, or name its socket with `tmux -S`.
+its variable in the same command as the kill, or name its socket with `tmux -S`. A removal written in a function is
+read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`.
 
 Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
 that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's
@@ -922,15 +923,17 @@ Its costs: a view is drawn again, for a moment at 200 columns, when a script rea
 the running sessions every ten seconds (0.17 s of CPU).
 
 ANOTHER ROLE'S SESSION IS NOT A ROLE'S TO STOP OR TYPE INTO. The role guard refuses `claude stop`, `kill`, `rm`, `attach`
-and `respawn`, a `claude --resume`, and `background.py`'s steps, on a session of another role; and on a target that it
-cannot read (`claude stop $ID`, `claude -c`): name the session by its id. `background.py` refuses the same by itself
+and `respawn`, a `claude --resume`, and `background.py`'s steps, on a session of another role; `claude daemon stop`
+while a role has one; and a target that it cannot read (`claude stop $ID`, `claude -c`, `... | xargs claude stop`, a
+test's own sessions too): name the session by its id. `background.py` refuses the same by itself
 when a role's session runs it, and `agents.sh --restart`, `--resume` and `--watch` and the night and morning runs then
 say so and do nothing. They stay the watch's, a role's own finish's, and yours in a terminal of your own; a `!` command
 typed in a role's pane is that role's. A test session that a role started, under no role's name, is its own to stop.
 
 NOR DOES A ROLE START A SESSION UNDER ANOTHER ROLE'S NAME: the guard and git's hooks take a session's role from it. The
 role guard refuses `claude --agent ROLE`, `pi --role ROLE` and `background.py start ROLE` for any role but the caller's
-own, those of the projects in `projects` too, and a name that it cannot read. `agents.sh ROLE` starts a role as before,
+own, those of the projects in `projects` too, and a name that it cannot read; and `claude --name ROLE`, the name by
+which the watch finds a role, where it can be read. `agents.sh ROLE` starts a role as before,
 and a test's session takes an agent that is no role's. It reads the command as it is written, one level into a script:
 a guard on the ordinary forms (README, Limits).
 

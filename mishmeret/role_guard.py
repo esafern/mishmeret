@@ -3225,10 +3225,14 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
 
 def _no_redirects(command, masked, start, end):
     """`command[start:end]`'s words as the shell gives them, its redirects taken out (`2>/dev/null`, `> /tmp/o`) - found
-    in the masked text, so a `>` inside quotes is a word's."""
+    in the masked text, so a `>` inside quotes is a word's - and a line continued by a backslash read on, as the mask
+    has it (mishmeret-verifier's #2427: the newline had been read as the word that stands there)."""
     s = list(command[start:end])
     for r in re.finditer(r"(?<!\S)" + REDIRECT.pattern + r"[ \t]*" + WORD, masked[start:end]):
         s[r.start():r.end()] = " " * (r.end() - r.start())
+    for r in re.finditer(r"\\\n", command[start:end]):
+        if masked[start + r.start() + 1] == " ":
+            s[r.start():r.end()] = "  "
     return _split("".join(s))
 
 
@@ -3631,7 +3635,7 @@ def _resumed(words):
 
 
 def _started_as(words, flag):
-    """Each name that `claude WORDS` or `pi WORDS` gives its session's role with `flag`."""
+    """Each name that `claude WORDS` or `pi WORDS` gives its session, or its role, with `flag`."""
     words = words[:words.index("--")] if "--" in words else words
     return [w[len(flag) + 1:] for w in words if w.startswith(flag + "=")] + [
         b for a, b in zip(words, words[1:]) if a == flag]
@@ -3668,14 +3672,21 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
     """None, or the reason to refuse `role` the command: it stops, or types into, another role's background session, or
     starts one under another role's name (the comment above)."""
     masked, acts = mask(command), []            # (what it runs, its target or None for all, a resume, claude's own)
-    starts = ("claude --agent", "pi --role", "background.py start")
+    starts = ("claude --agent", "claude --name", "pi --role", "background.py start")
     for m in _found(CLAUDE, command, masked):
         a = re.compile(r"\S*").match(command, m.start(3)).end()     # past the quote `"claude"` ends with
         words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]
+        if re.search(r"(?<![\w-])xargs(?![\w-])", command[m.start(1):m.end(1)]):
+            words.append("$")                   # xargs gives it its last words, which nothing here can read
         if m.group(2) == "pi":
             acts += [("pi --role", name, False, True) for name in _started_as(words, "--role")]
             continue
         acts += [("claude --agent", name, False, True) for name in _started_as(words, "--agent")]
+        # a display name alone gives no authority, but the watch finds a role by it: judged when it can be read
+        acts += [("claude --name", name, False, True) for flag in ("--name", "-n") for name in _started_as(words, flag)
+                 if name and not UNREAD.search(name) and name != "$"]
+        if words[:2] in (["daemon", "stop"], ["daemon", "uninstall"]) and not {"-h", "--help"} & set(words):
+            acts.append((f"claude daemon {words[1]}", None, False, True))       # it ends every background session
         if words[:1] and words[0] in SESSION_VERBS:
             if {"-h", "--help"} & set(words):
                 continue
@@ -3684,8 +3695,9 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
                 acts.append((f"claude {words[0]}", None if "--all" in words else first, False, True))
         elif _resumed(words) is not None:
             acts.append(("claude --resume", _resumed(words), True, True))
-    acts += [(f"background.py {verb}", rest[0], False, False) for _, verb, rest in _calls(command, masked, "background.py")
-             if verb in BACKGROUND_STEPS and rest]
+    # with no role written, xargs gives it one
+    acts += [(f"background.py {verb}", (rest or [""])[0], False, False)
+             for _, verb, rest in _calls(command, masked, "background.py") if verb in BACKGROUND_STEPS]
     others, unread = _other_projects() if acts else ({}, False)
     names = ROLE_NAMES | set(others)
     for what, target, resumed, claudes in acts:
@@ -3708,10 +3720,10 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
                     "again when the sessions can be read")
         whose = sorted(whose - {role})
         if whose and what in starts:
-            return (f"refused by the role guard [others-name]: `{what}` here starts a session as {whose[0]}, with its "
-                    "name and its authority - a role is started by the watch, `agents.sh` or the reviewer; what you need "
-                    f"of it goes on the Board (`board.py send --to {whose[0]}`), and a test's session takes a name that "
-                    "is no role's")
+            return (f"refused by the role guard [others-name]: `{what}` here gives a session the name of {whose[0]}, by "
+                    "which it is taken for that role - a role is started by the watch, `agents.sh` or the reviewer; what "
+                    f"you need of it goes on the Board (`board.py send --to {whose[0]}`), and a test's session takes a "
+                    "name that is no role's")
         if whose:
             return (f"refused by the role guard [others-session]: `{what}` here can reach the background session of "
                     f"{', '.join(whose)} - a role's session is stopped and typed into by the watch, its own finish or the "
