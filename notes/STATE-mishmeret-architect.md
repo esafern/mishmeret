@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Conditions 33 and 34 are on main (e2464a15); what is left of them is the builder's (#2495).
+- Conditions 33 and 34 are on main (e2464a15), and what #2495 left of them (c61cc90d).
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), first on 2026-12-25: what works and what
   is refused there is A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
@@ -17,7 +17,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   back; Girsa's and Norm's writes.
 - KEPT in .night/architect-keep/, each until what A47's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439, #2447, #2471, #2495 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2439, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`

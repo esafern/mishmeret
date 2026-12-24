@@ -22,6 +22,10 @@ A48. **[2026-12-25, started by hand: my first session inside the fence (Board #1
       passed it; one in my own .night made, and deleted. Nothing that my work needs was refused.
     * My landing was refused while the builder held main. `board.py wait --main` ends at its time-out with "NOT YET after
       900 s: main is free", and I read that as free until `held` said otherwise: a LOW for the builder, in #2510.
+    * **[01:46]** Main free, and MY FIRST LANDING FROM INSIDE THE FENCE: 8b9c8507, by the hand, at the first try. SENT
+      #2511 (the operator).
+    * #2495's two LOWs are on main (c61cc90d, read in the diff), so .night/architect-keep/fence-readers is deleted, as
+      A47 said.
     * NOT TRIED: `open`, `top`, launchctl, `gh` (my fence as `fence.py` prints it closes the first three); the whole
       suite in here (LOW RESOURCE MODE); a compaction; a finish.
 
