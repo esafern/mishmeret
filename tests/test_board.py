@@ -843,7 +843,8 @@ def test_a_second_session_has_its_own_address_messages_and_ring(tmp_path, monkey
     # THE READER (condition 1)
     assert [rs.address("ex-builder", n) for n in ("ex-builder-3", "ex-verifier-2", "ex-builder-x", "ex-builder", None)] \
         == ["ex-builder-3", "ex-builder", "ex-builder", "ex-builder", "ex-builder"]
-    assert {r: s for r, (s, _) in rs.latest_sessions(str(folder), ["ex-verifier", "ex-builder", "ex-operator"]).items()} \
+    paths = map(str, folder.glob("*.jsonl"))
+    assert {r: s for r, (s, _) in rs.latest_sessions(paths, ["ex-verifier", "ex-builder", "ex-operator"]).items()} \
         == {"ex-verifier": "own", "ex-builder": "stray", "ex-operator": "older"}, "#590: -4 is not the role's"
     for sid, want in (("four", "ex-verifier-4"), ("own", "ex-verifier"), ("stray", "ex-verifier"), (None, "ex-verifier")):
         env = {"CLAUDE_CODE_AGENT": "ex-verifier", **({"CLAUDE_CODE_SESSION_ID": sid} if sid else {})}

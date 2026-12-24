@@ -439,7 +439,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M105 (Board #176 A), 2026-12-24: mutate.py shipped, PLAN-MUTATE-SHIPPED.md, on `builder-mutate-shipped`.
+- M106 (the fence's Claude half, step 1), 2026-12-24: our readers look in a role's own home, PLAN-FENCE-READERS.md, on
+  `builder-fence-readers`.
+    * A SIXTH READER, the role guard's for `--resume`, was in no list: found by grepping every use of the one folder.
+    * A LOOK WENT FROM 0.3 TO 16 ms, since the homes' folder is found by asking git; kept for the process, 0.6.
+    * SIX OLDER ROWS WENT STALE with the lines they name, found by test_every_stored_row before any commit.
+- M105 (Board #176 A), 2026-12-24, LANDED 2fa55435..3b3092b7: mutate.py shipped, PLAN-MUTATE-SHIPPED.md; READY TO LAND
+  #2458 and #2462; told #2464.
     * A SKILL OF ITS OWN, not mishmeret-review's folder: that is outside this role's lane, and #176's words name the
       operator's folder alone.
     * A TEXT, NOT A TEST'S NAME ALONE, says where a row goes red: f13 had failed in its own test, at another line.

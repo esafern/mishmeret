@@ -740,7 +740,8 @@ ITS HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CO
 `AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its
 own, so it needs one sign-in: the reviewer types `/login` in the role's own pane, where pi runs inside the fence. Never
 start pi on that folder outside the fence: its login file can hold a command that pi runs, and the role writes that
-file. The usage figures read each home's sessions.
+file. The usage figures, the page, the scripts and the guard read each home's sessions, pi's and Claude Code's, beside
+the reviewer's own folder.
 
 ITS START: `agents.sh` has `fence.py --start ROLE` make the home and the fence, then try the fence: the record, main's
 git files, the settings, the config, the fence itself and the home's links are each opened for appending inside it,

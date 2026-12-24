@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from test_pi_piece import PI_ROLE, fake_pi, load, presence, proj  # noqa: F401 (fixtures)
+from test_pi_piece import PI_ROLE, bash, fake_pi, load, presence, proj  # noqa: F401 (fixtures)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.join(HERE, "pi", "session-tree.jsonl")
@@ -169,4 +169,35 @@ def test_a_project_whose_roles_all_run_pi_needs_no_claude_folder(proj, monkeypat
     assert ru.project_dir() is None and ru.transcript("x") is None
     pi_file(ru)
     assert ru.role_usage(DAY)[PI_ROLE]["main"]["calls"] == 9
-    assert "MM_PROJECTS=''\n" in load("config").shell()
+    assert "MM_SESSION=" in load("config").shell()
+
+
+def test_a_session_in_a_roles_own_home_is_found_by_every_reader(proj, capsys):
+    """notes/PLAN-FENCE.md, the architect's condition 26: a fenced Claude Code role keeps its transcripts in a home of
+    its own, and each reader finds them there as in the reviewer's folder, which it still reads."""
+    ru, rs, rg = load("role_usage"), load("role_sessions"), load("role_guard")
+    at = lambda hm: f"2030-01-02T{hm}:00.000Z"
+    asked = lambda hm: {"type": "user", "timestamp": at(hm), "message": {"content": "a question"}}
+    said = {"type": "assistant", "timestamp": at("12:01"), "message": {
+        "id": "m1", "model": "claude-x", "role": "assistant", "content": [],
+        "usage": {"input_tokens": 7, "output_tokens": 1}}}
+    named = lambda role: ({"type": "agent-setting", "agentSetting": role}, {"type": "agent-name", "agentName": role})
+    records = (*named("ex-builder"), asked("12:00"), said,
+               {"type": "system", "subtype": "turn_duration", "timestamp": at("12:01")}, asked("12:11"))
+    home = os.path.join(load("config").load()["state_dir"], "homes", "ex-builder", "projects")
+    for tree, sid in (("tx", "s-own"), ("another-tree", "s-tree")):
+        os.makedirs(os.path.join(home, tree))
+        with open(os.path.join(home, tree, sid + ".jsonl"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(map(json.dumps, records)) + "\n")
+        os.utime(fh.name, (LATER, LATER))
+    claude_transcript(proj, "s-old", "ex-verifier", *named("ex-verifier"))
+    own, tree = f"{home}/tx/s-own.jsonl", f"{home}/another-tree/s-tree.jsonl"
+    assert ru.transcript("s-own") == own and ru.transcript("s-tree") is None
+    assert ru.transcript("s-old") == str(proj / "tx" / "s-old.jsonl")
+    assert ru.role_usage(DAY)["ex-builder"]["main"]["inp"] == 7 and ru.request_waits() == {"ex-builder": [600]}
+    rs._claude_rows = lambda *more, **kw: []                                   # none runs: agents.sh --resume's reader
+    assert rs.main(["ex-builder", "ex-verifier"]) in (0, None)
+    assert [ln.split("\t")[1] for ln in capsys.readouterr().out.splitlines()] == ["s-own", "s-old"]
+    found = bash(proj, "transcript_of s-own; transcript_of s-tree; transcript_of s-old; transcript_of s-none")
+    assert found.stdout.split() == [own, tree, str(proj / "tx" / "s-old.jsonl")], found
+    assert rg._whose("s-tree", True, ["ex-builder", "ex-verifier"]) == {"ex-builder"}

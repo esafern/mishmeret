@@ -6,11 +6,11 @@ day and all five sessions ended mid-work, none landed. Their transcripts stay on
 (`claude --resume <id>`) with its context; this finds which transcript is each role's latest.
 
 A role's sessions are the transcripts Claude Code keeps for the project's tree, where the roles start
-(`role_usage.project_dir()`: `<claude_projects>/<the tree's path, every character but a letter or digit made
-"-">/<session id>.jsonl`), whose `agent-setting` record names the role (`claude --agent <role>` writes it near the
-top). The latest is the one written last. A role whose latest session is still running (`claude agents --json` lists
-it) is marked live: agents.sh never starts a second copy of it, and never falls back to an older session of a role
-that is running.
+(`role_usage.claude_files()`: `<claude_projects>/<the tree's path, every character but a letter or digit made
+"-">/<session id>.jsonl`, and the same under a role's own home), whose `agent-setting` record names the role
+(`claude --agent <role>` writes it near the top). The latest is the one written last. A role whose latest session is
+still running (`claude agents --json` lists it) is marked live: agents.sh never starts a second copy of it, and never
+falls back to an older session of a role that is running.
 
 usage:  python3 role_sessions.py ROLE...
 prints one line per ROLE, tab-separated:
@@ -227,16 +227,12 @@ def runner_of(role, rows):
     return "absent" if not kinds else "pi" if kinds == {"pi"} else "claude"
 
 
-def latest_sessions(folder, roles):
-    """{role: (session id, mtime)} of each role's latest transcript in `folder`. A file is a transcript when its name is
-    a session's id - plain characters, no dash first: agents.sh --resume types it after `claude --resume`."""
+def latest_sessions(paths, roles):
+    """{role: (session id, mtime)} of each role's latest transcript among `paths`. A file is a transcript when its name
+    is a session's id - plain characters, no dash first: agents.sh --resume types it after `claude --resume`."""
     found = {}
-    try:
-        names = [n for n in os.listdir(folder) if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*\.jsonl", n)]
-    except OSError:
-        return found
-    paths = sorted((os.path.join(folder, n) for n in names), key=os.path.getmtime, reverse=True)
-    for path in paths:
+    paths = [p for p in paths if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*\.jsonl", os.path.basename(p))]
+    for path in sorted(paths, key=os.path.getmtime, reverse=True):
         if len(found) == len(roles):
             break
         role = role_of(path)
@@ -297,7 +293,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("roles", nargs="+")
     args = ap.parse_args(argv)
-    found = latest_sessions(role_usage.project_dir() or "", set(args.roles))   # "": no Claude Code folder, none found
+    found = latest_sessions(role_usage.claude_files(), set(args.roles))
     live = live_sessions()
     if live is None:
         print("role_sessions: could not read the running sessions", file=sys.stderr)

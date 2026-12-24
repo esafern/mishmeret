@@ -67,7 +67,7 @@ def test_a_session_is_told_to_the_scripts_in_plain_characters(tmp_path, monkeypa
         path = tmp_path / f"{name}.jsonl"
         path.write_text(json.dumps({"type": "agent-setting", "agentSetting": "ex-builder"}) + "\n", encoding="utf-8")
         os.utime(path, (1000 + i, 1000 + i))
-    found = rs.latest_sessions(str(tmp_path), ["ex-builder"])
+    found = rs.latest_sessions(map(str, tmp_path.glob("*.jsonl")), ["ex-builder"])
     assert found == {"ex-builder": ("0a1b2c3d-0000-4000-8000-000000000001", 1000)}, found
     rows = [{"name": "ex-builder", "status": "idle'; x #", "sessionId": "s 1$(y)`z`\n", "pid": "11 ;"}]
     monkeypatch.setattr(rs, "running", lambda: rows)

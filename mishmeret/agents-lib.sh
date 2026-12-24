@@ -22,7 +22,6 @@ DIR="$MM_ROOT"
 # first pass, 2026-12-01 ("board.py due failed"; the log's M32), and its night run's reads of a role
 PY="${MM_PYTHON:-python3}"
 ROLES="$MM_ROLES"
-PROJECTS="$MM_PROJECTS"
 SESSION="$MM_SESSION"
 
 # A ROLE RUN BY PI (the config's `runner: pi`; notes/PLAN-PI-FIRST-CLASS.md, item 4; mishmeret-architect's condition 4):
@@ -83,7 +82,7 @@ colour_of() {   # role -> its colour (MM_COLOURS, "name=colour" words)
 }
 
 transcript_of() {   # sessionId -> its transcript's path, or nothing
-  ls "$PROJECTS"/*/"$1".jsonl 2>/dev/null | head -1
+  "$PY" "$HERE/role_usage.py" transcript "$1" 2>/dev/null     # in the reviewer's folder or a role's own home
 }
 
 role_info() {   # role -> "status sessionId pid", or "absent - -" when it is not running; "unknown - -" and status 1

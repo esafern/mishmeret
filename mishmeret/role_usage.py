@@ -12,6 +12,7 @@ token kinds on one scale at their relative list prices on one model - input 1, c
 Each transcript is parsed again only when its size or mtime changed. Needs only Python's standard library."""
 import argparse
 import bisect
+import functools
 import glob
 import json
 import os
@@ -40,9 +41,30 @@ def project_dir():
 def transcript(session_id):
     """The path of a session's transcript in this project, or None - the one place the Board finds it (girsa-verifier,
     2026-10-26, LOW 3)."""
+    found = session_id and claude_files(f"{glob.escape(os.path.basename(str(session_id)))}.jsonl")
+    return found[0] if found else None
+
+
+@functools.lru_cache       # main_clone asks git, 10 ms, and the page looks for a transcript many times
+def _homes(state_dir, root):
+    return os.path.join(config.expand(state_dir, config.main_clone(root)), "homes")
+
+
+def _in_homes(runner_folder, theirs, tree):
+    """The folders, as patterns, of one runner's sessions started in `tree`: `theirs`, the reviewer's, and that of each
+    role that has a home of its own (fence.py; the architect's condition 26)."""
+    homes = glob.escape(_homes(config.load()["state_dir"], config.root()))
+    return [os.path.join(f, tree) for f in (glob.escape(theirs), os.path.join(homes, "*", runner_folder))]
+
+
+def claude_files(name="*.jsonl", any_tree=False):
+    """Claude Code's transcripts by the pattern `name`, the reviewer's folder first: the project's tree's, or any's."""
     folder = project_dir()
-    path = os.path.join(folder, f"{os.path.basename(str(session_id))}.jsonl") if session_id and folder else None
-    return path if path and os.path.exists(path) else None
+    if not folder:
+        return []
+    theirs, tree = os.path.split(folder)
+    return [p for f in _in_homes("projects", theirs, "*" if any_tree else glob.escape(tree))
+            for p in glob.glob(os.path.join(f, name))]
 
 
 def _pi(session_id):
@@ -340,8 +362,8 @@ def _pi_requests(path, fin=((), ())):
 WAIT_DAY, MIN_WAITS = 12 * 3600, 10     # a wait of 12 hours or more is the night's; under ten waits, no percentile
 
 
-def request_waits(folder=None):
-    """{role: [its idle waits, whole seconds, sorted]} over every transcript of the project's folder, Claude Code's and
+def request_waits():
+    """{role: [its idle waits, whole seconds, sorted]} over every transcript of the project, Claude Code's and
     pi's pooled (notes/PLAN-IDLE-LIMIT.md; mishmeret-architect's condition 3, Board #37 A): for each request after the
     role's first, from the latest end of a working turn after the request before it, to it - what the finish clock
     counts (board.due: now - last_work_end). A request: a prompt reaching the role when its turn has ended, neither a
@@ -349,8 +371,7 @@ def request_waits(folder=None):
     command, so a wait the limit cut short is read whole, into the next session (V115 MEDIUM 1). Waits of WAIT_DAY or
     more are left out. Measured, notes/PLAN-RELATIONSHIPS.md: 17 s over two projects' folders, so kept once a day."""
     reqs, ends, fin = {}, {}, finishes()
-    claude = folder or project_dir()
-    for path in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ()):
+    for path in claude_files():
         role, ended, kind = None, True, "work"
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
@@ -377,7 +398,7 @@ def request_waits(folder=None):
                     if role and kind == "work":
                         reqs.setdefault(role, []).append(t)
                 ended = False
-    for path in (pi_files() if folder is None else ()):
+    for path in pi_files():
         role, ts, es = _pi_requests(path, fin)
         if role:
             reqs.setdefault(role, []).extend(ts)
@@ -564,15 +585,12 @@ def pi_dir():
 
 
 def pi_files(name="*.jsonl"):
-    """pi's session files of the project's tree by the pattern `name`: in the reviewer's folder, and in the home of each
-    role that has one of its own (fence.py; condition 26)."""
+    """pi's session files of the project's tree by the pattern `name`, the reviewer's folder first."""
     folder = pi_dir()
     if not folder:
         return []
-    state = config.expand(config.load()["state_dir"], config.main_clone(config.root()))
-    homes = os.path.join(glob.escape(state), "homes", "*", "sessions")
-    return [p for f in (glob.escape(folder), os.path.join(homes, glob.escape(os.path.basename(folder))))
-            for p in glob.glob(os.path.join(f, name))]
+    theirs, tree = os.path.split(folder)
+    return [p for f in _in_homes("sessions", theirs, glob.escape(tree)) for p in glob.glob(os.path.join(f, name))]
 
 
 def _pi_file(session_id):
@@ -583,9 +601,7 @@ def _pi_file(session_id):
 
 def _sessions():
     """[(path, reader)] of the project's session files: Claude Code's transcripts and pi's session files."""
-    claude = project_dir()
-    return ([(p, _parse) for p in (glob.glob(os.path.join(claude, "*.jsonl")) if claude else ())] +
-            [(p, _parse_pi) for p in pi_files()])
+    return [(p, _parse) for p in claude_files()] + [(p, _parse_pi) for p in pi_files()]
 
 
 def at_moment(role, t):
@@ -705,7 +721,8 @@ def role_week(day=None, n=7):
                  for role, r in role_usage(d).items()}) for d in days]
 
 
-NIGHT = {"synthetic-after": ("path", "epoch"), "closing": ("path",), "context": ("path",)}   # the night run's commands
+NIGHT = {"synthetic-after": ("path", "epoch"), "closing": ("path",), "context": ("path",),   # the night run's commands
+         "transcript": ("session",)}
 
 
 def _day_arg(text):
@@ -737,8 +754,12 @@ def main(argv=None):
         lc = last_call(a.path) if os.path.exists(a.path) else None
         print(lc[1] if lc else 0)
         return
+    if argv[:1] == ["transcript"]:          # the scripts': transcript SESSION - its path, whatever tree it began in
+        print(*claude_files(glob.escape(os.path.basename(a.session)) + ".jsonl", any_tree=True)[:1])
+        return
     ap = argparse.ArgumentParser(prog="role_usage.py", description="Tokens per role for a day, and its compactions.",
-                                 epilog="The night run's own: synthetic-after PATH EPOCH, closing PATH, context PATH.")
+                                 epilog="The night run's own: synthetic-after PATH EPOCH, closing PATH, context PATH, "
+                                        "transcript SESSION.")
     ap.add_argument("day", nargs="?", type=_day_arg, help="the local day, YYYY-MM-DD; today when none")
     day = ap.parse_args(argv).day
     rows = sorted(role_usage(day).items(), key=lambda kv: -kv[1]["main"]["weighted"])

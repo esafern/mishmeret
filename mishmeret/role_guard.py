@@ -3661,8 +3661,7 @@ def _whose(target, resumed, names):
             out.add(_role_named(name, names))
     if resumed:
         out.add(_role_named(target, names))
-        folder = role_usage.project_dir()       # one of Claude Code's folders, a project's each: the id is in any
-        found = glob.glob(os.path.join(os.path.dirname(folder), "*", glob.escape(target) + ".jsonl")) if folder else ()
+        found = role_usage.claude_files(glob.escape(target) + ".jsonl", any_tree=True)      # the id is in any project's
         out.update(_role_named(role_sessions.role_of(p) or "", names) for p in found)
     return out - {None}
 

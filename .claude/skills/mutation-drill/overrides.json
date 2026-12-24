@@ -193,8 +193,15 @@
  },
  "notes/pi-piece2/mutations.json": {
   "q7-report-claude-only": {
-   "old": "            [(p, _parse_pi) for p in pi_files()])",
-   "new": "            [])"
+   "old": " + [(p, _parse_pi) for p in pi_files()]",
+   "new": ""
+  },
+  "q11-transcript-finds-pi-files": {
+   "old": "}.jsonl\")\n    return found[0] if found else None\n\n\n@",
+   "new": "}.jsonl\")\n    return found[0] if found else _pi_file(session_id)\n\n\n@"
+  },
+  "q17-shell-needs-claude": {
+   "retired": "no script reads the transcripts' folder: notes/fence-readers/mutations.json, r7"
   },
   "q8-means-claude-only": {
    "old": "        if role:\n            reqs.setdefault(role, []).extend(ts)",
@@ -433,6 +440,24 @@
   "t10 a folder from mktemp refused": {
    "old": "    there, up = unread or os.path.isdir(folder), [folder]\n",
    "new": "    there, up = os.path.isdir(folder), [folder]\n"
+  }
+ },
+ "notes/fence/mutations-readers.json": {
+  "u1 pi's sessions read from the reviewer's folder alone": {
+   "old": "for f in _in_homes(\"sessions\", theirs, glob.escape(tree))",
+   "new": "for f in (os.path.join(glob.escape(theirs), glob.escape(tree)),)"
+  }
+ },
+ "notes/plain-words/mutations.json": {
+  "w1 any file's name is a session's": {
+   "old": "if re.fullmatch(r\"[A-Za-z0-9][A-Za-z0-9_-]*\\.jsonl\", os.path.basename(p))]",
+   "new": "if p.endswith(\".jsonl\")]"
+  }
+ },
+ "notes/role-sessions/mutations.json": {
+  "s14 a transcript in this project's folder alone": {
+   "old": "+ \".jsonl\", any_tree=True)",
+   "new": "+ \".jsonl\")"
   }
  },
  "notes/live-facts/mutations.json": {

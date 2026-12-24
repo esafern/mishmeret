@@ -1,0 +1,11 @@
+[
+ ["r1 no role's home looked in", "for f in (glob.escape(theirs), os.path.join(homes, \"*\", runner_folder))]", "for f in (glob.escape(theirs),)]"],
+ ["r2 the reviewer's folder not looked in", "for f in (glob.escape(theirs), os.path.join(homes, \"*\", runner_folder))]", "for f in (os.path.join(homes, \"*\", runner_folder),)]"],
+ ["r3 another tree's session taken for the project's", "\"*\" if any_tree else glob.escape(tree)", "\"*\""],
+ ["r4 only the project's tree looked in", "\"*\" if any_tree else glob.escape(tree)", "glob.escape(tree)"],
+ ["r5 the token report reads the reviewer's folder alone", "[(p, _parse) for p in claude_files()]", "[(p, _parse) for p in glob.glob(os.path.join(project_dir(), \"*.jsonl\"))]"],
+ ["r6 the waits read the reviewer's folder alone", "    for path in claude_files():", "    for path in glob.glob(os.path.join(project_dir(), \"*.jsonl\")):"],
+ ["r7 the scripts read the reviewer's folder alone", "\"$PY\" \"$HERE/role_usage.py\" transcript \"$1\" 2>/dev/null", "ls \"$MISHMERET_TRANSCRIPTS/$1.jsonl\" 2>/dev/null", "mishmeret/agents-lib.sh"],
+ ["r8 a resume reads the reviewer's folder alone", "latest_sessions(role_usage.claude_files(), ", "latest_sessions([p for p in role_usage.claude_files() if \"/homes/\" not in p], ", "mishmeret/role_sessions.py"],
+ ["r9 the guard reads the project's tree alone", "+ \".jsonl\", any_tree=True)", "+ \".jsonl\")", "mishmeret/role_guard.py"]
+]

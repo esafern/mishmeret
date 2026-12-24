@@ -29,10 +29,10 @@
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
-- #182 A (M103) and the fence's 29 and 32 (M102), LANDED ..70bbac38, told #2451. #2447 is for condition 30.
-- Finished sessions' facts kept on disk (M104, #2403), LANDED ..6df3db92.
-- NOW: mutate.py shipped (#176 A; M105), `builder-mutate-shipped`, PLAN-MUTATE-SHIPPED.md; then the fence's Claude
-  half: #177's login seen from two homes 12-24, ask again after 12-25 11:00 (PLAN-FENCE.md).
+- #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): LANDED ..6df3db92, told.
+- mutate.py shipped (#176 A; M105), LANDED ..3b3092b7, told #2464.
+- NOW: the fence's Claude half, step 1 (M106), `builder-fence-readers`, PLAN-FENCE-READERS.md. Step 2, the homes: 22-28
+  and 30; #177's login seen from two homes 12-24, ask again after 12-25 11:00.
 - Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.

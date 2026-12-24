@@ -557,8 +557,8 @@ def other_project(name):
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.
 SHELL = (("project", "MM_PROJECT", str), ("tmux_session", "MM_SESSION", str), ("tmux_conf", "MM_TMUX_CONF", expand),
-         ("transcripts", "MM_PROJECTS", lambda t: expand(t["claude"]) if "claude" in t else ""), ("python", "MM_PYTHON", expand),
-         ("agent_files", "MM_AGENT_FILES", str), ("launchd_prefix", "MM_LAUNCHD_PREFIX", str), ("state_dir", "MM_STATE_DIR", expand),
+         ("python", "MM_PYTHON", expand), ("agent_files", "MM_AGENT_FILES", str),
+         ("launchd_prefix", "MM_LAUNCHD_PREFIX", str), ("state_dir", "MM_STATE_DIR", expand),
          ("operator", "MM_OPERATOR_ROLE", str), ("terminal", "MM_TERMINAL", str))
 
 
