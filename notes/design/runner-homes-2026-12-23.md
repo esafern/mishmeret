@@ -107,6 +107,7 @@ nothing says so (run on placeholders). Its cure is a line in the skill, before t
     b. Where a reader looks by a session's id, it is given the role too, and looks in the reviewer's folder and that
        role's home alone. For a pi role: its home's pi files and its presence, never a Claude Code file.
     c. The test is the cases of #2471, (a) and (b) each red when taken out.
-    Best before the first role is fenced; at the latest before the second.
+    Before the first Claude Code role is fenced. A fenced pi role cannot write a `projects` folder in its home
+    (fence.py's HOMES, read); its own session files feed figures alone.
 
 Run on 16b1838b with placeholder homes; the cases are on the Board (#2471). The reviewer's folder stays first.

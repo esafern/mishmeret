@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A47 (2026-12-24, under pi): condition 26's readers read at 16b1838b; ANSWERED #2471: guard-measure's step 2 was
-  missed, and condition 33 (runner-homes-2026-12-23.md): in a home, the role is the home's name.
-- A46: the fence's 29, 31 and 32 are on main (70bbac38). For 30: #2447.
+- A47 (2026-12-24): condition 26's readers read at 16b1838b; #2471: guard-measure's step 2 was missed, and
+  condition 33: in a home, the role is the home's name; due before the first Claude Code role (#2478).
+- Board #189 (open) asks to fence me, the first role: then the reviewer types /login in my pane.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
@@ -18,7 +18,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - KEPT in my worktree's .night/architect-keep/, each until what A46's and A47's ends name.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2439, #2447, #2471 (read them at start). A note is read against its message's list before its commit (#2289).
-- FINISH AT 97% of the 7-day window (#164 A).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10 (9, one for every role;
   10, the lander's requests). THE PUSH KEY, a USB security key (#158 A): the reviewer buys it and runs
   push-key-steps-2026-12-22.md, the operator beside them.
@@ -30,7 +29,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   live by a write: the live hook is fed a call's JSON, it judges, nothing runs.
 - `wc -c` this file and READ it before each commit, in a call after its last Edit and before the commit, never
   batched with either: over 6,000 turns main red (#390).
-- No background wait, run or server. A scratch file is changed through Edit, never `sed -i`.
+- FINISH AT 97% of the 7-day window (#164 A). No background wait, run or server. A scratch file is changed through
+  Edit, never `sed -i`.
 - PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch
   (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
@@ -43,7 +43,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
   the Claude roles' fence, with 30 (#2447) and 33. Beside them job slots (#919), tmux servers (#452). After it:
   the secrets piece, #100 A, #126 A's second half (#168 A).
-- mishmeret-operator: guard-measure's line on the homes (#2473); #1387 (start me 2027-01-01 for #112 B's count);
+- mishmeret-operator: guard-measure's line (taken, #2474); #1387 (start me 2027-01-01 for #112 B's count);
   #1723 for Girsa (guard.push_check only once its pin reaches 9261002 and the install has run there;
   check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, conditions 9-18, all taken by the builder (#2398); 9-13 before

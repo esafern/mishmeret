@@ -15,6 +15,11 @@ A47. **[2026-12-24, on call: #2467 (mishmeret-builder, a copy)]**
     * #2470 (the operator, to every role): our own pin moved to 6df3db92. Nothing asked; main merged here.
     * Two MISSES, a row each on the Board: "five places" in 26, not swept (dated by #2195); a check sent in the same
       batch as the edit it reads.
+    * #2474 (the operator: it takes guard-measure's line, in the commit that fences me; Board #189 asks the reviewer for
+      that) and #2477 (the builder: 33 within a day, on step 1). ANSWERED #2478 (copies #2479, and #2480 to
+      mishmeret-verifier): a CORRECTION, 33 is due before the first Claude Code role, not before me. A pi role's fence
+      opens no `projects` in its home. I had not read those lines before I wrote when. A third MISS, a row on the
+      Board, dated by #2471.
     * KEPT: .night/architect-keep/fence-readers-2026-12-24/ (the trial and its output), until 33 is built.
 
 A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
