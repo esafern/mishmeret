@@ -42,7 +42,8 @@ Two places, since a command's text shows only what is typed. Revised after mishm
 2. background.py ITSELF: `stop`, `type`, `screen`, `view` and `resume` refuse when `config.session_role()` names a role
    and it is not the session's own: exit 4, said as what it is. agents.sh and agents-morning.sh say that too, and
    not "words are standing in its prompt". A stop that failed for another reason is not said by term_send: its caller
-   looks whether the role left, and --restart names one that did not. launchd's jobs, the reviewer's terminal and the panes' views carry no role (term.sh's TERM_DROP). A role's own finish names itself.
+   looks whether the role left, and --restart names one that did not. launchd's jobs, the reviewer's terminal and the
+   panes' views carry no role (term.sh's TERM_DROP). A role's own finish names itself.
 
 WHAT STAYS POSSIBLE, as the item says: the reviewer in a terminal of their own (`agents.sh --resume` too); the watch; a
 role's own finish; a role stopping a test session it started, one that has no role's name, by its id.
@@ -101,4 +102,18 @@ in the background. 32 newly refused, each read; none newly let through; no fault
 - 6, a name or a session in a variable: a loop over `--agent $r`, a bench's script with `--agent "$AGENT"` (2), and
   loops over `claude rm $s`, `claude stop $i` and `background.py stop $r`.
 The suite on 94c556b7: 664 passed, 0 failed. notes/role-sessions/mutations.json: 56 rows, 56 RED. The drill's eight rows
-by their manifest selections: RED.
+by their manifest selections: RED. (94c556b7 is the last of the build's parts; e06c01a7 is the same tree in one commit.)
+
+## From the verifier's check (NOT YET at e06c01a7, #2427), built at dc3df3cd
+
+- MEDIUM 1: a line continued by a backslash is read on in `_no_redirects`, as the mask has it; so guard.scripts reads
+  `python3 \` and its script on the next line too.
+- MEDIUM 2: behind `xargs` a target is one that cannot be read, `background.py`'s role too; `claude daemon stop` and
+  `uninstall` end every background session, and are judged as `respawn --all` is.
+- LOW 1: this plan said that term_send gives the stop's exit back; it does not, and the words are gone.
+- LOW 2: a removal written in a function is read where it stands: a line in REFERENCE.
+- LOW 3: `claude --name ROLE` (`-n`) is refused where it can be read: the watch finds a role by that name.
+
+THE ROUND'S MEASURE: the suite 664 passed, 0 failed; 64 rows, 64 RED. Rule 45, e06c01a7 against dc3df3cd, on the 1,046
+different recorded commands that hold a line continued, or xargs, `daemon`, a name or `background.py` beside one of the
+programs: no answer changed.

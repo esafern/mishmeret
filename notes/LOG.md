@@ -450,6 +450,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * CORRECTED before it was sent: the plan said that this role's one start of another project's builder would be
       refused. The replay let it through: that project is not in Mishmeret's `projects`, whose entry waits on the
       reviewer (the state).
+    * THE CHECK: NOT YET at e06c01a7 (#2427), two MEDIUMs, three LOWs, all built at dc3df3cd: the plan, "From the
+      verifier's check". The class of the first: a reader of the raw text that did not know what the mask knows.
+      One older test failed with N set in the environment; it clears N now.
+    * The build's parts are one commit, as in M95 (two answers of the reviewer's, one line); its measure ran on the last
+      of them, the same tree. FOR ITS LANDING: tell the first project's operator that a bench's session needs an agent
+      under no role's name (NOTE 2).
     * The measure is the plan's last section. The crash's other case, #424's second (#2417), is for the tmux servers.
 
 - M100 (Board #180 A), 2026-12-24, `builder-180`: PLAN-180.md; NOT YET #2381, READY TO LAND #2387.
