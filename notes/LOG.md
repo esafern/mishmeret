@@ -439,7 +439,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M107 (four small repairs for the fence), 2026-12-25: PLAN-FENCE-READERS.md, "After it", on `builder-fence-small`.
+- M108 (the fence's Claude half, step 2: the homes), begun 2026-12-25: PLAN-FENCE-HOMES.md, a draft.
+    * CLAUDE_CODE_TMPDIR moves the file that ends each shell command (condition 30), and the sessions' sockets with it:
+      one small session, 2.1.358, with no fence (#2516).
+    * A LOGIN HAS A FIXED END that renewing does not move: found in that session's warning, not looked for.
+- M107 (four small repairs for the fence), 2026-12-25, LANDED 19ea2bf7..c61cc90d: PLAN-FENCE-READERS.md, "After it";
+  READY TO LAND #2504, no finding; told #2512.
 - M106 (the fence's Claude half, step 1), 2026-12-24, LANDED fb0e9839..e2464a15 on 12-25: our readers look in a role's
   own home, PLAN-FENCE-READERS.md; READY TO LAND #2495; told #2500.
     * A SIXTH READER, the role guard's for `--resume`, was in no list: found by grepping every use of the one folder.

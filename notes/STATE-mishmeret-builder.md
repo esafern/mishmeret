@@ -31,9 +31,9 @@
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
 - #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): LANDED ..6df3db92, told.
 - mutate.py shipped (#176 A; M105), LANDED ..3b3092b7, told #2464.
-- The fence's Claude half, step 1 with 33 and 34 (M106), LANDED ..e2464a15, told #2500.
-- NOW: four small repairs (M107), `builder-fence-small`, the same plan's "After it". Then step 2, the homes: 22-28, 30,
-  #2471's 3, #2495's note; ask #177's login again after 12-25 11:00.
+- The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d, told #2512.
+- NOW: step 2, the homes, `builder-fence-homes`: PLAN-FENCE-HOMES.md, a draft, its trials first; #2495's note; #177's
+  login asked again after 12-25 11:00.
 - Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
@@ -49,7 +49,7 @@
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
-   #683 the index after a commit; #547.
+   #683 the index after a commit; #547; #2507 agents.sh:268; #2510 b.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.
 2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
