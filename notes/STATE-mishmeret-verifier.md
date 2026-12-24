@@ -19,9 +19,9 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
-#181 A WITH #185 A (V472): READY TO LAND at 2eb4315a (#2430), the builder's to land. Owed: the landed commit against it
-   by patch-id. What stays open: #2427's NOTE 1, #2430's NOTE, the Board alone.
-THE BACKGROUND BUILD (V462, V468): on main. Owed before a project's key: #181 A landed, V468's two LOWs in it.
+#181 A WITH #185 A (V472): landed as checked. Next, our own pin's move past it, on the operator's REQUEST:
+   the rule asked through the live hook then. What stays open: #2427's NOTE 1, #2430's NOTE, the Board alone.
+THE BACKGROUND BUILD (V462, V468): on main, V468's two LOWs with #181 A.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.

@@ -7,7 +7,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V472.** 2026-12-24 - #2429, #181 A's round: READY TO LAND at 2eb4315a (typed #2430, the operator's copy #2431). The
   same review, its last section. 664 passed, 92 mutations of 92 RED and four older ones; 41,112 recorded commands, no
   answer changed. One NOTE of forms still open, on the Board alone (#2430), with #2427's NOTE 1: for the list of known
-  gaps. Owed after the landing: the landed commit against 2eb4315a by patch-id. Probes: b181/round/.
+  gaps. LANDED 09060108..22518f66: its five commits are those checked, by patch-id. Probes: b181/round/.
 
 - **V471.** 2026-12-24 - #2423, #181 A with #185 A, the build at e06c01a7: NOT YET (typed #2427, the operator's copy
   #2428). guard-181-build-2026-12-24.md; two MEDIUMs and what stays open on the Board alone (#2157), with a fix of 7
