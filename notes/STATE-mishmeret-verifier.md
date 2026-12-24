@@ -28,7 +28,7 @@ THE BACKGROUND BUILD (V462, V468): its LOWs' round READY TO LAND at 20ad85ad. Ow
    vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
-00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
+00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, #2410, conditions 22-31.
    Owed: Girsa's hook; #126 A 2.
 000. Board #140, #141, both A (V390): the reviewer's own acts (confirm port 22 shut, `ls -lO`).
 0. The --tests piece's item 4 (land.py's other single-value options) owed, the reviewer's in its turn. The first
