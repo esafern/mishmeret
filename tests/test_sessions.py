@@ -589,7 +589,7 @@ def test_the_agents_scripts_share_one_clone_one_role_list_and_one_pane_lookup():
     assert source in start and source in night
     assert 'MM_CFG=$(python3 "$HERE/config.py" --shell)' in lib and 'DIR="$MM_ROOT"' in lib
     assert '[ -n "${MISHMERET_CONFIG:-}" ] ||' in lib and "MISHMERET_CONFIG:-$DIR" not in lib, "no config guessed, none set"
-    for copy in ("ROLES=", "\nDIR=\"", 'role_sessions.py" --running', '.jsonl 2>/dev/null', "PROJECTS=",
+    for copy in ("ROLES=", "\nDIR=\"", 'role_sessions.py" --running', 'role_usage.py" transcript',
                  "config.py --shell"):
         assert copy in lib, copy
         assert copy not in start and copy not in night, f"a second copy of {copy!r}"

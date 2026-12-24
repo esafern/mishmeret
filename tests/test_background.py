@@ -85,7 +85,7 @@ class Project:
         return [r["sessionId"] for r in json.loads((self.tmp / "sessions.json").read_text()) if r["pid"]]
 
     def env(self, **more):
-        env = dict(os.environ, MISHMERET_CONFIG=self.cfg, MISHMERET_TRANSCRIPTS=str(self.tmp / "tx"),
+        env = dict(os.environ, MISHMERET_CONFIG=self.cfg, MISHMERET_TRANSCRIPTS=str(self.tmp / "projects" / "x"),
                    PATH=f"{self.bin}{os.pathsep}{os.environ['PATH']}", **more)
         for n in ("TMUX_PANE", "WEZTERM_PANE", "TERM"):
             if n not in more:

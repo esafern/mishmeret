@@ -443,6 +443,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
   `builder-fence-readers`.
     * A SIXTH READER, the role guard's for `--resume`, was in no list: found by grepping every use of the one folder.
     * A LOOK WENT FROM 0.3 TO 16 ms, since the homes' folder is found by asking git; kept for the process, 0.6.
+    * FIVE RED IN THE SUITE at 939ca90b, all tests of the scripts' look that my choice of tests had left out: a fixture
+      named one folder of transcripts and filled another, which `ls` had not minded.
     * SIX OLDER ROWS WENT STALE with the lines they name, found by test_every_stored_row before any commit.
 - M105 (Board #176 A), 2026-12-24, LANDED 2fa55435..3b3092b7: mutate.py shipped, PLAN-MUTATE-SHIPPED.md; READY TO LAND
   #2458 and #2462; told #2464.
