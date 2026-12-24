@@ -84,6 +84,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2478 the architect corrects itself: 33 is due before the first Claude Code role, not before a pi role; the fence lets
   a pi role write its login files, `sessions` and `tmp` alone in its home (fence.py:33, read at 3b3092b7). #190
   withdrawn, its reason to wait wrong; asked again as #191, A now.
+- #2482, #2485 the verifier, #2486 the architect: what the fence does not close yet for a pi role's own sessions
+  folder, on the Board alone (#2157); the reviewer told of it in my pane and in my corner before the answer.
+- #191 answered A (23:45). a86f472d on operator-fence-architect: `fence.roles` names the architect, our pin 6df3db92 to
+  3b3092b7, guard-measure's step 2 (#2473), my brief's lines. The new pin's four checks rc 0, 155 tests. To the
+  verifier, with the landing's moment asked: what the watch does with an architect already running unfenced.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
