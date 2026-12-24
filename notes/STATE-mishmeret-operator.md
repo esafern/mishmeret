@@ -4,17 +4,17 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O25, begun 2026-12-23)
 
-NO HEAVY RUN 12-23 23:00 to 01:30 (#2129). The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
+The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
 22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #175: to the slow guard (7d85535; the stamp in it), and
+THE PUSH of #173 A is made (O25). OUR NEXT MOVE, asked as Board #178: to the core's line on waits (c77cc5e), and
 on A in the same commit `"fence": {"hand": ["mishmeret-architect"]}` after `cpu_watch`; my brief's lines with it.
-THE CORE'S LINE on `board.py wait` (#2307): operator-core-waits; lands on a verdict, after the builder's.
-With it the core is full (test_shipped_core.py): a new line takes an old one out.
+The core is full (test_shipped_core.py): a new line takes an old one out.
+A landing's last gate across 03:35 can go red: macOS clears its folder (#2337, the builder's). Gate main again.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #175 A the builder and the verifier told before its start.
+Piece 1, the hand, on main, off (REFERENCE, "The hand"): on #178 A the builder and the verifier told before its start.
 Piece 2 asks them for two sign-ins, pi's and Claude's (#2197): to be told before it is built.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
@@ -54,7 +54,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #175's answer; every code landing since the last pin (b55e951) pinned.
+1. First: the start reads; the inbox; #178's answer; every code landing since the last pin (c77cc5e) pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.

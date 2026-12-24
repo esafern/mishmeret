@@ -49,6 +49,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2331 the verifier: builder-board-reads READY TO LAND at bbe5cee; the core's line is mine, on operator-core-waits:
   2ab5fc9, to the verifier (#2332). It did not fit as written in #2307: a role of two kinds gets the core back whole
   only under 9,500 characters, and about 100 were free. Shorter now, three sentences of the core shortened too; 5 left.
+- #2333 the verifier: the core's line READY TO LAND, no rule lost. #2335: THE BOARD'S COMMANDS LANDED 5524981 (607
+  passed); pinned 5524981bc0c6f5ef85aedb3308b57df5293f0973; `held`, `show` and `wait` run from it, as the line says.
+- THE CORE'S LINE LANDED 5524981b..c77cc5e2, and its last gate on main RED: the demo's two tests, "not a git
+  repository" in land.py's copy of main. THE CAUSE, inferred: macOS's dirhelper clears files 3 days old from
+  /var/folders/.../T at 03:35 (its log: 03:35:05), the copy lay there and `cp -c -R` keeps .git/HEAD's date of 11-01;
+  a repository without HEAD gives those words (tried). The whole gate again on a copy of main in my scratchpad: 607
+  passed. Pinned c77cc5e2b972418d23e8fdfe1688e2f7c8477333. The fault in land.py: the builder's (#2337), a copy to the
+  verifier (#2338). Girsa told of both landings and the fault (#11241 there).
+- #175 withdrawn, unanswered, and asked again as Board #178: one move of our pin to c77cc5e, not 7d85535, with the
+  hand for the architect. The four checks on that pin with both lines in the config: rc 0; the lines taken out again.
 - Out of the state, done long since: "mutate.py copies no .claude/" (#312, #318); it copies the tree whole (#662).
 
 ## O24. The twenty-fourth session, 2026-12-23 from 07:47 (the hooks' "Now:")
