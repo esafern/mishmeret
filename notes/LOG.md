@@ -439,6 +439,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M98 (roles in Claude Code's background sessions, Board #6), 2026-12-24, `builder-background`: PLAN-BACKGROUND.md; the
+  reviewer's questions answered in Q&A #10. The plan reviewed READY ONCE REVISED (#2347), folded in. Mishmeret's own
+  config is not changed.
+    * A BUG OF MAIN'S, mended with it: `--restart` killed the running roles and then left them, "still running elsewhere".
+    * THE OLD PLAN'S STOP AND RESUME IS GONE: a script types into a running session by a `claude attach` of its own.
+    * A MISS, filed: three batches of edits to tracked files made by a script, not the Edit tool; the guard refused the
+      fourth. The diff was read again whole.
+    * STILL TO DO before any project turns the key on: launchd's own job tried; the reviewer's word on the guard and
+      `claude stop` on another role's session.
+
 - M97 (a landing's frozen copy and macOS's cleaner, #2337), 2026-12-24, LANDED 19b32a16..57c9d360, READY TO LAND #2340:
   PLAN-LAND-DATES.md. A fault met by the operator's landing, mended at once. TO READ after the next 03:35: which of the
   four files are left in `mh-dates-placeholder` of the user's temporary folder; then remove it.

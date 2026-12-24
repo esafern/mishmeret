@@ -109,7 +109,23 @@
    "new": "(None if oc.get(\"with\") else _new_work(role, events, starts[-1] if starts else None, notices=False))"
   }
  },
+ "notes/fence/mutations-start.json": {
+  "s3 claude started where its fence is not made": {
+   "old": "\"not started - its fence could not be made: ${inside//\\'/}\"; return 1; }",
+   "new": "\"not started - its fence could not be made: ${inside//\\'/}\"; }"
+  }
+ },
+ "notes/fence/mutations-finish.json": {
+  "h9 a prompt leaves a fenced role's file": {
+   "old": "        cfg, role = config.load(), config.session_role()",
+   "new": "        cfg, role = config.load(), None"
+  }
+ },
  "notes/live-runner/mutations.json": {
+  "r6-runner-unreadable-as-absent": {
+   "old": "            print(\"unknown\")\n            print(f\"role_sessions: could not read the running sessions - {e}\", file=sys.stderr)\n            return 1\n        return 0\n    if argv[:1] in (",
+   "new": "            print(\"absent\")\n            return 0\n        return 0\n    if argv[:1] in ("
+  },
   "r7-pi-roles-the-configs-alone": {
    "retired": "the rule left the code: effe427"
   },
@@ -123,6 +139,10 @@
  "notes/one-live-reader/mutations.json": {
   "r1-a-second-call": {
    "retired": "the rule left the code: 3977cd0"
+  },
+  "r2-all-again": {
+   "old": "[exe, \"agents\", \"--json\", *more]",
+   "new": "[exe, \"agents\", \"--json\", \"--all\"]"
   }
  },
  "notes/norm-fix/mutations.json": {
@@ -146,6 +166,9 @@
    "old": "and role_usage.turn_ended(sid))",
    "new": "and False)"
   },
+  "p24-night-said-unread": {
+   "retired": "said_ready moved to agents-lib.sh: notes/background/mutations.json, b30"
+  },
   "p35-the-ring-row-a-mark-again": {
    "old": "    after = last_start is None\n",
    "new": "    marks = [i for i, e in enumerate(events) if e is last_start or (e.get(\"type\") == \"ring\" and e.get(\"role\") == role)]\n    events = events[marks[-1] + 1 if marks else 0:]\n    after = last_start is None or bool(marks)\n"
@@ -162,6 +185,10 @@
   "s9 any line taken as its own": {
    "old": "    [ \"$token\" = \"$MM_CLOSE_TOKEN\" ]",
    "new": "    [ -n \"$token\" ]"
+  },
+  "s13 a subagent's event takes the close": {
+   "old": "    if data.get(\"agent_id\"):\n        return\n    try:\n        cfg, role = ",
+   "new": "    try:\n        cfg, role = "
   }
  },
  "notes/pi-piece2/mutations.json": {
@@ -260,6 +287,10 @@
   }
  },
  "notes/watch-faults/mutations.json": {
+  "w3-watch-says-1": {
+   "old": "        1) say \"the watch: due a start ($why), not started - $(says_why \"$pane\")\" ;;\n",
+   "new": ""
+  },
   "l2-history-title": {
    "old": " + (f\", session of {when.group(1)}\" if when else \"\")",
    "new": ""

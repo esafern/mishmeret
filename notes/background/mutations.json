@@ -27,5 +27,6 @@
   ["b26 a prompt leaves a background close", "            places.append((f\"bg.{role}\", True))", "            pass", "mishmeret/board_hook.py"],
   ["b27 another session's start takes it", "            places.append((f\"bg.{role}\", True))", "            places.append((f\"bg.{role}\", False))", "mishmeret/board_hook.py"],
   ["b28 /exit typed, not a stop", "    if [ \"$2\" = /exit ]; then term_bg stop", "    if false; then term_bg stop", "mishmeret/term.sh"],
-  ["b29 a background role's session not found", "= background ]; then echo \"bg.$1\"", "= none ]; then echo \"bg.$1\"", "mishmeret/agents-lib.sh"]
+  ["b29 a background role's session not found", "= background ]; then echo \"bg.$1\"", "= none ]; then echo \"bg.$1\"", "mishmeret/agents-lib.sh"],
+  ["b30 a pi role's sentence not read at night (was pi-first-class p24)", "[ -n \"$(\"$PY\" \"$HERE/role_sessions.py\" --pi \"$1\" said 2>/dev/null)\" ]; return; }", "false; return; }", "mishmeret/agents-lib.sh"]
 ]

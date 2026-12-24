@@ -3,9 +3,8 @@
 ## Built, on main
 
 - M01-M75 and every piece through the window title, LANDED (ranges in the log). Open from them: V47 NIT 1, NOTES
-  2-3; #25 NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1; #653's
-  157-wide line; #786 NOTE 5; the missed ring's NOTE 1; #1032 NIT 1 (the taught line nests a runner not at the
-  statement's head); #1180 NIT 1, NOTE 1; #1206 NOTE 1 (name /api/board); Norm's nickname at its pin move (#1224).
+  2-3; #25 NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1; #786 NOTE 5;
+  the missed ring's NOTE 1; #1032 NIT 1; #1180 NIT 1, NOTE 1; #1206 NOTE 1; Norm's nickname (#1224).
 - Rule reach 1a (#1209), LANDED bc4ec50. Open: the `Board #495` class; a role-named slip let through.
 - --tests appends (#108 A) ..15a2e06. Open: land.py's other one-value options keep their last.
 - script-and-cd (#103 A, #106 A), LANDED ..e31e0af (#1338). Open: B, a keyword's cd before the place readers;
@@ -13,8 +12,7 @@
 - #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
   guard-measure's rules.py carries --because "Board #113 B" (no row). Open: a faster guard, to-do; the architect
   recounts printf/echo two weeks on (#1386).
-- The brief core's step 1, LANDED ..b7bf13a (#1392). Open: the verifier's NOTE 1 (y7 GREEN) and NIT 1
-  (`_shipped`'s LESSONS.md with the core linked).
+- The brief core's step 1, LANDED ..b7bf13a (#1392). Open: NOTE 1 (y7 GREEN), NIT 1.
 - Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 2, LANDED 5583f9e..870ea23 (#1429); its lane-check call (#114 A) landed ..dba7a26 (#1497).
 - Rule reach 1b (#95 A), LANDED ..d4233f7, in the own pin (#1502). Open: a12-gaps' a2 GREEN (A12's).
@@ -29,13 +27,14 @@
 
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT). Next its Claude roles' half; #176
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
-- The hand (M91), LANDED, and the fence are off: the operator turns them on, the architect first; nothing heavy from me
-  then (#2282). Untried: launchd, Linux.
-- FIRST: Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
+- The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
+- FIRST: M98, roles in the background (Board #6), `builder-background`, PLAN-BACKGROUND.md. Built 080d865c. Left: its
+  mutations, the whole suite, the verifier's check, the landing, a report on the Board, the question on the guard.
+- Board #176, #177 (what each answer starts: the log, FINISHED 12-24). M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195; #2255's NIT.
-- Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
-- Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
-  slots; `builder-no-tmux` HELD (#1215).
+- Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
+- Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
+  slots. `builder-no-tmux`: M98 takes its place.
 
 ## Next, in order (#1016, the reviewer)
 
@@ -45,8 +44,9 @@
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
-   non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(); #998/#1005 the pin's home named old (config.py:8,
-   :173, role_guard.py:64, land.py:59); #521 land.py's refusal lines; #683 the index after a commit; #547.
+   non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
+   #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
+   #683 the index after a commit; #547.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.
 2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.

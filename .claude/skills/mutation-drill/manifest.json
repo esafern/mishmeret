@@ -1,5 +1,20 @@
 [
  {
+  "file": "notes/background/mutations.json",
+  "default": "mishmeret/background.py",
+  "selection": {
+   "mishmeret/background.py": ["tests/test_background.py", "-k", "typed or visit or clears or beside or resumed or view"],
+   "mishmeret/config.py": ["tests/test_config.py", "-k", "background_names"],
+   "mishmeret/agents.sh": ["tests/test_background.py", "-k", "next_stops or window or restart_starts"],
+   "mishmeret/agents-morning.sh": ["tests/test_background.py", "-k", "night_run"],
+   "mishmeret/agents-lib.sh": ["tests/test_background.py", "tests/test_pi_piece.py", "-k", "night_run"],
+   "mishmeret/finish_hook.py": ["tests/test_background.py", "-k", "stop_hook"],
+   "mishmeret/board_hook.py": ["tests/test_background.py", "-k", "takes_its_close"],
+   "mishmeret/term.sh": ["tests/test_background.py", "-k", "next_stops"]
+  },
+  "how": "recorded: notes/PLAN-BACKGROUND.md's run (-- its selection -q -x); macOS or Linux, a pseudo-terminal"
+ },
+ {
   "file": "notes/fence/mutations.json",
   "default": "mishmeret/fence.py",
   "selection": {
