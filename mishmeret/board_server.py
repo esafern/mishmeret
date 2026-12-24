@@ -706,10 +706,10 @@ class Live:
             # a role's session, or a second session's - read as rings() reads one (the verifier's LOW 2, #1506)
             if row.get("name") in board.ROLES or board._second_session_role(row.get("name"), row.get("sessionId")):
                 status = row.get("status")
-                if status == "busy" and role_usage.turn_ended(row.get("sessionId")):
+                if status == "busy" and role_usage.turn_ended(row.get("sessionId"), row["name"]):
                     status = "background"   # busy only for a background task of its own: its turn has ended
-                out[row["name"]] = {"status": status, "last_prompt": last_prompt(row.get("sessionId")),
-                                    "session_id": row.get("sessionId")}
+                out[row["name"]] = {"status": status, "last_prompt": last_prompt(row.get("sessionId"), row["name"]),
+                                    "session_id": row.get("sessionId"), "name": row["name"]}
         return out
 
 
@@ -724,9 +724,10 @@ def is_prompt(e):
     return not (e.get("isMeta") or e.get("isCompactSummary"))
 
 
-def last_prompt(session_id, tail=512 * 1024):
-    """The time of the last work put to a session (`is_prompt` - not a tool's result), or None."""
-    path = role_usage.transcript(session_id)
+@role_usage.or_else(None)
+def last_prompt(session_id, role=None, tail=512 * 1024):
+    """The time of the last work put to a session of `role` (`is_prompt` - not a tool's result), or None."""
+    path = role_usage.transcript(session_id, role)
     if path:
         for e in role_usage.tail_records(path, tail):
             if e.get("type") != "user" or not is_prompt(e):
@@ -774,7 +775,7 @@ def quiet(roles, live, its, held, now=None):
     if not stuck and (any(board.is_waiting(it) for it in its.values())
                       or any(r["shown"] in ("waiting-reviewer", "ended") for r in roles.values())):
         return None
-    paths = [role_usage.transcript(lv.get("session_id")) for lv in live.values()]
+    paths = [role_usage.transcript(lv.get("session_id"), name) for name, lv in live.items()]
     moved = [os.path.getmtime(p) for p in paths if p]
     if not moved:
         return None
@@ -794,7 +795,7 @@ def stalled(st, lv, shown, also_words):
     from, or a role not running or landed, is not flagged as waiting."""
     now = time.time()
     if lv and lv.get("status") == "busy" and lv.get("session_id"):
-        path = role_usage.transcript(lv["session_id"])
+        path = role_usage.transcript(lv["session_id"], lv.get("name"))
         quiet = (now - os.path.getmtime(path)) / 60 if path else 0
         if quiet >= STALL_WORKING_MIN:
             return f"working, but nothing new for {int(quiet)} min - a long command, or stuck"
@@ -847,7 +848,7 @@ def with_facts(landing):
         if not FACTS:
             FACTS.update(_kept_facts())
         if sid and sid not in FACTS:
-            FACTS[sid] = role_usage.session_facts(sid)
+            FACTS[sid] = role_usage.session_facts(sid, landing.get("role"))
             if FACTS[sid]:
                 _keep_facts()
     f = FACTS.get(sid) or {}

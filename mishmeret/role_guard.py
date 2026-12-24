@@ -3661,8 +3661,10 @@ def _whose(target, resumed, names):
             out.add(_role_named(name, names))
     if resumed:
         out.add(_role_named(target, names))
-        found = role_usage.claude_files(glob.escape(target) + ".jsonl", any_tree=True)      # the id is in any project's
-        out.update(_role_named(role_sessions.role_of(p) or "", names) for p in found)
+        # the id is in any project's; in a role's home, that role's and also the one's that the file names
+        found = role_usage.claude_files(glob.escape(target) + ".jsonl", any_tree=True, plain=False)
+        out.update(_role_named(r or "", names) for p in found
+                   for r in (role_usage.home_role(p), role_sessions.named(p)[0]))
     return out - {None}
 
 

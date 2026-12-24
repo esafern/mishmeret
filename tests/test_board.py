@@ -918,7 +918,7 @@ def test_a_second_session_has_its_own_address_messages_and_ring(tmp_path, monkey
     import role_usage
     monkeypatch.setattr(bd, "on_call", lambda: {"ex-verifier": {}})
     monkeypatch.setattr(bd, "session_limit", lambda role, start: 60)
-    monkeypatch.setattr(role_usage, "last_work_end", lambda sid: datetime.datetime.now(datetime.timezone.utc)
+    monkeypatch.setattr(role_usage, "last_work_end", lambda sid, role: datetime.datetime.now(datetime.timezone.utc)
                         - datetime.timedelta(hours=1))
     assert [d[:2] for d in bd.due(live=live)] == [("ex-verifier", "finish")]
 
@@ -2002,7 +2002,7 @@ def test_the_first_answers_asked_at_once_parse_each_landed_session_once(tmp_path
     monkeypatch.setattr(bs.LIVE, "get", lambda: {})
     asked = []
 
-    def facts(sid):
+    def facts(sid, role):
         asked.append(sid)
         time.sleep(0.2)                     # a transcript's parse
         return {"marker": sid}
@@ -2032,7 +2032,7 @@ def test_a_restarted_server_reads_no_transcript_of_a_session_that_it_knows(tmp_p
         spec.loader.exec_module(bs)
         asked = []
         monkeypatch.setattr(bs.LIVE, "get", lambda: {})
-        monkeypatch.setattr(bs.role_usage, "session_facts", lambda sid: asked.append(sid) or known.get(sid, {}))
+        monkeypatch.setattr(bs.role_usage, "session_facts", lambda sid, role: asked.append(sid) or known.get(sid, {}))
         if not bs.board.landings():
             for sid in ("s1", "s2"):
                 bs.board.landed("ex-builder", f"- built {sid}", sid)

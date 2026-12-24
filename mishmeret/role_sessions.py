@@ -41,11 +41,17 @@ HEAD_LINES = 200        # the agent-setting record is among a transcript's first
 
 
 def _head(path):
+    """named(path), the role of a file in a role's own home that role, whatever it names (role_usage.home_role)."""
+    role, name = named(path)
+    return role and (role_usage.home_role(path) or role), name
+
+
+def named(path):
     """(the `agent-setting` record's role, the `agent-name` record's name) of a transcript's first lines; None where
     a record is absent or the file cannot be read."""
     found = {}
     try:
-        with open(path, encoding="utf-8") as fh:
+        with open(path, encoding="utf-8", errors="replace") as fh:
             for n, line in enumerate(fh):
                 if n >= HEAD_LINES or len(found) == 2:
                     break
@@ -56,8 +62,8 @@ def _head(path):
                         rec = json.loads(line)
                     except ValueError:
                         continue
-                    if rec.get("type") == kind:
-                        found[kind] = rec.get(key)
+                    if isinstance(rec, dict) and rec.get("type") == kind and isinstance(rec.get(key), str):
+                        found[kind] = rec[key]
     except OSError:
         pass
     return found.get("agent-setting"), found.get("agent-name")
@@ -88,7 +94,7 @@ def own_address(env=None):
     (config.session_role)."""
     env = os.environ if env is None else env
     role = config.session_role(env)
-    path = role_usage.transcript(env.get("CLAUDE_CODE_SESSION_ID"))
+    path = role_usage.transcript(env.get("CLAUDE_CODE_SESSION_ID"), role)
     if not path:
         return role
     setting, name = _head(path)

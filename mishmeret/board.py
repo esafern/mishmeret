@@ -1062,7 +1062,7 @@ def session_lines(since=None, events=None):
         if id(e) not in kept or (after and (_when(e["ts"]) or after) < after):
             continue
         sid = e.get("session") or ""
-        path = role_usage.transcript(sid) if sid else None
+        path = role_usage.transcript(sid, e.get("role")) if sid else None
         name = e.get("name") or (role_sessions.address_of(path) if path else None) or \
             (e["role"] if sid in pi else "?")
         out.append(f"{e['ts']}  {e['event']:5}  {name}  ({e.get('source') or e.get('reason') or '-'})  {sid[:8]}")
@@ -1257,7 +1257,7 @@ def rings(live=None, events=None):
             continue
         seen.add(name)
         idle = lv.get("status") == "idle" or (lv.get("status") == "busy" and lv.get("kind") != "pi"
-                                              and role_usage.turn_ended(sid))
+                                              and role_usage.turn_ended(sid, role))
         if not idle:
             continue
         # A SECOND SESSION (notes/PLAN-SECOND-SESSIONS.md, the verifier's MEDIUM 1, #845): rung by its own name - the
@@ -1293,7 +1293,7 @@ def _second_session_role(name, session):
     or None."""
     import role_sessions
     import role_usage
-    path = role_usage.transcript(session)
+    path = role_usage.transcript(session, name)
     role = role_sessions.role_of(path) if path else None
     return role if role in ROLES and role_sessions.address(role, name) == name and name != role else None
 
@@ -1352,7 +1352,7 @@ def due(now=None, live=None, events=None):
         start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), {})
         finish, why = _held(role, oc, lv, start, live)
         if finish is None:
-            end, limit = role_usage.last_work_end(lv.get("sessionId")), session_limit(role, start)
+            end, limit = role_usage.last_work_end(lv.get("sessionId"), role), session_limit(role, start)
             finish = bool(end and limit and now - end.timestamp() >= limit)
             why = f"idle {int((now - end.timestamp()) // 60)} min" if finish else ""
         if finish:
@@ -1373,7 +1373,7 @@ def finishes_at(role, live, events=None):
     limit = session_limit(role, start)
     if _held(role, oc, lv, start, live)[0] is not None or not limit:
         return None
-    end = role_usage.last_work_end(lv.get("session_id"))
+    end = role_usage.last_work_end(lv.get("session_id"), role)
     return end + timedelta(seconds=limit) if end else None
 
 

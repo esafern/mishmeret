@@ -446,7 +446,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FIVE RED IN THE SUITE at 939ca90b, all tests of the scripts' look that my choice of tests had left out: a fixture
       named one folder of transcripts and filled another, which `ls` had not minded. My first mending, committed on
       those five alone, turned three others of the same file red: a changed fixture is checked by its whole file.
-    * SIX OLDER ROWS WENT STALE with the lines they name, found by test_every_stored_row before any commit.
+    * OLDER ROWS WENT STALE with the lines they name, eleven in all, found by test_every_stored_row before each commit.
+    * NOT YET #2481, and the architect's 33 (#2471): a home's file could speak for another role. My own question to the
+      verifier had named it; the build should have answered it. 33's cure taken, and the verifier's plain files.
+    * A STAR FOR "every role" would have been a session's name too: the test asked with "*" and found it; now EVERY.
 - M105 (Board #176 A), 2026-12-24, LANDED 2fa55435..3b3092b7: mutate.py shipped, PLAN-MUTATE-SHIPPED.md; READY TO LAND
   #2458 and #2462; told #2464.
     * A SKILL OF ITS OWN, not mishmeret-review's folder: that is outside this role's lane, and #176's words name the

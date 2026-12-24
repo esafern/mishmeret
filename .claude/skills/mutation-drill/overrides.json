@@ -104,6 +104,10 @@
   }
  },
  "notes/idle-limit/mutations.json": {
+  "b8-due-session-limit": {
+   "old": "role_usage.last_work_end(lv.get(\"sessionId\"), role), session_limit(role, start)",
+   "new": "role_usage.last_work_end(lv.get(\"sessionId\"), role), start.get(\"limit\")"
+  },
   "b10-with-role-own-work": {
    "old": "_new_work(role, events, starts[-1] if starts else None, notices=False)",
    "new": "(None if oc.get(\"with\") else _new_work(role, events, starts[-1] if starts else None, notices=False))"
@@ -163,7 +167,7 @@
    "retired": "the rule left the code: effe427"
   },
   "p12-medium1-busy-never-idle": {
-   "old": "and role_usage.turn_ended(sid))",
+   "old": "and role_usage.turn_ended(sid, role))",
    "new": "and False)"
   },
   "p24-night-said-unread": {
@@ -197,14 +201,18 @@
    "new": ""
   },
   "q11-transcript-finds-pi-files": {
-   "old": "}.jsonl\")\n    return found[0] if found else None\n\n\n@",
-   "new": "}.jsonl\")\n    return found[0] if found else _pi_file(session_id)\n\n\n@"
+   "old": "}.jsonl\", any_tree, role)\n    return found[0] if found else None",
+   "new": "}.jsonl\", any_tree, role)\n    return found[0] if found else _pi_file(session_id, role)"
+  },
+  "q12-facts-no-pi-lookup": {
+   "old": "path, reader = _pi_file(session_id, role), _parse_pi",
+   "new": "path, reader = None, _parse_pi"
   },
   "q17-shell-needs-claude": {
    "retired": "no script reads the transcripts' folder: notes/fence-readers/mutations.json, r7"
   },
   "q8-means-claude-only": {
-   "old": "        if role:\n            reqs.setdefault(role, []).extend(ts)",
+   "old": "        if role and (ts or es):\n            reqs.setdefault(role, []).extend(ts)",
    "new": "        if False:\n            reqs.setdefault(role, []).extend(ts)"
   },
   "q10-every-user-message-a-request": {
@@ -444,8 +452,8 @@
  },
  "notes/fence/mutations-readers.json": {
   "u1 pi's sessions read from the reviewer's folder alone": {
-   "old": "for f in _in_homes(\"sessions\", theirs, glob.escape(tree))",
-   "new": "for f in (os.path.join(glob.escape(theirs), glob.escape(tree)),)"
+   "old": " + ([os.path.join(homes, mine, runner_folder)] if mine else [])",
+   "new": ""
   }
  },
  "notes/plain-words/mutations.json": {
@@ -456,8 +464,12 @@
  },
  "notes/role-sessions/mutations.json": {
   "s14 a transcript in this project's folder alone": {
-   "old": "+ \".jsonl\", any_tree=True)",
-   "new": "+ \".jsonl\")"
+   "old": "+ \".jsonl\", any_tree=True, plain=False)",
+   "new": "+ \".jsonl\", plain=False)"
+  },
+  "s13 a resume's transcript not read": {
+   "old": "for r in (role_usage.home_role(p), role_sessions.named(p)[0]))",
+   "new": "for r in ())"
   }
  },
  "notes/live-facts/mutations.json": {

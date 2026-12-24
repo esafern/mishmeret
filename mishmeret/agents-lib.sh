@@ -81,8 +81,8 @@ colour_of() {   # role -> its colour (MM_COLOURS, "name=colour" words)
   local w; for w in $MM_COLOURS; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done
 }
 
-transcript_of() {   # sessionId -> its transcript's path, or nothing
-  "$PY" "$HERE/role_usage.py" transcript "$1" 2>/dev/null     # in the reviewer's folder or a role's own home
+transcript_of() {   # sessionId, role -> its transcript's path, or nothing
+  "$PY" "$HERE/role_usage.py" transcript "$1" "$2" 2>/dev/null     # in the reviewer's folder or the role's own home
 }
 
 role_info() {   # role -> "status sessionId pid", or "absent - -" when it is not running; "unknown - -" and status 1
@@ -98,17 +98,17 @@ role_state() {   # role -> its status from `claude agents` (idle, busy, ..., or 
   local info st sid
   info=$(role_info "$1"); st=${info%% *}; sid=$(echo "$info" | cut -d' ' -f2)
   if [ "$st" = "busy" ] && "$PY" -c 'import sys; sys.path.insert(0, sys.argv[1]); import role_usage
-sys.exit(0 if role_usage.turn_ended(sys.argv[2]) else 1)' "$HERE" "$sid" 2>/dev/null; then st=idle; fi
+sys.exit(0 if role_usage.turn_ended(*sys.argv[2:]) else 1)' "$HERE" "$sid" "$1" 2>/dev/null; then st=idle; fi
   echo "$st"
 }
 
 # ITS LAST MESSAGE SAYS IT IS READY TO CLEAR (the reviewer, 2026-10-11, Board #12: "If the last thing in an agent's
-# transcript is landed or ready to clear, don't wait for it to be idle"): sessionId -> success when the last thing in
-# its transcript - after any prompt put to it - is its own message saying so: either closing sentence, the rule and
+# transcript is landed or ready to clear, don't wait for it to be idle"): sessionId, role -> success when the last thing
+# in its transcript - after any prompt put to it - is its own message saying so: either closing sentence, the rule and
 # its reader role_usage.py's (closing, said_closing), which the day's Stop hook asks too. At night both mean the same:
 # cleared and exited, nothing started.
 said_ready() {
-  local f; f=$(transcript_of "$1")
+  local f; f=$(transcript_of "$1" "$2")
   [ -n "$f" ] || { [ -n "$("$PY" "$HERE/role_sessions.py" --pi "$1" said 2>/dev/null)" ]; return; }
   "$PY" "$HERE/role_usage.py" closing "$f" >/dev/null 2>&1
 }

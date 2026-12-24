@@ -17,6 +17,7 @@ import glob
 import json
 import os
 import re
+import stat
 import sys
 from datetime import datetime, timezone
 
@@ -38,10 +39,11 @@ def project_dir():
         else None
 
 
-def transcript(session_id):
-    """The path of a session's transcript in this project, or None - the one place the Board finds it (girsa-verifier,
-    2026-10-26, LOW 3)."""
-    found = session_id and claude_files(f"{glob.escape(os.path.basename(str(session_id)))}.jsonl")
+def transcript(session_id, role=None, any_tree=False):
+    """The path of the transcript of a session of `role` (or ROLE-<n>) in this project, or None - the one place the
+    Board finds it (girsa-verifier, 2026-10-26, LOW 3): in the reviewer's folder, then in that role's home and no
+    other's (the architect's condition 33). Without a role, in the reviewer's folder alone."""
+    found = session_id and claude_files(f"{glob.escape(os.path.basename(str(session_id)))}.jsonl", any_tree, role)
     return found[0] if found else None
 
 
@@ -50,21 +52,58 @@ def _homes(state_dir, root):
     return os.path.join(config.expand(state_dir, config.main_clone(root)), "homes")
 
 
-def _in_homes(runner_folder, theirs, tree):
-    """The folders, as patterns, of one runner's sessions started in `tree`: `theirs`, the reviewer's, and that of each
-    role that has a home of its own (fence.py; the architect's condition 26)."""
+def home_role(path):
+    """The role in whose own home `path` is, or None. A HOME IS ITS ROLE'S TO WRITE, and no other's: a session file
+    there is that role's, whatever role it names (the architect's condition 33)."""
+    homes = _homes(config.load()["state_dir"], config.root()) + os.sep
+    return path[len(homes):].split(os.sep)[0] if path.startswith(homes) else None
+
+
+def _plain(path):
+    """Whether a session file can be read as one: no link, folder or pipe under its name."""
+    try:
+        return stat.S_ISREG(os.lstat(path).st_mode)
+    except OSError:
+        return False
+
+
+EVERY = object()        # every role's; never a string, which a session's name could be
+
+
+def _files(runner_folder, theirs, tree, name, role):
+    """One runner's session files by the pattern `name`, of sessions started in `tree`: `theirs`, the reviewer's folder,
+    first, then the homes of the roles that have one (fence.py; condition 26) - each role's for EVERY, else `role`'s."""
+    import board
+    mine = "*" if role is EVERY else glob.escape(board.address_role(role) or "")
     homes = glob.escape(_homes(config.load()["state_dir"], config.root()))
-    return [os.path.join(f, tree) for f in (glob.escape(theirs), os.path.join(homes, "*", runner_folder))]
+    folders = [glob.escape(theirs)] + ([os.path.join(homes, mine, runner_folder)] if mine else [])
+    return [p for f in folders for p in glob.glob(os.path.join(f, tree, name))]
 
 
-def claude_files(name="*.jsonl", any_tree=False):
-    """Claude Code's transcripts by the pattern `name`, the reviewer's folder first: the project's tree's, or any's."""
+def claude_files(name="*.jsonl", any_tree=False, role=EVERY, plain=True):
+    """Claude Code's transcripts by the pattern `name`: the project's tree's, or any's; every role's, or `role`'s. Not
+    `plain`: whatever has such a name, for the guard, since Claude Code follows a link."""
     folder = project_dir()
     if not folder:
         return []
     theirs, tree = os.path.split(folder)
-    return [p for f in _in_homes("projects", theirs, "*" if any_tree else glob.escape(tree))
-            for p in glob.glob(os.path.join(f, name))]
+    found = _files("projects", theirs, "*" if any_tree else glob.escape(tree), name, role)
+    return [p for p in found if _plain(p)] if plain else found
+
+
+def or_else(empty):
+    """A reader of one session file, said on stderr and `empty` where it fails: what a role writes in its own file stops
+    no reader of the others'."""
+    def wrap(read):
+        @functools.wraps(read)
+        def safe(*a, **kw):
+            try:
+                return read(*a, **kw)
+            except Exception as e:  # noqa: BLE001 (a file can hold anything)
+                print(f"role_usage: {read.__name__} {a[0]}: {type(e).__name__}: {e}", file=sys.stderr)
+                return empty
+        return safe
+    return wrap
 
 
 def _pi(session_id):
@@ -180,11 +219,11 @@ def last_words(path, tail=4 * 1024 * 1024):
     return ""
 
 
-def turn_ended(session_id, tail=256 * 1024):
-    """True when a session's last turn has ended - its transcript's last main-chain record is the turn's closing `system`
-    record (`turn_duration`), with no prompt or answer after it - else False, unknown included (A WRONG VALUE IS
-    WORSE THAN A "?"). `claude
-    agents` calls a session busy while a background task of its own runs (a `board.py wait`, a watcher loop), though its
+@or_else(False)
+def turn_ended(session_id, role=None, tail=256 * 1024):
+    """True when the last turn of a session of `role` has ended - its transcript's last main-chain record is the turn's
+    closing `system` record (`turn_duration`), with no prompt or answer after it - else False, unknown included
+    (A WRONG VALUE IS WORSE THAN A "?"). `claude agents` calls a session busy while a background task of its own runs (a `board.py wait`, a watcher loop), though its
     turn has ended (the reviewer, 2026-10-26: "ui says working in the title bar but idle in the body"). A session run by
     pi has no such transcript: its presence says (notes/PLAN-PI-FIRST-CLASS.md, item 3). A COMPACTION'S SUMMARY IS NO
     TURN (notes/PLAN-MISSED-RING.md): an idle compaction writes it, a `user` record, after the turn's end - read as a
@@ -192,7 +231,7 @@ def turn_ended(session_id, tail=256 * 1024):
     girsa-builder, 2026-12-16); passed over, the walk reads what came before the compaction. A WALK THAT RUNS OUT reads
     4 MB, as the module's other tail readers do: the files a compaction attaches again after its summary ran past 256 KB
     in 12 of 73 idle compactions on the record (mishmeret-verifier's MEDIUM 1 on 46e6004)."""
-    path = transcript(session_id)
+    path = transcript(session_id, role)
     if not path:
         row = _pi(session_id)
         return bool(row) and row.get("status") == "idle"
@@ -242,11 +281,12 @@ def is_ping(text):
     return bool(PING.match(body))
 
 
-def last_work_end(session_id, tail=4 * 1024 * 1024):
+@or_else(None)
+def last_work_end(session_id, role=None, tail=4 * 1024 * 1024):
     """When the session's last turn that was not a KEEPALIVE's answer ended, as an aware datetime - the finish clock
     (girsa-verifier's MEDIUM 1 on the plan: a ping's turn had restarted it) - or None: in a turn now, or not read. A
     session run by pi: when its presence turned idle (pi_guard.ts; no keep-alive reaches it, so every turn is work)."""
-    path = transcript(session_id)
+    path = transcript(session_id, role)
     if not path:
         row = _pi(session_id)
         if row and row.get("status") == "idle" and isinstance(row.get("idleSince"), (int, float)):
@@ -301,12 +341,47 @@ def _kind(text, fin):
 
 
 def _when(ts):
+    """A record's time, or None: also for one with no offset, which cannot be sorted among the others."""
     try:
-        return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        t = datetime.fromisoformat(ts.replace("Z", "+00:00"))
     except (AttributeError, ValueError):
         return None
+    return t if t.tzinfo else None
 
 
+@or_else((None, [], []))
+def _claude_requests(path, fin):
+    """(role, [request when], [working turn's end when]) of a Claude Code transcript (request_waits)."""
+    role, ended, kind, whens, ends = None, True, "work", [], []
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if '"turn_duration"' not in line and '"user"' not in line and role is not None:
+                continue
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            role = role or rec.get("agentSetting") or rec.get("agentName")
+            if rec.get("isSidechain"):
+                continue
+            t = _when(rec.get("timestamp"))
+            if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
+                ended = True
+                if role and t and kind in ("work", "notice"):
+                    ends.append(t)
+                continue
+            text = _prompt(rec)
+            if text is None or t is None:
+                continue
+            if ended:
+                kind = _kind(text, fin)
+                if role and kind == "work":
+                    whens.append(t)
+            ended = False
+    return role, whens, ends
+
+
+@or_else((None, [], []))
 def _pi_requests(path, fin=((), ())):
     """(role, [request when], [working turn's end when]) of a pi session file (notes/PLAN-PI-PIECE2.md, item 3). A
     request: a user message whose nearest message above it in the tree (by parentId, past the entries that are no
@@ -371,36 +446,10 @@ def request_waits():
     command, so a wait the limit cut short is read whole, into the next session (V115 MEDIUM 1). Waits of WAIT_DAY or
     more are left out. Measured, notes/PLAN-RELATIONSHIPS.md: 17 s over two projects' folders, so kept once a day."""
     reqs, ends, fin = {}, {}, finishes()
-    for path in claude_files():
-        role, ended, kind = None, True, "work"
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                if '"turn_duration"' not in line and '"user"' not in line and role is not None:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
-                role = role or rec.get("agentSetting") or rec.get("agentName")
-                if rec.get("isSidechain"):
-                    continue
-                t = _when(rec.get("timestamp"))
-                if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
-                    ended = True
-                    if role and t and kind in ("work", "notice"):
-                        ends.setdefault(role, []).append(t)
-                    continue
-                text = _prompt(rec)
-                if text is None or t is None:
-                    continue
-                if ended:
-                    kind = _kind(text, fin)
-                    if role and kind == "work":
-                        reqs.setdefault(role, []).append(t)
-                ended = False
-    for path in pi_files():
-        role, ts, es = _pi_requests(path, fin)
-        if role:
+    for path, reader in [(p, _claude_requests) for p in claude_files()] + [(p, _pi_requests) for p in pi_files()]:
+        role, ts, es = reader(path, fin)
+        role = home_role(path) or role
+        if role and (ts or es):
             reqs.setdefault(role, []).extend(ts)
             ends.setdefault(role, []).extend(es)
     out = {}
@@ -476,6 +525,7 @@ def _epoch(ts):
         return None
 
 
+@or_else(_Read(None, {}, {"compactions": [], "calls": []}))
 def _parse_pi(path):
     """_parse's shape for one pi session file (notes/PLAN-PI-PIECE2.md, item 1; mishmeret-architect's conditions 1, 4-6):
     its role the `session_info` entry's name; a call every entry carrying a usage object - an assistant message's, a
@@ -511,6 +561,7 @@ def _parse_pi(path):
     return _Read(role, days, timeline)
 
 
+@or_else(_Read(None, {}, {"compactions": [], "calls": []}))
 def _parse(path):
     """(role or None, {date: {"main": totals, "compactions": n}}, {date: {model: totals}}) for one transcript file."""
     role, days, seen, timeline = None, {}, set(), {"compactions": [], "calls": []}
@@ -572,7 +623,11 @@ def _parsed(path, reader=None):
     st = os.stat(path)
     key = (st.st_size, st.st_mtime)
     if path not in _CACHE or _CACHE[path][0] != key:
-        _CACHE[path] = (key, (reader or _parse)(path))
+        read, mine = (reader or _parse)(path), home_role(path)
+        if mine:
+            import role_sessions
+            read = _Read(role_sessions.address(mine, read[0]), read[1], read.timeline)
+        _CACHE[path] = (key, read)
     return _CACHE[path][1]
 
 
@@ -584,18 +639,18 @@ def pi_dir():
         else None
 
 
-def pi_files(name="*.jsonl"):
-    """pi's session files of the project's tree by the pattern `name`, the reviewer's folder first."""
+def pi_files(name="*.jsonl", role=EVERY):
+    """pi's session files of the project's tree by the pattern `name`, every role's or `role`'s."""
     folder = pi_dir()
     if not folder:
         return []
     theirs, tree = os.path.split(folder)
-    return [p for f in _in_homes("sessions", theirs, glob.escape(tree)) for p in glob.glob(os.path.join(f, name))]
+    return [p for p in _files("sessions", theirs, glob.escape(tree), name, role) if _plain(p)]
 
 
-def _pi_file(session_id):
-    """A pi session's file in this project, by its id (a pi file's name ends with it), or None."""
-    found = session_id and pi_files(f"*_{glob.escape(os.path.basename(str(session_id)))}.jsonl")
+def _pi_file(session_id, role=None):
+    """The file of a pi session of `role`, by its id (a pi file's name ends with it), or None."""
+    found = session_id and pi_files(f"*_{glob.escape(os.path.basename(str(session_id)))}.jsonl", role)
     return found[0] if found else None
 
 
@@ -650,7 +705,7 @@ def role_usage(day=None):
             continue
         role, days = _parsed(path, reader)
         subs = [_parsed(p)[1].get(day) for p in glob.glob(os.path.join(path[:-6], "subagents", "*.jsonl"))
-                if os.path.getmtime(p) >= since]
+                if _plain(p) and os.path.getmtime(p) >= since]
         mine = days.get(day)
         if not mine and not any(subs):
             continue
@@ -671,6 +726,7 @@ def role_usage(day=None):
     return out
 
 
+@or_else(None)
 def _start(path, lines=400):
     """When a transcript began: its first timestamp, read from its first lines. Its role is _parsed's, read from the whole
     file (girsa-verifier, 2026-10-26, LOW 5: a session resumed into a role names it after line 400)."""
@@ -687,15 +743,15 @@ def _start(path, lines=400):
     return None
 
 
-def session_facts(session_id):
+def session_facts(session_id, role=None):
     """For a landing (the reviewer, 2026-10-25: "include session length alongside completion time - and number of
     sessions today - we run through multiple builders against one architect"): {"started": ISO, "nth_today": n} - when
     the session began, and which of its role's sessions begun that day it was - or {} when its transcript is not found.
     A pi session's file is found by its own lookup: transcript() stays Claude Code's (mishmeret-verifier's LOW 2 on
     notes/PLAN-PI-PIECE2.md - its readers parse what it returns as Claude Code's records)."""
-    path, reader = transcript(session_id), _parse
+    path, reader = transcript(session_id, role), _parse
     if not path:
-        path, reader = _pi_file(session_id), _parse_pi
+        path, reader = _pi_file(session_id, role), _parse_pi
     if not path:
         return {}
     role, start = _parsed(path, reader)[0], _start(path)
@@ -722,7 +778,7 @@ def role_week(day=None, n=7):
 
 
 NIGHT = {"synthetic-after": ("path", "epoch"), "closing": ("path",), "context": ("path",),   # the night run's commands
-         "transcript": ("session",)}
+         "transcript": ("session", "role")}
 
 
 def _day_arg(text):
@@ -754,12 +810,12 @@ def main(argv=None):
         lc = last_call(a.path) if os.path.exists(a.path) else None
         print(lc[1] if lc else 0)
         return
-    if argv[:1] == ["transcript"]:          # the scripts': transcript SESSION - its path, whatever tree it began in
-        print(*claude_files(glob.escape(os.path.basename(a.session)) + ".jsonl", any_tree=True)[:1])
+    if argv[:1] == ["transcript"]:       # the scripts': transcript SESSION ROLE - its path, whatever tree it began in
+        print(transcript(a.session, a.role, any_tree=True) or "")
         return
     ap = argparse.ArgumentParser(prog="role_usage.py", description="Tokens per role for a day, and its compactions.",
                                  epilog="The night run's own: synthetic-after PATH EPOCH, closing PATH, context PATH, "
-                                        "transcript SESSION.")
+                                        "transcript SESSION ROLE.")
     ap.add_argument("day", nargs="?", type=_day_arg, help="the local day, YYYY-MM-DD; today when none")
     day = ap.parse_args(argv).day
     rows = sorted(role_usage(day).items(), key=lambda kv: -kv[1]["main"]["weighted"])

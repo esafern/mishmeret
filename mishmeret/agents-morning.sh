@@ -360,13 +360,13 @@ if [ "${1:-}" = "--night" ]; then
   }
   you_idle() { ioreg -c IOHIDSystem | awk '/HIDIdleTime/ {print int($NF / 1000000000); exit}'; }
   # A pi session's reads come from its presence (role_sessions.py --pi): it has no Claude Code transcript
-  quiet_for() {   # sessionId -> seconds since its transcript last changed (its last turn); 0 when not found
-    local f; f=$(transcript_of "$1")
+  quiet_for() {   # sessionId, role -> seconds since its transcript last changed (its last turn); 0 when not found
+    local f; f=$(transcript_of "$1" "$2")
     if [ -n "$f" ]; then echo $(( $(date +%s) - $(stat -f %m "$f") ))
     else "$PY" "$HERE/role_sessions.py" --pi "$1" quiet 2>/dev/null || echo 0; fi
   }
-  context_of() {   # sessionId -> the tokens its last turn carried (input, cache read, cache written); 0 when not read
-    local f; f=$(transcript_of "$1")
+  context_of() {   # sessionId, role -> the tokens its last turn carried (input, cache read and written), or 0
+    local f; f=$(transcript_of "$1" "$2")
     [ -n "$f" ] || { "$PY" "$HERE/role_sessions.py" --pi "$1" context 2>/dev/null || echo 0; return; }
     "$PY" "$HERE/role_usage.py" context "$f" 2>/dev/null || echo 0   # a notice's zeros passed over (role_usage.last_call)
   }
@@ -448,8 +448,8 @@ if [ "${1:-}" = "--night" ]; then
         continue
       fi
       # LANDED AND SAID SO: cleared and closed now - not waiting for it to be idle, nor for you, whatever its context
-      if [ -n "$pane" ] && [ ! -e "$NIGHT/$r.landed-kept" ] && [ "$(quiet_for "$sid")" -ge "$FINISHED_QUIET" ] \
-          && said_ready "$sid"; then
+      if [ -n "$pane" ] && [ ! -e "$NIGHT/$r.landed-kept" ] && [ "$(quiet_for "$sid" "$r")" -ge "$FINISHED_QUIET" ] \
+          && said_ready "$sid" "$r"; then
         if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
         say "$r: its last message says it is ready to clear$bw - /clear, /exit"
         close_in "$pane" || { pending=$((pending + 1)); continue; }
@@ -468,7 +468,7 @@ if [ "${1:-}" = "--night" ]; then
       if [ -e "$NIGHT/$r.land-sent" ]; then
         [ -e "$NIGHT/$r.left" ] && continue
         landing=$((landing + 1))
-        q=$(quiet_for "$sid")
+        q=$(quiet_for "$sid" "$r")
         # THE COMMAND TYPED, NOTHING FINISHED (2026-10-30 and 10-31: every role after its /land was asked to report back or said to be asking
         # you something, then left open): answered by a notice Claude Code wrote itself, its weekly limit - or, where
         # it left no record, its transcript unchanged since the command was typed. Named for what it is, idle or waiting.
@@ -478,7 +478,7 @@ if [ "${1:-}" = "--night" ]; then
             notify "$r: its transcript has not changed since $FINISH_EXIT was typed - it did not reach the session; left open for you"
             touch "$NIGHT/$r.left"; continue
           fi
-          n=$("$PY" "$HERE/role_usage.py" synthetic-after "$(transcript_of "$sid")" "$sent" 2>/dev/null)
+          n=$("$PY" "$HERE/role_usage.py" synthetic-after "$(transcript_of "$sid" "$r")" "$sent" 2>/dev/null)
           if [ -n "$n" ]; then
             notify "$r: $FINISH_EXIT was answered by a notice, not a finish - $n - left open for you"
             touch "$NIGHT/$r.left"; continue
@@ -489,7 +489,7 @@ if [ "${1:-}" = "--night" ]; then
           # said "ready to clear" and were left open - the phrase had scrolled above the visible pane, or a narrow pane
           # broke it across two lines; the steward wrote "can be cleared")
           # (a pi role's from its presence, never off its screen: mishmeret-verifier's NIT 1 on f9ce22e)
-          if [ -n "$pane" ] && if is_pi "$r" || [ "$pane" = "bg.$r" ]; then said_ready "$sid"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
+          if [ -n "$pane" ] && if is_pi "$r" || [ "$pane" = "bg.$r" ]; then said_ready "$sid" "$r"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
             if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
             say "$r: finished and says it is ready to clear - /clear, /exit"
             close_in "$pane" || continue
@@ -508,7 +508,7 @@ if [ "${1:-}" = "--night" ]; then
         continue
       fi
       [ "$you" -ge "$YOU_IDLE" ] || continue
-      q=$(quiet_for "$sid")
+      q=$(quiet_for "$sid" "$r")
       { [ "$st" = "idle" ] && [ "$q" -ge "$ROLE_IDLE" ]; } || continue
       if [ -z "$pane" ]; then
         [ -e "$NIGHT/$r.nopane" ] || { notify "$r: its tmux pane was not found - not finished"; touch "$NIGHT/$r.nopane"; }
@@ -518,7 +518,7 @@ if [ "${1:-}" = "--night" ]; then
       # A PANE HOLDING ONLY A /clear HAS NOTHING TO LAND (2026-11-04, the architect's finding: a pane cleared by hand and
       # left open was sent a whole /land, "its context could not be read"): no assistant turn in its transcript - /exit,
       # closed like one this run cleared
-      f=$(transcript_of "$sid")
+      f=$(transcript_of "$sid" "$r")
       if [ -n "$f" ] && ! grep -Eq '"type": ?"assistant"' "$f"; then
         say "$r: its pane holds only a /clear - nothing to finish; /exit"
         type_in "$pane" "/exit"; sleep "$GAP"
@@ -541,7 +541,7 @@ if [ "${1:-}" = "--night" ]; then
         continue
       fi
       rm -f "$NIGHT/$r.waits"
-      ctx=$(context_of "$sid")
+      ctx=$(context_of "$sid" "$r")
       if [ "${ctx:-0}" -lt "$CONTEXT_LIMIT" ]; then   # finished, then kept running - never cleared (land-only)
         if [ "${ctx:-0}" -gt 0 ]; then say "$r: context ${ctx} tokens, under ${CONTEXT_LIMIT} - $FINISH_EXIT, then kept running"
         else say "$r: its context could not be read - $FINISH_EXIT, then kept running"; fi
@@ -676,7 +676,7 @@ for r in $ROLES; do
   elif [ "$was" = "?" ]; then
     echo "         $r: its session before step 2 could not be read (claude agents) - look at its pane"
   elif [ "$now" != "$was" ]; then echo "         $r: finished, and started again in a new session"
-  elif is_bg "$r" && said_ready "$now"; then
+  elif is_bg "$r" && said_ready "$now" "$r"; then
     echo "         $r: said it is ready to clear and is still in the session it had - the project's settings do not name"
     echo "           the Stop hook (finish_hook.py), or it could not run agents.sh --next. claude stop it, then: bash agents.sh $r"
   elif ! is_pi "$r" && pane=$(pane_of "$r") && [ -n "$pane" ] && term_capture "$pane" 200 | grep -qE "$READY_LINE"; then

@@ -18,28 +18,47 @@ and nothing changes until a role has a home. The second is the homes, the shared
 `<state_dir>/homes/*/projects/<tree>`. The old folder is still read, so the history stays. What starts from it now:
 - transcript(), by which the Board finds a session; request_waits(); the token report's _sessions();
 - `role_sessions.py ROLE...`, for `agents.sh --resume`;
-- agents-lib.sh's transcript_of, by a new line of role_usage.py's, `transcript SESSION`, as the condition asks. It
+- agents-lib.sh's transcript_of, by a new line of role_usage.py's, `transcript SESSION ROLE`, as the condition asks. It
   looked in every tree's folder and does so still (any_tree);
 - the role guard, for whose session a `--resume` names: a sixth reader, not in the condition's five.
+
+A HOME IS ITS ROLE'S TO WRITE, so what lies in one speaks for that role alone (the architect's condition 33, taken into
+this step with mishmeret-verifier's MEDIUM 1):
+- A LOOK BY ID NAMES THE ROLE, and reads the reviewer's folder, then that role's home and no other's: a file there can
+  bear another session's id. Without a role, the reviewer's folder alone. A pi session's id is not found among the
+  Claude Code files of another role's home, so its presence is asked.
+- WHOSE A FILE IS, in a home, is the home's role, or its second session's by the name ROLE-<n>, whatever it says
+  (home_role): the tokens, the idle waits, --resume's reader. One that names no role is not resumed, as before.
+- THE GUARD takes both words, the home's and the file's, and every file, links too: what it does not count, it lets
+  through.
+- ONLY A PLAIN FILE IS READ (_plain): a link, a folder or a pipe stopped or hung the readers. A file that a reader fails
+  on is said on stderr and passed over (or_else), in the reviewer's folder too: one file stops no other role's figures,
+  and not the watch.
 
 GONE WITH IT: request_waits' unused argument, and MM_PROJECTS, which only transcript_of read.
 
 ITS COST: a look by the scripts starts Python, 0.1 to 0.2 s, where it ran `ls`: the night run's, for each role and pass.
-On the page a look takes 0.6 ms (0.3 before). It was 16 ms until the homes' folder was kept for the process: finding it
+On the page a look takes 0.3 ms (0.2 before). It was 16 ms until the homes' folder was kept for the process: finding it
 asks git.
 
-FOR THE SECOND STEP, not here: the running sessions (25), the memory index that the start-reading report counts, and an
-old session of a role, which its new home does not resume.
+FOR THE SECOND STEP, not here: the running sessions (25), the memory index that the start-reading report counts, an old
+session of a role, which its new home does not resume, and another project's homes for the guard's look (#2471, 3).
+The folders that guard-measure's extract.py is given are the operator's, in the first fence's commit (#2475).
 
 ## Files
 
-- mishmeret/role_usage.py, role_sessions.py, role_guard.py, config.py, agents-lib.sh
-- tests/test_pi_piece2.py, test_sessions.py, test_board.py; docs/REFERENCE.md
+- mishmeret/role_usage.py, role_sessions.py, role_guard.py, board.py, board_server.py, config.py, agents-lib.sh,
+  agents-morning.sh
+- tests/test_pi_piece2.py, test_sessions.py, test_board.py, test_background.py; docs/REFERENCE.md
 - notes/fence-readers/mutations.json (new), .claude/skills/mutation-drill/manifest.json and overrides.json (Board #80
-  A): six older rows whose lines moved, five aimed again and one retired
+  A): eleven older rows whose lines moved, ten aimed again and one retired
 - notes/PLAN-FENCE-READERS.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
 
 ## The measure
 
-- On Mishmeret's own record, read alone: the same 140 transcripts as before, by claude_files and by the old rule.
+- On Mishmeret's own record, read alone, main's code against the build's: for each of 140 transcripts the same file,
+  role, address, turn's end and last work; the same latest sessions, idle waits, tokens of a day and 383 session lines;
+  the guard's look the same for 307 ids. No session file on this Mac is a link.
+- Files planted in placeholder homes, a second id, another role's name, a link, a pipe and the rest, change no other
+  role's answer (tests/test_pi_piece2.py).
 - One session in a placeholder home is found by each of the six readers, and one in the reviewer's folder still is.

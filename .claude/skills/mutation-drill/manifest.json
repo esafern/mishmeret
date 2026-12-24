@@ -1305,10 +1305,12 @@
   "file": "notes/fence-readers/mutations.json",
   "default": "mishmeret/role_usage.py",
   "selection": {
-   "mishmeret/role_usage.py": ["tests/test_pi_piece2.py", "-k", "own_home"],
-   "mishmeret/agents-lib.sh": ["tests/test_pi_piece2.py", "-k", "own_home"],
-   "mishmeret/role_sessions.py": ["tests/test_pi_piece2.py", "-k", "own_home"],
-   "mishmeret/role_guard.py": ["tests/test_pi_piece2.py", "-k", "own_home"]
+   "mishmeret/role_usage.py": ["tests/test_pi_piece2.py", "-k", "home"],
+   "mishmeret/agents-lib.sh": ["tests/test_pi_piece2.py", "-k", "home"],
+   "mishmeret/role_sessions.py": ["tests/test_pi_piece2.py", "-k", "home"],
+   "mishmeret/role_guard.py": ["tests/test_pi_piece2.py", "-k", "home"],
+   "mishmeret/board.py": ["tests/test_pi_piece2.py", "-k", "home"],
+   "mishmeret/board_server.py": ["tests/test_pi_piece2.py", "-k", "home"]
   },
   "how": "recorded: notes/PLAN-FENCE-READERS.md's run (-- its selection -q -x)"
  },
