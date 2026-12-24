@@ -45,7 +45,8 @@ AT EACH LANDING of code on main:
   `.venv/bin/python`: with .venv gone or made again, every commit and branch move is refused, rc 128 (#2352). Then make
   .venv again (README, "Getting started"), or `python3 .claude/hooks/ref_hook.py --install`; neither needs git.
 - THE FENCE (Board #191 A; docs/REFERENCE.md, "The fence"), for the roles of `fence.roles`, each in `fence.hand` too.
-  Its home needs one sign-in, the reviewer's `/login` in its pane. A role that does not start says why in its pane.
+  A role that does not start says why in its pane. Its home needs one sign-in, the reviewer's, in its pane, three lines
+  (#2494): `/login`; `/model anthropic/<its last session's model>`, since pi took another provider's; its brief's line.
 - THE MONTHLY AUDIT (Board #79 A): on the 15th of each month, a REQUEST on the Board to mishmeret-architect for the
   month's whole-repository audit (its brief, WHEN YOU RUN), and one to mishmeret-verifier for the mutation drill
   (#81 A), after the CPU check; the next date is in your state.

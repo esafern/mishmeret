@@ -89,6 +89,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #191 answered A (23:45). a86f472d on operator-fence-architect: `fence.roles` names the architect, our pin 6df3db92 to
   3b3092b7, guard-measure's step 2 (#2473), my brief's lines. The new pin's four checks rc 0, 155 tests. To the
   verifier, with the landing's moment asked: what the watch does with an architect already running unfenced.
+- #2494 the verifier: a86f472d READY TO LAND, 673 passed; it lands with the architect running, whose session goes on
+  unfenced to its finish. LOW 1: the sign-in is three lines, not `/login` alone (my brief mended). LOW 2, fence.py's
+  missing pi-sessions/ folder, the builder's.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
