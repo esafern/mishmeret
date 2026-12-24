@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V473.** 2026-12-24 - #2433, the fence's condition 29 at 5b283678: NOT YET (typed #2435, the architect's copy #2436).
+  fence-29-2026-12-24.md; MEDIUM 1 and LOW 1 on the Board alone. The line itself holds; 666 passed, 24 mutations of 24
+  RED. Owed by the builder: the fixed head. By the architect: where LOW 1, main's own, goes. A guess of mine refuted by
+  the run: the fence's patterns ignore letter case, as the disk does. Probes: f29/.
+
 - **V472.** 2026-12-24 - #2429, #181 A's round: READY TO LAND at 2eb4315a (typed #2430, the operator's copy #2431). The
   same review, its last section. 664 passed, 92 mutations of 92 RED and four older ones; 41,112 recorded commands, no
   answer changed. One NOTE of forms still open, on the Board alone (#2430), with #2427's NOTE 1: for the list of known
