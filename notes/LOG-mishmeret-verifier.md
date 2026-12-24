@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V464.** 2026-12-24 - #2366, the operator: the next push is held for what my notes say of an open item. Answered in
+  #2367, the audit's findings read one by one; its first is Board #180, asked of the reviewer. A miss of mine, on the
+  Board. The builder told (#2368). #2364: the builder takes #2360 next, then the LOWs of V462.
+
 - **V463.** 2026-12-24 - a gap in the role guard, on main and in pin 57c9d360, found by a slip of mine: with TMUX_TMPDIR
   naming a folder that does not exist tmux goes to /tmp, the live server, and the guard lets `kill-server` through in
   that form (role_guard.py:3364). Sent to the builder as #2360, to the operator in #2361. The slip: the probe of

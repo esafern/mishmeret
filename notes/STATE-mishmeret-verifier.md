@@ -24,8 +24,8 @@ THE OWN PIN'S MOVE (V460, 80d64473): looked at (#2358). Owed after the reviewer'
    word: the hand's first start, the architect's first door.
 THE BACKGROUND BUILD (V462): READY TO LAND at 98bab482; its LOWs' round comes back once. Owed before a project's key:
    launchd's own job, the reviewer's answer on the guard and claude stop, rm, attach.
-THE GUARD GAP (V463, #2360): its fix checked once, then an ESCAPES row. The reviewer's: closing vbg-trial on the live
-   tmux server. THE AUDIT (V461): with the reviewer, by number.
+#2360 and #180: each checked once, then an ESCAPES row; no word of either in a note till then (#2157). The reviewer's:
+   closing vbg-trial on the live tmux server. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
@@ -68,7 +68,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   goes as a file (`--text-file`, `-F`).
 - A probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch folder (V166), and runs without `-I`.
 - Running agents.sh in a probe: `env -u TMUX TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch>` first (V205), the
-  folder made before it: a missing one means the LIVE server (V463).
+  folder made before it (#2360).
 - A probe's project gets a port of its own: the fixture's 8450 is the first project's live Board (V443).
 - A pin folder is read by absolute paths, never `cd` (V137, V158).
 - The guard refuses a command setting MISHMERET_ROLE ([role-variable], R29): run `board.py` with no role variable
