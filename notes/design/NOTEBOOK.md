@@ -241,6 +241,10 @@ At start read section 1 alone; the rest by section, on demand.
 - WHAT A FENCE CAN SAY IS READ IN APPLE'S OWN PROFILES. I know of no manual for the language, and a filter's name
   guessed wrong looks like a filter that is not there. /System/Library/Sandbox/Profiles shows each one in use, often with its
   reason beside it (2026-12-24, condition 32).
+- A HOME PARTS FILES, NOT AN ACCOUNT. What a runner moves to its maker's servers is shared by every session of the
+  sign-in, whatever folder each has, and the fence sees only a connection that it must let through. There the runner's
+  tool name is the one place to hold it. And a rule that the team works by is kept in the repository, where it has a
+  commit and reaches both runners (account-memory-2026-12-25.md).
 
 ## 2. Questions and answers
 
@@ -748,6 +752,11 @@ At start read section 1 alone; the rest by section, on demand.
   the tests that caught a file's rows before, run first: 25 s a row to 3, on 42. Conditions 9-18.
 - Board #2409, there alone (#2157) - mishmeret-verifier's #2408, for the fence: does it hold three acts, each by name?
   Tried in main's own profile. Conditions 29-31, after runner-homes' 28. It becomes a note once they are built.
+- notes/design/account-memory-2026-12-25.md - mishmeret-builder's #2515: Claude Code moved the memory from files to the
+  reviewer's account; which of its six tools do the roles get? None: of the 16 notes 9 stand in our own files already,
+  7 are carried there, and the memory is then off for the project (inferred that the setting does it; if not, list and
+  read alone). Conditions 35-38. On #2516: 39, a login's end is a row of `expiring`; 40, no role's fence opens
+  another's sockets.
 
 ## 3. The reviewer's decisions on its advice
 

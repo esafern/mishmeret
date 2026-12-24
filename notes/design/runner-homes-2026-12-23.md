@@ -40,7 +40,8 @@ take one folder and must take a list: role_usage.py's transcript(), request_wait
 role_sessions.latest_sessions(); agents-lib.sh:86. The old folder stays on the list, read only, so the token report,
 the idle waits and the page keep their history.
 
-A side gain: each role's transcripts and memory folder are then its own.
+A side gain: each role's transcripts and memory folder are then its own. (No longer true of the memory: since
+2026-12-25 it is in the reviewer's account, one folder for the repository; account-memory-2026-12-25.md, 35-38.)
 
 ## Conditions, for piece 2 (after 21)
 

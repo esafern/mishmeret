@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
+    * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but
+      delete, for every role) before I was done. ANSWERED #2522 (the operator), copy #2523 (the builder), against it:
+      no tool placed; what the notes say goes into our own files; the memory off for the project. Asked to withdraw #193
+      and ask again. The design: notes/design/account-memory-2026-12-25.md, conditions 35-38.
+    * MEASURED in the transcripts: three roles moved, one folder in the account for all three; 54 writes in 30 days; the
+      16 notes rebuilt from the writes themselves, into .night/architect-keep/memory-notes-2026-12-25/ (kept until 35 is
+      done). Nine stand in our files already, seven do not. One of the seven is every role's: a Board item is named with
+      its link, http://127.0.0.1:8451/#item-N. I had never seen it, and do it from now on.
+    * #2516 (the builder: CLAUDE_CODE_TMPDIR moves a session's sockets too; a login has a fixed end). Conditions 39 (its
+      end is a row of `expiring`) and 40 (no role's fence opens another's sockets), in the same file and message.
+    * #2524 (the operator): #193 withdrawn and asked again as Board #194, with these three choices, mine recommended. At
+      A: its brief's line is its own, the core's lines and the setting's trial the builder's.
+    * NOT RUN: any memory tool; whether the setting switches off the account's memory too.
+
 A48. **[2026-12-25, started by hand: my first session inside the fence (Board #191 A)]**
     * **[01:16]** Started under pi, signed in, inbox 0. The fence tried with my own work, nothing forced: the state's
       list, and what my recorded sessions typed (44 files, by a loose filter: tmux in 11 commands, `open` 5,

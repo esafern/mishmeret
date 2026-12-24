@@ -4,9 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Conditions 33 and 34 are on main (e2464a15), and what #2495 left of them (c61cc90d).
-- I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), first on 2026-12-25: what works and what
-  is refused there is A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
+- A49: Claude Code's memory moved to the account: account-memory-2026-12-25.md, conditions 35-40; the reviewer's
+  item is Board #194. NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
+- I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
+  there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
 - A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
@@ -15,7 +16,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, 33, 34; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names.
+- KEPT in .night/architect-keep/, each until what A47's end names; memory-notes until 35 is done.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2439, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
@@ -57,10 +58,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
-- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once (onFailure's block the
-  verifier measured: own-fail-closed-2026-12-21.md, a headless 2.1.353 at 0bb12e3); the round's lane_self.sh and
-  forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an
-  older git ignores configured hooks (inferred).
+- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once; the round's lane_self.sh
+  and forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an older git ignores
+  configured hooks (inferred).
 - Not verified, 12-24: step 7's release link and its token in `gh`; a true claude in the fence, its own socket folder.
 - Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
@@ -71,7 +71,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-34; 2f4759b's retired rows
+2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's retired rows
    against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
 
