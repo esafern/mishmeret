@@ -36,6 +36,12 @@ AT EACH LANDING of code on main:
   --worktree -- .claude/hooks/ref_hook.py`, then `git checkout -f main` (V131 LOW 1). Install again with `python3
   .claude/hooks/ref_hook.py --install` after a Python upgrade (V131 NOTE 1).
 - THE BOARD: its server (`python3 .claude/board/board_server.py --detach`), restarted after a pin bump.
+- THE HAND (Board #178 A; docs/REFERENCE.md, "The hand"), for the roles of the config's `fence.hand`; yours writes by
+  itself. The reviewer installs it once, `bash agents-morning.sh --install-hand`, after the config names a role; launchd
+  runs it, com.mishmeret.hand. `.pins/<the pin>/mishmeret/hand.py --ask`, with MISHMERET_CONFIG as above: rc 0, its
+  doors answer; its log is `.night/hand.out`. After a pin bump it follows within a minute, writes the hooks and starts
+  the Board's server: read each back, and do by hand what it did not. THE WAY BACK, the reviewer's own terminal:
+  `bash agents.sh --restart --no-fence`, which restarts every role.
 - THE MONTHLY AUDIT (Board #79 A): on the 15th of each month, a REQUEST on the Board to mishmeret-architect for the
   month's whole-repository audit (its brief, WHEN YOU RUN), and one to mishmeret-verifier for the mutation drill
   (#81 A), after the CPU check; the next date is in your state.
