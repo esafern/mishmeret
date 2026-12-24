@@ -32,7 +32,7 @@
   asks if mutate.py's piece goes first. At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED, and the fence are off: the operator turns them on, the architect first; nothing heavy from me
   then (#2282). Untried: launchd, Linux.
-- M96, board.py show, held and one wait, LANDED ..5524981b (PLAN-BOARD-READS.md). Nothing is with the verifier.
+- M96 LANDED ..5524981b. M97 LANDED ..57c9d360: after 03:35 on 12-25 read its four files (the log). #177: the sign-in.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`.
 - Lines over 120 (#712, #727, #728). Tmux servers (#424, #426): `builder-tmux-servers` (d4c6d87), after job
   slots; `builder-no-tmux` HELD (#1215).
