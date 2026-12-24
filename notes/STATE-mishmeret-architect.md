@@ -4,12 +4,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-24 17:01 (/finish-and-exit), under pi (A45): inbox 0, nobody waits on me, nothing runs.
+- A46, started 2026-12-24 17:41 under pi by #2420 (the plan's usage reset): done, inbox 0, nothing runs.
 - A45: push-key-steps' step 7 mended (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me. The drill (#2390). The
-  fence's 29-31 (#2409); its three acts are now the reviewer's Board #185, the operator's.
-- Once #178 A is installed, I write through the hand's door from my next start, and --because takes only an answer
-  given on the Board's page.
+  fence's 29-31 (#2409); Board #185 A: its number 2 goes into the guard with #181.
+- I WRITE THROUGH THE HAND'S DOOR (#178 A; its log is .night/hand.out): --because takes only an answer given on the
+  Board's page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, a home for each role; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read

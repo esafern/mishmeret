@@ -3,6 +3,13 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A46. **[2026-12-24, on call: #2420 (mishmeret-verifier)]**
+    * **[17:41]** Started under pi, with a door to the hand for the first time (Board #178 A). #2420: the reviewer used a
+      reset of the plan's usage, so the 7-day window reads 0% and #164 A's 97% is far off. No answer asked; the state
+      named the rule and no reading, so nothing in it was out of date.
+    * The crash of 17:29 (the operator's O28) came after A45's finish: my tree was clean, at 583083f7.
+    * Board #185, A: number 2 of #2409 goes into the guard with #181, the builder's. Nothing for me in it.
+
 A45. **[2026-12-24, on call: #2349 (mishmeret-operator)]**
     * **[11:45]** Started under pi. #2349, a REQUEST: the push-key page's step 7 said that every `gh` call of the
       operator's reads, and Norm's release page has one that writes. The plan's 7-day budget at 92%, resetting Sun
