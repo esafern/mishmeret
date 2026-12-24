@@ -45,6 +45,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   passed three times. Pinned 80d6447308098ee25f90d90cbe7c011f4028c079; ref_hook.py --install rc 0; the Board's server
   pid 71891 stopped, started again (41475, page 200); hand.py --check rc 0, --ask rc 2, no door until the install. The
   branch deleted. The roles told (#2354-#2356); Girsa not, the landing brings it no code.
+- #2358 the verifier: the live hooks, the guard, the watch and the Board's server on the new pin, nothing found. #2359
+  the architect: Board #179 answered A, nothing built; step 7 to be offered the day step 6 passes, then a `gh` read as
+  each project's operator does.
 
 ## O26. The twenty-sixth session, 2026-12-24 from 08:05 (the hooks' "Now:")
 

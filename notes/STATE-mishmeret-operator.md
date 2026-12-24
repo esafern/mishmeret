@@ -18,7 +18,8 @@ Piece 1, the hand (REFERENCE, "The hand"; my brief): above.
 Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs; Claude's waits on the builder's #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
-Step 7 mended (88dcd251); Norm's words for it on the clipboard for the reviewer to relay (O27). #179: the architect's.
+Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
+project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
 Waits the reviewer: the USB key; an API key to change (#2040, told);
 `claude auth login` before 12-28; Remote Login off (#140 A; port 22 open at O27).
 
