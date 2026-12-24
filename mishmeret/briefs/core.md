@@ -17,11 +17,10 @@ session's work names it, `--waiting-for ROLE-N`; its finish tells that wait alon
 SENDING (the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the Board alone,
 `board.py send --role ROLE --to ROLE --text-file F`; the watch rings it into the receiver's session when idle, or
 starts it. SendMessage only for what cannot wait for the receiver's turn to end: the Board message's text beginning
-"URGENT:", then SendMessage the receiver, by its role's name, "URGENT: message #N"; it reads #N on the Board. A role
+"URGENT:", then SendMessage the receiver, by its role's name, "URGENT: message #N". A role
 run by pi has no SendMessage: the ring is its one doorbell. Where no watch rings, `send` says what does. To another
 project's role, `--to <Project>/<role>`, with the copy `send` prints, while that project's watch does not ring. A
-message for one session of a role goes `--to ROLE --for ROLE-N`. No keep-alives: nothing is sent to keep an idle role
-up, and the guard refuses one.
+message for one session of a role goes `--to ROLE --for ROLE-N`. No keep-alives: the guard refuses one.
 
 A MESSAGE carries its content and stands on its own. One that asks (a question, a request, a landing's "what to
 check") is answered with its result, "nothing found" included; nothing is sent only to acknowledge. A message never
@@ -45,10 +44,12 @@ RECORDS AND COMMANDS:
 - when you act on a command's result, its output goes to a file, its own status is read, then the file;
   `check.py -n N -- <command>` does all three, and a check is never piped into tail or head (the guard refuses it); a
   read whose status you don't act on may pipe;
+- a wait is `board.py wait` (`wait --help`: for what), in the background where the runner can, never a loop by hand;
+  `board.py held` says who holds main, `show N` prints a message;
 - a test of a guard or a check is shown red with its rule taken out, red where the rule is checked;
 - no `git stash`, nor `--autostash`;
 - a file is written with the Write tool and changed with the Edit tool (pi's write and edit) - a message's file for
-  `--text-file F` or `-F F` too - never typed through the shell (a heredoc, or printf or echo into a file).
+  `--text-file F` or `-F F` too - never typed through the shell (a heredoc, printf, echo).
 
 MISSES: a rule missed and caught is a row - your own at your correction: `board.py miss --role ROLE --rule NAME
 --text-file F` (`--of ROLE --at WHEN` for another role's miss), `--rule` a lesson's NAME, a review rule's R<n>,
