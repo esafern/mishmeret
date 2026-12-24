@@ -18,13 +18,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
-THE FENCE round (M95, #2315) at a80ddbdb: READY TO LAND (V454, #2323), all closed; the builder lands it (Claude half +
-   condition 24 future; the hand #175 separate, #2322). NOW: the mutate.py symlink round (#2320, 94dc196b, one code
-   commit after my #2317 for 96c9468b; both land together): 26-row self-check sweep running (c30/sc_check.sh, $S/ml);
-   verdict + review owed (a NOTE: a test writing through an outside-leaving link hits the original). THEN THE DRILL
-   (#2215, #2296, V451): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers,
-   01:30-22:45 (not the small hours); `again` (3 GREEN), `report`; 251 left. THEN M96 (#2309 at a0b9cd5d, board.py
-   show/held/wait; done by slip, owed). Pin moved (V450/1); next move brings slow guard 7d85535b + stamp feffdb26.
+FENCE round (M95, #2315) at a80ddbdb: READY TO LAND (V454, #2323); the builder lands the code (Claude half + condition
+   24 future; the hand #175 separate, #2322). mutate.py symlink round (#2320, 94dc196b): READY TO LAND (V455, #2325),
+   one NOTE; both mutate.py commits (96c9468b, 94dc196b) land together, the operator's. NOW: LAND my notes - fence
+   review 47fd8438 (V454) + symlink (V455) - once the builder's hold on main frees (held.py); one land.py land takes
+   both. THEN THE DRILL (#2215, #2296, V451): c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c
+   <scratch> --minutes 480 --wait, 2 workers, 01:30-22:45 (not the small hours); `again` (3 GREEN), `report`; 251 left.
+   THEN M96 (#2309 at a0b9cd5d, board.py show/held/wait; done by slip, owed). Pin moved (V450/1); next move brings slow
+   guard 7d85535b + stamp feffdb26.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, conditions 22-28.
    Owed: Girsa's hook; #126 A 2.

@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V455.** 2026-12-24 - #2320, the operator: mutate.py copies a link as a link (#2319) at 94dc196b, READY TO LAND
+  (typed #2325, copy #2326), one non-blocking NOTE. mutate-symlink-2026-12-24.md; c30/sc_check.sh. The two test files 9
+  passed; self-check.json 26 rows each RED, the two new at "the text behind a link was copied" (symlinks=True->False)
+  and "DID NOT RAISE ValueError" (the guard removed). The case run: an outside link copied as a link, its text absent;
+  a row on an outside-leaving link raises ValueError. NOTE 1 (the operator's "enough?"): yes to land - the leak is the
+  copied text, closed; the residual (a test reading/writing through an outside link hits the original) reaches no
+  current selection. mutate.py +7/-3. Both mutate.py commits (96c9468b, 94dc196b) land together.
+
 - **V454.** 2026-12-24 - #2315, the builder: the fence round at a80ddbdb (seven commits, rebased on 4bdd520d; the round
   the last), READY TO LAND (typed #2323, copy #2324), no new finding. fence-2026-12-24.md "The round"; c30/fence_round.sh
   Suite 597; mutations.json 22 rows each RED, baseline first - f13 (`*`->`localhost`) RED on "a Board's page at
