@@ -2,19 +2,19 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O27, 2026-12-24)
+## Now (O28, 2026-12-24)
 
+THE CRASH (O28, the log): the builder cut mid-turn on #181 A. No message to it till the reviewer resumed it by hand:
+the watch would start it fresh. Then send it #424's second case.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
-AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit. The drill in parts (#2296), stopped by
-22:45 and for a slot Girsa asks: the empty file STOP (#2301), up to 8 minutes before it ends.
-PUSHED through 777df8b6. #183 asks our move to f58d2690 (both fixes), then the push.
+AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
+PUSHED through 777df8b6. #183 asks our move to both fixes (take 902d35f5), then the push.
 OUR PIN AND THE HAND (#178 A) LANDED, 80d64473. Waits the reviewer's `--install-hand`; then read hand.py --ask,
 .night/hand.out, the hooks, the Board's page; the verifier told; the architect's next start has a door.
 The core is full (test_shipped_core.py): a new line takes an old one out.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
-Piece 1, the hand (REFERENCE, "The hand"; my brief): above.
 Piece 2, pi's half on main, off (b938e8a, #2327): asked after the hand runs and #2411's 29; Claude's on #177.
 THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the reviewer. Mine: at step 5 Girsa told;
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
@@ -55,7 +55,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; the hand; each code landing since 610f9e84 pinned.
+1. First: the start reads; the inbox; the hand; each code landing since 902d35f5 pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
@@ -71,7 +71,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: O26's scratchpad, .../s/210506667896/scratchpad. Kept in .night/operator-keep/:
+Disposable: O28's scratchpad, .../s/186434991508/scratchpad. Kept in .night/operator-keep/:
 Norm's two texts, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 

@@ -3,6 +3,28 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
+
+- START: inbox 0 open; every code landing pinned, the last 902d35f5; main 48 past origin/main (not fetched). The plan's
+  7-day meter 96%. The Board's server was down: started, page 200. The hand has no door (rc 2): not installed yet.
+  Board #183, #184 and #185 open.
+- SENT: Girsa's #11411, what 902d35f5 brings; O27 had not told it. It changes two things with no `background` key, read
+  in agents.sh's diff, where #2416 says none: no ring in the pass that starts a role, and --restart names a role that
+  still runs.
+- THE CRASH (the reviewer, 17:32: iTerm2 froze and was force-quit). The tmux server went with it: both projects'
+  sessions are new, 17:30 and 17:31. Why the server went is not known. Read, by each transcript's end:
+  the builder cut mid-turn, 17:29, on #181 A. Its commits stand (d4e770b4, branch builder-181); uncommitted, a new test
+  in tests/test_env_gap.py and one line in tests/test_guard.py. Its six edits of the drill's manifest.json did NOT
+  reach the disk, and its last run, of the drill's eight rows, left no output.
+  The verifier was idle, all committed. The architect had finished at 17:04. My O27 was idle, all committed.
+  No process of theirs runs on; main is free; .git/mishmeret-land.lock is the file land.py leaves, held by nobody. The
+  test session vbg-trial went too: nothing of it left to close.
+- A FAULT, the builder's: `agents.sh --resume` passes over every role on call that is not `morning` (is_called, before
+  start_role), so it resumes neither our builder nor our verifier, and `agents.sh ROLE` starts fresh. In the pin and on
+  main; Girsa has four such roles. Seen before, 2026-12-14, #424; its fix is
+  planned in the tmux servers piece (builder-tmux-servers), after job slots. This is its second case. NOT SENT to the
+  builder until it is resumed: a message makes the watch start it fresh, over its work.
+
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
 - START: inbox 0 open; main 2 past origin/main 99f4c98 (fetched), both my notes; no code landing since the last pin,
