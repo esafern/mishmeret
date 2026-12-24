@@ -96,6 +96,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   fb0e9839202ae6aaddf46f51b27445a30b357e1b; the branch deleted. The hand gave way at 00:22:49 (12-25), the Board served
   at 00:22:50, --ask rc 0, page 200. The three roles told. The architect ran on, unfenced; the sign-in's steps given to
   the reviewer. #2496: the readers' round READY TO LAND, the builder's.
+- #2500 the builder: our readers in a role's own home, conditions 33 and 34, LANDED fb0e9839..e2464a15 (678 passed);
+  pinned e2464a1538e69ec746426ff2f3d9c827766d0f9b; Girsa told (#11627 there), its live code uses nothing that went.
+- ASKED, #192: our pin's move to it, which closes #2482's gap for the watch: A with the builder's next small piece
+  (recommended), B now, C not yet.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
