@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V457.** 2026-12-24 - #2332, the operator: the shared core's line naming board.py wait/held/show (item 5 of M96's
+  plan) at 2ab5fc9f (core.md alone, on b55e9513), READY TO LAND (typed #2333, copy #2334), no finding.
+  core-waits-line-2026-12-24.md. Three sentences shortened to fit the 9,500-char cap (both of Norm's operator's kinds
+  back whole after a compaction, 5 chars free); I read each - no rule lost (keep-alives, the URGENT pointer, the
+  heredoc/printf/echo list). test_shipped_core.py 6 passed on a clone. Lands after M96 so no pin names a missing
+  command; the operator runs wait --help/show on merged main before pinning. Closes item 5 (owed until on main). The
+  new "never a loop by hand" binds me too: my waiters become board.py wait --gone/--main once on main.
+
 - **V456.** 2026-12-24 - #2309/#2329, the builder: M96, board.py show/held/wait (five things), at bbe5ceee (rebased on
   the fence landing b938e8a3; patch-id 525d87a5638a = a0b9cd5d, code unchanged), READY TO LAND (typed #2330, copy
   #2331), no finding. board-reads-2026-12-24.md; c30/m96_check.sh. Tests 9 passed (6.6s, sleep stubbed, no hang);

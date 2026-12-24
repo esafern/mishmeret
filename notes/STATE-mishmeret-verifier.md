@@ -20,9 +20,10 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 FENCE round (M95, #2315) at a80ddbdb LANDED b938e8a3 (V454, #2323); hand #175 separate (#2322); Claude half + cond 24
    future. mutate.py: time limit 96c9468b (V453) + symlink 94dc196b (V455, #2325, one NOTE) READY TO LAND, land
-   together (operator's). M96 board.py show/held/wait at bbe5ceee (V456, #2330) READY TO LAND; item 5 (core.md line)
-   the operator's, owed until it lands (R64). NOW: LAND my four notes commits (V454, V455, the fence-landing note, V456)
-   once the operator's hold on main frees (held.py); one land.py land takes all. THEN THE DRILL (#2215, #2296, V451):
+   together (operator's). M96 board.py show/held/wait at bbe5ceee (V456, #2330) READY TO LAND. Item 5 (core.md,
+   2ab5fc9f, V457, #2333) READY TO LAND, lands after M96; owed until on main. NOW: LAND my five notes commits
+   (V454-V457 + the fence-landing note) once the hold frees (held.py); one land.py land takes all.
+   THEN THE DRILL (#2215, #2296, V451):
    c26/parts.py run <clone 1f2ad1c> drill-1f2ad1c <scratch> --minutes 480 --wait, 2 workers, 01:30-22:45 (not the small
    hours); `again` (3 GREEN), `report`; 251 left. Pin moved (V450/1); next move brings slow guard 7d85535b + stamp
    feffdb26.
