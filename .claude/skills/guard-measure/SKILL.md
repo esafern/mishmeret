@@ -19,8 +19,10 @@ thought of; the record shows what sessions actually type.
    through or refused as written, and each sibling form is swept (SWEEP THE SIBLINGS).
 2. THE CASE ON THE RECORD: `python3 -I extract.py <scratch>/cmds-<project>.jsonl <transcript folder>...`, one file per
    project (its config decides). The folders are Claude Code's `~/.claude/projects/<the project's folder>` and pi's
-   `~/.pi/agent/sessions/<folder>`. Then a count of the form, written for it. The count goes in the plan's case: how
-   many commands, how many of the form, and each one read when there are few (ASK WHY BEFORE DESIGNING FOR A GAP).
+   `~/.pi/agent/sessions/<folder>`, and for each role with a home of its own (the fence) one more, or its commands are
+   missing and nothing says so: `<state_dir>/homes/<role>/projects/<folder>`, or `.../sessions/<folder>` for pi. Then a
+   count of the form, written for it. The count goes in the plan's case: how many commands, how many of the form, and
+   each one read when there are few (ASK WHY BEFORE DESIGNING FOR A GAP).
    None on the record is not a reason to wait: a command the guard lets through is never counted. Rank the gap by
    what it would allow. If it reaches main, a push, another role's authority, the reviewer's files or a secret, build
    it. Otherwise it goes on the list. Where one gap has many spellings, close the class or protect the thing itself

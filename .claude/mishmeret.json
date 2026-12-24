@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "6df3db92a5c3ab771279cacc7d487bba42b3adbc",
+  "mishmeret_commit": "3b3092b7dc7bffca0e34006fbff277d0dfe0bf73",
   "project": "Mishmeret",
   "python": ".venv/bin/python",
   "roles": [
@@ -19,7 +19,7 @@
   "projects": {"Girsa": {"config": "~/work/sefer-digitization-pipeline/.mishmeret/config.json",
                          "accept": ["girsa-operator", "girsa-builder", "girsa-verifier", "girsa-ui-steward", "girsa-architect"]}},
   "cpu_watch": {"also": ["Girsa/girsa-operator"]},
-  "fence": {"hand": ["mishmeret-architect"]},
+  "fence": {"hand": ["mishmeret-architect"], "roles": ["mishmeret-architect"]},
   "board_dir": "~/work/mishmeret-board",
   "board_port": 8451,
   "tmux_session": "mishmeret",
