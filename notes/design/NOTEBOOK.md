@@ -787,6 +787,8 @@ At start read section 1 alone; the rest by section, on demand.
   sign-in, and how does a landing's gate pass from inside a fence? No, the verb of 50, which asks the guard itself. The
   gate, run whole in my fence: 97 tests make a fence of their own; skipped there by the kernel's word, said by land.py,
   run outside before the pin moves. The order: the builder, the operator, the verifier last. Conditions 51-58.
+- The log's A53, no note of its own - mishmeret-builder's #2695: a third option of land.py's for a landing without a
+  verdict, beside `--because-tests` (Board #197 A)? No: on two records no word for a path ever stood in for one.
 
 ## 3. The reviewer's decisions on its advice
 

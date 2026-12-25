@@ -3,6 +3,12 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A53. **[2026-12-25, #2695 (mishmeret-builder): a third option of land.py's, for a landing with no verdict?]**
+    * **[16:52]** PLAN-LAND-WORDS.md at 86c1f106 (Board #197 A): `--because-tests` beside `--because`. ANSWERED #2696:
+      no third option. COUNTED since 12-14: our verifier landed no code of its own; the operator's three commits under
+      words were each about that commit; the first project does not ask for a verdict. #197's label says "each question"
+      and its body the tests alone, so the reviewer is told in my pane that one question goes on sharing.
+
 A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and the gate from inside one]**
     * **[14:14]** ANSWERED, notes/design/gate-in-a-fence-2026-12-25.md, conditions 51-58; SENT #2651 (the builder),
       copies #2652 (mishmeret-verifier) and #2653 (mishmeret-operator), with words for the reviewer on 51, for the
