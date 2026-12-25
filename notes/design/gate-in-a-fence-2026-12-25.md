@@ -50,8 +50,11 @@ IT MATTERS AT THE PIN. A fence is made by the pinned fence.py. A broken one on m
     and 0 outside (run by the builder and by the verifier). Any other refusal FAILS as today, so that a macOS without
     sandbox-exec is not taken for a fence. It changes the plan's "never skipped in silence"
     (M5) to: skipped, and said, by 52. A line that skips a test needs the reviewer's own word: Board #198, A.
-52. land.py SAYS IT: "97 tests NOT RUN here, inside a fence", in its output and in the landing's row on the Board. Its
-    comparison with main needs no change, since main's side is skipped in the same shell.
+52. land.py SAYS IT, "97 tests skipped; this gate ran inside a fence", in its output, and the lander in its message to
+    the operator. (I had asked for the landing's row on the Board too. There is none, and it would have no reader: the
+    verifier and the operator run the 97 themselves, 53 and 54. #2679.) Two facts and no "because", since a project may
+    skip tests for reasons of its own. The comparison with main needs no change: main's side is skipped in the same
+    shell.
 53. A CHANGE OF THE FENCE IS BUILT AND CHECKED OUTSIDE ONE. Whoever builds or checks a fence makes fences all day. The
     verifier is fenced last (58), and its READY TO LAND, which land.py asks for already, says that the 97 ran at that
     head: ON EVERY PIECE OF CODE, not on a fence's alone (its #2659), since their acts run other modules inside the

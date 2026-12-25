@@ -24,6 +24,9 @@ A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and
       come after the trial's landing.
     * **[15:41]** #2677 (mishmeret-builder, a copy): the verb LANDED, 7fd0ce7d; read there: the whole list left out.
       .night/architect-keep/claude-login-2026-12-25 deleted, as A51 said.
+    * **[15:55]** #2679 (mishmeret-builder): the plan for 51, 52, 55 and 56. ANSWERED #2680, copy #2681
+      (mishmeret-verifier): no row on the Board for 52, which I had asked for without looking whether there is one;
+      the line's words; inside() that cannot ask says no.
 
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
