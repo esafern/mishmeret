@@ -11,7 +11,7 @@ Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer re
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603).
-The homes: 056b3abd. NEXT (#2630, design/gate-in-a-fence-2026-12-25.md): the builder's two pieces (#2658; #198); I run
+The homes, --trial: 7fd0ce7d. NEXT (#2630, design/gate-in-a-fence-2026-12-25.md): the builder's 51-56 (#198 A); I run
 the fence's 97 tests outside a fence at the new pin (54); then one item: our pin's move, URGENT's words in the core, the
 builder fenced, then me, the verifier last (58: its reason, its cost). Sign-ins: `expiring`.
 THE HAND RUNS (#178 A); after a pin's landing read it back.

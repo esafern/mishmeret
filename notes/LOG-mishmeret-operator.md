@@ -80,6 +80,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   51-58): the builder fenced next, then me, the verifier last; 97 tests to be skipped inside a fence, if the reviewer
   agrees (the builder asks); mine, 54: those 97 run outside at the commit before our pin moves to it, and the item says
   so. The order goes in the item that asks for the first Claude role.
+- #197 A and #198 A (15:09, the page). #2675: `fence.py --trial` LANDED 8853a728..7fd0ce7d, pinned
+  7fd0ce7dce13a2091c2e17c00e0c01f4f940db9f; Girsa told. Our pin waits for the builder's next piece (51, 52, 55, 56),
+  which the builder's fence needs in the pinned land.py: one move, not two. The push asked of the reviewer in my pane.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
