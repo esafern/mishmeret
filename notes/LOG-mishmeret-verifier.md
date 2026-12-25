@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V501.** 2026-12-25 - #2654, the builder: `fence.py --trial` at d07eeb8a, NOT YET (typed #2662). MEDIUM 1: from a folder of the scratch
+  it finds no project, since a role's shell has no MISHMERET_CONFIG and the test sets it; a mend tried. The review:
+  fence-trial-build-2026-12-25.md. A TEST'S ENVIRONMENT IS READ AGAINST THE START LINE'S: what agents.sh takes away, the
+  probe takes away too. MY FIRST PROBE ran inside this worktree, and the verb opened the reviewer's true token file to
+  check it; only its path was printed; a row, the reviewer told. A placeholder project is made where the suite makes
+  its own, in no repository.
+
+- **V500.** 2026-12-25 - #2652, the architect's conditions 51-58, the gate from inside a fence: 58 as I asked, this role
+  fenced last. Answered (#2659 to #2661): 53 for EVERY code piece, not a fence's alone. While this role is not fenced,
+  each READY TO LAND on code says that the 97 ran at that head. 51's fact run, 0 outside and 1 inside (sbcheck.py).
+
 - **V499.** 2026-12-25 - #2641, #2644, the builder: PLAN-FENCE-TRIAL.md at 9a0e1377, READY ONCE REVISED (typed #2648;
   copies #2649, #2650). The verb of condition 50, not a printed path; it asks role_guard.session_refusal of its own
   words, so role_guard.py does not change; the token's --settings first, the caller's refused; a role's home refused as
