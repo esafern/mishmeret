@@ -37,8 +37,8 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37); its rewrite on #20 A and #21 A is read here once.
-3. The job-slots plan READY ONCE REVISED at 0b0ab84e (V516): its revision not re-read; its build checked once, by the
-   review's last section and the design's conditions 8-11 (7edd46fa).
+3. The job slots READY TO LAND at b0376c62 (V517): main compared once landed; the operator's owed parts to see, above
+   all `.claude/slots.py` here before 01-15 (the drill's step 4 runs under it).
 
 ## Scratch
 
