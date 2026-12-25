@@ -450,6 +450,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A KEYCHAIN'S FILE IS WRITTEN BY THE PROGRAM THAT ASKS, so a fence stops it. Nobody had asked; the trial of a
       session inside would have passed, and failed at the first renewal, hours later.
     * macOS'S LOG HOLDS NO REFUSAL OF OUR FENCE: a search of it came back empty, with one known refusal in its time.
+    * THE PLAN'S FIRST A WOULD HAVE FAILED IN THE REVIEWER'S HANDS (#2576): I had run that a login in a file is read and
+      taken away, and not that one is written or renewed. "Not run" stood in my message to the architect and not in A.
+    * MY TRIAL'S PROJECT HAD NO GUARD, so it did not show that a home in the main clone closes the Write tool (#2576).
     * CLAUDE_CODE_TMPDIR moves the file that ends each shell command (condition 30), and the sessions' sockets with it:
       one small session, 2.1.358, with no fence (#2516).
     * A LOGIN HAS A FIXED END that renewing does not move: found in that session's warning, not looked for.

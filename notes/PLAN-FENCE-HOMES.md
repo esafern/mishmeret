@@ -1,8 +1,9 @@
 # The fence's second half, step 2: a home for each Claude Code role, and its fence
 
-For the verifier's review and the architect's answers, 2026-12-25; the trials below are run, but for one. It carries out
-PLAN-FENCE.md's items 10 and 14 and the architect's conditions 22-25, 27, 28, 30 and 40
-(notes/design/runner-homes-2026-12-23.md). Step 1, our readers (26, 33, 34), is on main (PLAN-FENCE-READERS.md).
+2026-12-25, revised after the verifier's review (#2576, READY ONCE REVISED at 473663e5) and the architect's answers
+(#2579, notes/design/claude-homes-2026-12-25.md, conditions 41-47). It carries out PLAN-FENCE.md's items 10 and 14 and
+conditions 22, 23, 27, 28, 30, 39, 40 (notes/design/runner-homes-2026-12-23.md); 24 and 25 are changed by 41-46.
+Step 1, our readers (26, 33, 34), is on main (PLAN-FENCE-READERS.md).
 
 ## The case
 
@@ -10,84 +11,104 @@ One role of four is in the fence, the one that pi runs. The others run under Cla
 refuses a Claude Code role that `fence.roles` names: it has no home of its own. Till it has one, each of them writes
 in the one folder that all of them, and the reviewer's own sessions, share.
 
-## What the trials showed (12-25, Claude Code 2.1.358, this Mac; placeholder projects)
+## What was run (12-25, Claude Code 2.1.358, this Mac; placeholder projects)
 
-1. ONE LOGIN SERVES TWO HOMES, AND STILL DOES ONCE RENEWED (24). A day after the sign-in, a request from each of two
-   homes was answered, one after the other; with an empty login folder it was refused. It had renewed itself that
-   morning: at 11:10 Claude Code's daemon wrote that the next refresh was due in 28,012 s, under eight hours. Two homes
-   that renew at the same moment: not run.
-2. A LOGIN HAS A FIXED END, which renewing does not move: `claude auth status --json` gives it, `loginExpiresAt`. One
-   shared login ends for all the Claude roles at once, on a day known beforehand.
-3. A FENCE LETS NO RENEWED LOGIN INTO THE KEYCHAIN. macOS's `security` writes the keychain's file itself, as the program
-   that asks: on a throwaway keychain in a closed folder, an item added or changed from inside a fence was refused,
-   "Operation not permitted". So a fenced session reads the shared login, and what it renews is not kept. INFERRED, not
-   run: the old one is then spent, and every Claude role is signed out within hours.
-   Where Claude Code cannot run `security`, it reads the login from a file, `.credentials.json` in the login's folder,
-   and signs out by taking the file away (run with placeholder values).
+1. ONE LOGIN SERVED TWO HOMES A DAY AFTER IT WAS MADE: a request from each was answered, one after the other, and with
+   an empty login folder it was refused. It had renewed itself that morning: at 11:10 Claude Code's daemon wrote that
+   the next refresh was due in 28,012 s, under eight hours.
+2. A LOGIN HAS A FIXED END: `claude auth status --json` gives it, `loginExpiresAt`. That renewing does not move it is
+   Claude Code's own sentence.
+3. A FENCE KEEPS A RENEWED LOGIN OUT OF THE KEYCHAIN. macOS's `security` writes the keychain's file itself, as the
+   program that asks. On a throwaway keychain in a closed folder, inside: an item that is there is read (0), one that is
+   not gives 44, and to add, change or delete one is refused (161).
+   By the verifier and the architect, with made-up logins and a stand-in server: with `security` closed as well, a
+   login in a file is read and never renewed, so the role stops when its eight hours end; with `security` left alone and
+   the login's folder open, it is kept in the file and renewed there. But then a `claude` with no fence that is given
+   the folder moves the login into the keychain, and every role is signed out.
+   THE YEAR'S TOKEN (`claude setup-token`, in CLAUDE_CODE_OAUTH_TOKEN), by the architect, with a placeholder: a session
+   works with no login file, nothing renews, and neither its hooks nor its commands have the variable.
 4. A FIRST START ASKS THREE THINGS (27): the text's style, "Security notes", and whether to trust the repository, "No,
-   exit" chosen. The second start asks about the browser. No sign-in is asked. The answers are kept in the home's
-   `.claude.json`; the style goes to `settings.json`, is refused there by the closed link, and is not asked again.
+   exit" chosen. The second start asks about the browser. The answers are kept in the home's `.claude.json`; the style
+   goes to `settings.json`, is refused there by the closed link, and is not asked again.
 5. A SESSION IN A HOME, INSIDE A FENCE, WORKS: the project's hook ran; the reviewer's settings, instructions, skills and
    plugins came by the links (23); a file written and changed, a command in the background, a subagent, a commit in its
-   own tree and an `rm` were all done, and a write in `~/.claude` was refused by macOS.
+   own tree and an `rm` were all done, and a write in `~/.claude` was refused by macOS. That project had no guard.
    Refused, and of no effect seen: `rm-guard`, `cc-plugin-buddy`. A plugin of the reviewer's, ponytail, shows a line
    that it "could not write the task ledger". macOS logs no refusal of ours, so this list is a home without a fence
    beside one with it, not a record.
-6. WITH ITS TEMP FOLDER IN ITS HOME (30), a session's socket is `<home>/tmp/cc-socks/<pid>.sock`, and a program in the
-   fence is refused there (40). The path has 88 characters for our longest role's name; macOS takes 103.
+6. A session's socket is `<temp folder>/cc-socks/<pid>.sock`. With that folder in the home, a program in the fence was
+   refused there (40).
 7. NO START IN THE BACKGROUND FROM INSIDE A FENCE: the daemon that Claude Code begins for it needs a folder of
    `/tmp/cc-daemon-<uid>`, which the fence closes on purpose. No role of ours runs so (`background` is absent).
 8. SENDMESSAGE, with no fence: between a session with a temp folder of its own and one with another or none, answered
-   both ways. Between two fenced roles it fails, by 40, and the watch rings an URGENT message at its next pass.
+   both ways. Between two fenced roles it cannot arrive: inferred from 6.
 9. `claude agents --json` for one home takes 0.05 s.
 10. THE MEMORY (Board #194 A) is off by the project's setting, and no folder of it is copied into a home (35, 36, 38).
 
-NOT RUN: a login kept in the file and renewed there, inside a fence; two homes renewing at one moment; a compaction and
-a finish inside; an hour's work of a real role. The first two need the reviewer's sign-in (below).
+## The decisions
 
-## For the architect
-
-A. WHERE THE LOGIN IS KEPT (24). RECOMMENDED: in the file. A Claude role's fence closes the program `security`, so
-   that Claude Code uses the file, and opens the login's folder, `homes/claude-login`, to the Claude roles alone. It is
-   pi's way, whose login is a file already. The reviewer signs in once more, by a line that closes `security` too. The
-   cost: the login is a plain file that every program of the user can read, and one fenced role can spoil it for the
-   others, which signs them out and no more.
-   The other way: the keychain stays, and a program outside the fence renews the login before it ends. It rests on when
-   Claude Code chooses to renew, which changes under us, and a session that renews first signs all of them out.
-B. THE RUNNING SESSIONS (25). RECOMMENDED: no shared folder. Our readers ask each home, at 0.05 s each, and put the rows
-   together. The shared folder was so that sessions could find each other, and by 40 two fenced ones cannot speak.
-   The cost: `claude agents` typed by the reviewer lists no fenced role; `role_sessions.py` does.
-C. A ROLE IN THE BACKGROUND. RECOMMENDED: refused in words at its start, where the config has both `background` and a
-   Claude role in `fence.roles`. It is not built till a project asks.
+A. HOW A FENCED CLAUDE ROLE SIGNS IN: the reviewer's to choose, one item on the Board. RECOMMENDED, with the architect:
+   the year's token, which nothing renews (41-43). Second: the login in a file, in the verifier's order (44).
+   THE TOKEN: `<state_dir>/claude-token`, which no fence opens to writing. The start line holds its path alone; the
+   fence's own `sh` reads it after it has dropped the pane's keys, every blank taken out (a terminal wraps a long line,
+   and a copy can hold the break). Missing, empty, a link, or open to other users: refused before anything runs.
+   ONE TRIAL WITH THE REAL TOKEN FIRST (43): a session in a fence, its model, and the plan's windows in its status line,
+   which the rule to finish at 97% reads (Board #164 A). If they do not come, it is the file.
+   THE PARTS THAT DO NOT TURN ON A are built meanwhile.
+B. THE RUNNING SESSIONS: no shared folder. For each fenced Claude role the reader has a folder of its own,
+   `<state_dir>/readers/<role>/`, with one link in it, `sessions`, to the home's, and asks `claude agents` there (45); a
+   row counts for that home's role alone, or its ROLE-<n> (46). Never asked for a pi role.
+C. A CLAUDE ROLE IN THE BACKGROUND is refused in words at the start, and nothing more. So the names that a background
+   start needs (`jobs`, `daemon*`) are not among the home's open ones.
+D. THE TEMP FOLDER IS `<board_dir>/tmp/<role>`, not the home (the verifier's MEDIUM 2 and LOW 2). In the home it lies in
+   the main clone, where the guard refuses the Write tool, and the first project's paths pass macOS's 103 characters.
+   Beside the Board: no more than 82 characters for any role of the three projects; every fence closes it already, and
+   opens a role's own alone (40); the guard lets through there what it lets through in `/private/tmp` (12 calls judged,
+   no difference). The start makes it, and clears from it what is older than three days, as macOS does in
+   `/private/tmp`.
 
 ## The build
 
 - fence.py: HOMES gets Claude Code's row (its variable, the reviewer's folder, the links, the names that a session
-  writes, as run); its start line gets the login's folder, the temp folder and the updater switched off (28); a Claude
-  role's fence closes `security` and opens the login's folder (A).
-- agents.sh: the pane's start takes the fence's words for a Claude role, as for pi; `--resume` takes a role's last
-  session from the hand's own start rows (14). role_sessions.py asks each home (B).
-- `--resume` and a file that bears another role's session id in a home (#2495): the hand's rows decide, not the file.
+  writes, as run); the start line's words get the temp folder, the updater switched off (28) and A. The start refuses C.
+- Claude Code's own mark of a running version, `~/.local/state/claude/locks`: closed, it warns that a later update may
+  delete the program that the role runs from. The fence opens the names of a session's own marks there,
+  `<version>[@#]<pid>.lock`, and no more. RUN FIRST: that this ends the warning.
+- agents.sh: a Claude role's start line comes from a file, as pi's does: typed, it is cut at 1,024 bytes, and the
+  verifier's count for the first project is over that.
+- agents.sh, `--resume`: a role's last session from the hand's own start rows (14), not from a file in the home that
+  bears its id (#2495). Where the home has no record of it, as on the first start after the move, the role starts fresh
+  and the start says so.
+- role_sessions.py asks each home (B).
+- URGENT (47): for a fenced Claude receiver, `board.py send` and the guard's refusal say that no SendMessage reaches it
+  and that the watch rings it when its turn ends. A ring into a turn at work is a piece of its own, if five such
+  messages in a week make its case.
 - The guard's look for whose session a `--resume` names covers the homes of the projects that ours names (#2471, 3).
 - start_reading_report.py: `auto_loaded` no longer counts a memory index. And core_back keeps room for the line that a
-  part did not fit even for a part that fits whole, about 121 of the 9,500 characters (#2551; the core's text was cut
-  twice to fit): it asks first whether the part fits with the later parts' lines alone kept.
-- The login's end is a row of `expiring`, which reminds 7 days and 1 day before (39): a source beside `date`, `jwt` and
-  `tls` that reads `loginExpiresAt`.
-- docs/REFERENCE.md: the reviewer's sign-in and the two first starts by hand (27), as lines to paste.
-- NOT IN IT: a role put in `fence.roles`. That is the operator's, on the reviewer's word, one role at a time.
+  part did not fit even for a part that fits whole, about 121 of the 9,500 characters (#2551): it asks first whether the
+  part fits with the later parts' lines alone kept.
+- 39: the end of A is a `date` row of `expiring`, which is there. No new source.
+- docs/REFERENCE.md: the reviewer's steps for A, and the two first starts by hand (27), as lines to paste. README's
+  Limits: a home's `.claude.json` must stay open, and can name programs that the role's next session starts, inside the
+  same fence.
+- NOT IN IT: a role put in `fence.roles`, which is the operator's, on the reviewer's word, one role at a time; the
+  core's own words on URGENT, the operator's; a trial session that a fenced builder or verifier begins in its shell,
+  which the token does not sign in: due before either is fenced (the architect's 39, its last lines).
 
 ## Its tests
 
 Each act of tests/test_fence.py runs on a placeholder project whose builder is a Claude role as well: done without the
-fence, and refused or done inside, as for pi. Added: a link's name, `security`, another home, another home's socket and
-the names in no list (refused); the login's folder, the home's own names (done). Each rule has a row in
-notes/fence/mutations.json, red where the rule is checked.
-
-## THE REVIEWER'S PART, asked as an item once A is answered
-
-One sign-in more, about a minute, if A is the file. Then a trial session of mine stays open inside a fence past the
-login's next renewal, about eight hours, before any role is moved.
+fence, and refused or done inside, as for pi. Added:
+- refused: a link's name; what its next session would load (`settings.local.json`, `rules/`, `output-styles/`, `agents/`
+  in the home); another home, another role's temp folder and socket; the token's file and the readers' folders, to
+  writing; `jobs`; another session's mark of its version;
+- done: the home's own names, its own temp folder;
+- the start: refused for a token's file missing, empty, a link or open to others, and for a role in the background; the
+  token in neither the start's file nor its words;
+- the readers: 45 and 46, a home whose `sessions` is a link or no folder (34);
+- the guard: the Write tool in the role's temp folder;
+- `--resume` with no record in the home; the start's file, for a line over 1,024 bytes.
+Each rule has a row in notes/fence/mutations.json, red where the rule is checked.
 
 ## First, on its own: the memory (Board #194 A)
 
@@ -96,7 +117,7 @@ the shipped list or by our own `guard.tools` (38), and two rules in the builder'
 
 ## Files
 
-- mishmeret/fence.py, agents.sh, agents-lib.sh, role_sessions.py, role_guard.py, start_reading_report.py, expiring.py,
-  config.py; docs/REFERENCE.md
-- tests/test_fence.py, test_expiring.py, test_sessions.py, test_guard.py; notes/fence/mutations.json
+- mishmeret/fence.py, agents.sh, agents-lib.sh, role_sessions.py, role_guard.py, board.py, start_reading_report.py,
+  config.py; docs/REFERENCE.md, README.md
+- tests/test_fence.py, test_sessions.py, test_guard.py, test_board.py; notes/fence/mutations.json
 - notes/PLAN-FENCE-HOMES.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
