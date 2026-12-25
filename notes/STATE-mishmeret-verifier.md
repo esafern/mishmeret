@@ -19,7 +19,7 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
-   Our pin's move to c61cc90d is live (V484). To see: the architect's next start. NEXT CHECK, on a REQUEST: the
+   Our pin's move: READY TO LAND (V488). To see: the architect's next start. NEXT CHECK, on a REQUEST: the
    second step (builder-fence-homes), its plan first; it takes #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
 MEMORY (#194 A): off since 2e3336c6 (V487). To see: a role started since, without its tools.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
@@ -52,7 +52,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/, kf/, ms/, pin14/, pin15/,
-  fr/, fa/, rr/, sm/, pin16/, mem/ (V487).
+  fr/, fa/, rr/, sm/, pin16/, pin17/, mem/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume
