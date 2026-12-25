@@ -7,8 +7,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V496.** 2026-12-25 - #2626, the builder: the homes' one round at d9b2778f, READY TO LAND (typed #2628, copy #2629). The
   three findings closed; 741 passed, 25 rows RED, the case again. fence-homes-build-2026-12-25.md, "The round". My first
   run of two probes was on the old head, a checkout having failed in a chain with no `|| exit 1` (R19); seen since the
-  mended fault still showed. OWED at its landing: a row of ESCAPES.md (the fence test's typed name; the stage, my check
-  of M95). TO SEE at the first fenced Claude role's start: agents.sh with the true program and token, the reviewer's own
+  mended fault still showed. Landed as checked, 056b3abd, no line of it other than at d9b2778f; V495's as 9303ca47, live.
+  The row of ESCAPES.md is written (the fence test's typed name; the stage, my check of M95). TO SEE at the first fenced Claude role's start: agents.sh with the true program and token, the reviewer's own
   hooks inside, a finish from the Stop hook to the watch's close, the scratch after three days.
 
 - **V495.** 2026-12-25 - #2620, the operator: the homes' settings files closed to every session, two dates in `expiring`
