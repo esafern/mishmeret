@@ -440,7 +440,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
 - M115 (the faster drill's mends; Board #80 A), 2026-12-25, `builder-drill-mends`: PLAN-DRILL-FASTER.md, "The mends";
-  all that M114 left for the next touch but the fence and the scratch's folder (#2733, NOTE 2).
+  all that M114 left for the next touch but the fence and the scratch's folder (#2733, NOTE 2). READY TO LAND #2740,
+  no finding.
     * A TEST THAT FAILS ALONE LEANED ON AN EARLIER ONE'S COMMIT: with main at its root, moving it to the root is no
       move, and nothing was refused. It makes its own commit.
 - M114 (the drill faster, and a run that can be stopped; Board #80 A), 2026-12-25, `builder-drill-faster`:
