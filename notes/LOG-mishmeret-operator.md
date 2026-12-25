@@ -32,6 +32,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the builder and the verifier (#2554, #2555). My setting's landing waits for it.
 - The builder's half of #194 A landed, 17f683a1: a test and notes, nothing that ships; pinned
   17f683a1607768caae1a234dc15b802eedd26e35, Girsa not told.
+- #2559 girsa-operator: its check is done, tests may run; the builder and the verifier told (#2560, #2561).
+- THE MEMORY SWITCHED OFF, landed 4806baab..2e3336c6, 684 passed three times; pinned
+  2e3336c618b3022d654e8f03956a41e04cdce5c8; the three roles told. Our own settings, nothing that ships: Girsa not told
+  again (#12023). Not yet seen: a Claude Code role started after it.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

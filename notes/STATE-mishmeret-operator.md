@@ -8,8 +8,7 @@ The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d, on the reviewer's clipboard: theirs to relay.
-#194 A: TO LAND: operator-memory-off a776baf6, READY (#2545), once girsa-operator says tests may run again (#2553); then
-a role started anew has no mcp__memory__ tool.
+#194 A: all on main (2e3336c6, the memory off). To look at: the next Claude Code role started has no mcp__memory__ tool.
 #195 OPEN, the reviewer's: our pin to 6e180c00, whose core has the six rules.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
