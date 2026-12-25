@@ -55,7 +55,8 @@ THE PROTOTYPE, measured on this Mac:
 4. No slots within --wait (0 when absent): exit 75 (EX_TEMPFAIL), naming each holder. The caller decides.
 5. `slots.py who`: the live holders, a line each (role, both pids, program, since), for the operator; it says when run's
    own pid is gone and the command goes on. A holder is live by its lock, never by its pid (#2749 LOW 1). NEW:
-   plain characters alone, each part cut short, as cpu_watch.busiest() prints a name: what a role writes there, other sessions read.
+   plain characters alone, each part cut short, as cpu_watch.busiest() prints a name: what a role writes there,
+   other sessions read.
 6. WHO GOES THROUGH IT, by the record (#916 MEDIUM 2):
    - a whole suite outside a landing's gate, `slots.py run --take 1 --wait 600 -- <the suite>`: the shipped review
      skill, for a suite on a copy; the roles' briefs (the operator's lane, asked of it). The line says that it runs in
@@ -108,6 +109,13 @@ REFERENCE say so beside the default.
   slots.py. A project set up before adds it with its pin's move, Mishmeret's own too (its operator's).
 - K over the count is refused by the count of the slots that can be opened, so one rule and not two.
 - A drill under `slots.py run` is stopped by its own pid, which `who` names: to stop `run` leaves the drill running.
+- THE BUILD'S RUN OF RULE 45, main b15ed6df against 043cd937, by the role that ran each command. RUNNERS finds its names
+  by their text, so not the whole record: every command holding the word "slots" (130 of this project's 51,971, 65 of
+  the first project's 295,201; as a builder and as an operator too), and every 40th of the rest (1,296 and 7,378).
+  None newly refused, none newly let through, no fault. Two name `slots.py run`, in words alone: the record has
+  no true use of it yet, so what the guard reads behind it is shown by the tests.
+- The suite: 777 passed, none skipped; 19 tests new, none of main's gone; no folder of the machine's own made by it. The
+  32 rows of notes/job-slots/mutations.json RED.
 
 ## Files
 

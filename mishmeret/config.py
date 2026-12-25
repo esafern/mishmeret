@@ -548,8 +548,9 @@ def other_project(name):
     `.mishmeret/` or `.claude/`, as its own board.ringing() reads it under its main clone), "fenced": those of its
     roles that no SendMessage reaches, "homes": the folder of its roles' homes, or None, "slots": its `slots`, or None
     (slots.py)}. ITS CONFIG IS READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this
-    process's MISHMERET_<FIELD> over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
-    key its pin does not know, so a project on an older pin could not read a newer one's. Raises ConfigError."""
+    process's MISHMERET_<FIELD> over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's
+    own Board; and it refuses a key its pin does not know, so a project on an older pin could not read a newer one's.
+    Raises ConfigError."""
     mine = load()
     entry = mine.get("projects", {}).get(name)
     if entry is None:
