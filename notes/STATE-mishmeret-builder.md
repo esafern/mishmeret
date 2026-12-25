@@ -38,7 +38,7 @@
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- NOW: tmux servers (#424, a second case in #2417; #426), `builder-tmux-servers` (d4c6d87).
+- NOW: PLAN-TMUX-SERVERS.md made again, `builder-tmux-servers-2` (not d4c6d87's): the restart, then the servers.
 
 ## Next, in order (#1016, the reviewer)
 

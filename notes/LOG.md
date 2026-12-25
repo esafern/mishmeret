@@ -439,6 +439,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M117 (a killed role comes back with its work, and a tmux server per project; #421, #424, #426, Board #62, #63 A),
+  begun 2026-12-25, `builder-tmux-servers-2`: PLAN-TMUX-SERVERS.md, the plan of 12-14 made again on the record since.
+    * COUNTED: fifteen killed sessions came back fresh, 12-08 to 12-25, each with its transcript on disk; eleven by the
+      watch. The old plan mended `--resume` alone, which nobody typed on 12-24.
 - M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
   12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749. READY TO LAND #2754
   and, its LOW mended, #2758; LANDED 39c825bf..119b11aa, 777 passed (main's 758). Asked of girsa-operator: its whole
