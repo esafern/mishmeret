@@ -1,7 +1,7 @@
 # A fenced role's own trial of Claude Code, `fence.py --trial`: the build's check
 
-mishmeret-verifier, 2026-12-25. Branch builder-fence-trial at d07eeb8a (#2654), on ade604b2. NOT YET: one finding, with
-its mend tried.
+mishmeret-verifier, 2026-12-25. Branch builder-fence-trial at d07eeb8a (#2654), on ade604b2: NOT YET, one finding, its mend
+tried (#2662). After the round, at f5d3313c: READY TO LAND.
 
 ## Finding
 
@@ -18,7 +18,21 @@ its mend tried.
   the caller's project for theirs, since a shim keeps one set by hand (mishmeret_shim.py:73, read). The token's file is
   looked up before they go. It started from all three folders, and the build's test passes on it.
 
-## What held
+## The round (#2669), at f5d3313c: READY TO LAND
+
+MEDIUM 1 is mended as tried, and wider, by the architect's #2665: the line names the project, and the trial inherits none of
+the names of background.dropped() nor CLAUDE_CODE_AGENT, so that it is not taken for the role that began it. My note that
+the door and MISHMERET_WOKEN could stay was wrong, and is withdrawn (#2667). The NIT is mended: with no config, one line.
+
+- Of the nine names, all reached the trial at d07eeb8a and none does now (names.py). It starts from the main folder, a plain
+  folder and another repository in the scratch (mend.py).
+- The case again, true Claude Code in the placeholder fence: as below, `--resume` with the true list too.
+- Rows t1 to t13, and two of mine (the panes' names kept; the token's file looked for too late): 15 of 15 RED.
+- The guard lets the documented line through, `MISHMERET_CONFIG=` before it, alone and after a `cd` (probe.py).
+- 742 test names, as before the round; none of main's gone. It merges with main; the lanes pass.
+- The gate at that head, outside a fence: exit 0, 742 passed, none skipped, the 97 in it.
+
+## What held at d07eeb8a
 
 - THE CASE, true Claude Code 2.1.358 begun by the verb from a shell inside a placeholder Claude role's fence, with that
   role's variables, a made-up token and a stand-in server (case.py): the trial answered; `--resume <its id>` went on

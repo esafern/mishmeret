@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V502.** 2026-12-25 - #2669, the builder's one round of `fence.py --trial`, f5d3313c: READY TO LAND, the 97 run at that
+  head. The trial inherits none of the names that say whose session it is (the architect's #2665; my note that two could
+  stay was wrong). The review holds it. #197 is answered A: a piece of land.py's to come, a word of its own for each
+  question. TO SEE: the true token by the verb, and a trial with a screen, at the first fenced role's own trial.
+
 - **V501.** 2026-12-25 - #2654, the builder: `fence.py --trial` at d07eeb8a, NOT YET (typed #2662). MEDIUM 1: from a folder of the scratch
   it finds no project, since a role's shell has no MISHMERET_CONFIG and the test sets it; a mend tried. The review:
   fence-trial-build-2026-12-25.md. A TEST'S ENVIRONMENT IS READ AGAINST THE START LINE'S: what agents.sh takes away, the
