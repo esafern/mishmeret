@@ -61,6 +61,7 @@ import urllib.parse
 
 import check
 import config
+import fence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # THE PROJECT'S OWN (its .claude/mishmeret.json, `land`): the operator, the role whose code landing names its plan, the
@@ -290,6 +291,9 @@ def _gate_beside_main(where, tip, because, copy):
     if main_side["rc"] and not on_main:
         raise Refused(f"main's gate at {tip[:8]} exited {main_side['rc']} with no record of what ran: nothing to "
                       f"compare the branch with - gate main (land.py gate --tree <a copy of {where.main_tree}>)")
+    skipped = sum(outcome == "skipped" for outcome in on_branch.values())
+    if skipped and fence.inside():          # the fence's own among them, which no fence can run (Board #198 A)
+        print(f"  {skipped} tests skipped; this gate ran inside a fence")
     n, m, lost = compared(on_main, on_branch)
     if n >= m and not lost:
         print(f"  the gate against {where.main_branch}: the branch passes {n} tests, {where.main_branch} {m}")

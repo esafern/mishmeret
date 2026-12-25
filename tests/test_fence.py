@@ -11,6 +11,7 @@ import time
 
 import pytest
 
+import fence
 from conftest import PKG, project_config
 
 BOX = "/usr/bin/sandbox-exec"
@@ -190,15 +191,31 @@ PI_OPEN = {
 
 
 def boxed():
-    """A fence can be made here, or the test FAILS: left out in silence, it would hide a fence that was never tried. Inside
-    a fence macOS refuses a second one (M5 of #2184). Where there is no macOS it is skipped (the reviewer, Board #174
-    A)."""
+    """A fence can be made here, or the test FAILS: left out in silence, it would hide a fence that was never tried. It
+    is skipped where there is no macOS (the reviewer, Board #174 A), and inside a fence, where macOS refuses a second
+    one and says that this process is in one (Board #198 A); a landing says how many (land.py)."""
     if sys.platform != "darwin":
         pytest.skip("the fence is macOS's sandbox: tried on a Mac alone")
     assert os.path.exists(BOX), "no sandbox-exec: the fence is macOS's alone, and so are its tests"
     did = subprocess.run([BOX, "-p", "(version 1)(allow default)", "/usr/bin/true"], capture_output=True, text=True)
-    assert did.returncode == 0, ("this session is inside a fence, which macOS lets hold no other: run it outside one - "
-                                 "python -m pytest tests/test_fence.py. " + did.stderr)
+    if did.returncode and fence.inside():
+        pytest.skip("inside a fence, which macOS lets hold no other: run it outside one")
+    assert did.returncode == 0, "macOS refuses a fence here, and this process is in none: " + did.stderr
+
+
+def test_the_fences_own_tests_are_left_out_inside_a_fence_and_nowhere_else():
+    """notes/PLAN-FENCE-GATE.md, condition 51: what boxed() does in a process of its own, outside a fence and in one,
+    with macOS's program and with one that refuses, or makes, every fence. The fence closes something: in one that
+    allows all, macOS makes a second."""
+    boxed()
+    code = ("import sys; sys.path[:0] = sys.argv[1:3]; import test_fence as t; t.BOX = sys.argv[3]\n"
+            "if sys.argv[4:]:\n    t.fence.ctypes.CDLL = None        # macOS cannot be asked\n"
+            "try:\n    t.boxed()\nexcept BaseException as e:\n    print(type(e).__name__)\nelse:\n    print('tried')")
+    closed = [BOX, "-p", '(version 1)(allow default)(deny file-write* (subpath "/nowhere"))']
+    said = [subprocess.run([*fenced, sys.executable, "-c", code, os.path.dirname(__file__), PKG, *box],
+                           capture_output=True, text=True).stdout.strip()
+            for fenced in ([], closed) for box in ([BOX], ["/usr/bin/false"], ["/usr/bin/true"], [BOX, "unasked"])]
+    assert said == ["tried", "AssertionError", "tried", "tried", "Skipped", "Skipped", "tried", "AssertionError"], said
 
 
 @pytest.mark.parametrize("runner, name", [(r, n) for r in ("pi", "claude") for n in CLOSED] +

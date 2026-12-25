@@ -13,6 +13,7 @@ there reaches no other. The reviewer's own settings come into it by links (23).
 usage:  python3 fence.py ROLE            the text of its fence
         python3 fence.py --start ROLE    makes its home and its fence, and prints the words that go before its runner
         python3 fence.py --trial ...     runs `claude ...`, signed in: a session that a role tries something on"""
+import ctypes
 import json
 import os
 import re
@@ -58,6 +59,14 @@ def rx(pattern):
     if '"' in pattern:
         raise ValueError(f"a fence takes no path with a quote: {pattern}")
     return f'(regex #"{pattern}")'
+
+
+def inside():
+    """Whether this process runs in a fence, any at all, by macOS's own word; where macOS cannot be asked, no."""
+    try:
+        return ctypes.CDLL(None).sandbox_check(os.getpid(), None, 0) == 1
+    except Exception:
+        return False
 
 
 def home_of(cfg, role):

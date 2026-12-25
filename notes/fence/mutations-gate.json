@@ -1,0 +1,14 @@
+[
+ ["g1 any refusal leaves the test out", "    if did.returncode and fence.inside():", "    if did.returncode:", "tests/test_fence.py", "left_out"],
+ ["g2 inside, left out though a fence is made", "    if did.returncode and fence.inside():", "    if fence.inside():", "tests/test_fence.py", "left_out"],
+ ["g3 never left out", "    if did.returncode and fence.inside():", "    if False:", "tests/test_fence.py", "left_out"],
+ ["g4 macOS's word turned round", "sandbox_check(os.getpid(), None, 0) == 1", "sandbox_check(os.getpid(), None, 0) == 0", null, "left_out"],
+ ["g5 said outside a fence", "    if skipped and fence.inside():", "    if skipped:", "mishmeret/land.py", "test_by_test"],
+ ["g6 never said", "    if skipped and fence.inside():", "    if False:", "mishmeret/land.py", "test_by_test"],
+ ["g7 said with none left out", "    if skipped and fence.inside():", "    if fence.inside():", "mishmeret/land.py", "test_by_test"],
+ ["g8 a baseline in which nothing passed", "        return 0 if re.search(r\"[1-9]\\d* passed\", last) else", "        return 0 if True else", "mishmeret/skills/mishmeret-mutations/mutate.py", "mutate_says"],
+ ["g9 pi on the reviewer's folder", "PI_CODING_AGENT_DIR=str(tmp_path / \"agent\"),", "", "tests/test_pi_role.py", "compaction"],
+ ["g10 macOS cannot be asked: inside", "    except Exception:\n        return False\n\n\ndef home_of", "    except Exception:\n        return True\n\n\ndef home_of", null, "left_out"],
+ ["g11 a GREEN with no counts", "\"0 WITH NO TEST PASSED\", last.strip(), []", "\"0 WITH NO TEST PASSED\", \"\", []", "mishmeret/skills/mishmeret-mutations/mutate.py", "mutate_says"],
+ ["g12 pytest's colors kept", "\\x1b\\[[\\d;]*m|", "", "mishmeret/skills/mishmeret-mutations/mutate.py", "mutate_says"]
+]

@@ -2638,6 +2638,7 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
     monkeypatch.setattr(land, "run_gate", real_gate)
     monkeypatch.setitem(land.GATE_SETS, "landing", ["tests"])
+    monkeypatch.setattr(land.fence, "inside", lambda: False)                   # wherever this test itself runs
     monkeypatch.setattr(land, "_frozen_gate", lambda where, copy: None)        # main after the landing: not this test's
     (main / "tests").mkdir()
     (main / "tests" / "test_p.py").write_text("def test_a():\n    pass\n\n\ndef test_b():\n    pass\n", encoding="utf-8")
@@ -2660,6 +2661,8 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     out = capsys.readouterr().out
     assert "THE GATE, ON THE REVIEWER'S WORD (placeholder words): the branch passes 2 tests and main 2" in out, out
     assert f"gate (landing) on main {tip[:8]} in " in out, out
+    assert "inside a fence" not in out, out         # test_b was left out, and the gate ran in none
+    monkeypatch.setattr(land.fence, "inside", lambda: True)
     hook = "pytest_collection_" + "modifyitems"
     (tree / "tests" / "conftest.py").write_text(f"import pytest\n\n\ndef {hook}(items):\n    for item in items:\n"
                                                f"        item.add_marker(pytest.mark.{left_out})\n", encoding="utf-8")
@@ -2670,6 +2673,7 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
                                            r"tests/test_p.py::test_c"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
+    assert f"  3 tests {left_out}ped; this gate ran inside a fence\n" in capsys.readouterr().out       # Board #198 A
     # the audit's other narrowing (C, item 9): a `-k` in an ini file the gate's pytest reads, no test file touched
     git(tree, "rm", "-q", "tests/conftest.py")
     (tree / "pytest.ini").write_text("[pytest]\naddopts = -k test_c\n", encoding="utf-8")
@@ -2679,6 +2683,7 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
                                            r"xfailed, deselected or not collected here \(1\): tests/test_p.py::test_a"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
+    assert "inside a fence" not in capsys.readouterr().out          # deselected by the ini: none left out
     assert land.compared({"a": "passed", "b": "passed"}, {"a": "passed", "b": "failed"}) == (1, 2, [])   # (a) alone
     assert land.compared({"a": "passed"}, {"a": "deselected", "b": "passed"}) == (1, 1, ["a"])
     # V167 MEDIUM 2: a file renamed out of pytest's pattern, a trivial test added - its ids not collected at all

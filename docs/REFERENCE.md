@@ -791,6 +791,11 @@ ITS FINISH: the Stop hook writes the close file alone, the closing message in it
 message in the history and closes the session. A prompt in that minute stands the close down, and that message is then
 in no history.
 
+ITS LANDINGS: macOS makes no fence inside a fence, so a test that makes one cannot run there. Mishmeret's own leave
+themselves out there and nowhere else on a Mac, by `fence.inside()`, macOS's word on the process that asks; a code
+landing from inside says `N tests skipped; this gate ran inside a fence`. Run them outside a fence, at the commit
+itself, before the project's pin moves to new code: from inside, a test that a branch skips for good is not seen.
+
 ## Messages between roles
 
 A role's message to another goes on the Board: `board.py send --role ME --to ROLE --text-file F` (or `--text`) keeps

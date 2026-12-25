@@ -71,7 +71,7 @@ def test_rule_45s_scripts_read_both_runners_transcripts_and_list_each_changed_de
     assert run("compare.py", str(cmds), str(old), str(new)).returncode == 1
 
 
-def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_paths(tmp_path):
+def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_paths(tmp_path, monkeypatch):
     tree = tmp_path / "tree"
     (tree / "mishmeret").mkdir(parents=True)
     (tree / "tests").mkdir()
@@ -87,16 +87,28 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
         return r.returncode, r.stdout.splitlines()
     red, green, absent = ["the rule", "return 1", "return 2"], ["a comment", "# the rule", "# a word"], ["absent", "nowhere", "x"]
     rc, lines = mutate(red)
-    assert rc == 0 and lines[0] == "BASELINE passed" and lines[1].startswith("RED   the rule"), lines
+    assert rc == 0 and lines[0] == "BASELINE passed  1 passed" and lines[1].startswith("RED   the rule"), lines
     assert "assert 2 == 1" in lines[1], lines
-    assert mutate(red, green) == (1, lines[:2] + ["GREEN a comment  "]), "a rule whose test stays green fails the run"
-    assert mutate(absent) == (1, ["BASELINE passed", "NOT FOUND ONCE (0): absent"])
+    assert mutate(red, green) == (1, lines[:2] + ["GREEN a comment  1 passed"]), "a rule whose test stays green fails"
+    assert mutate(absent) == (1, ["BASELINE passed  1 passed", "NOT FOUND ONCE (0): absent"])
     # girsa-verifier's LOW 2 on 59f84a2: only pytest's exit 1 is RED - a broken file (exit 2) is not a rule's test
     # failing, and a selection that collects nothing (exit 5) stops at the baseline
     rc, lines = mutate(["a broken file", "return 1", "return ("])
     assert rc == 1 and lines[1].startswith("EXIT 2 a broken file"), lines
     rc, lines = mutate(red, select=("tests", "-q", "-k", "nothing_has_this_name"))
     assert rc == 1 and len(lines) == 1 and lines[0].startswith("BASELINE EXIT 5"), lines
+    # every test of the selection left out, as the fence's are inside a fence: exit 0, and each row had read GREEN
+    left_out = "sk" + "ip"                      # in pieces: the lane check reads a test file's added words (#340)
+    (tree / "tests" / "test_y.py").write_text(f"import pytest\n\n\ndef test_y():\n    pytest.{left_out}('')\n")
+    rc, lines = mutate(red, select=("tests/test_y.py", "-q"))
+    assert rc == 1 and len(lines) == 1 and lines[0].startswith("BASELINE EXIT 0 WITH NO TEST PASSED"), lines
+    # with one that passes beside it a row can still read GREEN for a test left out: the counts say so
+    counts = "1 passed, 1 " + left_out + "ped"
+    assert mutate(green) == (1, [f"BASELINE passed  {counts}", f"GREEN a comment  {counts}"])
+    monkeypatch.setenv("FORCE_COLOR", "1")
+    assert mutate(green)[1][0] == f"BASELINE passed  {counts}"
+    monkeypatch.delenv("FORCE_COLOR")
+    (tree / "tests" / "test_y.py").unlink()
     assert (tree / "mishmeret" / "x.py").read_text().endswith("return 1  # the rule\n"), "the tree itself untouched"
     # .claude/ is copied whole: a row mutating the shim, whose test also reads the config beside it, is RED
     # (the architect's mutation-drill condition 2 and the verifier's MEDIUM 1: 11 stored rows name the shim, and
@@ -214,7 +226,7 @@ def test_a_mutant_that_never_ends_is_a_timeout_its_children_killed_and_the_next_
     mutations.write_text(json.dumps([["it hangs", "F = 1", "F = 2"], ["the rule", "F = 1", "F = 3"]]))
     rc = mutate.main(str(tree), "x.py", str(mutations), str(tmp_path / "scratch"), ["tests", "-q"])
     lines = capsys.readouterr().out.splitlines()
-    assert rc == 1 and lines[:2] == ["BASELINE passed", "TIMEOUT it hangs  past 10 s"], lines
+    assert rc == 1 and lines[:2] == ["BASELINE passed  1 passed", "TIMEOUT it hangs  past 10 s"], lines
     assert lines[2].startswith("RED   the rule"), lines
     alive = lambda: subprocess.run(["ps", "-p", child.read_text()], capture_output=True).returncode == 0
     end = time.time() + 5

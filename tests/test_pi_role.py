@@ -66,7 +66,9 @@ def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-oper
         args += ["--provider", "fake", "--model", "fake-chat", "--name", "ex-builder"] + list(more)
         args += ["--role", role] if role else []
         env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}
-        env.update(FAKE_PORT=str(number), HOOK_LOG=str(tmp_path / "hook.log"), CLAUDE_CODE_AGENT=agent_env,
+        # a folder of pi's own: a fence closes the reviewer's, and pi locks its settings there
+        env.update(PI_CODING_AGENT_DIR=str(tmp_path / "agent"),
+                   FAKE_PORT=str(number), HOOK_LOG=str(tmp_path / "hook.log"), CLAUDE_CODE_AGENT=agent_env,
                    PROBE_TOOL_FILE=str(tmp_path / "probe_tool_ran"))
         out = subprocess.run(args + ["go"], cwd=proj, env=env, capture_output=True, text=True,
                              stdin=subprocess.DEVNULL, timeout=120)
@@ -249,7 +251,6 @@ def test_a_compaction_in_a_pi_run_steers_the_brief_in_whole_before_the_next_call
     (tmp_path / "agent").mkdir()
     (tmp_path / "agent" / "settings.json").write_text(json.dumps({"compaction": {"keepRecentTokens": 1}}),
                                                       encoding="utf-8")
-    monkeypatch.setenv("PI_CODING_AGENT_DIR", str(tmp_path / "agent"))
     pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]],
            sessions=tmp_path / "sessions")
     fired = (tmp_path / "fired.txt").read_text().split()
@@ -303,7 +304,6 @@ def test_a_compaction_in_a_pi_run_steers_in_the_shared_core_and_the_brief(tmp_pa
     (tmp_path / "agent").mkdir()
     (tmp_path / "agent" / "settings.json").write_text(json.dumps({"compaction": {"keepRecentTokens": 1}}),
                                                       encoding="utf-8")
-    monkeypatch.setenv("PI_CODING_AGENT_DIR", str(tmp_path / "agent"))
     pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]])
     bodies = [json.loads(json.loads(line)["body"]) for line in (tmp_path / "server.log").read_text().splitlines()]
     texts = [json.dumps(b["messages"]) for b in bodies if "tools" in b]

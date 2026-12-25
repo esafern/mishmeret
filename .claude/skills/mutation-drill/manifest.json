@@ -60,6 +60,18 @@
   "how": "recorded: notes/PLAN-FENCE-HOMES.md (-- its selection -q -x); a Mac's, and outside any fence"
  },
  {
+  "file": "notes/fence/mutations-gate.json",
+  "default": "mishmeret/fence.py",
+  "selection": {
+   "mishmeret/fence.py": ["tests/test_fence.py", "-k", "left_out"],
+   "tests/test_fence.py": ["tests/test_fence.py", "-k", "left_out"],
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "test_by_test"],
+   "mishmeret/skills/mishmeret-mutations/mutate.py": ["tests/test_guard_measure.py", "-k", "mutate_says"],
+   "tests/test_pi_role.py": ["tests/test_pi_role.py", "-k", "compaction"]
+  },
+  "how": "recorded: notes/PLAN-FENCE-GATE.md (-- its selection -q -x); needs pi, a Mac, and no fence round it"
+ },
+ {
   "file": "notes/fence/mutations-finish.json",
   "default": "mishmeret/finish_hook.py",
   "selection": {

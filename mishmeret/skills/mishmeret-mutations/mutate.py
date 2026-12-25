@@ -11,8 +11,9 @@ is RED only if one test failed, that one alone, and its name (not its file's) or
 else it is ELSEWHERE.
 With `-x` in PYTEST_ARGS no second failure is seen.
 
-First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
-(girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
+First the same run unmutated, which must pass: a selection that collects nothing, a red suite, or one whose last line
+counts no test passed (all of them skipped, or that line kept off by `-qq`) stops it there (girsa-verifier's LOW 2 on
+59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
 - its tests ran and one failed; any other exit is printed with its code, and a run past LIMIT is TIMEOUT, killed with
 what it started. A GREEN, an ELSEWHERE, another exit, a TIMEOUT, or an `old` not found exactly once makes the exit 1.
 
@@ -39,8 +40,8 @@ LIMIT = 1200
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
-    """(pytest's exit, its first `E ` line, the ids of the tests that failed) on a fresh copy of `tree` with `rel`'s
-    `old` replaced by `new`."""
+    """(pytest's exit, its first `E ` line - at exit 0 its counts -, the ids of the tests that failed) on a fresh copy
+    of `tree` with `rel`'s `old` replaced by `new`."""
     work = os.path.join(scratch, "mutant")
     shutil.rmtree(work, ignore_errors=True)
     top, keep_out = os.path.abspath(tree), os.path.abspath(scratch)       # a scratch inside the tree is not copied
@@ -70,6 +71,9 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     failed = [ln.split(" ", 1)[1].split(" - ")[0] for ln in summary if ln.startswith(("FAILED ", "ERROR "))]
     # under -q a set-up that fails is a letter E on the progress line, "E    [100%]": no failure's words
     words = [ln.strip() for ln in out.splitlines() if ln.startswith("E ") and not re.fullmatch(r"E +\[ *\d+%\]", ln)]
+    if p.returncode == 0:       # its counts, without colors and time: a test that was skipped tried no rule
+        last = re.sub(r"\x1b\[[\d;]*m|=+ ?| in [\d.]+s.*", "", out.rstrip().rpartition("\n")[2])
+        return 0 if re.search(r"[1-9]\d* passed", last) else "0 WITH NO TEST PASSED", last.strip(), []
     return p.returncode, words[0] if words else "", failed
 
 
@@ -86,7 +90,7 @@ def main(tree, rel, mutations, scratch, pytest_args):
     if rc != 0:
         print(f"BASELINE EXIT {rc}: the unmutated run must pass before a mutation means anything  {first[:150]}")
         return 1
-    print("BASELINE passed")
+    print(f"BASELINE passed  {first}")
     bad = 0
     for row in json.load(open(mutations, encoding="utf-8")):
         name, old, new, path, where = (row + [None, None])[:5]
