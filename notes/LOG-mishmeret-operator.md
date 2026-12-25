@@ -109,6 +109,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   watch off (`agents-morning.sh --remove-watch`) before the session is ended, and back (`--install-watch`) after
   agents.sh; else it may lay the session out again on the old server.
 - #2771: operator-core-fence READY TO LAND at e486a720, 777 passed on the verifier's copy; it waits for #199.
+- #2776 (12-26): A KILLED ROLE COMES BACK LANDED, 796 passed; pinned 1800f1690d7b268b381a7530c22d992f723d9675; Girsa
+  told. Once our pin has it: to stop everything, the watch comes off first; a `claude stop` by hand reads as a kill;
+  `--restart` may, on a busy Mac, bring back the old context (mended next). ASKED OF ME: at the first fenced Claude
+  role's trial, end its pane once in the middle of a turn and read its end row.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 2c986c64.
-Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
+Code landings pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 OPEN, by its letter: A, land operator-core-fence (e486a720, READY, #2771), pin its head; then one config
@@ -52,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: action journal, rule reach 4; Claude's fence (#177 A) at #199.
+- BUILDER'S ORDER: a tmux server per project (the move mine, #2770), action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -61,7 +61,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
    `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
-3. TODO (#62): a tmux server per project, the builder's plan (#421, #424, #426); turn not set. Push-and-pin's
+3. At the first fenced Claude role's trial, end its pane once in a turn, read its end row (#2776). Push-and-pin's
    retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
