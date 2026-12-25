@@ -44,15 +44,17 @@ inside one. So the 97 cannot be run in there, and the question is how that is sa
 IT MATTERS AT THE PIN. A fence is made by the pinned fence.py. A broken one on main holds nobody until the pin moves.
 
 51. INSIDE A FENCE THE 97 ARE SKIPPED, BY THE KERNEL'S WORD AND NO OTHER. `boxed()` skips only where macOS refuses the
-    second fence AND says that this process is in one: `sandbox_check(getpid(), NULL, 0)` in libSystem gave 1 in here
-    (run; 0 outside is INFERRED). Any other refusal FAILS as today, so that a macOS without sandbox-exec is not taken
-    for a fence. It changes the plan's "never skipped in silence" (M5) to: skipped, and said, by 52. A line that skips a
-    test needs the reviewer's own word.
+    second fence AND says that this process is in one: `sandbox_check(getpid(), NULL, 0)` in libSystem gave 1 in here,
+    and 0 outside (run by the builder and by the verifier). Any other refusal FAILS as today, so that a macOS without
+    sandbox-exec is not taken for a fence. It changes the plan's "never skipped in silence"
+    (M5) to: skipped, and said, by 52. A line that skips a test needs the reviewer's own word: Board #198.
 52. land.py SAYS IT: "97 tests NOT RUN here, inside a fence", in its output and in the landing's row on the Board. Its
     comparison with main needs no change, since main's side is skipped in the same shell.
 53. A CHANGE OF THE FENCE IS BUILT AND CHECKED OUTSIDE ONE. Whoever builds or checks a fence makes fences all day. The
     verifier is fenced last (58), and its READY TO LAND, which land.py asks for already, says that the 97 ran at that
-    head. The builder is taken out of `fence.roles` while it builds such a piece, on the reviewer's word. No new code.
+    head: ON EVERY PIECE OF CODE, not on a fence's alone (its #2659), since their acts run other modules inside the
+    fence, and a change there can break a fenced role's work with fence.py untouched. The builder is taken out of
+    `fence.roles` while it builds a change of the fence itself, on the reviewer's word. No new code.
 54. BEFORE OUR PIN MOVES TO NEW CODE, THE 97 ARE RUN AT THAT COMMIT FROM OUTSIDE, and the word that asks for the move
     says so: the operator's to run, and the verifier's once the operator is fenced. Before the last role is fenced M5's
     own line is due: the program that makes a fence runs the file from the pin, and keeps the old fence when it is red.
@@ -77,5 +79,4 @@ IT MATTERS AT THE PIN. A fence is made by the pinned fence.py. A broken one on m
 
 ## Not run
 
-The suite whole inside a Claude role's fence; `sandbox_check` outside one; a landing from inside with the 97 skipped;
-the verb.
+The suite whole inside a Claude role's fence; a landing from inside with the 97 skipped.
