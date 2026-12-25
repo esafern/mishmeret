@@ -7,9 +7,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V484.** 2026-12-25 - #2521, the operator: our own pin 3b3092b7 -> c61cc90d at c14403fc (Board #192 A), READY TO LAND
   (typed #2529), no finding. own-pin-c61cc90d-2026-12-25.md. New in it: the pin moved under a session that is in the
   fence already, its commands typed as pi's own `!command` (which carries no role variable, so land.py was tried by a
-  door as this role); both pins' Board servers at once on our real record, the same field by field. 683 passed. Owed:
-  its landing by patch-id, the architect's first landing after it seen live. Probes: pin16/. CLAUDE CODE'S MEMORY moved
-  to the reviewer's account at 01:46: the guard refuses its tools, the choice is the reviewer's (Board #194).
+  door as this role); both pins' Board servers at once on our real record, the same field by field. 683 passed.
+  Probes: pin16/. CLAUDE CODE'S MEMORY moved to the reviewer's account at 01:46: the guard refuses its tools, the choice
+  is the reviewer's (Board #194). LANDED (#2530) as a8913598, the same patch-id; the hand and the Board's server run
+  c61cc90d since 02:25, hand.err empty; the architect's session, in its sandbox since before the move, was rung at
+  02:43:12 and its `done` went through the new hand at 02:43:22. The page's week took 13.7 s once, then 1.5 s and
+  0.02 s; both pins' first call took 4.0 s and 4.1 s side by side, so it is not the pin's; its cause not looked for.
+  Owed: the architect's first landing after the move, seen live.
 
 - **V483.** 2026-12-25 - #2503, four small repairs for the fence, at 6a64d66f (for our pin's move, Board #192 A): READY
   TO LAND (typed #2504, the operator's copy after it), no finding. fence-readers-2026-12-24.md, its third part. It takes
