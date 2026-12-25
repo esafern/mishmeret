@@ -439,8 +439,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M110 (a fenced role's own trial of Claude Code, signed in; Board #177 A, conditions 39 and 50), 2026-12-25,
-  `builder-fence-trial`: PLAN-FENCE-TRIAL.md; its plan READY ONCE REVISED #2648.
+- M110 (a fenced role's own trial of Claude Code, signed in; Board #177 A, conditions 39 and 50), 2026-12-25, LANDED
+  8853a728..7fd0ce7d: PLAN-FENCE-TRIAL.md; its plan READY ONCE REVISED #2648, READY TO LAND #2673.
     * MY FIRST SHAPE PRINTED THE TOKEN'S PATH, so that the guard read a plain `claude`; `cat "$(...)"` of it would have
       put the key in a record. The verifier's way asks the guard's function of the words themselves: no rule of the
       guard's changes, and no spelling of a command hides anything from it.

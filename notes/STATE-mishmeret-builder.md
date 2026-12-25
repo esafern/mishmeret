@@ -29,12 +29,12 @@
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
-- #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): LANDED ..6df3db92, told.
-- mutate.py shipped (#176 A; M105), LANDED ..3b3092b7, told #2464.
+- #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): ..6df3db92.
+- mutate.py shipped (#176 A; M105), LANDED ..3b3092b7.
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
 - The memory's test (#194 A; M109), LANDED ..17f683a1.
-- Step 2, the homes (M108), LANDED ..056b3abd. #197: its 33 test names passed on #80 A.
-- NOW: a fenced role's trial (M110), `builder-fence-trial`: left: check, land.
+- Step 2, the homes (M108), ..056b3abd; a fenced role's trial (M110), LANDED ..7fd0ce7d.
+- NOW: the gate in a fence (#198 A; 51, 52, 55, 56), `builder-fence-gate`. Then #197 A: land.py.
 - Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
