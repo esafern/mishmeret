@@ -18,8 +18,7 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
-   `--baselines` with none red. Next here: the job slots' plan, revised (#2743).
-THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
+   `--baselines` with none red.THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
    V502, V504, V507: TO SEE. Of #181: #2427's NOTE 1, #2430's.
@@ -38,8 +37,8 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37); its rewrite on #20 A and #21 A is read here once.
-3. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
-   against the design as amended on all four (#920, a6daff4).
+3. The job-slots plan READY ONCE REVISED at 0b0ab84e (V516): its revision not re-read; its build checked once, by the
+   review's last section and the design's conditions 8-11 (7edd46fa).
 
 ## Scratch
 

@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V516.** 2026-12-25 - #2745, the builder: the job slots' plan again, at 0b0ab84e, READY ONCE REVISED. MEDIUM 1: a slots
+  folder opened to a fenced role lets a link lead an unfenced `run`'s write outside (the architect's 8, 9). MEDIUM 2: a
+  check's mutation rows and the first project's suites go through no slot. LOW 1: `who` names a `run` that is gone (their
+  10). LOW 2: the wait and a suite outlast a tool call. 114 notices from 12-21 to 12-25. The review: job-slots-2026-12-25.md.
+
 - **V515.** 2026-12-25 - #2739, the builder: the faster drill's mends at 9bea089b, READY TO LAND, no finding: V513's LOW 1, LOW 2,
   NIT and NOTE 1, and V512's NOTE 5. The review: drill-mends-build-2026-12-25.md. On main as checked (86f55f23, #2743).
 
