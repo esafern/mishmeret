@@ -125,8 +125,8 @@ REFERENCE say so beside the default.
   tests/test_setup_project.py; tests/conftest.py and tests/test_hand.py, the tests' own folder.
 - notes/job-slots/mutations.json, each rule taken out; .claude/skills/mutation-drill/manifest.json and SKILL.md (Board
   #80 A).
-- mishmeret/skills/mishmeret-mutations/SKILL.md (6); README.md, docs/REFERENCE.md. The review skill's line is
-  mishmeret-verifier's, whose lane it is: asked of it with the build.
+- mishmeret/skills/mishmeret-mutations/SKILL.md (6); README.md, docs/REFERENCE.md. The review skill
+  is not this lane's (it checks the builder's work): its line is asked of mishmeret-operator, with the briefs' lines.
 
 ## Tests
 
