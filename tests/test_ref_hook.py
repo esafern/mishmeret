@@ -584,9 +584,9 @@ def test_the_push_hook_and_the_ref_hook_import_no_function_from_the_commands_env
         before = _pushed(env, ref)
         rc, _, _, out = _run(env, role, where, cmd)
         assert rc and _pushed(env, ref) == before and "refused by the push hook" in out, (cmd, out)
-    root = _git(B, "rev-list", "--max-parents=0", "main")
+    new = _git(B, "commit-tree", "main^{tree}", "-m", "not main's, though main is at its root when this runs alone")
     rc, before, after, out = _run(env, "ex-builder", "W",
-                                  fn("env", "cat >/dev/null") + f"git update-ref refs/heads/main {root}")
+                                  fn("env", "cat >/dev/null") + f"git update-ref refs/heads/main {new}")
     assert rc and before == after and "refused by the ref hook" in out, out
 
 

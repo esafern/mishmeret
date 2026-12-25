@@ -105,7 +105,16 @@ On a stand-in for pytest, so that each rule is judged by the runs it makes:
 .claude/skills/mutation-drill/drill.py, SKILL.md, overrides.json, manifest.json (Board #80 A);
 tests/test_mutation_drill.py; notes/mutation-drill/mutations.json.
 
-## Left for another touch
+## The mends, on a branch of their own (`builder-drill-mends`)
 
-tests/test_ref_hook.py::test_the_push_hook_and_the_ref_hook_import_no_function_from_the_commands_environment passes in
-its file and fails alone: it needs a commit that an earlier test makes (#2729, NOTE 5). The drill does not use it.
+The build landed as M114 (989640b1..02e6311e). What the verifier's READY TO LAND left open (#2733), before the first
+whole run:
+- LOW 1: a row judged while the whole suite, or the clone's tests, fail unmutated was kept as if judged with them. A
+  start where they pass read it back: a GREEN that nothing had checked, or an APART that hid one. Whether each passed is
+  in the row's key now, so such a row runs again.
+- LOW 2: five decisions had no test: a kept line is on the disk before the next row begins; a script's time-out is not
+  kept; and the hold is asked before a script, before the clone's run, and before the baselines run by themselves.
+- NIT: the docstring says "of its selection". NOTE 1: the skill says when the scratch goes.
+- The test of the ref hook that failed alone (#2729, NOTE 5): with no earlier test's commit, main stood at its root,
+  and moving it to the root moved nothing. It moves main to a commit of its own now.
+- Rows d72-d78. More files: tests/test_ref_hook.py.

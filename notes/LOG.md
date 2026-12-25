@@ -439,9 +439,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M115 (the faster drill's mends; Board #80 A), 2026-12-25, `builder-drill-mends`: PLAN-DRILL-FASTER.md, "The mends";
+  all that M114 left for the next touch but the fence and the scratch's folder (#2733, NOTE 2).
+    * A TEST THAT FAILS ALONE LEANED ON AN EARLIER ONE'S COMMIT: with main at its root, moving it to the root is no
+      move, and nothing was refused. It makes its own commit.
 - M114 (the drill faster, and a run that can be stopped; Board #80 A), 2026-12-25, `builder-drill-faster`:
   PLAN-DRILL-FASTER.md, the architect's conditions 14-22 (#2727); its plan READY ONCE REVISED #2729, the build READY
-  TO LAND #2733.
+  TO LAND #2733; LANDED 989640b1..02e6311e, 753 passed; told #2736-#2738.
     * THE SHOWCASE'S 17 ROWS HAD NOT RUN ON MAIN SINCE M111, the same day: mutate.py's new "0 WITH NO TEST PASSED" made
       a selection that skips whole read red, and no drill had run since. They run on a clone now (the verifier's find).
     * MEASURED: 42 rows in 125 s where main's drill took 735. A whole run is reckoned at 1.5 hours, not run.

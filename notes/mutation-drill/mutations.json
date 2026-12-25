@@ -68,5 +68,12 @@
  ["d68 a red baseline believed at once (#2729 MEDIUM 2)", "        if said[selection][0] != 0:", "        if False:"],
  ["d69 a row's time-out kept (#2729 LOW 1)", " else [value] if key[0] == \"row\" else []", " else []"],
  ["d70 the manifest's clone read as a file of tests (#2729 MEDIUM 1)", "[\"clone\", *CLONE] if selection == [\"clone\"] else [*", "[*"],
- ["d71 the clone's tests run in a copy (#2729 MEDIUM 1)", "        if selection[0] == \"clone\":", "        if False:"]
+ ["d71 the clone's tests run in a copy (#2729 MEDIUM 1)", "        if selection[0] == \"clone\":", "        if False:"],
+ ["d72 a row kept without the whole suite's word believed with it (#2733 LOW 1)", "[\"name\"], wide_ok, clone_ok]", "[\"name\"], clone_ok]"],
+ ["d73 nor the clone's (#2733 LOW 1)", "[\"name\"], wide_ok, clone_ok]", "[\"name\"], wide_ok]"],
+ ["d74 a kept line not on the disk (#2733 x4)", "                    fh.flush()\n", ""],
+ ["d75 a script's time-out kept (#2733 x1)", "value if key[0] == \"script\" else [value]", "[value]"],
+ ["d76 a script not held (#2733 x3)", "lambda: held(run_script, hold)(", "lambda: run_script("],
+ ["d77 the clone's run not held (#2733 x5)", "rc, line, said = run(work, clone, target, old, new)", "rc, line, said = bare(work, clone, target, old, new)"],
+ ["d78 the baselines alone not held (#2733 x6)", "baselines(held(run, a.hold), jobs", "baselines(run, jobs"]
 ]

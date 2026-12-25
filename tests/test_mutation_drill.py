@@ -222,14 +222,19 @@ T = "tests/t.py::"
 @pytest.fixture
 def night(tmp_path, monkeypatch):
     """drill() with pytest stood in for: `sees` names the test that sees each row, `alone` the tests that fail when run
-    alone unmutated, `loaded` the unmutated runs that fail once each, `slow_runs` the runs that time out;
-    night.go(rows, last), a row its name and selection, gives {row: (result, line)}, night.calls the runs made: (row
-    or None, tests)."""
+    alone unmutated, `loaded` the unmutated runs that fail once each, `slow_runs` the runs that time out, `scripted`
+    the results of a script entry's row, one for each of its starts, which `started` lists; night.go(rows, last), a row
+    its name and selection, gives {row: (result, line)}, night.calls the runs made: (row or None, tests)."""
     drill = drill_module()
 
     class Night:
         sees, alone, slow_runs, loaded, calls, places, module, stop = {}, set(), [], [], [], set(), drill, None
-        scratch, runs = str(tmp_path / "s"), str(tmp_path / "runs")
+        scratch, runs, scripted, started = str(tmp_path / "s"), str(tmp_path / "runs"), [], []
+
+        def script(self, frozen, entry, work):
+            self.started.append(work)
+            return [{"file": "s.sh", "name": "s1", "target": None, "selection": None, "line": "", "said": "",
+                     "result": self.scripted[len(self.started) - 1]}]
 
         def run(self, work, selection, rel=None, old=None, new=None):
             tests = [a for a in selection if a.startswith(T) or a in ("sel", "sel2", "tests", "clone")]
@@ -250,7 +255,9 @@ def night(tmp_path, monkeypatch):
         def go(self, rows, last=(), **kw):
             jobs = [({"file": "f", "name": n, "target": "m.py", "selection": [s]}, "m.py", n, "x",
                      [s, *drill.CLONE] if s == "clone" else [s, "-q", "-x"]) for n, s in rows]
-            monkeypatch.setattr(drill, "planned", lambda frozen, only: (self.run, [], jobs, []))
+            entries = [{"file": "s.sh"}] if self.scripted else []
+            monkeypatch.setattr(drill, "planned", lambda frozen, only: (self.run, [], jobs, entries))
+            monkeypatch.setattr(drill, "run_script", self.script)
             if last:
                 put(self.runs, "2026-11-01-0000000.md", drill.written(
                     {"main": "0" * 40, "date": "2026-11-01", "python": "x", "pytest": "x", "rows": [dict(
@@ -332,6 +339,43 @@ def test_a_run_that_was_stopped_goes_on_where_it_was(night, monkeypatch):
     assert len(night.places) == 3, "each start has folders of its own (the architect's 21)"
 
 
+@pytest.mark.parametrize("red, first", [("tests", "GREEN"), ("clone", "APART")])
+def test_a_row_judged_without_the_whole_suite_or_the_clone_is_asked_again_with_it(night, red, first):
+    """mishmeret-verifier's #2733, LOW 1: kept from a start whose whole suite, or whose clone's tests, failed unmutated,
+    a GREEN no one checked stood in the record of a later start where they pass."""
+    night.sees, night.stop, night.loaded = {"a": None, "b": T + "t1"}, "b", [[red], [red]]
+    rows = [("a", "sel"), ("b", "sel")]
+    with pytest.raises(InterruptedError):
+        night.go(rows)
+    with open(os.path.join(night.scratch, "kept.jsonl"), encoding="utf-8") as fh:
+        assert [json.loads(ln)[1]["result"] for ln in fh if ln.startswith('[["row"')] == [first]
+    night.stop = None
+    night.calls.clear()
+    assert night.go(rows)["a"] == ("GREEN", "") and night.of("a") == [["sel"], ["tests"], ["clone"]], night.calls
+
+
+def test_a_kept_row_is_on_the_disk_before_the_next_begins(night, monkeypatch):
+    """A run killed outright loses no row that ended (mishmeret-verifier's #2733, LOW 2)."""
+    night.sees, seen, run = {"a": T + "t1", "b": T + "t1"}, [], night.run
+
+    def reads(work, selection, rel=None, old=None, new=None):
+        if old == "b":
+            with open(os.path.join(night.scratch, "kept.jsonl"), encoding="utf-8") as fh:
+                seen.append('"a"' in fh.read())
+        return run(work, selection, rel, old, new)
+    monkeypatch.setattr(night, "run", reads)
+    night.go([("a", "sel"), ("b", "sel")])
+    assert seen and all(seen)
+
+
+def test_a_scripts_time_out_is_not_kept_and_its_red_is(night):
+    night.sees, night.stop, night.scripted = {"a": T + "t1"}, "a", ["TIMEOUT", "RED"]
+    for _ in range(3):
+        with pytest.raises(InterruptedError):
+            night.go([("a", "sel")])
+    assert len(night.started) == 2, "again after its time-out, not after its RED"
+
+
 def test_what_was_kept_is_used_for_the_same_question_alone(night):
     """The architect's 20: another head, --only or drill.py is refused, and the refusal says which; the record that the
     run is compared with is the one it began with, though a newer one lies there by then."""
@@ -384,6 +428,18 @@ def test_no_run_begins_while_the_hold_fails_and_a_wait_says_why_once(night, monk
     assert night.go([("a", "sel")], hold=f"! cat '{why}' 2>/dev/null")["a"][0] == "RED" and waited == [0, 0, 0]
     said = [ln[6:] for ln in capsys.readouterr().out.splitlines() if ln[2:3] == ":"]
     assert said == ["waits: main is held", "waits: the clock", "goes on"], said
+
+
+def test_the_hold_is_asked_before_each_run(night, tmp_path):
+    """A script's, the clone's and the baselines' by themselves among them (mishmeret-verifier's #2733, LOW 2)."""
+    night.sees, night.scripted, asked = {"a": None}, ["RED"], tmp_path / "asked"
+    hold = f"echo x >> '{asked}'"
+    assert night.go([("a", "sel")], hold=hold)["a"][0] == "GREEN" and night.of("a")[-1] == ["clone"]
+    assert len(asked.read_text().split()) == len(night.calls) + len(night.started), night.calls
+    asked.unlink()
+    night.calls.clear()
+    assert night.module.main([str(tmp_path), night.runs, night.scratch, "--baselines", "--hold", hold]) == 0
+    assert len(asked.read_text().split()) == len(night.calls) > 0
 
 
 def test_every_stored_row_finds_its_text_once():

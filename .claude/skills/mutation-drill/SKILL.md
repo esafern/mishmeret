@@ -14,7 +14,8 @@ row GREEN now is that finding.
 1. THE CPU, before anything: the operator's rule (`top`'s idle, never the load) - a whole run is hours at 3 workers.
 2. A FROZEN COPY of main's head that no one edits: `git clone -s ~/work/mishmeret <scratch>/frozen`. `<scratch>` is a
    folder that a reboot leaves, outside every repository: `~/Library/Caches/mishmeret-drill/<date>`. What a stopped run
-   goes on from is in it, and a copy inside a worktree would be, to git, that worktree.
+   goes on from is in it, and a copy inside a worktree would be, to git, that worktree. Nothing clears it, and a run
+   leaves some 1.3 GB there: delete it once the record is on main.
 3. THE BASELINES first: `<the config's python> -I <scratch>/frozen/.claude/skills/mutation-drill/drill.py
    <scratch>/frozen <runs> <scratch>/drill --baselines`. Every selection, the whole suite and the clone's tests must
    pass unmutated; a red one is fixed (or its tests named) before the run. The run in the same scratch has them, and

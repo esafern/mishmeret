@@ -20,9 +20,9 @@ Re-pointed and retired rows (condition 6) are FROZEN's .claude/skills/mutation-d
 {"old", "new"} or {"retired": why}}}. `--baselines` runs only the unmutated runs and says each (condition 2's check).
 
 THE SHORT WAY FIRST (notes/PLAN-DRILL-FASTER.md; the architect's 14-18): the test that caught a row last time, or those
-that caught a row of its file, each seen to pass alone unmutated; RED alone is taken from it, and all else goes the way
-above. A RUN MAY BE STOPPED (20-22): what is done is kept in SCRATCH/kept.jsonl as it comes, and the same command goes
-on from there. `--hold CMD`, a shell command, is asked before each pytest run: while it fails none begins.
+that caught a row of its selection, each seen to pass alone unmutated; RED alone is taken from it, and all else goes the
+way above. A RUN MAY BE STOPPED (20-22): what is done is kept in SCRATCH/kept.jsonl as it comes, and the same command
+goes on from there. `--hold CMD`, a shell command, is asked before each pytest run: while it fails none begins.
 
 Writes RUNS/<date>-<main's short sha>.md, written()'s document, and prints its report: the counts, each GREEN by file
 and row, then what changed since the newest earlier result in RUNS, read back by read(). Run it under
@@ -358,7 +358,8 @@ def whole_run(frozen, runs, scratch, workers, only, hold, once, place, sha):
         own[key] = learn(selection, before.get(key, {"result": ""}))
 
     def one(job):
-        key = ["row", job[0]["file"], job[0]["name"]]
+        # judged without the whole suite or the clone's tests, it is asked again once they pass (#2733, LOW 1)
+        key = ["row", job[0]["file"], job[0]["name"], wide_ok, clone_ok]
         r = once(key, lambda: judged(job, os.path.join(place, threading.current_thread().name)))
         learn(job[4], r)
         return r
