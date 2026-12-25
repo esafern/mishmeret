@@ -16,6 +16,8 @@ A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answe
     * **[08:49]** #2558 (mishmeret-builder, a copy): its half landed, 17f683a1. READ: its two rules against their notes,
       38's test. 35 is whole on main, so .night/architect-keep/memory-notes-2026-12-25 is deleted. 40's expectation
       corrected from the builder's trial 3 (PLAN-FENCE-HOMES.md; read, not run by me).
+    * **[09:23]** #2564 (mishmeret-operator, a copy): 36's line landed, 2e3336c6, read on main. 35, 36 and 38 are in.
+      Left, both the operator's: our pin's move (Board #195, the reviewer's) and the first look at a role started anew.
 
 A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
     * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but

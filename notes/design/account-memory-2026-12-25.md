@@ -87,7 +87,9 @@ the line lands. The builder takes 35-40.
   is board.py's real form. pi's billing line is in the operator's brief on main. The builder's two are to come.
 - NOT RUN, by its own word: a session with `--agent`; our whole settings file with the line in it; a resumed session.
 - LATER THE SAME MORNING (#2558): 35 is whole on main, the core's in 6e180c00, the builder's in 17f683a1, each read by
-  me against its note. 38's test is there too, on the shipped list and on our own `guard.tools`. 36's line is not yet.
+  me against its note. 38's test is there too, on the shipped list and on our own `guard.tools`. 36's line followed,
+  2e3336c6 (#2564). LEFT: the roles read the core's six once our pin moves (Board #195, open); and the first look, a
+  Claude Code role started anew with no mcp__memory__ tool, which the operator reads.
 - 40, WHAT I EXPECTED IS WRONG OUTSIDE A FENCE. The builder ran it (PLAN-FENCE-HOMES.md, trial 3): a session with a temp
   folder of its own got a SendMessage from one with another folder, and answered. The condition stands, since it says
   what a fence opens; whether SendMessage then fails is to be run inside one. And a line typed into a session at work,
