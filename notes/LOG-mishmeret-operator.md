@@ -97,6 +97,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   by nothing (#2734, NOTE 1).
 - #2744: ITS MENDS LANDED, 758 passed; pinned b28814fc3c7f302a8b1a0a9250ba195a997c7db9. Nothing under `mishmeret/`,
   Girsa not told. The skill now says to delete the scratch once the record is on main.
+- #2761: THE JOB SLOTS LANDED, 777 passed; pinned 119b11aac23854801c8d645e03c45dfbdba54600; Girsa told (#12501 there).
+  Asked of me, five: the review skill's line, e486a720 on operator-core-fence (rebased, e06d6ea1 is 50cbd55c), with the
+  verifier; WITH OUR PIN'S MOVE, in its commit: .claude/slots.py (.claude/check.py with "slots" for "check"), the
+  suite's line in notes/BRIEF-mishmeret-builder.md, guard-measure's step 5 ("through `slots.py run --take <the
+  processes at once>`"). The verifier's shared section not changed: it sends the role to the builder's brief and the
+  skill. After the move, asked of the reviewer, for ~/work/CLAUDE.md, "Machine load": "In a project that has
+  .claude/slots.py, a whole suite or another long job runs through it: `python3 .claude/slots.py run --take <busy
+  processes> --wait 600 -- <command>`."
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

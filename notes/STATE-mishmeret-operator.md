@@ -10,9 +10,10 @@ PUSHED through 2c986c64.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
-#199 OPEN, by its letter: A, land operator-core-fence (e06d6ea1, READY TO LAND #2690), pin its head; then one config
-commit, `mishmeret_commit` that head and mishmeret-builder in `fence.hand` and `fence.roles`, to the verifier; B, the
-same with no fence. Then me, the verifier last (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
+#199 OPEN, by its letter: A, land operator-core-fence (e486a720, with the verifier), pin its head; then one config
+commit, `mishmeret_commit` that head, mishmeret-builder in `fence.hand` and `fence.roles`, and the SLOTS' files and
+lines (the log, #2761; due before 01-15), to the verifier; B, the same with no fence. Then me, the verifier last
+(design/gate-in-a-fence-2026-12-25.md, 53, 54, 58). C: the slots' move asked by itself.
 #200 OPEN: the push. Sign-ins renewed: `expiring`.
 THE HAND RUNS (#178 A); after a pin's landing read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
@@ -51,8 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: job slots (#123 A; its plan revised first, #2744), action journal, rule reach 4; Claude's fence
-  (#177 A) at #199.
+- BUILDER'S ORDER: action journal, rule reach 4; Claude's fence (#177 A) at #199.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -67,7 +67,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings.
+4. At each landing: the pin at once; girsa-operator told.
    The drill's results: notes/reviews/mutation-drill/. Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
