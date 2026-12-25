@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V499.** 2026-12-25 - #2641, #2644, the builder: PLAN-FENCE-TRIAL.md at 9a0e1377, READY ONCE REVISED (typed #2648;
+  copies #2649, #2650). The verb of condition 50, not a printed path; it asks role_guard.session_refusal of its own
+  words, so role_guard.py does not change; the token's --settings first, the caller's refused; a role's home refused as
+  the trial's. The review: plan-fence-trial-2026-12-25.md. The revision is read at the build's check.
+
 - **V498.** 2026-12-25 - #2638, the architect: what a trial needs of the token's verb. A home of its own in the scratch, by
   the caller's CLAUDE_CONFIG_DIR, which the verb must let through; run inside a placeholder role's fence (nested.py,
   ptyin.py). NOT THE VERB'S: INSIDE A FENCE THE GATE IS RED WHATEVER THE BRANCH, 103 of 741 (gate_inside.py: test_fence.py

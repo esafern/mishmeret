@@ -20,8 +20,8 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    Our pin's last move is live, a role started on it (V489). To see: the architect's next start.
-   THE HOMES: landed, 056b3abd; at the first start, V496's TO SEE. Inside a fence the gate is red (V498): the order asked
-   of the architect. Of #181: #2427's NOTE 1, #2430's.
+   THE HOMES: 056b3abd; at the first start, V496's TO SEE. The gate in a fence (V498): the architect's.
+   THE TRIAL'S VERB: its build next (V499). Of #181: #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
