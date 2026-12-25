@@ -119,7 +119,7 @@ def said(cwd, *args):
 # THE TOOLS IT CALLS, one function each - the tests replace these, so what the script does with their answers is what
 # they test
 def lane_check(repo, role, doc_only=False, rng=None, because=None, plan=None, message=None, because_tests=None):
-    cmd =[sys.executable, os.path.join(repo, LANE_CHECK), role]
+    cmd = [sys.executable, os.path.join(repo, LANE_CHECK), role]
     cmd += ["--doc-only"] * doc_only + (["--range", rng] if rng else []) + (["--because", because] if because else [])
     cmd += ["--plan", plan] if plan else []
     # THE COMMIT'S MESSAGE, to the lane check's run alone (notes/PLAN-AUDIT-FIXES.md, item 2: a PUBLIC repository's scan

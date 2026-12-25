@@ -239,6 +239,12 @@
    "new": "return config.transcripts(config.root()) if True"
   }
  },
+ "notes/mutation-drill/mutations.json": {
+  "d23 the words left in the result's rows (#707)": {
+   "old": "json.dumps([r[\"result\"], r[\"name\"], r[\"line\"]]",
+   "new": "json.dumps([r[\"result\"], r[\"name\"], r.get(\"said\") or r[\"line\"]]"
+  }
+ },
  "notes/names-check/mutations.json": {
   "n1 no names before the hold": {
    "old": "            _names_before_hold(where, because_tests, copy)  # inside the try",

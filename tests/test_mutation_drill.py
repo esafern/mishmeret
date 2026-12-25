@@ -92,13 +92,14 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     subprocess.run(["git", "-C", frozen, *ID, "commit", "-q", "-m", "a head"], check=True)
     sha = subprocess.run(["git", "-C", frozen, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     runs = tmp_path / "runs"
-    put(str(runs), "2026-11-01-0000000.json", {"main": "0" * 40, "date": "2026-11-01", "python": "x", "pytest": "x",
-                                               "rows": [{"file": "notes/a/mutations.json", "name": "a7 k's step",
-                                                         "result": "RED"}]})
     drill = drill_module()
+    put(str(runs), "2026-11-01-0000000.md", drill.written(
+        {"main": "0" * 40, "date": "2026-11-01", "python": "x", "pytest": "x", "rows": [
+            {"file": "notes/a/mutations.json", "name": "a7 k's step", "result": "RED", "line": "t"}]}, None))
     monkeypatch.setattr(drill, "CLONE", ["tests/test_git.py"])
     monkeypatch.setattr(drill, "LIMIT", 10)                          # a11's loop: TIMEOUT, never GREEN (#665 (b))
     record, last, out = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), workers=2)
+    assert capsys.readouterr().out == f"to be compared with {runs / '2026-11-01-0000000.md'}\n"      # #2709 NOTE 2
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert {n: g[0] for n, g in got.items()} == {
         "a1 f's step": "RED", "a2 g's factor": "RED", "a3 gone": "APART", "a4 apart": "APART", "a5 moved": "RED",
@@ -126,8 +127,21 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     assert got["c1 h's one"][1].startswith("its selection fails unmutated (exit 1)"), got["c1 h's one"]
     assert got["a6 retired"][1] == "retired: another row takes it out"
     assert record["main"] == sha and record["python"] == sys.version.split()[0] and "pytest" in record["pytest"]
-    assert os.path.basename(out) == f"{record['date']}-{sha[:7]}.json" and json.load(open(out))["rows"] == record["rows"]
+    assert os.path.basename(out) == f"{record['date']}-{sha[:7]}.md" and drill.read(out) == record
     said = drill.report(record, last)
+    assert all("    " + ln in open(out, encoding="utf-8").read().split("\n") for ln in said.split("\n")), said
+    # the step that was never run (notes/PLAN-DRILL-RECORD.md): a notes landing's own lane check on the staged record
+    rel = "notes/reviews/mutation-drill/" + os.path.basename(out)
+    os.makedirs(os.path.dirname(os.path.join(frozen, rel)))
+    shutil.copy(out, os.path.join(frozen, rel))
+    for f in ("size_report.py", "config.py"):       # what the lane check loads from the committing tree
+        shutil.copy(os.path.join(PKG, f), os.path.join(frozen, "mishmeret", f))
+    subprocess.run(["git", "-C", frozen, "add", rel], check=True)
+    lane = subprocess.run([sys.executable, os.path.join(ROOT, ".claude", "lane_check.py"), "mishmeret-verifier",
+                           "--doc-only"], cwd=frozen, capture_output=True, text=True,
+                          env=dict(os.environ, MISHMERET_CONFIG=os.path.join(ROOT, ".claude", "mishmeret.json")))
+    assert lane.returncode == 0 and "1 path staged" in lane.stdout, lane.stdout + lane.stderr
+    subprocess.run(["git", "-C", frozen, "rm", "-q", "-f", rel], check=True)
     assert "rows 14: RED 6, GREEN 1, apart 5, EXIT 0, faults 1, timeouts 1" in said, said
     assert "GREEN    notes/a/mutations.json | a7 k's step" in said, said
     assert "seen only by the whole suite or a clone (2)" in said, said
@@ -155,6 +169,33 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     time.sleep(4)
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert got["(the script)"] == ("TIMEOUT", "past 1 s") and not late.exists(), got
+
+
+def test_the_record_is_a_document_that_reads_back_as_it_was(tmp_path):
+    """notes/PLAN-DRILL-RECORD.md: every row written and read back is the same row, whatever its name holds."""
+    drill = drill_module()
+    names = ["a1 x | y", "a2 `a` && b", "a3 a \"quote\" and a \\", "a4 two\nlines" + drill.ROWS + "### b",
+             "a5 – é", "a6 \u2028 and \u0085"]
+    rows = [{"file": "notes/a/mutations.json", "name": n, "result": "RED", "line": "t.py::t[a | b]"} for n in names]
+    rows += [{"file": "notes/b/mutations.sh", "name": "s1", "result": "GREEN", "line": ""},
+             {"file": "notes/b/mutations.sh", "name": "s2", "result": "RED", "line": "only", "wide": True}]
+    rows[3]["result"] = "GREEN"          # so the report, before the rows, holds that name too
+    record = {"main": "1" * 40, "date": "2026-11-01", "python": "3", "pytest": "pytest 9", "rows": rows}
+    put(str(tmp_path), "r.md", drill.written(record, None))
+    assert drill.read(tmp_path / "r.md") == record
+    # a letter stays a letter: the lane check looks for names in this public file, and passes over an escape (#2709)
+    assert "\"a5 – é\"" in (tmp_path / "r.md").read_text(encoding="utf-8")
+    # a run made in parts, each a record of its own, joined by the same pair (#2709 LOW 1)
+    parts = []
+    for n, some in enumerate((rows[:2], rows[2:7], rows[7:])):
+        put(str(tmp_path), f"part{n}.md", drill.written(dict(record, rows=some), None))
+        parts += drill.read(tmp_path / f"part{n}.md")["rows"]
+    put(str(tmp_path), "joined.md", drill.written(dict(record, rows=parts), None))
+    assert drill.read(tmp_path / "joined.md") == record
+    # a run's own order, a file's rows apart, and the two fields that the record leaves out
+    mixed = [dict(r, target="x", selection=["y"]) for r in (rows[-1], *rows[:-1])]
+    put(str(tmp_path), "r.md", drill.written(dict(record, rows=mixed), None))
+    assert drill.read(tmp_path / "r.md")["rows"] == [*rows[:-2], rows[-1], rows[-2]]
 
 
 def test_every_stored_row_finds_its_text_once():

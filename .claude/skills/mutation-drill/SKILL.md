@@ -16,10 +16,12 @@ row GREEN now is that finding.
 3. THE BASELINES first: `<the config's python> -I <scratch>/frozen/.claude/skills/mutation-drill/drill.py
    <scratch>/frozen <runs> <scratch>/drill --baselines`. Every selection, the whole suite and the clone's tests must
    pass unmutated; a red one is fixed (or its tests named) before the run.
-4. THE RUN: the same without `--baselines` (`--workers N` sized to the free cores; `--only FILE ...` for a part). Its
-   output to a file, its status read. It writes `<runs>/<date>-<main's short sha>.json` and compares it with the
-   newest earlier one there, so `<runs>` is a kept folder, the verifier's `.night/verifier-keep/`. What is committed is
-   the review, notes/reviews/mutation-drill-<date>.md: the counts, and each row that is not RED (#2391).
+4. THE RUN: the same without `--baselines` (`--workers N` sized to the free cores). Its output to a file, its status
+   read. `<runs>` is `notes/reviews/mutation-drill/` in the verifier's worktree: the run writes its record there,
+   `<date>-<main's short sha>.md`, every row in it, and compares it with the newest earlier one there. Commit the
+   record (a notes landing takes it) and the review, notes/reviews/mutation-drill-<date>.md: the counts, and each row
+   that is not RED. A PART (`--only FILE ...`) takes a `<runs>` of its own in the scratch: its record there would be
+   what the next whole run is compared with.
 5. READ EACH LINE: a GREEN is a finding - its test no longer sees its rule (once fixed, a row of
    notes/reviews/ESCAPES.md, the verifier's). A row "seen only by the whole suite or a clone" has its selection
    widened in manifest.json before the next run. A row not found once is re-pointed or retired in overrides.json

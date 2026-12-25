@@ -16,5 +16,7 @@
  ["w15 the hand takes any words for the tests", "        for words in filter(None, (because, because_tests)):", "        for words in filter(None, (because,)):", "mishmeret/hand.py", "answer_on_the_page"],
  ["w16 the hand asks the commits on a word for a path alone", "because_tests) if given else []", "because_tests) if because else []", "mishmeret/hand.py", "answer_on_the_page"],
  ["w17 the option not read at a landing", "                 because_tests=args.because_tests)", "                 because_tests=None)", null, "each_option"],
- ["w18 the option not read at a commit", "args.because,\n                   args.because_tests)", "args.because)", null, "each_option"]
+ ["w18 the option not read at a commit", "args.because,\n                   args.because_tests)", "args.because)", null, "each_option"],
+ ["w19 a commit's lane check not given the tests' word (#2702 m1)", "message=fh.name,\n                                because_tests=because_tests)", "message=fh.name)", null, "hands_the_lane_check_its_message"],
+ ["w20 the verifier's own code on a word for the tests (#2702 m3)", "            _verified(lander, role, tip, sha, because)", "            _verified(lander, role, tip, sha, because or because_tests)", "mishmeret/hand.py", "answer_on_the_page"]
 ]

@@ -26,5 +26,15 @@
  ["d26 the script alone killed, its runs left (#697 LOW 1)", "            os.killpg(p.pid, signal.SIGKILL)", "            p.kill()"],
  ["d27 the script not its own group (#697 LOW 1)", "stderr=subprocess.PIPE, text=True, start_new_session=True)", "stderr=subprocess.PIPE, text=True)"],
  ["d28 a script row's words kept as its line (#767 LOW 1)", "line=said or \"\",", "line=said or rest.strip(),"],
- ["d29 the report's first case named, failing or not (#767 LOW 2)", "        if case.find(\"failure\") is not None or case.find(\"error\") is not None:", "        if True:"]
+ ["d29 the report's first case named, failing or not (#767 LOW 2)", "        if case.find(\"failure\") is not None or case.find(\"error\") is not None:", "        if True:"],
+ ["d30 the record a .json again (notes/PLAN-DRILL-RECORD.md)", "{sha[:7] or 'nohead'}.md\")", "{sha[:7] or 'nohead'}.json\")"],
+ ["d31 a row's text not escaped", "*(\"    \" + json.dumps([r[\"result\"], r[\"name\"], r[\"line\"]] + [\"wide\"] * bool(\n            r.get(\"wide\")), ensure_ascii=False) for r in rows)", "*('    [\"%s\", \"%s\", \"%s\"%s]' % (r[\"result\"], r[\"name\"], r[\"line\"], ', \"wide\"' * bool(r.get(\"wide\"))) for r in rows)"],
+ ["d32 the report's lines not indented", "*(\"    \" + ln for ln in report(record, last).split(\"\\n\")), ROWS]", "*report(record, last).split(\"\\n\"), ROWS]"],
+ ["d33 a row's `wide` not kept", " + [\"wide\"] * bool(\n            r.get(\"wide\"))", ""],
+ ["d34 the rows not under their files", "itertools.groupby(sorted(record[\"rows\"], key=lambda r: r[\"file\"]), lambda", "itertools.groupby(record[\"rows\"], lambda"],
+ ["d35 the report not in the record", "           *(\"    \" + ln for ln in report(record, last).split(\"\\n\")), ROWS]", "           ROWS]"],
+ ["d36 the last record not read", "    last = read(earlier[-1]) if earlier else None", "    last = None"],
+ ["d37 a letter written as an escape (#2709 NOTE 1)", ", ensure_ascii=False)", ")"],
+ ["d38 a row cut at U+2028 (#2709 NOTE 1)", "    for ln in body.split(\"\\n\"):", "    for ln in body.splitlines():"],
+ ["d39 what it will be compared with not said (#2709 NOTE 2)", "    print(\"to be compared with\", earlier[-1] if earlier else f\"nothing: no record in {runs}\", flush=True)", "    pass"]
 ]

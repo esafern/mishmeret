@@ -424,6 +424,8 @@ def test_the_reviewers_word_is_an_answer_on_the_page(repo):
     bare = repo.commit("lib/test_b.py", "x = 1\n")
     repo.verdict(bare)
     assert f"without the words 'Board #1 A': {bare[:8]}" in repo.land(because_tests="Board #1 A")["no"]
+    # nor does it stand for the reviewer's answer to the verifier's own code (mishmeret-verifier's #2702, m3)
+    assert "names the reviewer's answer" in repo.land(door=V, plan=None, because_tests="Board #1 A")["no"]
 
 
 def test_the_verifiers_own_code_takes_the_reviewers_answer(repo):

@@ -2440,7 +2440,7 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     def lane(rc):
         def check(repo, role, **kw):
             with open(kw["message"], encoding="utf-8") as fh:
-                handed.append((kw["message"], fh.read()))
+                handed.append((kw["message"], fh.read(), kw["because_tests"]))
             return rc, "placeholder"
         return check
     monkeypatch.setattr(land, "lane_check", lane(1))
@@ -2449,6 +2449,7 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
                     because_tests="others", cwd=str(tree))
     assert handed[-1][1].splitlines()[-3:] == ["The reviewer's words: placeholder words", "",
                                                "The reviewer's words on the tests: others"], handed
+    assert handed[-1][2] == "others", handed          # and the check itself has them (mishmeret-verifier's #2702, m1)
     assert "Placeholder change" in handed[-1][1]
     monkeypatch.setattr(land, "lane_check", lane(0))
     (tree / "test_red.py").write_text("def test_red():\n    assert False\n", encoding="utf-8")      # untracked, unstaged
@@ -2467,7 +2468,7 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="test_green.py", cwd=str(tree))
     (tree / "placeholder.py").write_text("def kept():\n    return 4\n", encoding="utf-8")
     land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
-    assert len(handed) == 8 and not any(os.path.exists(path) for path, _ in handed), "the message file, on every exit"
+    assert len(handed) == 8 and not any(os.path.exists(h[0]) for h in handed), "the message file, on every exit"
     body = git(tree, "log", "-1", "--format=%B")
     assert body.startswith("Placeholder change") and "No test was run (--tests none)." in body
     assert git(tree, "diff", "--cached", "--name-only") == ""

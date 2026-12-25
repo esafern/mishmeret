@@ -2,7 +2,8 @@
 
 mishmeret-builder, 2026-12-25. The design is mishmeret-architect's, notes/design/drill-record-2026-12-24.md, conditions
 9-13; it amends notes/PLAN-MUTATION-DRILL.md's condition 5 and its result's file. On Board #80 A. Due before
-2027-01-15, the next whole run. Conditions 14-18 (the tests that caught a row before, run first) are a later piece.
+2027-01-15, the next whole run. Revised after mishmeret-verifier's READY ONCE REVISED (#2709). Conditions
+14-18 (the tests that caught a row before, run first) are a later piece.
 
 ## The case
 
@@ -20,6 +21,13 @@ mishmeret-builder, 2026-12-25. The design is mishmeret-architect's, notes/design
   line end alike. The lines are indented, so Markdown renders nothing in them and none is read as a heading.
 - `read()`, beside it, reads the newest earlier record back for the comparison (10). It is read BEFORE the run: one that
   cannot be read fails in the first second, not after the night.
+- `read()` takes ONE FILE, and the newest is found apart from it; `written()` takes any record. A whole run is made in
+  parts (the first was 136, each a drill() of its own), and the same pair joins them: each part read, their rows
+  written as one record. So no second reader of the format is needed (mishmeret-verifier's LOW 1, #2709). The script
+  that joined the first run is in the verifier's kept folder; its place beside drill.py is the next piece's question.
+- At its start the run says which record it will be compared with, or that RUNS has none (#2709, NOTE 2).
+- Letters are kept as letters, since the lane check's search for a name passes over an escape, and the file is cut at
+  "\n" alone, since JSON leaves U+2028 and U+0085 as they are (#2709, NOTE 1).
 - A row's target and selection are not kept (11): planned() on a clone at the record's sha gives them.
 - The date is the day the run began, as the sha is the head it began on; it was the day it ended.
 - The skill's step 4 goes back to the committed folder, in this commit. A part (`--only`) takes a folder of its own: in
@@ -38,6 +46,9 @@ kept `.json`. No option is added for it, since it is done once; the handoff give
   no roster, so no name was checked there; the verifier's own landing checks them.
 - The reader first took the LAST heading of the rows. Its row was GREEN: the report's lines are indented, so there is
   one heading. The rule went, and the row now takes the indent out.
+- The drill's 35 rows: 34 RED, d23 GREEN. drill() took a failure's own words out of the rows before it wrote them; the
+  writer now names the fields that it keeps, so they reach no record either way. That line went, and overrides.json
+  aims d23 at the writer, where a row's words written for its line is RED.
 
 ## With it: two tests that land.py's word for the tests lacked (#2702, LOW 1)
 
@@ -48,13 +59,14 @@ notes/land-words/mutations.json). And its NIT, a space in land.py.
 ## Tests
 
 - Every row written and read back is the same row, on names that hold a `|`, a `&&`, backticks, quotes, a backslash, and
-  a line end followed by the rows' own heading (10).
+  a line end followed by the rows' own heading, an accented letter, U+2028 and U+0085 (10); and a record in three parts,
+  read and written as one, is the whole record.
 - The drill's run on the placeholder tree: the record read back is what drill() returns, the report is in it, the last
   record is compared, and the lane check passes on it staged, run with `--doc-only` as a program (13).
-- Rows d30-d36 of notes/mutation-drill/mutations.json.
+- Rows d30-d39 of notes/mutation-drill/mutations.json.
 
 ## Files
 
-.claude/skills/mutation-drill/drill.py, SKILL.md (Board #80 A); tests/test_mutation_drill.py, tests/test_guard.py,
-tests/test_hand.py; mishmeret/land.py; notes/mutation-drill/mutations.json, notes/land-words/mutations.json;
-notes/PLAN-MUTATION-DRILL.md, a line that points here.
+.claude/skills/mutation-drill/drill.py, SKILL.md, overrides.json (Board #80 A); tests/test_mutation_drill.py,
+tests/test_guard.py, tests/test_hand.py; mishmeret/land.py; notes/mutation-drill/mutations.json,
+notes/land-words/mutations.json; notes/PLAN-MUTATION-DRILL.md, a line that points here.

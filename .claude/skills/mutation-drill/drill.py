@@ -14,16 +14,18 @@ selection fails unmutated (which fails the run). A row green under its selection
 CLONE's tests on a clone, before it counts GREEN; one either sees is RED, listed so its selection is widened in the
 manifest before the next run (the architect's A, #665). Every pytest run has LIMIT, a script entry SCRIPT_LIMIT whole;
 past it, TIMEOUT. A script entry runs as it is, with FROZEN as its TREE. A row's `line` in the result is the failing
-test's node id, never a failure's free text, which goes to SCRATCH/said.txt (#705, #707: the result is committed). Re-pointed and retired rows (condition 6) are FROZEN's
-.claude/skills/mutation-drill/overrides.json: {file: {row name: {"old", "new"} or {"retired": why}}}. `--baselines` runs only
-the unmutated runs and says each (condition 2's check).
+test's node id, never a failure's free text, which goes to SCRATCH/said.txt (#705, #707: the result is committed).
+Re-pointed and retired rows (condition 6) are FROZEN's .claude/skills/mutation-drill/overrides.json: {file: {row name:
+{"old", "new"} or {"retired": why}}}. `--baselines` runs only the unmutated runs and says each (condition 2's check).
 
-Writes RUNS/<date>-<main's short sha>.json and prints the counts, each GREEN by file and row, then what changed since
-the newest earlier result in RUNS. Run it under a Python with pytest (the config's), after the CPU check."""
+Writes RUNS/<date>-<main's short sha>.md, written()'s document, and prints its report: the counts, each GREEN by file
+and row, then what changed since the newest earlier result in RUNS, read back by read(). Run it
+under a Python with pytest (the config's), after the CPU check."""
 import argparse
 import concurrent.futures
 import datetime
 import glob
+import itertools
 import json
 import os
 import re
@@ -220,6 +222,13 @@ def baselines(run, jobs, scratch, workers, frozen):
 
 
 def drill(frozen, runs, scratch, workers=3, only=None):
+    sha = subprocess.run(["git", "-C", frozen, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    date = datetime.date.today().isoformat()
+    os.makedirs(runs, exist_ok=True)
+    out = os.path.join(runs, f"{date}-{sha[:7] or 'nohead'}.md")
+    earlier = [p for p in sorted(glob.glob(os.path.join(runs, "*.md"))) if p != out]
+    last = read(earlier[-1]) if earlier else None       # before the run: one it cannot read costs no night
+    print("to be compared with", earlier[-1] if earlier else f"nothing: no record in {runs}", flush=True)
     run, results, jobs, scripts = planned(frozen, only)
     for e in scripts:
         results += run_script(frozen, e, os.path.join(scratch, "script-" + e["file"].replace("/", "_")))
@@ -262,21 +271,47 @@ def drill(frozen, runs, scratch, workers=3, only=None):
                             "said": baseline[key][2]})
     with open(os.path.join(scratch, "said.txt"), "w", encoding="utf-8") as fh:     # read here, never committed
         for r in results:
-            said = r.pop("said", "")
-            if said:
-                fh.write(f"{r['file']} | {r['name']} | {said}\n")
-    sha = subprocess.run(["git", "-C", frozen, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    pytest = subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True, text=True)
-    record = {"main": sha, "date": datetime.date.today().isoformat(), "python": sys.version.split()[0],
+            if r.get("said"):
+                fh.write(f"{r['file']} | {r['name']} | {r['said']}\n")
+    pytest =subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True, text=True)
+    record = {"main": sha, "date": date, "python": sys.version.split()[0],
               "pytest": (pytest.stdout or pytest.stderr).strip(), "rows": results}
-    os.makedirs(runs, exist_ok=True)
-    earlier = sorted(glob.glob(os.path.join(runs, "*.json")))
-    out = os.path.join(runs, f"{record['date']}-{sha[:7] or 'nohead'}.json")
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump(record, fh, indent=1)
-        fh.write("\n")
-    last = next((json.load(open(p, encoding="utf-8")) for p in reversed(earlier) if p != out), None)
-    return record, last, out
+        fh.write(written(record, last))
+    return read(out), last, out
+
+
+ROWS = "\n## Every row\n"
+
+
+def written(record, last):
+    """The record as a document, since a notes landing takes a `.md` alone (notes/PLAN-DRILL-RECORD.md): its head,
+    report()'s words, then each row under its file's heading, a JSON list on one line - result, name, line, and "wide"
+    where it is. Each line of the last two is indented: Markdown renders nothing in it, and none is a heading."""
+    out = [f"# The mutation drill of {record['date']}, on main {record['main'][:9]}", "",
+           *(f"- {k}: {record[k]}" for k in ("main", "date", "python", "pytest")), "", "## The report", "",
+           *("    " + ln for ln in report(record, last).split("\n")), ROWS]
+    for name, rows in itertools.groupby(sorted(record["rows"], key=lambda r: r["file"]), lambda r: r["file"]):
+        out += [f"### {name}", "", *("    " + json.dumps([r["result"], r["name"], r["line"]] + ["wide"] * bool(
+            r.get("wide")), ensure_ascii=False) for r in rows), ""]
+    return "\n".join(out)
+
+
+def read(path):
+    """written()'s record in the one file PATH, read back: its rows by file, a row's target and selection not among
+    them - planned() on a clone at the record's main gives those. A run made in parts is joined by this pair: each
+    part read, their rows written as one record (mishmeret-verifier's #2709)."""
+    with open(path, encoding="utf-8") as fh:
+        head, _, body = fh.read().partition(ROWS)
+    record, name = dict(re.findall(r"^- (\w+): (.*)$", head, re.M), rows=[]), None
+    for ln in body.split("\n"):         # not splitlines(): JSON leaves U+2028 and U+0085 in a row as they are
+        if ln.startswith("### "):
+            name = ln[4:]
+        elif ln.strip():
+            result, row, line, *wide = json.loads(ln)
+            record["rows"].append(dict({"file": name, "name": row, "result": result, "line": line},
+                                       **({"wide": True} if wide else {})))
+    return record
 
 
 def report(record, last):

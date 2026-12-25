@@ -27,6 +27,7 @@ FILE) nor the tests its piece ran it with: each piece gave them on the command l
    result. The run compares itself with the newest earlier result and prints: rows run, RED, GREEN (file and row),
    not found (apart), EXIT, faults; then what changed since the last run (newly GREEN, newly not found, rows added
    or gone).
+   (Since notes/PLAN-DRILL-RECORD.md: a `.md`, all of it in one document, with no row's target and selection.)
 4. THE REPORT to mishmeret-architect and mishmeret-operator, those counts copied from the output. A GREEN is a
    finding; once fixed, a row of notes/reviews/ESCAPES.md (the verifier's record, condition 1).
 
