@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V487.** 2026-12-25 - Claude Code's memory (Board #194 A), three checks in one review, memory-off-2026-12-25.md, each
+  READY TO LAND: the core's six rules at 03c50bf9 (#2537; typed #2544; a NOTE, a NIT), the switch at a776baf6 (#2540;
+  typed #2545; no finding), the builder's test and brief at d5d2fe88 (#2543; typed #2546, the operator's copy #2547; a
+  LOW: `--range main..BRANCH` reads others' landings backwards, three dots do not). Suites: 683 on the first, 684 on the
+  third. For a next trial of what a session is given: a worktree and not a clone, none of our session's variables, and an
+  agent with no prompt of its own, else the instructions show on neither side; mem/p8_pane.sh does all three. My misses,
+  on the Board: a scratch probe changed through a heredoc (the core's RECORDS), and R8, a suite's total typed into a
+  draft before the run ended, as in V482. One call of memory_list at the start, before the state was read: refused.
+  Owed: the three landings matched, and the first role started after the switch, the operator's look. Probes: mem/.
+
 - **V486.** 2026-12-25 - the finish (/finish-and-exit), typed by the watch on c61cc90d after 120 idle minutes. The
   session's checks: V470 to V485, each with its review; the inbox empty; no program of mine left. `board.py due` run at
   06:49, when it reads the waits: rc 0 on the new pin. Owed, seen only from a later session: the architect's next start
