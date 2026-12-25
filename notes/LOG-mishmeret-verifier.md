@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V486.** 2026-12-25 - the finish (/finish-and-exit), typed by the watch on c61cc90d after 120 idle minutes. The
+  session's checks: V470 to V485, each with its review; the inbox empty; no program of mine left. `board.py due` run at
+  06:49, when it reads the waits: rc 0 on the new pin. Owed, seen only from a later session: the architect's next start
+  in the fence and a compaction in it; a night run's close. Waiting on the reviewer: Board #194. Deleted: the scratch
+  copies of eight checks (r2, b181, f29, ms, g182, rr, fr, kf), 6 GB; the rest of the scratchpad is disposable. Kept
+  beside the probes: sm/f30b.py, pin14/old_pins2.py.
+
 - **V485.** 2026-12-25 - #2534, the builder: M97's last word (V458), closed. The 03:35 cleaner left the old file
   read of late and took the one not read. The builder's reading; in land-dates-2026-12-24.md, with my short look.
 
