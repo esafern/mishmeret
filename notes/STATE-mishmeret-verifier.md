@@ -19,9 +19,9 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
-   NEXT: our pin's move past c61cc90d (#192 A), on a REQUEST: fa/ (the trial project), pin15/. The second step takes
-   #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
-MEMORY TOOLS (mcp__memory__*): the guard refuses them until they are placed (#2514); the old files are out of use.
+   Our pin's move to c61cc90d (V484, #192 A): READY TO LAND (#2529). Owed: its landing by patch-id, the architect's
+   first landing after it, live. The second step takes #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
+MEMORY TOOLS (mcp__memory__*): refused by the guard; none called before the answer to Board #194.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
@@ -52,7 +52,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/, kf/, ms/, pin14/, pin15/,
-  fr/, fa/, rr/, sm/.
+  fr/, fa/, rr/, sm/, pin16/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
 ## How to resume

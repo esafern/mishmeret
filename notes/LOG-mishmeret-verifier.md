@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V484.** 2026-12-25 - #2521, the operator: our own pin 3b3092b7 -> c61cc90d at c14403fc (Board #192 A), READY TO LAND
+  (typed #2529), no finding. own-pin-c61cc90d-2026-12-25.md. New in it: the pin moved under a session that is in the
+  fence already, its commands typed as pi's own `!command` (which carries no role variable, so land.py was tried by a
+  door as this role); both pins' Board servers at once on our real record, the same field by field. 683 passed. Owed:
+  its landing by patch-id, the architect's first landing after it seen live. Probes: pin16/. CLAUDE CODE'S MEMORY moved
+  to the reviewer's account at 01:46: the guard refuses its tools, the choice is the reviewer's (Board #194).
+
 - **V483.** 2026-12-25 - #2503, four small repairs for the fence, at 6a64d66f (for our pin's move, Board #192 A): READY
   TO LAND (typed #2504, the operator's copy after it), no finding. fence-readers-2026-12-24.md, its third part. It takes
   V481's and V482's LOWs. A first fenced start where pi never ran, tried: the watch sees the role. 683 passed, 33
