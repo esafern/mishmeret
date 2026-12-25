@@ -73,6 +73,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   that our pin's move and a first fenced role came next. Wrong: the design puts the verifier next, and the verb by which
   a role's trial gets the token is due before it (39, changed). So #2630 to the builder, and one pin move after that.
   #197, the builder's: 33 test names passed at that landing on a word given for something else.
+- #2636: the verb is the builder's next. #2647: the verifier asks to be fenced last, not next: a fence cannot run inside
+  a fence, so 103 of the suite's 741 tests are red there whatever the branch (run). The architect weighs it, then the
+  reviewer. No role goes in the fence before that answer.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

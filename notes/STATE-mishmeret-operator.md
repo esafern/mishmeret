@@ -12,7 +12,7 @@ Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer re
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's copy: its fix is on GitHub (#2603), the setup's lines given; the reviewer tries one.
 #196 A: the token made. The homes: 056b3abd. NEXT (#2630): the builder's verb for a trial's token; then ask our
-pin's move, URGENT's words in the core, the verifier fenced. Sign-ins renewed: `expiring`.
+pin's move, URGENT's words in the core, who is fenced next (#2647). Sign-ins: `expiring`.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
