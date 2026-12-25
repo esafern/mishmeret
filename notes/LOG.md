@@ -444,7 +444,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * TWO TRIALS SHOWED NOTHING, and the side without the setting said so: a clone has no account memory, nor has a
       session begun with another's CLAUDE_* variables set. The third, in worktrees with those unset, told them apart.
     * READ FROM THE SESSION'S OWN RECORD of its prompt, not from what the model says of it.
-- M108 (the fence's Claude half, step 2: the homes), begun 2026-12-25: PLAN-FENCE-HOMES.md, its trials run.
+- M108 (the fence's Claude half, step 2: the homes), 2026-12-25, LANDED 9303ca47..056b3abd: PLAN-FENCE-HOMES.md; NOT YET
+  #2623, READY TO LAND #2628.
+    * THE LANDING PASSED 33 TEST NAMES ON A WORD NOT GIVEN FOR THEM: `--because "Board #80 A"`, the drill's folder,
+      waives land.py's look for tests gone too. None is gone: 32 have the runner's name before their own, one is split
+      in two. Seen after the landing, in its output; asked, #197. A range's lane check does not show the names: read
+      land.py's own first look, or land with no --because first, and see what it refuses.
     * THE STATUS SAID "SIGNED IN", which a spent login could say too: the day-old login was shown by a request from
       each home, and its renewal by the daemon's own log.
     * A KEYCHAIN'S FILE IS WRITTEN BY THE PROGRAM THAT ASKS, so a fence stops it. Nobody had asked; the trial of a

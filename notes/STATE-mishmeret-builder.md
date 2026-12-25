@@ -33,8 +33,7 @@
 - mutate.py shipped (#176 A; M105), LANDED ..3b3092b7, told #2464.
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d, told #2512.
 - The memory's test (#194 A; M109), LANDED ..17f683a1, told #2556.
-- NOW: step 2, the homes (M108), `builder-fence-homes`, built; #196 A, the token's trial passed; #2623's
-  round done. Left: its check, landing.
+- Step 2, the homes (M108), LANDED ..056b3abd. Asked: #197, its 33 test names passed on #80 A; land.py's --because.
 - Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
