@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V489.** 2026-12-25 - Started by hand (a3ed67bb, 10:48:56), the inbox empty. Two waits closed by this start, the
+  first of a Claude Code role since either landing: no memory tool, listed or deferred, and no memory instructions (V487,
+  2e3336c6); the core of 6e180c00 read through the links (V488). Told the operator, whose look it was (#2573). Not seen
+  yet: a compaction on the new pin; the architect's next start in the fence.
+
 - **V488.** 2026-12-25 - #2567, the operator: our own pin c61cc90d -> 6e180c00 at 39277239 (Board #195, "yes" in the
   operator's pane), READY TO LAND (typed #2568), no finding. own-pin-6e180c00-2026-12-25.md. It brings the core's text
   alone; the case run: a role handed 0 of the six rules at the old pin, 6 of 6 at the new. 684 passed. My kept script
