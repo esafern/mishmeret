@@ -33,10 +33,10 @@
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
 - LANDED: the memory's test (M109); the homes (M108), a fenced role's trial (M110); the gate in a fence (M111);
   land.py's two words (M112); the drill's record (M113) ..b1fef74f.
-- The drill faster (M114), LANDED ..02e6311e; its mends (M115), READY #2740, on main with this line. Open:
+- The drill faster (M114), LANDED ..02e6311e; its mends (M115), LANDED ..86f55f23. Open:
   #2733's NOTE 2, the drill's scratch when the verifier has a fence. NOW: job slots.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
-- Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
+- Job slots (#520, #68 A): PLAN-JOB-SLOTS.md, `builder-slots` (not `builder-job-slots`). Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
 
 ## Next, in order (#1016, the reviewer)
