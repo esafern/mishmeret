@@ -234,12 +234,14 @@ def test_doors_and_direct_writes_at_once_lose_no_row_and_repeat_no_number(hand):
     assert sorted(r["msg"] for r in hand.rows()) == list(range(1, 76))
 
 
-LANES = '''"""A stand-in lane check: ex-builder's lane is lib/ and notes/; a plan's first section is the case."""
-import subprocess, sys
+LANES = '''"""A stand-in lane check: ex-builder's lane is lib/ and notes/; a plan's first section is the case; a file under
+lib/ named for a test takes the reviewer's words for the tests."""
+import os, subprocess, sys
 a = sys.argv[1:]
 of = lambda flag: a[a.index(flag) + 1] if flag in a else None
 names = subprocess.run(["git", "diff", "--name-only", of("--range")], capture_output=True, text=True).stdout.split()
 bad = [n for n in names if not n.startswith(("lib/", "notes/")) and not of("--because")]
+bad += [n for n in names if n.startswith("lib/test") and not os.environ.get("MISHMERET_BECAUSE_TESTS")]
 bad += [n for n in names if "--doc-only" in a and not n.endswith(".md")]
 bad += [] if not of("--plan") or "## The case" in open(of("--plan")).read() else ["the plan"]
 print("LANES", bad)
@@ -412,6 +414,16 @@ def test_the_reviewers_word_is_an_answer_on_the_page(repo):
     assert "no READY TO LAND" in no["no verdict"]["no"] and "tools/other.py" in no["outside the lane"]["no"]
     assert f"without the words 'Board #1 A': {bare[:8]}" in no["a commit without them"]["no"]
     assert "row" in repo.land(because="Board #1 A") and repo.main() == head
+    # a word for the tests is asked the same, and is a word of its own (Board #197 A)
+    tested = repo.commit("lib/test_a.py", "x = 1\n", "placeholder\n\nThe reviewer's words on the tests: Board #1 A")
+    repo.verdict(tested)
+    for given, says in (({}, "lib/test_a.py"), ({"because": "Board #1 A"}, f"words 'Board #1 A': {tested[:8]}"),
+                        ({"because_tests": "Board #1 B"}, "'Board #1 B' names no answer")):
+        assert says in repo.land(**given)["no"], given
+    assert "row" in repo.land(because_tests="Board #1 A") and repo.main() == tested
+    bare = repo.commit("lib/test_b.py", "x = 1\n")
+    repo.verdict(bare)
+    assert f"without the words 'Board #1 A': {bare[:8]}" in repo.land(because_tests="Board #1 A")["no"]
 
 
 def test_the_verifiers_own_code_takes_the_reviewers_answer(repo):
@@ -858,7 +870,8 @@ def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monk
     where = type("Where", (), {"main_tree": str(tmp_path), "main_branch": "main"})
 
     def hand(door, what, given, reply):
-        asked.append((door, what, given["sha"], given["plan"], given["because"], given["kind"]))
+        asked.append((door, what, given["sha"], given["plan"], given["because"], given["kind"],
+                      *([given["because_tests"]] if "because_tests" in given else [])))
         if at.get("no"):
             raise ValueError(at["no"])
         return {"landed": ["old", sha_of(given)]}
@@ -866,6 +879,8 @@ def test_land_py_asks_the_hand_and_reads_main_when_no_reply_comes(tmp_path, monk
     monkeypatch.setattr(board, "_ask_hand", hand)
     land._merge_by_the_hand(where, "code", "work", "new", "notes/PLAN.md", "Board #1 A")
     assert asked == [("/placeholder.sock", "land", "new", "notes/PLAN.md", "Board #1 A", "code")]
+    land._merge_by_the_hand(where, "code", "work", "new", None, None, "Board #2 A")
+    assert asked[1][-3:] == (None, "code", "Board #2 A"), "sent only where it is given"
     at["no"] = "placeholder reason"
     with pytest.raises(land.Refused, match="main is not at new: placeholder reason"):
         land._merge_by_the_hand(where, "code", "work", "new", None, None)

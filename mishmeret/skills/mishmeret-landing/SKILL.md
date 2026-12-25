@@ -21,23 +21,26 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
    the commit is not made: run `board.py release --role ROLE`, then commit again.
 2. OUTSIDE YOUR LANE: only on the reviewer's words, given with `--because "<their words>"`, which the commit message
    then carries. The lane check reports the paths, and refuses them without it.
+   A TEST SKIPPED, RENAMED OR TAKEN OUT is another question, with words of its own: `--because-tests "<their words>"`,
+   on the commit and on the landing. Neither option answers for the other, and neither word is given for what the
+   reviewer was not asked. A project whose lane check does not read MISHMERET_BECAUSE_TESTS yet, and refuses such a
+   test, needs both options there.
 3. LAND, from your worktree, your branch checked out: `land.py land ROLE notes|code`. The role named in the config's
    `land.planned` names its plan with `--plan`. The script takes the hold, rebases as a step of its own, checks the
    range's lanes, runs the gate on a copy of your worktree with main's beside it (code: you may edit meanwhile, not
    commit), merges with `--ff-only`, then runs the gate again on a frozen copy of the main tree, and releases the hold.
-   A branch that passes fewer tests than main, or skips, xfails,
-   deselects or no longer collects one that passed there (a test removed or renamed included), is refused unless
-   `--because` carries the reviewer's words. A code landing collects the tests before it takes the hold (the branch's
-   head, its base, main's tip), and refuses a test the branch removed there, in seconds, on the same words. A release
-   that fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
-   branch is LANDED: do not land it again - run `board.py release --role ROLE`.
+   A branch that passes fewer tests than main, or skips, xfails, deselects or no longer collects one that passed there
+   (a test removed or renamed included), is refused unless `--because-tests` carries the reviewer's words. A code
+   landing collects the tests before it takes the hold (the branch's head, its base, main's tip), and refuses a test
+   the branch removed there, in seconds, on the same words. A release that fails is said, `MAIN IS STILL HELD`, and
+   land.py exits non-zero though the branch is LANDED: do not land it again - run `board.py release --role ROLE`.
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a
    command of its own; then land again.
 5. THE GATE ALONE: `land.py gate`, a set from the config's `land.gate_sets`, `--tree` for a copy.
 6. WITH A DOOR TO THE HAND (`MISHMERET_DOOR`, on the start line of a role that the config's `fence.hand` names): the
    same commands. land.py asks the hand for the merge, and the hand asks each question of the landing again, on main's
-   own code. `--because` then begins with an item of the Board and the reviewer's answer to it, `Board #N X`, given on
-   the page: words typed in a pane, or an answer that a role relayed, are refused. Where the reviewer gave the word in
+   own code. `--because`, and `--because-tests`, then begins with an item of the Board and the reviewer's answer to it,
+   `Board #N X`, given on the page: words typed in a pane, or an answer that a role relayed, are refused. Where the reviewer gave the word in
    your pane, ask it as an item (`board.py ask`), so that they give it on the page, and land after their answer. Ask it
    with options (`--option A=...`): an answer in free words has no letter to name. An
    operator with a door commits in a worktree and lands from it, as every role does, its code with the verifier's

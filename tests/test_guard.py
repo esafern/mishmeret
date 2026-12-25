@@ -2446,8 +2446,10 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     monkeypatch.setattr(land, "lane_check", lane(1))
     with pytest.raises(land.Refused, match="the lane check refused"):
         land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", because="placeholder words",
-                    cwd=str(tree))
-    assert "Placeholder change" in handed[-1][1] and "The reviewer's words: placeholder words" in handed[-1][1]
+                    because_tests="others", cwd=str(tree))
+    assert handed[-1][1].splitlines()[-3:] == ["The reviewer's words: placeholder words", "",
+                                               "The reviewer's words on the tests: others"], handed
+    assert "Placeholder change" in handed[-1][1]
     monkeypatch.setattr(land, "lane_check", lane(0))
     (tree / "test_red.py").write_text("def test_red():\n    assert False\n", encoding="utf-8")      # untracked, unstaged
     with pytest.raises(land.Red, match="the tests named exited 1"):
@@ -2482,7 +2484,7 @@ def test_land_commit_runs_every_tests_given_or_refuses_what_one_run_cannot_say(t
     (named) or an unclosed quote beside a second refused, exit 2, nothing handed on."""
     land = _land()
     handed = []
-    monkeypatch.setattr(land, "commit", lambda role, kind, message, names, tests, because: handed.append(tests))
+    monkeypatch.setattr(land, "commit", lambda role, kind, message, names, tests, *because: handed.append(tests))
     c = ["commit", "ex-builder", "code", "-F", "m.txt", "a.py"]
     for given, want in ((["tests/test_a.py"], "tests/test_a.py"),
                         (["tests/test_a.py", "tests/test_b.py"], "tests/test_a.py tests/test_b.py"),
@@ -2653,10 +2655,10 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     tip = git(main, "rev-parse", "main").strip()
     with pytest.raises(land.Refused, match=r"the branch passes 2 tests and main 2; passed on main and skipped, "
                                            r"xfailed, deselected or not collected here \(1\): tests/test_p.py::test_b "
-                                           r"- the suite narrowed"):
-        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+                                           r"- the suite narrowed.*--because-tests"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="a word for a path")    # Board #197 A
     assert git(main, "rev-parse", "main").strip() == tip
-    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because_tests="placeholder words")
     assert git(main, "rev-parse", "main").strip() == head
     out = capsys.readouterr().out
     assert "THE GATE, ON THE REVIEWER'S WORD (placeholder words): the branch passes 2 tests and main 2" in out, out
@@ -2742,9 +2744,9 @@ def test_a_test_the_branch_removed_is_refused_before_the_hold(tmp_path, monkeypa
     git(tree, "add", "pytest.ini")
     git(tree, "commit", "-q", "-m", "placeholder: an ini's -k")
     with pytest.raises(land.Refused, match=r"both collect \(1\): tests/test_p.py::test_a - the suite narrowed"):
-        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="a word for a path")    # Board #197 A
     capsys.readouterr()
-    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because_tests="placeholder words")
     assert git(main, "rev-parse", "main").strip() == head and "hold" in calls["board"]
     assert "THE NAMES, ON THE REVIEWER'S WORD (placeholder words): before the hold, " in capsys.readouterr().out
     # nothing removed: the base holds nothing the head lacks - main's tip is not collected
@@ -2782,7 +2784,7 @@ def test_the_names_before_the_hold_leave_mains_own_changes_to_main(tmp_path, mon
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert lost == [["tests/test_b.py::test_b", "tests/test_c.py::test_c"]], lost
     monkeypatch.setattr(land, "run_gate", real_gate)
-    land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because_tests="placeholder words")
     assert len(lost) == 3 and lost[1] == lost[0] and set(lost[1]) <= set(lost[2]), lost    # the architect's (b)
     # a collection that fails decides nothing: the gates do
     git(tree, "rm", "-q", "tests/test_a.py")
@@ -3608,7 +3610,13 @@ def test_land_hands_the_plan_to_check_lane(monkeypatch):
     # the first project's check is argparse); none given, the environment is the process's own
     land.lane_check("placeholder", "ex-builder", message="/placeholder/message.txt")
     assert ran[2][-1] == "ex-builder" and envs[2]["MISHMERET_COMMIT_MESSAGE"] == "/placeholder/message.txt"
-    assert envs[0] is None and envs[1] is None
+    assert "MISHMERET_COMMIT_MESSAGE" not in envs[0]
+    # the reviewer's words for the tests the same way, and a shell's own variable is nobody's word (Board #197 A)
+    monkeypatch.setenv("MISHMERET_BECAUSE_TESTS", "the shell's")
+    land.lane_check("placeholder", "ex-builder", because="Board #1 A")
+    land.lane_check("placeholder", "ex-builder", because_tests="Board #2 A")
+    assert ran[3][-2:] == ["--because", "Board #1 A"] and ran[4][-1] == "ex-builder", ran
+    assert [e["MISHMERET_BECAUSE_TESTS"] for e in envs] == ["", "", "", "", "Board #2 A"]
 
 
 def test_land_because_covers_only_the_commits_made_under_the_reviewers_words(monkeypatch):
@@ -3619,13 +3627,22 @@ def test_land_because_covers_only_the_commits_made_under_the_reviewers_words(mon
     bodies = {"aaaa1111": "x\n\nThe reviewer's words: Board #1 A", "bbbb2222": "in the lane",
               "cccc3333": "outside, no words", "dddd4444": "x\n\nThe reviewer's words: Board #2 B"}
     monkeypatch.setattr(land, "said", lambda top, *a: " ".join(bodies) if a[0] == "rev-list" else bodies[a[-1]])
-    monkeypatch.setattr(land, "lane_check", lambda top, role, rng=None, **k: (0 if rng == "bbbb2222^..bbbb2222" else 1,
-                                                                          ""))
+    monkeypatch.setattr(land, "lane_check", lambda top, role, rng=None, because=None, **k: (
+        0 if because or rng == "bbbb2222^..bbbb2222" else 1, ""))
     assert land.unworded("placeholder", "ex-builder", "a..b", "Board #1 A") == ["cccc3333", "dddd4444"]
     # the line compared whole (girsa-verifier's LOW 2 on 0e730ccf): words that begin a commit's words do not cover it
     assert land.unworded("placeholder", "ex-builder", "a..b", "Board #1") == ["aaaa1111", "cccc3333", "dddd4444"]
     bodies.pop("cccc3333"), bodies.pop("dddd4444")
     assert land.unworded("placeholder", "ex-builder", "a..b", "Board #1 A") == []
+    # EACH COMMIT UNDER THE WORDS IT CARRIES (Board #197 A): p goes outside the lane, t weakens the suite, b does both
+    path, tests = "The reviewer's words: Board #1 A", "The reviewer's words on the tests: Board #2 A"
+    for has, bare in ((dict(p=path, t=tests, b=f"{path}\n\n{tests}"), []), (dict(p=tests, t=path, b=path), ["p", "t", "b"]),
+                      (dict(p=path, t="none", b=tests), ["t", "b"])):
+        bodies.clear()
+        bodies.update(has)
+        monkeypatch.setattr(land, "lane_check", lambda top, role, rng, because, because_tests: (
+            int(rng[0] in "pb" and not because or rng[0] in "tb" and not because_tests), ""))
+        assert land.unworded("placeholder", "ex-builder", "a..b", "Board #1 A", "Board #2 A") == bare, has
 
 
 def test_land_because_refuses_an_unworded_commit_first_and_passes_the_words_to_the_range_check(tmp_path, monkeypatch):
@@ -3637,20 +3654,48 @@ def test_land_because_refuses_an_unworded_commit_first_and_passes_the_words_to_t
     tip = git(main, "rev-parse", "main").strip()
     asked = []
     monkeypatch.setattr(land, "lane_check", lambda repo, role, rng=None, **kw: (
-        1, "FAIL placeholder") if rng and "^.." in rng else (asked.append(dict(kw, rng=rng)) or (0, "PASS")))
+        int(not kw["because"]), "placeholder") if rng and "^.." in rng else (
+            asked.append(dict(kw, rng=rng)) or (0, "PASS")))
     (tree / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
     git(tree, "commit", "-q", "-am", "placeholder: worded\n\nThe reviewer's words: Board #1 A")
     (tree / "placeholder.py").write_text("def kept():\n    return 3\n", encoding="utf-8")
     git(tree, "commit", "-q", "-am", "placeholder: not worded")
     bare = git(tree, "rev-parse", "HEAD").strip()[:8]
-    with pytest.raises(land.Refused, match=f"outside the lane without them: {bare}$"):
+    with pytest.raises(land.Refused, match=f"^--because 'Board #1 A' covers .* lane check without them: {bare}$"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="Board #1 A")
     assert asked == [] and calls["gate"] == [] and calls["board"] == ["hold", "release"]
     assert git(main, "rev-parse", "main").strip() == tip
     git(tree, "commit", "-q", "--amend", "-m", "placeholder: worded too\n\nThe reviewer's words: Board #1 A")
-    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="Board #1 A")
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="Board #1 A", because_tests="Board #2 A")
     assert git(main, "rev-parse", "main").strip() == head
     assert asked[-1]["because"] == "Board #1 A" and asked[-1]["rng"] == f"{tip}..HEAD", asked
+    assert asked[-1]["because_tests"] == "Board #2 A", asked
+
+
+def test_a_landing_on_the_tests_word_alone_asks_each_commit_for_it(tmp_path, monkeypatch):
+    """notes/PLAN-LAND-WORDS.md (Board #197 A; mishmeret-verifier's #2698, NOTE 1): the range's lane check passes under
+    the word, so a commit that does not carry it is refused before that, with no `--because` at all. Every commit
+    weakens the suite here."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "lane_check", lambda repo, role, because_tests=None, **kw: (int(not because_tests), ""))
+    git(tree, "commit", "-q", "--allow-empty", "-m", "placeholder\n\nThe reviewer's words: Board #2 A")
+    bare = git(tree, "rev-parse", "HEAD").strip()[:8]
+    with pytest.raises(land.Refused, match=f"^--because-tests 'Board #2 A' covers .* without them: {bare}$"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because_tests="Board #2 A")
+    git(tree, "commit", "-q", "--allow-empty", "--amend", "-m", "x\n\nThe reviewer's words on the tests: Board #2 A")
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because_tests="Board #2 A")
+    assert git(main, "rev-parse", "main").strip() == head
+
+
+def test_land_py_hands_on_each_option_of_the_reviewers_words(monkeypatch):
+    land, handed = _land(), []
+    monkeypatch.setattr(land, "commit", lambda *a: handed.append(a[-2:]))
+    monkeypatch.setattr(land, "land", lambda *a, because, because_tests, **kw: handed.append((because, because_tests)))
+    monkeypatch.setattr(land, "board", lambda *a: (1, ""))
+    words = ["--because", "p", "--because-tests", "t"]
+    assert land.main(["commit", "ex-builder", "code", "-F", "m.txt", "a.py", *words]) == 0
+    assert land.main(["land", "ex-builder", "code", *words]) == 0
+    assert handed == [("p", "t")] * 2
 
 
 def test_the_role_guard_guards_this_repository_and_the_named_corpus_roots_not_a_copy(tmp_path):

@@ -74,7 +74,7 @@ def _answered(because):
     m = re.match(r"Board #(\d+) ([A-Z])\b", because)
     said = (board.items().get(int(m.group(1))) or {}).get("answer") if m else None
     if not said or said.get("via") or not re.match(re.escape(m.group(2)) + r"\b", said["answer"]):
-        raise ValueError(f"--because {because!r} names no answer of the reviewer's on the Board's page: it begins "
+        raise ValueError(f"{because!r} names no answer of the reviewer's on the Board's page: it begins "
                          "\"Board #N X\", an item and its answer - ask on the Board, and wait for the click there")
 
 
@@ -104,7 +104,7 @@ def _verified(lander, role, tip, sha, because):
                      f"head it names gives this code - send {lander.VERIFIER} this head")
 
 
-def land(role, branch, sha, kind, plan=None, because=None, session=None):
+def land(role, branch, sha, kind, plan=None, because=None, session=None, because_tests=None):
     """THE LAST STEP OF A LANDING (item 4 of the plan): `sha`, which `branch` holds, made main's tip in the main clone.
     Each question is asked here again, with main's own code, lanes and record: land.py ran in the role's session, and
     its word is the role's. No test is run: it would run a branch's code outside every fence."""
@@ -123,8 +123,8 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None):
             raise ValueError(f"no branch {branch!r} is at {sha}")
         if lander.git(top, "merge-base", "--is-ancestor", tip, sha).returncode:
             raise ValueError(f"{main} moved: it is at {tip[:8]}, which {branch} does not hold - land again")
-        if because:
-            _answered(because)
+        for words in filter(None, (because, because_tests)):
+            _answered(words)
         if kind == "code" and lander.LAND_VERDICT:
             _verified(lander, role, tip, sha, because)
         rng = f"{tip}..{sha}"
@@ -136,10 +136,12 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None):
                 plan = os.path.join(copy, os.path.basename(plan))
                 with open(plan, "w", encoding="utf-8") as fh:
                     fh.write(text + "\n")
-            bare = lander.unworded(top, role, rng, because) if because else []
+            given = " and ".join(repr(w) for w in (because, because_tests) if w)
+            bare = lander.unworded(top, role, rng, because, because_tests) if given else []
             if bare:
-                raise ValueError(f"outside {role}'s lane without the words {because!r}: {', '.join(bare)}")
-            failed, said = lander.lane_check(top, role, doc_only=kind == "notes", rng=rng, because=because, plan=plan)
+                raise ValueError(f"refused by the lane check without the words {given}: {', '.join(bare)}")
+            failed, said = lander.lane_check(top, role, doc_only=kind == "notes", rng=rng, because=because, plan=plan,
+                                             because_tests=because_tests)
         if failed:
             raise ValueError(f"main's lane check refused {rng}:\n{said}")
         with lander.main_lock(where, f"{role}'s landing of {branch}, by the hand"):

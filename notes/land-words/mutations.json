@@ -1,0 +1,20 @@
+[
+ ["w1 a word for a path passes a weakened suite", "    tested = os.environ.get(\"MISHMERET_BECAUSE_TESTS\", because)", "    tested = os.environ.get(\"MISHMERET_BECAUSE_TESTS\") or because", ".claude/lane_check.py", "needs_the_reviewers_words"],
+ ["w2 an older land.py's word lost", "    tested = os.environ.get(\"MISHMERET_BECAUSE_TESTS\", because)", "    tested = os.environ.get(\"MISHMERET_BECAUSE_TESTS\")", ".claude/lane_check.py", "needs_the_reviewers_words"],
+ ["w3 a word for the tests passes a path", "            failed |= not because", "            failed |= not because and not os.environ.get(\"MISHMERET_BECAUSE_TESTS\")", ".claude/lane_check.py", "needs_the_reviewers_words"],
+ ["w4 a weakened suite reported alone", "        out.append(\"  a weakened suite takes the reviewer's words for it: land.py's --because-tests\")\n        failed = True", "        out.append(\"  a weakened suite takes the reviewer's words for it: land.py's --because-tests\")", ".claude/lane_check.py", "needs_the_reviewers_words"],
+ ["w5 a shell's variable reaches the lane check", "    env = dict(os.environ, MISHMERET_BECAUSE_TESTS=because_tests or \"\")", "    env = dict(os.environ, **({\"MISHMERET_BECAUSE_TESTS\": because_tests} if because_tests else {}))", null, "hands_the_plan"],
+ ["w6 the names before the hold on a word for a path", "            _names_before_hold(where, because_tests, copy)", "            _names_before_hold(where, because_tests or because, copy)", null, "removed_is_refused_before"],
+ ["w7 the gate beside main's on a word for a path", "        _gate_beside_main(where, tip, because_tests, copy)", "        _gate_beside_main(where, tip, because_tests or because, copy)", null, "test_by_test"],
+ ["w8 a commit judged under a word it does not carry", "because_tests=carried(TEST_WORDS, because_tests))[0]:", "because_tests=because_tests)[0]:", null, "covers_only_the_commits"],
+ ["w9 a path's word taken for the tests' in a commit", "because_tests=carried(TEST_WORDS, because_tests))[0]:", "because_tests=carried(WORDS, because))[0]:", null, "covers_only_the_commits"],
+ ["w10 the commits asked on a word for a path alone", "    if given:\n        bare = unworded(where.top", "    if because:\n        bare = unworded(where.top", null, "tests_word_alone"],
+ ["w11 the commit does not carry the tests' word", "((WORDS, because), (TEST_WORDS, because_tests)):", "((WORDS, because),):", null, "hands_the_lane_check_its_message"],
+ ["w12 the range not checked with it", "                            plan=plan, because_tests=because_tests)", "                            plan=plan)", null, "tests_word_alone"],
+ ["w13 the hand is not told", "            **({\"because_tests\": because_tests} if because_tests else {})}", "            }", null, "asks_the_hand"],
+ ["w14 the hand told of none", "            **({\"because_tests\": because_tests} if because_tests else {})}", "            \"because_tests\": because_tests}", null, "asks_the_hand"],
+ ["w15 the hand takes any words for the tests", "        for words in filter(None, (because, because_tests)):", "        for words in filter(None, (because,)):", "mishmeret/hand.py", "answer_on_the_page"],
+ ["w16 the hand asks the commits on a word for a path alone", "because_tests) if given else []", "because_tests) if because else []", "mishmeret/hand.py", "answer_on_the_page"],
+ ["w17 the option not read at a landing", "                 because_tests=args.because_tests)", "                 because_tests=None)", null, "each_option"],
+ ["w18 the option not read at a commit", "args.because,\n                   args.because_tests)", "args.because)", null, "each_option"]
+]

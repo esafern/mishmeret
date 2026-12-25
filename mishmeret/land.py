@@ -10,7 +10,9 @@ here they are steps, each a git or tool call whose return code is read, and the 
 exit - a stop's SIGTERM, or SIGHUP, included (M07 item 6; notes/PLAN-LAND-SIGNAL.md).
 
   PYTHON .claude/land.py commit ROLE notes|code -F MESSAGE NAME... [--tests "PYTEST ARGS"...|none] [--because "WORDS"]
+                                                                   [--because-tests "WORDS"]
   PYTHON .claude/land.py land ROLE notes|code [--plan PLAN] [--accept FILE::NAME...] [--because WORDS]
+                                              [--because-tests WORDS]
   PYTHON .claude/land.py check-conflict FILE... [--accept NAME...]
   PYTHON .claude/land.py gate [--set landing|rebuild|after-apply] [--tree DIR]
   PYTHON .claude/land.py hand pin SHA | prune | drop BRANCH | serve
@@ -116,29 +118,38 @@ def said(cwd, *args):
 
 # THE TOOLS IT CALLS, one function each - the tests replace these, so what the script does with their answers is what
 # they test
-def lane_check(repo, role, doc_only=False, rng=None, because=None, plan=None, message=None):
-    cmd = [sys.executable, os.path.join(repo, LANE_CHECK), role]
+def lane_check(repo, role, doc_only=False, rng=None, because=None, plan=None, message=None, because_tests=None):
+    cmd =[sys.executable, os.path.join(repo, LANE_CHECK), role]
     cmd += ["--doc-only"] * doc_only + (["--range", rng] if rng else []) + (["--because", because] if because else [])
     cmd += ["--plan", plan] if plan else []
     # THE COMMIT'S MESSAGE, to the lane check's run alone (notes/PLAN-AUDIT-FIXES.md, item 2: a PUBLIC repository's scan
     # for personal details never read it): a variable, not an argument - a project's check that does not read it, or
-    # parses its arguments strictly (the first project's), is unchanged
-    env = dict(os.environ, MISHMERET_COMMIT_MESSAGE=message) if message else None
+    # parses its arguments strictly (the first project's), is unchanged. The words for the tests the same way (Board
+    # #197 A), emptied where none are given: a variable of the caller's shell is nobody's word
+    env = dict(os.environ, MISHMERET_BECAUSE_TESTS=because_tests or "")
+    if message:
+        env["MISHMERET_COMMIT_MESSAGE"] = message
     run = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, env=env)
     return run.returncode, (run.stdout + run.stderr).strip()
 
 
-def unworded(top, role, rng, because):
+# the lines by which a commit carries the reviewer's words: for a path outside the lane, and for a weakened suite
+WORDS, TEST_WORDS = "The reviewer's words: %s", "The reviewer's words on the tests: %s"
+
+
+def unworded(top, role, rng, because, because_tests=None):
     """THE REVIEWER'S WORDS AT A LANDING COVER ONLY THE COMMITS MADE UNDER THEM (the Mishmeret move's step 2, Board #114
-    A: `commit --because` passed, and `land` had no way to say the same of the range): the commits of `rng` that go
-    outside ROLE's lane on their own lane check and do not carry `The reviewer's words: BECAUSE`, which `commit
-    --because` writes - so the words at the landing never reach a commit that was not made under them. The line is
-    compared whole (girsa-verifier's LOW 2 on 0e730ccf: as a substring, words that began another commit's covered it)."""
+    A: `commit --because` passed, and `land` had no way to say the same of the range): the commits of `rng` that fail
+    their own lane check, each judged with those of the words that it carries (WORDS, TEST_WORDS, which `commit`
+    writes) - so the words at the landing never reach a commit that was not made under them, nor a question that they
+    were not given for (Board #197 A). The line is compared whole (girsa-verifier's LOW 2 on 0e730ccf: as a substring,
+    words that began another commit's covered it)."""
     bare = []
     for c in said(top, "rev-list", "--reverse", rng).split():
-        if f"The reviewer's words: {because}" in said(top, "log", "-1", "--format=%B", c).splitlines():
-            continue
-        if lane_check(top, role, rng=f"{c}^..{c}")[0]:
+        lines = said(top, "log", "-1", "--format=%B", c).splitlines()
+        carried = lambda line, words: words if words and line % words in lines else None
+        if lane_check(top, role, rng=f"{c}^..{c}", because=carried(WORDS, because),
+                      because_tests=carried(TEST_WORDS, because_tests))[0]:
             bare.append(c[:8])
     return bare
 
@@ -259,12 +270,12 @@ def compared(main, branch):
     return sum(outcome == "passed" for outcome in branch.values()), len(on_main), lost
 
 
-def _gate_beside_main(where, tip, because, copy):
+def _gate_beside_main(where, tip, because_tests, copy):
     """The branch's landing gate, and main's own at `tip` beside it, in parallel, on a clone in `copy` - run at every
     code landing, no record of main kept (V162 MEDIUM 1: one keyed by main's tree would have hit at 0 of the last 7
-    landings; measured, the pair took no longer than one). Red: the branch's gate failed. Refused, unless `because`
-    carries the reviewer's words: the branch passes fewer tests than main, or one that passed on main is skipped,
-    xfailed, deselected or not collected on it - narrowing in any form, an ini's `-k`, a conftest's skip, a file
+    landings; measured, the pair took no longer than one). Red: the branch's gate failed. Refused, unless
+    `because_tests` carries the reviewer's words: the branch passes fewer tests than main, or one that passed on main is
+    skipped, xfailed, deselected or not collected on it - narrowing in any form, an ini's `-k`, a conftest's skip, a file
     renamed out of pytest's pattern alike. A stop in this gate kills main's too (check.stop_all). Same machine, both
     runs: no tolerance (condition 11)."""
     base, own = _clone_at(where, os.path.join(copy, "tip"), tip), _branch_copy(where, os.path.join(copy, "branch"))
@@ -300,7 +311,7 @@ def _gate_beside_main(where, tip, because, copy):
         return
     _narrowed("THE GATE", f"the branch passes {n} tests and {where.main_branch} {m}" + (
         f"; passed on {where.main_branch} and skipped, xfailed, deselected or not collected here {_listed(lost)}"
-        if lost else ""), because)
+        if lost else ""), because_tests)
 
 
 def _clone_at(where, folder, sha):
@@ -342,13 +353,14 @@ def _listed(ids):
     return f"({len(ids)}): " + ", ".join(ids[:10]) + (" ..." if len(ids) > 10 else "")
 
 
-def _narrowed(step, why, because):
+def _narrowed(step, why, because_tests):
     """The narrowed suite's words, the gate beside main's and the names before the hold's (#1048 NOTE 2): refused
-    unless `because` carries the reviewer's words; said with them."""
-    if not because:
-        raise Refused(f"{why} - the suite narrowed: restore the tests, or land with the reviewer's words "
-                      f"(--because '<their words>')")
-    print(f"  {step}, ON THE REVIEWER'S WORD ({because}): {why}")
+    unless `because_tests` carries the reviewer's words; said with them. A word for a path is none for this (Board
+    #197 A: "Board #80 A", the drill's folder, had passed 33 renamed tests)."""
+    if not because_tests:
+        raise Refused(f"{why} - the suite narrowed: restore the tests, or land with the reviewer's words for them "
+                      f"(--because-tests '<their words>')")
+    print(f"  {step}, ON THE REVIEWER'S WORD ({because_tests}): {why}")
 
 
 def collect_names(tree, record, label):
@@ -358,7 +370,7 @@ def collect_names(tree, record, label):
                       dict(os.environ, **GATE_ENV.get("landing", {})), record)
 
 
-def _names_before_hold(where, because, copy):
+def _names_before_hold(where, because_tests, copy):
     """THE NAMES BEFORE THE HOLD (notes/PLAN-NAMES-CHECK.md; girsa-operator's #964, the reviewer's #89 A): a test the
     branch removed - deleted, renamed, moved, or deselected at its head - refused before main is held, by the gate's
     own compared(), in a collection's seconds rather than after both gates. The head (its worktree) and the branch's
@@ -404,7 +416,7 @@ def _names_before_hold(where, because, copy):
         return
     _narrowed("THE NAMES", f"before the hold, the branch's head deselects or no longer collects tests "
                            f"{where.main_branch} {tip[:8]} and the branch's base {base[:8]} both collect "
-                           f"{_listed(lost)}", because)
+                           f"{_listed(lost)}", because_tests)
 
 
 def time_refusal(text, now=None):
@@ -484,7 +496,7 @@ def main_lock(where, step):
         yield
 
 
-def commit(role, kind, message, names, tests=None, because=None, cwd="."):
+def commit(role, kind, message, names, tests=None, because=None, because_tests=None, cwd="."):
     where = Where(cwd)
     refusal = session_refusal(role, where, "commit")
     if refusal:
@@ -509,8 +521,9 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
         text = fh.read().strip()
     if untested:
         text = f"{text}\n\nNo test was run (--tests none)."
-    if because:
-        text = f"{text}\n\nThe reviewer's words: {because}"
+    for line, words in ((WORDS, because), (TEST_WORDS, because_tests)):
+        if words:
+            text = f"{text}\n\n{line % words}"
     refusal = time_refusal(text)
     if refusal:
         raise Refused(refusal)
@@ -527,7 +540,8 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
         if staged != sorted(set(names)):
             raise Refused(f"staged {staged}, named {sorted(set(names))} - a name that is ignored, unchanged or "
                           f"misspelt stages nothing")
-        rc, output = lane_check(where.top, role, doc_only=kind == "notes", because=because, message=fh.name)
+        rc, output = lane_check(where.top, role, doc_only=kind == "notes", because=because, message=fh.name,
+                                because_tests=because_tests)
         print(output)
         if rc:
             raise Refused("the lane check refused")
@@ -692,7 +706,7 @@ def verdict_refusal(where, role, because, head="HEAD"):
             f"'READY TO LAND' --head $(git rev-parse HEAD)")
 
 
-def land(role, kind, cwd=".", accept=(), plan=None, because=None):
+def land(role, kind, cwd=".", accept=(), plan=None, because=None, because_tests=None):
     where = Where(cwd)
     refusal = session_refusal(role, where, "land")
     if refusal:
@@ -722,16 +736,16 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None):
         named = f" (plan {plan})" if plan else ""            # the plan where every role reads it (girsa-verifier's LOW 1)
         copy = tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-")      # for the frozen gate
         try:
-            _names_before_hold(where, because, copy)        # inside the try: its clone goes with the folder (#1048)
+            _names_before_hold(where, because_tests, copy)  # inside the try: its clone goes with the folder (#1048)
             return _held(where.main_tree, role, f"{branch}{named}: {subject}",
-                         lambda: _landing(role, kind, where, branch, accept, plan, because, copy),
+                         lambda: _landing(role, kind, where, branch, accept, plan, because, because_tests, copy),
                          f"the branch is LANDED on {where.main_branch} - do not land it again")
         finally:    # after the release: a stop's grace before SIGKILL is ~1.5 s, a big clone's removal longer
             shutil.rmtree(copy, ignore_errors=True)
-    return _landing(role, kind, where, branch, accept, plan, because)
+    return _landing(role, kind, where, branch, accept, plan, because, because_tests)
 
 
-def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy=None):
+def _landing(role, kind, where, branch, accept=(), plan=None, because=None, because_tests=None, copy=None):
     # MAIN'S TIP UNDER THE LOCK, after the hold (notes/PLAN-HOLD-WAIT.md, item 4): a notes move checks the hold and
     # merges under it, so it either sees this landing's hold or is in this tip
     with main_lock(where, f"{role}'s landing of {branch}, reading {where.main_branch}"):
@@ -774,19 +788,21 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     # stop (the Mishmeret move's step 3: an unworded commit amended with the words was refused so), while a rebase run
     # by hand before the next call is still checked (above)
     _write_stamp(where, {"before": said(where.top, "rev-parse", "HEAD"), "onto": tip, "accept": {}, "clean": True})
-    if because:
-        bare = unworded(where.top, role, f"{tip}..HEAD", because)
+    given = "".join(f"{option} {words!r} " for option, words in (("--because", because),
+                                                                 ("--because-tests", because_tests)) if words)
+    if given:
+        bare = unworded(where.top, role, f"{tip}..HEAD", because, because_tests)
         if bare:
-            raise Refused(f"--because {because!r} covers only the commits made under it (`commit --because` writes the "
-                          f"reviewer's words into each); outside the lane without them: {', '.join(bare)}")
+            raise Refused(f"{given}covers only the commits made under it (`commit` with the same option writes the "
+                          f"reviewer's words into each); refused by the lane check without them: {', '.join(bare)}")
     rc, output = lane_check(where.top, role, doc_only=kind == "notes", rng=f"{tip}..HEAD", because=because,
-                            plan=plan)
+                            plan=plan, because_tests=because_tests)
     print(output)
     if rc:
         raise Refused("the lane check refused the range")
     head = said(where.top, "rev-parse", "HEAD")
     if kind == "code":
-        _gate_beside_main(where, tip, because, copy)
+        _gate_beside_main(where, tip, because_tests, copy)
         # A WORD SENT WHILE THE GATE RAN, most of a landing's time (mishmeret-verifier's MEDIUM 1, #2381). Asked of the
         # head before the rebase, the one the first read passed: a clean rebase may change the patch-id
         refusal = verdict_refusal(where, role, because, stamp["before"])
@@ -794,7 +810,7 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
             raise Refused(refusal)
     import board as board_py
     if board_py.my_door():
-        _merge_by_the_hand(where, kind, branch, head, plan, because)
+        _merge_by_the_hand(where, kind, branch, head, plan, because, because_tests)
     else:
         _merge(where, role, kind, branch, head, tip)
     os.unlink(_stamp_path(where))       # landed: nothing of this branch's rebases is left to check
@@ -809,14 +825,15 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     return head
 
 
-def _merge_by_the_hand(where, kind, branch, head, plan, because):
+def _merge_by_the_hand(where, kind, branch, head, plan, because, because_tests=None):
     """The merge asked of the hand (hand.land), for a session with a door: a fenced role cannot move main itself. A
     reply that did not come leaves main to say whether it landed."""
     import board as board_py
     try:
         did = board_py._ask_hand(board_py.my_door(), "land", {
             "branch": branch, "sha": head, "kind": kind, "plan": plan, "because": because,
-            "session": board_py._session()[0]}, reply=HAND_REPLY)
+            "session": board_py._session()[0],                              # a hand of an older pin takes no such words
+            **({"because_tests": because_tests} if because_tests else {})}, reply=HAND_REPLY)
         for key in sorted(set(did) - {"landed"}):
             print(f"  the hand: {key} {did[key]}")
     except ValueError as e:
@@ -1226,6 +1243,7 @@ def main(argv=None):
                    "arguments; each --tests is run, all in one pytest run), or `none` where no test can (said "
                    "in the message); not read in the main tree")
     c.add_argument("--because", help="the reviewer's words giving this work to ROLE outside its lane")
+    c.add_argument("--because-tests", help="the reviewer's words for a test skipped or taken out, and for nothing else")
     lnd = sub.add_parser("land")
     lnd.add_argument("role")
     lnd.add_argument("kind", choices=("notes", "code"))
@@ -1234,6 +1252,8 @@ def main(argv=None):
     lnd.add_argument("--accept", action="append", default=[], metavar="FILE::NAME",
                      help="a replayed statement compared by hand (a file that is not Python: FILE)")
     lnd.add_argument("--because", help="the reviewer's words the range's commits outside ROLE's lane were made under")
+    lnd.add_argument("--because-tests", help="the reviewer's words for a test that main passes and the branch skips, "
+                                             "renames or lacks, and for nothing else")
     k = sub.add_parser("check-conflict")
     k.add_argument("files", nargs="+")
     k.add_argument("--accept", action="append", default=[], help="a statement or a file compared by hand")
@@ -1261,10 +1281,12 @@ def main(argv=None):
     _exit_on_signals()
     try:
         if args.verb == "commit":
-            commit(args.role, args.kind, args.message, args.names, tests and " ".join(tests), args.because)
+            commit(args.role, args.kind, args.message, args.names, tests and " ".join(tests), args.because,
+                   args.because_tests)
         elif args.verb == "land":
             began = time.time()
-            land(args.role, args.kind, accept=args.accept, plan=args.plan, because=args.because)
+            land(args.role, args.kind, accept=args.accept, plan=args.plan, because=args.because,
+                 because_tests=args.because_tests)
             # A LANDING IS A CORNER'S MOMENT (message #70; notes/PLAN-TIME-AND-CORNERS.md, item 5): set before the
             # landing began, the role's corner is shown to it - words, never a write
             rc, said = board(None, "corner", "--role", args.role, "--since", str(began))

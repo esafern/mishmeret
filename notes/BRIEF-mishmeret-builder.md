@@ -25,9 +25,10 @@ THE MUTATION DRILL is yours to build and keep in `.claude/skills/mutation-drill/
 `--because "Board #80 A"`); mishmeret-verifier runs it monthly (#81 A), and a GREEN row it finds comes to you.
 OTHER WORDS FOR `--because`: a commit that changes `.claude/skills/guard-measure/rules.py` carries "Board #113 B", the
 reviewer's standing word (2026-12-18). Such words cover what they were given for and nothing else, but the lane check
-passes everything under them: before a code landing run `python3 .claude/lane_check.py mishmeret-builder --range
+passes every path under them: before a code landing run `python3 .claude/lane_check.py mishmeret-builder --range
 main...BRANCH` (three dots) with no `--because`, and read it. A line "THE SUITE" is a test skipped or narrowed: ask the
-reviewer on the Board, or write the test so that it fails with its reason.
+reviewer on the Board, or write the test so that it fails with its reason. Their word for a test skipped, renamed or
+taken out goes in `--because-tests`, never in `--because` (Board #197 A).
 
 YOUR STATE: `notes/STATE-mishmeret-builder.md`, 6,000 bytes at most; a session ends with the line `The session is ready
 to clear.`

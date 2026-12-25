@@ -214,9 +214,10 @@ def staged(tmp_path):
         (tmp_path / path).write_text(text, encoding="utf-8")
         git("add", "--", path)
 
-    def check(*args):
+    def check(*args, tests=""):         # `tests`: the reviewer's words for the tests, as land.py gives them; None, unset
         run = subprocess.run([sys.executable, ".claude/lane_check.py", *args], cwd=tmp_path, capture_output=True,
-                             text=True)
+                             text=True, env=dict(os.environ, **({} if tests is None else
+                                                                {"MISHMERET_BECAUSE_TESTS": tests})))
         return run.returncode, run.stdout + run.stderr
     return stage, check, tmp_path
 
@@ -393,7 +394,8 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
         stage(path, text)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
-        rc, out = check("mishmeret-builder", "--because", "A - yes")
+        assert "for it: land.py's --because-tests" in out, out
+        rc, out = check("mishmeret-builder", tests="A - yes")
         assert rc == 0 and f"THE SUITE, ON THE REVIEWER'S WORD (A - yes): {path}: " in out, (i, out)
         git("reset", "-q", "--hard")            # a file added only to the index goes with it; .claude/ is untracked
     stage("notes/x.md", p + ".mark." + "skip is a word in a note\n")    # outside a test file: words, not a skip
@@ -402,7 +404,18 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     stage("mishmeret/qa.pyc", "\x00compiled\n")             # F7: binary in the diff, no line to read (V, LOW 1)
     rc, out = check("mishmeret-builder")
     assert rc == 1 and "THE SUITE: mishmeret/qa.pyc: compiled Python" in out, out
-    assert check("mishmeret-builder", "--because", "A - yes")[0] == 0
+    assert check("mishmeret-builder", tests="A - yes")[0] == 0
+    # EACH QUESTION ITS OWN WORD (Board #197 A): a path outside the lane beside it, under one, the other, and both
+    stage(".claude/settings.json")
+    for path, tested in (("A - yes", ""), ("", "A - yes"), ("A - yes", "B - no")):
+        rc, out = check("mishmeret-builder", *(("--because", path) if path else ()), tests=tested)
+        assert rc == (0 if path and tested else 1), out
+        assert ("OUTSIDE THE LANE, ON THE REVIEWER'S WORD (A - yes): " if path else "OUTSIDE THE LANE: ") in out, out
+        assert (f"THE SUITE, ON THE REVIEWER'S WORD ({tested}): " if tested else "THE SUITE: ") in out, out
+    # asked by a land.py pinned before it, which sets no variable: --because covers both, as it did (#2698 LOW 1)
+    assert check("mishmeret-builder", "--because", "A - yes", tests=None)[0] == 0
+    assert check("mishmeret-builder", tests=None)[0] == 1
+    git("rm", "-q", "--cached", ".claude/settings.json")
     git("rm", "-q", "--cached", "mishmeret/qa.pyc")
     stage("mishmeret/y.py", f"def {p}_found(x):\n    return x\n")       # a name that is no hook (demo.py's)
     assert check("mishmeret-builder")[0] == 0

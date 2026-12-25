@@ -331,7 +331,11 @@ runs the branch's gate on a copy of the worktree taken whole, what git ignores w
 is not tested (a commit made there still refuses the merge; notes/PLAN-182.md); and
 main's gate beside it, in parallel on a clone of main's tip, and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
-included), unless `--because` carries the reviewer's words. Before the hold, it collects the landing set without
+included), unless `--because-tests` carries the reviewer's words: a word for a path, `--because`, is none for a test
+(notes/PLAN-LAND-WORDS.md). The commit carries each word in a line of its own, and a landing judges each commit under
+those that it carries. land.py gives the word for the tests to the project's lane check in `MISHMERET_BECAUSE_TESTS`,
+always set, empty with no word; a project whose check refuses a weakened suite and does not read it needs both options
+for one. Before the hold, it collects the landing set without
 running it (`--collect-only`) at the branch's head, at its merge base with main, and - when the base collects a test
 the head does not - at main's tip, and refuses a test collected at both the base and the tip that the head no longer
 collects or deselects, on the same words; a collection that fails decides nothing, the gates do
@@ -689,7 +693,7 @@ the door of its own project's record. It takes a closed list of requests, never 
   then asks again, with main's own code, lanes and record: the branch is at the sha and holds main's tip; a code
   landing of the `land.planned` role names a plan with its case; the lane check passes; the verifier's READY TO LAND
   covers the code, git itself remaking the rebase of the head it names, and only documents may differ; the newest word
-  that covers it counts, so a later NOT YET takes it back. `--because`
+  that covers it counts, so a later NOT YET takes it back. `--because`, and `--because-tests`,
   must begin with an item and its answer, `Board #N X`, that the reviewer gave on the page: an answer that a role
   relayed does not count, and it stands for no verdict but the verifier's own landing's. Then it moves main, and pins
   the head of a code landing where the project keeps pins. It runs no test and no code of the branch, and makes no

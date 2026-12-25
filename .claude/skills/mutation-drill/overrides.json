@@ -239,7 +239,31 @@
    "new": "return config.transcripts(config.root()) if True"
   }
  },
+ "notes/names-check/mutations.json": {
+  "n1 no names before the hold": {
+   "old": "            _names_before_hold(where, because_tests, copy)  # inside the try",
+   "new": "            pass  # inside the try"
+  },
+  "n2 the check before the try: its clone left on a refusal": {
+   "old": "        try:\n            _names_before_hold(where, because_tests, copy)  # inside the try",
+   "new": "        _names_before_hold(where, because_tests, copy)\n        try:\n            pass  # inside the try"
+  },
+  "n10 the reviewer's words not read": {
+   "old": "    if not because_tests:\n        raise Refused(f\"{why} - the suite narrowed",
+   "new": "    if True:\n        raise Refused(f\"{why} - the suite narrowed"
+  }
+ },
+ "notes/tests-append/mutations.json": {
+  "t2 the values not joined": {
+   "old": "args.names, tests and \" \".join(tests), args.because,",
+   "new": "args.names, tests and tests[-1], args.because,"
+  }
+ },
  "notes/hand/mutations.json": {
+  "l4 any words for the reviewer's": {
+   "old": "            _answered(words)",
+   "new": "            pass"
+  },
   "w1 no door on a start line": {
    "old": "$CLEAN $(door \"$2\")$(woken)",
    "new": "$CLEAN $(woken)"
@@ -250,6 +274,10 @@
   }
  },
  "notes/test-audit/mutations.json": {
+  "a10 item 3: the reviewer's words not asked": {
+   "old": "    if not because_tests:\n        raise Refused(f\"{why}",
+   "new": "    if False:\n        raise Refused(f\"{why}"
+  },
   "c1 item 6: the patch-id never matches": {
    "old": "        if not pid or pid not in ids:",
    "new": "        if True:"

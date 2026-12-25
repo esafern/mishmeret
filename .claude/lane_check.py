@@ -12,11 +12,12 @@ is not `## The case` (the builder's brief). Each role lands its own work (notes/
 Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
 the reviewer's words the commit message then carries; on THE SUITE weakened - an added line of a test file or a pytest
 config file that skips a test, narrows what pytest collects or adds a pytest hook or plugin, or of any .py that names
-a pytest hook or pytest's private module, or fewer test functions than before - reported, not failed, under
-`--because` too; on a path not a `.md` under `--doc-only`; on an added line of a state file (the config's
-`sizes.state_files`) that states a pin, a head or a pid as now (size_report.live_values of the committing tree, which
-must load: notes/PLAN-LIVE-FACTS.md); and, on every commit, whatever its paths (this repository
-is PUBLIC), on an added line holding a personal address, a name or address from the local roster (the display name
+a pytest hook or pytest's private module, or fewer test functions than before - reported, not failed, under words of
+its own, `land.py ... --because-tests`, which reach this check in MISHMERET_BECAUSE_TESTS (Board #197 A; unset, as by
+an older land.py or by hand, `--because` covers these too); on a path not a `.md` under `--doc-only`; on an added line
+of a state file (the config's `sizes.state_files`) that states a pin, a head or a pid as now (size_report.live_values
+of the committing tree, which must load: notes/PLAN-LIVE-FACTS.md); and, on every commit, whatever its paths (this
+repository is PUBLIC), on an added line holding a personal address, a name or address from the local roster (the display name
 joined, or any of its words of three letters or more alone), or this machine's home folder - counted by file, the
 text never shown - and on a line of the commit's message so holding one, the file land.py names in
 MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset, no message is read). The roster is
@@ -182,18 +183,20 @@ def main(argv):
                 narrowed[path] = narrowed.get(path, 0) + 1
             if suite and TEST_DEF.match(line):
                 tests[line[0]] += 1
-    said = f", ON THE REVIEWER'S WORD ({because})" if because else ""
+    # land.py always sets it, empty with no word given; one pinned before that sets none, and has --because alone (#2698)
+    tested = os.environ.get("MISHMERET_BECAUSE_TESTS", because)
+    said = f", ON THE REVIEWER'S WORD ({tested})" if tested else ""
     for p, n in sorted(narrowed.items()):
         out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test, narrow"
                    f"{'s' * (n == 1)} what pytest collects or add{'s' * (n == 1)} a pytest hook or plugin")
-        failed |= not because
     for p in (p for p in names if p.endswith(COMPILED)):
         out.append(f"  THE SUITE{said}: {p}: compiled Python, which a hook or patch can hide in with no line shown")
-        failed |= not because
     if tests["-"] > tests["+"]:
         out.append(f"  THE SUITE{said}: {tests['-'] - tests['+']} test function{'s' * (tests['-'] - tests['+'] != 1)} "
                    f"fewer ({tests['-']} removed, {tests['+']} added)")
-        failed |= not because
+    if any(line.startswith("  THE SUITE:") for line in out):       # --because, a word for a path, is none for this
+        out.append("  a weakened suite takes the reviewer's words for it: land.py's --because-tests")
+        failed = True
     for p, n, values in lived:      # refused (Board #114 A; under B, reported and not failed)
         out.append(f"  LIVE VALUE in {p}, line {n}: {', '.join(values)} - {advice}")
         failed = True
