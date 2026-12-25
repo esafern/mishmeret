@@ -784,6 +784,7 @@ def _fenced_starts(hand):
     typed, _ = started("claude")
     assert f"{B}: not started - its fence could not be made: no Claude Code role can sign in: " in typed, typed
     assert f"claude --agent {B} " not in typed and f"claude --agent {A} " in typed
+    assert f"start-{B}.sh" not in typed, "nor its line read from a file"
     with open(f"{s}/claude-token.json", "w", encoding="utf-8") as fh:
         json.dump({"env": {"CLAUDE_CODE_OAUTH_TOKEN": "placeholder-token"}}, fh)
     os.chmod(f"{s}/claude-token.json", 0o600)

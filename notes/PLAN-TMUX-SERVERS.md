@@ -86,7 +86,8 @@ Mishmeret's Board, 450 against 669 on the first project's.
 MEASURED AT THE BUILD (a scratch background session with a SessionEnd hook, Claude Code 2.1.358): `claude stop` leaves
 "other", so in the background an end that someone chose reads as a kill. The scripts' own stops do not: a finish has
 its closing sentence, and `--restart` its file. What is left is a `claude stop` typed by hand on a role in the
-background: that role comes back, and the reference says so. No project runs its roles there today.
+background: that role comes back, and the reference says so. Mishmeret's config runs none there today; the other
+projects' were not read.
 
 ALSO AT THE BUILD: the resume line is read from a file, as a fenced role's is. With what woke the role in it twice it
 could pass the 1,024 bytes that a terminal takes in one line.
