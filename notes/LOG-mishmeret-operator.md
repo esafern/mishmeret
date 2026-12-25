@@ -95,6 +95,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Nothing under `mishmeret/`, so Girsa is not told. Its `--hold CMD` begins no test run while CMD fails: the monthly
   drill can follow LOW RESOURCE MODE. Its scratch, some 1.3 GB a run in ~/Library/Caches/mishmeret-drill/, is cleared
   by nothing (#2734, NOTE 1).
+- #2744: ITS MENDS LANDED, 758 passed; pinned b28814fc3c7f302a8b1a0a9250ba195a997c7db9. Nothing under `mishmeret/`,
+  Girsa not told. The skill now says to delete the scratch once the record is on main.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
