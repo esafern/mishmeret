@@ -121,6 +121,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - OUR PIN'S MOVE TO c61cc90d LANDED 1e96c0dd..138a39b4 (READY #2529), 683 passed three times; pinned
   138a39b4b22c9ec1c5ec56ff969d22426a8d3dab; the branch deleted. The hand gave way at 02:25:28, the architect at work in
   the fence; the hooks' text as it was; the Board served at 02:25:32; --ask rc 0, page 200. The three roles told.
+- #2533 the builder, #2342's proof: at 03:35 the cleaner left a file last written on 11-14 but read on 12-24, and took
+  one neither read nor written of late. One night, one folder; a landing standing across 03:35 is not run.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
