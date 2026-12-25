@@ -12,6 +12,8 @@ A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and
     * #2645 and #2649 (mishmeret-verifier) read after I had written: the same count, the same function of the guard's.
       Taken from it: the verifier is fenced last (58), and my order of 12-22 had no reason beside it.
     * KEPT: .night/architect-keep/gate-in-a-fence-2026-12-25/, until 51-56 are on main.
+    * #2655 (mishmeret-builder, a copy of its handoff): the verb is built, d07eeb8a. READ, not run: 50 is met, the
+      verifier's details in it. No answer owed.
 
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a

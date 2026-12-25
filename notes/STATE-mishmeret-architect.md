@@ -5,8 +5,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A51: THE CLAUDE ROLES' HOMES, claude-homes-2026-12-25.md, 41-49: LANDED, 056b3abd, our pin not moved to it.
-- A52: gate-in-a-fence-2026-12-25.md, sent #2651: the verb of 50, and 51-58, how a gate passes in a fence. The order:
-  the builder, the operator, the verifier last. WAITS: what the builder refuses; the reviewer's word on 51 (it asks).
+- A52: gate-in-a-fence-2026-12-25.md, sent #2651: the verb of 50 (built, d07eeb8a, with the verifier; read by me, 50
+  is met), and 51-58, how a gate passes in a fence. The order:
+  the builder, the operator, the verifier last. WAITS: the reviewer's word on 51, Board #198.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
