@@ -91,6 +91,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Girsa told. It goes in #199's move.
 - #2723: THE DRILL'S RECORD AS A DOCUMENT LANDED, 746 passed; pinned b1fef74f366b7cecf95bdd5b8b5bade2a8a7e5a6. Nothing
   in it for another project, so Girsa is not told. The drill's record, due by 01-15, is the verifier's to commit.
+- #2737: THE DRILL FASTER, AND ABLE TO BE STOPPED, LANDED, 753 passed; pinned 45ea8d0d25f1029f496b7ded0431ef4f403355d9.
+  Nothing under `mishmeret/`, so Girsa is not told. Its `--hold CMD` begins no test run while CMD fails: the monthly
+  drill can follow LOW RESOURCE MODE. Its scratch, some 1.3 GB a run in ~/Library/Caches/mishmeret-drill/, is cleared
+  by nothing (#2734, NOTE 1).
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

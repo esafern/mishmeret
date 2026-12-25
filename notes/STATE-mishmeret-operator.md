@@ -51,8 +51,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: the drill's conditions 14-19 (#2723), Claude's fence (#177 A), job slots (#123 A), action
-  journal, rule reach 4.
+- BUILDER'S ORDER: the drill's mends (#2737), job slots (#123 A), action journal, rule reach 4; Claude's fence
+  (#177 A) at #199.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -69,7 +69,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
    The drill's results: notes/reviews/mutation-drill/. Shims' line 2 (#1004): the builder's list.
-   THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, #81 A); NEXT 2027-01-15.
+   THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
