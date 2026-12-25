@@ -11,8 +11,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   third. For a next trial of what a session is given: a worktree and not a clone, none of our session's variables, and an
   agent with no prompt of its own, else the instructions show on neither side; mem/p8_pane.sh does all three. My misses,
   on the Board: a scratch probe changed through a heredoc (the core's RECORDS), and R8, a suite's total typed into a
-  draft before the run ended, as in V482. One call of memory_list at the start, before the state was read: refused.
-  Owed: the three landings matched, and the first role started after the switch, the operator's look. Probes: mem/.
+  draft before the run ended, as in V482. R8 again, and SENT: #2544 gave the core 124 characters of room, a subtraction
+  never run; it has 3 (the operator's #2550; my #2552; p10_room.py). The core LANDED as 6e180c00, as checked. One call of memory_list at the start, before the state was read: refused.
+  Owed: the other two landings matched, and the first role started after the switch, the operator's look. Probes: mem/.
 
 - **V486.** 2026-12-25 - the finish (/finish-and-exit), typed by the watch on c61cc90d after 120 idle minutes. The
   session's checks: V470 to V485, each with its review; the inbox empty; no program of mine left. `board.py due` run at

@@ -14,13 +14,16 @@ Verdict: **READY TO LAND** (typed #2544). One NOTE, one NIT.
 - "Another role's item is not rung to you" is the code's own rule (`_new_work`, board.py:1175 at that head).
 - Two of the new rules met: on a scratch Board, an item withdrawn with `--why "Answered A in the pane"` handed those
   words to the session waiting on it, rc 0.
-- The suite: 683 passed, 0 failed, 28 files of 28. The size with two kinds: 9,374 before, 9,376 now, of 9,500; 125
-  characters more fail that case alone. `brief_heads`: none gone, two new. Our briefs and Girsa's against this core, as
+- The suite: 683 passed, 0 failed, 28 files of 28. The size with two kinds: 9,374 before, 9,376 now, whole.
+  ITS ROOM IS 3 CHARACTERS, asked of core_back one at a time (p10_room.py): #2544 said 124, the cap less the size, which
+  I had not run, and the operator's #2550 corrected it. core_back keeps 121 characters of the 9,500 for a line that a
+  part fitting whole never needs. `brief_heads`: none gone, two new. Our briefs and Girsa's against this core, as
   setup asks at a pin move (`--check --pin-core`): no fault. The lane check: PASS.
 - NOTE 1: the core does not reach Norm, whose config lacks the landing and start_reads parts. Never fixed: a message
   there names rules that its sessions are not handed.
 - NIT 1: "its kind's section" lost "if any": two of Girsa's roles have no kind, and are told of a section that is not
-  there. At the next touch.
+  there. At the next touch, with a cut elsewhere: it is 8 characters (the operator takes it, #2550).
+- LANDED as 6e180c00, the same patch-id (6eefae9e), pinned (#2550).
 
 ## 2. The setting (#2540, mishmeret-operator), at a776baf6
 
