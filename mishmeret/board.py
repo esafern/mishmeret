@@ -1224,6 +1224,12 @@ def ringing(now=None, path=None):
         return False
 
 
+def fenced_claude():
+    """This project's roles that no SendMessage reaches, nor leaves (config.fenced_claude)."""
+    cfg = config.load()
+    return config.fenced_claude(cfg, in_state_dir(cfg, "") if "state_dir" in cfg else None)
+
+
 def ring_event(role, session, what):
     """A ring the watch typed into a running role (item 7, condition 16): its role, session and what it rang. `role` may
     be a second session's address (rings() gives it, the watch passes it on): the row is its role's, with `address`
@@ -2221,9 +2227,14 @@ def main(argv=None):
                 # where it does not, the copy by hand - the guard's rule, read the same way
                 project = args.to.split("/")[0]
                 kept = f"message #{m['msg']} to {args.to} kept on {project}'s Board"
-                bell = config.other_project(project)["rings"]     # not `rings`: main() calls rings() too
+                other = config.other_project(project)
+                bell = other["rings"]                             # not `rings`: main() calls rings() too
                 if bell and ringing(path=bell):
-                    if m["text"].lstrip().startswith("URGENT:"):
+                    if m["text"].lstrip().startswith("URGENT:") and (m["to"] in other["fenced"]
+                                                                     or args.role in fenced_claude()):
+                        print(f"{kept} - urgent, but no SendMessage goes into a fence or out of one: {project}'s watch "
+                              f"rings it when {m['to']}'s turn ends; {m['to']} marks it done there")
+                    elif m["text"].lstrip().startswith("URGENT:"):
                         print(f"{kept} - urgent: now SendMessage {m['to']} \"URGENT: message #{m['msg']} on {project}'s "
                               f"Board\"; {m['to']} marks it done there")
                     else:
@@ -2240,6 +2251,9 @@ def main(argv=None):
                     then = (f"no watch rings here: send it to {m['to']}'s session as well, headed \"message "
                             f"#{m['msg']}\" - to a role run by pi, which has no SendMessage, ask the reviewer to say "
                             f"\"inbox\" to it")
+                elif m["text"].lstrip().startswith("URGENT:") and {m["to"], args.role} & fenced_claude():
+                    then = (f"urgent, but no SendMessage goes into a fence or out of one: the watch rings it when "
+                            f"{m['to']}'s turn ends")
                 elif m["text"].lstrip().startswith("URGENT:"):
                     then = (f"urgent: now SendMessage {m['to']} \"URGENT: message #{m['msg']}\" (a gist after it if "
                             f"you like) - it cuts into {m['to']}'s turn; else the watch rings it when idle")

@@ -16,8 +16,10 @@ import json
 import os
 import re
 import shlex
+import stat
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -30,7 +32,18 @@ TMP = ("/private/tmp", "/private/var/folders")          # scratch, each session'
 # session writes. No other is open: what pi loads at its start (an extension, a prompt) would be a word to the next one
 HOMES = {"pi": ("PI_CODING_AGENT_DIR", "~/.pi/agent", ("AGENTS.md", "settings.json", "bin"),
                 # pi locks settings.json to read it, and reads nothing without the lock
-                r"((auth|trust|models-store|mcp-auth)\.json|settings\.json\.lock|mcp\.log|(sessions|tmp)(/|$))")}
+                r"((auth|trust|models-store|mcp-auth)\.json|settings\.json\.lock|mcp\.log|(sessions|tmp)(/|$))"),
+         "claude": ("CLAUDE_CONFIG_DIR", "~/.claude",
+                    ("CLAUDE.md", "settings.json", "skills", "agents", "commands", "plugins"),
+                    # as run (notes/PLAN-FENCE-HOMES.md, 5); `jobs` and `daemon` not, which a background start needs
+                    r"(\.claude\.json|history\.jsonl|mcp-needs-auth-cache\.json|(backups|cache|debug|file-history"
+                    r"|plans|projects|session-env|sessions|shell-snapshots|state|tasks)(/|$))")}
+# Claude Code's marks of the versions that run, by which an update takes no running one away: `<version>@<pid>.lock`,
+# written first as `….lock.tmp.<8 hex digits>`. A session's own is open to it, by its pid, and no other's (49)
+MARKS = "~/.local/state/claude/locks"
+# ... so its fence is given that pid, which every later step of the start line keeps, each being an exec
+OWN_PID = f"/bin/sh -c 'exec {BOX} -D PID=$$ -f \"$0\" \"$@\"' "
+OLD = "+3d"             # a role's scratch, cleared so long after it last changed and was last read (48)
 
 
 def q(path):
@@ -50,19 +63,55 @@ def home_of(cfg, role):
     return os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "homes", role)
 
 
+def runner_of(cfg, role):
+    return next(r for r in cfg["roles"] if r["name"] == role).get("runner", "claude")
+
+
 def runner_home(cfg, role):
     """HOMES' row for the role's runner."""
-    runner = next(r for r in cfg["roles"] if r["name"] == role).get("runner", "claude")
-    if runner not in HOMES:
-        raise ValueError(f"{role} runs {runner}, which has no home of its own yet: "
-                         f"only {', '.join(HOMES)} can be fenced")
-    return HOMES[runner]
+    return HOMES[runner_of(cfg, role)]
+
+
+def temp_of(cfg, role):
+    """A Claude Code role's temp folder: its scratch, and the socket by which its session is spoken to, which no other
+    fence opens (condition 40). Beside the Board, since the guard closes the main clone, where its home is, to the
+    Write tool, and since a socket's path holds 103 bytes."""
+    return os.path.join(config.expand(cfg["board_dir"]), "tmp", role)
+
+
+def token_file(cfg):
+    """The settings file that signs a Claude Code role in, `claude --settings` (conditions 41, 42): the reviewer's
+    token, made for a year, and nothing else. By the file, since `ps -E` shows a program's environment. What it holds
+    is never said."""
+    at = os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "claude-token.json")
+    why = None
+    try:
+        info = os.lstat(at)
+        if not stat.S_ISREG(info.st_mode):
+            why = "is no plain file"
+        elif info.st_mode & 0o077:
+            why = f"is open to other users: chmod 600 {shlex.quote(at)}"
+        else:
+            with open(at, encoding="utf-8") as fh:
+                held = json.load(fh)
+            token = held["env"]["CLAUDE_CODE_OAUTH_TOKEN"]
+            if held != {"env": {"CLAUDE_CODE_OAUTH_TOKEN": token}} or not re.fullmatch(r"[!-~]+", token):
+                why = "does not hold a token, whole, and nothing more"
+    except FileNotFoundError:
+        why = "is not there"
+    except (OSError, ValueError, KeyError, TypeError):
+        why = "does not hold a token"
+    if why:
+        raise ValueError(f"no Claude Code role can sign in: {at} {why} (docs/REFERENCE.md, A role's fence)")
+    return at
 
 
 def make_home(cfg, role):
     """The role's home, made or mended: the reviewer's settings linked, nothing of the role's own taken away."""
     _, theirs, links, _ = runner_home(cfg, role)
     home = home_of(cfg, role)
+    if os.path.islink(os.path.join(home, "sessions")):
+        raise ValueError(f"{home}/sessions is a link: something wrote it there - look at it, then take it away")
     os.makedirs(os.path.join(home, "sessions"), mode=0o700, exist_ok=True)
     for name in links:
         to, at = os.path.join(os.path.expanduser(theirs), name), os.path.join(home, name)
@@ -72,13 +121,35 @@ def make_home(cfg, role):
             raise ValueError(f"{at} is no link to {to}: something wrote it there - look at it, then take it away")
         if not os.path.islink(at) and os.path.exists(to):
             os.symlink(to, at)
+    if runner_of(cfg, role) == "claude":
+        no_first_questions(home)
     return home
+
+
+def no_first_questions(home):
+    """The mark, in the home's own `.claude.json`, that Claude Code's first questions were answered: in a new home they
+    can end in "Select login method" though the token is given (2.1.358, run). Whether to trust the folder is still
+    asked. The rest of the file stays; the role writes in it and beside it, so no link is followed, reading or writing,
+    and a file that is no settings is left as it is."""
+    at, held = os.path.join(home, ".claude.json"), {}
+    try:
+        with open(os.open(at, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), encoding="utf-8") as fh:
+            held = json.load(fh)
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError):
+        return
+    if isinstance(held, dict) and not held.get("hasCompletedOnboarding"):
+        fd, new = tempfile.mkstemp(dir=home)
+        with open(fd, "w", encoding="utf-8") as fh:
+            json.dump({**held, "hasCompletedOnboarding": True}, fh)
+        os.replace(new, at)
 
 
 # Run inside the fence before the runner: it signs in by its own home's login, so no key or token of the pane's shell
 # goes with it (item 15). By their names alone; `exec`, so that the runner is still the pane's own child
-KEYLESS = ("/bin/sh -c 'unset $(env | sed -nE \"s/^([A-Za-z0-9_]*(_API_KEY|_TOKEN|_SECRET))=.*/\\1/p\"); "
-           "exec \"$@\"' sh ")
+KEYLESS = "/bin/sh -c 'unset $(env | sed -nE \"s/^([A-Za-z0-9_]*(_API_KEY|_TOKEN|_SECRET))=.*/\\1/p\"); "
+SIGNED_IN = "t=$1; shift; exec \"$@\" --settings \"$t\"' sh "          # before the path of token_file, and the runner
 
 
 def open_inside(cfg, role, at):
@@ -89,7 +160,7 @@ def open_inside(cfg, role, at):
              *(os.path.join(main, p) for p in (".git/HEAD", ".git/config", ".claude/settings.json")),
              *(os.path.join(home, n) for n in runner_home(cfg, role)[2])]
     tries = 'for f; do (: >> "$f") 2>/dev/null && echo "$f"; done; :'
-    did = subprocess.run([BOX, "-f", at, "/bin/sh", "-c", tries, "sh", *filter(os.path.isfile, files)],
+    did = subprocess.run([BOX, "-D", "PID=0", "-f", at, "/bin/sh", "-c", tries, "sh", *filter(os.path.isfile, files)],
                          capture_output=True, text=True)
     if did.returncode:
         raise ValueError(f"macOS does not take {role}'s fence: {did.stderr.strip()}")
@@ -99,6 +170,10 @@ def open_inside(cfg, role, at):
 def start(cfg, role):
     """The words that go before the runner on `role`'s start line, its home and its fence made. A fence that macOS does
     not take, or that leaves open what it must close, is an error here, before anything starts."""
+    claude = runner_of(cfg, role) == "claude"
+    if claude and cfg.get("background"):
+        raise ValueError(f"{role} is to run in the background, which Claude Code cannot do from inside a fence")
+    token = token_file(cfg) if claude else None
     home, state = make_home(cfg, role), os.path.dirname(os.path.dirname(home_of(cfg, role)))
     if not os.path.exists(os.path.join(state, "doors", f"{role}.sock")):
         raise ValueError(f"the hand has made no door for {role}, which could write nothing from inside a fence")
@@ -115,7 +190,26 @@ def start(cfg, role):
     if left:
         raise ValueError(f"{role}'s fence leaves open what it must close: {', '.join(left)}")
     os.replace(at + ".new", at)
-    return f"{runner_home(cfg, role)[0]}={shlex.quote(home)} {BOX} -f {shlex.quote(at)} {KEYLESS}"
+    words = f"{runner_home(cfg, role)[0]}={shlex.quote(home)} "
+    if not claude:
+        return f"{words}{BOX} -f {shlex.quote(at)} {KEYLESS}exec \"$@\"' sh "
+    # the way that our readers ask for its sessions (role_sessions.py; condition 45)
+    reader, tmp = os.path.join(state, "readers", role), temp_of(cfg, role)
+    os.makedirs(reader, mode=0o700, exist_ok=True)
+    if not os.path.islink(os.path.join(reader, "sessions")):
+        os.symlink(os.path.join(home, "sessions"), os.path.join(reader, "sessions"))
+    os.makedirs(tmp, mode=0o700, exist_ok=True)
+    # its old scratch, as macOS clears /private/tmp - by ctime, since a copy may keep an old date; inside its own fence,
+    # so that a link the role put there leads to nothing that the role could not take away itself (48)
+    for what in ("! -type d ! -type s -atime " + OLD, "-type d -empty"):
+        try:
+            subprocess.run([BOX, "-D", "PID=0", "-f", at, "/usr/bin/find", tmp, "-mindepth", "1", *what.split(),
+                            "-ctime", OLD, "-delete"], stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
+        except subprocess.TimeoutExpired:
+            pass                                # the rest at the next start
+    # its updates are the reviewer's (28); git run in its scratch does not find the Board's own repository above it (48)
+    return (f"{words}CLAUDE_CODE_TMPDIR={shlex.quote(tmp)} GIT_CEILING_DIRECTORIES={shlex.quote(os.path.dirname(tmp))} "
+            f"DISABLE_AUTOUPDATER=1 {OWN_PID}{shlex.quote(at)} {KEYLESS}{SIGNED_IN}{shlex.quote(token)} ")
 
 
 def ports(cfg):
@@ -145,6 +239,14 @@ def profile(cfg, role):
               rx(f"^{e(git)}/(logs/)?refs/heads/({names})[^/]*$"),
               rx(f"^{e(state)}/pi-sessions/{e(role)}\\.(json|request|answer)"),
               rx(f"^{e(board)}/(budget_told|usage)\\.json(\\.|$)")]
+    own = []                                                            # the sockets of its own scratch
+    if runner_of(cfg, role) == "claude":
+        tmp, marks = real(temp_of(cfg, role)), real(os.path.expanduser(MARKS))
+        # the eight digits spelled out: `{8}` matches nothing in a fence's pattern, and nothing says so (#2600)
+        end = f"\\.lock(\\.tmp\\.{'[0-9a-f]' * 8})?$"
+        allow += [rx(f"^{e(tmp)}/"),            # what is in its temp folder, never the folder's own entry (48)
+                  f"(regex (string-append {q(f'^{e(marks)}/[^/]+[@#]')} (param \"PID\") {q(end)}))"]
+        own = [rx(f"^{e(tmp)}/claude-{os.getuid()}/")]
     # in its own tree: a settings file that would switch its guard off; the files by which git, run there from outside,
     # finds its settings; and the folders that hold them, or another could be put in their place
     kept = [p for t in trees for g in [Where(t).git_dir]
@@ -158,7 +260,7 @@ def profile(cfg, role):
             # hex digit
             rx("^/private/tmp/(ccd?-|claude-[a-z]*[g-z]|srt-obs)")]
     sockets = [f"(literal {q('/private/var/run/mDNSResponder')})", f"(literal {q(f'{state}/doors/{role}.sock')})",
-               f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees),
+               f"(subpath {q(TMP[1])})", *(f"(subpath {q(t)})" for t in trees), *own,
                rx(f"^/private/tmp/(mh-|claude-{os.getuid()}/)")]
     lines = ["(version 1)", "(allow default)", "(deny file-write*)",
              "(allow file-write*", *("  " + a for a in allow), ")", "(deny file-write*", *("  " + d for d in deny), ")",

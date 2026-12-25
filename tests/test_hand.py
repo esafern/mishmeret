@@ -762,13 +762,21 @@ def _fenced_starts(hand):
             json.dump(dict(cfg, fence={"hand": [A, B, V], "roles": [B]}), fh)
         typed = run("agents.sh")[1]
         with open(os.path.join(hand.root, "s", f"start-{B}.sh"), encoding="utf-8") as fh:
-            return typed, fh.read() if runner == "pi" else ""
+            return typed, fh.read()
     typed, line = started("pi")
     assert own in line and "\"$@\"' sh pi " in line and f"MISHMERET_DOOR='{hand.door(B)}' " in line, (typed, line)
     assert "sandbox-exec" not in typed and f"claude --agent {A} " in typed
     typed, _ = started("claude")
-    assert f"{B}: not started - its fence could not be made: {B} runs claude" in typed, typed
+    assert f"{B}: not started - its fence could not be made: no Claude Code role can sign in: " in typed, typed
     assert f"claude --agent {B} " not in typed and f"claude --agent {A} " in typed
+    with open(f"{s}/claude-token.json", "w", encoding="utf-8") as fh:
+        json.dump({"env": {"CLAUDE_CODE_OAUTH_TOKEN": "placeholder-token"}}, fh)
+    os.chmod(f"{s}/claude-token.json", 0o600)
+    # its line is read from a file as well: typed, it would be cut at 1,024 bytes
+    typed, line = started("claude")
+    assert f"claude --agent {B} " not in typed and f". '{s}/start-{B}.sh'" in typed, typed
+    assert f"CLAUDE_CONFIG_DIR={s}/homes/{B} " in line and f"sh {s}/claude-token.json claude --agent {B} --name {B}" in line
+    assert f"MISHMERET_DOOR='{hand.door(B)}' " in line and "placeholder-token" not in line, line
     os.unlink(hand.door(B))
     assert "not started - its fence could not be made: the hand has made no door" in started("pi")[1]
     assert run("agents.sh", "--restart", "--no-fence")[0].returncode == 0

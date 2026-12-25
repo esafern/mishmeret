@@ -3647,10 +3647,10 @@ def _role_named(name, names):
     return next((r for r in names if name == role_sessions.address(r, name)), None)
 
 
-def _whose(target, resumed, names):
+def _whose(target, resumed, names, homes=()):
     """The roles whose sessions `target` can reach: a background session's id or session id by its start, or a part of
     its name, as Claude Code reads one (None: all of them); for one `resumed`, by its transcript too, since a session
-    that ended in a pane is in no list."""
+    that ended in a pane is in no list. `homes`: the folders of other projects' roles' homes (#2471)."""
     import role_sessions
     import role_usage
     out = set()
@@ -3665,6 +3665,9 @@ def _whose(target, resumed, names):
         found = role_usage.claude_files(glob.escape(target) + ".jsonl", any_tree=True, plain=False)
         out.update(_role_named(r or "", names) for p in found
                    for r in (role_usage.home_role(p), role_sessions.named(p)[0]))
+        out.update(_role_named(r or "", names) for h in homes
+                   for p in glob.glob(os.path.join(glob.escape(h), "*", "projects", "*", glob.escape(target) + ".jsonl"))
+                   for r in (os.path.relpath(p, h).split(os.sep)[0], role_sessions.named(p)[0]))
     return out - {None}
 
 
@@ -3700,7 +3703,7 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
     acts += [(f"background.py {verb}", (rest or [""])[0], False, False)
              for _, verb, rest in _calls(command, masked, "background.py") if verb in BACKGROUND_STEPS]
     others, unread = _other_projects() if acts else ({}, False)
-    names = ROLE_NAMES | set(others)
+    names, homes = ROLE_NAMES | set(others), {o["homes"] for _, o in others.values() if o.get("homes")}
     for what, target, resumed, claudes in acts:
         if target is not None and (not target or re.search(r"[$`{*?\[]", target)):
             if not claudes and depth:           # background.py asks for itself, whatever its text said
@@ -3714,7 +3717,7 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
         try:
             if unread:
                 raise role_sessions.Unreadable("a project in the config's `projects` could not be read, nor its roles")
-            whose = (_whose(target, resumed, names) if claudes and what not in starts else
+            whose = (_whose(target, resumed, names, homes) if claudes and what not in starts else
                      {_role_named(target, names)} - {None})
         except role_sessions.Unreadable as e:
             return (f"refused by the role guard [session-unread]: whose session `{what}` reaches is not known ({e}) - run it "
@@ -4465,8 +4468,11 @@ def message_refusal(role, tool_input):
         send = f"`python3 {stand_in} send --role {role} --to <role> --text-file F`"
     whose = f"{project}'s" if project else "this project's"
     head = (f"refused by the role guard [urgent-only]: the watch rings {whose} roles, so a message goes on {where} alone - {send}, and the watch rings it into the receiver's session "
-            "when it is idle (#124). A SendMessage cuts into its turn, for what cannot wait: send the Board message with "
-            "its text beginning \"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". ")
+            "when it is idle (#124). " +
+            ("No SendMessage goes into a fence or out of one: an \"URGENT:\" message too waits for the turn's end. "
+             if role in board.fenced_claude() or name in (other["fenced"] if project else board.fenced_claude()) else
+             "A SendMessage cuts into its turn, for what cannot wait: send the Board message with "
+             "its text beginning \"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". "))
     m = URGENT.match(text)
     if not m:
         return head + "This one does not begin \"URGENT: message #N\"."

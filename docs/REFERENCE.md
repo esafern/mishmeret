@@ -721,8 +721,7 @@ through a project's shim; the shim's own words give the line that makes a pin ag
 
 notes/PLAN-FENCE.md, piece 2. macOS's sandbox (`sandbox-exec`) round the whole session of each role that the config's
 `fence.roles` names, each of them in `fence.hand` too. The guard judges a command's words; the fence holds the act,
-whatever its spelling. TODAY FOR A ROLE RUN BY PI ALONE: a Claude Code role named there is not started, and its pane
-says so. A Mac's alone.
+whatever its spelling. A Mac's alone. What a role run by Claude Code needs besides is under A CLAUDE CODE ROLE'S HOME.
 
 `fence.py ROLE` prints a role's fence, made from the config. Writing is closed but for: its `worktrees`, scratch
 (`/private/tmp`, `/private/var/folders`), git's objects, its own worktree's record and its own branches (`branches`, the
@@ -736,7 +735,7 @@ Boards' ports and port 22 at every address, words typed into its terminal for th
 Apple events and `top` (it runs as root and can signal any program: a role in a fence reads the CPU's last
 figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
 
-ITS HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
+A PI ROLE'S HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
 `AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its
 own, so it needs one sign-in, the reviewer's, in the role's own pane, where pi runs inside the fence. It takes three
 lines: `/login`; `/model` with the provider and the model, `anthropic/<the model of the role's last session>`, since pi
@@ -745,11 +744,36 @@ pi on that folder outside the fence: its login file can hold a command that pi r
 file. The usage figures, the page, the scripts and the guard read each home's sessions, pi's and Claude Code's, beside
 the reviewer's own folder.
 
+A CLAUDE CODE ROLE'S HOME, the same folder, is its `CLAUDE_CONFIG_DIR`. The reviewer's `CLAUDE.md`, `settings.json`,
+skills, agents, commands and plugins are links in it; of what a next session would load, the role can write
+`.claude.json` alone (README, Limits). Open beside it: the role's own temp folder, `<board_dir>/tmp/<role>`
+(`CLAUDE_CODE_TMPDIR`), where its scratch is, and the socket by which another session would type into it, which no
+program in a fence reaches. A start clears from it what has neither changed nor been read for three days. Claude Code's
+updates are off inside (`DISABLE_AUTOUPDATER`); the reviewer's own sessions make them.
+  IT SIGNS IN by `<state_dir>/claude-token.json`, one file for all such roles, which `claude --settings` reads. The
+reviewer makes it, in a terminal window that is no role's pane, and closes the window after it:
+
+    claude setup-token
+    (umask 077; printf '{"env":{"CLAUDE_CODE_OAUTH_TOKEN":"%s"}}' "$(pbpaste | tr -d '[:space:]')" > <state_dir>/claude-token.json); pbcopy < /dev/null
+
+The first line opens the browser and prints a token, good for a year, to be copied before the second. Name the file in
+`guard.sensitive_paths`, so that no session reads it, and with it `<state_dir>/homes/*/.claude.json*` and
+`<state_dir>/homes/*/backups/*`, which can name the reviewer's account. Any program of the reviewer's own can still read
+them. A role is not started while the token's file is missing, a link, open to other users, or holds anything but a
+token.
+  ITS FIRST START ASKS, in its pane, whether to trust the folder, and the reviewer answers ("No, exit" is the choice
+that stands first); a later one may ask about the browser. The answers stay in its home. Where a start asks how to sign
+in, do not: leave it, and tell the builder.
+  A start in the background (`background`) is refused: Claude Code cannot begin one from inside a fence. No SendMessage
+goes into a fence or out of one, so an `URGENT:` message waits for the turn's end, as any other. `agents.sh --resume`
+takes the role's last session by the Board's record from its home; with none there, as on the first start after the
+move, the role starts fresh and the list of what is resumed says so.
+
 ITS START: `agents.sh` has `fence.py --start ROLE` make the home and the fence, then try the fence: the record, main's
 git files, the settings, the config, the fence itself and the home's links are each opened for appending inside it,
 nothing written. Where one opens, macOS does not take the fence, or the hand has made the role no door, the role is not
 started and its pane says why. Variables named `*_API_KEY`, `*_TOKEN` and `*_SECRET` do not go in with it.
-`bash agents.sh --restart --no-fence` starts every role with neither door nor fence, from the reviewer's own pi folder.
+`bash agents.sh --restart --no-fence` starts every role with neither door nor fence, from the reviewer's own folders.
 
 ITS FINISH: the Stop hook writes the close file alone, the closing message in it. The watch, within a minute, puts the
 message in the history and closes the session. A prompt in that minute stands the close down, and that message is then

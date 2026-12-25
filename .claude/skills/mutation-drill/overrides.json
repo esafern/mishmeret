@@ -29,6 +29,10 @@
   }
  },
  "notes/cross-send/mutations.json": {
+  "c6 a relative state_dir not under that project's root": {
+   "old": "state = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state))",
+   "new": "state = os.path.expanduser(state)"
+  },
   "c9 read_events given a folder reads this Board": {
    "old": "path = os.path.join(folder, \"board.jsonl\") if folder else _path()",
    "new": "path = _path()"
@@ -111,6 +115,17 @@
   "b10-with-role-own-work": {
    "old": "_new_work(role, events, starts[-1] if starts else None, notices=False)",
    "new": "(None if oc.get(\"with\") else _new_work(role, events, starts[-1] if starts else None, notices=False))"
+  }
+ },
+ "notes/fence/mutations.json": {
+  "f5 a runner with no home fenced": {
+   "retired": "the rule left the code: each runner has a home (notes/PLAN-FENCE-HOMES.md)"
+  }
+ },
+ "notes/fence-readers/mutations.json": {
+  "r8 a resume reads the reviewer's folder alone": {
+   "old": "if started and role_usage.home_role(p) == role",
+   "new": "if started and role_usage.home_role(p) is None"
   }
  },
  "notes/fence/mutations-start.json": {
@@ -225,6 +240,10 @@
   }
  },
  "notes/hand/mutations.json": {
+  "w1 no door on a start line": {
+   "old": "$CLEAN $(door \"$2\")$(woken)",
+   "new": "$CLEAN $(woken)"
+  },
   "l7 a verdict taken back": {
    "old": "                if word == board.LANDS:\n                    return\n",
    "new": "                return\n"
@@ -320,6 +339,10 @@
   }
  },
  "notes/watch-faults/mutations.json": {
+  "m-urgent-wording": {
+   "old": "                elif m[\"text\"].lstrip().startswith(\"URGENT:\"):\n                    then",
+   "new": "                elif False:\n                    then"
+  },
   "w3-watch-says-1": {
    "old": "        1) say \"the watch: due a start ($why), not started - $(says_why \"$pane\")\" ;;\n",
    "new": ""
@@ -399,6 +422,10 @@
   }
  },
  "notes/session-faults/mutations.json": {
+  "s1 the pi start line typed from a file": {
+   "old": "  term_send \"$1\" \". '$file'\"",
+   "new": "  term_send \"$1\" \"$3\""
+  },
   "s5 the role's names among them (V144 NOTE 1)": {
    "old": "MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN MISHMERET_DOOR\"",
    "new": "MISHMERET_AS\""
@@ -416,8 +443,8 @@
    "new": "$(door \"$1\")$inside$line"
   },
   "n11 Claude Code's line has none": {
-   "old": "$(door \"$2\")$(woken)claude --agent",
-   "new": "$(door \"$2\")claude --agent"
+   "old": "$(door \"$2\")$(woken)${inside}claude --agent",
+   "new": "$(door \"$2\")${inside}claude --agent"
   }
  },
  "notes/script-and-cd/mutations.json": {
@@ -463,6 +490,10 @@
   }
  },
  "notes/role-sessions/mutations.json": {
+  "s24 another project's roles not known": {
+   "old": "    names, homes = ROLE_NAMES | set(others), ",
+   "new": "    names, homes = ROLE_NAMES, "
+  },
   "s14 a transcript in this project's folder alone": {
    "old": "+ \".jsonl\", any_tree=True, plain=False)",
    "new": "+ \".jsonl\", plain=False)"

@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from conftest import PKG, REPO, TYPED, tty_of  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
+from conftest import PKG, REPO, TYPED, project_config, tty_of  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
 
 
 def test_role_sessions_finds_each_roles_latest_session_for_agents_sh_resume(tmp_path, capsys, monkeypatch):
@@ -403,12 +403,13 @@ def test_a_role_starts_with_no_project_config_inherited(tmp_path):
     starts = [line for line in typed.read_text().splitlines() if "claude --agent" in line]
     assert out.returncode == 0 and len(starts) == 5, (out.returncode, out.stderr, starts)
     assert all("&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM claude --agent ex-" in s for s in starts), starts
-    assert '$CLEAN $(door "$2")claude --resume $sid' in open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read(), "the resume too"
+    assert '$CLEAN $(door "$2")${inside}claude --resume $sid' in open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read(), "the resume too"
     # THE RESUME LINE, the longest a Claude Code role is typed into a shell, under MAX_CANON's 1,024 bytes
     # (notes/PLAN-SESSION-FAULTS.md): its text from agents.sh, a 36-character session id, a long placeholder folder
     src = open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read()
-    resume = re.search(r'term_send "\$1" "(cd .\$DIR. && \$CLEAN \$\(door "\$2"\)claude --resume .*?)"\n', src).group(1)
-    line = (resume.replace('$(effort_of "$2")', "--effort xhigh")
+    resume = re.search(r'line="(cd .\$DIR. && \$CLEAN \$\(door "\$2"\)\$\{inside\}claude --resume .*?)" ;;\n', src).group(1)
+    assert 'if [ -n "$inside" ]; then from_file "$1" "$2" "$line"' in src       # a fenced role's is read from a file
+    line = (resume.replace('$(effort_of "$2")', "--effort xhigh").replace("${inside}", "")
             .replace("$RESUMED", re.search(r'^RESUMED="(.*)"$', src, re.M).group(1))
             .replace('$(door "$2")', "MISHMERET_DOOR='" + "d" * 103 + "' ")      # the longest path a socket has
             .replace("$DIR", "/home/placeholder/work/" + "p" * 40)
@@ -1287,6 +1288,97 @@ def test_a_completed_background_session_is_not_running(tmp_path, monkeypatch):
     out = subprocess.run([sys.executable, os.path.join(PKG, "role_sessions.py"), "--running", "ex-verifier"],
                          capture_output=True, text=True, timeout=60)
     assert (out.returncode, out.stdout) == (0, "absent - -\n"), out
+
+
+def test_a_home_is_asked_through_its_readers_folder_and_speaks_for_its_own_role(tmp_path, monkeypatch, capsys):
+    """Conditions 45, 46 (notes/PLAN-FENCE-HOMES.md, B): `claude agents` is given the reader's folder, never the home;
+    a row there counts for the home's role or its second session, for no other; a home that cannot be read is its
+    role's `unknown`, and stops no reader of the others. A stub `claude` that lists the folder it is given."""
+    import role_sessions
+    state = tmp_path / "state"
+    path = tmp_path / "mishmeret.json"
+    path.write_text(json.dumps(project_config(tmp_path, state_dir=str(state))), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+    theirs = tmp_path / "theirs"
+    row = lambda name, sid: {"name": name, "status": "idle", "sessionId": sid, "pid": 11, "kind": "interactive"}
+    for folder, rows in ((theirs, [row("ex-operator", "s1")]),
+                         (state / "readers" / "ex-builder", [row("ex-builder", "s2"), row("ex-builder-2", "s3"),
+                                                             row("ex-verifier", "s4"), row(7, "s5"), "no row"]),
+                         (state / "readers" / "ex-verifier", [row("ex-verifier", "s6")]),
+                         (state / "homes" / "ex-builder", [row("ex-builder", "the home itself")])):
+        folder.mkdir(parents=True)
+        (folder / "rows").write_text(json.dumps(rows), encoding="utf-8")
+    _claude(tmp_path, monkeypatch, f'cat "${{CLAUDE_CONFIG_DIR:-{theirs}}}/rows"')
+    for role in ("ex-builder", "ex-verifier"):
+        (state / "homes" / role / "sessions").mkdir(parents=True)
+    read = lambda: [r.get("sessionId") or r for r in role_sessions.running()]
+    assert read() == ["s1", "s2", "s3", "s6"]
+    # asked from inside a role's own session, whose folder is its home: the reviewer's own is asked all the same
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(state / "homes" / "ex-builder"))
+    assert read() == ["s1", "s2", "s3", "s6"]
+    monkeypatch.delenv("CLAUDE_CONFIG_DIR")
+    unknown = {"name": "ex-builder", "kind": "interactive", "status": "unknown"}
+    (state / "readers" / "ex-builder" / "rows").write_text("not json", encoding="utf-8")
+    assert read() == ["s1", unknown, "s6"] and "ex-builder: claude agents: " in capsys.readouterr().err
+    assert role_sessions.role_info("ex-builder") == "unknown - -"
+    (state / "readers" / "ex-builder" / "rows").write_text("[]", encoding="utf-8")
+    assert read() == ["s1", "s6"]
+    (state / "homes" / "ex-builder" / "sessions").rmdir()
+    assert read() == ["s1", unknown, "s6"]
+    (state / "homes" / "ex-builder" / "sessions").symlink_to(state / "homes" / "ex-verifier" / "sessions")
+    assert read() == ["s1", unknown, "s6"]
+
+
+def test_a_role_resumes_from_the_folder_that_it_is_started_with(tmp_path, monkeypatch, capsys):
+    """`claude --resume` looks in one folder: a fenced role's home, else the reviewer's (#2495's note, #2576's LOW 3).
+    The last session in the other is not offered; one that runs, wherever it is, is live, never started twice."""
+    import role_sessions
+    state, theirs = tmp_path / "state", tmp_path / "theirs"
+    path = tmp_path / "mishmeret.json"
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+
+    def config_is(**more):
+        cfg = project_config(tmp_path, state_dir=str(state), **more)
+        cfg["claude_projects"] = str(theirs)
+        path.write_text(json.dumps(cfg), encoding="utf-8")
+
+    config_is(fence={"hand": ["ex-builder"], "roles": ["ex-builder"]})
+    tree = os.path.basename(role_sessions.role_usage.project_dir())
+    home = state / "homes" / "ex-builder" / "projects" / tree
+    for folder, sid, role, at in ((theirs / tree, "old-b", "ex-builder", 1000), (home, "new-b", "ex-builder", 2000),
+                                  (theirs / tree, "old-v", "ex-verifier", 1000),
+                                  (state / "homes" / "ex-verifier" / "projects" / tree, "new-v", "ex-verifier", 2000)):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{sid}.jsonl").write_text(json.dumps({"type": "agent-setting", "agentSetting": role}) + "\n",
+                                             encoding="utf-8")
+        os.utime(folder / f"{sid}.jsonl", (at, at))
+
+    def said():
+        assert role_sessions.main(["ex-builder", "ex-verifier"]) == 0
+        return [line.split("\t")[1:] for line in capsys.readouterr().out.splitlines()]
+    monkeypatch.setattr(role_sessions, "live_sessions", set)
+    import board
+    fresh = "no record of its last session where it starts now: started fresh"
+    board.session_event("ex-builder", "start", "old-b")     # just moved into its home
+    assert [s[:2] for s in said()][0] == ["none", fresh]
+    board.session_event("ex-builder", "start", "new-b")
+    # a file that it wrote there later, of no session that started (PLAN-FENCE.md, item 14)
+    (home / "made-up.jsonl").write_text((home / "new-b.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    assert [s[0] for s in said()] == ["new-b", "old-v"]
+    monkeypatch.setattr(role_sessions, "live_sessions", lambda: {"new-b", "new-v"})
+    assert said() == [["live", "new-b"], ["live", "new-v"]]
+    (home / "made-up.jsonl").unlink()
+    (home / "new-b.jsonl").unlink()
+    monkeypatch.setattr(role_sessions, "live_sessions", lambda: {"old-b"})
+    assert said()[0] == ["live", "old-b"]
+    monkeypatch.undo()
+    monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+    # its home could not be asked: it may run, so it is not started
+    monkeypatch.setattr(role_sessions, "running", lambda: [{"name": "ex-builder", "status": "unknown"}])
+    assert said()[0] == ["live", "ex-builder"]
+    monkeypatch.setattr(role_sessions, "running", list)
+    (state / "no-fence").write_text("", encoding="utf-8")   # agents.sh --restart --no-fence
+    assert [s[0] for s in said()] == ["old-b", "old-v"]
 
 
 @pytest.mark.parametrize("stub", ["exit 1", "echo 'not json'", "echo '{\"agents\": []}'", "echo '[]'; exit 1"])

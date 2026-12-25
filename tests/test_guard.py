@@ -1904,6 +1904,14 @@ def test_no_role_stops_or_types_into_another_roles_background_session(tmp_path, 
     # another project's roles are roles; while one cannot be read, its roles' names are not known
     monkeypatch.setattr(rg, "_other_projects", lambda: ({"far-builder": ("Far", {})}, False))
     assert "far-builder" in why("claude attach far-builder")
+    # ... and so is a session kept in the home of one (#2471): by the home it is in, and by the role that its file names
+    far = tmp_path / "far-homes"
+    for home, sid, named in (("far-builder", "f1", "x"), ("another", "f2", "far-builder"), ("another", "f3", "x")):
+        (far / home / "projects" / "tree").mkdir(parents=True, exist_ok=True)
+        (far / home / "projects" / "tree" / f"{sid}.jsonl").write_text(
+            json.dumps({"type": "agent-setting", "agentSetting": named}) + "\n", encoding="utf-8")
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({"far-builder": ("Far", {"homes": str(far)})}, False))
+    assert ["far-builder" in (why(f"claude --resume {s}") or "") for s in ("f1", "f2", "f3")] == [True, True, False]
     monkeypatch.setattr(rg, "_other_projects", lambda: ({}, True))
     assert "is not known" in why("claude stop dddd4444")
     monkeypatch.setattr(rg, "_other_projects", lambda: ({}, False))
@@ -3849,6 +3857,21 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
             and said in why and "--to Bproj/b-operator" in why, (message, why)
     assert run("b-operator", "URGENT: message #7") == (0, "")
     assert run("b-operator", "URGENT: message #7", "ex-operator")[1].find("message #7 is not this role's") > 0
+    # A CLAUDE CODE ROLE INSIDE A FENCE (notes/PLAN-FENCE-HOMES.md, 47): no SendMessage reaches it or leaves it, so none
+    # is taught; a role run by pi beside it is taught as before
+    fence = {"hand": ["ex-verifier"], "roles": ["ex-verifier"]}
+    write_project(tmp_path / "a", projects=projects, fence=fence)
+    none = "No SendMessage goes into a fence or out of one"
+    for to, role, says in (("ex-verifier", "ex-builder", True), ("ex-operator", "ex-verifier", True),
+                           ("ex-operator", "ex-builder", False), ("b-operator", "ex-builder", False)):
+        rc, why = run(to, "a routine note", role)
+        assert rc == 2 and (none in why) is says and ("then SendMessage" in why) is not says, (to, role, why)
+    whole = b_cfg.read_text(encoding="utf-8")
+    b_cfg.write_text(json.dumps(dict(json.loads(whole), fence={"hand": ["b-operator"], "roles": ["b-operator"]})),
+                     encoding="utf-8")
+    assert none in run("b-operator", "a note")[1]
+    b_cfg.write_text(whole, encoding="utf-8")
+    write_project(tmp_path / "a", projects=projects)
     # CPROJ'S CONFIG CANNOT BE READ (V103 LOW 2, v5; the architect's #690): its watch not known to ring, its roles'
     # names unknown - an address none of this project's roles passes; this project's own are judged as before
     write_project(tmp_path / "a", projects=dict(projects, Cproj={"config": str(tmp_path / "gone.json"), "accept": []}))

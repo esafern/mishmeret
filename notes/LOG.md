@@ -456,6 +456,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * CLAUDE_CODE_TMPDIR moves the file that ends each shell command (condition 30), and the sessions' sockets with it:
       one small session, 2.1.358, with no fence (#2516).
     * A LOGIN HAS A FIXED END that renewing does not move: found in that session's warning, not looked for.
+    * BUILT, the suite 740 passed; the reviewer asked how these roles sign in (#196). THE REAL PROGRAM, STARTED BY THE
+      BUILT LINE, ASKED FOR A LOGIN beside its token, which no test of mine could show, nor did the verifier's trial
+      (#2606). I pressed Enter once too often there, and it opened the sign-in page in the reviewer's browser.
+    * A TRIAL'S PROJECT INSIDE THE WORKTREE STOPPED THE ROWS: mutate.py copies the tree, and a socket cannot be copied.
+    * A ROLE WHOSE HOME CANNOT BE READ was `unknown` and yet would have been started again: --resume and every start ask
+      by session id, and that row had none. Found while writing the test, not by it.
 - M107 (four small repairs for the fence), 2026-12-25, LANDED 19ea2bf7..c61cc90d: PLAN-FENCE-READERS.md, "After it";
   READY TO LAND #2504, no finding; told #2512.
 - M106 (the fence's Claude half, step 1), 2026-12-24, LANDED fb0e9839..e2464a15 on 12-25: our readers look in a role's

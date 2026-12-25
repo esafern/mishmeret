@@ -616,6 +616,12 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     assert "kept on Bproj's Board - send nothing more: Bproj's watch rings it into b-operator's session" in out, out
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "URGENT: a fourth"]) == 0
     assert "urgent: now SendMessage b-operator \"URGENT: message #9 on Bproj's Board\"" in capsys.readouterr().out
+    # its receiver in a fence: no SendMessage reaches it (notes/PLAN-FENCE-HOMES.md, 47)
+    b_path.write_text(json.dumps(dict(raw, state_dir="scratch/watch", fence={"hand": ["b-operator"],
+                                                                            "roles": ["b-operator"]})), encoding="utf-8")
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "URGENT: one more"]) == 0
+    out = capsys.readouterr().out
+    assert "no SendMessage goes into a fence or out of one: Bproj's watch rings it" in out and "now Send" not in out, out
     os.utime(rings, (0, 0))                          # a watch long stopped: the copy again
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a fifth"]) == 0
     assert "Bproj's watch does not ring: now send it" in capsys.readouterr().out
@@ -627,6 +633,34 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     assert bd.main(["inbox", "--role", "ex-operator"]) == 0
     out = capsys.readouterr().out
     assert f"message #2 from Bproj/b-operator, " in out and bd.FROM_ANOTHER in out and out.count(bd.FROM_ANOTHER) == 1, out
+
+
+def test_an_urgent_message_names_no_sendmessage_where_none_arrives(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-FENCE-HOMES.md, 47: into a Claude Code role's fence, or out of one, the watch's ring is the only bell; a
+    role run by pi in a fence is as before, and so is every role after `--restart --no-fence`."""
+    from conftest import write_project
+    fence = {"hand": ["ex-builder", "ex-architect"], "roles": ["ex-builder", "ex-architect"]}
+    cfg = write_project(tmp_path, state_dir=str(tmp_path / "state"), board_dir=str(tmp_path / "board"), fence=fence)
+    raw = json.loads((tmp_path / ".claude" / "mishmeret.json").read_text(encoding="utf-8"))
+    next(r for r in raw["roles"] if r["name"] == "ex-architect")["runner"] = "pi"
+    raw["transcripts"] = {"claude": raw.pop("claude_projects"), "pi": str(tmp_path / "pi")}
+    (tmp_path / ".claude" / "mishmeret.json").write_text(json.dumps(raw), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", cfg)
+    monkeypatch.syspath_prepend(PKG)
+    import board as bd
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "rings.txt").write_text("", encoding="utf-8")
+
+    def told(role, to):
+        assert bd.main(["send", "--role", role, "--to", to, "--text", "URGENT: a placeholder"]) == 0
+        out = capsys.readouterr().out
+        assert ("no SendMessage goes into a fence or out of one" in out) is ("now SendMessage" not in out), out
+        return "now SendMessage" in out
+    assert [told(*w) for w in (("ex-operator", "ex-builder"), ("ex-builder", "ex-operator"),
+                               ("ex-operator", "ex-architect"), ("ex-operator", "ex-verifier"))] == [
+        False, False, True, True]
+    (tmp_path / "state" / "no-fence").write_text("", encoding="utf-8")
+    assert told("ex-operator", "ex-builder")
 
 
 def test_a_message_between_roles_is_kept_until_its_receiver_marks_it_done(tmp_path, monkeypatch, capsys):

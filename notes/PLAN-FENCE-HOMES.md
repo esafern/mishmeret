@@ -49,9 +49,11 @@ in the one folder that all of them, and the reviewer's own sessions, share.
 
 A. HOW A FENCED CLAUDE ROLE SIGNS IN: the reviewer's to choose, one item on the Board. RECOMMENDED, with the architect:
    the year's token, which nothing renews (41-43). Second: the login in a file, in the verifier's order (44).
-   THE TOKEN: `<state_dir>/claude-token`, which no fence opens to writing. The start line holds its path alone; the
-   fence's own `sh` reads it after it has dropped the pane's keys, every blank taken out (a terminal wraps a long line,
-   and a copy can hold the break). Missing, empty, a link, or open to other users: refused before anything runs.
+   THE TOKEN: `<state_dir>/claude-token.json`, a settings file that `claude --settings` reads, which no fence opens to
+   writing. Not by the environment, which `ps -E` shows (42 as changed, #2590). The start line holds its path alone. The
+   reviewer's line that writes it takes every blank out (a terminal wraps a long line, and a copy can hold the break).
+   Missing, a link, open to other users, or holding anything but one token, an empty one too: refused before anything
+   runs, and what it holds is never said.
    ONE TRIAL WITH THE REAL TOKEN FIRST (43): a session in a fence, its model, and the plan's windows in its status line,
    which the rule to finish at 97% reads (Board #164 A). If they do not come, it is the file.
    THE PARTS THAT DO NOT TURN ON A are built meanwhile.
@@ -64,16 +66,25 @@ D. THE TEMP FOLDER IS `<board_dir>/tmp/<role>`, not the home (the verifier's MED
    the main clone, where the guard refuses the Write tool, and the first project's paths pass macOS's 103 characters.
    Beside the Board: no more than 82 characters for any role of the three projects; every fence closes it already, and
    opens a role's own alone (40); the guard lets through there what it lets through in `/private/tmp` (12 calls judged,
-   no difference). The start makes it, and clears from it what is older than three days, as macOS does in
-   `/private/tmp`.
+   no difference). The start makes it, and clears from it what has neither changed (ctime, since a copy may keep an old
+   date) nor been read for three days, as macOS does in `/private/tmp`: inside the role's own fence, no link followed, a
+   socket left. The folder's own entry stays closed. GIT_CEILING_DIRECTORIES keeps git in a scratch folder from finding
+   the Board's own repository above it (48).
 
 ## The build
 
 - fence.py: HOMES gets Claude Code's row (its variable, the reviewer's folder, the links, the names that a session
   writes, as run); the start line's words get the temp folder, the updater switched off (28) and A. The start refuses C.
 - Claude Code's own mark of a running version, `~/.local/state/claude/locks`: closed, it warns that a later update may
-  delete the program that the role runs from. The fence opens the names of a session's own marks there,
-  `<version>[@#]<pid>.lock`, and no more. RUN FIRST: that this ends the warning.
+  delete the program that the role runs from. The fence opens the session's own mark there, by its pid, and no other's:
+  `<version>[@#]<pid>.lock` and the first name that it is written under, `….tmp.<8 hex digits>` (49). sandbox-exec is
+  given the pid by a `sh` whose every later step is an exec. RUN, 2.1.358 in the fence with a made-up token: both marks
+  made and taken away at its end, no warning.
+- A NEW HOME CAN ASK "Select login method" THOUGH THE TOKEN IS GIVEN. Seen in the fence, by fence.py's own start line,
+  the reviewer's settings linked, a made-up token, Anthropic's own server; not seen by the verifier with no fence, no
+  links and a stand-in server (#2606). Which of the three makes it, not looked for: the cure is the same. The start puts
+  `"hasCompletedOnboarding": true` in the home's `.claude.json`, also in one that is there and lacks it, as a sign-in
+  leaves it (44); then only the trust question is asked, and the token is used (run).
 - agents.sh: a Claude role's start line comes from a file, as pi's does: typed, it is cut at 1,024 bytes, and the
   verifier's count for the first project is over that.
 - agents.sh, `--resume`: a role's last session from the hand's own start rows (14), not from a file in the home that
@@ -108,7 +119,7 @@ fence, and refused or done inside, as for pi. Added:
 - the readers: 45 and 46, a home whose `sessions` is a link or no folder (34);
 - the guard: the Write tool in the role's temp folder;
 - `--resume` with no record in the home; the start's file, for a line over 1,024 bytes.
-Each rule has a row in notes/fence/mutations.json, red where the rule is checked.
+Each rule has a row in notes/fence/mutations-homes.json, red where the rule is checked.
 
 ## First, on its own: the memory (Board #194 A)
 
@@ -119,5 +130,6 @@ the shipped list or by our own `guard.tools` (38), and two rules in the builder'
 
 - mishmeret/fence.py, agents.sh, agents-lib.sh, role_sessions.py, role_guard.py, board.py, start_reading_report.py,
   config.py; docs/REFERENCE.md, README.md
-- tests/test_fence.py, test_sessions.py, test_guard.py, test_board.py; notes/fence/mutations.json
+- tests/test_fence.py, test_sessions.py, test_guard.py, test_board.py, test_hand.py, test_pi_piece2.py;
+  notes/fence/mutations-homes.json, and the drill's manifest and overrides
 - notes/PLAN-FENCE-HOMES.md, notes/LOG.md, notes/STATE-mishmeret-builder.md

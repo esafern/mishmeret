@@ -175,6 +175,7 @@ def test_a_project_whose_roles_all_run_pi_needs_no_claude_folder(proj, monkeypat
 def test_a_session_in_a_roles_own_home_is_found_by_every_reader(proj, capsys):
     """notes/PLAN-FENCE.md, the architect's condition 26: a fenced Claude Code role keeps its transcripts in a home of
     its own, and each reader finds them there as in the reviewer's folder, which it still reads."""
+    fence_builder(proj, "s-own")
     ru, rs, rg = load("role_usage"), load("role_sessions"), load("role_guard")
     at = lambda hm: f"2030-01-02T{hm}:00.000Z"
     asked = lambda hm: {"type": "user", "timestamp": at(hm), "message": {"content": "a question"}}
@@ -216,6 +217,15 @@ def test_a_project_with_no_state_folder_has_no_homes_and_its_sessions_are_read(p
     ru, rs = load("role_usage"), load("role_sessions")
     found = ru.transcript("s1", "ex-builder")
     assert rs.role_of(found) == "ex-builder" and list(ru.role_usage(DAY)) == ["ex-builder"], "homes, with no state folder"
+
+
+def fence_builder(proj, sid):
+    """The builder started inside its fence, last as the session `sid`: --resume looks for that one, in its home
+    (notes/PLAN-FENCE-HOMES.md)."""
+    path = proj / ".claude" / "mishmeret.json"
+    fence = {"hand": ["ex-builder"], "roles": ["ex-builder"]}
+    path.write_text(json.dumps(dict(json.loads(path.read_text(encoding="utf-8")), fence=fence)), encoding="utf-8")
+    load("board").session_event("ex-builder", "start", sid)
 
 
 def homed(role, sid, *records, runner="projects"):
@@ -268,6 +278,7 @@ def test_a_look_by_id_reads_the_roles_own_home_and_no_other_roles(proj, monkeypa
 
 def test_a_file_in_a_home_counts_for_no_other_role(proj, capsys):
     """Condition 33, a: the tokens, the idle waits and --resume's reader, for both runners; the guard takes both words."""
+    fence_builder(proj, "s-true")
     ru, rs, rg = load("role_usage"), load("role_sessions"), load("role_guard")
     true = homed("ex-builder", "s-true", *turns("ex-builder", READY))
     os.utime(true, (LATER - 60, LATER - 60))
@@ -313,6 +324,7 @@ def test_nothing_that_a_role_puts_in_its_home_stops_a_reader(proj, capsys):
     """mishmeret-verifier's MEDIUM 1 on 16b1838b and the architect's condition 34: a link that leads nowhere, a folder, a
     pipe (it hung each reader), a file with no right to read, in a Claude Code home and in a pi one; bytes that are no
     UTF-8 and records of another shape; each named as a session is."""
+    fence_builder(proj, "s-good")
     ru, rs, bs = load("role_usage"), load("role_sessions"), load("board_server")
     good = homed("ex-builder", "s-good", *turns("ex-builder", "yes"))
     at = lambda name: os.path.join(os.path.dirname(good), name + ".jsonl")

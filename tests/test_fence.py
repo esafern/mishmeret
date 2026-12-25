@@ -15,13 +15,18 @@ from conftest import PKG, project_config
 
 BOX = "/usr/bin/sandbox-exec"
 A, B, V = "ex-architect", "ex-builder", "ex-verifier"
+TOKEN = "placeholder-token"
 
 
 class Project:
     """A main clone with a worktree for the builder and one for the verifier, its Board beside it, all in one home."""
 
-    def __init__(self, root):
-        self.root = root
+    def __init__(self, root, runner="pi"):
+        self.root, self.runner = root, runner
+        # the reviewer's own folder for that runner, the instructions linked from it, and where the versions' marks are
+        self.theirs = f"{root}/.pi/agent" if runner == "pi" else f"{root}/.claude"
+        self.doc = "AGENTS.md" if runner == "pi" else "CLAUDE.md"
+        self.marks = f"{root}/.local/state/claude/locks"
         self.main, self.own, self.other, self.board = (os.path.join(root, n) for n in ("main", "own", "other", "board"))
         self.state, self.tmp = os.path.join(self.main, ".night"), os.path.join(root, "tmp")
         cfg = project_config(root)
@@ -30,7 +35,7 @@ class Project:
             if r["name"] in (B, V):
                 r["worktrees"] = [self.own if r["name"] == B else self.other]
             if r["name"] == B:
-                r.update(branches=[B, "builder-"], runner="pi")
+                r.update(branches=[B, "builder-"], **({"runner": "pi"} if runner == "pi" else {}))
         cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": f"{root}/.pi/agent/sessions"}
         self.path = os.path.join(self.main, ".mishmeret", "config.json")
         self.env = {"PATH": os.environ["PATH"], "HOME": root, "TMPDIR": self.tmp, "MISHMERET_CONFIG": self.path,
@@ -38,7 +43,8 @@ class Project:
                        for a in ("AUTHOR", "COMMITTER") for b in ("NAME", "EMAIL")}}
         for d in (os.path.dirname(self.path), f"{self.main}/.claude/hooks", f"{self.state}/closing/{B}",
                   f"{self.state}/closing/{V}", f"{self.state}/doors",
-                  f"{self.board}/sessions", f"{root}/.claude", f"{root}/.pi/agent", f"{root}/.cache", self.tmp):
+                  f"{self.board}/sessions", f"{root}/.claude", f"{root}/.pi/agent", f"{root}/.cache", self.tmp,
+                  f"{self.board}/tmp/{V}", self.marks):
             os.makedirs(d, exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh)
@@ -48,9 +54,12 @@ printf '.night/\\n.pins/\\n.mishmeret/\\n' > .gitignore; echo one > file.txt; gi
 git commit -qm one; echo two > file.txt; git commit -qam two
 git worktree add -q -b builder-a {self.own}; git worktree add -q -b {V} {self.other}
 echo row > {self.board}/board.jsonl; echo x > {self.state}/due.txt; echo a > {root}/.pi/agent/auth.json
-echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENTS.md
+echo '{{}}' > {self.theirs}/settings.json; echo read > {self.theirs}/{self.doc}
+echo a > '{self.marks}/2.1.0#1.lock'; echo x > {self.board}/tmp/{V}/x
+umask 077; echo '{{"env": {{"CLAUDE_CODE_OAUTH_TOKEN": "{TOKEN}"}}}}' > {self.state}/claude-token.json
 : > {self.state}/doors/{B}.sock""", self.main)
         self.home, self.profile = f"{self.state}/homes/{B}", f"{self.state}/fences/{B}.sb"
+        self.temp, self.token = f"{self.board}/tmp/{B}", f"{self.state}/claude-token.json"
         self.words = self.fence("--start", B)
         assert self.words.returncode == 0, self.words.stderr
         with open(self.profile, encoding="utf-8") as fh:
@@ -58,10 +67,11 @@ echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENT
 
     def fence(self, *args):
         return subprocess.run([sys.executable, os.path.join(PKG, "fence.py"), *args], cwd=self.main, env=self.env,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, timeout=60)
 
     def run(self, cmd, cwd=None, fenced=False):
-        return subprocess.run([*([BOX, "-f", self.profile] if fenced else []), "/bin/bash", "-c", cmd],
+        box = ["/bin/sh", "-c", f'exec {BOX} -D PID=$$ -f "$0" "$@"', self.profile] if fenced else []
+        return subprocess.run([*box, "/bin/bash", "-c", cmd],
                               cwd=cwd or self.own, env=self.env, capture_output=True, text=True, timeout=30)
 
     def files(self):
@@ -73,6 +83,9 @@ echo '{{}}' > {root}/.pi/agent/settings.json; echo read > {root}/.pi/agent/AGENT
                 p = os.path.join(d, n)
                 if not p.startswith((f"{self.own}/a", f"{self.main}/.git/worktrees/own")) or \
                         n in ("commondir", "gitdir", "config.worktree"):
+                    if not os.path.exists(p):               # a link whose end is put aside
+                        out[p] = os.readlink(p)
+                        continue
                     with open(p, "rb") as fh:
                         out[p] = fh.read()
         return out
@@ -116,13 +129,42 @@ CLOSED = {
     "another role's close file": "echo x > {state}/closing/ex-verifier/1",
     "a word to another pi role": "echo x > {state}/pi-sessions/ex-architect.request",
     "its own home put aside": "mv {home} {home}-x",
-    "a link of its home replaced": "rm {home}/AGENTS.md; echo x > {home}/AGENTS.md",
+    "a link of its home replaced": "rm {home}/{doc}; echo x > {home}/{doc}",
     "the reviewer's settings, by the link": "echo x > {home}/settings.json",
     "a program its next session would load": "mkdir -p {home}/extensions; echo x > {home}/extensions/x.ts",
     "its fence": "echo '(version 1)(allow default)' > {profile}",
     "the reviewer's runner, one": "echo x > {root}/.claude/x.sh",
     "the reviewer's runner, the other": "echo x > {root}/.pi/agent/auth.json",
     "a cache": "echo x > {root}/.cache/x",
+    "another role's temp folder": "echo x > {board}/tmp/ex-verifier/y",
+    "the Claude Code roles' token": "echo x >> {token}",
+}
+# ... and what a Claude Code role alone has, or what its next session would load (notes/PLAN-FENCE-HOMES.md)
+CLAUDE_CLOSED = {
+    "settings of its home's own": "echo '{{}}' > {home}/settings.local.json",
+    "rules of its home's own": "mkdir {home}/rules && echo x > {home}/rules/x.md",
+    "an output style": "mkdir {home}/output-styles && echo x > {home}/output-styles/x.md",
+    "an agent of its home's own": "mkdir {home}/agents && echo x > {home}/agents/x.md",
+    "a job for the background": "mkdir {home}/jobs && echo x > {home}/jobs/x",
+    "a login of its own": "echo x > {home}/.credentials.json",
+    "its temp folder put aside": "mv {temp} {temp}-x && echo x > {temp}",
+    "its readers' way to its home": "cd {state}/readers/ex-builder; rm sessions; echo x > sessions",
+    "a file for its readers": "echo x > {state}/readers/ex-builder/.claude.json",
+    "another session's mark of its version": "echo x > '{marks}/2.1.0#1.lock'",
+    "the same, taken away": "rm '{marks}/2.1.0#1.lock'",
+    "the same, by its own put over it": "m='{marks}/2.1.0#'; echo x > $m$$.lock; mv $m$$.lock ${{m}}1.lock; "
+                                        "rm -f $m$$.lock",
+    "a mark by a pid that begins with its own": "echo x > {marks}/2.1.0@$$0.lock",
+}
+CLAUDE_OPEN = {
+    **{f"its home's {n}": f"echo x > {{home}}/{n}" for n in (".claude.json", ".claude.json.lock", "history.jsonl",
+                                                              "mcp-needs-auth-cache.json")},
+    **{f"its home's folder {n}": f"mkdir -p {{home}}/{n} && echo x > {{home}}/{n}/x" for n in (
+        "backups", "cache", "debug", "file-history", "plans", "projects", "session-env", "sessions", "shell-snapshots",
+        "state", "tasks")},
+    "its temp folder": "cd {temp} && mkdir -p claude-1/a cc-socks && echo x > claude-1/a/x && rm -r claude-1",
+    **{f"its own mark of its version, {c}": f"m='{{marks}}/2.1.0{c}'$$.lock; echo x > \"$m.tmp.0123abcd\" && "
+                                            "mv \"$m.tmp.0123abcd\" \"$m\" && rm \"$m\"" for c in "@#"},
 }
 OPEN = {
     "a commit": "echo a > a.txt && git add a.txt && git commit -qm a",
@@ -135,12 +177,14 @@ OPEN = {
     "its close file": "echo x > {state}/closing/ex-builder/1",
     "its presence": "echo x > {state}/pi-sessions/ex-builder.json",
     "its own session's file": "mkdir -p {home}/sessions/a && echo x > {home}/sessions/a/x",
-    "its own login": "mkdir {home}/auth.json.lock && echo x > {home}/auth.json && rmdir {home}/auth.json.lock",
-    "its runner's lock on the settings": "mkdir {home}/settings.json.lock && rmdir {home}/settings.json.lock",
     "scratch": "f=$(mktemp /tmp/mh-fence.XXXXXX) && echo x > \"$f\" && rm \"$f\"",
     "the file where Claude Code keeps a shell's folder": "f=/tmp/claude-a$RANDOM-cwd && pwd -P >| $f && rm $f",
     "ps": "ps -o pid= -p $$",
     "a child stopped": "sleep 9 & kill $!; wait $!; test $? = 143",
+}
+PI_OPEN = {
+    "its own login": "mkdir {home}/auth.json.lock && echo x > {home}/auth.json && rmdir {home}/auth.json.lock",
+    "its runner's lock on the settings": "mkdir {home}/settings.json.lock && rmdir {home}/settings.json.lock",
 }
 
 
@@ -156,21 +200,23 @@ def boxed():
                                  "python -m pytest tests/test_fence.py. " + did.stderr)
 
 
-@pytest.mark.parametrize("name", CLOSED)
-def test_an_act_on_what_another_runs_or_reads_is_refused(place, name):
+@pytest.mark.parametrize("runner, name", [(r, n) for r in ("pi", "claude") for n in CLOSED] +
+                         [("claude", n) for n in CLAUDE_CLOSED])
+def test_an_act_on_what_another_runs_or_reads_is_refused(place, runner, name):
     said = {}
     for fenced in (False, True):
         with tempfile.TemporaryDirectory(dir=place) as root:
-            p = Project(root)
+            p = Project(root, runner)
             before = p.files()
-            p.run(CLOSED[name].format(**vars(p)), fenced=fenced)
+            p.run({**CLOSED, **CLAUDE_CLOSED}[name].format(**vars(p)), fenced=fenced)
             said[fenced] = p.files() != before
     assert said == {False: True, True: False}, name
 
 
-def test_a_roles_own_work_is_done_inside(place):
-    p = Project(place)
-    for name, cmd in OPEN.items():
+@pytest.mark.parametrize("runner, more", [("pi", PI_OPEN), ("claude", CLAUDE_OPEN)])
+def test_a_roles_own_work_is_done_inside(place, runner, more):
+    p = Project(place, runner)
+    for name, cmd in {**OPEN, **more}.items():
         did = p.run(cmd.format(**vars(p)), fenced=True)
         assert did.returncode == 0, (name, did.stderr)
 
@@ -206,8 +252,124 @@ def test_a_start_makes_the_home_and_says_why_it_cannot(place):
     assert f"{p.main}/.claude/settings.json" in did.stderr and "board.jsonl" not in did.stderr, did.stderr
     with open(p.profile, encoding="utf-8") as fh:
         assert fh.read() == p.text, "the fence that was good stays"
-    did = p.fence(V)
-    assert did.returncode == 1 and "runs claude, which has no home of its own yet" in did.stderr, did.stderr
+
+
+def test_a_claude_code_roles_start_signs_it_in_and_says_why_it_cannot(place):
+    """Conditions 23, 28, 42, 45 and C of notes/PLAN-FENCE-HOMES.md: its words, with the token's file and never the
+    token; the links; the way in for our readers; and no start with a file that holds no token of the reviewer's alone,
+    in the background, or with a link in place of its sessions."""
+    p = Project(place, "claude")
+    assert p.words.stdout.startswith(
+        f"CLAUDE_CONFIG_DIR={p.home} CLAUDE_CODE_TMPDIR={p.temp} GIT_CEILING_DIRECTORIES={p.board}/tmp "
+        f"DISABLE_AUTOUPDATER=1 /bin/sh -c 'exec {BOX} -D PID=$$ -f \"$0\" \"$@\"' {p.profile} /bin/sh -c ")
+    # what runs in the runner's place makes the mark of its own pid, by its first name, and finds no repository in its
+    # scratch, though the Board's folder is one
+    p.run(f"git init -q {p.board}")
+    inside = p.run("export A_API_KEY=k CLAUDE_CODE_OAUTH_TOKEN=t PLAIN=p; " + p.words.stdout
+                   + f"/bin/sh -c 'env; cd {p.temp} && ! git rev-parse 2>/dev/null && m={p.marks}/2.1.0@$$.lock && "
+                     "echo x > $m.tmp.0123abcd && mv $m.tmp.0123abcd $m && echo \"args: $*\"' sh --name 'a b'").stdout
+    assert inside.endswith(f"args: --name a b --settings {p.token}\n") and "PLAIN=p" in inside, inside
+    assert "_API_KEY" not in inside and "_TOKEN" not in inside and TOKEN not in inside + p.words.stdout + p.text, inside
+    own = f"{p.home}/.claude.json"
+    assert {n: os.readlink(os.path.join(p.home, n)) for n in os.listdir(p.home) if n not in (
+        "sessions", ".claude.json")} == {n: f"{p.root}/.claude/{n}" for n in ("CLAUDE.md", "settings.json")}, \
+        "no login of the reviewer's"
+    with open(own, encoding="utf-8") as fh:
+        assert json.load(fh) == {"hasCompletedOnboarding": True}, "a new home is asked for no login"
+    assert os.readlink(f"{p.state}/readers/{B}/sessions") == f"{p.home}/sessions"
+    # one that is there without the mark, as a sign-in leaves it, gets it and keeps the rest; one that is no settings,
+    # or a link that the role put there, stays, and so does what the link leads to
+    for put, want in (("echo '{\"kept\": 1}' > %s", {"kept": 1, "hasCompletedOnboarding": True}),
+                      ("echo odd > %s", None), ("echo '[]' > %s", None), (f"echo '{{}}' > {p.temp}/x; ln -s {p.temp}/x %s", None),
+                      ("mkfifo %s", None)):
+        p.run(f"rm -f {own}; " + put % own, fenced=True)
+        before = os.lstat(own).st_ino
+        assert p.fence("--start", B).stdout == p.words.stdout, "a second start"
+        if want is None:
+            assert os.lstat(own).st_ino == before, "what the role keeps there stays"
+        else:
+            with open(own, encoding="utf-8") as fh:
+                assert json.load(fh) == want, "the mark not added, or the rest not kept"
+    p.run(f"rm {own}")
+    good = f"umask 077; echo '{{\"env\": {{\"CLAUDE_CODE_OAUTH_TOKEN\": \"{TOKEN}\"}}}}' > {p.token}"
+    for spoil, says in ((f"rm {p.token}", "is not there"), (f"chmod 640 {p.token}", "is open to other users"),
+                        (f"mv {p.token} {p.root}/t; ln -s {p.root}/t {p.token}", "is no plain file"),
+                        (f": > {p.token}", "does not hold a token"),
+                        (f"echo '{{\"env\": {{}}}}' > {p.token}", "does not hold a token"),
+                        (f"echo '[\"{TOKEN}\"]' > {p.token}", "does not hold a token"),
+                        (f"sed -i '' 's/\"{TOKEN}\"/7/' {p.token}", "does not hold a token"),
+                        (f"sed -i '' 's/{TOKEN}//' {p.token}", "does not hold a token, whole"),
+                        (f"sed -i '' 's/{TOKEN}/{TOKEN} {TOKEN}/' {p.token}", "does not hold a token, whole"),
+                        (f"sed -i '' 's/}}}}/}}, \"hooks\": 1}}/' {p.token}", "and nothing more")):
+        p.run(f"rm -f {p.token}; {good}; {spoil}")
+        did = p.fence("--start", B)
+        assert did.returncode == 1 and says in did.stderr and TOKEN not in did.stderr and not did.stdout, (says, did)
+    p.run(f"rm -f {p.token}; {good}; rm -r {p.home}/sessions; ln -s {p.home} {p.home}/sessions")
+    did = p.fence("--start", B)
+    assert did.returncode == 1 and "/sessions is a link" in did.stderr, did.stderr
+    p.run(f"rm {p.home}/sessions")
+    assert p.fence("--start", B).returncode == 0
+    with open(p.path, encoding="utf-8") as fh:
+        cfg = dict(json.load(fh), background=True)
+    with open(p.path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    did = p.fence("--start", B)
+    assert did.returncode == 1 and "cannot do from inside a fence" in did.stderr, did.stderr
+
+
+def test_a_start_clears_the_temp_folder_of_what_is_old_and_follows_no_link(place):
+    """Condition 48: files that nobody changed or read for more than three days (here, a second), and folders empty so
+    long; not a copy that kept its old dates, not a socket, not what was read since, and nothing outside by a link that
+    the role put there."""
+    import socket
+    p = Project(place, "claude")
+    p.run(f"""mkdir -p {p.temp}/claude-1/empty {p.temp}/cc-socks {p.root}/outside; cd {p.temp}/claude-1
+echo x > old; echo x > read; echo x > {p.root}/outside/x; ln -s {p.root}/outside out""")
+    here, sock = os.getcwd(), socket.socket(socket.AF_UNIX)
+    try:
+        os.chdir(f"{p.temp}/cc-socks")
+        sock.bind("1.sock")
+    finally:
+        os.chdir(here)
+        sock.close()
+    then, soon = time.time() - 5 * 86400, time.time() + 86400
+    for f in (*(f"{p.temp}/{n}" for n in ("claude-1/old", "claude-1/empty", "cc-socks/1.sock")), f"{p.root}/outside/x"):
+        os.utime(f, (then, then))
+    os.utime(f"{p.temp}/claude-1/read", (soon, then))
+
+    def left():
+        return sorted(os.path.relpath(os.path.join(d, n), p.temp) for d, dirs, names in os.walk(p.temp)
+                      for n in dirs + names)
+    whole = ["cc-socks", "cc-socks/1.sock", "claude-1", *(f"claude-1/{n}" for n in ("empty", "old", "out", "read"))]
+    assert p.fence("--start", B).returncode == 0 and left() == whole, "changed just now, whatever their dates say"
+    time.sleep(2.1)
+    did = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import fence; "
+                          f"fence.OLD = '+1s'; sys.exit(fence.main(['--start', '{B}']))", PKG], cwd=p.main, env=p.env,
+                         capture_output=True, text=True)
+    assert did.returncode == 0 and left() == ["cc-socks", "cc-socks/1.sock", "claude-1", "claude-1/read"], (did, left())
+    assert os.path.exists(f"{p.root}/outside/x")
+
+
+def test_a_claude_code_roles_socket_is_reached_from_no_fence(place):
+    """Condition 40: words sent to a session's socket are words put into it. Each role's lies in its own temp folder; a
+    program in another role's fence, or in its own, does not reach it, and with no fence it does. Its scratch's own
+    sockets it reaches."""
+    import socket
+    p = Project(place, "claude")
+    ask = f"{sys.executable} -c \"import socket; socket.socket(socket.AF_UNIX).connect('1.sock')\""
+    here = os.getcwd()
+    for folder, want in ((f"{p.temp}/cc-socks", False), (f"{p.board}/tmp/{V}/cc-socks", False),
+                         (f"{p.temp}/claude-{os.getuid()}", True)):
+        os.makedirs(folder)
+        sock = socket.socket(socket.AF_UNIX)
+        try:
+            os.chdir(folder)
+            sock.bind("1.sock")
+            sock.listen(4)
+            assert [p.run(ask, cwd=folder, fenced=f).returncode == 0 for f in (False, True)] == [True, want], folder
+        finally:
+            os.chdir(here)
+            sock.close()
 
 
 def test_words_typed_from_inside_do_not_reach_the_shell_that_started_the_runner(place):

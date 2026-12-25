@@ -47,6 +47,19 @@
   "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- its selection -q -x); needs pi, a Mac, and no fence round it"
  },
  {
+  "file": "notes/fence/mutations-homes.json",
+  "default": "mishmeret/fence.py",
+  "selection": {
+   "mishmeret/fence.py": ["tests/test_fence.py", "-k", "claude or clears"],
+   "mishmeret/role_sessions.py": ["tests/test_sessions.py", "-k", "home_is_asked or resumes_from"],
+   "mishmeret/config.py": ["tests/test_board.py", "-k", "no_sendmessage"],
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "no_sendmessage or another_projects_role"],
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "urgent or background_session"],
+   "mishmeret/agents.sh": ["tests/test_hand.py", "-k", "fenced_role"]
+  },
+  "how": "recorded: notes/PLAN-FENCE-HOMES.md (-- its selection -q -x); a Mac's, and outside any fence"
+ },
+ {
   "file": "notes/fence/mutations-finish.json",
   "default": "mishmeret/finish_hook.py",
   "selection": {

@@ -180,25 +180,59 @@ def running():
     return _claude_rows() + pi_rows()
 
 
+# A ROLE WITH A HOME OF ITS OWN (notes/PLAN-FENCE-HOMES.md, B; mishmeret-architect's conditions 45, 46): `claude agents`
+# lists the sessions of the folder it is given, and writes in it. So a home is never given to it: fence.py makes each
+# role a reader's folder, whose one link leads to the home's `sessions`. What a role writes there speaks for that role
+# alone, and stops no reader of the others: a list that cannot be read is a row of its role's, its status unknown.
+def _folders():
+    """[(None, the reviewer's own folder)] and (role, its reader's folder) for each role that has one, as the
+    CLAUDE_CONFIG_DIR to ask with; None: as it stands."""
+    try:
+        homes = role_usage._homes()
+        names = [r["name"] for r in config.load()["roles"]] if homes else []
+    except config.ConfigError as e:
+        raise Unreadable(f"the roles' homes: the config: {e}") from e
+    readers = os.path.join(os.path.dirname(homes or ""), "readers")
+    return [(None, None)] + [(n, os.path.join(readers, n)) for n in names if os.path.isdir(os.path.join(readers, n))]
+
+
 def _claude_rows(*more, timeout=AGENTS_TIMEOUT):      # more: `--all`, for `was_background` and the role guard alone
     exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
-    try:
-        r = subprocess.run([exe, "agents", "--json", *more], capture_output=True, text=True, timeout=timeout,
-                           stdin=subprocess.DEVNULL)
-        if r.returncode:
-            raise Unreadable(f"claude agents exited {r.returncode}: {r.stderr.strip()[:200]}")
-        rows = json.loads(r.stdout)
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
-        raise Unreadable(f"claude agents: {type(e).__name__}: {e}") from e
-    if not isinstance(rows, list):
-        raise Unreadable(f"claude agents --json gave a {type(rows).__name__}, not a list")
-    return [x for x in rows if isinstance(x, dict)]
+    out = []
+    for role, folder in _folders():
+        env = dict(os.environ)
+        if folder:
+            env["CLAUDE_CONFIG_DIR"] = folder
+        elif role_usage.home_role(env.get("CLAUDE_CONFIG_DIR", "")):      # asked from inside a role's own session
+            del env["CLAUDE_CONFIG_DIR"]
+        try:
+            theirs = folder and os.path.join(role_usage._homes(), role, "sessions")
+            if folder and (os.path.islink(theirs) or not os.path.isdir(theirs)):
+                raise Unreadable("its home has no folder `sessions` of its own")
+            r = subprocess.run([exe, "agents", "--json", *more], capture_output=True, text=True, timeout=timeout,
+                               stdin=subprocess.DEVNULL, env=env)
+            if r.returncode:
+                raise Unreadable(f"claude agents exited {r.returncode}: {r.stderr.strip()[:200]}")
+            rows = json.loads(r.stdout)
+            if not isinstance(rows, list):
+                raise Unreadable(f"claude agents --json gave a {type(rows).__name__}, not a list")
+        except (OSError, ValueError, subprocess.SubprocessError, Unreadable) as e:
+            said = str(e) if isinstance(e, Unreadable) else f"claude agents: {type(e).__name__}: {e}"
+            if role is None:
+                raise Unreadable(said) from e
+            print(f"role_sessions: {role}: {said}", file=sys.stderr)
+            rows = [{"name": role, "kind": "interactive", "status": "unknown"}]
+        rows = [x for x in rows if isinstance(x, dict)]
+        out += rows if role is None else [x for x in rows if str(x.get("name")) == address(role, str(x.get("name")))]
+    return out
 
 
 def live_sessions():
-    """The ids of the sessions running now; None when the list cannot be read (main says so and exits 3)."""
+    """The ids of the sessions running now, and the name of a role whose home could not be asked, which may run; None
+    when the list cannot be read (main says so and exits 3)."""
     try:
-        return {r.get("sessionId") for r in running() if r.get("sessionId")}
+        return {r.get("sessionId") or r.get("name") for r in running()
+                if r.get("sessionId") or r.get("status") == "unknown"}
     except Unreadable:
         return None
 
@@ -244,6 +278,20 @@ def latest_sessions(paths, roles):
         role = role_of(path)
         if role in roles and role not in found and address_of(path) == role:      # not a second session's (#590)
             found[role] = (os.path.basename(path)[:-len(".jsonl")], os.path.getmtime(path))
+    return found
+
+
+def resumable(paths, roles):
+    """latest_sessions for `claude --resume`, which looks in the one folder that a role is started with: the reviewer's,
+    or a fenced role's home, where its last session is the one that the Board's rows name, never the newest file, which
+    the role writes (notes/PLAN-FENCE.md, item 14)."""
+    import board
+    fenced = roles & board.fenced_claude()
+    found = latest_sessions([p for p in paths if role_usage.home_role(p) is None], roles - fenced)
+    for role in fenced:
+        started = [e.get("session") for e in board.session_rows(role) if e["event"] == "start"]
+        found.update(latest_sessions([p for p in paths if started and role_usage.home_role(p) == role
+                                      and os.path.basename(p) == f"{started[-1]}.jsonl"], {role}))
     return found
 
 
@@ -299,16 +347,20 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("roles", nargs="+")
     args = ap.parse_args(argv)
-    found = latest_sessions(role_usage.claude_files(), set(args.roles))
+    paths, roles = role_usage.claude_files(), set(args.roles)
+    # the latest wherever it is, so that one that runs is never started twice
+    latest, found = latest_sessions(paths, roles), resumable(paths, roles)
     live = live_sessions()
     if live is None:
         print("role_sessions: could not read the running sessions", file=sys.stderr)
         return 3
     for role in args.roles:
-        if role not in found:
-            print(f"{role}\tnone")
-        elif found[role][0] in live:
-            print(f"{role}\tlive\t{found[role][0]}")
+        runs = next((sid for sid in (role, *(s[role][0] for s in (latest, found) if role in s)) if sid in live), None)
+        if runs:
+            print(f"{role}\tlive\t{runs}")
+        elif role not in found:
+            print(f"{role}\tnone" + ("\tno record of its last session where it starts now: started fresh"
+                                     if role in latest else ""))
         else:
             sid, mtime = found[role]
             print(f"{role}\t{sid}\t{time.strftime('%Y-%m-%d %H:%M', time.localtime(mtime))}")

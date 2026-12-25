@@ -99,7 +99,7 @@ load_tmux_conf() { term_conf "$TMUX_CONF"; }
 python3 "$HERE/link_skills.py" "$DIR"
 
 # RESUME (the reviewer, 2026-10-11: "build the agents.sh resume option"): each role's last session in this clone, from
-# role_sessions.py - "ROLE<tab>ID<tab>WHEN", "ROLE<tab>live<tab>ID" or "ROLE<tab>none".
+# role_sessions.py - "ROLE<tab>ID<tab>WHEN", "ROLE<tab>live<tab>ID" or "ROLE<tab>none", with why where there is one.
 # A ROLE WHOSE SESSION IS RUNNING ELSEWHERE IS NEVER STARTED AGAIN, in any mode (the reviewer, 2026-10-25: "confirm it will
 # not restart this sessions or other low-consumption sessions currently running" - an operator running outside tmux, its
 # pane back at the shell, would have got a second operator)
@@ -142,6 +142,17 @@ bg_up() {   # role colour -> a background role started, unless it runs or is lef
   is_called "$1" && return 1
   [ "$(role_info "$1")" = "absent - -" ] && start_role "bg.$1" "$1" "$2"
 }
+# THE LINE FROM A FILE (notes/PLAN-SESSION-FAULTS.md; the operator's #308): typed before the pane's shell has its line
+# editor up, a line is cut at the terminal's MAX_CANON (1,024 bytes on macOS) - the architect's was 1,394, and pi
+# started without its skills. The shell reads the file instead; its `cd` stays the pane's, as typed
+from_file() {   # pane role line -> the line read by the pane's shell from the role's start file; fails, saying so, when not
+  local file="$MM_STATE_DIR/start-$2.sh"
+  if ! printf '%s\n' "$3" > "$file"; then
+    term_send "$1" "echo '$2: not started - its start line could not be written to $file'"
+    return 1
+  fi
+  term_send "$1" ". '$file'"
+}
 start_role() {   # pane-id role colour; fails when the role is left alone (its last session is running elsewhere)
   term_tag "$1" role "$2"
   term_tag "$1" colour "$3"
@@ -163,18 +174,10 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
       term_send "$1" "echo '$2: not started - a session named $2 is running (${info%% *}, pid ${info##* }), or the running sessions could not be read'"
       return 1
     fi
-    # THE LINE FROM A FILE (notes/PLAN-SESSION-FAULTS.md; the operator's #308): typed before the pane's shell has its
-    # line editor up, a line is cut at the terminal's MAX_CANON (1,024 bytes on macOS) - the architect's was 1,394, and
-    # pi started without its skills. The shell reads the file instead; its `cd` stays the pane's, as typed
-    local line rc file="$MM_STATE_DIR/start-$2.sh"; line=$(pi_line "$2"); rc=$?
-    if ! printf '%s\n' "$line" > "$file"; then
-      term_send "$1" "echo '$2: not started - its start line could not be written to $file'"
-      return 1
-    fi
-    term_send "$1" ". '$file'"
-    return $rc
+    local line rc; line=$(pi_line "$2"); rc=$?
+    from_file "$1" "$2" "$line" && return $rc
+    return 1
   fi
-  # a Claude Code role has no home of its own yet, so one that the config fences is not started (fence.py says so)
   local inside; inside=$(fenced "$2") || {
     said_at "$1" "$2" "not started - its fence could not be made: ${inside//\'/}"; return 1; }
   # IN THE BACKGROUND (notes/PLAN-BACKGROUND.md): the same start with no pane, its values by its session's settings.
@@ -186,17 +189,17 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
       || { said_at "$1" "$2" "not started - $out"; return 1; }
     return 0 ;;
   esac
-  if [ "$MODE" = "--resume" ]; then
-    case "$sid" in
-      ""|none) ;;                                       # no earlier session: started fresh, below
-      *) term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")claude --resume $sid --agent $2 --name $2 $(effort_of "$2") '$RESUMED'"
-         return ;;
-    esac
-  fi
   # NO OPENING PROMPT HERE: the agent file's `initialPrompt` sends the brief's line itself, so typing it too sent it twice
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
-  term_send "$1" "cd '$DIR' && $CLEAN $(door "$2")$(woken)claude --agent $2 --name $2 $(effort_of "$2")"
+  local line; line="cd '$DIR' && $CLEAN $(door "$2")$(woken)${inside}claude --agent $2 --name $2 $(effort_of "$2")"
+  if [ "$MODE" = "--resume" ]; then
+    case "$sid" in
+      ""|none) ;;                                       # no earlier session: started fresh
+      *) line="cd '$DIR' && $CLEAN $(door "$2")${inside}claude --resume $sid --agent $2 --name $2 $(effort_of "$2") '$RESUMED'" ;;
+    esac
+  fi
+  if [ -n "$inside" ]; then from_file "$1" "$2" "$line"; else term_send "$1" "$line"; fi
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it

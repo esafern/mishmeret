@@ -528,11 +528,21 @@ def role_names(**only):
     return [r["name"] for r in load()["roles"] if all(r.get(k) == v for k, v in only.items())]
 
 
+def fenced_claude(cfg, state):
+    """The Claude Code roles that a start puts inside a fence, each in a home of its own, which no SendMessage reaches
+    (notes/PLAN-FENCE-HOMES.md, 47): `fence.roles`, none after `agents.sh --restart --no-fence`. `state`: its folder."""
+    inside = (cfg.get("fence") or {}).get("roles", ())
+    if not inside or not state or os.path.exists(os.path.join(state, "no-fence")):
+        return set()
+    return {r["name"] for r in cfg["roles"] if r["name"] in inside and r.get("runner", "claude") == "claude"}
+
+
 def other_project(name):
     """Another project's Board, as this project's `projects` names it (notes/PLAN-RELATIONSHIPS.md step 4, #336 B):
     {"board_dir": its folder, "accept": the roles of THIS project it accepts, "roles": its roles' names, "rings": its
     watch's rings.txt or None (notes/PLAN-CROSS-SEND.md: a relative state_dir under its root, the folder holding its
-    `.mishmeret/` or `.claude/`, as its own board.ringing() reads it under its main clone)}. ITS CONFIG IS
+    `.mishmeret/` or `.claude/`, as its own board.ringing() reads it under its main clone), "fenced": those of its
+    roles that no SendMessage reaches, "homes": the folder of its roles' homes, or None}. ITS CONFIG IS
     READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this process's MISHMERET_<FIELD>
     over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
     key its pin does not know, so a project on an older pin could not read a newer one's. Raises ConfigError."""
@@ -548,11 +558,13 @@ def other_project(name):
         accept = (raw.get("projects") or {}).get(mine["project"], {}).get("accept", [])
         roles = [r["name"] for r in raw["roles"]]
         state = raw.get("state_dir")
-        rings = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state), "rings.txt") \
+        state = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state)) \
             if isinstance(state, str) and state else None
+        rings, fenced = state and os.path.join(state, "rings.txt"), fenced_claude(raw, state)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
-    return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings}
+    return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings,
+            "fenced": fenced, "homes": state and os.path.join(state, "homes")}
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.
