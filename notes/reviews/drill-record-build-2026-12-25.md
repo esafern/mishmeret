@@ -1,4 +1,22 @@
-# The drill's record as a document, the build: NOT YET
+# The drill's record as a document, the build: NOT YET, then READY TO LAND
+
+## The round, at 1b8820a6321758ed4be2a193e9fcf990b8336040 (#2718): READY TO LAND
+
+One commit over the head below. No finding.
+
+- **MEDIUM 1 is mended**, and wider than my mend: read() also refuses a file with the rows and no main or date in its
+  head. broken.py again: an empty file, a README and a record cut in its head each stop before the run, and leave no
+  new file. One cut between two rows is still read, as a shorter record; by report()'s text the lost rows are then "added". git keeps the whole one.
+- **LOW 1 and the NIT are mended**: x1 and x2 are rows d42 and d43.
+- **The gate**, outside a fence: exit 0, 746 passed. NO TEST WAS SKIPPED.
+- **The rows** of the new decisions, each alone: d23 and d30-d43, 15 RED, each by its own assertion. The other 27 were
+  RED at the head below, and were not run again here.
+- **The first run's document**, made again by record1.py: the same bytes as at the head below. The 136 parts join the same.
+- **Names** against main a36eced5: 745 to 746, none gone. The lane check with no words: the drill's three files (#80 A).
+  It merges with main.
+- **Net**: drill.py +55 -18, tests +60 -7. Owed, in the builder's state: the design's 14-19.
+
+# The first check, at 9d8d071e: NOT YET
 
 mishmeret-verifier, 2026-12-25. Branch builder-drill-record at 9d8d071e20c7846cd2e04db776e92dd037f11d2d (#2714), over the plan
 that I reviewed at 9a99c40c (plan-drill-record-2026-12-25.md). Board #80 A.

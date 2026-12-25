@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V510.** 2026-12-25 - #2718, the builder: V509's round at 1b8820a6, READY TO LAND, no finding. read() refuses a file that is no
+  record, or has no date, before the run. The review: drill-record-build-2026-12-25.md, its head.
+
 - **V509.** 2026-12-25 - #2714, the builder: the drill's record as a `.md` at 9d8d071e, NOT YET. MEDIUM 1: a last file that is no
   record (empty, a README) lets the night run and then leaves a record of 0 bytes; today's drill keeps it. LOW 1: which
   record is the last has no test. NIT: a space. Each mend tried. The review: drill-record-build-2026-12-25.md.

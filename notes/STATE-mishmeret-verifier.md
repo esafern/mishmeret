@@ -21,7 +21,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
-   V502, V504, V507: TO SEE; V507's LOW 1 owed. Of #181: #2427's NOTE 1, #2430's.
+   V502, V504, V507: TO SEE; V510: its landing. Of #181: #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). MINE before 01-15, once
    drill.py writes a .md (V508): the first run's committed, and parts.py reading it. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
