@@ -642,8 +642,36 @@ keep-alives are still read as no work.
 Its costs: a role on call starts afresh when its work comes - its start reads again, its context gone. On the first
 project's record (to 2026-11-30), at the reviewer's limits, 222 work messages and 126 typed prompts reached a role
 idle longer than its limit. A role that leaves a message unacted is not started for it again, and is not finished
-while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down. The
-watch is macOS's launchd; Linux and Windows are not measured.
+while it holds one: its corner shows it open. `bash agents.sh` leaves an on-call role that is not `morning` down, unless
+it was killed (below); `--resume` starts each that did not finish. The watch is macOS's launchd; Linux and Windows are
+not measured.
+
+## A role that was killed
+
+A Claude Code role whose session was ended from outside - its pane, its terminal or the tmux server gone - is RESUMED,
+with its context, by whatever starts it next: the watch, `bash agents.sh`, `bash agents.sh ROLE` or the page's Start
+(notes/PLAN-TMUX-SERVERS.md, step 1). It is told so in its first words, with what started it. The sign is its end on
+the Board: last words, no closing sentence, and Claude Code's reason `other`. An `/exit` or a `/clear` typed by hand has
+a reason of its own, and the role starts fresh. So does one with no end on the Board (a Mac that stopped: `bash
+agents.sh --resume` takes those too), one whose session went on under another id, each role after `--restart`, and a
+role run by pi.
+
+An on-call role killed in the middle of a turn is started by the watch without new work; one that had ended its turn
+waits for its next message. A role killed a third time within a day is not resumed: you are told once, and a new
+message starts it fresh.
+
+When the roles' session is gone and a role is due, the watch makes the whole of it, as `bash agents.sh` does, and tells
+you which roles were resumed, started fresh and not started. One start goes at a time: `<state_dir>/starting` holds its
+process id, and one ten minutes old, or whose process is gone, does not count.
+
+TO STOP EVERYTHING, take the watch away first, or it starts the roles that were cut within a minute:
+
+    bash agents-morning.sh --remove-watch
+    tmux kill-session -t <the config's tmux_session>
+    bash agents-morning.sh --install-watch       when the roles are to go on
+
+`claude stop` typed by hand on a role in the background leaves the reason `other` too (measured, Claude Code 2.1.358),
+so it reads as a kill, and that role comes back in the same way.
 
 ## The CPU watch
 

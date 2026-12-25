@@ -197,8 +197,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 - **Slots for heavy jobs** (`slots.py`): how many busy processes the machine's heavy jobs may run at once, across every
   project on it. A whole suite runs as `python3 .claude/slots.py run --wait 600 -- <the suite>`: it waits for a place,
   or says who holds them.
-- **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a
-  pi role starts fresh).
+- **Resume after a crash**: a Claude Code role whose session was killed goes on with its context at its next start,
+  whoever starts it, at most twice a day; `agents.sh --resume` does so for every role's last session. A pi role starts
+  fresh.
 
 **Reports**
 

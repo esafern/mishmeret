@@ -41,8 +41,9 @@ So step 1 is the restart (1-4), step 2 the servers (5), each built, checked and 
      an end with last words, no closing sentence and the reason "other". Its own: a second session's rows, which carry
      another name, are passed over (the verifier's LOW 2: on 12-14 two of the fifteen were hidden by one).
    - Its session is the one resumed, and only while role_sessions.py finds that same id as the role's latest, and its
-     transcript holds no `continued-in` record (LOW 1: the operator's of 12-09 had gone on elsewhere five minutes before
-     its end, and the copy left behind would have come back). Otherwise fresh, as now.
+     transcript does not end in a `continued-in` record with no turn after it (LOW 1: the operator's of 12-09 had gone
+     on elsewhere five minutes before its end, and the copy left behind would have come back; of six such records on
+     disk, one session was gone back to, 4,900 lines after). Otherwise fresh, as now.
    - NOT an exit typed by hand (`prompt_input_exit`, `quit`), nor a `/clear`: someone chose it. Eighteen such ends had
      last words and no closing sentence, fourteen exits and four clears.
    - NOT "gone", a start with no end. For a project that runs several sessions under one name it is mostly noise: 75
@@ -56,9 +57,9 @@ So step 1 is the restart (1-4), step 2 the servers (5), each built, checked and 
      and item 2 does not hold. A new message starts it, fresh, and the reviewer is alerted. No role on the record was
      killed twice in a day.
 2. KILLED IN A TURN, A ROLE IS DUE BY ITSELF (15; the verifier's MEDIUM 2): due() gives it the reason "killed in a
-   turn", by `killed` and role_usage.turn_ended. Its new work was read already, so nothing else would start it. Two of the
-   fifteen were such, both on 12-24. One whose turn had ended waits for its next message. due() walks the roles on call
-   alone: any other (the first project's demo operator) waits for a hand.
+   turn", by `killed` and role_usage.turn_ended. Its new work was read already, so nothing else would start it. Two of
+   the fifteen were such, both on 12-24. One whose turn had ended waits for its next message. due() walks the roles on
+   call alone: any other (the first project's demo operator) waits for a hand.
 3. WHAT WOKE IT goes on the resume line too, and the resumed session's first words name it: today they say only that
    the session stopped without finishing.
 4. A ROLE ON CALL at agents.sh's own start (new session or running one, a pane or the background): left to its work, as
@@ -82,8 +83,13 @@ it never had its finish, so its state is not written. By the verifier's count of
 first turn is not the dearer one: by the median 253 thousand input-token equivalents against a fresh start's 331 on
 Mishmeret's Board, 450 against 669 on the first project's.
 
-TO MEASURE AT THE BUILD, before the rule is relied on: the reason that `claude stop` leaves. If it is "other", an end
-that someone chose reads as a kill, and agents.sh's own stop of a background role is one.
+MEASURED AT THE BUILD (a scratch background session with a SessionEnd hook, Claude Code 2.1.358): `claude stop` leaves
+"other", so in the background an end that someone chose reads as a kill. The scripts' own stops do not: a finish has
+its closing sentence, and `--restart` its file. What is left is a `claude stop` typed by hand on a role in the
+background: that role comes back, and the reference says so. No project runs its roles there today.
+
+ALSO AT THE BUILD: the resume line is read from a file, as a fenced role's is. With what woke the role in it twice it
+could pass the 1,024 bytes that a terminal takes in one line.
 
 ## Step 2: a tmux server per project
 

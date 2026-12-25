@@ -238,7 +238,8 @@ def test_agents_sh_starts_the_roles_in_a_wezterm_window_as_it_does_in_tmux(tmp_p
     assert splits == [C(W + f"split-pane --pane-id {i} {s} --cwd {root}")
                       for i, s in enumerate(("--right", "--bottom", "--right", "--bottom"))], splits
     order = ["ex-ui-steward", "ex-architect", "ex-operator", "ex-verifier", "ex-builder"]       # the page's order
-    rows = [line.split("\t") for line in (tmp_path / "p" / "scratch" / "state" / "panes-ex.tsv").read_text().splitlines()]
+    lines = (tmp_path / "p" / "scratch" / "state" / "panes-ex.tsv").read_text().splitlines()
+    rows = [line.split("\t") for line in dict.fromkeys(lines)]          # a start tags its pane again
     assert sorted(r for r in rows if r[1] == "role") == sorted([str(i), "role", n] for i, n in enumerate(order)), rows
     assert len([r for r in rows if r[1] == "colour" and r[2].startswith("#")]) == 5, rows
     typed = [c for c in made if "send-text" in c]           # each its pane, its start whole, one word, then its Enter

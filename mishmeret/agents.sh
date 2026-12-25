@@ -14,7 +14,8 @@
 #                              context (`claude --resume <id>`) - for when the roles stopped without finishing (2026-10-11
 #                              17:51: their tmux server ended under them). A role whose last session is still running
 #                              is not started again; one with no session starts fresh. Not after a night run:
-#                              those sessions were closed on purpose, and start fresh.
+#                              those sessions were closed on purpose, and start fresh. A session that was KILLED is
+#                              resumed by every start but --restart, with no option (below, comes_back)
 #   bash agents.sh --next ROLE PANE [exit]
 #                              the Stop hook's (finish_hook.py), never typed by hand: ROLE's session in PANE has said
 #                              its closing sentence - /clear, /exit, and ROLE started again in that pane; with `exit`
@@ -26,7 +27,7 @@
 #                              cpu_watch.py's (notes/PLAN-CPU-WATCH.md); its own flags after it (--dry-run, --status)
 #   bash agents.sh ROLE        start that one role in its pane (an on-call role the reviewer wants; the page's Start).
 # A role on call (its config's `on_call`, notes/PLAN-RELATIONSHIPS.md) that is not `morning` is left to its work at a
-# start: its pane is made, and the watch starts it.
+# start, unless it was killed: its pane is made, and the watch starts it.
 #
 # Each role starts as START_HERE says: from the main clone, `claude --agent <role> --name <role>`.
 # The session recap is turned on for every role by .claude/settings.json (CLAUDE_CODE_ENABLE_AWAY_SUMMARY), not here:
@@ -133,13 +134,22 @@ said_at() {   # place role words -> said where it would have started: its pane; 
   case "$1" in bg.*) echo "agents.sh: $2: $3" >&2; say "$3" ;; *) term_send "$1" "echo '$2: $3'" ;; esac
 }
 says_why() { case "$1" in bg.*) echo "$MM_STATE_DIR/next.log says why" ;; *) echo "its pane says why" ;; esac; }
-RESUMED="agents.sh --resume: this session stopped without finishing (its pane closed) and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on."
+# A KILLED ROLE COMES BACK WITH ITS WORK (notes/PLAN-TMUX-SERVERS.md, step 1): a session ended from outside is resumed by
+# whatever starts its role next, --resume or not; board.py's `killed` reads which, at most twice in a day
+WENT_ON=""     # the roles that this run resumed
+comes_back() { "$PY" "$HERE/board.py" comes-back --role "$@" 2>/dev/null; }   # role [--unfinished] -> that session's id
+resumed_words() {   # what a resumed session is told first: why it stopped, and what started it again
+  local how="agents.sh --resume: this session stopped without finishing (its pane closed)"
+  [ "$MODE" = "--resume" ] || how="agents.sh: this session was killed (its pane, its terminal or the tmux server ended)"
+  [ -z "${WOKEN:-}" ] || how="$how, was started again (${WOKEN//[^A-Za-z0-9 #_-]/})"
+  echo "$how and is resumed here with its context. A command that was running when it stopped did not finish - check the state of what you were doing before you go on."
+}
 view_in() {   # pane role colour -> the pane shows its background role, now and after each start (background.py, view)
   term_tag "$1" role "$2"; term_tag "$1" colour "$3"
   term_send "$1" "cd '$DIR' && $CLEAN MISHMERET_CONFIG='$MISHMERET_CONFIG' '$PY' '$HERE/background.py' view $2"
 }
 bg_up() {   # role colour -> a background role started, unless it runs or is left to its work; fails when it was not
-  is_called "$1" && return 1
+  left_to_work "$1" && return 1
   [ "$(role_info "$1")" = "absent - -" ] && start_role "bg.$1" "$1" "$2"
 }
 # THE LINE FROM A FILE (notes/PLAN-SESSION-FAULTS.md; the operator's #308): typed before the pane's shell has its line
@@ -180,11 +190,14 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
   fi
   local inside; inside=$(fenced "$2") || {
     said_at "$1" "$2" "not started - its fence could not be made: ${inside//\'/}"; return 1; }
+  local goes=""       # the session that it goes on with, its latest; none: started fresh
+  case "$sid" in ""|none) ;; *) if [ "$MODE" = "--resume" ] || [ "$(comes_back "$2")" = "$sid" ]; then goes="$sid"; fi ;; esac
+  [ -z "$goes" ] || WENT_ON="$WENT_ON $2"
   # IN THE BACKGROUND (notes/PLAN-BACKGROUND.md): the same start with no pane, its values by its session's settings.
   # Both given each time: a --next has its last session's in its own environment
   case "$1" in bg.*)
     local out how='start "$2"'
-    [ "$MODE" = "--resume" ] && case "$sid" in ""|none) ;; *) how='resume "$2" "$sid" "$RESUMED"' ;; esac
+    [ -z "$goes" ] || how='resume "$2" "$goes" "$(resumed_words)"'
     out=$(cd "$DIR" && eval "MISHMERET_WOKEN= MISHMERET_DOOR= $(door "$2")$(woken)term_bg $how $(effort_of "$2")" 2>&1) \
       || { said_at "$1" "$2" "not started - $out"; return 1; }
     return 0 ;;
@@ -193,13 +206,8 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
   # (the reviewer, 2026-10-25: "each command line includes the start prompt as a parameter which is duplicative").
   # What woke it (WOKEN, the one start's) goes to its start's record (board_hook.py, notes/PLAN-RELATIONSHIPS.md)
   local line; line="cd '$DIR' && $CLEAN $(door "$2")$(woken)${inside}claude --agent $2 --name $2 $(effort_of "$2")"
-  if [ "$MODE" = "--resume" ]; then
-    case "$sid" in
-      ""|none) ;;                                       # no earlier session: started fresh
-      *) line="cd '$DIR' && $CLEAN $(door "$2")${inside}claude --resume $sid --agent $2 --name $2 $(effort_of "$2") '$RESUMED'" ;;
-    esac
-  fi
-  if [ -n "$inside" ]; then from_file "$1" "$2" "$line"; else term_send "$1" "$line"; fi
+  [ -z "$goes" ] || line="cd '$DIR' && $CLEAN $(door "$2")$(woken)${inside}claude --resume $goes --agent $2 --name $2 $(effort_of "$2") '$(resumed_words)'"
+  if [ -n "$inside$goes" ]; then from_file "$1" "$2" "$line"; else term_send "$1" "$line"; fi
 }
 
 # WHAT --next, --watch AND A ROLE STARTED BY NAME SHARE: what is said, and the pane's prompt read before typing into it
@@ -265,21 +273,69 @@ start_bounded() {   # pane role colour woken -> 0 started; 1 not started, said i
     sleep 1
   done
 }
+# ONE ACTOR AT THE START (notes/PLAN-TMUX-SERVERS.md, step 1): <state_dir>/starting, a lock folder with its process id,
+# held from before the session is made (or --restart ends it) until its last role is typed. A watch pass between the two
+# would find no pane tagged for a role, and start it beside this one. One left by a script that is gone, or ten
+# minutes old - its process id another's by then - is no lock.
+STARTING="$MM_STATE_DIR/starting"
+going_start() {
+  [ -d "$STARTING" ] && [ "$(cat "$STARTING/pid" 2>/dev/null)" != $$ ] && run_going "$STARTING" \
+    && [ -z "$(find "$STARTING" -maxdepth 0 -mmin +10 2>/dev/null)" ]
+}
+take_start() {
+  going_start && return 1
+  rm -rf "$STARTING"; mkdir "$STARTING" 2>/dev/null || return 1
+  echo $$ > "$STARTING/pid"
+  trap release_start EXIT
+}
+release_start() { [ "$(cat "$STARTING/pid" 2>/dev/null)" != $$ ] || rm -rf "$STARTING"; }
+# ONE LAYOUT, WHOEVER MAKES THE SESSION (#426: the watch's own had three stacked panes and no label): agents.sh's start,
+# or the watch when the session is gone.
+# Each pane is addressed by the id tmux returns when it is made, so a later split never moves a role to another pane.
+# THE ORDER IS THE LAYOUT: "tiled" fills its grid in pane order, two to a row, the fifth alone and full width - so the
+# steward and the architect on top, the operator and the verifier in the middle, the builder at the bottom (the
+# reviewer, 2026-10-06: "oper and ver should be the middle two with ui and arch on the top"). Each split puts its new
+# pane right after the one it splits, so splitting the newest pane each time keeps this order.
+# The panes are made in the config's page_order (MM_LAYOUT), each split of the newest, across and down in turn.
+lay_out() {   # -> the roles' session made, a pane for each role with its name and colour; PANES, "role=pane" words
+  local role prev="" across=1 dir
+  PANES=""
+  for role in $MM_LAYOUT; do
+    if [ -z "$prev" ]; then
+      prev=$(term_new "$SESSION" "$DIR") || return 1
+      load_tmux_conf
+    else
+      if [ "$across" = 1 ]; then dir=across; across=0; else dir=down; across=1; fi
+      prev=$(term_split "$prev" "$dir" "$DIR")
+    fi
+    term_tag "$prev" role "$role"; term_tag "$prev" colour "$(colour_of "$role")"
+    ! is_bg "$role" || view_in "$prev" "$role" "$(colour_of "$role")"
+    PANES="$PANES $role=$prev"
+  done
+  term_label "$SESSION"
+  term_layout "$SESSION"
+}
+pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done; }
 pane_for_role() {   # role -> its pane in the roles' session (the one agents.sh tagged), made - and the session - when missing
   local p r c
   is_bg "$1" && { echo "bg.$1"; return; }          # none needed: a window that shows it is `bash agents.sh`'s
   while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done < <(term_has "$SESSION" && term_list "$SESSION")
-  if term_has "$SESSION"; then
-    p=$(term_list "$SESSION" | tail -1 | cut -d' ' -f1)
-    p=$(term_split "$p" down "$DIR")
-  else
-    p=$(term_new "$SESSION" "$DIR") || return 1
-    load_tmux_conf
+  if ! term_has "$SESSION"; then
+    take_start && lay_out >/dev/null || return 1
+    release_start
+    pane_for "$1"; return
   fi
+  p=$(term_list "$SESSION" | tail -1 | cut -d' ' -f1)
+  p=$(term_split "$p" down "$DIR")
   term_tag "$p" role "$1"; term_tag "$p" colour "$(colour_of "$1")"
   echo "$p"
 }
 is_called() { case " $MM_CALLED " in *" $1 "*) return 0 ;; esac; return 1; }   # on call, left to its work at a start
+left_to_work() {   # role -> success when agents.sh's own start passes it over: on call, and with nothing to go on with
+  is_called "$1" || return 1
+  local sid; sid=$(if [ "$MODE" = "--resume" ]; then comes_back "$1" --unfinished; else comes_back "$1"; fi)
+  [ -z "$sid" ] || [ "$sid" != "$(session_of "$1")" ]
+}
 
 # NEXT - A FINISHED SESSION IS CLEARED, EXITED AND STARTED AGAIN IN ITS PANE (the reviewer, 2026-11-10, the first
 # project's Board #183: "during the day I want to clear a session after landing, then exit and start a new one. in the
@@ -406,11 +462,20 @@ if [ "$MODE" = "--watch" ]; then
   done; done
   role=""
   [ -z "$(going_run)" ] || exit 0
+  if going_start; then say "the watch: a start of the roles is going ($STARTING) - nothing done this pass"; exit 0; fi
+  gone=""     # the roles' session, when a role due a start finds none
   # board.py's own answer, held here and never read back from a file (Board #167 A; notes/PLAN-WATCH-WORDS.md)
   due=$("$PY" "$HERE/board.py" due 2>> "$MM_STATE_DIR/next.log") || { say "the watch: board.py due failed"; exit 0; }
   fresh=""     # the roles this pass starts: not rung in it, or a role is told again of the message that started it
   while IFS=$'\t' read -r role what why; do
     [ -n "$role" ] || continue            # nothing due: one empty line
+    if [ "$what" = "stopped" ]; then      # told once for each such kill; its start, by new work alone, is a row of its own
+      [ "$(cat "$MM_STATE_DIR/$role.stopped-said" 2>/dev/null)" = "$why" ] && continue
+      echo "$why" > "$MM_STATE_DIR/$role.stopped-said"
+      say "the watch: $why - not resumed again"
+      alert "$role: $why - not resumed again. A new message starts it fresh, or: bash agents.sh $role" "$MM_NICKNAME: the watch"
+      continue
+    fi
     # A FINISH GOES ONLY TO THE PANE ITS SESSION RUNS IN (notes/PLAN-LIVE-ELSEWHERE.md; mishmeret-verifier's MEDIUM 1):
     # the pane whose shell is its claude's parent (pane_of, as the night run finds it) and tagged for it. Else it runs
     # elsewhere - its own terminal, or its pane back at its shell or holding another session: no pane made, nothing
@@ -430,6 +495,7 @@ if [ "$MODE" = "--watch" ]; then
         continue
       fi
     else
+      is_bg "$role" || term_has "$SESSION" || gone=1
       pane=$(pane_for_role "$role") || { say "the watch: no pane for it - nothing done"; continue; }
     fi
     if [ "$what" = "start" ]; then
@@ -458,6 +524,20 @@ if [ "$MODE" = "--watch" ]; then
       echo "$sid" > "$MM_STATE_DIR/$role.finish-typed" && say "the watch: its finish typed ($why)"
     fi
   done < <(printf '%s\n' "$due")
+  # THE REVIEWER IS TOLD (the architect's 17): the session was gone, and what each role of it does now
+  role=""
+  if [ -n "$gone" ] && term_has "$SESSION"; then
+    on=""; new=""; left=""
+    for r in $ROLES; do
+      case " $fresh " in
+        *" $r "*) case " $WENT_ON " in *" $r "*) on="$on $r" ;; *) new="$new $r" ;; esac ;;
+        *) [ "$(session_of "$r")" = "live" ] || left="$left $r" ;;
+      esac
+    done
+    told="the roles' session was gone and is made again - resumed:${on:- none}; started fresh:${new:- none}; not started:${left:- none}"
+    say "the watch: $told"
+    alert "$told. To start the rest: bash agents.sh" "$MM_NICKNAME: the watch"
+  fi
   # THE RING (notes/PLAN-PI-FIRST-CLASS.md, item 7; mishmeret-architect's conditions 15-17): a running, idle role is
   # told of each Board message or answer to it - every one since #124, the one doorbell - once for each wake
   # (`board.py rings`; a ring row names the wake it rang, skipped in that session). Typed only in its own pane, into an
@@ -487,7 +567,9 @@ fi
 # the one start
 if [ -n "$MODE" ] && [ "${MODE#--}" = "$MODE" ]; then
   case " $ROLES " in *" $MODE "*) ;; *) echo "agents.sh: $MODE is not a role with a pane: one of $ROLES" >&2; exit 2 ;; esac
-  role="$MODE"; pane=$(pane_for_role "$role") || exit 1
+  role="$MODE"
+  going_start && { echo "agents.sh: a start of the roles is going ($STARTING) - $role not started" >&2; exit 1; }
+  pane=$(pane_for_role "$role") || exit 1
   at_shell || { echo "agents.sh: $role's pane is not at its shell - nothing typed" >&2; exit 1; }
   start_bounded "$pane" "$role" "$(colour_of "$role")" "by hand"
   case $? in
@@ -500,8 +582,13 @@ if [ -n "$MODE" ] && [ "${MODE#--}" = "$MODE" ]; then
   esac
 fi
 
+n=0
+until take_start; do      # the watch's, seconds long
+  n=$((n + 1)); [ "$n" -le 45 ] || { echo "agents.sh: another start of the roles is going ($STARTING) - nothing started" >&2; exit 1; }
+  sleep 1
+done
 if [ "$MODE" = "--restart" ]; then
-  for role in ${MM_BACKGROUND:-}; do      # no pane holds them, so the kill below does not end them
+  for role in ${MM_BACKGROUND:-}; do     # no pane holds them, so the kill below does not end them
     [ "$(role_info "$role")" = "absent - -" ] || term_send "bg.$role" /exit
   done
 fi
@@ -519,7 +606,7 @@ if term_has "$SESSION"; then
         bg_up "$role" "$(colour_of "$role")" && started="$started $role"
         continue
       fi
-      is_called "$role" && continue       # on call: its work starts it (the watch), or `bash agents.sh ROLE`
+      left_to_work "$role" && continue    # on call: its work starts it (the watch), or `bash agents.sh ROLE`
       case "$cmd" in
         zsh|-zsh|bash|-bash|sh|-sh) start_role "$pane" "$role" "$(term_tag_of "$pane" colour)" && started="$started $role" ;;
       esac
@@ -527,6 +614,7 @@ if term_has "$SESSION"; then
     if [ -n "$started" ]; then echo "The roles' session '$SESSION' is already running - started again:$started. Attaching."
     else echo "The roles' session '$SESSION' is already running, every role in it - attaching. To stop it and start again: bash agents.sh --restart"; fi
     load_tmux_conf
+    release_start      # before the attach, which keeps this process id for hours and runs no EXIT trap
     term_attach "$SESSION"
   fi
 fi
@@ -544,39 +632,14 @@ if [ "$MODE" = "--restart" ]; then
         printf '%s\n' "$SESSIONS" | awk -F'\t' '$2 == "live" {printf " %s", $1}'). End it, then: bash agents.sh" >&2; break; }
     sleep 1
   done
+  touch "$MM_STATE_DIR/restarted"        # what ended before this was ended to start anew: no kill (board.py, killed)
 fi
 
-# Each pane is addressed by the id tmux returns when it is made, so a later split never moves a role to another pane.
-# THE ORDER IS THE LAYOUT: "tiled" fills its grid in pane order, two to a row, the fifth alone and full width - so the
-# steward and the architect on top, the operator and the verifier in the middle, the builder at the bottom (the
-# reviewer, 2026-10-06: "oper and ver should be the middle two with ui and arch on the top"). Each split puts its new
-# pane right after the one it splits, so splitting the newest pane each time keeps this order.
-# The panes are made in the config's page_order (MM_LAYOUT), each split of the newest, across and down in turn; then
-# each role started in the config's order (MM_ROLES), in its colour (MM_COLOURS).
-PANES=""; prev=""; across=1
-for role in $MM_LAYOUT; do
-  if [ -z "$prev" ]; then
-    prev=$(term_new "$SESSION" "$DIR") || exit 1
-    load_tmux_conf
-  else
-    if [ "$across" = 1 ]; then dir=across; across=0; else dir=down; across=1; fi
-    prev=$(term_split "$prev" "$dir" "$DIR")
-  fi
-  PANES="$PANES $role=$prev"
+lay_out || exit 1
+for role in $ROLES; do          # in the config's order (MM_ROLES)
+  if is_bg "$role"; then bg_up "$role" "$(colour_of "$role")"
+  elif ! left_to_work "$role"; then start_role "$(pane_for "$role")" "$role" "$(colour_of "$role")"; fi
 done
-pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done; }
-for role in $ROLES; do
-  if is_bg "$role"; then
-    view_in "$(pane_for "$role")" "$role" "$(colour_of "$role")"; bg_up "$role" "$(colour_of "$role")"
-  elif is_called "$role"; then        # on call: its pane made and tagged, the role left to its work (the watch)
-    term_tag "$(pane_for "$role")" role "$role"; term_tag "$(pane_for "$role")" colour "$(colour_of "$role")"
-  else
-    start_role "$(pane_for "$role")" "$role" "$(colour_of "$role")"
-  fi
-done
-operator=$(pane_for "$MM_OPERATOR_ROLE")
-
-term_label "$SESSION"
-term_layout "$SESSION"
-term_focus "$operator"
+term_focus "$(pane_for "$MM_OPERATOR_ROLE")"
+release_start          # before the attach, which keeps this process id for hours and runs no EXIT trap
 term_attach "$SESSION"

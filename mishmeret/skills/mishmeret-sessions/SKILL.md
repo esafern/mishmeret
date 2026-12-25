@@ -46,5 +46,8 @@ server, the roles' session or WezTerm's live panes, for every role.
 
 **The rules:**
 - A pane's words standing at its prompt are never typed over (`agents.sh --next` checks first).
-- A session that stopped without finishing is resumed (`bash agents.sh --resume`, in the reviewer's terminal), never
-  started fresh over its work.
+- A session that stopped without finishing is resumed, never started fresh over its work: one that was killed by any
+  start, the watch's too (docs/REFERENCE.md, A role that was killed); the rest by `bash agents.sh --resume`, in the
+  reviewer's terminal.
+- To stop every role, `bash agents-morning.sh --remove-watch` comes first, then the end of the roles' session: with the
+  watch there, the roles that were cut are back within a minute. `--install-watch` when they are to go on.

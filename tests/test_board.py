@@ -3478,7 +3478,7 @@ def test_a_wait_ends_when_its_one_thing_is_so_or_at_its_limit(tmp_path, monkeypa
     try:
         monkeypatch.setattr(bd.time, "sleep", sleep)
         assert bd.main(["wait", *ask, "--timeout", "0.000001"]) == 1 and not looks
-        assert "NOT YET" in capsys.readouterr().out
+        assert " s, still waiting till " in capsys.readouterr().out      # not "main is free", read as so (#2510)
         assert bd.main(["wait", *ask]) == 0 and looks == [5, 5]
         assert "NOT YET" not in capsys.readouterr().out
     finally:

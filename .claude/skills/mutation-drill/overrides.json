@@ -117,6 +117,26 @@
    "new": "(None if oc.get(\"with\") else _new_work(role, events, starts[-1] if starts else None, notices=False))"
   }
  },
+ "notes/background/mutations.json": {
+  "b21 the window's panes no views": {
+   "old": "    ! is_bg \"$role\" || view_in \"$prev\" \"$role\" \"$(colour_of \"$role\")\"\n",
+   "new": ""
+  },
+  "b40 a role on call started with the window": {
+   "old": "  left_to_work \"$1\" && return 1\n",
+   "new": ""
+  }
+ },
+ "notes/fence/mutations-homes.json": {
+  "a1 a fenced role's long line typed": {
+   "old": "  if [ -n \"$inside$goes\" ]; then from_file \"$1\" \"$2\" \"$line\"; else",
+   "new": "  if [ -n \"$goes\" ]; then from_file \"$1\" \"$2\" \"$line\"; else"
+  },
+  "a2 a Claude Code role started outside its fence": {
+   "old": "$(woken)${inside}claude --agent",
+   "new": "$(woken)claude --agent"
+  }
+ },
  "notes/fence/mutations.json": {
   "f5 a runner with no home fenced": {
    "retired": "the rule left the code: each runner has a home (notes/PLAN-FENCE-HOMES.md)"
@@ -283,8 +303,8 @@
    "new": "            pass"
   },
   "w1 no door on a start line": {
-   "old": "$CLEAN $(door \"$2\")$(woken)",
-   "new": "$CLEAN $(woken)"
+   "old": "$CLEAN $(door \"$2\")$(woken)${inside}claude --agent",
+   "new": "$CLEAN $(woken)${inside}claude --agent"
   },
   "l7 a verdict taken back": {
    "old": "                if word == board.LANDS:\n                    return\n",

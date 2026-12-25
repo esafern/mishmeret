@@ -1389,5 +1389,15 @@
    "mishmeret/setup_project.py": ["tests/test_setup_project.py"]
   },
   "how": "recorded: notes/PLAN-JOB-SLOTS.md (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/restart/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_restart.py"],
+   "mishmeret/role_sessions.py": ["tests/test_restart.py"],
+   "mishmeret/agents.sh": ["tests/test_restart.py"]
+  },
+  "how": "recorded: notes/PLAN-TMUX-SERVERS.md, step 1 (-- its selection -q -x)"
  }
 ]

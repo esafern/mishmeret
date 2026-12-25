@@ -294,7 +294,15 @@ def resumable(paths, roles):
         started = [e.get("session") for e in board.session_rows(role) if e["event"] == "start"]
         found.update(latest_sessions([p for p in paths if started and role_usage.home_role(p) == role
                                       and os.path.basename(p) == f"{started[-1]}.jsonl"], {role}))
-    return found
+    files = {os.path.basename(p)[:-len(".jsonl")]: p for p in paths}
+    return {role: s for role, s in found.items() if not went_on(files[s[0]])}
+
+
+def went_on(path):
+    """True when a transcript's session went on in another (`continued-in`) and had no turn of its own since: the copy
+    left behind, which nobody resumes. One on the record was gone back to, 4,900 lines after."""
+    return next((r["type"] == "continued-in" for r in role_usage.tail_records(path, 256 * 1024)
+                 if r.get("type") in ("continued-in", "user", "assistant")), False)
 
 
 def pi_fact(session_id, what, now=None):

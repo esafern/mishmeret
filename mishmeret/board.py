@@ -1103,6 +1103,45 @@ def gone_since(start, now=None):
         if started and seen > started.timestamp() else start["ts"]
 
 
+# A ROLE THAT WAS KILLED COMES BACK WITH ITS WORK (notes/PLAN-TMUX-SERVERS.md, step 1): Claude Code gives the reason
+# "other" for a session ended from outside - its pane, its terminal or the tmux server gone. An exit or a /clear typed
+# by hand has a reason of its own: someone chose it
+RESUMES = 2         # in a day; the third time a role is killed it is started fresh, by new work alone
+RESTARTED = "restarted"         # <state_dir>'s file that `agents.sh --restart` touches: an end before it is no kill
+
+
+def killed(role, events=None):
+    """{"session", "ts", "times", "in_turn"} when the last row of the role's own session (never a second session's, whose
+    rows carry its name) is a kill: an end with last words, no closing sentence and the reason "other". `times`: its
+    kills in the day up to that one, so a role stopped at its third stays so the next day; `in_turn`: its transcript is
+    there and its last turn had not ended. Else None. Asked only while no session of it is live, as `ended` is."""
+    import role_usage
+    cfg, rows = config.load(), [e for e in session_rows(role, events) if e.get("name") in (None, role)]
+    try:
+        anew = os.path.getmtime(os.path.join(config.expand(cfg["state_dir"]), RESTARTED)) if "state_dir" in cfg else 0
+    except OSError:
+        anew = 0
+    kills = [e for e in rows if e["event"] == "end" and e.get("reason") == "other" and e.get("last")
+             and _when(e["ts"]).timestamp() > anew]
+    if not kills or kills[-1] is not rows[-1]:
+        return None
+    sid, day = rows[-1].get("session"), _when(rows[-1]["ts"]).timestamp() - 24 * 3600
+    return {"session": sid, "ts": rows[-1]["ts"], "times": sum(_when(e["ts"]).timestamp() > day for e in kills),
+            "in_turn": bool(role_usage.transcript(sid, role)) and not role_usage.turn_ended(sid, role)}
+
+
+def comes_back(role, unfinished=False):
+    """The session that the role's next start resumes by itself: the one that was killed, at most RESUMES times a day.
+    `unfinished` (`agents.sh --resume`'s): any that did not finish, killed, left or gone. Else None."""
+    if unfinished:
+        rows = [e for e in session_rows(role) if e.get("name") in (None, role) and e["event"] != "not-started"]
+        last = rows[-1] if rows else {}
+        left = last.get("event") == "end" and not last.get("said") or last.get("event") == "start" and gone_since(last)
+        return last.get("session") if left else None
+    k = killed(role)
+    return k["session"] if k and k["times"] <= RESUMES else None
+
+
 # EACH ROLE STARTED AND FINISHED BY ITS OWN POLICY (notes/PLAN-RELATIONSHIPS.md step 2; the reviewer, 2026-11-30: "spin
 # up other roles when they have work, then spin down ... if no further work"; its Q3, each role's own limit). A role's
 # config `on_call` (config.ON_CALL); its limit is carried on its start row, so the watch and the page read one number
@@ -1332,7 +1371,8 @@ def _with_due(oc, starts, events, live):
 
 def due(now=None, live=None, events=None):
     """Each on-call role due a start or its finish now, as (role, "start" | "finish", why). A START: not running, and its
-    `with` role's session started since its own last start ("with ROLE", _with_due), or new work for it (_new_work). A
+    `with` role's session started since its own last start ("with ROLE", _with_due), or new work for it (_new_work), or
+    killed in a turn (killed). Killed more than RESUMES times in a day: (role, "stopped", why) too, to be told. A
     FINISH, only for a role `claude agents` lists idle (a background task of its own is busy) with no message to it
     unacted: started for its `with` role, that role not running; or idle its limit (session_limit) since its last
     working turn (role_usage.last_work_end). When the
@@ -1349,6 +1389,11 @@ def due(now=None, live=None, events=None):
         if lv is None:
             why = (f"with {oc['with']}" if _with_due(oc, starts, events, live) else None) or \
                 _new_work(role, events, starts[-1] if starts else None, notices=False)
+            k = killed(role, events)
+            if k and k["times"] > RESUMES:
+                out.append((role, "stopped", f"killed {k['times']} times in a day, the last at {k['ts'][:16]}"))
+            elif k and k["in_turn"]:        # the work it was started for is no new work, so nothing else would start it
+                why = why or "killed in a turn"
             if why:
                 out.append((role, "start", why))
             continue
@@ -1847,7 +1892,7 @@ def facts_report(rows):
 AS_ROLE = ("ask", "status", "plan", "hold", "release", "finished", "qa", "qa-more", "send", "done", "not-started",
            "ring", "miss")
 READS = ("wait", "quiet", "list", "inbox", "waiting-for", "at-limit", "due", "rings", "corner", "misses", "facts",
-         "sessions", "show", "held")
+         "sessions", "show", "held", "comes-back")
 NO_ROLE = ("withdraw", "defer", "answer")
 
 
@@ -1976,7 +2021,12 @@ def parser():
     ho.add_argument("--why", required=True)
     rl = sub.add_parser("release")
     rl.add_argument("--role", required=True)
-    sub.add_parser("due", help="agents.sh --watch's: each on-call role due a start or its finish, ROLE<tab>start|finish<tab>WHY")
+    sub.add_parser("due", help="agents.sh --watch's: each on-call role due a start or its finish, or killed too often to "
+                               "be resumed, ROLE<tab>start|finish|stopped<tab>WHY")
+    cb = sub.add_parser("comes-back", help="agents.sh's: the session that ROLE's next start resumes by itself, one that "
+                                           "was killed (nothing if none)")
+    cb.add_argument("--role", required=True)
+    cb.add_argument("--unfinished", action="store_true", help="or left or gone without finishing: --resume's")
     sub.add_parser("rings", help="agents.sh --watch's: each running, idle role due a ring, ROLE<tab>WHAT<tab>WORDS")
     rg = sub.add_parser("ring", help="agents.sh --watch's: a ring typed into ROLE's session")
     rg.add_argument("--role", required=True)
@@ -2069,7 +2119,7 @@ def main(argv=None):
             start = time.time()
             while not so():
                 if args.timeout and time.time() - start >= args.timeout:
-                    print(f"NOT YET after {int(args.timeout)} s: {what} - run the same wait again")
+                    print(f"NOT YET after {int(args.timeout)} s, still waiting till {what} - run the same wait again")
                     return _say_corner(config.session_role(), 1)
                 time.sleep(5)
             print(what)
@@ -2182,6 +2232,10 @@ def main(argv=None):
                 return 1
             for role, what, why in rows:
                 print(f"{role}\t{what}\t{why}")
+        elif args.cmd == "comes-back":
+            sid = comes_back(args.role, args.unfinished)
+            if sid:
+                print(sid)
         elif args.cmd == "rings":
             import role_sessions
             try:
