@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-49, all taken. A year's token
-  for their login (Board #196 A). BUILT, 450c1f25, read by me for 42 and 45-49; NOT YET (#2625): a fenced role's plan
-  usage is shown and not kept, so 43 waits on that mend. After it: a role into its fence, on the reviewer's word.
+  for their login (Board #196 A). LANDED, 056b3abd, our pin not moved to it. Next the builder's (#2632): the verb that
+  gives a trial session the token, 50; then the pin, then the verifier into its fence, each on the reviewer's word.
 - Claude Code's memory (A50): all of Board #194 A is done.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one

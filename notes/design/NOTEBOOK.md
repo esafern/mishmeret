@@ -777,7 +777,7 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/claude-homes-2026-12-25.md - mishmeret-builder's #2574, on PLAN-FENCE-HOMES.md: where is the Claude
   roles' login kept, who lists the running sessions, and a role in the background? A: neither way of the plan as
   written; a token for a year, if the reviewer agrees, else the file by the verifier's order. B: no shared folder, but
-  no program outside runs on a role's home. C: refused in words. Conditions 41-49; 24 and 25 replaced, 39 changed.
+  no program outside runs on a role's home. C: refused in words. Conditions 41-50; 24 and 25 replaced, 39 changed.
 
 ## 3. The reviewer's decisions on its advice
 

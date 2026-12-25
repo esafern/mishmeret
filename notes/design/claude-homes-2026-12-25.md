@@ -167,7 +167,13 @@ one. So 44 is not needed, nor the second choice of A.
 BUT 43 ASKED TOO LITTLE. It asked what the status line shows. The rule reads what the status line KEEPS, usage.json, and
 inside the fence that was not written: board.py writes it under another name first, which the fence does not open (the
 verifier's MEDIUM 1, run; fence-homes-build-2026-12-25.md). Its mend, the first name changed to one that the fence
-opens, was run by it. So 43 is met when a fenced role's figure is in usage.json.
+opens, was run by it, and is in the build that LANDED, 056b3abd.
+
+50. THE VERB OF 39'S LAST LINES RUNS CLAUDE CODE AND NOTHING ELSE. It is due before the verifier or the builder is
+    fenced (#2632), the next piece of Claude's fence. It takes options for `claude`, never the program: one that puts
+    `--settings <file>` after any command it is given prints the token (run, a placeholder). It refuses a `--settings`
+    of the caller's, checks the file as a start does, says nothing of what it holds, and execs. It keeps the token out
+    of a role's words and record; it hides nothing from a trial that sets out to read the file.
 
 THE BUILD, 450c1f25, READ by me where 42 and 45-49 are carried out (fence.py, role_sessions.py), nothing run: I found
 nothing against them, and passed over the line that opens usage.json. The verifier's check is the check.
