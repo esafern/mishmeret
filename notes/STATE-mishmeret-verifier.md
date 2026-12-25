@@ -59,7 +59,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- At each build's check, ask too: a test gone by name (V428); who may write any words that reach a session (V430);
+- Before a build's verdict: hb/names.py, a test gone by name (V428, missed V497). Ask too: who may write any words that reach a session (V430);
   for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
   uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.

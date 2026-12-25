@@ -94,6 +94,10 @@ role_guard.py and agents.sh as they were, so rule 45 and their rows were not run
 - The rows of the four files whose code or selection changed, alone: 25 of 25 RED, the four new or re-pointed ones each
   where it names. The gate on a copy: 741 passed, exit 0.
 
+- NOT SAID IN MY VERDICT, and it should have been: 33 test names of main were gone from the branch, which is the reviewer's to
+  pass (Board #197, asked after the landing). Checked then on both trees (names.py): 684 names before, 741 after; each of
+  the 33 is there once for pi and once for Claude Code, and each of the 48 acts of the fence's test is still in it.
+
 ## The plan's parts (R64)
 
 In the build: fence.py's row, the token, 48, 49 and the first questions' mark; the start line from a file; `--resume` by the

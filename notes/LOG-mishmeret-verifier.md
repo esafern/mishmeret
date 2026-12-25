@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V497.** 2026-12-25 - #2631, #2634, copies: the homes on main, our pin held at 6e180c00 till #197 is answered and the
+  token's verb for a trial session is built (the operator's order: the first Claude role in the fence is this one).
+  MY VERDICT DID NOT SAY THAT 33 TEST NAMES WERE GONE, which STATE puts to every build; the landing passed them on a word
+  given for other files (#197, the reviewer's). Checked on both trees, none lost (names.py); sent to the builder and the
+  operator, a row. THE COLLECTED NAMES OF MAIN AND OF THE BRANCH ARE COMPARED BEFORE A VERDICT ON CODE: three seconds.
+
 - **V496.** 2026-12-25 - #2626, the builder: the homes' one round at d9b2778f, READY TO LAND (typed #2628, copy #2629). The
   three findings closed; 741 passed, 25 rows RED, the case again. fence-homes-build-2026-12-25.md, "The round". My first
   run of two probes was on the old head, a checkout having failed in a chain with no `|| exit 1` (R19); seen since the
