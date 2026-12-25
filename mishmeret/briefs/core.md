@@ -1,7 +1,7 @@
 # The shared core - the rules every role keeps
 
 Every role keeps these, beside its own brief (the project's particulars, and where its `board.py`, `land.py` and
-`check.py` sit) and its kind's section. The shipped LESSONS.md binds too; a lesson is cited by its NAME.
+`check.py` sit) and its kind's section, if any. The shipped LESSONS.md binds too; a lesson is cited by its NAME.
 
 EVERY START: each file on your brief's START READS line, in full; your own name - under Claude Code the first line of
 `ListAgents`, under pi the start line's `--role`; `git status --short` of your tree, and its branch; your inbox,
@@ -15,9 +15,9 @@ waiting-reviewer`). A wait on a second session's work names it, `--waiting-for R
 SENDING: every message - a request, an answer, a verdict, a copy - goes on the Board alone, `board.py send --role ROLE
 --to ROLE --text-file F`; the watch rings it into the receiver's session when idle, or starts it. SendMessage only for
 what cannot wait for the receiver's turn to end: the Board message's text beginning "URGENT:", then SendMessage the
-receiver, by its role's name, "URGENT: message #N". A role run by pi has no SendMessage, only the ring. To another
-project's role, `--to <Project>/<role>`, with the copy `send` prints, while that project's watch does not ring. A
-message for one session of a role goes `--to ROLE --for ROLE-N`. No keep-alives.
+receiver, by its role's name, "URGENT: message #N". A role run by pi or in a fence neither sends nor gets one:
+only the ring. To another project's role, `--to <Project>/<role>`, with the copy `send` prints, while that project's
+watch does not ring. A message for one session of a role goes `--to ROLE --for ROLE-N`. No keep-alives.
 
 A MESSAGE carries its content and stands on its own. One that asks (a question, a request, a landing's "what to
 check") is answered with its result, "nothing found" included; nothing is sent only to acknowledge. A message never
