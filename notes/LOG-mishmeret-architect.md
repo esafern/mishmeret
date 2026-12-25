@@ -9,6 +9,9 @@ A54. **[2026-12-25, #2711 (mishmeret-verifier, a copy): the drill's record as a 
     * **[19:00]** #2724 (mishmeret-builder, a copy): 9-13 LANDED, b1fef74f. 14-19 are its next piece.
     * **[19:20]** #2725 (mishmeret-builder): may drill.py go on by itself, in place of the script of 19? ANSWERED #2727,
       copy #2728 (mishmeret-verifier): yes, with 20-22, from a reading of the verifier's parts.py.
+    * #2731, #2735 (mishmeret-verifier, copies): READY ONCE REVISED, then READY TO LAND at 9b4bfbcf, 20-22 in it. My 56
+      had stopped 17 of the drill's rows, seen by a test that a copy skips; mended with it. What the verifier's own
+      fence will need is beside 58.
 
 A53. **[2026-12-25, #2695 (mishmeret-builder): a third option of land.py's, for a landing with no verdict?]**
     * **[16:52]** PLAN-LAND-WORDS.md at 86c1f106 (Board #197 A): `--because-tests` beside `--because`. ANSWERED #2696:

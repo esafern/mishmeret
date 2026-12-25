@@ -81,6 +81,8 @@ word on 56 with them: a row whose test was skipped is GREEN with pytest's counts
     the fence holds the builder most: 703 of the guard's 1,097 refusals on our Board are the builder's, 204 the
     operator's, 135 the verifier's.
     WHAT IT COSTS: the role whose word lets code land is the last one held by the guard alone.
+    BEFORE THE VERIFIER GOES IN: M5's own line (54); who runs the 97 then; and the drill's scratch, in
+    ~/Library/Caches, which every fence closes (its #2735), moved or opened by name.
     The reviewer was told "one role at a time, on your word", and no order, so it is asked where each role is asked for.
 
 ## Not run
