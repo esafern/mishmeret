@@ -164,8 +164,13 @@ login, and in its status line the seven-day window, at the Board's own figure. T
 Board's record, written by a session outside a fence, has none either. The rule to finish at 97% goes by the seven-day
 one. So 44 is not needed, nor the second choice of A.
 
+BUT 43 ASKED TOO LITTLE. It asked what the status line shows. The rule reads what the status line KEEPS, usage.json, and
+inside the fence that was not written: board.py writes it under another name first, which the fence does not open (the
+verifier's MEDIUM 1, run; fence-homes-build-2026-12-25.md). Its mend, the first name changed to one that the fence
+opens, was run by it. So 43 is met when a fenced role's figure is in usage.json.
+
 THE BUILD, 450c1f25, READ by me where 42 and 45-49 are carried out (fence.py, role_sessions.py), nothing run: I found
-nothing against them. The verifier's check is the check.
+nothing against them, and passed over the line that opens usage.json. The verifier's check is the check.
 
 ## Not run
 

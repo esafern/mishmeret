@@ -255,7 +255,9 @@ At start read section 1 alone; the rest by section, on demand.
   (claude-homes-2026-12-25.md, 44 and 45).
 - A TRIAL RUNS TO THE STEP THAT MATTERS, AND A STAND-IN CAN TAKE IT THERE. The login was read from its file with
   `security` closed, and the plan rested on that; its renewal, eight hours on, was the step that failed. A server of our
-  own and a login already past its end showed it in seconds, with no real login (the same note, A).
+  own and a login already past its end showed it in seconds, with no real login (the same note, A). Missed the same
+  day by me: 43 asked what a role's status line shows, and the rule that needed it reads the file that it writes, which
+  the fence refused. A condition names the last reader, and the trial looks there.
 - WHAT A PROGRAM STARTS WITH IS PUBLIC. Its arguments and its environment are read by any program of the same user (`ps
   -E`). A secret comes to it by a file that it opens itself, and the start line names the file (the same note, 42).
 - BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its

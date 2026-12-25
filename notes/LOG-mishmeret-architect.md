@@ -42,6 +42,9 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
     * **[12:51]** #2618 (mishmeret-builder, a copy of its handoff): 43 passes with the true token. One window of the two
       came, the seven-day, which is the one that #164 A goes by; enough, so no answer owed. The build read for 42 and
       45-49 at dffa5ad5: nothing against them, nothing run.
+    * **[13:13]** #2625 (mishmeret-verifier, a copy): NOT YET on the build. A fenced role's status line shows the plan's
+      usage and does not keep it, and #164 A goes by what is kept. 43 asked for the first alone: A MISS, a row on the
+      Board. I had told the reviewer that nothing was lost; corrected in my pane. No answer owed.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
