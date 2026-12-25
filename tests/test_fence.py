@@ -318,6 +318,50 @@ def test_a_claude_code_roles_start_signs_it_in_and_says_why_it_cannot(place):
     assert did.returncode == 1 and "cannot do from inside a fence" in did.stderr, did.stderr
 
 
+def test_a_trial_is_claude_code_signed_in_and_takes_no_roles_name_session_or_home(place):
+    """notes/PLAN-FENCE-TRIAL.md, condition 50: `fence.py --trial` becomes `claude`, the token's file first and the
+    caller's words after it as they came, in the folder that the caller names. Refused, with no `claude` started: what
+    the role guard refuses of `claude` itself, a second --settings, a role's home, a file that a start refuses."""
+    p = Project(place, "claude")
+    ran, sid = f"{p.root}/ran", "0" * 8 + "-placeholder"
+    os.makedirs(f"{p.root}/bin")
+    with open(f"{p.root}/bin/claude", "w", encoding="utf-8") as fh:     # it lists one session of the verifier's
+        fh.write(f"""#!/bin/sh
+[ "$1" = agents ] && echo '[{{"name": "{V}", "kind": "background", "id": "{sid[:8]}", "sessionId": "{sid}"}}]' && exit
+echo "$CLAUDE_CONFIG_DIR"; for w; do echo "$w"; done; echo x >> {ran}; exit 7
+""")
+    os.chmod(f"{p.root}/bin/claude", 0o755)
+    p.env.update(PATH=f"{p.root}/bin:{p.env['PATH']}", CLAUDE_CONFIG_DIR=f"{p.temp}/c")
+    # a program's name is one more of claude's words, never what is run
+    for words in (["-p", "a 'b' $HOME claude --agent ex-verifier"], ["/bin/echo", "out"], ["--", "--name"],
+                  ["--name", "trial-x"], []):
+        did = p.fence("--trial", *words)
+        assert (did.returncode, did.stdout.splitlines()) == (7, [f"{p.temp}/c", "--settings", p.token, *words]), did
+    did = p.run(f"{sys.executable} {PKG}/fence.py --trial -p hi", fenced=True)
+    assert did.stdout.splitlines()[1:] == ["--settings", p.token, "-p", "hi"], ("inside the fence", did.stderr)
+    os.unlink(ran)
+
+    def refused(says, *words, **env):
+        kept, p.env = p.env, {k: v for k, v in {**p.env, **env}.items() if v is not None}
+        did, p.env = p.fence("--trial", *words), kept
+        assert did.returncode == 1 and says in did.stderr, (*env.values(), says, words, did.returncode, did.stderr)
+        assert not did.stdout and TOKEN not in did.stderr and not os.path.exists(ran), (says, words, env)
+    # another role's name and the caller's own, by which the trial would be listed as the role
+    for words in (["--agent", V], [f"--agent={V}"], ["-p", "x", "--name", B], ["-n", V]):
+        refused("[others-name]", *words)
+    for words in (["stop", sid[:8]], ["attach", sid], ["rm", "--all"]):
+        refused("[others-session]", *words)
+    refused("[session-unread]", "-c")
+    for words in (["--settings", "x"], ["-p", "x", "--settings=x"]):
+        refused("a trial's --settings is the token's file", *words)
+    os.symlink(p.home, f"{p.root}/link")
+    for folder in (None, "", p.home, f"{p.home}/sessions/x", f"{p.root}/link", f"{p.state}/homes/x/../{B}",
+                   p.home.replace("/homes/", "/HOMES/")):
+        refused("a trial writes in a folder of its own", "-p", "x", CLAUDE_CONFIG_DIR=folder)
+    os.chmod(p.token, 0o640)
+    refused("is open to other users", "-p", "x")
+
+
 def test_a_start_clears_the_temp_folder_of_what_is_old_and_follows_no_link(place):
     """Condition 48: files that nobody changed or read for more than three days (here, a second), and folders empty so
     long; not a copy that kept its old dates, not a socket, not what was read since, and nothing outside by a link that

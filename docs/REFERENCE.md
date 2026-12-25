@@ -765,6 +765,15 @@ role is not started while the token's file is missing, a link, open to other use
   ITS FIRST START ASKS, in its pane, whether to trust the folder, and the reviewer answers ("No, exit" is the choice
 that stands first); a later one may ask about the browser. The answers stay in its home. Where a start asks how to sign
 in, do not: leave it, and tell the builder.
+  A SESSION THAT A FENCED ROLE TRIES SOMETHING ON is not signed in by the role's own start. It is begun so, from the
+role's shell, `...` being Claude Code's own options:
+
+    CLAUDE_CONFIG_DIR=<a folder in its scratch> python3 <the project's pin of Mishmeret>/mishmeret/fence.py --trial ...
+
+It runs `claude --settings <the token's file> ...` and nothing else. It refuses a role's home, which a role's shell has
+in that variable; a `--settings` of the caller's, whose place is `settings.json` in that folder; and what the guard
+refuses of `claude`, the caller's own role's name too. `-c` is refused with it: go on by `--resume <the session's id>`.
+One with a screen asks how to sign in unless `<that folder>/.claude.json` holds `{"hasCompletedOnboarding": true}`.
   A start in the background (`background`) is refused: Claude Code cannot begin one from inside a fence. No SendMessage
 goes into a fence or out of one, so an `URGENT:` message waits for the turn's end, as any other. `agents.sh --resume`
 takes the role's last session by the Board's record from its home; with none there, as on the first start after the

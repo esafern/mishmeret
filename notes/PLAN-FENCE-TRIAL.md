@@ -1,66 +1,65 @@
 # A fenced role's own trial of Claude Code, signed in
 
-2026-12-25. The last part of the fence's Claude half (Board #177 A), after PLAN-FENCE-HOMES.md, whose NOT IN IT names
-it; condition 39 as changed (notes/design/claude-homes-2026-12-25.md), the operator's #2630.
+2026-12-25, revised after the verifier's review (#2648, READY ONCE REVISED at 9a0e1377) and the architect's condition 50
+(#2637). The last part of the fence's Claude half (Board #177 A), after PLAN-FENCE-HOMES.md, whose NOT IN IT names it;
+condition 39 as changed (notes/design/claude-homes-2026-12-25.md), the operator's #2630.
 
 ## The case
 
-The builder and the verifier try what they build on Claude Code itself: five such trials for the homes alone, one of
-which found the login that the program asked for beside its token (#2606). Outside a fence such a session runs on the
-reviewer's login. A fenced role has its own folder, which no login signs in, and its token does not reach what its
-shell starts (42: no shell command has the variable). So neither can be fenced without losing that check.
+The builder and the verifier try what they build on Claude Code itself; one such trial of the homes found the login
+that the program asked for beside its token (#2606). The verifier counts 27 of the builder's commands on the record that
+begin `claude -p`, some of them quoted text only (#2648). Outside a fence such a session runs on the reviewer's login. A
+fenced role has its own folder, which no login signs in, and its token does not reach what its shell starts (42). So
+neither can be fenced without losing that check.
 
 ## The shape
 
-`fence.py --token` looks at the token's file by the check that a start uses, token_file(), and prints its PATH, nothing
-of what it holds. A trial is then a plain command:
+    CLAUDE_CONFIG_DIR=<a folder in its scratch> python3 <pin>/mishmeret/fence.py --trial CLAUDE'S OWN WORDS
 
-    CLAUDE_CONFIG_DIR=<scratch>/c claude --settings "$(python3 <main>/mishmeret/fence.py --token)" -p "..."
+It becomes `claude --settings <the token's file> WORDS`, by an exec.
+- CLAUDE CODE AND NO OTHER PROGRAM (50): given `cat`, it would print the token.
+- THE TOKEN'S FILE by token_file(), the check that a start uses. It stands FIRST: of two `--settings` the last is taken,
+  and after a `--` none is read (the verifier's LOW 1, run). The caller's own is refused in both forms; its place is
+  `settings.json` in the trial's folder.
+- WHAT THE GUARD REFUSES OF `claude` IS REFUSED HERE, by the guard's own function on the words as they came,
+  role_guard.session_refusal (the verifier's MEDIUM 2): the guard does not read past fence.py in a command, and let
+  another role's name through behind it (probe.py on main). Nothing in role_guard.py changes. It is asked with no role,
+  so the caller's own name is refused as well, by which our readers would list the trial as the role. `-c` is refused
+  with them: a trial goes on by `--resume <its id>`.
+- THE FOLDER IS THE CALLER'S, passed on as it is; refused where it is unset or lies in the roles' homes, links, `..`
+  and other letters read through. In a role's shell the variable is the role's home, so that is the ordinary slip, and
+  such a trial rewrites the role's `.claude.json` (the verifier, run).
 
-NOT a verb that starts Claude Code itself, the architect's words in 39. Both shapes were judged by main's guard
-(guard-measure's probe.py):
+NOT THE PATH PRINTED, `claude --settings "$(fence.py --token)"`, this plan's first shape. The guard reads that one as it
+does any `claude`, but `cat "$(fence.py --token)"` would put a key good for a year in a role's record, and main's guard
+lets it through (the verifier's MEDIUM 1, run).
 
-| the command | another role's name (`--agent ex-verifier`) |
-|---|---|
-| `fence.py --trial claude ...` | LET THROUGH: the guard does not read past fence.py |
-| `claude --settings "$(fence.py --token)" ...` | refused [others-name], as today |
+## What was run
 
-So the printed path needs no change to the guard, and the other would open Board #185 A's rule until the guard learned
-it. A trial's settings are its own: where it needs others, a second `--settings` is not tried (below).
-
-## What was run first
-
-A placeholder project's Claude role, its real fence, Claude Code 2.1.358 begun from a shell inside it with a made-up
-token by its path:
+A placeholder project's Claude role, its real fence, Claude Code 2.1.358 begun from a shell inside it by `--trial` with
+a made-up token:
 - the server's own answer, "401 Invalid bearer token", so the token is read and used; no warning; no mark of a version
-  left, though the fence opens those of the role's own pid alone;
-- with a CLAUDE_CONFIG_DIR of its own in the scratch, nothing new in the role's home;
-- with none, it writes in the role's home (`projects/`, `session-env/`, `backups/`), whose folder the shell has. Its
-  rows there count for nobody (46), but the files mix with the role's. So the documents say to name a folder.
-- `--settings ""`, what a refused check would leave: "Not logged in", rc 1, in a folder with no login.
+  left, though the fence opens those of the role's own pid alone; nothing new in the role's home;
+- with the role's home as the folder: refused, nothing written there.
 
 ## Files
 
-- mishmeret/fence.py: main() takes `--token`; the usage.
-- docs/REFERENCE.md, the fence's part: the command, the folder of its own, and that a trial with a screen asks how to
-  sign in unless that folder's `.claude.json` holds `hasCompletedOnboarding`.
-- tests/test_fence.py, notes/fence/mutations-homes.json.
+- mishmeret/fence.py: trial(), main(), the usage.
+- docs/REFERENCE.md, the fence's part.
+- tests/test_fence.py; notes/fence/mutations-homes.json, rows t1 to t10.
 
 ## Its tests
 
-The path alone printed, not the token; a file open to others refused, nothing on the output, exit 1; inside the fence it
-prints the same. The guard: a trial by the printed path under another role's name is refused.
+A stand-in `claude`, in the fence and out: the token's file first and the caller's words after it, unchanged, a
+program's name among them; its exit status; the caller's folder. Refused, with the stand-in never started and the token
+in no output: another role's name and the caller's own, another role's session, `-c`, a second `--settings` in both
+forms, no folder and each way to a role's home, a file open to others. One row for each rule.
 
 ## Not in it
 
 - A FENCE INSIDE A FENCE: macOS refuses it (run: `sandbox_apply: Operation not permitted`), and tests/test_fence.py
-  fails there by design (Board #174 A). PLAN-FENCE.md (M5) says who runs that file: a role not yet fenced, then the reviewer.
-  It does not say how the gate passes that land.py runs in a fenced role's own shell, with that file in it. That is due
-  before the builder or the verifier is fenced, as this is, and is asked below.
-- The true token, tried so: the first fenced role's own trial shows it.
-
-## Asked of the architect
-
-1. Is a path printed, in place of the verb that reads the file itself (39), enough? Any program inside the fence can
-   open that file today; `guard.sensitive_paths` closes it to the commands that name it, and this one does not.
-2. How does a landing's gate pass from inside a fence, where tests/test_fence.py fails by design?
+  fails there by design (Board #174 A); of three test files run there, 103 tests were red (the verifier's #2646). So a
+  fenced role's own gate is red whatever its branch. Due before the builder or the verifier is fenced; the architect is
+  asked (#2642).
+- The true token, tried so: the first fenced role's own trial shows it. The true list of sessions, asked from inside a
+  fence, for `--resume` and `stop`: not run.

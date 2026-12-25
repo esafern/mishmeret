@@ -11,11 +11,13 @@ ITS OWN HOME (condition 22): the runner's folder is the role's, `<state_dir>/hom
 there reaches no other. The reviewer's own settings come into it by links (23).
 
 usage:  python3 fence.py ROLE            the text of its fence
-        python3 fence.py --start ROLE    makes its home and its fence, and prints the words that go before its runner"""
+        python3 fence.py --start ROLE    makes its home and its fence, and prints the words that go before its runner
+        python3 fence.py --trial ...     runs `claude ...`, signed in: a session that a role tries something on"""
 import json
 import os
 import re
 import shlex
+import shutil
 import stat
 import subprocess
 import sys
@@ -212,6 +214,27 @@ def start(cfg, role):
             f"DISABLE_AUTOUPDATER=1 {OWN_PID}{shlex.quote(at)} {KEYLESS}{SIGNED_IN}{shlex.quote(token)} ")
 
 
+def trial(cfg, words):
+    """Become `claude WORDS`, signed in by the token's file (notes/PLAN-FENCE-TRIAL.md; conditions 39, 50): a fenced
+    role's shell has no login. Claude Code and no other program, or `cat` would be given the token's path. The guard
+    reads `claude` in a command and not behind this, so its own function is asked here, of the words as they came; with
+    no role given, the caller's own name is refused too, by which a trial would be listed as the role."""
+    homes = os.path.realpath(os.path.dirname(home_of(cfg, "x")))
+    folder = os.environ.get("CLAUDE_CONFIG_DIR")
+    if not folder or f"{os.path.realpath(folder)}/".casefold().startswith(f"{homes}/".casefold()):
+        raise ValueError("a trial writes in a folder of its own: name one in your scratch, CLAUDE_CONFIG_DIR=<folder>, "
+                         "not a role's home, which a role's shell has there")
+    if any(w.split("=")[0] == "--settings" for w in words):
+        raise ValueError("a trial's --settings is the token's file, and Claude Code takes one: put yours in "
+                         f"{folder}/settings.json")
+    import role_guard
+    why = role_guard.session_refusal(shlex.join(["claude", *words]), os.getcwd())
+    if why:
+        raise ValueError(why)
+    exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
+    os.execv(exe, [exe, "--settings", token_file(cfg), *words])         # first: after a `--` it would not be read
+
+
 def ports(cfg):
     """The Boards' ports, this project's and those of the projects it names: a POST there is the reviewer's click. One
     that cannot be read is an error, not a port left open."""
@@ -284,10 +307,12 @@ def profile(cfg, role):
 
 def main(argv):
     make = start if argv[:1] == ["--start"] else profile
-    if len(argv) != 1 + (make is start):
-        print("usage: fence.py [--start] ROLE", file=sys.stderr)
+    if argv[:1] != ["--trial"] and len(argv) != 1 + (make is start):
+        print("usage: fence.py [--start] ROLE | --trial CLAUDE'S OWN WORDS", file=sys.stderr)
         return 2
     try:
+        if argv[0] == "--trial":
+            trial(config.load(), argv[1:])
         print(make(config.load(), argv[-1]), end="")
     except (ValueError, OSError, KeyError) as e:
         print(f"{type(e).__name__}: {e}" if not isinstance(e, ValueError) else e, file=sys.stderr)

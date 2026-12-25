@@ -48,5 +48,15 @@
  ["h21 the rest of the role's own file dropped", "json.dump({**held, \"has", "json.dump({\"has", null, "or the rest not kept"],
  ["h22 a link that the role put there followed", " | os.O_NOFOLLOW", "", null, "what the role keeps there stays"],
  ["h23 a pipe that the role put there waited on", " | os.O_NONBLOCK", "", null, "signs_it_in"],
+ ["t1 a trial's words not judged", "    why = role_guard.session_refusal(shlex.join([\"claude\", *words]), os.getcwd())", "    why = None", null, "[others-name]"],
+ ["t2 a trial under the caller's own name", "session_refusal(shlex.join([\"claude\", *words]), os.getcwd())", "session_refusal(shlex.join([\"claude\", *words]), os.getcwd(), \"ex-builder\")", null, "'--name', 'ex-builder'"],
+ ["t3 the token's file after the caller's words", "[exe, \"--settings\", token_file(cfg), *words]", "[exe, *words, \"--settings\", token_file(cfg)]", null, "a_trial_is"],
+ ["t4 a second --settings", "    if any(w.split(\"=\")[0] == \"--settings\" for w in words):", "    if False:", null, "a trial's --settings is the token's file"],
+ ["t5 one after its = not seen", "w.split(\"=\")[0] == \"--settings\"", "w == \"--settings\"", null, "--settings=x"],
+ ["t6 a trial in the role's home", "    if not folder or f\"{os.path.realpath(folder)}/\".casefold().startswith(f\"{homes}/\".casefold()):", "    if not folder:", null, "a trial writes in a folder of its own"],
+ ["t7 a home by a link not seen", "os.path.realpath(folder)", "folder", null, "/link"],
+ ["t8 a home in other letters not seen", "}/\".casefold().startswith(f\"{homes}/\".casefold())", "}/\".startswith(f\"{homes}/\")", null, "/HOMES/"],
+ ["t9 a trial with no folder named", "    if not folder or f\"{os.path.realpath(folder)}", "    if folder and f\"{os.path.realpath(folder)}", null, "a trial writes in a folder of its own"],
+ ["t10 a trial by any file there", "[exe, \"--settings\", token_file(cfg), ", "[exe, \"--settings\", os.path.join(os.path.dirname(homes), \"claude-token.json\"), ", null, "is open to other users"],
  ["h19 its transcripts closed", "|plans|projects", "|plans", null, "own_work"]
 ]
