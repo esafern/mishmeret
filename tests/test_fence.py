@@ -322,13 +322,15 @@ def test_a_trial_is_claude_code_signed_in_and_takes_no_roles_name_session_or_hom
     """notes/PLAN-FENCE-TRIAL.md, condition 50: `fence.py --trial` becomes `claude`, the token's file first and the
     caller's words after it as they came, in the folder that the caller names. Refused, with no `claude` started: what
     the role guard refuses of `claude` itself, a second --settings, a role's home, a file that a start refuses."""
+    import background
+    names = [*background.dropped(), "CLAUDE_CODE_AGENT"]        # what no new session inherits, by its one list
     p = Project(place, "claude")
     ran, sid = f"{p.root}/ran", "0" * 8 + "-placeholder"
     os.makedirs(f"{p.root}/bin")
     with open(f"{p.root}/bin/claude", "w", encoding="utf-8") as fh:     # it lists one session of the verifier's
         fh.write(f"""#!/bin/sh
 [ "$1" = agents ] && echo '[{{"name": "{V}", "kind": "background", "id": "{sid[:8]}", "sessionId": "{sid}"}}]' && exit
-echo "$CLAUDE_CONFIG_DIR"; for w; do echo "$w"; done; echo x >> {ran}; exit 7
+echo "$CLAUDE_CONFIG_DIR$(env | grep -E '^({"|".join(names)})=')"; for w; do echo "$w"; done; echo x >> {ran}; exit 7
 """)
     os.chmod(f"{p.root}/bin/claude", 0o755)
     p.env.update(PATH=f"{p.root}/bin:{p.env['PATH']}", CLAUDE_CONFIG_DIR=f"{p.temp}/c")
@@ -337,9 +339,16 @@ echo "$CLAUDE_CONFIG_DIR"; for w; do echo "$w"; done; echo x >> {ran}; exit 7
                   ["--name", "trial-x"], []):
         did = p.fence("--trial", *words)
         assert (did.returncode, did.stdout.splitlines()) == (7, [f"{p.temp}/c", "--settings", p.token, *words]), did
-    did = p.run(f"{sys.executable} {PKG}/fence.py --trial -p hi", fenced=True)
-    assert did.stdout.splitlines()[1:] == ["--settings", p.token, "-p", "hi"], ("inside the fence", did.stderr)
+    # in the fence, on a project of its own in the scratch, a repository or none: the role's project is named by its
+    # config, and neither that nor what else its start gave it goes on to the trial, whose hooks would take it for theirs
+    p.env.update({k: "of-the-role" for k in names if k != "MISHMERET_CONFIG"})
+    for make in ("true", "git init -q ."):
+        there = f"mkdir -p {p.temp}/plain && cd {p.temp}/plain && {make} && "
+        did = p.run(f"{there}{sys.executable} {PKG}/fence.py --trial -p hi", fenced=True)
+        assert did.stdout.splitlines() == [f"{p.temp}/c", "--settings", p.token, "-p", "hi"], (make, did)
     os.unlink(ran)
+    did = p.run(f"{there}env -u MISHMERET_CONFIG {sys.executable} {PKG}/fence.py --trial -p hi")
+    assert did.returncode == 1 and "Traceback" not in did.stderr and not os.path.exists(ran), ("no config named", did)
 
     def refused(says, *words, **env):
         kept, p.env = p.env, {k: v for k, v in {**p.env, **env}.items() if v is not None}

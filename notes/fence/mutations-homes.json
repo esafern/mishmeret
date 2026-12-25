@@ -58,5 +58,8 @@
  ["t8 a home in other letters not seen", "}/\".casefold().startswith(f\"{homes}/\".casefold())", "}/\".startswith(f\"{homes}/\")", null, "/HOMES/"],
  ["t9 a trial with no folder named", "    if not folder or f\"{os.path.realpath(folder)}", "    if folder and f\"{os.path.realpath(folder)}", null, "a trial writes in a folder of its own"],
  ["t10 a trial by any file there", "[exe, \"--settings\", token_file(cfg), ", "[exe, \"--settings\", os.path.join(os.path.dirname(homes), \"claude-token.json\"), ", null, "is open to other users"],
+ ["t11 the role's project and door taken along", " if k not in drop}", "}", null, "a_trial_is"],
+ ["t12 the role's name taken along", "{*background.dropped(), \"CLAUDE_CODE_AGENT\"}", "{*background.dropped()}", null, "a_trial_is"],
+ ["t13 no config: a traceback", "KeyError, config.ConfigError)", "KeyError)", null, "no config named"],
  ["h19 its transcripts closed", "|plans|projects", "|plans", null, "own_work"]
 ]

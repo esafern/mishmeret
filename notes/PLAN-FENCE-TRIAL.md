@@ -14,9 +14,15 @@ neither can be fenced without losing that check.
 
 ## The shape
 
-    CLAUDE_CONFIG_DIR=<a folder in its scratch> python3 <pin>/mishmeret/fence.py --trial CLAUDE'S OWN WORDS
+    MISHMERET_CONFIG=<the role's project's> CLAUDE_CONFIG_DIR=<a folder in its scratch> \
+      python3 <pin>/mishmeret/fence.py --trial CLAUDE'S OWN WORDS
 
-It becomes `claude --settings <the token's file> WORDS`, by an exec.
+It becomes `claude --settings <the token's file> WORDS`, by an exec, in the current folder.
+- THE ROLE'S PROJECT IS NAMED, since a trial's own is most often a placeholder in the scratch, and fence.py goes by
+  the current folder where nothing is named (the verifier's MEDIUM 1 of the build, #2662). The trial gets neither that
+  variable nor the others that no new session of ours inherits (background.dropped, term.sh's TERM_DROP: the role's
+  door, its name, its pane): its hooks would take them for their own, and one on the role's own project could close
+  the role (the architect's #2665, read).
 - CLAUDE CODE AND NO OTHER PROGRAM (50): given `cat`, it would print the token.
 - THE TOKEN'S FILE by token_file(), the check that a start uses. It stands FIRST: of two `--settings` the last is taken,
   and after a `--` none is read (the verifier's LOW 1, run). The caller's own is refused in both forms; its place is

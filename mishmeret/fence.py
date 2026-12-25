@@ -232,7 +232,11 @@ def trial(cfg, words):
     if why:
         raise ValueError(why)
     exe = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
-    os.execv(exe, [exe, "--settings", token_file(cfg), *words])         # first: after a `--` it would not be read
+    # nor the role's project, door or pane, which the trial's own hooks would take for theirs
+    import background
+    drop = {*background.dropped(), "CLAUDE_CODE_AGENT"}
+    env = {k: v for k, v in os.environ.items() if k not in drop}
+    os.execve(exe, [exe, "--settings", token_file(cfg), *words], env)   # first: after a `--` it would not be read
 
 
 def ports(cfg):
@@ -314,8 +318,8 @@ def main(argv):
         if argv[0] == "--trial":
             trial(config.load(), argv[1:])
         print(make(config.load(), argv[-1]), end="")
-    except (ValueError, OSError, KeyError) as e:
-        print(f"{type(e).__name__}: {e}" if not isinstance(e, ValueError) else e, file=sys.stderr)
+    except (ValueError, OSError, KeyError, config.ConfigError) as e:
+        print(f"{type(e).__name__}: {e}" if isinstance(e, (OSError, KeyError)) else e, file=sys.stderr)
         return 1
     return 0
 

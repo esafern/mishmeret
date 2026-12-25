@@ -768,9 +768,11 @@ in, do not: leave it, and tell the builder.
   A SESSION THAT A FENCED ROLE TRIES SOMETHING ON is not signed in by the role's own start. It is begun so, from the
 role's shell, `...` being Claude Code's own options:
 
-    CLAUDE_CONFIG_DIR=<a folder in its scratch> python3 <the project's pin of Mishmeret>/mishmeret/fence.py --trial ...
+    MISHMERET_CONFIG=<the role's project's config> CLAUDE_CONFIG_DIR=<a folder in its scratch> python3 <that project's pin of Mishmeret>/mishmeret/fence.py --trial ...
 
-It runs `claude --settings <the token's file> ...` and nothing else. It refuses a role's home, which a role's shell has
+It runs `claude --settings <the token's file> ...`, in the current folder, and nothing else. The config named is where the
+token is found; neither it nor the role's door to the Board goes on to the session, whose hooks would take them for its
+own. A trial that wants such a variable has it in `env` of its folder's `settings.json`. It refuses a role's home, which a role's shell has
 in that variable; a `--settings` of the caller's, whose place is `settings.json` in that folder; and what the guard
 refuses of `claude`, the caller's own role's name too. `-c` is refused with it: go on by `--resume <the session's id>`.
 One with a screen asks how to sign in unless `<that folder>/.claude.json` holds `{"hasCompletedOnboarding": true}`.

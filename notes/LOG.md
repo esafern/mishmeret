@@ -444,6 +444,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY FIRST SHAPE PRINTED THE TOKEN'S PATH, so that the guard read a plain `claude`; `cat "$(...)"` of it would have
       put the key in a record. The verifier's way asks the guard's function of the words themselves: no rule of the
       guard's changes, and no spelling of a command hides anything from it.
+    * NOT YET #2662, one round: THE DOCUMENTED LINE WORKED FROM THE PROJECT'S OWN FOLDER ALONE. My test and my trial both
+      had MISHMERET_CONFIG set, which a role's shell has not. The test now runs from a plain folder and from another
+      repository in the scratch, inside the fence.
 - M109 (Claude Code's memory in the account, Board #194 A; conditions 35, 36, 38), 2026-12-25, LANDED
   6e180c00..17f683a1: PLAN-FENCE-HOMES.md, "First, on its own"; READY TO LAND #2546, its LOW 1 mended; told #2556.
     * TWO TRIALS SHOWED NOTHING, and the side without the setting said so: a clone has no account memory, nor has a
