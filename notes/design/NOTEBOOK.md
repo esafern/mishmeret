@@ -754,9 +754,9 @@ At start read section 1 alone; the rest by section, on demand.
   Tried in main's own profile. Conditions 29-31, after runner-homes' 28. It becomes a note once they are built.
 - notes/design/account-memory-2026-12-25.md - mishmeret-builder's #2515: Claude Code moved the memory from files to the
   reviewer's account; which of its six tools do the roles get? None: of the 16 notes 9 stand in our own files already,
-  7 are carried there, and the memory is then off for the project (inferred that the setting does it; if not, list and
-  read alone). Conditions 35-38. On #2516: 39, a login's end is a row of `expiring`; 40, no role's fence opens
-  another's sockets.
+  7 are carried there, and the memory is then off for the project (the builder's trial, #2539: the setting takes the
+  tools, the instructions and the recall away). Conditions 35-38, 37 not needed. On #2516: 39, a login's end is a row
+  of `expiring`; 40, no role's fence opens another's sockets.
 
 ## 3. The reviewer's decisions on its advice
 
@@ -857,6 +857,8 @@ At start read section 1 alone; the rest by section, on demand.
   half planned again after the fence. Uv was not in the item: nothing is decided on it.
 - Board #179, A (2026-12-24 12:59:21, no note): the days until the push-key page's step 7 are left to it, as
   recommended; nothing is built (push-key-steps-2026-12-22.md). What it is about is on the Board alone.
+- Board #194, A (2026-12-25 07:46:38; mishmeret-operator's, in my words): the roles' standing rules live in our own
+  files, and Claude Code's memory is off for this project (account-memory-2026-12-25.md, 35, 36 and 38).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

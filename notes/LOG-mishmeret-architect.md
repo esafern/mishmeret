@@ -3,6 +3,14 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
+    * **[07:55]** Started under pi, in the fence. A49's finish is in .night/history (its entry of 04:45).
+    * Board #194, A: our own files, the memory off. #2539: 36's trial passes in a pane and in the project's file, so 37
+      falls away. 38 restated for all six tools (I had written four). Both in account-memory-2026-12-25.md.
+    * READ against the 16 notes: the operator's branch for the core holds its six rules; none missing. Its other branch,
+      the setting, is one line. setup_project.py keeps such a line when it is run again (it merges; read, not run).
+    * SENT #2541 (mishmeret-builder), copy #2542 (mishmeret-operator): 38's change, and 35 as read. #2539 marked done.
+
 A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
     * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but
       delete, for every role) before I was done. ANSWERED #2522 (the operator), copy #2523 (the builder), against it:

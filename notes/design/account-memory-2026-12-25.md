@@ -74,6 +74,19 @@ and read); 54 with it on the command line, none of them the memory's. NOT SHOWN:
 to load. NOT RUN: a session in a pane, where all six come; the setting in the project's own file. That half comes before
 the line lands. The builder takes 35-40.
 
+## Since: the reviewer's A, and 36 tried whole (Board #194; #2539)
+
+- BOARD #194, A (2026-12-25 07:46:38): the rules in our own files, the memory switched off for this project.
+- 36 PASSES. mishmeret-builder, two scratch worktrees of main, a session in a pane in each, 2.1.358, read from the
+  sessions' own records: without the setting, all six tools, the memory's instructions and its recall; with it in the
+  project's file, none of the three. What the record keeps of the prompt falls from 195,182 characters to 111,601. So
+  what I had INFERRED holds, and 37 is not needed.
+- 38 IS NOW ABOUT ALL SIX. I wrote "the four" while 37 could still have placed two. A test holds that our config's
+  `guard.tools` places none of the six, by the guard's own reading of it (`placed`), so a glob is caught too.
+- 35, READ BY ME against the 16 notes: the core's six rules are all in the operator's branch, and `withdraw N --why`
+  is board.py's real form. pi's billing line is in the operator's brief on main. The builder's two are to come.
+- NOT RUN, by its own word: a session with `--agent`; our whole settings file with the line in it; a resumed session.
+
 ## Not run by me
 
 Any memory tool; the setting; SendMessage between two folders; other projects' memory, whose turn may come.
