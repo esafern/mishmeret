@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V509.** 2026-12-25 - #2714, the builder: the drill's record as a `.md` at 9d8d071e, NOT YET. MEDIUM 1: a last file that is no
+  record (empty, a README) lets the night run and then leaves a record of 0 bytes; today's drill keeps it. LOW 1: which
+  record is the last has no test. NIT: a space. Each mend tried. The review: drill-record-build-2026-12-25.md.
+
 - **V508.** 2026-12-25 - #2708, the builder: PLAN-DRILL-RECORD.md at 9a99c40c, the drill's record as a `.md`, READY ONCE REVISED.
   January loses nothing by the two fields left out (asked of the record, row by row). LOW 1: a whole run is made in
   parts, so read() takes one file. NOTES: letters kept, not escaped; the start names the record compared with; parts.py
