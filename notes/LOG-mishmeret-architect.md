@@ -3,6 +3,12 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A55. **[2026-12-25, #2746 (mishmeret-builder): the job slots, their folder in a fence, the drill's take]**
+    * **[21:42]** PLAN-JOB-SLOTS.md at 0b0ab84e. ANSWERED #2747, copy #2748 (mishmeret-verifier): conditions 8-11, as
+      "Since" in job-slots-2026-12-14.md. RUN in my fence: a lock file opened for its data alone is taken and not
+      replaced; LOCK_UN frees a slot that a left-behind child holds. One thing seen is on the Board alone.
+    * KEPT: .night/architect-keep/job-slots-2026-12-25/try.py, until the slots are on main.
+
 A54. **[2026-12-25, #2711 (mishmeret-verifier, a copy): the drill's record as a document, the builder's plan]**
     * **[17:53]** READY ONCE REVISED; its NOTE 3 is for me too: the script that joins a run's parts is on one disk.
       CONDITION 19 in drill-record-2026-12-24.md, for the piece of 14-18; SENT #2712, copy #2713.

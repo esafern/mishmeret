@@ -265,6 +265,11 @@ At start read section 1 alone; the rest by section, on demand.
   reading in the guard: nothing is parsed, nothing hides, no rule 45 (gate-in-a-fence-2026-12-25.md, 1).
 - WHO CHECKS A THING STANDS OUTSIDE IT. A fence is tried from outside a fence, so its checker is fenced last. An order
   that I write has its reason beside it: mine had none, and it put the checker first (the same note, 58).
+- A FOLDER THAT A FENCED ROLE MAY WRITE IN IS A PLACE FOR ITS LINKS. Whoever writes, clears or makes a file there from
+  outside does it where a link leads. Three times on 12-25: Claude Code's list, run on a role's home; the clearing of
+  its scratch; a lock's holder. So the outsider has a folder of its own, or works inside that role's fence, or the
+  fence opens a file's data by its name and not the folder (claude-homes-2026-12-25.md, 45 and 48;
+  job-slots-2026-12-14.md, 8).
 - BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its
   maker's own page has one that nothing renews (the same note, A).
 
@@ -494,6 +499,8 @@ At start read section 1 alone; the rest by section, on demand.
   (A after #480, B after the queue, C not now; A recommended).
   - Amended on the reviewer's 21:40 word: N is a config key, `slots`, from the machine's cores (absent: cores less
     4). Two projects' values may differ; `run` says so, read raw through `other_project`.
+  - 2026-12-25, #2746: the fence opens the slot files and not their folder; 2 of 4 for the drill; a slot stands for the
+    command and not for `run`. Conditions 8-11.
 - notes/design/wrapper-hole-reading-rule-2026-12-15.md - mishmeret-builder's #555 (Board #74 A) on the plan's "## The
   reading rule" at 0436a7d, Q1-Q4. Conditions 1-11:
   - Q1: R4 is right. The rule is not yet: (a) `env -- "<token>=1"` is a regression (`_env_words` returns at `--`);
