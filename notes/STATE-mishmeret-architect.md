@@ -5,7 +5,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - Claude Code's memory (A50): Board #194 A, our own files, the memory off; account-memory-2026-12-25.md, 35, 36, 38. To
-  land: the operator's core lines and setting, the builder's two lines and 38's test.
+  land: the operator's setting (its core lines are in, 6e180c00), the builder's two lines and 38's test.
 - NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
@@ -52,7 +52,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
   files are locked (`uchg`, #141 A).
-- An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
+- An API key to change (printed 12-22; #2040). Claude Code's sign-in is renewed, to 2027-01-24 (#2549).
 
 ## Open, not the reviewer's
 

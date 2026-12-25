@@ -10,6 +10,9 @@ A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answe
     * READ against the 16 notes: the operator's branch for the core holds its six rules; none missing. Its other branch,
       the setting, is one line. setup_project.py keeps such a line when it is run again (it merges; read, not run).
     * SENT #2541 (mishmeret-builder), copy #2542 (mishmeret-operator): 38's change, and 35 as read. #2539 marked done.
+    * **[08:24]** #2549 (mishmeret-builder, a copy): the reviewer renewed Claude Code's sign-in, which now ends
+      2027-01-24 00:58 here: about 30 days, by this one. It bears on 39, whose row reads the date at each ask; nothing
+      of 39 changes. The core's six rules are on main, 6e180c00.
 
 A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
     * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but
