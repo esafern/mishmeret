@@ -33,12 +33,12 @@
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
 - LANDED: the memory's test (M109); the homes (M108), a fenced role's trial (M110); the gate in a fence (M111);
   land.py's two words (M112); the drill's record (M113) ..b1fef74f.
-- The drill faster (M114), LANDED ..02e6311e; its mends (M115), LANDED ..86f55f23. Open:
-  #2733's NOTE 2, the drill's scratch when the verifier has a fence.
+- The drill faster (M114, M115), LANDED ..86f55f23. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- NOW: PLAN-TMUX-SERVERS.md made again, `builder-tmux-servers-2` (not d4c6d87's): the restart, then the servers.
+- NOW (M117): PLAN-TMUX-SERVERS.md. Step 1, the restart, LANDED ..1800f169. Next, `builder-tmux-socket`: #2774's LOW 1,
+  LOW 2, notes 1-2, and #2507; then step 2, the servers.
 
 ## Next, in order (#1016, the reviewer)
 
@@ -49,7 +49,7 @@
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
-   #683 the index after a commit; #547; #2507 agents.sh:268; #2510 b.
+   #683 the index after a commit; #547.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.
 2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.

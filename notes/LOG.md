@@ -443,6 +443,17 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
   begun 2026-12-25, `builder-tmux-servers-2`: PLAN-TMUX-SERVERS.md, the plan of 12-14 made again on the record since.
     * COUNTED: fifteen killed sessions came back fresh, 12-08 to 12-25, each with its transcript on disk; eleven by the
       watch. The old plan mended `--resume` alone, which nobody typed on 12-24.
+    * STEP 1, the restart: the plan READY ONCE REVISED #2768, the build READY TO LAND #2774; LANDED
+      3212e388..1800f169, 796 passed, main's 777; told #2776. The verifier ran it with real sessions: a killed role
+      came back in its own session.
+    * MEASURED: `claude stop` leaves the reason "other", as a kill does. On a role in the background it reads as one.
+    * A RECORD IN A TRANSCRIPT IS NOT ITS END: six hold `continued-in`, and one of those sessions was gone back to,
+      4,900 lines after. The rule asks for a turn after it.
+    * A STORED ROW WAS GREEN ON MAIN (fence, start's s3): a fenced role's line went into a file, and the test still
+      looked for it on the screen. Found by running every row on a file whose shape I changed, not my own alone.
+    * MY ROWS' RUN UNDER A PYTHON WITH NO PYTEST read 0 RED of 91, each part "BASELINE EXIT 1": the baseline said it.
+    * OWED IN STEP 2'S BRANCH: #2774's LOW 1 (`--restart`'s file before the last rows of what it ended), LOW 2 (six
+      decisions with no test), notes 1 and 2.
 - M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
   12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749. READY TO LAND #2754
   and, its LOW mended, #2758; LANDED 39c825bf..119b11aa, 777 passed (main's 758). Asked of girsa-operator: its whole
