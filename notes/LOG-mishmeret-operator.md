@@ -69,6 +69,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   9303ca4772bcbc7bd4a0b66ba07fae7780fe6de2. The Board's server restarted (its feed was empty till then): page 200, six
   events. The reviewer given the feed's address.
 - #2624, #2629: the homes NOT YET, then READY TO LAND at d9b2778f; the builder lands them.
+- THE HOMES LANDED, pinned 056b3abd15783eeca9ed318e2987ee9fd5a5bb07; Girsa told (#12303 there). I had told the reviewer
+  that our pin's move and a first fenced role came next. Wrong: the design puts the verifier next, and the verb by which
+  a role's trial gets the token is due before it (39, changed). So #2630 to the builder, and one pin move after that.
+  #197, the builder's: 33 test names passed at that landing on a word given for something else.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
