@@ -77,10 +77,32 @@ A: the file, by MEDIUM 1's mend. B: no shared folder, with MEDIUM 4's condition.
   The choice is the architect's.
 - `claude setup-token` prints a token of 108 characters on one line in a window of 80 columns: a copy of it is whole.
 
+## The revision (281a3c18) and the reviewer's steps (#2585, answered #2593)
+
+The steps were run word for word on a throwaway HOME: the real Claude Code, macOS's own `security` on a throwaway
+keychain, a stand-in server, a script for the browser (steps.py).
+
+- The token's lines may go to the reviewer once the config closes the file, with the architect's new second line
+  (#2591): the token goes into a settings file that the start names by `--settings`, and `ps -E` does not show it
+  (run by me too, token.py). That closes the MEDIUM on 42. LOW: with nothing copied that file holds an empty
+  token and is not itself empty, so the start has to look at the value.
+- The file's lines work, but **MEDIUM**: the window keeps the two variables, and one plain `claude` typed there later
+  moves the login into the keychain. In brackets the window keeps nothing (run).
+- Where a login is taken back, Claude Code says itself at a sign-out: https://claude.ai/settings/claude-code. That the
+  year's token is listed there is inferred.
+- LOW: the marks of a running version are to be opened by a pattern that lets any pid through, and another session's
+  mark is to be refused: both cannot be. The architect's 49 answers it.
+  Then the architect's #2596: the mark opened by the session's own pid, given to the profile by `-D PID=$$`. Run in a
+  fence of mine (pidfence8.sh): its own mark made, renamed and removed, another pid's refused. **A count in braces,
+  `[0-9a-f]{8}`, matches nothing in a fence's pattern, and nothing is said**: spell the digits out. In a line that
+  denies it would leave open what it names; fence.py has none.
+- LOW: the temp folder's three days go by the change time, and follow no link.
+- NOTE: the temp folder lies in the Board's git repository, so git in a scratch folder that is no clone finds that one.
+
 ## Not run
 
-The real token; whether a session's hook or shell command finds the token's descriptor open; Anthropic's own server; the real login keychain; the browser's sign-in; the builder's own profile (the box was mine);
-a compaction or a finish in a home.
+The real token; Anthropic's own server; the real login keychain; the true page of the browser's sign-in; the builder's
+own profile (the box was mine); a compaction or a finish in a home.
 
 R5: the start file is agents.sh's own, `expiring` takes a source; no second path found. Scripts and outputs:
 `.night/verifier-keep/fh/`.

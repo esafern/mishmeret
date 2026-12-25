@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V492.** 2026-12-25 - #2588, the operator: the logins in the state folder closed to every session, one line of the
+  config (eb0e41b2), READY TO LAND (typed #2601; the builder's copy #2602), landed as checked, 8ff57b29.
+  close-logins-2026-12-25.md; two LOWs, a NOTE. The gate took ten minutes, 684 passed. Probes: cl/.
+
+- **V491.** 2026-12-25 - #2585, #2591, #2596: the homes' plan revised (281a3c18) and the reviewer's steps for the sign-in.
+  The token's steps may go to the reviewer once V492's line is on main (#2597, #2599); the login in a file needed
+  brackets round its lines (#2593). RUN WHOLE WITH NO ACCOUNT: macOS's `security` follows HOME, so a throwaway home has a
+  keychain of its own, and a script plays the browser (steps.py, steps2.py). A FENCE'S PATTERN WITH A COUNT IN BRACES
+  MATCHES NOTHING, and nothing is said (pidfence.sh, pidfence8.sh). In fence-homes-plan-2026-12-25.md.
+  Then #2605, the builder's first start: a new home asks for a login though it has the token, so the start writes a mark
+  in it. FOR THE BUILD'S CHECK: a home that has the file and no mark, as this role's has today (told the builder). My own
+  first starts never reached that menu, in any of four homes (first.py): what theirs had and mine lacked is not known.
+
 - **V490.** 2026-12-25 - #2575, the builder: the plan of the Claude roles' homes (PLAN-FENCE-HOMES.md, 473663e5), READY
   ONCE REVISED (typed #2576; the architect told what bears on its A, #2577; the operator's copy #2578).
   fence-homes-plan-2026-12-25.md; four MEDIUMs, five LOWs, MEDIUM 4 and LOW 5 on the Board alone. A LOGIN'S RENEWAL CAN
