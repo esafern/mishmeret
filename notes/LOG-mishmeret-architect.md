@@ -22,6 +22,8 @@ A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and
       wrong, a start row by the environment; read before it was sent, and put right. #2668 (the verifier): run, works.
     * **[15:09]** Board #198 A, on the page: 51 stands. #2672 (mishmeret-builder, a copy): #197 A too; 51, 52, 55 and 56
       come after the trial's landing.
+    * **[15:41]** #2677 (mishmeret-builder, a copy): the verb LANDED, 7fd0ce7d; read there: the whole list left out.
+      .night/architect-keep/claude-login-2026-12-25 deleted, as A51 said.
 
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
