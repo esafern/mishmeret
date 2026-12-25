@@ -439,6 +439,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M112 (land.py's word for the tests, `--because-tests`; Board #197 A), 2026-12-25, `builder-land-words`:
+  PLAN-LAND-WORDS.md; its plan READY ONCE REVISED #2698, the architect's #2696 (no third option).
+    * COUNTED: 104 commits on main under the reviewer's words; 12 also weaken THE SUITE or lose a test function's name,
+      and in 8 of those the words speak of something else.
+    * THE LANE CHECK IS THE TREE'S AND land.py THE PIN'S (the verifier's LOW 1): between a landing and the pin's move the
+      two are of different ages, so a new word between them must have an answer for the older side.
+    * w6 READ GREEN because its selection, `-k names`, did not run its test: mutate.py's counts and the name of the test
+      showed it.
 - M111 (a landing's gate from inside a fence; Board #198 A, conditions 51, 52, 55, 56), 2026-12-25, LANDED
   2ceebf6c..ada39a01: PLAN-FENCE-GATE.md; its plan READY ONCE REVISED #2682, the architect's two lines #2680, READY TO
   LAND #2686.
