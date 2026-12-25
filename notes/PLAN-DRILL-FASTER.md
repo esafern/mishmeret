@@ -44,8 +44,8 @@ A RUN THAT CAN BE STOPPED (19, another way)
 - ONE RUN IN A SCRATCH (21): the kernel's lock on the kept file for the run's life; a second start is refused in words.
   Each start has folders of its own, since a pytest that outlived a killed run is still in the old ones.
 - `--hold CMD`: a shell command asked before each pytest run and each script. While it fails none begins, and those
-  that have begun end. The verifier's own reasons (LOW RESOURCE MODE, main held, the clock, a replay) stay in a script of theirs,
-  as CMD. What it prints is said when it changes, with the time, and that the run goes on (22).
+  that have begun end. The verifier's own reasons (LOW RESOURCE MODE, main held, the clock, a replay) stay in a script
+  of theirs, as CMD. What it prints is said when it changes, with the time, and that the run goes on (22).
 - So a whole run is one run, with one record, and there are no parts to join.
 - A worker takes the next row when it is free. Until now the workers waited for the slowest of each batch.
 - The skill says where the scratch lies (a folder that a reboot leaves, outside every repository) and how a run is
@@ -54,8 +54,8 @@ A RUN THAT CAN BE STOPPED (19, another way)
 A RED BASELINE RUNS AGAIN, ALONE, before any row is read by it (MEDIUM 2): one red beside the others may be the load's
 (#1560), and believed at once it sets apart every row of its selection, or leaves every GREEN of the run unchecked.
 
-A SELECTION `["clone"]` (MEDIUM 1): the row runs CLONE's tests on a clone, its baseline the clone's own; green there, the
-whole suite. The showcase's 17 rows have it. They are no longer `wide`, which asked each month for a selection that
+A SELECTION `["clone"]` (MEDIUM 1): the row runs CLONE's tests on a clone, its baseline the clone's own; green there,
+the whole suite. The showcase's 17 rows have it. They are no longer `wide`, which asked each month for a selection that
 cannot be widened, and no longer run the whole suite on their way.
 
 ## The prototype, measured
@@ -68,6 +68,16 @@ cannot be widened, and no longer run the whole suite on their way.
   whole suite, some 11 minutes. The baselines come on top too, the same as before.
 - d55 was GREEN first (a kept line written on the end of a cut one): the head was written again at each start, and took
   the harm. It is kept once now, like any other line.
+
+## The build, measured (2af75f24)
+
+- THE SAME 42 ROWS, 3 workers: 125 s, all RED, 30 by the short way. Main's 735 s is the figure above, not run again.
+- A REAL RUN STOPPED: the showcase's 17 rows, 2 workers. Held, it kept 6 rows and began no other, with no pytest left
+  under it; a second start was refused; then it was stopped, and begun again. The second start ran the other 11 rows in
+  40 s and no baseline again, and wrote one record: 17 RED of 17.
+- THE TRIAL'S FIRST SCRIPT STOPPED THE SHELL ROUND THE DRILL and not the drill, which went on; the next start was
+  refused by the lock, as it should be. Who stops a drill stops the pid of drill.py itself.
+- The count "by the short way" is of the rows run since the start that prints it, and says so.
 
 ## Asked of mishmeret-architect, and answered
 

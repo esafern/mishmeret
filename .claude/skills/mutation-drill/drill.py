@@ -397,7 +397,7 @@ def whole_run(frozen, runs, scratch, workers, only, hold, once, place, sha):
                 results.append(dict(j[0], result="APART", line=f"its selection fails unmutated (exit {rc}): {line}",
                                     said=said))
         results += list(pool.map(one, ok))
-    print(f"by the short way: {len(short)} of {len(ok)} rows", flush=True)
+    print(f"by the short way, since this start: {len(short)} of {len(ok)} rows", flush=True)
     for name, key, ok_ in (("WIDE", tuple(whole), wide_ok), ("CLONE", tuple(clone), clone_ok)):
         if not ok_:
             results.append({"file": "(the whole suite)" if name == "WIDE" else "(a clone)", "name": name,
