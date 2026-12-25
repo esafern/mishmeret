@@ -240,7 +240,9 @@ At start read section 1 alone; the rest by section, on demand.
   that puts it there has been run: I read the lane, not the notes landing's own rule (drill-record-2026-12-24.md).
 - WHAT A FENCE CAN SAY IS READ IN APPLE'S OWN PROFILES. I know of no manual for the language, and a filter's name
   guessed wrong looks like a filter that is not there. /System/Library/Sandbox/Profiles shows each one in use, often with its
-  reason beside it (2026-12-24, condition 32).
+  reason beside it (2026-12-24, condition 32). In a pattern a count in braces, `[0-9a-f]{8}`, matches nothing and
+  nothing is said (mishmeret-verifier's run, #2599); none of Apple's 977 lines with a pattern has one. Spell it out,
+  and test the act that a line is there for: in a line that denies, the same slip leaves it open.
 - A HOME PARTS FILES, NOT AN ACCOUNT. What a runner moves to its maker's servers is shared by every session of the
   sign-in, whatever folder each has, and the fence sees only a connection that it must let through. There the runner's
   tool name is the one place to hold it. And a rule that the team works by is kept in the repository, where it has a

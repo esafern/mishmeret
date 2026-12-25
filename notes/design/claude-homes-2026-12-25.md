@@ -146,7 +146,10 @@ and its hourly commit takes the record and the script, nothing of `tmp/` (read; 
     plan's one name is not enough. And a pattern for any pid opens every session's mark. The fence opens the two names
     of its own session's pid alone: `sandbox-exec -D PID=$$`, from a `sh` whose every later step is an exec, and
     `(param "PID")` in the pattern, as Apple's own profiles do it (read). The pid is known there (the verifier's
-    #2594), and stays the same through such a chain (run, with no fence in it). NOT RUN: in a fence.
+    #2594), and stays the same through such a chain (run, with no fence in it). Run in a fence by the verifier, on a
+    placeholder folder (#2599): its own mark is made, renamed and taken away, another's neither changed nor taken away.
+    The eight digits are written out: a count in braces matches nothing in a fence's pattern, and nothing says so.
+    NOT RUN: Claude Code itself with that opening.
 
 ## Not run
 
