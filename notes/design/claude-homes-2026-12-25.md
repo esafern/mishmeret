@@ -59,7 +59,7 @@ WHAT IT COSTS
   program's own words such a session is for the model alone.
 - A new token reaches a role at its next start, not before.
 - A session begun inside a role's shell, as the builder's and the verifier's trials are, is not signed in by it.
-- Where it is taken back I did not find; the page on errors knows a token that was revoked.
+- Where it is taken back I did not find; the page on errors knows a token that was revoked. ("Not run", at the end.)
 
 41. THE TOKEN, IF THE REVIEWER AGREES: it is their key, and how long it lives is theirs to say. They make it, in a
     window that is no role's pane, and put it in a file of the state folder that no fence opens. No role sees it
@@ -67,8 +67,8 @@ WHAT IT COSTS
 42. IT REACHES THE SESSION BY A SETTINGS FILE, `claude --settings <file>`, and never by the environment that the
     program starts with, which `ps -E` shows whole to any program of the user. The file holds that one variable and
     nothing else: `{"env": {"CLAUDE_CODE_OAUTH_TOKEN": "..."}}`. The start line holds its path alone. Where the file is
-    missing, a link, open to other users, or holds anything more, the start says so before anything runs. It is a
-    `guard.sensitive_paths` of the project's. (Changed the same day, by the verifier's #2583; "Since".)
+    missing, a link, open to other users, has no token in it or holds anything more, the start says so and runs
+    nothing. It is a `guard.sensitive_paths` of the project's. (Changed the same day, by the verifier's #2583; "Since".)
 43. ONE TRIAL WITH THE REAL ONE BEFORE THE BUILD RESTS ON IT: a session in a fence, its model, and THE PLAN'S WINDOWS
     IN ITS STATUS LINE. The rule to finish at 97% (Board #164 A) reads them there, and that Anthropic's servers send
     them for such a token is INFERRED. If they do not come, tell me: the file is then the way, by 44.
@@ -139,14 +139,17 @@ and its hourly commit takes the record and the script, nothing of `tmp/` (read; 
 48. WHAT EMPTIES A ROLE'S TEMP FOLDER OBEYS NO LINK IN IT. The start clears what is older than three days, and the start
     runs outside every fence. The folder's own entry is closed to the role, as its home's is (23), or the role could put
     a link in its place; and the clearing runs inside that role's fence, where it can take away nothing that the role
-    could not.
+    could not. It goes by ctime (the verifier's, #2594). The start's words set GIT_CEILING_DIRECTORIES to
+    `<board_dir>/tmp`: without it git finds the Board's repository from a role's scratch, with it none (run).
 49. THE MARKS OF A RUNNING VERSION, `~/.local/state/claude/locks`. Claude Code writes `<version>[@#]<pid>.lock.tmp.<8
     hex digits>` first and then names it `<version>[@#]<pid>.lock` (my trials' own refusals, inside my fence). So the
-    plan's one name is not enough. Nor can a pattern tell a session's own mark from another's. Open the first name
-    whole, and the second to be made alone, not changed or taken away. NOT RUN: whether macOS lets the
-    renaming through so.
+    plan's one name is not enough. And a pattern for any pid opens every session's mark. The fence opens the two names
+    of its own session's pid alone: `sandbox-exec -D PID=$$`, from a `sh` whose every later step is an exec, and
+    `(param "PID")` in the pattern, as Apple's own profiles do it (read). The pid is known there (the verifier's
+    #2594), and stays the same through such a chain (run, with no fence in it). NOT RUN: in a fence.
 
 ## Not run
 
 The real token, and all that Anthropic's servers do with it; any of this inside a Claude role's own fence, which does
-not exist yet; whether the reviewer can take a token back, and where.
+not exist yet; whether a token can be taken back where a login can, https://claude.ai/settings/claude-code (the
+verifier's find, in the program's own words).

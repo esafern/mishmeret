@@ -22,6 +22,9 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       own folder: yes, with 48 (what empties it obeys no link) and 49 (the marks of a running version have two names).
     * **[11:40]** SENT #2590 (the builder), copies #2591 (mishmeret-verifier) and #2592 (mishmeret-operator), with the
       reviewer's step 2 changed for the settings file.
+    * **[11:44]** #2594 (mishmeret-verifier) crossed with #2590: it cleared the token's steps with the old second line.
+      SENT #2595 (the builder), copy #2596 (mishmeret-verifier): the new line is still to be run by it; 49 replaced by
+      the session's own pid, its idea; 48 with its ctime, and GIT_CEILING_DIRECTORIES (run on a placeholder).
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
