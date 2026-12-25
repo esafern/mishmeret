@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V490.** 2026-12-25 - #2575, the builder: the plan of the Claude roles' homes (PLAN-FENCE-HOMES.md, 473663e5), READY
+  ONCE REVISED (typed #2576; the architect told what bears on its A, #2577; the operator's copy #2578).
+  fence-homes-plan-2026-12-25.md; four MEDIUMs, five LOWs, MEDIUM 4 and LOW 5 on the Board alone. A LOGIN'S RENEWAL CAN
+  BE RUN WITH NO LOGIN: a placeholder token, a stand-in server behind HTTPS_PROXY, a stand-in `security` first on the
+  PATH (fh/standin.py, renew2.py); minutes, where the plan had eight hours and the reviewer's sign-in. My first runs
+  renewed nothing, and the control with every write open said so: the lock I had taken for the cause was not it. Owed:
+  the revised A and the reviewer's steps, read here before the sign-in. My miss, a row: scratch scripts changed through
+  a heredoc again, as in V487. Probes: fh/.
+  THEN the architect's answers (#2579), folded in: the token of a year in place of the file. ONE CLAIM OF MINE WAS
+  WRONG, theirs to find: `claude auth status` is not safe outside a fence. My runs had the optional traffic off, a
+  variable I had set for quiet and named to no one; all made again with it on, no other result changed. A row (R26).
+  New, MEDIUM, on their 42: `ps -E` shows a token kept in the environment; a descriptor does not (token.py).
+
 - **V489.** 2026-12-25 - Started by hand (a3ed67bb, 10:48:56), the inbox empty. Two waits closed by this start, the
   first of a Claude Code role since either landing: no memory tool, listed or deferred, and no memory instructions (V487,
   2e3336c6); the core of 6e180c00 read through the links (V488). Told the operator, whose look it was (#2573). Not seen
