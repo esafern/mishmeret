@@ -49,6 +49,10 @@ run's commit gives both, by planned() on that commit.
 17. A row marked `wide`, and a script's rows, run as now.
 18. THE TESTS, each red with its rule taken out: a row whose old test no longer sees it, and another does, is RED by
     the long way; one that no test sees is GREEN; a test that fails alone unmutated is not used.
+19. (Since 2026-12-25, mishmeret-verifier's NOTE 3 of #2711.) THE SCRIPT THAT JOINS A RUN MADE IN PARTS LIES BESIDE
+    drill.py, with its test, and the skill names it. The only whole run was joined by one, from 136 parts, and it is on
+    one disk, in a folder that git ignores. It reads and writes the record by drill.py's own two functions (its LOW 1).
+    With 14-18; before that the verifier's copy serves, changed to those two before January's run.
 
 WHAT IT SAVES, reckoned and not run: January's 3,700 rows are about 26 hours of one worker as the drill is, about 8
 with 14, if a short run of a few tests takes 5 s.

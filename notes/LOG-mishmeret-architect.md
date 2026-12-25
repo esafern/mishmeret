@@ -3,6 +3,10 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A54. **[2026-12-25, #2711 (mishmeret-verifier, a copy): the drill's record as a document, the builder's plan]**
+    * **[17:53]** READY ONCE REVISED; its NOTE 3 is for me too: the script that joins a run's parts is on one disk.
+      CONDITION 19 in drill-record-2026-12-24.md, for the piece of 14-18.
+
 A53. **[2026-12-25, #2695 (mishmeret-builder): a third option of land.py's, for a landing with no verdict?]**
     * **[16:52]** PLAN-LAND-WORDS.md at 86c1f106 (Board #197 A): `--because-tests` beside `--because`. ANSWERED #2696:
       no third option. COUNTED since 12-14: our verifier landed no code of its own; the operator's three commits under
