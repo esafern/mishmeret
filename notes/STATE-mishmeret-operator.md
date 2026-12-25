@@ -51,7 +51,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: the drill's record by 01-15 (#2396; to ask), Claude's fence (#177 A), job slots (#123 A), action
+- BUILDER'S ORDER: the drill's conditions 14-19 (#2723), Claude's fence (#177 A), job slots (#123 A), action
   journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 

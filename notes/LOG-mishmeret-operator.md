@@ -89,6 +89,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - ASKED: #199, the core's lines, our pin's move and the builder in the fence, A recommended; #200, the push.
 - #2705: LAND.PY'S WORD FOR THE TESTS LANDED (#197 A), 745 passed; pinned 483e2e1aa394f5813e3de9511761ed805e4fa3b6;
   Girsa told. It goes in #199's move.
+- #2723: THE DRILL'S RECORD AS A DOCUMENT LANDED, 746 passed; pinned b1fef74f366b7cecf95bdd5b8b5bade2a8a7e5a6. Nothing
+  in it for another project, so Girsa is not told. The drill's record, due by 01-15, is the verifier's to commit.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
