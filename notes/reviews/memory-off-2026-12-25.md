@@ -37,6 +37,8 @@ Verdict: **READY TO LAND** (typed #2545), no finding.
   never gets them; a role's file has none. The "before" said so, which is what it is for.
 - The file is main's but for the line. 99 passed in seven test files on that head; the whole suite not run on it. No
   other settings file names the key.
+- LANDED as 2e3336c6, the same patch-id (0eb0a290); the main clone, where the roles start, holds the line. Not seen yet:
+  a role started after it, which the operator looks at.
 - NOT RUN: a resumed session; what a running one sees when the line lands. Either loses nothing: the guard refuses the
   tools, as it refused this session's one call at its start.
 

@@ -14,8 +14,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   draft before the run ended, as in V482. R8 again, and SENT: #2544 gave the core 124 characters of room, a subtraction
   never run; it has 3 (the operator's #2550; my #2552; p10_room.py). The core LANDED as 6e180c00, as checked.
   The builder's LANDED as 6e180c00..17f683a1, as checked, LOW 1 mended in it. One call of memory_list at the start,
-  before the state was read: refused. Owed: the switch's landing matched, and the first role started after the switch,
-  the operator's look. Probes: mem/.
+  before the state was read: refused. The switch LANDED as 2e3336c6, as checked. Owed: the first role started after it
+  has no memory tool, the operator's look. Probes: mem/.
 
 - **V486.** 2026-12-25 - the finish (/finish-and-exit), typed by the watch on c61cc90d after 120 idle minutes. The
   session's checks: V470 to V485, each with its review; the inbox empty; no program of mine left. `board.py due` run at

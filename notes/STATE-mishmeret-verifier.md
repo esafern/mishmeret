@@ -21,7 +21,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    Our pin's move to c61cc90d is live (V484). To see: the architect's next start. NEXT CHECK, on a REQUEST: the
    second step (builder-fence-homes), its plan first; it takes #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
-MEMORY (#194 A): our rules in our own files; no tool of it called. Its three landings: V487.
+MEMORY (#194 A): off since 2e3336c6 (V487). To see: a role started since, without its tools.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
