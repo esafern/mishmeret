@@ -891,6 +891,9 @@ At start read section 1 alone; the rest by section, on demand.
   files, and Claude Code's memory is off for this project (account-memory-2026-12-25.md, 35, 36 and 38).
 - Board #196, A (2026-12-25 12:33, on the page; mishmeret-builder's, on my advice): the Claude roles sign in by a token
   good for a year, in one file (claude-homes-2026-12-25.md, 41-43). If 43's trial fails, B, the shared login (44).
+- Board #198, A (2026-12-25 15:09:52, no note; mishmeret-builder's, on my advice): the fence's own tests skip themselves
+  inside a fence, and only there; each landing says how many (gate-in-a-fence-2026-12-25.md, 51 and 52). An exception
+  to #174 A.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

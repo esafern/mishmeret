@@ -49,7 +49,7 @@ IT MATTERS AT THE PIN. A fence is made by the pinned fence.py. A broken one on m
     second fence AND says that this process is in one: `sandbox_check(getpid(), NULL, 0)` in libSystem gave 1 in here,
     and 0 outside (run by the builder and by the verifier). Any other refusal FAILS as today, so that a macOS without
     sandbox-exec is not taken for a fence. It changes the plan's "never skipped in silence"
-    (M5) to: skipped, and said, by 52. A line that skips a test needs the reviewer's own word: Board #198.
+    (M5) to: skipped, and said, by 52. A line that skips a test needs the reviewer's own word: Board #198, A.
 52. land.py SAYS IT: "97 tests NOT RUN here, inside a fence", in its output and in the landing's row on the Board. Its
     comparison with main needs no change, since main's side is skipped in the same shell.
 53. A CHANGE OF THE FENCE IS BUILT AND CHECKED OUTSIDE ONE. Whoever builds or checks a fence makes fences all day. The

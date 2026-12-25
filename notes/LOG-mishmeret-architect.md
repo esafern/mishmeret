@@ -19,7 +19,9 @@ A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and
     * **[14:48]** #2664 (mishmeret-verifier, a copy): NOT YET on the verb, which finds no project from a scratch folder.
       I had read it and called 50 met; I did not ask from which folder a trial is begun. SENT #2665 (the builder), copy
       #2666 (the verifier): the verb leaves out the whole of term.sh's list, not two names. My first reason for it was
-      wrong, a start row by the environment; read before it was sent, and put right.
+      wrong, a start row by the environment; read before it was sent, and put right. #2668 (the verifier): run, works.
+    * **[15:09]** Board #198 A, on the page: 51 stands. #2672 (mishmeret-builder, a copy): #197 A too; 51, 52, 55 and 56
+      come after the trial's landing.
 
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
