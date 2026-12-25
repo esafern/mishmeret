@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V514.** 2026-12-25 - #2736, M114 landed (02e6311e): the code, the tests, the rows and the plan are those of 9b4bfbcf, by git
+  diff. The ESCAPES row of the showcase's 17. The builder takes V513's LOW 1, LOW 2, NIT and NOTE 1 in one branch,
+  builder-drill-mends, to be checked here before 2027-01-15; until then a red baseline is mended before a run begins.
+
 - **V513.** 2026-12-25 - #2732, the builder: the drill faster, and a run that can be stopped, at 9b4bfbcf, READY TO LAND. LOW 1: a
   row judged without the whole suite is kept as judged with it. LOW 2: five decisions with no test. A real run of 62
   rows killed, held and stopped: whole. My parts.py becomes c26/hold.py, for `--hold`. A miss filed: six workers beside

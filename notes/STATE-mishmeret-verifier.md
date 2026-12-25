@@ -17,8 +17,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
-   compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513). Once that is on main: compared
-   with 9b4bfbcf, and the ESCAPES row of demo-showcase's 17 (V512).
+   compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513, V514), no red baseline
+   before it. Before 01-15: builder-drill-mends, its check.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
@@ -49,7 +49,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
-  c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/parts.py the drill runner; c30/ the
+  c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py, prompts3.py run real sessions), b181/ (V471), f29/, g182/, kf/, ms/, pin14/, pin15/,
