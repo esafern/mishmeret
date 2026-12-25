@@ -86,6 +86,9 @@ keychain, a stand-in server, a script for the browser (steps.py).
   (#2591): the token goes into a settings file that the start names by `--settings`, and `ps -E` does not show it
   (run by me too, token.py). That closes the MEDIUM on 42. LOW: with nothing copied that file holds an empty
   token and is not itself empty, so the start has to look at the value.
+  **HIGH, missed by me, found after the reviewer's answer:** the key is copied first and the line pasted after it, but
+  the line must be copied too, and the file then holds the line's own text. The order that works, the line unchanged
+  (paste.py): paste the line, copy the key from the window, then Return.
 - The file's lines work, but **MEDIUM**: the window keeps the two variables, and one plain `claude` typed there later
   moves the login into the keychain. In brackets the window keeps nothing (run).
 - Where a login is taken back, Claude Code says itself at a sign-out: https://claude.ai/settings/claude-code. That the

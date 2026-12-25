@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V493.** 2026-12-25 - THE STEPS I HAD CLEARED FOR THE REVIEWER (Board #196, answered A) SAVE THE WRONG TEXT: the line
+  of step 2 must be copied to be pasted, and that takes the key off the clipboard. Found before a file was made. The
+  mend, run in an interactive zsh (paste.py): paste the line, copy the key, then Return. Told the reviewer in my pane
+  and the three roles. A row (R26). A STEP FOR A PERSON IS RUN AS THE PERSON DOES IT, each copy and paste included.
+
 - **V492.** 2026-12-25 - #2588, the operator: the logins in the state folder closed to every session, one line of the
   config (eb0e41b2), READY TO LAND (typed #2601; the builder's copy #2602), landed as checked, 8ff57b29.
   close-logins-2026-12-25.md; two LOWs, a NOTE. The gate took ten minutes, 684 passed. Probes: cl/.
