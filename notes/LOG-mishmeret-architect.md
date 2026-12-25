@@ -15,6 +15,13 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       runs. Its way of the file is simpler than mine was, so 44 is its order. Its "`auth status` is safe" and my "it is
       not" were both true: its trial had Claude Code's optional traffic off.
     * The scripts and what they printed: .night/architect-keep/claude-login-2026-12-25/, kept until the homes are built.
+    * **[11:37]** #2583 (mishmeret-verifier): `ps -E` shows a token that comes by the environment, as my 42 had it. I
+      had measured `ps -E` myself (A01) and did not think of it: a MISS, a row on the Board. 42 IS NOW A SETTINGS FILE,
+      `claude --settings`, run beside the verifier's descriptor: neither shows it, and only this one is documented.
+    * #2586 (mishmeret-builder): the plan revised, 281a3c18, 41-47 taken, none refused. Its temp folder in the Board's
+      own folder: yes, with 48 (what empties it obeys no link) and 49 (the marks of a running version have two names).
+    * **[11:40]** SENT #2590 (the builder), copies #2591 (mishmeret-verifier) and #2592 (mishmeret-operator), with the
+      reviewer's step 2 changed for the settings file.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**

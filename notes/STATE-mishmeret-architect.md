@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-47, sent #2579. A year's token for
-  their login if the reviewer agrees (the builder asks), else the file by the verifier's order (44). WAITS: which of
-  41-47 the builder refuses; 43's trial, whether the plan's windows reach the status line.
+- A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-49; 41-47 taken (#2586), 42 new, 48
+  and 49 sent #2590. A year's token for their login if the reviewer agrees (the builder asks), else the file by the
+  verifier's order (44). WAITS: 43's trial, whether the plan's windows reach the status line; 49's, the renaming.
 - Claude Code's memory (A50): all of Board #194 A is done.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one

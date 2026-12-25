@@ -64,9 +64,11 @@ WHAT IT COSTS
 41. THE TOKEN, IF THE REVIEWER AGREES: it is their key, and how long it lives is theirs to say. They make it, in a
     window that is no role's pane, and put it in a file of the state folder that no fence opens. No role sees it
     printed.
-42. THE START READS IT INSIDE THE FENCE'S OWN `sh`, after that has dropped the pane's keys, so the start line holds the
-    file's path and never the token. Where the file is missing, empty, a link, or open to other users, the start says
-    so before anything runs. The file is a `guard.sensitive_paths` of the project's.
+42. IT REACHES THE SESSION BY A SETTINGS FILE, `claude --settings <file>`, and never by the environment that the
+    program starts with, which `ps -E` shows whole to any program of the user. The file holds that one variable and
+    nothing else: `{"env": {"CLAUDE_CODE_OAUTH_TOKEN": "..."}}`. The start line holds its path alone. Where the file is
+    missing, a link, open to other users, or holds anything more, the start says so before anything runs. It is a
+    `guard.sensitive_paths` of the project's. (Changed the same day, by the verifier's #2583; "Since".)
 43. ONE TRIAL WITH THE REAL ONE BEFORE THE BUILD RESTS ON IT: a session in a fence, its model, and THE PLAN'S WINDOWS
     IN ITS STATUS LINE. The rule to finish at 97% (Board #164 A) reads them there, and that Anthropic's servers send
     them for such a token is INFERRED. If they do not come, tell me: the file is then the way, by 44.
@@ -113,8 +115,36 @@ errors, by name; not run).
   program of ours (the verifier's run), so 44 is its order now.
 - ONE DIFFERENCE, SETTLED: it found `claude auth status` safe. Its trial had the optional traffic off; mine had it on.
 - IT RECOMMENDS THE FILE, and did not weigh the token, which was not among the plan's ways.
+- IT COMES TO THE TOKEN TOO, having read this, if 43 holds (#2583), and withdraws that `claude auth status` is safe.
+- 42 WAS WRONG AS I FIRST WROTE IT: the start's `sh` put the token in the program's environment, and `ps -E` showed it
+  (the verifier's run, and mine). Three ways, run side by side with a placeholder, `--allowedTools=Bash`:
+
+  | the token comes by | `ps -E` shows it | documented |
+  |---|---|---|
+  | the environment | yes | yes |
+  | a descriptor, CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR (the verifier's find) | no | no |
+  | a settings file, by `--settings` | no | yes, the variable and the flag |
+
+  In all three no hook and no shell command had the variable, and no file of the home held the token. By the settings
+  file the status line had its windows, `--model opus` was Opus, and the project's own variables, CLAUDE_CODE_SHELL
+  among them, stood beside it.
 - ITS MEDIUM 2, a role's scratch inside the main clone, touches my 30 and 40. Another folder will do for me wherever it
   is, if no other role's fence opens it, to write or to connect.
+
+## Since: the revised plan (281a3c18, #2586), which takes 41-47
+
+THE TEMP FOLDER, `<board_dir>/tmp/<role>`: yes. The Board's folder is a git repository in our project and in Girsa's,
+and its hourly commit takes the record and the script, nothing of `tmp/` (read; `git check-ignore` run in both).
+
+48. WHAT EMPTIES A ROLE'S TEMP FOLDER OBEYS NO LINK IN IT. The start clears what is older than three days, and the start
+    runs outside every fence. The folder's own entry is closed to the role, as its home's is (23), or the role could put
+    a link in its place; and the clearing runs inside that role's fence, where it can take away nothing that the role
+    could not.
+49. THE MARKS OF A RUNNING VERSION, `~/.local/state/claude/locks`. Claude Code writes `<version>[@#]<pid>.lock.tmp.<8
+    hex digits>` first and then names it `<version>[@#]<pid>.lock` (my trials' own refusals, inside my fence). So the
+    plan's one name is not enough. Nor can a pattern tell a session's own mark from another's. Open the first name
+    whole, and the second to be made alone, not changed or taken away. NOT RUN: whether macOS lets the
+    renaming through so.
 
 ## Not run
 

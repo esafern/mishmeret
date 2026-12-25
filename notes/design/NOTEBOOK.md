@@ -252,6 +252,8 @@ At start read section 1 alone; the rest by section, on demand.
 - A TRIAL RUNS TO THE STEP THAT MATTERS, AND A STAND-IN CAN TAKE IT THERE. The login was read from its file with
   `security` closed, and the plan rested on that; its renewal, eight hours on, was the step that failed. A server of our
   own and a login already past its end showed it in seconds, with no real login (the same note, A).
+- WHAT A PROGRAM STARTS WITH IS PUBLIC. Its arguments and its environment are read by any program of the same user (`ps
+  -E`). A secret comes to it by a file that it opens itself, and the start line names the file (the same note, 42).
 - BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its
   maker's own page has one that nothing renews (the same note, A).
 
@@ -769,7 +771,7 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/claude-homes-2026-12-25.md - mishmeret-builder's #2574, on PLAN-FENCE-HOMES.md: where is the Claude
   roles' login kept, who lists the running sessions, and a role in the background? A: neither way of the plan as
   written; a token for a year, if the reviewer agrees, else the file by the verifier's order. B: no shared folder, but
-  no program outside runs on a role's home. C: refused in words. Conditions 41-47; 24 and 25 replaced, 39 changed.
+  no program outside runs on a role's home. C: refused in words. Conditions 41-49; 24 and 25 replaced, 39 changed.
 
 ## 3. The reviewer's decisions on its advice
 
