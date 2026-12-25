@@ -51,7 +51,7 @@
     "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
     "sensitive_paths": ["~/.claude.json", "~/.config/girsa/*", "~/.config/girsa/.*",
                         "~/work/mishmeret/.night/homes/*/auth.json", "~/work/mishmeret/.night/homes/claude-login/*",
-                        "~/work/mishmeret/.night/homes/claude-login/.*"],
+                        "~/work/mishmeret/.night/homes/claude-login/.*", "~/work/mishmeret/.night/claude-token*"],
     "tracked_writes": {"generated": ["notes/*/mutations*.json", "notes/*/*.out", "notes/*/*.diff",
                                     "notes/check-wrapper/mutations.sh"]}},
   "land": {"planned": "mishmeret-builder", "verifier": "mishmeret-verifier", "lane_check": ".claude/lane_check.py",
