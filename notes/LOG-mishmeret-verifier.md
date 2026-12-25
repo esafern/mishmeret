@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V519.** 2026-12-25 - #2765, the builder: the tmux-servers plan again, at c8f39a2e, a killed role resumed by whatever starts it
+  next: READY ONCE REVISED. MEDIUM 1: the watch undoes a stop made on purpose, the plan's own move among them. MEDIUM 2: a
+  role killed in a turn is due for nothing (the architect's 15). LOW 1: a session that had gone on in another. LOW 2: a
+  second session's end hides the role's own. LOW 4: `--restart`'s mark. LOW 3 withdrawn for their 16; 17 and 18 agreed.
+  A resume's first turn costs less than a fresh start's. TO SEE at the first fenced Claude role's trial: its pane killed,
+  its end row there. The review: tmux-servers-2026-12-25.md; the probes: verifier-keep/dk/.
+
+- **V518.** 2026-12-25 - #2762, the operator: operator-core-fence at e486a720, READY TO LAND on the reviewer's answer to #199, no
+  finding: V505's commit rebased (one patch id), and R17's line, a whole suite on a copy through the slots. RUN: the gate,
+  777 passed, none skipped; the core whole for each kind and pair, 9,406 of 9,500; step 8 of a pin's move names `.claude/slots.py`.
+  The job slots are on main as checked (V517): 36f11a55 against f89591ce, no difference but notes.
+
 - **V517.** 2026-12-25 - #2753, the builder: the job slots built, at b0376c62, READY TO LAND. LOW 1: the drill's skill says to
   stop the pid that `slots.py who` names, and a fenced role can write that pid. OWED by the operator: the review skill's
   line, the briefs', ~/work/CLAUDE.md's, the first project's, and `.claude/slots.py` here with the pin's move, before
