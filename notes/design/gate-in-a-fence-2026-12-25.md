@@ -35,7 +35,9 @@ verifier came to the same by itself, on 25 lists of words.
 
 50 STANDS, AND TAKES THE VERIFIER'S DETAILS: the guard is asked with no role, so that the caller's own name is refused
 too; the token's `--settings` goes first; CLAUDE_CONFIG_DIR is the caller's, refused where it is unset or, by its real
-path, a role's home.
+path, a role's home. And the trial inherits none of the names that say whose session it is: `background.dropped()`,
+which reads term.sh's one list, and CLAUDE_CODE_AGENT. With them it is the caller to all that asks
+`config.session_role`, the finish hook among them (#2664).
 
 ## 2. The gate
 
