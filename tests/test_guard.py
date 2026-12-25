@@ -3722,6 +3722,21 @@ def test_every_tool_reaches_the_guard_and_one_it_does_not_know_is_refused(tmp_pa
     assert rc == 2 and "ex-operator's alone" in why, why
 
 
+def test_no_role_writes_or_deletes_in_claude_codes_memory(monkeypatch):
+    """The architect's condition 38 (notes/design/account-memory-2026-12-25.md; the reviewer's Board #194 A): the
+    roles' rules live in our own files. Neither the shipped list nor this project's own `guard.tools` places one of the
+    four tools that change the account's memory, so the guard refuses each as unknown."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard_memory", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    with open(os.path.join(os.path.dirname(PKG), ".claude", "mishmeret.json"), encoding="utf-8") as fh:
+        monkeypatch.setattr(rg, "TOOLS", json.load(fh)["guard"].get("tools", {}))
+    for verb in ("write", "append", "str_replace", "delete"):
+        why = rg.tool_refusal(f"mcp__memory__memory_{verb}", "ex-builder")
+        assert why and "[tool-unknown]" in why, (verb, why)
+
+
 def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone(tmp_path):
     """#124 (the reviewer: "go. and the guard enforces it. mid-turn sendmess only when the message is marked URGENT:");
     notes/PLAN-WATCH-FAULTS.md item 12, mishmeret-architect's conditions 1-11, V98 MEDIUM 1. Run as the hook runs, on a

@@ -37,9 +37,12 @@ in the one folder that all of them, and the reviewer's own sessions, share.
    the same turn; the shell command then running went on in the background and ended well. NOT RUN: a session with no
    folder of its own as the receiver, `claude attach`, a role in the background, all of it inside a fence.
 4. Claude Code's memory, which moved from files to the reviewer's account on 12-25. No folder is copied into a home
-   (35, in place of PLAN-FENCE.md's "ADDED TO 22"). If the reviewer chooses our own files, the memory is switched off
-   (36): `"autoMemoryEnabled": false` took its tools from a `claude -p` session (2.1.358); a session in a pane, and its
-   instructions, are not tried. One of 36 and 37 is on main before the first Claude Code role is fenced (38).
+   (35, in place of PLAN-FENCE.md's "ADDED TO 22"): the reviewer chose our own files (Board #194 A), and the
+   memory is switched off (36) before the first Claude Code role is fenced (38).
+   RUN 12-25, 2.1.358, two scratch worktrees of main, each with its own settings file and none of our hooks, a session
+   in a pane in each, read from the session's own record of its prompt: with `"autoMemoryEnabled": false` no memory
+   tool, instructions or recall; without it the six tools, the instructions and the recall. `claude -p` the same. A
+   clone in scratch has no account memory either way, nor has a session begun with another's CLAUDE_* variables set.
 
 ## The build, as far as it is known
 
@@ -53,6 +56,13 @@ in the one folder that all of them, and the reviewer's own sessions, share.
 - The login's end is a row of `expiring`, which reminds 7 days and 1 day before (39): a source beside `date`, `jwt` and
   `tls` that reads `loginExpiresAt`.
 - NOT IN IT: a role put in `fence.roles`. That is the operator's, on the reviewer's word, one role at a time.
+
+## First, on its own: the memory (Board #194 A)
+
+Small, and landed before the rest. The setting's line is the operator's. Here: a test holds that no role is given a
+tool that changes the account's memory, by the shipped list or by our own `guard.tools` (38), and two rules that stood
+in that memory alone go into the builder's brief (35). The core's are the operator's to write.
+Its files: tests/test_guard.py, notes/guard-keys/mutations.json (w4), notes/BRIEF-mishmeret-builder.md.
 
 ## Files
 
