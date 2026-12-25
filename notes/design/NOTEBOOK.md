@@ -94,6 +94,8 @@ At start read section 1 alone; the rest by section, on demand.
   within the minute) must not make what the restart's own start makes. Otherwise the restart finds it made and does
   nothing: the first project's watch made a bare session in the kill's own second, and `--resume` only attached. One
   maker per whole; a part's caller starts nothing while the whole is missing, and says so (tmux-servers-2026-12-14.md).
+  Better since 2026-12-25 (#2764): whoever comes first makes the WHOLE, by the one function, and brings back what was
+  killed. Then nothing is lost by who came first, and nobody waits for a hand.
 - "ITS OWN" IS READ AS A FILE, NOT GRANTED BY A SPELLING. An exemption keyed on a value the command sets (a
   TMUX_TMPDIR, a socket) holds only when that value resolves somewhere other than the live thing. Today any
   `TMUX_TMPDIR=\S` is "its own", and `TMUX_TMPDIR=/tmp` is the live server's folder (tmux-servers-2026-12-14.md).
@@ -473,7 +475,7 @@ At start read section 1 alone; the rest by section, on demand.
   - Found: the six instance worktrees are no role's to the guard (`worktree_owner` -> None under 93798aa). The fix is
     the first project's config, `roles[].worktrees`, with no Mishmeret code.
 - notes/design/tmux-servers-2026-12-14.md - mishmeret-builder's #428 on notes/PLAN-TMUX-SERVERS.md (08adf53), Q1-Q3.
-  Conditions 1-13:
+  Conditions 1-13 (since #2764, 2026-12-25: 9 withdrawn, 15-18 new, a killed role comes back by itself):
   - The case holds and is stronger: the first project's old-pin watch started the shared server at the kill's second,
     so its config is the server's global environment today.
   - Q1: absent means the default server (agreed). The value is a name, not `default`; TERM_DROP and CLEAN stay.

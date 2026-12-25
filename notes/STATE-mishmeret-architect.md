@@ -18,7 +18,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced by A51).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names; job-slots until they land.
+- KEPT in .night/architect-keep/, each until what A47's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471, #2752 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
@@ -42,7 +42,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
 - mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me.
-  NOW job slots, 1-11 (#2747); tmux servers (#452). After it:
+  Job slots LANDED. NOW a killed role's restart, then the tmux servers
+  (tmux-servers-2026-12-14.md, 9 withdrawn, 15-18; #2766). After them:
   the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).

@@ -3,11 +3,17 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A56. **[2026-12-25, #2764 (mishmeret-builder): a killed role resumed by what starts it next; a tmux server each]**
+    * **[23:12]** PLAN-TMUX-SERVERS.md at c8f39a2e. ANSWERED #2766, copy #2767 (mishmeret-verifier): yes to its three;
+      my condition 9 of 12-14 withdrawn; 15-18 new, as "Since" in tmux-servers-2026-12-14.md.
+    * COUNTED, both Boards since 12-08: 15 killed sessions never went on, 13 idle and 2 in a turn; none killed twice in
+      a day; the Mac's one restart was planned; a server that the watch began kept the roles' access to ~/Downloads.
+
 A55. **[2026-12-25, #2746 (mishmeret-builder): the job slots, their folder in a fence, the drill's take]**
     * **[21:42]** PLAN-JOB-SLOTS.md at 0b0ab84e. ANSWERED #2747, copy #2748 (mishmeret-verifier): conditions 8-11, as
       "Since" in job-slots-2026-12-14.md. RUN in my fence: a lock file opened for its data alone is taken and not
       replaced; LOCK_UN frees a slot that a left-behind child holds. One thing seen is on the Board alone.
-    * KEPT: .night/architect-keep/job-slots-2026-12-25/try.py, until the slots are on main.
+    * The slots LANDED the same day (36f11a55), 9 and 10 read there; .night/architect-keep/job-slots-2026-12-25 deleted.
     * **[21:48]** #2751 (mishmeret-verifier, a copy): READY ONCE REVISED, none of 8-11 refused; 8's reason run by it in
       a true fence. #2752, on the Board alone: not to build, agreed; its number is in my state's list.
 

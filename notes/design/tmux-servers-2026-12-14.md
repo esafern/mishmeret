@@ -259,3 +259,32 @@ Q5, A RUNNING SESSION LACKING PANES: NOT IN THIS PIECE, neither option.
   on the record.
 - If the reviewer wants it anyway, B, through pane_for_role's existing split, and no new step. #426's ask (2) is the
   first project's operator's request, not the reviewer's word, so leaving it out changes no decision of theirs.
+
+## Since: a killed role comes back by itself (#2764, 2026-12-25; PLAN-TMUX-SERVERS.md at c8f39a2e)
+
+THE RULE, the builder's: a Claude Code role whose last session was killed from outside (`ended` "left", the reason
+"other", the same id as the role's latest) is resumed by whatever starts it next. Agreed. The restart lands first, then
+the servers. CONDITION 9 IS WITHDRAWN: the watch lays the whole session out, by agents.sh's own function. Its reasons
+were the watch's fresh start, which the rule ends, and two makers that drift, which one function ends.
+
+Counted since 12-08, on both Boards: 15 killed sessions never went on (the builder's count, and mine); 13 had ended
+their turn when they were killed, 2 were in one (role_usage.turn_ended). No role was killed twice in a day.
+
+15. A ROLE KILLED IN A TURN IS DUE BY ITSELF. due() starts a role for new work alone, and passes over what it was
+    started for and left. One whose turn had ended waits for its next message.
+16. THE STOP IS A COUNT AND NOT A CLOCK: resumed by this rule at most twice in a day. The third time nothing starts it
+    but a new message, and then fresh, and the reviewer is alerted. Ten minutes would let a session that dies of its own
+    work each quarter of an hour come back for ever.
+17. THE REVIEWER IS TOLD, once each time, that the roles' session was gone, and which roles came back and how.
+18. THE WAY TO STOP EVERYTHING IS WRITTEN DOWN, in REFERENCE: the watch off first, then the session, since the watch now
+    undoes a kill within a minute.
+
+LOOKED FOR AND NOT FOUND: a tmux server that the watch starts, under launchd, might lose the folders that macOS guards
+by the app. The one of 12-14 to 12-17 was a watch's: 40 commands of the roles on ~/Downloads and its like, none refused.
+
+NOT BUILT, no case: after a Mac that stops without warning every role reads "gone", and those with work start fresh, as
+today. The one restart in these days (12-17 01:34) was planned. The reader, if one comes: a start row with no end, older
+than the Mac's own start (`sysctl kern.boottime`).
+
+TO BE SEEN: a fenced role's end row goes through the hand in the seconds that a dying session has. The first fenced
+Claude role's trial kills its pane and reads the row.
