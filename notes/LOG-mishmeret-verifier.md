@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V504.** 2026-12-25 - #2685, the builder: a landing's gate from inside a fence at 3591098d, READY TO LAND, no test skipped at
+  that head outside a fence. Inside one the three files that had 103 red have none, 99 skipped. NOTE: the drill's record
+  keeps no counts (noted()), so there a skipped row still reads GREEN; it is run outside. The review:
+  fence-gate-build-2026-12-25.md. TO SEE: a landing from inside, at the first fenced builder's own.
+
 - **V503.** 2026-12-25 - #2678, the builder: PLAN-FENCE-GATE.md at 39b99390, a landing's gate from inside a fence, READY ONCE
   REVISED. LOW 1: a stored row (u7) reads GREEN where its own test is left out and another passes. The review:
   plan-fence-gate-2026-12-25.md. A READY TO LAND on code says from now on that NO TEST WAS SKIPPED at that head, not a
