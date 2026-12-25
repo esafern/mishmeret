@@ -58,6 +58,8 @@ Verdict: **READY TO LAND** (typed #2546), one LOW.
 - The three changes together on a copy: 22 passed (our own project's, the core's, the memory's test).
 - R64, the plan's "First, on its own": its three files are in the diff; the core's lines and the setting are 1 and 2.
   The rest of that plan is a draft, not reviewed.
+- LANDED 6e180c00..17f683a1: the six commits checked, each by patch-id, and two after them on the brief alone, which
+  mend LOW 1 with the three dots (read).
 
 R5: no new code but the test; net lines of code 0. Helpers looked for: none needed (the test asks the guard's own
 `tool_refusal`).
