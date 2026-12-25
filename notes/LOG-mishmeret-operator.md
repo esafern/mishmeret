@@ -123,6 +123,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the fence; the hooks' text as it was; the Board served at 02:25:32; --ask rc 0, page 200. The three roles told.
 - #2533 the builder, #2342's proof: at 03:35 the cleaner left a file last written on 11-14 but read on 12-24, and took
   one neither read nor written of late. One night, one folder; a landing standing across 03:35 is not run.
+- The architect's first finish in the fence is seen (#2535, the verifier's V484): landed 04:45:03, closed at 04:48. Not
+  yet: a compaction in it, a start in it from c61cc90d.
+- THE CLOUD SETUP'S TWO LINES, as given to the reviewer, run in Girsa's folder on the machine; tried on scratch copies:
+  `git clone <origin's https address> ~/work/mishmeret`, then a pin of the config's `mishmeret_commit` by
+  `git -C ~/work/mishmeret worktree add --detach ~/work/mishmeret/.pins/<sha> <sha>`.
+- THE FINISH (/finish-and-exit, 05:39). The reviewer's requests: the brief followed; the crash read, above; "push", done
+  and read back; the hand installed, read back; the cloud session, who tests it: the shim's fix asked, no answer yet,
+  no true cloud session run; the architect started in the fence and signed in, checked. Board #184 A, #185 A, #186 B,
+  #188 A, #191 A and #192 A acted on; #194 open. No correction from the reviewer. A miss of mine: #193, its row written.
+- Read at the end: main 96 past origin/main 0eba7473 (fetched); no code landing to pin since 138a39b4; 8450 and 8451
+  answer 200, port 22 too (Remote Login on); hand.py --ask rc 0; the Claude sign-in ends 2026-12-31T10:43:49Z; low
+  resource mode off; the inbox empty; no background task of mine.
+- Deleted, looked at: O26's scratchpad (.../s/210506667896/scratchpad) and O27's (.../s/591120985437/scratchpad).
+  Disposable: O28's, and O20's (.../s/962176596178/scratchpad), found today, named in no state before.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
