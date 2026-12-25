@@ -59,6 +59,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2603 girsa-operator: its shim's fix is on origin/main, 87b8735c. Run on that commit's files with an empty HOME: Read,
   Glob, Grep and ToolSearch pass; Bash, Write and a read outside are refused. The reviewer given the setup's two lines,
   with Girsa's pin f58d2690. No true cloud session run.
+- #196 A, the reviewer's: a year's token. The first file held the step's own line, not the key (#2612): 184 bytes by
+  `ls -l`, told #2613, #2614. Made again 12:47:53, 146 bytes, 0600 (#2615, #2616); nothing in it read. The builder's
+  trial signed in with it (#2619).
+- #2607, #2620: A HOME'S OWN CLAUDE SETTINGS AND THEIR COPIES CLOSED, `homes/*/.claude.json*`, `*/backups/*` and
+  `*/backups/.*`, the third mine: the copy's name begins with a dot. On the record's 56,344 calls, 3 newly refused.
+  With it `expiring`, two dates by hand: the token 2027-12-25, this Mac's sign-in 2027-01-24. READY TO LAND #2627,
+  which let it go before the homes; LANDED 43ea00f0..9303ca47, 684 passed; pinned
+  9303ca4772bcbc7bd4a0b66ba07fae7780fe6de2. The Board's server restarted (its feed was empty till then): page 200, six
+  events. The reviewer given the feed's address.
+- #2624, #2629: the homes NOT YET, then READY TO LAND at d9b2778f; the builder lands them.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
