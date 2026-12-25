@@ -286,5 +286,12 @@ NOT BUILT, no case: after a Mac that stops without warning every role reads "gon
 today. The one restart in these days (12-17 01:34) was planned. The reader, if one comes: a start row with no end, older
 than the Mac's own start (`sysctl kern.boottime`).
 
+THE VERIFIER'S, taken (#2768, #2769): 15 reaches the roles on call alone, since due() walks no other, and the plan says
+so. 16 counts the role's own killed ends in the last day, by `ended`'s reader: a start row reads "resume" for a hand's
+`--resume` too. 18 is said by the verbs that are there, `agents-morning.sh --remove-watch` and `--install-watch`, and
+the servers' own move needs it. The reader takes the role's own rows, not a second session's, and a session that went on
+in another starts fresh. And a resume costs no more than a fresh start, by its first turn (253 thousand input-token
+equivalents against 331 on our Board, medians, of few).
+
 TO BE SEEN: a fenced role's end row goes through the hand in the seconds that a dying session has. The first fenced
 Claude role's trial kills its pane and reads the row.

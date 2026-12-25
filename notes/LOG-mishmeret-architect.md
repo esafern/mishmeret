@@ -7,7 +7,8 @@ A56. **[2026-12-25, #2764 (mishmeret-builder): a killed role resumed by what sta
     * **[23:12]** PLAN-TMUX-SERVERS.md at c8f39a2e. ANSWERED #2766, copy #2767 (mishmeret-verifier): yes to its three;
       my condition 9 of 12-14 withdrawn; 15-18 new, as "Since" in tmux-servers-2026-12-14.md.
     * COUNTED, both Boards since 12-08: 15 killed sessions never went on, 13 idle and 2 in a turn; none killed twice in
-      a day; the Mac's one restart was planned; a server that the watch began kept the roles' access to ~/Downloads.
+      a day (#2769, the verifier: none of 15-18 refused, and five points on them, taken into the note); the Mac's one
+      restart was planned; a server that the watch began kept the roles' access to ~/Downloads.
 
 A55. **[2026-12-25, #2746 (mishmeret-builder): the job slots, their folder in a fence, the drill's take]**
     * **[21:42]** PLAN-JOB-SLOTS.md at 0b0ab84e. ANSWERED #2747, copy #2748 (mishmeret-verifier): conditions 8-11, as
