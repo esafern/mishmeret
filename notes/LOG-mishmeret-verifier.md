@@ -8,7 +8,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   operator's pane), READY TO LAND (typed #2568), no finding. own-pin-6e180c00-2026-12-25.md. It brings the core's text
   alone; the case run: a role handed 0 of the six rules at the old pin, 6 of 6 at the new. 684 passed. My kept script
   asked config.py for `--sh`, which prints its docstring; `--shell` is the option (mended in pin17/, not in the older
-  copies). Owed: the landing matched, and the links in .claude/briefs read after a start. Probes: pin17/.
+  copies). LANDED as ee08deba (#2569), as checked, and read live: the hand, the Board's server and the links in
+  .claude/briefs are the new pin's. Not seen yet: a role started on it. Probes: pin17/.
 
 - **V487.** 2026-12-25 - Claude Code's memory (Board #194 A), three checks in one review, memory-off-2026-12-25.md, each
   READY TO LAND: the core's six rules at 03c50bf9 (#2537; typed #2544; a NOTE, a NIT), the switch at a776baf6 (#2540;
