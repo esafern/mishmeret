@@ -9,11 +9,11 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 2c986c64.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
-The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
-A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603).
-The homes, --trial: 7fd0ce7d. NEXT (#2630, design/gate-in-a-fence-2026-12-25.md): the builder's 51-56 (#198 A); I run
-the fence's 97 tests outside a fence at the new pin (54); then one item: our pin's move, URGENT's words in the core, the
-builder fenced, then me, the verifier last (58: its reason, its cost). Sign-ins: `expiring`.
+A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
+#199 OPEN, by its letter: A, land operator-core-fence (e06d6ea1, READY TO LAND #2690), pin its head; then one config
+commit, `mishmeret_commit` that head and mishmeret-builder in `fence.hand` and `fence.roles`, to the verifier; B, the
+same with no fence. Then me, the verifier last (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
+#200 OPEN: the push. Sign-ins renewed: `expiring`.
 THE HAND RUNS (#178 A); after a pin's landing read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in

@@ -83,6 +83,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #197 A and #198 A (15:09, the page). #2675: `fence.py --trial` LANDED 8853a728..7fd0ce7d, pinned
   7fd0ce7dce13a2091c2e17c00e0c01f4f940db9f; Girsa told. Our pin waits for the builder's next piece (51, 52, 55, 56),
   which the builder's fence needs in the pinned land.py: one move, not two. The push asked of the reviewer in my pane.
+- #2687, #2691: THE GATE FROM INSIDE A FENCE LANDED, pinned 1a46949fe2aad8d5f92290a895662f40e8d45676; Girsa told. THE
+  CORE'S TWO LINES, a fenced role's SendMessage and ", if any": operator-core-fence e06d6ea1, core_back whole for each
+  pair of kinds, 9,406 of 9,500 at most; READY TO LAND #2690, on the reviewer's word.
+- ASKED: #199, the core's lines, our pin's move and the builder in the fence, A recommended; #200, the push.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
