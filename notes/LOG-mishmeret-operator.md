@@ -48,6 +48,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE PUSH, on the reviewer's "push" in this pane (11:23): 0eba7473..2c986c64, 125 commits, a fast-forward, after a
   fetch; secret names 0 (1 looked for), key shapes 0; the lane check with the range's messages passes; the range's
   notes name what is open by number alone. rc 0, ls-remote 2c986c64. Norm's note mended: its commit is on GitHub now.
+  Put on the reviewer's clipboard at their word, 11:27.
+- #2578, #2587: THE LOGINS IN THE ROLES' HOMES CLOSED, `guard.sensitive_paths`: pi's (`homes/*/auth.json`), the folder
+  of a shared Claude login, and a year's token (`claude-token*`, #2581, #2592). On the record's 55,888 Bash, Grep and
+  Glob calls, 68 newly refused, 65 of them a search or a copy of the whole main clone: name the folders, or `git grep`.
+  Another cost: with the main clone's pin missing, no role reads any file until the reviewer makes it again (#2601).
+- #2601 READY TO LAND; LANDED abcede56..8ff57b29, 684 passed three times; pinned
+  8ff57b29ff73dc547f0aab306dc801f7448688cc; the live config read back, 9 of 16 probes refused as meant. The builder
+  asked #196. Its #2607 asks two entries more, for my next config commit.
+- #2603 girsa-operator: its shim's fix is on origin/main, 87b8735c. Run on that commit's files with an empty HOME: Read,
+  Glob, Grep and ToolSearch pass; Bash, Write and a read outside are refused. The reviewer given the setup's two lines,
+  with Girsa's pin f58d2690. No true cloud session run.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

@@ -10,7 +10,9 @@ PUSHED through 2c986c64.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: given to the reviewer to relay; whether it went, not
 known. The file: .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
-A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
+A CLOUD SESSION on Girsa's copy: its fix is on GitHub (#2603), the setup's lines given; the reviewer tries one.
+#196 OPEN, the builder's: how the Claude roles sign in. NEXT CONFIG COMMIT (#2607): `guard.sensitive_paths` gains
+.night/homes/`*/.claude.json*` and `*/backups/*`, measured.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
