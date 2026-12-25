@@ -35,3 +35,10 @@ files). 2.6 s on 95,068 files. Self-contained; no part owed to another role (R64
   depends on it. Girsa's tree not grepped (its verifier's, R62); low risk - the copy's atime, set to now, thrown away.
 
 Not run: the whole suite (the landing's gate runs it; the builder ran it, 608).
+
+## The last word, 2026-12-25 (the builder's #2534)
+
+At 03:35 the cleaner took one of the builder's four placeholder files, the one neither read nor written of late. It left
+the one written on 11-14 and read on 12-24, as `_just_read` needs. The builder's reading, not seen by me: the files are
+removed. My own look, cut off at 20 s and two levels deep: three files written over three days ago are left, all three
+read since. Not run by either: a landing standing across 03:35 with the fix.

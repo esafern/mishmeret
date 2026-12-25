@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V485.** 2026-12-25 - #2534, the builder: M97's last word (V458), closed. The 03:35 cleaner left the old file
+  read of late and took the one not read. The builder's reading; in land-dates-2026-12-24.md, with my short look.
+
 - **V484.** 2026-12-25 - #2521, the operator: our own pin 3b3092b7 -> c61cc90d at c14403fc (Board #192 A), READY TO LAND
   (typed #2529), no finding. own-pin-c61cc90d-2026-12-25.md. New in it: the pin moved under a session that is in the
   fence already, its commands typed as pi's own `!command` (which carries no role variable, so land.py was tried by a
