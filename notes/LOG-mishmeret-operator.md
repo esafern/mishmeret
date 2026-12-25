@@ -105,6 +105,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   skill. After the move, asked of the reviewer, for ~/work/CLAUDE.md, "Machine load": "In a project that has
   .claude/slots.py, a whole suite or another long job runs through it: `python3 .claude/slots.py run --take <busy
   processes> --wait 600 -- <command>`."
+- #2770: A TMUX SERVER PER PROJECT (notes/PLAN-TMUX-SERVERS.md), its plan READY ONCE REVISED. MINE AT ITS STEP 2: the
+  watch off (`agents-morning.sh --remove-watch`) before the session is ended, and back (`--install-watch`) after
+  agents.sh; else it may lay the session out again on the old server.
+- #2771: operator-core-fence READY TO LAND at e486a720, 777 passed on the verifier's copy; it waits for #199.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

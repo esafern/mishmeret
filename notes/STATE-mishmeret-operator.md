@@ -10,7 +10,7 @@ PUSHED through 2c986c64.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
-#199 OPEN, by its letter: A, land operator-core-fence (e486a720, with the verifier), pin its head; then one config
+#199 OPEN, by its letter: A, land operator-core-fence (e486a720, READY, #2771), pin its head; then one config
 commit, `mishmeret_commit` that head, mishmeret-builder in `fence.hand` and `fence.roles`, and the SLOTS' files and
 lines (the log, #2761; due before 01-15), to the verifier; B, the same with no fence. Then me, the verifier last
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58). C: the slots' move asked by itself.
