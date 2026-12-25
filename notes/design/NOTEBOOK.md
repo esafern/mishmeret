@@ -221,7 +221,9 @@ At start read section 1 alone; the rest by section, on demand.
   (protect-the-thing-2026-12-22.md, condition 2).
 - A STAND-IN PROVES THE MECHANISM, NOT THE MACHINE. My script stood for the finger, and the push stopped; no one had
   asked whether this Mac has a finger to ask for. What a stand-in replaces is checked by itself, before an option that
-  rests on it goes to the reviewer (push-key-steps-2026-12-22.md).
+  rests on it goes to the reviewer (push-key-steps-2026-12-22.md). Again on 12-25: my script stood for the clipboard,
+  and the line that I gave the reviewer took their key off it as they copied the line. Steps for a person are run as the
+  person does them, by hand, from the page they read (claude-homes-2026-12-25.md, "Since").
 - THE ROLE WITH THE EXCEPTION KEEPS THE OLD PROBLEM. I fenced every role and left main open to the operator, "because
   that is its work", so main was still held by the reading of words, for the one role that is in it all day. Before a
   role is excepted, ask whether its work can take the others' shape (protect-the-thing-2026-12-22.md, condition 9).
@@ -876,6 +878,8 @@ At start read section 1 alone; the rest by section, on demand.
   recommended; nothing is built (push-key-steps-2026-12-22.md). What it is about is on the Board alone.
 - Board #194, A (2026-12-25 07:46:38; mishmeret-operator's, in my words): the roles' standing rules live in our own
   files, and Claude Code's memory is off for this project (account-memory-2026-12-25.md, 35, 36 and 38).
+- Board #196, A (2026-12-25 12:33, on the page; mishmeret-builder's, on my advice): the Claude roles sign in by a token
+  good for a year, in one file (claude-homes-2026-12-25.md, 41-43). If 43's trial fails, B, the shared login (44).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

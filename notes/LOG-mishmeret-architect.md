@@ -35,6 +35,10 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       B the file. Its text read against 41-44 and the verifier's runs: right.
     * **[12:18]** The reviewer, in my pane: "a", after my reply on Board #196. The item is the builder's and open on the
       page: not answered by command. Told the builder what was typed, and the reviewer to choose A there.
+    * **[12:43]** #2611 (mishmeret-verifier): Board #196 is A, on the page (12:33). THE STEPS WERE WRONG, by my line: to
+      paste it the reviewer copies it, and that takes the key off the clipboard. My trial had a stand-in for the
+      clipboard, so it could not show it. I had given the same order in my pane at 12:18; corrected there now, by the
+      verifier's order: the line pasted first, then the key copied, then Return. A MISS, a row on the Board.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**

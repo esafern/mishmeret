@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-49; 41-47 taken (#2586); 42, 48
-  and 49 as in #2590 and #2595. A year's token for their login if the reviewer agrees (Board #196, open), else the
-  file by the verifier's order (44). WAITS: 43's trial, whether the plan's windows reach the status line.
+  and 49 as in #2590 and #2595. A year's token for their login (Board #196 A; its steps corrected, #2611), else
+  the file by the verifier's order (44). WAITS: 43's trial, whether the plan's windows reach the status line.
 - Claude Code's memory (A50): all of Board #194 A is done.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one

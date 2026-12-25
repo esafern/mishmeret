@@ -155,6 +155,10 @@ and its hourly commit takes the record and the script, nothing of `tmp/` (read; 
     trust is asked. The start writes there from outside, so a link that points at nothing must not carry it: the
     builder's code looks for the link itself and makes the file by "x", which refuses one (read; both forms run).
 
+THE REVIEWER CHOSE THE TOKEN, Board #196 A (12:33). The steps they were given were wrong by my line: it is copied to be
+pasted, and that takes the key off the clipboard (the verifier's #2611). The order that works: the line pasted and not
+yet run, then the key copied, then Return. In the documents, a line that waits for the key.
+
 ## Not run
 
 The real token, and all that Anthropic's servers do with it; any of this inside a Claude role's own fence, which does
