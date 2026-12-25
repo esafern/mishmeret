@@ -58,5 +58,8 @@ in the main clone until moved).
 NOT YOURS: Mishmeret's code (mishmeret-builder's), its checks (mishmeret-verifier's), its design answers
 (mishmeret-architect's), the page's look (girsa-ui-steward's); any other project's trees.
 
+PI'S BILLING: pi's start warns that its use is "billed per token" as extra usage. Wrong for the reviewer (their word,
+2026-12-10): Anthropic bills it to their subscription, as they prefer. Not raised again as a cost.
+
 YOUR STATE: `notes/STATE-mishmeret-operator.md`, 6,000 bytes at most; a session ends with the line `The session is
 ready to clear and exit.`

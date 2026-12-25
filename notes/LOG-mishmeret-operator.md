@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
+
+- START, by the watch on #194's answer: inbox 0 open; no code landing unpinned, the last c61cc90d; main 98 past
+  origin/main (not fetched); hand.py --ask rc 0; low resource mode off; main free.
+- #194 ANSWERED A (07:46): our own files, the memory off. Before I had read that, I called memory_list, as the session's
+  own prompt says to; the guard refused it. That prompt, in a pane with no setting, carries all six tools and their
+  instructions: the trial's "before", sent to the builder with its two brief lines and the trial's other half (#2536).
+- THE CORE'S LINES ARE MINE, not the builder's: lanes.txt keeps mishmeret/briefs/ for me, on the reviewer's word. The
+  core with two kinds is 5 characters under its cap (91b7442b), so what goes in is paid for by cuts.
+- pi's billing line is in my brief; it takes the place of this log's "billed per token" of 2026-12-07.
+
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
 - START: inbox 0 open; every code landing pinned, the last 902d35f5; main 48 past origin/main (not fetched). The plan's

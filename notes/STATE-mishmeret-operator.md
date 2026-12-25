@@ -2,15 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O28 finished, 12-25)
+## Now (O29, 12-25)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473.
 Every code landing pinned, Girsa told. NORM'S NOTE, not written: 902d35f5, 22518f66, 15a9dd5f, 70bbac38, 6df3db92,
 3b3092b7, e2464a15, c61cc90d; it goes by the reviewer's clipboard, once that is free.
-#194 OPEN, the reviewer's: the memory's 16 notes. At A: pi's billing line in my brief; the builder's trial; then I land
-the setting (#2522). Till then no memory tool is placed or called; no more roles fenced without the reviewer.
+#194 A: rules in our files, the memory off. Mine: the core's lines (operator-core-194, the verifier's check); then, the
+builder's trial passed (#2536), the setting. No memory tool called; no more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
