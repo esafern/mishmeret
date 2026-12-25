@@ -34,15 +34,16 @@
 - LANDED: the memory's test (M109); the homes (M108), a fenced role's trial (M110); the gate in a fence (M111);
   land.py's two words (M112); the drill's record (M113) ..b1fef74f.
 - The drill faster (M114), LANDED ..02e6311e; its mends (M115), LANDED ..86f55f23. Open:
-  #2733's NOTE 2, the drill's scratch when the verifier has a fence. NOW: job slots.
+  #2733's NOTE 2, the drill's scratch when the verifier has a fence.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
-- Job slots (#520; M116): READY TO LAND #2754, `builder-slots`. Lines over 120 (#712).
-- Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
+- Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
+  2027-01-15. Lines over 120 (#712).
+- NOW: tmux servers (#424, a second case in #2417; #426), `builder-tmux-servers` (d4c6d87).
 
 ## Next, in order (#1016, the reviewer)
 
 0. After the fence (M86), planned again: #56 A, #100 A, #126 A 2.
-   Then job slots (#123 A); the action journal (#445); rule reach 4. Turn not set: #1203
+   Then the action journal (#445); rule reach 4. Turn not set: #1203
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
