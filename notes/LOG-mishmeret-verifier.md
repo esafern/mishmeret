@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V513.** 2026-12-25 - #2732, the builder: the drill faster, and a run that can be stopped, at 9b4bfbcf, READY TO LAND. LOW 1: a
+  row judged without the whole suite is kept as judged with it. LOW 2: five decisions with no test. A real run of 62
+  rows killed, held and stopped: whole. My parts.py becomes c26/hold.py, for `--hold`. A miss filed: six workers beside
+  a gate, no look at the CPU, LOW RESOURCE MODE for five minutes. The review: drill-faster-build-2026-12-25.md.
+
 - **V512.** 2026-12-25 - #2726, the builder: PLAN-DRILL-FASTER.md at e2ac6c4b, READY ONCE REVISED; the architect's 20-22 (#2728)
   read after, none refused. MEDIUM 1: notes/demo-showcase's 17 rows are APART on main since 1a46949f, which I had
   passed (#2686): a miss filed, an ESCAPES row due when it is mended. MEDIUM 2: a red baseline is run again alone

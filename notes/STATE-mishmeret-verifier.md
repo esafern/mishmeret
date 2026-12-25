@@ -17,8 +17,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
-   compared with it (reviews/mutation-drill/, V511): c26/parts.py, its report given that folder; PLAN-DRILL-FASTER.md may replace it
-   (V512). When demo-showcase's 17 rows run again: its ESCAPES row.
+   compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513). Once that is on main: compared
+   with 9b4bfbcf, and the ESCAPES row of demo-showcase's 17 (V512).
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
