@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V506.** 2026-12-25 - #2694, the builder: PLAN-LAND-WORDS.md at 86c1f106, a word of its own for a weakened suite (#197 A), READY
+  ONCE REVISED. LOW 1: from its landing until our pin moves, the pin's land.py has no way to pass the word; the mend, run,
+  is a variable always set, and `--because` taken where it is absent. NOTES: asked on either word; the first project needs both
+  options; the line compared whole. The architect's #2697: no third option. The review: plan-land-words-2026-12-25.md.
+  Read at the build's check.
+
 - **V505.** 2026-12-25 - #2689, the operator: the shared core's two lines (no SendMessage into a fence or out of one; a kind's
   section, if any) at e06d6ea1, READY TO LAND, no finding. RUN: core_back for no kind, each and each pair, whole, the
   longest 9,406 of 9,500 (sizes.py); --check --pin-core on both projects' briefs, rc 0; the gate, 742 passed, none skipped. It lands on the
