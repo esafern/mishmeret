@@ -70,7 +70,8 @@ IT MATTERS AT THE PIN. A fence is made by the pinned fence.py. A broken one on m
     outside, as its manifest says.
 57. THE WHOLE GATE IS RUN ONCE INSIDE A CLAUDE ROLE'S OWN FENCE before that role is moved, as the plan has it.
 
-51, 52, 55 and 56 before the builder is fenced.
+51, 52, 55 and 56 before the builder is fenced. ALL FOUR LANDED the same day, 1a46949f (#2693), the verifier's own
+word on 56 with them: a row whose test was skipped is GREEN with pytest's counts beside it.
 
 ## 3. The order of the roles
 

@@ -5,9 +5,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - A51: THE CLAUDE ROLES' HOMES, claude-homes-2026-12-25.md, 41-49: LANDED, 056b3abd, our pin not moved to it.
-- A52: gate-in-a-fence-2026-12-25.md: the verb of 50, LANDED, 7fd0ce7d; and 51-58, how a gate passes in a fence. The
-  order: the builder, the operator, the verifier last. 51 is Board #198 A. The builder's next piece: 51, 52, 55, 56.
-  The operator's: our pin's move, on the reviewer's word, the 97 run at that commit first (54).
+- A52: gate-in-a-fence-2026-12-25.md: the verb of 50 and 51, 52, 55, 56 LANDED (7fd0ce7d, 1a46949f). NEXT, each on the
+  reviewer's word, asked by the operator: our pin's move (54), then the builder into its fence, the operator, the
+  verifier last (58). SEEN FIRST THERE: a landing from inside, a finish, the true token by the verb.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
@@ -18,8 +18,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced by A51).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names; gate-in-a-fence until 51-56
-  are on main.
+- KEPT in .night/architect-keep/, each until what A47's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB

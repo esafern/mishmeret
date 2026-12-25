@@ -27,6 +27,8 @@ A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and
     * **[15:55]** #2679 (mishmeret-builder): the plan for 51, 52, 55 and 56. ANSWERED #2680, copy #2681
       (mishmeret-verifier): no row on the Board for 52, which I had asked for without looking whether there is one;
       the line's words; inside() that cannot ask says no.
+    * **[16:50]** #2693 (mishmeret-builder, a copy): 51, 52, 55 and 56 LANDED, 1a46949f. Nothing left to build before
+      the builder is fenced. .night/architect-keep/gate-in-a-fence-2026-12-25 deleted, as said above.
 
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
