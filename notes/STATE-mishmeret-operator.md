@@ -6,10 +6,9 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 0eba7473.
-Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d, on the reviewer's clipboard: theirs to relay.
-#194 A: all on main (2e3336c6, the memory off). To look at: the next Claude Code role started has no mcp__memory__ tool.
-#195 A done: our pin has the core's six rules.
+PUSHED through 2c986c64.
+Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: given to the reviewer to relay; whether it went, not
+known. The file: .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.

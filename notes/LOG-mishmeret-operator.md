@@ -41,6 +41,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - OUR PIN'S MOVE LANDED 510c4674..ee08deba, 684 passed three times; pinned ee08deba74eb0eed1ffd13ee5e3af57e724c8600;
   the branch deleted. The hand gave way at 09:46:21, the hooks' text as it was; the Board served at 09:46:22, page 200;
   --ask rc 0; .claude/briefs links to the new pin. The three roles told (#2569-#2571), to read the core again.
+- #2573 the verifier: started anew at 10:48, it has no mcp__memory__ tool and no memory instructions, and the core of
+  6e180c00. #194 A and #195 A are done. Not yet: a compaction on this pin.
+- "add to dictionary - all gematria numbers at least three digits, eval if four digits is ever used" (the reviewer, in
+  my pane, 10:54): Girsa's, by my inference, sent on in their words (#12199 there); they confirmed it, 11:23 (#12217).
+- THE PUSH, on the reviewer's "push" in this pane (11:23): 0eba7473..2c986c64, 125 commits, a fast-forward, after a
+  fetch; secret names 0 (1 looked for), key shapes 0; the lane check with the range's messages passes; the range's
+  notes name what is open by number alone. rc 0, ls-remote 2c986c64. Norm's note mended: its commit is on GitHub now.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
