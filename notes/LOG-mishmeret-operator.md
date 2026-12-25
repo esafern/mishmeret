@@ -13,6 +13,25 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE CORE'S LINES ARE MINE, not the builder's: lanes.txt keeps mishmeret/briefs/ for me, on the reviewer's word. The
   core with two kinds is 5 characters under its cap (91b7442b), so what goes in is paid for by cuts.
 - pi's billing line is in my brief; it takes the place of this log's "billed per token" of 2026-12-07.
+- #2538 the builder: the trial passes in a pane, tools, instructions and recall gone; the setting committed, a776baf6 on
+  operator-memory-off, to the verifier (#2540). #2542 the architect: no tool of the six is placed, and the builder's
+  test holds all six.
+- #2544, #2545 the verifier: the core at 03c50bf9 and the setting READY TO LAND; it ran the setting in our whole
+  settings.json and with --agent. Its NIT, a lost ", if any", at the core's next touch. The core never reaches Norm: its
+  config has no landing and no start_reads part.
+- THE CORE LANDED d6f410a5..6e180c00, 683 passed three times, 08:04 to 08:27 on a busy machine; pinned
+  6e180c005775acd4e41b31e1426fd27375da29b9; Girsa told (#12023 there), the verifier and the builder (#2550, #2551).
+- THE ROOM IN THE CORE is 3 characters, not #2544's 124 (measured one at a time; the verifier agrees, #2552): core_back
+  keeps room to name the part it is fitting, even when it fits. The fix is small, the builder's, no turn set.
+- ASKED, #195: our pin's move to 6e180c00, since roles read the core from the pin: A now (recommended), B with the
+  builder's next code piece.
+- NORM'S NOTE WRITTEN, 902d35f5 to c61cc90d in one, on the reviewer's clipboard, which was empty; kept as
+  .night/operator-keep/norm-c61cc90d-2026-12-25.txt. The new pin's --tools on Norm's config rc 0.
+- #2548: the reviewer renewed the Claude sign-in; it ends 2027-01-24.
+- #2553 girsa-operator, a request: no new test run of ours after the builder's gate, until it writes again; passed to
+  the builder and the verifier (#2554, #2555). My setting's landing waits for it.
+- The builder's half of #194 A landed, 17f683a1: a test and notes, nothing that ships; pinned
+  17f683a1607768caae1a234dc15b802eedd26e35, Girsa not told.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 

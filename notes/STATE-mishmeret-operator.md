@@ -7,10 +7,11 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473.
-Every code landing pinned, Girsa told. NORM'S NOTE, not written: 902d35f5, 22518f66, 15a9dd5f, 70bbac38, 6df3db92,
-3b3092b7, e2464a15, c61cc90d; it goes by the reviewer's clipboard, once that is free.
-#194 A: rules in our files, the memory off. Mine: the core's lines (operator-core-194, the verifier's check); then, the
-builder's trial passed (#2536), the setting. No memory tool called; no more roles fenced without the reviewer.
+Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d, on the reviewer's clipboard: theirs to relay.
+#194 A: TO LAND: operator-memory-off a776baf6, READY (#2545), once girsa-operator says tests may run again (#2553); then
+a role started anew has no mcp__memory__ tool.
+#195 OPEN, the reviewer's: our pin to 6e180c00, whose core has the six rules.
+The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
@@ -21,8 +22,8 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-Waits the reviewer: the USB key; an API key to change (#2040, told);
-`claude auth login` before 12-28; Remote Login off (#140 A).
+Waits the reviewer: the USB key; an API key to change (#2040, told); Remote Login off (#140 A). The Claude sign-in ends
+2027-01-24 (#2548).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
