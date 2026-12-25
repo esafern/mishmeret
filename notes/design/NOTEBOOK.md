@@ -245,6 +245,15 @@ At start read section 1 alone; the rest by section, on demand.
   sign-in, whatever folder each has, and the fence sees only a connection that it must let through. There the runner's
   tool name is the one place to hold it. And a rule that the team works by is kept in the repository, where it has a
   commit and reaches both runners (account-memory-2026-12-25.md).
+- A QUESTION WRITES TOO. A command that only lists or tells may renew, move or save something first: `claude agents`
+  writes in the home it is given, through a link put there, and `claude auth status` renewed a login and moved it out of
+  its file. Before a reader is run on what another role can write, or by a clock, look at what it leaves behind
+  (claude-homes-2026-12-25.md, 44 and 45).
+- A TRIAL RUNS TO THE STEP THAT MATTERS, AND A STAND-IN CAN TAKE IT THERE. The login was read from its file with
+  `security` closed, and the plan rested on that; its renewal, eight hours on, was the step that failed. A server of our
+  own and a login already past its end showed it in seconds, with no real login (the same note, A).
+- BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its
+  maker's own page has one that nothing renews (the same note, A).
 
 ## 2. Questions and answers
 
@@ -757,6 +766,10 @@ At start read section 1 alone; the rest by section, on demand.
   7 are carried there, and the memory is then off for the project (the builder's trial, #2539: the setting takes the
   tools, the instructions and the recall away). Conditions 35-38, 37 not needed. On #2516: 39, a login's end is a row
   of `expiring`; 40, no role's fence opens another's sockets.
+- notes/design/claude-homes-2026-12-25.md - mishmeret-builder's #2574, on PLAN-FENCE-HOMES.md: where is the Claude
+  roles' login kept, who lists the running sessions, and a role in the background? A: neither way of the plan as
+  written; a token for a year, if the reviewer agrees, else the file by the verifier's order. B: no shared folder, but
+  no program outside runs on a role's home. C: refused in words. Conditions 41-47; 24 and 25 replaced, 39 changed.
 
 ## 3. The reviewer's decisions on its advice
 

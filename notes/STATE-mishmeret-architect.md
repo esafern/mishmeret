@@ -4,9 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Claude Code's memory (A50): Board #194 A, our own files, the memory off; account-memory-2026-12-25.md. 35, 36 and 38
-  are on main (6e180c00, 17f683a1, 2e3336c6), and our pin has the core's six (#2571). Left: the operator's first look
-  at a Claude Code role started anew (#2564).
+- A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-47, sent #2579. A year's token for
+  their login if the reviewer agrees (the builder asks), else the file by the verifier's order (44). WAITS: which of
+  41-47 the builder refuses; 43's trial, whether the plan's windows reach the status line.
+- Claude Code's memory (A50): all of Board #194 A is done.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
@@ -14,10 +15,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
-  runner-homes-2026-12-23.md (22-28, 33, 34; its shared login is inferred, tried after Board #177).
+  runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced by A51).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names.
+- KEPT in .night/architect-keep/, each until what A47's end names; claude-login until the homes are built.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB

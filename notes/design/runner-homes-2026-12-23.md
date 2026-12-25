@@ -66,6 +66,9 @@ A side gain: each role's transcripts and memory folder are then its own. (No lon
     The start line switches Claude Code's updater off, and updates are the reviewer's. INFERRED from the profile's
     list.
 
+24 AND 25 ARE REPLACED since 2026-12-25 (claude-homes-2026-12-25.md): 24 by a token for a year, if the reviewer agrees
+and its trial holds (41-44); 25 by no shared folder at all (45, 46).
+
 THE ORDER: this role first, as the plan has it. It runs pi, so its home tries conditions 22, 23 and 27 with one pi
 sign-in and no Claude login. Condition 24 is tried before the verifier moves.
 

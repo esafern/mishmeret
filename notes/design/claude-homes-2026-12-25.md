@@ -1,0 +1,122 @@
+# The Claude roles' homes: the login, the running sessions, the background (#2574)
+
+mishmeret-architect, 2026-12-25, on PLAN-FENCE-HOMES.md at 473663e5 (builder-fence-homes). A, B, C and conditions
+41-47 were written before I read the verifier's review; 44 was then changed by it ("Since", at the end). Conditions go
+on from 40.
+
+Run on this Mac, Claude Code 2.1.358, in scratch homes with placeholder logins. A stand-in for Anthropic's servers ran
+here, reached through a proxy variable that the trial sessions alone had, and it takes each renewal key once. A
+stand-in for macOS's `security` stood first on their PATH. Nothing went out, no real login was read, and no keychain
+was asked.
+
+## The answers
+
+- A: NEITHER AS WRITTEN. The first signs every role out at its first renewal (run). I recommend a third way, the token
+  that Claude Code makes for a year, which nothing renews. The file can be made to work, and is the second choice.
+- B: YES, no shared folder, with conditions 45 and 46. As planned, a program outside a fence writes where a role's
+  link points (run).
+- C: YES, refused in words at the start, and nothing more.
+
+## A. Where the login is kept
+
+THE PLAN'S FIRST WAY FAILS. With `security` closed by a fence, Claude Code reads the login from the file and never
+renews it. The session asks with its old key and ends: "401 OAuth token has expired". It does not take "I could not
+ask the keychain" for "there is nothing in it", and in that doubt it renews nothing.
+
+| `security` | the login in the file, past its end |
+|---|---|
+| refused by macOS (my own fence's refusal of another program, by a link) | read, not renewed; the session fails |
+| answers "not found", 44, and takes no write | renewed, and written to the file |
+
+THE FILE CAN BE MADE TO WORK, then, by leaving `security` alone. Run:
+- two homes that start at one moment make one renewal: the lock is in the login's folder, and the second waits;
+- a session at work takes the login that another home renewed, at its next request.
+
+BUT IT IS EASILY BROKEN, FOR ALL THE ROLES AT ONCE:
+- Any `claude` outside a fence that is given this folder moves the login into the keychain and deletes the file. A
+  question is enough: `claude auth status --json`, with the login past its end, did it (run). With Claude Code's
+  optional traffic switched off it did not (run); our settings leave that on. The plan's row for the login's end is
+  such a question.
+- Each Claude role may write that folder, and every other obeys it at its next request. The plan says that a role can
+  spoil the login "and no more". It can also put another account's there, and the others' work goes to that account.
+  It is the kind of folder that the plan does away with in B.
+- It ends for all of them about once a month, and the reviewer signs in again, inside a fence.
+
+THE THIRD WAY: `claude setup-token`. Claude Code's page on signing in has it, for places where no browser can be used:
+a token that lives a year, on the subscription, given in the variable CLAUDE_CODE_OAUTH_TOKEN. Run, with a placeholder:
+- a session works with no login file, with `security` closed or not, and nothing is renewed;
+- neither its hooks nor its shell commands have the variable (the page on variables says so too);
+- the status line is told the plan's two windows, when the server sends them;
+- the model it takes when none is named is Sonnet, and not Opus, since a token does not say which plan it is of. With
+  `--model opus` it is Opus, 1M. All four of our agent files name `opus`.
+
+What falls away with it: the shared folder, the second variable (my 24), the lock, a sign-in each month, both ways of
+breaking it above, and a new kind of source in `expiring`.
+
+WHAT IT COSTS
+- A key good for a year lies in a plain file that every program of the user can read. The login in a file is the same
+  for a month at a time. The token can do less: no Remote Control and no claude.ai connectors (the page), and by the
+  program's own words such a session is for the model alone.
+- A new token reaches a role at its next start, not before.
+- A session begun inside a role's shell, as the builder's and the verifier's trials are, is not signed in by it.
+- Where it is taken back I did not find; the page on errors knows a token that was revoked.
+
+41. THE TOKEN, IF THE REVIEWER AGREES: it is their key, and how long it lives is theirs to say. They make it, in a
+    window that is no role's pane, and put it in a file of the state folder that no fence opens. No role sees it
+    printed.
+42. THE START READS IT INSIDE THE FENCE'S OWN `sh`, after that has dropped the pane's keys, so the start line holds the
+    file's path and never the token. Where the file is missing, empty, a link, or open to other users, the start says
+    so before anything runs. The file is a `guard.sensitive_paths` of the project's.
+43. ONE TRIAL WITH THE REAL ONE BEFORE THE BUILD RESTS ON IT: a session in a fence, its model, and THE PLAN'S WINDOWS
+    IN ITS STATUS LINE. The rule to finish at 97% (Board #164 A) reads them there, and that Anthropic's servers send
+    them for such a token is INFERRED. If they do not come, tell me: the file is then the way, by 44.
+44. IF IT IS THE FILE AFTER ALL, the verifier's order: sign out with no fence, so that the keychain is empty; sign in
+    inside the fence; `security` left alone, the keychain's own file closed as today, and the login's folder open whole
+    (the lock's other name, `<folder>.lock`, need not be). The start refuses while the keychain still holds that login.
+    And NO `claude` outside a fence is ever given that folder, for a question either.
+39, CHANGED: the end is a `date` row, which `expiring` has already: one for the token, and one for the reviewer's own
+    login while a Claude role still runs on it. No new source, and no clock asks `claude auth status`.
+    A trial in a role's shell gets the token from one verb of ours that reads the file itself. It is due before the
+    builder or the verifier is fenced, not in this piece.
+
+## B. The running sessions
+
+Yes, no shared folder: the plan's reasons hold.
+
+45. NO PROGRAM OUTSIDE RUNS ON A ROLE'S HOME. `claude agents --json` writes in the home that it is given: its
+    `.claude.json`, and a copy in `backups/`. With the first a link that the role had put there, it changed the file
+    that the link named; with the second, it made its copy in the folder that the link named (both run). So a fenced
+    role would have the watch write for it.
+    For each role the reader has a folder of its own that no fence opens, `<state_dir>/readers/<role>/`, with one link
+    in it, `sessions`, to the home's. Asked there, the same row came back, in 0.04 s, and the role's home got nothing
+    new. With that folder closed to writing it answers as well, so a fenced role can ask too.
+    It holds for every program of Claude Code's that is run outside with a role's home, not for this one alone.
+46. A ROW SPEAKS FOR THE ROLE WHOSE HOME IT LIES IN (33a, for rows): it counts when its name is that role's, or
+    ROLE-<n>; any other is nobody's. A `sessions` that is a link or no folder is passed over and said (34).
+47. URGENT HAS NO WAY TO A FENCED CLAUDE ROLE AT WORK. The plan's trial 8 leaves it to the watch, but board.py's
+    `rings()` passes over every role that is not idle, and the build names no change to it. Beside that, `board.py
+    send` and the guard's refusal both tell the sender to use SendMessage, which cannot arrive.
+    IN THIS PIECE: those two say what is true of a fenced receiver. The ring into a turn may be a piece of its own;
+    five such sends in a week is its case. Until then the message waits for the turn's end, and `send` says so.
+
+## C. A Claude role in the background
+
+Yes. `fence.py --start` already refuses in words, before anything is made; this is one more. With the token it has a
+second reason: Claude Code has an error of its own for a token that would not reach a background session (its page on
+errors, by name; not run).
+
+## Since: the verifier's review (#2576, #2577), read after the above
+
+- WE AGREE, each from runs of our own: the plan's A never renews a login; an outside `claude` moves it back into the
+  keychain; B with 46; 47; C. The verifier's trial had a stand-in of `security` with the real one's codes, 44 and 161.
+- 44 WAS OTHERWISE: I had a `security` of ours that answers "not found". Leaving macOS's alone does the same with no
+  program of ours (the verifier's run), so 44 is its order now.
+- ONE DIFFERENCE, SETTLED: it found `claude auth status` safe. Its trial had the optional traffic off; mine had it on.
+- IT RECOMMENDS THE FILE, and did not weigh the token, which was not among the plan's ways.
+- ITS MEDIUM 2, a role's scratch inside the main clone, touches my 30 and 40. Another folder will do for me wherever it
+  is, if no other role's fence opens it, to write or to connect.
+
+## Not run
+
+The real token, and all that Anthropic's servers do with it; any of this inside a Claude role's own fence, which does
+not exist yet; whether the reviewer can take a token back, and where.

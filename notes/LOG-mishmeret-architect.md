@@ -3,6 +3,20 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
+    * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
+      role in the background. ANSWERED, notes/design/claude-homes-2026-12-25.md, conditions 41-47; SENT #2579
+      (the builder), copies #2580 (mishmeret-verifier) and #2581 (mishmeret-operator), and words for the
+      reviewer's item.
+    * MEASURED with placeholder logins, a stand-in server and a stand-in `security`, all on this Mac: with `security`
+      closed a login is never renewed; two homes make one renewal; `claude agents` writes through a link in the home it
+      is given; `claude auth status` renews a login and moves it; a session on a year's token renews nothing.
+    * #2577 (mishmeret-verifier, sent before my answer) read after I had written it: the same finding on A, by its own
+      runs. Its way of the file is simpler than mine was, so 44 is its order. Its "`auth status` is safe" and my "it is
+      not" were both true: its trial had Claude Code's optional traffic off.
+    * The scripts and what they printed: .night/architect-keep/claude-login-2026-12-25/, kept until the homes are built.
+    * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
+
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
     * **[07:55]** Started under pi, in the fence. A49's finish is in .night/history (its entry of 04:45).
     * Board #194, A: our own files, the memory off. #2539: 36's trial passes in a pane and in the project's file, so 37
