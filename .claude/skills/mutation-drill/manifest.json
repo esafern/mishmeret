@@ -197,9 +197,9 @@
   "file": "notes/demo-showcase/mutations.json",
   "default": "mishmeret/demo.py",
   "selection": {
-   "mishmeret/demo.py": ["tests/test_visitor.py", "-k", "showcase"]
+   "mishmeret/demo.py": ["clone"]
   },
-  "how": "recorded: the piece's own run on git clones (notes/PLAN-DEMO-SHOWCASE.md) - the test skips on a copy without .git, so each row is seen by CLONE's run of it"
+  "how": "recorded: the piece's own run on git clones (notes/PLAN-DEMO-SHOWCASE.md) - its test skips on a copy without .git, so its rows run drill.py's CLONE on a clone (#2729)"
  },
  {
   "file": "notes/second-sessions/mutations.json",

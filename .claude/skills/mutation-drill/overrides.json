@@ -243,6 +243,18 @@
   "d23 the words left in the result's rows (#707)": {
    "old": "json.dumps([r[\"result\"], r[\"name\"], r[\"line\"]]",
    "new": "json.dumps([r[\"result\"], r[\"name\"], r.get(\"said\") or r[\"line\"]]"
+  },
+  "d36 the last record not read": {
+   "old": "    last = read(against) if against else None",
+   "new": "    last = None"
+  },
+  "d39 what it will be compared with not said (#2709 NOTE 2)": {
+   "old": "    print(\"to be compared with\", against or f\"nothing: no record in {runs}\", flush=True)",
+   "new": "    pass"
+  },
+  "d43 the oldest record read (#2715 LOW 1)": {
+   "old": "        return earlier[-1] if earlier and read(earlier[-1]) else None",
+   "new": "        return earlier[0] if earlier and read(earlier[-1]) else None"
   }
  },
  "notes/names-check/mutations.json": {

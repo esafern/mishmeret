@@ -84,7 +84,9 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
          "selection": {"mishmeret/m.py": ["tests/test_m.py"], ".git/description": ["tests/test_m.py"],
                        "README.md": ["tests/test_readme.py"]}, "not_run_here": {"a4": "its test needs a clone"}},
         {"file": "notes/b/mutations.sh", "script": True},
-        {"file": "notes/c/mutations.json", "default": None, "selection": {"mishmeret/n.py": ["extra/test_n.py"]}}])
+        {"file": "notes/c/mutations.json", "default": None, "selection": {"mishmeret/n.py": ["extra/test_n.py"]}},
+        {"file": "notes/e/mutations.json", "default": "mishmeret/m.py", "selection": {"mishmeret/m.py": ["clone"]}}])
+    put(frozen, "notes/e/mutations.json", [["e1 v's word", "return 'v'", "return 'u'"]])        # #2729, MEDIUM 1
     put(frozen, ".claude/skills/mutation-drill/overrides.json", {"notes/a/mutations.json": {
         "a5": {"old": "return x + 1", "new": "return x - 1"}, "a6": {"retired": "another row takes it out"}}})
     subprocess.run(["git", "init", "-q", frozen], check=True)
@@ -100,13 +102,16 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     monkeypatch.setattr(drill, "CLONE", ["tests/test_git.py"])
     monkeypatch.setattr(drill, "LIMIT", 10)                          # a11's loop: TIMEOUT, never GREEN (#665 (b))
     record, last, out = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), workers=2)
-    assert capsys.readouterr().out == f"to be compared with {runs / '2026-11-01-0000000.md'}\n"      # #2709 NOTE 2
+    printed = capsys.readouterr().out
+    assert printed.startswith(f"to be compared with {runs / '2026-11-01-0000000.md'}\n"), printed      # #2709 NOTE 2
     assert last["date"] == "2026-11-01", last
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert {n: g[0] for n, g in got.items()} == {
         "a1 f's step": "RED", "a2 g's factor": "RED", "a3 gone": "APART", "a4 apart": "APART", "a5 moved": "RED",
         "a6 retired": "APART", "a7 k's step": "GREEN", "a8 outside the copy": "FAULT", "a9 the root's file": "RED",
-        "a10 v's word": "RED", "a11 w loops": "TIMEOUT", "s1": "RED", "s2": "APART", "c1 h's one": "APART"}, got
+        "a10 v's word": "RED", "a11 w loops": "TIMEOUT", "s1": "RED", "s2": "APART", "c1 h's one": "APART",
+        "e1 v's word": "RED"}, got
+    assert got["e1 v's word"][1] == "tests/test_git.py::test_git", got["e1 v's word"]
     assert got["a2 g's factor"][1].startswith("only the whole suite sees it: "), got["a2 g's factor"]
     assert got["a10 v's word"][1].startswith("only a clone's tests see it: "), got["a10 v's word"]
     assert got["a11 w loops"][1] == "past 10 s", got["a11 w loops"]
@@ -144,7 +149,7 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
                           env=dict(os.environ, MISHMERET_CONFIG=os.path.join(ROOT, ".claude", "mishmeret.json")))
     assert lane.returncode == 0 and "1 path staged" in lane.stdout, lane.stdout + lane.stderr
     subprocess.run(["git", "-C", frozen, "rm", "-q", "-f", rel], check=True)
-    assert "rows 14: RED 6, GREEN 1, apart 5, EXIT 0, faults 1, timeouts 1" in said, said
+    assert "rows 15: RED 7, GREEN 1, apart 5, EXIT 0, faults 1, timeouts 1" in said, said
     assert "GREEN    notes/a/mutations.json | a7 k's step" in said, said
     assert "seen only by the whole suite or a clone (2)" in said, said
     assert "RED -> GREEN  notes/a/mutations.json | a7 k's step" in said, said
@@ -155,7 +160,8 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
         "passed   " + " ".join(drill.wide()) in printed and "passed   clone tests/test_git.py" in printed \
         and "selections 5 (the whole suite and the clone's among them), red 1" in printed, printed
     # a selection red unmutated fails the run though no row is GREEN
-    assert drill.main([frozen, str(runs), str(tmp_path / "scratch"), "--only", "notes/c/mutations.json"]) == 1
+    assert drill.main([frozen, str(runs), str(tmp_path / "scratch-c"), "--only", "notes/c/mutations.json"]) == 1
+    os.remove(tmp_path / "scratch" / "kept.jsonl")              # the whole drill's baselines: another --only follows
     # the whole suite red unmutated: no GREEN is checked on it, and that is said
     put(frozen, "tests/test_red.py", "def test_red():\n    assert False\n")
     record, last, _ = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/a/mutations.json"])
@@ -167,6 +173,9 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     late = tmp_path / "late"
     put(frozen, "notes/d/mutations.sh", f'(sleep 3; touch "{late}") &\necho "d1: rc=1"\nwait\n')
     put(frozen, ".claude/skills/mutation-drill/manifest.json", [{"file": "notes/d/mutations.sh", "script": True}])
+    with pytest.raises(ValueError, match="is edited, so it is no head's copy: M .*manifest.json"):     # (20)
+        drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/d/mutations.sh"])
+    subprocess.run(["git", "-C", frozen, *ID, "commit", "-q", "-am", "another head"], check=True)
     monkeypatch.setattr(drill, "SCRIPT_LIMIT", 1)
     record, _, _ = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/d/mutations.sh"])
     time.sleep(4)
@@ -205,6 +214,176 @@ def test_the_record_is_a_document_that_reads_back_as_it_was(tmp_path):
     mixed = [dict(r, target="x", selection=["y"]) for r in (rows[-1], *rows[:-1])]
     put(str(tmp_path), "r.md", drill.written(dict(record, rows=mixed), None))
     assert drill.read(tmp_path / "r.md")["rows"] == [*rows[:-2], rows[-1], rows[-2]]
+
+
+T = "tests/t.py::"
+
+
+@pytest.fixture
+def night(tmp_path, monkeypatch):
+    """drill() with pytest stood in for: `sees` names the test that sees each row, `alone` the tests that fail when run
+    alone unmutated, `loaded` the unmutated runs that fail once each, `slow_runs` the runs that time out;
+    night.go(rows, last), a row its name and selection, gives {row: (result, line)}, night.calls the runs made: (row
+    or None, tests)."""
+    drill = drill_module()
+
+    class Night:
+        sees, alone, slow_runs, loaded, calls, places, module, stop = {}, set(), [], [], [], set(), drill, None
+        scratch, runs = str(tmp_path / "s"), str(tmp_path / "runs")
+
+        def run(self, work, selection, rel=None, old=None, new=None):
+            tests = [a for a in selection if a.startswith(T) or a in ("sel", "sel2", "tests", "clone")]
+            if old == self.stop is not None:
+                raise InterruptedError
+            self.calls.append((old, tests))
+            self.places.add(os.path.dirname(work))
+            if old is None:
+                red = set(tests) & self.alone or tests in self.loaded and not self.loaded.remove(tests)
+                return (1, "", "") if red else (0, "", "")
+            if (old, tests) in self.slow_runs:
+                return "TIMEOUT", "past", ""
+            inside = {"sel": [T + "t1", T + "t2"], "sel2": [T + "t2"], "tests": [T + "t1", T + "t2", T + "t9"],
+                      "clone": [T + "tc"]}
+            seen = [t for a in tests for t in inside.get(a, [a]) if self.sees[old] == t or a in self.alone]
+            return (1, seen[0], "E words") if seen else (0, "", "")
+
+        def go(self, rows, last=(), **kw):
+            jobs = [({"file": "f", "name": n, "target": "m.py", "selection": [s]}, "m.py", n, "x",
+                     [s, *drill.CLONE] if s == "clone" else [s, "-q", "-x"]) for n, s in rows]
+            monkeypatch.setattr(drill, "planned", lambda frozen, only: (self.run, [], jobs, []))
+            if last:
+                put(self.runs, "2026-11-01-0000000.md", drill.written(
+                    {"main": "0" * 40, "date": "2026-11-01", "python": "x", "pytest": "x", "rows": [dict(
+                        {"file": "f", "name": n, "result": "RED", "line": ln}, **w) for n, ln, w in last]}, None))
+            record, self.last, self.out = drill.drill(str(tmp_path), self.runs, self.scratch, 1, **kw)
+            return {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
+
+        def of(self, row):
+            return [tests for old, tests in self.calls if old == row]
+    return Night()
+
+
+def test_the_test_that_caught_a_row_runs_first_and_only_its_red_counts(night):
+    """notes/PLAN-DRILL-FASTER.md, the architect's 14-18: no GREEN comes but by the long way, the drill's own."""
+    t1, t2, t3, t9 = (T + n for n in ("t1", "t2", "t3", "t9"))
+    night.sees = {"same": t1, "moved": t2, "unseen": None, "late": t1, "bad": t2, "wide": t9, "new": t2, "other": t2,
+                  "other2": t2}
+    night.alone = {T + "bad"}
+    night.slow_runs = [("late", [t1])]
+    got = night.go([(n, "sel") for n in ("same", "moved", "unseen", "late", "bad", "wide", "new")] +
+                   [("other", "sel2"), ("other2", "sel2")],
+                   [("same", t1, {}), ("moved", t3, {}), ("unseen", t1, {}), ("late", t1, {}), ("bad", T + "bad", {}),
+                    ("wide", "only the whole suite sees it: " + t9, {"wide": True})])
+    assert got == {"same": ("RED", t1), "moved": ("RED", t2), "unseen": ("GREEN", ""), "late": ("RED", t1),
+                   "bad": ("RED", t2), "wide": ("RED", "only the whole suite sees it: " + t9), "new": ("RED", t2),
+                   "other": ("RED", t2), "other2": ("RED", t2)}
+    assert night.of("same") == [[t1]]                                   # its own test, alone
+    assert night.of("moved") == [[t3], ["sel"]]                         # which no longer sees it: the long way
+    assert night.of("unseen") == [[t1], ["sel"], ["tests"], ["clone"]]  # GREEN by the long way alone
+    assert night.of("late") == [[t1], ["sel"]]                          # a time-out is no RED
+    assert night.of("bad") == [["sel"]]                                 # its test fails unmutated: not used
+    assert night.of("wide") == [["sel"], ["tests"]]                     # as before
+    assert night.of("new") == [[t1, t2, t3]]    # no record: those that caught a row of its selection, t2 in this run
+    assert night.of("other") == [["sel2"]] and night.of("other2") == [[t2]]           # never another selection's
+    assert sorted(t for t in night.of(None) if t[0].startswith(T)) == [[T + "bad"], [t1], [t2], [t3]]     # once each
+
+
+def test_a_row_whose_selection_is_the_clones_runs_there(night):
+    """mishmeret-verifier's #2729, MEDIUM 1: what CLONE's tests alone see is no `wide` row, and is not run on the whole
+    suite first."""
+    night.sees, night.alone = {"shown": T + "tc", "unseen": None, "wide": T + "t9"}, {T + "tc"}  # skips in a copy
+    got = night.go([("shown", "clone"), ("unseen", "clone"), ("wide", "clone")])
+    assert got == {"shown": ("RED", T + "tc"), "unseen": ("GREEN", ""),
+                   "wide": ("RED", "only the whole suite sees it: " + T + "t9")}
+    assert night.of("shown") == [["clone"]] and night.of("wide") == [["clone"], ["tests"]]
+
+
+def test_a_baseline_red_beside_the_others_runs_again_alone(night):
+    """mishmeret-verifier's #2729, MEDIUM 2: a red one under load would set all its rows apart; one red twice does."""
+    night.sees, night.loaded = {"a": T + "t1", "b": T + "t2"}, [["sel"], ["tests"], ["sel2"], ["sel2"]]
+    got = night.go([("a", "sel"), ("b", "sel2")])
+    assert got == {"a": ("RED", T + "t1"), "b": ("APART", "its selection fails unmutated (exit 1): ")}
+    assert night.of(None) == [["clone"], ["sel"], ["sel2"], ["tests"], ["sel"], ["sel2"], ["tests"]]
+
+
+def test_a_run_that_was_stopped_goes_on_where_it_was(night, monkeypatch):
+    """Each row is kept as it comes; begun again in the same scratch, the run makes no row twice, and its record is
+    whole and of the day it began. A kept line cut short runs again. A red baseline is not kept, nor a row's time-out,
+    exit or fault: whatever stops a run may end a row's pytest so (mishmeret-verifier's #2729, LOW 1)."""
+    night.sees, night.loaded = dict.fromkeys("abcd", T + "t1"), [["sel2"], ["sel2"]]
+    night.slow_runs = [("d", [T + "t1"]), ("d", ["sel"])]
+    rows, night.stop = [("a", "sel"), ("d", "sel"), ("b", "sel"), ("c", "sel"), ("e", "sel2")], "c"
+    with pytest.raises(InterruptedError):
+        night.go(rows)
+    kept = os.path.join(night.scratch, "kept.jsonl")
+    lines = open(kept, encoding="utf-8").read().replace(time.strftime('"%Y-%m-%d"'), '"2026-12-01"').split("\n")
+    assert [ln for ln in lines if '"b"' in ln] and not [ln for ln in lines if '"c"' in ln or '"d"' in ln], lines
+    put(night.scratch, "kept.jsonl", "\n".join(lines)[:-9])             # b's line cut
+    night.calls.clear()
+    night.slow_runs, night.sees["e"] = [], T + "t2"
+    with pytest.raises(InterruptedError):                              # stopped again at c
+        night.go(rows)
+    assert not night.of("a") and night.of("b") and night.of("d") and night.of(None) == [["sel2"]], night.calls
+    night.stop = None
+    night.calls.clear()
+    assert set(night.go(rows)) == set("abcde") and os.path.basename(night.out).startswith("2026-12-01-")
+    assert {old for old, _ in night.calls} == {"c"}, night.calls        # what followed the cut line was kept whole
+    assert not os.path.exists(kept), "a finished run leaves nothing to go on from"
+    assert len(night.places) == 3, "each start has folders of its own (the architect's 21)"
+
+
+def test_what_was_kept_is_used_for_the_same_question_alone(night):
+    """The architect's 20: another head, --only or drill.py is refused, and the refusal says which; the record that the
+    run is compared with is the one it began with, though a newer one lies there by then."""
+    night.sees, night.stop = {"a": T + "t1", "b": T + "t1"}, "b"
+    rows, last = [("a", "sel"), ("b", "sel")], [("a", T + "t1", {})]
+    put(night.runs, "README.md", "# This folder\n")           # no record: refused, and not kept as the last
+    with pytest.raises(ValueError, match="README.md is no record"):
+        night.go(rows, last)
+    os.remove(os.path.join(night.runs, "README.md"))
+    with pytest.raises(InterruptedError):
+        night.go(rows, last)
+    kept = os.path.join(night.scratch, "kept.jsonl")
+    whole = open(kept, encoding="utf-8").read()
+    for name, was, now in (("main", '"main": ""', '"main": "1"'), ("drill.py", '"drill.py": "', '"drill.py": "0')):
+        assert was in whole, whole
+        put(night.scratch, "kept.jsonl", whole.replace(was, now))
+        with pytest.raises(ValueError, match=f"was kept for another {name}: "):
+            night.go(rows, last)
+    put(night.scratch, "kept.jsonl", whole)
+    with pytest.raises(ValueError, match="was kept for another --only: "):
+        night.go(rows, last, only=["f"])
+    put(night.runs, "2026-11-30-2222222.md", night.module.written(
+        {"main": "2" * 40, "date": "2026-11-30", "python": "x", "pytest": "x", "rows": []}, None))
+    night.stop = None
+    assert set(night.go(rows, last)) == {"a", "b"} and night.last["date"] == "2026-11-01"
+
+
+def test_a_second_run_in_a_scratch_is_refused_while_the_first_goes_on(night, tmp_path):
+    """The architect's 21: two runs would share what is kept."""
+    night.sees = {"a": T + "t1"}
+    with night.module.begun(str(tmp_path), night.scratch, None):
+        with pytest.raises(ValueError, match="a run goes on in "):
+            night.go([("a", "sel")])
+    assert not night.calls and night.go([("a", "sel")])["a"][0] == "RED"
+    # the baselines run by themselves first (the skill's step 3) are the run's
+    assert night.module.main([str(tmp_path), night.runs, night.scratch, "--baselines"]) == 0
+    night.calls.clear()
+    assert night.go([("a", "sel")])["a"][0] == "RED" and night.of(None) == [], night.calls
+
+
+def test_no_run_begins_while_the_hold_fails_and_a_wait_says_why_once(night, monkeypatch, tmp_path, capsys):
+    night.sees, waited, why = {"a": T + "t1"}, [], tmp_path / "why"
+    words = ["main is held", "main is held", "the clock"]
+    why.write_text(words.pop(0))
+
+    def sleep(seconds):
+        waited.append(len(night.calls))
+        why.write_text(words.pop(0)) if words else why.unlink()
+    monkeypatch.setattr(night.module.time, "sleep", sleep)
+    assert night.go([("a", "sel")], hold=f"! cat '{why}' 2>/dev/null")["a"][0] == "RED" and waited == [0, 0, 0]
+    said = [ln[6:] for ln in capsys.readouterr().out.splitlines() if ln[2:3] == ":"]
+    assert said == ["waits: main is held", "waits: the clock", "goes on"], said
 
 
 def test_every_stored_row_finds_its_text_once():
