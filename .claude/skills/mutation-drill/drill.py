@@ -28,6 +28,7 @@ import glob
 import itertools
 import json
 import os
+import pathlib
 import re
 import shutil
 import signal
@@ -273,11 +274,10 @@ def drill(frozen, runs, scratch, workers=3, only=None):
         for r in results:
             if r.get("said"):
                 fh.write(f"{r['file']} | {r['name']} | {r['said']}\n")
-    pytest =subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True, text=True)
+    pytest = subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True, text=True)
     record = {"main": sha, "date": date, "python": sys.version.split()[0],
               "pytest": (pytest.stdout or pytest.stderr).strip(), "rows": results}
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(written(record, last))
+    pathlib.Path(out).write_text(written(record, last), encoding="utf-8")     # made whole before the file is opened
     return read(out), last, out
 
 
@@ -302,8 +302,10 @@ def read(path):
     them - planned() on a clone at the record's main gives those. A run made in parts is joined by this pair: each
     part read, their rows written as one record (mishmeret-verifier's #2709)."""
     with open(path, encoding="utf-8") as fh:
-        head, _, body = fh.read().partition(ROWS)
+        head, found, body = fh.read().partition(ROWS)
     record, name = dict(re.findall(r"^- (\w+): (.*)$", head, re.M), rows=[]), None
+    if not found or not {"main", "date"} <= set(record):     # a README, an empty file: said here, not by report()
+        raise ValueError(f"{path} is no record of the drill, or not a whole one: take it out of its folder")
     for ln in body.split("\n"):         # not splitlines(): JSON leaves U+2028 and U+0085 in a row as they are
         if ln.startswith("### "):
             name = ln[4:]

@@ -36,5 +36,9 @@
  ["d36 the last record not read", "    last = read(earlier[-1]) if earlier else None", "    last = None"],
  ["d37 a letter written as an escape (#2709 NOTE 1)", ", ensure_ascii=False)", ")"],
  ["d38 a row cut at U+2028 (#2709 NOTE 1)", "    for ln in body.split(\"\\n\"):", "    for ln in body.splitlines():"],
- ["d39 what it will be compared with not said (#2709 NOTE 2)", "    print(\"to be compared with\", earlier[-1] if earlier else f\"nothing: no record in {runs}\", flush=True)", "    pass"]
+ ["d39 what it will be compared with not said (#2709 NOTE 2)", "    print(\"to be compared with\", earlier[-1] if earlier else f\"nothing: no record in {runs}\", flush=True)", "    pass"],
+ ["d40 a record cut before its rows read as one (#2715 MEDIUM 1)", "    if not found or not {", "    if not {"],
+ ["d41 a record with no date read as one (#2715 MEDIUM 1)", "    if not found or not {\"main\", \"date\"} <= set(record):", "    if not found:"],
+ ["d42 the run's own file taken for the last (#2715 LOW 1)", "sorted(glob.glob(os.path.join(runs, \"*.md\"))) if p != out]", "sorted(glob.glob(os.path.join(runs, \"*.md\")))]"],
+ ["d43 the oldest record read (#2715 LOW 1)", "    last = read(earlier[-1]) if earlier else None", "    last = read(earlier[0]) if earlier else None"]
 ]

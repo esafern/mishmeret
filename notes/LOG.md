@@ -439,8 +439,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M113 (the drill's record as a document; Board #80 A), 2026-12-25, `builder-drill-record`: PLAN-DRILL-RECORD.md, the
+  architect's conditions 9-13; its plan READY ONCE REVISED #2709. Later: 14-18, and 19 (#2712).
+    * TWO RULES THAT DID NOTHING, each found by its row GREEN: the rows read from the last heading (the report's lines
+      are indented, so there is one), and a failure's words taken out of the rows (the writer names what it keeps).
+    * A WHOLE RUN IS MADE IN PARTS (136, the first), which the plan did not know: the verifier's LOW 1.
 - M112 (land.py's word for the tests, `--because-tests`; Board #197 A), 2026-12-25, `builder-land-words`:
-  PLAN-LAND-WORDS.md; its plan READY ONCE REVISED #2698, the architect's #2696 (no third option).
+  PLAN-LAND-WORDS.md; its plan READY ONCE REVISED #2698, the architect's #2696 (no third option). READY TO LAND #2702;
+  LANDED 2c90b30c..a36eced5, 745 passed. Its LOW 1, two decisions with no test, is mended in M113.
     * COUNTED: 104 commits on main under the reviewer's words; 12 also weaken THE SUITE or lose a test function's name,
       and in 8 of those the words speak of something else.
     * THE LANE CHECK IS THE TREE'S AND land.py THE PIN'S (the verifier's LOW 1): between a landing and the pin's move the

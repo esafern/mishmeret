@@ -20,7 +20,9 @@ mishmeret-builder, 2026-12-25. The design is mishmeret-architect's, notes/design
 - WHY JSON ON THE LINE: the standard library then does the escaping, both ways, for a `|`, a quote, a backslash and a
   line end alike. The lines are indented, so Markdown renders nothing in them and none is read as a heading.
 - `read()`, beside it, reads the newest earlier record back for the comparison (10). It is read BEFORE the run: one that
-  cannot be read fails in the first second, not after the night.
+  cannot be read fails in the first second, not after the night. A file with no rows' heading, or no main or date in
+  its head, is no record, and `read()` says so: a README or an empty file in the folder was read as a record of no
+  rows, and the run ended on it at its last step, its own record left empty (mishmeret-verifier's MEDIUM 1, #2715).
 - `read()` takes ONE FILE, and the newest is found apart from it; `written()` takes any record. A whole run is made in
   parts (the first was 136, each a drill() of its own), and the same pair joins them: each part read, their rows
   written as one record. So no second reader of the format is needed (mishmeret-verifier's LOW 1, #2709). The script
@@ -63,7 +65,9 @@ notes/land-words/mutations.json). And its NIT, a space in land.py.
   read and written as one, is the whole record.
 - The drill's run on the placeholder tree: the record read back is what drill() returns, the report is in it, the last
   record is compared, and the lane check passes on it staged, run with `--doc-only` as a program (13).
-- Rows d30-d39 of notes/mutation-drill/mutations.json.
+- An empty file, a README, a record cut before its rows and one with no date are each refused; the last is the newest
+  of two, and never the run's own file (#2715).
+- Rows d30-d43 of notes/mutation-drill/mutations.json.
 
 ## Files
 

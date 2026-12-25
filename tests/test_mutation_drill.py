@@ -93,13 +93,15 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     sha = subprocess.run(["git", "-C", frozen, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     runs = tmp_path / "runs"
     drill = drill_module()
-    put(str(runs), "2026-11-01-0000000.md", drill.written(
-        {"main": "0" * 40, "date": "2026-11-01", "python": "x", "pytest": "x", "rows": [
-            {"file": "notes/a/mutations.json", "name": "a7 k's step", "result": "RED", "line": "t"}]}, None))
+    for day in ("2026-10-01", "2026-11-01"):         # the newest is the last (mishmeret-verifier's #2715, LOW 1)
+        put(str(runs), day + "-0000000.md", drill.written(
+            {"main": "0" * 40, "date": day, "python": "x", "pytest": "x", "rows": [
+                {"file": "notes/a/mutations.json", "name": "a7 k's step", "result": "RED", "line": "t"}]}, None))
     monkeypatch.setattr(drill, "CLONE", ["tests/test_git.py"])
     monkeypatch.setattr(drill, "LIMIT", 10)                          # a11's loop: TIMEOUT, never GREEN (#665 (b))
     record, last, out = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), workers=2)
     assert capsys.readouterr().out == f"to be compared with {runs / '2026-11-01-0000000.md'}\n"      # #2709 NOTE 2
+    assert last["date"] == "2026-11-01", last
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert {n: g[0] for n, g in got.items()} == {
         "a1 f's step": "RED", "a2 g's factor": "RED", "a3 gone": "APART", "a4 apart": "APART", "a5 moved": "RED",
@@ -156,7 +158,8 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     assert drill.main([frozen, str(runs), str(tmp_path / "scratch"), "--only", "notes/c/mutations.json"]) == 1
     # the whole suite red unmutated: no GREEN is checked on it, and that is said
     put(frozen, "tests/test_red.py", "def test_red():\n    assert False\n")
-    record, _, _ = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/a/mutations.json"])
+    record, last, _ = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/a/mutations.json"])
+    assert last["date"] == "2026-11-01", "the run's own file, written again, is not the last"
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert got["a2 g's factor"][0] == "GREEN" and got["WIDE"][0] == "FAULT" and \
         got["WIDE"][1].startswith("fails unmutated, so no GREEN was checked on it"), got
@@ -183,6 +186,12 @@ def test_the_record_is_a_document_that_reads_back_as_it_was(tmp_path):
     record = {"main": "1" * 40, "date": "2026-11-01", "python": "3", "pytest": "pytest 9", "rows": rows}
     put(str(tmp_path), "r.md", drill.written(record, None))
     assert drill.read(tmp_path / "r.md") == record
+    # what is no whole record is refused, before a run that would be compared with it (#2715 MEDIUM 1)
+    whole = drill.written(record, None)
+    for text in ("", "# What this folder holds\n", whole.split(drill.ROWS)[0], whole.replace("- date: ", "")):
+        put(str(tmp_path), "no.md", text)
+        with pytest.raises(ValueError, match="no.md is no record of the drill"):
+            drill.read(tmp_path / "no.md")
     # a letter stays a letter: the lane check looks for names in this public file, and passes over an escape (#2709)
     assert "\"a5 – é\"" in (tmp_path / "r.md").read_text(encoding="utf-8")
     # a run made in parts, each a record of its own, joined by the same pair (#2709 LOW 1)
