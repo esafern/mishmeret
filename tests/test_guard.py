@@ -4241,6 +4241,33 @@ def test_nothing_is_written_into_a_pin_by_any_role_and_the_checkouts_main_tree_i
         shutil.rmtree(os.path.join(REPO, "checkout-feature"), ignore_errors=True)
 
 
+def test_a_role_writes_in_its_temp_folder_beside_the_board(tmp_path):
+    """notes/PLAN-FENCE-HOMES.md, D: a fenced Claude Code role's scratch is `<board_dir>/tmp/<role>`, there since the
+    guard closes the main clone, where its home is, to the file tools. A guard that closed the Board's folder too would
+    leave it no scratch."""
+    import subprocess as sp
+    import fence
+    from conftest import project_config
+    book = tmp_path / "book"
+    sp.run(["git", "init", "-q", str(book)], check=True)
+    cfg = project_config(tmp_path)
+    (book / ".mishmeret").mkdir()
+    (book / ".mishmeret" / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
+
+    def judged(role, tool, path):
+        event = {"tool_name": tool, "agent_type": role, "cwd": str(book),
+                 "tool_input": {"file_path": path, "content": "x", "old_string": "", "new_string": "x"}}
+        return sp.run([sys.executable, os.path.join(PKG, "role_guard.py")], input=json.dumps(event), text=True,
+                      capture_output=True, env=dict(env, CLAUDE_PROJECT_DIR=str(book))).returncode
+    for role in ("ex-builder", "ex-operator"):
+        temp = fence.temp_of(cfg, role)
+        os.makedirs(temp)
+        for tool in ("Write", "Edit"):
+            assert judged(role, tool, f"{temp}/m1.txt") == judged(role, tool, f"{temp}/new/m1.txt") == 0, (role, tool)
+    assert judged("ex-builder", "Write", str(book / "m1.txt")) == 2, "the main clone stays closed"
+
+
 def test_no_role_changes_a_foreign_repository_in_its_main_clone_or_any_worktree(tmp_path):
     """Board #153 B: a repository in `guard.foreign` (a Mishmeret session wrote into Girsa: d87aa497, through land.py)
     is refused to every role, the operator too, in its main clone AND every linked worktree - a file tool's write, a

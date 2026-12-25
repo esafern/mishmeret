@@ -463,6 +463,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       paste the second line one copies it, which puts the key off the clipboard (#2610). Both trials of them had set the
       clipboard by a script. The size of the file showed it, 184 bytes; the start's check refused it. In the documents
       the line now waits for the copy.
+    * NOT YET (#2623), one round. A FENCED ROLE'S STATUS LINE KEPT NOTHING of the plan's usage: board.py wrote it first
+      as `.usage.<pid>.json`, which the fence closes, and statusline.py passes over a write that fails. The fence's test
+      wrote a name of its own making, and my trial of 43 looked at the status line alone, so I told the plan more than
+      I had seen. The test now calls the Board's function. With it: a home that is gone is not asked, and a test holds
+      the temp folder open to the file tools.
     * A TRIAL'S PROJECT INSIDE THE WORKTREE STOPPED THE ROWS: mutate.py copies the tree, and a socket cannot be copied.
     * A ROLE WHOSE HOME CANNOT BE READ was `unknown` and yet would have been started again: --resume and every start ask
       by session id, and that row had none. Found while writing the test, not by it.

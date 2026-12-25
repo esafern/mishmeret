@@ -183,7 +183,8 @@ def running():
 # A ROLE WITH A HOME OF ITS OWN (notes/PLAN-FENCE-HOMES.md, B; mishmeret-architect's conditions 45, 46): `claude agents`
 # lists the sessions of the folder it is given, and writes in it. So a home is never given to it: fence.py makes each
 # role a reader's folder, whose one link leads to the home's `sessions`. What a role writes there speaks for that role
-# alone, and stops no reader of the others: a list that cannot be read is a row of its role's, its status unknown.
+# alone, and stops no reader of the others: a list that cannot be read is a row of its role's, its status unknown. A
+# home that is gone, taken away by the reviewer to begin again, is not asked: its role would never be started again.
 def _folders():
     """[(None, the reviewer's own folder)] and (role, its reader's folder) for each role that has one, as the
     CLAUDE_CONFIG_DIR to ask with; None: as it stands."""
@@ -193,7 +194,8 @@ def _folders():
     except config.ConfigError as e:
         raise Unreadable(f"the roles' homes: the config: {e}") from e
     readers = os.path.join(os.path.dirname(homes or ""), "readers")
-    return [(None, None)] + [(n, os.path.join(readers, n)) for n in names if os.path.isdir(os.path.join(readers, n))]
+    return [(None, None)] + [(n, os.path.join(readers, n)) for n in names
+                             if os.path.isdir(os.path.join(readers, n)) and os.path.isdir(os.path.join(homes, n))]
 
 
 def _claude_rows(*more, timeout=AGENTS_TIMEOUT):      # more: `--all`, for `was_background` and the role guard alone

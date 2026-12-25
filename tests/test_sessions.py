@@ -1327,6 +1327,8 @@ def test_a_home_is_asked_through_its_readers_folder_and_speaks_for_its_own_role(
     assert read() == ["s1", unknown, "s6"]
     (state / "homes" / "ex-builder" / "sessions").symlink_to(state / "homes" / "ex-verifier" / "sessions")
     assert read() == ["s1", unknown, "s6"]
+    (state / "homes" / "ex-builder").rename(tmp_path / "taken-away")       # the reader's folder still there
+    assert read() == ["s1", "s6"], "a home that is gone"
 
 
 def test_a_role_resumes_from_the_folder_that_it_is_started_with(tmp_path, monkeypatch, capsys):

@@ -58,10 +58,14 @@ A. HOW A FENCED CLAUDE ROLE SIGNS IN: the reviewer's to choose, one item on the 
    THE TRIAL WITH IT (43), a placeholder project, by the built start line in the fence: no login asked, Opus 5.6 on
    "Claude subscription", a request with one command answered, and the status line given the plan's seven-day window,
    11%, the Board's own figure. The five-hour one is not in it; nor is it in what our sessions give the Board today.
-   So the rule to finish at 97% (Board #164 A) reads what it reads now, and 44's file is not needed.
+   So 44's file is not needed. The trial saw what the status line shows, not what is kept of it: the fence refused the
+   Board's record of the usage, written first under a name that it does not open, and with it the session's context, so
+   the rule to finish at 97% (Board #164 A) had nothing from a fenced role (the verifier's MEDIUM 1, #2623). Mended:
+   `usage.json.<pid>.tmp`, and the fence's test calls the function itself.
 B. THE RUNNING SESSIONS: no shared folder. For each fenced Claude role the reader has a folder of its own,
    `<state_dir>/readers/<role>/`, with one link in it, `sessions`, to the home's, and asks `claude agents` there (45); a
-   row counts for that home's role alone, or its ROLE-<n> (46). Never asked for a pi role.
+   row counts for that home's role alone, or its ROLE-<n> (46). Never asked for a pi role, nor for a home that is gone:
+   the reviewer may take one away to begin again, and its role would never be started (#2623, LOW 1).
 C. A CLAUDE ROLE IN THE BACKGROUND is refused in words at the start, and nothing more. So the names that a background
    start needs (`jobs`, `daemon*`) are not among the home's open ones.
 D. THE TEMP FOLDER IS `<board_dir>/tmp/<role>`, not the home (the verifier's MEDIUM 2 and LOW 2). In the home it lies in

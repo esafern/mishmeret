@@ -173,7 +173,8 @@ OPEN = {
     "a rebase": "git commit -q --allow-empty -m d && git rebase -q --force-rebase HEAD~1",
     "main's lock taken": "python3 -c \"import fcntl; fcntl.flock(open('{main}/.git/mishmeret-land.lock', 'a+'), 2)\"",
     "its session's file":"echo x > {board}/sessions/x.json",
-    "its usage": "echo x > {board}/usage.json.1.tmp && mv {board}/usage.json.1.tmp {board}/usage.json",
+    "its usage": f"python3 -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
+                 "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\"",
     "its close file": "echo x > {state}/closing/ex-builder/1",
     "its presence": "echo x > {state}/pi-sessions/ex-builder.json",
     "its own session's file": "mkdir -p {home}/sessions/a && echo x > {home}/sessions/a/x",

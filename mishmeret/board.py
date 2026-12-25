@@ -1595,7 +1595,7 @@ def record_usage(rate_limits, session=None):
         return None
     rec = dict(windows, seen_at=int(time.time()), session=session)
     os.makedirs(board_dir(), exist_ok=True)
-    tmp = os.path.join(board_dir(), f".usage.{os.getpid()}.json")
+    tmp = os.path.join(board_dir(), f"usage.json.{os.getpid()}.tmp")      # a name that a role's fence opens (fence.py)
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f)
     os.replace(tmp, os.path.join(board_dir(), "usage.json"))

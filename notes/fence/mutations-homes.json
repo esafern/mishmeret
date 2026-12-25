@@ -1,5 +1,8 @@
 [
- ["r1 the homes not asked", "    return [(None, None)] + [(n, os.path.join(readers, n)) for n in names if os.path.isdir(os.path.join(readers, n))]", "    return [(None, None)]", "mishmeret/role_sessions.py", "home_is_asked"],
+ ["r1 the homes not asked", "    return [(None, None)] + [(n, os.path.join(readers, n)) for n in names\n", "    return [(None, None)] + [(n, os.path.join(readers, n)) for n in ()\n", "mishmeret/role_sessions.py", "home_is_asked"],
+ ["r17 a home that is gone still running", " and os.path.isdir(os.path.join(homes, n))]", "]", "mishmeret/role_sessions.py", "a home that is gone"],
+ ["u7 the usage written under a name that a fence closes", "f\"usage.json.{os.getpid()}.tmp\"", "f\".usage.{os.getpid()}.json\"", "mishmeret/board.py", "its usage"],
+ ["u8 the Board's folder closed to the file tools", "    if main_tree(here):", "    if main_tree(here) or here.startswith(os.path.join(config.expand(_CFG[\"board_dir\"]), \"\")):", "mishmeret/role_guard.py", "temp_folder_beside"],
  ["r2 the home itself given to claude agents", "    readers = os.path.join(os.path.dirname(homes or \"\"), \"readers\")", "    readers = homes or \"\"", "mishmeret/role_sessions.py", "home_is_asked"],
  ["r3 a row for another role counted", "        out += rows if role is None else [x for x in rows if str(x.get(\"name\")) == address(role, str(x.get(\"name\")))]", "        out += rows", "mishmeret/role_sessions.py", "home_is_asked"],
  ["r4 one home not read: none read", "            if role is None:\n                raise Unreadable(said) from e", "            raise Unreadable(said) from e", "mishmeret/role_sessions.py", "home_is_asked"],
