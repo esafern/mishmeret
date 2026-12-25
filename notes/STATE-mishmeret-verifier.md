@@ -20,7 +20,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    Our pin's last move is live, a role started on it (V489). To see: the architect's next start.
-   THE HOMES (builder-fence-homes, 281a3c18): plan and sign-in steps read (V490, V491). NEXT: the build, once. Of #181:
+   THE HOMES (builder-fence-homes): the build NOT YET at 19e73fcf (V494, #2623). NEXT: its round, once (hb/). Of #181:
    #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.

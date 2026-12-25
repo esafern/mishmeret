@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V494.** 2026-12-25 - #2617/#2622, the builder: a home and a fence for each Claude Code role (builder-fence-homes at
+  19e73fcf, the code 450c1f25), NOT YET (typed #2623; copies #2624 the operator, #2625 the architect).
+  fence-homes-build-2026-12-25.md. MEDIUM 1: inside the fence the status line shows the plan's usage and cannot record
+  it, nor the session's context: the file's temporary name is closed, and the script passes over the error. Two LOWs.
+  The mends run (events.py on both). All else held: the case with Claude Code itself, 740 passed, 47 and 7 rows RED,
+  rule 45 on 52,623. A FENCE'S TEST THAT TYPES A FILE'S NAME PROVES THAT NAME: the suite's act for the usage wrote a name
+  nobody uses, and I had passed it (#2323; a row, R31). WHAT IS SHOWN IS NOT WHAT IS KEPT: 43's trial read the screen.
+  RUN EVERY HOOK EVENT, FENCED AND NOT, AND COMPARE THE FOLDERS: a hook says nothing of a write that was refused.
+  My case ran a stub three times before I read the raw screen: a suite's conftest puts its own `claude` first on PATH.
+  FOR THE ROUND: events.py, points.py (1), usage.py. Probes: hb/.
+
 - **V493.** 2026-12-25 - THE STEPS I HAD CLEARED FOR THE REVIEWER (Board #196, answered A) SAVE THE WRONG TEXT: the line
   of step 2 must be copied to be pasted, and that takes the key off the clipboard. Found before a file was made. The
   mend, run in an interactive zsh (paste.py): paste the line, copy the key, then Return. Told the reviewer in my pane
