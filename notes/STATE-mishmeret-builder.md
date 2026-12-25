@@ -34,8 +34,8 @@
 - The memory's test (#194 A; M109), LANDED ..17f683a1.
 - Step 2, the homes (M108), ..056b3abd; a fenced role's trial (M110), LANDED ..7fd0ce7d.
 - The gate in a fence (#198 A; M111), LANDED ..ada39a01.
-- NOW: land.py, a word for each question (#197 A), `builder-land-words`.
-- Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
+- land.py, a word for each question (#197 A; M112), LANDED ..a36eced5.
+- NOW, before 01-15: PLAN-DRILL-RECORD.md, `builder-drill-record`; then its design's 14-18.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
