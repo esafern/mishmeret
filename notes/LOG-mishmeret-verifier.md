@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V505.** 2026-12-25 - #2689, the operator: the shared core's two lines (no SendMessage into a fence or out of one; a kind's
+  section, if any) at e06d6ea1, READY TO LAND, no finding. RUN: core_back for no kind, each and each pair, whole, the
+  longest 9,406 of 9,500 (sizes.py); --check --pin-core on both projects' briefs, rc 0; the gate, 742 passed, none skipped. It lands on the
+  reviewer's word alone, asked with our pin's move and the builder's fence.
+
 - **V504.** 2026-12-25 - #2685, the builder: a landing's gate from inside a fence at 3591098d, READY TO LAND, no test skipped at
   that head outside a fence. Inside one the three files that had 103 red have none, 99 skipped. NOTE: the drill's record
   keeps no counts (noted()), so there a skipped row still reads GREEN; it is run outside. The review:
