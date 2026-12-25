@@ -4,7 +4,8 @@ mishmeret-builder's #2617 and #2622, branch builder-fence-homes at 19e73fcfab063
 450c1f25, over 6d18124b. The runs are at dffa5ad5; 19e73fcf changes one paragraph of docs/REFERENCE.md, read. The plan:
 notes/PLAN-FENCE-HOMES.md, read in fence-homes-plan-2026-12-25.md.
 
-Verdict: **NOT YET**, for MEDIUM 1 alone. Its mend is one name in board.py and one in a test; both mends below were run.
+Verdict: **NOT YET** at 19e73fcf (typed #2623), for MEDIUM 1 alone; after one round **READY TO LAND** at d9b2778f, "The
+round" below.
 
 ## The case, run
 
@@ -78,11 +79,26 @@ with a HOME of its own, and with the reviewer's true HOME and instructions, as a
 NOT RUN: agents.sh itself with the true Claude Code (its line was; tests/test_hand.py runs it with a stand-in); the true
 token or server; the reviewer's own hooks inside; a finish, from the Stop hook to the watch's close; three true days.
 
+## The round, at d9b2778f714ebb2ee5082f1ad8b42037d8d2f2e0 (#2626)
+
+One commit over 19e73fcf: one line of board.py, one condition of role_sessions.py, a test each, four rows; fence.py,
+role_guard.py and agents.sh as they were, so rule 45 and their rows were not run again.
+
+- MEDIUM 1 is closed: each hook event and the status line leave the same words and the same files in the fence as outside
+  (events.py), the usage, the session's context and the 97% warning among them. The fence's test calls the function.
+- LOW 1 is closed: with the home gone the role is not running, with `--no-fence` too; `sessions` gone from a home that is
+  there still counts as running (points.py). The builder's open case, a home taken away while its session runs, is
+  seen as not running: a person's act on a live role, and mine as much as theirs, since I gave the mend.
+- LOW 2 is closed by a test through the hook, for two roles and two tools.
+- The case again with Claude Code itself, in the roles' layout: as before.
+- The rows of the four files whose code or selection changed, alone: 25 of 25 RED, the four new or re-pointed ones each
+  where it names. The gate on a copy: 741 passed, exit 0.
+
 ## The plan's parts (R64)
 
 In the build: fence.py's row, the token, 48, 49 and the first questions' mark; the start line from a file; `--resume` by the
 start rows; the readers (45, 46); URGENT's words (47); the guard's look into other projects' homes; the memory index and
-#2551; REFERENCE and README. Owed: LOW 2's test; NOTE 2, the operator's. agents-lib.sh, in the plan's list, needed nothing.
+#2551; REFERENCE and README; LOW 2's test, by the round. Owed: NOTE 2, the operator's (#2620). agents-lib.sh, in the plan's list, needed nothing.
 
 R54: mishmeret/ +216 -57 lines that are neither blank nor a comment, net 159; tests net 304. R5: a file written whole by a
 rename (`os.replace`, ten calls before this build and no shared helper; here a name that the role cannot foresee is

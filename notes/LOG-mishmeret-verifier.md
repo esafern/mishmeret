@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V496.** 2026-12-25 - #2626, the builder: the homes' one round at d9b2778f, READY TO LAND (typed #2628, copy #2629). The
+  three findings closed; 741 passed, 25 rows RED, the case again. fence-homes-build-2026-12-25.md, "The round". My first
+  run of two probes was on the old head, a checkout having failed in a chain with no `|| exit 1` (R19); seen since the
+  mended fault still showed. OWED at its landing: a row of ESCAPES.md (the fence test's typed name; the stage, my check
+  of M95). TO SEE at the first fenced Claude role's start: agents.sh with the true program and token, the reviewer's own
+  hooks inside, a finish from the Stop hook to the watch's close, the scratch after three days.
+
+- **V495.** 2026-12-25 - #2620, the operator: the homes' settings files closed to every session, two dates in `expiring`
+  (bcfe5d03), READY TO LAND (typed #2627). config-homes-2026-12-25.md; two NOTEs. 684 passed. A PATTERN OF
+  `sensitive_paths` NAMES FILES THAT ARE THERE: a probe with a made-up name passes and proves nothing. Probes: ch/.
+
 - **V494.** 2026-12-25 - #2617/#2622, the builder: a home and a fence for each Claude Code role (builder-fence-homes at
   19e73fcf, the code 450c1f25), NOT YET (typed #2623; copies #2624 the operator, #2625 the architect).
   fence-homes-build-2026-12-25.md. MEDIUM 1: inside the fence the status line shows the plan's usage and cannot record
