@@ -25,12 +25,17 @@ in the one folder that all of them, and the reviewer's own sessions, share.
 
 1. The shared login asked again from two homes (24). If one fails, the reviewer is told before anything is built.
 2. A home made by hand, on a placeholder project: what a first start asks (27), and what a session writes there, by
-   name, which is the list that the fence opens.
+   name, which is the list that the fence opens. Seen already in the reviewer's own home: a folder new to Claude Code
+   asks whether to trust it, with "No, exit" chosen.
 3. Two sessions with a temp folder each: SendMessage both ways, `claude agents`, `claude attach`, a role in the
    background; then the same inside a fence.
    A fenced role's sockets are in its own folder, and no other role's fence opens them (the architect's condition 40):
    a connection there is words put into its session. If SendMessage then fails between two roles, the watch rings an
    URGENT message at its next pass, the receiver at work or not. First: what a line typed into a session at work does.
+   RUN 12-25, 2.1.358, no fence: a session with its own temp folder got a SendMessage from one with another folder and
+   from one with none, and answered both; `claude agents` listed it. A line typed into it at work, once, was answered in
+   the same turn; the shell command then running went on in the background and ended well. NOT RUN: a session with no
+   folder of its own as the receiver, `claude attach`, a role in the background, all of it inside a fence.
 4. Claude Code's memory, which moved from files to the reviewer's account on 12-25. No folder is copied into a home
    (35, in place of PLAN-FENCE.md's "ADDED TO 22"). If the reviewer chooses our own files, the memory is switched off
    (36): `"autoMemoryEnabled": false` took its tools from a `claude -p` session (2.1.358); a session in a pane, and its
