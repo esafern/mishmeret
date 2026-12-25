@@ -173,7 +173,8 @@ opens, was run by it, and is in the build that LANDED, 056b3abd.
     fenced (#2632), the next piece of Claude's fence. It takes options for `claude`, never the program: one that puts
     `--settings <file>` after any command it is given prints the token (run, a placeholder). It refuses a `--settings`
     of the caller's, checks the file as a start does, says nothing of what it holds, and execs. It keeps the token out
-    of a role's words and record; it hides nothing from a trial that sets out to read the file.
+    of a role's words and record; it hides nothing from a trial that sets out to read the file. It asks the guard's own
+    session_refusal about the words it was given (gate-in-a-fence-2026-12-25.md, 1).
 
 THE BUILD, 450c1f25, READ by me where 42 and 45-49 are carried out (fence.py, role_sessions.py), nothing run: I found
 nothing against them, and passed over the line that opens usage.json. The verifier's check is the check.

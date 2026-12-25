@@ -3,6 +3,16 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A52. **[2026-12-25, #2642 (mishmeret-builder): a trial's sign-in in a fence, and the gate from inside one]**
+    * **[14:14]** ANSWERED, notes/design/gate-in-a-fence-2026-12-25.md, conditions 51-58; SENT #2651 (the builder),
+      copies #2652 (mishmeret-verifier) and #2653 (mishmeret-operator), with words for the reviewer on 51, for the
+      builder to ask.
+    * RUN: the whole suite from inside my fence, on a clone of main, 11 minutes: 97 tests make a fence of their own, six
+      start pi on the reviewer's folder, the rest pass. The live guard, fed seven commands. mutate.py on a skipped test.
+    * #2645 and #2649 (mishmeret-verifier) read after I had written: the same count, the same function of the guard's.
+      Taken from it: the verifier is fenced last (58), and my order of 12-22 had no reason beside it.
+    * KEPT: .night/architect-keep/gate-in-a-fence-2026-12-25/, until 51-56 are on main.
+
 A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' plan]**
     * **[11:15]** PLAN-FENCE-HOMES.md at 473663e5: A where the Claude roles' login is kept, B the running sessions, C a
       role in the background. ANSWERED, notes/design/claude-homes-2026-12-25.md, conditions 41-47; SENT #2579

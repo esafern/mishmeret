@@ -199,8 +199,9 @@ Linux it is all there is. What ends now is the growth.
 4. THE FINISH, by the watch or launchd's own file trigger, from the close file and its token as now.
 5. THE TRIAL IS THE TEST: the table's acts and the ways out, each shown done without the fence and refused inside it,
    for each kind of role. The whole gate runs inside the fence.
-6. ONE ROLE AT A TIME: this role first (pi, and it lands only notes), then the verifier, the builder, the operator. Each
-   refusal by the fence in its first days is read: a mistake of the fence, or a thing stopped.
+6. ONE ROLE AT A TIME: this role first (pi, and it lands only notes), then the verifier, the builder, the operator.
+   (Since 2026-12-25: the builder, the operator, the verifier last; gate-in-a-fence-2026-12-25.md, 58.)
+   Each refusal by the fence in its first days is read: a mistake of the fence, or a thing stopped.
 7. The start line drops the API keys a role does not use.
 8. README's Limits and REFERENCE say what the fence holds, that it is macOS's alone, and what the guard alone still
    misses.

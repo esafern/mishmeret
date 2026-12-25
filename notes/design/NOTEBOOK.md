@@ -260,6 +260,11 @@ At start read section 1 alone; the rest by section, on demand.
   the fence refused. A condition names the last reader, and the trial looks there.
 - WHAT A PROGRAM STARTS WITH IS PUBLIC. Its arguments and its environment are read by any program of the same user (`ps
   -E`). A secret comes to it by a file that it opens itself, and the start line names the file (the same note, 42).
+- A PROGRAM THAT KNOWS WHAT IT IS ABOUT TO DO ASKS THE RULE ITSELF. The guard reads a command's words and stops at our
+  own scripts. A script that starts something gives the line it will run to the guard's own function, in place of a new
+  reading in the guard: nothing is parsed, nothing hides, no rule 45 (gate-in-a-fence-2026-12-25.md, 1).
+- WHO CHECKS A THING STANDS OUTSIDE IT. A fence is tried from outside a fence, so its checker is fenced last. An order
+  that I write has its reason beside it: mine had none, and it put the checker first (the same note, 58).
 - BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its
   maker's own page has one that nothing renews (the same note, A).
 
@@ -778,6 +783,10 @@ At start read section 1 alone; the rest by section, on demand.
   roles' login kept, who lists the running sessions, and a role in the background? A: neither way of the plan as
   written; a token for a year, if the reviewer agrees, else the file by the verifier's order. B: no shared folder, but
   no program outside runs on a role's home. C: refused in words. Conditions 41-50; 24 and 25 replaced, 39 changed.
+- notes/design/gate-in-a-fence-2026-12-25.md - mishmeret-builder's #2642: is a printed path enough for a trial's
+  sign-in, and how does a landing's gate pass from inside a fence? No, the verb of 50, which asks the guard itself. The
+  gate, run whole in my fence: 97 tests make a fence of their own; skipped there by the kernel's word, said by land.py,
+  run outside before the pin moves. The order: the builder, the operator, the verifier last. Conditions 51-58.
 
 ## 3. The reviewer's decisions on its advice
 
