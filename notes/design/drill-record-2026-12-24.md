@@ -53,6 +53,15 @@ run's commit gives both, by planned() on that commit.
     drill.py, with its test, and the skill names it. The only whole run was joined by one, from 136 parts, and it is on
     one disk, in a folder that git ignores. It reads and writes the record by drill.py's own two functions (its LOW 1).
     With 14-18; before that the verifier's copy serves, changed to those two before January's run.
+    MET ANOTHER WAY (#2725, the builder's): drill.py keeps each row as it comes and the same command goes on from there,
+    so a whole run is one run and nothing makes parts. With 20-22, from what that script does (read):
+20. WHAT WAS KEPT IS USED ONLY FOR THE SAME QUESTION: the head, the `--only` list and drill.py's own digest, each
+    refused in words when it is another; the record compared with is the one that the run began with; and FROZEN is
+    refused when a tracked file in it is edited.
+21. ONE RUN IN A SCRATCH, held by a lock of the kernel's for its whole life, and the workers' folders have new names at
+    each start. Two runs that share a folder could make a row RED by the other's mutation, and a GREEN would be lost.
+22. A WAIT SAYS WHY, once, when the reason changes.
+    THE MEASURE of 14-18, the builder's: 42 random rows, 735 s as the drill is and 125 with them, all RED both times.
 
 WHAT IT SAVES, reckoned and not run: January's 3,700 rows are about 26 hours of one worker as the drill is, about 8
 with 14, if a short run of a few tests takes 5 s.
