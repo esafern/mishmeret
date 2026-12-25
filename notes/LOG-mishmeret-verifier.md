@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V520.** 2026-12-26 - #2773, the builder: a killed role comes back with its work, step 1 of the tmux servers built, at f31144bd:
+  READY TO LAND (#2774). RUN with real sessions on a tmux server of their own: killed in a turn, resumed by the watch; idle, left; the
+  third kill told and not resumed; no dialog at a long, old session's resume. LOW 1: `--restart`'s file is touched before the
+  last end rows, so a late hook reads as a kill; the mend tried. LOW 2: six decisions with no test, the tests written. NOTE 1:
+  the lock taken twice in one instant. I had reckoned LOW 1 at a third of the restarts; the measure said a few hundredths of a
+  second. TO SEE: the first real kill after our pin moves. The review: tmux-servers-build-2026-12-26.md; verifier-keep/ts/.
+
 - **V519.** 2026-12-25 - #2765, the builder: the tmux-servers plan again, at c8f39a2e, a killed role resumed by whatever starts it
   next: READY ONCE REVISED. MEDIUM 1: the watch undoes a stop made on purpose, the plan's own move among them. MEDIUM 2: a
   role killed in a turn is due for nothing (the architect's 15). LOW 1: a session that had gone on in another. LOW 2: a
