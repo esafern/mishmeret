@@ -439,6 +439,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M111 (a landing's gate from inside a fence; Board #198 A, conditions 51, 52, 55, 56), 2026-12-25,
+  `builder-fence-gate`: PLAN-FENCE-GATE.md; its plan READY ONCE REVISED #2682, the architect's two lines #2680.
+    * INSIDE THE BUILDER'S OWN TRUE FENCE the suite has 644 passed and 99 skipped, none failed; outside, 743 passed.
+    * A FENCE MADE BY HAND FOR A TRIAL MISLED ME: one that closed `~/.pi` whole hid pi, and `ps` did not run in it. The
+      true text is `fence.py ROLE`, and it needs `-D PID=<n>`: without, sandbox-exec ends at 65 and nothing runs.
+    * IN A FENCE THAT CLOSES NOTHING macOS makes a second one: a test of "inside" must close something.
+    * A ROW WHOSE OWN TEST IS SKIPPED read GREEN beside one that passed (the verifier's LOW 1): mutate.py prints
+      pytest's counts.
 - M110 (a fenced role's own trial of Claude Code, signed in; Board #177 A, conditions 39 and 50), 2026-12-25, LANDED
   8853a728..7fd0ce7d: PLAN-FENCE-TRIAL.md; its plan READY ONCE REVISED #2648, READY TO LAND #2673.
     * MY FIRST SHAPE PRINTED THE TOKEN'S PATH, so that the guard read a plain `claude`; `cat "$(...)"` of it would have
