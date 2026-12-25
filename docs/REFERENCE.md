@@ -80,6 +80,7 @@ has the Board or the sessions part.
 | `expiring` | What expires (tokens, logins, certificates), served as a calendar feed |
 | `projects` | The projects this one talks to (Messages between projects, below) |
 | `cpu_watch` | `{"also": ["<project>/<role>", ...]}`: this project runs the machine's one CPU watch, its changes told to its own sessions by the hook and, as notices, to the roles named of projects in `projects` (The CPU watch, below). A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
+| `slots` | How many busy processes the heavy jobs of this machine may run at once (Slots for heavy jobs, below), 1 or more; absent, its cores less 6, at least 1. A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `fence` | `{"hand": ["<role>", ...], "roles": ["<role>", ...]}`: the roles whose Board writes and landings go to the hand (The hand, below), and those of them that run inside a fence (The fence, below; absent, none). A config gains it in the pin move to a commit that reads it, never before |
 | `favicon` | The Board tab's icon: a PNG, by its path from the project's root; Mishmeret's own when absent. Read at the server's start, and linked as `/favicon.png?v=<its hash>` so a changed icon shows once the server restarts |
 | `claude_projects` | The old name of `transcripts`, Claude Code's folder alone; read until both projects' configs move |
@@ -676,6 +677,33 @@ breaks the pair; at the fifth in a row the operator is told once, by a message t
 the job. Its costs: a reading takes about 3 seconds of `top`; the processes' names and folders go to the local
 Boards.
 
+## Slots for heavy jobs
+
+notes/PLAN-JOB-SLOTS.md (the reviewer's #68 A). A look at the CPU sees the moment a job starts, so two jobs that both
+see an idle machine start together. `slots.py` counts the busy processes of the heavy jobs instead, over every project
+on the machine:
+
+    python3 <root>/.claude/slots.py run [--take K] [--wait SECONDS] -- <command>
+    python3 <root>/.claude/slots.py who
+
+`run` takes K slots (1), all or none, runs the command with no shell between, and exits with its status, as `check.py`
+does. K is the number of processes that the command keeps busy at once. With no K free it waits up to SECONDS (0), its
+holders named once, and then exits 75 and runs nothing; a K over the count is refused, exit 2. `who` names each holder:
+its role, the program (never the command's words, which may hold a secret), its process and `run`'s, and since when.
+
+The count is the config's `slots`, else the machine's cores less 6, at least 1; where another project in `projects`
+gives another, `run` says so. A landing's gate takes no slot, since it holds main and every role would wait longer for
+it. Its cost is what the default leaves free: a gate runs two suites side by side, and two projects may land at once, so
+four cores for the gates and two for the sessions and the Board.
+
+A slot is a file in `~/.mishmeret/slots`, by the account's home whatever `HOME` says, locked by the kernel. The command
+has the lock too: with `run` killed outright, the slot is held until the command ends, and `who` says that `run` is
+gone. What a command leaves behind holds nothing. A role in a fence may write in the slot files alone and not in their
+folder; `fence.py --start` makes them, so a config's higher `slots` reaches a fenced role at its next start.
+
+It keeps apart only what goes through it: the guard refuses no heavy job outside it, `--take` is believed, and a project
+on an older pin takes none. A large take can wait behind a stream of small ones. Windows has no such lock.
+
 ## The hand
 
 notes/PLAN-FENCE.md, piece 1 (the reviewer's Board #154 A). `hand.py` is one process outside every session that writes
@@ -729,7 +757,7 @@ whatever its spelling. A Mac's alone. What a role run by Claude Code needs besid
 
 `fence.py ROLE` prints a role's fence, made from the config. Writing is closed but for: its `worktrees`, scratch
 (`/private/tmp`, `/private/var/folders`), git's objects, its own worktree's record and its own branches (`branches`, the
-beginnings of their names; absent, the role's name), main's landing lock, its own sessions' rows and usage files, its
+beginnings of their names; absent, the role's name), main's landing lock, the heavy jobs' slot files, its own sessions' rows and usage files, its
 presence, its close files (`<state_dir>/closing/<role>/`) and, in its home, pi's own files. The Board's record, main,
 the settings, the config and another role's tree are in no list: the hand writes the first two for it. Closed in its
 own tree: `.claude/settings.local.json` and the files that tell git where the tree's settings are. Closed in scratch:

@@ -439,6 +439,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
+  12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749.
+    * COUNTED: LOW RESOURCE MODE went on 114 times from 12-21 to 12-25 (39 by me on our Board, the rest the verifier's).
+    * MY PLAN OPENED A FOLDER TO A FENCED ROLE, and the verifier wrote through a link in it to a file outside the fence.
+      What a fence opens is a file by its name and its data alone.
+    * A LOCK STANDS FOR THE WORK ONLY IF THE WORK HAS IT: `run` killed, its slot was free with the job still going.
+    * A TEST WITH AN ENVIRONMENT OF ITS OWN escapes what conftest sets: the hand's made ~/.mishmeret on this Mac (empty,
+      removed). An `ls` of the true folder after the suite showed it.
 - M115 (the faster drill's mends; Board #80 A), 2026-12-25, `builder-drill-mends`: PLAN-DRILL-FASTER.md, "The mends";
   all that M114 left for the next touch but the fence and the scratch's folder (#2733, NOTE 2). READY TO LAND #2740,
   no finding; LANDED dde6a4e2..86f55f23, 758 passed; told #2743, #2744.

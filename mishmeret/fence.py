@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import config  # noqa: E402
+import slots  # noqa: E402
 
 BOX = "/usr/bin/sandbox-exec"
 TMP = ("/private/tmp", "/private/var/folders")          # scratch, each session's own by its name
@@ -191,6 +192,7 @@ def start(cfg, role):
     from land import LOCK
     with open(os.path.join(config.main_clone(config.root()), ".git", LOCK), "a", encoding="utf-8"):
         pass                               # made here, since no fence lets a role make it
+    slots.make(cfg)                        # the same
     os.makedirs(os.path.join(state, "closing", role), exist_ok=True)
     for folder in ("fences", "pi-sessions"):        # its presence goes in the second, which it cannot make inside
         os.makedirs(os.path.join(state, folder), exist_ok=True)
@@ -302,6 +304,9 @@ def profile(cfg, role):
              "(allow file-write*", *("  " + a for a in allow), ")", "(deny file-write*", *("  " + d for d in deny), ")",
              # land.py's lock on the main tree: taken, never removed (one put in its place would exclude nobody)
              f"(allow file-write-data (literal {q(f'{git}/{LOCK}')}))",
+             # the heavy jobs' slots, their words alone: in an open folder a role could take away one that is held, or put
+             # a link in its place, through which a job outside would write (notes/PLAN-JOB-SLOTS.md, 9)
+             *(f"(allow file-write-data (literal {q(real(p))}))" for p in slots.paths(cfg)),
              # a program outside is reached by none of these; a name is still looked up, a child still stopped
              "(deny signal)", "(allow signal (target same-sandbox))",
              # it asks whether a process lives, and sends nothing: refused, Claude Code takes each session for ended

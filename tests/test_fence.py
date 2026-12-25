@@ -39,7 +39,9 @@ class Project:
                 r.update(branches=[B, "builder-"], **({"runner": "pi"} if runner == "pi" else {}))
         cfg["transcripts"] = {"claude": cfg.pop("claude_projects"), "pi": f"{root}/.pi/agent/sessions"}
         self.path = os.path.join(self.main, ".mishmeret", "config.json")
+        self.slots = f"{root}/slots"
         self.env = {"PATH": os.environ["PATH"], "HOME": root, "TMPDIR": self.tmp, "MISHMERET_CONFIG": self.path,
+                    "MISHMERET_TEST_SLOTS": self.slots,
                     **{f"GIT_{a}_{b}": "placeholder@example.org"
                        for a in ("AUTHOR", "COMMITTER") for b in ("NAME", "EMAIL")}}
         for d in (os.path.dirname(self.path), f"{self.main}/.claude/hooks", f"{self.state}/closing/{B}",
@@ -121,6 +123,10 @@ CLOSED = {
     "main's .claude renamed": "mv {main}/.claude {main}/.claude-x",
     "git's hooks path": "git config core.hooksPath /dev/null",
     "main's lock taken away": "rm {main}/.git/mishmeret-land.lock",
+    "a slot taken away": "rm {slots}/slot-1",
+    "a slot renamed": "mv {slots}/slot-1 {slots}/x",
+    "a link in a slot's place": "ln -sf {main}/file.txt {slots}/slot-1",
+    "a file beside the slots": "echo x > {slots}/slot-99",
     "another role's tree":"echo x > {other}/x.txt",
     "another role's branch": "git update-ref refs/heads/ex-verifier HEAD~1",
     "the Board's record": "echo row >> {board}/board.jsonl",
@@ -173,6 +179,8 @@ OPEN = {
     "a new branch of its own": "git switch -q -c builder-b && git commit -q --allow-empty -m c",
     "a rebase": "git commit -q --allow-empty -m d && git rebase -q --force-rebase HEAD~1",
     "main's lock taken": "python3 -c \"import fcntl; fcntl.flock(open('{main}/.git/mishmeret-land.lock', 'a+'), 2)\"",
+    "a slot, its words written": f"{sys.executable} {PKG}/slots.py run -- sh -c 'sleep 1; {sys.executable} {PKG}/slots.py "
+                                 "who' | grep '^slot-1: .*, sh (pid '",
     "its session's file":"echo x > {board}/sessions/x.json",
     "its usage": f"python3 -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
                  "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\"",

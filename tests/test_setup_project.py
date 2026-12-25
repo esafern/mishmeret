@@ -20,7 +20,7 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py",
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "slots.py", "pi_start.py",
                      "agents.sh", "agents-morning.sh", "start_reading_report.py", "board_hook.py"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         (t / "mishmeret" / "briefs").mkdir()                     # a placeholder shared core (step 2 ships the real one)
@@ -84,7 +84,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert written(root) == [".claude/agents/ex-builder.md", ".claude/agents/ex-operator.md", ".claude/agents/ex-pi.md",
                              ".claude/check.py", ".claude/hooks/board_hook.py",
                              ".claude/hooks/ref_hook.py", ".claude/hooks/role_guard.py", ".claude/link_skills.py",
-                             ".claude/mishmeret_shim.py", ".claude/settings.json", ".gitignore",
+                             ".claude/mishmeret_shim.py", ".claude/settings.json", ".claude/slots.py", ".gitignore",
                              ".mishmeret/config.json"], \
         written(root)
     # the brief core's parts (notes/PLAN-BRIEF-CORE.md items 2, 4): the config's start_reads, the shim and the --brief
@@ -195,7 +195,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
-    assert out.returncode == 0 and out.stdout.count("as it is") == 12 and "wrote" not in out.stdout, out.stdout
+    assert out.returncode == 0 and out.stdout.count("as it is") == 13 and "wrote" not in out.stdout, out.stdout
     (root / ".claude" / "mishmeret_shim.py").write_text("# the project's own\n")
     out = setup(tmp_path, *args, "--write")
     assert "KEPT       .claude/mishmeret_shim.py - the project's own, not replaced: it differs from " \
@@ -220,8 +220,8 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     pin = tmp_path / "mm" / ".pins" / head
     assert lines[0] == f"git -C {tmp_path / 'mm'} worktree add --detach {pin} {head}", lines
     assert lines[1] == (f"git -C {root} add .mishmeret/config.json .claude/mishmeret_shim.py .claude/hooks/role_guard.py "
-                        ".claude/link_skills.py .claude/check.py .gitignore .claude/hooks/ref_hook.py .claude/agents/ex-operator.md "
-                        ".claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json "
+                        ".claude/link_skills.py .claude/check.py .claude/slots.py .gitignore .claude/hooks/ref_hook.py "
+                        ".claude/agents/ex-operator.md .claude/agents/ex-builder.md .claude/agents/ex-pi.md .claude/settings.json "
                         ".claude/hooks/board_hook.py"), lines   # the add alone (the guard alone: no template)
     assert lines[2] == f"git -C {root} commit -m \"Mishmeret's role guard, pinned at {head[:9]}\"", lines
     assert lines[3:5] == [f"git -C {root} worktree add {tmp_path / 'book-builder'} -b ex-builder",
@@ -273,7 +273,8 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     # A PIN WITH NO LINKER (mishmeret-verifier's LOW 2): HEAD~1 has no link_skills.py - no shim, no link step, said
     assert "has no mishmeret/link_skills.py: no start line links the shipped skills" in out.stdout, out.stdout
     assert "link_skills" not in out.stdout.split("has no mishmeret/link_skills.py", 1)[1], out.stdout
-    assert ".claude/check.py" not in out.stdout, out.stdout          # nor the wrapper's shim, at a pin without it
+    # nor the wrapper's shim and the slots', at a pin without them
+    assert ".claude/check.py" not in out.stdout and ".claude/slots.py" not in out.stdout, out.stdout
     assert f"cd {other} && claude --agent ex-operator --name ex-operator" in out.stdout, out.stdout
     # guard.handover only at a pin whose config.py knows it (V94 NOTE 1): an older one refuses the config
     import importlib.util

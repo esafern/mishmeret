@@ -4712,8 +4712,8 @@ def test_a_command_after_a_runners_dashes_is_judged_as_it_is_bare():
         assert line and line.group(1).count("check.py") == 1 and line.group(0).endswith(inner), why
     # a second runner is read from RUNNERS alone, by every rule and the check rules (the review's LOW 1)
     piped = lambda g, c: g.piped_check_refusal(c, "/work/elsewhere", read=lambda p: None)
-    two = _guard_with_runners("check.py", "slots.py")
-    for g, refused in ((rg, False), (two, True)):
+    one = _guard_with_runners("check.py")
+    for g, refused in ((one, False), (rg, True)):
         assert bool(piped(g, "python3 slots.py run --take 3 -- pytest -q | tail -3")) is refused
         assert bool(g.refusal("ex-builder", "python3 slots.py run --take 3 -- git push origin main", "/work/book-builder",
                               main_tree=main, read=lambda p: None, project_tree=ours, guarded=ours)) is refused
@@ -4724,7 +4724,7 @@ def _guard_with_runners(*names):
     """The guard with RUNNERS holding `names`: every reader of a runner is built from the list."""
     import types
     path = os.path.join(PKG, "role_guard.py")
-    src, old = open(path, encoding="utf-8").read(), 'RUNNERS = ("check.py",)'
+    src, old = open(path, encoding="utf-8").read(), 'RUNNERS = ("check.py", "slots.py")'
     assert src.count(old) == 1
     rg = types.ModuleType("role_guard_runners")
     rg.__file__ = path

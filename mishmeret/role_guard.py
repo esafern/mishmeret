@@ -127,7 +127,7 @@ NAMES = ("git", "tmux", "wezterm", "claude", "pi", "pkill", "killall", "taskkill
 # notes/PLAN-CHECK-WRAPPER-HOLE.md): a shipped script that runs `-- COMMAND` is a wrapper - the words after its `--`
 # are a command every rule reads, through PREFIX (RUNNER, below). One list: a test fails on a shipped usage line taking
 # `-- COMMAND` whose script it lacks. Its names are given back by the mask, so a quoted script is read too
-RUNNERS = ("check.py",)
+RUNNERS = ("check.py", "slots.py")
 RUN_NAMES = frozenset(NAMES + RUNNERS)      # read at run time: a later NAMES (the file tools' kinds) is another name's
 # for the patterns that read the original text
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:""" + "|".join(SHELLS) + r""")["']?"""

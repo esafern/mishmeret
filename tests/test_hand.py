@@ -33,7 +33,8 @@ class Hand:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh)
-        self.env = {"PATH": os.environ["PATH"], "HOME": root, "MISHMERET_CONFIG": self.path}
+        self.env = {"PATH": os.environ["PATH"], "HOME": root, "MISHMERET_CONFIG": self.path,
+                    "MISHMERET_TEST_SLOTS": f"{root}/slots"}
         self.record = os.path.join(root, "board", "board.jsonl")
         self.proc = None
 

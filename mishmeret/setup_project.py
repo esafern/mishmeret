@@ -212,7 +212,8 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     out = {".mishmeret/config.json": json.dumps(cfg, indent=2) + "\n", SHIM: shim,
            ".claude/hooks/role_guard.py": HOOK_SHIM.format(module="role_guard"),
            ".claude/link_skills.py": COMMAND_SHIM.format(module="link_skills"),
-           ".claude/check.py": COMMAND_SHIM.format(module="check")}
+           ".claude/check.py": COMMAND_SHIM.format(module="check"),
+           ".claude/slots.py": COMMAND_SHIM.format(module="slots")}
     path = os.path.join(root, ".gitignore")
     ignore = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     # the night run's state folder too (the verifier's LOW 2 on notes/PLAN-NORM-FIX.md: agents.sh writes its logs and
@@ -408,9 +409,11 @@ def main(argv):
         del made[".claude/link_skills.py"]
         print(f"the pin {cfg['mishmeret_commit'][:9]} has no mishmeret/link_skills.py: no start line links the shipped "
               "skills - move the project's pin to a commit that has it (its operator's step), then run this again")
-    # the check wrapper's shim (notes/PLAN-CHECK-WRAPPER.md), which the guard's refusal names: only where the pin has it
-    if not has(cfg["mishmeret_commit"], "mishmeret/check.py"):
-        del made[".claude/check.py"]
+    # the check wrapper's shim (notes/PLAN-CHECK-WRAPPER.md), which the guard's refusal names, and the one of the heavy
+    # jobs' slots: only where the pin has them
+    for script in ("check.py", "slots.py"):
+        if not has(cfg["mishmeret_commit"], f"mishmeret/{script}"):
+            del made[f".claude/{script}"]
     if a.sessions:
         made.update(root_scripts(root, a.project, cfg, made, has))
     made.update(brief_parts(root, a.project, cfg, made, has))

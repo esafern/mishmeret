@@ -11,7 +11,7 @@ rule. Nothing ran them again: a test changed later can stop seeing its rule, and
 row GREEN now is that finding.
 
 **The steps:**
-1. THE CPU, before anything: the operator's rule (`top`'s idle, never the load) - a whole run is hours at 3 workers.
+1. THE CPU, before anything: the operator's rule (`top`'s idle, never the load) - a whole run is hours at 2 workers.
 2. A FROZEN COPY of main's head that no one edits: `git clone -s ~/work/mishmeret <scratch>/frozen`. `<scratch>` is a
    folder that a reboot leaves, outside every repository: `~/Library/Caches/mishmeret-drill/<date>`. What a stopped run
    goes on from is in it, and a copy inside a worktree would be, to git, that worktree. Nothing clears it, and a run
@@ -20,11 +20,14 @@ row GREEN now is that finding.
    <scratch>/frozen <runs> <scratch>/drill --baselines`. Every selection, the whole suite and the clone's tests must
    pass unmutated; a red one is fixed (or its tests named) before the run. The run in the same scratch has them, and
    makes none that passed again.
-4. THE RUN: the same without `--baselines` (`--workers N` sized to the free cores). Its output to a file, its status
-   read. It may be stopped at any time, and the same command goes on where it was, by what it kept in the scratch
+4. THE RUN: the same without `--baselines`, through the machine's slots: `python3 .claude/slots.py run --take 2 --wait
+   600 -- <the line of step 3> --workers 2`, the baselines too. It holds two of the four for its whole length, so one
+   that `--hold` would keep waiting for hours is stopped instead (below): it goes on from where it was. Its output to a
+   file, its status read. It may be stopped at any time, and the same command goes on where it was, by what it kept in the scratch
    (`kept.jsonl`, gone once the record is written). `--hold '<command>'` makes it wait by itself: no pytest run begins
    while the command fails, and what the command prints is said. THE CLEAN STOP: make that command fail, wait until
-   `pgrep -P <the drill's pid>` lists nothing but the command's own runs, then stop the drill. One killed in the middle
+   `pgrep -P <the drill's pid>` lists nothing but the command's own runs, then stop the drill by that pid, which
+   `slots.py who` names: stopping `slots.py` leaves the drill running. One killed in the middle
    of a row leaves that row's pytest, which a mutation can make loop for ever.
    `<runs>` is `notes/reviews/mutation-drill/` in the verifier's worktree: the run writes its record there,
    `<date>-<main's short sha>.md`, every row in it, and compares it with the newest earlier one there. Commit the

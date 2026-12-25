@@ -1377,5 +1377,17 @@
    ".claude/lane_check.py": ["tests/test_own_project.py", "-k", "needs_the_reviewers_words"]
   },
   "how": "recorded: notes/PLAN-LAND-WORDS.md (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/job-slots/mutations.json",
+  "default": "mishmeret/slots.py",
+  "selection": {
+   "mishmeret/slots.py": ["tests/test_slots.py"],
+   "mishmeret/fence.py": ["tests/test_fence.py", "-k", "slot or own_work"],
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "runner"],
+   "mishmeret/config.py": ["tests/test_config.py", "tests/test_slots.py"],
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py"]
+  },
+  "how": "recorded: notes/PLAN-JOB-SLOTS.md (-- its selection -q -x)"
  }
 ]

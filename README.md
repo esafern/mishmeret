@@ -194,6 +194,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   a percentile of its own idle waits. Nothing keeps an idle role up: the guard refuses a keep-alive.
 - **The CPU watch** (`cpu_watch.py`, launchd every minute): LOW RESOURCE MODE on at two readings under 15% idle and
   off at two over 30%, each change said once to each session at its next prompt or tool call, with no message or ring.
+- **Slots for heavy jobs** (`slots.py`): how many busy processes the machine's heavy jobs may run at once, across every
+  project on it. A whole suite runs as `python3 .claude/slots.py run --wait 600 -- <the suite>`: it waits for a place,
+  or says who holds them.
 - **Resume after a crash** (`agents.sh --resume`): each role's last session, with its context (a Claude Code role; a
   pi role starts fresh).
 

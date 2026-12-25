@@ -56,7 +56,7 @@ def sample():
                       "source": {"date": "2030-01-02"}}],
         "projects": {"Other": {"config": "~/work/other/.mishmeret/config.json", "accept": ["other-operator"]}},
         "favicon": ".mishmeret/icon.png", "cpu_watch": {"also": ["Other/other-operator"]},
-        "fence": {"hand": ["ex-builder"]}}
+        "slots": 3, "fence": {"hand": ["ex-builder"]}}
 
 
 @pytest.fixture
@@ -102,6 +102,7 @@ def test_the_sample_loads_and_its_root_is_the_config_files_project(write, tmp_pa
                                           "and the sessions draw each role"),
     (lambda c: c.update(board_port="x"), "board_port must be int"),
     (lambda c: c.update(board_port=True), "board_port must be int"),
+    (lambda c: c.update(slots=0), "slots must be 1 or more, not 0"),
     (lambda c: c.update(operator="nobody"), "operator 'nobody' is not one of the roles"),
     (lambda c: c.update(page_order=["builder"]), "page_order must name each role with a corner once"),
     (lambda c: c["roles"][2].update(colour="#777777"), 'roles[2].colour must be "" (the role is not drawn)'),

@@ -78,6 +78,8 @@ FIELDS = {
                                 # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
     "cpu_watch": dict,          # cpu_watch (OPTIONAL; notes/PLAN-CPU-WATCH.md): this project runs the machine's one CPU
                                 # watch - {"also": ["<project>/<role>", ...], other projects' roles its notices reach}
+    "slots": int,               # slots (OPTIONAL; notes/PLAN-JOB-SLOTS.md): how many busy processes the heavy jobs of
+                                # this machine may run at once; absent, its cores less 6
     "fence": dict,              # hand (OPTIONAL; notes/PLAN-FENCE.md): {"hand": [the roles whose sessions write the
                                 # Board through hand.py, each by a door of its own], "roles": [those of them that run
                                 # inside a fence (fence.py); absent, none]}
@@ -116,7 +118,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes", "guard.push_check",
-            "guard.retired_remotes", "guard.checks", "terminal", "background", "nickname", "cpu_watch", "fence",
+            "guard.retired_remotes", "guard.checks", "terminal", "background", "nickname", "cpu_watch", "slots", "fence",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -357,6 +359,8 @@ def load(p=None):
             for a in also["also"])):
         raise ConfigError(f"{p}: cpu_watch is {{\"also\": [\"<project>/<role>\", ...]}}, each project one of "
                           "`projects`")
+    if cfg.get("slots", 1) < 1:
+        raise ConfigError(f"{p}: slots must be 1 or more, not {cfg['slots']}")
     fence, names = cfg.get("fence", {"hand": []}), {r["name"] for r in cfg["roles"]}      # notes/PLAN-FENCE.md
     if not (isinstance(fence, dict) and set(fence) - {"roles"} == {"hand"} and isinstance(fence["hand"], list)
             and all(isinstance(r, str) and r in names for r in fence["hand"])):
@@ -542,9 +546,9 @@ def other_project(name):
     {"board_dir": its folder, "accept": the roles of THIS project it accepts, "roles": its roles' names, "rings": its
     watch's rings.txt or None (notes/PLAN-CROSS-SEND.md: a relative state_dir under its root, the folder holding its
     `.mishmeret/` or `.claude/`, as its own board.ringing() reads it under its main clone), "fenced": those of its
-    roles that no SendMessage reaches, "homes": the folder of its roles' homes, or None}. ITS CONFIG IS
-    READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this process's MISHMERET_<FIELD>
-    over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
+    roles that no SendMessage reaches, "homes": the folder of its roles' homes, or None, "slots": its `slots`, or None
+    (slots.py)}. ITS CONFIG IS READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this
+    process's MISHMERET_<FIELD> over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
     key its pin does not know, so a project on an older pin could not read a newer one's. Raises ConfigError."""
     mine = load()
     entry = mine.get("projects", {}).get(name)
@@ -564,7 +568,7 @@ def other_project(name):
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
     return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings,
-            "fenced": fenced, "homes": state and os.path.join(state, "homes")}
+            "fenced": fenced, "homes": state and os.path.join(state, "homes"), "slots": raw.get("slots")}
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.

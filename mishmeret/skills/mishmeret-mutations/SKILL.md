@@ -15,7 +15,9 @@ roles had written 462 such scripts by hand.
    test's name, or words of its failure where one test holds many checks.
 2. THE RUN: `<the project's Python> -I .claude/skills/mishmeret-mutations/mutate.py TREE FILE ROWS SCRATCH --
    <the rule's tests> -q -x`. That Python needs pytest. Each row copies TREE whole, so name the tests that see the rule,
-   not the suite. SCRATCH is a folder of this run's own, since each row clears SCRATCH/mutant.
+   not the suite. SCRATCH is a folder of this run's own, since each row clears SCRATCH/mutant. Rows split over K runs
+   at once go through the machine's slots, `python3 .claude/slots.py run --take K --wait 600 -- <what starts them>`,
+   in the background: a wait and the rows outlast a tool call.
 3. READ EACH LINE. Every one must be RED. A GREEN: the tests do not see the rule, or the rule does nothing
    (**THE MUTATION THAT DID NOT FAIL**), or the rule's own test was skipped, as the counts on the line show. An
    ELSEWHERE, or a RED whose test is not the rule's: it proves nothing of this rule (**THE MUTATION RED FOR ANOTHER
