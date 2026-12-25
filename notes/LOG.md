@@ -439,8 +439,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
-- M111 (a landing's gate from inside a fence; Board #198 A, conditions 51, 52, 55, 56), 2026-12-25,
-  `builder-fence-gate`: PLAN-FENCE-GATE.md; its plan READY ONCE REVISED #2682, the architect's two lines #2680.
+- M111 (a landing's gate from inside a fence; Board #198 A, conditions 51, 52, 55, 56), 2026-12-25, LANDED
+  2ceebf6c..ada39a01: PLAN-FENCE-GATE.md; its plan READY ONCE REVISED #2682, the architect's two lines #2680, READY TO
+  LAND #2686.
     * INSIDE THE BUILDER'S OWN TRUE FENCE the suite has 644 passed and 99 skipped, none failed; outside, 743 passed.
     * A FENCE MADE BY HAND FOR A TRIAL MISLED ME: one that closed `~/.pi` whole hid pi, and `ps` did not run in it. The
       true text is `fence.py ROLE`, and it needs `-D PID=<n>`: without, sandbox-exec ends at 65 and nothing runs.
