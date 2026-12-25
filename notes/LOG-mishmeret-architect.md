@@ -13,6 +13,9 @@ A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answe
     * **[08:24]** #2549 (mishmeret-builder, a copy): the reviewer renewed Claude Code's sign-in, which now ends
       2027-01-24 00:58 here: about 30 days, by this one. It bears on 39, whose row reads the date at each ask; nothing
       of 39 changes. The core's six rules are on main, 6e180c00.
+    * **[08:49]** #2558 (mishmeret-builder, a copy): its half landed, 17f683a1. READ: its two rules against their notes,
+      38's test. 35 is whole on main, so .night/architect-keep/memory-notes-2026-12-25 is deleted. 40's expectation
+      corrected from the builder's trial 3 (PLAN-FENCE-HOMES.md; read, not run by me).
 
 A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
     * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but

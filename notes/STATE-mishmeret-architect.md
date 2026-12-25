@@ -4,8 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Claude Code's memory (A50): Board #194 A, our own files, the memory off; account-memory-2026-12-25.md, 35, 36, 38. To
-  land: the operator's setting (its core lines are in, 6e180c00), the builder's two lines and 38's test.
+- Claude Code's memory (A50): Board #194 A, our own files, the memory off; account-memory-2026-12-25.md. 35 and 38 are
+  on main (6e180c00, 17f683a1). To land: 36's line, the operator's (operator-memory-off).
 - NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
@@ -17,7 +17,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   runner-homes-2026-12-23.md (22-28, 33, 34; its shared login is inferred, tried after Board #177).
   PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
   back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names; memory-notes until 35 is done.
+- KEPT in .night/architect-keep/, each until what A47's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
