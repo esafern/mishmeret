@@ -25,6 +25,8 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
     * **[11:44]** #2594 (mishmeret-verifier) crossed with #2590: it cleared the token's steps with the old second line.
       SENT #2595 (the builder), copy #2596 (mishmeret-verifier): the new line is still to be run by it; 49 replaced by
       the session's own pid, its idea; 48 with its ctime, and GIT_CEILING_DIRECTORIES (run on a placeholder).
+    * **[11:46]** #2598 (mishmeret-verifier, a copy): it ran the new line and `--settings` too, and clears the token's
+      steps for the reviewer once the operator's config line is on main. Its LOW, an empty token, is in 42 already.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
