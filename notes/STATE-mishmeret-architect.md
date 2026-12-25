@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - Claude Code's memory (A50): Board #194 A, our own files, the memory off; account-memory-2026-12-25.md. 35, 36 and 38
-  are on main (6e180c00, 17f683a1, 2e3336c6). Left, the operator's: Board #195 (our pin), the first look (#2564).
-- NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
+  are on main (6e180c00, 17f683a1, 2e3336c6), and our pin has the core's six (#2571). Left: the operator's first look
+  at a Claude Code role started anew (#2564).
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.

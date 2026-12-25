@@ -18,6 +18,8 @@ A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answe
       corrected from the builder's trial 3 (PLAN-FENCE-HOMES.md; read, not run by me).
     * **[09:23]** #2564 (mishmeret-operator, a copy): 36's line landed, 2e3336c6, read on main. 35, 36 and 38 are in.
       Left, both the operator's: our pin's move (Board #195, the reviewer's) and the first look at a role started anew.
+    * **[09:57]** #2571 (mishmeret-operator): our pin moved, ee08deba (Board #195). The core read again, as asked, the
+      six in it; my state's own line on a Board item's link taken out, a second copy now. Left: the first look.
 
 A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory moved to the reviewer's account]**
     * **[01:47]** The guard refuses the six new tools as unknown. The operator had asked Board #193 (its A: all but
