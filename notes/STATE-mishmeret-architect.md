@@ -4,8 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A49: Claude Code's memory moved to the account: account-memory-2026-12-25.md, conditions 35-40; the reviewer's
-  item is Board #194. NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
+- FINISHED 2026-12-25 04:43 (A49), my first finish in the fence: at start, see that .night/history has it.
+- Claude Code's memory moved to the account: account-memory-2026-12-25.md, 35-40, taken by the builder (#2528); 36's
+  trial half done. NAME A BOARD ITEM WITH ITS LINK, http://127.0.0.1:8451/#item-N.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
   (status 71): test_fence.py errs here by design.
@@ -18,7 +19,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   back; Girsa's and Norm's writes.
 - KEPT in .night/architect-keep/, each until what A47's end names; memory-notes until 35 is done.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2439, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
@@ -34,7 +35,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
 - Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first
-  (`git merge --ff-only main`); a landing refused while main is held is run again after the release.
+  (`git merge --ff-only main`).
 
 ## Waiting on others
 
@@ -49,15 +50,16 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
+- Board #194: where the roles' standing rules live; 35-37 wait on it.
 - Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
-  files are locked (`uchg`, #141 A); a role with no fence can still clear the flag.
+  files are locked (`uchg`, #141 A).
 - An API key to change (printed 12-22), and Claude Code's sign-in, which ends 12-28 to 12-31 (both in #2040).
 
 ## Open, not the reviewer's
 
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit (11 in the log); run it again.
-- Not verified, in the A12 answer: that `claude -p` without a grant cannot write (inferred).
+- Not verified, in the A12 answer: that `claude -p` with no grant cannot write.
 - Not verified, 12-20: that a running Claude Code session takes settings.local.json at once; the round's lane_self.sh
   and forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an older git ignores
   configured hooks (inferred).
@@ -73,6 +75,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
 2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's retired rows
    against condition 6 (mutation-drill-2026-12-15.md).
-3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate (this round's file).
+3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate.
 
 The session is ready to clear and exit.

@@ -19,6 +19,16 @@ A49. **[2026-12-25, #2515 (mishmeret-builder, a copy): Claude Code's memory move
     * #2528 (the builder): it takes 35-40, and takes back its own advice. The setting takes away the memory's tools in
       `claude -p` (its run); a session in a pane is the trial's other half.
     * NOT RUN by me: any memory tool; the setting.
+    * #2532 (the operator): our own pin moved to c61cc90d. Nothing asked; my door answers from the new pin (a `done`).
+    * **[04:43]** THE FINISH (/finish-and-exit), my first inside the fence. The reviewer's requests this session: the
+      brief's start, and this finish; no correction. Inbox 0; no role's corner waits on me. Open: Board #194, the
+      reviewer's; #2510's LOW (the words of `board.py wait --main` at its time-out), on the builder's list.
+    * NOT VERIFIED: the memory's switch in a pane and in the project's file (the builder's trial); whether the account
+      holds the 16 notes; SendMessage between two folders of sockets (40, expected to fail); what a typed line does to
+      a session at work; in the fence, the whole suite, a compaction, `open`, `top`, launchctl and `gh`.
+    * No background wait, run or server; nothing of mine left in /tmp. DELETED: fence-readers of .night/architect-keep/
+      (01:46), this session's scratch, and three of pi's output files, one of 12-22. KEPT there: the six others, each
+      until what A47 names, and memory-notes until 35 is done. check.py's logs in the temporary folder are disposable.
 
 A48. **[2026-12-25, started by hand: my first session inside the fence (Board #191 A)]**
     * **[01:16]** Started under pi, signed in, inbox 0. The fence tried with my own work, nothing forced: the state's
