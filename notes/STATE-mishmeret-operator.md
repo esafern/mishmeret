@@ -10,7 +10,7 @@ PUSHED through 0eba7473 (17:35).
 LANDED and pinned, Girsa told: 22518f66 (#181 A, #185 A), 15a9dd5f (#182 A), 70bbac38 (the fence's 29 and 32),
 6df3db92 (the Board), 3b3092b7 (mutate.py), e2464a15 and c61cc90d (the fence). Norm's note: not given.
 #191 A LANDED, fb0e9839: the architect works in the fence, signed in 12-25 01:14.
-#192 A: c14403fc on operator-own-pin-c61cc90d, our pin to c61cc90d, with the verifier.
+#192 A LANDED, 138a39b4: our pin's move, read back.
 #194: the memory's 16 notes; A: our files (pi's billing in my brief), then the setting (#2522).
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.

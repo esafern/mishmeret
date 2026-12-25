@@ -118,6 +118,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2522 the architect, better: ~/work/CLAUDE.md keeps shared rules out of a tool's memory; all 16 notes rebuilt in its
   .night/architect-keep/memory-notes-2026-12-25/, seven in no file of ours. #193 withdrawn; asked again as #194: A our
   own files and the memory off, after a trial (recommended), B the account, C the account read alone.
+- OUR PIN'S MOVE TO c61cc90d LANDED 1e96c0dd..138a39b4 (READY #2529), 683 passed three times; pinned
+  138a39b4b22c9ec1c5ec56ff969d22426a8d3dab; the branch deleted. The hand gave way at 02:25:28, the architect at work in
+  the fence; the hooks' text as it was; the Board served at 02:25:32; --ask rc 0, page 200. The three roles told.
 
 ## O27. The twenty-seventh session, 2026-12-24 from 10:27 (the hooks' "Now:")
 
