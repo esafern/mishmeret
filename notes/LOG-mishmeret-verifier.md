@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V507.** 2026-12-25 - #2701, the builder: land.py's word for the tests at 8b668645, READY TO LAND, no test skipped at that head
+  outside a fence. Run from end to end by my own probe, red on five broken rules. LOW 1, for the next touch: two decisions
+  with no test (the commit's lane check given the word; the hand's verdict asked without it), the mend tried. NIT: a
+  space. The review: land-words-build-2026-12-25.md. TO SEE: the first `--because-tests`, once our pin moves.
+
 - **V506.** 2026-12-25 - #2694, the builder: PLAN-LAND-WORDS.md at 86c1f106, a word of its own for a weakened suite (#197 A), READY
   ONCE REVISED. LOW 1: from its landing until our pin moves, the pin's land.py has no way to pass the word; the mend, run,
   is a variable always set, and `--because` taken where it is absent. NOTES: asked on either word; the first project needs both
