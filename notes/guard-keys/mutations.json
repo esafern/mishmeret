@@ -42,5 +42,5 @@
  ["w1-a-redirect-is-a-word", "ARGS = r\"((?:[ \\t]+(?:\" + REDIRECT.pattern + r\"[ \\t]*)?\" + WORD + r\")*)\"", "ARGS = r\"((?:[ \\t]+\" + WORD + r\")*)\"", "mishmeret/role_guard.py"],
  ["w2-redirects-dropped", "        s[r.start():r.end()] = \" \" * (r.end() - r.start())", "        pass", "mishmeret/role_guard.py"],
  ["w3-stages-before-xargs", "XARGS_AFTER = re.compile(r\"(?:[ \\t]*\\|(?!\\|)[^|;&\\n]*)*?", "XARGS_AFTER = re.compile(r\"", "mishmeret/role_guard.py"],
- ["w4-the-memory's-tools-placed", "                    \"PushNotification\"})", "                    \"PushNotification\", \"mcp__memory__memory_write\"})", "mishmeret/role_guard.py", "test_no_role_writes_or_deletes_in_claude_codes_memory"]
+ ["w4-the-memory's-tools-placed", "                    \"PushNotification\"})", "                    \"PushNotification\", \"mcp__memory__memory_read\"})", "mishmeret/role_guard.py", "test_no_role_is_given_claude_codes_memory"]
 ]

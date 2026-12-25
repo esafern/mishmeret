@@ -3722,17 +3722,17 @@ def test_every_tool_reaches_the_guard_and_one_it_does_not_know_is_refused(tmp_pa
     assert rc == 2 and "ex-operator's alone" in why, why
 
 
-def test_no_role_writes_or_deletes_in_claude_codes_memory(monkeypatch):
-    """The architect's condition 38 (notes/design/account-memory-2026-12-25.md; the reviewer's Board #194 A): the
-    roles' rules live in our own files. Neither the shipped list nor this project's own `guard.tools` places one of the
-    four tools that change the account's memory, so the guard refuses each as unknown."""
+def test_no_role_is_given_claude_codes_memory(monkeypatch):
+    """The architect's condition 38 (notes/design/account-memory-2026-12-25.md; #2541; the reviewer's Board #194 A):
+    the roles' rules live in our own files. Neither the shipped list nor this project's own `guard.tools` places one of
+    the six tools of the account's memory, by name or by a glob, so the guard refuses each as unknown."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("role_guard_memory", os.path.join(PKG, "role_guard.py"))
     rg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rg)
     with open(os.path.join(os.path.dirname(PKG), ".claude", "mishmeret.json"), encoding="utf-8") as fh:
         monkeypatch.setattr(rg, "TOOLS", json.load(fh)["guard"].get("tools", {}))
-    for verb in ("write", "append", "str_replace", "delete"):
+    for verb in ("list", "read", "write", "append", "str_replace", "delete"):
         why = rg.tool_refusal(f"mcp__memory__memory_{verb}", "ex-builder")
         assert why and "[tool-unknown]" in why, (verb, why)
 

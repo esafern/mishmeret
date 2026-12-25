@@ -59,9 +59,9 @@ in the one folder that all of them, and the reviewer's own sessions, share.
 
 ## First, on its own: the memory (Board #194 A)
 
-Small, and landed before the rest. The setting's line is the operator's. Here: a test holds that no role is given a
-tool that changes the account's memory, by the shipped list or by our own `guard.tools` (38), and two rules that stood
-in that memory alone go into the builder's brief (35). The core's are the operator's to write.
+Small, and landed before the rest. The setting's line is the operator's. Here: a test holds that no role is given one of
+the six tools of the account's memory, by the shipped list or by our own `guard.tools` (38, all six since #2541), and
+two rules that stood in that memory alone go into the builder's brief (35). The core's are the operator's to write.
 Its files: tests/test_guard.py, notes/guard-keys/mutations.json (w4), notes/BRIEF-mishmeret-builder.md.
 
 ## Files
