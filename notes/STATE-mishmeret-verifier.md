@@ -19,8 +19,8 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
-   Our pin's move to c61cc90d (V484, #192 A): landed as checked, a8913598, read live. Owed: the architect's first
-   landing after it. The second step takes #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
+   Our pin's move to c61cc90d (V484): landed, a8913598, the architect's landing and finish after it seen live. To
+   see: its next start. The second step takes #2495's NOTE. Of #181: #2427's NOTE 1, #2430's.
 MEMORY TOOLS (mcp__memory__*): refused by the guard; none called before the answer to Board #194.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). The drill's result as a .md once
    drill.py writes one (#2395); the .json kept till then. THE AUDIT (V461): with the reviewer, by number.

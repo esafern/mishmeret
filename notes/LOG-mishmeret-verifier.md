@@ -16,7 +16,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   c61cc90d since 02:25, hand.err empty; the architect's session, in its sandbox since before the move, was rung at
   02:43:12 and its `done` went through the new hand at 02:43:22. The page's week took 13.7 s once, then 1.5 s and
   0.02 s; both pins' first call took 4.0 s and 4.1 s side by side, so it is not the pin's; its cause not looked for.
-  Owed: the architect's first landing after the move, seen live.
+  The architect's first landing after the move, #2535: 891a3ea5, at the first try, 04:45:03; then the first finish in
+  the fence, closed at 04:48, nothing left behind. Not seen yet: a start in the fence from c61cc90d, a compaction in it.
 
 - **V483.** 2026-12-25 - #2503, four small repairs for the fence, at 6a64d66f (for our pin's move, Board #192 A): READY
   TO LAND (typed #2504, the operator's copy after it), no finding. fence-readers-2026-12-24.md, its third part. It takes
