@@ -3704,6 +3704,14 @@ def test_the_shared_core_and_the_brief_come_back_by_their_own_entries_with_no_bo
                                                                      "an operator's rule\n")
                                                              + "Your verifier section: none at this pin "
                                                                "(mishmeret/briefs/verifier.md).\n")
+    # the last part fills the cap to its last character, or passes it by one (#2551: a line's room was kept for naming it)
+    rest = srr.BRIEF_CAPS["claude"] - len(srr.core_back("ex-ui-steward", None, str(core))
+                                          + whole("Your operator section", "operator.md", "an operator's rule\n")
+                                          + whole("Your verifier section", "verifier.md", ""))
+    for size, fits in ((rest, True), (rest + 1, False)):
+        (core / "verifier.md").write_text("v" * size, encoding="utf-8")
+        back = srr.core_back("ex-operator", None, str(core))
+        assert back.endswith("v" * size) == fits and len(back) <= srr.BRIEF_CAPS["claude"], back[-200:]
     (core / "verifier.md").write_text("a verifier's rule\n", encoding="utf-8")
     (core / "core.md").write_text(_brief(200), encoding="utf-8")       # 13,200: over Claude Code's cap
     cut = srr.core_back("ex-operator", None, str(core))

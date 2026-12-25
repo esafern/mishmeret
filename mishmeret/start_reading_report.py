@@ -12,7 +12,7 @@ at every start on ONE line:
     START READS: START_HERE.md, LESSONS.md, WRITING.md, design-study/STATE-girsa-<role>.md
 
 paths from the repository's root; a `*` names the newest file it matches (a builder's handover). Added to each role:
-what Claude Code loads into every session by itself (the two CLAUDE.md files and the memory index). A log is never on
+what Claude Code loads into every session by itself (the two CLAUDE.md files). A log is never on
 the line - a status file is read on demand, by item id, never at start (the plan's step 1). A brief without the line
 has not moved yet and is reported so.
 
@@ -42,9 +42,8 @@ KEPT = "<!-- the part handed back after a compaction ends here -->"     # a line
 
 def auto_loaded(repo, home=os.path.expanduser("~")):
     """[(name, path)] - what Claude Code puts into every session in this repository before its first message."""
-    memory = os.path.join(config.transcripts(config.main_clone(repo)), "memory", "MEMORY.md")
-    return [("CLAUDE.md", os.path.join(repo, "CLAUDE.md")), ("~/.claude/CLAUDE.md", os.path.join(home, ".claude",
-            "CLAUDE.md")), ("the memory index", memory)]
+    return [("CLAUDE.md", os.path.join(repo, "CLAUDE.md")),
+            ("~/.claude/CLAUDE.md", os.path.join(home, ".claude", "CLAUDE.md"))]
 
 
 def resolve(repo, name):
@@ -122,10 +121,10 @@ def core_back(role, runner=None, core_dir=None):
     cap = BRIEF_CAPS["pi" if str(runner or "").startswith("pi ") else "claude"]
     out = ""
     for i, (what, name) in enumerate(parts):
-        named = sum(len(NAMED.format(what=w, name=n)) for w, n in parts[i:])   # room to name this one and each after
+        named = sum(len(NAMED.format(what=w, name=n)) for w, n in parts[i + 1:])     # room to name each after this one
         room = None if cap is None else cap - len(out) - named - len(absent)
         lines, rel = _lines(os.path.join(core_dir, name)), f".claude/briefs/{name}"
-        how, n = _fit(rel, lines, room, what) if room is None or room > 0 else ("first", 0)
+        how, n = _fit(rel, lines, room, what)
         out += (_heading(rel, lines, None if how == "whole" else n, what) + "".join(lines[:n]) if n
                 else NAMED.format(what=what, name=name))
     return out + absent
