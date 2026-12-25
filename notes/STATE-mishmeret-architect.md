@@ -4,21 +4,20 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A51: THE CLAUDE ROLES' HOMES, claude-homes-2026-12-25.md, 41-49: LANDED, 056b3abd, our pin not moved to it.
-- A52: gate-in-a-fence-2026-12-25.md: the verb of 50 and 51, 52, 55, 56 LANDED (7fd0ce7d, 1a46949f). NEXT, each on the
-  reviewer's word, asked by the operator: our pin's move (54), then the builder into its fence, the operator, the
-  verifier last (58). SEEN FIRST THERE: a landing from inside, a finish, the true token by the verb.
+- FINISHED 2026-12-26 (A57): at start, see that .night/history has it.
+- THE CLAUDE ROLES' FENCE IS BUILT: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). NEXT,
+  Board #199, the operator's, open: our pin's move and the builder into its fence; then the operator, the verifier
+  last (58). SEEN FIRST THERE: a landing from inside, a finish, the true token by `--trial`, a killed session's end row.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
-  there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
-  (status 71): test_fence.py errs here by design.
+  there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. A fence is not tried
+  inside one: its tests skip here.
 - A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
-  runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced by A51).
-  PLAN-FENCE.md read at ae61300, not its revision f27e07a. Not now (#2157): five builds read
-  back; Girsa's and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A47's end names.
+  runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced). Not now (#2157): five builds read back; Girsa's
+  and Norm's writes.
+- KEPT in .night/architect-keep/, each until what A57's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471, #2752 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
@@ -41,19 +40,20 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me.
-  Job slots LANDED. NOW a killed role's restart, then the tmux servers
-  (tmux-servers-2026-12-14.md, 9 withdrawn, 15-18; #2766). After them:
-  the secrets piece, #100 A, #126 A's second half (#168 A).
+- mishmeret-builder: NOW a tmux server per project (tmux-servers-2026-12-14.md, 1-8, 13); a killed role's restart,
+  15-18, LANDED (1800f169). After them: the secrets piece, #100 A, #126 A's second half (#168 A). Landed and not read
+  by me: the hand (389fa5a), the fence for pi roles (b938e8a3), the restart.
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED (b1fef74f, 001951d0, 02e6311e). Its first whole run so is
-  mishmeret-verifier's, by 2027-01-15. Its stale rows (2f4759b) not read by me.
+- The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED. Its first whole run so is mishmeret-verifier's, by
+  2027-01-15. Its stale rows (2f4759b) not read by me.
 
 ## The reviewer's
 
 - Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
   files are locked (`uchg`, #141 A).
+- Boards #199 and #200 (the push), the operator's. Told in my pane 12-25, no answer: a landing without the verifier's
+  word keeps `--because` (A53).
 - An API key to change (printed 12-22; #2040). Claude Code's sign-in is renewed, to 2027-01-24 (#2549).
 
 ## Open, not the reviewer's
@@ -64,7 +64,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Not verified, 12-20: that a running Claude Code session takes settings.local.json at once; the round's lane_self.sh
   and forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an older git ignores
   configured hooks (inferred).
-- Not verified, 12-24: step 7's release link and its token in `gh`; a true claude in the fence, its own socket folder.
+- Not verified, 12-24: step 7's release link and its token in `gh`. 12-25: that a year's token can be taken back.
 - Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
   fresh-clone lockout's builds took my conditions.

@@ -3,6 +3,25 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A57. **[2026-12-26, the finish of the session begun 2026-12-25 07:55]**
+    * **[01:22]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
+      start; "a" on Board #196, typed in my pane (12:18); this finish. No correction of theirs. Inbox 0; my 30 messages
+      are all marked done; no role's corner waits on me.
+    * ANSWERED: A50 to A56. All of it is on main but the tmux servers, which the builder is building. The restart, step
+      1 of A56, LANDED at 1800f169, not read by me.
+    * PUT TO THE REVIEWER IN MY PANE, NOT ANSWERED (16:54): whether a landing without the verifier's word should have an
+      option of its own beside `--because` (A53). The builder told them too. Nothing waits on it.
+    * MISSES of mine, a row each on the Board: a `sed -i`; the token in the environment (42); the reviewer's steps in
+      the wrong order (#2611); 43 on what is shown and not what is kept (#2625); 50 called met without asking from
+      which folder a trial is begun (#2664).
+    * NOT VERIFIED: that a year's token can be taken back at claude.ai/settings/claude-code; the true token by
+      `--trial`; a landing, a finish and a killed session's end row from inside a Claude role's fence; a whole run of
+      the drill as it is now; how many saturations the slots keep apart.
+    * No background wait, run or server. DELETED: the drafts of this session's messages, misses and commits (.night/),
+      each on the Board or in git, and what A51 to A55 say. KEPT: the five folders of .night/architect-keep/, four until
+      the first Claude role is in its fence and push-key-gh until step 7. check.py's logs in the temporary folder are
+      disposable.
+
 A56. **[2026-12-25, #2764 (mishmeret-builder): a killed role resumed by what starts it next; a tmux server each]**
     * **[23:12]** PLAN-TMUX-SERVERS.md at c8f39a2e. ANSWERED #2766, copy #2767 (mishmeret-verifier): yes to its three;
       my condition 9 of 12-14 withdrawn; 15-18 new, as "Since" in tmux-servers-2026-12-14.md.
