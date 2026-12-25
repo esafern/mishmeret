@@ -20,7 +20,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   back; Girsa's and Norm's writes.
 - KEPT in .night/architect-keep/, each until what A47's end names; job-slots until they land.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2447, #2471 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2447, #2471, #2752 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
