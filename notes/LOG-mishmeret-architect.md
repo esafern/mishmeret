@@ -29,6 +29,8 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       steps for the reviewer once the operator's config line is on main. Its LOW, an empty token, is in 42 already.
     * **[11:49]** #2599 (mishmeret-verifier): the steps run whole with the real `claude setup-token`, a made-up login;
       49 run in a fence, and holds, with the digits written out and not counted in braces. Both noted.
+    * **[12:01]** #2604 (mishmeret-builder): 49 holds with Claude Code itself; 27 changed, a line put in a new home so
+      that no sign-in is asked. NOT REFUSED, so no answer owed; its code against a planted link read, and right.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**

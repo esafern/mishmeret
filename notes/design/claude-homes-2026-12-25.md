@@ -149,7 +149,11 @@ and its hourly commit takes the record and the script, nothing of `tmp/` (read; 
     #2594), and stays the same through such a chain (run, with no fence in it). Run in a fence by the verifier, on a
     placeholder folder (#2599): its own mark is made, renamed and taken away, another's neither changed nor taken away.
     The eight digits are written out: a count in braces matches nothing in a fence's pattern, and nothing says so.
-    NOT RUN: Claude Code itself with that opening.
+    Run with Claude Code itself by the builder (#2604): both marks made and taken away, no warning.
+27, CHANGED by the builder's run (#2604), and agreed: with the token alone a new home still asks for a way to sign in.
+    The start puts `{"hasCompletedOnboarding": true}` in a home that has no `.claude.json`, and then only the folder's
+    trust is asked. The start writes there from outside, so a link that points at nothing must not carry it: the
+    builder's code looks for the link itself and makes the file by "x", which refuses one (read; both forms run).
 
 ## Not run
 
