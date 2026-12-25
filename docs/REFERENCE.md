@@ -758,10 +758,10 @@ reviewer makes it, in a terminal window that is no role's pane, and closes the w
 
 The first line opens the browser and prints a token, good for a year. The second, for zsh, is pasted next and waits: copy
 the token only then, since copying the line would put it off the clipboard. It shows nothing. Name the file in
-`guard.sensitive_paths`, so that no session reads it, and with it `<state_dir>/homes/*/.claude.json*` and
-`<state_dir>/homes/*/backups/*`, which can name the reviewer's account. Any program of the reviewer's own can still read
-them. A role is not started while the token's file is missing, a link, open to other users, or holds anything but a
-token.
+`guard.sensitive_paths`, so that no session reads it, and with it `<state_dir>/homes/*/.claude.json*`,
+`<state_dir>/homes/*/backups/*` and `<state_dir>/homes/*/backups/.*` (a `*` matches no name that begins with a dot, as
+the copies' names do), which can name the reviewer's account. Any program of the reviewer's own can still read them. A
+role is not started while the token's file is missing, a link, open to other users, or holds anything but a token.
   ITS FIRST START ASKS, in its pane, whether to trust the folder, and the reviewer answers ("No, exit" is the choice
 that stands first); a later one may ask about the browser. The answers stay in its home. Where a start asks how to sign
 in, do not: leave it, and tell the builder.
