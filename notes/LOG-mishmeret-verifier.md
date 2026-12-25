@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V498.** 2026-12-25 - #2638, the architect: what a trial needs of the token's verb. A home of its own in the scratch, by
+  the caller's CLAUDE_CONFIG_DIR, which the verb must let through; run inside a placeholder role's fence (nested.py,
+  ptyin.py). NOT THE VERB'S: INSIDE A FENCE THE GATE IS RED WHATEVER THE BRANCH, 103 of 741 (gate_inside.py: test_fence.py
+  95, test_hand.py 1, test_pi_role.py 7, the last not looked into), since macOS refuses a fence within one (M5). The
+  design (protect-the-thing-2026-12-22.md, 6) fences this role next; I recommend last, and an answer for the gate before
+  the builder. Sent to the architect, the builder and the operator. WAITS ON the architect, then the reviewer.
+
 - **V497.** 2026-12-25 - #2631, #2634, copies: the homes on main, our pin held at 6e180c00 till #197 is answered and the
   token's verb for a trial session is built (the operator's order: the first Claude role in the fence is this one).
   MY VERDICT DID NOT SAY THAT 33 TEST NAMES WERE GONE, which STATE puts to every build; the landing passed them on a word
