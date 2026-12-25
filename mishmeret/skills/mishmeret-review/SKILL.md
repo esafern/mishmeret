@@ -80,7 +80,9 @@ other rule holds in any project.
 ## Copies, probes and runs
 
 - (R17) The copies a run uses are made before it starts, in their own command; a probe gets a copy of its own, never
-  one a mutation runner is rewriting (**DO NOT MUTATE A TREE YOU ARE EDITING**).
+  one a mutation runner is rewriting (**DO NOT MUTATE A TREE YOU ARE EDITING**). A whole suite on a copy goes through
+  the machine's slots, `python3 .claude/slots.py run --wait 600 -- <the suite>` (`--take K` for one in K parts), in the
+  background: a wait and a suite outlast a tool call.
 - (R18) A rebase runs alone, as a command of its own.
 - (R19) A command in a copy starts `cd <copy> || exit 1`; several steps go in a script file with `|| exit 1`; a check's
   status is taken in the statement right after it (`rc=$?`), never a pipe's.
