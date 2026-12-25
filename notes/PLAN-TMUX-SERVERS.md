@@ -37,32 +37,53 @@ So step 1 is the restart (1-4), step 2 the servers (5), each built, checked and 
 1. THE RULE, in agents.sh's start_role, the one place that every start goes through: a Claude Code role whose last
    session was killed is resumed, with its context, whether the watch, `agents.sh`, `agents.sh ROLE` or the page's Start
    starts it. `--resume` stays for the rest: every role with an earlier session.
-   - "Killed" is board.py's `ended(role)`, the reader the corner has, giving the end's reason too: "left" with the
-     reason "other". Its session is the one resumed, and only while role_sessions.py finds that same id as the role's
-     latest: a transcript that is gone, or a newer session, and the role starts fresh as now.
+   - ONE READER, board.py's `killed(role)`, on the rows that `ended` reads: the last row of the role's OWN session is
+     an end with last words, no closing sentence and the reason "other". Its own: a second session's rows, which carry
+     another name, are passed over (the verifier's LOW 2: on 12-14 two of the fifteen were hidden by one).
+   - Its session is the one resumed, and only while role_sessions.py finds that same id as the role's latest, and its
+     transcript holds no `continued-in` record (LOW 1: the operator's of 12-09 had gone on elsewhere five minutes before
+     its end, and the copy left behind would have come back). Otherwise fresh, as now.
    - NOT an exit typed by hand (`prompt_input_exit`, `quit`), nor a `/clear`: someone chose it. Eighteen such ends had
      last words and no closing sentence, fourteen exits and four clears.
    - NOT "gone", a start with no end. For a project that runs several sessions under one name it is mostly noise: 75
      on the first project's Board, all but two of the builder's or the verifier's name, none on Mishmeret's. A Mac that
      stops leaves this kind; `--resume` is for it.
-   - NOT after `--restart`, which kills in order to start anew: agents.sh leaves a mark for each role that it ends so,
-     read and removed by that role's next start.
-   - ONCE: a session resumed by this rule and killed again within ten minutes is started fresh, so one that is killed
-     by its own work does not come back for ever.
-2. WHAT WOKE IT goes on the resume line too, and the resumed session's first words name it: today they say only that
+   - NOT after `--restart`, which starts every role of the project anew, one killed before it too (LOW 4). Once its kill
+     is done and the roles have left the list, it touches one file, `<state_dir>/restarted`: no end older than that
+     file is a kill.
+   - AT MOST TWICE IN A DAY (16; my ten minutes would let a session that dies of its own work each quarter of an hour
+     come back for ever): with a third kill of the role in 24 hours, counted by the same reader, nothing is resumed
+     and item 2 does not hold. A new message starts it, fresh, and the reviewer is alerted. No role on the record was
+     killed twice in a day.
+2. KILLED IN A TURN, A ROLE IS DUE BY ITSELF (15; the verifier's MEDIUM 2): due() gives it the reason "killed in a
+   turn", by `killed` and role_usage.turn_ended. Its new work was read already, so nothing else would start it. Two of the
+   fifteen were such, both on 12-24. One whose turn had ended waits for its next message. due() walks the roles on call
+   alone: any other (the first project's demo operator) waits for a hand.
+3. WHAT WOKE IT goes on the resume line too, and the resumed session's first words name it: today they say only that
    the session stopped without finishing.
-3. A ROLE ON CALL at agents.sh's own start (new session or running one, a pane or the background): left to its work, as
+4. A ROLE ON CALL at agents.sh's own start (new session or running one, a pane or the background): left to its work, as
    now, unless it was killed; then it is started, and so resumed (#424; condition 10, in both branches). `--resume`
    adds "gone" (condition 11: asked only of a role that is not live).
-4. ONE LAYOUT, WHOEVER MAKES THE SESSION (#426). The loop that makes and tags every pane, with the label and the
-   layout, becomes a function; pane_for_role calls it when the session is missing, in place of its bare one.
-   THIS CHANGES CONDITION 9, by which the watch would make nothing and the reviewer be alerted. Its two reasons were the
-   watch's fresh start, which item 1 ends, and two makers that drift, which one function ends. What is left of it is its
-   cost: a role with work waits until the reviewer comes. Asked below, Q2.
-5. ONE ACTOR AT THE START (condition 14): agents.sh holds a lock folder with its process id, read by run_going, from
-   before the session is made until its last role is typed; the watch's pass stands down and says so. The watch holds it
-   too while it lays out the session.
-6. A pi role is started fresh, as now: the reviewer's #30, until a resume of pi's is on the record.
+5. ONE LAYOUT, WHOEVER MAKES THE SESSION (#426). The loop that makes and tags every pane, with the label and the
+   layout, becomes a function; pane_for_role calls it when the session is missing, in place of its bare one. Condition
+   9, by which the watch would make nothing, is withdrawn by the architect (#2766).
+   THE REVIEWER IS TOLD, once each time (17): the roles' session was gone, and which roles were resumed, started, left.
+6. ONE ACTOR AT THE START (condition 14): agents.sh holds a lock folder with its process id, read by run_going, from
+   before `--restart`'s kill, or else before the session is made, until its last role is typed; the watch's pass stands
+   down and says so. It is removed by a line before the attach, not by an EXIT trap: `exec tmux attach-session` keeps
+   the process id for hours and runs none. The watch holds it too while it lays out the session.
+7. HOW TO STOP EVERYTHING (18; the verifier's MEDIUM 1). Until now a `kill-server` stopped the roles until someone began
+   again; from here the watch undoes it within a minute. docs/REFERENCE.md and the sessions skill say it: `bash
+   agents-morning.sh --remove-watch` first, then the session's end; `--install-watch` when the roles are to go on.
+8. A pi role is started fresh, as now: the reviewer's #30, until a resume of pi's is on the record.
+
+THE COST. Thirteen of the fifteen had ended their turn, so most resumes read a long session again for what only it knew;
+it never had its finish, so its state is not written. By the verifier's count of resumes on the record, twelve, the
+first turn is not the dearer one: by the median 253 thousand input-token equivalents against a fresh start's 331 on
+Mishmeret's Board, 450 against 669 on the first project's.
+
+TO MEASURE AT THE BUILD, before the rule is relied on: the reason that `claude stop` leaves. If it is "other", an end
+that someone chose reads as a kill, and agents.sh's own stop of a background role is one.
 
 ## Step 2: a tmux server per project
 
@@ -80,41 +101,47 @@ So step 1 is the restart (1-4), step 2 the servers (5), each built, checked and 
    alone; a session named outright is exempt in the bare form alone.
    Its cost, rule 45 on both records, goes here at the build.
 5. TERM_DROP and CLEAN stay (condition 3). The sessions skill's words: `tmux -L <socket> attach -t <session>`.
-6. THE MOVE is each project's operator's, on the reviewer's word: every role's state saved; the project's session ended
-   on the default server, never the server; the pin and the key in one commit; `bash agents.sh`, which by step 1 brings
-   back what was killed; then one SendMessage to a role of another project whose pane id is not on this server, read
-   as arrived (condition 13).
+6. THE MOVE is each project's operator's, on the reviewer's word: every role's state saved; `bash agents-morning.sh
+   --remove-watch`, or the watch lays the session out again on the default server between two steps (the verifier's
+   MEDIUM 1); the project's session ended on the default server, never the server; the pin and the key in one commit;
+   `bash agents.sh`, which by step 1 brings back what was killed; `--install-watch`; then one SendMessage to a role of
+   another project whose pane id is not on this server, read as arrived (condition 13).
 
-## Asked of mishmeret-architect
+## Asked and answered
 
-- Q1. Item 1.1's rule: resumed by default when killed from outside, and by nothing else. Is `ended` with its reason the
-  right reader, and is "once in ten minutes" enough of a stop? My answer: yes to both.
-- Q2. Item 1.4: the watch lays the whole session out by agents.sh's own function, in place of condition 9's "starts
-  nothing and alerts". My answer: lay it out. A killed role then goes on within a minute, with nobody at the Mac.
-- Q3. Step 1 lands before step 2, since two events of two call for it and one of two for the servers. My answer: yes.
+- mishmeret-architect (#2764, answered #2766): yes to the rule, to the watch's laying the session out, and to step 1
+  first; condition 9 withdrawn, conditions 15 to 18 added, each taken above.
+- mishmeret-verifier (#2765, answered #2768): READY ONCE REVISED; two MEDIUMs and three LOWs, each taken above.
 
 ## Not in this plan
 
 - Why the tmux server went with iTerm2 on 12-24: not known, and no trial of it on the live windows.
+- A Mac that stops without warning: every role is "gone", and the watch starts those with work fresh, as today. No case.
+  Its reader, if one comes: a start with no end, older than the Mac's own start (`sysctl kern.boottime`).
+- A FENCED role's end row goes through the hand in the seconds that a dying session has; lost, the role reads "gone".
+  Nobody has killed a fenced session: the first fenced Claude role's trial should, and read its row.
 - The timeout manager's limits on the watch's tmux calls (#251). A running session's missing panes (#426's ask 2): the
-  one case is 1.4's. WezTerm: a workspace per project already.
+  one case is 1.5's. WezTerm: a workspace per project already.
 - The transcript's age or size as a limit on a resume: the longest gap on the record is 81 minutes.
 
 ## Tests, each red with its rule taken out
 
 - start_role behind stubs, for the watch, a start by name and a plain start: killed, resumed; an exit by hand, a closing
-  sentence, "gone", after `--restart`, killed twice in ten minutes, no transcript, a newer session: fresh.
-- A role on call: killed, started; finished, left; in a new session and a running one.
-- The session missing, a role due: every pane made, tagged, labelled; the lock held by a live process, the watch types
-  nothing; by one that is gone, it goes on.
+  sentence, "gone", an end before `--restart`'s file, no transcript, a newer session, one that went on elsewhere: fresh.
+- A second session's end after the role's own: the role's own is read.
+- Killed in a turn with no new message: started. Killed idle with none: left. The third kill in a day: not started, and
+  said; with a new message, fresh.
+- A role on call at a start: killed, started; finished, left; in a new session and a running one.
+- The session missing, a role due: every pane made, tagged, labelled, the reviewer told once; the lock held by a live
+  process, the watch types nothing; by one that is gone, it goes on; the lock gone once agents.sh attaches.
 - Step 2: every tmux call of term.sh has `-L <socket>`; the config's names; the guard's forms. A trial in a private
   TMUX_TMPDIR with two sockets: one killed, the other's panes there.
 - THE MEASURE AFTER: on the Boards, a killed role's next start is a resume. Read at the next event.
 
 ## Files
 
-- Step 1: mishmeret/agents.sh, agents-lib.sh; mishmeret/board.py (`ended`'s reason, and a verb that prints it);
-  tests/test_sessions.py, tests/test_board.py; docs/REFERENCE.md, README.md,
+- Step 1: mishmeret/agents.sh, agents-lib.sh; mishmeret/board.py (`killed`, a verb that prints it, and
+  due()); role_sessions.py, `continued-in`; tests/test_sessions.py, tests/test_board.py; docs/REFERENCE.md, README.md,
   mishmeret/skills/mishmeret-sessions/SKILL.md; notes/restart/mutations.json and the drill's manifest (Board #80 A).
 - Step 2: mishmeret/config.py, term.sh, role_guard.py; tests/test_term.py, test_config.py, test_guard.py; the same
   documents; notes/tmux-servers/mutations.json.
