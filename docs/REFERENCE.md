@@ -754,9 +754,10 @@ updates are off inside (`DISABLE_AUTOUPDATER`); the reviewer's own sessions make
 reviewer makes it, in a terminal window that is no role's pane, and closes the window after it:
 
     claude setup-token
-    (umask 077; printf '{"env":{"CLAUDE_CODE_OAUTH_TOKEN":"%s"}}' "$(pbpaste | tr -d '[:space:]')" > <state_dir>/claude-token.json); pbcopy < /dev/null
+    read "?Now copy the key, then press Return here: "; (umask 077; printf '{"env":{"CLAUDE_CODE_OAUTH_TOKEN":"%s"}}' "$(pbpaste | tr -d '[:space:]')" > <state_dir>/claude-token.json); pbcopy < /dev/null
 
-The first line opens the browser and prints a token, good for a year, to be copied before the second. Name the file in
+The first line opens the browser and prints a token, good for a year. The second, for zsh, is pasted next and waits: copy
+the token only then, since copying the line would put it off the clipboard. It shows nothing. Name the file in
 `guard.sensitive_paths`, so that no session reads it, and with it `<state_dir>/homes/*/.claude.json*` and
 `<state_dir>/homes/*/backups/*`, which can name the reviewer's account. Any program of the reviewer's own can still read
 them. A role is not started while the token's file is missing, a link, open to other users, or holds anything but a

@@ -459,6 +459,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * BUILT, the suite 740 passed; the reviewer asked how these roles sign in (#196). THE REAL PROGRAM, STARTED BY THE
       BUILT LINE, ASKED FOR A LOGIN beside its token, which no test of mine could show, nor did the verifier's trial
       (#2606). I pressed Enter once too often there, and it opened the sign-in page in the reviewer's browser.
+    * #196 A, and 43's trial with the true token passed (the plan, A). THE STEPS I GAVE COULD NOT BE DONE BY HAND: to
+      paste the second line one copies it, which puts the key off the clipboard (#2610). Both trials of them had set the
+      clipboard by a script. The size of the file showed it, 184 bytes; the start's check refused it. In the documents
+      the line now waits for the copy.
     * A TRIAL'S PROJECT INSIDE THE WORKTREE STOPPED THE ROWS: mutate.py copies the tree, and a socket cannot be copied.
     * A ROLE WHOSE HOME CANNOT BE READ was `unknown` and yet would have been started again: --resume and every start ask
       by session id, and that row had none. Found while writing the test, not by it.

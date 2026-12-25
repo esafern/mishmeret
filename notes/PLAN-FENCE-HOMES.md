@@ -54,9 +54,11 @@ A. HOW A FENCED CLAUDE ROLE SIGNS IN: the reviewer's to choose, one item on the 
    reviewer's line that writes it takes every blank out (a terminal wraps a long line, and a copy can hold the break).
    Missing, a link, open to other users, or holding anything but one token, an empty one too: refused before anything
    runs, and what it holds is never said.
-   ONE TRIAL WITH THE REAL TOKEN FIRST (43): a session in a fence, its model, and the plan's windows in its status line,
-   which the rule to finish at 97% reads (Board #164 A). If they do not come, it is the file.
-   THE PARTS THAT DO NOT TURN ON A are built meanwhile.
+   CHOSEN: the token (Board #196 A, 2026-12-25), made by the reviewer the same day.
+   THE TRIAL WITH IT (43), a placeholder project, by the built start line in the fence: no login asked, Opus 5.6 on
+   "Claude subscription", a request with one command answered, and the status line given the plan's seven-day window,
+   11%, the Board's own figure. The five-hour one is not in it; nor is it in what our sessions give the Board today.
+   So the rule to finish at 97% (Board #164 A) reads what it reads now, and 44's file is not needed.
 B. THE RUNNING SESSIONS: no shared folder. For each fenced Claude role the reader has a folder of its own,
    `<state_dir>/readers/<role>/`, with one link in it, `sessions`, to the home's, and asks `claude agents` there (45); a
    row counts for that home's role alone, or its ROLE-<n> (46). Never asked for a pi role.
