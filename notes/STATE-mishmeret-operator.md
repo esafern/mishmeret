@@ -10,10 +10,11 @@ PUSHED through 2c986c64.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d: the reviewer relays it; whether it went, not known:
 .night/operator-keep/norm-c61cc90d-2026-12-25.txt.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
-A CLOUD SESSION on Girsa's copy: its fix is on GitHub (#2603), the setup's lines given; the reviewer tries one.
-#196 A: the token made. The homes: 056b3abd. NEXT (#2630): the builder's verb for a trial's token; then ask our
-pin's move, URGENT's words in the core, who is fenced next (#2647). Sign-ins: `expiring`.
-THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.
+A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603).
+The homes: 056b3abd. NEXT (#2630, design/gate-in-a-fence-2026-12-25.md): the builder's verb for a trial's token; I run
+the fence's 97 tests outside a fence at the new pin (54); then one item: our pin's move, URGENT's words in the core, the
+builder fenced, then me, the verifier last (58: its reason, its cost). Sign-ins: `expiring`.
+THE HAND RUNS (#178 A); after a pin's landing read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -33,8 +34,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   after it lands, our private foreign names move there in the pin move that brings it; Norm's operator told then.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - THE REF HOOK runs here (Board #42 A, 4b76ab9); its risks and recovery are in the brief.
-- Every code landing pinned by its full sha; notes-only heads are not; a prune keeps every pin a config names
-  (#282). The first project's pin moves are girsa-operator's; it is told each landing.
+- A prune of pins keeps every one that a config names (#282). The first project's pin moves are
+  girsa-operator's.
 - The push's secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo.
   Before writing that a push makes something public, grep origin for it.
 

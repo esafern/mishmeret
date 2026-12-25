@@ -76,6 +76,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2636: the verb is the builder's next. #2647: the verifier asks to be fenced last, not next: a fence cannot run inside
   a fence, so 103 of the suite's 741 tests are red there whatever the branch (run). The architect weighs it, then the
   reviewer. No role goes in the fence before that answer.
+- #2650: the verb's plan READY ONCE REVISED. #2653, the architect's answer (notes/design/gate-in-a-fence-2026-12-25.md,
+  51-58): the builder fenced next, then me, the verifier last; 97 tests to be skipped inside a fence, if the reviewer
+  agrees (the builder asks); mine, 54: those 97 run outside at the commit before our pin moves to it, and the item says
+  so. The order goes in the item that asks for the first Claude role.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
