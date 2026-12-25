@@ -9,7 +9,7 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 0eba7473.
 Every code landing pinned, Girsa told. NORM'S NOTE, to c61cc90d, on the reviewer's clipboard: theirs to relay.
 #194 A: all on main (2e3336c6, the memory off). To look at: the next Claude Code role started has no mcp__memory__ tool.
-#195 OPEN, the reviewer's: our pin to 6e180c00, whose core has the six rules.
+#195 A done: our pin has the core's six rules.
 The core's next touch: ", if any" (#2544); 3 characters of room. No more roles fenced without the reviewer.
 A CLOUD SESSION on Girsa's fresh copy: its shim's fix asked (#11531 there); at its answer the reviewer tries one.
 THE HAND RUNS (#178 A); after a pin's landing it follows by itself: read it back.

@@ -36,6 +36,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE MEMORY SWITCHED OFF, landed 4806baab..2e3336c6, 684 passed three times; pinned
   2e3336c618b3022d654e8f03956a41e04cdce5c8; the three roles told. Our own settings, nothing that ships: Girsa not told
   again (#12023). Not yet seen: a Claude Code role started after it.
+- #195 ANSWERED A in my pane ("yes", 09:25), withdrawn on the Board with that answer. 39277239 on
+  operator-own-pin-6e180c00, c61cc90d to 6e180c00; four checks rc 0, 90 tests; #2568 READY TO LAND, no finding.
+- OUR PIN'S MOVE LANDED 510c4674..ee08deba, 684 passed three times; pinned ee08deba74eb0eed1ffd13ee5e3af57e724c8600;
+  the branch deleted. The hand gave way at 09:46:21, the hooks' text as it was; the Board served at 09:46:22, page 200;
+  --ask rc 0; .claude/briefs links to the new pin. The three roles told (#2569-#2571), to read the core again.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
