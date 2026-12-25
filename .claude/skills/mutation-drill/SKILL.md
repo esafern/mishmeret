@@ -27,8 +27,9 @@ row GREEN now is that finding.
    (`kept.jsonl`, gone once the record is written). `--hold '<command>'` makes it wait by itself: no pytest run begins
    while the command fails, and what the command prints is said. THE CLEAN STOP: make that command fail, wait until
    `pgrep -P <the drill's pid>` lists nothing but the command's own runs, then stop the drill by that pid, which
-   `slots.py who` names: stopping `slots.py` leaves the drill running. One killed in the middle
-   of a row leaves that row's pytest, which a mutation can make loop for ever.
+   `slots.py who` names, once `ps -p <pid>` shows drill.py: a role in a fence can write any pid there. Stopping
+   `slots.py` leaves the drill running. One killed in the middle of a row leaves that row's pytest, which a mutation
+   can make loop for ever.
    `<runs>` is `notes/reviews/mutation-drill/` in the verifier's worktree: the run writes its record there,
    `<date>-<main's short sha>.md`, every row in it, and compares it with the newest earlier one there. Commit the
    record (a notes landing takes it) and the review, notes/reviews/mutation-drill-<date>.md: the counts, and each row

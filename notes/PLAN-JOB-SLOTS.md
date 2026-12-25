@@ -109,11 +109,11 @@ REFERENCE say so beside the default.
   slots.py. A project set up before adds it with its pin's move, Mishmeret's own too (its operator's).
 - K over the count is refused by the count of the slots that can be opened, so one rule and not two.
 - A drill under `slots.py run` is stopped by its own pid, which `who` names: to stop `run` leaves the drill running.
-- THE BUILD'S RUN OF RULE 45, main b15ed6df against 043cd937, by the role that ran each command. RUNNERS finds its names
-  by their text, so not the whole record: every command holding the word "slots" (130 of this project's 51,971, 65 of
-  the first project's 295,201; as a builder and as an operator too), and every 40th of the rest (1,296 and 7,378).
-  None newly refused, none newly let through, no fault. Two name `slots.py run`, in words alone: the record has
-  no true use of it yet, so what the guard reads behind it is shown by the tests.
+- THE BUILD'S RUN OF RULE 45, the whole record, by the role that ran each command (mishmeret-verifier's, #2754): 51,994
+  of this project's commands and 295,203 of the first project's; none newly refused, none newly let through, no fault.
+  Mine, main b15ed6df against 043cd937, was on a part: each command holding the word "slots" (130 and 65), and every
+  40th of the rest. That was too little: the guard reads the scripts that a command names, so one without the word can
+  change too. The record has no true use of `slots.py run` yet: what the guard reads behind it is shown by the tests.
 - The suite: 777 passed, none skipped; 19 tests new, none of main's gone; no folder of the machine's own made by it. The
   32 rows of notes/job-slots/mutations.json RED.
 

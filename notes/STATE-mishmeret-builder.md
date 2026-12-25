@@ -36,7 +36,7 @@
 - The drill faster (M114), LANDED ..02e6311e; its mends (M115), LANDED ..86f55f23. Open:
   #2733's NOTE 2, the drill's scratch when the verifier has a fence. NOW: job slots.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
-- Job slots (#520; M116): built on `builder-slots`, its plan READY ONCE REVISED #2749. Lines over 120 (#712).
+- Job slots (#520; M116): READY TO LAND #2754, `builder-slots`. Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
 
 ## Next, in order (#1016, the reviewer)

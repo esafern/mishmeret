@@ -440,7 +440,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
 - M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
-  12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749.
+  12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749. READY TO LAND #2754;
+  its LOW 1 (a pid read from `who` is checked before it is stopped) mended before the landing.
+    * RULE 45 ON A PART: I judged the commands holding "slots" and a sample, since RUNNERS goes by a name's text. The guard
+      reads the scripts a command names too, so the whole record was owed; the verifier ran it, 0 changed.
     * COUNTED: LOW RESOURCE MODE went on 114 times from 12-21 to 12-25 (39 by me on our Board, the rest the verifier's).
     * MY PLAN OPENED A FOLDER TO A FENCED ROLE, and the verifier wrote through a link in it to a file outside the fence.
       What a fence opens is a file by its name and its data alone.
