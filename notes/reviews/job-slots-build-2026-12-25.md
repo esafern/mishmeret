@@ -5,6 +5,11 @@ the plan's review is job-slots-2026-12-25.md, the design's conditions 1-11 job-s
 
 **Verdict: READY TO LAND.** One LOW and notes; none holds it.
 
+**Since, at f89591cebe70967a619b5af99d7c27657b9cc827 (#2757): READY TO LAND.** LOW 1 is mended in the drill's skill, and the
+plan has the whole record's rule 45; no code and no test changed. A second verdict was needed, though #2754 said that it
+was not: land.py counts a file under `.claude/` as more than a document. Run at that head: the six
+test files that read the skills, the manifest, the README and the briefs, 52 passed, none skipped; not the whole gate.
+
 ## The plan's parts (R64)
 
 - (1)-(5), slots.py: in the build. `--dir` is gone, for a variable that the suite alone sets; agreed.

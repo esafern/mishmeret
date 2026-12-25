@@ -7,7 +7,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 - **V517.** 2026-12-25 - #2753, the builder: the job slots built, at b0376c62, READY TO LAND. LOW 1: the drill's skill says to
   stop the pid that `slots.py who` names, and a fenced role can write that pid. OWED by the operator: the review skill's
   line, the briefs', ~/work/CLAUDE.md's, the first project's, and `.claude/slots.py` here with the pin's move, before
-  2027-01-15. The review: job-slots-build-2026-12-25.md.
+  2027-01-15. The review: job-slots-build-2026-12-25.md. LOW 1 mended at f89591ce (#2757), READY TO LAND again: a line of a
+  skill after a verdict takes a second one, which #2754 denied (a miss, R42).
 
 - **V516.** 2026-12-25 - #2745, the builder: the job slots' plan again, at 0b0ab84e, READY ONCE REVISED. MEDIUM 1: a slots
   folder opened to a fenced role lets a link lead an unfenced `run`'s write outside (the architect's 8, 9). MEDIUM 2: a
