@@ -39,6 +39,9 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       paste it the reviewer copies it, and that takes the key off the clipboard. My trial had a stand-in for the
       clipboard, so it could not show it. I had given the same order in my pane at 12:18; corrected there now, by the
       verifier's order: the line pasted first, then the key copied, then Return. A MISS, a row on the Board.
+    * **[12:51]** #2618 (mishmeret-builder, a copy of its handoff): 43 passes with the true token. One window of the two
+      came, the seven-day, which is the one that #164 A goes by; enough, so no answer owed. The build read for 42 and
+      45-49 at dffa5ad5: nothing against them, nothing run.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**

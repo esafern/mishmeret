@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-49; 41-47 taken (#2586); 42, 48
-  and 49 as in #2590 and #2595. A year's token for their login (Board #196 A; its steps corrected, #2611), else
-  the file by the verifier's order (44). WAITS: 43's trial, whether the plan's windows reach the status line.
+- A51: THE CLAUDE ROLES' HOMES (#2574), claude-homes-2026-12-25.md, conditions 41-49, all taken. A year's token
+  for their login (Board #196 A), and 43's trial with it passed. BUILT, 450c1f25, read by me for 42 and 45-49; with
+  the verifier (#2618). After it: a role into its fence, on the reviewer's word.
 - Claude Code's memory (A50): all of Board #194 A is done.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. No fence is tried inside one
@@ -41,8 +41,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me; next
-  the Claude roles' fence, with 30 (#2447). Beside them job slots (#919), tmux servers (#452). After it:
+- mishmeret-builder: the hand (389fa5a) and the fence for pi roles (b938e8a3) LANDED, neither read by me.
+  Beside them job slots (#919), tmux servers (#452). After it:
   the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).

@@ -159,6 +159,14 @@ THE REVIEWER CHOSE THE TOKEN, Board #196 A (12:33). The steps they were given we
 pasted, and that takes the key off the clipboard (the verifier's #2611). The order that works: the line pasted and not
 yet run, then the key copied, then Return. In the documents, a line that waits for the key.
 
+43 PASSES (mishmeret-builder's trial with the true token, #2618): a session in its fence, Opus, no question about a
+login, and in its status line the seven-day window, at the Board's own figure. The five-hour one did not come; the
+Board's record, written by a session outside a fence, has none either. The rule to finish at 97% goes by the seven-day
+one. So 44 is not needed, nor the second choice of A.
+
+THE BUILD, 450c1f25, READ by me where 42 and 45-49 are carried out (fence.py, role_sessions.py), nothing run: I found
+nothing against them. The verifier's check is the check.
+
 ## Not run
 
 The real token, and all that Anthropic's servers do with it; any of this inside a Claude role's own fence, which does
