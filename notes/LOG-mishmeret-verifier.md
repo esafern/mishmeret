@@ -5,7 +5,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
 - **V515.** 2026-12-25 - #2739, the builder: the faster drill's mends at 9bea089b, READY TO LAND, no finding: V513's LOW 1, LOW 2,
-  NIT and NOTE 1, and V512's NOTE 5. The review: drill-mends-build-2026-12-25.md.
+  NIT and NOTE 1, and V512's NOTE 5. The review: drill-mends-build-2026-12-25.md. On main as checked (86f55f23, #2743).
 
 - **V514.** 2026-12-25 - #2736, M114 landed (02e6311e): the code, the tests, the rows and the plan are those of 9b4bfbcf, by git
   diff. The ESCAPES row of the showcase's 17. The builder takes V513's LOW 1, LOW 2, NIT and NOTE 1 in one branch,

@@ -18,7 +18,7 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
-   `--baselines` with none red. To see: builder-drill-mends on main as 9bea089b (V515).
+   `--baselines` with none red. Next here: the job slots' plan, revised (#2743).
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
