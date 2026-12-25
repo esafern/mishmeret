@@ -530,8 +530,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
   facts of 536 finished sessions, read again from their transcripts at each start of the server. Told #2403.
 
 - M97 (a landing's frozen copy and macOS's cleaner, #2337), 2026-12-24, LANDED 19b32a16..57c9d360, READY TO LAND #2340:
-  PLAN-LAND-DATES.md. A fault met by the operator's landing, mended at once. TO READ after the next 03:35: which of the
-  four files are left in `mh-dates-placeholder` of the user's temporary folder; then remove it.
+  PLAN-LAND-DATES.md. A fault met by the operator's landing, mended at once. READ on 12-25 at 03:36:
+  of the four placeholder files the cleaner took the one neither read nor written of late, and left the one read since,
+  as the fix needs; the other three and their folder removed.
 
 - M95 (the fence, piece 2, its first half: roles run by pi), 2026-12-23, LANDED a9992f24..b938e8a3 on 2026-12-24 (told
   #2327, #2328), READY TO LAND #2323: PLAN-FENCE.md, AS BUILT.

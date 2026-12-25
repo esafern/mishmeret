@@ -15,6 +15,8 @@ before and read since, and 56 neither written nor read since whose record was ne
 scratch). A clone's record is new and did not save HEAD. The cleaner of /private/tmp, a script that can be read, takes
 a file neither read nor written for some days. NOT PROVEN for the first: four placeholder files with the four pairs of
 dates lie in the temporary folder, `mh-dates-placeholder`, since 03:42; what is left after the next 03:35 shows it.
+SHOWN, 2026-12-25 03:35: of the four the cleaner took one, the file neither read nor written of late. The one written
+on 11-14 and read on 12-24 was left, so a file marked as read stays, as `_just_read` needs.
 
 ## The design
 

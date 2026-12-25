@@ -35,7 +35,6 @@
 - NOW: step 2, the homes, `builder-fence-homes`: PLAN-FENCE-HOMES.md, a draft, its trials first; #2495's note; #177's
   login asked again after 12-25 11:00.
 - Before 01-15 the drill's record as a .md (notes/design/drill-record-2026-12-24.md, 9-13; then 14-18).
-- M97: after 03:35 on 12-25 read its files.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.
