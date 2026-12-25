@@ -31,11 +31,10 @@
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
 - #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): ..6df3db92.
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
-- The memory's test (#194 A; M109), LANDED ..17f683a1.
-- Step 2, the homes (M108), ..056b3abd; a fenced role's trial (M110), LANDED ..7fd0ce7d.
-- The gate in a fence (#198 A; M111), LANDED ..ada39a01.
-- land.py, a word for each question (#197 A; M112), LANDED ..a36eced5.
-- The drill's record (M113), LANDED ..b1fef74f. NOW, before 01-15: PLAN-DRILL-FASTER.md, `builder-drill-faster`.
+- LANDED: the memory's test (M109); the homes (M108), a fenced role's trial (M110); the gate in a fence (M111);
+  land.py's two words (M112); the drill's record (M113) ..b1fef74f.
+- The drill faster (M114), `builder-drill-faster`: READY #2733, landing. Open, at its next touch and before
+  01-15: #2733's LOW 1, LOW 2, NIT, NOTES 1-2; the ref hook's test that fails alone (#2729 NOTE 5).
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520, #68 A): plan 734ac70, `builder-job-slots`. Lines over 120 (#712).
 - Tmux servers (#424, a second case in #2417; #426): `builder-tmux-servers` (d4c6d87), after job slots.

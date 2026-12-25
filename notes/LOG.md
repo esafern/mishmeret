@@ -439,6 +439,18 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       names this session's scratch folder there: set it first. DELETED: this session's scratch, the replays' extracts with it (extract.py makes them).
     * Inbox: 14 messages whose work had landed marked done; the 11 left are in the state.
 
+- M114 (the drill faster, and a run that can be stopped; Board #80 A), 2026-12-25, `builder-drill-faster`:
+  PLAN-DRILL-FASTER.md, the architect's conditions 14-22 (#2727); its plan READY ONCE REVISED #2729, the build READY
+  TO LAND #2733.
+    * THE SHOWCASE'S 17 ROWS HAD NOT RUN ON MAIN SINCE M111, the same day: mutate.py's new "0 WITH NO TEST PASSED" made
+      a selection that skips whole read red, and no drill had run since. They run on a clone now (the verifier's find).
+    * MEASURED: 42 rows in 125 s where main's drill took 735. A whole run is reckoned at 1.5 hours, not run.
+    * MY STOP TRIAL STOPPED THE SHELL ROUND THE DRILL: `f & pid=$!` with a function is the pid of a shell, not of what
+      it runs. The drill went on, and the lock refused the next start. `exec` in the function gives the true pid.
+    * LEFT FOR THE NEXT TOUCH, all #2733's: a row judged while the whole suite's or the clone's baseline is red is kept
+      as if judged with it (the two go in its key); five decisions with no test (x1, x3-x6; the verifier has the tests);
+      "of its file" in the docstring is "of its selection"; when the scratch, some 1.3 GB, may go; a fence and that
+      folder.
 - M113 (the drill's record as a document; Board #80 A), 2026-12-25, `builder-drill-record`: PLAN-DRILL-RECORD.md, the
   architect's conditions 9-13; its plan READY ONCE REVISED #2709. Later: 14-18, and 19 (#2712).
     * TWO RULES THAT DID NOTHING, each found by its row GREEN: the rows read from the last heading (the report's lines
