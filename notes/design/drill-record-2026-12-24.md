@@ -42,6 +42,8 @@ run's commit gives both, by planned() on that commit.
 14. A row that was RED last time runs the test that caught it, alone. A row with no record runs, together, the tests
     that have caught a row of the same file, last time or earlier in this run. On this run's record that would have
     been enough for 971 of 1,238 rows (78 in 100), with 4 such tests to a file on average and 21 at most.
+    BUILT BY THE SAME SELECTION, not the same file (mishmeret-verifier's #2729): by the file a row could be caught from
+    outside its selection, and the drill would not say that the selection should be widened.
 15. ONLY A RED IS TAKEN FROM IT, pytest's exit 1. Anything else (a pass, a test that is gone, a time-out) runs the
     row's selection as now, then the whole suite, then the clone. So no GREEN is ever decided by the short way.
 16. Each such test passes ALONE on the unmutated copy first, once in a run: 228 different tests on this record. One
@@ -61,6 +63,7 @@ run's commit gives both, by planned() on that commit.
 21. ONE RUN IN A SCRATCH, held by a lock of the kernel's for its whole life, and the workers' folders have new names at
     each start. Two runs that share a folder could make a row RED by the other's mutation, and a GREEN would be lost.
 22. A WAIT SAYS WHY, once, when the reason changes.
+    14-22 LANDED 2026-12-25, 02e6311e (#2738). A whole run has not been made; the first is due by 2027-01-15.
     THE MEASURE of 14-18, the builder's: 42 random rows, 735 s as the drill is and 125 with them, all RED both times.
 
 WHAT IT SAVES, reckoned and not run: January's 3,700 rows are about 26 hours of one worker as the drill is, about 8

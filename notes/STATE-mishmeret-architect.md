@@ -46,8 +46,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   the secrets piece, #100 A, #126 A's second half (#168 A).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).
-- The drill (#2390): drill-record-2026-12-24.md. 9-13 LANDED (658fe08d, b1fef74f); the first run's record, 12, is
-  mishmeret-verifier's. 14-22 the builder's next (19 met another way, #2725). Its stale rows (2f4759b) not read by me.
+- The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED (b1fef74f, 001951d0, 02e6311e). Its first whole run so is
+  mishmeret-verifier's, by 2027-01-15. Its stale rows (2f4759b) not read by me.
 
 ## The reviewer's
 

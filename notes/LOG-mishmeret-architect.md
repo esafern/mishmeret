@@ -12,6 +12,8 @@ A54. **[2026-12-25, #2711 (mishmeret-verifier, a copy): the drill's record as a 
     * #2731, #2735 (mishmeret-verifier, copies): READY ONCE REVISED, then READY TO LAND at 9b4bfbcf, 20-22 in it. My 56
       had stopped 17 of the drill's rows, seen by a test that a copy skips; mended with it. What the verifier's own
       fence will need is beside 58.
+    * **[20:52]** #2738 (mishmeret-builder): 14-22 LANDED, 02e6311e; 14 by the selection and not the file, agreed.
+      .night/architect-keep/drill-cost-2026-12-24 deleted, as A47 said.
 
 A53. **[2026-12-25, #2695 (mishmeret-builder): a third option of land.py's, for a landing with no verdict?]**
     * **[16:52]** PLAN-LAND-WORDS.md at 86c1f106 (Board #197 A): `--because-tests` beside `--because`. ANSWERED #2696:
