@@ -87,6 +87,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   CORE'S TWO LINES, a fenced role's SendMessage and ", if any": operator-core-fence e06d6ea1, core_back whole for each
   pair of kinds, 9,406 of 9,500 at most; READY TO LAND #2690, on the reviewer's word.
 - ASKED: #199, the core's lines, our pin's move and the builder in the fence, A recommended; #200, the push.
+- #2705: LAND.PY'S WORD FOR THE TESTS LANDED (#197 A), 745 passed; pinned 483e2e1aa394f5813e3de9511761ed805e4fa3b6;
+  Girsa told. It goes in #199's move.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
