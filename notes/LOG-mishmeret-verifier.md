@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V503.** 2026-12-25 - #2678, the builder: PLAN-FENCE-GATE.md at 39b99390, a landing's gate from inside a fence, READY ONCE
+  REVISED. LOW 1: a stored row (u7) reads GREEN where its own test is left out and another passes. The review:
+  plan-fence-gate-2026-12-25.md. A READY TO LAND on code says from now on that NO TEST WAS SKIPPED at that head, not a
+  number: the 97 are 99 with this piece. The revision is read at the build's check.
+
 - **V502.** 2026-12-25 - #2669, the builder's one round of `fence.py --trial`, f5d3313c: READY TO LAND, the 97 run at that
   head. Landed as checked, 7fd0ce7d (#2676). The trial inherits none of the names that say whose session it is (the architect's #2665; my note that two could
   stay was wrong). The review holds it. #197 is answered A: a piece of land.py's to come, a word of its own for each
