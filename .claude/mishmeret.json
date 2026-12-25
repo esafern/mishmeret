@@ -51,10 +51,20 @@
     "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
     "sensitive_paths": ["~/.claude.json", "~/.config/girsa/*", "~/.config/girsa/.*",
                         "~/work/mishmeret/.night/homes/*/auth.json", "~/work/mishmeret/.night/homes/claude-login/*",
-                        "~/work/mishmeret/.night/homes/claude-login/.*", "~/work/mishmeret/.night/claude-token*"],
+                        "~/work/mishmeret/.night/homes/claude-login/.*", "~/work/mishmeret/.night/claude-token*",
+                        "~/work/mishmeret/.night/homes/*/.claude.json*", "~/work/mishmeret/.night/homes/*/backups/*",
+                        "~/work/mishmeret/.night/homes/*/backups/.*"],
     "tracked_writes": {"generated": ["notes/*/mutations*.json", "notes/*/*.out", "notes/*/*.diff",
                                     "notes/check-wrapper/mutations.sh"]}},
   "land": {"planned": "mishmeret-builder", "verifier": "mishmeret-verifier", "lane_check": ".claude/lane_check.py",
     "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}},
-  "budget": {"warn_percent": 80}
+  "budget": {"warn_percent": 80},
+  "expiring": [
+    {"name": "The fenced Claude roles' yearly token", "who": "the reviewer",
+     "how": "run `claude setup-token` in a terminal that is no role's and save the key by the steps in docs/REFERENCE.md, The fence; the operator then changes this date",
+     "source": {"date": "2027-12-25"}},
+    {"name": "The Claude sign-in of this Mac", "who": "the reviewer",
+     "how": "run `claude auth login` in your own terminal; the operator then changes this date",
+     "source": {"date": "2027-01-24"}}
+  ]
 }
