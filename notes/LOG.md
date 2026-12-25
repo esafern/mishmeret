@@ -444,7 +444,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * TWO TRIALS SHOWED NOTHING, and the side without the setting said so: a clone has no account memory, nor has a
       session begun with another's CLAUDE_* variables set. The third, in worktrees with those unset, told them apart.
     * READ FROM THE SESSION'S OWN RECORD of its prompt, not from what the model says of it.
-- M108 (the fence's Claude half, step 2: the homes), begun 2026-12-25: PLAN-FENCE-HOMES.md, a draft.
+- M108 (the fence's Claude half, step 2: the homes), begun 2026-12-25: PLAN-FENCE-HOMES.md, its trials run.
+    * THE STATUS SAID "SIGNED IN", which a spent login could say too: the day-old login was shown by a request from
+      each home, and its renewal by the daemon's own log.
+    * A KEYCHAIN'S FILE IS WRITTEN BY THE PROGRAM THAT ASKS, so a fence stops it. Nobody had asked; the trial of a
+      session inside would have passed, and failed at the first renewal, hours later.
+    * macOS'S LOG HOLDS NO REFUSAL OF OUR FENCE: a search of it came back empty, with one known refusal in its time.
     * CLAUDE_CODE_TMPDIR moves the file that ends each shell command (condition 30), and the sessions' sockets with it:
       one small session, 2.1.358, with no fence (#2516).
     * A LOGIN HAS A FIXED END that renewing does not move: found in that session's warning, not looked for.
