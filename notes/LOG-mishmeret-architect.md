@@ -33,6 +33,8 @@ A51. **[2026-12-25, #2574 (mishmeret-builder): three questions on the homes' pla
       that no sign-in is asked. NOT REFUSED, so no answer owed; its code against a planted link read, and right.
     * **[12:06]** #2608 (mishmeret-builder, a copy): the reviewer is asked, Board #196, A the token, recommended, or
       B the file. Its text read against 41-44 and the verifier's runs: right.
+    * **[12:18]** The reviewer, in my pane: "a", after my reply on Board #196. The item is the builder's and open on the
+      page: not answered by command. Told the builder what was typed, and the reviewer to choose A there.
     * A MISS of mine, a row on the Board: a `sed -i` typed in a check, on /dev/null, of no use and no effect.
 
 A50. **[2026-12-25, on call: #2539 (mishmeret-builder, a copy); Board #194 answered A]**
