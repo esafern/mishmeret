@@ -14,7 +14,8 @@ plan-fence-gate-2026-12-25.md.
 
 **NOTE, no change asked.** The drill does not keep run()'s counts in a GREEN's `line` (drillrun.py): noted() puts the failing
 test's name there, so that the record stays the same from run to run, and the counts go to said.txt. The drill is run
-outside any fence, where no test is skipped. My advice at the plan, to leave the time out for the drill's records, rested
+outside any fence, where no test is skipped (WRONG, and not run: a copy without .git skips the showcase's test, so 17 rows
+of the drill are APART since this piece; plan-drill-faster-2026-12-25.md, MEDIUM 1). My advice at the plan, to leave the time out for the drill's records, rested
 on the same mistake; the time is no loss.
 
 ## The plan's parts (R64)

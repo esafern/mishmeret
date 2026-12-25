@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V512.** 2026-12-25 - #2726, the builder: PLAN-DRILL-FASTER.md at e2ac6c4b, READY ONCE REVISED; the architect's 20-22 (#2728)
+  read after, none refused. MEDIUM 1: notes/demo-showcase's 17 rows are APART on main since 1a46949f, which I had
+  passed (#2686): a miss filed, an ESCAPES row due when it is mended. MEDIUM 2: a red baseline is run again alone
+  before it is believed, as parts.py did. LOW 1-4. The review: plan-drill-faster-2026-12-25.md.
+
 - **V511.** 2026-12-25 - #2722, M113 landed (b1fef74f): the code, the tests and the plan are those of 1b8820a6, checked by git diff.
   Condition 12: the first run's record is committed, reviews/mutation-drill/2026-12-23-1f2ad1c.md, 1,342 rows the same
   back. c26/parts.py writes and joins `.md` parts, compared with the newest record: tried on six rows in two parts.
