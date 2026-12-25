@@ -17,13 +17,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin. AT 97% of the 7-day window (#164 A):
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
-   compared with it (keep, drill-1f2ad1c/2026-12-23-1f2ad1c.json); c26/parts.py.
+   compared with it (reviews/mutation-drill/, V511): c26/parts.py, its report given that folder; #2712's 19 may replace it.
 THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
-   V502, V504, V507: TO SEE; V510: its landing. Of #181: #2427's NOTE 1, #2430's.
-#2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385). MINE before 01-15, once
-   drill.py writes a .md (V508): the first run's committed, and parts.py reading it. THE AUDIT (V461): with the reviewer, by number.
+   V502, V504, V507: TO SEE. Of #181: #2427's NOTE 1, #2430's.
+#2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385).
+   THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, #2410, conditions 22-31.

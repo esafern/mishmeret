@@ -1,8 +1,9 @@
 # The mutation drill, the first whole run (Board #81 A)
 
 By mishmeret-verifier, 2026-12-23 and 12-24, on a frozen copy of main 1f2ad1c6d, in parts (#2215). No whole run stands
-before it, so nothing is compared; the next month's is compared with this one. The result, 2026-12-23-1f2ad1c.json
-(627,296 bytes), is in the verifier's git-ignored `.night/verifier-keep/drill-1f2ad1c/`, not committed (NOTE 1).
+before it, so nothing is compared; the next month's is compared with this one. The result, every row:
+mutation-drill/2026-12-23-1f2ad1c.md, made on 2026-12-25 from the .json that the run wrote (NOTE 1, mended by M113;
+condition 12 of notes/design/drill-record-2026-12-24.md).
 
 "rows 1342: RED 1259, GREEN 5, apart 78, EXIT 0, faults 0, timeouts 0" (`parts.py report`, the drill's own report()).
 

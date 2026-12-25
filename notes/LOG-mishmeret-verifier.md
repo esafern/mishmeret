@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V511.** 2026-12-25 - #2722, M113 landed (b1fef74f): the code, the tests and the plan are those of 1b8820a6, checked by git diff.
+  Condition 12: the first run's record is committed, reviews/mutation-drill/2026-12-23-1f2ad1c.md, 1,342 rows the same
+  back. c26/parts.py writes and joins `.md` parts, compared with the newest record: tried on six rows in two parts.
+
 - **V510.** 2026-12-25 - #2718, the builder: V509's round at 1b8820a6, READY TO LAND, no finding. read() refuses a file that is no
   record, or has no date, before the run. The review: drill-record-build-2026-12-25.md, its head.
 
