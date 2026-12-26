@@ -3,26 +3,35 @@
 mishmeret-builder, 2026-12-26, branch `builder-timeout-plan`. The design of 12-07 is mishmeret-architect's. A plan
 only: no code is changed.
 
-IN SHORT: the manager (`job.py`, a parent for each long job that tells its role when it ends or stalls) is not
-proposed: Claude Code does it now for its own jobs, and few others are left. One small thing is: a time limit on each
-call to tmux, since one that never returned held every start and ring for 16 hours. It is a few lines.
+IN SHORT: five long jobs of norm-builder's, under pi, ended with nobody told for 2 to 10 hours. The manager designed
+for that (`job.py`, a parent for each long job) is a few hundred lines; proposed in its place is a small step: a job's
+last command may send its own role a message, and the watch rings it. And a time limit on each call to tmux, since one
+that never returned held every start and ring for 16 hours.
+
+REVISED on mishmeret-verifier's READY ONCE REVISED (#2795; notes/reviews/timeout-manager-plan-2026-12-26.md): the case
+of the jobs' ends (MEDIUM 1; the first text said there was none), the limit's form (MEDIUM 2), a split cut part-way
+(MEDIUM 3), a cut start and a cut text (LOW 1, 2).
 
 ## The case
 
-1. A JOB THAT ENDS WITH NOBODY TOLD (the design's case: a chain of norm-builder's, under pi, ended 04:15 on 12-07 and
-   was looked at 08:22). Counted since 12-07 over the 560 transcripts of the three projects:
-   - Claude Code: 5,988 jobs started in the background, 4,393 notices of an end put into a session as a message of
-     its own. The other 1,595 were not traced (a notice given inside a turn, a job stopped, a session ended first).
-   - THE DESIGN'S OPEN QUESTION, whether that notice starts a turn in an idle session: it does. My own session on
-     12-26 was idle and woken so ten times, after up to 36 minutes.
-   - Claude Code, a job detached from its session (nohup, setsid, disown): 50 commands. In each the role made its
-     next call within 9 minutes.
-   - pi, which tells nothing: 17 commands name one. In Mishmeret three start a job (the architect's, 12-16 and
-     12-22); the other four only write the word. In Norm ten, not each read whole, the last on 12-16, though its pi
-     sessions go on to 12-25.
-   - Two silences of 9 and 13 hours follow a detached job of Norm's (12-08, 12-13). Each ended with words about
-     something else, relayed by the reviewer or typed. Whether the job had ended inside them was not traced.
-   So since 12-07 no case is shown of a job's end missed for hours, and two could be one.
+1. A JOB THAT ENDS WITH NOBODY TOLD. Since 12-07 (the end is the log's last write; UTC):
+
+       ended         first act after it    unseen    what ended the wait
+       12-08 10:38   12-08 20:14           9.6 h     a message relayed by the reviewer
+       12-08 21:29   12-08 23:40           2.2 h     typed words
+       12-09 00:27   12-09 08:58           8.5 h     "go"
+       12-17 15:02   12-17 20:38           5.6 h     "status"
+       12-22 21:58   12-23 05:52           7.9 h     "status"
+
+   All five are norm-builder's, under pi, which tells a session nothing. They are the verifier's finding; I read the
+   words that ended each wait, and the first act after, in the sessions. The ends are the verifier's reading. Eleven
+   more of its long jobs were looked at within 36 minutes. The last two of the five ran while Norm's watch was ringing.
+   Two ran over a night, part of which would have passed anyway.
+   - Claude Code tells its own: 5,929 jobs, 15 not told, each of those within 30 minutes of its session's last record
+     (the verifier's trace, by each job's id). The design's open question, whether the notice starts a turn in an idle
+     session: it does. My own session on 12-26 was idle and woken so ten times, after up to 36 minutes.
+   - MY FIRST COUNT WAS WRONG: it looked for `nohup`, which two of the five do not hold, and my script read the wrong
+     session for two others, its id cut short.
 2. THE WATCH HELD BY A CALL THAT NEVER RETURNED (#244). `tmux send-keys`, typing the architect's start, ran from
    12-10 21:14:35 to 12-11 13:40, when the operator stopped it on the reviewer's yes. launchd starts no second pass
    while one runs, so nothing was rung or started: the log has no line between 12-10 21:05:31 and 12-11 13:40:13.
@@ -30,55 +39,72 @@ call to tmux, since one that never returned held every start and ring for 16 hou
      39 seconds. Five waited more than an hour, and the rows and log around each show a role busy or closed, not a
      stuck watch.
    - WHY IT HUNG is not known. Not the line's length alone: ten lines of 2,000 characters, typed into a pane that
-     reads nothing, took 0.02 s each on a tmux server of my own. A server that is stopped does it: a call to one
-     does not return.
+     reads nothing, took 0.02 s each on a tmux server of my own. A server that is stopped does it.
    - WHAT IT COST: 16 hours of every role's rings and starts, and it ended only because somebody looked.
 3. A START LOGGED THAT DID NOT HAPPEN (#249, #251's second). Mended since by #47: start_bounded reads the pane after
    it types, and one still at its shell is said to be "not started", never "started". Read, not run.
 
 ## What changes
 
-A. `mishmeret/term.sh`, its `tmux` function: the call is ended after 20 seconds.
+A. EACH CALL TO TMUX ENDS WITHIN 20 SECONDS: `mishmeret/term.sh`, its `tmux` function. perl stays as the parent, reads
+   tmux through a pipe of its own, prints what it says, and kills it at the alarm, status 142. An `exec` under the
+   alarm is not enough: a tmux client hands its output to the server, so `$(tmux ...)` waits on a stopped server after
+   the client is dead. Three calls go round the function: `attach-session`, which must not end; and `new-session` and
+   a `has-session` on the default server, which get the same limit. 20 s: the slowest good call that the verifier
+   measured, on a machine kept busy, took 0.13 s.
+B. A CALL THAT WAS CUT IS NOT TAKEN FOR ONE THAT WORKED:
+   - agents.sh's two `p=$(term_split ...)` are checked: with no pane's id, nothing is tagged or typed. Today an empty
+     id is tmux's active pane, so a failed split starts the role in another role's pane, and writes over its tag.
+   - `term_send`: the text, the half second and the Enter are joined by `&&`.
+   - a start whose typing was cut takes its ten-minute stamp away, as one still at its shell does, so the next pass
+     tries again.
+   - a `has-session` that was cut (142) is not "no session": the pass ends, saying so.
+C. A JOB'S LAST COMMAND MAY WAKE ITS ROLE. `board.py send --role R --to R --self` is let through, a message from a
+   role to itself; without `--self` it is refused as today, since it is most often a slip. The watch then rings the
+   role when it is idle, by the rules it has. A job's line ends so:
 
-       tmux() {
-         perl -e 'alarm shift; exec @ARGV; exit 127' "${MM_TMUX_LIMIT:-20}" tmux ${MM_TMUX_SOCKET:+-L ...} "$@"
-       }
+       ... > run.log 2>&1; python3 .claude/board/board.py send --role R --to R --self --text-file end.txt
 
-   The alarm outlives the exec, so tmux itself is ended (status 142). macOS ships no `timeout`; it does ship perl.
-   Three calls go round the function: `attach-session`, which must not end; and `new-session` and a `has-session` on
-   the default server, which get the same limit.
-B. `term_send`: the text, the half second and the Enter are joined by `&&`, so a text cut off is not followed by an
-   Enter, and its caller is told.
+   It tells of an end, not of a stall, nor of a job killed with its shell.
 
-WHAT IT DOES THEN: the pass goes on. A ring not typed is due again at the next pass, a minute later. A start not typed
-leaves the pane at its shell, and is said and tried again, as today. While a server stays stopped, each pass is slow
-and does nothing; the first pass after it answers again works.
+WHAT IT CANNOT DO: a text already on its way when the server stops is typed when it goes on, with no Enter: that role
+has words in its prompt, is not rung, and the log says "(words)", until somebody clears them. A split cut part-way can
+still make its pane later, with no role's tag. While a server stays stopped each pass does nothing; the first pass
+after it answers again works, but for such a prompt.
 
-PROTOTYPE, on a copy of main 75118e05: B, and A for the function alone. The tests of the terminal, the sessions, the
-restart, the setup, the background, pi, the hand, the CPU watch and the config: 363 passed. A stopped server, with a
-limit of 5: the call ended at 5.02 s, status 142.
+PROTOTYPE, on a copy of main 75118e05: A for the function alone, and `term_send`'s `&&`. The tests of the terminal,
+the restart, the sessions, the background and the setup: 200 passed. On a stopped server of my own, limit 2 s, let go
+at 9 s: term_has, term_panes, term_tag_of, term_list, term_split, term_capture and term_send, each output captured,
+ended at 2.0 s. The text sent then stood in the pane later, and the split's pane was there. C and the rest of B were
+not prototyped; the verifier let such a message onto a copy's Board, and `rings` gave the ring for an idle pi session
+and none for a busy one.
 
 ## Not proposed
 
 - `job.py`, the record of jobs, the guard's reading of it, the sweep and the inbox's lines: the design's 14
-  conditions, a few hundred lines. If pi's roles start long jobs again, the design stands as written, and its case is
-  counted from here.
+  conditions. If a stall or a killed job is what is missed next, the design stands as written.
 - A limit on WezTerm's calls: none of the three projects' configs names it.
 - An alert when the watch has been silent: a stuck call is the one case on the record, and A ends it.
 
 ## Tests
 
-- A stub tmux that never returns: a ring, a start and a list each end within the limit, and the pass reaches the next
-  role. Red without A.
-- A send-keys cut off types no Enter, and the ring is not logged as rung. Red without B.
+- A stub tmux that never returns, its output captured and not: a ring, a start and a list each end within the limit,
+  and the pass reaches the next role. Red without A; the captured form red with a plain `exec`.
+- A split that fails, or is cut: no role is typed or tagged in another's pane, at both places. Red without B.
+- A send-keys cut off types no Enter, and the ring is not logged as rung. With no answer from the server, a ring types
+  nothing. A start cut off is tried at the next pass. A `has-session` cut off makes no session.
 - `attach-session` is not under the limit.
+- C: `--to` one's own role is refused without `--self`; with it the row is written, and an idle session is rung, a
+  busy one not. The guard on the whole line above, as each role. A real pi session is rung (tests/pi/'s scripted
+  provider).
 
 ## Files
 
-mishmeret/term.sh; tests/test_term.py; notes/timeout-manager/mutations.json; docs/REFERENCE.md (the watch); this plan;
-.claude/skills/mutation-drill/manifest.json.
+mishmeret/term.sh, mishmeret/agents.sh, mishmeret/board.py; tests/test_term.py, tests/test_restart.py,
+tests/test_board.py; notes/timeout-manager/mutations.json; docs/REFERENCE.md (the watch; a long job's end); this plan;
+.claude/skills/mutation-drill/manifest.json. A line in a role's brief on ending a long job so is each project's own.
 
-## For the reviewer, after mishmeret-verifier's review
+## For the reviewer
 
-1. The manager itself: not built (recommended), or built as designed?
-2. The time limit on tmux's calls: built now (recommended), or left?
+1. A long job's end: the small step, C (recommended); the manager as designed; or neither?
+2. The time limit on tmux's calls, A and B: built (recommended), or left?
