@@ -6,8 +6,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). Board #202 A: READY TO LAND, #2798 (V527). Board #203 A, both mends, is checked next: its
-  plan's revision (V526, 9c33c81e), and that `--self` passes `once` (#2798's MEDIUM).
+- No escape row is due (V525). #199 A, the builder's fence with our pin's move: READY TO LAND (V528). #203 A, both mends, is
+  checked next: its plan's revision (V526, 9c33c81e), and that `--self` passes `once` (#2798's MEDIUM).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -21,7 +21,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
    `--baselines` with none red.
    THE FENCE: the architect works in it, seen live (V481). To see: its next start.
-   THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
+   THE HOMES: at the builder's first start, V496's TO SEE, V528's NOTES. Each READY on code: none skipped (V503).
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
 #2360: what is open is on the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
@@ -38,8 +38,8 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37); its rewrite on #20 A and #21 A is read here once.
-3. The job slots are on main as checked (V518). To see: the operator's owed parts with our pin's move (#199), above all
-   `.claude/slots.py` before 01-15 (the drill's step 4 runs under it).
+3. The job slots are on main as checked (V518). To see on main before 01-15: `.claude/slots.py`, in V528's commit (the
+   drill's step 4 runs under it).
 
 ## Scratch
 
@@ -53,7 +53,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
-  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/, pin17/, mem/.
+  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/.
 - osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; deleted to 12-25.
 
 ## How to resume

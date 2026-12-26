@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V528.** 2026-12-26 - #2800, the operator: the builder in the fence and our pin's move to 7356f78e (Board #199 A), at cbee475a:
+  READY TO LAND (#2801). RUN: the landing day with real Claude Code in a placeholder project - a builder running at the move goes on with no
+  door, is rung and finished; killed, it comes back in the fence, afresh; its first start there, its day's work by the door and the
+  hand, a ring, a resume from its home, its finish. Rule 45 across the move: 14 of 6,411 newly refused, all `tmux -L`. LOW, the
+  builder's brief: `top` does not run inside, cpu_watch.json does. NOTE 1: nobody is told that the trust question stands. NOTE 2: the
+  old pin's reader gives a fenced Claude role as absent, so the Board's server is restarted before its first start.
+  fence-builder-2026-12-26.md; verifier-keep/fb/ (the trial: agents.sh, a hand, a stand-in model that calls the Bash tool), pin18/
+  (the rehearsal; r45.py, two days of our commands by both pins in 43 s).
+
 - **V527.** 2026-12-26 - #2797, the builder: an old text sent or committed as new is refused (Board #202 A), at 827199af: READY TO
   LAND (#2798, the copy #2799). RUN: the record's ten old texts given again to the command line, each refused, and no other of 15,431
   messages; eight real sends at once, one row; an older hand refuses the new `send` for 22 s after a pin's move, loudly. MEDIUM, for
