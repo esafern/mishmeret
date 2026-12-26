@@ -114,6 +114,7 @@ term_split() {   # pane across|down dir -> a new pane beside it (across) or belo
 }
 
 term_send() {   # pane text -> the text typed into the pane, then Enter
+  [ -n "$1" ] || return 1       # to tmux an empty pane is the active one, another role's
   # ENTER IN A CALL OF ITS OWN, HALF A SECOND LATER (message #79; notes/PLAN-WATCH-RING.md): Claude Code reads a long
   # line and its Enter, arriving together, as one paste, and the Enter stays in it - the line stands unsent
   # In the background /exit is `claude stop`, since Claude Code's own does not end such a session; it cuts a turn that
@@ -167,7 +168,8 @@ term_pane_of_pid() {   # session pid -> the pane whose shell is the process's pa
     local tty; tty=$(ps -o tty= -p "$ppid" 2>/dev/null | tr -d ' ')
     [ -n "$tty" ] && term_wez_panes "$1" | awk -v t="/dev/$tty" '$3 == t {print $1}'
   else
-    tmux list-panes -s -t "$1" -F '#{pane_pid} #{pane_id}' 2>/dev/null | awk -v p="$ppid" '$1 == p {print $2}'
+    local list; list=$(tmux list-panes -s -t "$1" -F '#{pane_pid} #{pane_id}' 2>/dev/null) || return     # 142: no answer
+    printf '%s\n' "$list" | awk -v p="$ppid" '$1 == p {print $2}'
   fi
 }
 

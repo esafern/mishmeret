@@ -468,6 +468,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
 - M123 (a limit on tmux's calls; a job's end wakes its role; Board #203 A), 2026-12-26, `builder-tmux-limit`:
   PLAN-TIMEOUT-MANAGER.md, "The build". The first version of its test held the stub's stderr open and read as a limit
   that did not work: a stub is made to do what the real server did, here to keep the output alone.
+    * NOT YET #2809, 2 MEDIUM, 1 LOW. I mended the calls that the plan named and did not go through every read of tmux:
+      three callers were left, and a sweep after the verdict found three more. Its round is in the plan's "The build".
+    * MY TESTS CUT CALLS THAT WERE WELL: a stub in Python under a limit of one second, on a busy Mac; two mutations were
+      red for it in tests of other rules. The stub now gives a cut call's status itself; one test alone has a real wait.
+    * Two tests mended for #2806 and #2801's NIT 2: a fenced role's close, the way-out test.
 - M122 (an old text sent or committed as new; Board #202 A), 2026-12-26, `builder-said-once`: PLAN-ACTION-JOURNAL.md,
   "The build". `board.py send` and `land.py commit` refuse a text word for word the same as an earlier one. READY TO
   LAND #2798; LANDED fc9be544..d931edc0, 811 passed, main's 810. Its MEDIUM and two NITs are mended in M123.

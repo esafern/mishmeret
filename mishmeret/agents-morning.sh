@@ -326,6 +326,7 @@ if [ "${1:-}" = "--night" ]; then
   type_in() {   # pane text
     if [ -n "$DRY" ]; then say "(dry run) would type $2 into $1"; else term_send "$1" "$2"; fi
   }
+  no_answer() { say "$r: tmux gave no answer - looked at again next pass"; }     # cut at its limit (term.sh, limited)
   # A ROLE RUN BY PI ($r, the loop's role) IS ASKED THROUGH ITS EXTENSION (notes/PLAN-PI-FIRST-CLASS.md, item 4): nothing
   # typed into its pane; an answer but "sent" is said, and the role looked at again next pass
   pi_said() {   # what -> 0 when the extension took it; else said, and 1
@@ -346,7 +347,10 @@ if [ "${1:-}" = "--night" ]; then
       fi
       [ -e "$NIGHT/$r.left" ] || notify "$r: $2 not typed - words are standing in its prompt, or none was found; left open for you"
       touch "$NIGHT/$r.left"; return 1
-    else type_in "$1" "$2"; fi
+    elif ! type_in "$1" "$2"; then      # its words may stand there with no Enter: typed again, they would be doubled
+      notify "$r: $2 not typed - the terminal did not take it; left open for you"
+      touch "$NIGHT/$r.left" "$NIGHT/$r.land-sent"; return 1
+    fi
   }
   close_in() {  # pane -> Claude Code's /clear and /exit, or a pi role closed by its extension; 1 when it did not take it
     if is_pi "$r"; then
@@ -355,7 +359,7 @@ if [ "${1:-}" = "--night" ]; then
     elif [ "$1" = "bg.$r" ]; then     # one stop, which cuts a turn that /clear would wait for: idle, looked at again
       [ "$(role_state "$r")" = idle ] || { say "$r: at work again - looked at again next pass"; return 1; }
       type_in "$1" "/exit"
-    else type_in "$1" "/clear"; sleep "$GAP"; type_in "$1" "/exit"; fi
+    else { type_in "$1" "/clear" && sleep "$GAP" && type_in "$1" "/exit"; } || { no_answer; return 1; }; fi
     sleep "$GAP"
   }
   you_idle() { ioreg -c IOHIDSystem | awk '/HIDIdleTime/ {print int($NF / 1000000000); exit}'; }
@@ -438,6 +442,7 @@ if [ "${1:-}" = "--night" ]; then
         pending=$((pending + 1)); continue
       fi
       pane=$(place_of "$r" "$pid")
+      [ $? != 142 ] || { no_answer; pending=$((pending + 1)); continue; }
       bw=""   # a Board wait only is not work (only_board_waits, above)
       if [ "$st" = "busy" ] && only_board_waits "$pid"; then st=idle; bw=" (only a Board wait running)"; fi
       if [ -e "$NIGHT/$r.cleared" ]; then   # cleared and sent /exit: waiting for it to close, five minutes at most
@@ -489,7 +494,9 @@ if [ "${1:-}" = "--night" ]; then
           # said "ready to clear" and were left open - the phrase had scrolled above the visible pane, or a narrow pane
           # broke it across two lines; the steward wrote "can be cleared")
           # (a pi role's from its presence, never off its screen: mishmeret-verifier's NIT 1 on f9ce22e)
-          if [ -n "$pane" ] && if is_pi "$r" || [ "$pane" = "bg.$r" ]; then said_ready "$sid" "$r"; else term_capture "$pane" 200 | grep -qE "$READY_LINE"; fi; then
+          if [ -n "$pane" ] && if is_pi "$r" || [ "$pane" = "bg.$r" ]; then said_ready "$sid" "$r"
+              else screen=$(term_capture "$pane" 200); [ $? != 142 ] || { no_answer; continue; }
+                printf '%s\n' "$screen" | grep -qE "$READY_LINE"; fi; then
             if [ -e "$NIGHT/$r.land-only" ]; then keep_landed "$r"; continue; fi
             say "$r: finished and says it is ready to clear - /clear, /exit"
             close_in "$pane" || continue

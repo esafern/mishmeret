@@ -386,7 +386,9 @@ if [ "$MODE" = "--next" ]; then
   }
   stood_down() { say "a later close, or a turn of its own after its closing sentence, took it over - nothing typed"
                  exit 0; }
-  [ -n "$role" ] && [ -n "$pane" ] && [ "$(term_tag_of "$pane" role)" = "$role" ] \
+  tag=$(term_tag_of "$pane" role)
+  [ $? != 142 ] || { tell prompt "tmux gave no answer, so nothing was typed - finish closing it by hand, then: bash agents.sh"; exit 0; }
+  [ -n "$role" ] && [ -n "$pane" ] && [ "$tag" = "$role" ] \
     || { say "pane $pane was not given to it by agents.sh - nothing typed"; board_row pane; exit 0; }
   night_going() {
     lock=$(going_run)
@@ -470,7 +472,7 @@ if [ "$MODE" = "--watch" ]; then
     case "$file" in *.part) continue ;; esac
     [ -f "$file" ] && [ ! -L "$file" ] && ! grep -qxF -- "$(head -1 "$file")" "$MM_STATE_DIR/closing/$role.taken" 2>/dev/null || continue
     read -r _ sid pid < <(role_info "$role")
-    pane=$(place_of "$role" "$pid")
+    pane=$(place_of "$role" "$pid"); [ $? != 142 ] || continue      # taken once: left for the next pass
     said=$("$PY" "$HERE/finish_hook.py" --take "$role" "$file" "$sid" "$pane" 2>&1) \
       || say "the watch: its finish was not taken: ${said##*$'\n'}"
   done; done
@@ -499,8 +501,9 @@ if [ "$MODE" = "--watch" ]; then
     # notification or mark (mishmeret-verifier's LOW 1 on be87822)
     if [ "$what" = "finish" ]; then
       read -r _ sid pid < <(role_info "$role")
-      pane=$(place_of "$role" "$pid")
-      if [ -z "$pane" ] || [ "$(term_tag_of "$pane" role)" != "$role" ]; then
+      pane=$(place_of "$role" "$pid") && tag=$(term_tag_of "$pane" role)
+      [ $? != 142 ] || { say "the watch: due its finish ($why), but tmux gave no answer - the next pass looks again"; continue; }
+      if [ -z "$pane" ] || [ "$tag" != "$role" ]; then
         if [ "${sid:--}" = "-" ]; then say "the watch: due its finish ($why), but its session could not be read - nothing done"; continue; fi
         [ "$(cat "$MM_STATE_DIR/$role.elsewhere-said" 2>/dev/null)" = "$sid" ] && continue
         echo "$sid" > "$MM_STATE_DIR/$role.elsewhere-said"
@@ -616,7 +619,8 @@ if [ "$there" = 0 ]; then
   else
     # A ROLE WHOSE PANE IS BACK AT ITS SHELL IS STARTED AGAIN IN IT (the reviewer, 2026-10-10: "it opened all the panes but
     # i had to manually start each agent" - the night run had closed the roles and left the session and its panes)
-    started=""
+    started=""; list=$(term_list "$SESSION")
+    [ -n "$list" ] || echo "agents.sh: tmux did not list the panes, so no role was looked at or started - bash agents.sh again" >&2
     while read -r pane role cmd; do
       case " $ROLES " in *" $role "*) ;; *) continue ;; esac     # a pane's tag that is no role's: left alone
       if is_bg "$role"; then              # its pane is a view, given again when it was left; the role by itself
@@ -628,9 +632,9 @@ if [ "$there" = 0 ]; then
       case "$cmd" in
         zsh|-zsh|bash|-bash|sh|-sh) start_role "$pane" "$role" "$(term_tag_of "$pane" colour)" && started="$started $role" ;;
       esac
-    done < <(term_list "$SESSION")
+    done < <(printf '%s\n' "$list")
     if [ -n "$started" ]; then echo "The roles' session '$SESSION' is already running - started again:$started. Attaching."
-    else echo "The roles' session '$SESSION' is already running, every role in it - attaching. To stop it and start again: bash agents.sh --restart"; fi
+    elif [ -n "$list" ]; then echo "The roles' session '$SESSION' is already running, every role in it - attaching. To stop it and start again: bash agents.sh --restart"; fi
     load_tmux_conf
     release_start      # before the attach, which keeps this process id for hours and runs no EXIT trap
     term_attach "$SESSION"

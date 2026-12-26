@@ -188,16 +188,19 @@ def test_each_call_to_tmux_ends_at_its_limit_but_the_attach(tmp_path):
     from concurrent.futures import ThreadPoolExecutor
     calls_ = ["term_has ex", "term_panes ex", "term_split 3 down /d", "term_send 3 hi", "term_capture 3 -e",
               "term_capture 3 200", "term_cmd 3", "term_tag 3 role r", "term_tag_of 3 role", "term_list ex",
-              "term_kill ex", "term_focus 3", "term_layout ex", "term_new ex /d", "MM_TMUX_SOCKET=own; term_new ex /d"]
+              "term_pane_of_pid ex $$", "term_kill ex", "term_focus 3", "term_layout ex", "term_new ex /d",
+              "MM_TMUX_SOCKET=own; term_new ex /d"]
     ends_142 = {"term_has ex", "term_panes ex", "term_split 3 down /d", "term_send 3 hi", "term_capture 3 -e",
-                "term_capture 3 200", "term_tag_of 3 role"}
+                "term_capture 3 200", "term_tag_of 3 role", "term_pane_of_pid ex $$"}
 
     def timed(n):
         at = tmp_path / str(n)
         (at / "bin").mkdir(parents=True)
-        env = dict(stubs(at), MM_TERMINAL="tmux", SESSION="ex", MM_STATE_DIR=str(at), MM_PROJECT="Ex", MM_TMUX_LIMIT="1")
+        env = dict(stubs(at), MM_TERMINAL="tmux", SESSION="ex", MM_STATE_DIR=str(at), MM_PROJECT="Ex",
+                   MM_TMUX_LIMIT="3")
         recorded = "".join(TMUX.splitlines(True)[:2])
-        (at / "bin" / "tmux").write_text(recorded + "/bin/sleep 9 2>/dev/null & exec /bin/sleep 9\n", encoding="utf-8")
+        (at / "bin" / "tmux").write_text(recorded + "/bin/sleep 25 2>/dev/null & exec /bin/sleep 25\n",
+                                         encoding="utf-8")
         t = time.monotonic()
         out = subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; said=$({calls_[n]}); rc=$?; echo "$rc:$said"'], env=env,
                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
@@ -205,15 +208,16 @@ def test_each_call_to_tmux_ends_at_its_limit_but_the_attach(tmp_path):
     with ThreadPoolExecutor(5) as pool:
         for script, took, out, made in pool.map(timed, range(len(calls_))):
             rc, said = out.stdout.strip().split(":", 1)
-            assert took < 6 and said == "" and len(made) == 1, (script, took, out, made)
+            assert took < 20 and said == "" and len(made) == 1, (script, took, out, made)
             assert script not in ends_142 or rc == "142", (script, rc)
             assert "term_new" not in script or rc == "1", (script, rc)
             assert "SOCKET" not in script or "gave no answer" in out.stderr, out
     # the attach stays; and what tmux says, and its own exit, come through as they are
-    env = dict(stubs(tmp_path), MM_TERMINAL="tmux", MM_TMUX_LIMIT="1")
-    (tmp_path / "bin" / "tmux").write_text('#!/bin/sh\ncase "$*" in *attach*) /bin/sleep 2; echo attached ;; '
+    env = dict(stubs(tmp_path), MM_TERMINAL="tmux", MM_TMUX_LIMIT="3")
+    (tmp_path / "bin" / "tmux").write_text('#!/bin/sh\ncase "$*" in *attach*) /bin/sleep 5; echo attached ;; '
                                            "*) printf 'one\\ntwo'; echo why >&2; exit 3 ;; esac\n", encoding="utf-8")
-    for script, want in (("term_attach ex", (0, "attached\n", "")), ("term_split 3 down /d", (3, "one\ntwo", "why\n"))):
+    for script, want in (("term_attach ex", (0, "attached\n", "")), ("term_split 3 down /d", (3, "one\ntwo", "why\n")),
+                         ("term_send '' hi", (1, "", ""))):       # no pane: tmux, not asked, would take the active one
         out = subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; {script}'], env=env, stdin=subprocess.DEVNULL,
                              capture_output=True, text=True, timeout=30)
         assert (out.returncode, out.stdout, out.stderr) == want, (script, out)

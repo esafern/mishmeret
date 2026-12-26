@@ -1430,7 +1430,8 @@
   "default": "mishmeret/term.sh",
   "selection": {
    "mishmeret/term.sh": ["tests/test_term.py", "-k", "limit"],
-   "mishmeret/agents.sh": ["tests/test_restart.py", "-k", "no_others or no_session or not_typed or next_pass or no_ring or not_listed"],
+   "mishmeret/agents.sh": ["tests/test_restart.py", "-k", "no_others or no_session or not_typed or next_pass or no_ring or not_listed or a_silence or finds_its_pane"],
+   "mishmeret/agents-morning.sh": ["tests/test_restart.py", "-k", "night_run_asks"],
    "mishmeret/board.py": ["tests/test_board.py", "-k", "last_command"]
   },
   "how": "recorded: notes/PLAN-TIMEOUT-MANAGER.md, the build (-- its selection -q -x)"

@@ -994,7 +994,8 @@ Linux systems have), but for the attach. A server that is stopped, not gone, ans
 the watch for 16 hours. A call that was cut is not taken for one that worked: no answer is not "no session", a pane
 that was not made has no role started in it, and a text that was cut gets no Enter. The watch's next pass tries again.
 A text already on its way may be typed when the server goes on: that role then has words in its prompt, and is not
-rung until they are cleared.
+rung until they are cleared. The night run looks at a role again after a silence; a line of its own that was cut it does
+not type again, and leaves the role open for you, saying so. `--next` tells you, and types nothing.
 
 Under WezTerm a session is a workspace of the window `bash agents.sh` runs in - run outside a WezTerm window, it stops
 and says so; no script starts one. A pane's role and color are lines of `<state_dir>/panes-<session>.tsv`, begun

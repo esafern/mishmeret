@@ -115,10 +115,17 @@ ANSWERED A on the page, Board #203, 2026-12-26: A, B and C built, `builder-tmux-
   the same words; the verifier found the same (#2798's MEDIUM). From a second session it goes to that session.
 - A REAL WATCH PASS on a real tmux server of its own, stopped, limit 2 s: a pass with a start due ended after 2.9 s and
   did nothing, one with a ring due after 2.5 s. Let go, the next pass started the role, and rang it.
-- Mutations: notes/timeout-manager/mutations.json, 24 rows, each red. 14 stored rows re-pointed, each red.
-- NOT TRIED: a job's own message under a real pi session. The ring to a pi role, and the message's row and ring, are
-  each tested; the whole way is not. If tmux stops between a start's Enter and the look at its pane, the start counts
-  as made, and the role is tried again only after its ten minutes.
+- NOT YET (#2809, notes/reviews/tmux-limit-build-2026-12-26.md): B did not hold where a session's pane is looked for by
+  its process. The night run typed into another role's pane, a fenced role's finish was lost with no word, and a role
+  due its finish was said to run elsewhere. Mended as the verifier's own mend does. Then each read of tmux and each use
+  of its answer was gone through, and three more were mended in the night run: a screen not read is not a role that did
+  not say it is ready; no /exit after a /clear that was cut; a cut line is not typed over, but left for the reviewer.
+- LEFT, a silence that does no harm: the morning's script says "its pane was not found", or "did not finish; look at its
+  pane"; a start by name says "its pane is not at its shell". Nothing is typed.
+- The verifier ran C under a real pi session: the job's end was put on the Board, rung, and sent to its model.
+- Mutations: notes/timeout-manager/mutations.json, 35 rows, each red. 14 stored rows re-pointed, each red.
+- If tmux stops between a start's Enter and the look at its pane, the start counts as made, and the role is tried again
+  only after its ten minutes.
 
 ## For the reviewer
 

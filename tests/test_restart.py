@@ -30,13 +30,13 @@ def keep():
         json.dump(panes, fh)
 to = a[a.index("-t") + 1] if "-t" in a else ""
 to = to or next(iter(panes), "")          # an empty target is the active pane, as tmux has it
-if a[0] in os.environ.get("BAD", "").split():
-    how = os.environ["HOW"]
-    if how == "hangs":                    # a stopped server: the client waits, and its output stays open elsewhere
-        import subprocess, time
-        subprocess.Popen(["/bin/sleep", "9"], stderr=subprocess.DEVNULL)
-        time.sleep(9)
-    sys.exit(how == "fails")
+once = os.path.exists(D + "/once") and open(D + "/once").read() == a[0]
+if once or a[0] in os.environ.get("BAD", "").split():
+    how = "is cut" if once else os.environ["HOW"]
+    once and os.remove(D + "/once")
+    # cut at its limit, as term.sh says it. Never a real wait (test_term.py has it): with a limit of a second, a busy
+    # Mac cut the calls that were well
+    sys.exit({"fails": 1, "says nothing": 0, "is cut": 142}[how])
 if a[0] == "has-session":
     sys.exit(0 if panes else 1)
 elif a[0] == "kill-session":
@@ -57,9 +57,11 @@ elif a[0] == "list-panes" and "pane_pid" not in a[-1]:
 elif a[0] == "list-panes":
     print(os.environ.get("SHELLS", ""))
 elif a[0] == "capture-pane":
-    print("\u276f\u00a0")
+    print(os.environ.get("SCREEN", "\u276f\u00a0"))
 elif a[0] == "send-keys" and "-l" in a:
     said = a[-1]
+    if said == "/exit":
+        open(D + "/live.json", "w").write("[]")
     panes[to]["ran"] = open(said[3:-1]).read() if said.startswith(". '") else said      # a line read from its file
     keep()
 elif a[0] == "display-message":
@@ -116,9 +118,9 @@ class Project:
                                   stdin=subprocess.DEVNULL, capture_output=True)
         return {t["role"]: t["ran"] for t in self.panes().values() if "ran" in t}
 
-    def tmux(self, *verbs, how="hangs"):
+    def tmux(self, *verbs, how="is cut"):
         """From now on these calls go wrong so; none given, tmux is well again. -> the calls made before."""
-        self.env.update(BAD=" ".join(verbs), HOW=how, MM_TMUX_LIMIT="1")
+        self.env.update(BAD=" ".join(verbs), HOW=how)
         calls = [json.loads(c) for c in self.text("calls").splitlines()]
         (self.tmp / "calls").unlink(missing_ok=True)
         return calls
@@ -418,7 +420,7 @@ def test_the_lock_is_let_go_before_the_attach(p):
 
 # A CALL TO TMUX THAT WAS CUT IS NOT TAKEN FOR ONE THAT WORKED (notes/PLAN-TIMEOUT-MANAGER.md, B; Board #203 A)
 @pytest.mark.parametrize("there", [True, False])
-@pytest.mark.parametrize("how", ["fails", "says nothing", "hangs"])
+@pytest.mark.parametrize("how", ["fails", "says nothing", "is cut"])
 def test_a_role_with_no_pane_made_is_started_in_no_others(p, how, there):
     """An empty pane's id is, to tmux, the active pane: the role's tag was written over another's, and its line typed
     there. Its own pane, in the session there or in a new one; the next pass makes it."""
@@ -503,3 +505,100 @@ def test_a_finish_that_was_not_typed_is_told(p):
     p.run("--next", B, "%2")
     assert [c[-1] for c in p.tmux() if c[0] == "send-keys"] == ["/clear"], p.log
     assert "/clear was not typed: the terminal did not take it" in p.text("alerts"), p.log
+    p.tmux("show-options")
+    p.run("--next", B, "%2")
+    assert "send-keys" not in {c[0] for c in p.tmux()} and "was not given to it" not in p.log, p.log
+    assert "tmux gave no answer, so nothing was typed" in p.text("alerts"), p.log
+
+
+# THE CALLERS THAT READ A SILENCE AS AN ANSWER (mishmeret-verifier's MEDIUM 1-2 and LOW 1 on #2803)
+def in_its_pane(p, minutes, *said, **night):
+    """The builder live and idle in %2, its last turn `minutes` ago with these words."""
+    cfg = json.loads(p.cfg.read_text(encoding="utf-8"))
+    cfg["night"].update({"finish_pause": 0, "finish_exit_command": "/done-and-out"}, **night)
+    p.cfg.write_text(json.dumps(cfg), encoding="utf-8")
+    at = lambda m: (datetime.now().astimezone() - timedelta(minutes=m)).isoformat(timespec="seconds")
+    words = "\n\n".join(("All landed.", *said))
+    recs = [{"type": "agent-setting", "agentSetting": B},
+            {"type": "user", "timestamp": at(minutes + 1), "message": {"role": "user", "content": "work"}},
+            {"type": "assistant", "timestamp": at(minutes), "message": {
+                "model": "placeholder-model", "content": [{"type": "text", "text": words}],
+                "usage": {"input_tokens": 10, "output_tokens": 5}}},
+            {"type": "system", "subtype": "turn_duration", "timestamp": at(minutes)}]
+    path = p.tmp / "tx" / "s1.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    os.utime(path, (time.time() - minutes * 60,) * 2)
+    p.row(B, "start", "s1", minutes + 30, source="startup")
+    p.open()
+    (p.tmp / "live.json").write_text(json.dumps([{"name": B, "status": "idle", "sessionId": "s1", "pid": os.getpid(),
+                                                  "kind": "interactive"}]), encoding="utf-8")
+    p.env["SHELLS"] = f"{os.getppid()} %2"
+
+
+typed = lambda calls: [(c[2], c[-1]) for c in calls if c[0] == "send-keys" and "-l" in c]
+READY = "The session is ready to clear and exit."
+
+
+@pytest.mark.parametrize("cut, said, sent", [
+    ("list-panes", [READY], ["/clear", "/exit"]), ("capture-pane", [], ["/clear", "/exit"]),
+    ("send-keys", [READY], ["/clear", "/clear", "/exit"]), ("send-keys", [], ["Has this session finished"]),
+    ("send-keys", None, ["/done-and-out"])])
+def test_a_night_run_asks_nothing_for_a_silence(p, cut, said, sent):
+    """One call cut in the night: a role that had said it is ready was asked to report back, in another role's pane or
+    in its own; a /clear cut off was followed by /exit. Words typed with no Enter are not typed over: left open, told."""
+    in_its_pane(p, 10 if said is not None else 6000, *(said or []))
+    night = p.state / "night" / datetime.now().date().isoformat()
+    night.mkdir(parents=True)
+    if said is not None:
+        (night / "ex-builder.land-sent").touch()
+        os.utime(night / "ex-builder.land-sent", (time.time() - 1200,) * 2)
+    p.stub("ioreg", "#!/bin/sh\necho '  \"HIDIdleTime\" = 9000000000000'\n")
+    p.stub("caffeinate", "#!/bin/sh\nexit 0\n")
+    p.env.update({"SCREEN": READY} if cut == "capture-pane" else {})
+    p.tmux()
+    (p.tmp / "once").write_text(cut, encoding="utf-8")
+    subprocess.run(["bash", os.path.join(PKG, "agents-morning.sh"), "--night"], env=p.env, timeout=120,
+                   stdin=subprocess.DEVNULL, capture_output=True)
+    log, got = (night / "log.txt").read_text(encoding="utf-8"), typed(p.tmux())
+    assert not (p.tmp / "once").exists() and {pane for pane, _ in got} == {"%2"}, (got, log)
+    assert [w[:len(s)] for (_, w), s in zip(got, sent)] == sent and len(got) == len(sent), (got, log)
+    if sent[-1] == "/exit":
+        assert "tmux gave no answer - looked at again next pass" in log, log
+        assert "ex-builder: not running - closed " in log, log
+    else:
+        assert "not typed - the terminal did not take it; left open for you" in p.text("alerts"), log
+
+
+def test_a_fenced_roles_finish_waits_for_the_pass_that_finds_its_pane(p):
+    """Its close file, taken once, was taken with no pane found: the role was never closed, and no word said so."""
+    in_its_pane(p, 5, READY)
+    cfg = json.loads(p.cfg.read_text(encoding="utf-8"))
+    p.cfg.write_text(json.dumps(dict(cfg, fence={"hand": [B], "roles": [B]})), encoding="utf-8")
+    (p.state / "closing" / B).mkdir(parents=True)
+    (p.state / "closing" / B / "%2").write_text(f"s1 {'a' * 32}\n{READY}", encoding="utf-8")
+    p.tmux("list-panes")
+    p.run("--watch")
+    assert not (p.state / "closing" / f"{B}.taken").exists() and not typed(p.tmux()), p.log
+    p.run("--watch")
+    until = time.time() + 30
+    while time.time() < until and "/exit" not in p.text("calls"):
+        time.sleep(0.2)
+    assert ("%2", "/clear") in typed(p.tmux()), p.log
+
+
+@pytest.mark.parametrize("cut", ["list-panes", "show-options"])
+def test_a_role_due_its_finish_is_not_said_to_run_elsewhere_for_a_silence(p, cut):
+    in_its_pane(p, 400)
+    p.tmux(cut)
+    p.run("--watch")
+    assert "due its finish" in p.log and "tmux gave no answer - the next pass looks again" in p.log, p.log
+    assert not typed(p.tmux()) and "outside its pane" not in p.text("alerts"), p.log
+    p.run("--watch")
+    assert typed(p.tmux()) == [("%2", "/done-and-out")], p.log
+
+
+def test_a_start_by_hand_says_that_the_panes_were_not_listed(p):
+    p.open()
+    p.tmux("list-panes")
+    p.run()
+    assert "tmux did not list the panes" in p.did.stderr and "every role in it" not in p.did.stdout, p.did
