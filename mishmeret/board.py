@@ -1630,7 +1630,10 @@ def waiting_on(role, events=None):
 # and at BUDGET_WARN percent of a window (the config's budget.warn_percent) every role is told once, by a hook - to keep
 # its work landable and keep working, never to finish for the budget alone: a finish buys nothing against a limit, which
 # stops the account, not the session.
-BUDGET_WARN = config.load()["budget"]["warn_percent"]
+# A project with sessions and no Board has no budget, and its starts import this module all the same: role_sessions.py
+# asks it for a role's name (mishmeret-verifier's MEDIUM, #2782: no role started). With neither part, it stops here
+_NO_BOARD = "tmux_session" in config.load() and "budget" not in config.load()
+BUDGET_WARN = 100 if _NO_BOARD else config.load()["budget"]["warn_percent"]
 WINDOWS = (("five_hour", "5-hour"), ("seven_day", "7-day"))
 
 

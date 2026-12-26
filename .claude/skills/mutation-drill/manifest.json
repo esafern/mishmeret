@@ -529,6 +529,10 @@
    ],
    "mishmeret/project_shim.py": [
     "tests/test_setup_project.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_setup_project.py",
+    "tests/test_config.py"
    ]
   },
   "how": "recorded: the Norm fix's own run of its 18 rows (notes/PLAN-NORM-FIX.md; the verifier's #647, #653)"

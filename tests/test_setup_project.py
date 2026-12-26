@@ -478,6 +478,38 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
         out.stdout
 
 
+def test_a_project_as_the_setup_leaves_it_starts_its_roles_with_no_board(tmp_path):
+    """mishmeret-verifier's MEDIUM (#2782): the setup says that agents.sh starts the roles and only the watch needs a
+    Board part; since e83dca38 role_sessions.py imports board.py, which read `budget` at its import, and nothing
+    started. The project that the setup wrote, its own agents.sh in each way that starts a role; tmux and claude are
+    stubs."""
+    from test_restart import TMUX
+    root, (_, head) = clone(tmp_path), checkout(tmp_path)
+    args = (root, "--project", "The Book", "--operator", "the-book-operator", "--role",
+            f"book-builder={tmp_path / 'book-builder'}", "--sessions", "--write")
+    out = setup(tmp_path, *args, pins={head: os.path.dirname(PKG)})
+    assert out.returncode == 0 and "the config has no Board part" in out.stdout, out.stdout + out.stderr
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "home").mkdir()
+    # every call names the project's own server first, `-L the-book`
+    for name, text in (("tmux", TMUX.replace("sys.argv[1:]", "sys.argv[3:]") % (sys.executable, str(tmp_path))),
+                       ("claude", "#!/bin/sh\necho '[]'\n"), ("sleep", "#!/bin/sh\n")):
+        (tmp_path / "bin" / name).write_text(text, encoding="utf-8")
+        (tmp_path / "bin" / name).chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}
+    env.update(MISHMERET_DIR=str(tmp_path / "mm"), HOME=str(tmp_path / "home"), TERM="dumb",
+               PATH=f"{tmp_path / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    kept, both = tmp_path / "panes.json", ["book-builder", "the-book-operator"]
+    for how, roles in (((), both), (("book-builder",), both[:1]), (("--resume",), both), (("--restart",), both)):
+        panes = json.loads(kept.read_text()) if kept.exists() else {}
+        kept.write_text(json.dumps({p: {k: v for k, v in t.items() if k != "ran"} for p, t in panes.items()}))
+        run = subprocess.run(["bash", str(root / "agents.sh"), *how], capture_output=True, text=True, timeout=60,
+                             stdin=subprocess.DEVNULL, env=env)
+        panes = json.loads(kept.read_text()) if kept.exists() else {}
+        started = sorted(t["role"] for t in panes.values() if "claude --agent" in t.get("ran", ""))
+        assert run.returncode == 0 and started == roles, (how, run, panes)
+
+
 def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_said(tmp_path):
     """notes/PLAN-GUARD-TIMEOUT.md, design 1b (mishmeret-architect's condition 3): the hook entry written gives the
     guard role_guard.DEADLINE + 3 s - past the entry's limit Claude Code runs the call unjudged; a project's own entry

@@ -254,6 +254,8 @@ def test_the_core_reaches_a_project_only_with_its_four_parts_at_every_reader(tmp
     monkeypatch.setattr(link_skills, "LESSONS", str(tmp_path / "pin" / "LESSONS.md"))
     monkeypatch.setattr(sr, "CORE_DIR", str(pin / "briefs"))
     proj = tmp_path / "proj"
+    # read at its import, which another file's test may have made under another project's config (#2782, the LOW)
+    monkeypatch.setattr(sr, "BRIEFS", project_config(proj)["start_reads"]["briefs"])
     (proj / ".claude" / "roles").mkdir(parents=True)
     (proj / ".claude" / "roles" / "ex-operator.md").write_text("START READS: .gitignore\n", encoding="utf-8")
     (proj / ".claude" / "roles" / "ex-verifier.md").write_text("START READS: .claude/briefs/core.md\n",

@@ -51,9 +51,9 @@ was meant, and its words were old.
   "verified through" a commit that was no longer main's tip.
 - Ten made a commit under another commit's message. Six of these are on the first project's main for good.
 - THE CORE'S RULE AGAINST IT HAS NOT BEEN TRIED. It has stood in the core since 12-25 07:52 (6e180c00: "a file is sent
-  or committed in a later call than the one that writes or measures it", "under a fresh name"), and the core is handed back
-  at each compaction, where this begins. Three of the sixteen are later than that, all at the first project, whose pin
-  (f58d2690) does not have the rule yet. Mishmeret has had it for less than a day, with no case since.
+  or committed in a later call than the one that writes or measures it", "under a fresh name"), and the core is handed
+  back at each compaction, where this begins. Three of the sixteen are later than that, all at the first project, whose
+  pin (f58d2690) does not have the rule yet. Mishmeret has had it for less than a day, with no case since.
 
 NOT SEARCHED: roles run by pi; acts that no pattern of mine names; what a role did in a browser or on a server; stops
 before 12-01, but for the usage limit's; anything before 10-01.
@@ -100,8 +100,8 @@ PROPOSED, and all that the record supports:
   fixed words that a second session was resumed, and a refusal there would be lost in silence; so A is asked of the
   command line's `send` alone, not of board.send.
 - B. `land.py commit` refuses a message that is, word for word, that of one of the branch's last 200 commits. It
-  compares the message as it will be committed, since land.py adds lines to the file's text. It catches nine of the ten; no
-  such commit was on the branch before the tenth. On the two mains 12 commits have such a message: six are these, two
+  compares the message as it will be committed, since land.py adds lines to the file's text. It catches nine of the ten;
+  no such commit was on the branch before the tenth. On the two mains 12 commits have such a message: six are these, two
   were meant, and four were not traced.
 - `ask` gets no such rule: no question was asked again in the same words by mistake.
 

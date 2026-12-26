@@ -99,6 +99,18 @@ Norm's b330abc is its pin, a Mishmeret commit, and the base is 2718217.
 - LOW 1: a project's name giving `com.mishmeret` or no letters at all is refused with `--sessions`, said; test rows.
 - Mutations: 18 rows, all RED (n9 re-pointed to the printed keys; n2, n14 moved; n16-n18 new).
 
+## Mended 2026-12-26: a project with no Board part started no role (mishmeret-verifier's MEDIUM, #2782)
+
+THE CASE: a project as this setup leaves it, `bash agents.sh`: "role_sessions.py failed (rc 1) - nothing started", over
+"this project's config has no board part". Since e83dca38 (12-24) role_sessions.py imports board.py, for a role's name,
+and board.py read the config's `budget` at its import. No live project met it: the three have a Board part.
+THE MEND: board.py takes 100 for the percent where the config has sessions and no budget; with no Board nobody is told
+of it. With neither part (the guard alone) it stops at its import with its sentence, as before (tests/test_config.py).
+THE TEST is the case: the project that the setup wrote, its own agents.sh as a start, a start by name, `--resume` and
+`--restart`. The test of this piece stopped at `config.py --shell`, so nothing saw it. Rows n19, n20.
+Beside it, a test's own: tests/test_shipped_skills.py sets the report's BRIEFS, which it had read at its import, under
+whatever config the first test file to import it had; with tests/test_own_project.py before it, it was red (its LOW).
+
 ## Left, said
 
 - A project set up before this keeps its shim, its agent files and any root scripts of its own: setup_project.py
