@@ -39,6 +39,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2792 the verifier: #2789's mend, "#N" under the guard alone, READY TO LAND at f657f705, no finding. LANDED;
   pinned ff246722db022ecc8fc22ef7d9d7cd19179cef8a; Girsa told, nothing in it for a live project. From this pin a project
   may be set up with the guard alone. GitHub has the fault until the next push (#200).
+- #2796 the verifier: the timeout manager's plan READY ONCE REVISED at 6ad33cac; the reviewer gets its question after
+  the revision. A pi role that ends its turn with a long job running is not told of its end: five of norm-builder's,
+  2.2 to 9.6 hours unseen. A note for norm-operator with a way until it is mended (`board.py wait --gone PID`, not run
+  under pi), on the reviewer's clipboard, which was empty; kept as .night/operator-keep/norm-long-jobs-2026-12-26.txt.
+- NORM'S NOTE OF 12-25 DID ARRIVE: Norm runs c61cc90d since its 59dac80, 12-25 11:49. So the state's line on it goes.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
