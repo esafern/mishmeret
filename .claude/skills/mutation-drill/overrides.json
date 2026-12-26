@@ -118,6 +118,10 @@
   }
  },
  "notes/background/mutations.json": {
+  "b20 the sessions not read again after --restart's kill": {
+   "old": "  n=0\n  while :; do\n    SESSIONS=",
+   "new": "  n=0\n  while false; do\n    SESSIONS="
+  },
   "b21 the window's panes no views": {
    "old": "    ! is_bg \"$role\" || view_in \"$prev\" \"$role\" \"$(colour_of \"$role\")\"\n",
    "new": ""
@@ -491,6 +495,10 @@
   "s1 the pi start line typed from a file": {
    "old": "  term_send \"$1\" \". '$file'\"",
    "new": "  term_send \"$1\" \"$3\""
+  },
+  "s2 the tmux server started without the six names": {
+   "old": "    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM",
+   "new": "    pane=$(command tmux ${MM"
   },
   "s5 the role's names among them (V144 NOTE 1)": {
    "old": "MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN MISHMERET_DOOR\"",

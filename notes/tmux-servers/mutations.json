@@ -1,0 +1,14 @@
+[
+ ["g1 -L a name is a server of its own", "        elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):\n            continue\n        if verb", "        elif own_env or sock or _own_tmux_env(prefix, command, masked, m.start(), cwd):\n            continue\n        if verb"],
+ ["g2 -S the live socket alone, not its folder", "    return os.path.dirname(os.path.realpath(path)) in [os.path.dirname(os.path.realpath(p)) for p in live if p]", "    return os.path.realpath(path) in [os.path.realpath(p) for p in live if p]"],
+ ["g3 a session named outright let through on a named server", "        if verb != \"kill-server\" and not sock:", "        if verb != \"kill-server\":"],
+ ["g4 a -S outside the folder refused", "                                           _expand(_word(sock.group(2)), command[:m.start()]))):\n                continue\n", "                                           _expand(_word(sock.group(2)), command[:m.start()]))):\n                pass\n"],
+ ["t1 a call by the function names no socket", "tmux() { command tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} \"$@\"; }", "tmux() { command tmux \"$@\"; }", "mishmeret/term.sh"],
+ ["t2 the session made on the default server", "tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} new-session", "tmux new-session", "mishmeret/term.sh"],
+ ["t3 the attach to the default server", "  exec tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} attach-session", "  exec tmux attach-session", "mishmeret/term.sh"],
+ ["t4 a second set of panes at the move", "command tmux -L default has-session -t \"=$1\" 2>/dev/null; then", "false; then", "mishmeret/term.sh"],
+ ["t5 the default server asked with no socket named", "    if [ -n \"${MM_TMUX_SOCKET:-}\" ] && command", "    if command", "mishmeret/term.sh"],
+ ["c1 any name taken for a socket", "    if not re.fullmatch(r\"[A-Za-z0-9_.-]+\", cfg.get(\"tmux_socket\", \"x\")) or", "    if", "mishmeret/config.py"],
+ ["c2 tmux's own default taken", " or cfg.get(\"tmux_socket\") in (\"default\", \".\", \"..\"):", ":", "mishmeret/config.py"],
+ ["c3 the shell form does not name it", "         (\"tmux_socket\", \"MM_TMUX_SOCKET\", str))", "         )", "mishmeret/config.py"]
+]

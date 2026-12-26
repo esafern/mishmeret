@@ -28,6 +28,7 @@ def sample():
              "corner": False, "tmux": False}],
         "page_order": ["builder", "operator"], "operator": "ex-operator", "board_dir": "~/board",
         "board_port": 9450, "terminal": "tmux", "background": False, "tmux_session": "ex", "tmux_conf": "~/.tmux-ex.conf",
+        "tmux_socket": "ex-own",
         "claude_projects": "~/.claude/projects",
         "agent_files": ".claude/agents/{role}.md", "python": "venv/bin/python", "launchd_prefix": "org.example", "state_dir": "scratch/state",
         "night": {"check_every": 1, "you_idle": 2, "role_idle": 3, "landed_quiet": 4, "poll": 5, "context_limit": 6,
@@ -341,6 +342,24 @@ def test_the_terminal_is_tmux_or_wezterm_and_the_shell_form_names_it(write):
     for bad in ("screen", "", 1):
         write(dict(sample(), terminal=bad))
         with pytest.raises(config.ConfigError, match="terminal"):
+            config.load()
+
+
+def test_a_tmux_socket_is_a_plain_name_and_never_tmuxs_own(write):
+    """notes/PLAN-TMUX-SERVERS.md, step 2 (the architect's condition 1): an OPTIONAL top-level `tmux_socket`, the name of the
+    project's own tmux server - never "default", which other projects share, nor a path. term.sh reads it as
+    MM_TMUX_SOCKET, empty when absent."""
+    shell = lambda: subprocess.run([sys.executable, os.path.join(PKG, "config.py"), "--shell"], capture_output=True,
+                                   text=True, env=os.environ).stdout.splitlines()
+    for value, said in ((None, "''"), ("ex.own_1-a", "ex.own_1-a")):
+        cfg = dict(sample(), tmux_socket=value)
+        if value is None:
+            del cfg["tmux_socket"]
+        write(cfg)
+        assert config.load().get("tmux_socket") == value and f"MM_TMUX_SOCKET={said}" in shell(), value
+    for bad in ("default", "", "a/b", "..", "a b", "a\n", 1):
+        write(dict(sample(), tmux_socket=bad))
+        with pytest.raises(config.ConfigError, match="tmux_socket"):
             config.load()
 
 

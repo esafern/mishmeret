@@ -73,6 +73,7 @@ has the Board or the sessions part.
 | Field | What it is |
 |---|---|
 | `terminal` | `"tmux"` (absent) or `"wezterm"` (The terminal, below) |
+| `tmux_socket` | The name of the project's own tmux server (`tmux -L <name>`), letters, digits, `_`, `.` and `-`; absent, tmux's default server, shared with every project that names none. A new project sets it (The terminal, below) |
 | `background` | `true`: the roles run in Claude Code's background sessions, with no terminal needed (Roles in the background, below); absent, `false`: each in its pane |
 | `nickname` | The project as a person reads it, for a long name: the Board's and a history page's titles, the calendar's name, the alerts, the tmux window `"<nickname> (tmux)"`; absent, `project`; never empty. A config gains it in the pin move to a commit that reads it - an older pin refuses the key |
 | `python` | The project's Python, relative to the root, for the roles' panes; land.py's gate and `--tests` run pytest under it, from the main clone (a named one missing is refused); with none, under the Python that started land.py |
@@ -667,8 +668,8 @@ process id, and one ten minutes old, or whose process is gone, does not count.
 TO STOP EVERYTHING, take the watch away first, or it starts the roles that were cut within a minute:
 
     bash agents-morning.sh --remove-watch
-    tmux kill-session -t <the config's tmux_session>
-    bash agents-morning.sh --install-watch       when the roles are to go on
+    tmux kill-session -t <the config's tmux_session>       (with a `tmux_socket`: tmux -L <it> kill-session ...)
+    bash agents-morning.sh --install-watch                 when the roles are to go on
 
 `claude stop` typed by hand on a role in the background leaves the reason `other` too (measured, Claude Code 2.1.358),
 so it reads as a kill, and that role comes back in the same way.
@@ -961,8 +962,18 @@ nothing under WezTerm; their renaming waits for the next change of a required ke
 
 Under tmux, the session `term_new` makes titles the outer terminal with the project's full name (`set-titles on` and
 `set-titles-string`, `#` and `%` doubled) and names its window `"<nickname> (tmux)"`, which turns automatic-rename off
-for it (notes/PLAN-WINDOW-TITLE.md). Both are the session's own, never global: the projects share one server and one
+for it (notes/PLAN-WINDOW-TITLE.md). Both are the session's own, never global: projects may share one server and one
 `tmux_conf`. A running session keeps its names until it is made again.
+
+A TMUX SERVER OF THE PROJECT'S OWN (notes/PLAN-TMUX-SERVERS.md, step 2). On the default server a `kill-server` meant
+for one project ends every project's roles. With `tmux_socket` in the config every tmux call of the scripts names that
+server, `tmux -L <name>`, whatever pane they run in. By hand: `tmux -L <name> attach -t <the config's tmux_session>`,
+`tmux -L <name> ls`; a bare `tmux ls` shows the default server's alone. Moving a running project, by its operator:
+1. every role's state saved; `bash agents-morning.sh --remove-watch`, else the watch starts roles between two steps;
+2. the project's session ended on the default server, never the server: `tmux -L default kill-session -t '=<session>'`;
+3. the pin that knows the key and the key itself, in one commit;
+4. `bash agents.sh`, which brings back the roles that were cut, then `bash agents-morning.sh --install-watch`.
+While the default server still has a session of that name, agents.sh and the watch make none and say so.
 
 Under WezTerm a session is a workspace of the window `bash agents.sh` runs in - run outside a WezTerm window, it stops
 and says so; no script starts one. A pane's role and color are lines of `<state_dir>/panes-<session>.tsv`, begun
@@ -978,7 +989,8 @@ it sources, a library's function where what runs names it - so a test run of `ag
 kills, names a private server for each: `env -u TMUX TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`.
 The folder is made first: with one that is not there tmux says nothing and goes to the live server, so the guard
 refuses a tmux kill whose folder is neither there nor made earlier in the same command, one with an empty value or the
-live server's own folder, and `-S` with the live server's socket. So, for a test's tmux server: make its folder and set
+live server's own folder, and `-S` with any socket in that folder. `tmux -L <name> kill-...` alone is refused too: a
+project's own server is such a name in the live folder, and the guard cannot tell whose. So, for a test's tmux server: make its folder and set
 its variable in the same command as the kill, or name its socket with `tmux -S`. A removal written in a function is
 read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`.
 
@@ -988,8 +1000,8 @@ config or a role (MISHMERET_CONFIG, MISHMERET_CONFIG_BY_SHIM, MISHMERET_AS, CLAU
 MISHMERET_WOKEN), removes each from the roles' session for a server another started, and makes its first pane again
 after the removal. And a line typed before a new pane's shell has its line editor up is cut at the terminal's
 MAX_CANON (1,024 bytes on macOS): a pi role's start line, longer with each skill, is written to
-`<state_dir>/start-<role>.sh` and the pane types `. '<that file>'`. A Claude Code role's lines stay typed whole, each
-held under 1,024 bytes by a test. Not measured: WezTerm's server environment; Linux (MAX_CANON 4,096 there).
+`<state_dir>/start-<role>.sh` and the pane types `. '<that file>'`. So is a fenced role's and a resumed one's. A Claude
+Code role's fresh start is typed whole, held under 1,024 bytes by a test. Not measured: WezTerm's server environment; Linux (MAX_CANON 4,096 there).
 
 Measured on macOS (WezTerm 20240203, a private headless server; tmux on its own): the same 22 checks on each. Not
 measured: WezTerm's window (attaching, a start from inside one), Claude Code's own screen typed into by WezTerm, Linux,

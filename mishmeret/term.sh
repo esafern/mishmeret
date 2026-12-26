@@ -21,6 +21,12 @@
 # - type, read its screen, its command, its tag - have a third form here, background.py's, whatever the terminal.
 term_bg() { MISHMERET_CONFIG="$MISHMERET_CONFIG" "${MM_PYTHON:-python3}" "$(dirname "${BASH_SOURCE[0]}")/background.py" "$@"; }
 
+# A TMUX SERVER OF THE PROJECT'S OWN (notes/PLAN-TMUX-SERVERS.md, step 2; the reviewer's Board #62): with the config's
+# `tmux_socket` every call below names it, and a `kill-server` for one project ends no other's. `-L` goes before $TMUX,
+# so a script run in a pane of another server reaches this one. TWO CALLS GO PAST A SHELL FUNCTION and name it
+# themselves: `env ... tmux` (term_new) and `exec tmux` (term_attach)
+tmux() { command tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} "$@"; }
+
 term_tags_file() { echo "$MM_STATE_DIR/panes-$1.tsv"; }   # session -> WezTerm's tags file
 
 term_wez_panes() {   # session -> "pane_id cols tty_name" for each of its panes (WezTerm)
@@ -63,7 +69,12 @@ term_new() {   # session dir -> its first pane, made in dir; its id
     # without them; removed from this session for a server another started; the first pane, made before the removal
     # (V144 LOW 1), made again
     local pane x
-    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux new-session -d -s "$1" -x "$(tput cols || echo 200)" \
+    # NO SECOND SET OF PANES AT THE MOVE to a server of its own: the session still on the default one is ended first
+    if [ -n "${MM_TMUX_SOCKET:-}" ] && command tmux -L default has-session -t "=$1" 2>/dev/null; then
+      echo "$(basename "$0"): the config gives the roles a tmux server of their own (tmux_socket: $MM_TMUX_SOCKET), and the session $1 is still on the default one - end it there first (tmux -L default kill-session -t '=$1'), then run this again" >&2
+      return 1
+    fi
+    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} new-session -d -s "$1" -x "$(tput cols || echo 200)" \
       -y "$(tput lines || echo 50)" -c "$2" -P -F '#{pane_id}') || return 1
     for x in $TERM_DROP; do tmux set-environment -t "$1" -r "$x"; done
     tmux respawn-pane -k -c "$2" -t "$pane"
@@ -195,5 +206,5 @@ term_conf() {   # file -> the terminal's settings loaded from it, when it is the
 
 term_attach() {   # session -> this terminal shows it: tmux attaches; the WezTerm window already holds its panes
   if [ "${MM_TERMINAL:-}" = wezterm ]; then exit 0; fi
-  exec tmux attach-session -t "$1"
+  exec tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} attach-session -t "$1"
 }

@@ -39,6 +39,8 @@ elif verb == "get-text":
 """
 TMUX = """#!/bin/sh
 { printf 'tmux'; for a in "$@"; do printf '\\037%s' "$a"; done; printf '\\n'; } >> "$STUB_DIR/calls"
+[ "$1" = -L ] && { server=$2; shift 2; }
+[ "$1$server" = has-sessiondefault ] && [ -e "$STUB_DIR/on-default" ] && exit 0
 [ "$1" = new-session ] && env | grep -E '^(MISHMERET_|CLAUDE_CODE_AGENT=)' | cut -d= -f1 | sort > "$STUB_DIR/new-env"
 case "$1" in new-session|split-window) echo %7 ;; has-session) exit 1 ;; esac
 exit 0
@@ -125,6 +127,10 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
             (tmp_path / "calls").unlink(missing_ok=True)
             out, made = term(tmp_path, terminal, script, panes=ex)
             assert made == want, (terminal, script, made, out.stderr)
+            # with a server of the project's own (`tmux_socket`), every call names it, and WezTerm's are as they were
+            (tmp_path / "calls").unlink(missing_ok=True)
+            made = term(tmp_path, terminal, script, panes=ex, MM_TMUX_SOCKET="own")[1]
+            assert made == [["tmux", "-L", "own", *c[1:]] if c[0] == "tmux" else c for c in want], (terminal, script, made)
     # the conf: tmux's loaded when there; WezTerm reads its own
     conf = tmp_path / "t.conf"
     conf.write_text("", encoding="utf-8")
@@ -155,6 +161,24 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
     (tmp_path / "calls").unlink()
     out, made = term(tmp_path, "wezterm", "term_new ex /d", WEZTERM_UNIX_SOCKET="")
     assert out.returncode == 1 and "run this from a WezTerm window" in out.stderr and made == [], out.stderr
+
+
+def test_a_session_is_made_on_the_projects_own_server_once_the_default_one_has_none(tmp_path):
+    """notes/PLAN-TMUX-SERVERS.md, step 2: term_new past the shell function (`env ... tmux`) names the socket too, first
+    call and last; while tmux's default server still holds a session of that name it makes nothing and says how to end
+    it - a second set of panes, each role twice. With no socket named, that server is not asked: it is the one used."""
+    own = dict(MM_PROJECT="Example", MM_TMUX_SOCKET="own")
+    out, made = term(tmp_path, "tmux", "term_new ex /d", **own)
+    assert out.stdout.strip() == "%7" and made[0] == C("tmux -L default has-session -t =ex"), (made, out.stderr)
+    assert made[1][:6] == C("tmux -L own new-session -d -s") and all(c[:3] == C("tmux -L own") for c in made[1:]), made
+    (tmp_path / "on-default").touch()
+    (tmp_path / "calls").unlink()
+    out, made = term(tmp_path, "tmux", "term_new ex /d", **own)
+    assert out.returncode == 1 and out.stdout == "" and made == [C("tmux -L default has-session -t =ex")], made
+    assert "tmux -L default kill-session -t '=ex'" in out.stderr, out.stderr
+    (tmp_path / "calls").unlink()
+    out, made = term(tmp_path, "tmux", "term_new ex /d; term_pane_of_pid ex $$", MM_PROJECT="Example")
+    assert out.stdout.strip() == "%7" and not [c for c in made if "-L" in c], made
 
 
 def test_a_pane_holding_a_pager_is_not_at_its_shell(tmp_path):

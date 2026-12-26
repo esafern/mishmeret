@@ -1799,6 +1799,9 @@ def test_a_test_servers_folder_is_there_or_tmux_goes_to_the_live_one(tmp_path, m
                     f"{e}NO tmux kill-server; mkdir -p NO", f"mkdir -p NOT; {e}NO tmux kill-server",
                     f"tmux -S /tmp/tmux-{uid}/default kill-server", f"{e}THERE tmux -S /tmp/tmux-{uid}/default kill-server",
                     f"cd /tmp && tmux -S tmux-{uid}/default kill-server", f"tmux -S {tmp_path}/live/tmux-9/other kill-server",
+                    # another project's server, in the same folder; its session named outright is let through by no socket
+                    f"tmux -S {tmp_path}/live/tmux-9/theirs kill-server", f"tmux -S /tmp/tmux-{uid}/theirs kill-session -t theirs",
+                    f"{e}NO tmux -L own kill-server",       # no folder: tmux goes to the live one, whose names are taken
                     # a variable that nothing before it sets is empty: set in the last command, it is not in this one's shell
                     f"{e}$UNSET_X tmux kill-server", f'{e}"$UNSET_X/s" tmux kill-server', f"{e}${{UNSET_X}} bash k.sh",
                     f"{e}$UNSET_X tmux kill-server; UNSET_X=THERE",
@@ -1822,7 +1825,7 @@ def test_a_test_servers_folder_is_there_or_tmux_goes_to_the_live_one(tmp_path, m
                  f"X=$(mktemp -d); Y=$(mktemp -d); rm -rf $X; {e}$Y tmux kill-server", f"X=$(mktemp -d); rm -rf $X/*; {e}$X tmux kill-server",
                  f"{e}$(mktemp -d) tmux kill-server", f"export X=$(mktemp -d); {e}$X tmux kill-server",
                  f"X=$(mktemp -d); rm -rf $X; mkdir $X; {e}$X tmux kill-server",
-                 f"X=$(mktemp -d); rm -rf $X; X=$(mktemp -d); {e}$X tmux kill-server", f"{e}NO tmux -L own kill-server", "tmux -S NO/s kill-server",
+                 f"X=$(mktemp -d); rm -rf $X; X=$(mktemp -d); {e}$X tmux kill-server", f"{e}THERE tmux -L own kill-server", "tmux -S NO/s kill-server",
                  f"X=THERE; {e}${{X}} tmux kill-server", f"rm -rf THERE/*; {e}THERE tmux kill-server",
                  f"rm -f {tmp_path}/*; {e}THERE tmux kill-server", f"mv NO THERE; {e}THERE tmux kill-server"):
         assert why(fine) is None, fine
@@ -1973,7 +1976,7 @@ def test_the_role_guard_keeps_every_role_off_the_live_tmux_server(tmp_path):
     server, where $TMUX is set and tmux follows it ahead of TMUX_TMPDIR: a test's `TMUX_TMPDIR=<folder> tmux
     kill-server` stopped the live server and all five roles. Refused for every role, the operator too: kill-server, and
     kill-session / kill-window on the roles' session (no target, or one the guard cannot read, counts) - unless the
-    command reaches a server of its own (-S, -L other than default, or $TMUX cleared AND TMUX_TMPDIR set), also one
+    command reaches a server of its own (-S, or $TMUX cleared AND TMUX_TMPDIR set; -L alone names none), also one
     level into a script, which inherits the command's environment. And a heredoc with a QUOTED tag is words: its body
     was read as commands before (the old mask looked for the tag where the quotes had already become spaces).
     Placeholder paths and script."""
@@ -1988,12 +1991,16 @@ def test_the_role_guard_keeps_every_role_off_the_live_tmux_server(tmp_path):
     for refused in ("tmux kill-server", "TMUX_TMPDIR=/tmp/x/sock tmux kill-server; echo done",     # the incident
                     "tmux kill-session -t ex", "tmux kill-session", "tmux kill-window -t ex:0",
                     "tmux kill-session -t =ex", "env -u TMUX tmux kill-server", "tmux -L default kill-server",
+                    # each project's own server has a name in the live folder (notes/PLAN-TMUX-SERVERS.md, step 2)
+                    "tmux -L ex-own kill-server", "env -u TMUX tmux -Lex-own kill-server", "TMUX= tmux -L other kill-session -t other",
+                    "tmux -2 -L ex-own kill-pane -t %1", "bash -c 'tmux -L ex-own kill-server'",
                     "bash roles.sh --restart", "TMUX_TMPDIR=/tmp/x bash ./roles.sh", "bash -c 'tmux kill-server'",
                     "cd /tmp && /usr/bin/tmux kill-server", 'TMUX_TMPDIR=/tmp/x tmux -2 kill-session -t "$T"'):
         why = no(re.sub("/tmp/x(/sock)?", str(tmp_path), refused))      # there: refused for $TMUX alone (#2360)
         assert why and "LIVE tmux server" in why, refused
     for fine in ("env -u TMUX TMUX_TMPDIR=/tmp/x tmux kill-server", "tmux -S /tmp/x/sock kill-server",
-                 "tmux -L testsock kill-server", "env -u TMUX TMUX_TMPDIR=/tmp/x bash roles.sh --restart",
+                 "env -u TMUX TMUX_TMPDIR=/tmp/x tmux -L testsock kill-server", "tmux -L ex-own list-sessions",
+                 "env -u TMUX TMUX_TMPDIR=/tmp/x bash roles.sh --restart",
                  "unset TMUX; export TMUX_TMPDIR=/tmp/x; tmux kill-server", 'T=/tmp/x; TMUX= TMUX_TMPDIR="$T" tmux kill-server',
                  "tmux kill-session -t scratch-test", "tmux list-sessions", "echo 'tmux kill-server'",
                  "grep -n 'kill-server' x.py", 'git commit -m "never tmux kill-server"',
@@ -5189,8 +5196,8 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
                  # refuses -C attached (`unknown option`)
                  f'env "X=1" "{P}"', f'timeout 60 "--" {P}', 'git "-C/work/book" reset --hard',
                  'git --work-tree=/work/book status', 'git log --grep "X=1" -n 3', 'echo "MISHMERET_ROLE=x"',
-                 'grep -n "CLAUDE_CODE_AGENT=" file', 'echo "git push origin main"', 'tmux -Lx kill-server',
-                 'tmux "-Lx" kill-server', 'echo "$(echo a)" "X=1"',
+                 'grep -n "CLAUDE_CODE_AGENT=" file', 'echo "git push origin main"', 'tmux -S/work/x/s kill-server',
+                 'tmux "-S/work/x/s" kill-server', 'echo "$(echo a)" "X=1"',
                  # a copy keeps land.py's Board variable; land.py's own role and Board
                  f"cd /tmp/copy && MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
                  f"python3 {lp} land ex-builder code", f'python3 {bp} "send" --role ex-builder --to ex-verifier --text x',

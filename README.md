@@ -188,6 +188,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   pane. A role that says its closing sentence is cleared and started again by day; at night nothing is started. One
   close per pane: a prompt or a second closing sentence within the close's pause stands it down
   (`<state_dir>/closing/<pane>`, in the project's git-ignored state folder).
+- **A tmux server per project** (the config's OPTIONAL `tmux_socket`): a server ended for one project ends no other's.
 - **Roles in the background** (`background.py`, the config's OPTIONAL `background`): the roles run in Claude Code's
   background sessions, no terminal needed; the window's panes are views, and closing it stops no role.
 - **Roles on call**: a role started by its work and finished when idle, by a fixed cap or the smaller of the cap and

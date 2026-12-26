@@ -42,7 +42,11 @@ agents.sh`; its corner's Start, or `bash agents.sh ROLE` in the reviewer's termi
 both terminals' kills, so a test of it names both: `env -u TMUX TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket>
 bash agents.sh`. MAKE THE FOLDER AND SET ITS VARIABLE IN THE SAME COMMAND as the kill: with one that is not there, or
 an empty value, tmux says nothing and goes to the live server. The role guard refuses a kill that would reach the live
-server, the roles' session or WezTerm's live panes, for every role.
+server, the roles' session or WezTerm's live panes, for every role; `tmux -L <name> kill-...` alone too, since a name
+there may be a project's own server.
+
+**The project's own tmux server** (the config's `tmux_socket`): by hand `tmux -L <socket> attach -t <session>`; a bare
+`tmux ls` shows the default server alone. The move to one, step by step: docs/REFERENCE.md, The terminal.
 
 **The rules:**
 - A pane's words standing at its prompt are never typed over (`agents.sh --next` checks first).

@@ -1399,5 +1399,15 @@
    "mishmeret/agents.sh": ["tests/test_restart.py"]
   },
   "how": "recorded: notes/PLAN-TMUX-SERVERS.md, step 1 (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/tmux-servers/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "live_tmux_server or test_servers_folder"],
+   "mishmeret/term.sh": ["tests/test_term.py", "-k", "terminal_step or own_server"],
+   "mishmeret/config.py": ["tests/test_config.py", "-k", "tmux_socket"]
+  },
+  "how": "recorded: notes/PLAN-TMUX-SERVERS.md, step 2 (-- its selection -q -x)"
  }
 ]

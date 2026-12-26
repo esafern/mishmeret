@@ -92,6 +92,12 @@ projects' were not read.
 ALSO AT THE BUILD: the resume line is read from a file, as a fenced role's is. With what woke the role in it twice it
 could pass the 1,024 bytes that a terminal takes in one line.
 
+MENDED AFTER IT LANDED, in step 2's branch (the verifier's #2774): `--restart` touches its file right after the kill,
+before the wait, and no end within ten seconds after it, the end hook's own limit, is a kill (LOW 1); the six decisions
+that no test saw have tests (LOW 2); the lock is made first and looked at only when that fails, so of two takers one has
+it (note 1); the file's path is in_state_dir's (note 2). And the operator's #2507: the list of panes is read whole
+before the role's is looked for, so its writer finds no closed pipe.
+
 ## Step 2: a tmux server per project
 
 1. `tmux_socket` in the config's sessions part, optional: a name, `[A-Za-z0-9_.-]+`, not `default` (condition 1).
@@ -106,7 +112,11 @@ could pass the 1,024 bytes that a terminal takes in one line.
    folder, not a list of names (conditions 4-7), in three lines of tmux_refusal: `-L` is judged as the bare form is,
    by a TMUX_TMPDIR of its own (_own_tmux_folder, #2360's); `-S` is refused into the live FOLDER, not at the live socket
    alone; a session named outright is exempt in the bare form alone.
-   Its cost, rule 45 on both records, goes here at the build.
+   THE BUILD'S RUN OF RULE 45: tmux_refusal, the one rule changed, old against new on every recorded command of both
+   projects, 352,137: 20 newly refused, all Mishmeret's, none let through, no fault. Each ends a test server by
+   `tmux -L <name> kill-...`: nineteen with no folder of their own, so in the live one, and one whose `env -u TMUX
+   TMUX_TMPDIR=<folder>` stands in a variable, which the guard does not read for the bare form either. The way to write
+   them is the one the refusal names.
 5. TERM_DROP and CLEAN stay (condition 3). The sessions skill's words: `tmux -L <socket> attach -t <session>`.
 6. THE MOVE is each project's operator's, on the reviewer's word: every role's state saved; `bash agents-morning.sh
    --remove-watch`, or the watch lays the session out again on the default server between two steps (the verifier's

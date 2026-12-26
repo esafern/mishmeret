@@ -3318,10 +3318,11 @@ def script_refusal(command, cwd, role=None, scripts=None):
 # throwaway server, and stopped the live one with all five roles in it, none landed. Refused for every role: tmux
 # kill-server, and kill-session or kill-window on the "girsa" session (or with no target, which is the pane's own
 # session; or a target this guard cannot read, as "$SESSION") - unless the command reaches a server of its own: a socket
-# named with -S or -L (not -L default, nor -S the live one), or $TMUX cleared (`env -u TMUX`, `TMUX=`, an earlier `unset
-# TMUX`) AND TMUX_TMPDIR set for it (as a prefix, or an earlier `export`) to a folder that is there. One level into a
-# script the command runs, which inherits that command's environment (`env -u TMUX TMUX_TMPDIR=<folder> bash agents.sh`
-# may test agents.sh --restart).
+# named with -S outside the live servers' folder, or $TMUX cleared (`env -u TMUX`, `TMUX=`, an earlier `unset TMUX`) AND
+# TMUX_TMPDIR set for it (as a prefix, or an earlier `export`) to a folder that is there. -L NAME ALONE IS NO SERVER OF
+# ITS OWN: each project's has such a name in the live folder (the config's `tmux_socket`; notes/PLAN-TMUX-SERVERS.md,
+# step 2), and which names are taken is not this guard's to know. One level into a script the command runs, which
+# inherits that command's environment (`env -u TMUX TMUX_TMPDIR=<folder> bash agents.sh` may test agents.sh --restart).
 # The forms tmux itself takes count (girsa-verifier's LOW on bba1587e): the aliases killw and killp, a unique prefix
 # (kill-serv, kill-sess), kill-pane (one role's pane); a target is read as another session only when it names one outright
 # (not %N, @N, $N or ":1", which point into the server the command reaches). `pkill` / `killall` naming tmux is refused
@@ -3365,10 +3366,12 @@ def _prefix_line(prefix):
 
 
 def _live_tmux(path):
-    """True when the socket `path` is the live tmux server's: the default folder's, or the one $TMUX names."""
+    """True when the socket `path` is in the live tmux servers' FOLDER: the default one, or the one of the server that $TMUX
+    names. By the folder, not a list of names (notes/PLAN-TMUX-SERVERS.md, step 2): each project's server has a socket of
+    its own name there (the config's `tmux_socket`), another project's too."""
     uid = getattr(os, "getuid", int)()
     live = [f"/tmp/tmux-{uid}/default", os.environ.get("TMUX", "").split(",")[0]]
-    return os.path.realpath(path) in [os.path.realpath(p) for p in live if p]
+    return os.path.dirname(os.path.realpath(path)) in [os.path.dirname(os.path.realpath(p)) for p in live if p]
 
 
 def _own_tmux_folder(word, command, masked, at, cwd):
@@ -3565,11 +3568,9 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
             if not _live_tmux(os.path.join(_dir_before(command, masked, m.start(), cwd),
                                            _expand(_word(sock.group(2)), command[:m.start()]))):
                 continue
-        elif sock and _unquote(sock.group(2)) != "default":
-            continue
         elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):
             continue
-        if verb != "kill-server":
+        if verb != "kill-server" and not sock:      # by -L or -S another project's roles' session may bear that name
             target = re.search(r"-t\s*(\S+)", rest)
             session = (_unquote(target.group(1)) if target else "").lstrip("=").split(":")[0]
             if re.fullmatch(r"[A-Za-z][\w.-]*", session) and session != ROLES_SESSION:
@@ -3577,7 +3578,8 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
         return (f"refused by the role guard [tmux-live]: `tmux {verb}` here would reach the LIVE tmux server - the one every "
                 f"role's session runs in. "
                 "A test server is reached only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...`, the folder made "
-                "first (tmux goes to the live server when it is not there), or `tmux -S <its own socket> ...`; "
+                "first (tmux goes to the live server when it is not there), or `tmux -S <its own socket> ...`, "
+                "never by `-L <name>` alone, which is in the live servers' folder; "
                 + (f"the live server and the {ROLES_SESSION} session are" if ROLES_SESSION else "the live server is")
                 + " the reviewer's to stop")
     for m in _found(PKILL, command, masked):

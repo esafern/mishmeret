@@ -47,6 +47,8 @@ FIELDS = {
                                 # Claude Code run in its background sessions, a pane only showing one; absent, in panes
     "tmux_session": str,        # agents, agents-lib, agents-morning
     "tmux_conf": str,           # agents
+    "tmux_socket": str,         # term.sh (OPTIONAL; notes/PLAN-TMUX-SERVERS.md, step 2): the name of the project's own
+                                # tmux server (`tmux -L`); absent, tmux's default one, which other projects share
     "transcripts": dict,        # role_usage, agents-lib: each runner's transcripts folder, by its RUNNERS name
     "claude_projects": str,     # transcripts' old name, its `claude` folder: read until both pins and configs move
     "agent_files": str,         # agents: each role's agent file, "{role}" in its place, relative to the root
@@ -119,6 +121,7 @@ OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.tracked_writes", "guard.push_check",
             "guard.retired_remotes", "guard.checks", "terminal", "background", "nickname", "cpu_watch", "slots", "fence",
+            "tmux_socket",
             *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -298,6 +301,9 @@ def load(p=None):
         cfg["night"] = night
     if cfg.get("terminal", "tmux") not in TERMINALS:
         raise ConfigError(f"{p}: terminal must be one of {', '.join(TERMINALS)}, not {cfg['terminal']!r}")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", cfg.get("tmux_socket", "x")) or cfg.get("tmux_socket") in ("default", ".", ".."):
+        raise ConfigError(f"{p}: tmux_socket is a name of letters, digits, _ . and -, and not \"default\", tmux's own - "
+                          f"not {cfg['tmux_socket']!r}")
     if cfg.get("nickname") == "":
         raise ConfigError(f"{p}: nickname must not be empty - leave it out for the project's own name")
     drawn = "board_dir" in cfg or "tmux_session" in cfg
@@ -576,7 +582,8 @@ def other_project(name):
 SHELL = (("project", "MM_PROJECT", str), ("tmux_session", "MM_SESSION", str), ("tmux_conf", "MM_TMUX_CONF", expand),
          ("python", "MM_PYTHON", expand), ("agent_files", "MM_AGENT_FILES", str),
          ("launchd_prefix", "MM_LAUNCHD_PREFIX", str), ("state_dir", "MM_STATE_DIR", expand),
-         ("operator", "MM_OPERATOR_ROLE", str), ("terminal", "MM_TERMINAL", str))
+         ("operator", "MM_OPERATOR_ROLE", str), ("terminal", "MM_TERMINAL", str),
+         ("tmux_socket", "MM_TMUX_SOCKET", str))
 
 
 def nickname(cfg):
