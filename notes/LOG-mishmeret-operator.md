@@ -44,6 +44,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   2.2 to 9.6 hours unseen. A note for norm-operator with a way until it is mended (`board.py wait --gone PID`, not run
   under pi), on the reviewer's clipboard, which was empty; kept as .night/operator-keep/norm-long-jobs-2026-12-26.txt.
 - NORM'S NOTE OF 12-25 DID ARRIVE: Norm runs c61cc90d since its 59dac80, 12-25 11:49. So the state's line on it goes.
+- FINISH (08:16, /finish-and-exit): inbox 0 open; hand.py --ask rc 0; main free; fetched, main 152 past origin/main,
+  which has nothing we lack; no code past ff246722. No word from the reviewer in this session: #199, #200, #201 (mine),
+  #202, #203 (the builder's) open. #203 asks for the two small mends that #2796 speaks of. The clipboard is empty
+  again; whether Norm's note was pasted is not known. O29's scratchpad deleted. A miss of mine, the guard's catch: my
+  state edited by a script, not the Edit tool [in-place].
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 

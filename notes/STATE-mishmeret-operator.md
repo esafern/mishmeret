@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O30, 12-26)
+## Now (O30 finished, 12-26)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
@@ -43,8 +43,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## The builder's queue (the reviewer's turns)
 
-3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
-   limit (#251) and a cut-off start read as done (#250).
+3. The timeout manager: not proposed (notes/PLAN-TIMEOUT-MANAGER.md); two small mends in its place, #203. A cut-off
+   start read as done (#250).
 4. UV after pi; the push rules (#31); #10 open -t.
 - SECRETS: each project's in its own repo, named by folder (LESSONS.md). Ours LANDED 22d16d5 (V151 NOTE 1: a
   subfolder's file not covered). Condition 7, the runners' login files in the pinned
@@ -53,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #202 (open), rule reach 4.
+- BUILDER'S ORDER: #202, #203 (both open), rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -74,7 +74,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/271301766712 (O29). Kept in .night/operator-keep/: Norm's three,
+Disposable: scratchpad .../s/551962954262 (O30). Kept in .night/operator-keep/: Norm's four,
 the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
