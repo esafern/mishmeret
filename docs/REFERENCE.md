@@ -886,12 +886,19 @@ A SECOND SESSION of a role is one started by hand `--agent ROLE --name ROLE-<n>`
 name, read from its transcript's `agent-name` record and counted only when its role part is the session's role; any
 other name addresses as the role itself. `board.py send --to ROLE --for ROLE-N` writes a message for that session
 alone: the watch rings it into ROLE-N and no other session, and holds it while ROLE-N is not running (send says so).
-A session of a role may send to another session of the same role, never to itself. `inbox` and `done` are the
-calling session's: its own messages by default, `inbox --all` the role's other sessions' too. An URGENT pointer goes
-to the message's session. A second session does not own the role's start, idle limit or corner: those stay the role's
+A session of a role may send to another session of the same role, and to itself only with `--self` (below). `inbox` and
+`done` are the calling session's: its own messages by default, `inbox --all` the role's other sessions' too. An URGENT
+pointer goes to the message's session. A second session does not own the role's start, idle limit or corner: those stay the role's
 own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md). Under pi a second
 session is not supported: a pi session's presence is its role's file (`<presence dir>/<role>.json`), so a second one
 would overwrite the first's and remove it at its end (the architect's condition 1a, #1514).
+
+THE END OF A LONG JOB (notes/PLAN-TIMEOUT-MANAGER.md, C). pi tells a role nothing when a command it left running ends.
+The job's last command sends its own session a message, and the watch rings it when the role is idle:
+
+    ... > run.log 2>&1; python3 .claude/board/board.py send --role R --to R --self --text-file end.txt
+
+The same words may be sent at each run. It tells of an end, not of a stall, nor of a job killed with its shell.
 
 A SECOND SESSION'S OWN CORNER AND FINISH (notes/PLAN-SESSION-REQUESTS.md; #953, #955, #957):
 
@@ -981,6 +988,13 @@ server, `tmux -L <name>`, whatever pane they run in. By hand: `tmux -L <name> at
 3. in the same terminal, `bash agents.sh`, which brings back the roles that were cut and stays attached; then, in
    another one, `bash agents-morning.sh --install-watch`.
 While the default server still has a session of that name, agents.sh and the watch make none and say so.
+
+EACH CALL TO TMUX ENDS WITHIN 20 SECONDS (notes/PLAN-TIMEOUT-MANAGER.md, A and B; perl does it, which macOS and most
+Linux systems have), but for the attach. A server that is stopped, not gone, answers nothing, and one call to it held
+the watch for 16 hours. A call that was cut is not taken for one that worked: no answer is not "no session", a pane
+that was not made has no role started in it, and a text that was cut gets no Enter. The watch's next pass tries again.
+A text already on its way may be typed when the server goes on: that role then has words in its prompt, and is not
+rung until they are cleared.
 
 Under WezTerm a session is a workspace of the window `bash agents.sh` runs in - run outside a WezTerm window, it stops
 and says so; no script starts one. A pane's role and color are lines of `<state_dir>/panes-<session>.tsv`, begun

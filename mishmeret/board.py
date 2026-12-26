@@ -1464,14 +1464,14 @@ def _message(events, once, **fields):
     old = once and next((e for e in events if e.get("type") == "message" and
                          [e.get(k) for k in ("role", "to", "for", "text")] == who), None)
     if old:
-        raise ValueError(f"nothing was sent: this is message #{old['msg']} of {old['ts']} to "
-                         f"{old.get('for') or old['to']}, word for word. Most often the file still holds an "
-                         "old text: write the new one under a fresh name. To send the same again on purpose, "
-                         "say so in it")
+        whom = (old.get("for") or old["to"]) + (" on their Board" if "project" in row else "")
+        raise ValueError(f"nothing was sent: this is message #{old['msg']} of {old['ts']} to {whom}, word for word. "
+                         "Most often the file still holds an old text: write the new one under a fresh name. To send "
+                         "the same again on purpose, say so in it")
     return row
 
 
-def send(role, to, text, verdict=None, head=None, for_=None, sender=None, once=False):
+def send(role, to, text, verdict=None, head=None, for_=None, sender=None, once=False, own=False):
     """A MESSAGE BETWEEN ROLES, KEPT (Board #150 B; the reviewer, 2026-11-04: "B"): a message sent from one session to
     another was lost when the receiver's session ended - nothing on disk held it, and the next session under that name
     never saw it. Each is also written here with its receiver, numbered on its own (message #1, #2 ...); the receiver reads
@@ -1481,7 +1481,9 @@ def send(role, to, text, verdict=None, head=None, for_=None, sender=None, once=F
     was given at, are fields of the same row - land.py reads them, never the text (FLAT COORDINATE KEYS).
     `for_`: a second session of `to` the message is for; `sender`: the sending session's address (the CLI's, by
     role_sessions.own_address), `role` where None. `once`: the command line's alone, since a hook's fixed words are
-    sent again and again; a typed verdict passes it, given back in the same words after a NOT YET."""
+    sent again and again; a typed verdict passes it, given back in the same words after a NOT YET. `own`
+    (notes/PLAN-TIMEOUT-MANAGER.md, C; Board #203 A): a session's message to itself, a long job's last command - pi
+    tells a role nothing of a job's end. Without it one is refused, being most often a slip."""
     import role_usage
     _check_role(role)
     if not text.strip():
@@ -1498,6 +1500,8 @@ def send(role, to, text, verdict=None, head=None, for_=None, sender=None, once=F
     if role_usage.is_ping(text):            # condition 8: every path, --text-file and another project's role too
         raise ValueError("keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and "
                          "started again by its work - a message to it does that; never begin one with KEEPALIVE")
+    if own and to != role:
+        raise ValueError(f"--self is a message to yourself: --to {role}, not {to!r}")
     if "/" in to:
         if for_:
             raise ValueError("--for names a session of this project's role")
@@ -1510,7 +1514,9 @@ def send(role, to, text, verdict=None, head=None, for_=None, sender=None, once=F
         raise ValueError(f"--to is another role, not {to!r}")
     if for_ is not None and (for_ == to or role_sessions.address(to, for_) != for_):
         raise ValueError(f"--for is a second session of {to}, named {to}-<n>, not {for_!r}")
-    if to == role and (for_ or to) == (sender or role):
+    if own and sender and sender != role:
+        for_ = sender               # a second session's job wakes that session, not the role's own
+    elif to == role and (for_ or to) == (sender or role) and not own:
         raise ValueError(f"--to is another role, or another session of yours (--for {to}-<n>), not {to!r}"
                          if for_ is None else f"--for {for_} is this session itself")
     extra = {"for": for_} if for_ else {}
@@ -2087,6 +2093,8 @@ def parser():
     se.add_argument("--verdict", help=f"the verifier's verdict, one of: {', '.join(VERDICTS)} - with --head")
     se.add_argument("--head", help="the full sha the verdict was given at (git rev-parse)")
     se.add_argument("--for", dest="for_", help="a second session of --to, named ROLE-<n>, the message is for alone")
+    se.add_argument("--self", dest="own", action="store_true",
+                    help="to this session itself, --to its own role: a long job's last command, whose end is then rung")
     sh = sub.add_parser("show")
     sh.add_argument("number", type=int, nargs="+")
     sub.add_parser("held")
@@ -2295,7 +2303,8 @@ def main(argv=None):
                 raise ValueError("give the text once: --text or --text-file")
             text = open(args.text_file, encoding="utf-8").read() if args.text_file else args.text
             m = send(args.role, args.to, text, args.verdict, args.head, for_=args.for_,
-                     sender=_address_of_caller(args.role), once=True)
+                     # one job's end is told in the same words as the last one's
+                     sender=_address_of_caller(args.role), once=not args.own, own=args.own)
             if "/" in args.to:
                 # one doorbell per receiver (notes/PLAN-CROSS-SEND.md): where THAT project's watch rings, the ring;
                 # where it does not, the copy by hand - the guard's rule, read the same way

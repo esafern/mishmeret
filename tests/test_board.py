@@ -605,7 +605,7 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     assert "message #7 to Bproj/b-operator kept on Bproj's Board - Bproj's watch does not ring: now send it" in out, out
     # an old text (Board #202 A): that project's Board is the one asked
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 2
-    assert "this is message #7 of " in capsys.readouterr().err
+    assert " to b-operator on their Board, word for word" in capsys.readouterr().err
     # ONE DOORBELL PER RECEIVER (notes/PLAN-CROSS-SEND.md; the audit's Should fix 1): Bproj's watch ringing - its
     # rings.txt under a relative state_dir, fresh - the ring is the doorbell, a SendMessage only an urgent pointer
     raw = json.loads(b_path.read_text(encoding="utf-8"))
@@ -794,7 +794,27 @@ def test_an_old_text_is_not_sent_again_by_the_command_line(tmp_path, monkeypatch
     assert sent("at once") == 2 and len(bd.messages()) == n + 1
 
 
-STRIP ="""() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
+def test_a_long_jobs_last_command_wakes_its_own_role(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-TIMEOUT-MANAGER.md, C (Board #203 A): pi tells a role nothing of a job's end; five waited for hours.
+    `send --to R --self` from R is taken, rung as any message is, and each job's in the same words; without --self it
+    is refused as before. From a second session it is that session's own. Placeholder Board."""
+    bd = _scratch_board(tmp_path, monkeypatch)
+    line = ["send", "--role", "ex-builder", "--to", "ex-builder", "--text", "the run ended"]
+    assert bd.main(line) == 2 and "--to is another role" in capsys.readouterr().err and bd.messages() == {}
+    bd.session_event("ex-builder", "start", session="s1")
+    assert bd.main([*line, "--self"]) == 0 == bd.main([*line, "--self"]), "the next job's end, in the same words"
+    assert [(m["role"], m["to"], m.get("for")) for m in bd.messages().values()] == [("ex-builder",) * 2 + (None,)] * 2
+    idle = {"name": "ex-builder", "status": "idle", "sessionId": "s1", "kind": "pi"}
+    assert [r[:2] for r in bd.rings(live=[idle])] == [("ex-builder", "message #1")]
+    assert bd.rings(live=[dict(idle, status="busy")]) == []
+    capsys.readouterr()
+    assert bd.main(["send", "--role", "ex-builder", "--to", "ex-verifier", "--text", "x", "--self"]) == 2
+    assert "--self is a message to yourself: --to ex-builder" in capsys.readouterr().err
+    monkeypatch.setattr(bd, "_address_of_caller", lambda role: "ex-builder-2")
+    assert bd.main([*line, "--self"]) == 0 and bd.read_events()[-1]["for"] == "ex-builder-2"
+
+
+STRIP = """() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
     const r = s.querySelector(".rname"), p = s.querySelector(".stall");
     return {in_header: !!h.querySelector(".stall"), after_roles: document.getElementById("roles").nextElementSibling.id,
             height: s.getBoundingClientRect().height, header: h.getBoundingClientRect().height,

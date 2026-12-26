@@ -465,6 +465,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M123 (a limit on tmux's calls; a job's end wakes its role; Board #203 A), 2026-12-26, `builder-tmux-limit`:
+  PLAN-TIMEOUT-MANAGER.md, "The build". The first version of its test held the stub's stderr open and read as a limit
+  that did not work: a stub is made to do what the real server did, here to keep the output alone.
 - M122 (an old text sent or committed as new; Board #202 A), 2026-12-26, `builder-said-once`: PLAN-ACTION-JOURNAL.md,
   "The build". `board.py send` and `land.py commit` refuse a text word for word the same as an earlier one.
 - M121 (the timeout manager; #244, #249, #251), 2026-12-26: PLAN-TIMEOUT-MANAGER.md, READY ONCE REVISED #2795, revised

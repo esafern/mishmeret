@@ -25,7 +25,15 @@ term_bg() { MISHMERET_CONFIG="$MISHMERET_CONFIG" "${MM_PYTHON:-python3}" "$(dirn
 # `tmux_socket` every call below names it, and a `kill-server` for one project ends no other's. `-L` goes before $TMUX,
 # so a script run in a pane of another server reaches this one. TWO CALLS GO PAST A SHELL FUNCTION and name it
 # themselves: `env ... tmux` (term_new) and `exec tmux` (term_attach)
-tmux() { command tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} "$@"; }
+# EACH CALL ENDS WITHIN 20 SECONDS (notes/PLAN-TIMEOUT-MANAGER.md; the reviewer's Board #203 A): one that a stopped
+# server never answered held the watch for 16 hours. Cut, it is 142, which no caller takes for an answer. perl stays its
+# parent and passes on what it says: a tmux client hands its output to the server, so a reader of that output, $(...),
+# would wait on after the client is dead. attach-session (term_attach) alone goes past it, being meant to stay
+limited() {   # command... -> what it prints and its exit, or 142 when it was ended at the limit
+  perl -e '$| = 1; $t = shift; $p = open($f, "-|", @ARGV) or exit 127; $SIG{ALRM} = sub { kill 9, $p; exit 142 };
+    alarm $t; print while <$f>; close $f; exit($? & 127 ? 128 + ($? & 127) : $? >> 8)' "${MM_TMUX_LIMIT:-20}" "$@"
+}
+tmux() { limited tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} "$@"; }
 
 term_tags_file() { echo "$MM_STATE_DIR/panes-$1.tsv"; }   # session -> WezTerm's tags file
 
@@ -42,7 +50,7 @@ term_panes() {   # session -> its pane ids, one a line
   else tmux list-panes -s -t "$1" -F '#{pane_id}' 2>/dev/null; fi
 }
 
-term_has() {   # session -> success while it is running
+term_has() {   # session -> success while it is running; 142 when tmux gave no answer, which is not "no"
   if [ "${MM_TERMINAL:-}" = wezterm ]; then [ -n "$(term_panes "$1")" ]
   else tmux has-session -t "$1" 2>/dev/null; fi
 }
@@ -70,11 +78,16 @@ term_new() {   # session dir -> its first pane, made in dir; its id
     # (V144 LOW 1), made again
     local pane x
     # NO SECOND SET OF PANES AT THE MOVE to a server of its own: the session still on the default one is ended first
-    if [ -n "${MM_TMUX_SOCKET:-}" ] && command tmux -L default has-session -t "=$1" 2>/dev/null; then
-      echo "$(basename "$0"): the config gives the roles a tmux server of their own (tmux_socket: $MM_TMUX_SOCKET), and the session $1 is still on the default one - end it there first (tmux -L default kill-session -t '=$1'), then run this again" >&2
-      return 1
+    if [ -n "${MM_TMUX_SOCKET:-}" ]; then
+      limited tmux -L default has-session -t "=$1" 2>/dev/null
+      case $? in
+        0) echo "$(basename "$0"): the config gives the roles a tmux server of their own (tmux_socket: $MM_TMUX_SOCKET), and the session $1 is still on the default one - end it there first (tmux -L default kill-session -t '=$1'), then run this again" >&2
+           return 1 ;;
+        142) echo "$(basename "$0"): tmux's default server gave no answer, so whether the session $1 is still on it is not known - nothing made" >&2
+             return 1 ;;
+      esac
     fi
-    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} new-session -d -s "$1" -x "$(tput cols || echo 200)" \
+    pane=$(limited env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} new-session -d -s "$1" -x "$(tput cols || echo 200)" \
       -y "$(tput lines || echo 50)" -c "$2" -P -F '#{pane_id}') || return 1
     for x in $TERM_DROP; do tmux set-environment -t "$1" -r "$x"; done
     tmux respawn-pane -k -c "$2" -t "$pane"
@@ -112,7 +125,7 @@ term_send() {   # pane text -> the text typed into the pane, then Enter
   if [ "${MM_TERMINAL:-}" = wezterm ]; then
     wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste "$2"; sleep 0.5
     wezterm cli --no-auto-start send-text --pane-id "$1" --no-paste $'\r'
-  else tmux send-keys -t "$1" -l "$2"; sleep 0.5; tmux send-keys -t "$1" Enter; fi
+  else tmux send-keys -t "$1" -l "$2" && sleep 0.5 && tmux send-keys -t "$1" Enter; fi   # a text cut off: no Enter
 }
 
 term_capture() {   # pane -e|lines -> its screen with its colours (-e), or its last LINES lines, each wrapped line joined

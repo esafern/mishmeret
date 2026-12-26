@@ -163,7 +163,8 @@ from_file() {   # pane role line -> the line read by the pane's shell from the r
   fi
   term_send "$1" ". '$file'"
 }
-start_role() {   # pane-id role colour; fails when the role is left alone (its last session is running elsewhere)
+start_role() {   # pane-id role colour; fails when the role is left alone (its last session is running elsewhere); 142
+                 # when its line was cut off (term.sh, limited)
   term_tag "$1" role "$2"
   term_tag "$1" colour "$3"
   local sid; sid=$(session_of "$2")
@@ -186,7 +187,7 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
     fi
     local line rc; line=$(pi_line "$2"); rc=$?
     from_file "$1" "$2" "$line" && return $rc
-    return 1
+    return
   fi
   local inside; inside=$(fenced "$2") || {
     said_at "$1" "$2" "not started - its fence could not be made: ${inside//\'/}"; return 1; }
@@ -240,7 +241,7 @@ typed_then() {   # the line to type: typed only into an empty prompt; fails, say
     own_close || stood_down
     [ "$(role_state "$role")" = idle ] || { tell busy "it is working again, or could not be read - not stopped; when it is done, claude stop it, then: bash agents.sh $role"; return 1; } ;;
   esac
-  term_send "$pane" "$1"
+  term_send "$pane" "$1" || { tell prompt "$1 was not typed: the terminal did not take it - finish closing it by hand, then: bash agents.sh"; return 1; }
 }
 type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: sent by its extension, idle, editor empty);
               # else 1, why on stdout: "words", "busy", "?" (no prompt read, no answer), "held", "stale"
@@ -262,12 +263,12 @@ type_to() {   # role text -> 0 when typed into $pane's empty prompt (a pi role: 
 # its stamp goes and 4 is returned. start_role's 1 (an echo typed, nothing started) keeps its stamp: the echo is typed
 # once in ten minutes, as before.
 start_bounded() {   # pane role colour woken -> 0 started; 1 not started, said in the pane; 2 a night run is going ($lock);
-                    # 3 started here in the last ten minutes; 4 typed, and the pane still at its shell
+                    # 3 started here in the last ten minutes; 4 typed, or cut off, and the pane still at its shell
   lock=$(going_run); [ -z "$lock" ] || return 2
   local stamp="$MM_STATE_DIR/$2.next-started" i=0
   [ -z "$(find "$stamp" -mmin -10 2>/dev/null)" ] || return 3
   touch "$stamp"
-  WOKEN="$4" start_role "$1" "$2" "$3" || return 1
+  WOKEN="$4" start_role "$1" "$2" "$3" || { [ $? = 142 ] || return 1; rm -f "$stamp"; return 4; }
   while pane_at_shell "$1"; do
     i=$((i + 1)); [ "$i" -le "${MM_START_WAIT:-15}" ] || { rm -f "$stamp"; return 4; }
     sleep 1
@@ -310,7 +311,10 @@ lay_out() {   # -> the roles' session made, a pane for each role with its name a
       load_tmux_conf
     else
       if [ "$across" = 1 ]; then dir=across; across=0; else dir=down; across=1; fi
-      prev=$(term_split "$prev" "$dir" "$DIR")
+      # NO ID IS NO PANE (Board #203 A): to tmux an empty one is the active pane, another role's
+      prev=$(term_split "$prev" "$dir" "$DIR") && [ -n "$prev" ] || {
+        echo "agents.sh: no pane could be made for $role, so the roles' session is not whole - bash agents.sh --restart makes it anew" >&2
+        return 1; }
     fi
     term_tag "$prev" role "$role"; term_tag "$prev" colour "$(colour_of "$role")"
     ! is_bg "$role" || view_in "$prev" "$role" "$(colour_of "$role")"
@@ -321,17 +325,22 @@ lay_out() {   # -> the roles' session made, a pane for each role with its name a
 }
 pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*=}"; return; }; done; }
 pane_for_role() {   # role -> its pane in the roles' session (the one agents.sh tagged), made - and the session - when missing
-  local p r c
+  local p r c list
   is_bg "$1" && { echo "bg.$1"; return; }          # none needed: a window that shows it is `bash agents.sh`'s
+  term_has "$SESSION"
+  case $? in
+    0) ;;
+    142) return 1 ;;             # no answer is not "no session" (term.sh, limited)
+    *) take_start && lay_out >/dev/null || return 1
+       release_start
+       pane_for "$1"; return ;;
+  esac
   # the list read whole first: left at the pane that matches, term_list wrote on into a closed pipe, and said so (#2507)
-  while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done <<< "$(term_has "$SESSION" && term_list "$SESSION")"
-  if ! term_has "$SESSION"; then
-    take_start && lay_out >/dev/null || return 1
-    release_start
-    pane_for "$1"; return
-  fi
-  p=$(term_list "$SESSION" | tail -1 | cut -d' ' -f1)
-  p=$(term_split "$p" down "$DIR")
+  # - and a session has a pane, so none listed is a list not read
+  list=$(term_list "$SESSION"); [ -n "$list" ] || return 1
+  while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done <<< "$list"
+  p=$(printf '%s\n' "$list" | tail -1 | cut -d' ' -f1)
+  p=$(term_split "$p" down "$DIR") && [ -n "$p" ] || return 1
   term_tag "$p" role "$1"; term_tag "$p" colour "$(colour_of "$1")"
   echo "$p"
 }
@@ -500,7 +509,9 @@ if [ "$MODE" = "--watch" ]; then
         continue
       fi
     else
-      is_bg "$role" || term_has "$SESSION" || gone=1
+      is_bg "$role" || { term_has "$SESSION"; there=$?
+        [ "$there" != 142 ] || { say "the watch: due a start ($why), but tmux gave no answer - nothing more done this pass"; exit 0; }
+        [ "$there" = 0 ] || gone=1; }
       pane=$(pane_for_role "$role") || { say "the watch: no pane for it - nothing done"; continue; }
     fi
     if [ "$what" = "start" ]; then
@@ -574,7 +585,7 @@ if [ -n "$MODE" ] && [ "${MODE#--}" = "$MODE" ]; then
   case " $ROLES " in *" $MODE "*) ;; *) echo "agents.sh: $MODE is not a role with a pane: one of $ROLES" >&2; exit 2 ;; esac
   role="$MODE"
   going_start && { echo "agents.sh: a start of the roles is going ($STARTING) - $role not started" >&2; exit 1; }
-  pane=$(pane_for_role "$role") || exit 1
+  pane=$(pane_for_role "$role") || { echo "agents.sh: no pane for $role: tmux gave no answer, or made none - not started" >&2; exit 1; }
   at_shell || { echo "agents.sh: $role's pane is not at its shell - nothing typed" >&2; exit 1; }
   start_bounded "$pane" "$role" "$(colour_of "$role")" "by hand"
   case $? in
@@ -592,12 +603,14 @@ until take_start; do      # the watch's, seconds long
   n=$((n + 1)); [ "$n" -le 45 ] || { echo "agents.sh: another start of the roles is going ($STARTING) - nothing started" >&2; exit 1; }
   sleep 1
 done
+term_has "$SESSION"; there=$?
+[ "$there" != 142 ] || { echo "agents.sh: tmux gave no answer - nothing started or stopped" >&2; exit 1; }
 if [ "$MODE" = "--restart" ]; then
   for role in ${MM_BACKGROUND:-}; do     # no pane holds them, so the kill below does not end them
     [ "$(role_info "$role")" = "absent - -" ] || term_send "bg.$role" /exit
   done
 fi
-if term_has "$SESSION"; then
+if [ "$there" = 0 ]; then
   if [ "${1:-}" = "--restart" ]; then
     term_kill "$SESSION"
   else

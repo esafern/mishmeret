@@ -28,8 +28,12 @@
    "new": "for m in unacted(role, events)):"
   },
   "s20 send's sender not passed": {
-   "old": "                     sender=_address_of_caller(args.role), once=True)",
-   "new": "                     sender=None, once=True)"
+   "old": "                     sender=_address_of_caller(args.role), once",
+   "new": "                     sender=None, once"
+  },
+  "s5 a send to one's own session taken": {
+   "old": "    elif to == role and (for_ or to) == (sender or role) and not own:",
+   "new": "    elif False:"
   }
  },
  "notes/cpu-job/mutations.json": {
@@ -433,6 +437,10 @@
    "old": "                elif m[\"text\"].lstrip().startswith(\"URGENT:\"):\n                    then",
    "new": "                elif False:\n                    then"
   },
+  "w3-echo-keeps-its-stamp": {
+   "old": "WOKEN=\"$4\" start_role \"$1\" \"$2\" \"$3\" || { [ $? = 142 ] || return 1; rm -f \"$stamp\"; return 4; }",
+   "new": "WOKEN=\"$4\" start_role \"$1\" \"$2\" \"$3\""
+  },
   "w3-watch-says-1": {
    "old": "        1) say \"the watch: due a start ($why), not started - $(says_why \"$pane\")\" ;;\n",
    "new": ""
@@ -517,8 +525,8 @@
    "new": "  term_send \"$1\" \"$3\""
   },
   "s2 the tmux server started without the six names": {
-   "old": "    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM",
-   "new": "    pane=$(command tmux ${MM"
+   "old": "    pane=$(limited env $(printf -- '-u %s ' $TERM_DROP) tmux ${MM",
+   "new": "    pane=$(limited tmux ${MM"
   },
   "s5 the role's names among them (V144 NOTE 1)": {
    "old": "MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN MISHMERET_DOOR\"",
@@ -601,6 +609,54 @@
   "f15 facts not a read": {
    "old": "\"corner\", \"misses\", \"facts\",",
    "new": "\"corner\", \"misses\","
+  }
+ },
+ "notes/said-once/mutations.json": {
+  "o1 the command line does not ask": {
+   "old": "once=not args.own, own",
+   "new": "once=False, own"
+  },
+  "o3 a hook's fixed words refused": {
+   "old": "sender=None, once=False, own=False):",
+   "new": "sender=None, once=True, own=False):"
+  }
+ },
+ "notes/watch-ring/mutations.json": {
+  "r1-tmux-one-call": {
+   "old": "tmux send-keys -t \"$1\" -l \"$2\" && sleep 0.5 && tmux send-keys -t \"$1\" Enter; fi",
+   "new": "tmux send-keys -t \"$1\" \"$2\" Enter; fi"
+  },
+  "r2-tmux-no-pause": {
+   "old": "tmux send-keys -t \"$1\" -l \"$2\" && sleep 0.5 && tmux send-keys -t \"$1\" Enter; fi",
+   "new": "tmux send-keys -t \"$1\" -l \"$2\" && tmux send-keys -t \"$1\" Enter; fi"
+  },
+  "r3-tmux-no-literal": {
+   "old": "tmux send-keys -t \"$1\" -l \"$2\" && sleep 0.5 && tmux send-keys -t \"$1\" Enter; fi",
+   "new": "tmux send-keys -t \"$1\" \"$2\" && sleep 0.5 && tmux send-keys -t \"$1\" Enter; fi"
+  }
+ },
+ "notes/restart/mutations.json": {
+  "a11 a pane made alone for the role": {
+   "old": "    *) take_start && lay_out >/dev/null || return 1\n       release_start\n       pane_for \"$1\"; return ;;",
+   "new": "    *) p=$(term_new \"$SESSION\" \"$DIR\"); term_tag \"$p\" role \"$1\"; echo \"$p\"; return ;;"
+  },
+  "n8 the list left half read": {
+   "old": "done <<< \"$list\"",
+   "new": "done < <(term_list \"$SESSION\")"
+  }
+ },
+ "notes/tmux-servers/mutations.json": {
+  "t1 a call by the function names no socket": {
+   "old": "tmux() { limited tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} \"$@\"; }",
+   "new": "tmux() { limited tmux \"$@\"; }"
+  },
+  "t4 a second set of panes at the move": {
+   "old": "        0) echo \"$(basename \"$0\"): the config gives",
+   "new": "        999) echo \"$(basename \"$0\"): the config gives"
+  },
+  "t5 the default server asked with no socket named": {
+   "old": "    if [ -n \"${MM_TMUX_SOCKET:-}\" ]; then\n      limited",
+   "new": "    if true; then\n      limited"
   }
  }
 }

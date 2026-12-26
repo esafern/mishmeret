@@ -1424,5 +1424,15 @@
    "mishmeret/land.py": ["tests/test_guard.py", "-k", "stages_what_it_names"]
   },
   "how": "recorded: notes/PLAN-ACTION-JOURNAL.md, the build (-- its selection -q -x)"
+ },
+ {
+  "file": "notes/timeout-manager/mutations.json",
+  "default": "mishmeret/term.sh",
+  "selection": {
+   "mishmeret/term.sh": ["tests/test_term.py", "-k", "limit"],
+   "mishmeret/agents.sh": ["tests/test_restart.py", "-k", "no_others or no_session or not_typed or next_pass or no_ring or not_listed"],
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "last_command"]
+  },
+  "how": "recorded: notes/PLAN-TIMEOUT-MANAGER.md, the build (-- its selection -q -x)"
  }
 ]

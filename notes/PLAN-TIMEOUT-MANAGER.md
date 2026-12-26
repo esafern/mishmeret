@@ -104,6 +104,22 @@ mishmeret/term.sh, mishmeret/agents.sh, mishmeret/board.py; tests/test_term.py, 
 tests/test_board.py; notes/timeout-manager/mutations.json; docs/REFERENCE.md (the watch; a long job's end); this plan;
 .claude/skills/mutation-drill/manifest.json. A line in a role's brief on ending a long job so is each project's own.
 
+ANSWERED A on the page, Board #203, 2026-12-26: A, B and C built, `builder-tmux-limit`.
+
+## The build, 2026-12-26
+
+- A and B as planned: `limited` in term.sh, 142 when a call was cut. Four things more, each the same rule at one more
+  place: panes not listed are not "no panes" (the role was given a second one); a silent default server is not one
+  without the session; a finish whose /clear was not typed is told to the reviewer; a start by name says it has no pane.
+- C with two rules of its own. `--self` passes the refusal of an old text (Board #202), since each run of a job ends in
+  the same words; the verifier found the same (#2798's MEDIUM). From a second session it goes to that session.
+- A REAL WATCH PASS on a real tmux server of its own, stopped, limit 2 s: a pass with a start due ended after 2.9 s and
+  did nothing, one with a ring due after 2.5 s. Let go, the next pass started the role, and rang it.
+- Mutations: notes/timeout-manager/mutations.json, 24 rows, each red. 14 stored rows re-pointed, each red.
+- NOT TRIED: a job's own message under a real pi session. The ring to a pi role, and the message's row and ring, are
+  each tested; the whole way is not. If tmux stops between a start's Enter and the look at its pane, the start counts
+  as made, and the role is tried again only after its ten minutes.
+
 ## For the reviewer
 
 1. A long job's end: the small step, C (recommended); the manager as designed; or neither?
