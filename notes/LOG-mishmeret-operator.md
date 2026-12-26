@@ -25,6 +25,21 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder's brief and guard-measure's step 5; four checks of the new pin rc 0, 114 tests. With the verifier, #2800.
 - #2799 the verifier: builder-said-once READY TO LAND. At a later pin of ours: `board.py send` and `land.py commit` refuse
   a text word for word an earlier one, and a role with a door cannot send for some 20 seconds after the move.
+- #2802: BUILDER-SAID-ONCE LANDED, 811 passed; pinned d931edc09387e263167acb27895b35dd089e4f19; Girsa told (#12544 there),
+  with the word that #203's mends come next and one move may take both.
+- #2801 the verifier: the builder's fence READY TO LAND at cbee475a, a first start in a fence seen in its trial, and a
+  kill in mid-turn with its resume, so #2776's kill is not repeated on the live role. Its LOW, NOTE 3 and NIT 1 taken in
+  the builder's brief and guard-measure, documents on top.
+- THE FIRST LANDING OF IT RED at 19:51, 810 passed and one failed on both sides: test_sessions.py's "a ring in its
+  pause", a race of the test, the CPU at 0% idle. Run: with 4 seconds added after the first pass of the watch it fails at
+  the same line; alone it passes. To the builder (#2806); mended on builder-tmux-limit (#2808), not on main yet.
+- THE BUILDER'S FENCE AND OUR PIN'S MOVE LANDED 806da782..3212eef8, 811 passed three times; pinned
+  3212eef89561af1ad1b56775052d715c1c4a41ea, our own files, nothing that ships: Girsa not told. READ BACK, 00:19: the hand
+  gave way at 00:17:26, two doors, --ask rc 0; the git hooks written again; the Board served at 00:17:28, page 200; the
+  briefs' links on the new pin; slots.py who rc 0. The three roles told (#2811-#2813).
+- NOT YET: the builder's first start in its fence, which the reviewer answers at its pane.
+- #2810, #2817, copies: #203's build NOT YET; the uv plan READY ONCE REVISED. #2814, 9 and 10, stay on the Board alone.
+- THE PUSH, again: stopped the same way a second time, not tried since; the reviewer has the line to type.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
