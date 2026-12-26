@@ -43,6 +43,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2826, girsa-operator's request: one more folder in guard.foreign, for a repository that is to be. Its name is in
   nothing we have pushed, so it is not written here or in the config: #100 A keeps such names in a local file, not built.
   ASKED, #205: that file built next, after #203's mends (recommended); the public config now; or neither.
+- #205 ANSWERED A (01:42): the local file is the builder's next, before uv; asked of it, with what changed since #1486.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
