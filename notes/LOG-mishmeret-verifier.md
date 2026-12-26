@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V530.** 2026-12-27 - #2804, the builder: the uv plan written again, at 6496a10d: READY ONCE REVISED (#2816, the copy #2817). RUN: uv
+  0.13.13 on scratch projects with a linked venv; each command of the guard's own tests judged again behind nohup and behind `uv run`
+  (vrec.py: a loader hook, since each test loads the guard anew); 52 forms on main, the prototype and a mend; the recorded uv
+  commands, none judged otherwise. MEDIUM 1: with #21 A's variable set, a plain `uv run` in a worktree writes the shared
+  environment; UV_NO_SYNC=1 beside it stops that, not a typed `uv sync`. MEDIUM 2: the pattern loses a refusal main has, refuses
+  harmless forms and leaves most programs unread; the mend (UV_ARG whole, any program after it) meets all three. The architect's
+  #2815, read after the verdict, finds MEDIUM 1 too; its condition 9 I had missed: a limit that a plan states is asked for its reach.
+  uv-support-plan-2026-12-27.md; verifier-keep/uv/.
+
 - **V529.** 2026-12-27 - #2803, the builder: a limit on tmux's calls, and a job's message to its own role (Board #203 A), at 15016415:
   NOT YET (#2809, the copy #2810). RUN: a real stopped server, each call ended at its limit; a real pi session woken by its own job's
   end; the suite, 830; 38 rows red. MEDIUM 1: the list of panes cut, the night run types into the active pane, another role's.

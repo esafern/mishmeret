@@ -6,7 +6,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). #199 A, the builder's fence with our pin's move: READY TO LAND (V528). #203 A, tmux's
+- No escape row is due (V525). #199 A, the builder's fence with our pin's move: on main (3212eef8). #203 A, tmux's
   limit: NOT YET (V529); its second round is tl/'s test_vnight.py and test_vstall.py, the new rows, the suite.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
@@ -37,9 +37,9 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0c. With the builder: the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
-2. The uv plan (notes/PLAN-UV-SUPPORT.md): NOT READY (V37); written again at 6496a10d, its review asked in #2804.
-3. The job slots are on main as checked (V518). To see on main before 01-15: `.claude/slots.py`, in V528's commit (the
-   drill's step 4 runs under it).
+2. The uv plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of MEDIUM 2 (uv/), #2815's
+   conditions 8-11, rule 45.
+3. The job slots are on main (V518), `.claude/slots.py` too; the drill's step 4 runs under it.
 
 ## Scratch
 
@@ -53,7 +53,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
-  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/, tl/.
+  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/, tl/, uv/.
 - osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; deleted to 12-25.
 
 ## How to resume
