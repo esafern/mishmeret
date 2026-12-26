@@ -463,6 +463,18 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       another had taken it. It counts the other's taking now.
     * THE MOVE WAS WRITTEN FOR AN ACTOR WHOM IT CUTS OFF: the operator's pane is in the session that its step 2 ends,
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
+    * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
+      355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M119 (a project set up new starts its roles before it has a Board; #2782's MEDIUM and LOW), 2026-12-26,
+  `builder-boardless-start` at 8fd30b93, with mishmeret-verifier (#2787): PLAN-NORM-FIX.md, "Mended 2026-12-26".
+    * THE MEND AS THE VERDICT TRIED IT TURNED ANOTHER TEST RED: with the guard's part alone, board.py's stop at its
+      import is what gives board_server.py its sentence. The whole suite found it; the piece's own tests did not.
+- M118 (the action journal; #445), 2026-12-26: PLAN-ACTION-JOURNAL.md, READY ONCE REVISED #2785, revised and landed
+  3261d817..c23b60ad. No journal proposed; its two questions are Board #202.
+    * I NAMED THE WRONG CAUSE: the old texts sent as new follow a compaction, and I had them under "another reason". The
+      script looked at the steps after a kill, a resume and a limit; a compaction is a stop too, and none had asked it.
+    * A SCRIPT THAT LOOKED FOR A FILE'S NAME IN THE COMMAND missed four commits: the name stood in the script that the
+      command ran.
 - M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
   12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749. READY TO LAND #2754
   and, its LOW mended, #2758; LANDED 39c825bf..119b11aa, 777 passed (main's 758). Asked of girsa-operator: its whole

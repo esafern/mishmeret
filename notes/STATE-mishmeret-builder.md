@@ -37,13 +37,13 @@
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- A killed role's restart and a tmux server per project (M117), LANDED ..4a72af9a; the move is the reviewer's word.
-  NOW, `builder-setup-socket`: #2778's LOW 2, setup_project.py; note 1, a comment. Guard gaps: its note 2.
+- A killed role's restart, tmux servers (M117), LANDED ..9c49af1f; our move: Board #201. Guard gaps: #2778's note 2.
+- NOW (M119), `builder-boardless-start`: #2782's two, with the verifier (#2787); then land.
 
 ## Next, in order (#1016, the reviewer)
 
 0. After the fence (M86), planned again: #56 A, #100 A, #126 A 2.
-   Then the action journal (#445); rule reach 4. Turn not set: #1203
+   The journal's plan (M118): Board #202, A = its small mend next. Then rule reach 4. Turn not set: #1203
    setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
