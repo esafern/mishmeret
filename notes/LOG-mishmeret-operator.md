@@ -18,6 +18,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   no one has run it.
 - ASKED, #201: when our move is made: A after #199 and the builder seen working (recommended), B with #199's pin move,
   C not now.
+- #2783 the verifier: setup_project.py --sessions giving a new project its own server, READY TO LAND at ea58704f; the
+  builder lands it. BEFORE ANY NEW PROJECT: one set up with --sessions starts no role until its config has a Board part,
+  though the setup says it does (on main since e83dca38; the builder has the mend). Until it lands, add the Board part
+  before the first `bash agents.sh`. The three live projects have one.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
