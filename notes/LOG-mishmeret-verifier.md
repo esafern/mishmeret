@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V525.** 2026-12-26 - #2790, the builder: the mend of V524's MEDIUM at f657f705: READY TO LAND (#2791, the copy #2792), no
+  finding. Each rule of the guard by itself over real calls of every tool, in three kinds of project with no Board: 42,384 runs,
+  no fault; rule 45 the same on 252,161 commands under each config; the suite 810. V522's MEDIUM landed as checked (2e56222d, the
+  patch id of 8fd30b93), and this mend too (ff246722, that of f657f705): the ESCAPES row and the miss row of each are written
+  (R16, at #2495 and at #1263).
+  guard-no-board-2026-12-26.md; verifier-keep/gn/ (sweep.py, r45id.py).
+
 - **V524.** 2026-12-26 - #2787, the builder: the mend of V522's MEDIUM and LOW at 8fd30b93: READY TO LAND (#2788, the copy #2789).
   A project with sessions and no Board starts its roles, each way run on a real tmux; the suite 810. FOUND BESIDE IT, MEDIUM, on main
   since cb59e9f5 (12-17): with the guard alone, a write or commit message with a `#N` is a guard fault, refused (board_state
