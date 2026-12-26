@@ -19,8 +19,11 @@ before building one.
 
 COMMITS: `land.py commit mishmeret-builder code|notes -F MSG FILES... --tests "tests/..."`; the gate runs the config's
 `python`: the main clone's `.venv/bin/python`, Mishmeret's own, pytest and playwright (README, Getting started). The
-suite: `env -u MISHMERET_CONFIG -u MISHMERET_AS -u CLAUDE_PROJECT_DIR ~/work/mishmeret/.venv/bin/python -m pytest
-tests/ -q` - stubs first on PATH (`tests/conftest.py`).
+suite: `python3 .claude/slots.py run --wait 600 -- env -u MISHMERET_CONFIG -u MISHMERET_AS -u CLAUDE_PROJECT_DIR
+~/work/mishmeret/.venv/bin/python -m pytest tests/ -q`, in the background - stubs first on PATH (`tests/conftest.py`).
+YOUR FENCE (Board #199 A; docs/REFERENCE.md, "The fence"): macOS closes to you every write but your worktree, scratch,
+your own session's files and the branches named `builder-*`; a branch of another name is refused. A piece that changes
+the fence itself is built outside it, on the reviewer's word: ask before you begin it.
 THE MUTATION DRILL is yours to build and keep in `.claude/skills/mutation-drill/` (Board #80 A: commit there with
 `--because "Board #80 A"`); mishmeret-verifier runs it monthly (#81 A), and a GREEN row it finds comes to you.
 OTHER WORDS FOR `--because`: a commit that changes `.claude/skills/guard-measure/rules.py` carries "Board #113 B", the

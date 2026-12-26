@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "6e180c005775acd4e41b31e1426fd27375da29b9",
+  "mishmeret_commit": "7356f78e0b3ae9c90b7426650c3f836e9efc7d31",
   "project": "Mishmeret",
   "python": ".venv/bin/python",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
-     "worktrees": ["~/work/mishmeret-builder"], "on_call": {"idle": 7200}},
+     "worktrees": ["~/work/mishmeret-builder"], "branches": ["builder-"], "on_call": {"idle": 7200}},
     {"name": "mishmeret-operator", "short": "operator", "colour": "#ca8a04", "page_light": "#9a7f2e", "page_dark": "#bfa66e", "corner": true, "tmux": true,
      "on_call": {"idle": 7200, "morning": true}},
     {"name": "mishmeret-verifier", "short": "verifier", "colour": "#16a34a", "page_light": "#4f8048", "page_dark": "#8fb487", "corner": true, "tmux": true,
@@ -19,7 +19,7 @@
   "projects": {"Girsa": {"config": "~/work/sefer-digitization-pipeline/.mishmeret/config.json",
                          "accept": ["girsa-operator", "girsa-builder", "girsa-verifier", "girsa-ui-steward", "girsa-architect"]}},
   "cpu_watch": {"also": ["Girsa/girsa-operator"]},
-  "fence": {"hand": ["mishmeret-architect"], "roles": ["mishmeret-architect"]},
+  "fence": {"hand": ["mishmeret-architect", "mishmeret-builder"], "roles": ["mishmeret-architect", "mishmeret-builder"]},
   "board_dir": "~/work/mishmeret-board",
   "board_port": 8451,
   "tmux_session": "mishmeret",
