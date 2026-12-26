@@ -968,11 +968,14 @@ for it (notes/PLAN-WINDOW-TITLE.md). Both are the session's own, never global: p
 A TMUX SERVER OF THE PROJECT'S OWN (notes/PLAN-TMUX-SERVERS.md, step 2). On the default server a `kill-server` meant
 for one project ends every project's roles. With `tmux_socket` in the config every tmux call of the scripts names that
 server, `tmux -L <name>`, whatever pane they run in. By hand: `tmux -L <name> attach -t <the config's tmux_session>`,
-`tmux -L <name> ls`; a bare `tmux ls` shows the default server's alone. Moving a running project, by its operator:
-1. every role's state saved; `bash agents-morning.sh --remove-watch`, else the watch starts roles between two steps;
-2. the project's session ended on the default server, never the server: `tmux -L default kill-session -t '=<session>'`;
-3. the pin that knows the key and the key itself, in one commit;
-4. `bash agents.sh`, which brings back the roles that were cut, then `bash agents-morning.sh --install-watch`.
+`tmux -L <name> ls`; a bare `tmux ls` shows the default server's alone. Moving a running project, in this order:
+1. its operator, the roles still running: every role's state saved; `bash agents-morning.sh --remove-watch`, else the
+   watch starts roles between two steps; then the pin that knows the key and the key itself, in one commit. A role that
+   finishes from here to step 2 is not cleared;
+2. the reviewer, in a terminal outside tmux, since the operator's own pane goes too and the guard refuses this to every
+   role: the project's session ended, never the server: `tmux -L default kill-session -t '=<session>'`;
+3. in the same terminal, `bash agents.sh`, which brings back the roles that were cut and stays attached; then, in
+   another one, `bash agents-morning.sh --install-watch`.
 While the default server still has a session of that name, agents.sh and the watch make none and say so.
 
 Under WezTerm a session is a workspace of the window `bash agents.sh` runs in - run outside a WezTerm window, it stops

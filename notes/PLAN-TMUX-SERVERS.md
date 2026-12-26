@@ -118,11 +118,13 @@ before the role's is looked for, so its writer finds no closed pipe.
    TMUX_TMPDIR=<folder>` stands in a variable, which the guard does not read for the bare form either. The way to write
    them is the one the refusal names.
 5. TERM_DROP and CLEAN stay (condition 3). The sessions skill's words: `tmux -L <socket> attach -t <session>`.
-6. THE MOVE is each project's operator's, on the reviewer's word: every role's state saved; `bash agents-morning.sh
-   --remove-watch`, or the watch lays the session out again on the default server between two steps (the verifier's
-   MEDIUM 1); the project's session ended on the default server, never the server; the pin and the key in one commit;
-   `bash agents.sh`, which by step 1 brings back what was killed; `--install-watch`; then one SendMessage to a role of
-   another project whose pane id is not on this server, read as arrived (condition 13).
+6. THE MOVE, on the reviewer's word, in the order of docs/REFERENCE.md, The terminal. The operator, the roles still
+   running: every state saved; `bash agents-morning.sh --remove-watch`, or the watch lays the session out again between
+   two steps (the verifier's MEDIUM 1); the pin and the key in one commit. Then the reviewer, in a terminal outside
+   tmux: the project's session ended on the default server, never the server; `bash agents.sh`, which by step 1
+   brings back what was killed; the watch put back. Then one SendMessage to a role of another project whose pane id is
+   not on this server, read as arrived (condition 13). As first written the session ended before the key was in, by the
+   operator, whose pane is in it and whom the guard refuses it (the verifier's LOW 1, #2778).
 
 ## Asked and answered
 
