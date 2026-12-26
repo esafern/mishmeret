@@ -453,7 +453,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       looked for it on the screen. Found by running every row on a file whose shape I changed, not my own alone.
     * MY ROWS' RUN UNDER A PYTHON WITH NO PYTEST read 0 RED of 91, each part "BASELINE EXIT 1": the baseline said it.
     * OWED IN STEP 2'S BRANCH: #2774's LOW 1 (`--restart`'s file before the last rows of what it ended), LOW 2 (six
-      decisions with no test), notes 1 and 2.
+      decisions with no test), notes 1 and 2. DONE there, with #2507.
+    * STEP 2, a tmux server per project, `builder-tmux-socket`: READY TO LAND #2778; LANDED a0a5bdfc..4a72af9a, 809
+      passed, main's 796. The verifier ran the move with real sessions. Its LOW 1, the order of the move, mended in
+      words before the landing; its LOW 2, setup_project.py, is the next small piece. Its note 2, forms of the guard
+      let through before too, is on the list of known gaps in the state.
+    * RULE 45 ON THE ONE RULE CHANGED, over the whole record: 352,137 commands, 20 newly refused, none let through.
+    * A ROW WAS GREEN BECAUSE BOTH ORDERS LEFT THE SAME FILE (n7): the test read the lock's last owner, not whether
+      another had taken it. It counts the other's taking now.
+    * THE MOVE WAS WRITTEN FOR AN ACTOR WHOM IT CUTS OFF: the operator's pane is in the session that its step 2 ends,
+      and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
 - M116 (slots for heavy jobs; #520, Board #68 A, #123 A), 2026-12-25, `builder-slots`: PLAN-JOB-SLOTS.md, the plan of
   12-16 made again; the architect's 8-11 (#2747); its plan READY ONCE REVISED #2749. READY TO LAND #2754
   and, its LOW mended, #2758; LANDED 39c825bf..119b11aa, 777 passed (main's 758). Asked of girsa-operator: its whole

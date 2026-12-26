@@ -37,8 +37,8 @@
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- NOW (M117): PLAN-TMUX-SERVERS.md. Step 1, the restart, LANDED ..1800f169. Next, `builder-tmux-socket`: #2774's LOW 1,
-  LOW 2, notes 1-2, and #2507; then step 2, the servers.
+- A killed role's restart and a tmux server per project (M117), LANDED ..4a72af9a; the move is the reviewer's word.
+  NOW, `builder-setup-socket`: #2778's LOW 2, setup_project.py; note 1, a comment. Guard gaps: its note 2.
 
 ## Next, in order (#1016, the reviewer)
 
