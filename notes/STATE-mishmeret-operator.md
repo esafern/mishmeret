@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O29, 12-25)
+## Now (O29 finished, 12-26)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
@@ -73,8 +73,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpads .../s/186434991508, 962176596178, 271301766712 (O28, O20, O29). Kept in .night/operator-keep/:
-Norm's two texts, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable: scratchpad .../s/271301766712 (O29); O28's and O20's deleted. Kept in .night/operator-keep/: Norm's three,
+the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

@@ -113,6 +113,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   told. Once our pin has it: to stop everything, the watch comes off first; a `claude stop` by hand reads as a kill;
   `--restart` may, on a busy Mac, bring back the old context (mended next). ASKED OF ME: at the first fenced Claude
   role's trial, end its pane once in the middle of a turn and read its end row.
+- FINISH (12-26 03:08, /finish-and-exit): inbox 0 open; hand.py --ask rc 0; main free; fetched, main 122 past
+  origin/main, which has nothing we lack. #199 and #200 open with the reviewer. SEEN: a compaction on our
+  pin, this session's own; the core, my section and my brief came back whole. NOT SEEN: a true cloud session on Girsa;
+  the calendar's feed in Calendar; a fenced Claude role's start, trial in its pane and finish. O28's and O20's
+  scratchpads deleted.
 
 ## O28. The twenty-eighth session, 2026-12-24 from 17:31 (the hooks' "Now:")
 
