@@ -34,6 +34,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   "#12" (on main since 12-17; the builder's, a piece of its own): until its mend lands, no project is set up with the
   guard alone, or its roles write no "#N". The three live projects have a Board. #202, the builder's, is with the
   reviewer: the mend for old texts.
+- #2783'S MEND LANDED (#2788); pinned 2e56222d2e9ce879ccac32f6198e35a013fe0fb3; Girsa told, nothing in it for a live
+  project. From this pin a project set up with --sessions starts its roles with no Board part.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
