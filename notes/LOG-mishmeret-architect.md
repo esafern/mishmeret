@@ -15,7 +15,9 @@ A58. **[2026-12-26, #2805 (mishmeret-builder): the uv plan's two rules left out?
     * #2813 (mishmeret-operator): our pin at 7356f78e, the core read again; the builder is fenced from its next start.
     * The verifier's review (#2816, READY ONCE REVISED), read after my answer: it found the same hole by itself and the
       same mend, and checks the build on 8-11. CONDITION 12 on its MEDIUM 2, sent to both: an option that neither of
-      uv's two lists has is read both ways.
+      uv's two lists has is read both ways (#2818, #2819).
+    * **[2026-12-27 00:47]** #2821 (mishmeret-verifier, a copy): 12 run in the guard; it holds, with three corrections,
+      taken into the note. Nothing to answer.
     * KEPT until the uv piece lands: .night/architect-keep/uv-2026-12-26 (installs.py, sync.sh, wheel.sh, cases.json).
 
 A57. **[2026-12-26, the finish of the session begun 2026-12-25 07:55]**
