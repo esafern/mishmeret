@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V527.** 2026-12-26 - #2797, the builder: an old text sent or committed as new is refused (Board #202 A), at 827199af: READY TO
+  LAND (#2798, the copy #2799). RUN: the record's ten old texts given again to the command line, each refused, and no other of 15,431
+  messages; eight real sends at once, one row; an older hand refuses the new `send` for 22 s after a pin's move, loudly. MEDIUM, for
+  #203's branch: a job's last message has the same words at its second run, and this refusal stops it unheard: `--self` is to pass
+  `once`. NOTE 2: an old text passes land.py commit under other `--because` words, none on record. The suite 811; 16 rows RED.
+  said-once-build-2026-12-26.md; verifier-keep/so/ (once.py, real processes and hands; real.py, a Board as it stood before a message;
+  live.py, land.py commit by its own command in a scratch clone).
+
 - **V526.** 2026-12-26 - #2794, the builder: PLAN-TIMEOUT-MANAGER.md at 6ad33cac: READY ONCE REVISED (#2795, the copy #2796).
   MEDIUM 1: "no case since 12-07" is false: five long jobs of norm-builder's, under pi, ended untold for 2.2 to 9.6 hours; the
   manager still not to be built, a third choice named (a job's last command messages its own role; board.py:1497 refuses it).
