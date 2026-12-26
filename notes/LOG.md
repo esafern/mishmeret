@@ -465,8 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M121 (the timeout manager; #244, #249, #251), 2026-12-26, `builder-timeout-plan` at 6ad33cac, with the verifier:
+  PLAN-TIMEOUT-MANAGER.md. The manager not proposed, its case nearly gone; a time limit on tmux's calls is.
+    * RULE REACH 4 PASSED OVER: its design (rule-reach-2026-12-16.md) waits for a month of miss rows. The first is of
+      2026-12-20: due about 2027-01-20. By 12-26 there are 120 here, 52 of them under no rule's name, which ranks none.
 - M120 (with the guard alone, a text that names an issue is let through; #2788's MEDIUM), 2026-12-26,
-  `builder-guard-no-board` at f657f705, with mishmeret-verifier (#2790): PLAN-ID-AHEAD.md, "Mended 2026-12-26".
+  `builder-guard-no-board`: PLAN-ID-AHEAD.md, "Mended 2026-12-26". READY TO LAND #2791, no finding; LANDED
+  185d0a7c..ff246722, 810 passed, main's 810.
     * A TEST WRITTEN IN THE PLAN AND NEVER RUN: "no Board configured: nothing refused, no fault" stood in its Tests from
       12-17; neither the build nor its check ran it. No live project met it: the three have a Board.
 - M119 (a project set up new starts its roles before it has a Board; #2782's MEDIUM and LOW), 2026-12-26,
