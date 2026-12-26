@@ -6,7 +6,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- The tmux servers: READY (V520-V522: ea58704f). V522's MEDIUM (no Board, no start) open: ESCAPES, miss row due.
+- V522's MEDIUM (no Board, no start) open: ESCAPES, miss row due. V523: #445's revision, read at its build.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/

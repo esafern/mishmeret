@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V523.** 2026-12-26 - #2784, the builder: PLAN-ACTION-JOURNAL.md (#445) at 63b50e19, READY ONCE REVISED (#2785). No journal:
+  no act was found done again after a stop, on a wider search than the plan's. MEDIUM 1: the old texts sent as new follow a
+  compaction, all of them, and are 16 steps, not 13 (four more on the first project's main, one of the plan's no case). MEDIUM 2:
+  the first project's pin has not the core's rule against it. LOW 1: A passes a typed verdict. LOW 2: tell_operator's repeat
+  would be lost in silence. action-journal-plan-2026-12-26.md; verifier-keep/aj/ (pull.py, every call of every transcript, 11 s).
+
 - **V522.** 2026-12-26 - #2781, the builder: V521's LOW 2, setup_project.py --sessions writes `tmux_socket`, at ea58704f: READY TO
   LAND (#2782), no finding. A new project set up and started: its panes on its own server. V521's LOW 1 landed in words
   (4a72af9a), read. FOUND BESIDE IT, MEDIUM: such a project starts no role until it has a Board part, since e83dca38 (12-24):
