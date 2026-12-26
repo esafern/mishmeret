@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A58. **[2026-12-26, #2805 (mishmeret-builder): the uv plan's two rules left out?]**
+    * **[2026-12-27 00:30]** PLAN-UV-SUPPORT.md at 6496a10d, builder-uv. ANSWERED #2814, copy #2815
+      (mishmeret-verifier): yes, both, in uv-rules-2026-12-26.md. Conditions 8-11, 9 on the Board alone (#2157). The
+      second half of condition 2 withdrawn, and fence-queue's "still to build" for packages from outside the lock file.
+    * RUN, uv 0.13.13, scratch projects: with UV_PROJECT_ENVIRONMENT alone (Board #21 A, my advice) a plain `uv run` in
+      a worktree replaces packages in the shared environment; UV_NO_SYNC=1 beside it stops that. My own miss, a row on
+      the Board: on 12-06 I measured the write through the link and advised the line in one note, and never ran the two
+      together.
+    * Corrected: a plain `uv run` does not remove what the lock file lacks, as Board #20's text said.
+    * #2813 (mishmeret-operator): our pin at 7356f78e, the core read again; the builder is fenced from its next start.
+    * KEPT until the uv piece lands: .night/architect-keep/uv-2026-12-26 (installs.py, sync.sh, wheel.sh, cases.json).
+
 A57. **[2026-12-26, the finish of the session begun 2026-12-25 07:55]**
     * **[01:22]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
       start; "a" on Board #196, typed in my pane (12:18); this finish. No correction of theirs. Inbox 0; my 30 messages

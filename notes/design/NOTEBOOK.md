@@ -274,6 +274,11 @@ At start read section 1 alone; the rest by section, on demand.
   job-slots-2026-12-14.md, 8).
 - BEFORE MENDING THE UPKEEP, LOOK FOR THE WAY THAT NEEDS NONE. Both ways of the plan fought over who renews a login; its
   maker's own page has one that nothing renews (the same note, A).
+- A SETTING THAT NAMES A PLACE TURNS ON EVERY WRITE TO IT. Before a variable that says where something lives is advised,
+  run each command that obeys it, the plain one first. I advised uv's environment name as one small line, in the same
+  note that had measured uv writing through a worktree's link. Together they make a plain `uv run` change the
+  environment under every role. The tool's own switch, set beside the name, closes it with no rule of ours
+  (uv-rules-2026-12-26.md, 8).
 
 ## 2. Questions and answers
 
@@ -798,6 +803,9 @@ At start read section 1 alone; the rest by section, on demand.
   run outside before the pin moves. The order: the builder, the operator, the verifier last. Conditions 51-58.
 - The log's A53, no note of its own - mishmeret-builder's #2695: a third option of land.py's for a landing without a
   verdict, beside `--because-tests` (Board #197 A)? No: on two records no word for a path ever stood in for one.
+- notes/design/uv-rules-2026-12-26.md - mishmeret-builder's #2805: are uv's two rules, the shared environment's and the
+  installs' from outside the lock file, rightly left out? Yes: each stands beside pip, and the fence holds the folder.
+  But Board #21 A's line needs UV_NO_SYNC=1 beside it (run). Conditions 8-11; 9 on the Board alone.
 
 ## 3. The reviewer's decisions on its advice
 

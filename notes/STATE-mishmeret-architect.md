@@ -4,10 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-26 (A57): at start, see that .night/history has it.
-- THE CLAUDE ROLES' FENCE IS BUILT: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). NEXT,
-  Board #199, the operator's, open: our pin's move and the builder into its fence; then the operator, the verifier
-  last (58). SEEN FIRST THERE: a landing from inside, a finish, the true token by `--trial`, a killed session's end row.
+- A58: the uv plan's two rules left out (uv-rules-2026-12-26.md, 8-11; 9 on the Board alone).
+- THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
+  it from its next start (#2813); then the operator, the verifier last (58). SEEN FIRST THERE: a landing from inside,
+  a finish, the true token by `--trial`, a killed session's end row.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
   there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. A fence is not tried
   inside one: its tests skip here.
@@ -17,9 +17,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced). Not now (#2157): five builds read back; Girsa's
   and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A57's end names.
+- KEPT in .night/architect-keep/, each until what A57's end names; uv-2026-12-26 until uv lands.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2447, #2471, #2752 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2447, #2471, #2752, #2814 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
@@ -52,8 +52,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
   files are locked (`uchg`, #141 A).
-- Boards #199 and #200 (the push), the operator's. Told in my pane 12-25, no answer: a landing without the verifier's
-  word keeps `--because` (A53).
+- Told in my pane 12-25, no answer: a landing without the verifier's word keeps `--because` (A53).
 - An API key to change (printed 12-22; #2040). Claude Code's sign-in is renewed, to 2027-01-24 (#2549).
 
 ## Open, not the reviewer's
@@ -74,8 +73,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: the hand's build against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's retired rows
-   against condition 6 (mutation-drill-2026-12-15.md).
+2. When asked: uv's build against 8-11; the hand's against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's
+   retired rows against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate.
 
 The session is ready to clear and exit.
