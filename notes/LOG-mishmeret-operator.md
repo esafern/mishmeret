@@ -40,6 +40,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - NOT YET: the builder's first start in its fence, which the reviewer answers at its pane.
 - #2810, #2817, copies: #203's build NOT YET; the uv plan READY ONCE REVISED. #2814, 9 and 10, stay on the Board alone.
 - THE PUSH, again: stopped the same way a second time, not tried since; the reviewer has the line to type.
+- #2826, girsa-operator's request: one more folder in guard.foreign, for a repository that is to be. Its name is in
+  nothing we have pushed, so it is not written here or in the config: #100 A keeps such names in a local file, not built.
+  ASKED, #205: that file built next, after #203's mends (recommended); the public config now; or neither.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
