@@ -22,6 +22,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder lands it. BEFORE ANY NEW PROJECT: one set up with --sessions starts no role until its config has a Board part,
   though the setup says it does (on main since e83dca38; the builder has the mend). Until it lands, add the Board part
   before the first `bash agents.sh`. The three live projects have one.
+- #2786 the verifier: the action journal's plan READY ONCE REVISED, no journal; its two questions go to the reviewer.
+  Sixteen steps on the record sent or committed an OLD text: after a compaction the write of the session's own file is
+  refused, and the same step uses what was there. The core's fresh name and later call (6e180c00) cover it; Girsa's pin
+  f58d2690 lacks them (its core.md read), and six of the commits are on its main. Girsa's operator told (#12506 there):
+  the two lines for its briefs now, a reason to move its pin.
+- A NEW PROJECT'S OWN TMUX SERVER LANDED (#2782); pinned 9c49af1fde1c061c5801c60ff2d3d97fad18a8e7; Girsa told in three
+  lines, nothing in it for a live project. The Board part of #2783 is not in it.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
