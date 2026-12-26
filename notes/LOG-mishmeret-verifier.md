@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V529.** 2026-12-27 - #2803, the builder: a limit on tmux's calls, and a job's message to its own role (Board #203 A), at 15016415:
+  NOT YET (#2809, the copy #2810). RUN: a real stopped server, each call ended at its limit; a real pi session woken by its own job's
+  end; the suite, 830; 38 rows red. MEDIUM 1: the list of panes cut, the night run types into the active pane, another role's.
+  MEDIUM 2: the same cut in the watch, a fenced role's finish is written down as taken and lost, with no word. LOW 1: two finishes
+  given a false cause. A mend of 11 lines, run on a copy, is with the builder. Seen by running one stall on the branch and on main:
+  main waits it out, so each caller of a call that may now be cut is asked what it does with nothing. The Mac slept during the rows; a
+  test by the clock was red for that, and its row was run again. tmux-limit-build-2026-12-26.md; verifier-keep/tl/ (realstop.py,
+  realpass.py: a server stopped at one call of a pass; realpi.py; test_vnight.py, test_vstall.py; mend.diff; rows.py).
+
 - **V528.** 2026-12-26 - #2800, the operator: the builder in the fence and our pin's move to 7356f78e (Board #199 A), at cbee475a:
   READY TO LAND (#2801). RUN: the landing day with real Claude Code in a placeholder project - a builder running at the move goes on with no
   door, is rung and finished; killed, it comes back in the fence, afresh; its first start there, its day's work by the door and the
