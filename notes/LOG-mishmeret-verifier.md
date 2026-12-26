@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V526.** 2026-12-26 - #2794, the builder: PLAN-TIMEOUT-MANAGER.md at 6ad33cac: READY ONCE REVISED (#2795, the copy #2796).
+  MEDIUM 1: "no case since 12-07" is false: five long jobs of norm-builder's, under pi, ended untold for 2.2 to 9.6 hours; the
+  manager still not to be built, a third choice named (a job's last command messages its own role; board.py:1497 refuses it).
+  MEDIUM 2: a stopped server holds the pipe of `$(...)`, so the limit does not end a captured call; perl as the parent does.
+  MEDIUM 3: a cut split-window starts the role in another's pane (agents.sh:313, :334), a fault today for any split that fails.
+  The 1,595 traced: none untold for hours. timeout-manager-plan-2026-12-26.md; verifier-keep/tm/ (pijobs.py, each job a pi
+  session leaves; untold.py, each Claude Code job by its id; captured.sh, onehang.py, a tmux call hung or stopped).
+
 - **V525.** 2026-12-26 - #2790, the builder: the mend of V524's MEDIUM at f657f705: READY TO LAND (#2791, the copy #2792), no
   finding. Each rule of the guard by itself over real calls of every tool, in three kinds of project with no Board: 42,384 runs,
   no fault; rule 45 the same on 252,161 commands under each config; the suite 810. V522's MEDIUM landed as checked (2e56222d, the
