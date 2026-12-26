@@ -36,6 +36,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   reviewer: the mend for old texts.
 - #2783'S MEND LANDED (#2788); pinned 2e56222d2e9ce879ccac32f6198e35a013fe0fb3; Girsa told, nothing in it for a live
   project. From this pin a project set up with --sessions starts its roles with no Board part.
+- #2792 the verifier: #2789's mend, "#N" under the guard alone, READY TO LAND at f657f705, no finding. LANDED;
+  pinned ff246722db022ecc8fc22ef7d9d7cd19179cef8a; Girsa told, nothing in it for a live project. From this pin a project
+  may be set up with the guard alone. GitHub has the fault until the next push (#200).
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
