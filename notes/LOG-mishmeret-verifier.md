@@ -11,7 +11,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   environment; UV_NO_SYNC=1 beside it stops that, not a typed `uv sync`. MEDIUM 2: the pattern loses a refusal main has, refuses
   harmless forms and leaves most programs unread; the mend (UV_ARG whole, any program after it) meets all three. The architect's
   #2815, read after the verdict, finds MEDIUM 1 too; its condition 9 I had missed: a limit that a plan states is asked for its reach.
-  uv-support-plan-2026-12-27.md; verifier-keep/uv/.
+  uv-support-plan-2026-12-27.md; verifier-keep/uv/. Its condition 12 (#2819, an option uv adds later is read both ways), run in the
+  guard (both.py): it works, but with WORD as that option's value the time doubles with each repeat (2.0 s at 18), with _ARG not.
 
 - **V529.** 2026-12-27 - #2803, the builder: a limit on tmux's calls, and a job's message to its own role (Board #203 A), at 15016415:
   NOT YET (#2809, the copy #2810). RUN: a real stopped server, each call ended at its limit; a real pi session woken by its own job's

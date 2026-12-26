@@ -38,7 +38,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of MEDIUM 2 (uv/), #2815's
-   conditions 8-11, rule 45.
+   conditions 8-11, #2819's 12 (both.py), rule 45.
 3. The job slots are on main (V518), `.claude/slots.py` too; the drill's step 4 runs under it.
 
 ## Scratch
