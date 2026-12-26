@@ -13,6 +13,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - FOUND BEFORE THE BUILDER'S FENCE: with no `branches` key its fence opens only `mishmeret-builder*`, and its branches
   are named `builder-*`. notes/PLAN-FENCE.md, 10, has the value, "builder-"; it goes in the config commit, and the builder
   is told that a branch of another name is closed to it.
+- #200, #202 and #203 ANSWERED A too (18:02 to 18:03, the page): the push now; the builder's small mends.
+- THE PUSH'S SCAN, at a6a1a187, 155 commits past origin/main 2c986c64 (fetched): key shapes 0; secret names 2 hits of 1
+  looked for, both the common name of Claude Code's own login file, which origin has in two notes already, so no
+  secret; the lane check with the range's messages passes with --because "Board #198 A", for the one line by which the
+  fence's tests are skipped inside a fence. NOT PUSHED YET: this session's permission check stopped the call.
+- OPERATOR-CORE-FENCE LANDED a6a1a187..7356f78e, 810 passed three times, none skipped: the fence's 97 ran outside a
+  fence at that commit (condition 54). Pinned 7356f78e0b3ae9c90b7426650c3f836e9efc7d31; Girsa told (#12526 there), its
+  own path for slots.py with it; the branch deleted.
+- THE BUILDER'S FENCE AND OUR PIN'S MOVE to 7356f78e: cbee475a on operator-fence-builder, with `branches`, slots.py, the
+  builder's brief and guard-measure's step 5; four checks of the new pin rc 0, 114 tests. With the verifier, #2800.
+- #2799 the verifier: builder-said-once READY TO LAND. At a later pin of ours: `board.py send` and `land.py commit` refuse
+  a text word for word an earlier one, and a role with a door cannot send for some 20 seconds after the move.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
