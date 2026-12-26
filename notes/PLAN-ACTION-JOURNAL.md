@@ -4,9 +4,12 @@ mishmeret-builder, 2026-12-26. The reviewer's request of 2026-12-14 (#445): a pl
 about is Beri's, the seat-console's action journal: https://github.com/beriki770-ship-it/seat-console
 (console/journal.mjs and the README's "Action journal"; Apache 2.0).
 
-IN SHORT: no case was found of a role doing a step again because it was stopped, so no journal is proposed. Eighteen
-messages and commits did go out with an old text, from another cause; a small refusal in two tools would have
-stopped fifteen of them.
+IN SHORT: no case was found of a role doing again a step that a stop had cut, so no journal is proposed. But 21
+messages and commits did go out with an old text, nearly all after a compaction; a journal would have stopped none of
+them, and a small refusal in two tools would have stopped 19.
+
+REVISED on mishmeret-verifier's READY ONCE REVISED (#2785; notes/reviews/action-journal-plan-2026-12-26.md): the old
+texts' cause and count (MEDIUM 1), a third answer to question 2 (MEDIUM 2), and two conditions of the build (LOW 1, 2).
 
 ## The case
 
@@ -23,8 +26,8 @@ STOPPED, AND DONE AGAIN: NONE FOUND.
   outside acts before the stop had their results, and none was given again among the role's next three. No killed
   session was in the middle of one: its last was 8 minutes old or more.
 - Four of the 46,588 calls have no result or were cut. Three were the reviewer's own Esc: nothing had run, and each was
-  given again after their next words. The fourth, a merge of 10-01, is the last call of its kind in its transcript;
-  what came after it was not traced.
+  given again after their next words. The fourth, a landing of 10-01, was cut before its merge, and the resumed
+  session's merge was the first (traced by the verifier, who found one more like it that day, with the same end).
 - 1,245 outside acts ran in the background; 39 have no notice of their end. Eleven of these were in a session that
   ended within 40 minutes, and were looked at: eight had ended, two were timers set for the next day, and one was a
   landing of 12-14 whose last gate the stop cut. Its merge was made; the operator ran the gate again. A gate only
@@ -33,18 +36,24 @@ STOPPED, AND DONE AGAIN: NONE FOUND.
   act began like the last (their first 240 characters compared): merges of October, before land.py. By `--ff-only`,
   git answers "Already up to date" to a second one.
 - No commit pushed twice, in the 58 pushes that the first project's reflogs hold.
+- THE VERIFIER'S WIDER SEARCH, every tool's calls with no list of verbs (390,737) and the live messages between sessions
+  (14,521): of 1,882 pairs of a role's last message before a stop and its first after it, it read the 64 most alike.
+  None is an act done again.
 
-DONE AGAIN FOR ANOTHER REASON: AN OLD TEXT SENT AS NEW. Thirteen steps, 2026-12-18 to 12-25, two of them mine. A role
-wrote its message to a file that was there already; Claude Code refused the write ("File has not been read yet"); the
-command in the same step went on, and used the file as it stood.
+AFTER A COMPACTION, AN OLD TEXT SENT AS NEW: sixteen steps, 2026-12-18 to 12-25, two of them mine. A session wrote a
+message to a file, was compacted, and wrote the next message to the same file. Claude Code no longer counted the file as
+read and refused the write ("File has not been read yet"); the command in the same step went on, and used the file as it
+stood. (In one, #12431, no compaction came between: an edit did.) So #445's question has a yes, of another kind: the act
+was meant, and its words were old.
 - Six of them sent eleven messages, ten word for word an earlier one to the same role (here #1345; at the first
   project #10171-2, #10606, #10815-8, #11073, #12431-2). The six were seen at once and corrected in a further message.
   The cost is a message or two each time, and a receiver who reads a verdict or an order that is old: #10171 said again
   "verified through" a commit that was no longer main's tip.
-- Seven made a commit under another commit's message. Two of them, at least, stay on the first project's main.
-- The core has the rule against it since 12-25 07:52 (6e180c00: "a file is sent or committed in a later call than the
-  one that writes or measures it", "under a fresh name"). Three of the thirteen are later than that, all at the first
-  project, which takes the core by its pin; when it did was not looked up.
+- Ten made a commit under another commit's message. Six of these are on the first project's main for good.
+- THE CORE'S RULE AGAINST IT HAS NOT BEEN TRIED. It has stood in the core since 12-25 07:52 (6e180c00: "a file is sent
+  or committed in a later call than the one that writes or measures it", "under a fresh name"), and the core is handed back
+  at each compaction, where this begins. Three of the sixteen are later than that, all at the first project, whose pin
+  (f58d2690) does not have the rule yet. Mishmeret has had it for less than a day, with no case since.
 
 NOT SEARCHED: roles run by pi; acts that no pattern of mine names; what a role did in a browser or on a server; stops
 before 12-01, but for the usage limit's; anything before 10-01.
@@ -85,13 +94,19 @@ PROPOSED, and all that the record supports:
   to. The refusal names the earlier message and its time, and says why it most often happens: the file still holds an
   old text; write it under a fresh name. No option to send it all the same: whoever means it changes a word, as
   #6745 did ("a copy of my VERDICT #6714, re-posted"). ON THE RECORD it refuses ten of the eleven, and nothing else in
-  all the messages of the three Boards; the eleventh went to a role that had not had that text.
-- B. `land.py commit` refuses a message that is, word for word, that of one of the branch's last 200 commits. It catches
-  five of the seven; no such commit was on the branch before the other two. On the two mains 12 commits have such a
-  message, two of the five among them. The other ten were not traced: each would have cost its role a changed word.
+  all the messages of the three Boards; the eleventh went to a role that had not had that text. TWO KINDS PASS. A typed
+  verdict (the verifier's LOW 1): land.py reads its verdict and its head, never its text, and one given back in the same
+  words after a NOT YET must count. And the hooks' own sends (its LOW 2): board_hook.py tells the operator with
+  fixed words that a second session was resumed, and a refusal there would be lost in silence; so A is asked of the
+  command line's `send` alone, not of board.send.
+- B. `land.py commit` refuses a message that is, word for word, that of one of the branch's last 200 commits. It
+  compares the message as it will be committed, since land.py adds lines to the file's text. It catches nine of the ten; no
+  such commit was on the branch before the tenth. On the two mains 12 commits have such a message: six are these, two
+  were meant, and four were not traced.
 - `ask` gets no such rule: no question was asked again in the same words by mistake.
 
-COST: about ten lines, and their tests. Neither asks a role to remember anything.
+COST: about 20 lines (the verifier's prototype, +19 -6), and their tests; three tests that send one placeholder text
+more than once change with it. Neither asks a role to remember anything.
 
 ## 3. The journal, if it is ever wanted
 
@@ -120,7 +135,8 @@ to a file not yet read was not tried; the refusal of an old text holds either wa
 
 - A second `send` of one text to one role: exit 2, no row, the first message's number in the words. Fine: one word
   changed; the same text to another role, to another session with `--for`, or from another role. To another project's
-  role, that project's Board is the one asked.
+  role, that project's Board is the one asked. A typed verdict given again passes; so do two resumes of one second
+  session, each told to the operator.
 - Two sends at the same moment: one row.
 - A commit under the message of the one before it: refused, nothing left staged. Fine: the same message after a
   `git reset` that took the first away; a message only alike.
@@ -129,7 +145,8 @@ to a file not yet read was not tried; the refusal of an old text holds either wa
 ## For the reviewer
 
 1. The journal: not built (recommended), or built for a project that will need it?
-2. A and B: built now as one small piece (recommended), or left?
+2. A and B: built now as one small piece (recommended); or wait until the first project's pin has the core's rule, and
+   count again some weeks later; or left?
 
 ## Files
 
