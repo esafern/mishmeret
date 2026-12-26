@@ -53,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: `--sessions` with no Board (#2783), action journal, rule reach 4.
+- BUILDER'S ORDER: "#N" under the guard alone (#2789), #202, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

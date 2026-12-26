@@ -29,6 +29,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the two lines for its briefs now, a reason to move its pin.
 - A NEW PROJECT'S OWN TMUX SERVER LANDED (#2782); pinned 9c49af1fde1c061c5801c60ff2d3d97fad18a8e7; Girsa told in three
   lines, nothing in it for a live project. The Board part of #2783 is not in it.
+- #2789 the verifier: #2783's mend READY TO LAND at 8fd30b93; from a pin that has it, the Board part need not come
+  first. THE GUARD ALONE, with no Board and no sessions, refuses every write or commit message holding a number such as
+  "#12" (on main since 12-17; the builder's, a piece of its own): until its mend lands, no project is set up with the
+  guard alone, or its roles write no "#N". The three live projects have a Board. #202, the builder's, is with the
+  reviewer: the mend for old texts.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
