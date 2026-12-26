@@ -14,6 +14,7 @@ A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles f
 commit, `mishmeret_commit` that head, mishmeret-builder in `fence.hand` and `fence.roles`, and the SLOTS' files and
 lines (the log, #2761; due before 01-15), to the verifier; B, the same with no fence. Then me, the verifier last
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58). C: the slots' move asked by itself.
+#201 OPEN: when we move to our own tmux server (O30).
 #200 OPEN: the push. Sign-ins renewed: `expiring`.
 THE HAND RUNS (#178 A); after a pin's landing read it back.
 #168 A: #56, #100 and #126's second half planned after the fence.
@@ -52,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: a tmux server per project (the move mine, in the log's order, O30), action journal, rule reach 4.
+- BUILDER'S ORDER: action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

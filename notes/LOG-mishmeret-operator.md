@@ -12,6 +12,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   first move): states saved and the watch off; the pin and the key `tmux_socket` landed while the roles run; then the
   reviewer, in a terminal outside tmux, ends the project's session on the default server, runs agents.sh and puts the
   watch back. The guard refuses those last steps to every role, and ending the session first cuts me off in the middle.
+- #2780: A TMUX SERVER PER PROJECT LANDED, 809 passed, the order mended in docs/REFERENCE.md ("A TMUX SERVER OF THE
+  PROJECT'S OWN"); pinned 4a72af9a75fc68cbe61436445b01ee98840a8c68; Girsa told (#12505 there). An older pin refuses the
+  key, so never before the pin. AFTER OUR MOVE, mine: one SendMessage to a role of another project, read as arrived;
+  no one has run it.
+- ASKED, #201: when our move is made: A after #199 and the builder seen working (recommended), B with #199's pin move,
+  C not now.
 
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
