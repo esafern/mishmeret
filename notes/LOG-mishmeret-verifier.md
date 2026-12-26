@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V522.** 2026-12-26 - #2781, the builder: V521's LOW 2, setup_project.py --sessions writes `tmux_socket`, at ea58704f: READY TO
+  LAND (#2782), no finding. A new project set up and started: its panes on its own server. V521's LOW 1 landed in words
+  (4a72af9a), read. FOUND BESIDE IT, MEDIUM: such a project starts no role until it has a Board part, since e83dca38 (12-24):
+  role_usage imports board.py, which reads `budget` at its import. IT ESCAPED V482, this role's: the ESCAPES.md row and the
+  miss row are due when its mend lands. One line mends it, tried. LOW, main's too: a test of test_shipped_skills.py fails by the
+  order of the files, met by my split of the suite. tmux-setup-build-2026-12-26.md; verifier-keep/ts3/.
+
 - **V521.** 2026-12-26 - #2777, the builder: step 1's mends and step 2, a tmux server per project, at 387e2bf4: READY TO LAND
   (#2778). RUN with real sessions: the key added, the session ended on the default server, every role back in its own session on
   the project's server; V520's LOW 1 holds with the end hook three seconds late. The guard: 2,496 forms and rule 45, none newly
