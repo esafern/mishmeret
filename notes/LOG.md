@@ -465,8 +465,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
-- M121 (the timeout manager; #244, #249, #251), 2026-12-26, `builder-timeout-plan` at 6ad33cac, with the verifier:
-  PLAN-TIMEOUT-MANAGER.md. The manager not proposed, its case nearly gone; a time limit on tmux's calls is.
+- M121 (the timeout manager; #244, #249, #251), 2026-12-26: PLAN-TIMEOUT-MANAGER.md, READY ONCE REVISED #2795, revised
+  and landed 95f7543c..9c33c81e. The manager not proposed; in its place a job's last command may message its own role,
+  and each tmux call ends within 20 seconds. The reviewer's: Board #203.
+    * I WROTE THAT NO JOB'S END WAS MISSED, AND THERE WERE FIVE: the count looked for `nohup` alone, and a script found
+      each session by the first 8 characters of its file's name, which are the year and month. Two jobs of different
+      days showed the same silences, and I did not ask why.
+    * A LIMIT TRIED IN ONE FORM: `alarm` and `exec` ended a call whose output went to the screen. Inside `$(...)`, the
+      form that most callers use, it waited as long as the server did.
     * RULE REACH 4 PASSED OVER: its design (rule-reach-2026-12-16.md) waits for a month of miss rows. The first is of
       2026-12-20: due about 2027-01-20. By 12-26 there are 120 here, 52 of them under no rule's name, which ranks none.
 - M120 (with the guard alone, a text that names an issue is let through; #2788's MEDIUM), 2026-12-26,
