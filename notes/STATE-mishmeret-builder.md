@@ -29,10 +29,7 @@
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
-- #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): ..6df3db92.
-- The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
-- LANDED, M108-M113, ..b1fef74f: the homes, the memory's test, a fence's trial and gate, land.py's two words.
-- The drill faster (M114, M115), LANDED ..86f55f23. Open: #2733's NOTE 2.
+- M102-M115 LANDED ..86f55f23: the fence and its homes, land.py's two words, the drill faster. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
@@ -41,18 +38,18 @@
 
 ## Next, in order (#1016, the reviewer)
 
-0. After the fence (M86), planned again: #56 A, #100 A, #126 A 2.
-   The journal (M118) is not built: #202 A. Rule reach 4: due 2027-01-20. Turn not set: #1203
-   setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
-   NOT TO BUILD: #824.
+0. After the fence (M86), planned again: #56 A, #126 A 2. Rule reach 4: due 2027-01-20.
+   Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
+   NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
    cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
-1. M123 (it ends #249, #251).
-2. UV: the build, on `builder-uv`, to its plan there; #204 A: neither rule left out is built. Read #2814, #2816,
-   #2820 (part on the Board alone). Then the push skills (#31), #10.
+1. M123 (it ends #249, #251). Then the local list of closed repositories (#205 A; #2827: its names stay on the Board
+   alone): PLAN-FOREIGN-LOCAL.md on `builder-foreign-local`, its review asked (#2828, #2829).
+2. UV: the build, on `builder-uv`, to its plan there (#204 A). Read #2814, #2816, #2820 (part on the Board alone).
+   Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
   #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
