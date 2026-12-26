@@ -16,5 +16,6 @@
   ["i15 an Edit's kept line judged", "        yield \"\\n\".join(line for line in (new or \"\").splitlines() if line not in kept)", "        yield new or \"\""],
   ["i16 an item word between a name and its number not read", "(?:(?:Board|item|message|decision|question)\\s+)?\\(?$\"", "\\(?$\""],
   ["i18 a parenthesis before the number not read", "decision|question)\\s+)?\\(?$\"", "decision|question)\\s+)?$\""],
-  ["i17 a path ending in a name names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + ID_NAME_TO_NUMBER", "r\"(?i)(?<![\\w.-])\" + re.escape(o) + ID_NAME_TO_NUMBER"]
+  ["i17 a path ending in a name names its Board", "r\"(?i)(?<![\\w./-])\" + re.escape(o) + ID_NAME_TO_NUMBER", "r\"(?i)(?<![\\w.-])\" + re.escape(o) + ID_NAME_TO_NUMBER"],
+  ["i19 the Board's module imported outside the try (#2788)", "    try:\n        import board        # its import reads", "    import board\n    try:\n        # its import reads"]
 ]

@@ -4194,8 +4194,8 @@ ID_FLOOR = 200
 def board_state(name=None):
     """(its last message, its last item, its messages) of this project's Board, or of `name`'s in the config's
     `projects`; (0, 0, 0) for a Board that is none or cannot be read."""
-    import board
     try:
+        import board        # its import reads the config's Board part, which a project may lack (#2788)
         if name:
             events = board.read_events(config.other_project(name)["board_dir"])
         elif BOARD:

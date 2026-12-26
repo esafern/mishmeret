@@ -1079,7 +1079,8 @@
   "file": "notes/id-ahead/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
-   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "id_written_ahead or id_check or same_texts"]
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "tests/test_setup_project.py", "-k",
+                               "id_written_ahead or id_check or same_texts or guarded_as_claude"]
   },
   "how": "recorded: notes/PLAN-ID-AHEAD.md's run (-- tests/test_guard.py -k \"id_written_ahead or id_check or same_texts\" -q)"
  },

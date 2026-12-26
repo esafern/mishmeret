@@ -316,7 +316,9 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
     """End to end on the placeholder: the files written and committed, the builder's worktree made, the pin a link to
     this tree - then the project's own hook, run as Claude Code runs it (the event on stdin, CLAUDE_PROJECT_DIR the
     session's tree): the builder's push and its commit in the main clone refused, its commit in its worktree let
-    through; the operator's commit in the main clone let through."""
+    through; the operator's commit in the main clone let through; and a text that names an issue, a commit's or a
+    Write's, let through - with no Board to look on, it was refused as a fault of the guard (mishmeret-verifier's
+    MEDIUM, #2788)."""
     root = clone(tmp_path)
     work = tmp_path / "book-builder"
     head = checkout(tmp_path)[1]       # its pin: this tree, whose guard the written hook runs
@@ -329,9 +331,9 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
     env["MISHMERET_DIR"] = str(tmp_path / "mm")
 
-    def hook(tree, role, command):
-        event = {"hook_event_name": "PreToolUse", "cwd": str(tree), "tool_name": "Bash",
-                 "tool_input": {"command": command}, "agent_type": role}
+    def hook(tree, role, command, **write):
+        event = {"hook_event_name": "PreToolUse", "cwd": str(tree), "tool_name": "Write" if write else "Bash",
+                 "tool_input": write or {"command": command}, "agent_type": role}
         r = subprocess.run(["python3", str(tree / ".claude" / "hooks" / "role_guard.py")], input=json.dumps(event),
                            capture_output=True, text=True, env=dict(env, CLAUDE_PROJECT_DIR=str(tree)), timeout=60)
         assert r.returncode in (0, 2), r.stderr
@@ -340,6 +342,9 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
     assert "the operator's alone" in hook(work, "ex-builder", f"git -C {root} commit -m x")
     assert hook(work, "ex-builder", "git commit -m x") is None
     assert hook(root, "ex-operator", "git commit -m x") is None
+    for tree, role in ((work, "ex-builder"), (root, "ex-operator")):
+        assert hook(tree, role, "git commit -m 'Fixes #12'") is None, role
+        assert hook(tree, role, None, file_path=str(tree / "x.md"), content="Fixes #12.") is None, role
     # THE START LINE'S FIRST STEP (notes/PLAN-SKILLS-REACH.md), run as printed in each tree: the shim links the pin's
     # skills this guard-only config takes - push-and-pin and review - into the tree it runs in, and git does not see them
     for tree in (root, work):

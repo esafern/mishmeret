@@ -140,6 +140,22 @@ section); notes/id-ahead/ (the prototype and its replay); a mutations file and t
   only: its count is checked against the replay's Bash refusals at the build); the replay (notes/id-ahead/replay.py,
   moved to call role_guard.id_ahead_refusal with its `state`) on both records, its count against the prototype's.
 
+## Mended 2026-12-26: with the guard alone, a text that names an issue was refused (mishmeret-verifier's MEDIUM, #2788)
+
+THE CASE: a project that takes the guard alone (neither the Board nor the sessions part), its own hook: a Write of
+"Fixes #12." and `git commit -m 'Fixes #12'`, by a role or the operator, refused as `[guard-fault]`. Since cb59e9f5
+(12-17): board_state imported board.py outside its try, and that import reads the config's Board part. "No Board
+configured: nothing refused, no fault" (Tests, above) had been written and never run. No live project met it: the three
+have a Board.
+THE MEND: the import inside the try, which takes a ConfigError as a Board that is none.
+THE TEST: tests/test_setup_project.py, the hook that the setup wrote, a commit and a Write for each role. Row i19.
+RULE 45, the time check alone (the one rule that asks for a Board's state), old against new on the whole record: 356,849
+commands under the three projects' configs, none newly refused, none newly let through, no fault. Mishmeret's own 57,467
+under a guard-alone config: 7,105 faults before, none after.
+SIBLINGS: 62 calls that name a session, a number or a file, as the builder, the operator and no role, with the guard
+alone: 12 of 186 were faults before, all of this cause; none after.
+NOT DONE: a project with no Board of its own that names another in `projects` has that one's numbers unchecked.
+
 ## What it still cannot read
 
 A number behind the record (1a', not built: the architect's "only on its own count"). A number more than 20 ahead. A
