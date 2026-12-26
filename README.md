@@ -309,12 +309,8 @@ Linux and Windows are not measured. The Python is standard library only.
 
 Not yet on main. The plans are in `notes/`:
 
-- **uv** (`PLAN-UV-SUPPORT.md`): the guard reads `uv` as it reads `git`. A check run as `uv run pytest | tail` is held
-  to the same rules as a bare one; `uv add`, `uv lock` and `uv sync` change only the role's own worktree; and `uvx`,
-  `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
-  the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
-  dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
-- **Next, in order**: a timeout manager; then uv.
+- **uv** (`PLAN-UV-SUPPORT.md`): the guard reads through `uv run`, so a command behind it is held to the same rules as a
+  bare one. Mishmeret itself stays standard library only.
 
 ## Where it came from
 

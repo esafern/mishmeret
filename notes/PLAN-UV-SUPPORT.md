@@ -1,121 +1,95 @@
-# Plan: `uv` Support in Mishmeret (Claude Code + `pi`)
+# Plan: the guard reads through `uv run`
+
+Written again 2026-12-26 by mishmeret-builder, on the reviewer's Board #19 A, #20 A and #21 A, the review of 12-06
+(notes/reviews/uv-support-2026-12-06.md, NOT READY) and the architect's reading (notes/design/uv-support-2026-12-06.md).
+The first plan is in git, 1419fc6. READY ONCE REVISED on 2026-12-27 (notes/reviews/uv-support-plan-2026-12-27.md); this
+is the revision, with the architect's conditions 8 to 12 (notes/design/uv-rules-2026-12-26.md, #2814, #2818).
 
 ## The case
 
-Projects managed by Mishmeret that use `uv` (such as Girsa, with `pyproject.toml`, `uv.lock`, and a repo-local `venv/`) hit three harness gaps today:
+`uv run PROGRAM` runs PROGRAM, as `nohup` or `timeout 60` does. The guard reads through those and not through uv, so
+what it refuses bare it lets through behind `uv run`: a check piped into tail, and the git acts that the review of the
+wrappers names (guard-wrappers-2026-12-07.md, NOTE 3, left to this piece). Its reach is its case.
 
-1. **`role_guard.py` has zero awareness of `uv`:** `uv run pytest | tail` bypasses `piped_check_refusal` / `check_status_refusal`, mutating `uv` commands (`uv sync`, `uv add`, `uv lock`, bare `uv run`) bypass main-tree / foreign-repo / worktree write guards, and `uvx` / `uv run --with` bypass `uv.lock`.
-2. **`UV_PROJECT_ENVIRONMENT` does not reach Claude Code or `pi`:** `.envrc` is ignored by non-interactive subshells and `pi` ignores `.claude/settings.json`'s `"env"` block, so worktrees without a manual `.venv -> venv` symlink silently create duplicate `.venv/` directories.
-3. **`land.py` does not gate lockfile drift or warn on stale `venv/`s:** `_frozen_gate` runs with the worktree's `sys.executable`, so a dependency landing can pass while leaving `uv.lock` out of date or leaving `main`'s and other worktrees' `venv/` stale.
+ON THE RECORD, the 356,849 commands of the three projects as extracted 2026-12-26 at 04:52. A command and its role are
+counted once; one often stands there twice, as typed and with its `cd`, so these are the most there can be:
 
-Mishmeret itself stays stdlib-only (no `pyproject.toml` or `uv.lock` needed).
+| What | By roles | By sessions with no role |
+|---|---|---|
+| `uv run` | 0 | 0 |
+| `uvx`, `uv tool run` | 6, all girsa-operator, a type checker | 0 |
+| `uv tool install`, `upgrade` | 1, girsa-operator | 8 |
+| `uv sync` | 2, girsa-operator, `--dry-run`; 3, mishmeret-architect, on scratch projects | 1 |
+| `uv add`, `uv lock` | 4, girsa-operator, its main clone | 1 |
+| `uv pip install` | 5 girsa-operator, 2 girsa-demo-operator, 1 girsa-architect | 1 |
+| `pip install` | 15: operators 10, girsa-ui-steward 2, girsa-builder 2, mishmeret-builder 1 | 8 |
 
-## The change
+## What to build
 
-### 1. Guard `uv` in `mishmeret/role_guard.py` (covers both Claude Code and `pi`)
+In role_guard.py, the form that the verifier tried (26 lines in, 10 out), and item 2's second list:
 
-Because `mishmeret/pi_guard.ts` forwards every `bash`, `write`, and `edit` call to `python3 <project>/.claude/hooks/role_guard.py`, both runners inherit these rules automatically.
+1. WRAP gets `uv [options] run [options]`, before any word. Every rule that reads through a wrapper then reads through
+   this one. An option takes the next word only when it is one of UV_ARG's, and `-m` is not uv's: the program is found
+   where uv finds it. My first form let any option take a word, and read only names on the guard's list. It lost
+   refusals that main has, refused harmless commands, and left most programs unread.
+2. UV_ARG whole: the 49 names that take a value in uv 0.13.13's `uv help run`. It has 14 today. Beside it the 47 that
+   take none. An option in neither list, a later uv's, is read both ways, and the command is refused if either reading
+   is (the architect's condition 12, #2818). The verifier ran it in the guard (#2820); it needs three things:
+   - the unknown option's value is `_ARG`, never `WORD`: with `WORD` the pattern's time doubles with each repeat, past
+     the hook's 15 s; with `_ARG` it stays at 0.1 ms;
+   - `-m` and `--module`, which uv lists among the 47, are left out of the pattern's list, and `--` is put in by hand;
+   - `_runs` needs the second reading too, or a listed script behind such an option passes.
+3. NAMES gets `uv`, so that `"uv"` and `\uv` are read.
+4. `_uv_run(words)`: the words after `run` and uv's options. It is `_runs`' own loop, taken out of it, and `_words` uses
+   it too: `uv run pytest | tail` and `uv run -m pytest | tail` are then pytest's. A bare `x.py` behind uv is a path.
+5. What the architect's conditions 9 and 10 add is on the Board alone until it is on main (#2814; #2157).
 
-1. **Add `uv` and `uvx` to `NAMES` (`mishmeret/role_guard.py:86`)** so quoted or escaped invocations (`\uv`, `"uv"`) are unmasked in command position just like `git`.
-2. **Unwrap `uv run` in `_check_in()` (`mishmeret/role_guard.py:1671–1684`):**
-   - When `prog == "uv"` and the first non-flag subcommand is `"run"`, skip `uv run`'s own flags (including valued flags such as `--python`, `--directory`, `--with`, `--project`, `--env-file`) and inspect the wrapped program as `words[0]`.
-   - Ensures `uv run pytest ... | tail -5` and `uv run pytest ...; git commit` are caught by `piped_check_refusal` and `check_status_refusal`.
-3. **Add `uv_refusal(role, command, cwd, ...)` and call it in `check()` (`mishmeret/role_guard.py:1945`):**
-   - **Block across agent roles:** `uvx`, `uv tool run`, `uv tool install`, and `uv run --with ...` (prevents fetching and executing unreviewed PyPI packages outside `uv.lock`).
-   - **Block in main tree, pins, foreign repos, and other roles' worktrees:** `uv add`, `uv remove`, `uv lock`, `uv sync`, `uv pip`, and bare `uv run` unless both `--frozen` and `--no-sync` are passed (or `--offline --no-sync`).
-   - **Allow everywhere:** read-only `uv` commands (`uv --version`, `uv lock --check`, `uv tree`, `uv pip list`).
-   - **Allow in own worktree:** roles with write access running `uv add`, `uv remove`, `uv lock`, or `uv sync` inside their own worktree.
+## Not to build, for the reviewer's word
 
-### 2. Propagate relative `UV_PROJECT_ENVIRONMENT` to both Claude Code and `pi`
+#19 A says "all of it", and #20 A that others than the operator are refused what writes the shared environment. The
+architect and the verifier agree that neither rule below is built:
 
-1. **Export relative venv folder in `mishmeret/config.py` (`shell()`, lines 415–430):**
-   Derive a relative environment directory from the raw `"python"` config field (e.g., `"venv/bin/python"` -> `"venv"`, `"venv/Scripts/python.exe"` -> `"venv"`, empty when `"python"` is absent or absolute):
-   ```python
-   raw_py = cfg.get("python", "")
-   uv_env = (
-       raw_py.split("/", 1)[0]
-       if raw_py and not os.path.isabs(raw_py) and ("/bin/" in raw_py or "/Scripts/" in raw_py)
-       else ""
-   )
-   pairs.append(("MM_UV_ENV", uv_env))
-   ```
-   **Critical constraint:** Always pass the **relative** name (`venv`), never `MM_PYTHON`'s expanded absolute path. An absolute path would point every worktree back at the main clone's `venv/`, breaking worktree isolation.
+- ONLY THE OPERATOR CHANGES THE SHARED ENVIRONMENT, as a guard rule on uv's words. It would stand beside pip, which does
+  the same and is not read. The one such change by another role on the record is girsa-builder's `pip install` of
+  2026-11-12, before #20 A made it a rule. The folder is the place to hold it, and a fence does; today the first project
+  has no fence.
+- NO PACKAGE FROM OUTSIDE THE LOCK FILE (`uvx`, `uv tool run`, `uv run --with`). On the record it would have refused
+  girsa-operator's six runs of a type checker and nothing else. pip, npx, npm and brew do the same job.
 
-2. **Inject it in `mishmeret/agents.sh` (`CLEAN`, line 81):**
-   ```bash
-   CLEAN="env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM${MM_UV_ENV:+ UV_PROJECT_ENVIRONMENT=$MM_UV_ENV}"
-   ```
-   Both `pi_line()` (`agents.sh:46`) and `start_role()`'s `claude` commands (`agents.sh:95, 102`) prefix with `$CLEAN`.
+WHAT STANDS IN THE FIRST ONE'S PLACE: A SECOND LINE BESIDE #21 A's. #21 A puts UV_PROJECT_ENVIRONMENT=venv in the first
+project's settings.json `env`. Its worktrees' `venv` is a link to the main clone's, and with that line alone a plain
+`uv run` in a worktree changes the packages that every role and the gate use (measured by the verifier and by the
+architect, uv 0.13.13, scratch projects). With UV_NO_SYNC=1 beside it, `uv run` and `uv add` leave them alone. So the
+two lines are always told together: here, in REFERENCE, and to girsa-operator. A `uv sync` or a `pip install` typed in a
+worktree still changes the shared environment, until that project has a fence. That is what the reviewer accepts.
 
-3. **Required fallback in `mishmeret/pi_guard.ts` (for standalone `pi` sessions):**
-   Because `pi` ignores `.claude/settings.json`'s `"env"` block, read the relative venv name from `MISHMERET_CONFIG` / `.mishmeret/config.json` / `.claude/mishmeret.json` once at extension load time and inject `UV_PROJECT_ENVIRONMENT` inside `createBashTool(PROJECT, { spawnHook })` whenever unset in `env`:
-   ```ts
-   import { readFileSync } from "node:fs";
-   import { spawnSync } from "node:child_process";
-   import { isAbsolute, join, resolve } from "node:path";
-   import { createBashTool } from "@earendil-works/pi-coding-agent";
-   ```
-   ```ts
-   function uvEnv(project: string): string {
-     const candidates = [
-       process.env.MISHMERET_CONFIG,
-       join(project, ".mishmeret", "config.json"),
-       join(project, ".claude", "mishmeret.json"),
-     ].filter(Boolean) as string[];
-     for (const cfgPath of candidates) {
-       try {
-         const py = JSON.parse(readFileSync(cfgPath, "utf-8"))?.python;
-         if (typeof py === "string" && py && !isAbsolute(py) && (py.includes("/bin/") || py.includes("/Scripts/"))) {
-           return py.split("/")[0];
-         }
-         return "";
-       } catch {
-         // Try next config path
-       }
-     }
-     return "";
-   }
-   ```
-   ```ts
-   const UV_ENV = uvEnv(PROJECT);
-   const bash = createBashTool(PROJECT, {
-     spawnHook: ({ command, cwd, env }: any) => ({
-       command,
-       cwd,
-       env: {
-         ...env,
-         ...(UV_ENV && !env?.UV_PROJECT_ENVIRONMENT ? { UV_PROJECT_ENVIRONMENT: UV_ENV } : {}),
-         MISHMERET_ROLE: role(),
-         CLAUDE_CODE_AGENT: role(),
-       },
-     }),
-   });
-   ```
-   *(Coordinate with `notes/PLAN-PI-FIRST-CLASS.md` Phase A if bundling `pi_guard.ts` hook parity into the same branch to avoid double-pinning.)*
+NO CODE HERE EITHER (#21 A): a `uv lock --check` test is the project's own. Read 2026-12-26: the first project has
+neither line and no such test; I tell its operator when this lands.
 
-### 3. Add lockfile gate and stale-`venv` notice in `mishmeret/land.py`
+## The measure
 
-1. **Before `git merge --ff-only` in `_landing()` (`mishmeret/land.py:447`):**
-   If `pyproject.toml` or `uv.lock` is in `git diff --name-only tip HEAD` and `shutil.which("uv")` is present, run `uv lock --check` in `where.top` and refuse with an actionable error on non-zero exit.
-2. **After landing (`mishmeret/land.py:463`, right after the `the servers load:` line):**
-   If `{"pyproject.toml", "uv.lock"} & changed`, print:
-   `  dependencies changed: run \`uv sync --locked\` in main and active worktrees`
+On scratch copies of main d931edc0. The verifier's, on its form as it was before item 2's second list; with that list,
+the guard's own tests are not run yet:
+
+- 14 forms that run a listed script behind uv: each refused, as on main. 7 harmless forms: each let through.
+- Each command that the guard's own tests judge, again behind nohup and behind `uv run`: of 2,151 refused behind nohup,
+  1 passes behind `uv run`; it is named in #2816.
+- The recorded commands that hold `uv`: none judged otherwise than on main. test_guard.py: 113 passed.
+
+## The build's checks
+
+- tests/test_guard.py: the forms above, and the guard's own cases behind `uv run` as behind nohup. Each item red with it
+  taken out. Both lists' names written in the test, with uv's version; the test does not run uv. An option in neither,
+  before git, before a listed script and before a piped check.
+- Rule 45 on the whole record, old against new. The time of the pattern on repeated forms.
+
+## Limits
+
+- `uvx pytest | tail` and `uv tool run pytest | tail` stay unread: none on the record, and a habit's slip, not a reach.
+- Behind an option that neither list has, a harmless command may be refused.
+- NOT VERIFIED: that settings.json's `env` reaches the commands of a Claude Code session.
 
 ## Files
 
-- `mishmeret/role_guard.py` (`NAMES`, `_check_in()`, `uv_refusal()`, `check()`)
-- `mishmeret/config.py` (`shell()` -> `MM_UV_ENV`)
-- `mishmeret/agents.sh` (`CLEAN`)
-- `mishmeret/pi_guard.ts` (`uvEnv()` + `spawnHook`)
-- `mishmeret/land.py` (`_landing()` lockfile gate + post-land notice)
-- `tests/` (unit tests below)
-
-## Tests & Release
-
-1. Add tests covering:
-   - `uv run pytest | tail` refused by `piped_check_refusal` and `check_status_refusal`
-   - `uv sync`, `uv add`, `uv lock`, and bare `uv run` refused in main tree, pins, foreign repos, and other roles' worktrees; `uv run --frozen --no-sync` and `uv lock --check` allowed
-   - `uvx`, `uv tool run`, and `uv run --with` refused
-   - `config.py --shell` emitting relative `MM_UV_ENV=venv` when `"python"` is relative and `MM_UV_ENV=''` when absent
-   - `land.py` refusing drifted `pyproject.toml` / `uv.lock` and printing the `uv sync --locked` notice on landing
-2. Run `pytest tests/ -q`, land to `main`, record `NEW_SHA`, create `.pins/$NEW_SHA`, and self-bump `"mishmeret_commit"` in `.claude/mishmeret.json`.
+- mishmeret/role_guard.py, tests/test_guard.py, notes/uv-support/mutations.json, the drill's manifest.json and
+  overrides.json, docs/REFERENCE.md, README.md ("In progress").
