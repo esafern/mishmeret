@@ -473,6 +473,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY TESTS CUT CALLS THAT WERE WELL: a stub in Python under a limit of one second, on a busy Mac; two mutations were
       red for it in tests of other rules. The stub now gives a cut call's status itself; one test alone has a real wait.
     * Two tests mended for #2806 and #2801's NIT 2: a fenced role's close, the way-out test.
+    * SENT Girsa/girsa-operator #12701: its request for one more tree in `guard.foreign` (#2824) is with our operator
+      (#2826).
 - M122 (an old text sent or committed as new; Board #202 A), 2026-12-26, `builder-said-once`: PLAN-ACTION-JOURNAL.md,
   "The build". `board.py send` and `land.py commit` refuse a text word for word the same as an earlier one. READY TO
   LAND #2798; LANDED fc9be544..d931edc0, 811 passed, main's 810. Its MEDIUM and two NITs are mended in M123.
