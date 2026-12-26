@@ -81,8 +81,8 @@ LOW 2. A text that is cut is typed later. Three rings cut while the server was s
 on one line with no Enter, and the next pass's text came after them. In use, in_prompt then finds words in the prompt
 and the role is not rung until somebody clears it. A split that is cut is made later too, a pane with no tag.
   So "the first pass after it answers again works" is false if a send was in flight.
-  IF NEVER FIXED: after a stopped server, the roles rung meanwhile stay unrung, and the log says "(words)". At least the
-  plan says so; clearing the line before a retry is the builder's to weigh, since the words may be the reviewer's.
+  IF NEVER FIXED: after a stopped server, the roles rung meanwhile stay unrung, and the log says "(words)". The plan
+  should say so at least; clearing the line before a retry is the builder's to weigh, since the words may be the reviewer's.
 
 NOTE 1. A `has-session` that is cut reads as "no session": agents.sh tries new-session, gets "duplicate session", and
 starts nothing (run). By reading, the watch may then say that the roles' session was gone and is made again. A cut
@@ -92,9 +92,9 @@ NOTE 2. Each cut writes a line of bash's own to the log, "Alarm clock: 14 perl -
 ## Your question 4: is 20 seconds long enough
 
 Yes, on what I measured. A private server under macOS's background policy (`taskpolicy -b`), six busy processes beside it
-under the same policy, panes with full history: 44 rounds of each call. The slowest of all was 0.13 s (display-message);
-capture-pane, new-session and new-session with no server running 0.12; split-window 0.11; the rest 0.10 or less. Not
-measured: a machine short of memory, or just awake from sleep.
+under the same policy, panes with full history: 44 rounds of each call, but four of split-window and one of new-session
+with no server running. The slowest of all was 0.13 s (display-message); capture-pane and new-session, either way, 0.12;
+split-window 0.11; the rest 0.10 or less. Not measured: a machine short of memory, or just awake from sleep.
 
 ## Checked
 

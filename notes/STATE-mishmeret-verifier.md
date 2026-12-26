@@ -6,7 +6,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). Read at their builds: #445's revision (V523), the tmux limit's (V526).
+- No escape row is due (V525). Two plans wait on the reviewer, their revisions read at the build: #445's (V523,
+  Board #202), the tmux limit's and a job's message to its own role (V526, 9c33c81e, Board #203).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -18,11 +19,11 @@ NO HEAVY RUN in the operator's #2133 hours, nor one still going when they begin.
 finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
-   `--baselines` with none red.THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
-   To see: the architect's next start.
+   `--baselines` with none red.
+   THE FENCE: the architect works in it, seen live (V481). To see: its next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
-#2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385).
+#2360: what is open is on the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
@@ -53,7 +54,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/, pin17/, mem/.
-- osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
+- osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; deleted to 12-25.
 
 ## How to resume
 
