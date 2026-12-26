@@ -469,7 +469,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
   PLAN-TIMEOUT-MANAGER.md, "The build". The first version of its test held the stub's stderr open and read as a limit
   that did not work: a stub is made to do what the real server did, here to keep the output alone.
 - M122 (an old text sent or committed as new; Board #202 A), 2026-12-26, `builder-said-once`: PLAN-ACTION-JOURNAL.md,
-  "The build". `board.py send` and `land.py commit` refuse a text word for word the same as an earlier one.
+  "The build". `board.py send` and `land.py commit` refuse a text word for word the same as an earlier one. READY TO
+  LAND #2798; LANDED fc9be544..d931edc0, 811 passed, main's 810. Its MEDIUM and two NITs are mended in M123.
 - M121 (the timeout manager; #244, #249, #251), 2026-12-26: PLAN-TIMEOUT-MANAGER.md, READY ONCE REVISED #2795, revised
   and landed 95f7543c..9c33c81e. The manager not proposed; in its place a job's last command may message its own role,
   and each tmux call ends within 20 seconds. Board #203: A, both.

@@ -37,8 +37,7 @@
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f; our move: Board #201. Guard gaps: #2778's note 2.
-- M119, M120 LANDED ..ff246722. NOW: `builder-said-once` (M122, #202 A), READY TO LAND #2798: land it.
-  Then `builder-tmux-limit` (M123, #203 A), on top of it: the verifier.
+- M119, M120, M122 (#202 A) LANDED ..d931edc0. NOW: `builder-tmux-limit` (M123, #203 A), at the verifier's.
 
 ## Next, in order (#1016, the reviewer)
 
@@ -52,7 +51,8 @@
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
 1. PLAN-TIMEOUT-MANAGER.md (#249, #251): M123, above.
-2. UV after pi (93b5829 NOT READY; #21 A). Then the push skills (#31), #10.
+2. UV (93b5829 NOT READY; #19-#21 A): the plan to be written again; by 12-26 no role ran `uv run`.
+   Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
   #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
