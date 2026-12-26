@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
+
+- START: inbox 0 open; no code landing unpinned, the last ff246722; main 154 past origin/main (not fetched);
+  hand.py --ask rc 0; main free.
+- #199 ANSWERED A (18:01), #201 ANSWERED A (18:02), the page: our own tmux server after #199 is done and the builder seen
+  working. #200, #202 and #203 open.
+- LOW RESOURCE MODE ON at 18:02, Girsa's jobs: operator-core-fence's landing, whose gate runs the suite, waits for its end.
+- FOUND BEFORE THE BUILDER'S FENCE: with no `branches` key its fence opens only `mishmeret-builder*`, and its branches
+  are named `builder-*`. notes/PLAN-FENCE.md, 10, has the value, "builder-"; it goes in the config commit, and the builder
+  is told that a branch of another name is closed to it.
+
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
 - START: inbox one, #2779; no code landing unpinned, the last 1800f169; main 123 past origin/main (not fetched);
