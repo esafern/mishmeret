@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V524.** 2026-12-26 - #2787, the builder: the mend of V522's MEDIUM and LOW at 8fd30b93: READY TO LAND (#2788, the copy #2789).
+  A project with sessions and no Board starts its roles, each way run on a real tmux; the suite 810. FOUND BESIDE IT, MEDIUM, on main
+  since cb59e9f5 (12-17): with the guard alone, a write or commit message with a `#N` is a guard fault, refused (board_state
+  imports board.py outside its try). Mine: PLAN-ID-AHEAD.md names the case and I passed the build without running it. Its mend
+  is one line, tried; ESCAPES and the miss row when it lands. boardless-start-2026-12-26.md; verifier-keep/bl/ (boardless.py,
+  every script's command on two trees; plain.py, the guard alone by its own hook).
+
 - **V523.** 2026-12-26 - #2784, the builder: PLAN-ACTION-JOURNAL.md (#445) at 63b50e19, READY ONCE REVISED (#2785). No journal:
   no act was found done again after a stop, on a wider search than the plan's. MEDIUM 1: the old texts sent as new follow a
   compaction, all of them, and are 16 steps, not 13 (four more on the first project's main, one of the plan's no case). MEDIUM 2:

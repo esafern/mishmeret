@@ -6,7 +6,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- V522's MEDIUM (no Board, no start) open: ESCAPES, miss row due. V523: #445's revision, read at its build.
+- ESCAPES, miss rows due at landing: V522's MEDIUM (8fd30b93), V524's (guard alone, `#N`). V523: #445's revision, read at its build.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -46,12 +46,12 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
   rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
-  sr/ (the second sessions' case, hint and probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
+  sr/ (second sessions' probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real.py, real kills; grid.py, the tmux rule), b181/,
+  bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/ (no Board), b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/, pin17/, mem/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
