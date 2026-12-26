@@ -51,8 +51,8 @@
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
 1. M123 (it ends #249, #251).
-2. UV: the plan on `builder-uv`, READY ONCE REVISED (#2816, #2814; part on the Board alone: its commits
-   made one before it lands), then an item to the reviewer. Then the push skills (#31), #10.
+2. UV: the build, on `builder-uv`, to its plan there; #204 A: neither rule left out is built. Read #2814, #2816,
+   #2820 (part on the Board alone). Then the push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
   #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
