@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A58: the uv plan's two rules left out (uv-rules-2026-12-26.md, 8-11; 9 on the Board alone).
+- A58: the uv plan's two rules left out (uv-rules-2026-12-26.md, 8-12; 9 on the Board alone).
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
   it from its next start (#2813); then the operator, the verifier last (58). SEEN FIRST THERE: a landing from inside,
   a finish, the true token by `--trial`, a killed session's end row.
@@ -19,7 +19,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   and Norm's writes.
 - KEPT in .night/architect-keep/, each until what A57's end names; uv-2026-12-26 until uv lands.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2447, #2471, #2752, #2814 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2447, #2471, #2752, #2814, #2816 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
@@ -73,7 +73,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: uv's build against 8-11; the hand's against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's
+2. When asked: uv's build against 8-12; the hand's against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's
    retired rows against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate.
 

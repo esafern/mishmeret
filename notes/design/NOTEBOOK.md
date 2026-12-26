@@ -805,7 +805,7 @@ At start read section 1 alone; the rest by section, on demand.
   verdict, beside `--because-tests` (Board #197 A)? No: on two records no word for a path ever stood in for one.
 - notes/design/uv-rules-2026-12-26.md - mishmeret-builder's #2805: are uv's two rules, the shared environment's and the
   installs' from outside the lock file, rightly left out? Yes: each stands beside pip, and the fence holds the folder.
-  But Board #21 A's line needs UV_NO_SYNC=1 beside it (run). Conditions 8-11; 9 on the Board alone.
+  But Board #21 A's line needs UV_NO_SYNC=1 beside it (run). Conditions 8-12; 9 on the Board alone.
 
 ## 3. The reviewer's decisions on its advice
 
