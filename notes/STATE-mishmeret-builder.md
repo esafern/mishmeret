@@ -31,14 +31,13 @@
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
 - #182 A (M103), the fence's 29 and 32 (M102), finished sessions' facts (M104): ..6df3db92.
 - The fence's Claude half, step 1 (M106, M107), LANDED ..c61cc90d.
-- LANDED: the memory's test (M109); the homes (M108), a fenced role's trial (M110); the gate in a fence (M111);
-  land.py's two words (M112); the drill's record (M113) ..b1fef74f.
+- LANDED, M108-M113, ..b1fef74f: the homes, the memory's test, a fence's trial and gate, land.py's two words.
 - The drill faster (M114, M115), LANDED ..86f55f23. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f; our move: Board #201. Guard gaps: #2778's note 2.
-- NOW (M119), `builder-boardless-start`: #2782's two, with the verifier (#2787); then land.
+- M119 LANDED ..2e56222d. NOW (M120), `builder-guard-no-board`: at the verifier's (#2790).
 
 ## Next, in order (#1016, the reviewer)
 
@@ -48,6 +47,7 @@
    NOT TO BUILD: #824.
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
+   cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md; #244, #249, #251). V122: a killed call's own line.

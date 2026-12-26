@@ -465,8 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M120 (with the guard alone, a text that names an issue is let through; #2788's MEDIUM), 2026-12-26,
+  `builder-guard-no-board` at f657f705, with mishmeret-verifier (#2790): PLAN-ID-AHEAD.md, "Mended 2026-12-26".
+    * A TEST WRITTEN IN THE PLAN AND NEVER RUN: "no Board configured: nothing refused, no fault" stood in its Tests from
+      12-17; neither the build nor its check ran it. No live project met it: the three have a Board.
 - M119 (a project set up new starts its roles before it has a Board; #2782's MEDIUM and LOW), 2026-12-26,
-  `builder-boardless-start` at 8fd30b93, with mishmeret-verifier (#2787): PLAN-NORM-FIX.md, "Mended 2026-12-26".
+  `builder-boardless-start`: PLAN-NORM-FIX.md, "Mended 2026-12-26". READY TO LAND #2788, LANDED b01f00ad..2e56222d, 810
+  passed, main's 809. The verifier ran seven kinds of start on a real tmux; `--next` it did not see to its end.
     * THE MEND AS THE VERDICT TRIED IT TURNED ANOTHER TEST RED: with the guard's part alone, board.py's stop at its
       import is what gives board_server.py its sentence. The whole suite found it; the piece's own tests did not.
 - M118 (the action journal; #445), 2026-12-26: PLAN-ACTION-JOURNAL.md, READY ONCE REVISED #2785, revised and landed
