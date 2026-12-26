@@ -724,6 +724,9 @@ At start read section 1 alone; the rest by section, on demand.
   untracked file any shell writes) is #1489's item 2. Conditions: 1. found by the repository (main clone), never
   beside the copy read - the shim sets its own tree's config, so a session or land.py in a worktree reads none; 2.
   config.py refuses an entry resolving to the project's own repository, committed or local, one function.
+  Since, on the plan (#2829, 2026-12-27): 2 in the guard, at the write, is better - mine at the load would have stopped
+  the reads as well. 3, the line that shows a file gone stands in `board.py facts`, which its owner runs (55 times to 1
+  of `land.py gate`); 4, it says what each list closes, in counts.
 - notes/design/brief-core-guard-alone-2026-12-20.md - not asked yet; mishmeret-verifier's copy #1535 of its NOT YET
   #1533 on step 2's text (eeb54c1), MEDIUM 1: a project that took the guard alone is handed a core written for the
   Board and land.py. Which fix, (a) setup writes no template or entry, or (b) the core's text says which rules need
@@ -913,6 +916,11 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #198, A (2026-12-25 15:09:52, no note; mishmeret-builder's, on my advice): the fence's own tests skip themselves
   inside a fence, and only there; each landing says how many (gate-in-a-fence-2026-12-25.md, 51 and 52). An exception
   to #174 A.
+- Board #204, A (2026-12-27 01:05:42, no note; mishmeret-builder's, on my advice): neither of uv's two refusals is
+  built, and the first project gets the two settings together (uv-rules-2026-12-26.md, 8). It takes back that part of
+  #19 A and #20 A.
+- Board #205, A (2026-12-27 01:42:18, no note; mishmeret-operator's): the local guard.foreign file is built next, before
+  uv, and not after the fence as #168 A had it (foreign-local-2026-12-19.md).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A59. **[2026-12-27, #2829 (mishmeret-builder): the local guard.foreign file's plan, on my two conditions]**
+    * **[01:50]** PLAN-FOREIGN-LOCAL.md at 005d24c6, builder-foreign-local (Board #205 A). ANSWERED, copies to
+      mishmeret-verifier and mishmeret-operator: condition 2 at the write is enough; the file's shell writer is the
+      fence's. Conditions 3 and 4, as "Since" in foreign-local-2026-12-19.md: the line stands in `board.py facts`, and
+      says what the lists close.
+    * COUNTED on the builder's extraction: `land.py gate` by our operator 1, by our verifier 118; `board.py facts` 55, 48.
+    * PROPOSED to the operator: the new name in the lane check's roster now, no code. The name itself is on the Board
+      alone.
+    * Board #204 (uv) answered A: neither refusal is built; the two settings together. #2823 (mishmeret-builder, a
+      copy): conditions 8-12 all in the revised plan, read there.
+
 A58. **[2026-12-26, #2805 (mishmeret-builder): the uv plan's two rules left out?]**
     * **[2026-12-27 00:30]** PLAN-UV-SUPPORT.md at 6496a10d, builder-uv. ANSWERED #2814, copy #2815
       (mishmeret-verifier): yes, both, in uv-rules-2026-12-26.md. Conditions 8-11, 9 on the Board alone (#2157). The
