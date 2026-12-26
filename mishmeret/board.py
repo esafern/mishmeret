@@ -1107,7 +1107,9 @@ def gone_since(start, now=None):
 # "other" for a session ended from outside - its pane, its terminal or the tmux server gone. An exit or a /clear typed
 # by hand has a reason of its own: someone chose it
 RESUMES = 2         # in a day; the third time a role is killed it is started fresh, by new work alone
-RESTARTED = "restarted"         # <state_dir>'s file that `agents.sh --restart` touches: an end before it is no kill
+RESTARTED = "restarted"         # <state_dir>'s file that `agents.sh --restart` touches: an end before it is no kill,
+ROW_LATE = 10       # nor one in the seconds after it: a session it ended leaves the list before its end hook, which has
+#                     these seconds (its timeout in .claude/settings.json), has written the row (the verifier, #2774)
 
 
 def killed(role, events=None):
@@ -1118,7 +1120,7 @@ def killed(role, events=None):
     import role_usage
     cfg, rows = config.load(), [e for e in session_rows(role, events) if e.get("name") in (None, role)]
     try:
-        anew = os.path.getmtime(os.path.join(config.expand(cfg["state_dir"]), RESTARTED)) if "state_dir" in cfg else 0
+        anew = os.path.getmtime(in_state_dir(cfg, RESTARTED)) + ROW_LATE if "state_dir" in cfg else 0
     except OSError:
         anew = 0
     kills = [e for e in rows if e["event"] == "end" and e.get("reason") == "other" and e.get("last")

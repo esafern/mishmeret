@@ -35,5 +35,13 @@
  ["l5 a lock whose script is gone holds", "!= $$ ] && run_going \"$STARTING\" \\\n", "!= $$ ] \\\n", "mishmeret/agents.sh"],
  ["l6 held through the attach, a new session", "release_start          # before the attach", ":          # before the attach", "mishmeret/agents.sh"],
  ["l7 held through the attach, a running one", "    release_start      # before the attach", "    :      # before the attach", "mishmeret/agents.sh"],
- ["l8 no lock from a restart's kill on", "until take_start; do ", "until true; do ", "mishmeret/agents.sh"]
+ ["l8 no lock from a restart's kill on", "until take_start; do ", "until true; do ", "mishmeret/agents.sh"],
+ ["n1 a row that a restart's session writes late is a kill", " + ROW_LATE if \"state_dir\" in cfg", " if \"state_dir\" in cfg"],
+ ["n2 the killed session's id not held to the role's latest", "[ \"$(comes_back \"$2\")\" = \"$sid\" ]; then goes", "[ -n \"$(comes_back \"$2\")\" ]; then goes", "mishmeret/agents.sh"],
+ ["n3 the same, a role on call at a start", "  [ -z \"$sid\" ] || [ \"$sid\" != \"$(session_of \"$1\")\" ]\n", "  [ -z \"$sid\" ]\n", "mishmeret/agents.sh"],
+ ["n4 a start by hand does not wait", "until take_start; do ", "until take_start || exit 1; do ", "mishmeret/agents.sh"],
+ ["n5 a role that runs elsewhere said to be down", "[ \"$(session_of \"$r\")\" = \"live\" ] || left=", "left=", "mishmeret/agents.sh"],
+ ["n6 any character of what woke it", "was started again (${WOKEN//[^A-Za-z0-9 #_-]/})", "was started again ($WOKEN)", "mishmeret/agents.sh"],
+ ["n7 the lock looked at before it is made", "  mkdir \"$STARTING\" 2>/dev/null || {\n", "  true && {\n", "mishmeret/agents.sh"],
+ ["n8 the list left half read", "done <<< \"$(term_has \"$SESSION\" && term_list \"$SESSION\")\"", "done < <(term_has \"$SESSION\" && term_list \"$SESSION\")", "mishmeret/agents.sh"]
 ]

@@ -167,6 +167,52 @@ def test_after_a_restart_nothing_that_ended_before_it_is_a_kill(p):
     assert board.comes_back(B) == "k1", "one an hour before the kill"
 
 
+@pytest.mark.parametrize("late", [0, 3])
+def test_what_restart_itself_ends_is_no_kill(p, late):
+    """LOW 1 of #2774: a role leaves the list of running sessions before its end hook has written its row, here `late`
+    seconds after the kill."""
+    p.session(B, "k1", turn="cut")
+    p.row(B, "start", "k1", 30, source="startup")
+    kill = 'elif a[0] == "kill-session":\n'
+    p.stub("tmux", (TMUX % (sys.executable, str(p.tmp))).replace(kill, kill + (
+        "    import datetime\n"
+        f"    at = (datetime.datetime.now().astimezone() + datetime.timedelta(seconds={late})).isoformat(timespec='seconds')\n"
+        f"    open({str(p.tmp / 'board' / 'board.jsonl')!r}, 'a').write(json.dumps(dict(type='session', event='end', "
+        f"role={B!r}, session='k1', reason='other', last='half', ts=at)) + chr(10))\n")))
+    p.open()
+    typed = p.run("--restart")
+    assert "half" in p.text("board/board.jsonl") and B not in typed and board.killed(B) is None
+
+
+def test_restart_leaves_its_file_though_the_sessions_cannot_be_read_again(p):
+    """The exit between the kill and the start: what it ended was ended to start anew all the same."""
+    p.stub("claude", f"#!/bin/sh\n[ -e '{p.tmp}/panes.json' ] || exit 1\ncat '{p.tmp}/live.json'\n")
+    p.open()
+    p.run("--restart")
+    assert p.did.returncode == 1 and "could not be read again" in p.did.stderr and (p.state / "restarted").exists()
+
+
+def newer(p, role):
+    """A later session of the role's name, whose rows never reached the Board."""
+    p.session(role, "newer")
+    os.utime(p.tmp / "tx" / "newer.jsonl", (time.time() + 5,) * 2)
+
+
+@pytest.mark.parametrize("args", [["--watch"], [B]])
+def test_a_newer_session_of_the_role_is_not_resumed_for_the_killed_one(p, args):
+    p.killed(B)
+    newer(p, B)
+    p.row(B, "message", 1, 1)
+    p.open()
+    assert "--resume" not in p.run(*args)[B]
+
+
+def test_a_role_on_call_with_a_newer_session_is_left_at_a_start(p):
+    p.killed(B)
+    newer(p, B)
+    p.open()
+    assert B not in p.run()
+
 def test_a_role_killed_in_a_turn_is_due_and_one_that_had_ended_it_waits(p):
     p.killed(B, turn="cut")
     p.killed(V, "v1")
@@ -285,6 +331,57 @@ def test_two_starts_never_go_at_once(p):
     lock.mkdir()
     (lock / "pid").write_text("99999999\n")
     assert B in p.run("--watch") and not lock.exists(), "its script gone: no lock"
+
+
+def part(start, end, script, *env):
+    """`script` run by bash after agents.sh's own lines from `start` to `end`."""
+    with open(os.path.join(PKG, "agents.sh"), encoding="utf-8") as fh:
+        src = fh.read()
+    return subprocess.run(["env", *env, "bash", "-c", f"{src[src.index(start):src.index(end)]}\n{script}"],
+                          capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+
+
+def test_of_two_takers_in_one_instant_one_has_the_lock(p):
+    """Note 1 of #2774: looked at first and made after, the second's `rm -rf` took the first's away, 7 of 80 rounds. Here
+    another takes it in the instant of the look."""
+    lock = p.state / "starting"
+    part("take_start() {", "release_start() {", "release_start() { :; }\ngoing_start() {\n"
+         "  mkdir \"$STARTING\" && echo another > \"$STARTING/pid\" && touch \"$STARTING.others\"; return 1\n}\ntake_start",
+         f"STARTING={lock}")
+    others = (p.state / "starting.others").exists()
+    assert (lock / "pid").read_text().strip().isdigit() and not others, "both have it"
+
+
+def test_a_start_by_hand_waits_for_the_watchs_and_goes_on(p):
+    p.killed(B)
+    lock = p.state / "starting"
+    lock.mkdir()
+    (lock / "pid").write_text(f"{os.getpid()}\n")
+    p.stub("sleep", f"#!/bin/sh\nrm -rf '{lock}'\nexit 0\n")
+    assert B in p.run()
+
+
+def test_the_words_a_shell_reads_are_plain():
+    out = part("resumed_words() {", "view_in() {", "resumed_words", "MODE=--watch", "WOKEN=a'b; $(x) #1").stdout
+    assert "'" not in out and "$" not in out and "ab x #1" in out, out
+
+
+def test_a_role_that_runs_elsewhere_is_not_said_to_be_down(p):
+    p.killed(B, turn="cut")
+    (p.tmp / "live.json").write_text(json.dumps([{"name": O, "sessionId": "o9", "status": "idle", "kind": "interactive",
+                                                  "pid": 1}]))
+    p.session(O, "o9")
+    p.run("--watch")
+    assert O not in p.text("alerts").split("not started: ")[1]
+
+
+def test_a_start_by_name_says_nothing_of_a_broken_pipe(p):
+    """#2507: the role's pane the first of five, the list left there, and its writer said so in the reviewer's terminal,
+    three times. Seen where SIGPIPE is ignored, as there."""
+    p.open()
+    out = subprocess.run(["bash", os.path.join(PKG, "agents.sh"), O], env=p.env, text=True, timeout=60,
+                         stdin=subprocess.DEVNULL, capture_output=True, restore_signals=False)
+    assert out.returncode == 0 and "started in %1" in out.stdout and "write error" not in out.stderr, out
 
 
 def test_the_lock_is_let_go_before_the_attach(p):

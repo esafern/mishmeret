@@ -282,9 +282,11 @@ going_start() {
   [ -d "$STARTING" ] && [ "$(cat "$STARTING/pid" 2>/dev/null)" != $$ ] && run_going "$STARTING" \
     && [ -z "$(find "$STARTING" -maxdepth 0 -mmin +10 2>/dev/null)" ]
 }
-take_start() {
-  going_start && return 1
-  rm -rf "$STARTING"; mkdir "$STARTING" 2>/dev/null || return 1
+take_start() {      # made first, and looked at only where that fails: of two that take it in one instant, one has it
+  mkdir "$STARTING" 2>/dev/null || {
+    going_start && return 1
+    rm -rf "$STARTING"; mkdir "$STARTING" 2>/dev/null || return 1
+  }
   echo $$ > "$STARTING/pid"
   trap release_start EXIT
 }
@@ -319,7 +321,8 @@ pane_for() { local w; for w in $PANES; do [ "${w%%=*}" = "$1" ] && { echo "${w#*
 pane_for_role() {   # role -> its pane in the roles' session (the one agents.sh tagged), made - and the session - when missing
   local p r c
   is_bg "$1" && { echo "bg.$1"; return; }          # none needed: a window that shows it is `bash agents.sh`'s
-  while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done < <(term_has "$SESSION" && term_list "$SESSION")
+  # the list read whole first: left at the pane that matches, term_list wrote on into a closed pipe, and said so (#2507)
+  while read -r p r c; do [ "$r" = "$1" ] && { echo "$p"; return; }; done <<< "$(term_has "$SESSION" && term_list "$SESSION")"
   if ! term_has "$SESSION"; then
     take_start && lay_out >/dev/null || return 1
     release_start
@@ -622,6 +625,8 @@ fi
 # that had been running read "still running elsewhere" and was not started. Ten seconds for them to leave the list; a
 # role still on it then runs elsewhere, and is left
 if [ "$MODE" = "--restart" ]; then
+  # what ended by now was ended to start anew: no kill (board.py, killed). Before the wait, which can end this script
+  touch "$MM_STATE_DIR/restarted"
   n=0
   while :; do
     SESSIONS=$("$PY" "$HERE/role_sessions.py" $ROLES) || {
@@ -632,7 +637,6 @@ if [ "$MODE" = "--restart" ]; then
         printf '%s\n' "$SESSIONS" | awk -F'\t' '$2 == "live" {printf " %s", $1}'). End it, then: bash agents.sh" >&2; break; }
     sleep 1
   done
-  touch "$MM_STATE_DIR/restarted"        # what ended before this was ended to start anew: no kill (board.py, killed)
 fi
 
 lay_out || exit 1
