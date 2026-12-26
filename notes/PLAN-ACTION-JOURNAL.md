@@ -148,6 +148,20 @@ to a file not yet read was not tried; the refusal of an old text holds either wa
 2. A and B: built now as one small piece (recommended); or wait until the first project's pin has the core's rule, and
    count again some weeks later; or left?
 
+ANSWERED A on the page, Board #202, 2026-12-26: no journal; A and B built, `builder-said-once`.
+
+## The build, 2026-12-26
+
+- As planned. `once` is a word of `board.send` that the command line alone gives; the row and its question are made
+  together, `_message`, for this project's Board and another's. B compares the messages' words, since git changes the
+  space round them.
+- THE BUILT CODE ON THE RECORD: 15,428 messages of the three Boards asked through `_message`, ten refused, the plan's
+  ten. On the two mains 12 commits of 13,186 have the message of one of the 200 before them, the plan's twelve.
+- Mutations: notes/said-once/mutations.json, 13 rows, each red. Three stored rows re-pointed, each red:
+  second-sessions s20, test-audit b4, cpu-job b5.
+- A ROLE BEHIND A DOOR: `once` goes to the hand with the message, and a hand that runs from an older pin refuses a
+  field it does not know. So the hand and board.py move together, as at every move of a pin.
+
 ## Files
 
 - This plan alone, until the reviewer's word.

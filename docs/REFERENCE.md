@@ -866,6 +866,9 @@ waits for it with `board.py inbox --role ROLE`, prints any message by its number
 and waits for an answer with `board.py wait N`. The same `wait` takes, in place of an item's number, `--main` (no role
 holds main; `board.py held` says who does), `--file F`, `--text F WORDS`, `--port N` or `--gone PID|WORDS`, and ends
 with exit 0, or 1 at its `--timeout` (notes/PLAN-BOARD-READS.md). A session writes only as its own role.
+`send` refuses a text that the role has sent that receiver before, word for word, and `land.py commit` the message of
+one of the branch's last 200 commits: most often the file still holds an old text. A verdict with `--verdict` passes
+(notes/PLAN-ACTION-JOURNAL.md).
 The page shows each corner's open messages. These commands need only the Board's record, not its page's server (a
 `--port` or `--gone` asks the machine). A long-lived reader (the server, `wait`) keeps the record parsed and parses it
 again only when its size or mtime changed (role_usage's rule for transcripts);

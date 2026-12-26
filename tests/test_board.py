@@ -603,6 +603,9 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 0
     out = capsys.readouterr().out                    # Bproj has no state_dir: its watch does not ring - the copy
     assert "message #7 to Bproj/b-operator kept on Bproj's Board - Bproj's watch does not ring: now send it" in out, out
+    # an old text (Board #202 A): that project's Board is the one asked
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 2
+    assert "this is message #7 of " in capsys.readouterr().err
     # ONE DOORBELL PER RECEIVER (notes/PLAN-CROSS-SEND.md; the audit's Should fix 1): Bproj's watch ringing - its
     # rings.txt under a relative state_dir, fresh - the ring is the doorbell, a SendMessage only an urgent pointer
     raw = json.loads(b_path.read_text(encoding="utf-8"))
@@ -652,7 +655,8 @@ def test_an_urgent_message_names_no_sendmessage_where_none_arrives(tmp_path, mon
     (tmp_path / "state" / "rings.txt").write_text("", encoding="utf-8")
 
     def told(role, to):
-        assert bd.main(["send", "--role", role, "--to", to, "--text", "URGENT: a placeholder"]) == 0
+        text = f"URGENT: placeholder {len(bd.messages())}"
+        assert bd.main(["send", "--role", role, "--to", to, "--text", text]) == 0
         out = capsys.readouterr().out
         assert ("no SendMessage goes into a fence or out of one" in out) is ("now SendMessage" not in out), out
         return "now SendMessage" in out
@@ -753,7 +757,44 @@ def test_a_verdict_is_typed_on_its_message_from_a_closed_set_with_its_head(tmp_p
     assert len(bd.messages()) == 2, "nothing refused was kept"
 
 
-STRIP = """() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
+def test_an_old_text_is_not_sent_again_by_the_command_line(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-ACTION-JOURNAL.md (Board #202 A): a message's file still held the text of an earlier message, and it
+    went out again as new. The command line refuses a text that its sender sent that receiver before, word for word,
+    asked under the Board's lock; a hook's own fixed words and a typed verdict pass. Placeholder messages."""
+    bd = _scratch_board(tmp_path, monkeypatch)
+
+    def sent(text, *more, role="ex-builder", to="ex-verifier"):
+        return bd.main(["send", "--role", role, "--to", to, "--text", text, *more])
+    assert sent("a text") == 0
+    ts = bd.messages()[1]["ts"]
+    capsys.readouterr()
+    assert sent(" a text\n") == 2
+    err = capsys.readouterr().err
+    assert f"nothing was sent: this is message #1 of {ts} to ex-verifier, word for word" in err and "fresh name" in err
+    assert len(bd.messages()) == 1
+    # another text, receiver, session or sender: taken, each once
+    for args, who, whom in ((["a text."], {}, "ex-verifier"), (["a text"], {"to": "ex-operator"}, "ex-operator"),
+                            (["a text", "--for", "ex-verifier-2"], {}, "ex-verifier-2"),
+                            (["a text"], {"role": "ex-operator"}, "ex-verifier")):
+        assert sent(*args, **who) == 0, (args, who, capsys.readouterr().err)
+        assert sent(*args, **who) == 2 and f" to {whom}, word for word" in capsys.readouterr().err, (args, who)
+    # a verdict given back in the same words after a NOT YET counts; so does each of a hook's fixed words
+    for word in ("READY TO LAND", "NOT YET", "READY TO LAND"):
+        assert sent("a verdict", "--verdict", word, "--head", "0" * 40, role="ex-verifier", to="ex-builder") == 0
+    assert bd.send("ex-builder", "ex-operator", "started")["msg"] + 1 == bd.send("ex-builder", "ex-operator",
+                                                                                 "started")["msg"]
+    # TWO AT ONCE: the other's row is written after this command began, and before it takes the lock
+    n, real = len(bd.messages()), bd._append
+
+    def late(make, folder=None):
+        monkeypatch.setattr(bd, "_append", real)
+        bd.send("ex-builder", "ex-verifier", "at once")
+        return real(make, folder)
+    monkeypatch.setattr(bd, "_append", late)
+    assert sent("at once") == 2 and len(bd.messages()) == n + 1
+
+
+STRIP ="""() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
     const r = s.querySelector(".rname"), p = s.querySelector(".stall");
     return {in_header: !!h.querySelector(".stall"), after_roles: document.getElementById("roles").nextElementSibling.id,
             height: s.getBoundingClientRect().height, header: h.getBoundingClientRect().height,

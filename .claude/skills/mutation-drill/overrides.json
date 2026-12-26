@@ -26,6 +26,16 @@
   "s17 a held message keeps the role's own session up": {
    "old": "for m in unacted(role, events, role)):",
    "new": "for m in unacted(role, events)):"
+  },
+  "s20 send's sender not passed": {
+   "old": "                     sender=_address_of_caller(args.role), once=True)",
+   "new": "                     sender=None, once=True)"
+  }
+ },
+ "notes/cpu-job/mutations.json": {
+  "b5 another project's copy unmarked": {
+   "old": "project=here, **extra),",
+   "new": "project=here),"
   }
  },
  "notes/cross-send/mutations.json": {
@@ -363,8 +373,8 @@
    "new": "pass"
   },
   "b4 item 6: the fields not on the row": {
-   "old": "\"text\": text.strip(), **extra, **typed})",
-   "new": "\"text\": text.strip(), **extra})"
+   "old": "text=text.strip(), **extra,\n                                           **typed))",
+   "new": "text=text.strip(), **extra))"
   },
   "d4 item 7: ask not read": {
    "old": "if verb not in (\"send\", \"ask\", \"miss\"):",

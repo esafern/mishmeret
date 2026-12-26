@@ -300,6 +300,7 @@ def test_sends_words_follow_whether_the_watch_rings(proj, capsys):
     rings = proj / "state" / "rings.txt"
 
     def said(text="hi"):
+        text = f"{text} {len(bd.messages())}"
         assert bd.main(["send", "--role", "ex-builder", "--to", PI_ROLE, "--text", text]) == 0
         return capsys.readouterr().out
     assert not bd.ringing() and "no watch rings here: send it to" in said() and 'ask the reviewer to say "inbox"' in \

@@ -149,6 +149,11 @@ def test_boards_own_commands_go_through_the_door_and_read_as_before(hand):
     assert asked["images"] == [pic, pic] and asked["image_options"] == ["A", None], asked
     assert held["session"] == "sid-1" and freed["type"] == "release" and "gone" not in freed, (held, freed)
     assert answered["via"] == B and withdrawn["by"] == A
+    # an old text sent as new is refused by the hand too (Board #202 A)
+    send = "send", "--role", A, "--to", B, "--text", "placeholder"
+    assert hand.cli(A, *send).returncode == 0
+    again = hand.cli(A, *send)
+    assert again.returncode == 2 and "this is message #1 of " in again.stderr and len(hand.rows()) == 6, again.stderr
 
 
 def test_a_door_is_the_door_of_its_own_record_alone(hand):

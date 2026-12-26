@@ -2224,6 +2224,20 @@ def test_land_commit_stages_what_it_names_and_refuses_the_rest(tmp_path, monkeyp
     land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
     assert git(tree, "log", "-1", "--format=%s").strip() == "Placeholder change"
     assert git(tree, "status", "--porcelain", "--untracked-files=no") == ""
+    # AN OLD MESSAGE (notes/PLAN-ACTION-JOURNAL.md; Board #202 A), here under land.py's own added line: refused, nothing
+    # staged, whatever the space round its words; taken where one word differs, or once the first is off the branch
+    git(tree, "commit", "-q", "--allow-empty", "-m", "a commit between")
+    (tree / "placeholder.py").write_text("def kept():\n    return 4\n", encoding="utf-8")
+    for old in ("Placeholder change\n", "\nPlaceholder  change \n\n"):
+        message.write_text(old, encoding="utf-8")
+        with pytest.raises(land.Refused, match="'s message, word for word: most often the file still holds an old"):
+            land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
+    assert git(tree, "diff", "--cached", "--name-only") == ""
+    message.write_text("Placeholder change again\n", encoding="utf-8")
+    land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
+    git(tree, "reset", "-q", "HEAD~1")
+    land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
+    message.write_text("Placeholder change\n", encoding="utf-8")
     # ex-operator in the main tree: the landing gate under the Board's hold, released after
     monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
     (main / "placeholder.py").write_text("def kept():\n    return 3\n", encoding="utf-8")

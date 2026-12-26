@@ -524,6 +524,12 @@ def commit(role, kind, message, names, tests=None, because=None, because_tests=N
     for line, words in ((WORDS, because), (TEST_WORDS, because_tests)):
         if words:
             text = f"{text}\n\n{line % words}"
+    # AN OLD MESSAGE (notes/PLAN-ACTION-JOURNAL.md; Board #202 A): by its words, since git changes the space round them
+    for was in said(where.top, "log", "-200", "-z", "--pretty=format:%h %B").split("\0"):
+        sha, *words = was.split()
+        if words == text.split():
+            raise Refused(f"this is {sha}'s message, word for word: most often the file still holds an old text. Write "
+                          f"the new one under a fresh name")
     refusal = time_refusal(text)
     if refusal:
         raise Refused(refusal)
