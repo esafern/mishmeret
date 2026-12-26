@@ -637,8 +637,8 @@ def test_the_way_out_a_refusal_names_works_from_any_pane_or_terminal(live):
         named = re.search(r"`! ((?:\w+=\S+ )+)git ", out)
         assert named, f"no way out as the owner named: {out}"
         return named.group(1)
-    back, root = _git(B, "rev-parse", "known-good"), _git(B, "rev-list", "--max-parents=0", "main")
-    to = root if back != root else _git(B, "rev-parse", "main")
+    back = _git(B, "rev-parse", "known-good")
+    to = _git(B, "commit-tree", "main^{tree}", "-m", "another", env=env)     # run alone, main has one commit (#2801)
     rc, before, after, out = _run(env, None, "W", f"git tag -f known-good {to}")
     assert rc and before == after and "refused by the ref hook" in out, out
     for pane in (None, "ex-builder"):

@@ -1601,6 +1601,7 @@ def _closes(tmp_path, at_third_second, closes, second=3, fenced=None):
     live = [{"name": "ex-builder", "status": "idle", "sessionId": fenced, "pid": os.getpid()}] if fenced else []
     state = tmp_path / "scratch" / "state"
     typed, slept, done = tmp_path / "typed.txt", tmp_path / "slept.txt", tmp_path / "events-done"
+    passed = tmp_path / "watch-passed"      # the close stays in its pause until the watch's passes are over (#2806)
     empty = r"\033[39m\342\235\257\302\240\033[2mTry something\033[0m\n"
     for name, event in (("stop", {"hook_event_name": "Stop", "session_id": "s-1",
                                   "last_assistant_message": "All landed.\n" + SHORT}),
@@ -1620,7 +1621,8 @@ def _closes(tmp_path, at_third_second, closes, second=3, fenced=None):
                      f" send-keys) {TYPED} >> '{typed}' ;;\n"
                      f" list-panes) echo '{os.getppid()} %3' ;;\n"
                      "esac",
-             "sleep": f"echo \"$1\" >> '{slept}'; if [ \"$(grep -c '^1$' '{slept}')\" -ge {second} ] && mkdir '{done}' "
+             "sleep": f"n=0; while [ \"$1\" = 1 ] && [ ! -e '{passed}' ] && [ $((n += 1)) -lt 600 ]; do /bin/sleep 0.1; "
+                      f"done; echo \"$1\" >> '{slept}'; if [ \"$(grep -c '^1$' '{slept}')\" -ge {second} ] && mkdir '{done}' "
                       f"2>/dev/null; then {events}; fi; exit 0",
              "claude": f"echo '{json.dumps(live)}'", "osascript": "exit 0"}
     (tmp_path / "bin").mkdir()
@@ -1639,6 +1641,7 @@ def _closes(tmp_path, at_third_second, closes, second=3, fenced=None):
         watch = subprocess.run(["bash", os.path.join(PKG, "agents.sh"), "--watch"], env=env, cwd=tmp_path, timeout=60,
                                stdin=subprocess.DEVNULL, capture_output=True, text=True)
         assert watch.returncode == 0, watch.stderr
+    passed.touch()
     ends = re.compile(r"ex-builder: (cleared, exited and started again|told you:|.*nothing typed|cleared and exited)")
     log, began = "", time.time()
     while time.time() - began < 90:
