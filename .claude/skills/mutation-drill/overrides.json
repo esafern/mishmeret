@@ -188,7 +188,17 @@
    "new": "[exe, \"agents\", \"--json\", \"--all\"]"
   }
  },
+ "notes/downloads/mutations-setup.json": {
+  "s1-handover-at-a-pin-that-knows-it": {
+   "old": "**({\"handover\": [\"~/Downloads\"]} if knows(commit, \"handover\") else {}),",
+   "new": "**{\"handover\": [\"~/Downloads\"]},"
+  }
+ },
  "notes/norm-fix/mutations.json": {
+  "n18 Mishmeret's own label given (#639 LOW 1)": {
+   "old": "    if slug in (\"\", \"mishmeret\", \"default\"):",
+   "new": "    if False:"
+  },
   "n6 the state folder not ignored (LOW 2)": {
    "old": "+ ([cfg[\"state_dir\"] + \"/\"] if sessions else []):",
    "new": ":"

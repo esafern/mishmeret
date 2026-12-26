@@ -1,7 +1,9 @@
 """setup_project.py (notes/PLAN-PROJECT-SETUP.md): a project set up to take the guard alone, by one command - on a
 placeholder main clone in tmp_path, never a real project; the pin a link to this tree, so the hook the project's files
 run is this tree's guard."""
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -291,6 +293,18 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
             ".mishmeret/config.json"])["guard"]
         assert guard_at(head)["handover"] == ["~/Downloads"] and "handover" not in guard_at(head + "~1"), \
             guard_at(head + "~1")
+        # and `tmux_socket`, the new project's own tmux server, alike (mishmeret-verifier's LOW 2, #2778)
+        part_at = lambda c: json.loads(sp.files(str(other), "The Book", "ex-operator", [], [], [], c, True)[
+            ".mishmeret/config.json"])
+        assert part_at(head)["tmux_socket"] == "the-book" and "tmux_socket" not in part_at(head + "~1"), \
+            part_at(head + "~1")
+        # the part printed for a kept config is for the pin that the project keeps, not this run's
+        kept = dict(json.loads(sp.files(str(other), "P", "ex-operator", [], [], [], head)[".mishmeret/config.json"]),
+                    mishmeret_commit=head + "~1")
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            sp.root_scripts(str(other), "P", kept, {sp.SHIM: ""}, lambda *a: True)
+        assert '"tmux_session": "p"' in said.getvalue() and "tmux_socket" not in said.getvalue(), said.getvalue()
     finally:
         sys.path[:] = path
         for name in set(sys.modules) - set(modules):
@@ -378,6 +392,7 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     cfg = root / ".mishmeret" / "config.json"
     read = shell(cfg)
     assert read.returncode == 0, read.stderr
+    assert "MM_TMUX_SOCKET=the-book\n" in read.stdout, read.stdout          # a tmux server of its own (#2778, LOW 2)
     assert "MM_SESSION=the-book\n" in read.stdout and "MM_LAUNCHD_PREFIX=com.the-book\n" in read.stdout, read.stdout
     assert "MM_ROLES='the-book-operator book-builder'" in read.stdout, read.stdout
     # a name past the project's prefix, else the whole name
@@ -442,8 +457,8 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
     assert "not written agents.sh - the config the project keeps is refused: the kept config: " in out.stdout and \
         "roles[0].colour must be a colour" in out.stdout and not (norm / "agents.sh").exists(), out.stdout
-    # LOW 1: a name giving Mishmeret's own label, or none, is refused
-    for name in ("Mishmeret", "!!"):
+    # LOW 1: a name giving Mishmeret's own label, or none, is refused; so is tmux's own server's
+    for name in ("Mishmeret", "!!", "Default"):
         out = setup(tmp_path, tmp_path / "other", "--project", name, "--operator", "ex-operator", "--sessions")
         assert out.returncode != 0 and "give --project a name of its own" in out.stderr, (name, out.stderr)
 

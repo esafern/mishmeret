@@ -149,14 +149,24 @@ NIGHT = {"check_every": 1800, "you_idle": 900, "role_idle": 900, "landed_quiet":
          "context_limit": 200000, "gap": 5}
 
 
-def sessions_part(project, names, pi):
+def knows(commit, key):
+    """Whether the config.py of the pin `commit` knows `key`: an older one refuses a config carrying it, and every hook
+    fails closed (V94 NOTE 1)."""
+    return f'"{key}"' in subprocess.run(["git", "-C", HERE, "show", f"{commit}:mishmeret/config.py"],
+                                        capture_output=True, text=True).stdout
+
+
+def sessions_part(project, names, pi, commit):
     """The sessions part's fields, and each role's drawing keys by its name: a tmux pane each, no Board corner (no
-    Board part is written) - `names` the roles' names in order, `pi` whether any runs under pi."""
-    slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-")      # a tmux name, a launchd label
-    if slug in ("", "mishmeret"):       # the verifier's LOW 1: com.mishmeret is Mishmeret's own watch's plist
+    Board part is written) - `names` the roles' names in order, `pi` whether any runs under pi, `commit` the pin that
+    reads them: a tmux server of the project's own where it knows one (notes/PLAN-TMUX-SERVERS.md; #2778, LOW 2)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-")      # a tmux name and server, a launchd label
+    # the verifier's LOW 1: com.mishmeret is Mishmeret's own watch's plist; `default` is tmux's shared server
+    if slug in ("", "mishmeret", "default"):
         raise SystemExit(f"--sessions: the project's name {project!r} gives the tmux session and launchd label "
-                         f"{slug or '(none)'!r} - Mishmeret's own, or none; give --project a name of its own")
-    fields = {"tmux_session": slug, "tmux_conf": "~/.tmux-agents.conf",
+                         f"{slug or '(none)'!r} - Mishmeret's own, tmux's, or none; give --project a name of its own")
+    fields = {"tmux_session": slug, **({"tmux_socket": slug} if knows(commit, "tmux_socket") else {}),
+              "tmux_conf": "~/.tmux-agents.conf",
               "transcripts": {"claude": "~/.claude/projects", **({"pi": "~/.pi/agent/sessions"} if pi else {})},
               "agent_files": ".claude/agents/{role}.md", "launchd_prefix": f"com.{slug}", "state_dir": ".night",
               "night": dict(NIGHT)}
@@ -190,20 +200,17 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     `sessions`, the sessions part and each role's drawing keys too. `start(role)`: a Claude Code role's start line,
     behind its cd - the one the printed steps give (#510)."""
     start = start or (lambda r: f"claude --agent {r} --name {r}")
-    # the hand-over folders (#66, the Board #34) only where the pin's config.py knows the key: an older one refuses a
-    # config carrying it, and every hook fails closed (V94 NOTE 1)
-    knows = '"handover"' in subprocess.run(["git", "-C", HERE, "show", f"{commit}:mishmeret/config.py"],
-                                           capture_output=True, text=True).stdout
     cfg = {"repository": git(HERE, "remote", "get-url", "origin"), "mishmeret_commit": commit, "project": project,
            "roles": [{"name": operator}] + [{"name": r, "worktrees": [tilde(w)], **({"runner": "pi"} if pi else {})}
                                             for r, w, pi in roles],
            "operator": operator, "start_reads": START_READS,
            "guard": {"main": git(root, "symbolic-ref", "--short", "HEAD"),
-                     **({"handover": ["~/Downloads"]} if knows else {}),
+                     **({"handover": ["~/Downloads"]} if knows(commit, "handover") else {}),     # #66, the Board #34
                      **({"foreign": [tilde(f) for f in foreign]} if foreign else {}),
                      **({"refs": {g: operator for g in protect}} if protect else {})}}
     if sessions:
-        fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]], any(pi for _, _, pi in roles))
+        fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]], any(pi for _, _, pi in roles),
+                                      commit)
         cfg.update(fields)
         for r in cfg["roles"]:
             r.update(drawn[r["name"]])
@@ -303,7 +310,7 @@ def root_scripts(root, project, cfg, made, has):
     run's files; a kept config with no sessions part is never replaced: the part to paste is printed."""
     why = []
     fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]],
-                                  any(r.get("runner") == "pi" for r in cfg["roles"]))
+                                  any(r.get("runner") == "pi" for r in cfg["roles"]), cfg["mishmeret_commit"])
     # EACH ROLE'S KEYS TO PASTE (the verifier's HIGH 1 on a0073f8): a role with none gets them all; one with
     # `tmux: false` gets `tmux: true` AND a colour - a tmux role with `colour: ""` is a config the pin refuses, and
     # every hook fails closed on it

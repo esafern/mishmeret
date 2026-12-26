@@ -282,7 +282,9 @@ going_start() {
   [ -d "$STARTING" ] && [ "$(cat "$STARTING/pid" 2>/dev/null)" != $$ ] && run_going "$STARTING" \
     && [ -z "$(find "$STARTING" -maxdepth 0 -mmin +10 2>/dev/null)" ]
 }
-take_start() {      # made first, and looked at only where that fails: of two that take it in one instant, one has it
+# made first, and looked at only where that fails: of two that take it in one instant where none was there, one has it;
+# where a dead start left one behind, both may (measured, #2778 note 1)
+take_start() {
   mkdir "$STARTING" 2>/dev/null || {
     going_start && return 1
     rm -rf "$STARTING"; mkdir "$STARTING" 2>/dev/null || return 1

@@ -10,5 +10,9 @@
  ["t5 the default server asked with no socket named", "    if [ -n \"${MM_TMUX_SOCKET:-}\" ] && command", "    if command", "mishmeret/term.sh"],
  ["c1 any name taken for a socket", "    if not re.fullmatch(r\"[A-Za-z0-9_.-]+\", cfg.get(\"tmux_socket\", \"x\")) or", "    if", "mishmeret/config.py"],
  ["c2 tmux's own default taken", " or cfg.get(\"tmux_socket\") in (\"default\", \".\", \"..\"):", ":", "mishmeret/config.py"],
- ["c3 the shell form does not name it", "         (\"tmux_socket\", \"MM_TMUX_SOCKET\", str))", "         )", "mishmeret/config.py"]
+ ["c3 the shell form does not name it", "         (\"tmux_socket\", \"MM_TMUX_SOCKET\", str))", "         )", "mishmeret/config.py"],
+ ["p1 a new project on the shared server", "**({\"tmux_socket\": slug} if knows(commit, \"tmux_socket\") else {}),", "", "mishmeret/setup_project.py"],
+ ["p2 the key given at a pin that refuses it", "**({\"tmux_socket\": slug} if knows(commit, \"tmux_socket\") else {}),", "\"tmux_socket\": slug,", "mishmeret/setup_project.py"],
+ ["p3 a kept config's pin not asked", "for r in cfg[\"roles\"]), cfg[\"mishmeret_commit\"])", "for r in cfg[\"roles\"]), git(HERE, \"rev-parse\", \"HEAD\"))", "mishmeret/setup_project.py"],
+ ["p4 a project named Default", "if slug in (\"\", \"mishmeret\", \"default\"):", "if slug in (\"\", \"mishmeret\"):", "mishmeret/setup_project.py"]
 ]

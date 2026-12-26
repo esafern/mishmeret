@@ -101,7 +101,9 @@ before the role's is looked for, so its writer finds no closed pipe.
 ## Step 2: a tmux server per project
 
 1. `tmux_socket` in the config's sessions part, optional: a name, `[A-Za-z0-9_.-]+`, not `default` (condition 1).
-   Absent, tmux's default server, so nobody moves by a pin alone. The reference says that a new project sets it (2).
+   Absent, tmux's default server, so nobody moves by a pin alone. The reference says that a new project sets it (2);
+   setup_project.py `--sessions` writes it, the session's own name, where the pin knows the key: condition 2 left it to
+   the reference since that script wrote no sessions part, and it has since 12-15 (the verifier's LOW 2, #2778).
 2. term.sh reaches it by one function at its head:
    `tmux() { command tmux ${MM_TMUX_SOCKET:+-L "$MM_TMUX_SOCKET"} "$@"; }`.
    TWO CALLS GO PAST A SHELL FUNCTION, which the plan of 12-14 did not see: term_new's `env ... tmux new-session` and
