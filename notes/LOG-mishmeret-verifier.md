@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V521.** 2026-12-26 - #2777, the builder: step 1's mends and step 2, a tmux server per project, at 387e2bf4: READY TO LAND
+  (#2778). RUN with real sessions: the key added, the session ended on the default server, every role back in its own session on
+  the project's server; V520's LOW 1 holds with the end hook three seconds late. The guard: 2,496 forms and rule 45, none newly
+  let through. LOW 1: the move as written ends the operator before its commit, and no role may end the session; the order
+  1, 3, 2, 4 worked. LOW 2: setup_project.py --sessions names no `tmux_socket`. MY MISS: rule 45 ran on twelve processes of
+  ten cores and put the machine in low resource mode; four paused till it was off. My trial inside a worktree read two
+  `restarted` files, the main clone's and its own: a state_dir by its whole path. TO SEE: the first project's move, with
+  condition 13's message. The review: tmux-socket-build-2026-12-26.md; the probes: verifier-keep/ts2/.
+
 - **V520.** 2026-12-26 - #2773, the builder: a killed role comes back with its work, step 1 of the tmux servers built, at f31144bd:
   READY TO LAND (#2774). RUN with real sessions on a tmux server of their own: killed in a turn, resumed by the watch; idle, left; the
   third kill told and not resumed; no dialog at a long, old session's resume. LOW 1: `--restart`'s file is touched before the

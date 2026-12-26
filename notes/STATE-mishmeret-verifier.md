@@ -6,7 +6,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- The tmux servers: step 1 READY TO LAND at f31144bd (V520); its LOWs 1, 2 and step 2 (a server each) to be read.
+- The tmux servers: both steps READY TO LAND (V520, V521: 387e2bf4). V521 LOW 1 before a move; LOW 2.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -21,7 +21,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    `--baselines` with none red.THE FENCE: the architect works in it, seen live (V481); the readers and four repairs landed as checked (V482, V483).
    To see: the architect's next start.
    THE HOMES: 056b3abd; at the first start, V496's TO SEE. Each READY on code: none skipped (V503).
-   V502, V504, V507, V519, V520: TO SEE. Of #181: #2427's NOTE 1, #2430's.
+   V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
 #2360 and #180: reviewed (V467); what is open of #2360 is on the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
 Waits go by board.py wait --text/--gone/--main, never a loop by hand.
@@ -51,7 +51,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py runs real sessions), ts/ (V520: real.py, real kills on a server of their own), b181/,
+  bg2/ (V462, V468: trial.py runs real sessions), ts/, ts2/ (V520, V521: real.py, real kills; grid.py, the tmux rule), b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/, pin17/, mem/.
 - osh/ (the own shim's grid; plant.py). Past sessions' scratchpads are disposable.
 
