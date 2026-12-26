@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O29 finished, 12-26)
+## Now (O30, 12-26)
 
 The finds of #2167, #2173 and #2184: on the Board alone till closed on main.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
@@ -52,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: a tmux server per project (the move mine, #2770), action journal, rule reach 4.
+- BUILDER'S ORDER: a tmux server per project (the move mine, in the log's order, O30), action journal, rule reach 4.
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -73,7 +73,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/271301766712 (O29); O28's and O20's deleted. Kept in .night/operator-keep/: Norm's three,
+Disposable: scratchpad .../s/271301766712 (O29). Kept in .night/operator-keep/: Norm's three,
 the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 

@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
+
+- START: inbox one, #2779; no code landing unpinned, the last 1800f169; main 123 past origin/main (not fetched);
+  hand.py --ask rc 0; low resource mode off; main free; #199 and #200 open with the reviewer.
+- #2779 the verifier: a tmux server per project, READY TO LAND at 387e2bf4; the builder lands it. MY MOVE'S ORDER, as
+  its trial ran it, not as docs/REFERENCE.md has it at that head (its LOW 1, the builder's words to mend before the
+  first move): states saved and the watch off; the pin and the key `tmux_socket` landed while the roles run; then the
+  reviewer, in a terminal outside tmux, ends the project's session on the default server, runs agents.sh and puts the
+  watch back. The guard refuses those last steps to every role, and ending the session first cuts me off in the middle.
+
 ## O29. The twenty-ninth session, 2026-12-25 from 07:47 (the hooks' "Now:")
 
 - START, by the watch on #194's answer: inbox 0 open; no code landing unpinned, the last c61cc90d; main 98 past
