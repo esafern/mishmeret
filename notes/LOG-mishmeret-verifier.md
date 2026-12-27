@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V540.** 2026-12-27 - #2882 and #2884, the builder: the plan of Board #10 (a click on a path opens the file), at 7e6f3d14: READY ONCE
+  REVISED (#2885; to the operator, #2886). LOW 1: with words selected anywhere, a click on a path in an option does nothing and says
+  nothing; LOW 2: nor when the server is gone; LOW 3: 169 links to files of no text. Each mend tried before it was sent. Firefox starts
+  outside the fence: a browser that the builder cannot start there is this role's to run. A probe of mine clicked below the window and
+  read as a fault; it now stops where a card is not in view. To the operator: a click can open a pin's own file, writable.
+  board-open-plan-2026-12-27.md; verifier-keep/b10/.
+
 - **V539.** 2026-12-27 - #2874, the builder: the push skills' landing was red, two tests, mended at aebbdb17: READY TO LAND (#2878, the copy #2879). One of the
   two was red on both heads that I had passed, the suite left to the gate: a miss of my own on the Board (R2). The tests to run in the
   suite's place are those that read ANY file of the diff, each looked for by its name; I had looked for the skill's and README's, not
