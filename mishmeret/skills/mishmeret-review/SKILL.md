@@ -82,7 +82,7 @@ other rule holds in any project.
   reads the form (`man bash`, `git help <verb>`), the tool's input fields, each word a record can hold and each moment
   it can change - never from the plan's cases or from memory alone. They are written before the build's code is read; a
   round's own new forms get rows too. A row wrongly let through is a finding, or a limit the project already names. The
-  verdict gives the counts and the source, and never says that a gap is closed.
+  verdict names each kind let through, gives the counts and the source, and never says that a gap is closed.
 
 ## Copies, probes and runs
 
