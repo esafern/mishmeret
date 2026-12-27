@@ -516,7 +516,8 @@ async function startRole(role) {   // its corner's Start: agents.sh ROLE on the 
 async function openFile(el) {
   const said = document.getElementById("opened"), body = {path: el.dataset.open, role: el.dataset.role};
   said.textContent = "";
-  const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
+    .catch(() => ({text: () => "the Board's server does not answer"}));
   said.textContent = (r.ok ? "Opened " : "Not opened: ") + await r.text();
   clearTimeout(said.timer); said.timer = setTimeout(() => { said.textContent = ""; }, r.ok ? 4000 : 8000);
 }
@@ -533,8 +534,9 @@ async function send(id, answer) {
 }
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-open]")) openFile(e.target); });
 document.addEventListener("click", e => {
-  const f = e.target.closest("[data-open]");   // before the option it may stand in; a drag that selected text opens nothing
-  if (f) { if (getSelection().isCollapsed) openFile(f); return; }
+  // before the option it may stand in; a press that selected text opens nothing, one that found some selected does
+  const f = e.target.closest("[data-open]");
+  if (f) { if (getSelection().isCollapsed || selAt().every((x, i) => x === pressedAt[i])) openFile(f); return; }
   const m = e.target.closest("button[data-mock]");
   if (m) { window.open("/mockups/" + m.dataset.mock, "girsa-mockups", "popup,width=1400,height=850"); return; }
   if (e.target.id === "toggle") { if (showMsgs || showQA || showDeferred || showTokens || showLandings || showVisitors) showMsgs = showQA = showDeferred = showTokens = showLandings = showVisitors = false; else showDone = !showDone; draw(); return; }
@@ -975,7 +977,8 @@ def waits_on(m):
 
 def named_file(path, role):
     """The file that `path`, clicked in `role`'s words, names now, its links followed: a relative one in the first of
-    the role's trees that holds it (the project's root for a role with none). A ValueError says why none is opened."""
+    the role's trees that holds it (the project's root for a role with none). A ValueError says why none is opened -
+    a file that is not text among them, by git's own test: the editor would show its bytes, and saves by itself."""
     if sys.platform != "darwin":
         raise ValueError("the Board opens a file on macOS alone")
     trees = ["/"] if path.startswith(("~/", "/")) else [
@@ -985,6 +988,9 @@ def named_file(path, role):
     places = [os.path.realpath(config.expand(path, config.expand(t))) for t in trees]
     for place in places:
         if os.path.isfile(place):
+            with open(place, "rb") as fh:
+                if b"\0" in fh.read(8000):
+                    raise ValueError(f"{place} is not text")
             return place
     raise ValueError(places[0] + (" is a folder" if os.path.isdir(places[0]) else " is not there"))
 
@@ -1201,10 +1207,13 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 data = self._body()
                 path = named_file(str(data.get("path")), data.get("role"))
-            except (ValueError, TypeError) as e:
+                # `-t`, NEVER PLAIN `open` (the design's condition 1): that runs a .command or an executable in Terminal
+                run = subprocess.run(["open", "-t", "--", path], stdin=subprocess.DEVNULL, capture_output=True,
+                                     text=True, timeout=60)
+            except (ValueError, TypeError, OSError) as e:       # OSError: a file that cannot be read
                 return self._send(409, str(e), "text/plain; charset=utf-8")
-            # `-t`, NEVER PLAIN `open` (the design's condition 1): that runs a .command or an executable in Terminal
-            run = subprocess.run(["open", "-t", "--", path], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            except subprocess.TimeoutExpired:
+                return self._send(504, "open did not return in 60 s", "text/plain; charset=utf-8")
             if run.returncode != 0:
                 why = run.stderr.strip() or f"open exited {run.returncode}"
                 return self._send(409, why, "text/plain; charset=utf-8")

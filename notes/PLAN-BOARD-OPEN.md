@@ -43,8 +43,14 @@ It is on this branch, and its tests pass.
    "Not opened: <why>" for 8, to a screen reader too (`role="status"`). "Copied" stays as it is.
 3. THE SERVER, `/api/open`, beside `/api/start` and behind the same checks: `open -t -- FILE`, an argument list, no shell.
    `named_file()` finds the file: links followed, a regular file alone. A relative path is looked for in each of the
-   role's trees, in the config's order, and in the root for a role with none. A folder, a missing file, a role with no
-   tree, a machine that is not a Mac and `open`'s own refusal are each said to the page.
+   role's trees, in the config's order, and in the root for a role with none. A folder, a missing file, a file that
+   cannot be read, a role with no tree, a machine that is not a Mac, `open`'s own refusal and its silence past 60
+   seconds are each said to the page. A server that is gone, as at each restart, is said by the page itself.
+4. A FILE THAT IS NOT TEXT IS REFUSED, in words: a NUL in its first 8,000 bytes, git's own test. The editor would show
+   its bytes, and TextEdit saves by itself. 33 links on our record and 136 on the first project's name one (images,
+   films, archives); the test refuses those 169 and no text file (the verifier's #2885, LOW 3).
+5. WORDS ALREADY SELECTED DO NOT STOP A CLICK (its LOW 1): a click in a button never clears a selection, so a path in an
+   option had opened nothing, and said nothing. Only a press that itself selects opens nothing.
 
 ## Files
 
@@ -58,21 +64,30 @@ It is on this branch, and its tests pass.
 `-t`; the origin check; a regular file alone; links followed; the later tree; the root for a role with none; another
 project's role; the Mac alone; `open`'s refusal said; each part of the pattern (the extension, the placeholder, the
 longer name, `:line`); the role's words alone; the option not answered, by a path and by an address; the drag; the Enter
-key; the `tabindex` dropped, and given back; the role sent with the path. AS RUN on the prototype: 25 rows, 25 RED, each
-where its rule is checked. How long the sign stays, and the look, have no test.
+key; the `tabindex` dropped, and given back; the role sent with the path; words selected before; a server gone; a file
+that is not text, or cannot be read; `open` that never returns. AS RUN: 30 rows, 30 RED, each where its rule is checked. How long the sign stays, and the look, have no test.
 
 ## Not built
 
 - A list of folders that may be opened, and going to the line (the design).
 - A path in a corner's rows: they are cut to two lines, their whole text on hover.
 - The main clone tried after a role's own trees: 44 more files on ours, but from another branch than the role named.
-- A file that is not text (an image, a film) opened in its own application: that is plain `open`. 33 of the files linked
-  on our record are images; `-t` gives them to the text editor.
+- A file that is not text opened in its own application: that is plain `open`.
+- The same words for a server that is gone on Start, Later and an answer, as silent on main: another piece.
+- A double-click held to one opening: in an option it posts twice, which with `-t` does no harm.
+
+## What it costs
+
+- TextEdit saves by itself, so a stray key changes the file. 20 of our links end inside a pin, 14 of them
+  `.claude/briefs/core.md`, by its link: there it changes the text that every role starts by, and the verifier found
+  nothing that would notice. The reviewer took the risk for "the file"; a pin was not named to them.
+- A drag over a path in an option opens it, since a button's words cannot be selected.
 
 ## What is not measured
 
 - `open -t` on a file that exists: it puts a window on the reviewer's screen. On a missing one it answers with words and
   exit 1, with `--` and without. The first click after the pin's move is the check, and the operator is told so.
-- Firefox: it did not start here. Linux and Windows: the route says that it opens nothing.
+- Firefox does not start in my fence; the verifier ran the click and the copy there, outside it. Linux and Windows: the
+  route says that it opens nothing.
 - A file with an extension that holds a secret shows on the screen when it is clicked. The path is shown before the
   click, and no role sees what opens.

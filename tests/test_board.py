@@ -1788,6 +1788,8 @@ def _open_project(tmp_path, monkeypatch):
 
     def run(cmd, **kw):
         opened.append(cmd)
+        if answer["rc"] is None:            # an `open` that never returns
+            raise _sp.TimeoutExpired(cmd, kw["timeout"])
         return _sp.CompletedProcess(cmd, answer["rc"], "", answer["err"])
     monkeypatch.setattr(bs.subprocess, "run", run)
     monkeypatch.setattr(bs.sys, "platform", "darwin")
@@ -1836,7 +1838,12 @@ def test_a_file_named_on_the_board_is_opened_as_text_and_never_run(tmp_path, mon
             assert post(path, role) == (200, want), (path, role)
             assert opened == [["open", "-t", "--", want]], opened
         opened.clear()
+        (tmp_path / "pic.png").write_bytes(b"\x89PNG\r\n\x1a\n\0placeholder")
+        (tmp_path / "shut.md").write_text("placeholder", encoding="utf-8")
+        (tmp_path / "shut.md").chmod(0)
         for path, role, why in (("~/Ex.app", "ex-builder", "Ex.app is a folder"),
+                                ("~/pic.png", "ex-builder", "pic.png is not text"),
+                                ("~/shut.md", "ex-builder", f"Permission denied: '{real('shut.md')}'"),
                                 ("notes/none.md", "ex-builder", "one/notes/none.md is not there"),
                                 ("notes/x.md", "Other/other-role", "Other/other-role has no tree in this project's config")):
             code, said = post(path, role)
@@ -1846,6 +1853,8 @@ def test_a_file_named_on_the_board_is_opened_as_text_and_never_run(tmp_path, mon
         monkeypatch.setattr(bs.sys, "platform", "darwin")
         answer.update(rc=1, err="placeholder: no application\n")
         assert post("~/tool") == (409, "placeholder: no application"), "open's own refusal, to the page"
+        answer.update(rc=None)
+        assert post("~/tool") == (504, "open did not return in 60 s")
     finally:
         server.shutdown()
 
@@ -1890,6 +1899,12 @@ def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
             page.wait_for_timeout(300)                    # an answer is a request of its own; and it takes the card away
             in_option = [list(opened), bs.board.items()[item["id"]]["answer"]]
             assert in_option == [[["open", "-t", "--", one]], None], f"a path in an option answered it: {in_option}"
+            opened.clear()
+            page.dblclick(".card .title", position={"x": 20, "y": 10})      # a word held: a click in a button keeps it
+            page.locator(".card .opt .path").click()
+            page.wait_for_timeout(300)
+            assert opened == [["open", "-t", "--", one]], f"a click with a word selected elsewhere: {opened}"
+            says()
             page.locator(".card .opt a").click()          # a page of its own, on a port that nothing answers
             page.wait_for_timeout(300)
             in_option = [len(ctx.pages), bs.board.items()[item["id"]]["answer"]]
@@ -1909,9 +1924,14 @@ def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
             page.wait_for_timeout(300)                    # what an opening, were there one, would take
             dragged = [page.evaluate("getSelection().toString()"), page.evaluate("navigator.clipboard.readText()"),
                        page.evaluate(SIGN)["words"], list(opened)]
+            page.route("**/api/open", lambda r: r.abort())        # the server gone, as at its restart
+            page.locator(".card .body .path").first.focus()
+            page.keyboard.press("Enter")
+            gone = says()
             browser.close()
     finally:
         server.shutdown()
+    assert gone == "Not opened: the Board's server does not answer", gone
     assert links == ["notes/x.md", "~/notes/y.txt", "/ex/z.py", "https://example.org/notes/x.md"], links
     assert other == ["~/notes/y.txt"], other
     assert refused == "Not opened: placeholder: no application", refused

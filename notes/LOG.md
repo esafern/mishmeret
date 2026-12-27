@@ -475,7 +475,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * SENT: the plan to mishmeret-verifier (#2882); the look to girsa-ui-steward, its answer #2883 built: a muted
       underline, and a sign of its own at the window's foot, since mine stood over the options.
     * TWO ROWS WERE RED FOR ANOTHER REASON: an answered card leaves the page, so a later step timed out. The test now
-      asserts at the step itself. 25 rows, 25 RED.
+      asserts at the step itself.
+    * READY ONCE REVISED #2885, three LOW, all taken: words selected elsewhere made a click do nothing (I asked whether
+      anything is selected, not whether this press selected it); a server gone said nothing; a file that is not text is
+      refused, by git's test. `open` has a timeout too. 30 rows, 30 RED.
+    * FOR THE REVIEWER, in the plan: 20 of our links end inside a pin, where a stray key changes what roles start by.
 - M126 (the push skills; #31, Board #126 A part 2), begun 2026-12-27, `builder-push-skills`: PLAN-PUSH-SKILLS.md. My
   first session in the fence: the corner, `slots.py who` and a `builder-*` branch, each as before (#2855).
     * FOUND: the lane check's `--range` reads the net diff, so a line that one commit adds and a later one takes out is
