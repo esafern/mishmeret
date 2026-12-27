@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V562.** 2026-12-27 - #2966, the builder: V559's B with its LOW taken, 0c679b74: READY TO LAND (#2967; the copy #2968), one NIT: a git
+  status that fails is refused as "uncommitted changes", git's words after it. V559's mend, as sent, read a failed status as a clean tree;
+  the builder saw it (a miss of R37, its row on the Board). Four rows RED, the suite 874 passed. On main by patch id: V559's A as 53b2858f, V560 as b4b663fa.
+  check-shim-and-land-names-2026-12-27.md, C; verifier-keep/ln/.
 - **V561.** 2026-12-27 - #2962, the builder: V558's piece with its LOWs taken, dc13f2a3: READY TO LAND (#2964), no finding; nine rows RED,
   the 16 roads and both live dry runs again. setup-prompt-2026-12-27.md.
 - **V560.** 2026-12-27 - #2961, the builder: the shim's own reader of the secrets (#2955), plan and build in one, b2fabaef: READY TO LAND
