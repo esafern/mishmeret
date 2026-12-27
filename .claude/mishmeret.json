@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "f645bd89e5763eac995e337f33073dff78d4cd49",
+  "mishmeret_commit": "1a3fa3718bc1d50b96040a05ddc4aff493e28360",
   "project": "Mishmeret",
   "python": ".venv/bin/python",
   "roles": [
@@ -22,7 +22,7 @@
   "fence": {"hand": ["mishmeret-architect", "mishmeret-builder"], "roles": ["mishmeret-architect", "mishmeret-builder"]},
   "board_dir": "~/work/mishmeret-board",
   "board_port": 8451,
-  "tmux_session": "mishmeret",
+  "tmux_session": "mishmeret", "tmux_socket": "mishmeret",
   "tmux_conf": "~/.tmux-agents.conf",
   "transcripts": {"claude": "~/.claude/projects", "pi": "~/.pi/agent/sessions"},
   "agent_files": ".claude/agents/{role}.md",
@@ -49,7 +49,7 @@
   "guard": {"fallback_roots": [], "trees": ["~/work/mishmeret"],
     "foreign": ["~/work/sefer-digitization-pipeline"],
     "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
-    "sensitive_paths": ["~/.claude.json", "~/.config/girsa/*", "~/.config/girsa/.*",
+    "sensitive_paths": ["~/.claude.json", "~/.config/girsa/",
                         "~/work/mishmeret/.night/homes/*/auth.json", "~/work/mishmeret/.night/homes/claude-login/*",
                         "~/work/mishmeret/.night/homes/claude-login/.*", "~/work/mishmeret/.night/claude-token*",
                         "~/work/mishmeret/.night/homes/*/.claude.json*", "~/work/mishmeret/.night/homes/*/backups/*",
