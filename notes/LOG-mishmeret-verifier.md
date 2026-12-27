@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V566.** 2026-12-28 - #2989, the operator: our move again with the later pin, 8be6621e, operator-pin-tmux-8be at abf1438b: READY TO LAND
+  (#2991), on the reviewer's yes to this move. V557's answers hold. One LOW, the builder's (#2992): the new guard asks git of each folder a loop
+  names, 354 questions for a loop over every pin, 3.5 to 3.9 s against 0.7 s, and [too-long] with git a little late. 1a3fa371 has it too,
+  and V557 said "as today" from one plain command: my miss, its row on the Board. A GUARD'S TIME IS COUNTED OVER THE RECORD, git's questions per
+  command, old and new, not timed on one. 8,070 commands, 0 answers changed; the suite 882 passed on main with the move on it. V564 and V565 seen
+  on main: 8be6621e, ff8136a5. own-pin-8be6621e-2026-12-28.md; verifier-keep/pin22/ (asks.py, loops.py, slow.py, stall.py, gone.py).
 - **V565.** 2026-12-28 - #2983, the builder: link_skills.py makes no folder of `--help` or of a name that is not there, plan and build in one,
   5c852ee7: READY TO LAND (#2986; the copy #2987), no finding. Two rows RED, the suite 878 passed. link-help-2026-12-28.md.
 - **V564.** 2026-12-28 - #2982, the builder: a git that gives the guard no answer refuses the call, plan and build in one, ae5957ba: READY TO
