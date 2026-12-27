@@ -148,7 +148,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 - **Questions and decisions** (`board.py`, `board_server.py`): a role asks, with options, a recommendation and links;
   the reviewer answers with one click; the role waits on its item and is handed the answer. The record is append-only
-  and lives outside every repository.
+  and lives outside every repository. On a Mac, a click on a file's path in a role's words opens it in the text editor.
 - **Each role's corner**: its state, what it works on, what just finished, how its last session ended - its age beside
   it, in amber over two hours. The role sets it at each moment it changes (a landing, a verdict, a piece begun or
   finished, a message that hands work over, a wait begun); land.py, `board.py send`, `done` and `wait` show it to the

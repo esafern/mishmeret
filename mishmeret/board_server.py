@@ -80,6 +80,9 @@ button.stall{font-family:inherit;line-height:inherit;font-feature-settings:inher
 button.msglink{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button.msglink:hover{text-decoration:underline}
 button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .msg .ans{overflow-wrap:anywhere}
+.path{text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}.path:hover{text-decoration-style:solid}
+.path:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+.opt:disabled .path{text-decoration:none;cursor:inherit}   /* a closed question's option takes no click */
 /* COPY ON SELECT'S SIGN: a muted word beside the pointer for a moment, over the page's ground - no toast, no colour
    (girsa-ui-steward) */
 #copied{position:fixed;z-index:1;font-size:11.5px;color:var(--muted);background:var(--bg);padding:0 4px;pointer-events:none}
@@ -180,7 +183,13 @@ const STATES = [["working", "Working"], ["background", "Working in the backgroun
                 ["waiting-reviewer", "Waiting for you"], ["ended", "Ended without finishing"], ["landed", "Finished"], ["not-running", "Not running"]];
 const ROLE_VAR = r => "var(--" + r.replace(/^girsa-/, "") + ")";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+// A FILE NAMED IN A ROLE'S WORDS OPENS IN THE TEXT EDITOR (Board #10 A; notes/PLAN-BOARD-OPEN.md): a path with a folder and
+// an extension, from `~/`, from `/`, or in its role's tree - so for a role of this config alone (data.history names each).
+// The link's text is what opens: a `:line` stays outside it. Read after esc: `&gt;` ends a placeholder, <pin>/x.py. A span,
+// not an <a>, which a drag moves whole: a path is there to be selected and copied too (COPY ON SELECT)
+const linkify = (s, role) => esc(s).replace(/(https?:\/\/[^\s<]+)|(?<![\w.@+\/~:$*)}-]|&gt;)(?:~|[\w.@+-]*)\/(?:[\w.@+-]+\/)*[\w.@+-]*[\w@+-]\.[A-Za-z]\w*(?![\w@+\/-]|\.\w)/g, (m, url) =>
+  url ? `<a href="${url}" target="_blank" rel="noopener">${url}</a>`
+    : /^[~\/]/.test(m) || role in (data.history || {}) ? `<span class="path" role="link" tabindex="0" data-open="${m}" data-role="${esc(role)}">${m}</span>` : m);
 const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ts; } };
 // A FINISH'S WHOLE CLOSING MESSAGE (message #74; notes/PLAN-TIME-AND-CORNERS.md, item 11): the server's /history route,
 // a page of its own; drawn only for a session whose section exists (data.history, #117: 23 of 24 answered 404), and
@@ -214,7 +223,7 @@ const openPill = (ms, key = ms.length && ms[0].to) => ms.length ? `<button class
   aria-pressed="${showMsgs === key}" title="${esc(ms.map(m => `message #${m.msg} from ${m.role}, ${when(m.ts)}: ${
   m.text}`).join("\n\n"))}">${ms.length} open message${ms.length > 1 ? "s" : ""}</button>` : "";
 const msgCard = m => `<div class="qa msg" style="--role:${ROLE_VAR(m.role)}"><div class="head"><span class="role">${esc(m.role)}</span><span>message #${m.msg}</span><span>${esc(when(m.ts))}</span></div>
-  <div class="ans" dir="auto">${linkify(m.text)}</div></div>`;
+  <div class="ans" dir="auto">${linkify(m.text, m.role)}</div></div>`;
 // THE ROLE GUARD'S REFUSALS OF A ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; girsa-ui-steward's look, Girsa's #4662):
 // today's count, muted where .tele sits, the week's and its most frequent rule on hover - plain words, the tag after;
 // nothing at 0, no colour (a refusal needs no hand: the guard did its job)
@@ -286,7 +295,7 @@ function corner(short) {
 function card(it, open) {
   const opts = (it.options || []).map(o => `<button class="opt" data-id="${it.id}" data-key="${esc(o.key)}"${open ? "" : " disabled"}>
      <b>${esc(o.key)}</b><span><span dir="auto">${esc(o.label)}</span>${it.recommend === o.key ? '<span class="rec">(recommended)</span>' : ""}
-     ${o.detail ? `<span class="detail" dir="auto">${linkify(o.detail)}</span>` : ""}</span></button>`).join("");
+     ${o.detail ? `<span class="detail" dir="auto">${linkify(o.detail, it.role)}</span>` : ""}</span></button>`).join("");
   const a = it.answer, w = it.withdrawn;
   const picked = a && (it.options || []).find(o => o.key === a.answer);
   const result = w ? `<div class="answered">Withdrawn by the role: ${esc(w.why)}</div>`
@@ -299,7 +308,7 @@ function card(it, open) {
   return `<div class="card${open ? "" : " done"}" id="item-${it.id}" style="--role:${ROLE_VAR(it.role)}">
     <div class="head"><span class="role">${esc(it.role)}</span><span>#${it.id}</span><span>${esc(it.kind)}</span><span>${esc(when(it.ts))}</span></div>
     <div class="title" dir="auto">${esc(it.title)}</div>
-    ${it.body ? `<div class="body" dir="auto">${linkify(it.body)}</div>` : ""}
+    ${it.body ? `<div class="body" dir="auto">${linkify(it.body, it.role)}</div>` : ""}
     ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>` : ""}
     ${pages ? `<button class="mock" data-mock="${it.id}">Mock-ups: ${pages} page${pages > 1 ? "s" : ""}, in their own window</button>` : ""}
     ${opts ? `<div class="opts">${opts}</div>` : ""}
@@ -311,14 +320,14 @@ function card(it, open) {
 function planCard(p) {
   const rows = p.steps.map(s => `<li class="s-${esc(s.state)} d${s.depth ? 1 : 0}" dir="auto">${esc(s.label)}</li>`).join("");
   return `<div class="plan" style="--role:${ROLE_VAR(p.role)}"><div class="ptitle" dir="auto">${esc(p.effort)}</div>
-    <div class="pnote">${esc(p.role)}, ${esc(when(p.ts))}${p.note ? " - " + linkify(p.note) : ""}</div>
+    <div class="pnote">${esc(p.role)}, ${esc(when(p.ts))}${p.note ? " - " + linkify(p.note, p.role) : ""}</div>
     <div class="pkey"><span style="color:var(--st-done)">done</span><b>in progress</b><span style="color:var(--st-next)">coming</span></div>
     <ol>${rows}</ol></div>`;
 }
 function qaCard(q) {
   const linksOf = ls => (ls || []).filter(l => /^https?:\/\//i.test(l));
   const part = (x, first) => `${x.question ? `<div class="lbl">${first ? "You asked" : "You asked next"}${first ? "" : ", " + esc(when(x.ts))}</div><div class="ask" dir="auto">${esc(x.question)}</div>` : ""}
-    <div class="lbl">${esc(x.role)} answered${first || x.question ? "" : " further, " + esc(when(x.ts))}</div><div class="ans" dir="auto">${linkify(x.answer)}</div>
+    <div class="lbl">${esc(x.role)} answered${first || x.question ? "" : " further, " + esc(when(x.ts))}</div><div class="ans" dir="auto">${linkify(x.answer, x.role)}</div>
     ${linksOf(x.links).length ? `<div class="links">${linksOf(x.links).map(l => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>` : ""}`;
   return `<div class="qa" id="qa-${q.qa}" style="--role:${ROLE_VAR(q.role)}">
     <div class="head"><span class="role">${esc(q.role)}</span><span>Q&amp;A #${q.qa}</span><span>${esc(when(q.ts))}</span></div>
@@ -395,7 +404,7 @@ function draw() {
     document.getElementById("deftoggle").hidden = true; document.getElementById("qatoggle").hidden = false;
     document.getElementById("qlist").innerHTML = lands.map(l => `<div class="qa landing" style="--role:${ROLE_VAR(l.role)}">
       <div class="head"><span class="role">${esc(l.role)}</span>${l.gone ? `<span>last seen ${esc(when(l.ts))}</span><span class="nofin">gone, no end recorded</span>` : l.unfinished ? `<span>ended ${esc(when(l.ts))}</span><span class="nofin">no finish sentence</span>` : `<span>finished ${esc(when(l.ts))}</span>`}${l.length ? `<span>ran ${esc(l.length)}</span>` : ""}${l.nth_words ? `<span>${esc(l.nth_words)}</span>` : ""}${l.session ? `<span>session ${esc(l.session.slice(0, 8))}</span>` : ""}${hist(l.role, l.session)}</div>
-      <div class="sum" dir="auto">${l.unfinished && l.summary ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary)}</div></div>`).join("");
+      <div class="sum" dir="auto">${l.unfinished && l.summary ? `<span class="lw">Last words: </span>` : ""}${linkify(l.summary, l.role)}</div></div>`).join("");
     return;
   }
   if (showVisitors) {
@@ -499,6 +508,11 @@ async function startRole(role) {   // its corner's Start: agents.sh ROLE on the 
   if (!r.ok) { document.getElementById("qtitle").textContent = "Not started: " + await r.text(); return; }
   refresh(true);
 }
+async function openFile(el) {
+  const at = el.getBoundingClientRect(), body = {path: el.dataset.open, role: el.dataset.role};
+  const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  sign((r.ok ? "Opened " : "Not opened: ") + await r.text(), at.left, at.bottom + 24, 4000);
+}
 async function send(id, answer) {
   const note = (document.querySelector(`textarea[data-note="${id}"]`) || {}).value || "";
   const body = answer === null ? {id, answer: note} : {id, answer, note};
@@ -510,7 +524,10 @@ async function send(id, answer) {
   changing.delete(id);
   refresh(true);
 }
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-open]")) openFile(e.target); });
 document.addEventListener("click", e => {
+  const f = e.target.closest("[data-open]");   // before the option it may stand in; a drag that selected text opens nothing
+  if (f) { if (getSelection().isCollapsed) openFile(f); return; }
   const m = e.target.closest("button[data-mock]");
   if (m) { window.open("/mockups/" + m.dataset.mock, "girsa-mockups", "popup,width=1400,height=850"); return; }
   if (e.target.id === "toggle") { if (showMsgs || showQA || showDeferred || showTokens || showLandings || showVisitors) showMsgs = showQA = showDeferred = showTokens = showLandings = showVisitors = false; else showDone = !showDone; draw(); return; }
@@ -532,7 +549,8 @@ document.addEventListener("click", e => {
   if (df) return setDeferred(+(df.dataset.defer || df.dataset.undefer), !!df.dataset.defer);
   const ch = e.target.closest("button[data-change]"); if (ch) { changing.add(+ch.dataset.change); draw(); return; }
   const un = e.target.closest("button[data-unchange]"); if (un) { changing.delete(+un.dataset.unchange); draw(); return; }
-  const opt = e.target.closest(".opt[data-id]"); if (opt && !opt.disabled) return send(+opt.dataset.id, opt.dataset.key);
+  // an address in an option's words opens, and is no answer
+  const opt = e.target.closest(".opt[data-id]"); if (opt && !opt.disabled && !e.target.closest("a")) return send(+opt.dataset.id, opt.dataset.key);
   const s = e.target.closest("button[data-send]"); if (s) return send(+s.dataset.send, null);
 });
 // A LINK TO ONE Q&A OR ITEM (http://127.0.0.1:8450/#qa-N or #item-N, the link a role gives in its pane) opens the list
@@ -554,17 +572,22 @@ addEventListener("hashchange", goToQA);
 // the browser collapses it only after mouseup's listeners). Read as it stands at each end of the press - selectionchange
 // comes later than a quick double-click's mouseup. The left button only: a right click selects a word on a Mac.
 // shortcut: a drag re-selecting exactly the old selection copies nothing (and says nothing) - a double-click does
+const sign = (words, x, y, ms) => { const c = document.getElementById("copied"); c.textContent = words; c.hidden = false;
+  c.style.left = Math.max(Math.min(x + 12, innerWidth - c.offsetWidth - 4), 0) + "px"; c.style.top = Math.max(y - 20, 0) + "px";
+  clearTimeout(c.timer); c.timer = setTimeout(() => { c.hidden = true; }, ms); };
 const selAt = () => { const s = getSelection(); return [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset]; };
 let pressedAt = [];
-document.addEventListener("mousedown", () => { pressedAt = selAt(); });
+document.addEventListener("mousedown", e => {
+  pressedAt = selAt();
+  // Chromium starts no selection in inline text that takes the focus: a path takes none while the button is down
+  const f = e.target.closest("[data-open]");
+  if (f) { f.removeAttribute("tabindex"); addEventListener("mouseup", () => { f.tabIndex = 0; }, {once: true}); }
+});
 document.addEventListener("mouseup", e => {
   const text = getSelection().toString();
   if (e.button || selAt().every((x, i) => x === pressedAt[i]) || !text.trim() || e.target.closest("textarea, input") || /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
-  const sign = words => { const c = document.getElementById("copied"); c.textContent = words; c.hidden = false;
-    c.style.left = Math.min(e.clientX + 12, innerWidth - c.offsetWidth - 4) + "px"; c.style.top = Math.max(e.clientY - 20, 0) + "px";
-    clearTimeout(c.timer); c.timer = setTimeout(() => { c.hidden = true; }, 1200); };
   // navigator.clipboard is there: the page is served to 127.0.0.1 and localhost alone (ALLOWED_HOSTS), secure contexts
-  navigator.clipboard.writeText(text).then(() => sign("Copied"), () => sign("Not copied"));
+  navigator.clipboard.writeText(text).then(() => sign("Copied", e.clientX, e.clientY, 1200), () => sign("Not copied", e.clientX, e.clientY, 1200));
 });
 refresh(true).then(goToQA); setInterval(() => refresh(false), 5000);
 </script></body></html>"""
@@ -943,6 +966,22 @@ def waits_on(m):
                   "text": m.get("text", "")}
 
 
+def named_file(path, role):
+    """The file that `path`, clicked in `role`'s words, names now, its links followed: a relative one in the first of
+    the role's trees that holds it (the project's root for a role with none). A ValueError says why none is opened."""
+    if sys.platform != "darwin":
+        raise ValueError("the Board opens a file on macOS alone")
+    trees = ["/"] if path.startswith(("~/", "/")) else [
+        t for r in config.load()["roles"] if r["name"] == role for t in r.get("worktrees") or [config.root()]]
+    if not trees:
+        raise ValueError(f"{role} has no tree in this project's config")
+    places = [os.path.realpath(config.expand(path, config.expand(t))) for t in trees]
+    for place in places:
+        if os.path.isfile(place):
+            return place
+    raise ValueError(places[0] + (" is a folder" if os.path.isdir(places[0]) else " is not there"))
+
+
 def board_view():
     events = board.read_events()
     its = board.items(events)
@@ -1151,6 +1190,18 @@ class Handler(BaseHTTPRequestHandler):
                 why = (run.stderr.strip().splitlines() or [f"agents.sh {role} exited {run.returncode}"])[-1]
                 return self._send(409, why, "text/plain; charset=utf-8")
             return self._send(202, json.dumps({"ok": True}))
+        if self.path == "/api/open":
+            try:
+                data = self._body()
+                path = named_file(str(data.get("path")), data.get("role"))
+            except (ValueError, TypeError) as e:
+                return self._send(409, str(e), "text/plain; charset=utf-8")
+            # `-t`, NEVER PLAIN `open` (the design's condition 1): that runs a .command or an executable in Terminal
+            run = subprocess.run(["open", "-t", "--", path], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            if run.returncode != 0:
+                why = run.stderr.strip() or f"open exited {run.returncode}"
+                return self._send(409, why, "text/plain; charset=utf-8")
+            return self._send(200, path, "text/plain; charset=utf-8")
         if self.path != "/api/answer":
             return self._send(404, "not found", "text/plain; charset=utf-8")
         try:

@@ -1770,6 +1770,153 @@ def test_text_selected_on_the_board_is_copied_with_no_keystroke(tmp_path, monkey
     assert refused == {"shown": True, "words": "Not copied"}, f"a refused copy never reads as done: {refused}"
 
 
+def _open_project(tmp_path, monkeypatch):
+    """(The Board of a project whose ex-builder has two trees, what `open` was run with, its answer to change)."""
+    import subprocess as _sp
+    bs = _on_call_project(tmp_path, monkeypatch)
+    conf = tmp_path / ".claude" / "mishmeret.json"
+    cfg = json.loads(conf.read_text(encoding="utf-8"))
+    for r in cfg["roles"]:
+        if r["name"] == "ex-builder":
+            r["worktrees"] = [str(tmp_path / "one"), str(tmp_path / "two")]
+    conf.write_text(json.dumps(cfg), encoding="utf-8")
+    bs.config._LOADED.clear()
+    for tree in ("one", "two", "."):
+        (tmp_path / tree / "notes").mkdir(parents=True)
+        (tmp_path / tree / "notes" / "x.md").write_text(f"placeholder of {tree}", encoding="utf-8")
+    opened, answer = [], {"rc": 0, "err": ""}
+
+    def run(cmd, **kw):
+        opened.append(cmd)
+        return _sp.CompletedProcess(cmd, answer["rc"], "", answer["err"])
+    monkeypatch.setattr(bs.subprocess, "run", run)
+    monkeypatch.setattr(bs.sys, "platform", "darwin")
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+    return bs, opened, answer
+
+
+def test_a_file_named_on_the_board_is_opened_as_text_and_never_run(tmp_path, monkeypatch):
+    """Board #10 A (notes/PLAN-BOARD-OPEN.md; mishmeret-architect's conditions 1, 2, 3 and 5): /api/open runs `open -t`
+    on the file, a `.command` and an executable with no extension too - plain `open` runs those in Terminal - and only
+    from the page's own origin. A relative path is read in the trees of the role that wrote it, else in the root. A
+    folder, a missing file, another project's role, a machine that is not a Mac: said to the page, nothing opened."""
+    import threading
+    import urllib.error
+    import urllib.request
+    bs, opened, answer = _open_project(tmp_path, monkeypatch)
+    real = lambda *p: os.path.realpath(os.path.join(str(tmp_path), *p))       # noqa: E731
+    for name in ("run.command", "tool"):
+        (tmp_path / name).write_text("#!/bin/sh\n", encoding="utf-8")
+        (tmp_path / name).chmod(0o755)
+    (tmp_path / "two" / "notes" / "second.md").write_text("placeholder", encoding="utf-8")
+    (tmp_path / "link.md").symlink_to(tmp_path / "tool")
+    (tmp_path / "Ex.app").mkdir()
+    monkeypatch.setenv("HOME", str(tmp_path))
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    port = server.server_address[1]
+
+    def post(path, role="ex-builder", origin=None):
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/open", data=json.dumps({"path": path, "role": role}).encode(),
+                                     headers={"Content-Type": "application/json",
+                                              "Origin": origin or f"http://127.0.0.1:{port}"})
+        try:
+            r = urllib.request.urlopen(req)
+            return r.status, r.read().decode()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode()
+    try:
+        assert post("~/tool", origin="http://elsewhere.example")[0] == 403 and opened == [], "another page's click"
+        for path, role, want in ((str(tmp_path / "run.command"), "ex-builder", real("run.command")),
+                                 ("~/tool", "Other/other-role", real("tool")), ("~/link.md", "ex-builder", real("tool")),
+                                 ("notes/x.md", "ex-builder", real("one", "notes", "x.md")),
+                                 ("notes/second.md", "ex-builder", real("two", "notes", "second.md")),
+                                 ("notes/x.md", "ex-verifier", real("notes", "x.md"))):
+            opened.clear()
+            assert post(path, role) == (200, want), (path, role)
+            assert opened == [["open", "-t", "--", want]], opened
+        opened.clear()
+        for path, role, why in (("~/Ex.app", "ex-builder", "Ex.app is a folder"),
+                                ("notes/none.md", "ex-builder", "one/notes/none.md is not there"),
+                                ("notes/x.md", "Other/other-role", "Other/other-role has no tree in this project's config")):
+            code, said = post(path, role)
+            assert code == 409 and said.endswith(why), (path, role, said)
+        monkeypatch.setattr(bs.sys, "platform", "linux")
+        assert post("~/tool") == (409, "the Board opens a file on macOS alone") and opened == [], opened
+        monkeypatch.setattr(bs.sys, "platform", "darwin")
+        answer.update(rc=1, err="placeholder: no application\n")
+        assert post("~/tool") == (409, "placeholder: no application"), "open's own refusal, to the page"
+    finally:
+        server.shutdown()
+
+
+def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
+    """Board #10 A (notes/PLAN-BOARD-OPEN.md; conditions 4 and 5): the page links a path with a folder and an extension,
+    its text what opens, a `:line` outside it - not one inside an address, after a placeholder, or with no extension; and
+    a relative one only in the words of a role of this project. A click posts it, with its role, and the page says what
+    was opened, or why not; in an option it does not answer the question. A drag that selects in it copies and opens
+    nothing (copy on select). The real page from a scratch Board, headless; `open` a stub."""
+    import threading
+    from playwright import sync_api
+    bs, opened, answer = _open_project(tmp_path, monkeypatch)
+    one = os.path.realpath(str(tmp_path / "one" / "notes" / "x.md"))
+    body = ("See notes/x.md:12, '~/notes/y.txt' (/ex/z.py). Not <pin>/notes/x.md, $T/notes/x.md, main/a..HEAD, and/or, ~/notes "
+            "or notes/x.md-old; https://example.org/notes/x.md is an address.")
+    item = bs.board.ask("ex-builder", "Placeholder decision", body, "decision", ["a=Do Y | as notes/x.md has it", "b=Leave it | see http://127.0.0.1:1/placeholder"])
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            ctx = browser.new_context(viewport={"width": 1229, "height": 673}, permissions=["clipboard-read", "clipboard-write"])
+            page = ctx.new_page()
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
+            page.locator(".card .title").wait_for()
+            links = page.evaluate("[...document.querySelectorAll('.card .body :is(a, .path)')].map(a => a.textContent)")
+            other = page.evaluate("""() => { const d = document.createElement('div');
+                d.innerHTML = linkify('Read notes/x.md and ~/notes/y.txt', 'Other/other-role');
+                return [...d.querySelectorAll('.path')].map(a => a.textContent); }""")
+            shown = "!document.getElementById('copied').hidden"
+            page.locator(".card .body .path").first.click()
+            page.wait_for_function(shown, timeout=3000)
+            said = [page.evaluate(SIGN)["words"], list(opened)]
+            opened.clear()
+            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
+            page.locator(".card .opt .path").click()
+            page.wait_for_function(shown, timeout=3000)
+            in_option = [list(opened), bs.board.items()[item["id"]]["answer"]]
+            page.locator(".card .opt a").click()          # a page of its own, on a port that nothing answers
+            page.wait_for_timeout(300)
+            in_option += [len(ctx.pages), bs.board.items()[item["id"]]["answer"]]
+            opened.clear()
+            answer.update(rc=1, err="placeholder: no application")
+            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
+            page.locator(".card .body .path").first.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function(shown, timeout=3000)
+            refused = page.evaluate(SIGN)["words"]
+            opened.clear()
+            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
+            b = page.locator(".card .body .path").first.bounding_box()
+            page.mouse.move(b["x"] + 2, b["y"] + b["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(b["x"] + b["width"] - 2, b["y"] + b["height"] / 2, steps=8)
+            page.mouse.up()
+            page.wait_for_function(shown, timeout=3000)
+            dragged = [page.evaluate("getSelection().toString()"), page.evaluate("navigator.clipboard.readText()"),
+                       page.evaluate(SIGN)["words"], list(opened)]
+            browser.close()
+    finally:
+        server.shutdown()
+    assert links == ["notes/x.md", "~/notes/y.txt", "/ex/z.py", "https://example.org/notes/x.md"], links
+    assert other == ["~/notes/y.txt"], other
+    assert said == ["Opened " + one, [["open", "-t", "--", one]]], said
+    assert in_option[:2] == [[["open", "-t", "--", one]], None], f"a path in an option answered it: {in_option}"
+    assert in_option[2:] == [2, None], f"an address in an option answered it: {in_option}"
+    assert refused == "Not opened: placeholder: no application", refused
+    assert dragged[0] and dragged[0] in "notes/x.md" and dragged[1:] == [dragged[0], "Copied", []], dragged
+
+
 def test_the_boards_corners_and_mockup_pages(tmp_path, monkeypatch):
     """The reviewer, 2026-10-10: "divide it up like these screens, so each agent has it's own corner to report status -
     what it is working on, what just finished and what is next - always in the same place, no scrolling. status should

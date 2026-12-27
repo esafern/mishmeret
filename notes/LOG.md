@@ -465,6 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M127 (a click on a path on the Board opens the file; Board #10 A), begun 2026-12-27, `builder-board-open`:
+  PLAN-BOARD-OPEN.md, with a prototype that its tests pass.
+    * COUNTED: 88% of the paths it links on our record are a file now, 87% on the first project's. A path with no
+      extension is a folder or nothing, 95 times in 100 on ours, so it gets no link.
+    * MY FIRST REASON WAS WRONG: the drag test failed on an `<a>`, and I wrote that links stop a selection. The span
+      failed the same way. Five forms measured in two browsers: in Chromium it is `tabindex` on inline text.
+    * FOUND ON MAIN: a click on an address in an open option's text also sent the option as the answer. Mended here.
 - M126 (the push skills; #31, Board #126 A part 2), begun 2026-12-27, `builder-push-skills`: PLAN-PUSH-SKILLS.md. My
   first session in the fence: the corner, `slots.py who` and a `builder-*` branch, each as before (#2855).
     * FOUND: the lane check's `--range` reads the net diff, so a line that one commit adds and a later one takes out is
