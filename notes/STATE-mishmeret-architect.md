@@ -7,7 +7,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - FINISHED 2026-12-27 (A60): at start, see that .night/history has it. A58: uv-rules-2026-12-26.md, 8-12. A59:
   foreign-local-2026-12-19.md, 1-4.
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
-  it from its next start (#2813); then the operator, the verifier last (58). SEEN FIRST THERE: a landing from inside,
+  it since 12-27, 07:51 (#208); then the operator, the verifier last (58). SEEN FIRST THERE: a landing from inside,
   a finish, the true token by `--trial`, a killed session's end row.
 - I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"): A48. Closed: tmux, `open`, `top`,
   launchctl, ports 22, 8450, 8451. A fence is not tried inside one: its tests skip here.
@@ -17,7 +17,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced). Not now (#2157): five builds read back; Girsa's
   and Norm's writes.
-- KEPT in .night/architect-keep/, each until what A57's end names; uv-2026-12-26 until uv lands.
+- KEPT in .night/architect-keep/, each until what A57's end names.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
   #2409, #2447, #2471, #2752, #2814, #2816 (read at start). A note is read against it before its commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
@@ -40,7 +40,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: the local list, then uv; a tmux server per project (tmux-servers-2026-12-14.md, 1-8, 13; #201 A);
+- mishmeret-builder: a tmux server per project (tmux-servers-2026-12-14.md, 1-8, 13; #201 A);
   the secrets piece, #126 A's second half (#168 A). Landed and not read by me: the hand (389fa5a), the fence for pi
   roles (b938e8a3), the restart (1800f169).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
