@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V536.** 2026-12-27 - #2856, the operator: our own pin's move to f645bd89, with one of `guard.foreign`'s names gone to the local file
+  (Board #207 A), at 1e99fd31: READY TO LAND (#2857), no finding. RUN: the rehearsal, 52 commands for each of six kinds of
+  session, three judged otherwise, each as meant; the closed repositories from a worktree with no file beside its config, and with the file
+  taken away; the new guard inside the builder's fence; rule 45 on our last day, 4,369 commands, one unlike, mine; two
+  landings from a worktree branched before. Asked whether to wait for the builder's first fenced turn: no; for some 22 s after the
+  landing its `send` may be refused, loudly (V527). NOTE 2: the file lost, only `facts` shows it, by its count.
+  own-pin-f645bd89-2026-12-27.md; verifier-keep/pin19/.
+
 - **V535.** 2026-12-27 - #2849, the builder, rung after the finish below: the guard reads through `uv run` (M125, Board #19 A, #204 A), at
   b77f272c: READY TO LAND (#2850, the copy #2851). RUN: main's guard beside the build's on my forms and on the plan's three effects; 6,000
   recorded commands put behind `nohup` and behind `uv run`, 2,916 refused behind each; rule 45 on the 425 commands that hold `uv`
