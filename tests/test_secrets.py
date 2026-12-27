@@ -38,6 +38,16 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
     for cmd in ("ls ~/.keys", "ls -la ~/.keys/", "cd ~/.keys && ls", "cat ~/.other/x.json", "cat notes.md", "grep -r x .",
                 "cd ~/.keys && cd ~/w && cat notes.md", "find ~/.keys -name '*.json'", "cat ~/.keys2/one.json"):
         assert rg.sensitive_refusal(cmd, w, "ex-builder", listed) is None, cmd
+    assert rg.sensitive_refusal("grep -r x ~", w, None, (f"{h}/.absent/", f"{h}/.absent.json")) is None     # none there
+    # a recursive grep whose `--include` globs match no listed file's name opens none; a folder's files have any name
+    one = (f"{h}/.pi/agent/auth.json",)
+    for cmd in ("grep -rn --include=*.py x ~", "grep -rn --include '*.py' x ~", "grep -r --include=*.{py,md} --exclude-dir=w x ~"):
+        assert rg.sensitive_refusal(cmd, w, None, one) is None, cmd
+        assert rg.sensitive_refusal(cmd, w, None, listed), cmd
+    for cmd in ("grep -rn --include=*.json x ~", "grep -rn --include=*.py --include=AUTH* x ~", "grep -r --include=*.{py,json} x ~",
+                "grep -r --include=[a-b]* x ~", "grep -r --include=$G x ~", "grep -r --include=agent/a* x ~", "grep -r --exclude=*.py x ~",
+                "grep -r --include=*.py -g '*.json' x ~", "grep -r --include=*.py --include-from=l x ~", "rg --include=*.py x ~"):
+        assert rg.sensitive_refusal(cmd, w, None, one), cmd
     t = rg.sensitive_tool_refusal
     for tool, args in (("Read", {"file_path": "~/.keys/deep/two.json"}), ("Write", {"file_path": f"{h}/.keys/new.json"}),
                        ("Write", {"file_path": f"{h}/.keys/no/new.json"}), ("Edit", {"file_path": f"{w}/way/one.json"}),

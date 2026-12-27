@@ -1452,6 +1452,15 @@
   "how": "recorded: notes/PLAN-BOARD-OPEN.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/secrets/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_secrets.py"],
+   "mishmeret/config.py": ["tests/test_secrets.py"]
+  },
+  "how": "recorded: notes/PLAN-SECRETS.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/trees-and-names/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {

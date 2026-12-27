@@ -29,7 +29,10 @@ project's config and each project's recorded commands (359,295):
 3. THE RUNNERS' LOGINS (condition 4): `LOGINS`, in the pinned code: pi's login and its copies, and Claude Code's
    `~/.claude/.credentials.json`, which is there off macOS alone. `~/.claude.json` waits for the reviewer's Board #216:
    until then it is in no fixed list, and `NOT_YET` keeps a neighbor's entry for it from being taken over.
-4. MISHMERET'S CONFIG (condition 2), the operator's, at the pin move: the two globs become one folder entry. The first
+4. FEWER REFUSALS THAT GUARD NOTHING, for every list. A recursive grep that chooses its files by plain `--include` globs
+   (`*.py`) opens no listed file whose name matches none of them. Another option that chooses files, or a glob with more
+   than `*` and `?` in it, and the rule is as before. And a listed file that is not there is held by no folder.
+5. MISHMERET'S CONFIG (condition 2), the operator's, at the pin move: the two globs become one folder entry. The first
    project's operator is told of the form.
 
 ## Files
@@ -44,6 +47,10 @@ project's config and each project's recorded commands (359,295):
   mends it. That is condition 3 as written. In the 45 commits of the two other configs since 2026-11-01 none was unreadable,
   but the first project's config moved once, on 2026-11-30, and a merge's conflict marks would do it as well. A move is made
   in two steps: the new place first, then the old one taken away after its neighbors' configs name the new.
+- MISHMERET'S CLONE READ WHOLE, by the first project's roles: `grep -r x ~/work/mishmeret`, `cp -c -R ~/work/mishmeret`,
+  and the same over `~/work`. The logins lie under it, in `.night/homes`, and a copy of the clone carries them into scratch,
+  so the copy is refused rightly. The ways round: `git clone`, `git -C ~/work/mishmeret grep`, a grep with `--include`. The
+  refusal names the file and not these ways: its text gains them in the build.
 - A search under the whole home folder (`grep -r x ~`) is refused in every project, since pi's login is under it.
 - In a listed folder, a new file made by `cp` or `touch` with a bare name after `cd` is not seen; after `>` it is.
 - A relative link by another name is not seen, as today.
@@ -59,6 +66,21 @@ project's config and each project's recorded commands (359,295):
 
 ## Measured
 
-On a prototype, the secrets' rule alone, main's against this one, on the recorded commands:
+On a prototype, the secrets' rule alone, main's (ecd2db84) against this one, each config's folder globs turned into folder
+entries, on the 166,593 of the 359,295 recorded commands that name a listed place or run a program that reads folders:
 
-TO FILL.
+| Project | Judged | Newly refused | Newly let through | Faults |
+|---|---|---|---|---|
+| The first | 136,739 | 81 | 0 | 0 |
+| Mishmeret | 28,149 | 11 | 0 | 0 |
+| The normalizer | 1,705 | 3 | 0 | 0 |
+
+- The first project's 81: Mishmeret's clone, or a folder that holds it, copied whole (35) or searched (41: grep 32, find 7,
+  rg 2), and its own folder of secrets named (5). Without item 4 they were 131.
+- Mishmeret's 11: pi's login named (4), pi's folder searched whole (5), the first project's folder named (2).
+- The normalizer's 3: pi's login named (2), pi's folder searched (1).
+- Time: 18 s against main's 15 on 2,271 of the first project's commands.
+- The first prototype looked up each word of any command that said the folder's last name, and took minutes over a long one.
+  The record showed it; no test did.
+- 24 rows, 24 RED.
+- Not measured: the Grep and Glob tools' own calls, which the record's extracts do not hold; Linux, Windows.

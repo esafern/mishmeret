@@ -105,7 +105,21 @@
    "new": "passes = bool(event)"
   }
  },
+ "notes/job-slots/mutations.json": {
+  "s31 another project's count not read": {
+   "old": "\"slots\": raw.get(\"slots\"),",
+   "new": "\"slots\": None,"
+  }
+ },
  "notes/guard-keys/mutations.json": {
+  "s2-absent-case-folded": {
+   "old": "name == os.path.normpath(t).casefold()))),",
+   "new": "name == os.path.normpath(t)))),"
+  },
+  "s5-folder-held": {
+   "old": "    return next((t for t, tid in targets if tid and (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)",
+   "new": "    return None"
+  },
   "k4-uv-run-python": {
    "old": "_py_script(ran[bool(PYTHON.fullmatch(os.path.basename(ran[0]))):])",
    "new": "_py_script(ran)"

@@ -3265,9 +3265,22 @@ def _under(path, folders):
 
 
 def _holds(folder, targets):
-    """The target in `folder` (links followed, case-folded), or None: a listed folder holds what is in it."""
+    """The target in `folder` (links followed, case-folded), or None: a listed folder holds what is in it, and one that
+    is not there is held by none."""
     real = os.path.realpath(folder).casefold().rstrip(os.sep) + os.sep
-    return next((t for t, _ in targets if (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)
+    return next((t for t, tid in targets if tid and (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)
+
+
+def _included(words, letters, longs, targets):
+    """The targets a recursive grep with `words` may open: all, unless plain `--include` globs alone choose its files
+    (`*` and `?`; no other option that chooses, grep's or ugrep's) and none of them matches a target's name."""
+    globs = [b.casefold() for k, w in enumerate(words) for g in [w[10:] if w.startswith("--include=") else
+             w if k and words[k - 1] == "--include" else None] if g is not None for b in _braces(g)]
+    if (not globs or letters & set("gtOMf") or any(re.search(r"[^\w.*?-]", g) for g in globs)
+            or longs - {"--include", "--exclude-dir", "--recursive", "--line-number", "--ignore-case", "--color"}):
+        return targets
+    return [t for t in targets if t[0].endswith(os.sep)
+            or any(fnmatch.fnmatchcase(os.path.basename(t[0]).casefold(), g) for g in globs)]
 
 
 def _sensitive_says(path, how):
@@ -3377,9 +3390,10 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         if (prog == "rg" or prog.endswith("grep")) and not (letters & {"e", "f"} or longs & {"--regexp", "--file"}):
             paths = paths[1:] or ["."]          # the first word is the pattern; with none after it, the folder it runs in
         here = _dir_before(command, masked, m.start(), cwd)
+        open_to = _included(words, letters, longs, targets) if prog.endswith("grep") else targets
         for w in (w for w in paths if not UNREAD.search(w)):
             p = os.path.join(here, w)
-            hit = os.path.isdir(p) and _holds(p, targets)
+            hit = os.path.isdir(p) and _holds(p, open_to)
             if hit:
                 return _sensitive_says(hit, f"`{prog}` would read")
     if role != OPERATOR and sensitive_of(os.path.expanduser("~/.claude.json"), targets):
