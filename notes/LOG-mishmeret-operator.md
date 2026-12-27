@@ -169,6 +169,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   FOR THE REVIEWER, later: a miss row's catcher said by the briefs, a change of the shared core (#2949, 3).
 - OUR WHOLE MOVE IN ONE COMMIT, branch operator-pin-tmux-secrets, 51831546: 1a3fa371, the tmux key, the folder entry; its
   own checks rc 0; with the verifier (#2952). When it passes, #217 is asked anew for it. 63f3fcf5 stays ready until then.
+  READY TO LAND #2954, 873 passed; ASKED, #218, #217 withdrawn. On B: operator-tmux-socket alone (#2892). TO TELL OUR ROLES
+  AT THE MOVE: a search over pi's folder or over the projects' clones at once is refused, `git -C <clone> grep` the way.
+  OUR COMMANDS ALL STOP if the first project's folder is gone, or its config is gone with its git unreadable: the
+  reviewer's terminal then, the pin and the entry taken back. The shim's reading of a folder entry: the builder's (#2955).
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

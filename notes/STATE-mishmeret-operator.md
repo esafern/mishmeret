@@ -10,9 +10,9 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: no further than the head all three projects run, 1a3fa371 the aim (#2949); then a word to
 the builder for README's Limits, approval, the push skill's steps.
 Code landings pinned, Girsa told. Norm: norm-one-move-2026-12-27.txt, for the reviewer to relay.
-OUR NEXT PIN MOVE, with the tmux line, lands on the answer AND with the reviewer back: operator-pin-tmux-secrets, all of
-1a3fa371, with the verifier (#2952), then asked in place of #217; else #217's, operator-pin-and-tmux, READY TO LAND #2929.
-After it: the ref hook's line 9 read, one click on a file.
+OUR NEXT PIN MOVE, with the tmux line, asked, #218: operator-pin-tmux-secrets, READY TO LAND #2954; it lands on the answer
+AND with the reviewer back. On B: operator-tmux-socket (#2892). After it: the ref hook's line 9 read, the roles told what
+newly refuses (the log), one click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
