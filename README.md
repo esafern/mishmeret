@@ -305,13 +305,6 @@ report as passed forges that. What catches both is the lane check's diff and the
 scripts are macOS-only (launchd, osascript); the Board, the hooks, the status line and the reports are portable;
 Linux and Windows are not measured. The Python is standard library only.
 
-## In progress
-
-Not yet on main. The plans are in `notes/`:
-
-- **uv** (`PLAN-UV-SUPPORT.md`): the guard reads through `uv run`, so a command behind it is held to the same rules as a
-  bare one. Mishmeret itself stays standard library only.
-
 ## Where it came from
 
 I built Mishmeret to develop Girsa (girsa.net), which turns scanned 19th-century Hebrew books into corrected digital

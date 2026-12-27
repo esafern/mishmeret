@@ -221,6 +221,15 @@ is placed - an MCP tool too, since an account's connectors reach every session -
 does not know. `role_guard.py --tools` names each tool a role's agent file grants that the guard would refuse, and
 exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
 
+A COMMAND BEHIND `uv run` is judged as it is bare, in the folder uv goes to (notes/PLAN-UV-SUPPORT.md): `uv run git
+push` is git's push, `uv run pytest | tail` a piped check, `uv run tools/x.py` that script. uv's options are read by
+name (`role_guard.UV_ARG`, `UV_FLAG`: uv 0.13.13's); one that neither names is read with a value and without, and either
+reading can refuse the command. Not read: `uvx` and `uv tool run`. The guard does not refuse `uv sync`, nor a package
+from outside the lock file (Board #204 A). WHERE WORKTREES SHARE ONE ENVIRONMENT by a link, a project puts TWO settings
+in its settings.json `env`, never the first alone: `"UV_PROJECT_ENVIRONMENT": "<the link>"`, so that uv makes no second
+environment, and `"UV_NO_SYNC": "1"`, or each `uv run` in a worktree changes the packages that every role uses. A `uv
+sync` or a `pip install` typed in a worktree still does.
+
 A command's words are read as the shell gives them (notes/PLAN-WRAPPER-HOLE.md). The mask a rule reads keeps quotes
 around blanks, and gives back a quoted or escaped word standing in command text - a name it reads (git, tmux, every
 wrapper and runner; `g"it"`, `\nohup`, `".claude/check.py"`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
@@ -233,9 +242,10 @@ the rest it moves nothing; notes/PLAN-SCRIPT-BEHIND-WRAPPER.md, notes/PLAN-SCRIP
 is one pattern, `role_guard.SCRIPT`, its word the guard's shell word (a quoted path is read), matched at each
 statement's start too (`scripts_run`); a sourced one is read as a library (`_called`, the command as what runs). The
 word reader
-reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd for the command after them, a role
-variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
-trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them), or
+reads env's split string (`-S`) as a command, env's `-C`, sudo's `-D` and uv's `--directory` or `UV_WORKING_DIR` as a cd
+for the command after them, a role variable a statement sets, and board.py's and land.py's calls. land.py's land and
+commit are refused in the project's trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's
+folder among them), or
 `MISHMERET_CONFIG` naming another file than the tree's own config: land.py would read its verdict and take its hold
 there. A variable the command sets reaches a `bash -c`, `eval` or script it runs. A quoted assignment where the
 shell runs a command of that name (`"X=1" git push`) is refused too: the mask reads a word's shape, not its place.
@@ -1185,7 +1195,8 @@ Monitor, the Skill tool and the other tools outside bash, edit, write and read; 
 refuses as a tool it does not know. A pin older than the commit that brought `runner` refuses a config naming it.
 Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `guard.sensitive_paths` and
 `guard.scripts` reach pi through its `read` and bash, judged as Claude Code's (The project's secrets and its gated
-scripts, above); uv's environment reaches pi's shell through the uv plan (the README's In progress).
+scripts, above). uv's two settings (A command behind `uv run`, above) stand in Claude Code's settings.json: a pi role
+has them only where its own start sets them.
 
 ## How a change is checked
 

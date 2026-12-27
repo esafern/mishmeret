@@ -1428,6 +1428,14 @@
   "how": "recorded: notes/PLAN-FOREIGN-LOCAL.md, the build (-- its selection -q -x)"
  },
  {
+  "file": "notes/uv-support/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_uv_run.py"]
+  },
+  "how": "recorded: notes/PLAN-UV-SUPPORT.md, the build (-- its selection -q -x)"
+ },
+ {
   "file": "notes/said-once/mutations.json",
   "default": "mishmeret/board.py",
   "selection": {

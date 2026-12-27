@@ -42,12 +42,13 @@ In role_guard.py, the form that the verifier tried (26 lines in, 10 out), and it
 3. NAMES gets `uv`, so that `"uv"` and `\uv` are read.
 4. `_uv_run(words)`: the words after `run` and uv's options. It is `_runs`' own loop, taken out of it, and `_words` uses
    it too: `uv run pytest | tail` and `uv run -m pytest | tail` are then pytest's. A bare `x.py` behind uv is a path.
-5. What the architect's conditions 9 and 10 add is on the Board alone until it is on main (#2814; #2157).
+5. The architect's conditions 9 and 10 (#2814): `uv --directory D run git ...` is judged in D, as `env -C D` is, and a
+   listed script behind any option of uv's is that script.
 
-## Not to build, for the reviewer's word
+## Not built (Board #204 A)
 
 #19 A says "all of it", and #20 A that others than the operator are refused what writes the shared environment. The
-architect and the verifier agree that neither rule below is built:
+architect and the verifier agreed that neither rule below is built, and the reviewer answered so on 2026-12-27:
 
 - ONLY THE OPERATOR CHANGES THE SHARED ENVIRONMENT, as a guard rule on uv's words. It would stand beside pip, which does
   the same and is not read. The one such change by another role on the record is girsa-builder's `pip install` of
@@ -78,7 +79,7 @@ the guard's own tests are not run yet:
 
 ## The build's checks
 
-- tests/test_guard.py: the forms above, and the guard's own cases behind `uv run` as behind nohup. Each item red with it
+- tests/test_uv_run.py: the forms above. The guard's own cases behind `uv run` as behind nohup. Each item red with it
   taken out. Both lists' names written in the test, with uv's version; the test does not run uv. An option in neither,
   before git, before a listed script and before a piped check.
 - Rule 45 on the whole record, old against new. The time of the pattern on repeated forms.
@@ -86,10 +87,21 @@ the guard's own tests are not run yet:
 ## Limits
 
 - `uvx pytest | tail` and `uv tool run pytest | tail` stay unread: none on the record, and a habit's slip, not a reach.
-- Behind an option that neither list has, a harmless command may be refused.
-- NOT VERIFIED: that settings.json's `env` reaches the commands of a Claude Code session.
+- Behind an option that neither list has, a harmless command may be refused. A short option with its value attached
+  (`-p3.12`) is such a one.
+
+## The build, 2026-12-27
+
+- As planned, with three things more: `--name=value` holds its own value, so what follows is not read as one; the
+  program may stand after a redirection (the one form of the verifier's 2,151 that was left); UV_WORKING_DIR, set on
+  the command itself, is a folder as `--directory` is. Of two folders uv goes to the last (run, uv 0.13.13).
+- settings.json's `env` reaches a Claude Code session's commands: ours sets CLAUDE_CODE_SHELL, and a command of this
+  session has it.
+- Tests: tests/test_uv_run.py, five. Mutations: notes/uv-support/mutations.json, 21 rows, each red. Three stored rows
+  re-pointed, each red (guard-keys' k4, guard-wrappers' w2, test-audit's l22).
+- The pattern's time on 11 repeated forms, at 48 repeats: 42 ms at most, with the word reader's and git's rules.
 
 ## Files
 
-- mishmeret/role_guard.py, tests/test_guard.py, notes/uv-support/mutations.json, the drill's manifest.json and
+- mishmeret/role_guard.py, tests/test_uv_run.py, notes/uv-support/mutations.json, the drill's manifest.json and
   overrides.json, docs/REFERENCE.md, README.md ("In progress").

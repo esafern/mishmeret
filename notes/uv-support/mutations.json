@@ -1,0 +1,23 @@
+[
+ ["u1 a quoted uv not given back by the mask", "         \"uv\", \"watch\", \"timeout\",", "         \"watch\", \"timeout\","],
+ ["u2 uv no wrapper", "(?:\\S*/)?(?:\" + _UV + r\"|(?:g?timeout", "(?:\\S*/)?(?:(?:g?timeout"],
+ ["u3 an option with a value not listed", "--only-group --package --prerelease ", "--package --prerelease "],
+ ["u4 an option without one not listed", "--compile-bytecode --exact --frozen", "--compile-bytecode --exact"],
+ ["u5 a later option's value not stepped over", "\")-\" + WORD + r\"(?:\\s+\" + _ARG + r\")?))*\")", "\")-\" + WORD + r\"))*\")"],
+ ["u6 a later option's value any word", "\")-\" + WORD + r\"(?:\\s+\" + _ARG + r\")?))*\")", "\")-\" + WORD + r\"(?:\\s+\" + WORD + r\")?))*\")"],
+ ["u7 an option with its value attached not read", "r\"|--[\\w-]+=(?:\" + WORD + r\")?\"\n", "\"\"\n"],
+ ["u8 a redirection after run stops it", "r\"(?=\\s+(?:\" + REDIR + r\"\\s+)*(?![-;&|()<>])\\S)\"", "r\"(?=\\s+(?![-;&|()<>])\\S)\""],
+ ["u9 a later option read without its value alone", "                todo.append((i + 2, ran))", "                pass"],
+ ["u10 every option read both ways", "            if not (takes or eq or w in UV_FLAG) and", "            if not (takes or eq) and"],
+ ["u11 uv's folder not read", "(env|sudo|uv)(?!", "(env|sudo)(?!"],
+ ["u12 the second reading not judged in the folder", "        for run in more:\n", "        for run in ():\n"],
+ ["u13 UV_WORKING_DIR not read", "(c or [x.partition(\"=\")[2] for x in sets if x.startswith(\"UV_WORKING_DIR=\")])[-1:]", "c[-1:]"],
+ ["u14 a second --directory from the first", "x.startswith(\"UV_WORKING_DIR=\")])[-1:]", "x.startswith(\"UV_WORKING_DIR=\")])"],
+ ["u15 a uv that runs a module not a lead", "PREFIX + r\"(?:(?:\\S*/)?uv(?![^\\s;&|()<>]))?\", jn[k:]", "PREFIX, jn[k:]"],
+ ["u16 a script behind uv not read", "        if \"uv\" in masked[m.start(1):m.end(2)]:", "        if False:"],
+ ["u17 a check behind uv not read", "        elif os.path.basename(w) == \"uv\" and (runs", "        elif False and (runs"],
+ ["u18 the first reading taken for a check", "next((x for x in runs if (p := ", "next((x for x in () if (p := "],
+ ["u19 a module behind uv not python's", "runs.append(([\"python\"] if w.startswith(\"-\") else []) + words[i:])", "runs.append(words[i:])"],
+ ["u20 an attached value counted as the next word", "            takes = name in UV_ARG and not eq", "            takes = name in UV_ARG"],
+ ["u21 --directory=D not read", "dirs.append(value if eq else", "dirs.append(\"\" if eq else"]
+]

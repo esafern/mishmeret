@@ -105,14 +105,20 @@
    "new": "passes = bool(event)"
   }
  },
+ "notes/guard-keys/mutations.json": {
+  "k4-uv-run-python": {
+   "old": "_py_script(ran[bool(PYTHON.fullmatch(os.path.basename(ran[0]))):])",
+   "new": "_py_script(ran)"
+  }
+ },
  "notes/guard-wrappers/mutations.json": {
   "w1-the-old-seven-alone": {
    "old": "\"env\", \"time\", \"command\", \"builtin\", \"exec\", \"nice\", \"sudo\", \"doas\", \"xargs\", \"nohup\", \"setsid\", \"stdbuf\",\n              \"caffeinate\", \"ionice\", \"taskpolicy\", \"arch\", \"unbuffer\", \"chronic\", \"watch\")",
    "new": "\"env\", \"time\", \"command\", \"exec\", \"nice\", \"sudo\", \"xargs\")"
   },
   "w2-no-timeout": {
-   "old": "(?:(?:g?timeout|chrt|flock|script)\" + _OWN",
-   "new": "(?:(?:chrt|flock|script)\" + _OWN"
+   "old": "r\"|(?:g?timeout|chrt|flock|script)\" + _OWN",
+   "new": "r\"|(?:chrt|flock|script)\" + _OWN"
   },
   "w6-no-path": {
    "old": "WRAP = (r\"(?:(?!\" + SET_NAME + r\")(?:\\S*/)?(?:",
@@ -395,8 +401,8 @@
    "new": "\"PIPED_TO_SHELL\")"
   },
   "l22 item 3: env or sudo after another wrapper not found": {
-   "old": "lead = re.match(PREFIX, jn[k:]).group(0)\n        chdir, split, rest",
-   "new": "lead = jn[k:][:4]\n        chdir, split, rest"
+   "old": "lead = re.match(PREFIX + r\"(?:(?:\\S*/)?uv(?![^\\s;&|()<>]))?\", jn[k:]).group(0)",
+   "new": "lead = jn[k:][:4]"
   }
  },
  "notes/time-corners/mutations.json": {

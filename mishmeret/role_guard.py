@@ -122,7 +122,7 @@ SHELLS = ("bash", "sh", "zsh", "dash", "ksh")
 NAMES = ("git", "tmux", "wezterm", "claude", "pi", "pkill", "killall", "taskkill", "cp", "cd",
          *SHELLS, "eval", "trap", "env", "time", "command", "builtin", "exec", "nice", "sudo", "xargs",    # land.py and board.py: _calls reads them
          "doas", "nohup", "setsid", "stdbuf", "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic",
-         "watch", "timeout", "gtimeout", "chrt", "flock", "script", "source", ".")
+         "uv", "watch", "timeout", "gtimeout", "chrt", "flock", "script", "source", ".")
 # MISHMERET'S OWN RUNNERS (mishmeret-verifier's #907; mishmeret-architect's #913 conditions 1-2;
 # notes/PLAN-CHECK-WRAPPER-HOLE.md): a shipped script that runs `-- COMMAND` is a wrapper - the words after its `--`
 # are a command every rule reads, through PREFIX (RUNNER, below). One list: a test fails on a shipped usage line taking
@@ -180,8 +180,29 @@ _OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
 _OWN = r"(?!-|" + SET_NAME + "|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
 _OWN = (r"(?:(?:" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r")?\s+" + _OWN
         + "|" + _OPTS + r"\s+-" + WORD + r"\s+" + _OWN + r"(?!\s+" + _EMPTY + "))")
+# `uv run PROGRAM` (notes/PLAN-UV-SUPPORT.md): uv's options by name, before `run` and after it, as `uv help run` of
+# 0.13.13 lists them - those that take a value, those that take none. AN OPTION IN NEITHER, a later uv's, is read both
+# ways, and its value is _ARG: as WORD it parsed two ways per repeat (mishmeret-verifier's #2820). `-m`: _uv_run
+UV_ARG = frozenset("""--allow-insecure-host --cache-dir --color --config-file --config-setting
+    --config-settings-package --default-index --directory --env-file --exclude-newer --exclude-newer-package --extra
+    --extra-index-url --find-links --fork-strategy --group --index --index-strategy --index-url --keyring-provider
+    --link-mode --no-binary-package --no-build-isolation-package --no-build-package --no-editable-package --no-extra
+    --no-group --no-sources-package --only-group --package --prerelease --prerelease-package --project --python
+    --python-platform --refresh-package --reinstall-package --resolution --upgrade-group --upgrade-package --with
+    --with-editable --with-requirements -C -P -f -i -p -w""".split())
+UV_FLAG = frozenset("""-- --active --all-extras --all-groups --all-packages --compile-bytecode --exact --frozen
+    --gui-script --help --isolated --locked --managed-python --no-binary --no-build --no-build-isolation --no-cache
+    --no-config --no-default-groups --no-dev --no-editable --no-env-file --no-index --no-managed-python --no-progress
+    --no-project --no-python-downloads --no-require-build-hashes --no-sources --no-sync --offline --only-dev --quiet
+    --refresh --reinstall --require-build-hashes --script --system-certs --upgrade --verbose
+    -U -h -n -q -s -v""".split())
+_UV_V, _UV_F, _UV_M = (r"(?:" + "|".join(sorted(names)) + r")(?![^\s;&|()<>])"
+                       for names in (UV_ARG, UV_FLAG, ("-m", "--module")))
+_UV_OPTS = (r"(?:\s+(?:" + _UV_V + r"\s+" + WORD + "|" + _UV_F + r"|--[\w-]+=(?:" + WORD + r")?"
+            + r"|(?!--[\w-]+=|" + _UV_V + "|" + _UV_F + "|" + _UV_M + ")-" + WORD + r"(?:\s+" + _ARG + r")?))*")
+_UV = r"uv" + _UV_OPTS + r"\s+run(?![^\s;&|()<>])" + _UV_OPTS + r"(?=\s+(?:" + REDIR + r"\s+)*(?![-;&|()<>])\S)"
 # a wrapper's path never starts as an assignment: `X=/bin/env` parses one way. env's lone `-` is its -i
-WRAP = (r"(?:(?!" + SET_NAME + r")(?:\S*/)?(?:(?:g?timeout|chrt|flock|script)" + _OWN
+WRAP = (r"(?:(?!" + SET_NAME + r")(?:\S*/)?(?:" + _UV + r"|(?:g?timeout|chrt|flock|script)" + _OWN
         # script's log named as an assignment is, `script f+= git push`, where no option's argument is read before it
         + r"|script(?:\s+-\w+)*\s+" + SET
         + r"|env" + _OPTS + r"(?:\s+-(?=\s)" + _OPTS + r")*"
@@ -720,9 +741,35 @@ def _sudo_words(words, j):
     return chdir, _past_assignments(words, j)
 
 
+def _uv_run(words):
+    """What uv runs, of the words after `uv`: (the folders its --directory names, each reading of its command - none
+    with no `run`). An option in neither of uv's lists is read with the next word as its value and without it."""
+    dirs, runs, seen, todo = [], [], set(), [(0, False)]
+    while todo:
+        at = i, ran = todo.pop()
+        if at in seen or i >= len(words):
+            continue
+        seen.add(at)
+        w = words[i]
+        if ran and (w in ("-m", "--module") or not w.startswith("-")):
+            runs.append((["python"] if w.startswith("-") else []) + words[i:])
+        elif w == "run":
+            todo.append((i + 1, True))
+        elif w.startswith("-"):
+            name, eq, value = w.partition("=")
+            takes = name in UV_ARG and not eq
+            if name == "--directory":
+                dirs.append(value if eq else "".join(words[i + 1:i + 2]))
+            if not (takes or eq or w in UV_FLAG) and not "".join(words[i + 1:i + 2]).startswith("-"):
+                todo.append((i + 2, ran))
+            todo.append((i + 1 + takes, ran))
+    return dirs, runs
+
+
 class _Sub:
     """A command a wrapper's words hold, judged as `bash -c`'s argument is (shell_c): env's split string, or the
-    command after env's -C or sudo's -D with a cd to that folder before it (#501 MEDIUM 3, LOW 1; #504 LOW 1)."""
+    command after env's -C, sudo's -D or uv's --directory with a cd to that folder before it (#501 MEDIUM 3, LOW 1;
+    #504 LOW 1)."""
     def __init__(self, at, text):
         self.at, self.text = at, text
 
@@ -734,8 +781,8 @@ class _Sub:
 
 
 def _wrapped(command, masked):
-    """The _Sub of each statement whose wrappers - env's, sudo's - say more than PREFIX reads. The variables it sets
-    reach it as refusal()'s `inherited` (#517 MEDIUM 1)."""
+    """The _Sub of each statement whose wrappers - env's, sudo's, uv's - say more than PREFIX reads. The variables it
+    sets reach it as refusal()'s `inherited` (#517 MEDIUM 1)."""
     for start, _, chdir, split, rest in _leads(command, masked):
         if split is not None:
             sub = "env " + split + "".join(" " + shlex.quote(x) for x in rest)
@@ -751,18 +798,27 @@ def _leads(command, masked):
     """Each statement as (its start, the assignments it and its env's make, the folders env's and sudo's -C/-D go to,
     env -S's text or None, the words they run or None). Each env or sudo is found in PREFIX's own match of the
     statement's lead, so a wrapper before it with its options (`nice -n 5 env -C`, `nohup "env" "X=1"`) is stepped over
-    as every rule steps over it; its words from there by the word reader."""
+    as every rule steps over it; its words from there by the word reader. uv's --directory, or its UV_WORKING_DIR, is a
+    folder too; a second reading of uv's options is a lead of its own."""
     for start, at, _, words, tx, jn in _segments(command, masked):
         at -= start                             # tx and jn begin at the statement's start
         k = at + len(jn[at:]) - len(jn[at:].lstrip())
-        lead = re.match(PREFIX, jn[k:]).group(0)
-        chdir, split, rest = [], None, None
+        # and a uv that PREFIX leaves as the program: `uv run -m NAME`
+        lead = re.match(PREFIX + r"(?:(?:\S*/)?uv(?![^\s;&|()<>]))?", jn[k:]).group(0)
+        chdir, split, rest, more = [], None, None, []
         sets = [w for w in itertools.takewhile(ASSIGNS.match, words)]
-        for w in re.finditer(r"(?<!\S)(?:\S*/)?(env|sudo)(?![^\s;&|()<>])", lead):
+        for w in re.finditer(r"(?<!\S)(?:\S*/)?(env|sudo|uv)(?![^\s;&|()<>])", lead):
             i = k + w.start()
             while i > at and jn[i - 1] == " " and tx[i - 1] in "\"'\\":
                 i -= 1
             said = _expanded(command, start, _shell_words(tx[i:], jn[i:]))
+            if w.group(1) == "uv":
+                c, runs = _uv_run(said[1:])
+                if runs:
+                    # one folder, the last named (uv 0.13.13, run)
+                    chdir += (c or [x.partition("=")[2] for x in sets if x.startswith("UV_WORKING_DIR=")])[-1:]
+                    rest, *more = runs
+                continue
             if w.group(1) == "env":
                 c, s, j = _env_words(said, 1)
                 split = s if s is not None else split
@@ -771,6 +827,8 @@ def _leads(command, masked):
             sets += [x for x in said[1:j] if ASSIGNS.match(x)]
             chdir, rest = chdir + c, said[j:]
         yield start, sets, chdir, split, rest
+        for run in more:
+            yield start, [], chdir, None, run
 
 
 def _sets(command, masked, word=None):
@@ -3087,8 +3145,6 @@ GREP_ARGS = {"-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "
              "--type", "--type-not", "--include", "--exclude", "--exclude-dir", "--context", "--after-context",
              "--before-context"}
 PYTHON = re.compile(r"python[\d.]*")
-UV_ARG = {"--with", "--with-requirements", "--with-editable", "--project", "--directory", "--python", "-p", "--env-file",
-          "--extra", "--group", "--package", "--index", "--index-url", "--default-index"}
 
 
 def _sensitive_targets(listed=None):
@@ -3269,24 +3325,20 @@ def _runs(command, cwd):
     for m in _found(RUNS, command, masked):
         prog, words = _word(command[m.start(2):m.end(2)]), _no_redirects(command, masked, m.start(3), m.end(3))
         base = os.path.basename(prog)
-        if base == "uv":
-            if words[:1] != ["run"]:
-                continue
-            words = words[1:]
-            while words and words[0].startswith("-") and words[0] not in ("-m", "--module"):
-                words = words[2:] if words[0] in UV_ARG else words[1:]
-            if words and PYTHON.fullmatch(os.path.basename(words[0])):
-                words = words[1:]
-            run = _py_script(words)
-        elif PYTHON.fullmatch(base) or base in ("bash", "sh", "zsh"):
-            run = _py_script(words)
+        if PYTHON.fullmatch(base) or base in ("bash", "sh", "zsh"):
+            runs = [_py_script(words)]
         else:
-            run = ("path", prog) if "/" in prog else None      # a bare name runs from PATH
-        if not run or UNREAD.search(run[1]):
-            continue
+            runs = [("path", prog)] if "/" in prog else []      # a bare name runs from PATH
+        if "uv" in masked[m.start(1):m.end(2)]:     # a file behind `uv run` is a script though its name is bare
+            said = _no_redirects(command, masked, m.start(1), m.end(3))
+            for i in range(len(_no_redirects(command, masked, m.start(1), m.end(2)))):
+                for ran in _uv_run(said[i + 1:])[1] if os.path.basename(said[i]) == "uv" else ():
+                    runs.append(_py_script(ran[bool(PYTHON.fullmatch(os.path.basename(ran[0]))):]))
         here = _dir_before(command, masked, m.start(), cwd)
-        name = run[1].replace(".", os.sep) + ".py" if run[0] == "module" else _expand(run[1], command[:m.start(3)])
-        out.append(os.path.join(here, name))
+        for run in runs:
+            if run and not UNREAD.search(run[1]):
+                out.append(os.path.join(here, run[1].replace(".", os.sep) + ".py" if run[0] == "module"
+                                        else _expand(run[1], command[:m.start(3)])))
     for m in shell_c(command, masked):
         out += _runs(shell_arg(m), _dir_before(command, masked, m.start(), cwd))
     return out
@@ -3819,6 +3871,10 @@ def _words(stmt):
             words = words[k:]
         elif (r := RUN_AT.match(" ".join(words))):     # a runner (RUNNERS), its extent RUNNER's: through its `--`
             words = words[len(r.group(0).split()):]
+        elif os.path.basename(w) == "uv" and (runs := _uv_run(words[1:])[1]):
+            # of two readings, the one whose program the check rules know
+            words = next((x for x in runs if (p := os.path.basename(x[0])) in RUN_NAMES or p in CHECKS
+                          or PYTHON.fullmatch(p)), runs[0])
         else:
             break
     return words, lead
