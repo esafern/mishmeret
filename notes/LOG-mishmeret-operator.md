@@ -173,6 +173,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   AT THE MOVE: a search over pi's folder or over the projects' clones at once is refused, `git -C <clone> grep` the way.
   OUR COMMANDS ALL STOP if the first project's folder is gone, or its config is gone with its git unreadable: the
   reviewer's terminal then, the pin and the entry taken back. The shim's reading of a folder entry: the builder's (#2955).
+- #2960: three small pieces of the builder's READY TO LAND (#1203, #1204, #924 with #521), each to be pinned as it lands.
+  MINE, no hurry: .claude/lane_check.py reads git's escapes, so a file name that is not ASCII is refused here; the
+  repository tracks none. With my next change in .claude/, not as a landing of its own.
+- #1204 LANDED at 53b2858f, pinned. #2965: the shim's own reader of the secrets READY TO LAND, b2fabaef. A PIN MOVE DOES
+  NOT BRING IT: each project's operator puts the lines in its own copy of the shim - the first project the patch of
+  mishmeret/project_shim.py, the third the whole file. At its landing I tell both; ours is not touched by it.
+- #2970: THE SHIM'S READER LANDED at b4b663fa, pinned; main's gate red after it on tests/test_slots.py alone, the test's
+  own race, its mend with the verifier. Girsa told, before its move lands (its branch has 1a3fa371 and the entry); Norm's
+  note, .night/operator-keep/norm-shim-2026-12-27.txt, to relay after the first. Ours: the lines at my next change there.
+- #216 ANSWERED A (21:05): ~/.claude.json closed to Girsa's roles once its key has moved. Girsa asked for a word when it
+  has; that word goes to the builder, which takes out one line and takes up the file's copies.
+- THE REVIEWER BACK ("status", 21:10); #218 open; the clipboard theirs again (21:24), so nothing put on it.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

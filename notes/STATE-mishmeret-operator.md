@@ -9,7 +9,8 @@ before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: no further than the head all three projects run, 1a3fa371 the aim (#2949); then a word to
 the builder for README's Limits, approval, the push skill's steps.
-Code landings pinned, Girsa told. Norm: norm-one-move-2026-12-27.txt, for the reviewer to relay.
+Code landings pinned, Girsa told. Norm: norm-one-move- and then norm-shim-2026-12-27.txt, for the reviewer to relay.
+#216 A: Girsa's word that its key has moved goes to the builder (#2970).
 OUR NEXT PIN MOVE, with the tmux line, asked, #218: operator-pin-tmux-secrets, READY TO LAND #2954; it lands on the answer
 AND with the reviewer back. On B: operator-tmux-socket (#2892). After it: the ref hook's line 9 read, the roles told what
 newly refuses (the log), one click on a file.
@@ -51,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #216 with the reviewer; its small items, #1203 first (#2951); rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: its small items (#2951, #2970); rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
