@@ -73,7 +73,8 @@ It stops a mistaken read, not a determined one, as before. Still not read, by ki
 - a link to the folder, made and used in one command, a relative link by another name, and what lies behind a link that
   stands in the folder, by a bare name after a `cd`;
 - a `cd` to a loop's variable; a bare new name, after a `cd`, given to a program that is no writer (`touch`, `mkdir`);
-- the folder ABOVE a listed one moved whole;
+- the folder ABOVE a listed one moved, removed or compared whole;
+- a folder elsewhere that already holds a link to it, read by a program that follows links;
 - a new copy of a login, until it is there: a glob is read as what it matches now;
 - a clone whose pin is missing: the shim (`project_shim.py`) lets Read and Grep pass inside such a clone, and knows a
   hard link there to a file that the globs list, not to one in a folder entry. Not a case today: no such link.
