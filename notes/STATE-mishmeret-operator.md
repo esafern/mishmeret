@@ -9,6 +9,7 @@ before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: approval, then the push skill's steps.
 Code landings pinned, Girsa told. Norm: a note on the push skill and Board #10 for the reviewer to relay.
+R65, a new review rule, mine to write after the audit's guard piece is checked (#2900; the log).
 OUR NEXT PIN MOVE: Board #10, the pin refusal (#212 A) and the audit's guard piece; asked first; then one click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked

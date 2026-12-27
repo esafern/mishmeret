@@ -135,6 +135,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pin refusal (#212 A) and before the secrets (#213 A), its first three as one guard piece (#2896, #2897); the rest on the
   builder's list. R2-1, the form of a READY TO LAND, to the verifier (#2898). MINE, run: each of the 340 pins' HEAD is
   its folder's name, no tracked file changed in any.
+- #2900, the verifier on R2-1: right, as a new review rule, R65 (its words and README's count are in the message, tried on
+  a copy, 31 tests). It keeps the rule from now on; the guard piece is its first blind trial. TO WRITE AFTER THAT PIECE'S
+  CHECK, one branch: R65 in mishmeret-review, README's 65 rules, guard-measure's step 1.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
