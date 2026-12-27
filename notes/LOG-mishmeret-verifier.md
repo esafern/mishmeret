@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V555.** 2026-12-27 - #2943, the builder: the build of the audit's smaller findings at 98663b62: READY TO LAND (#2944; the copy #2945).
+  The suite 873 passed, 26 rows RED, main's guard against the build on 280,653 recorded commands: none differs. 86 new rows for the round.
+  LOW, for the next guard piece: the bound on brace choices binds readers that did not need it, two contrived forms that main refuses; the
+  mend run (verifier-keep/lows/mend2.diff). Two NITs. Owed after the pins move: REFERENCE and README's Limits; no push before it.
+  audit-lows-build-2026-12-27.md.
 - **V554.** 2026-12-27 - #2939 and #2940, the builder: the plan of the audit's smaller findings, at 2801f51c: READY ONCE REVISED (#2941; the
   copy #2942). MEDIUM: a word with many brace lists runs the guard past its 12 s, three recorded commands of the first project; the measure
   asked only commands that name a listed place, so at the build the WHOLE record is asked. Five LOW. My table: 463 rows, 340 do harm, main
