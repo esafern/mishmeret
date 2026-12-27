@@ -37,8 +37,8 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0c. With the builder: the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
-2. NEXT TO COME: the uv build. The plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of
-   MEDIUM 2 (uv/), #2815's conditions 8-11, #2819's 12 (both.py), rule 45.
+2. The uv build: READY TO LAND at b77f272c (V535). Owed: the builder's word to girsa-operator, uv's two settings
+   together. Its LOW and NIT are on the Board alone (#2850), for the next guard piece.
 3. The drill's step 4 runs under `.claude/slots.py` (V518).
 
 ## Scratch

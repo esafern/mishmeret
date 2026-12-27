@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V535.** 2026-12-27 - #2849, the builder, rung after the finish below: the guard reads through `uv run` (M125, Board #19 A, #204 A), at
+  b77f272c: READY TO LAND (#2850, the copy #2851). RUN: main's guard beside the build's on my forms and on the plan's three effects; 6,000
+  recorded commands put behind `nohup` and behind `uv run`, 2,916 refused behind each; rule 45 on the 425 commands that hold `uv`
+  and one in 20 of the rest; uv 0.13.13 itself on a scratch repository; the suite, 849; 24 rows red. A LOW and a NIT, and my answer to
+  the builder's two questions, are on the Board alone (#2157). A piece whose new code can meet only some of the record: judge
+  all of those by both guards at once, with a sample of the rest, beside the builder's whole run. A row's copy has no `.git`:
+  tests/test_visitor.py is red in it with nothing taken out. uv-support-build-2026-12-27.md; verifier-keep/uv/.
+
 - **V534.** 2026-12-27 - the finish (/finish-and-exit). The session's checks: V527 to V533, each with its review; the inbox empty; no
   program of mine left. Landed since: the local list (d6ba4141, the code as checked). Open: our pin's move (Board #206, the
   operator's question), the uv build. Seen only from a later session: the builder's first fenced start (V496, V528). Not run
