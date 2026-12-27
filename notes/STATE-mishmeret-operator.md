@@ -7,13 +7,12 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8185ee87. The next: no further than the head all three projects run, 1a3fa371 the aim (#2949); then a word to
-the builder for README's Limits, approval, the push skill's steps.
-Code landings pinned, Girsa told. Norm: norm-one-move- and then norm-shim-2026-12-27.txt, for the reviewer to relay.
-#216 A: Girsa's word that its key has moved goes to the builder (#2970).
-OUR NEXT PIN MOVE, with the tmux line, asked, #218: operator-pin-tmux-secrets, READY TO LAND #2954; it lands on the answer
-AND with the reviewer back. On B: operator-tmux-socket (#2892). After it: the ref hook's line 9 read, the roles told what
-newly refuses (the log), one click on a file.
+PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, Norm with b4b663fa's shim; ours alone is left. After ours: a word to
+the builder for README's Limits; the push asked, then the push skill's steps; girsa-operator told, its main waits for it.
+#216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
+OUR PIN MOVE, with the tmux line, #218 ANSWERED A: operator-pin-tmux-secrets, READY TO LAND #2954; it lands when the
+reviewer says "back" or a time. After it: the ref hook's line 9 read, the roles told what newly refuses (the log), one
+click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).

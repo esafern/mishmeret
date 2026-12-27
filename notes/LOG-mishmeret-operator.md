@@ -185,6 +185,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #216 ANSWERED A (21:05): ~/.claude.json closed to Girsa's roles once its key has moved. Girsa asked for a word when it
   has; that word goes to the builder, which takes out one line and takes up the file's copies.
 - THE REVIEWER BACK ("status", 21:10); #218 open; the clipboard theirs again (21:24), so nothing put on it.
+- #218 ANSWERED A (22:26). The landing waits for their "back" or a time, since it stops every start till they type.
+- GIRSA'S PIN MOVED to 1a3fa371 (#2973, its 99b21244f), NORM'S TOO (its 9fa8581, the shim whole at 95c2a55): read by me in
+  both main clones, the config, the new hook's line 9 and the shim's _reads_pass. OURS ALONE IS LEFT. Girsa's main waits
+  for our push, since origin lacks its pin: TELL girsa-operator WHEN PUSHED. Its three reports to the builder, #2974.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
