@@ -6,8 +6,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). #199 A, the builder's fence with our pin's move: on main (3212eef8). #203 A, tmux's
-  limit: NOT YET (V529); its second round is tl/'s test_vnight.py and test_vstall.py, the new rows, the suite.
+- No escape row is due (V525). #203 A, tmux's limit: READY TO LAND at f3f985bc
+  (V531).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -38,8 +38,9 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
 2. The uv plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of MEDIUM 2 (uv/), #2815's
-   conditions 8-11, #2819's 12 (both.py), rule 45.
-3. The job slots are on main (V518), `.claude/slots.py` too; the drill's step 4 runs under it.
+   conditions 8-11, #2819's 12 (both.py), rule 45. The local foreign list, built first: the same (V532); at its build,
+   its three LOWs, the architect's conditions 1-4 (fl/), rule 45.
+3. The drill's step 4 runs under `.claude/slots.py` (V518).
 
 ## Scratch
 
@@ -53,7 +54,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
   suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
-  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/, tl/, uv/.
+  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/, tl/, uv/, fl/.
 - osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; deleted to 12-25.
 
 ## How to resume

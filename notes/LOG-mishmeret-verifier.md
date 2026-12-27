@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V532.** 2026-12-27 - #2828, the builder: the plan of a local list of closed repositories (Board #205 A), at 005d24c6: READY ONCE REVISED
+  (#2833, copies #2834, #2835). RUN: the prototype as a hook on clones of mine. LOW 1: an entry that closes nothing says nothing.
+  LOW 2: the line it prints is one that no landing prints. LOW 3: our own repository in the committed list lands, and then locks
+  everybody. The architect's #2831, read after: its place for the line is better than mine, so #2836 (copy #2837) says which form of
+  each. Revised at 39f0e10c (#2840), read at the build. foreign-local-plan-2026-12-27.md; verifier-keep/fl/.
+
+- **V531.** 2026-12-27 - #2825, the builder: tmux's limit, the second round, at f3f985bc: READY TO LAND. RUN: the night run against a real
+  server stopped at one call, eight cases, none into another's pane (realnight.py; the first round's code typed there); the
+  suite, 839; 49 rows red. My own slip: `git -C <the main clone> archive -o o.tar` wrote o.tar into the main clone; moved out within the
+  minute. An output path beside `git -C` is written out whole.
+
 - **V530.** 2026-12-27 - #2804, the builder: the uv plan written again, at 6496a10d: READY ONCE REVISED (#2816, the copy #2817). RUN: uv
   0.13.13 on scratch projects with a linked venv; each command of the guard's own tests judged again behind nohup and behind `uv run`
   (vrec.py: a loader hook, since each test loads the guard anew); 52 forms on main, the prototype and a mend; the recorded uv

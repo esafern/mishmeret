@@ -97,3 +97,26 @@ pass typed after it and failed, and the one after that started the role. It mend
 - NOT CHECKED: Linux; WezTerm; a pass under launchd; why #244's call hung.
 
 The probes are in my worktree's `.night/verifier-keep/tl/`.
+
+## The second round, at f3f985bc (#2825), 2026-12-27
+
+VERDICT: READY TO LAND. Head f3f985bc567a296f02cb573112a67359d05bcc8f, on main 5f05483a. Each finding above is mended, and
+each mend was run. Three more that the builder found in the night run are right.
+
+- THE NIGHT RUN AGAINST A REAL SERVER, which the builder had not run (realnight.py): a server of my own stopped AT one call and
+  let go 3.5 s later, the limit 2 s, the active pane another role's, a stand-in session that writes down each line it is given.
+  Eight cases. The list of panes or the screen cut: "tmux gave no answer", then closed at the next pass. The finish command or
+  the question cut, at its text or its Enter: not typed again, left open, the reviewer told. /clear or /exit cut: typed again,
+  and the role closes. Nothing went to the other role's pane. The same run on 15016415 typed the question into it.
+- MEDIUM 2 and LOW 1, by the first round's own probe (test_vstall.py): the cut pass takes nothing, the next one closes the
+  role or types its finish; `--next` tells the reviewer.
+- A /clear OR /exit TYPED AGAIN, left to my judgment: leave it. The cut text does arrive when the server goes on, so the role is
+  given "/clear/clear"; the /exit after it is a line of its own, and closes the role. Not run with a real Claude Code.
+- NOTE 1. A finish command cut at its Enter arrives all the same, so the role finishes while the reviewer is told "not typed".
+  No mend asked: it takes a stop in the half second between the text and its Enter.
+- NIT 1. A silent tmux gives one log line for each role at each pass of the night. NIT 2. A pane that is gone is said to be a
+  silence (close_in).
+- THE SUITE, three parts through the slots: 839 collected, 839 passed; main 811 names, 28 new, none gone.
+- THE ROWS: 35 of the piece and 14 re-pointed, each red by its own test; every selection passes unmutated.
+- The lane check passes with the reviewer's words the commits carry. The branch's two later commits are documents alone.
+- R64: A, B and C in the build, with their tests, REFERENCE and the drill's manifest. Net code lines against main: 92 in, 44 out.
