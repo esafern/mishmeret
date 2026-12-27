@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V537.** 2026-12-27 - #2859, the builder: the plan of the push skills (M126; #31, Board #126 A part 2), at 2c236228: READY ONCE
+  REVISED (#2860, the copy #2861). RUN: the prototype and main's lane check on our 81 pushed ranges, none unlike; ten shapes of a range on
+  scratch; one git command that reads all that a push publishes, on the same shapes and on the record's case. MEDIUM 1: Board #209
+  offers as a choice what #126 A settled. LOW 2 was in the builder's own measure: "the same status" on 81 ranges, and 57 of them are 1.
+  A measure of old against new says nothing of what both say: read the answer too. Its form for a scan, in place of a script: `git log
+  -p --remerge-diff --format=fuller <range>`, searched for a file of names. push-skills-plan-2026-12-27.md; verifier-keep/ps/.
+
 - **V536.** 2026-12-27 - #2856, the operator: our own pin's move to f645bd89, with one of `guard.foreign`'s names gone to the local file
   (Board #207 A), at 1e99fd31: READY TO LAND (#2857), no finding. RUN: the rehearsal, 52 commands for each of six kinds of
   session, three judged otherwise, each as meant; the closed repositories from a worktree with no file beside its config, and with the file
