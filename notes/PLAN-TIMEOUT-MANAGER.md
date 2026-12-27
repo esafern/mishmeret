@@ -122,7 +122,12 @@ ANSWERED A on the page, Board #203, 2026-12-26: A, B and C built, `builder-tmux-
   not say it is ready; no /exit after a /clear that was cut; a finish command or question that was cut is not typed
   over, but left for the reviewer.
 - LEFT: a /clear or /exit that was cut is typed again at the night run's next pass. If the first came through after all,
-  with no Enter, the role gets "/clear/clear" as words. The role had said it is ready, so what is lost is its close.
+  with no Enter, the role gets "/clear/clear" as words. The /exit after it is a line of its own, so the role still
+  closes: the verifier ran the night run on a real tmux server stopped at one call, each call in turn (#2842), with a
+  stand-in for the session. Not run with a real Claude Code, where the words may begin a turn before the /exit.
+- LEFT (#2842's NOTE 1): a finish command cut at its Enter still arrives when the server goes on. The role then
+  finishes, though the reviewer was told "not typed - left open for you". It takes a stop in the half second between the
+  text and its Enter.
 - LEFT, a silence that does no harm: the morning's script says "its pane was not found", or "did not finish; look at its
   pane"; a start by name says "its pane is not at its shell". Nothing is typed.
 - The verifier ran C under a real pi session: the job's end was put on the Board, rung, and sent to its model.
