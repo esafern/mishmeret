@@ -24,8 +24,11 @@ AT EACH LANDING of code on main:
   <sha>`, `<sha>` the full 40 characters (`git rev-parse`; the shim looks up `.pins/<full sha>`, O11) (girsa-architect's
   D5: a project's bump then finds its pin made). Nothing is ever written into a pin. A notes-only head is not pinned.
 - Each project that pins Mishmeret is told what the landing brings; it moves its own pin, by its own operator.
-- THE PUSH's lane check is `.claude/lane_check.py mishmeret-operator`; the text of the messages itself fails it (O10).
-  The secret names are the first project's secret folder's, by `ls -A` into the scratchpad.
+- THE PUSH (the push-and-pin skill), what is ours in it. Step 3's file of names, in your scratchpad: the home folder,
+  the login, the roster's names (`.claude/roster.local.json`) and the file names of the first project's secret folder,
+  by `ls -A`. Beside its command: a copy of `.night/operator-keep/pushscan.py`, run in the scratchpad, for the shapes of
+  real keys; and `.claude/lane_check.py mishmeret-operator --range origin/main..<sha>`, whose lines are read, not its
+  exit: a test that landed on the reviewer's words fails it again (#2861).
 - MISHMERET'S OWN PIN: `.claude/mishmeret.json`'s `mishmeret_commit`; `role_guard.py --tools` on that worktree's config.
   The push-and-pin skill's step 8 (setup_project.py) reads `.mishmeret/config.json` and cannot run on ours: the new
   pin's `start_reading_report.py --check --pin-core`, with MISHMERET_CONFIG set to the worktree's config, stands for it.
