@@ -76,6 +76,13 @@ other rule holds in any project.
   every shape of input the function separates, each branch read to its return; every sibling in its family read and
   probed; forms written as variables; on main as well as the branch; the whole tree, tests included, never through a
   truncating pipe. A finding that a path misses a step lists every caller that reaches the same writer.
+- (R65) A review of a change to what a rule refuses or lets through (a guard, a fence, a check before a landing or a
+  release) holds a table, begun at the plan's review: a row for each form of the class - refused, let through, or not
+  run and why. The rows come from a source outside the change, named over the table: the manual of the program that
+  reads the form (`man bash`, `git help <verb>`), the tool's input fields, each word a record can hold and each moment
+  it can change - never from the plan's cases or from memory alone. They are written before the build's code is read; a
+  round's own new forms get rows too. A row wrongly let through is a finding, or a limit the project already names. The
+  verdict gives the counts and the source, and never says that a gap is closed.
 
 ## Copies, probes and runs
 

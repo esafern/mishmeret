@@ -16,7 +16,8 @@ thought of; the record shows what sessions actually type.
 1. THE HOLE, BEFORE ANY CHANGE: write each form as a case, `[role, cwd, command]`, in a JSON list. Run them on main's
    guard: `python3 probe.py <a copy of main> CASES`. `probe.py` judges on placeholder paths: the main tree
    `/work/book`, a worktree `/work/book-builder`, the guarded repository both. Each form named in the plan is let
-   through or refused as written, and each sibling form is swept (SWEEP THE SIBLINGS).
+   through or refused as written, and each sibling form is swept (SWEEP THE SIBLINGS), the forms taken from the manual
+   of the program that reads them (the review skill's R65).
 2. THE CASE ON THE RECORD: `python3 -I extract.py <scratch>/cmds-<project>.jsonl <transcript folder>...`, one file per
    project (its config decides). The folders are Claude Code's `~/.claude/projects/<the project's folder>` and pi's
    `~/.pi/agent/sessions/<folder>`, and for each role with a home of its own (the fence) one more, or its commands are

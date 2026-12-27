@@ -212,7 +212,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 - **`LESSONS.md`**: 55 named rules for how a session checks, tests and reports, each learned on a real project and
   cited by name.
-- **Six shipped skills**: status report, landing, sessions, push-and-pin, the verifier's review procedure (64
+- **Six shipped skills**: status report, landing, sessions, push-and-pin, the verifier's review procedure (65
   numbered rules), and mutations, whose script takes one rule out at a time and names the test that fails; linked
   into each project from the pinned commit.
 - **Guard measurement** (`.claude/skills/guard-measure`): the procedure for changing the guard. The hole is probed
