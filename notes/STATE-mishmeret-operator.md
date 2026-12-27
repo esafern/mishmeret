@@ -7,18 +7,15 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 2c986c64.
-Code landings pinned, Girsa told. NORM'S NOTE on pi's long jobs (#2796): the reviewer relays it; whether it went, not
-known; #203's mend is in a newer one: .night/operator-keep/norm-long-jobs-2026-12-27.txt.
+PUSHED through a6a1a187. The next: approval, then the skill's scan of EACH commit, not the net diff; if the permission
+check stops it, the reviewer types it, the line with its `cd`.
+Code landings pinned, Girsa told. Norm told on the long jobs; a second note (#2858) for the reviewer to relay.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
-#199 A: LANDED, our pin moved with it, the slots too. LEFT: the builder's first start in its fence, the reviewer at its
-pane (`bash agents.sh mishmeret-builder`; the trust question is silent): asked, #208; on its A I send the builder "end
-now" (#2853). Then see it work: a corner by the door, a commit, a landing. Then me in the fence, the verifier last,
-each asked (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
+#199 A: the builder WORKS IN ITS FENCE since 12-27: corner, slots, branch, commit; LEFT: a landing from inside, its
+answer to #2855. Then me in the fence, the verifier last, each asked (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
 #201 A: our own tmux server AFTER that (its order: O30, #2779).
-#200 A: the push APPROVED at a6a1a187, scanned clean, stopped by the session's permission check: read origin; if it is
-not there, the reviewer's `!` line or their leave. What came later waits for the next push.
-THE NEXT PIN MOVE of ours, to f645bd89: asked, #207; its steps: the log, O31, #206.
+OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
+THE CORE'S PUSH TEXT, mine: a pointer at the skill, right after builder-push-skills lands (#126 A; the log, #2866).
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -34,8 +31,6 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked: #130 A, #131 A.
-- #100 A, #205 A: the local file adding to guard.foreign LANDED; our private names, #2826's too, go there after our
-  pin move, never before. Girsa told by the builder, Norm in its note.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - A prune of pins keeps every one that a config names (#282). The first project's pin moves are
   girsa-operator's.
@@ -53,7 +48,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: the push skills (#31), #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

@@ -68,6 +68,26 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #206 WITHDRAWN, ASKED AGAIN as #207 for f645bd89: one move for #202, #203, the list and uv; the order above stands.
 - THE BUILDER IS READY TO END: ASKED, #208, when the reviewer can be at its pane. It holds its closing sentence till I
   write "end now" (#2853). ON #208's A: send that; the reviewer starts it by name once its pane is a shell.
+- #2854: the reviewer told the builder to go ahead, in its pane, 07:48; it ended, and the watch itself started it in its
+  fence at 07:51, at the trust question. #208 withdrawn; its first steps asked of it (#2855). The reviewer answered the
+  trust question ("done both", 08:24). SEEN FROM OUTSIDE: its corner set by the hand's door, 08:22 (.night/hand.out).
+  By its word (#2858): slots.py who, a builder-* branch, a notes commit. A landing from inside: not yet.
+- THE PUSH DONE, 2c986c64..a6a1a187, 155 commits: the reviewer typed it in a shell, this session's permission check
+  having stopped mine twice; read back by ls-remote, 08:24. Their first try failed, the error not seen; my line for it
+  had no `cd`. AFTER IT, each of the 155 commits scanned alone, since a range's net diff hides a line added and then
+  taken out: 154 pass, one flags the test-skip line of #198 A; the home folder in no added line.
+- #207 ANSWERED A (07:56): OUR OWN PIN MOVED 7356f78e -> f645bd89, LANDED e7b2e2c3..9aa558d0, 849 passed three times,
+  READY TO LAND #2857 (asked #2856); pinned 9aa558d0's full sha. guard.foreign's second name went from the config to
+  .claude/mishmeret.local.json, which was written BEFORE the landing: the old pin ignores it, so no moment is open. The
+  first name's repository was there already. READ BACK: the hand gave way 08:34:11, two doors, --ask rc 0; the git hooks
+  as they were; the Board served 08:34:14, page 200; the guard asked 57 times, none wrong, and it refused a real fetch of
+  mine there; facts "1 in the config, 2 in the local file". IF THE FILE IS LOST nothing says so but facts. The roles told
+  (#2862 to #2864). Norm's operator moved its own pin to f645bd89 today.
+- #2858, a finding for Norm, on the Board alone: a note for it in .night/operator-keep/, the reviewer relays it.
+- #2861, #2866: THE CORE'S PUSH TEXT IS MINE, a pointer at the push skill, right after the builder's landing of
+  builder-push-skills (#126 A; design/push-word-2026-12-20.md, condition 4). It keeps the one thing the skill lacks: a
+  commit that only records the push goes with the next. My brief takes our particulars: the names file (home folder,
+  login, roster, secret file names) and pushscan.py. Taken, #2867, with two remarks on the skill. #209 withdrawn.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
