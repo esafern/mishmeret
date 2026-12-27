@@ -3754,7 +3754,6 @@ def _as_run(body, m, command):
     return _called("", [body], runs=command) if body and m.group(4) else body
 
 
-@_twice
 def _tmux_calls(text):
     """The words of each of tmux's own commands in `text`: a word that ends in `;` (escaped or quoted) ends one."""
     calls = [[]]
@@ -3767,6 +3766,7 @@ def _tmux_calls(text):
     return [c for c in calls if c]
 
 
+@_twice
 def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False):
     """None to let `command` run, or the reason to refuse it: it would stop the live tmux server or the roles' session,
     or close WezTerm's live panes (the comment above). `own_env`, `own_wez`: the command runs in an environment already
