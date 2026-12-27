@@ -6,18 +6,18 @@
  ],
  [
   "p2 no prompt that names a brief which is not there",
-  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
-  "        if True:"
+  "        if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):",
+  "        if rel in made:"
  ],
  [
   "p3 the project's own brief counts",
-  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
-  "        if brief in made:"
+  "        if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):",
+  "        if rel in made and brief in made:"
  ],
  [
   "p4 a template written in this run counts",
-  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
-  "        if os.path.exists(os.path.join(root, brief)):"
+  "        if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):",
+  "        if rel in made and os.path.exists(os.path.join(root, brief)):"
  ],
  [
   "p5 a role that sits idle is said",
@@ -26,7 +26,22 @@
  ],
  [
   "p6 a kept agent file is read as it stands",
-  "(pi_start.read(os.path.join(root, rel)) or made[rel])",
-  "(made[rel])"
+  "{rel: pi_start.read(os.path.join(root, rel)) or made.get(rel) for",
+  "{rel: made.get(rel) for"
+ ],
+ [
+  "p7 the kept config's other roles are read",
+  ", *(r[\"name\"] for r in cfg[\"roles\"])]):",
+  "]):"
+ ],
+ [
+  "p8 a role given twice gets one line",
+  "    for role in dict.fromkeys([a.operator,",
+  "    for role in list([a.operator,"
+ ],
+ [
+  "p9 a brief's path with no glob",
+  "brief_path(briefs, role) if \"*\" in briefs else briefs",
+  "brief_path(briefs, role)"
  ]
 ]

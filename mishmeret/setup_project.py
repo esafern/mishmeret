@@ -110,7 +110,7 @@ is not this role's, and says why.
 """
 # what each start sends first: agents.sh types no prompt (#1203, notes/PLAN-SETUP-PROMPT.md)
 PROMPT = 'initialPrompt: "Read `{brief}` in full and follow it: it is the brief for this role."'
-SHIM =".claude/mishmeret_shim.py"
+SHIM = ".claude/mishmeret_shim.py"
 # THE SHARED BRIEF CORE'S PARTS (notes/PLAN-BRIEF-CORE.md items 1, 2, 4; mishmeret-architect's conditions 2, 3, 7):
 # the linked core git-ignored; where the config has start_reads, board_hook.py's shim - it reports, it refuses nothing -
 # its `--core` entry at a compaction and, with no plain board_hook entry there, its `--brief`; and each role's brief
@@ -436,11 +436,12 @@ def main(argv):
         made.update(root_scripts(root, a.project, cfg, made, has))
     made.update(brief_parts(root, a.project, cfg, made, has))
     # THE OPENING PROMPT, only where the brief it names is there or written now
-    prompts = {}
-    for role in [a.operator] + [r for r, _, _ in roles]:
-        rel, brief = f".claude/agents/{role}.md", brief_path(cfg.get("start_reads", START_READS)["briefs"], role)
+    prompts, briefs = {}, cfg.get("start_reads", START_READS)["briefs"]
+    # the kept config's roles too: a pin move's check names the operator alone (mishmeret-verifier's LOW 1, #2957)
+    for role in dict.fromkeys([a.operator, *(r for r, _, _ in roles), *(r["name"] for r in cfg["roles"])]):
+        rel, brief = f".claude/agents/{role}.md", brief_path(briefs, role) if "*" in briefs else briefs
         prompts[rel] = PROMPT.format(brief=brief)
-        if brief in made or os.path.exists(os.path.join(root, brief)):
+        if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):
             made[rel] = made[rel].replace("\n---\n", f"\n{prompts[rel]}\n---\n", 1)
     for rel, text in made.items():
         if rel == ".mishmeret/config.json":
@@ -464,8 +465,8 @@ def main(argv):
                 fh.write(text)
             if rel.endswith((".py", ".sh")):
                 os.chmod(path, 0o755)
-    idle = [rel for rel in prompts
-            if not pi_start.front(pi_start.read(os.path.join(root, rel)) or made[rel]).get("initialPrompt")]
+    texts = {rel: pi_start.read(os.path.join(root, rel)) or made.get(rel) for rel in prompts}
+    idle = [rel for rel, text in texts.items() if text and not pi_start.front(text).get("initialPrompt")]
     if idle:        # a kept agent file too: a first run writes no brief, and a later one never replaces the file
         print("\nno initialPrompt in these agent files, so each role sits idle at its start until someone types; once "
               "its brief is there, add the line to its frontmatter:"

@@ -1,6 +1,7 @@
 # Plan: a role of a project made by the setup is sent to its brief at its start
 
-mishmeret-builder, 2026-12-27. One small piece, #1203, its turn set by the operator (#2951).
+mishmeret-builder, 2026-12-27. One small piece, #1203, its turn set by the operator (#2951). The verifier: READY TO LAND
+(#2957), its two LOWs and two of its three NITs taken before the landing.
 
 ## The case
 
@@ -22,7 +23,8 @@ that is not there. A later run writes the template but keeps the agent file, as 
    `initialPrompt`, in the words that Mishmeret's own four use. The brief's path is `start_reads.briefs` for that role.
    A pi role's printed start line then ends with it, through `pi_start.line` as it stands.
 2. Each agent file with no `initialPrompt`, written now or kept, is named at the run's end with the line to add, in a dry
-   run too. The setup changes no kept file.
+   run too: the roles given, and every role of the config that the project keeps, since the check of a pin move gives the
+   operator alone. The setup changes no kept file.
 
 ## Not built, and why
 
@@ -38,10 +40,11 @@ The printed lines: one paragraph and a line for each such role, at each run unti
 ## Files
 
 - `mishmeret/setup_project.py`, `tests/test_setup_project.py`, `docs/REFERENCE.md` (the setup's section).
-- `notes/setup-prompt/mutations.json`, 6 rows, each RED where its rule is checked; its row in the drill's manifest
+- `notes/setup-prompt/mutations.json`, 9 rows, each RED where its rule is checked; its row in the drill's manifest
   (Board #80 A).
 
 ## Its limits
 
 - A brief on disk but not committed is taken as there; a role's worktree made from the commit would lack it.
+- An empty prompt, `initialPrompt: ""`, counts as one: a project that wants none can say so, and is not told again.
 - Not run: a live session of a project so made. That Claude Code sends `initialPrompt` is seen in Mishmeret's own roles.

@@ -551,6 +551,23 @@ def test_a_role_is_sent_to_its_brief_at_its_start_or_the_setup_says_that_it_sits
     agent(root, "ex-operator").write_text(kept.replace("\n---\n", f"\n{line('notes/BRIEF-ex-operator.md')}\n---\n", 1))
     out = setup(tmp_path, *args, "--write").stdout
     assert said not in out and "KEPT       .claude/agents" not in out, out
+    # a pin move's check names the operator alone: the other roles of the kept config are read too (#2957)
+    head = agent(root, "ex-builder").read_text()
+    agent(root, "ex-builder").write_text(head.replace(line("notes/BRIEF-ex-builder.md") + "\n", ""))
+    out = setup(tmp_path, *args[:5]).stdout
+    assert f"\n  .claude/agents/ex-builder.md: {line('notes/BRIEF-ex-builder.md')}\n" in out, out
+    assert ".claude/agents/ex-pi.md: " not in out and ".claude/agents/ex-operator.md: " not in out, out
+    # the operator given as a role too: one line in its file; and one brief for every role, a path with no `*`
+    twice = clone(tmp_path / "twice")
+    (twice / "notes").mkdir()
+    (twice / "notes" / "BRIEF-ex-operator.md").write_text("START READS: .gitignore\n")
+    again = [twice, *args[1:5], "--role", f"ex-operator={tmp_path / 'o'}"]
+    assert setup(tmp_path, *again, "--write").returncode == 0
+    assert agent(twice, "ex-operator").read_text().count("initialPrompt") == 1
+    config = twice / ".mishmeret" / "config.json"
+    config.write_text(config.read_text().replace("notes/BRIEF-*.md", "notes/BRIEF.md"))
+    agent(twice, "ex-operator").unlink()
+    assert line("notes/BRIEF.md") in setup(tmp_path, *again).stdout
     # the template written in this run is a brief too, at the project's own glob
     full = clone(tmp_path / "full")
     cfg = project_config(full, mishmeret_commit=checkout(tmp_path)[1])
