@@ -153,6 +153,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   with the verifier (#2922). My miss, on the Board: `git grep` the file's name in tests/ before naming a commit's tests.
 - OUR PIN AND THE TMUX LINE IN ONE COMMIT, branch operator-pin-and-tmux, in place of operator-tmux-socket: d7fcefe2's own
   checks rc 0 on it, 94 tests; with the verifier. ASKED, #217. It lands only on that answer AND with the reviewer back.
+- #2927, a copy: THE SECRETS' PLAN (#213 A) READY ONCE REVISED; its forms on the Board alone. MINE AT ITS PIN MOVE: our
+  config's globs for a secret folder become one entry in the pin's own commit, never before; a pin taken back takes the
+  entry back.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
