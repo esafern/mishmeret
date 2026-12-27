@@ -3,6 +3,10 @@
   "g6-wrapper-opaque": {
    "retired": "the rule left the code: 45909bb"
   },
+  "g17-no-own-check-py": {
+   "old": "    shim = next(filter(os.path.isfile, shims), own)",
+   "new": "    shim = next(filter(os.path.isfile, shims), shims[-1])"
+  },
   "g18-python-flags-kept": {
    "old": "rest = [w for w in words[1:] if w not in (\"-I\", \"-u\", \"-B\", \"-q\", '\"', \"'\")]",
    "new": "rest = list(words[1:])"

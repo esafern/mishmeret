@@ -380,7 +380,8 @@ collects or deselects, on the same words; a collection that fails decides nothin
 list of Mishmeret's scripts that run `-- COMMAND`: `check.py -- git push origin main` is refused as the push is), and
 its LOG as a file the command writes (notes/PLAN-CHECK-WRAPPER-HOLE.md). Its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's
-line - naming the project's shim where it has one, else the `check.py` beside the guard itself. Where that line would
+line - naming the project's shim where it has one (`.mishmeret/check.py`, else `.claude/check.py`), else the `check.py`
+beside the guard itself. Where that line would
 not parse (`bash -n`: the check inside a `for`, an `if` or a `( )`), the refusal names the check alone as the wrapper's
 line, to be put where the check stands (a known limit: a retry loop's `while`, `until` or `{` before the check parses
 as a word after `--`, so the line taught runs a program of that name and fails, exit 127 - 9 of the first project's

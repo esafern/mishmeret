@@ -66,7 +66,7 @@ import config
 import fence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# THE PROJECT'S OWN (its .claude/mishmeret.json, `land`): the operator, the role whose code landing names its plan, the
+# THE PROJECT'S OWN (its .mishmeret/config.json, `land`): the operator, the role whose code landing names its plan, the
 # verifier a code round goes back to, the lane check run at each commit and landing (the project's path to it), the
 # live rulings file the frozen gate's copy is checked for, and what a running review server loads (`server_loads`: its entry,
 # the folders whose modules it may import - the first first - and the page's folder)

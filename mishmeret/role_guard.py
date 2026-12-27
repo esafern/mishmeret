@@ -64,7 +64,7 @@ import warnings
 
 import config
 
-# THE PROJECT'S OWN (its .claude/mishmeret.json, read by config.py): the operator, the roles' tmux session, the role
+# THE PROJECT'S OWN (its .mishmeret/config.json, read by config.py): the operator, the roles' tmux session, the role
 # whose code landing names a plan, and the `guard` table - the corpus roots' list and its fallback, the other trees
 # whose main tree is the operator's, the remotes never pushed to, the checks whose status decides a commit
 _CFG = config.load()
@@ -4269,14 +4269,12 @@ def _status_piped(command, pipes, raws, starts):
 # condition 1). What comes before the check is kept (mishmeret-verifier's MEDIUM 1: a `cd` dropped ran the check in
 # another folder, which passed; a variable dropped left `$P` empty). The shell expands the line's variables and
 # substitutions before the wrapper runs; it runs no shell itself, so a check with a redirect, a pipe or a list of its
-# own goes through `bash -c`. The wrapper named is the project's shim where it has one, else the check.py beside this
-# guard - in every pin that runs it, needing no config (mishmeret-verifier's LOW 1). The piped-check refusal teaches a
-# rule tied to how a result is used, not to what kind of command it is (the reviewer, message #46, 2026-12-06: a
-# session judged `<a script> --help 2>&1 | head -20` not a check, and was refused; Board #25: a result acted on goes
-# through a file, a read whose status is not acted on may pipe); the guard still refuses checks alone.
-CHECK_SHIM = os.path.join(".claude", "check.py")
-
-
+# own goes through `bash -c`. The wrapper named is the project's shim where it has one - in .mishmeret/, else .claude/,
+# the config's own order (#1204) - else the check.py beside this guard, in every pin that runs it, needing no config
+# (mishmeret-verifier's LOW 1). The piped-check refusal teaches a rule tied to how a result is used, not to what kind of
+# command it is (the reviewer, message #46, 2026-12-06: a session judged `<a script> --help 2>&1 | head -20` not a
+# check, and was refused; Board #25: a result acted on goes through a file, a read whose status is not acted on may
+# pipe); the guard still refuses checks alone.
 def wrapped(check, before=""):
     """The command `before` (as written), then the check `check` (a statement as written) as the wrapper's line."""
     text = re.sub(r"\s*2>&1\s*$", "", check.strip())
@@ -4287,8 +4285,9 @@ def wrapped(check, before=""):
     elif re.match(r"[A-Za-z_]\w*=", text):
         text = "env " + text
     before = before.rstrip() + " " if before.strip() else ""
-    shim = os.path.join(HOOK_REPO, CHECK_SHIM)
-    shim = shim if os.path.isfile(shim) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "check.py")
+    shims = [os.path.join(HOOK_REPO, home, "check.py") for home in (".mishmeret", ".claude")]
+    own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check.py")
+    shim = next(filter(os.path.isfile, shims), own)
     return f"{before}python3 {_home_as_tilde(shim)} -n 5 -- {text}"
 
 

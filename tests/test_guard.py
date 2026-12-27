@@ -4708,6 +4708,18 @@ def test_the_piped_and_check_status_refusals_print_the_wrapper_filled_in():
             assert rg._parses(line) and piped(line) is None, line
         why = status("for x in a; do pytest -q $x; done; git commit -m x")
         assert f"`python3 {shim} -n 5 -- pytest -q $x`, put where the check stands" in why, why
+        # a project whose shims are in .mishmeret/ is taught that one, before .claude/'s (#1204), and the line runs
+        home = os.path.join(rg.HOOK_REPO, ".mishmeret")
+        os.makedirs(home, exist_ok=True)
+        try:
+            with open(os.path.join(home, "check.py"), "w", encoding="utf-8") as fh:
+                fh.write("# the project's shim\n")
+            taught = f"python3 {rg._home_as_tilde(os.path.join(home, 'check.py'))} -n 5 -- pytest -q"
+            why = piped("pytest -q | tail -1")
+            assert f"run it as `{taught}` - " in why, why
+            assert piped(taught) is None and status(taught) is None, taught
+        finally:
+            os.unlink(os.path.join(home, "check.py"))
     finally:
         os.unlink(os.path.join(rg.HOOK_REPO, ".claude", "check.py"))
 
