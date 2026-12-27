@@ -33,7 +33,7 @@ So the shape is common, one recorded use of it broke a rule, and the mend refuse
 
 ## Files
 
-- `mishmeret/role_guard.py`, `mishmeret/pi_guard.ts`.
+- `mishmeret/role_guard.py`, `mishmeret/ref_hook.py`, `mishmeret/pi_guard.ts`.
 - `tests/test_trees_and_names.py`, new; rows in `tests/test_ref_hook.py`, `tests/test_pi_role.py`, `tests/test_uv_run.py`.
 - `notes/trees-and-names/mutations.json`, and its row in the drill's manifest.
 - README's Limits and docs/REFERENCE.md: after the pins have moved, with the forms.
@@ -63,6 +63,7 @@ So the shape is common, one recorded use of it broke a rule, and the mend refuse
 - 36 rows, each RED where its rule is checked. One older row re-pointed in the drill's overrides (test-audit's m3).
 - Rule 45, before the round: 51,329 recorded commands (the 35,122 that the new code can read otherwise and one in 20 of
   the rest): 1 newly refused (The case), 0 let through, 0 faults. It could not show the round's MEDIUM: the record holds
-  no command of that form but in a hook's text. After the round: 17,538 commands, those that the round can read otherwise;
-  the result goes to the verifier on the Board.
+  no command of that form but in a hook's text. After the round: 17,538 commands, those that the round can read otherwise:
+  none decided otherwise, 0 faults. The verifier ran both sets again as one, 55,161 commands: the same 1, 0 and 0 (#2910).
+- The whole suite at the round's head, by the verifier outside a fence: 859 passed.
 - Not measured: Linux, Windows. The tests stand in for the volume, so they do not depend on it.
