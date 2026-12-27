@@ -108,7 +108,9 @@ description: {project}'s {role} - it works in {place}, started there with `{star
 You are {project}'s {role}. You work in {place}, started there with `{start}`. Mishmeret's role guard refuses what
 is not this role's, and says why.
 """
-SHIM = ".claude/mishmeret_shim.py"
+# what each start sends first: agents.sh types no prompt (#1203, notes/PLAN-SETUP-PROMPT.md)
+PROMPT = 'initialPrompt: "Read `{brief}` in full and follow it: it is the brief for this role."'
+SHIM =".claude/mishmeret_shim.py"
 # THE SHARED BRIEF CORE'S PARTS (notes/PLAN-BRIEF-CORE.md items 1, 2, 4; mishmeret-architect's conditions 2, 3, 7):
 # the linked core git-ignored; where the config has start_reads, board_hook.py's shim - it reports, it refuses nothing -
 # its `--core` entry at a compaction and, with no plain board_hook entry there, its `--brief`; and each role's brief
@@ -433,6 +435,13 @@ def main(argv):
     if a.sessions:
         made.update(root_scripts(root, a.project, cfg, made, has))
     made.update(brief_parts(root, a.project, cfg, made, has))
+    # THE OPENING PROMPT, only where the brief it names is there or written now
+    prompts = {}
+    for role in [a.operator] + [r for r, _, _ in roles]:
+        rel, brief = f".claude/agents/{role}.md", brief_path(cfg.get("start_reads", START_READS)["briefs"], role)
+        prompts[rel] = PROMPT.format(brief=brief)
+        if brief in made or os.path.exists(os.path.join(root, brief)):
+            made[rel] = made[rel].replace("\n---\n", f"\n{prompts[rel]}\n---\n", 1)
     for rel, text in made.items():
         if rel == ".mishmeret/config.json":
             why = refused(text)
@@ -455,6 +464,12 @@ def main(argv):
                 fh.write(text)
             if rel.endswith((".py", ".sh")):
                 os.chmod(path, 0o755)
+    idle = [rel for rel in prompts
+            if not pi_start.front(pi_start.read(os.path.join(root, rel)) or made[rel]).get("initialPrompt")]
+    if idle:        # a kept agent file too: a first run writes no brief, and a later one never replaces the file
+        print("\nno initialPrompt in these agent files, so each role sits idle at its start until someone types; once "
+              "its brief is there, add the line to its frontmatter:"
+              + "".join(f"\n  {rel}: {prompts[rel]}" for rel in idle))
     # THE BRIEFS AGAINST THE CORE AT EACH PIN MOVE (notes/PLAN-BRIEF-CORE.md item 5; mishmeret-verifier's LOW 3): this
     # tree's report on the project's briefs, its faults said - never a stop
     if "start_reads" in cfg and os.path.exists(kept) and "transcripts" not in cfg:

@@ -1,0 +1,32 @@
+[
+ [
+  "p1 the agent file carries the prompt where the brief is there",
+  "            made[rel] = made[rel].replace(\"\\n---\\n\", f\"\\n{prompts[rel]}\\n---\\n\", 1)",
+  "            pass"
+ ],
+ [
+  "p2 no prompt that names a brief which is not there",
+  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
+  "        if True:"
+ ],
+ [
+  "p3 the project's own brief counts",
+  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
+  "        if brief in made:"
+ ],
+ [
+  "p4 a template written in this run counts",
+  "        if brief in made or os.path.exists(os.path.join(root, brief)):",
+  "        if os.path.exists(os.path.join(root, brief)):"
+ ],
+ [
+  "p5 a role that sits idle is said",
+  "    if idle:        # a kept agent file too",
+  "    if False:        # a kept agent file too"
+ ],
+ [
+  "p6 a kept agent file is read as it stands",
+  "(pi_start.read(os.path.join(root, rel)) or made[rel])",
+  "(made[rel])"
+ ]
+]

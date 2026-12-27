@@ -517,6 +517,50 @@ def test_a_project_as_the_setup_leaves_it_starts_its_roles_with_no_board(tmp_pat
         assert run.returncode == 0 and started == roles, (how, run, panes)
 
 
+def test_a_role_is_sent_to_its_brief_at_its_start_or_the_setup_says_that_it_sits_idle(tmp_path):
+    """#1203 (notes/PLAN-SETUP-PROMPT.md): agents.sh types no prompt, so an agent file with no initialPrompt starts a
+    role that waits. No brief yet: no prompt to a file that is not there, and the line to add is printed, a dry run's
+    too. The project's brief there, or its template written now: the file carries the prompt, a pi role's start line
+    with it. A kept file is never changed: its line is printed until it has one."""
+    from conftest import project_config
+    line = lambda brief: f'initialPrompt: "Read `{brief}` in full and follow it: it is the brief for this role."'
+    said = "each role sits idle at its start"
+    root = clone(tmp_path)
+    args = [root, "--project", "P", "--operator", "ex-operator", "--role", f"ex-builder={tmp_path / 'b'}", "--role",
+            f"ex-pi={tmp_path / 'p'}:pi"]
+    agent = lambda where, role: where / ".claude" / "agents" / f"{role}.md"
+    (root / "notes").mkdir()
+    for role in ("ex-builder", "ex-pi"):
+        (root / "notes" / f"BRIEF-{role}.md").write_text("START READS: .gitignore\n")
+    for more in ((), ("--write",)):
+        out = setup(tmp_path, *args, *more).stdout
+        assert out.count("  .claude/agents/") - out.count("     .claude/agents/") == 1 and said in out, out
+        assert f"\n  .claude/agents/ex-operator.md: {line('notes/BRIEF-ex-operator.md')}\n" in out, out
+    assert "initialPrompt" not in agent(root, "ex-operator").read_text()
+    for role in ("ex-builder", "ex-pi"):
+        head = agent(root, role).read_text().split("\n---\n")[0]
+        assert head.endswith("\n" + line(f"notes/BRIEF-{role}.md")), head
+    pi = [x for x in out.splitlines() if " pi --no-extensions" in x]
+    assert len(pi) == 1 and pi[0].endswith("'Read `notes/BRIEF-ex-pi.md` in full and follow it: it is the brief for "
+                                           "this role.'"), pi
+    # the operator's brief comes later: its agent file is kept, and the line is still said; added, it is not
+    (root / "notes" / "BRIEF-ex-operator.md").write_text("START READS: .gitignore\n")
+    kept = agent(root, "ex-operator").read_text()
+    out = setup(tmp_path, *args, "--write").stdout
+    assert said in out and agent(root, "ex-operator").read_text() == kept, out
+    agent(root, "ex-operator").write_text(kept.replace("\n---\n", f"\n{line('notes/BRIEF-ex-operator.md')}\n---\n", 1))
+    out = setup(tmp_path, *args, "--write").stdout
+    assert said not in out and "KEPT       .claude/agents" not in out, out
+    # the template written in this run is a brief too, at the project's own glob
+    full = clone(tmp_path / "full")
+    cfg = project_config(full, mishmeret_commit=checkout(tmp_path)[1])
+    cfg["transcripts"] = {"claude": cfg.pop("claude_projects")}
+    (full / ".mishmeret").mkdir()
+    (full / ".mishmeret" / "config.json").write_text(json.dumps(cfg))
+    out = setup(tmp_path, full, "--project", "P", "--operator", "ex-operator", "--write").stdout
+    assert line(".claude/roles/ex-operator.md") in agent(full, "ex-operator").read_text() and said not in out, out
+
+
 def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_said(tmp_path):
     """notes/PLAN-GUARD-TIMEOUT.md, design 1b (mishmeret-architect's condition 3): the hook entry written gives the
     guard role_guard.DEADLINE + 3 s - past the entry's limit Claude Code runs the call unjudged; a project's own entry

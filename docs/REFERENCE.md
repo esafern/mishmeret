@@ -208,8 +208,10 @@ worktree, the ref hook's install (after the pin and the commit: the hook fails c
 `pi_start.py` (the one agents.sh runs), runs pi with the pin's `pi_guard.ts`. Its costs: each project keeps its own
 copy of the shim's helper, which a later run does not replace; a pi role is guarded only when started by its line - a
 bare `pi` runs no hook; settings.json is written back in json's own form (its spacing, and any non-ASCII as `\uXXXX`);
-a relative path is taken from the folder the command runs in; the agent file names no tools, model or brief. With no
-Board part, a refusal sends a role to ask its owner, never to send a Board REQUEST.
+a relative path is taken from the folder the command runs in; the agent file names no tools and no model. Where the
+role's brief is there, or its template is written in the same run, the agent file's `initialPrompt` sends the role to
+it; otherwise the setup prints that line, to add once the brief is written, since a role with none sits idle at its
+start until someone types. With no Board part, a refusal sends a role to ask its owner, never to send a Board REQUEST.
 
 ## Every tool through the guard
 
