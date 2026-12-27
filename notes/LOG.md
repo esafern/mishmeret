@@ -465,6 +465,27 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M131 (the small items; the operator's #2951, #2955), 2026-12-27, one piece and one landing each:
+    * #1204, `builder-check-shim`: the check that a refusal teaches is the project's own, in `.mishmeret/` too. READY
+      #2958, LANDED c92101b4..53b2858f.
+    * #2955, `builder-shim-reader`: the shim's own reader keeps up with the guard's. READY #2963, LANDED
+      7839ef20..b4b663fa. A project's shim is its own copy, so a pin move does not bring it: the lines sent (#2970).
+    * MAIN'S GATE WENT RED at b4b663fa, 1 failed, 765 passed, by a race in a test of the slots, not by the landing: it
+      killed `run` between the lock and the holder's words, at 0% CPU idle. Shown by a wait of 1 s put there.
+      `builder-slots-test`: READY #2971, LANDED 0e33dfa0..4e82ced1, main green.
+    * #1203, `builder-setup-prompt`: a new project's roles are sent to their briefs. READY #2957, then a round of my own
+      asking, since at a pin move it named the operator alone and the plan said every role: READY #2964, LANDED
+      4e82ced1..5a642867.
+    * #924, #521, #683, `builder-land-names`: land.py reads a name that is not ASCII, and says what is uncommitted. My
+      first build printed git status through a helper that cuts the first column, the one the list is for. READY #2967,
+      LANDED ..60b823cc, 768 passed, 109 skipped.
+    * #216 ANSWERED A: the file closes once the first project's key has moved out of it. I had told the reviewer that
+      its copies follow that answer; the item never asked about them. They are left as they are till then.
+    * THE HOOK'S COST (#2974): 180-210 ms a call at f58d2690, 280-335 since f645bd89, on three projects' configs, nine
+      calls each. The audit's pieces and the secrets add little. Most of it is `re` compiling the guard's patterns at
+      every call: 0.45 s to 0.78 s under the profiler. To plan as its own piece, its saving measured first.
+    * A REGRESSION OF MY OWN, #2981, found by the audit's probe: an answer kept for one judgment kept a failure too. I
+      had measured what the kept answer saved, and not what a failure then meant. PLAN-GIT-UNANSWERED.md.
 - M130 (the audit's smaller findings; the operator's #2896), 2026-12-27, `builder-audit-lows`: PLAN-AUDIT-LOWS.md, eight
   things built, nine left with their reasons; the forms on the Board alone:
     * A DECORATOR WENT TO THE HELPER I PUT UNDER IT: the tmux rule lost its second reading of each line. My new tests,

@@ -31,27 +31,27 @@
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
+- M117 LANDED ..9c49af1f. Guard gaps: #2778's note 2.
 - M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
   is for (#2827); a finding for Norm (#2858).
-- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. Open: the first real click; Start, Later and an
-  answer say nothing with the server gone.
+- A path on the Board opens its file (#10 A; M127), LANDED. Open: the first real click; an answer says nothing with
+  the server gone.
 - The audit's findings (M128, M130), LANDED ..d7fcefe2, ..1a3fa371 (#2949), not pushed. Owed once every pin has moved:
   README's Limits and REFERENCE.md, from .night/builder-keep/trees-and-names and audit-lows.
-- The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). Open: #216 (`NOT_YET`, and the file's copies).
-  No piece in flight.
+- The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
+  first project's key has moved, take out `NOT_YET` and take up the file's copies.
+- The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
+- #2981, `builder-2981` at ae5957ba (PLAN-GIT-UNANSWERED.md): the whole suite, then the verifier.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The small items below, unless the operator sets another turn (#2949).
-2. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
-   #951; #949 joins.
+1. The operator's #2974: one on the Board alone (.night/builder-keep/typed-starts); link_skills.py --help makes a
+   folder; the hook's cost (M131; .night/builder-keep/hook-cost). Stop for the tmux move at the operator's word.
+2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
-   Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
-   non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
-   cpu_watch.py, hand.py: --check passes with no Board (#2788);
-   #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
-   #683 the index after a commit; #547.
+   Small, turn not set: #947 a second session's board.py finds no transcript;
+   #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
+   cpu_watch.py, hand.py: --check passes with no Board (#2788); #547; #2971's LOW and NOTE; #2967's NIT.
    test_ref_hook.py's two-names test fails alone (its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
