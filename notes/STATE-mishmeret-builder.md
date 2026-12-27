@@ -23,9 +23,7 @@
 
 ## In flight
 
-- The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT).
-  At 97% of the week: finish and exit (#164 A).
-- The hand (M91), LANDED, and running (#2862).
+- The fence for roles run by pi (M95), the hand (M91), LANDED. At 97% of the week: finish and exit (#164 A).
 - M99-M101 LANDED ..22518f66. What #2385, #2427 and #2430 leave open is on the Board alone (#2157; #184 A).
 - M102-M115 LANDED ..86f55f23: the fence and its homes, land.py's two words, the drill faster. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
@@ -34,19 +32,19 @@
 - M117 LANDED ..9c49af1f. Guard gaps: #2778's note 2.
 - M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
   is for (#2827); a finding for Norm (#2858).
-- A path on the Board opens its file (#10 A; M127), LANDED. Open: the first real click; an answer says nothing with
-  the server gone.
+- M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
 - The audit's findings (M128, M130), LANDED ..d7fcefe2, ..1a3fa371 (#2949), not pushed. Owed once every pin has moved:
   README's Limits and REFERENCE.md, from .night/builder-keep/trees-and-names and audit-lows.
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
 - The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
-- #2981, `builder-2981` at ae5957ba (PLAN-GIT-UNANSWERED.md): the whole suite, then the verifier.
+- #2981, `builder-2981` at ae5957ba (PLAN-GIT-UNANSWERED.md): with the verifier (#2982).
+- `builder-link-help` at f744f000 (PLAN-LINK-HELP.md), after it.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The operator's #2974: one on the Board alone (.night/builder-keep/typed-starts); link_skills.py --help makes a
-   folder; the hook's cost (M131; .night/builder-keep/hook-cost). Stop for the tmux move at the operator's word.
+1. The operator's #2974: one on the Board alone (.night/builder-keep/typed-starts); the hook's cost, to
+   plan (.night/builder-keep/hook-cost). Stop for the tmux move at the operator's word.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript;
