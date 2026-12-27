@@ -36,16 +36,15 @@
   is for (#2827); a finding for Norm (#2858).
 - A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. Open: the first real click; Start, Later and an
   answer say nothing with the server gone.
-- The audit's first findings (M128), LANDED ..d7fcefe2, not pushed. Owed once every pin has moved: README's Limits and
-  REFERENCE.md, from #2913 (.night/builder-keep/trees-and-names).
+- The audit's findings (M128, M130), LANDED ..d7fcefe2, ..1a3fa371 (#2949), not pushed. Owed once every pin has moved:
+  README's Limits and REFERENCE.md, from .night/builder-keep/trees-and-names and audit-lows.
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). Open: #216 (`NOT_YET`, and the file's copies).
   No piece in flight.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The audit's other LOWs (#2896).
-2. Small: land.py's words when a merge after a READY loses its match (#2937); `_found` slow (#2931).
-3. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
+1. The small items below, unless the operator sets another turn (#2949).
+2. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
    #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
@@ -69,7 +68,7 @@
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
   `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
-  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (Next, 3).
+  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (Next, 2).
 - guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.

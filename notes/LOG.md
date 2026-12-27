@@ -465,6 +465,18 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M130 (the audit's smaller findings; the operator's #2896), 2026-12-27, `builder-audit-lows`: PLAN-AUDIT-LOWS.md, eight
+  things built, nine left with their reasons; the forms on the Board alone:
+    * A DECORATOR WENT TO THE HELPER I PUT UNDER IT: the tmux rule lost its second reading of each line. My new tests,
+      16 rows and the record were all clean; the whole suite found it, by the test that holds every rule to `_twice`.
+    * READY ONCE REVISED #2941. MY MEASURE LEFT OUT WHAT THE CHANGE TOUCHED: I asked the secrets' rule only of commands
+      that name a listed place, 4,017, none differing, and the change read every brace. Three real commands ran past the
+      hook's time. Asked again of all 280,653 with a quote, an escape or a brace: none differs.
+    * "0 DIFFER" OF 0 JUDGED: a comment of mine cut the script's line and each part died, and the run still said exit 0.
+      The count of commands judged showed it. A part that fails fails the run now.
+    * READY TO LAND #2944, with a LOW: my cap on brace choices, put in a function that the folder readers share, opened a
+      form that main refuses. Taken before the landing, for one more verdict: #2947, no finding.
+    * LANDED 751e5f42..1a3fa371, 764 passed, 109 skipped; 873 by the verifier outside a fence. The operator told (#2949).
 - M129 (the secrets; Board #213 A, #56 A), begun 2026-12-27, `builder-secrets`: PLAN-SECRETS.md, with a prototype.
     * THE CASE COUNTED AGAIN: the fence closes no read, so none of it had been closed since. The logins in the roles'
       homes came after the design, and lie under a clone that other projects' roles search and copy whole.
