@@ -92,7 +92,7 @@ It stops a mistaken read, not a determined one, as before. Still not read, by ki
 
 ## Measured
 
-The build at 4e585b34, the secrets' rule alone, main's (ecd2db84) against this one, each config's folder globs turned
+The build at 6b9afeda, the secrets' rule alone, main's (ecd2db84) against this one, each config's folder globs turned
 into folder entries, `$PWD` the folder each command was run in, on the 166,593 of the 359,295 recorded commands that
 name a listed place or run a program that reads folders:
 
@@ -108,11 +108,13 @@ name a listed place or run a program that reads folders:
   clone searched (1).
 - The normalizer's 3: pi's login named (2), pi's folder searched (1).
 - TIME. The hook has 12 seconds, and a call that outruns them is refused. The record's six slowest rows, in the whole
-  hook: 0.1 s at most, before and after. Three forms of this rule had been too slow, and the record or the review
+  hook: 0.1 s at most, before and after. Four forms of this rule had been too slow, and the record or the review
   showed each, no test: every word looked up where a command said the folder's last name; every word again after a `cd`
-  into it; every secret's real path read again for each folder that a glob gave (9.5 s, now 0.9). Two tests hold them now.
+  into it; every secret's real path read again for each folder that a glob gave (9.5 s, now 0.9); the place asked of
+  every part-read word, an absolute one too (76 s, now 0.15). Two tests hold them now.
 - A LOOP'S PATTERNS WERE TAKEN FOR FOLDERS in the build's first form, and two of the first project's push scans refused.
 - mishmeret-verifier's three tables of forms (#2926): of 246 that do harm 23 pass, of 51 more 4, of 20 folders given by a
-  glob none; main's guard, given every list, passes 102, 27 and 18. What passes is named by kind under Its limits.
-- 29 rows, 29 RED.
+  glob none; main's guard, given every list, passes 102, 27 and 18. Of the 124 of its fourth table (#2931) 19 pass, and
+  54 on main. No form that main refuses passes. What passes is named by kind under Its limits.
+- 32 rows, 32 RED.
 - Not measured: the Grep and Glob tools' own calls, which the record's extracts do not hold; Linux, Windows.
