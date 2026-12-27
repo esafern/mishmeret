@@ -4,11 +4,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- The own pin is read live, from `.claude/mishmeret.json` on main.
+- The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- To be seen on main: R65 (V547); the guard piece's owed parts (V546; it is on main, d7fcefe2). Our tmux
-  server (V542) waits for the reviewer; at its kill nothing of this role's runs.
+- To be seen on main: R65 (V549); our pin with the tmux line (V550), which waits for Board #217: at the kill
+  nothing of this role's runs; the guard piece's owed parts (V546). NEXT CHECK: the secrets' build, against #2926, #2924.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -44,9 +44,9 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 
 ## Scratch
 
-- Kept, in this worktree's git-ignored `.night/verifier-keep/` (probes a later check re-runs; r45.sh's paths name
-  the old scratch, set them first): js/ (#903, the job-slots case), sc/ (r45.sh, tdecide.py, times.py:
-  rule 45 timed); mt/ (#1299's ahead.py, #1301's twotests.py, #1304's edges.py).
+- Kept, in this worktree's git-ignored `.night/verifier-keep/` (r45.sh's paths name the old scratch, set them
+  first): js/ (#903), sc/ (r45.sh, tdecide.py, times.py:
+  rule 45 timed); mt/ (#1299, #1301, #1304).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (second sessions' probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
@@ -55,13 +55,13 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), r65/, b212/, gp/. Scratchpad left to delete: 300081023320.
+- osh/ (the own shim's grid; plant.py), r65/, b212/, gp/, sec/, pin20/. Scratchpad left to delete: 300081023320.
 
 ## How to resume
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Before a build's verdict: hb/names.py, a test gone by name (V428, missed V497). Ask too: who may write any words that reach a session (V430);
+- Before a verdict, the whole suite, for a skill's words too (V549); hb/names.py, a test gone by name (V428, missed V497). Ask too: who may write any words that reach a session (V430);
   for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
   uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.

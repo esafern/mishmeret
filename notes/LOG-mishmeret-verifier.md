@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V550.** 2026-12-27 - #2925, the operator: our pin to d7fcefe2 joined with the tmux line, 63f3fcf5: READY TO LAND, after the reviewer's
+  answer to Board #217. No shell script, nor the hand, differs between the two pins, so #2892's runs hold; the new pin's own
+  `hand._hooks` run on a copy writes the ref hook again and asks tmux nothing. The suite 859 passed. own-pin-d7fcefe2-2026-12-27.md; verifier-keep/pin20/.
+- **V549.** 2026-12-27 - #2922, the operator: R65 moved to the skill's end, at ede4011e: READY TO LAND (#2928); the suite 859 passed. MY MISS (R2,
+  a row): #2916 and #2918 said READY TO LAND with the suite not run, and the landing's gate was red on a test that reads the skill. From
+  here the suite runs before a verdict on a skill's words too.
+- **V548.** 2026-12-27 - #2920, the builder: the PLAN on the secrets (Board #213 A) at d6c4c877: READY ONCE REVISED (#2926; the copy #2927). Four
+  MEDIUMs, three LOWs, four NOTES; what passes is on the Board alone (#2157). The measure run again: 166,593 commands, 81, 11 and 3 newly
+  refused, none let through; 24 rows RED. The first use of R65's table at a plan: it found that the prototype opens 18 rows that main
+  refuses, and the record's time found commands past the guard's 12 s, which the builder's measure has no limit to show. MY TABLE'S GAP: no row for a
+  folder given by a glob; the architect's #2924 named it. secrets-plan-2026-12-27.md; verifier-keep/sec/.
 - **V547.** 2026-12-27 - #2915 and #2917, the operator: R65's words at 13428a2e, READY TO LAND with one LOW (#2916): the verdict should also name
   each kind let through, since #2904 gave a count and an incomplete list. Taken; READY TO LAND at 5786f0ac (#2918), 31 passed.
   The words are this role's own, so their substance is the operator's to judge. SEEN: the guard piece on main at d7fcefe2, the same patch
