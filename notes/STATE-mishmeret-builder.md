@@ -36,15 +36,15 @@
   is for (#2827); a finding for Norm (#2858).
 - A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. Open: the first real click; Start, Later and an
   answer say nothing with the server gone.
-- The audit's findings 1-3 (#212 A, #214 A; M128), LANDED ..d7fcefe2, not pushed. Owed once every pin has moved (the
-  operator's word): README's Limits and REFERENCE.md, from #2913 (kept: .night/builder-keep/trees-and-names).
+- The audit's first findings (M128), LANDED ..d7fcefe2, not pushed. Owed once every pin has moved: README's Limits and
+  REFERENCE.md, from #2913 (.night/builder-keep/trees-and-names).
 - THE SECRETS (#213 A; M129), `builder-secrets` at d6c4c877: the plan with the verifier (#2920), three questions with
   the architect (#2921), #216 with the reviewer.
 
 ## Next, in order (#1016, the reviewer)
 
 1. The secrets: the review's round, then the build.
-2. The audit's other LOWs: small items (#2896).
+2. The audit's other LOWs (#2896).
 3. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
    #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
