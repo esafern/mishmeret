@@ -3194,6 +3194,9 @@ def pin_command_refusal(command, cwd, role=None):
 # read whole, a path built in code (`Path.home() / ...`), a relative link by another name, a copy of the script, an
 # import, runpy, a script that runs it. It stops a mistaken read, not a determined one: every session runs as one user.
 SENSITIVE = tuple(os.path.expanduser(p) for p in GUARD.get("sensitive_paths", ()))      # absent: none
+# The runners' own logins, closed in every project; a config adds to them and takes none off (Board #56 A).
+LOGINS = ("~/.pi/agent/auth.json","~/.pi/agent/auth.json?*", "~/.claude/.credentials.json")
+NOT_YET = (os.path.expanduser("~/.claude.json"),)      # another project's entry that is not taken over (Board #216)
 SCRIPTS = GUARD.get("scripts", {})                                                       # absent: none
 GLOBBY = re.compile(r"[*?\[]")
 PATHISH = re.compile(r"[^\s'\"`;|&<>(),=]+")
@@ -3211,9 +3214,18 @@ GREP_ARGS = {"-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "
 PYTHON = re.compile(r"python[\d.]*")
 
 
+@functools.lru_cache(maxsize=None)
+def _listed():
+    """Every entry this project's guard keeps: the runners' logins, its own, and those of each project in `projects`,
+    whose config is read as it stands (config.other_project). One that cannot be read raises ConfigError."""
+    others = [p for name in _CFG.get("projects") or {} for p in config.other_project(name)["sensitive"]]
+    return tuple(dict.fromkeys([*map(os.path.expanduser, LOGINS), *SENSITIVE,
+                                *(p for p in map(os.path.expanduser, others) if p not in NOT_YET)]))
+
+
 def _sensitive_targets(listed=None):
-    """The listed paths as files, (path, its identity or None): a glob entry by what it matches now."""
-    listed = SENSITIVE if listed is None else listed
+    """The listed paths, (path, its identity or None): a glob entry by what it matches now; a folder's ends in `/`."""
+    listed = _listed() if listed is None else listed
     return [(q, _identity(q)) for p in listed for q in (glob.glob(p) if GLOBBY.search(p) else [p])]
 
 
@@ -3229,19 +3241,38 @@ def sensitive_of(path, targets):
     """The target `path` is - by the file, links followed, when it exists; else by its name, case-folded - or None."""
     ident = _identity(path)
     name = os.path.normpath(path).casefold()
-    return next((t for t, tid in targets if (ident is not None and ident == tid)
-                 or (ident is None and name == os.path.normpath(t).casefold())), None)
+    return next((t for t, tid in targets if not t.endswith(os.sep) and (
+        (ident is not None and ident == tid) or (ident is None and name == os.path.normpath(t).casefold()))),
+        None) or _under(path, [t for t in targets if t[0].endswith(os.sep)])
+
+
+def _under(path, folders):
+    """The listed folder that `path` is under, there or not: each folder above its real place, by identity; a listed
+    folder that is not there, by its name. The folder itself is not under it: `ls` of it lists names."""
+    if not folders:
+        return None
+    try:
+        at = os.path.realpath(path)
+    except (OSError, ValueError):
+        return None
+    while os.path.dirname(at) != at:
+        at = os.path.dirname(at)
+        ident = _identity(at)
+        for t, tid in folders:
+            if ident == tid if ident and tid else _fold(at) == _fold(os.path.realpath(t)):
+                return t
+    return None
 
 
 def _holds(folder, targets):
-    """The target in `folder` (links followed, case-folded), or None."""
+    """The target in `folder` (links followed, case-folded), or None: a listed folder holds what is in it."""
     real = os.path.realpath(folder).casefold().rstrip(os.sep) + os.sep
-    return next((t for t, _ in targets if os.path.realpath(t).casefold().startswith(real)), None)
+    return next((t for t, _ in targets if (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)
 
 
 def _sensitive_says(path, how):
-    return (f"refused by the role guard [sensitive]: {how} {_home_as_tilde(path)}, which the project closes to every "
-            "session (the config's `guard.sensitive_paths`) - no model reads or writes it: its own tool reads it in its "
+    return (f"refused by the role guard [sensitive]: {how} {_home_as_tilde(path)}, which is closed to every "
+            "session (the `guard.sensitive_paths` of this project or of one it names, or Mishmeret's own list) - no model reads or writes it: its own tool reads it in its "
             "own process, and the reviewer's terminal writes it")
 
 
@@ -3260,6 +3291,8 @@ def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
         return _sensitive_says(hit, "Grep would read") if hit else None
     if tool == "Glob":                          # it lists names: only a pattern naming one
         root = at("path")
+        targets += [(os.path.join(d, f), None) for t, _ in targets if t.endswith(os.sep)      # each file in a folder's
+                    for d, _, names in os.walk(t) for f in names]
         pats = {os.path.join(r, os.path.expanduser(tool_input.get("pattern") or "")) for r in (root, os.path.realpath(root))}
         hit = sensitive_of(root, targets) or next((t for t, _ in targets for n in {os.path.normpath(t), os.path.realpath(t)}
                                                    for pat in pats if _glob_names(n, os.path.normpath(pat))), None)
@@ -3288,14 +3321,19 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     if not targets:
         return None
     masked = mask(command)
-    names = {os.path.basename(t).casefold() for t, _ in targets}
+    names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)}
+    # a relative name reaches into a listed folder only from inside it, or where the command names the folder
+    folders = [t for t in targets if t[0].endswith(os.sep)]
+    near = any(os.path.basename(t[:-1]).casefold() in command.casefold() for t, _ in folders) \
+        or bool(_under(os.path.join(cwd, "x"), folders))
     # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
               for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
-        if relative and not (GLOBBY.search(tok) or os.path.basename(tok).casefold() in names):
+        named = near or os.path.basename(tok).casefold() in names
+        if relative and not (GLOBBY.search(tok) or named):
             continue                            # a bare word runs from PATH, a relative path needs its name
         word = _expand(tok, command[:start])
         if UNREAD.search(word):
@@ -3304,10 +3342,14 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         # and a word whole: `"$D".[!.]*` is one word, its start a name the guard cannot read
         shell_glob = (not quoted and GLOBBY.search(word) and masked[start:end] == tok
                       and (start == 0 or command[start - 1] in " \t\n;&|(<>"))
-        if relative and not (shell_glob or os.path.basename(tok).casefold() in names):
+        if relative and not (shell_glob or named):
             continue
         if not os.path.isabs(word):
             word = os.path.join(_dir_before(command, masked, start, cwd), word)
+            # `cd <a listed folder> && ls`: `ls` is a program's name there, not a file's; a name after `>` is a file's
+            if near and not (shell_glob or os.sep in tok or os.path.basename(tok).casefold() in names
+                             or os.path.lexists(word) or command[:start].rstrip(" \t").endswith(">")):
+                continue
         for p in (glob.glob(word) if shell_glob else [word]):
             hit = sensitive_of(p, targets)
             if hit:                             # V134 NOTE 1: a mention has a way round
@@ -4681,7 +4723,13 @@ def check(event, argv):
     _in.cache_clear()
     _git_dirs.cache_clear()
     _refs_there.cache_clear()
+    _listed.cache_clear()
     tool, role = event.get("tool_name") or "", role_of(event, argv)
+    try:
+        _listed()
+    except config.ConfigError as e:
+        return refuse(f"refused by the role guard [sensitive-unread]: {e} - its list of secrets is not known, so nothing "
+                      f"runs until that file reads again; tell the reviewer, whose terminal mends it", event, role)
     why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:                                     # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
         return refuse(why, event, role)

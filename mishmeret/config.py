@@ -598,10 +598,14 @@ def other_project(name):
         state = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state)) \
             if isinstance(state, str) and state else None
         rings, fenced = state and os.path.join(state, "rings.txt"), fenced_claude(raw, state)
+        secrets = (raw.get("guard") or {}).get("sensitive_paths", [])
+        if not (isinstance(secrets, list) and all(isinstance(s, str) and s for s in secrets)):
+            raise ValueError("guard.sensitive_paths is no list of paths")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
     return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings,
-            "fenced": fenced, "homes": state and os.path.join(state, "homes"), "slots": raw.get("slots")}
+            "fenced": fenced, "homes": state and os.path.join(state, "homes"), "slots": raw.get("slots"),
+            "sensitive": secrets}
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.
