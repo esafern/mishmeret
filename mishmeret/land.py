@@ -708,9 +708,9 @@ def verdict_refusal(where, role, because, head="HEAD"):
     if passed:
         return passed
     # main merged in after the verdict moves the base, and the range's patch with it (mishmeret-verifier's #2937)
-    under = next((h for _, h, word in words if word == board_py.LANDS and h in commits), None)
+    n, under, word = next((w for w in words if w[1] in commits), (None, None, None))      # the newest, whatever it is
     if under:
-        return (f"{VERIFIER}'s READY TO LAND names {under[:8]}, a commit of this branch, but the change from "
+        return (f"{VERIFIER}'s last word on a commit of this branch is {word} (#{n}, on {under[:8]}), but the change from "
                 f"{where.main_branch} up to it is no longer the one it judged, as when {where.main_branch} is merged in "
                 f"after it: send {VERIFIER} the new head for its verdict, then leave the branch alone (land rebases it)")
     return (f"no READY TO LAND from {VERIFIER} names this branch's head or a commit under it: a code landing needs "

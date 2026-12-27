@@ -565,6 +565,10 @@ def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_sa
     off = sp.weak_hooks({**entry({"timeout": 15}), "disableAllHooks": True})
     assert len(off) == 1 and "no call is judged" in off[0], off
     assert sp.weak_hooks({**entry({"timeout": 15}), "disableAllHooks": False}) == []
+    for some in ("Bash", "Bash|Edit|Write"):            # the guard on some tools alone
+        few = sp.weak_hooks(entry({"timeout": 15}, {"matcher": some}))
+        assert len(few) == 1 and f"has the matcher {some}: a call of any other tool runs unjudged" in few[0], few
+    assert sp.weak_hooks(entry({"timeout": 15}, {"matcher": ""})) == []
     root = clone(tmp_path)
     (root / ".claude").mkdir()
     (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 10})))

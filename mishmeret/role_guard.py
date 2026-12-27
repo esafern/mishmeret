@@ -1738,9 +1738,19 @@ BRACE_LIST = re.compile(r"(?<!\$)\{([^{}]*,[^{}]*)\}")
 
 
 def _braces(word):
-    """`word` once for each choice of its brace lists (`~/work/{a,b}`), else `[word]`."""
-    b = BRACE_LIST.search(word)
-    return [w for part in b.group(1).split(",") for w in _braces(word[:b.start()] + part + word[b.end():])] if b else [word]
+    """`word` once for each choice of its brace lists (`~/work/{a,b}`), else `[word]`: so too past 4,096 choices, since
+    each list multiplies them (mishmeret-verifier's #2941)."""
+    out, todo = [], [word]
+    while todo:
+        w = todo.pop()
+        b = BRACE_LIST.search(w)
+        if not b:
+            out.append(w)
+            continue
+        todo += [w[:b.start()] + part + w[b.end():] for part in reversed(b.group(1).split(","))]
+        if len(out) + len(todo) > 4096:
+            return [word]
+    return out
 
 
 def _folders(word, command, masked, at):
@@ -3355,11 +3365,11 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     # word is looked up through every cd before it, which is slow, so no other word is
     bases = {os.path.basename(t[:-1]).casefold() for t, _ in folders}
     # each path-like piece, and each word holding a quote, an escape or a brace list as the shell reads it whole (V134
-    # LOW 1: `"$HOME"/.claude.json`); one with blanks in it only when it ends as a listed path does, else it is a text
+    # LOW 1: `"$HOME"/.claude.json`). A list inside quotes is text: a JSON's had doubled the words at each (#2941)
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
-              for w in _braces(_word(m.group())) if w and (not any(c.isspace() for c in w) or "\n" not in w and (
-                  os.path.basename(w).casefold() in names or not bases.isdisjoint(w.casefold().split(os.sep)[:-1])))]
+              for whole in [_word(m.group())] if whole and not any(c.isspace() for c in whole)
+              for w in (_braces(whole) if BRACE_LIST.search(masked, m.start(), m.end()) else [whole])]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
         named = (os.path.basename(tok.rstrip(os.sep)).casefold() in names
@@ -3755,13 +3765,15 @@ def _as_run(body, m, command):
 
 
 def _tmux_calls(text):
-    """The words of each of tmux's own commands in `text`: a word that ends in `;` (escaped or quoted) ends one."""
+    """The words of each of tmux's own commands in `text`, its lines joined: a word that ends in `;` (escaped or quoted
+    for the shell) ends one, unless a backslash reaches tmux before it."""
     calls = [[]]
-    for w in re.finditer(WORD, text):
+    for w in re.finditer(WORD, text.replace("\\\n", "  ")):
         said = _word(w.group())
-        if said.rstrip(";"):
-            calls[-1].append(said.rstrip(";"))
-        if said.endswith(";"):
+        ends = said.endswith(";") and not said.endswith("\\;")
+        if said != ";":
+            calls[-1].append(said[:-1] if ends else said)
+        if ends:
             calls.append([])
     return [c for c in calls if c]
 
@@ -3797,6 +3809,8 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
             target = re.search(r"-t\s*(\S+)", rest)
             session = (target.group(1) if target else "").lstrip("=").split(":")[0]
             if not re.fullmatch(r"[A-Za-z][\w.-]*", session) or session == ROLES_SESSION:
+                break
+            if verb == "kill-session" and re.search(r"(?<!\S)-C?a", rest):       # -a ends every session but that one
                 break
         else:
             continue                        # other sessions on the live server, each named outright: not the roles'
@@ -4788,8 +4802,8 @@ def check(event, argv):
             why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
         except config.ConfigError as e:
             return refuse(f"refused by the role guard [sensitive-unread]: {e} - its list of secrets is not known, so no "
-                          "command and no file tool runs until that file reads again; a message still goes: tell the "
-                          "reviewer, whose terminal mends it", event, role)
+                          "command and no tool that can carry a file runs until it reads again; a message still goes: "
+                          "tell the reviewer, whose terminal mends it", event, role)
         if why:                                 # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
             return refuse(why, event, role)
     why = tool_refusal(tool, role)

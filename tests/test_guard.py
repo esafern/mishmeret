@@ -2919,7 +2919,10 @@ def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_
     git(main, "commit", "-q", "-m", "placeholder: another landing")
     git(tree, "merge", "-q", "--no-edit", "main")       # merged in instead: the verdict's change is no longer the range's
     why = land.verdict_refusal(where, "ex-builder", None)
-    assert f"READY TO LAND names {head[:8]}, a commit of this branch" in why and "is merged in after it" in why, why
+    assert f"is READY TO LAND (#{max(board.messages())}, on {head[:8]})" in why and "is merged in after it" in why, why
+    board.send("ex-verifier", "ex-builder", "placeholder findings", "NOT YET", head)         # the newest word is said
+    assert f"is NOT YET (#{max(board.messages())}, on {head[:8]})" in land.verdict_refusal(where, "ex-builder", None)
+    board.send("ex-verifier", "ex-builder", "placeholder verdict", "READY TO LAND", head)
     git(tree, "reset", "-q", "--hard", "HEAD~1")
     git(tree, "rebase", "-q", "main")
     assert head not in git(tree, "rev-list", "main..HEAD").split()

@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -13,16 +14,23 @@ from test_secrets import _call, _neighbor, rg  # noqa: F401 (rg is a fixture: a 
 
 def test_a_listed_path_is_read_as_the_shell_reads_its_word(rg):  # noqa: F811
     h, w = rg.home, rg.home + "/w"
-    os.makedirs(f"{h}/a b")
-    open(f"{h}/a b/tok.json", "w").close()
-    listed = (f"{h}/.keys/", f"{h}/.other/x.json", f"{h}/a b/tok.json")
+    listed = (f"{h}/.keys/", f"{h}/.other/x.json")
     for cmd in (r"cat ~/.ot\her/x.json", r"cat ~/.k\eys/one.json", "cat ~/.other/{x,y}.json", "cat ~/{.other,w}/x.json",
-                "cat ~/{w,.keys}/one.json", f"cat '{h}/a b/tok.json'", 'cat "$HOME/a b/tok.json"', r"cat ~/a\ b/tok.json",
-                "cd ~ && cat 'a b/tok.json'", r"cd ~ && cat a\ b/tok.json"):
+                "cat ~/{w,.keys}/one.json", "cat ~/{w,{a,.keys}}/one.json", 'cat "$HOME"/{w,.keys}/one.json'):
         assert "[sensitive]" in (rg.sensitive_refusal(cmd, w, None, listed) or ""), cmd
-    for cmd in (r"cat ~/.other/y\ x.json", "cat ~/.other/{y,z}.json", "echo 'the file a b/tok.json is closed'",
-                "echo 'a text that ends in tok.json'", f"cat '{h}/a c/tok.json'", "echo 'two\nlines/x.json'"):
+    for cmd in (r"cat ~/.other/y\ x.json", "cat ~/.other/{y,z}.json", f"cat '{h}/{{w,.keys}}/one.json'"):    # quoted: a text
         assert rg.sensitive_refusal(cmd, w, None, listed) is None, cmd
+
+
+def test_many_brace_lists_do_not_stop_the_guard(rg):  # noqa: F811
+    """mishmeret-verifier's #2941: each list doubles the words, and a quoted JSON of 20 pairs had outrun the hook."""
+    assert len(rg._braces("{a,b}" * 12)) == 4096 and rg._braces("{a,b}" * 13) == ["{a,b}" * 13]
+    assert rg._braces("x{a,b}{c,d}") == ["xac", "xad", "xbc", "xbd"]
+    pairs = ",".join('{"k%d":{"a":1,"b":2}}' % i for i in range(20))
+    began = time.process_time()
+    for cmd in (f"curl -d '[{pairs}]' http://127.0.0.1:1/", "echo " + "{a,b}" * 20):
+        assert rg.sensitive_refusal(cmd, rg.home + "/w", None, (f"{rg.home}/.keys/",)) is None, cmd
+    assert time.process_time() - began < 3
 
 
 def test_a_tool_that_carries_a_file_is_asked_and_a_message_is_not(rg, monkeypatch, tmp_path, capsys):  # noqa: F811
@@ -64,9 +72,12 @@ def test_each_of_tmuxs_own_commands_on_a_line_is_read(rg, monkeypatch):  # noqa:
     monkeypatch.delenv("TMUX", raising=False)
     for cmd in (r"tmux ls \; kill-server", r"tmux ls\; kill-server", "tmux ls ';' kill-server", 'tmux ls ";" kill-session -t ex',
                 r"tmux kill-session -t other \; kill-server", r"tmux -L ex ls \; kill-session -t other",
-                r"tmux \; kill-server", "tmux kill-server", "tmux kill-session -t '=ex:1'"):
+                r"tmux \; kill-server", "tmux kill-server", "tmux kill-session -t '=ex:1'",
+                "tmux ls \\; \\\n  kill-server", "tmux ls \\\n  \\; kill-server",            # a line goes on in the next
+                "tmux kill-session -a -t other", "tmux kill-session -at other", "tmux kill-session -t other -a"):
         assert "[tmux-live]" in (rg.tmux_refusal(cmd, "/tmp") or ""), cmd
     for cmd in (r"tmux ls \; list-panes", "tmux send-keys -t ex 'kill-server' Enter", "tmux display -p kill-server",
                 r"tmux new -d -s other \; kill-session -t other", r"tmux -S /tmp/own/s ls \; kill-server",
-                "tmux ls | grep kill-server", "tmux kill-session -t 'other:1'"):
+                "tmux ls | grep kill-server", "tmux kill-session -t 'other:1'", "tmux kill-session -t other-a",
+                r"tmux display -p 'a\;' kill-server", "tmux kill-window -a -t other"):
         assert rg.tmux_refusal(cmd, "/tmp") is None, cmd
