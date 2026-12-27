@@ -34,7 +34,8 @@
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
-- M119, M120, M122, M123 LANDED ..d4c07ba7. NOW: `builder-foreign-local` (M124, #205 A), at the verifier's.
+- M119, M120, M122-M124 LANDED ..d6ba4141. NOW: `builder-uv` (M125), built; what is left to run before the verifier is
+  in its plan, "The build".
 
 ## Next, in order (#1016, the reviewer)
 
@@ -46,10 +47,9 @@
    cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
-1. M124, the local list of closed repositories (#2827: its names stay on the Board alone). Landed, its file and its
-   .gitignore line are told to our operator, Girsa's and Norm's.
-2. UV: the build, on `builder-uv`, to its plan there (#204 A). Read #2814, #2816, #2820 (part on the Board alone).
-   Then the push skills (#31), #10.
+1. UV (M125, #19 A, #204 A). Landed, girsa-operator is told of uv's TWO settings together, never the first alone, and
+   of a `uv lock --check` test (PLAN-UV-SUPPORT.md). The names that M124's list is for stay on the Board alone (#2827).
+2. The push skills (#31), #10.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
   #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.

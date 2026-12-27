@@ -99,6 +99,9 @@ the guard's own tests are not run yet:
   session has it.
 - Tests: tests/test_uv_run.py, five. Mutations: notes/uv-support/mutations.json, 21 rows, each red. Three stored rows
   re-pointed, each red (guard-keys' k4, guard-wrappers' w2, test-audit's l22).
+- Each command that the guard's own tests refuse, again behind nohup and behind `uv run`: 2,138 commands, 1,985 refused
+  behind nohup, and each of those behind `uv run` too.
+- LEFT TO RUN before the verifier: rule 45 on the whole record, and the whole suite.
 - The pattern's time on 11 repeated forms, at 48 repeats: 42 ms at most, with the word reader's and git's rules.
 
 ## Files

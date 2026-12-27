@@ -465,9 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M125 (the guard reads through `uv run`; Board #19 A, #204 A), 2026-12-27, `builder-uv`: PLAN-UV-SUPPORT.md, "The
+  build". Its plan was written again: the first form lost refusals that main has (#2816).
 - M124 (a list of closed repositories that stays on this machine; Board #205 A), 2026-12-27, `builder-foreign-local`:
   PLAN-FOREIGN-LOCAL.md, "The build". Its plan READY ONCE REVISED (V532). Which repository it is for is on the Board
-  alone.
+  alone. READY TO LAND #2846, one NOTE; LANDED a851dee4..d6ba4141, 844 passed, main's 839.
+    * SENT Girsa/girsa-operator #12968: the file, and that it comes after a pin move, never before (the NOTE). Norm's
+      operator is told by ours (#2848): our Board does not reach Norm's.
     * A PROBE WROTE ON THE LIVE BOARD: two scripts of mine ran the guard as a hook with no Board folder of their own,
       and left 27 rows of refusals that no role had (21 as the verifier, 6 as the operator).
 - M123 (a limit on tmux's calls; a job's end wakes its role; Board #203 A), 2026-12-26, `builder-tmux-limit`:
