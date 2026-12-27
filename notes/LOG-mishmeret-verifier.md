@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V545.** 2026-12-27 - #2899, the builder: the Board opens no file in a pin (Board #212 A), plan and build in one, at 4fc8c0ba: READY TO
+  LAND (#2907), no finding to answer. The suite 852 passed, the 14 rows RED; of the two records' links, 26 end in a pin and all are
+  refused. Three forms in the table open and none is on the record. open-pin-build-2026-12-27.md; verifier-keep/b212/.
+- **V544.** 2026-12-27 - #2901 to #2903, the guard piece (Board #214 A), plan and build in one, at c9977ec3: NOT YET (#2904; the copy
+  #2905). One MEDIUM, a regression, and two LOWs; the first two each with a mend run on a copy. What they are is on the Board alone
+  until the pins have moved (#2157). The first use of V543's table on a guard change: 364 rows from the manuals and pi's code, written
+  before the build's code was read; they found all three. Not run, since the head changes: its rows, rule 45, the suite.
+  verifier-keep/gp/.
+- **V543.** 2026-12-27 - #2898, the operator: a rule that a guard's verdict carries a table of the class's forms. Worth having, with two
+  changes (#2900): the rows come from a manual, never from the plan's list or memory, and no verdict says that a gap is closed. Tried
+  on two commits I had passed: 13 and 9 forms wrongly let through, none of them on main today. The words, R65, are the operator's to
+  land after the guard piece. verdict-table-2026-12-27.md; verifier-keep/r65/.
 - **V542.** 2026-12-27 - #2889, the operator: our own move to a tmux server of our own, at df151eb0: READY TO LAND (#2892). RUN with a fenced
   builder cut in a turn: back on the new server in its fence, with its door and its session. LOW, REFERENCE.md's: agents.sh does not bring
   back a pi role that was cut, since pi says "quit" on a hangup. The kill waits for the end of the operator's land.py, and no turn or job

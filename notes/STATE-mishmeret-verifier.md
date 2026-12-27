@@ -6,8 +6,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). Our pin's move (Board #207 A) landed as checked (V536).
-- To be seen on main: Board #10 (V541), our own tmux server (V542). At that move's kill nothing of this role's runs.
+- No escape row is due (V525).
+- To be seen on main: #2899 (V545), then the guard piece (V544; its round, #2906, is in check). Our own tmux server
+  (V542) waits for the reviewer; at its kill nothing of this role's runs.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -54,7 +55,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; left to delete: 300081023320.
+- osh/ (the own shim's grid; plant.py), r65/, b212/, gp/. Scratchpad left to delete: 300081023320.
 
 ## How to resume
 
