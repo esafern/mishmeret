@@ -3,6 +3,9 @@
 import importlib.util
 import json
 import os
+import shutil
+import subprocess
+import time
 
 import pytest
 
@@ -39,15 +42,22 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
                 "cd ~/.keys && cd ~/w && cat notes.md", "find ~/.keys -name '*.json'", "cat ~/.keys2/one.json"):
         assert rg.sensitive_refusal(cmd, w, "ex-builder", listed) is None, cmd
     assert rg.sensitive_refusal("grep -r x ~", w, None, (f"{h}/.absent/", f"{h}/.absent.json")) is None     # none there
-    # a recursive grep whose `--include` globs match no listed file's name opens none; a folder's files have any name
-    one = (f"{h}/.pi/agent/auth.json",)
-    for cmd in ("grep -rn --include=*.py x ~", "grep -rn --include '*.py' x ~", "grep -r --include=*.{py,md} --exclude-dir=w x ~"):
-        assert rg.sensitive_refusal(cmd, w, None, one) is None, cmd
-        assert rg.sensitive_refusal(cmd, w, None, listed), cmd
-    for cmd in ("grep -rn --include=*.json x ~", "grep -rn --include=*.py --include=AUTH* x ~", "grep -r --include=*.{py,json} x ~",
-                "grep -r --include=[a-b]* x ~", "grep -r --include=$G x ~", "grep -r --include=agent/a* x ~", "grep -r --exclude=*.py x ~",
-                "grep -r --include=*.py -g '*.json' x ~", "grep -r --include=*.py --include-from=l x ~", "rg --include=*.py x ~"):
-        assert rg.sensitive_refusal(cmd, w, None, one), cmd
+    # a cd that does not spell the folder's name; a word read in part; a write that names the folder (#2926)
+    for cmd in ("D=~/.keys; cd $D && cat one.json", "D=~/.keys; cd $D && cat < one.json", "cd ~; cd .k*; cat one.json",
+                "cd ~/.k*/deep && cat two.json", "for f in $(ls ~/.keys); do cat ~/.keys/$f; done",
+                "cd ~ && cat .keys/$(ls .keys)", "echo a > ~/.keys/$n", "cp notes.md ~/.keys", "mv notes.md ~/.keys/",
+                "cp -t ~/.keys notes.md", "cd ~/.keys && cp ~/w/notes.md n", "mv ~/.keys /tmp/x", "rm -rf ~/.keys"):
+        assert "[sensitive]" in (rg.sensitive_refusal(cmd, w, None, listed) or ""), cmd
+    for cmd in ("cp $x $y", "cd ~/.keys && echo $n", "cp notes.md ~/.other/", "cat ~/.other/$f", "rm -rf ~/w/old"):
+        assert rg.sensitive_refusal(cmd, w, None, listed) is None, cmd
+    # a folder that the shell's glob names is read as what is there now (condition 12), and the way round is said
+    deep = (f"{h}/.other/x.json",)
+    for cmd in ("grep -r x ~/.o*", "cp -R ~/.[o]* /tmp/x", "rg x ~/.oth?r", "cd ~ && tar cf /tmp/t .o*",
+                "find ~/.o* -exec cat {} +", "for d in ~/.o*; do grep -r x $d; done"):
+        assert "git clone" in (rg.sensitive_refusal(cmd, w, None, deep) or ""), cmd
+    assert rg.sensitive_refusal("grep -r x ~/.k*", w, None, deep) is None
+    # what an `--include` may open is not told by a file's name: this Mac's grep compares its glob with the path too
+    assert rg.sensitive_refusal("grep -r --include=*.py x ~", w, None, deep)
     t = rg.sensitive_tool_refusal
     for tool, args in (("Read", {"file_path": "~/.keys/deep/two.json"}), ("Write", {"file_path": f"{h}/.keys/new.json"}),
                        ("Write", {"file_path": f"{h}/.keys/no/new.json"}), ("Edit", {"file_path": f"{w}/way/one.json"}),
@@ -58,6 +68,15 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
     for tool, args in (("Read", {"file_path": f"{h}/.other/x.json"}), ("Grep", {"pattern": "x", "path": w}),
                        ("Glob", {"pattern": "*.md", "path": w})):
         assert t(tool, args, w, listed) is None, (tool, args)
+
+
+def test_a_long_command_after_a_cd_into_the_folder_is_judged_in_time(rg):
+    """The hook has 12 seconds, and a call that outruns them is refused: each word had been looked up through every cd."""
+    for to, word in (("~/w/.keys", "of/"), ("~/.keys", "of")):      # its name alone; the folder itself
+        text = f"cd {to} && ls\n" + "\n".join(f"echo word{i} {word}{i} text" for i in range(1500))
+        start = time.monotonic()
+        assert rg.sensitive_refusal(text, rg.home, None, (f"{rg.home}/.keys/",)) is None
+        assert time.monotonic() - start < 4, to
 
 
 def _neighbor(rg, monkeypatch, tmp_path, text):
@@ -81,13 +100,43 @@ def test_a_neighbors_secrets_are_closed_here_too_and_its_config_unread_stops_the
     assert _call(rg, "Read", file_path="~/.claude.json") == 0          # Board #216: not taken over from a neighbor yet
     assert _call(rg, "Read", file_path="notes.md") == 0
     capsys.readouterr()
-    for bad in ("{", json.dumps({**other, "guard": {"sensitive_paths": "~/.keys/"}})):
+    for bad in ("{", json.dumps({**other, "guard": {"sensitive_paths": "~/.keys/"}})):        # no git there: refused
         _neighbor(rg, monkeypatch, tmp_path, bad)
-        assert _call(rg, "Read", file_path="notes.md") == 2 and "[sensitive-unread]" in capsys.readouterr().err
+        for tool, args in (("Read", {"file_path": "notes.md"}), ("Bash", {"command": "ls"}), ("Monitor", {"command": "ls"})):
+            assert _call(rg, tool, **args) == 2 and "[sensitive-unread]" in capsys.readouterr().err, tool
+        assert _call(rg, "ListAgents") == 0                 # it reaches no file; nor does a message, which tells of it
+    # a fault elsewhere in it leaves its list whole
+    _neighbor(rg, monkeypatch, tmp_path, json.dumps({"roles": [{}], "guard": other["guard"]}))
+    assert _call(rg, "Read", file_path="~/.keys/one.json") == 2 and _call(rg, "Read", file_path="notes.md") == 0
+
+
+def test_a_neighbors_broken_config_is_read_from_its_last_commit_that_reads(rg, monkeypatch, tmp_path):
+    top = tmp_path / "other"
+    path = top / "conf" / "c.json"
+    path.parent.mkdir(parents=True)
+    git = lambda *a: subprocess.run(["git", "-C", str(top), "-c", "user.name=x", "-c", "user.email=x@example.com", *a],
+                                    check=True, capture_output=True)
+    git("init", "-q")
+    path.write_text(json.dumps({"guard": {"sensitive_paths": ["~/.keys/"]}}), encoding="utf-8")
+    git("add", "."), git("commit", "-qm", "a list")
+    path.write_text("{ broken", encoding="utf-8")
+    git("commit", "-qam", "a commit that broke it")
+    cfg = {**rg._CFG, "projects": {"Other": {"config": str(path), "accept": []}}}
+    monkeypatch.setattr(rg, "_CFG", cfg)
+    monkeypatch.setattr(rg.config, "load", lambda *a: cfg)
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "none"))       # the caller's: it names no repository here
+    closed = lambda: _call(rg, "Read", file_path="~/.keys/one.json") == 2 and _call(rg, "Read", file_path="notes.md") == 0
+    assert closed(), "half written"
+    monkeypatch.delenv("GIT_DIR")
+    git("rm", "-q", "--cached", "conf/c.json"), git("commit", "-qm", "moved away")
+    shutil.rmtree(path.parent)
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "none"))
+    assert closed(), "gone, its folder too"
 
 
 def test_the_runners_logins_are_closed_with_nothing_listed(rg):
-    for path in ("~/.pi/agent/auth.json", "~/.pi/agent/auth.json.bak", "~/.claude/.credentials.json"):
+    for path in ("~/.pi/agent/auth.json", "~/.pi/agent/auth.json.bak", "~/.pi/agent/mcp-auth.json",
+                 "~/.claude/.credentials.json"):
         assert _call(rg, "Read", file_path=path) == 2, path
         assert _call(rg, "Bash", command=f"cat {path}") == 2, path
     assert _call(rg, "Read", file_path="~/.pi/agent/settings.json") == 0

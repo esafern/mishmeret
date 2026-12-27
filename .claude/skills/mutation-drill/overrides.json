@@ -105,12 +105,6 @@
    "new": "passes = bool(event)"
   }
  },
- "notes/job-slots/mutations.json": {
-  "s31 another project's count not read": {
-   "old": "\"slots\": raw.get(\"slots\"),",
-   "new": "\"slots\": None,"
-  }
- },
  "notes/guard-keys/mutations.json": {
   "s2-absent-case-folded": {
    "old": "name == os.path.normpath(t).casefold()))),",

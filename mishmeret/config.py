@@ -598,14 +598,43 @@ def other_project(name):
         state = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state)) \
             if isinstance(state, str) and state else None
         rings, fenced = state and os.path.join(state, "rings.txt"), fenced_claude(raw, state)
-        secrets = (raw.get("guard") or {}).get("sensitive_paths", [])
-        if not (isinstance(secrets, list) and all(isinstance(s, str) and s for s in secrets)):
-            raise ValueError("guard.sensitive_paths is no list of paths")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
     return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings,
-            "fenced": fenced, "homes": state and os.path.join(state, "homes"), "slots": raw.get("slots"),
-            "sensitive": secrets}
+            "fenced": fenced, "homes": state and os.path.join(state, "homes"), "slots": raw.get("slots")}
+
+
+def neighbor_secrets(name):
+    """The `guard.sensitive_paths` of the project `name` in `projects`, read raw as other_project reads, and nothing else
+    of its config: a fault elsewhere in it leaves its list whole. While the file is gone, half written or its list is no
+    list of paths, that of the newest commit of its HEAD that touched the path and reads
+    (notes/design/secrets-build-2026-12-27.md, conditions 8-9). With none of these it raises ConfigError."""
+    def listed(text):
+        got = (json.loads(text).get("guard") or {}).get("sensitive_paths", [])
+        if not (isinstance(got, list) and all(isinstance(s, str) and s for s in got)):
+            raise ValueError("guard.sensitive_paths is no list of paths")
+        return got
+    path = expand(load()["projects"][name]["config"])
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return listed(fh.read())
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        why = f"{type(e).__name__}: {e}"
+    top = os.path.dirname(path)
+    while not os.path.isdir(top):               # its folder may be gone too
+        top = os.path.dirname(top)
+    at = "./" + os.path.relpath(path, top)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}     # the caller's name no other repository
+    git = lambda *a: subprocess.run(["git", "-C", top, *a], capture_output=True, text=True, timeout=3, env=env).stdout
+    try:
+        for sha in git("log", "-5", "--format=%H", "HEAD", "--", at).split():
+            try:
+                return listed(git("show", f"{sha}:{at}"))
+            except (ValueError, TypeError, AttributeError):
+                continue                        # the commit that took it away, or one that broke it
+    except (OSError, subprocess.SubprocessError):
+        pass
+    raise ConfigError(f"{path}: {name}'s list of secrets could not be read ({why}), nor from its last commits")
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.

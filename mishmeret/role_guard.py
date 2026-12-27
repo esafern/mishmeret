@@ -3187,15 +3187,19 @@ def pin_command_refusal(command, cwd, role=None):
 # and a mention's too: `~`, $HOME, ${HOME} or the absolute spelling, a glob word, or a name read against the folder the
 # command runs in. Matched by the file - st_dev and st_ino, links followed (this Mac's volume ignores case:
 # `~/.CLAUDE.JSON` is the file) - and a name that does not exist case-folded. A folder holding one, only for a program
-# that reads what is under it: grep -r, rg, cp -R, rsync -r, tar, zip -r, ditto, find with -exec or into xargs; ls, a bare find list
-# names. Where ~/.claude.json is listed, `claude mcp get` (Claude Code 2.1.345 prints a server's headers whole, 2.1.346
-# redacted - kept refused, for a version that prints them) and `add` with a header are the operator's. `guard.scripts`: a repository script its listed roles alone run - by python, bash, uv run, a
-# path, or `-m` and its dotted name - compared by the file, a link read as the script. NOT READ: a name the guard cannot
-# read whole, a path built in code (`Path.home() / ...`), a relative link by another name, a copy of the script, an
-# import, runpy, a script that runs it. It stops a mistaken read, not a determined one: every session runs as one user.
+# that reads what is under it: grep -r, rg, cp -R, rsync -r, tar, zip -r, ditto, find with -exec or into xargs; ls and
+# a bare find list names. An entry ending in `/` is a folder, and every path under it is closed, there or not
+# (notes/PLAN-SECRETS.md, its limits too); the lists of the projects in `projects` are kept as well. Where
+# ~/.claude.json is listed, `claude mcp get` (Claude Code 2.1.345 prints a server's headers whole, 2.1.346 redacted -
+# kept refused, for a version that prints them) and `add` with a header are the operator's. `guard.scripts`: a
+# repository script its listed roles alone run - by python, bash, uv run, a path, or `-m` and its dotted name -
+# compared by the file, a link read as the script. NOT READ: a name the guard cannot read whole, a path built in code
+# (`Path.home() / ...`), a relative link by another name, a copy of the script, an import, runpy, a script that runs
+# it. It stops a mistaken read, not a determined one: every session runs as one user.
 SENSITIVE = tuple(os.path.expanduser(p) for p in GUARD.get("sensitive_paths", ()))      # absent: none
 # The runners' own logins, closed in every project; a config adds to them and takes none off (Board #56 A).
-LOGINS = ("~/.pi/agent/auth.json","~/.pi/agent/auth.json?*", "~/.claude/.credentials.json")
+LOGINS = ("~/.pi/agent/auth.json", "~/.pi/agent/auth.json?*", "~/.pi/agent/mcp-auth.json",
+          "~/.pi/agent/mcp-auth.json?*", "~/.claude/.credentials.json")
 NOT_YET = (os.path.expanduser("~/.claude.json"),)      # another project's entry that is not taken over (Board #216)
 SCRIPTS = GUARD.get("scripts", {})                                                       # absent: none
 GLOBBY = re.compile(r"[*?\[]")
@@ -3217,8 +3221,8 @@ PYTHON = re.compile(r"python[\d.]*")
 @functools.lru_cache(maxsize=None)
 def _listed():
     """Every entry this project's guard keeps: the runners' logins, its own, and those of each project in `projects`,
-    whose config is read as it stands (config.other_project). One that cannot be read raises ConfigError."""
-    others = [p for name in _CFG.get("projects") or {} for p in config.other_project(name)["sensitive"]]
+    or its last readable commit's (config.neighbor_secrets). With neither, ConfigError."""
+    others = [p for name in _CFG.get("projects") or {} for p in config.neighbor_secrets(name)]
     return tuple(dict.fromkeys([*map(os.path.expanduser, LOGINS), *SENSITIVE,
                                 *(p for p in map(os.path.expanduser, others) if p not in NOT_YET)]))
 
@@ -3271,22 +3275,10 @@ def _holds(folder, targets):
     return next((t for t, tid in targets if tid and (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)
 
 
-def _included(words, letters, longs, targets):
-    """The targets a recursive grep with `words` may open: all, unless plain `--include` globs alone choose its files
-    (`*` and `?`; no other option that chooses, grep's or ugrep's) and none of them matches a target's name."""
-    globs = [b.casefold() for k, w in enumerate(words) for g in [w[10:] if w.startswith("--include=") else
-             w if k and words[k - 1] == "--include" else None] if g is not None for b in _braces(g)]
-    if (not globs or letters & set("gtOMf") or any(re.search(r"[^\w.*?-]", g) for g in globs)
-            or longs - {"--include", "--exclude-dir", "--recursive", "--line-number", "--ignore-case", "--color"}):
-        return targets
-    return [t for t in targets if t[0].endswith(os.sep)
-            or any(fnmatch.fnmatchcase(os.path.basename(t[0]).casefold(), g) for g in globs)]
-
-
 def _sensitive_says(path, how):
     return (f"refused by the role guard [sensitive]: {how} {_home_as_tilde(path)}, which is closed to every "
-            "session (the `guard.sensitive_paths` of this project or of one it names, or Mishmeret's own list) - no model reads or writes it: its own tool reads it in its "
-            "own process, and the reviewer's terminal writes it")
+            "session (the `guard.sensitive_paths` of this project or of one it names, or Mishmeret's own list) - no "
+            "model reads or writes it: its own tool reads it in its own process, and the reviewer's terminal writes it")
 
 
 def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
@@ -3334,24 +3326,29 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     if not targets:
         return None
     masked = mask(command)
-    names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)}
-    # a relative name reaches into a listed folder where it holds the folder's name, or from inside: each such word is
-    # looked up, which is slow, so not in every command that says the name somewhere (`girsa` is a project's too)
     folders = [t for t in targets if t[0].endswith(os.sep)]
+    names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)} | {
+        f.casefold() for t, _ in folders for _, _, files in os.walk(t) for f in files}
+    # a relative name reaches into a listed folder by the name of a file there now or by the folder's own; each such
+    # word is looked up through every cd before it, which is slow, so no other word is
     bases = {os.path.basename(t[:-1]).casefold() for t, _ in folders}
-    inside = bool(_under(os.path.join(cwd, "x"), folders)) or any(
-        re.search(r"\b(?:cd|pushd)\s[^;&|\n]*(?<![\w.-])" + re.escape(b) + r"(?![\w.-])", command, re.I) for b in bases)
     # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
               for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
-        named = inside or os.path.basename(tok).casefold() in names or not bases.isdisjoint(tok.casefold().split(os.sep)[:-1])
+        named = os.path.basename(tok).casefold() in names or not bases.isdisjoint(tok.casefold().split(os.sep)[:-1])
         if relative and not (GLOBBY.search(tok) or named):
             continue                            # a bare word runs from PATH, a relative path needs its name
         word = _expand(tok, command[:start])
-        if UNREAD.search(word):
+        unread = UNREAD.search(word) or re.search(r"[$`]", word)
+        if unread:                              # `FOLDER/$f`: the part that is read says the folder
+            said = word[:unread.start()]
+            hit = folders and os.sep in said and _under(
+                os.path.join(_dir_before(command, masked, start, cwd), said + "x"), folders)
+            if hit:
+                return _sensitive_says(hit, "this command names a file in")
             continue
         # the shell expands a glob in its own words alone: inside quotes or a heredoc, `.*` is an interpreter's text
         # and a word whole: `"$D".[!.]*` is one word, its start a name the guard cannot read
@@ -3361,19 +3358,21 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
             continue
         if not os.path.isabs(word):
             word = os.path.join(_dir_before(command, masked, start, cwd), word)
-            # `cd <a listed folder> && ls`: `ls` is a program's name there, not a file's; a name after `>` is a file's
-            if inside and not (shell_glob or os.sep in tok or os.path.basename(tok).casefold() in names
-                             or os.path.lexists(word) or command[:start].rstrip(" \t").endswith(">")):
-                continue
         for p in (glob.glob(word) if shell_glob else [word]):
             hit = sensitive_of(p, targets)
             if hit:                             # V134 NOTE 1: a mention has a way round
                 return (_sensitive_says(hit, "this command names") + ". If the path is only text in a message or a "
                         "note, write the text with the Write tool and pass its file (`git commit -F FILE`, "
                         "`board.py send --text-file FILE`)")
+    # a file written, moved or taken out in a listed folder, or the folder itself
+    for prog, _, path in write_targets(command, cwd) if folders else ():
+        hit = _under(os.path.join(path, "x"), folders)
+        if hit:
+            return _sensitive_says(hit, f"{_said(prog)} would change what is in")
     for m in _found(READS_UNDER, command, masked):
         prog = m.group(2)
-        words = [_expand(w, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))]
+        words = [_expand(x, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))
+                 for x in (_loop_words(w, command, masked, m.start()) if "$" in w else [w])]
         letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
         longs = {w.split("=")[0] for w in words if w.startswith("--")}
         deep = (prog in ("rg", "tar", "ditto")
@@ -3390,12 +3389,11 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         if (prog == "rg" or prog.endswith("grep")) and not (letters & {"e", "f"} or longs & {"--regexp", "--file"}):
             paths = paths[1:] or ["."]          # the first word is the pattern; with none after it, the folder it runs in
         here = _dir_before(command, masked, m.start(), cwd)
-        open_to = _included(words, letters, longs, targets) if prog.endswith("grep") else targets
-        for w in (w for w in paths if not UNREAD.search(w)):
-            p = os.path.join(here, w)
-            hit = os.path.isdir(p) and _holds(p, open_to)
+        for p in (p for w in paths if not UNREAD.search(w) for p in _globbed(os.path.join(here, w))):
+            hit = os.path.isdir(p) and _holds(p, targets)
             if hit:
-                return _sensitive_says(hit, f"`{prog}` would read")
+                return (_sensitive_says(hit, f"`{prog}` would read") + ". To search a clone: `git -C <the clone> "
+                        "grep`; to copy one: `git clone`")
     if role != OPERATOR and sensitive_of(os.path.expanduser("~/.claude.json"), targets):
         for m in _found(CLAUDE_MCP, command, masked):
             verb, rest = m.group(2), command[m.start(3):m.end(3)]
@@ -4741,14 +4739,15 @@ def check(event, argv):
     _refs_there.cache_clear()
     _listed.cache_clear()
     tool, role = event.get("tool_name") or "", role_of(event, argv)
-    try:
-        _listed()
-    except config.ConfigError as e:
-        return refuse(f"refused by the role guard [sensitive-unread]: {e} - its list of secrets is not known, so nothing "
-                      f"runs until that file reads again; tell the reviewer, whose terminal mends it", event, role)
-    why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
-    if why:                                     # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
-        return refuse(why, event, role)
+    if tool in {*FILE_TOOLS, *SHELL_TOOLS, "Read", "Grep", "Glob"}:     # the calls that can reach a file
+        try:
+            why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
+        except config.ConfigError as e:
+            return refuse(f"refused by the role guard [sensitive-unread]: {e} - its list of secrets is not known, so no "
+                          "command and no file tool runs until that file reads again; a message still goes: tell the "
+                          "reviewer, whose terminal mends it", event, role)
+        if why:                                 # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
+            return refuse(why, event, role)
     why = tool_refusal(tool, role)
     if why:
         return refuse(why, event, role)

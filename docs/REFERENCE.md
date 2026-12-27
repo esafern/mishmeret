@@ -107,7 +107,7 @@ has the Board or the sessions part.
 | `main` | Main's branch, by name |
 | `tools` | `{"<tool name glob>": ["<role>", ...]}`: a tool's owners (Every tool through the guard, below) |
 | `handover` | Hand-over folders, `["~/Downloads"]` (setup_project.py's default). Every role may read there, make a new name, and re-point or remove a link (the roles hand the reviewer a file as a link to its draft), but may not overwrite, move or remove a file or folder already there, edit one in place, or write through a link onto one (notes/PLAN-DOWNLOADS.md) |
-| `sensitive_paths` | `["~/.config/<project>/token.json", ...]`: files no session reads or writes, a glob allowed (The project's secrets and its gated scripts, below) |
+| `sensitive_paths` | `["~/.config/<project>/token.json", ...]`: files no session reads or writes, a glob allowed, a folder by its ending `/` (The project's secrets and its gated scripts, below) |
 | `scripts` | `{"<path from the repository's root>": ["<role>", ...]}`: a script its roles alone run, no `..` in its path |
 | `tracked_writes` | `{"generated": ["<glob from the repository's top>", ...]}`: a tracked text file is changed by the file tools alone; the globs, the files a program writes (A tracked file is changed by the file tools, below) |
 | `retired_remotes` | Remotes never pushed to |
@@ -316,21 +316,32 @@ tool and passed as a file (`git commit -F`, `board.py send --text-file`). A name
 (`st_dev` and `st_ino`, links followed: this Mac's volume ignores case, so `~/.CLAUDE.JSON` is the file), and one that
 does not exist by its name, case-folded; measured on macOS alone. A folder holding one is refused only to a program that
 reads what is under it - `grep -r`, `rg`, `cp -R`, `rsync -r`, `tar`, `zip -r`, `ditto`, `find` with `-exec` or piped into
-`xargs` (a redirect or other stages between them too); `ls` and a bare `find` list names and pass. Where `~/.claude.json` is listed, `claude mcp get` and `claude mcp
-add` with a header are the operator's: `get` printed a server's headers whole on Claude Code 2.1.345 and redacted on
-2.1.346, and stays refused for a version that prints them. The project's own tool reads the file in its own
+`xargs` (a redirect or other stages between them too); `ls` and a bare `find` list names and pass. To search or copy a
+clone that holds one: `git -C <the clone> grep`, `git clone`. Where `~/.claude.json` is listed, `claude mcp get` and
+`claude mcp add` with a header are the operator's: `get` printed a server's headers whole on Claude Code 2.1.345 and
+redacted on 2.1.346, and stays refused for a version that prints them. The project's own tool reads the file in its own
 process, which the guard does not see, as intended; the reviewer's terminal writes it.
+
+AN ENTRY THAT ENDS IN `/` IS A FOLDER, `~/.config/<project>/`: every path under it is closed, there or not, a new file
+and a deeper folder too, and a write, a move or a removal of it. `ls` of it passes. It takes the place of the globs
+`<folder>/*` and `<folder>/.*`, which match only the files that are there. A pin older than this reads such an entry as
+the folder alone and leaves its files open: the entry goes in with the pin's move, never before, and comes out with it
+(notes/PLAN-SECRETS.md, which says what is still not read).
 
 `guard.scripts` gives a script, by its path from the repository's root, to the roles that may run it; any other
 session, a subagent and one with no role among them, is refused as [script]. Read: python, bash or `uv run` with its
 path, `./` or an absolute path, from the main clone or a worktree, and `python -m` or `uv run -m` with its dotted name,
 inside `( )`, `$( )` or backquotes too; a link to it is the script. Reading the script passes.
 
-THE BOUNDARY IS A PROJECT'S; THE FILE IS THE MACHINE'S. Each project's guard reads its own config, so a path one project
-lists is closed to its sessions alone: every project on the machine lists the same paths, or another's roles read it as
-before. Not read: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() /
-...`), a relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. It stops
-a mistaken read, not a determined one: every session runs as one user (Limits, in the README).
+THE BOUNDARY IS A PROJECT'S; THE FILE IS THE MACHINE'S. Each project's guard keeps its own list, the list of each project
+that its `projects` names, and the runners' own logins (pi's, and Claude Code's `~/.claude/.credentials.json`), listed or
+not. A project that names no other keeps none of theirs. While a neighbor's config is gone or cannot be read, its list is
+that of the last commit there that reads: what it has listed since is open here until the file is mended, so a config is
+moved in two steps, the new place first, the old one taken away once its neighbors name the new. With no such commit
+every command and file tool is refused, as [sensitive-unread]; a message still goes. A neighbor's `~/.claude.json` is not taken over (Board #216).
+  Not read: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() / ...`), a
+relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. It stops a
+mistaken read, not a determined one: every session runs as one user (Limits, in the README).
 
 ## A check's own status, and each refusal counted
 
