@@ -352,6 +352,10 @@
   }
  },
  "notes/test-audit/mutations.json": {
+  "m3 #517 MEDIUM 1: a bash -c inherits no variable": {
+   "old": "            why = refusal(role, arg, here, main_tree, read, depth, project_tree, guarded, land_sets)",
+   "new": "            why = refusal(role, arg, here, main_tree, read, depth, project_tree, guarded)"
+  },
   "a10 item 3: the reviewer's words not asked": {
    "old": "    if not because_tests:\n        raise Refused(f\"{why}",
    "new": "    if False:\n        raise Refused(f\"{why}"

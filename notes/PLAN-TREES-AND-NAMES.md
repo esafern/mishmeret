@@ -10,9 +10,10 @@ Three places where the guard judged another folder, file or ref than the one tha
 MEDIUM: an agent types it by mistake, no ref moves, so the ref hook does not see it, and only a fence stops it. The other
 two are LOW, and so is a fourth, left over from the piece before (#2851, LOW 1).
 
-COUNTED on the record of the three projects, 359,295 commands: 1,333 have the first one's shape, 1,287 of them with every
-name written out. All of those judged by main's guard and by this one, each as the role that ran it: no decision differs.
-So the shape is common, no recorded use of it did harm, and the mend refuses no recorded work.
+COUNTED on the record of the three projects, 359,295 commands: 1,441 have the first one's shape. (1,333 by the first
+count, which left out 108 that reach the folder through an assignment.) Judged by main's guard and by this one, each as the
+role that ran it, one decision differs, and rightly: a role of the first project had merged in two of Mishmeret's trees.
+So the shape is common, one recorded use of it broke a rule, and the mend refuses no proper work on the record.
 
 ## What to build
 
@@ -26,6 +27,9 @@ So the shape is common, no recorded use of it did harm, and the mend refuses no 
    `guard.refs` only where the ref is there already, so that a role's own new tag falls under no one else's.
 5. `_as_named`: a worktree or a pin is compared by the file, as the sensitive rule does.
 6. One line in `_leads`, the verifier's own mend (#2851).
+7. From the verifier's round (#2904): `_loop_words` leaves another variable's default to `_expand`, which reads it; the
+   command that a shell or a wrapper runs is judged for each word of the loop round it and in each place it may run; and
+   the first part of a ref's name is compared as the rest is, by the guard and by the ref hook's shell.
 
 ## Files
 
@@ -38,19 +42,27 @@ So the shape is common, no recorded use of it did harm, and the mend refuses no 
 
 - A list that names a guarded tree and then steps over it by a test (`if`, `continue`) is refused: the guard does not run
   the test. None on the record.
+- THE REF HOOK'S OWN TEXT CHANGES, so each project's operator runs `ref_hook.py --install` again after its pin moves.
+  Until then the guard alone holds item 7's last part. `VERSION` stays 2: it says which token a hook passes, and that
+  is unchanged.
 - A git question for each folder named, once; for a ref that only `_fold` brings under a glob, one more.
 - On a volume that keeps two such names apart, both are the operator's where one is.
 
 ## Not built
 
 - A name that cannot be read, from a program's output or a file: it stays let through, as today. Refusing it would stop
-  proper work; how often is on the Board.
+  proper work; how often is on the Board. So do the other kinds of word that the verifier's table found (#2904, NOTE 1).
+  README's Limits names each kind once the pins have moved.
+- The write rules take the first folder of a loop's cd, as today.
 - pi's other spellings of a file that is not there as written (spaces, quotes): the same folder, so the same tree. A
   sensitive path is the only one that could differ, and no config lists one with such a name.
 - The audit's other LOWs: my small items, by the operator's #2896.
 
 ## Measured
 
-- 29 rows, 29 RED, each where its rule is checked.
-- Rule 45: to run, on the 35,122 recorded commands that the new code can read otherwise and one in 20 of the rest.
+- 36 rows, each RED where its rule is checked. One older row re-pointed in the drill's overrides (test-audit's m3).
+- Rule 45, before the round: 51,329 recorded commands (the 35,122 that the new code can read otherwise and one in 20 of
+  the rest): 1 newly refused (The case), 0 let through, 0 faults. It could not show the round's MEDIUM: the record holds
+  no command of that form but in a hook's text. After the round: 17,538 commands, those that the round can read otherwise;
+  the result goes to the verifier on the Board.
 - Not measured: Linux, Windows. The tests stand in for the volume, so they do not depend on it.

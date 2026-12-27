@@ -46,7 +46,7 @@ PATH={path}; HOME={home}; export PATH HOME
 s={shim}
 [ -f "$s" ] || {{ echo "refused by the ref hook: $s is missing, so nothing is checked - the operator installs it again" >&2; exit 1; }}
 lines=$(cat)
-case "$lines" in *" refs/"*) ;; *) exit 0 ;; esac
+case "$lines" in */*) ;; *) exit 0 ;; esac
 printf '%s\\n' "$lines" | env -i PATH="$PATH" HOME="$HOME" GIT_DIR="${{GIT_DIR-}}" \\
     MISHMERET_ROLE="${{MISHMERET_ROLE-}}" CLAUDE_CODE_AGENT="${{CLAUDE_CODE_AGENT-}}" \\
     MISHMERET_LANDING="${{MISHMERET_LANDING-}}" MISHMERET_HOOK_VERSION={version}{checkout} {python} -I "$s" prepared

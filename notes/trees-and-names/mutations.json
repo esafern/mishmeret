@@ -11,6 +11,13 @@
  ["t10 a glob names folders alone", "[p for p in glob.glob(path) if os.path.isdir(p)] or [path]", "glob.glob(path) or [path]"],
  ["t11 git asked of a folder once", "@functools.lru_cache(maxsize=None)      # a loop over many trees asks of each once\n", ""],
  ["t12 an answer kept for one judgment", "    _git_dirs.cache_clear()\n", ""],
+ ["t13 another variable's default stays", "    names = [name]\n    for f in FOR_LIST", "    names = [re.sub(r\"\\$\\{(\\w+):[?-][^}]*\\}\", r\"${\\1}\", name)]\n    for f in FOR_LIST"],
+ ["t14 a loop variable's default", "\\$(?:\\{%s(?::?[-?=][^}]*)?\\}|%s(?!\\w))\"", "\\$(?:\\{%s\\}|%s(?!\\w))\""],
+ ["t15 a wrapped command for each word", "                _loop_words(shell_arg(m), command, masked, m.start()),", "                [shell_arg(m)],"],
+ ["t16 a shell's command in each place", "                _places_before(command, masked, m.start(), cwd)):", "                [_dir_before(command, masked, m.start(), cwd)]):"],
+ ["n0 the first part of a ref's name folded", "    for ref in [name] if _fold(name).startswith(\"refs/\") else", "    for ref in [name] if name.startswith(\"refs/\") else"],
+ ["n0s symbolic-ref's too", "_fold(names[0]).startswith(\"refs/\") else [], None", "names[0].startswith(\"refs/\") else [], None"],
+ ["h1 the hook's shell asks of such a line", "case \"$lines\" in */*)", "case \"$lines\" in *\" refs/\"*)", "mishmeret/ref_hook.py", "test_the_ref_hook_lets_each_roles_work_through"],
  ["n1 main's branch folded", "    if same in [_fold(r) for r in (listing[0][1], MAIN_REF) if r]:", "    if ref in (listing[0][1], MAIN_REF):"],
  ["n2 a named ref folded", "fnmatch.fnmatchcase(ref, pattern) or same == _fold(pattern) or (", "fnmatch.fnmatchcase(ref, pattern) or ("],
  ["n3 a glob's own ref in another case", "_fold(r) == same and fnmatch.fnmatchcase(r, pattern) for r in", "False for r in"],
@@ -26,6 +33,6 @@
  ["n13 the pin that the guard runs from", "            if running and (_as_named(running, real.rstrip(os.sep)) + os.sep)", "            if running and (running + os.sep)"],
  ["n14 a worktree removed by its last part", "                    (r for w, r in WORKTREES.items() if _fold(w).endswith(tail)), None)", "                    (r for w, r in WORKTREES.items() if w.endswith(os.sep + name)), None)"],
  ["n15 a worktree removed by its path", "(r for w, r in WORKTREES.items() if _fold(w) == _fold(path)), None) or next(", "(r for w, r in WORKTREES.items() if w == path), None) or next("],
- ["u1 a quoted run", "                              or [\".\"] * (w.end() == len(lead)))[-1:]     # PREFIX left it: a quoted `run`", "                              )[-1:]", null, "test_uv_run"],
- ["p1 a file URL is the file it names", "    : given.startsWith(\"file://\") ? fileURLToPath(given) : given);", "    : given);", "mishmeret/pi_guard.ts", "test_pi_role"]
+ ["u1 a quoted run", "                              or [\".\"] * (w.end() == len(lead)))[-1:]     # PREFIX left it: a quoted `run`", "                              )[-1:]", null, "test_a_command_behind_uv_run_is_judged_as_it_is_bare"],
+ ["p1 a file URL is the file it names", "    : given.startsWith(\"file://\") ? fileURLToPath(given) : given);", "    : given);", "mishmeret/pi_guard.ts", "test_pi_read_goes_to_the_guard_and_a_sensitive_path_is_not_read"]
 ]

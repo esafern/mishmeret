@@ -142,6 +142,8 @@ OTHERS = [   # a protected ref moved by another, by a form the Bash guard cannot
     ("ex-builder", "W", "git tag alpha-rc9"),
     # in another case: the same file on a volume that ignores it (notes/PLAN-TREES-AND-NAMES.md)
     ("ex-builder", "W", "git update-ref refs/heads/MAIN $OLD"),
+    ("ex-builder", "W", "git update-ref REFS/heads/main $OLD"),
+    ("ex-builder", "W", "git update-ref REFS/replace/$CUR $OLD"),
     ("ex-builder", "W", "git tag -f Known-Good $ROOT"),
     ("ex-builder", "W", "git tag -f Alpha-RC1 $ROOT"),
     ("ex-builder", "W", "git fetch . +$ROOT:refs/tags/known-good"),

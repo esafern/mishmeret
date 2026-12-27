@@ -1948,7 +1948,7 @@ def _owners(name, kind, listing):
     """Each (ref, role, kind) the written `name` may be: as given (`refs/...`), or a short name of kind heads, tags or
     either (None); a glob every protected ref it may cover."""
     found = []
-    for ref in [name] if name.startswith("refs/") else [f"refs/{k}/{name}" for k in ((kind,) if kind else ("heads", "tags"))]:
+    for ref in [name] if _fold(name).startswith("refs/") else [f"refs/{k}/{name}" for k in ((kind,) if kind else ("heads", "tags"))]:
         if "*" not in ref:
             o = _owner(ref, listing)
             found += [(ref, *o)] if o else []
@@ -2121,7 +2121,7 @@ def _written(verb, words, xargs):
     if verb == "symbolic-ref":
         if len(names) > 1 and names[0] == "HEAD":
             return [(names[1], None)], None     # a branch checked out here a second time (the review's MEDIUM 2)
-        return [(names[0], None)] if len(names) > 1 and names[0].startswith("refs/") else [], None
+        return [(names[0], None)] if len(names) > 1 and _fold(names[0]).startswith("refs/") else [], None
     if verb in ("fetch", "pull", "push"):
         if verb == "push" and not (names and (names[0] == "." or names[0].startswith(("/", "~", "./", "../")))):
             return [], None                 # a push to a remote is the push rule's
@@ -2258,10 +2258,12 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
                 if why:
                     return f"{why} (in the script {path})"
     for m in shell_c(command, masked):          # `bash -c "..."`: the quoted argument is a command, read as one
-        why = refusal(role, shell_arg(m), _dir_before(command, masked, m.start(), cwd), main_tree, read,
-                      depth, project_tree, guarded, land_sets)
-        if why:
-            return why
+        for arg, here in itertools.product(         # for each word of a loop around it, in each place it may run
+                _loop_words(shell_arg(m), command, masked, m.start()),
+                _places_before(command, masked, m.start(), cwd)):
+            why = refusal(role, arg, here, main_tree, read, depth, project_tree, guarded, land_sets)
+            if why:
+                return why
     no_role = (f" (this session was started without a role: for the main clone start it as {OPERATOR}; a one-off "
                "session works in a worktree of its own, not a role's)") if role == NO_ROLE else ""
     for m in _found(GIT, command, masked):
@@ -2546,10 +2548,11 @@ FOR_LIST = re.compile(r"\bfor\s+([A-Za-z_]\w*)\s+in\s+([^;\n]*)")
 
 def _loop_words(name, text, masked, at):
     """`name` once for each word of the list a `for VAR in LIST` before `at` gives a variable it holds (each loop
-    before it, in order), and `${VAR:?...}` or `${VAR:-...}` read as `$VAR` - else `[name]`."""
-    names = [re.sub(r"\$\{(\w+):[?-][^}]*\}", r"${\1}", name)]
+    before it, in order), its `${VAR:?...}` or `${VAR:-...}` read as `$VAR` - else `[name]`. Another variable's default
+    stays: `_expand` reads it."""
+    names = [name]
     for f in FOR_LIST.finditer(masked[:at]):
-        var = re.compile(r"\$(?:\{%s\}|%s(?!\w))" % (f.group(1), f.group(1)))
+        var = re.compile(r"\$(?:\{%s(?::?[-?=][^}]*)?\}|%s(?!\w))" % (f.group(1), f.group(1)))
         listed = _expand(text[f.start(2):f.end(2)], text[:f.start()])
         # a word that cannot be read (`$(git ls-files)`) leaves the name as it is, beside the words that can
         words = [b for w in _split(SUBSTITUTED.sub("$", listed)) for b in _braces(w)] or ["$"]

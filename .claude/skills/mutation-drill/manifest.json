@@ -1456,6 +1456,7 @@
   "default": "mishmeret/role_guard.py",
   "selection": {
    "mishmeret/role_guard.py": ["tests/test_trees_and_names.py", "tests/test_uv_run.py"],
+   "mishmeret/ref_hook.py": ["tests/test_ref_hook.py", "-k", "lets_each_roles_work_through"],
    "mishmeret/pi_guard.ts": ["tests/test_pi_role.py", "-k", "sensitive_path"]
   },
   "how": "recorded: notes/PLAN-TREES-AND-NAMES.md, the build (-- its selection -q -x)"

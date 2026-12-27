@@ -50,6 +50,26 @@ def test_a_git_write_in_a_loop_is_judged_in_each_tree_it_lists(rg):
         assert not judged(rg, fine), fine
 
 
+def test_a_default_folder_is_read_with_a_loop_or_without(rg, monkeypatch):
+    monkeypatch.delenv("BOOK", raising=False)
+    for form in (f"git -C ${{BOOK:-{M}}} reset --hard", f"cd \"${{BOOK:-{M}}}\" && git reset --hard", f"git -C ${{BOOK-{M}}} reset --hard",
+                 f"git --git-dir=${{BOOK:-{M}}}/.git --work-tree=${{BOOK:-{M}}} reset --hard", f"GIT_DIR=${{BOOK:-{M}}}/.git git reset --hard",
+                 f"git -C ${{1:-{M}}} reset --hard", f"for t in {S} x; do git -C ${{BOOK:-{M}}} reset --hard; done",
+                 f"for t in {S} {M}; do git -C ${{t:-{S}}} reset --hard; done", f"for t in {S} {M}; do git -C ${{t:?}} reset --hard; done",
+                 f"for t in {S} {M}; do git -C ${{t-{S}}} reset --hard; done"):
+        assert "main tree" in judged(rg, form), form
+    for fine in (f"git -C ${{BOOK:-{S}}} reset --hard", f"for t in {S} {S}2; do git -C ${{t:-{M}}} reset --hard; done"):
+        assert not judged(rg, fine), fine
+
+
+def test_a_loop_reaches_the_command_that_a_wrapper_or_a_shell_runs(rg):
+    for form in ("env -C $t git reset --hard", "uv run --directory $t git reset --hard", "sudo -D $t git reset --hard",
+                 "bash -c \"git -C $t reset --hard\"", "bash -c \"cd $t && git reset --hard\"", "eval \"git -C $t reset --hard\"",
+                 "cd $t; bash -c 'git reset --hard'", "D=$t; env -C $D git reset --hard"):
+        assert "main tree" in judged(rg, f"for t in {S} {M}; do {form}; done"), form
+        assert not judged(rg, f"for t in {S} {S}2; do {form}; done"), form
+
+
 def test_a_glob_is_read_as_the_folders_it_names_now(rg, tmp_path):
     main = tmp_path / "book"
     for name in ("book", "other"):
@@ -91,6 +111,8 @@ def test_a_ref_named_in_another_case_is_the_ref_it_moves(rg, monkeypatch):
                       ("refs/tags/Verified-x", None), ("refs/tags/Verified-y", None), ("refs/tags/V2", None),
                       ("refs/heads/mainline", None)):
         assert rg._owner(ref, listing) == want, ref
+    assert [o[:2] for o in rg._owners("REFS/heads/main", None, listing)] == [("REFS/heads/main", "ex-operator")]
+    assert rg._written("symbolic-ref", ["REFS/heads/main", "refs/heads/x"], False) == ([("REFS/heads/main", None)], None)
 
 
 def test_a_tree_or_a_pin_named_in_another_case_is_that_folder(rg, tmp_path, monkeypatch):
