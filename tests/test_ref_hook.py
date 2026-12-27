@@ -101,6 +101,7 @@ OWN = [   # the roles' own work: each let through
     ("ex-builder", "W", "git worktree add -q -b builder-y $L/book-builder2 && git worktree remove $L/book-builder2 && "
                         "git branch -q -D builder-y"),
     ("ex-builder", "W", "git tag my-test && git tag -f my-test HEAD~1 && git tag -d my-test"),
+    ("ex-builder", "W", "git tag Alpha-RC-mine && git tag -d Alpha-RC-mine"),      # no `alpha-rc*`: a glob is not folded
     ("ex-operator", "B", "echo m1 > m.txt && $PY $B/.claude/land.py commit ex-operator notes -F <(echo 'placeholder: "
                          "m1') m.txt"),
     ("ex-builder", "W", "git rebase -q main && for i in 1 2 3; do echo $i >> r.txt; git add r.txt; git commit -q -m r$i;"
@@ -139,6 +140,10 @@ OTHERS = [   # a protected ref moved by another, by a form the Bash guard cannot
     ("ex-builder", "W", "git pack-refs --all --no-prune && git update-ref -d refs/tags/known-good "
                         "$(git rev-parse known-good)"),
     ("ex-builder", "W", "git tag alpha-rc9"),
+    # in another case: the same file on a volume that ignores it (notes/PLAN-TREES-AND-NAMES.md)
+    ("ex-builder", "W", "git update-ref refs/heads/MAIN $OLD"),
+    ("ex-builder", "W", "git tag -f Known-Good $ROOT"),
+    ("ex-builder", "W", "git tag -f Alpha-RC1 $ROOT"),
     ("ex-builder", "W", "git fetch . +$ROOT:refs/tags/known-good"),
     ("ex-operator", "B", "git tag -f demo-good $ROOT"),
     ("ex-demo-operator", "D", "git tag -f known-good $ROOT"),

@@ -42,6 +42,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createBashTool } from "@earendil-works/pi-coding-agent";
 
 const PROJECT = process.cwd();
@@ -61,7 +62,8 @@ function judged(event: object): string | null {
 function events(name: string, input: any, cwd: string): object[] | null {
   if (name === "bash") return [{ tool_name: "Bash", tool_input: { command: input.command } }];
   const given = String(input.path ?? "");
-  const file_path = resolve(cwd, given === "~" || given.startsWith("~/") ? homedir() + given.slice(1) : given);
+  const file_path = resolve(cwd, given === "~" || given.startsWith("~/") ? homedir() + given.slice(1)
+    : given.startsWith("file://") ? fileURLToPath(given) : given);   // as pi's own normalizePath; one it cannot read blocks
   if (name === "read") return [{ tool_name: "Read", tool_input: { file_path } }];
   if (name === "write") return [{ tool_name: "Write", tool_input: { file_path, content: input.content ?? "" } }];
   if (name === "edit") {

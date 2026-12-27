@@ -657,6 +657,36 @@
    "new": "done < <(term_list \"$SESSION\")"
   }
  },
+ "notes/a12-gaps/mutations.json": {
+  "a28 item 2: the running pin removable": {
+   "old": "            if running and (_as_named(running, real.rstrip(os.sep)) + os.sep).startswith(real.rstrip(os.sep) + os.sep):",
+   "new": "            if False:"
+  },
+  "a34 item 2: a folder holding a pin not read": {
+   "old": "        if _as_named(f, top).startswith(top + os.sep):",
+   "new": "        if False:"
+  },
+  "a36 item 2: pin_of reads TREES alone": {
+   "old": "    for folder in pins_folders():\n        pins, named =",
+   "new": "    for folder in [os.path.join(os.path.realpath(os.path.expanduser(t)), \".pins\") for t in TREES]:\n        pins, named ="
+  }
+ },
+ "notes/guard-keys/mutations-pi.json": {
+  "p2-pi-tilde-home": {
+   "old": "given === \"~\" || given.startsWith(\"~/\") ? homedir() + given.slice(1)\n    : given",
+   "new": "given"
+  }
+ },
+ "notes/uv-support/mutations.json": {
+  "u13 UV_WORKING_DIR not read": {
+   "old": "(c or [x.partition(\"=\")[2] for x in sets if x.startswith(\"UV_WORKING_DIR=\")]\n",
+   "new": "(c\n"
+  },
+  "u14 a second --directory from the first": {
+   "old": "(w.end() == len(lead)))[-1:]",
+   "new": "(w.end() == len(lead)))"
+  }
+ },
  "notes/tmux-servers/mutations.json": {
   "t1 a call by the function names no socket": {
    "old": "tmux() { limited tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} \"$@\"; }",

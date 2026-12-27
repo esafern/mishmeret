@@ -42,7 +42,7 @@ def test_a_command_behind_uv_run_is_judged_as_it_is_bare():
     """Behind uv, its options before `run` and after it, a wrapper on either side, uv by a path or quoted."""
     for uv in ("uv run", "uv run --no-sync", "uv run --", "uv --color never run", "uv run -p 3.12 -w rich --",
                "uv run --with=x", "nohup uv run timeout 60 uv run", '"uv" run', "\\uv run", "/opt/homebrew/bin/uv run",
-               "uv run >/dev/null", "X=1 uv run", "uv run nohup", "uv run $X"):
+               "uv run >/dev/null", "X=1 uv run", "uv run nohup", "uv run $X", "uv 'run'", 'uv "run"', "uv r\\un"):
         assert "operator's" in judged(f"{uv} git push origin b"), uv
         assert "main tree" in judged(f"{uv} git commit -m x", "/work/book"), uv
         assert RG.tmux_refusal(f"{uv} tmux kill-server", "/work/elsewhere", lambda p: None), uv
@@ -51,7 +51,7 @@ def test_a_command_behind_uv_run_is_judged_as_it_is_bare():
     # what is no program of uv's: another program's words, uv's other commands, a read
     for fine in ("uv run echo git push origin b", "uv run --frozen echo git push origin b",
                  "uv run --python=3.12 echo git push", "uv run --no-sync grep -rn git tools", "uv run git status",
-                 "echo uv run git push origin b", "uv sync", "uv pip list", "uv run --help"):
+                 "echo uv run git push origin b", "uv 'run' echo git push origin b", "uv sync", "uv pip list", "uv run --help"):
         assert not judged(fine), fine
     assert not RG.tmux_refusal("uv run --locked rich tmux kill-server", "/work/elsewhere", lambda p: None)
 

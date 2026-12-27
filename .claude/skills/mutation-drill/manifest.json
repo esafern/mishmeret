@@ -1452,6 +1452,15 @@
   "how": "recorded: notes/PLAN-BOARD-OPEN.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/trees-and-names/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_trees_and_names.py", "tests/test_uv_run.py"],
+   "mishmeret/pi_guard.ts": ["tests/test_pi_role.py", "-k", "sensitive_path"]
+  },
+  "how": "recorded: notes/PLAN-TREES-AND-NAMES.md, the build (-- its selection -q -x)"
+ },
+ {
   "file": "notes/said-once/mutations.json",
   "default": "mishmeret/board.py",
   "selection": {

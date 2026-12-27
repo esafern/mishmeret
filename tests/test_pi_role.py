@@ -125,7 +125,8 @@ def test_the_guard_extension_judges_each_pi_tool_call_by_the_projects_own_hook(t
 def test_pi_read_goes_to_the_guard_and_a_sensitive_path_is_not_read(tmp_path):
     """The guard keys (notes/PLAN-GUARD-KEYS.md; mishmeret-architect's condition 11): pi's `read` reaches the project's
     hook as Read with its path, `~` the home folder, so a path `guard.sensitive_paths` lists is blocked under pi too; any
-    other file is read. The `~` path names a file that does not exist (matched by its name), so no real file is read."""
+    other file is read. The `~` path names a file that does not exist (matched by its name), so no real file is read. A
+    `file://` path is the file pi opens by it, in a write too; one that pi cannot read is blocked."""
     proj = project(tmp_path / "proj")
     secret, plain = tmp_path / "secret.json", tmp_path / "plain.txt"
     secret.write_text('{"token": "dummy"}')
@@ -134,14 +135,20 @@ def test_pi_read_goes_to_the_guard_and_a_sensitive_path_is_not_read(tmp_path):
     cfg = project_config(proj)
     write_project(proj, guard=dict(cfg["guard"], sensitive_paths=[str(secret), "~/" + absent]))
     results = pi_run(tmp_path, proj, [["read", {"path": str(secret)}], ["read", {"path": "~/" + absent}],
-                                      ["read", {"path": str(plain)}]])
-    blocked, tilde, ok = results
+                                      ["read", {"path": str(plain)}],
+                                      ["read", {"path": secret.as_uri().replace("secret", "%73ecret")}],
+                                      ["write", {"path": secret.as_uri(), "content": "x"}],
+                                      ["read", {"path": plain.as_uri()}], ["read", {"path": "file://%zz/x"}]])
+    blocked, tilde, ok, url, url_write, url_ok, bad = results
     assert "[sensitive]" in blocked and "dummy" not in blocked, blocked
+    assert "[sensitive]" in url and "[sensitive]" in url_write and "dummy" in secret.read_text(), (url, url_write)
+    assert "plain-text-here" in url_ok and "nothing runs" in bad, (url_ok, bad)
     assert "[sensitive]" in tilde, tilde
     assert "plain-text-here" in ok, ok
     judged = [json.loads(line)["event"] for line in (tmp_path / "hook.log").read_text().splitlines()]
     assert [(j["tool_name"], j["tool_input"]["file_path"]) for j in judged] == [
-        ("Read", str(secret)), ("Read", os.path.join(os.path.expanduser("~"), absent)), ("Read", str(plain))], judged
+        ("Read", str(secret)), ("Read", os.path.join(os.path.expanduser("~"), absent)), ("Read", str(plain)),
+        ("Read", str(secret)), ("Write", str(secret)), ("Read", str(plain))], judged
 
 
 def test_no_role_is_judged_as_no_role_and_no_hook_runs_nothing(tmp_path):

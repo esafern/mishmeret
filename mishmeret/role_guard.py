@@ -59,6 +59,7 @@ import shlex
 import stat
 import subprocess
 import sys
+import unicodedata
 import warnings
 
 import config
@@ -816,7 +817,8 @@ def _leads(command, masked):
                 c, runs = _uv_run(said[1:])
                 if runs:
                     # one folder, the last named (uv 0.13.13, run)
-                    chdir += (c or [x.partition("=")[2] for x in sets if x.startswith("UV_WORKING_DIR=")])[-1:]
+                    chdir += (c or [x.partition("=")[2] for x in sets if x.startswith("UV_WORKING_DIR=")]
+                              or ["."] * (w.end() == len(lead)))[-1:]     # PREFIX left it: a quoted `run`
                     rest, *more = runs
                 continue
             if w.group(1) == "env":
@@ -1494,6 +1496,7 @@ def corpus_roots(path=None):
 CORPUS_ROOTS = corpus_roots()
 
 
+@functools.lru_cache(maxsize=None)      # one process judges one call: a loop over many trees asks of each once
 def _git_dirs(path):
     """(git dir, common dir) of the repository `path` is in, both resolved; None when it is not in one."""
     try:
@@ -1539,10 +1542,24 @@ def pin_of(path):
     into one, by any role."""
     real = os.path.realpath(os.path.expanduser(path))
     for folder in pins_folders():
-        pins = folder + os.sep
-        if real.startswith(pins) and real[len(pins):]:
-            return pins + real[len(pins):].split(os.sep)[0]
+        pins, named = folder + os.sep, _as_named(real, folder)
+        if named.startswith(pins) and named[len(pins):]:
+            return pins + named[len(pins):].split(os.sep)[0]
     return None
+
+
+def _fold(name):
+    """`name` as a volume that ignores case and Unicode form, this Mac's, compares it."""
+    return unicodedata.normalize("NFD", name).casefold()
+
+
+def _as_named(path, folder):
+    """`path`, its head spelled as `folder` is where the two are one folder - by the file, as the sensitive rule asks."""
+    parts, n = path.split(os.sep), folder.count(os.sep) + 1
+    head = os.sep.join(parts[:n])
+    if head != folder and _fold(head) == _fold(folder) and _identity(head) and _identity(head) == _identity(folder):
+        return os.sep.join([folder] + parts[n:])
+    return path
 
 
 def pin_refusal(pin):
@@ -1636,9 +1653,10 @@ def _places_before(text, masked, at, base, keyword_cds=True):
     cds = apart if _READING["apart"] else cds
     states = [(base, None, ())]             # (a place, the place before it, pushd's stack)
     for c, maybe in cds:
-        verb, path = c.group(1), c.group(2) and _expand(_word(text[c.start(2):c.end(2)]), text[:at])
+        verb, word = c.group(1), c.group(2) and _word(text[c.start(2):c.end(2)])
+        paths = _folders(word, text, masked, at) if word else [word]
         moved = []
-        for here, before, stack in states:
+        for path, (here, before, stack) in itertools.product(paths, states):
             # shortcut: with no cd before it on the line, a `cd -` or `popd` goes where the shell was before the
             # command, which the hook's input does not hold - the place is kept; upgrade if the input ever carries it
             if verb == "popd":
@@ -1648,8 +1666,8 @@ def _places_before(text, masked, at, base, keyword_cds=True):
                 rest = stack if verb == "cd" else (here,) + (stack if path == "-" else stack[1:])
                 moved.append((back, here, rest) if back else (here, before, stack))
             else:
-                there = os.path.join(here, path) if path else os.path.expanduser("~")
-                moved.append((there, here, (here,) + stack if verb == "pushd" else stack))
+                for there in _globbed(os.path.join(here, path)) if path else [os.path.expanduser("~")]:
+                    moved.append((there, here, (here,) + stack if verb == "pushd" else stack))
         states = list(dict.fromkeys(states + moved if maybe else moved))
     return list(dict.fromkeys(here for here, _, _ in states))
 
@@ -1716,6 +1734,31 @@ def _in_child(c, masked, spans, at):
     return bool(end) and end.group(0) == "&" and end.start() <= at
 
 
+BRACE_LIST = re.compile(r"(?<!\$)\{([^{}]*,[^{}]*)\}")
+
+
+def _braces(word):
+    """`word` once for each choice of its brace lists (`~/work/{a,b}`), else `[word]`."""
+    b = BRACE_LIST.search(word)
+    return [w for part in b.group(1).split(",") for w in _braces(word[:b.start()] + part + word[b.end():])] if b else [word]
+
+
+def _folders(word, command, masked, at):
+    """Each folder that `word`, in a command at `at`, may name: one for each word that a loop before it lists, whether
+    `word` holds the loop's variable or one set from it (`D=<x>/$t`), and for each choice of a brace list. A name that
+    cannot be read stays as it is, which is no repository."""
+    names = [word]
+    for _ in range(2):
+        names = [_expand(n, command[:at]) for w in names
+                 for n in (_loop_words(w, command, masked, at) if "$" in w else [w])]
+    return list(dict.fromkeys(b for n in names for b in _braces(n)))
+
+
+def _globbed(path):
+    """The folders that a glob names now, or `[path]`."""
+    return [p for p in glob.glob(path) if os.path.isdir(p)] or [path] if GLOBBY.search(path) else [path]
+
+
 def _git_trees(command, masked, m, cwd):
     """The trees a GIT match may use - each place it may run in, its work tree and its repository's (once, when they
     are the same). A command is a tree's when any of them is (girsa-architect on 46b378b: `--git-dir=<main>/.git
@@ -1727,22 +1770,22 @@ def _git_trees(command, masked, m, cwd):
     # then read in the original as the shell reads it
     a, before = m.start(1), command[:m.start()]
     opts, lead = masked[a:m.end(1)], masked[m.start():a]
-    said = lambda at, g: _expand(_word(command[at + g.start(1):at + g.end(1)]), before)
+    said = lambda at, g: _folders(_word(command[at + g.start(1):at + g.end(1)]), command, masked, m.start())
     # the match begins at an assignment before git, whose `${ cd <main>; }` moves the shell: read before git's own words
     _READING["differs"] |= bool(re.search(r"\b(?:cd|pushd|popd)\b", lead))
     places = _places_before(command, masked, a if _READING["apart"] else m.start(), cwd)
     # a relative -C from where the cd went (girsa-verifier's MEDIUM on db7b0ff), and EVERY -C from where the one before
     # it left, as git takes them (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 3: `git -C /work -C book` had read /work)
     for c in re.finditer(r"(?<!\S)-C\s+(" + WORD + ")", opts):
-        places = [os.path.join(place, said(a, c)) for place in places]
+        places = [p for place in places for name in said(a, c) for p in _globbed(os.path.join(place, name))]
     named = {}
     for flag, var in (("--work-tree", "GIT_WORK_TREE"), ("--git-dir", "GIT_DIR")):
         f = re.search(flag + r"(?:=|\s+)(" + WORD + ")", opts)
         v = re.search(r"(?<![\w$])" + var + r"=(" + WORD + ")", lead)
-        named[flag] = said(a, f) if f else said(m.start(), v) if v else None
+        named[flag] = said(a, f) if f else said(m.start(), v) if v else [None]
     trees = []
-    for place in places:
-        work, repo = (named[f] and os.path.join(place, named[f]).rstrip("/") for f in ("--work-tree", "--git-dir"))
+    for place, *names in itertools.product(places, named["--work-tree"], named["--git-dir"]):
+        work, repo = (name and os.path.join(place, name).rstrip("/") for name in names)
         trees += [work or place, (os.path.dirname(repo) if os.path.basename(repo) == ".git" else repo) if repo else place]
     return tuple(dict.fromkeys(trees))
 
@@ -1851,22 +1894,36 @@ def worktree_owner(path):
                 real = os.path.dirname(os.path.realpath(fh.read().strip()))
         except OSError:
             pass
-    return next((r for w, r in WORKTREES.items() if real == w or real.startswith(w + os.sep)), None)
+    return next((r for w, r in WORKTREES.items() if (_as_named(real, w) + os.sep).startswith(w + os.sep)), None)
+
+
+@functools.lru_cache(maxsize=None)
+def _refs_there(where):
+    """Every ref of the repository `where` is in, by its full name; none when git cannot say."""
+    try:
+        return subprocess.run(["git", "-C", where, "for-each-ref", "--format=%(refname)"], capture_output=True, text=True,
+                              timeout=10).stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        return []
 
 
 def _owner(ref, listing):
     """(role, kind) - the role that may move `ref` and why: "main" (main's branch, the operator's), "refs" (a
     `guard.refs` ref, its owner's alone), "replace" (an object replacement, the operator's alone), "worktree" (the
-    branch checked out in a role's worktree) - or None."""
-    if ref in (listing[0][1], MAIN_REF):
+    branch checked out in a role's worktree) - or None. A ref's file is one file in any case, so a name is compared
+    folded; but under a `guard.refs` glob only where the ref is there already: `Verified-x` is no `v*`."""
+    same = _fold(ref)
+    if same in [_fold(r) for r in (listing[0][1], MAIN_REF) if r]:
         return OPERATOR, "main"
     for pattern, owner in REFS.items():
-        if fnmatch.fnmatchcase(ref, pattern):
+        if fnmatch.fnmatchcase(ref, pattern) or same == _fold(pattern) or (
+                fnmatch.fnmatchcase(same, _fold(pattern)) and any(
+                    _fold(r) == same and fnmatch.fnmatchcase(r, pattern) for r in _refs_there(listing[0][0]))):
             return owner, "refs"
-    if fnmatch.fnmatchcase(ref, REPLACE):
+    if fnmatch.fnmatchcase(same, REPLACE):
         return OPERATOR, "replace"
     for path, r in listing[1:]:
-        if r == ref and worktree_owner(path):
+        if r and _fold(r) == same and worktree_owner(path):
             return worktree_owner(path), "worktree"
     return None
 
@@ -2145,8 +2202,9 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
                     continue
                 # a worktree by its path, or by a unique last part of it, as git takes it (the review's MEDIUM 2)
                 path = os.path.realpath(os.path.join(where, name))
-                tail = os.sep + os.path.normpath(name).lstrip(os.sep)
-                owner = WORKTREES.get(path) or next((r for w, r in WORKTREES.items() if w.endswith(tail)), None)
+                tail = _fold(os.sep + os.path.normpath(name).lstrip(os.sep))
+                owner = next((r for w, r in WORKTREES.items() if _fold(w) == _fold(path)), None) or next(
+                    (r for w, r in WORKTREES.items() if _fold(w).endswith(tail)), None)
                 if owner and role not in (owner, OPERATOR):
                     return (f"refused by the role guard [others-worktree]: {name} is {owner}'s worktree - its own, and the operator's to "
                             f"remove or move on the reviewer's word; {ask(owner)}")
@@ -2482,6 +2540,7 @@ def _in_place_files(prog, words):
     return files if in_place else None
 
 
+SUBSTITUTED = re.compile(r"\$\([^()]*\)|`[^`]*`")
 FOR_LIST = re.compile(r"\bfor\s+([A-Za-z_]\w*)\s+in\s+([^;\n]*)")
 
 
@@ -2492,9 +2551,10 @@ def _loop_words(name, text, masked, at):
     for f in FOR_LIST.finditer(masked[:at]):
         var = re.compile(r"\$(?:\{%s\}|%s(?!\w))" % (f.group(1), f.group(1)))
         listed = _expand(text[f.start(2):f.end(2)], text[:f.start()])
-        words = None if UNREAD.search(listed) else _split(listed)       # `$(git ls-files)`: the name stays unread
-        names = [x for n in names for x in ([var.sub(lambda _, w=w: w, n) for w in words]
-                                            if words and var.search(n) else [n])]
+        # a word that cannot be read (`$(git ls-files)`) leaves the name as it is, beside the words that can
+        words = [b for w in _split(SUBSTITUTED.sub("$", listed)) for b in _braces(w)] or ["$"]
+        names = [x for n in names for x in ([n if "$" in w or UNREAD.search(w) else var.sub(lambda _, w=w: w, n)
+                                             for w in words] if var.search(n) else [n])]
     return names
 
 
@@ -3063,11 +3123,12 @@ def _pin_place(path, folders):
     """(`.pins` folder, what `path` is there): "inside" a pin's files, "pin", "pins" (the folder), "holds" (a folder
     holding it) - or (None, None)."""
     for f in folders:
-        if path == f:
+        named, top = _as_named(path, f), path.rstrip(os.sep)
+        if named == f:
             return f, "pins"
-        if path.startswith(f + os.sep):
-            return f, "inside" if os.sep in path[len(f) + 1:] else "pin"
-        if f.startswith(path.rstrip(os.sep) + os.sep):
+        if named.startswith(f + os.sep):
+            return f, "inside" if os.sep in named[len(f) + 1:] else "pin"
+        if _as_named(f, top).startswith(top + os.sep):
             return f, "holds"
     return None, None
 
@@ -3104,7 +3165,7 @@ def pin_command_refusal(command, cwd, role=None):
                 return (f"refused by the role guard [pin]: {_said(prog)} would write into {_home_as_tilde(real)}, "
                         "inside a pinned Mishmeret tree - every hook runs its code, so no role, the operator too, "
                         "changes it: a change is a new Mishmeret commit and its own pin")
-            if running and (running == real or running.startswith(real.rstrip(os.sep) + os.sep)):
+            if running and (_as_named(running, real.rstrip(os.sep)) + os.sep).startswith(real.rstrip(os.sep) + os.sep):
                 return (f"refused by the role guard [pin]: {_said(prog)} would remove or move {_home_as_tilde(real)}, "
                         f"which is or holds {_home_as_tilde(running)}, the pin this guard runs from - with it gone "
                         "every hook fails closed and the undo is refused too; no role, the operator too, removes it")
