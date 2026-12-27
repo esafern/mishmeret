@@ -2445,7 +2445,8 @@ def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join
         words = command[m.start(1):m.end(1)].split()
         opts = [w for w in words if w.startswith("-")]
         paths = [w for w in words if not w.startswith("-")]
-        if not any(o == "--recursive" or (not o.startswith("--") and set(o[1:]) & {"R", "r"}) for o in opts):
+        if not any(o in ("--recursive", "--archive") or (not o.startswith("--") and set(o[1:]) & {"R", "r", "a"})
+                   for o in opts):
             continue
         here = _dir_before(command, masked, m.start(), cwd)
         for src in paths[:-1]:
@@ -3204,7 +3205,8 @@ NOT_YET = (os.path.expanduser("~/.claude.json"),)      # another project's entry
 SCRIPTS = GUARD.get("scripts", {})                                                       # absent: none
 GLOBBY = re.compile(r"[*?\[]")
 PATHISH = re.compile(r"[^\s'\"`;|&<>(),=]+")
-QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'])""" + WORD)    # `"$HOME"/.claude.json`, one word
+# a word the shell reads as another: `"$HOME"/.claude.json`, an escaped character, a brace list
+QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'\\{])""" + WORD)
 READS_UNDER = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(e?grep|fgrep|rg|cp|rsync|tar|zip|ditto|find)"
                          r"(?![^\s;&|()<>])" + ARGS + ")", re.M)
 CLAUDE_MCP = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?claude\s+mcp\s+(get|add-json|add)(?![^\s;&|()<>])"
@@ -3311,6 +3313,18 @@ def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
         hit = sensitive_of(root, targets) or next((t for t, _ in targets for n in {os.path.normpath(t), os.path.realpath(t)}
                                                    for pat in pats if _glob_names(n, os.path.normpath(pat))), None)
         return _sensitive_says(hit, "Glob names") if hit else None
+    if tool in SHELL_TOOLS:
+        return None
+
+    def strings(v):
+        if isinstance(v, (dict, list)):
+            return [s for x in (v.values() if isinstance(v, dict) else v) for s in strings(x)]
+        return [v] if isinstance(v, str) else []
+    # any other tool may send a file out (Artifact), by a key of its own: each short string of its input that is a path
+    for s in strings(tool_input):
+        hit = s and "\n" not in s and len(s) < 1024 and sensitive_of(os.path.join(cwd, os.path.expanduser(s)), targets)
+        if hit:
+            return _sensitive_says(hit, f"{tool} names")
     return None
 
 
@@ -3340,10 +3354,12 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     # a relative name reaches into a listed folder by the name of what stands there now or by the folder's own; each such
     # word is looked up through every cd before it, which is slow, so no other word is
     bases = {os.path.basename(t[:-1]).casefold() for t, _ in folders}
-    # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
+    # each path-like piece, and each word holding a quote, an escape or a brace list as the shell reads it whole (V134
+    # LOW 1: `"$HOME"/.claude.json`); one with blanks in it only when it ends as a listed path does, else it is a text
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
-              for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
+              for w in _braces(_word(m.group())) if w and (not any(c.isspace() for c in w) or "\n" not in w and (
+                  os.path.basename(w).casefold() in names or not bases.isdisjoint(w.casefold().split(os.sep)[:-1])))]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
         named = (os.path.basename(tok.rstrip(os.sep)).casefold() in names
@@ -3528,7 +3544,7 @@ def script_refusal(command, cwd, role=None, scripts=None):
 # takes no prefix of one. Not covered, as tmux's: wezterm behind a variable or a shell function, `kill <pid>`.
 TMUX_PREFIX = PREFIX      # one list of wrappers (it was a second copy of PREFIX's)
 TMUX_KILL = re.compile(BOUNDARY + "(" + TMUX_PREFIX + r")(?:\S*/)?tmux((?:\s+-(?:[2CDlNuvV]+|[cfLST]\s*" + WORD + r"))*)\s+"
-                       r"(kill[\w-]*)(?![\w-])([^;&|\n]*)", re.M)
+                       r"(?!-)([^;&|\n]+)", re.M)       # tmux's own commands (_tmux_calls)
 KILL_VERBS = ("kill-server", "kill-session", "kill-window", "kill-pane")
 KILL_ALIASES = {"killw": "kill-window", "killp": "kill-pane"}
 PKILL = re.compile(BOUNDARY + TMUX_PREFIX + r"(?:\S*/)?(?:pkill|killall|taskkill)(?![\w-])([^;&|\n]*)", re.M)
@@ -3739,6 +3755,18 @@ def _as_run(body, m, command):
 
 
 @_twice
+def _tmux_calls(text):
+    """The words of each of tmux's own commands in `text`: a word that ends in `;` (escaped or quoted) ends one."""
+    calls = [[]]
+    for w in re.finditer(WORD, text):
+        said = _word(w.group())
+        if said.rstrip(";"):
+            calls[-1].append(said.rstrip(";"))
+        if said.endswith(";"):
+            calls.append([])
+    return [c for c in calls if c]
+
+
 def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False):
     """None to let `command` run, or the reason to refuse it: it would stop the live tmux server or the roles' session,
     or close WezTerm's live panes (the comment above). `own_env`, `own_wez`: the command runs in an environment already
@@ -3752,8 +3780,9 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                     "close")
     for m in _found(TMUX_KILL, command, masked):
         prefix, opts = command[m.start(1):m.end(1)], command[m.start(2):m.end(2)]
-        verb, rest = _kill_verb(m.group(3)), command[m.start(4):m.end(4)]
-        if not verb:
+        kills = [(verb, " ".join(call[1:])) for call in _tmux_calls(command[m.start(3):m.end(3)])
+                 for verb in [call[0].startswith("kill") and _kill_verb(call[0])] if verb]
+        if not kills:
             continue
         sock = re.search(r"-([LS])\s*(\S+)", opts)
         if sock and sock.group(1) == "S":           # its socket named: a private one, unless that is the live server's
@@ -3762,11 +3791,15 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                 continue
         elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):
             continue
-        if verb != "kill-server" and not sock:      # by -L or -S another project's roles' session may bear that name
+        for verb, rest in kills:
+            if verb == "kill-server" or sock:       # by -L or -S another project's roles' session may bear that name
+                break
             target = re.search(r"-t\s*(\S+)", rest)
-            session = (_unquote(target.group(1)) if target else "").lstrip("=").split(":")[0]
-            if re.fullmatch(r"[A-Za-z][\w.-]*", session) and session != ROLES_SESSION:
-                continue                    # another session on the live server, named outright: not the roles'
+            session = (target.group(1) if target else "").lstrip("=").split(":")[0]
+            if not re.fullmatch(r"[A-Za-z][\w.-]*", session) or session == ROLES_SESSION:
+                break
+        else:
+            continue                        # other sessions on the live server, each named outright: not the roles'
         return (f"refused by the role guard [tmux-live]: `tmux {verb}` here would reach the LIVE tmux server - the one every "
                 f"role's session runs in. "
                 "A test server is reached only as `env -u TMUX TMUX_TMPDIR=<its own folder> tmux ...`, the folder made "
@@ -4529,8 +4562,9 @@ def main(argv):
         return tools_report()
     try:
         event = json.load(sys.stdin)
-    except ValueError:
-        return 0
+    except (ValueError, RecursionError) as e:
+        return refuse(f"refused by the role guard [guard-fault]: the call could not be read ({type(e).__name__}) - "
+                      f"nothing was checked, so nothing runs; tell {OPERATOR}, which owns the hooks", {}, NO_ROLE)
     # THE GUARD FAILS CLOSED ON ITS OWN FAULT (girsa-architect's Mishmeret audit, item 118, 1): an exception inside a
     # rule left Python with exit 1, which Claude Code reads as a non-blocking error, so the command ran - a push whose
     # tool_input was a string went through. Now the fault is printed and the command refused.
@@ -4749,7 +4783,7 @@ def check(event, argv):
     _refs_there.cache_clear()
     _listed.cache_clear()
     tool, role = event.get("tool_name") or "", role_of(event, argv)
-    if tool in {*FILE_TOOLS, *SHELL_TOOLS, "Read", "Grep", "Glob"}:     # the calls that can reach a file
+    if tool not in PASSES - {"Read", "Grep", "Glob", "Artifact"}:       # the calls that can reach a file
         try:
             why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
         except config.ConfigError as e:

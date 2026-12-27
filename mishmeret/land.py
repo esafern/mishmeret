@@ -707,6 +707,12 @@ def verdict_refusal(where, role, because, head="HEAD"):
                       f"more than documents: send {VERIFIER} the new head for its verdict")
     if passed:
         return passed
+    # main merged in after the verdict moves the base, and the range's patch with it (mishmeret-verifier's #2937)
+    under = next((h for _, h, word in words if word == board_py.LANDS and h in commits), None)
+    if under:
+        return (f"{VERIFIER}'s READY TO LAND names {under[:8]}, a commit of this branch, but the change from "
+                f"{where.main_branch} up to it is no longer the one it judged, as when {where.main_branch} is merged in "
+                f"after it: send {VERIFIER} the new head for its verdict, then leave the branch as it is (land rebases it)")
     return (f"no READY TO LAND from {VERIFIER} names this branch's head or a commit under it: a code landing needs "
             f"it - {VERIFIER} sends it typed: board.py send --role {VERIFIER} --to {role} --text-file F --verdict "
             f"'READY TO LAND' --head $(git rev-parse HEAD)")

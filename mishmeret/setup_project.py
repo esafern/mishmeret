@@ -48,6 +48,9 @@ def weak_hooks(settings):
     (Claude Code's default, unset, is 60), or no `"onFailure": "block"` in the command's own entry: either way a call
     the guard has not judged runs. One reader of the entries for both (mishmeret-verifier's NIT 1 on the plan)."""
     out = []
+    if settings.get("disableAllHooks"):
+        out.append("the project's .claude/settings.json sets \"disableAllHooks\": true: no hook runs, the role guard's "
+                   "neither, so no call is judged - take that key out")
     for e in settings.get("hooks", {}).get("PreToolUse", []):
         for h in e.get("hooks", ()):
             if "role_guard.py" not in h.get("command", ""):
