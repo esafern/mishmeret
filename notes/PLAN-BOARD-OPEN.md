@@ -36,9 +36,11 @@ It is on this branch, and its tests pass.
    from `~/`, from `/`, or in the tree of the role whose words they are. The link's text is what opens; a `:line` stays
    outside it as plain text. No link after a placeholder's end or a variable (`<pin>/x.py`, `$T/x.py`): none of the 158 on
    the two records was a file. Its six callers pass the role.
-2. THE CLICK posts the path and the role to `/api/open`. The sign that says "Copied" says "Opened <the file>" or "Not
-   opened: <why>", under the path, for 4 seconds. A drag that selected text opens nothing. A path in an option opens, and
-   does not answer the question; an address there no longer does either (4 above).
+2. THE CLICK posts the path and the role to `/api/open`. A drag that selected text opens nothing. A path in an option
+   opens, and does not answer the question; an address there no longer does either (4 above). THE LOOK is
+   girsa-ui-steward's (#2883): the text's own color, a dotted underline in the muted color, solid under the pointer or
+   the focus. A sign of its own at the window's foot, never over the options, says "Opened <the file>" for 4 seconds or
+   "Not opened: <why>" for 8, to a screen reader too (`role="status"`). "Copied" stays as it is.
 3. THE SERVER, `/api/open`, beside `/api/start` and behind the same checks: `open -t -- FILE`, an argument list, no shell.
    `named_file()` finds the file: links followed, a regular file alone. A relative path is looked for in each of the
    role's trees, in the config's order, and in the root for a role with none. A folder, a missing file, a role with no
@@ -56,7 +58,8 @@ It is on this branch, and its tests pass.
 `-t`; the origin check; a regular file alone; links followed; the later tree; the root for a role with none; another
 project's role; the Mac alone; `open`'s refusal said; each part of the pattern (the extension, the placeholder, the
 longer name, `:line`); the role's words alone; the option not answered, by a path and by an address; the drag; the Enter
-key; the `tabindex` dropped.
+key; the `tabindex` dropped, and given back; the role sent with the path. AS RUN on the prototype: 25 rows, 25 RED, each
+where its rule is checked. How long the sign stays, and the look, have no test.
 
 ## Not built
 

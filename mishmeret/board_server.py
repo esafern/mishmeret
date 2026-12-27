@@ -80,9 +80,13 @@ button.stall{font-family:inherit;line-height:inherit;font-feature-settings:inher
 button.msglink{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button.msglink:hover{text-decoration:underline}
 button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .msg .ans{overflow-wrap:anywhere}
-.path{text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}.path:hover{text-decoration-style:solid}
-.path:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+/* A PATH THAT OPENS ITS FILE, and what the click did, at the window's foot: never over the options (girsa-ui-steward) */
+.path{text-decoration:underline dotted var(--muted);text-underline-offset:2px;cursor:pointer}
+.path:hover,.path:focus-visible{text-decoration:underline solid}.path:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .opt:disabled .path{text-decoration:none;cursor:inherit}   /* a closed question's option takes no click */
+#opened{position:fixed;z-index:1;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;overflow-wrap:anywhere;
+ font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:0 4px;pointer-events:none}
+#opened:empty{display:none}
 /* COPY ON SELECT'S SIGN: a muted word beside the pointer for a moment, over the page's ground - no toast, no colour
    (girsa-ui-steward) */
 #copied{position:fixed;z-index:1;font-size:11.5px;color:var(--muted);background:var(--bg);padding:0 4px;pointer-events:none}
@@ -176,6 +180,7 @@ a,a:visited{color:var(--accent);text-decoration:none}a:hover{text-decoration:und
 <section id="q"><div class="qhead"><h2 id="qtitle">Questions for you</h2><button id="toggle"></button><button id="deftoggle"></button><button id="qatoggle"></button><button id="tokentoggle">Tokens by role</button><button id="visittoggle">Visitors</button><button id="landtoggle"></button></div>
 <div id="qlist"></div></section>
 <div id="copied" hidden></div>
+<div id="opened" role="status"></div>
 <script>
 "use strict";
 const ROLES = ["ui-steward", "architect", "operator", "verifier", "builder"];
@@ -509,9 +514,11 @@ async function startRole(role) {   // its corner's Start: agents.sh ROLE on the 
   refresh(true);
 }
 async function openFile(el) {
-  const at = el.getBoundingClientRect(), body = {path: el.dataset.open, role: el.dataset.role};
+  const said = document.getElementById("opened"), body = {path: el.dataset.open, role: el.dataset.role};
+  said.textContent = "";
   const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
-  sign((r.ok ? "Opened " : "Not opened: ") + await r.text(), at.left, at.bottom + 24, 4000);
+  said.textContent = (r.ok ? "Opened " : "Not opened: ") + await r.text();
+  clearTimeout(said.timer); said.timer = setTimeout(() => { said.textContent = ""; }, r.ok ? 4000 : 8000);
 }
 async function send(id, answer) {
   const note = (document.querySelector(`textarea[data-note="${id}"]`) || {}).value || "";
@@ -572,9 +579,6 @@ addEventListener("hashchange", goToQA);
 // the browser collapses it only after mouseup's listeners). Read as it stands at each end of the press - selectionchange
 // comes later than a quick double-click's mouseup. The left button only: a right click selects a word on a Mac.
 // shortcut: a drag re-selecting exactly the old selection copies nothing (and says nothing) - a double-click does
-const sign = (words, x, y, ms) => { const c = document.getElementById("copied"); c.textContent = words; c.hidden = false;
-  c.style.left = Math.max(Math.min(x + 12, innerWidth - c.offsetWidth - 4), 0) + "px"; c.style.top = Math.max(y - 20, 0) + "px";
-  clearTimeout(c.timer); c.timer = setTimeout(() => { c.hidden = true; }, ms); };
 const selAt = () => { const s = getSelection(); return [s.anchorNode, s.anchorOffset, s.focusNode, s.focusOffset]; };
 let pressedAt = [];
 document.addEventListener("mousedown", e => {
@@ -586,8 +590,11 @@ document.addEventListener("mousedown", e => {
 document.addEventListener("mouseup", e => {
   const text = getSelection().toString();
   if (e.button || selAt().every((x, i) => x === pressedAt[i]) || !text.trim() || e.target.closest("textarea, input") || /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
+  const sign = words => { const c = document.getElementById("copied"); c.textContent = words; c.hidden = false;
+    c.style.left = Math.min(e.clientX + 12, innerWidth - c.offsetWidth - 4) + "px"; c.style.top = Math.max(e.clientY - 20, 0) + "px";
+    clearTimeout(c.timer); c.timer = setTimeout(() => { c.hidden = true; }, 1200); };
   // navigator.clipboard is there: the page is served to 127.0.0.1 and localhost alone (ALLOWED_HOSTS), secure contexts
-  navigator.clipboard.writeText(text).then(() => sign("Copied", e.clientX, e.clientY, 1200), () => sign("Not copied", e.clientX, e.clientY, 1200));
+  navigator.clipboard.writeText(text).then(() => sign("Copied"), () => sign("Not copied"));
 });
 refresh(true).then(goToQA); setInterval(() => refresh(false), 5000);
 </script></body></html>"""

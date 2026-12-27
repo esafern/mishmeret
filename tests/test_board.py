@@ -1862,7 +1862,8 @@ def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
     one = os.path.realpath(str(tmp_path / "one" / "notes" / "x.md"))
     body = ("See notes/x.md:12, '~/notes/y.txt' (/ex/z.py). Not <pin>/notes/x.md, $T/notes/x.md, main/a..HEAD, and/or, ~/notes "
             "or notes/x.md-old; https://example.org/notes/x.md is an address.")
-    item = bs.board.ask("ex-builder", "Placeholder decision", body, "decision", ["a=Do Y | as notes/x.md has it", "b=Leave it | see http://127.0.0.1:1/placeholder"])
+    item = bs.board.ask("ex-builder", "Placeholder decision", body, "decision",
+                        ["a=Do Y | as notes/x.md has it", "b=Leave it | see http://127.0.0.1:1/placeholder"])
     server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
@@ -1876,33 +1877,36 @@ def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
             other = page.evaluate("""() => { const d = document.createElement('div');
                 d.innerHTML = linkify('Read notes/x.md and ~/notes/y.txt', 'Other/other-role');
                 return [...d.querySelectorAll('.path')].map(a => a.textContent); }""")
-            shown = "!document.getElementById('copied').hidden"
+            def says():                  # the sign at the window's foot, once the click is answered; then taken away
+                page.wait_for_function("document.getElementById('opened').textContent", timeout=3000)
+                return page.evaluate("""() => { const s = document.getElementById('opened'), words = s.textContent;
+                    s.textContent = ''; return words; }""")
             page.locator(".card .body .path").first.click()
-            page.wait_for_function(shown, timeout=3000)
-            said = [page.evaluate(SIGN)["words"], list(opened)]
+            said = [says(), list(opened)]
+            assert said == ["Opened " + one, [["open", "-t", "--", one]]], said
             opened.clear()
-            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
             page.locator(".card .opt .path").click()
-            page.wait_for_function(shown, timeout=3000)
+            says()
+            page.wait_for_timeout(300)                    # an answer is a request of its own; and it takes the card away
             in_option = [list(opened), bs.board.items()[item["id"]]["answer"]]
+            assert in_option == [[["open", "-t", "--", one]], None], f"a path in an option answered it: {in_option}"
             page.locator(".card .opt a").click()          # a page of its own, on a port that nothing answers
             page.wait_for_timeout(300)
-            in_option += [len(ctx.pages), bs.board.items()[item["id"]]["answer"]]
+            in_option = [len(ctx.pages), bs.board.items()[item["id"]]["answer"]]
+            assert in_option == [2, None], f"an address in an option answered it: {in_option}"
             opened.clear()
             answer.update(rc=1, err="placeholder: no application")
-            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
             page.locator(".card .body .path").first.focus()
             page.keyboard.press("Enter")
-            page.wait_for_function(shown, timeout=3000)
-            refused = page.evaluate(SIGN)["words"]
+            refused = says()
             opened.clear()
-            page.evaluate("() => { document.getElementById('copied').hidden = true; }")
             b = page.locator(".card .body .path").first.bounding_box()
             page.mouse.move(b["x"] + 2, b["y"] + b["height"] / 2)
             page.mouse.down()
             page.mouse.move(b["x"] + b["width"] - 2, b["y"] + b["height"] / 2, steps=8)
             page.mouse.up()
-            page.wait_for_function(shown, timeout=3000)
+            page.wait_for_function("!document.getElementById('copied').hidden", timeout=3000)
+            page.wait_for_timeout(300)                    # what an opening, were there one, would take
             dragged = [page.evaluate("getSelection().toString()"), page.evaluate("navigator.clipboard.readText()"),
                        page.evaluate(SIGN)["words"], list(opened)]
             browser.close()
@@ -1910,9 +1914,6 @@ def test_a_path_in_a_roles_words_is_a_link_that_opens_it(tmp_path, monkeypatch):
         server.shutdown()
     assert links == ["notes/x.md", "~/notes/y.txt", "/ex/z.py", "https://example.org/notes/x.md"], links
     assert other == ["~/notes/y.txt"], other
-    assert said == ["Opened " + one, [["open", "-t", "--", one]]], said
-    assert in_option[:2] == [[["open", "-t", "--", one]], None], f"a path in an option answered it: {in_option}"
-    assert in_option[2:] == [2, None], f"an address in an option answered it: {in_option}"
     assert refused == "Not opened: placeholder: no application", refused
     assert dragged[0] and dragged[0] in "notes/x.md" and dragged[1:] == [dragged[0], "Copied", []], dragged
 
