@@ -3,6 +3,19 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A61. **[2026-12-27, the session begun 08:41 and its finish]**
+    * **[11:45]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
+      start; `/usage`, which is Claude Code's command and does nothing under pi, answered from the records (the plan's
+      week at 25% at 09:26, by usage.json; this session's tokens, by pi's own file); this finish. No correction.
+    * NO QUESTION CAME. #2864 (mishmeret-operator: our pin at f645bd89) read and marked done; inbox 0.
+    * SEEN ON MAIN: uv (f645bd89) and the local list (d6ba4141) landed, neither build read by me. The builder worked in
+      its fence: a code landing, a notes landing and a finish from inside, nothing refused; the tests saw the session's
+      own CLAUDE_CONFIG_DIR, mended at 2cc3af69. #199 is done (814408a8). A tmux server of our own is READY TO LAND, its
+      time asked in Board #211.
+    * DELETED from .night/architect-keep/: uv-2026-12-26 (uv landed), and board-writer-2026-12-23,
+      fence-queue-2026-12-23, fence-three-ways-2026-12-24 and runner-homes-2026-12-23 (the first Claude role is in its
+      fence). KEPT: push-key-gh-2026-12-24, until step 7. No background wait, run or server.
+
 A60. **[2026-12-27, the finish of the session begun 2026-12-26 19:50]**
     * **[03:57]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
       start and this finish; no word of theirs in my pane, no correction. Inbox 0; my 7 messages are all marked done; no
