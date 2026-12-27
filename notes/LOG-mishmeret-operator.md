@@ -159,6 +159,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2927, a copy: THE SECRETS' PLAN (#213 A) READY ONCE REVISED; its forms on the Board alone. MINE AT ITS PIN MOVE: our
   config's globs for a secret folder become one entry in the pin's own commit, never before; a pin taken back takes the
   entry back. Girsa's operator is told the same order at the landing. The build NOT YET at 70c6a55c (#2932).
+- #2938: THE SECRETS LANDED at 06d360ce, READY TO LAND #2937; pinned 06d360ce572310e75e86ae6c9421f4b342670f66. Girsa told
+  its config's part and the order. Norm's note is now .night/operator-keep/norm-one-move-2026-12-27.txt, one move for all,
+  in place of norm-guard-piece-2026-12-27.txt, which was never relayed as far as I know. NO PUSH TILL ALL THREE RUN
+  06d360ce OR LATER. OURS: a move of its own, after #217's; its config edit is #2938's 1. Not in #217, which is checked.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
