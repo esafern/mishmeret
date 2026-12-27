@@ -193,6 +193,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   until it restarts, after its running measurement; naming us in its `projects` undecided. BEFORE THE PUSH: that restart
   asked after, and our architect's pi started anew by the tmux move. AFTER OUR MOVE: a note for Norm that all three have
   moved, for the reviewer to relay; it pushes nothing till then.
+- THE MOVE: "tonight" at 22:56, then "tomorrow" at 22:58, my pane. Both roles asked to stop (#2976, #2977) and told at once
+  to go on; nothing begun. TOMORROW, on "back": both roles stopped, main free, my notes landed, the watch off, the landing.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
