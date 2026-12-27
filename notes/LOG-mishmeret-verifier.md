@@ -9,7 +9,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   `--not --remotes=origin` trusts a tracking ref whose branch is gone at the remote, and a commit is published again unread;
   `origin/<main>..<sha>` is not so. My first mend, `git fetch --prune`, is refused by the first project's guard: a mend is asked of each
   project's guard before it is sent (R37). Before it, an early read of 3e9d5e34 (#2868): git's own failure read as clean, and a line of
-  the plan. A second finding for the normalizer is on the Board alone (#2871). push-skills-build-2026-12-27.md; verifier-keep/ps2/.
+  the plan. A second finding for the normalizer is on the Board alone (#2871). THE ROUND (#2872),
+  at 87d46ace: READY TO LAND, both LOW and the NIT in, the eight rows RED. push-skills-build-2026-12-27.md; verifier-keep/ps2/.
 
 - **V537.** 2026-12-27 - #2859, the builder: the plan of the push skills (M126; #31, Board #126 A part 2), at 2c236228: READY ONCE
   REVISED (#2860, the copy #2861). RUN: the prototype and main's lane check on our 81 pushed ranges, none unlike; ten shapes of a range on

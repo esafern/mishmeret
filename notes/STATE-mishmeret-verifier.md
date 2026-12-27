@@ -7,7 +7,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525). Our pin's move (Board #207 A) landed as checked (V536).
-- The push skills: READY TO LAND (V538). Owed: the core's push text, the operator's (#2867); LOW 1 and 2, now or then.
+- The push skills: READY TO LAND, the round too (V538). Owed: the core's push text, the operator's (#2867).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/

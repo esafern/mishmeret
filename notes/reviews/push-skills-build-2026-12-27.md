@@ -5,6 +5,10 @@ the shipped push-and-pin skill, README's Operator line, one test. The plan's rev
 
 Verdict: **READY TO LAND** (#2870, the copy #2871). Two LOW, a NOTE, a NIT.
 
+THE ROUND (#2872), 87d46ace53d7aeeff23ca34e7d5bd675b6c87f8f, one commit on it: **READY TO LAND**, no finding. Both LOW and the NIT are
+in, nothing else. The eight rows on the final wording, each RED at its own shape, the new one with this role's first form put back; 32
+tests passed; `guard.main` stands in each project's config. The whole suite not run: the landing's gate runs it.
+
 ## Run, on a copy at that head
 
 - The seven rows of notes/push-skills/mutations.json, on the last wording: each RED at its own shape; the test green unmutated.
