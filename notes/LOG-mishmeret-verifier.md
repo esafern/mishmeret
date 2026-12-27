@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V551.** 2026-12-27 - #2930, the builder: the secrets' BUILD (Board #213 A) at 70c6a55c: NOT YET (#2931; the copy #2932). One MEDIUM, three
+  LOWs, four NOTES; the forms are on the Board alone (#2157). The suite 865 passed, 29 rows RED, the record as the builder counted it (134, 12, 3
+  newly refused, none let through). A fourth table, 141 rows for the builder's own question: main refuses 45 that the build passes, by two
+  causes. MY MISS (R37, a row): the first cause was in the mend I sent with the plan's review. A trial mend closes all 45 and refuses nothing more
+  on the record. FOR THE ROUND: main's side of the record is in scratchpads 146481333458 (sec/cost) and 365713626780 (sec/rec, the rows
+  judged again); both guards under ONE config in a whole-hook run, since a config in scratch loses [in-place] (hook_cfg.py). SEEN: R65 on main
+  at 386264f9, the same patch as ede4011e. secrets-build-2026-12-27.md; verifier-keep/sec2/.
 - **V550.** 2026-12-27 - #2925, the operator: our pin to d7fcefe2 joined with the tmux line, 63f3fcf5: READY TO LAND, after the reviewer's
   answer to Board #217. No shell script, nor the hand, differs between the two pins, so #2892's runs hold; the new pin's own
   `hand._hooks` run on a copy writes the ref hook again and asks tmux nothing. The suite 859 passed. own-pin-d7fcefe2-2026-12-27.md; verifier-keep/pin20/.
