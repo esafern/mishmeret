@@ -14,5 +14,6 @@
  ["p13 the block brings its own import", "    import glob                                 # here, so the block brings what it needs\n", ""],
  ["p14 the message says what passes", "f\"Read, Grep and Glob inside {ROOT}, and ToolSearch, pass, so", "f\"So"],
  ["p15 the message is not the reviewer's own machine's, the pin", "{pin}: from a terminal on this \"\n                      f\"machine, run", "{pin}: in your own \"\n                      f\"terminal, run"],
- ["p16 the message is not the reviewer's own machine's, the checkout", "{checkout}: from a terminal on this machine, clone", "{checkout}: in your own terminal, clone"]
+ ["p16 the message is not the reviewer's own machine's, the checkout", "{checkout}: from a terminal on this machine, clone", "{checkout}: in your own terminal, clone"],
+ ["p17 a folder's entry holds what stands in it", "for q in files if q.endswith(os.sep) for d,", "for q in () for d,"]
 ]

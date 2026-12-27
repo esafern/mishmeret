@@ -124,3 +124,25 @@ def test_the_shim_never_passes_what_the_guard_refuses(clone, monkeypatch):
         ours = shim._reads_pass({"tool_name": tool, "tool_input": args, "cwd": str(clone)})
         assert not (guard and ours), (tool, args)
     assert refused >= 7
+
+
+def test_the_shim_reads_a_folders_entry_as_the_guard_does_and_no_file_with_a_second_name(clone):
+    """notes/PLAN-SHIM-READER.md. An entry that ends in `/` is a folder with all that stands under it: a file of it
+    under another name in the clone is not read, nor anything while it links into the clone. A file with a second name
+    is not read whatever it is, since the guard closes some that no config lists; one with a single name is."""
+    config, deep = clone / ".mishmeret" / "config.json", clone.parent / "secret" / "a" / "deep.txt"
+    config.write_text(json.dumps(dict(json.loads(config.read_text()),
+                                      guard={"sensitive_paths": [f"{clone.parent}/secret/"]})))
+    deep.parent.mkdir()
+    deep.write_text("placeholder")
+    os.link(deep, clone / "deep.txt")
+    (clone.parent / "unlisted.txt").write_text("placeholder")
+    os.link(clone.parent / "unlisted.txt", clone / "other.txt")
+    for name in ("hard.txt", "deep.txt", "other.txt"):
+        for event in (call("Read", file_path=name), call("Grep", pattern="x", path=name)):
+            rc, said = ask(clone, event)
+            assert rc == 2 and "This check failed" not in said, (event, said)
+    for event in (call("Read", file_path="README.md"), call("Grep", pattern="x"), call("Glob", pattern="*.txt")):
+        assert ask(clone, event) == (0, ""), event
+    os.symlink(clone / "README.md", deep.parent / "into")       # the folder's own link: the file it names is a secret
+    assert ask(clone, call("Read", file_path="README.md"))[0] == 2

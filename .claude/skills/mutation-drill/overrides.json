@@ -206,6 +206,20 @@
    "new": "        cfg, role = config.load(), None"
   }
  },
+ "notes/missing-pin/mutations.json": {
+  "p7 the target inside the clone": {
+   "old": "    if not _inside(path, ROOT):\n        return False\n    # a file with a second name",
+   "new": "    # a file with a second name"
+  },
+  "p8 a hard link to a secret": {
+   "old": "os.stat(path).st_nlink > 1",
+   "new": "False"
+  },
+  "p9 a hard link to a secret, by Grep": {
+   "old": "    return tool == \"Glob\" or not (os.path.isfile",
+   "new": "    return tool != \"Read\" or not (os.path.isfile"
+  }
+ },
  "notes/live-runner/mutations.json": {
   "r6-runner-unreadable-as-absent": {
    "old": "            print(\"unknown\")\n            print(f\"role_sessions: could not read the running sessions - {e}\", file=sys.stderr)\n            return 1\n        return 0\n    if argv[:1] in (",
