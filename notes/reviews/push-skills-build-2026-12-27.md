@@ -9,6 +9,19 @@ THE ROUND (#2872), 87d46ace53d7aeeff23ca34e7d5bd675b6c87f8f, one commit on it: *
 in, nothing else. The eight rows on the final wording, each RED at its own shape, the new one with this role's first form put back; 32
 tests passed; `guard.main` stands in each project's config. The whole suite not run: the landing's gate runs it.
 
+THE LANDING'S REDS (#2874), aebbdb1709b49f88a1ecdebc8aa2b024ee9c8ffb, one commit on the two, rebased (their patch ids the same): **READY TO LAND** (#2878).
+The gate had gone red on 87d46ace. The drill's manifest had no row for the new mutations file: red on both heads that I had passed, a
+row of my own on the Board (R2), since at the second the machine was free and I left the suite to the gate. And a test of a role's home
+read the session's own CLAUDE_CONFIG_DIR: red on main too, from a fence. Both seen red on 87d46ace, green here. The
+whole suite, in four parts: 850 collected, 850 passed; not run whole inside a fence, which the builder's gate does.
+
+THE CORE'S TEXT (#2876; the plan's part 5), d531457311ff66ffa556ae02f4a02648192bd434, operator-core-push, to land right after:
+**READY TO LAND** (#2877). Read with the skill at aebbdb17: the core alone tells an operator of the word, the scan and the skill, and
+says nothing that the skill says otherwise. RUN, both texts on one head: five test files, 53 passed; the operator's two scans on what
+stands to be pushed, clean. LOW, its brief: the file of names has no mail address, and the roster holds none; a name written whole on
+one line misses an address made of it, each word on its own line finds one form of two. NOTE: two projects' own texts quote or do what
+the core said before; theirs, at their bumps. secretnoise.py, where.py.
+
 ## Run, on a copy at that head
 
 - The seven rows of notes/push-skills/mutations.json, on the last wording: each RED at its own shape; the test green unmutated.

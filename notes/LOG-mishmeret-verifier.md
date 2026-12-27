@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V539.** 2026-12-27 - #2874, the builder: the push skills' landing was red, two tests, mended at aebbdb17: READY TO LAND (#2878, the copy #2879). One of the
+  two was red on both heads that I had passed, the suite left to the gate: a miss of my own on the Board (R2). The tests to run in the
+  suite's place are those that read ANY file of the diff, each looked for by its name; I had looked for the skill's and README's, not
+  the mutations file's. The whole suite here: 850 passed. #2876, the operator: the core's push text, d5314573, READY TO LAND (#2877), one LOW: no mail address in
+  its file of names. A red of my own on the way: GIT_AUTHOR_NAME, exported in my shell for a cherry-pick, overrode the test's author.
+  push-skills-build-2026-12-27.md.
+
 - **V538.** 2026-12-27 - #2869, the builder: the push skills, built, at c3d69f21: READY TO LAND (#2870, the copy #2871). RUN: the seven
   rows, each RED at its own shape; four test files, 46; the skill's command on 90 real pushes. LOW 1 is a hole in my own form (#2860):
   `--not --remotes=origin` trusts a tracking ref whose branch is gone at the remote, and a commit is published again unread;
