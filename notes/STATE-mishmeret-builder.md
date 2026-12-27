@@ -19,42 +19,42 @@
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
-- M1-1 (#153 A) ..3d2f84e (M83). Open: NOTE 1. #148 A ..d72c2bd (M84).
+- M1-1 (#153 A) ..3d2f84e (M83). Open: NOTE 1.
 
 ## In flight
 
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT).
   At 97% of the week: finish and exit (#164 A).
 - The hand (M91), LANDED, and running (#2862).
-- #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
-  alone (#2157; #184 A).
-- #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
+- M99-M101 LANDED ..22518f66. What #2385, #2427 and #2430 leave open is on the Board alone (#2157; #184 A).
 - M102-M115 LANDED ..86f55f23: the fence and its homes, land.py's two words, the drill faster. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
-- M119, M120, M122-M125 LANDED ..f645bd89. What #2850 leaves open is on the Board alone, for the next guard piece. The
-  names that M124's list is for too (#2827).
-- The push skills (M126), LANDED ..2cc3af69. A finding for Norm is on the Board alone (#2858).
-- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728; no piece in flight. Open: the reviewer's first
-  real click, after the pin; Start, Later and an answer say nothing with the server gone.
+- M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
+  is for (#2827); a finding for Norm (#2858).
+- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. No piece in flight. Open: the first real click;
+  Start, Later and an answer say nothing with the server gone.
 
 ## Next, in order (#1016, the reviewer)
 
-0. After the fence (M86), planned again: #56 A. Rule reach 4: due 2027-01-20.
-   Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
+1. FIRST (#212 A): board_server.py's named_file() refuses a file in a pin (`/.pins/` in its real path), in
+   words; a test, a row in notes/board-open. With it, docs/REFERENCE.md, the tmux server's step 3: agents.sh does not
+   bring back a pi role that was cut; its next message or its name does (#2894).
+2. THEN the secrets (#213 A, #56 A; #383): design/secrets-homes-2026-12-14.md, its case counted again, its plan first.
+3. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
+   #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
    non-ASCII name; #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
    cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
-   test_ref_hook.py's two-names test fails run alone (one commit: its tag does not move).
+   test_ref_hook.py's two-names test fails alone (its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
-- Session addresses (#422, #61 A): after the test audit and the secrets piece.
-- To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
-  #959 a shipped mishmeret-finish skill.
+- Session addresses (#422, #61 A): after the secrets.
+- To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
@@ -68,7 +68,7 @@
   tools' edits into another worktree, `echo $(pytest | tail)`, `bash -c "<check>"; git commit`, the time check's
   `--file=`, unzip -o, tar -x, ditto (hand-over). ASSIGN cuts a `$(...)` value at its first space (M61). A runner
   copied under another name, its script in a variable, Python's long options: not read. mutate.py copies no
-  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (Next, 0).
+  `.claude/` nor docs/ (M59). [worktree-copy] reads no `bash -c` (V148 NOTE 1). Each read by reach (Next, 3).
 - guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
   turn_ended's "other tail readers" (#1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows, reftable unmeasured.

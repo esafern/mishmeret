@@ -485,6 +485,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A SUITE SPLIT TEST BY TEST GAVE ONE RED THAT IS NOT THE BRANCH'S: test_ref_hook.py's test of two names that differ
       needs a commit that an earlier test makes. Alone it fails on main too: main, the root and known-good are one
       commit, so its tag does not move and the hook has nothing to refuse. A split keeps each file whole. On my list.
+    * ANSWERED: Board #212 A, a file in a pin is refused in words, before the next piece; #213 A, the secrets next. Not
+      begun: the session ended on mishmeret-operator's #2894, for our move to a tmux server of our own (#211 A).
+    * SCRIPTS KEPT in `.night/builder-keep/board-open` (untracked): suite.sh, the suite on a clone in three parts, by
+      whole file (that form not run yet); rows2.sh, a piece's rows in two runs; shots.py, the page's pictures.
 - M126 (the push skills; #31, Board #126 A part 2), begun 2026-12-27, `builder-push-skills`: PLAN-PUSH-SKILLS.md. My
   first session in the fence: the corner, `slots.py who` and a `builder-*` branch, each as before (#2855).
     * FOUND: the lane check's `--range` reads the net diff, so a line that one commit adds and a later one takes out is
