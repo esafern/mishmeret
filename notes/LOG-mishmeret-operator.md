@@ -163,6 +163,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   its config's part and the order. Norm's note is now .night/operator-keep/norm-one-move-2026-12-27.txt, one move for all,
   in place of norm-guard-piece-2026-12-27.txt, which was never relayed as far as I know. NO PUSH TILL ALL THREE RUN
   06d360ce OR LATER. OURS: a move of its own, after #217's; its config edit is #2938's 1. Not in #217, which is checked.
+- #2949: THE AUDIT'S SMALLER FINDINGS LANDED 751e5f42..1a3fa371, READY TO LAND #2947; pinned
+  1a3fa3718bc1d50b96040a05ddc4aff493e28360. Girsa told (#13585 there) and Norm's note changed: ONE MOVE, to it. A push goes
+  no further than the head that all three run. #2950: the builder's small items go on in its order, #1203 first (#2951).
+  FOR THE REVIEWER, later: a miss row's catcher said by the briefs, a change of the shared core (#2949, 3).
+- OUR WHOLE MOVE IN ONE COMMIT, branch operator-pin-tmux-secrets, 51831546: 1a3fa371, the tmux key, the folder entry; its
+  own checks rc 0; with the verifier (#2952). When it passes, #217 is asked anew for it. 63f3fcf5 stays ready until then.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

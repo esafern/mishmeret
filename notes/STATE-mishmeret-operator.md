@@ -7,12 +7,12 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8185ee87. The next: not before all three projects run 06d360ce or later (#2919, #2938); then a word to the
-builder for README's Limits, approval, the push skill's steps.
+PUSHED through 8185ee87. The next: no further than the head all three projects run, 1a3fa371 the aim (#2949); then a word to
+the builder for README's Limits, approval, the push skill's steps.
 Code landings pinned, Girsa told. Norm: norm-one-move-2026-12-27.txt, for the reviewer to relay.
-OUR NEXT PIN MOVE, asked, #217: d7fcefe2 joined with the tmux line, branch operator-pin-and-tmux, READY TO LAND #2929; it
-lands on the answer AND with the reviewer back. After it: the ref hook's line 9 read, one click on a file.
-THE SECRETS' PIN MOVE, 06d360ce, after it, to be asked: two globs become one entry in the pin's own commit (#2938).
+OUR NEXT PIN MOVE, with the tmux line, lands on the answer AND with the reviewer back: operator-pin-tmux-secrets, all of
+1a3fa371, with the verifier (#2952), then asked in place of #217; else #217's, operator-pin-and-tmux, READY TO LAND #2929.
+After it: the ref hook's line 9 read, one click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
@@ -51,7 +51,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #216 with the reviewer; the audit's rest (Board alone, #2895); rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: #216 with the reviewer; its small items, #1203 first (#2951); rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
