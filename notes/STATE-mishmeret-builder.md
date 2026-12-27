@@ -55,7 +55,6 @@
    #683 the index after a commit; #547.
    test_ref_hook.py's two-names test fails alone (its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
-- Session addresses (#422, #61 A): their turn has come.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
