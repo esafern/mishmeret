@@ -1436,6 +1436,14 @@
   "how": "recorded: notes/PLAN-UV-SUPPORT.md, the build (-- its selection -q -x)"
  },
  {
+  "file": "notes/push-skills/mutations.json",
+  "default": "mishmeret/skills/mishmeret-push-and-pin/SKILL.md",
+  "selection": {
+   "mishmeret/skills/mishmeret-push-and-pin/SKILL.md": ["tests/test_shipped_skills.py", "-k", "own_scan"]
+  },
+  "how": "recorded: notes/PLAN-PUSH-SKILLS.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/said-once/mutations.json",
   "default": "mishmeret/board.py",
   "selection": {

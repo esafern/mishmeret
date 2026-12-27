@@ -76,7 +76,8 @@ Our own record: 80 pushes in origin/main's reflog and what is not pushed yet, 2,
 - mishmeret/briefs/operator.md (the operator's, for the same landing)
 - README.md
 - tests/test_shipped_skills.py
-- notes/push-skills/mutations.json
+- notes/push-skills/mutations.json, and its row in .claude/skills/mutation-drill/manifest.json (Board #80 A)
+- tests/conftest.py (CLAUDE_CONFIG_DIR kept out of the tests: the first landing from a Claude role's fence was red for it)
 - notes/PLAN-PUSH-SKILLS.md, notes/LOG.md, notes/STATE-mishmeret-builder.md
 
 ## Tests

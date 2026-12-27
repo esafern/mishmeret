@@ -482,6 +482,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       stops. The commit made again a second time, for a line of the plan. The core's text is the operator's, after mine.
     * READY TO LAND #2870 at c3d69f21; its two LOW and its NIT taken before the landing: the range is main's at the
       remote, since a deleted branch still remembered here hid its commits; and a tag on a commit that is out already.
+      READY TO LAND #2873 at 87d46ace.
+    * THE FIRST LANDING RED, 2 failed on the branch and 1 on main, 17 minutes: (1) mine, the drill's manifest had no row
+      for the new mutations file, and I had run three test files and not the drill's; (2) a home's test was given this
+      session's own CLAUDE_CONFIG_DIR, so any landing from a Claude role's fence is red until conftest.py drops it.
 - M125 (the guard reads through `uv run`; Board #19 A, #204 A), 2026-12-27, `builder-uv`: PLAN-UV-SUPPORT.md, "The
   build". Its plan was written again: the first form lost refusals that main has (#2816). READY TO LAND #2850; LANDED
   cea27f87..f645bd89, 849 passed, main's 844.

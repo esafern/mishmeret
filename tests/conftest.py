@@ -108,6 +108,7 @@ os.environ.pop("CLAUDE_CODE_AGENT", None)
 # and its session (notes/PLAN-HOLD-SESSION.md): a hold records the session it is taken in; a test that needs one sets it
 os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
 os.environ.pop("CLAUDE_PID", None)
+os.environ.pop("CLAUDE_CONFIG_DIR", None)       # a fenced role's own home, which a stub `claude` would be given
 
 STUBS = os.path.join(REPO, "stub-bin")
 os.makedirs(STUBS)
