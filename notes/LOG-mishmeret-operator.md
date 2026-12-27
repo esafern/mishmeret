@@ -113,6 +113,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2886, the verifier's copy on Board #10's plan: 20 links on the Board's record end inside a pin, whose files are
   writable, and TextEdit saves by itself. A PIN MADE READ-ONLY is a piece of its own, to be asked before #10 lands; until
   then `git -C .pins/<sha> status --short` after a click on such a path.
+- #2892: OUR OWN TMUX SERVER, df151eb0 on operator-tmux-socket (asked #2889): READY TO LAND, the whole move run in a
+  placeholder project. ASKED, #211: the day. ON ITS A: the builder's landing done; our roles told to save and begin
+  nothing; `bash agents-morning.sh --remove-watch`; the landing, some 40 minutes; then, only when land.py has ENDED (it is
+  a child of my pane), main free, slots.py who none and no role in a turn, "READY FOR THE MOVE" in my pane. The
+  reviewer's three commands are in #211's text. The architect does not come back by agents.sh, since pi's hangup reads as
+  a quit: by name, or by its next message. AFTERWARDS: one SendMessage to another project's role, seen to arrive (#2780);
+  the tmux line of the reviewer's shared CLAUDE.md, offered; docs/REFERENCE.md's step 3 on the architect, the builder's.
+- #2893: BOARD #10, A CLICK ON A PATH OPENS ITS FILE, LANDED ..ace5f728; pinned ace5f72811832032ba44423b0159ac95315cd0ec;
+  Girsa told (#13343 there); Norm's note, with the push skill, .night/operator-keep/norm-push-skill-and-links-
+  2026-12-27.txt, on the clipboard. Its brief scans each commit since my note of the morning, so that one went. The pin
+  link's risk is the builder's question, #212, so no read-only pin of mine. AT OUR NEXT PIN MOVE: the reviewer's first
+  click on a real file, looked at together.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

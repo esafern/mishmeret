@@ -8,12 +8,12 @@ The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone ti
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: approval, then the push skill's steps.
-Code landings pinned, Girsa told. Norm: a note (#2858) for the reviewer to relay; the push skill's head not told yet.
-A PIN MADE READ-ONLY: to be asked before Board #10 lands (#2886).
+Code landings pinned, Girsa told. Norm: a note on the push skill and Board #10 for the reviewer to relay.
+OUR NEXT PIN MOVE: Board #10, after #212's answer (a path into a pin); asked first; then one click on a real file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-#201 A: our own tmux server, NEXT (its order: O30, #2779).
+#201 A: our own tmux server, passed, its day asked, #211: the steps are in the log, O31, #2892.
 OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
@@ -47,7 +47,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: Board #10 (a path opens its file), #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: asked, #213; #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
