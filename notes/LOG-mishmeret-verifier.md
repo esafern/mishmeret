@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V547.** 2026-12-27 - #2915 and #2917, the operator: R65's words at 13428a2e, READY TO LAND with one LOW (#2916): the verdict should also name
+  each kind let through, since #2904 gave a count and an incomplete list. Taken; READY TO LAND at 5786f0ac (#2918), 31 passed.
+  The words are this role's own, so their substance is the operator's to judge. SEEN: the guard piece on main at d7fcefe2, the same patch
+  as a89163d3 but for its notes; #2899's at 3e5731f2, the same patch.
 - **V546.** 2026-12-27 - #2906 and #2908, the guard piece's round at a89163d3: READY TO LAND (#2910; the copy #2911, a correction #2912, the
   whole list for README's Limits #2913 and #2914). The suite 859 passed, 36 rows RED, rule 45 on 55,161 commands: 1 newly refused, the case itself, 0 let through. The table again: no row that
   main refuses passes. MY FAULT, a row of my own (R8): I gave the ref hook's new install to every operator unread; where a hand runs, the
