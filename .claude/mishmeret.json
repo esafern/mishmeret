@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "7356f78e0b3ae9c90b7426650c3f836e9efc7d31",
+  "mishmeret_commit": "f645bd89e5763eac995e337f33073dff78d4cd49",
   "project": "Mishmeret",
   "python": ".venv/bin/python",
   "roles": [
@@ -47,7 +47,7 @@
     "mishmeret-architect": ["xhigh", "answers each plan's design questions with evidence from the code and the record"]
   },
   "guard": {"fallback_roots": [], "trees": ["~/work/mishmeret"],
-    "foreign": ["~/work/sefer-digitization-pipeline", "~/work/hashorashim"],
+    "foreign": ["~/work/sefer-digitization-pipeline"],
     "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
     "sensitive_paths": ["~/.claude.json", "~/.config/girsa/*", "~/.config/girsa/.*",
                         "~/work/mishmeret/.night/homes/*/auth.json", "~/work/mishmeret/.night/homes/claude-login/*",
