@@ -30,6 +30,12 @@ beside main (`.night/verifier-keep/sp/roads.py`); the setup, dry, on both live p
 
 Not run: a live session of a project so made. That Claude Code sends `initialPrompt` is seen at each start of our own roles.
 
+## The LOWs taken (#2962)
+
+At dc13f2a37781476ca570c894001e6a227be3d3f4, one commit on 4ccdec15: **READY TO LAND**, no finding. The mend as it was run, NIT 1 and NIT 2
+taken, NIT 3 named in the plan's limits. Run again there: nine rows, each RED; the 16 roads, one better (NIT 2's); both live projects, dry;
+the whole suite outside a fence, 874 passed.
+
 ## The plan's parts
 
 In the build: both items, the test, the rows, the manifest's entry, docs/REFERENCE.md. Nothing is owed. Net code: 15 lines. R5: `pi_start.front`,

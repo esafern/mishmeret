@@ -1,6 +1,6 @@
 # mishmeret-verifier - current state
 
-Rewritten in place when a check ends and at the end of a session; the log is `notes/LOG-mishmeret-verifier.md`.
+Rewritten in place when a check or a session ends; the log is `notes/LOG-mishmeret-verifier.md`.
 
 ## Now
 
@@ -8,7 +8,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
 - To be seen on main: our whole move, 51831546 (V557), on the reviewer's yes: at the kill nothing of this role's
-  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555); V558, V559.
+  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555); V559, V561; V560, then
+  its owed parts: the lines in each project's own shim, docs/REFERENCE.md.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -26,7 +27,6 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
 #2360: what is open is on the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
-Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, #2410, conditions 22-31.
    Owed: Girsa's hook; #126 A 2.

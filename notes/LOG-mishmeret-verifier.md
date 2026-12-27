@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V561.** 2026-12-27 - #2962, the builder: V558's piece with its LOWs taken, dc13f2a3: READY TO LAND (#2964), no finding; nine rows RED,
+  the 16 roads and both live dry runs again. setup-prompt-2026-12-27.md.
+- **V560.** 2026-12-27 - #2961, the builder: the shim's own reader of the secrets (#2955), plan and build in one, b2fabaef: READY TO LAND
+  (#2963), two NITs and a NOTE, their forms on the Board alone. A grid of 44,160 calls, the guard beside both shims. Owed: the lines in
+  each project's own shim, then docs/REFERENCE.md. shim-reader-2026-12-27.md; verifier-keep/sp/oneway.py, shimcost.py.
 - **V559.** 2026-12-27 - #2956, the builder, two small pieces, each plan and build in one. A, the line taught for a check (#1204), 08ef67dd:
   READY TO LAND (#2958), no finding; 46,679 commands, no decision differs. B, land.py and the names (#924, #521), 89c549a0: READY TO LAND
   (#2959), one LOW: the refusal's first line loses git's first column; the mend run (verifier-keep/sp/mend-land.diff). The case run
