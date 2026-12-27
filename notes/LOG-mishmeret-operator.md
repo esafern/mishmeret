@@ -195,6 +195,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   moved, for the reviewer to relay; it pushes nothing till then.
 - THE MOVE: "tonight" at 22:56, then "tomorrow" at 22:58, my pane. Both roles asked to stop (#2976, #2977) and told at once
   to go on; nothing begun. TOMORROW, on "back": both roles stopped, main free, my notes landed, the watch off, the landing.
+- The audit session, 23:41: one LOW more in 1a3fa371, a regression of the day; its case on the Board alone, in my message
+  to the builder. It holds neither #218's move nor anything else. THE PUSH: its head then is to hold the mend, and the pins
+  to have moved to it, or the reviewer is told of the case when the push is asked.
+- LANDED by the builder at night: 5a642867 (#1203) and 60b823cc (#924, #521), its gate on main still to end.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
