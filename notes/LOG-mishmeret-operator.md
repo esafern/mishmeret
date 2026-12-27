@@ -205,6 +205,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   not told yet; the next head may hold a faster guard as well (the builder's, notes/PLAN-HOOK-COST.md on its branch).
   THE PUSH, two ways to put to the reviewer: 1a3fa371 as soon as ours has moved, or all moved to the mend first.
   #219, a role started by typing into a pane, is the builder's question.
+- #2991: OUR MOVE WITH 8be6621e READY TO LAND at abf1438b, 882 passed; asked of the reviewer on the Board, 01:14. MINE TO
+  CHANGE: a loop over .pins/*/ with git in it takes some 4 s and is refused at a busy hour; `git worktree list` in the
+  main clone gives each pin and its commit in one question. ff8136a5, the linker's --help, landed and pinned.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
