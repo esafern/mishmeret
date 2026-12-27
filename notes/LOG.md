@@ -480,6 +480,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       anything is selected, not whether this press selected it); a server gone said nothing; a file that is not text is
       refused, by git's test. `open` has a timeout too. 30 rows, 30 RED.
     * FOR THE REVIEWER, in the plan: 20 of our links end inside a pin, where a stray key changes what roles start by.
+    * READY TO LAND #2890, no finding; LANDED 41e649cc..ace5f728 from inside the fence, 743 passed, 109 skipped, main's
+      741; the verifier ran all 852 outside one. It waited for the end of LOW RESOURCE MODE, then began by itself.
+    * A SUITE SPLIT TEST BY TEST GAVE ONE RED THAT IS NOT THE BRANCH'S: test_ref_hook.py's test of two names that differ
+      needs a commit that an earlier test makes. Alone it fails on main too: main, the root and known-good are one
+      commit, so its tag does not move and the hook has nothing to refuse. A split keeps each file whole. On my list.
 - M126 (the push skills; #31, Board #126 A part 2), begun 2026-12-27, `builder-push-skills`: PLAN-PUSH-SKILLS.md. My
   first session in the fence: the corner, `slots.py who` and a `builder-*` branch, each as before (#2855).
     * FOUND: the lane check's `--range` reads the net diff, so a line that one commit adds and a later one takes out is

@@ -36,8 +36,9 @@
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
 - M119, M120, M122-M125 LANDED ..f645bd89. What #2850 leaves open is on the Board alone, for the next guard piece. The
   names that M124's list is for too (#2827).
-- The push skills (#31, #126 A 2, #432; M126), LANDED ..2cc3af69; no piece in flight. The core's push text is the
-  operator's, right after it. A finding for Norm is on the Board alone (#2858).
+- The push skills (M126), LANDED ..2cc3af69. A finding for Norm is on the Board alone (#2858).
+- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728; no piece in flight. Open: the reviewer's first
+  real click, after the pin; Start, Later and an answer say nothing with the server gone.
 
 ## Next, in order (#1016, the reviewer)
 
@@ -49,8 +50,7 @@
    cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
-1. FIRST: Board #10 A, a click on a path on the Board opens it by `open -t`: design/board-open-file-2026-12-02.md, its
-   conditions 1-5; the look asked of girsa-ui-steward; a branch `builder-*` from main, its plan first.
+   test_ref_hook.py's two-names test fails run alone (one commit: its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
