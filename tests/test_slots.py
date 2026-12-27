@@ -59,6 +59,12 @@ def held(four):
     return [ln for ln in four.do("who")[1].splitlines() if ln.startswith("slot-")]
 
 
+def taken(four, n):
+    """Wait until `n` slots are held and each names its holder: `run` starts the command with the lock on, and writes
+    the words after it, which a starved machine puts well apart (main's gate, 2026-12-27)."""
+    until(lambda: len([ln for ln in held(four) if "(pid ?)" not in ln]) == n)
+
+
 def test_the_commands_exit_is_runs_own(four):
     assert four.do("run", "--", "sh", "-c", "echo out; exit 3")[:2] == (3, "out\n")
     assert four.do("run", "--", "sh", "-c", "kill -TERM $$")[0] == 143
@@ -72,7 +78,7 @@ def test_the_commands_exit_is_runs_own(four):
 
 def test_with_no_place_it_exits_75_and_names_each_holder(four, tmp_path):
     four("run", "--take", 3, "--", "sh", "-c", "sleep 60 # a-secret-word")
-    until(lambda: len(held(four)) == 3)
+    taken(four, 3)
     rc, _, err = four.do("run", "--take", 2, "--", "touch", tmp_path / "ran")
     lines = [ln for ln in err.splitlines() if ": ex-builder, sh (pid " in ln]
     assert rc == 75 and "no 2 of 4 slots free" in err and len(lines) == 3 and not (tmp_path / "ran").exists(), err
@@ -120,7 +126,7 @@ def test_a_slot_stands_for_the_work_and_not_for_run(four, tmp_path):
     """`run` killed outright: its slot is held until the command ends. A command that ends, a child of its left behind:
     free at once (mishmeret-architect's 10)."""
     p = four("run", "--take", 2, "--", "sleep", 4)
-    until(lambda: len(held(four)) == 2)
+    taken(four, 2)
     os.kill(p.pid, signal.SIGKILL)
     p.wait()
     now = held(four)
