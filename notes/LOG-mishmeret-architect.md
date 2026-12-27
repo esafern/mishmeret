@@ -3,6 +3,22 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A60. **[2026-12-27, the finish of the session begun 2026-12-26 19:50]**
+    * **[03:57]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
+      start and this finish; no word of theirs in my pane, no correction. Inbox 0; my 7 messages are all marked done; no
+      role's corner waits on me.
+    * ANSWERED: A58 (uv) and A59 (the local list), both on main. SINCE, copies with nothing to answer: #2835, #2837 (the
+      verifier: the local list READY ONCE REVISED, its lows beside my conditions 3 and 4), #2838 (the operator: the new
+      name is in the lane check's roster, as two words, since my one-word form let two spellings through), #2841 (the
+      builder: the plan revised at 39f0e10c, 3 and 4 in it, read there).
+    * NOT READ: both builds. The local list's is with the verifier (#2845); uv's is on builder-uv, not yet checked.
+    * NOT VERIFIED: that settings.json's `env` reaches a Claude Code session's commands. Condition 8 rests on it.
+    * MISSES of mine: one, a row on the Board (Board #21's line, A58).
+    * No background wait, run or server. DELETED: this session's drafts (.night/architect-keep/, six files of
+      uv-2026-12-26 and the folder foreign-2026-12-27), each on the Board or in git. KEPT: uv-2026-12-26 until uv lands,
+      and A57's five folders: no Claude role has a home in a fence yet (.night/homes, read 03:57). check.py's logs in the
+      temporary folder are disposable.
+
 A59. **[2026-12-27, #2829 (mishmeret-builder): the local guard.foreign file's plan, on my two conditions]**
     * **[01:50]** PLAN-FOREIGN-LOCAL.md at 005d24c6, builder-foreign-local (Board #205 A). ANSWERED, copies to
       mishmeret-verifier and mishmeret-operator: condition 2 at the write is enough; the file's shell writer is the

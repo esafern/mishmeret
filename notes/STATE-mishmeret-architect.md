@@ -4,13 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- A58: uv-rules-2026-12-26.md, 8-12 (Board #204 A). A59: foreign-local-2026-12-19.md, 1-4.
+- FINISHED 2026-12-27 (A60): at start, see that .night/history has it. A58: uv-rules-2026-12-26.md, 8-12. A59:
+  foreign-local-2026-12-19.md, 1-4.
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
   it from its next start (#2813); then the operator, the verifier last (58). SEEN FIRST THERE: a landing from inside,
   a finish, the true token by `--trial`, a killed session's end row.
-- I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"), what works and what is refused
-  there: A48. Closed: tmux, `open`, `top`, launchctl, ports 22, 8450, 8451. A fence is not tried
-  inside one: its tests skip here.
+- I RUN INSIDE THE FENCE, under pi (Board #191 A; REFERENCE.md, "The fence"): A48. Closed: tmux, `open`, `top`,
+  launchctl, ports 22, 8450, 8451. A fence is not tried inside one: its tests skip here.
 - A45: push-key-steps' step 7 (#2349): no token that writes, a release is the reviewer's on GitHub's page.
   Board #179 A: step 7 the same day as step 6; a `gh` read that fails after it comes to me.
 - I WRITE THROUGH THE HAND'S DOOR (#178 A; log .night/hand.out): --because takes only an answer given on the page.
@@ -40,9 +40,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks; the old login stays until step 7).
-- mishmeret-builder: NOW a tmux server per project (tmux-servers-2026-12-14.md, 1-8, 13); a killed role's restart,
-  15-18, LANDED (1800f169). After them: the secrets piece, #100 A, #126 A's second half (#168 A). Landed and not read
-  by me: the hand (389fa5a), the fence for pi roles (b938e8a3), the restart.
+- mishmeret-builder: the local list, then uv; a tmux server per project (tmux-servers-2026-12-14.md, 1-8, 13; #201 A);
+  the secrets piece, #126 A's second half (#168 A). Landed and not read by me: the hand (389fa5a), the fence for pi
+  roles (b938e8a3), the restart (1800f169).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED. Its first whole run so is mishmeret-verifier's, by
@@ -73,8 +73,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked: uv's build against 8-12, foreign's 1-4; the hand's against 3, 10 and 11-21; the fence's against 1-40; 2f4759b's
-   retired rows against condition 6 (mutation-drill-2026-12-15.md).
+2. When asked: uv's build against 8-12, the local list's against 1-4, the hand's against 3, 10 and 11-21, the fence's
+   against 1-40; 2f4759b's retired rows against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate.
 
 The session is ready to clear and exit.
