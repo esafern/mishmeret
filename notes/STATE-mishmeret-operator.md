@@ -9,7 +9,7 @@ before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 2c986c64.
 Code landings pinned, Girsa told. NORM'S NOTE on pi's long jobs (#2796): the reviewer relays it; whether it went, not
-known: .night/operator-keep/norm-long-jobs-2026-12-26.txt.
+known; #203's mend is in a newer one: .night/operator-keep/norm-long-jobs-2026-12-27.txt.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A: LANDED, our pin moved with it, the slots too. LEFT: the builder's first start in its fence, the reviewer at its
 pane (`bash agents.sh mishmeret-builder`; the trust question is silent), once its session of 12-26 has finished; it
@@ -53,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #203's mends (NOT YET, #2810), the local file, uv (READY ONCE REVISED), rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: the local file, uv (READY ONCE REVISED), rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

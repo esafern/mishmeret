@@ -48,6 +48,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2832, the architect's proposal, done: that folder's name is in the main clone's .claude/roster.local.json, so the lane
   check refuses it in an added line or a message (run: four spellings; the open branches hold none). MINE after the local
   file lands: read its line in `board.py facts` once written, and again once the repository is there.
+- #2844: #203'S MENDS LANDED a85fb958..d4c07ba7, 839 passed, the racing test's mend with them; pinned
+  d4c07ba7d400dd190d8fd81b5527f71b353bfdc3; Girsa told (#12811 there). A note for Norm, whose builder it is for, in place
+  of the one of 12-26: .night/operator-keep/norm-long-jobs-2026-12-27.txt, not on the clipboard, which holds the
+  reviewer's own text.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
