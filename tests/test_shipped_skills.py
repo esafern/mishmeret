@@ -146,11 +146,15 @@ def test_the_push_skills_own_scan_finds_what_each_commit_publishes(tmp_path):
               "an author": lambda: commit(b"y\n", who="Placeholder"),
               "a folded path": lambda: commit(b"-Users-placeholder-work\n"),
               "not UTF-8": lambda: commit(b"\xe9 " + line),
-              "a merge's own": merged, "clean": lambda: commit(b"y placeholders\n")}
+              "a merge's own": merged, "clean": lambda: commit(b"y placeholders\n"),
+              # a branch pushed once and deleted there since, which this clone still remembers
+              "a stale ref": lambda: (commit(b"y\n", message="see /Users/placeholder/x"),
+                                      git("update-ref", "refs/remotes/origin/old", "HEAD"), commit(b"z\n"))}
     for shape, make in shapes.items():
         git("switch", "-qC", "work", base)
         make()
-        command = scan.replace("<sha>", git("rev-parse", "HEAD")).replace("<the file>", str(names))
+        command = (scan.replace("<main>", "main").replace("<sha>", git("rev-parse", "HEAD"))
+                   .replace("<the file>", str(names)))
         run = subprocess.run(["bash", "-c", command], cwd=top, capture_output=True, text=True, errors="replace",
                              env=dict(os.environ, LC_ALL="en_US.UTF-8"))     # here grep skips a line that is no UTF-8
         assert run.returncode == (shape == "clean") and not run.stderr, (shape, run.returncode, run.stdout, run.stderr)

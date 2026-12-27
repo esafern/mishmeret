@@ -33,6 +33,8 @@ Our own record: 80 pushes in origin/main's reflog and what is not pushed yet, 2,
 2. THE SCAN IS ONE COMMAND, in step 3: `git log -p --remerge-diff --format=fuller` of the range into `grep`, with a file
    of names in the operator's scratchpad. It reads each commit's lines, message, paths and author, and what a merge
    itself adds. An empty file of names finds nothing and reads as clean, so the step says to look at the file first.
+   The range is `origin/<main>..<sha>`, never `--not --remotes=origin`: a branch deleted at the remote is remembered
+   here after a fetch, and hid its commits from the scan (the verifier's #2870, LOW 1).
 3. The skill's description says the scan and the sha, in place of "a branch by name".
 4. README, "Words used here", Operator: the word "given for each push or once for a class of them" (condition 4).
 5. THE CORE'S OPERATOR SECTION POINTS AT THE SKILL for the push, and keeps no second text of it (condition 4, bought by
@@ -79,8 +81,8 @@ Our own record: 80 pushes in origin/main's reflog and what is not pushed yet, 2,
 
 ## Tests
 
-- The command is taken from the skill's own text and run on each shape above, in a UTF-8 locale. Seven rows, one for each
-  part of the command, each RED at its own shape.
+- The command is taken from the skill's own text and run on each shape above, and on a deleted branch still remembered,
+  in a UTF-8 locale. Eight rows, each RED at its own shape.
 - The names, options and lessons the skill uses: the tests that were there.
 
 ## After the landing
