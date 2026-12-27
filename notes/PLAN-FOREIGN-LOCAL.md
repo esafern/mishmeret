@@ -90,8 +90,10 @@ guard's and the config's own tests that touch it: 66 passed. The verifier ran th
   is red with the .gitignore line taken out, and with our own repository in the committed list.
 - Inside a real fence, for both runners: the file is read, and taking it away is refused.
 - The whole suite, 2026-12-27: 844 passed, main's 839, none gone.
-- Rule 45, main's guard against this one with no local file: on 1,783 commands, each 200th of the record, none decided
-  otherwise, no fault. THE WHOLE RECORD IS OWED before the verifier's check.
+- Rule 45, main's guard against this one, each command as the role that ran it, with no local file: the whole record of
+  2026-12-26, 356,849 commands. None is decided otherwise, no fault; 392 are refused by [foreign] on both sides. It
+  judges Bash commands alone: a file tool's write is in the new test. land.py in a closed tree is tried by the older
+  test, for the config's list; both lists are read by the one function that each write asks, `foreign_tree`.
 
 ## Limits
 
