@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V565.** 2026-12-28 - #2983, the builder: link_skills.py makes no folder of `--help` or of a name that is not there, plan and build in one,
+  5c852ee7: READY TO LAND (#2986; the copy #2987), no finding. Two rows RED, the suite 878 passed. link-help-2026-12-28.md.
+- **V564.** 2026-12-28 - #2982, the builder: a git that gives the guard no answer refuses the call, plan and build in one, ae5957ba: READY TO
+  LAND (#2984; the copy #2985). LOW 1: its last test asks the real git with the wait cut to 1 s, so a starved gate can go red. LOW 2, older,
+  another of git's silences, on the Board alone (#2984). A NIT. Five rows RED, the suite 882 passed, rule 45 on 8,070 commands of our two
+  days, 0 changed. A HOOK PAST ITS 15 s IS BLOCKED where the entry holds `onFailure`: read the settings before a slow guard is called a hole.
+  V561, V562 and V563 seen on main by patch id: 5a642867, 60b823cc, 4e82ced1. git-unanswered-2026-12-28.md; verifier-keep/gu/ (hang.py, each door).
 - **V563.** 2026-12-27 - #2969, the builder: main's gate red at b4b663fa in a test of the slots, its mend 99daae23: READY TO LAND (#2971; the
   copy #2972). The cause shown by slowing slots.py, one step at a time (verifier-keep/st/delay.py, rep.py). One LOW, a second race in the same
   file; one NOTE, tests/test_fence.py:184; both older, the builder's. The suite in four parts, 875 passed in 288 s
