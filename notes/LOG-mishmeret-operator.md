@@ -151,11 +151,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - R65, branch operator-review-r65: READY TO LAND at 5786f0ac (#2918), its landing RED at 15:14, one test of 859:
   test_board.py holds the skill's last rule to be the newest, and R65 stood after R16. Moved to the end, as R64; back
   with the verifier (#2922). My miss, on the Board: `git grep` the file's name in tests/ before naming a commit's tests.
+  READY TO LAND #2928, LANDED 9e7f01ab..386264f9, 859 passed on main; pinned 386264f976f8faa744ef11f6e47537f7217e1d74.
 - OUR PIN AND THE TMUX LINE IN ONE COMMIT, branch operator-pin-and-tmux, in place of operator-tmux-socket: d7fcefe2's own
   checks rc 0 on it, 94 tests; with the verifier. ASKED, #217. It lands only on that answer AND with the reviewer back.
+  READY TO LAND #2929 at 63f3fcf5, 859 passed: the hand and the CPU watch call no tmux; the hand writes the new ref hook
+  while the old session runs; a corner's Start is refused in the gap; the architect by name after the restart.
 - #2927, a copy: THE SECRETS' PLAN (#213 A) READY ONCE REVISED; its forms on the Board alone. MINE AT ITS PIN MOVE: our
   config's globs for a secret folder become one entry in the pin's own commit, never before; a pin taken back takes the
-  entry back.
+  entry back. Girsa's operator is told the same order at the landing. The build NOT YET at 70c6a55c (#2932).
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

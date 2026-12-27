@@ -10,9 +10,10 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: not before all three projects run the audit's guard piece, d7fcefe2 (#2919); then a word
 to the builder for README's Limits, approval, the push skill's steps.
 Code landings pinned, Girsa told (#13527). Norm: norm-guard-piece-2026-12-27.txt, for the reviewer to relay.
-R65, a new review rule, operator-review-r65: red once, its place mended, with the verifier (#2922); then landed.
-OUR NEXT PIN MOVE, asked, #217: d7fcefe2 joined with the tmux line, branch operator-pin-and-tmux, with the verifier; lands
-on the answer and with the reviewer back. After it: the ref hook's line 9 read, one click on a file.
+R65, a new review rule, landed at 386264f9, pinned.
+OUR NEXT PIN MOVE, asked, #217: d7fcefe2 joined with the tmux line, branch operator-pin-and-tmux, READY TO LAND #2929; it
+lands on the answer AND with the reviewer back. After it: the ref hook's line 9 read, one click on a file.
+THE SECRETS' PIN MOVE, later: our globs become one entry in the pin's own commit, never before (#2927; the log).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
