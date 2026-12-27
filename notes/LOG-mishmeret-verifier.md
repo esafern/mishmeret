@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V538.** 2026-12-27 - #2869, the builder: the push skills, built, at c3d69f21: READY TO LAND (#2870, the copy #2871). RUN: the seven
+  rows, each RED at its own shape; four test files, 46; the skill's command on 90 real pushes. LOW 1 is a hole in my own form (#2860):
+  `--not --remotes=origin` trusts a tracking ref whose branch is gone at the remote, and a commit is published again unread;
+  `origin/<main>..<sha>` is not so. My first mend, `git fetch --prune`, is refused by the first project's guard: a mend is asked of each
+  project's guard before it is sent (R37). Before it, an early read of 3e9d5e34 (#2868): git's own failure read as clean, and a line of
+  the plan. A second finding for the normalizer is on the Board alone (#2871). push-skills-build-2026-12-27.md; verifier-keep/ps2/.
+
 - **V537.** 2026-12-27 - #2859, the builder: the plan of the push skills (M126; #31, Board #126 A part 2), at 2c236228: READY ONCE
   REVISED (#2860, the copy #2861). RUN: the prototype and main's lane check on our 81 pushed ranges, none unlike; ten shapes of a range on
   scratch; one git command that reads all that a push publishes, on the same shapes and on the record's case. MEDIUM 1: Board #209
