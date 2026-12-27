@@ -465,6 +465,21 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M126 (the push skills; #31, Board #126 A part 2), begun 2026-12-27, `builder-push-skills`: PLAN-PUSH-SKILLS.md. My
+  first session in the fence: the corner, `slots.py who` and a `builder-*` branch, each as before (#2855).
+    * FOUND: the lane check's `--range` reads the net diff, so a line that one commit adds and a later one takes out is
+      published unseen. Our 81 ranges hold none.
+    * READY ONCE REVISED #2860. My first form changed the lane check; the verifier's one command reads more, with no
+      code, so that change is taken out and Board #209, which asked for it, withdrawn. I had asked the reviewer before
+      the review, and one of its three choices was settled already (#126 A).
+    * THE PLAN'S FIRST COMMIT SAID WHAT IS FOR THE BOARD ALONE (its LOW 6). A mend on top would have published it all
+      the same, which is the fault this piece is about: the commit was made again, not mended.
+    * MY SOFT RESET TO MAIN STAGED AN OLD PIN: main had moved under the branch, so the index held main's newer config
+      undone. Seen in `git status` and put back. A reset goes to the merge base, not to main.
+    * A TEST'S SHAPE HID THREE ROWS: the commit that takes a line out shows it too, as a removed line.
+    * Board #210 A: #432's sentence with this piece. From the operator's #2867 and the verifier's early read (#2868):
+      the names a project commits under left out, git's own failure said, a push that the session's permission check
+      stops. The commit made again a second time, for a line of the plan. The core's text is the operator's, after mine.
 - M125 (the guard reads through `uv run`; Board #19 A, #204 A), 2026-12-27, `builder-uv`: PLAN-UV-SUPPORT.md, "The
   build". Its plan was written again: the first form lost refusals that main has (#2816). READY TO LAND #2850; LANDED
   cea27f87..f645bd89, 849 passed, main's 844.

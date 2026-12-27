@@ -107,6 +107,55 @@ def test_the_review_skill_names_each_rule_that_holds_only_with_land_py():
     assert landing_only(line + "- (R1) `land.py`\n- (R2) x\n") == ["2"]                    # a listed rule naming neither
 
 
+def test_the_push_skills_own_scan_finds_what_each_commit_publishes(tmp_path):
+    """notes/PLAN-PUSH-SKILLS.md: the command as the skill writes it, on each way a name goes out with a push - a line
+    one commit adds and the next takes out, which the net diff lacks, among them. A clean range has no hit, and a name
+    inside a longer word is none."""
+    text = open(os.path.join(SKILLS, "mishmeret-push-and-pin", "SKILL.md"), encoding="utf-8").read()
+    (scan,) = re.findall(r"`(git log -p .*?)`", text, re.S)
+    names = tmp_path / "names.txt"
+    names.write_text("/Users/placeholder\nplaceholder\n", encoding="utf-8")
+    top = tmp_path / "repo"
+    top.mkdir()
+
+    def git(*a, who="t", ok=True):
+        return subprocess.run(["git", "-C", str(top), "-c", f"user.name={who}", "-c", "user.email=t@example.com", *a],
+                              check=ok, capture_output=True, text=True).stdout.strip()
+
+    def commit(data, path="a.md", message="c", who="t"):
+        (top / path).write_bytes(data)
+        git("add", "-A")
+        git("commit", "-qm", message, who=who)
+
+    git("init", "-q", "-b", "main")
+    commit(b"x\n")
+    base = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/main", base)
+    line = b"see /Users/placeholder/x\n"
+
+    def merged():
+        commit(b"side\n", path="b.md")
+        git("switch", "-qC", "other", base)
+        commit(b"other\n", path="b.md")
+        git("merge", "-q", "work", ok=False)              # both added b.md: the merge's own line settles it
+        commit(line, path="b.md")
+
+    shapes = {"added, then taken out": lambda: (commit(line), commit(b"y\n")),
+              "an earlier message": lambda: (commit(b"y\n", message="see /Users/placeholder/x"), commit(b"z\n")),
+              "a path": lambda: commit(b"y\n", path="placeholder"),
+              "an author": lambda: commit(b"y\n", who="Placeholder"),
+              "a folded path": lambda: commit(b"-Users-placeholder-work\n"),
+              "not UTF-8": lambda: commit(b"\xe9 " + line),
+              "a merge's own": merged, "clean": lambda: commit(b"y placeholders\n")}
+    for shape, make in shapes.items():
+        git("switch", "-qC", "work", base)
+        make()
+        command = scan.replace("<sha>", git("rev-parse", "HEAD")).replace("<the file>", str(names))
+        run = subprocess.run(["bash", "-c", command], cwd=top, capture_output=True, text=True, errors="replace",
+                             env=dict(os.environ, LC_ALL="en_US.UTF-8"))     # here grep skips a line that is no UTF-8
+        assert run.returncode == (shape == "clean") and not run.stderr, (shape, run.returncode, run.stdout, run.stderr)
+
+
 def test_the_drift_check_sees_a_name_the_code_lacks():
     """A SIGNAL THAT CANNOT DISAGREE: the check fails on each kind of name that is not there."""
     for wrong in ("`land.py commit ROLE --no-such-option`", "`land.py fly ROLE`", "`board.py fly`",

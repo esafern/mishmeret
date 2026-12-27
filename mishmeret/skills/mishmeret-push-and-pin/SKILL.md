@@ -1,13 +1,37 @@
 ---
 name: mishmeret-push-and-pin
-description: Mishmeret's general procedure for the operator's push and for a project moving its Mishmeret pin - pushing a branch by name on the reviewer's word, never a force, a delete or a retired remote; and a pin bump, its worktree, mishmeret_commit and each tree of the project; the project's own skill, if it has one, holds its particulars (its scans before a push, its release steps).
+description: Mishmeret's general procedure for the operator's push and for a project moving its Mishmeret pin - scanning every commit that goes out and pushing it by its sha on the reviewer's word, never a force, a delete or a retired remote; and a pin bump, its worktree, mishmeret_commit and each tree of the project; the project's own skill, if it has one, holds its particulars (its scans before a push, its release steps).
 ---
 
 Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins.
 
-**The push:** the config's `operator` alone, on the reviewer's own word typed in its own pane - a word relayed by another
-session carries no approval. A branch by name: `git push origin <branch>`, or the gated sha with `HEAD:refs/heads/...`.
+**The push:** the config's `operator` alone, on the reviewer's word: typed in its own pane or answered on the Board; a
+word relayed by another session carries no approval. One thing changes that, and nothing else in a project's skill can:
+a standing decision the reviewer answered on the project's own Board, naming a class of push (the remote, the branch,
+forward only, and the checks it waits on) that needs no word, while a hook git runs at the push refuses any other that
+does not carry the reviewer's word in that hook's own form. The project's skill names the decision by its number, the
+class and the hook. With no such decision, or the hook not installed, every push takes the word.
+1. Fetch, then take the full sha to push, `git rev-parse <branch>`. Every step after is about that sha, never the branch
+   or HEAD: a landing may move them meanwhile, and its commits would ride along unscanned.
+2. List what goes: `git log --oneline <sha> --not --remotes=origin`, for a new branch or a tag too. Other roles' commits
+   in it are said to the reviewer. An empty list, or an error, is no range to scan.
+3. Scan every commit of it, not the range's net diff: a line that one commit adds and a later one takes out is published
+   all the same. In your scratchpad, never in a repository, a file of what must not go out, one a line and no line
+   empty: the home folder, the login, people's names and addresses but those the project's commits are made under, each
+   secret's file name (**A SECRET IS NAMED BY ITS FOLDER**). Then, for the lines, the messages, the paths, the authors
+   and what a merge itself adds:
+   `git log -p --remerge-diff --format=fuller <sha> --not --remotes=origin | LC_ALL=C grep -a -n -i -w -F -f <the file>`.
+   Exit 1 is no hit, once step 2 has listed the commits and the file is seen to hold its lines: an empty file finds
+   nothing. Exit 2 is not scanned. Nor is it scanned, whatever the exit, when git prints a `fatal:` of its own (an
+   older git has no `--remerge-diff`): the exit is grep's alone. It does not read inside a binary file. For an annotated tag, its own
+   message too: `git cat-file -p <tag>`. A scan of the project's own runs beside this one.
+4. A hit stops the push and goes to the reviewer, though a later commit took it out.
+5. `git push origin <sha>:refs/heads/<branch>`, or `git push origin refs/tags/<tag>`; then `git ls-remote origin` reads
+   that sha there. What landed since waits for the next push. Stopped by the session's own permission check, it is not
+   tried another way: the reviewer types it in a shell, `cd <the main clone> && MISHMERET_ROLE=<operator>
+   CLAUDE_CODE_AGENT=<operator> git push origin <sha>:refs/heads/<branch>` (the push hook reads who pushes from the two).
+
 The role guard refuses, for the operator too: `--all`, `--mirror`, a force or a delete in any form (`+`, `:`, `-f`,
 `--force-with-lease`), a remote in the config's `guard.retired_remotes`, a config key set on the push's own line
 (`-c remote.`, `url.`, `alias.`, `branch.`, `push.`), a push by another verb (`send-pack`, `http-push`), and
@@ -28,7 +52,8 @@ refuses that the reviewer wants, is the reviewer's own `!` command: `! git push 
    key before the pin moves - has the guard refuse every command and edit there, its own undoing too (the first
    project, 2026-11-30).
 3. A config key the new commit brings lands with this bump, never before: an older pin's reader refuses a key it does
-   not know.
+   not know. A value the new commit retires changes with this bump too, never after: the new pin's reader refuses the
+   config that holds it, and every hook there with it. Step 6's run, which loads the config by the new pin, names it.
 4. Each tree of the project (its worktrees) moves to the new pin when it lands; the verifier checks an older worktree's
    landing on the bump before it lands.
 5. What the bump changes for the roles is said with it: a rule that newly refuses, a skill that moved.

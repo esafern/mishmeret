@@ -36,7 +36,7 @@ agents themselves.
 | Role | A standing job held by one agent session at a time, with its own brief and git worktree: builder, verifier, operator and architect, and any a project adds (Girsa has a UI steward). A second session of a role, started by hand as `<role>-<n>`, has its own messages, corner and finish but does not own the role's start or idle limit; the operator is told when one starts and stops |
 | Builder | Plans and builds the changes, in its own worktree |
 | Verifier | Checks each plan and each build independently, on a copy |
-| Operator | Keeps the main clone, pins each new head of main, runs the Board, and pushes on the reviewer's word |
+| Operator | Keeps the main clone, pins each new head of main, runs the Board, and pushes on the reviewer's word, given for each push or once for a class of them |
 | Architect | Answers design questions and weighs proposals; writes no code |
 | Main clone | The project's main checkout. It is the operator's; other roles change main only by landing |
 | Worktree | A role's own checkout of the repository, where it works on its own branch |

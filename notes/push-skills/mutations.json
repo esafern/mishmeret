@@ -1,0 +1,9 @@
+[
+ ["p1: each commit's lines are read", "`git log -p --remerge-diff", "`git log -p --no-patch --remerge-diff", null, "added, then taken out"],
+ ["p2: a merge's own lines", "-p --remerge-diff --format=fuller", "-p --format=fuller", null, "a merge's own"],
+ ["p3: the authors", "--format=fuller", "--format=%B", null, "an author"],
+ ["p4: a file that is not UTF-8", "| LC_ALL=C grep", "| grep", null, "not UTF-8"],
+ ["p5: a name in any case", "-n -i -w", "-n -w", null, "an author"],
+ ["p6: a name inside a longer word is none", "-i -w -F", "-i -F", null, "clean"],
+ ["p7: every commit of the range, not the last alone", " --not --remotes=origin | LC_ALL", "^! | LC_ALL", null, "an earlier message"]
+]
