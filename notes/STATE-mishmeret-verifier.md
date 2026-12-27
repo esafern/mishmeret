@@ -6,8 +6,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- No escape row is due (V525). #203 A, tmux's limit: landed (V531). #205 A, the local list:
-  READY TO LAND at f6108341 (V533); owed, the file itself (#2827), the operator's, with our next pin move.
+- No escape row is due (V525). Landed: #203 A (V531), #205 A, the local list (V533). Owed: its
+  file (#2827), the operator's, with our pin's move (Board #206, open), which is checked here (R50).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -37,8 +37,9 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0c. With the builder: the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
-2. The uv plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of MEDIUM 2 (uv/), #2815's
-   conditions 8-11, #2819's 12 (both.py), rule 45.3. The drill's step 4 runs under `.claude/slots.py` (V518).
+2. NEXT TO COME: the uv build. The plan: READY ONCE REVISED (V530, #2816). At its build: the three effects of
+   MEDIUM 2 (uv/), #2815's conditions 8-11, #2819's 12 (both.py), rule 45.
+3. The drill's step 4 runs under `.claude/slots.py` (V518).
 
 ## Scratch
 
@@ -49,11 +50,11 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   sr/ (second sessions' probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
   check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
-  night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; suite_pool.sh, the
-  suite by file, N at once; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
+  night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; shards.py, the
+  suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin18/, mem/, fb/, tl/, uv/, fl/.
-- osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; deleted to 12-25.
+- osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; left to delete: 300081023320.
 
 ## How to resume
 

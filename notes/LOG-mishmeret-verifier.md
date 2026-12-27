@@ -4,8 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V534.** 2026-12-27 - the finish (/finish-and-exit). The session's checks: V527 to V533, each with its review; the inbox empty; no
+  program of mine left. Landed since: the local list (d6ba4141, the code as checked). Open: our pin's move (Board #206, the
+  operator's question), the uv build. Seen only from a later session: the builder's first fenced start (V496, V528). Not run
+  in any check: a cut /clear typed again into a real Claude Code (V531); Linux. Deleted: the scratchpad of the session of 12-26
+  00:19, 3.5 GB; ts/dialog.py taken from it, pin13/shards.py from this one's. V533's edit of the state had joined two of its lines:
+  mended here.
+
 - **V533.** 2026-12-27 - #2845, the builder: the local list of closed repositories, built (M124, Board #205 A), at f6108341: READY TO
-  LAND. RUN: main's guard with the entry in its config against the build's with it in the local file, 184 calls, none decided
+  LAND (#2846, the copy #2847). RUN: main's guard with the entry in its config against the build's with it in the local file, 184 calls, none decided
   otherwise; seven broken files; the suite, 844; 16 rows red; rule 45 whole with each project's list MOVED into the local file, 392
   [foreign] on both sides. 24 commands differed: the first project had moved the files they name between the builder's run and mine.
   Two sides of rule 45 run at two moments differ by what the live trees did between them: judge the unlike ones again, both sides
@@ -18,7 +25,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   everybody. The architect's #2831, read after: its place for the line is better than mine, so #2836 (copy #2837) says which form of
   each. Revised at 39f0e10c (#2840), read at the build. foreign-local-plan-2026-12-27.md; verifier-keep/fl/.
 
-- **V531.** 2026-12-27 - #2825, the builder: tmux's limit, the second round, at f3f985bc: READY TO LAND. RUN: the night run against a real
+- **V531.** 2026-12-27 - #2825, the builder: tmux's limit, the second round, at f3f985bc: READY TO LAND (#2842, the copy #2843). RUN: the night run against a real
   server stopped at one call, eight cases, none into another's pane (realnight.py; the first round's code typed there); the
   suite, 839; 49 rows red. My own slip: `git -C <the main clone> archive -o o.tar` wrote o.tar into the main clone; moved out within the
   minute. An output path beside `git -C` is written out whole.
