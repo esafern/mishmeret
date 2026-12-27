@@ -34,8 +34,8 @@
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
-- M119, M120, M122-M124 LANDED ..d6ba4141. NOW: `builder-uv` (M125), built; what is left to run before the verifier is
-  in its plan, "The build".
+- M119, M120, M122-M124 LANDED ..d6ba4141. NOW: `builder-uv` (M125), built and measured (its plan, "The build"); next
+  the verifier's check, then its landing.
 
 ## Next, in order (#1016, the reviewer)
 

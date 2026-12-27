@@ -101,7 +101,10 @@ the guard's own tests are not run yet:
   re-pointed, each red (guard-keys' k4, guard-wrappers' w2, test-audit's l22).
 - Each command that the guard's own tests refuse, again behind nohup and behind `uv run`: 2,138 commands, 1,985 refused
   behind nohup, and each of those behind `uv run` too.
-- LEFT TO RUN before the verifier: rule 45 on the whole record, and the whole suite.
+- THE BUILD'S RUN OF RULE 45, the code on main d6ba4141 against main's, each command as the role that ran it: 356,849
+  commands, none newly refused, none newly let through, no fault. The record holds no `uv run` (the case), so this shows
+  that nothing else is judged otherwise; what uv's forms do is the tests' to show.
+- The whole suite: 849 passed, main's 844 and the five new.
 - The pattern's time on 11 repeated forms, at 48 repeats: 42 ms at most, with the word reader's and git's rules.
 
 ## Files
