@@ -466,7 +466,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
 - M125 (the guard reads through `uv run`; Board #19 A, #204 A), 2026-12-27, `builder-uv`: PLAN-UV-SUPPORT.md, "The
-  build". Its plan was written again: the first form lost refusals that main has (#2816).
+  build". Its plan was written again: the first form lost refusals that main has (#2816). READY TO LAND #2850; LANDED
+  cea27f87..f645bd89, 849 passed, main's 844.
+    * SENT Girsa/girsa-operator #13104: uv's two settings together, never the first alone; a `uv lock --check` test;
+      what the guard reads after a pin move. Norm's operator is told by ours (#2852).
+    * SCRIPTS KEPT in `.night/builder-keep` (untracked): behind.sh, the guard's own refused commands again behind a
+      wrapper; stale.py, the drill's rows that the tree no longer finds; r45f.sh, rule 45 in three parts.
 - M124 (a list of closed repositories that stays on this machine; Board #205 A), 2026-12-27, `builder-foreign-local`:
   PLAN-FOREIGN-LOCAL.md, "The build". Its plan READY ONCE REVISED (V532). Which repository it is for is on the Board
   alone. READY TO LAND #2846, one NOTE; LANDED a851dee4..d6ba4141, 844 passed, main's 839.
