@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V557.** 2026-12-27 - #2952, the operator: our whole move in one commit, 51831546: the pin to 1a3fa371, the tmux line, the folder's entry
+  (#2938): READY TO LAND (#2954), once the reviewer has said yes to this move; a yes to Board #217 covers 63f3fcf5 alone. No finding. The
+  suite 873 passed; the record: 12 of 59,823 newly refused, as #2938 counted, none let through; the first project's config in 17 states:
+  no moment of a normal move stops a role. own-pin-1a3fa371-2026-12-27.md; verifier-keep/pin21/.
+  SEEN: the audit's smaller findings on main at 1a3fa371, their code the same as c7c12923's.
 - **V556.** 2026-12-27 - #2946, the builder: V555's LOW and both NITs taken before the landing, one commit, c7c12923: READY TO LAND, no
   finding (#2947; the copy #2948). The suite 873 passed, 29 rows RED, nothing that main refuses passes. The record not run again:
   verifier-keep/lows/same.py shows the reader without a bound answering as main's. The rest of V555 stands.

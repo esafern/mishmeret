@@ -7,8 +7,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- To be seen on main: our pin with the tmux line (V550), after Board #217: at the kill nothing of this role's
-  runs; the guard piece's owed parts (V546); #2935's parts (V552). The audit's LOWs at c7c12923 (V556).
+- To be seen on main: our whole move, 51831546 (V557), on the reviewer's yes: at the kill nothing of this role's
+  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
