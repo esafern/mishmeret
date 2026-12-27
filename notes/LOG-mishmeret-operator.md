@@ -59,6 +59,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   with the rest at that commit (844 collected, 844 passed), from the builder's session, not fenced yet. THE ORDER, the
   builder's: the pin; the file, .claude/mishmeret.local.json; `board.py facts`, "2 in the config, 1 in the local file";
   the other private name into the file, then out of the config. A broken file stops every role's writes: `rm` it.
+- #2851 the verifier, a copy: the guard's reading of `uv run` READY TO LAND at b77f272c, 849 passed; the builder lands it.
+  Its LOW and NIT stay on the Board alone till closed on main. #206 was asked without it: it moves with a later pin of
+  ours, unless the reviewer says one move for all.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

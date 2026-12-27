@@ -4,7 +4,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O31 running, 12-27)
 
-The finds of #2167, #2173, #2184 and #2814 (9, 10): on the Board alone till closed on main; read the range for them
+The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 2c986c64.
