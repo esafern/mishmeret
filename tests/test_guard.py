@@ -4380,6 +4380,67 @@ def test_no_role_changes_a_foreign_repository_in_its_main_clone_or_any_worktree(
     assert rg.foreign_tree(foreign + "-wt") == foreign and rg.foreign_tree(other) is None
 
 
+def test_a_repository_closed_by_this_machines_own_list_is_refused_from_every_tree(tmp_path):
+    """notes/PLAN-FOREIGN-LOCAL.md: the main clone's local file closes a repository as `guard.foreign` does, beside the
+    committed entry, and is found from a worktree's config too - whose own folder holds none, and one put there is not
+    read. The refusal names the list. A broken file, or our own repository in either list, stops the writes and names
+    the file; what only reads passes. The guard run as the hook runs it, on placeholder repositories."""
+    import subprocess
+    from conftest import minimal_config
+    own, wt, listed, named, free = (str(tmp_path / n) for n in ("own", "own-wt", "listed", "named", "free"))
+    git = lambda cwd, *a: subprocess.run(["git", "-C", cwd, "-c", "user.name=placeholder", "-c",
+                                          "user.email=placeholder@example.org", *a], check=True, capture_output=True)
+    for repo in (own, listed, named, free):
+        os.makedirs(os.path.join(repo, ".claude"))
+        git(repo, "init", "-q", "-b", "main")
+        git(repo, "commit", "-q", "--allow-empty", "-m", "placeholder")
+        git(repo, "worktree", "add", "-q", "-b", "feature", repo + "-wt")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET", "CLAUDE"))}
+    local = lambda tree: os.path.join(tree, ".claude", "mishmeret.local.json")
+
+    def lists(committed, text, at=own):
+        os.makedirs(os.path.join(wt, ".claude"), exist_ok=True)
+        for tree in (own, wt):
+            with open(os.path.join(tree, ".claude", "mishmeret.json"), "w", encoding="utf-8") as fh:
+                json.dump(minimal_config(guard={"foreign": committed}), fh)
+            if os.path.exists(local(tree)):
+                os.unlink(local(tree))
+        with open(local(at), "w", encoding="utf-8") as fh:
+            fh.write(text if isinstance(text, str) else json.dumps(text))
+
+    def refused(command, tree=own, role="ex-operator"):     # what it says, or None when it lets the command run
+        write = {"tool_name": "Write", "tool_input": {"file_path": command, "content": "x"}}
+        event = {**(write if command.startswith("/") else {"tool_name": "Bash", "tool_input": {"command": command}}),
+                 "hook_event_name": "PreToolUse", "agent_type": role, "cwd": tree}
+        out = subprocess.run([sys.executable, os.path.join(PKG, "role_guard.py")], input=json.dumps(event), text=True,
+                             env=dict(env, MISHMERET_CONFIG=f"{tree}/.claude/mishmeret.json"), capture_output=True)
+        assert out.returncode in (0, 2), out.stderr
+        return out.stderr if out.returncode else None
+
+    writes = lambda repo: (f"git -C {repo} tag x", f"git -C {repo}-wt commit --allow-empty -m x", f"{repo}/x.md")
+    lists([named], {"guard": {"foreign": [listed]}})
+    file = os.path.realpath(local(own))
+    for tree in (own, wt):
+        for command in writes(listed):
+            assert f"(`guard.foreign` in {file})" in (refused(command, tree) or ""), (tree, command)
+    for command in writes(named):
+        assert "(its config's `guard.foreign`)" in (refused(command) or ""), command
+    assert not [c for c in (*writes(free), f"git -C {listed} log", f"git -C {wt} tag y", f"{wt}/x.md") if refused(c)]
+    lists([], {"guard": {"foreign": [listed]}}, at=wt)
+    assert not [t for t in (own, wt) if refused(f"git -C {listed} tag x", t)], "one file, the main clone's"
+    # a fault: each write is stopped by the file's name and the way out, and a read is not
+    lists([], {"guard": {"foreign": [listed], "trees": []}})
+    for command in (*writes(listed), f"git -C {wt} tag y"):
+        said = refused(command) or ""
+        assert file in said and "with `rm`" in said, (command, said)
+    assert not [c for c in (f"git -C {listed} log", "ls", f"rm {local(own)}") if refused(c)]
+    for committed, given, where in (([], [wt], file), ([wt], [], f"{own}/.claude/mishmeret.json")):
+        lists(committed, {"guard": {"foreign": given}})
+        said = refused(f"git -C {own} tag y") or ""
+        assert f"{where}: guard.foreign names {wt}, this project's own repository" in said, said
+        assert ("with `rm`" in said) == bool(given) and not refused(f"git -C {free} tag z"), said
+
+
 FOREIGN_WRITES = ("tag -f x", "tag -d x", "tag -a x -m y", "push origin main", "fetch origin",
                   "fetch origin +refs/tags/t:refs/tags/t", "worktree add --detach {tree}/.pins/abc HEAD",
                   "worktree remove {tree}-wt", "branch x", "branch -f x", "branch -D feature",

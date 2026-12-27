@@ -8,6 +8,12 @@
    "new": "rest = list(words[1:])"
   }
  },
+ "notes/brief-core/mutations.json": {
+  "c22 the links not ignored": {
+   "old": "    for line in [IGNORED, BRIEFS_IGNORED, LOCAL_IGNORED]",
+   "new": "    for line in [IGNORED, LOCAL_IGNORED]"
+  }
+ },
  "notes/corner-word/mutations.json": {
   "w1 a message not to X taken (MEDIUM 2)": {
    "old": "if (m.get(\"for\") or m[\"to\"]) != waiting_for:",

@@ -471,6 +471,32 @@ def main_clone(repo):
     return os.path.dirname(out.stdout.strip()) if out.returncode == 0 else repo
 
 
+# how a fault in the local file is mended: the guard refuses every role's file tools until it is, the operator's too
+FOREIGN_MEND = "take the file away with `rm`, then write it again"
+
+
+def foreign_local(p=None):
+    """(its entries, its path): `guard.foreign` entries kept on this machine alone (notes/PLAN-FOREIGN-LOCAL.md; Board
+    #100 A), added to those of the config `p`, never in their place. ONE FILE PER REPOSITORY: beside the MAIN CLONE's
+    config, whichever worktree's config was read - beside a worktree's it would be missed, and a miss says nothing."""
+    p = os.path.abspath(p or path())
+    top = os.path.dirname(os.path.dirname(p))
+    at = os.path.join(main_clone(top), os.path.splitext(os.path.relpath(p, top))[0] + ".local.json")
+    if not os.path.lexists(at):
+        return (), at
+    try:
+        with open(at, encoding="utf-8") as fh:
+            raw = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ConfigError(f"{at}: {e} - {FOREIGN_MEND}") from None
+    entries = raw["guard"].get("foreign") if isinstance(raw, dict) and isinstance(raw.get("guard"), dict) else None
+    if raw != {"guard": {"foreign": entries}} or not isinstance(entries, list) or not all(
+            isinstance(e, str) and os.path.isabs(os.path.expanduser(e)) for e in entries):
+        raise ConfigError(f'{at}: it holds {{"guard": {{"foreign": [paths]}}}} and nothing else, each path from / '
+                          f"or ~ - {FOREIGN_MEND}")
+    return tuple(entries), at
+
+
 def transcripts(tree, runner="claude"):
     """A runner's folder for the sessions started in `tree`, under the config's transcripts' folder for it. Claude Code's:
     the tree's absolute path with every character but a letter or digit made "-" - the one rule (the audit's item 5:

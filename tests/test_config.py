@@ -565,3 +565,22 @@ def test_the_sessions_role_is_mishmeret_role_else_claude_codes_and_two_that_diff
     assert r({"MISHMERET_ROLE": "", "CLAUDE_CODE_AGENT": "ex-builder"}) == "ex-builder"
     assert r({"MISHMERET_ROLE": "ex-operator", "CLAUDE_CODE_AGENT": "ex-builder"}) == \
         "a session whose MISHMERET_ROLE (ex-operator) and CLAUDE_CODE_AGENT (ex-builder) differ"
+
+
+def test_the_local_list_of_closed_repositories_holds_that_list_alone(write, tmp_path):
+    """notes/PLAN-FOREIGN-LOCAL.md, items 1 and 2: no file, no entries; one of another key, another shape or a path that
+    the reader's folder would decide is a fault that names the file and how to mend it, and names no entry."""
+    p = write(sample())
+    at = tmp_path / ".claude" / "mishmeret.local.json"
+    assert config.foreign_local() == config.foreign_local(str(p)) == ((), str(at))
+    at.write_text(json.dumps({"guard": {"foreign": ["~/ex", "/work/ex"]}}), encoding="utf-8")
+    assert config.foreign_local() == (("~/ex", "/work/ex"), str(at))
+    for bad in ("{", "[]", "{}", '{"guard": []}', '{"guard": {}}', '{"guard": {"foreign": "~/ex"}}',
+                '{"guard": {"foreign": {"~/ex": 1}}}', '{"guard": {"foreign": ["~/ex"], "trees": []}}',
+                '{"guard": {"foreign": ["~/ex"]}, "operator": "x"}', '{"guard": {"foreign": ["~/ex", 1]}}',
+                '{"guard": {"foreign": ["~/ex", ""]}}', '{"guard": {"foreign": ["../ex"]}}'):
+        at.write_text(bad, encoding="utf-8")
+        with pytest.raises(config.ConfigError) as e:
+            config.foreign_local()
+        assert str(e.value).startswith(f"{at}: ") and str(e.value).endswith(config.FOREIGN_MEND), (bad, str(e.value))
+        assert "/ex" not in str(e.value).replace(str(tmp_path), ""), str(e.value)

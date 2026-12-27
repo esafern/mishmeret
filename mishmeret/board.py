@@ -1851,6 +1851,20 @@ def board_pid(port):
     return r.stdout.split()
 
 
+def _fact_foreign(path, cfg):
+    """What a project's two lists of closed repositories close (notes/PLAN-FOREIGN-LOCAL.md, conditions 3 and 4), in
+    counts and never by name; an entry that is no repository here closes nothing, and only this says so."""
+    ours = tuple((cfg.get("guard") or {}).get("foreign") or ())
+    try:
+        local, at = config.foreign_local(path)
+    except config.ConfigError as e:
+        return f"{len(ours)} in the config; {e}"
+    none = [e for e in ours + local if _git_out(os.path.expanduser(e), "rev-parse", "--git-dir") is None]
+    here = f"{len(local)} in the local file" if os.path.exists(at) else "no local file"
+    return f"{len(ours)} in the config, {here}" + (
+        f"; {len(none)} name{'s' * (len(none) == 1)} no repository here" if none else "")
+
+
 def _fact_row(name, tree, path, cfg):
     pins = {}
     listing = _git_out(tree, "worktree", "list", "--porcelain") or ""
@@ -1865,7 +1879,8 @@ def _fact_row(name, tree, path, cfg):
             "shim": next((p for p in FACT_SHIMS if os.path.isfile(os.path.join(tree, p))), None),
             "main": (_git_out(tree, "rev-parse", "main") or "")[:7] or None,
             "origin/main": (_git_out(tree, "rev-parse", "origin/main") or "")[:7] or None,
-            "pins": pins, "board_port": port, "board_pid": board_pid(port) if port else None}
+            "pins": pins, "board_port": port, "board_pid": board_pid(port) if port else None,
+            "foreign": _fact_foreign(path, cfg) if path and cfg is not None else None}
 
 
 def facts(mine=None):
@@ -1908,6 +1923,8 @@ def facts_report(rows):
             out.append(f"  Board {r['board_port']}: " + (f"pid {', '.join(pid)}" if pid else "not running"))
         out += [f"  pin {sha}: {len(trees)} tree{'s' * (len(trees) != 1)} ({', '.join(short(t) for t in trees)})"
                 for sha, trees in r["pins"].items()] or ["  no tree pins"]
+        if r["foreign"]:
+            out.append(f"  guard.foreign: {r['foreign']}")
     return out
 
 

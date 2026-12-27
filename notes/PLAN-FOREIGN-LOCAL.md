@@ -82,6 +82,14 @@ guard's and the config's own tests that touch it: 66 passed. The verifier ran th
   is what is expected.
 - Inside a fence, by a real profile: the guard reads the main clone's file, and a write to it is refused.
 
+## The build, 2026-12-27
+
+- As planned: 57 lines in and 4 out in config.py, role_guard.py and board.py.
+- Mutations: notes/foreign-local/mutations.json, 15 rows, each red at the rule's own test. One stored row re-pointed,
+  red (brief-core's c22). Items 7 and 8 have no row, since mutate.py copies no `.claude/`: on a clone, the test of each
+  is red with the .gitignore line taken out, and with our own repository in the committed list.
+- Inside a real fence, for both runners: the file is read, and taking it away is refused.
+
 ## Limits
 
 - A role with no fence that is not the operator can still write or delete the file by a shell command: the file tools
@@ -105,4 +113,4 @@ are theirs to add.
 - mishmeret/config.py, mishmeret/role_guard.py, mishmeret/board.py, mishmeret/setup_project.py, .gitignore;
   tests/test_guard.py, tests/test_config.py, tests/test_board.py, tests/test_setup_project.py,
   tests/test_own_project.py; notes/foreign-local/mutations.json, .claude/skills/mutation-drill/manifest.json;
-  docs/REFERENCE.md, README.md.
+  docs/REFERENCE.md.

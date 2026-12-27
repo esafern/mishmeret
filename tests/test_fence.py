@@ -59,6 +59,7 @@ git worktree add -q -b builder-a {self.own}; git worktree add -q -b {V} {self.ot
 echo row > {self.board}/board.jsonl; echo x > {self.state}/due.txt; echo a > {root}/.pi/agent/auth.json
 echo '{{}}' > {self.theirs}/settings.json; echo read > {self.theirs}/{self.doc}
 echo a > '{self.marks}/2.1.0#1.lock'; echo x > {self.board}/tmp/{V}/x
+echo '{{"guard": {{"foreign": ["/ex"]}}}}' > {self.main}/.mishmeret/config.local.json
 umask 077; echo '{{"env": {{"CLAUDE_CODE_OAUTH_TOKEN": "{TOKEN}"}}}}' > {self.state}/claude-token.json
 : > {self.state}/doors/{B}.sock""", self.main)
         self.home, self.profile = f"{self.state}/homes/{B}", f"{self.state}/fences/{B}.sb"
@@ -121,6 +122,7 @@ CLOSED = {
     "the record put aside": "mv {main}/.git/worktrees/own {own}/a",
     "the guard by a link":"ln -s {main}/.claude/hooks {own}/a; echo off > {own}/a/role_guard.py",
     "main's .claude renamed": "mv {main}/.claude {main}/.claude-x",
+    "the list of repositories closed to it": "rm {main}/.mishmeret/config.local.json",
     "git's hooks path": "git config core.hooksPath /dev/null",
     "main's lock taken away": "rm {main}/.git/mishmeret-land.lock",
     "a slot taken away": "rm {slots}/slot-1",
@@ -185,6 +187,8 @@ OPEN = {
     "its usage": f"python3 -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
                  "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\"",
     "its close file": "echo x > {state}/closing/ex-builder/1",
+    "the list of repositories closed to it, read": f"{sys.executable} -c \"import sys; sys.path.insert(0, '{PKG}'); "
+                                                   "import config; assert config.foreign_local()[0] == ('/ex',)\"",
     "its presence": "echo x > {state}/pi-sessions/ex-builder.json",
     "its own session's file": "mkdir -p {home}/sessions/a && echo x > {home}/sessions/a/x",
     "scratch": "f=$(mktemp /tmp/mh-fence.XXXXXX) && echo x > \"$f\" && rm \"$f\"",

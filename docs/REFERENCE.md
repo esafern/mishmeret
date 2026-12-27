@@ -116,6 +116,15 @@ has the Board or the sessions part.
 | `homes`, `fallback_roots` | The project's corpus roots, with a fallback |
 | `precommit` | The pre-commit hook's own path |
 
+A CLOSED REPOSITORY WHOSE NAME IS NOT TO BE COMMITTED (notes/PLAN-FOREIGN-LOCAL.md) goes in a second list, on this
+machine alone: `.mishmeret/config.local.json` in the main clone, or `.claude/mishmeret.local.json` where the config is
+`.claude/mishmeret.json`. It holds `{"guard": {"foreign": ["~/work/<name>"]}}` and nothing else, each path from `/` or
+`~`. The guard adds its entries to the config's, from any worktree of the clone, and can take none away by it. Put the
+file's name in `.gitignore` before you make it (setup_project.py does). A broken file, or an entry that is the
+project's own repository, stops every write by git, land.py or a file tool, naming the file: take it away with `rm`,
+then write it again. An entry that is no repository here closes nothing: `board.py facts` says how many the two lists
+hold and how many of them are none, never a name. A pin older than this reads no such file, and says nothing.
+
 **The landing** (`land`)
 
 | Key | What it is |
@@ -411,7 +420,8 @@ file knowing - a pin moved in another tree, a head moved by a landing, a pid cha
 said, never copied from a state (#980: a pin told from a state was stale). `board.py facts [--json]` reads, for this
 checkout and each project beside it whose config names a `mishmeret_commit` (grouped by git dir; the folder is the one
 holding the checkout this board.py belongs to, `config.main_clone`), each tree's pin, main and origin/main (the last
-fetch's) and the Board's pid on its `board_port` (by lsof: "not running", or "pid unknown" where lsof cannot run).
+fetch's), the Board's pid on its `board_port` (by lsof: "not running", or "pid unknown" where lsof cannot run) and how
+many repositories its two `guard.foreign` lists close.
 `size_report.live_values(line)` is the one pattern of a value stated as now: `pin`, `pins`, `pinned`, `own pin` with a
 commit, unless the pin word stands right after "(" or "-" or after "since the"; `origin main` with one; `head is/at`
 and `main is/at` with one; `pid N`, unless "stopped" follows. Parentheses pass nothing else: "(pid 21466)" and "(main

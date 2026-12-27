@@ -24,6 +24,16 @@ def test_the_projects_own_config_loads(monkeypatch):
         config._LOADED.clear()
     assert cfg["operator"] == "mishmeret-operator" and cfg["land"]["lane_check"] == ".claude/lane_check.py"
     assert os.path.isfile(os.path.join(ROOT, cfg["land"]["lane_check"]))
+    # our own repository closed to us would land, and then every landing would be refused, its mend too
+    # (notes/PLAN-FOREIGN-LOCAL.md, item 8); by name, since the gate runs in a clone
+    assert cfg["guard"]["trees"] and not set(cfg["guard"].get("foreign", [])) & set(cfg["guard"]["trees"])
+
+
+def test_the_list_of_closed_repositories_that_stays_here_is_never_committed():
+    """notes/PLAN-FOREIGN-LOCAL.md, item 7: git ignores the file, whose names must not be published."""
+    said = subprocess.run(["git", "-C", ROOT, "check-ignore", "-v", ".claude/mishmeret.local.json"], text=True,
+                          capture_output=True)
+    assert said.returncode == 0 and said.stdout.startswith(".gitignore:"), said
 
 
 def test_each_of_the_projects_roles_starts_on_its_own_brief_state_and_log(monkeypatch):

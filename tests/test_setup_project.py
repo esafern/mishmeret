@@ -169,7 +169,8 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # an agent file for the pi role too, pi's line appending it (mishmeret-architect's condition 14); the shipped
     # skills' links never committed (notes/PLAN-SKILLS-REACH.md)
     assert "~/work/placeholder-pi && pi --role ex-pi" in (root / ".claude/agents/ex-pi.md").read_text()
-    assert (root / ".gitignore").read_text() == "build/\n.claude/skills/mishmeret-*\n.claude/briefs/\n"
+    assert (root / ".gitignore").read_text() == \
+        "build/\n.claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n"
     assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
         (root / ".claude" / "link_skills.py").read_text()
     for rel in written(root):
@@ -379,7 +380,8 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     for name in ("agents.sh", "agents-morning.sh"):
         assert f"wrote      {name}" in out.stdout and os.access(root / name, os.X_OK), out.stdout
     assert "the config has no Board part" in out.stdout and "--install-watch" in out.stdout, out.stdout     # LOW 1
-    assert (root / ".gitignore").read_text() == ".claude/skills/mishmeret-*\n.claude/briefs/\n.night/\n"   # LOW 2
+    assert (root / ".gitignore").read_text() == \
+        ".claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n.night/\n"      # LOW 2
     # the briefs checked at the run's end (notes/PLAN-BRIEF-CORE.md item 5): no core yet, said; a linked core a brief
     # does not name, its fault printed, never a stop
     # read against the core of the pin it runs from, before any start links it (mishmeret-verifier's MEDIUM 1 on

@@ -1494,18 +1494,28 @@ def pin_refusal(pin):
 
 
 def foreign_tree(path):
-    """The entry of FOREIGN whose repository `path` is in - its main clone or any linked worktree - or None."""
+    """The entry of FOREIGN, or of this machine's own list (config.foreign_local), whose repository `path` is in - its
+    main clone or any linked worktree - or None. An entry that is this project's own repository is a fault: it would
+    refuse every role its own tree with no word of why (mishmeret-architect's condition 2)."""
     dirs = _git_dirs(path)
-    for repo in FOREIGN if dirs else ():
+    if not dirs:
+        return None
+    local, at = config.foreign_local()
+    for repo in FOREIGN + local:
         theirs = _git_dirs(os.path.expanduser(repo))
         if theirs and theirs[1] == dirs[1]:
+            own = _git_dirs(HOOK_REPO)
+            if own and own[1] == dirs[1]:
+                where, mend = (config.path(), "") if repo in FOREIGN else (at, f" - {config.FOREIGN_MEND}")
+                raise config.ConfigError(f"{where}: guard.foreign names {repo}, this project's own repository{mend}")
             return repo
     return None
 
 
 def foreign_refusal(repo):
+    listed = "its config's `guard.foreign`" if repo in FOREIGN else f"`guard.foreign` in {config.foreign_local()[1]}"
     return (f"refused by the role guard [foreign]: this is a tree of {repo}, a repository no role of this project changes "
-            "(its config's `guard.foreign`) - not its main clone, not any worktree of it; " + ask("its own roles"))
+            f"({listed}) - not its main clone, not any worktree of it; " + ask("its own roles"))
 
 
 def is_main_tree(path, guarded=None):

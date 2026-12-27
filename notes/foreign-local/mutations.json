@@ -1,0 +1,17 @@
+[
+ ["f1 the file looked for beside the config that was read", "    at = os.path.join(main_clone(top), ", "    at = os.path.join(top, "],
+ ["f2 another key taken", "    if raw != {\"guard\": {\"foreign\": entries}} or not isinstance(entries, list)", "    if not isinstance(entries, list)"],
+ ["f3 a relative path taken", "isinstance(e, str) and os.path.isabs(os.path.expanduser(e)) for e in entries)", "isinstance(e, str) and e for e in entries)"],
+ ["f4 a table taken for the list", "{\"foreign\": entries}} or not isinstance(entries, list) or not all(", "{\"foreign\": entries}} or not all("],
+ ["f5 a file that is not JSON not named", "    except (OSError, ValueError) as e:\n        raise ConfigError(f\"{at}: {e} - ", "    except OSError as e:\n        raise ConfigError(f\"{at}: {e} - "],
+ ["g1 this machine's list not read", "    for repo in FOREIGN + local:", "    for repo in FOREIGN:", "mishmeret/role_guard.py"],
+ ["g2 this machine's list in the config's place", "    for repo in FOREIGN + local:", "    for repo in local or FOREIGN:", "mishmeret/role_guard.py"],
+ ["g3 our own repository closed to us with no word", "            if own and own[1] == dirs[1]:\n                where, mend", "            if False:\n                where, mend", "mishmeret/role_guard.py"],
+ ["g4 the refusal does not say which list", "    listed = \"its config's `guard.foreign`\" if repo in FOREIGN else", "    listed = \"its config's `guard.foreign`\" if True else", "mishmeret/role_guard.py"],
+ ["g5 no way out said for our own repository", "else (at, f\" - {config.FOREIGN_MEND}\")", "else (at, \"\")", "mishmeret/role_guard.py"],
+ ["b1 an entry that closes nothing not said", "no repository here\" if none else \"\")", "no repository here\" if False else \"\")", "mishmeret/board.py"],
+ ["b2 the file's fault not said", "        return f\"{len(ours)} in the config; {e}\"", "        return f\"{len(ours)} in the config\"", "mishmeret/board.py"],
+ ["b3 no file read as an empty one", "in the local file\" if os.path.exists(at) else", "in the local file\" if True else", "mishmeret/board.py"],
+ ["b4 one project's file read for each", "        local, at = config.foreign_local(path)", "        local, at = config.foreign_local()", "mishmeret/board.py"],
+ ["s1 a new project's file not ignored", "    for line in [IGNORED, BRIEFS_IGNORED, LOCAL_IGNORED] + (", "    for line in [IGNORED, BRIEFS_IGNORED] + (", "mishmeret/setup_project.py"]
+]

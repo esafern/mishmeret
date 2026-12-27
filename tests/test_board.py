@@ -3943,7 +3943,24 @@ def test_the_facts_are_each_projects_pins_heads_and_board_pid_read_now(tmp_path,
     shown = bd.facts_report([dict(m, config=os.path.join(home, "x", "c.json"), board_port=8461, board_pid=None)])
     assert shown[0].startswith("Mish  ~/x/c.json; shim none"), shown
     assert shown[2] == "  Board 8461: pid unknown (lsof did not run)", shown
-    monkeypatch.setattr(bd.config, "main_clone", lambda here: str(mine) if here == bd.HERE else None)
     monkeypatch.setenv("PATH", with_stub)
+    # what its two lists close (notes/PLAN-FOREIGN-LOCAL.md, conditions 3 and 4): counted, never named
+    said = lambda: [line for line in bd.facts_report(bd.facts(str(mine))) if "guard.foreign" in line]
+    assert said() == ["  guard.foreign: 0 in the config, no local file"] * 3
+    closes = lambda path, *trees: path.write_text(json.dumps({"guard": {"foreign": [str(t) for t in trees]}}))
+    (proj / ".mishmeret" / "config.json").write_text(json.dumps(
+        {"project": "Proj", "nickname": "P", "mishmeret_commit": "b" * 40,
+         "guard": {"foreign": [str(mine), str(clone)]}}))
+    closes(proj / ".mishmeret" / "config.local.json", work / "idle")
+    closes(work / "idle-x" / ".mishmeret" / "config.local.json", mine)      # a worktree's own: not the file
+    closes(mine / ".claude" / "mishmeret.local.json", clone, work / "not-there")
+    assert said() == ["  guard.foreign: 0 in the config, 2 in the local file; 1 names no repository here",
+                      "  guard.foreign: 0 in the config, no local file",
+                      "  guard.foreign: 2 in the config, 1 in the local file"]
+    closes(mine / ".claude" / "mishmeret.local.json", "not-there")
+    broken = said()[0]
+    assert "mishmeret.local.json: it holds" in broken and "not-there" not in broken, broken
+    real = bd.config.main_clone
+    monkeypatch.setattr(bd.config, "main_clone", lambda here: str(mine) if here == bd.HERE else real(here))
     assert bd.main(["facts", "--json"]) == 0 and [r["project"] for r in json.loads(capsys.readouterr().out)] == \
         ["Mish", "Idle", "P"], "the verb roots at the checkout this board.py belongs to"

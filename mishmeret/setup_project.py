@@ -79,6 +79,7 @@ mishmeret_shim.stand_in(__name__, ".claude/{module}.py", "{module}", "command")
 # no link_skills.py gets neither the shim nor the step
 LINK = "python3 .claude/link_skills.py;"
 IGNORED = ".claude/skills/mishmeret-*"      # the links hold this machine's paths: never committed
+LOCAL_IGNORED = ".mishmeret/config.local.json"      # the closed repositories it names stay here (config.foreign_local)
 HOOK_SHIM = '''#!/usr/bin/env python3
 """mishmeret/{module}.py, run from the commit the project's Mishmeret config pins (.claude/mishmeret_shim.py), with the
 same arguments, or stood in for when imported. A missing checkout or pin is said, and the hook refuses: it fails
@@ -225,7 +226,7 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     ignore = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     # the night run's state folder too (the verifier's LOW 2 on notes/PLAN-NORM-FIX.md: agents.sh writes its logs and
     # start scripts there, in the main clone)
-    for line in [IGNORED, BRIEFS_IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
+    for line in [IGNORED, BRIEFS_IGNORED, LOCAL_IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
         if line not in ignore.splitlines():
             ignore += ("" if not ignore or ignore.endswith("\n") else "\n") + line + "\n"
     out[".gitignore"] = ignore
