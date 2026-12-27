@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V533.** 2026-12-27 - #2845, the builder: the local list of closed repositories, built (M124, Board #205 A), at f6108341: READY TO
+  LAND. RUN: main's guard with the entry in its config against the build's with it in the local file, 184 calls, none decided
+  otherwise; seven broken files; the suite, 844; 16 rows red; rule 45 whole with each project's list MOVED into the local file, 392
+  [foreign] on both sides. 24 commands differed: the first project had moved the files they name between the builder's run and mine.
+  Two sides of rule 45 run at two moments differ by what the live trees did between them: judge the unlike ones again, both sides
+  at once, before a word on them. NOTE 1: `facts` counts a file that an older pin's guard does not read.
+  foreign-local-build-2026-12-27.md; verifier-keep/fl/.
+
 - **V532.** 2026-12-27 - #2828, the builder: the plan of a local list of closed repositories (Board #205 A), at 005d24c6: READY ONCE REVISED
   (#2833, copies #2834, #2835). RUN: the prototype as a hook on clones of mine. LOW 1: an entry that closes nothing says nothing.
   LOW 2: the line it prints is one that no landing prints. LOW 3: our own repository in the committed list lands, and then locks
