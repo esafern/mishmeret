@@ -1444,6 +1444,14 @@
   "how": "recorded: notes/PLAN-PUSH-SKILLS.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/board-open/mutations.json",
+  "default": "mishmeret/board_server.py",
+  "selection": {
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "opened_as_text or link_that_opens"]
+  },
+  "how": "recorded: notes/PLAN-BOARD-OPEN.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/said-once/mutations.json",
   "default": "mishmeret/board.py",
   "selection": {
