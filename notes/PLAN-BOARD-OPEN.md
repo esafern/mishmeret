@@ -49,6 +49,8 @@ It is on this branch, and its tests pass.
 4. A FILE THAT IS NOT TEXT IS REFUSED, in words: a NUL in its first 8,000 bytes, git's own test. The editor would show
    its bytes, and TextEdit saves by itself. 33 links on our record and 136 on the first project's name one (images,
    films, archives); the test refuses those 169 and no text file (the verifier's #2885, LOW 3).
+   A FILE IN A PIN IS REFUSED TOO, in words (Board #212 A, 2026-12-27, after the landing): `/.pins/` in its real path,
+   so a link that leads into one as well. Every role runs from a pin, and nothing would notice a stray key there.
 5. WORDS ALREADY SELECTED DO NOT STOP A CLICK (its LOW 1): a click in a button never clears a selection, so a path in an
    option had opened nothing, and said nothing. Only a press that itself selects opens nothing.
 
@@ -65,7 +67,7 @@ It is on this branch, and its tests pass.
 project's role; the Mac alone; `open`'s refusal said; each part of the pattern (the extension, the placeholder, the
 longer name, `:line`); the role's words alone; the option not answered, by a path and by an address; the drag; the Enter
 key; the `tabindex` dropped, and given back; the role sent with the path; words selected before; a server gone; a file
-that is not text, or cannot be read; `open` that never returns. AS RUN: 30 rows, 30 RED, each where its rule is checked. How long the sign stays, and the look, have no test.
+that is not text, or cannot be read; `open` that never returns. AS RUN: 31 rows, 31 RED, each where its rule is checked. How long the sign stays, and the look, have no test.
 
 ## Not built
 
@@ -78,9 +80,8 @@ that is not text, or cannot be read; `open` that never returns. AS RUN: 30 rows,
 
 ## What it costs
 
-- TextEdit saves by itself, so a stray key changes the file. 20 of our links end inside a pin, 14 of them
-  `.claude/briefs/core.md`, by its link: there it changes the text that every role starts by, and the verifier found
-  nothing that would notice. The reviewer took the risk for "the file"; a pin was not named to them.
+- TextEdit saves by itself, so a stray key changes the file; git shows it in a role's own folder. The reviewer took that
+  risk. 20 of our links end inside a pin, 14 of them `.claude/briefs/core.md`: those open nothing now (4 above).
 - A drag over a path in an option opens it, since a button's words cannot be selected.
 
 ## What is not measured

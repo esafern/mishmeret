@@ -978,7 +978,8 @@ def waits_on(m):
 def named_file(path, role):
     """The file that `path`, clicked in `role`'s words, names now, its links followed: a relative one in the first of
     the role's trees that holds it (the project's root for a role with none). A ValueError says why none is opened -
-    a file that is not text among them, by git's own test: the editor would show its bytes, and saves by itself."""
+    a file in a pin among them, and one that is not text, by git's own test: the editor would show its bytes, and saves
+    by itself."""
     if sys.platform != "darwin":
         raise ValueError("the Board opens a file on macOS alone")
     trees = ["/"] if path.startswith(("~/", "/")) else [
@@ -988,6 +989,9 @@ def named_file(path, role):
     places = [os.path.realpath(config.expand(path, config.expand(t))) for t in trees]
     for place in places:
         if os.path.isfile(place):
+            # Board #212 A: every role runs from a pin, and nothing would notice a stray key there
+            if f"{os.sep}.pins{os.sep}" in place:
+                raise ValueError(f"{place} is in a pin, which nobody changes in place")
             with open(place, "rb") as fh:
                 if b"\0" in fh.read(8000):
                     raise ValueError(f"{place} is not text")

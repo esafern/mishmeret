@@ -1005,8 +1005,9 @@ server, `tmux -L <name>`, whatever pane they run in. By hand: `tmux -L <name> at
    finishes from here to step 2 is not cleared;
 2. the reviewer, in a terminal outside tmux, since the operator's own pane goes too and the guard refuses this to every
    role: the project's session ended, never the server: `tmux -L default kill-session -t '=<session>'`;
-3. in the same terminal, `bash agents.sh`, which brings back the roles that were cut and stays attached; then, in
-   another one, `bash agents-morning.sh --install-watch`.
+3. in the same terminal, `bash agents.sh`, which brings back the roles that were cut and stays attached - but for a role
+   run by pi, which its next message starts, or `bash agents.sh ROLE`; then, in another one,
+   `bash agents-morning.sh --install-watch`.
 While the default server still has a session of that name, agents.sh and the watch make none and say so.
 
 EACH CALL TO TMUX ENDS WITHIN 20 SECONDS (notes/PLAN-TIMEOUT-MANAGER.md, A and B; perl does it, which macOS and most

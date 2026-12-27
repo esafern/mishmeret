@@ -1801,7 +1801,8 @@ def test_a_file_named_on_the_board_is_opened_as_text_and_never_run(tmp_path, mon
     """Board #10 A (notes/PLAN-BOARD-OPEN.md; mishmeret-architect's conditions 1, 2, 3 and 5): /api/open runs `open -t`
     on the file, a `.command` and an executable with no extension too - plain `open` runs those in Terminal - and only
     from the page's own origin. A relative path is read in the trees of the role that wrote it, else in the root. A
-    folder, a missing file, another project's role, a machine that is not a Mac: said to the page, nothing opened."""
+    folder, a missing file, another project's role, a file in a pin by its path or by a link (Board #212 A), a machine
+    that is not a Mac: said to the page, nothing opened."""
     import threading
     import urllib.error
     import urllib.request
@@ -1841,7 +1842,14 @@ def test_a_file_named_on_the_board_is_opened_as_text_and_never_run(tmp_path, mon
         (tmp_path / "pic.png").write_bytes(b"\x89PNG\r\n\x1a\n\0placeholder")
         (tmp_path / "shut.md").write_text("placeholder", encoding="utf-8")
         (tmp_path / "shut.md").chmod(0)
-        for path, role, why in (("~/Ex.app", "ex-builder", "Ex.app is a folder"),
+        pinned = tmp_path / ".pins" / "0a1b2c3" / "core.md"
+        pinned.parent.mkdir(parents=True)
+        pinned.write_text("placeholder", encoding="utf-8")
+        (tmp_path / "one" / "notes" / "core.md").symlink_to(pinned)
+        for path, role, why in (("~/.pins/0a1b2c3/core.md", "ex-builder", "core.md is in a pin, which nobody changes in place"),
+                                ("notes/core.md", "ex-builder", f"{real('.pins', '0a1b2c3', 'core.md')} is in a pin, "
+                                                                "which nobody changes in place"),
+                                ("~/Ex.app", "ex-builder", "Ex.app is a folder"),
                                 ("~/pic.png", "ex-builder", "pic.png is not text"),
                                 ("~/shut.md", "ex-builder", f"Permission denied: '{real('shut.md')}'"),
                                 ("notes/none.md", "ex-builder", "one/notes/none.md is not there"),

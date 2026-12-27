@@ -1,6 +1,6 @@
 [
  ["r1: open -t, never plain open", "[\"open\", \"-t\", \"--\", path]", "[\"open\", \"--\", path]", null, "opened_as_text"],
- ["r2: a regular file alone", "        if os.path.isfile(place):\n            with open(place", "        if os.path.exists(place):\n            with open(place", null, "opened_as_text"],
+ ["r2: a regular file alone", "        if os.path.isfile(place):", "        if os.path.exists(place):", null, "opened_as_text"],
  ["r3: links are followed", "places = [os.path.realpath(config.expand(path,", "places = [os.path.abspath(config.expand(path,", null, "opened_as_text"],
  ["r4: a role's later trees too", "    for place in places:\n", "    for place in places[:1]:\n", null, "opened_as_text"],
  ["r5: the root for a role with no tree of its own", "r.get(\"worktrees\") or [config.root()]]", "r.get(\"worktrees\") or []]", null, "opened_as_text"],
@@ -12,6 +12,7 @@
  ["r11: a file that is not text is not opened", "if b\"\\0\" in fh.read(8000):", "if False:", null, "opened_as_text"],
  ["r12: a file that cannot be read is said", "except (ValueError, TypeError, OSError) as e:       # OSError: a file", "except (ValueError, TypeError) as e:       # OSError: a file", null, "opened_as_text"],
  ["r13: an open that never returns is said", "            except subprocess.TimeoutExpired:\n                return self._send(504, \"open did", "            except ZeroDivisionError:\n                return self._send(504, \"open did", null, "opened_as_text"],
+ ["r14: a file in a pin is not opened", "if f\"{os.sep}.pins{os.sep}\" in place:", "if False:", null, "opened_as_text"],
  ["p1: a path has an extension", "[\\w@+-]\\.[A-Za-z]\\w*(?![\\w@+\\/-]|\\.\\w)/g", "[\\w@+-](?![\\w@+\\/-]|\\.\\w)/g", null, "link_that_opens"],
  ["p2: none after a placeholder's end", "|&gt;)(?:~|", ")(?:~|", null, "link_that_opens"],
  ["p3: none after a variable", "(?<![\\w.@+\\/~:$*)}-]", "(?<![\\w.@+\\/~:*)}-]", null, "link_that_opens"],
