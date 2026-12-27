@@ -1498,12 +1498,10 @@ CORPUS_ROOTS = corpus_roots()
 
 @functools.lru_cache(maxsize=None)      # a loop over many trees asks of each once
 def _git_dirs(path):
-    """(git dir, common dir) of the repository `path` is in, both resolved; None when it is not in one."""
-    try:
-        out = subprocess.run(["git", "-C", path, "rev-parse", "--path-format=absolute", "--git-dir",
-                              "--git-common-dir"], capture_output=True, text=True, timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
+    """(git dir, common dir) of the repository `path` is in, both resolved; None when it is not in one. A git that does
+    not answer, or cannot be started, is no such answer: it raises, and the call is refused as the guard's own fault."""
+    out = subprocess.run(["git", "-C", path, "rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir"],
+                         capture_output=True, text=True, timeout=10)
     lines = out.stdout.splitlines()
     if out.returncode != 0 or len(lines) != 2:
         return None
@@ -1909,12 +1907,10 @@ def worktree_owner(path):
 
 @functools.lru_cache(maxsize=None)
 def _refs_there(where):
-    """Every ref of the repository `where` is in, by its full name; none when git cannot say."""
-    try:
-        return subprocess.run(["git", "-C", where, "for-each-ref", "--format=%(refname)"], capture_output=True, text=True,
-                              timeout=10).stdout.split()
-    except (OSError, subprocess.SubprocessError):
-        return []
+    """Every ref of the repository `where` is in, by its full name; none where there is no repository. It raises as
+    _git_dirs does."""
+    return subprocess.run(["git", "-C", where, "for-each-ref", "--format=%(refname)"], capture_output=True, text=True,
+                          timeout=10).stdout.split()
 
 
 def _owner(ref, listing):
@@ -2575,12 +2571,9 @@ def _loop_words(name, text, masked, at):
 def _tracked(path):
     """None when git does not track `path` (a file) in the repository its folder is in, else (its path from the
     repository's top, True when git takes it as binary) - one `git ls-files --eol` (rule reach 1b's condition 2:
-    `i/-text` is git's own judgment of a binary)."""
-    try:
-        r = subprocess.run(["git", "-C", os.path.dirname(path), "ls-files", "--eol", "--full-name", "--",
-                            os.path.basename(path)], capture_output=True, text=True, timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
+    `i/-text` is git's own judgment of a binary). It raises as _git_dirs does."""
+    r = subprocess.run(["git", "-C", os.path.dirname(path), "ls-files", "--eol", "--full-name", "--",
+                        os.path.basename(path)], capture_output=True, text=True, timeout=10)
     info, tab, name = r.stdout.partition("\n")[0].partition("\t")
     return (name, info.startswith("i/-text")) if r.returncode == 0 and tab else None
 
