@@ -137,7 +137,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   its folder's name, no tracked file changed in any.
 - #2900, the verifier on R2-1: right, as a new review rule, R65 (its words and README's count are in the message, tried on
   a copy, 31 tests). It keeps the rule from now on; the guard piece is its first blind trial. TO WRITE AFTER THAT PIECE'S
-  CHECK, one branch: R65 in mishmeret-review, README's 65 rules, guard-measure's step 1.
+  CHECK, one branch: R65 in mishmeret-review, README's 65 rules, guard-measure's step 1. To add, #2905: the rows are
+  written before the build's code is read.
+- #2909: THE BOARD OPENS NO FILE IN A PIN (#212 A), LANDED at 3e5731f2, READY TO LAND #2907, 852 passed outside a fence;
+  pinned 3e5731f29e9bc07976453e5fee466ae2ba88e8d0; Girsa told, with the advice to wait for the guard piece and move once.
+- #2905: THE GUARD PIECE (#214 A) NOT YET, its round with the verifier. NO PUSH TILL IT IS ON MAIN AND THE PINS HAVE
+  MOVED. After each project's move to it, ours too: `ref_hook.py --install` again, since the hook's own text changes.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
