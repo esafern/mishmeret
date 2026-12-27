@@ -8,7 +8,8 @@ The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone ti
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, Norm with b4b663fa's shim; ours alone is left. After ours: a word to
-the builder for README's Limits; the push asked, then the push skill's steps; girsa-operator told, its main waits for it.
+the builder for README's Limits; norm-builder's restart asked after (the log); the push asked, then the push skill's steps;
+girsa-operator told, and a note for Norm: both mains wait for it.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 OUR PIN MOVE, with the tmux line, #218 ANSWERED A: operator-pin-tmux-secrets, READY TO LAND #2954; it lands when the
 reviewer says "back" or a time. After it: the ref hook's line 9 read, the roles told what newly refuses (the log), one

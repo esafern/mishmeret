@@ -189,6 +189,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - GIRSA'S PIN MOVED to 1a3fa371 (#2973, its 99b21244f), NORM'S TOO (its 9fa8581, the shim whole at 95c2a55): read by me in
   both main clones, the config, the new hook's line 9 and the shim's _reads_pass. OURS ALONE IS LEFT. Girsa's main waits
   for our push, since origin lacks its pin: TELL girsa-operator WHEN PUSHED. Its three reports to the builder, #2974.
+- NORM'S WORD, relayed 22:34: both done, its hook tried live. LEFT THERE: norm-builder's pi runs the old pin's extension
+  until it restarts, after its running measurement; naming us in its `projects` undecided. BEFORE THE PUSH: that restart
+  asked after, and our architect's pi started anew by the tmux move. AFTER OUR MOVE: a note for Norm that all three have
+  moved, for the reviewer to relay; it pushes nothing till then.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
