@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V556.** 2026-12-27 - #2946, the builder: V555's LOW and both NITs taken before the landing, one commit, c7c12923: READY TO LAND, no
+  finding (#2947; the copy #2948). The suite 873 passed, 29 rows RED, nothing that main refuses passes. The record not run again:
+  verifier-keep/lows/same.py shows the reader without a bound answering as main's. The rest of V555 stands.
 - **V555.** 2026-12-27 - #2943, the builder: the build of the audit's smaller findings at 98663b62: READY TO LAND (#2944; the copy #2945).
   The suite 873 passed, 26 rows RED, main's guard against the build on 280,653 recorded commands: none differs. 86 new rows for the round.
   LOW, for the next guard piece: the bound on brace choices binds readers that did not need it, two contrived forms that main refuses; the

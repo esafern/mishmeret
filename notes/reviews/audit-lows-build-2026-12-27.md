@@ -32,10 +32,17 @@ run. Items 3, 6, 7 and 8 run for real again: through our own shim, in Chromium, 
 ## Findings
 
 LOW. The bound on brace choices, asked for by MEDIUM 1, also binds readers that had none and did not need it; there it takes a refusal away.
-Two contrived forms, none on the record. A mend was run on a copy: the bound for the secrets' rule alone. For the next guard piece. One
-sentence of the plan's limits is not so for it.
+Two contrived forms, none on the record. A mend was run on a copy: the bound for the secrets' rule alone. One sentence of the plan's limits
+is not so for it. Mended at c7c12923, below.
 
 NIT 1. `weak_hooks` fails on an entry whose matcher is null. NIT 2. It names two matchers that do match every tool.
+
+## The round at c7c129230dfe3d965d226b48c7473a4f6a6b2de3 (#2946)
+
+**READY TO LAND**, no finding. The LOW and both NITs were taken before the landing, in one commit: the mend as run here. The whole suite
+873 passed; 29 rows RED, the piece's 26 and the three re-pointed; of the round's 61 rows that do harm the build passes 14, none that main
+refuses; the first table answers as before. The record was not run again: with no bound the reader gives main's own answer on 60,000 made
+words and 9,100 of the record's, and the secrets' rule asks as it did at 98663b62.
 
 ## The plan's parts
 
