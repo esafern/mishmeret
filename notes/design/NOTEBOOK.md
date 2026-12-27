@@ -283,9 +283,12 @@ At start read section 1 alone; the rest by section, on demand.
   fault costs here. I wrote "messages to that project fail the same way": there one message fails, here every session
   stopped, and nobody inside could mend it. A tracked file has a second place already, its own git, so the last good
   one is read there and no copy is kept (secrets-build-2026-12-27.md, 8).
-- AN EXCEPTION IS TRIED ON THE PROGRAM, NOT ON ITS RULE. A form that a guard lets through is run on the program that will
-  run it, with a placeholder where the secret lies. The exception for grep's `--include` had 24 red rows and compared
-  the glob with a file's name; this Mac's grep compares it with the whole path too (the same note, 3).
+- AN EXCEPTION IS TRIED ON THE PROGRAM, NOT ON ITS RULE. A form that a guard lets through is run on the program that
+  will run it, with a placeholder where the secret lies. The exception for grep's `--include` had 24 red rows and
+  compared the glob with a file's name; this Mac's grep compares it with the whole path too (the same note, 3).
+- A CONDITION'S COST IS READ ON A MACHINE THAT LACKS THE THING. I weighed a neighbor's file broken or moved, on this
+  Mac, and not a second machine where that project has no clone at all: there every call is refused until the entry is
+  taken out. The verifier found it (the same note, "Since").
 
 ## 2. Questions and answers
 

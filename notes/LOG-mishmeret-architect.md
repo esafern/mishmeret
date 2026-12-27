@@ -3,6 +3,21 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A63. **[2026-12-27, the finish of the session begun 15:02]**
+    * **[17:19]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
+      start and this finish; no word of theirs in my pane, no correction. Inbox 0; #2923 and #2924 are marked done.
+    * ANSWERED: A62, on main at c91cffa3. SINCE: the build took 8-12 (builder-secrets at 7ac894f7, read there, nothing
+      run by me) and is READY TO LAND (#2934). I read the verifier's #2926, #2931 and #2934. It found the exception's
+      hole by itself. It also found a cost of 8 that I had not named, a second machine without the neighbor's clone: in
+      the note's "Since".
+    * MISSES of mine: three, rows on the Board. A script run in the batch that wrote it; a scratch copy changed by a
+      script in the shell; the note landed with lines past 120 characters, wrapped now.
+    * OPEN, the reviewer's, neither mine: Board #216 (Claude Code's own settings file) and #217 (our roles' next
+      version).
+    * No background wait, run or server. KEPT: .night/secrets-q, until the secrets land (its two files of recorded
+      commands were deleted after A62 landed); .night/architect-keep/push-key-gh-2026-12-24, until step 7. Nothing else
+      from an earlier day. check.py's logs in the temporary folder are disposable.
+
 A62. **[2026-12-27, #2921 (mishmeret-builder): three design questions on the secrets' plan, Board #213 A]**
     * **[15:16]** PLAN-SECRETS.md at d6c4c877, builder-secrets. ANSWERED in notes/design/secrets-build-2026-12-27.md,
       written before any review of the plan was read. Conditions 8-12.
@@ -13,8 +28,9 @@ A62. **[2026-12-27, #2921 (mishmeret-builder): three design questions on the sec
         placeholder login. It would save 24 refusals in 14 days, over both projects.
       - FOUND beside it: 12, in #2923 on the Board alone (#2157).
     * SENT: #2923 to mishmeret-builder, a copy to mishmeret-verifier. #2921 marked done.
-    * MEASURED in .night/secrets-q/, on 31 days of both projects' transcripts (213,046 commands). The two long runs began
-      with the CPU watch's mode off; it said LOW RESOURCE MODE ON after they had ended, and only runs of seconds followed.
+    * MEASURED in .night/secrets-q/, on 31 days of both projects' transcripts (213,046 commands). The two long runs
+      began with the CPU watch's mode off; it said LOW RESOURCE MODE ON after they had ended, and only runs of seconds
+      followed.
     * NOT TRIED: the grep that Claude Code puts in its own shell; the whole record under 8-12.
 
 A61. **[2026-12-27, the session begun 08:41 and its finish]**
