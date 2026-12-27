@@ -51,9 +51,9 @@ def weak_hooks(settings):
     if settings.get("disableAllHooks"):
         out.append("the project's .claude/settings.json sets \"disableAllHooks\": true: no hook runs, the role guard's "
                    "neither, so no call is judged - take that key out")
-    on = [e.get("matcher", "*") for e in settings.get("hooks", {}).get("PreToolUse", [])
+    on = [e.get("matcher") or "*" for e in settings.get("hooks", {}).get("PreToolUse", [])
           if any("role_guard.py" in h.get("command", "") for h in e.get("hooks", ()))]
-    if on and not {"", "*", ".*"} & set(on):
+    if on and not {"*", ".*", ".+", "^.*$"} & set(on):
         out.append(f"the project's role_guard hook entry in .claude/settings.json has the matcher {' and '.join(on)}: "
                    "a call of any other tool runs unjudged - give it \"matcher\": \"*\"")
     for e in settings.get("hooks", {}).get("PreToolUse", []):

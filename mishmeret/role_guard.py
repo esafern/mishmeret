@@ -1737,9 +1737,9 @@ def _in_child(c, masked, spans, at):
 BRACE_LIST = re.compile(r"(?<!\$)\{([^{}]*,[^{}]*)\}")
 
 
-def _braces(word):
-    """`word` once for each choice of its brace lists (`~/work/{a,b}`), else `[word]`: so too past 4,096 choices, since
-    each list multiplies them (mishmeret-verifier's #2941)."""
+def _braces(word, most=None):
+    """`word` once for each choice of its brace lists (`~/work/{a,b}`), else `[word]`: so too past `most` choices, since
+    each list multiplies them (#2941). A folder's reader gives no `most`: a word left as it is names no tree (#2944)."""
     out, todo = [], [word]
     while todo:
         w = todo.pop()
@@ -1748,7 +1748,7 @@ def _braces(word):
             out.append(w)
             continue
         todo += [w[:b.start()] + part + w[b.end():] for part in reversed(b.group(1).split(","))]
-        if len(out) + len(todo) > 4096:
+        if most and len(out) + len(todo) > most:
             return [word]
     return out
 
@@ -3369,7 +3369,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
               for whole in [_word(m.group())] if whole and not any(c.isspace() for c in whole)
-              for w in (_braces(whole) if BRACE_LIST.search(masked, m.start(), m.end()) else [whole])]
+              for w in (_braces(whole, 4096) if BRACE_LIST.search(masked, m.start(), m.end()) else [whole])]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
         named = (os.path.basename(tok.rstrip(os.sep)).casefold() in names

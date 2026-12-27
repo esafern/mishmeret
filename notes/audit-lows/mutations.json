@@ -1,7 +1,7 @@
 [
  ["l1 a word with an escape or a brace is read whole", "(?=[^\\s;&|()<>]*[\"'\\\\{])", "(?=[^\\s;&|()<>]*[\"'])"],
- ["l2 each choice of a brace list", "for w in (_braces(whole) if BRACE_LIST", "for w in ([whole] if BRACE_LIST"],
- ["l3 a list inside quotes is a text", "(_braces(whole) if BRACE_LIST.search(masked, m.start(), m.end()) else [whole])", "_braces(whole)"],
+ ["l2 each choice of a brace list", "for w in (_braces(whole, 4096) if BRACE_LIST", "for w in ([whole] if BRACE_LIST"],
+ ["l3 a list inside quotes is a text", "(_braces(whole, 4096) if BRACE_LIST.search(masked, m.start(), m.end()) else [whole])", "_braces(whole, 4096)"],
  ["l4 a tool's own keys, nested", "            return [s for x in (v.values() if isinstance(v, dict) else v) for s in strings(x)]", "            return [x for x in (v.values() if isinstance(v, dict) else v) if isinstance(x, str)]"],
  ["l5 the publishing tool is asked", "PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}", "PASSES - {\"Read\", \"Grep\", \"Glob\"}"],
  ["l6 a granted tool is asked", "    if tool not in PASSES - {", "    if tool in {*FILE_TOOLS, *SHELL_TOOLS} | PASSES & {"],
@@ -15,11 +15,14 @@
  ["l14 no other site frames the Board", "        self.send_header(\"X-Frame-Options\", \"DENY\")", "        self.send_header(\"X-Other\", \"DENY\")", "mishmeret/board_server.py"],
  ["l15 hooks turned off are said", "    if settings.get(\"disableAllHooks\"):", "    if False:", "mishmeret/setup_project.py"],
  ["l16 main merged in after the verdict is said", "    if under:\n", "    if False:\n", "mishmeret/land.py"],
- ["l17 no more than 4,096 choices", "        if len(out) + len(todo) > 4096:", "        if len(out) + len(todo) > 1 << 14:"],
+ ["l17 no more than so many choices", "        if most and len(out) + len(todo) > most:", "        if most and len(out) + len(todo) > 4 * most:"],
+ ["l24 a git command's folders have no limit", "for n in names for b in _braces(n)))", "for n in names for b in _braces(n, 4096)))"],
+ ["l25 nor a loop's words", "for b in _braces(w)] or [\"$\"]", "for b in _braces(w, 4096)] or [\"$\"]"],
+ ["l26 a matcher that is null is every tool", "e.get(\"matcher\") or \"*\" for e in", "e.get(\"matcher\", \"*\") for e in", "mishmeret/setup_project.py"],
  ["l18 tmux's line goes on in the next", "re.finditer(WORD, text.replace(\"\\\\\\n\", \"  \")):", "re.finditer(WORD, text):"],
  ["l19 a backslash that reaches tmux keeps its `;`", " and not said.endswith(\"\\\\;\")", ""],
  ["l20 every session but the one named", "            if verb == \"kill-session\" and re.search(", "            if False and re.search("],
  ["l21 -a of a window is that session's alone", "            if verb == \"kill-session\" and re.search(", "            if re.search("],
  ["l22 the newest word, not the newest READY", "    n, under, word = next((w for w in words if w[1] in commits)", "    n, under, word = next((w for w in words if w[1] in commits and w[2] == board_py.LANDS)", "mishmeret/land.py"],
- ["l23 the guard on some tools alone is said", "    if on and not {\"\", \"*\", \".*\"} & set(on):", "    if False:", "mishmeret/setup_project.py"]
+ ["l23 the guard on some tools alone is said", "    if on and not {\"*\", \".*\", \".+\", \"^.*$\"} & set(on):", "    if False:", "mishmeret/setup_project.py"]
 ]

@@ -10,6 +10,7 @@ import pytest
 
 from conftest import PKG, project_config
 from test_secrets import _call, _neighbor, rg  # noqa: F401 (rg is a fixture: a home of empty placeholder files)
+from test_trees_and_names import judged
 
 
 def test_a_listed_path_is_read_as_the_shell_reads_its_word(rg):  # noqa: F811
@@ -24,7 +25,10 @@ def test_a_listed_path_is_read_as_the_shell_reads_its_word(rg):  # noqa: F811
 
 def test_many_brace_lists_do_not_stop_the_guard(rg):  # noqa: F811
     """mishmeret-verifier's #2941: each list doubles the words, and a quoted JSON of 20 pairs had outrun the hook."""
-    assert len(rg._braces("{a,b}" * 12)) == 4096 and rg._braces("{a,b}" * 13) == ["{a,b}" * 13]
+    assert len(rg._braces("{a,b}" * 12, 4096)) == 4096 and rg._braces("{a,b}" * 13, 4096) == ["{a,b}" * 13]
+    many = "/work/book" + "{,/.}" * 13              # a git command's folders have no such limit (#2944)
+    for cmd in (f"cd {many}; git reset --hard", f"for t in {many}; do git -C $t reset --hard; done"):
+        assert "[main-tree]" in judged(rg, cmd), cmd
     assert rg._braces("x{a,b}{c,d}") == ["xac", "xad", "xbc", "xbd"]
     pairs = ",".join('{"k%d":{"a":1,"b":2}}' % i for i in range(20))
     began = time.process_time()
