@@ -3377,8 +3377,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     reals = _reals(targets)
     for m in _found(READS_UNDER, command, masked):
         prog = m.group(2)
-        words = [_expand(x, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))
-                 for x in (_loop_words(w, command, masked, m.start()) if "$" in w else [w])]
+        words = [_expand(w, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))]
         letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
         longs = {w.split("=")[0] for w in words if w.startswith("--")}
         deep = (prog in ("rg", "tar", "ditto")
@@ -3395,7 +3394,8 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         if (prog == "rg" or prog.endswith("grep")) and not (letters & {"e", "f"} or longs & {"--regexp", "--file"}):
             paths = paths[1:] or ["."]          # the first word is the pattern; with none after it, the folder it runs in
         here = _dir_before(command, masked, m.start(), cwd)
-        for p in (p for w in paths if not UNREAD.search(w) for p in _globbed(os.path.join(here, w))):
+        for p in (p for w in paths for x in (_loop_words(w, command, masked, m.start()) if "$" in w else [w])
+                  if not UNREAD.search(x) for p in _globbed(os.path.join(here, os.path.expanduser(x)))):
             hit = os.path.isdir(p) and _holds(p, reals)
             if hit:
                 return (_sensitive_says(hit, f"`{prog}` would read") + ". To search a clone: `git -C <the clone> "

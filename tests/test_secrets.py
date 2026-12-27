@@ -55,7 +55,9 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
     for cmd in ("grep -r x ~/.o*", "cp -R ~/.[o]* /tmp/x", "rg x ~/.oth?r", "cd ~ && tar cf /tmp/t .o*",
                 "find ~/.o* -exec cat {} +", "for d in ~/.o*; do grep -r x $d; done"):
         assert "git clone" in (rg.sensitive_refusal(cmd, w, None, deep) or ""), cmd
-    assert rg.sensitive_refusal("grep -r x ~/.k*", w, None, deep) is None
+    for cmd in ("grep -r x ~/.k*", "for p in a ~ ~/.other -r; do grep -c $p notes.md; done",     # a loop's PATTERNS
+                "for p in a ~ ~/.other; do grep -r $p .; done"):
+        assert rg.sensitive_refusal(cmd, w, None, deep) is None, cmd
     # what an `--include` may open is not told by a file's name: this Mac's grep compares its glob with the path too
     assert rg.sensitive_refusal("grep -r --include=*.py x ~", w, None, deep)
     t = rg.sensitive_tool_refusal
