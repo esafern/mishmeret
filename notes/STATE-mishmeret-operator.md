@@ -18,7 +18,7 @@ each asked (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
 #201 A: our own tmux server AFTER that (its order: O30, #2779).
 #200 A: the push APPROVED at a6a1a187, scanned clean, stopped by the session's permission check: read origin; if it is
 not there, the reviewer's `!` line or their leave. What came later waits for the next push.
-THE NEXT PIN MOVE of ours: #202, #203 and the local file in one, asked first.
+THE NEXT PIN MOVE of ours, to d6ba4141: asked, #206; its steps: the log, O31's last item.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -34,8 +34,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked: #130 A, #131 A.
-- #100 A, #205 A: a local, uncommitted file adding to guard.foreign - the builder's next (#1486); our private names,
-  #2826's too, go there with the pin move that brings it; Norm's and Girsa's operators told then.
+- #100 A, #205 A: the local file adding to guard.foreign LANDED; our private names, #2826's too, go there after our
+  pin move, never before. Girsa told by the builder, Norm in its note.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - A prune of pins keeps every one that a config names (#282). The first project's pin moves are
   girsa-operator's.
@@ -53,7 +53,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: the local file, uv (READY ONCE REVISED), rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: uv (built, its last runs), rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

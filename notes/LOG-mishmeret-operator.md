@@ -52,6 +52,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   d4c07ba7d400dd190d8fd81b5527f71b353bfdc3; Girsa told (#12811 there). A note for Norm, whose builder it is for, in place
   of the one of 12-26: .night/operator-keep/norm-long-jobs-2026-12-27.txt, not on the clipboard, which holds the
   reviewer's own text.
+- #2847, #2848: THE LOCAL LIST OF CLOSED REPOSITORIES (#205) LANDED a851dee4..d6ba4141, 844 passed; pinned
+  d6ba414128bb9d701cd4889342bdd7aeac665499. The builder tells Girsa's operator. Norm's note names this pin now, with the
+  list and its order (the pin, .gitignore's line, which Norm lacks, the file); on the clipboard at 04:45, then empty.
+- ASKED, #206: our own pin's move to it, for #202, #203 and the list. CONDITION 54 IS MET: the landing's gate ran the 97
+  with the rest at that commit (844 collected, 844 passed), from the builder's session, not fenced yet. THE ORDER, the
+  builder's: the pin; the file, .claude/mishmeret.local.json; `board.py facts`, "2 in the config, 1 in the local file";
+  the other private name into the file, then out of the config. A broken file stops every role's writes: `rm` it.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
