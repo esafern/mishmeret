@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V554.** 2026-12-27 - #2939 and #2940, the builder: the plan of the audit's smaller findings, at 2801f51c: READY ONCE REVISED (#2941; the
+  copy #2942). MEDIUM: a word with many brace lists runs the guard past its 12 s, three recorded commands of the first project; the measure
+  asked only commands that name a listed place, so at the build the WHOLE record is asked. Five LOW. My table: 463 rows, 340 do harm, main
+  passes 265, the prototype 76, none that main refuses. It had no row for a tmux command after a cd in a shell of its own, which the first
+  commit broke; found by reading, and by the builder's suite. audit-lows-plan-2026-12-27.md; verifier-keep/lows/. The secrets seen on main
+  at 06d360ce, the code as at 7ac894f7.
 - **V553.** 2026-12-27 - #2936, the builder: land.py refused the secrets' landing, "no READY TO LAND", though #2934 was typed at a7d72673.
   The cause: main was merged into the branch after the verdict, so the range's patch id is another; a rebase keeps it (run on a clone). A
   verdict at the new head 7ac894f7, notes alone over a7d72673: READY TO LAND (#2937), the suite 865 passed. LOW, land.py's, with the
