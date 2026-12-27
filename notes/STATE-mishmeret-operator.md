@@ -7,16 +7,17 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8185ee87. The next: not before the audit's guard piece is on main and the pins have moved (#2909); then
-approval, and the push skill's steps.
-Code landings pinned, Girsa told. Norm: a note on the push skill and Board #10 for the reviewer to relay.
-R65, a new review rule, mine to write after the audit's guard piece is checked (#2900; the log).
-OUR NEXT PIN MOVE: Board #10, the pin refusal (#212 A) and the audit's guard piece; asked first; then one click on a file.
+PUSHED through 8185ee87. The next: not before all three projects run the audit's guard piece, d7fcefe2 (#2919); then a word
+to the builder for README's Limits, approval, the push skill's steps.
+Code landings pinned, Girsa told (#13527). Norm: norm-guard-piece-2026-12-27.txt, for the reviewer to relay.
+R65, a new review rule, operator-review-r65: red once, its place mended, with the verifier (#2922); then landed.
+OUR NEXT PIN MOVE, asked, #217: d7fcefe2 joined with the tmux line, branch operator-pin-and-tmux, with the verifier; lands
+on the answer and with the reviewer back. After it: the ref hook's line 9 read, one click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-#201 A: our own tmux server, passed (operator-tmux-socket), PUT OFF till the reviewer says they are back; never landed
-before, since the key on main stops every start: the steps are in the log, O31, #2892 and #211.
+#201 A: our own tmux server, PUT OFF till the reviewer is back; never landed before, since the key on main stops every
+start: the steps are in the log, O31, #2892 and #211.
 OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
@@ -50,7 +51,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: the pin refusal; the audit's three with #2851's LOW (Board alone, #2895); the secrets (#213 A); rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: the secrets (#213 A; #216 with the reviewer); the audit's rest (Board alone, #2895); rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next

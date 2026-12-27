@@ -143,6 +143,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pinned 3e5731f29e9bc07976453e5fee466ae2ba88e8d0; Girsa told, with the advice to wait for the guard piece and move once.
 - #2905: THE GUARD PIECE (#214 A) NOT YET, its round with the verifier. NO PUSH TILL IT IS ON MAIN AND THE PINS HAVE
   MOVED. After each project's move to it, ours too: `ref_hook.py --install` again, since the hook's own text changes.
+- #2919: THE GUARD PIECE LANDED at d7fcefe2, READY TO LAND #2910; pinned d7fcefe210d8c76da1aa7556450998f30a220711. The
+  hook's text: with us the hand writes it from the new pin (#2912), Girsa's and Norm's operators by hand; the new one's
+  line 9 reads `case "$lines" in */*)`. Girsa told, #13527, asked for a word when moved; Norm's note,
+  .night/operator-keep/norm-guard-piece-2026-12-27.txt, on the clipboard for the reviewer to relay. WHEN THE LAST PIN HAS
+  MOVED: a word to the builder, which then writes README's Limits (the list, #2914); then the push may be asked.
+- R65, branch operator-review-r65: READY TO LAND at 5786f0ac (#2918), its landing RED at 15:14, one test of 859:
+  test_board.py holds the skill's last rule to be the newest, and R65 stood after R16. Moved to the end, as R64; back
+  with the verifier (#2922). My miss, on the Board: `git grep` the file's name in tests/ before naming a commit's tests.
+- OUR PIN AND THE TMUX LINE IN ONE COMMIT, branch operator-pin-and-tmux, in place of operator-tmux-socket: d7fcefe2's own
+  checks rc 0 on it, 94 tests; with the verifier. ASKED, #217. It lands only on that answer AND with the reviewer back.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
