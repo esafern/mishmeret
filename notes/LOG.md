@@ -473,6 +473,19 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * THE RECORD FOUND WHAT NO TEST DID: the prototype looked up every word of a command that said a folder's last
       name, which is a project's name too, and took minutes over a long one.
     * SENT: the plan to mishmeret-verifier (#2920), three design questions to mishmeret-architect (#2921).
+    * ANSWERED: conditions 8-12 (#2923); READY ONCE REVISED (#2926). My exception for `grep --include` was unsound: I
+      had read the option in one grep's help, and this Mac's other grep compares the glob with the whole path.
+    * NOT YET #2931: I took out a reader because its rows stayed GREEN. They showed that no test had its forms, not that
+      it guarded nothing: 45 forms that main refuses passed. A GREEN row wants the class looked at before the code goes.
+    * READ WHAT IS NEWLY REFUSED, ROW BY ROW: the counts looked right, and among them were two of the first project's push
+      scans, a loop's patterns taken for folders, and six rows that my measure made, `$PWD` being its own.
+    * TIME WANTS ITS OWN MEASURE: four forms were too slow for the hook's 12 seconds, and each passed every test. The
+      cost script now prints each part's slowest row.
+    * MAIN MERGED INTO THE BRANCH AFTER THE VERDICT lost the verdict's match, and land.py's refusal said that none was
+      typed; I told the reviewer so, and was wrong. After a READY the branch is left alone: land.py rebases it.
+    * A WAIT ON `pgrep -f` AGAIN, the day it was written down in M128; stopped before it cost anything.
+    * READY TO LAND #2937; LANDED f3404f12..06d360ce, 756 passed, 109 skipped; the verifier ran all 865 outside a fence.
+      The operator told (#2938): our folder entry goes in with the pin's move, never before.
 - M128 (the audit's first findings; Board #212 A, #214 A), 2026-12-27, two pieces, their forms on the Board alone:
     * `builder-open-pin`: the Board opens no file in a pin. READY TO LAND #2907, no finding; LANDED ecd2db84..3e5731f2,
       743 passed, 109 skipped.

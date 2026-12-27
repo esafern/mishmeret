@@ -38,13 +38,13 @@
   answer say nothing with the server gone.
 - The audit's first findings (M128), LANDED ..d7fcefe2, not pushed. Owed once every pin has moved: README's Limits and
   REFERENCE.md, from #2913 (.night/builder-keep/trees-and-names).
-- THE SECRETS (#213 A; M129), `builder-secrets` at d6c4c877: the plan with the verifier (#2920), three questions with
-  the architect (#2921), #216 with the reviewer.
+- The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). Open: #216 (`NOT_YET`, and the file's copies).
+  No piece in flight.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The secrets: the review's round, then the build.
-2. The audit's other LOWs (#2896).
+1. The audit's other LOWs (#2896).
+2. Small: land.py's words when a merge after a READY loses its match (#2937); `_found` slow (#2931).
 3. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
    #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
@@ -55,7 +55,7 @@
    #683 the index after a commit; #547.
    test_ref_hook.py's two-names test fails alone (its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
-- Session addresses (#422, #61 A): after the secrets.
+- Session addresses (#422, #61 A): their turn has come.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
