@@ -486,6 +486,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * THE FIRST LANDING RED, 2 failed on the branch and 1 on main, 17 minutes: (1) mine, the drill's manifest had no row
       for the new mutations file, and I had run three test files and not the drill's; (2) a home's test was given this
       session's own CLAUDE_CONFIG_DIR, so any landing from a Claude role's fence is red until conftest.py drops it.
+    * READY TO LAND #2878; LANDED 23300532..2cc3af69 from inside the fence, 741 passed, 109 skipped (Board #198 A), on
+      the branch and on main; the verifier ran the 850 outside one. The landing held main for 32 minutes: its gates took
+      15 each, the branch's and main's side by side, then the last. The core's push text, operator-core-push, follows.
+    * SENT: Girsa/girsa-operator, what it brings and its own skill to cut; ours, #2855's answer (#2875). Norm's part is
+      with ours (#2858). The session ended on the operator's #2880, for its length; next, Board #10.
 - M125 (the guard reads through `uv run`; Board #19 A, #204 A), 2026-12-27, `builder-uv`: PLAN-UV-SUPPORT.md, "The
   build". Its plan was written again: the first form lost refusals that main has (#2816). READY TO LAND #2850; LANDED
   cea27f87..f645bd89, 849 passed, main's 844.

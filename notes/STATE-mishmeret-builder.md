@@ -25,7 +25,7 @@
 
 - The fence for roles run by pi (M95), LANDED ..b938e8a3 (PLAN-FENCE.md, AS BUILT).
   At 97% of the week: finish and exit (#164 A).
-- The hand (M91), LANDED: the operator turns it on, the architect alone first (#2348); nothing heavy from me then.
+- The hand (M91), LANDED, and running (#2862).
 - #2360 (M99) and #180 (M100), LANDED 94d4cff7..: PLAN-2360.md, PLAN-180.md. What #2385 leaves open is on the Board
   alone (#2157; #184 A).
 - #181 A with #185 A (M101), LANDED ..22518f66; what #2427 and #2430 leave open is on the Board alone.
@@ -34,12 +34,14 @@
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
-- M119, M120, M122-M125 LANDED ..f645bd89; no piece in flight. What #2850 leaves open is on the Board alone, for the
-  next guard piece. The names that M124's list is for too (#2827).
+- M119, M120, M122-M125 LANDED ..f645bd89. What #2850 leaves open is on the Board alone, for the next guard piece. The
+  names that M124's list is for too (#2827).
+- The push skills (#31, #126 A 2, #432; M126), LANDED ..2cc3af69; no piece in flight. The core's push text is the
+  operator's, right after it. A finding for Norm is on the Board alone (#2858).
 
 ## Next, in order (#1016, the reviewer)
 
-0. After the fence (M86), planned again: #56 A, #126 A 2. Rule reach 4: due 2027-01-20.
+0. After the fence (M86), planned again: #56 A. Rule reach 4: due 2027-01-20.
    Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript; #924 land.py commit and a
@@ -47,11 +49,12 @@
    cpu_watch.py, hand.py: --check passes with no Board (#2788);
    #998/#1005 the pin's home named old (config.py:8, :173, role_guard.py:64, land.py:59); #521 land.py's refusals;
    #683 the index after a commit; #547.
-1. FIRST: the push skills (#31), a branch `builder-push-skills` from main, its plan first. Then #10.
+1. FIRST: Board #10 A, a click on a path on the Board opens it by `open -t`: design/board-open-file-2026-12-02.md, its
+   conditions 1-5; the look asked of girsa-ui-steward; a branch `builder-*` from main, its plan first.
+- Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
 - Session addresses (#422, #61 A): after the test audit and the secrets piece.
 - To-do, turn not set: #107 + #111 + #123 starter briefs. The secrets piece (#56 A; #383).
-  #959 a shipped mishmeret-finish skill. #432 push-and-pin step 3.
-
+  #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
