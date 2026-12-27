@@ -3,7 +3,8 @@
 mishmeret-verifier, 2026-12-27. builder-secrets at 70c6a55c4ad8769c7b5cf26aa7cef5201b4fec3f, on main c91cffa3; the code is 4e585b34's. The
 plan's review: secrets-plan-2026-12-27.md.
 
-Verdict: **NOT YET** (#2931, typed; the copy #2932). One MEDIUM, three LOW, four NOTES. The round comes back once.
+Verdict: **NOT YET** (#2931, typed; the copy #2932). One MEDIUM, three LOW, four NOTES. The round came back at a7d72673: **READY TO LAND**
+(#2934, typed; the copy #2935); its check is at the end.
 
 The forms that pass are on the Board alone (#2157) until the fix is on main and every project's pin has moved. This file gives the counts,
 the causes and the mends.
@@ -67,3 +68,22 @@ Code: 87 lines net in mishmeret/, blank and comment lines aside. R5: `write_targ
 Linux, Windows; the Grep and Glob tools' own calls on the record; the whole suite on the trial mend (tests/test_secrets.py passes on it).
 
 Scripts, the rows with each answer, the mend as a diff: `.night/verifier-keep/sec2/`.
+
+## The round (#2933), at a7d726732e108f677b49625f38015b5a4d0cbf16
+
+READY TO LAND. The MEDIUM and the first two LOWs are built as the trial mend had them; LOW 3 and NOTES 1 to 3 are in the plan, REFERENCE and
+README; NOTE 4 is on the builder's list. The merge of main changes no line of the piece: one patch id at 6b9afeda and at a7d72673.
+
+- The suite 865 passed. 32 rows, 32 RED; the three of guard-keys RED, under the one test that holds them.
+- The record: 134, 12 and 3 newly refused, none let through, no fault, the same rows as at 70c6a55c.
+- gitstates.py's 30 answers and shimlink.py's two, as before.
+- Time: the words of LOW 1, 0.12 s. A glob of 10,000 folders under 1 s; the same with 1,000 files in the listed folder 1.5 s. The two long
+  scripts as on main.
+
+A fifth set of rows, 56, for the round's own forms. Over the five sets, 629 rows, 492 do harm: main with every list passes 222, the round
+48, and none that main refuses. #2934 names each kind that passes; all pass on main too.
+
+NOTES, for the plan's limits: two of those kinds are not named there. The walk of a large listed folder stalls every call, which is then
+refused: said in REFERENCE, and enough.
+
+OWED (R64): our config's entry in the commit that moves the pin, and the word to girsa-operator (#2935).

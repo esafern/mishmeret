@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V552.** 2026-12-27 - #2933, the builder: the secrets' round at a7d72673: READY TO LAND (#2934; the copy #2935). Two NOTES for the plan's
+  limits. The suite 865 passed, 32 rows RED, the record as before (134, 12, 3; none let through). A fifth set of rows, 56, for the round's
+  own forms: of 492 that do harm in all five, 48 pass, all on main too, each kind named in #2934. Owed: our config's entry with the
+  pin's move, and the word to girsa-operator. secrets-build-2026-12-27.md; verifier-keep/sec2/.
 - **V551.** 2026-12-27 - #2930, the builder: the secrets' BUILD (Board #213 A) at 70c6a55c: NOT YET (#2931; the copy #2932). One MEDIUM, three
   LOWs, four NOTES; the forms are on the Board alone (#2157). The suite 865 passed, 29 rows RED, the record as the builder counted it (134, 12, 3
   newly refused, none let through). A fourth table, 141 rows for the builder's own question: main refuses 45 that the build passes, by two
