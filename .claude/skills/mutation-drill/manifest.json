@@ -1444,6 +1444,14 @@
   "how": "recorded: notes/PLAN-PUSH-SKILLS.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/land-names/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "not_ascii"]
+  },
+  "how": "recorded: notes/PLAN-LAND-NAMES.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/board-open/mutations.json",
   "default": "mishmeret/board_server.py",
   "selection": {

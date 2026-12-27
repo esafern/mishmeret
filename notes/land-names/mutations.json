@@ -1,0 +1,12 @@
+[
+ [
+  "n1 a name that is not ASCII given as it is",
+  "[\"git\", \"-c\", \"core.quotepath=false\", \"-C\", cwd, *args]",
+  "[\"git\", \"-C\", cwd, *args]"
+ ],
+ [
+  "n2 the refusal says what is uncommitted",
+  "f\"patch. git status says:\\n{dirty}\")",
+  "\"patch\")"
+ ]
+]

@@ -4269,6 +4269,23 @@ def test_land_stages_a_renamed_file_under_both_its_names(tmp_path):
     assert land._staged(str(tmp_path)) == ["one.txt", "renamed.txt"]
 
 
+def test_land_py_takes_a_name_that_is_not_ascii_and_names_what_is_uncommitted(tmp_path, monkeypatch):
+    """#924: git writes such a name in octal escapes unless told not to, so the names staged never matched the names
+    given, and a Hebrew file could not be committed. #521: a landing refused over uncommitted changes says which.
+    Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    message, name = tmp_path / "message.txt", "\u05d3\u05d5\u05d2\u05de\u05d4 one.txt"
+    message.write_text("Placeholder change\n", encoding="utf-8")
+    (tree / name).write_text("placeholder\n", encoding="utf-8")
+    land.commit("ex-builder", "code", str(message), [name], tests="none", cwd=str(tree))
+    assert git(tree, "show", "--name-only", "-z", "--format=", "HEAD").strip("\0\n") == name
+    (tree / name).write_text("changed\n", encoding="utf-8")
+    with pytest.raises(land.Refused) as refused:
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert "uncommitted changes" in str(refused.value) and f'M "{name}"' in str(refused.value), refused.value
+    assert calls["board"] == [], calls
+
+
 
 def test_nothing_is_written_into_a_pin_by_any_role_and_the_checkouts_main_tree_is_the_operators(tmp_path, monkeypatch):
     """design-study/STEP-MISHMERET-MOVE-PLAN.md in Girsa, section 1, THE PIN: a pin (`<tree>/.pins/<sha>` of a tree in

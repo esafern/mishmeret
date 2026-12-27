@@ -105,7 +105,10 @@ class Red(Exception):
 
 
 def git(cwd, *args, env=None):
-    return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, env=env)
+    """git's run in `cwd`, a name that is not ASCII given as it is: by default git writes it in octal escapes, which
+    match no name (#924)."""
+    return subprocess.run(["git", "-c", "core.quotepath=false", "-C", cwd, *args], capture_output=True, text=True,
+                          env=env)
 
 
 def said(cwd, *args):
@@ -738,8 +741,10 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None, because_tests=
     branch = said(where.top, "symbolic-ref", "--short", "HEAD")
     if branch == where.main_branch:
         raise Refused(f"{branch} is the main branch: land a branch of your own")
-    if said(where.top, "status", "--porcelain", "--untracked-files=no"):
-        raise Refused("the worktree has uncommitted changes: commit them (land.py commit) or set them aside in a patch")
+    dirty = said(where.top, "status", "--porcelain", "--untracked-files=no")
+    if dirty:
+        raise Refused("the worktree has uncommitted changes: commit them (land.py commit) or set them aside in a "
+                      f"patch. git status says:\n{dirty}")
     if kind == "code":
         refusal = verdict_refusal(where, role, because)
         if refusal:
