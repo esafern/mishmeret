@@ -62,6 +62,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2851 the verifier, a copy: the guard's reading of `uv run` READY TO LAND at b77f272c, 849 passed; the builder lands it.
   Its LOW and NIT stay on the Board alone till closed on main. #206 was asked without it: it moves with a later pin of
   ours, unless the reviewer says one move for all.
+- #2852: THE GUARD'S READING OF `uv run` LANDED cea27f87..f645bd89, 849 passed, the builder's session not fenced, so
+  condition 54 is met there too; pinned f645bd89e5763eac995e337f33073dff78d4cd49. The builder tells Girsa's operator;
+  Norm's note names this pin, with uv's two settings, on the clipboard.
+- #206 WITHDRAWN, ASKED AGAIN as #207 for f645bd89: one move for #202, #203, the list and uv; the order above stands.
+- THE BUILDER IS READY TO END: ASKED, #208, when the reviewer can be at its pane. It holds its closing sentence till I
+  write "end now" (#2853). ON #208's A: send that; the reviewer starts it by name once its pane is a shell.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
