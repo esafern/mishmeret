@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V542.** 2026-12-27 - #2889, the operator: our own move to a tmux server of our own, at df151eb0: READY TO LAND (#2892). RUN with a fenced
+  builder cut in a turn: back on the new server in its fence, with its door and its session. LOW, REFERENCE.md's: agents.sh does not bring
+  back a pi role that was cut, since pi says "quit" on a hangup. The kill waits for the end of the operator's land.py, and no turn or job
+  of ours runs at it. MY FAULT, a row of my own (R26): the trial's tmux server, started from this shell, had the real home, and an
+  unfenced role in it wrote three rows on the live Board, one of them a kill of this role. A trial's server starts by `env -i`, and the
+  script stops when its HOME is another. pi once outlived the kill under the trial's bash, never under zsh: the live panes' shell is read
+  before a trial's is chosen. own-tmux-server-2026-12-27.md; verifier-keep/b201/.
+
+- **V541.** 2026-12-27 - #2887 and #2888, the builder: Board #10's build at d3f50477: READY TO LAND, no finding (#2890, the copy #2891). The suite
+  852 of 852, 30 rows RED, the click run in three browsers with each mend in. Its one red leans on another test before it, on main too:
+  its own list. board-open-build-2026-12-27.md; verifier-keep/b10/.
+
 - **V540.** 2026-12-27 - #2882 and #2884, the builder: the plan of Board #10 (a click on a path opens the file), at 7e6f3d14: READY ONCE
   REVISED (#2885; to the operator, #2886). LOW 1: with words selected anywhere, a click on a path in an option does nothing and says
   nothing; LOW 2: nor when the server is gone; LOW 3: 169 links to files of no text. Each mend tried before it was sent. Firefox starts

@@ -7,8 +7,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The own pin is read live, from `.claude/mishmeret.json` on main.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525). Our pin's move (Board #207 A) landed as checked (V536).
-- To be seen on main: the core's push text (V539).
-- Board #10's plan: READY ONCE REVISED (V540). Next: its build.
+- To be seen on main: Board #10 (V541), our own tmux server (V542). At that move's kill nothing of this role's runs.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -38,7 +37,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
 0c. With the builder: the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
    at the architect's first start after a means run (V51); V131 LOW 1's code half is the builder's.
-2. The uv build landed (V535). Owed: the builder's word to girsa-operator, uv's two settings
+2. Owed (V535): the builder's word to girsa-operator, uv's two settings
    together. Its LOW and NIT are on the Board alone (#2850), for the next guard piece.
 3. The drill's step 4 runs under `.claude/slots.py` (V518).
 
@@ -54,7 +53,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; shards.py, the
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
-  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/.
+  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
 - osh/ (the own shim's grid; plant.py). Past scratchpads are disposable; left to delete: 300081023320.
 
 ## How to resume
@@ -70,7 +69,7 @@ Waits go by board.py wait --text/--gone/--main, never a loop by hand.
   goes as a file (`--text-file`, `-F`).
 - A probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch folder (V166), and runs without `-I`.
 - Running agents.sh in a probe: `env -u TMUX TMUX_TMPDIR=<scratch> WEZTERM_UNIX_SOCKET=<scratch>` first (V205), the
-  folder made before it (#2360).
+  folder made before it (#2360), the server by `env -i` with a HOME of its own (V542).
 - A probe's project gets a port of its own: the fixture's 8450 is the first project's live Board (V443).
 - A pin folder is read by absolute paths, never `cd` (V137, V158).
 - The guard refuses a command setting MISHMERET_ROLE ([role-variable], R29): run `board.py` with no role variable
