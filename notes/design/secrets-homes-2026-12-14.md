@@ -150,3 +150,9 @@ closed on its own fault, and messages to that project fail the same way today.
    readings, and what they cost:
    - Mishmeret's own config: it reaches only Mishmeret's sessions.
    - A machine file: condition 5's costs.
+
+## Since
+
+- Condition 7: confirmed, Board #56 A (2026-12-14).
+- 2026-12-27, secrets-build-2026-12-27.md, conditions 8-12: in condition 3 a neighbor's config that cannot be read no
+  longer refuses the call at once, and its last list is read from its own git; condition 6's lane check is dropped.

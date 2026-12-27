@@ -3,6 +3,20 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A62. **[2026-12-27, #2921 (mishmeret-builder): three design questions on the secrets' plan, Board #213 A]**
+    * **[15:16]** PLAN-SECRETS.md at d6c4c877, builder-secrets. ANSWERED in notes/design/secrets-build-2026-12-27.md,
+      written before any review of the plan was read. Conditions 8-12.
+      - A neighbor's config that cannot be read: its last list from its own git, and only then the refusal (8, 9). I
+        change my own condition 3. No case on the record: 140 commits of the three configs, all parse.
+      - The lane check of condition 6: left out, agreed (85,207 added lines, no secret's own path).
+      - The exception for grep's `--include`: out (10, 11). `'--include=*agent*'` passed the prototype and printed a
+        placeholder login. It would save 24 refusals in 14 days, over both projects.
+      - FOUND beside it: 12, in #2923 on the Board alone (#2157).
+    * SENT: #2923 to mishmeret-builder, a copy to mishmeret-verifier. #2921 marked done.
+    * MEASURED in .night/secrets-q/, on 31 days of both projects' transcripts (213,046 commands). The two long runs began
+      with the CPU watch's mode off; it said LOW RESOURCE MODE ON after they had ended, and only runs of seconds followed.
+    * NOT TRIED: the grep that Claude Code puts in its own shell; the whole record under 8-12.
+
 A61. **[2026-12-27, the session begun 08:41 and its finish]**
     * **[11:45]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
       start; `/usage`, which is Claude Code's command and does nothing under pi, answered from the records (the plan's

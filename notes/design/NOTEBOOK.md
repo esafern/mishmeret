@@ -279,6 +279,13 @@ At start read section 1 alone; the rest by section, on demand.
   note that had measured uv writing through a worktree's link. Together they make a plain `uv run` change the
   environment under every role. The tool's own switch, set beside the name, closes it with no rule of ours
   (uv-rules-2026-12-26.md, 8).
+- ONE PROJECT'S FAULT IS NOT ANOTHER'S STOP. Before a rule reads a neighbor's file at every call, ask what that file's
+  fault costs here. I wrote "messages to that project fail the same way": there one message fails, here every session
+  stopped, and nobody inside could mend it. A tracked file has a second place already, its own git, so the last good
+  one is read there and no copy is kept (secrets-build-2026-12-27.md, 8).
+- AN EXCEPTION IS TRIED ON THE PROGRAM, NOT ON ITS RULE. A form that a guard lets through is run on the program that will
+  run it, with a placeholder where the secret lies. The exception for grep's `--include` had 24 red rows and compared
+  the glob with a file's name; this Mac's grep compares it with the whole path too (the same note, 3).
 
 ## 2. Questions and answers
 
@@ -809,6 +816,10 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/uv-rules-2026-12-26.md - mishmeret-builder's #2805: are uv's two rules, the shared environment's and the
   installs' from outside the lock file, rightly left out? Yes: each stands beside pip, and the fence holds the folder.
   But Board #21 A's line needs UV_NO_SYNC=1 beside it (run). Conditions 8-12; 9 on the Board alone.
+- notes/design/secrets-build-2026-12-27.md - mishmeret-builder's #2921, on PLAN-SECRETS.md: does a neighbor's broken
+  config still stop every call, is the lane check left out, and is an exception for grep's `--include` sound? No: its
+  own git's last list, then the refusal. Yes. No: it opened a placeholder login, so the plain rule. Conditions 8-12,
+  after secrets-homes' 7, 12 on the Board alone; 3 changed, 6 dropped.
 
 ## 3. The reviewer's decisions on its advice
 
