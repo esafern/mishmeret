@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V559.** 2026-12-27 - #2956, the builder, two small pieces, each plan and build in one. A, the line taught for a check (#1204), 08ef67dd:
+  READY TO LAND (#2958), no finding; 46,679 commands, no decision differs. B, land.py and the names (#924, #521), 89c549a0: READY TO LAND
+  (#2959), one LOW: the refusal's first line loses git's first column; the mend run (verifier-keep/sp/mend-land.diff). The case run
+  with a Hebrew name on both. check-shim-and-land-names-2026-12-27.md; verifier-keep/sp/.
+- **V558.** 2026-12-27 - #2953, the builder: a role sent to its brief at its start (#1203), plan and build in one, 4ccdec15: READY TO LAND
+  (#2957), two LOWs: a kept config's other roles are not named by a pin move's check; a role given twice gets the line twice. One mend for
+  both, run (verifier-keep/sp/mend.diff). setup-prompt-2026-12-27.md.
 - **V557.** 2026-12-27 - #2952, the operator: our whole move in one commit, 51831546: the pin to 1a3fa371, the tmux line, the folder's entry
   (#2938): READY TO LAND (#2954), once the reviewer has said yes to this move; a yes to Board #217 covers 63f3fcf5 alone. No finding. The
   suite 873 passed; the record: 12 of 59,823 newly refused, as #2938 counted, none let through; the first project's config in 17 states:

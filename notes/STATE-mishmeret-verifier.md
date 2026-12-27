@@ -8,7 +8,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
 - To be seen on main: our whole move, 51831546 (V557), on the reviewer's yes: at the kill nothing of this role's
-  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555).
+  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555); V558, V559.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
