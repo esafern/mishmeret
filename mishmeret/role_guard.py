@@ -1496,7 +1496,7 @@ def corpus_roots(path=None):
 CORPUS_ROOTS = corpus_roots()
 
 
-@functools.lru_cache(maxsize=None)      # one process judges one call: a loop over many trees asks of each once
+@functools.lru_cache(maxsize=None)      # a loop over many trees asks of each once
 def _git_dirs(path):
     """(git dir, common dir) of the repository `path` is in, both resolved; None when it is not in one."""
     try:
@@ -4676,6 +4676,8 @@ def heredoc_write_refusal(command, cwd):
 def check(event, argv):
     _found.cache_clear()        # kept for one judgment (the operator's #2212)
     _in.cache_clear()
+    _git_dirs.cache_clear()
+    _refs_there.cache_clear()
     tool, role = event.get("tool_name") or "", role_of(event, argv)
     why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
     if why:                                     # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)

@@ -71,6 +71,9 @@ def test_git_is_asked_of_each_folder_once(rg, tmp_path, monkeypatch):
     assert rg.refusal("ex-builder", f"for t in {' '.join(trees)}; do git -C $t add x; git -C $t reset --hard; git -C $t clean -f; "
                                     "done", str(tmp_path)) is None
     assert sorted(a for a in asked if a in trees) == sorted(trees)
+    asked.clear()                               # and again in the next judgment: a tree may be made between the two
+    assert rg.check({"tool_name": "Bash", "tool_input": {"command": f"git -C {trees[0]} status"}, "cwd": str(tmp_path)}, []) == 0
+    assert asked.count(trees[0]) == 1
 
 
 def test_a_ref_named_in_another_case_is_the_ref_it_moves(rg, monkeypatch):

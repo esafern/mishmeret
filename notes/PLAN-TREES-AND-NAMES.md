@@ -19,7 +19,7 @@ So the shape is common, no recorded use of it did harm, and the mend refuses no 
 1. `_folders()`: each folder that a word of git's or of a cd may name, where a word names more than one. It uses the list
    reader that the write rules have (`_loop_words`), which now keeps the words it can read when one beside them cannot be.
    `_globbed()` asks the disk. `_git_trees` and `_places_before` go through every folder.
-2. `_git_dirs` remembers its answer for the one call that the process judges. Without it a wide read over the 78 folders of
+2. `_git_dirs` keeps its answers for one judgment, as `_found` does (#2212). Without it a wide read over the 78 folders of
    `~/work` took 1.4 s for each git command in it; with it 0.6 s in all. The limit is 12 s.
 3. `pi_guard.ts` turns a path into a file as pi's own `normalizePath` does. One that pi cannot read is blocked.
 4. `_owner`, which the ref hook asks too: a ref is compared as the volume compares it (`_fold`), but under a glob of
@@ -51,6 +51,6 @@ So the shape is common, no recorded use of it did harm, and the mend refuses no 
 
 ## Measured
 
-- 28 rows, 28 RED, each where its rule is checked.
+- 29 rows, 29 RED, each where its rule is checked.
 - Rule 45: to run, on the 35,122 recorded commands that the new code can read otherwise and one in 20 of the rest.
 - Not measured: Linux, Windows. The tests stand in for the volume, so they do not depend on it.
