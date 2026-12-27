@@ -34,15 +34,17 @@
 - A killed role's restart, tmux servers (M117), LANDED ..9c49af1f. Guard gaps: #2778's note 2.
 - M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
   is for (#2827); a finding for Norm (#2858).
-- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. No piece in flight. Open: the first real click;
-  Start, Later and an answer say nothing with the server gone.
+- A path on the Board opens its file (#10 A; M127), LANDED ..ace5f728. Open: the first real click; Start, Later and an
+  answer say nothing with the server gone.
+- The audit's findings 1-3 (#212 A, #214 A; M128), LANDED ..d7fcefe2, not pushed. Owed once every pin has moved (the
+  operator's word): README's Limits and REFERENCE.md, from #2913 (kept: .night/builder-keep/trees-and-names).
+- THE SECRETS (#213 A; M129), `builder-secrets` at d6c4c877: the plan with the verifier (#2920), three questions with
+  the architect (#2921), #216 with the reviewer.
 
 ## Next, in order (#1016, the reviewer)
 
-1. FIRST (#212 A): board_server.py's named_file() refuses a file in a pin (`/.pins/` in its real path), in
-   words; a test, a row in notes/board-open. With it, docs/REFERENCE.md, the tmux server's step 3: agents.sh does not
-   bring back a pi role that was cut; its next message or its name does (#2894).
-2. THEN the secrets (#213 A, #56 A; #383): design/secrets-homes-2026-12-14.md, its case counted again, its plan first.
+1. The secrets: the review's round, then the build.
+2. The audit's other LOWs: small items (#2896).
 3. Rule reach 4: due 2027-01-20. Turn not set: #1203 setup's initialPrompt, #1204 the shim. Windows (#950) waits for
    #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).

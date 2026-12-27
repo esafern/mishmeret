@@ -465,6 +465,26 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M129 (the secrets; Board #213 A, #56 A), begun 2026-12-27, `builder-secrets`: PLAN-SECRETS.md, with a prototype.
+    * THE CASE COUNTED AGAIN: the fence closes no read, so none of it had been closed since. The logins in the roles'
+      homes came after the design, and lie under a clone that other projects' roles search and copy whole.
+    * MY QUESTION TO THE REVIEWER LEFT OUT HALF (#215, withdrawn; #216 in its place): a file is closed to a neighbor by
+      the fixed list and by our own list too. I had asked before I read the code that joins them.
+    * THE RECORD FOUND WHAT NO TEST DID: the prototype looked up every word of a command that said a folder's last
+      name, which is a project's name too, and took minutes over a long one.
+    * SENT: the plan to mishmeret-verifier (#2920), three design questions to mishmeret-architect (#2921).
+- M128 (the audit's first findings; Board #212 A, #214 A), 2026-12-27, two pieces, their forms on the Board alone:
+    * `builder-open-pin`: the Board opens no file in a pin. READY TO LAND #2907, no finding; LANDED ecd2db84..3e5731f2,
+      743 passed, 109 skipped.
+    * `builder-guard-piece`: PLAN-TREES-AND-NAMES.md. NOT YET #2904: my change let through a write that main refused,
+      since a line which the write rules had used for years now stood before every folder. Rule 45 could not show it,
+      the record holding no such command: a rule's shared reader wants its old forms run again, not the record alone.
+      READY TO LAND #2910; LANDED ab42e7de..d7fcefe2, 750 passed, 109 skipped; the verifier ran all 859 outside a fence.
+    * MY COUNT OF THE CASE WAS SHORT: 1,333, and 108 more that reach the folder through an assignment. The replay's one
+      difference, which I had not expected, showed it.
+    * TWO NAMES THAT THE MODULE ALREADY HAD (BRACES, RUNNERS), taken for new constants: grep a name before it is used.
+    * A WAIT ON `pgrep -f` FOUND ITS OWN COMMAND LINE and would never have ended.
+    * THE REF HOOK'S TEXT CHANGED: installed again after each pin's move, by the hand here, by the operator elsewhere.
 - M127 (a click on a path on the Board opens the file; Board #10 A), begun 2026-12-27, `builder-board-open`:
   PLAN-BOARD-OPEN.md, with a prototype that its tests pass.
     * COUNTED: 88% of the paths it links on our record are a file now, 87% on the first project's. A path with no
