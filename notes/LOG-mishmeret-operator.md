@@ -88,6 +88,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder-push-skills (#126 A; design/push-word-2026-12-20.md, condition 4). It keeps the one thing the skill lacks: a
   commit that only records the push goes with the next. My brief takes our particulars: the names file (home folder,
   login, roster, secret file names) and pushscan.py. Taken, #2867, with two remarks on the skill. #209 withdrawn.
+- "ponytail band: could not write the task ledger", in the builder's pane (the reviewer's question, 08:56): THE FENCE,
+  not a fault. The plugin writes its cost ledger to ~/.config/ponytail/band, which a fence closes to writing; the other
+  sessions still write it. Left so: opening it would let a fenced role change a page that is opened outside the fence.
+  Expect it from each Claude role in a fence.
+- #2871, a second finding for Norm, on the Board alone: looked at, the note for the reviewer to relay written again.
+- #2875, THE BUILDER'S FIRST SESSION IN ITS FENCE: nothing refused by it; corner, branch, commits, sends, slots through.
+  Its code landing ran whole and was RED for a test that reads the session's own CLAUDE_CONFIG_DIR, so any Claude role in
+  a fence would be red: mended at aebbdb17, with the verifier. A landing gone through from inside: not yet.
+- THE CORE'S PUSH TEXT: d5314573 on operator-core-push, READY TO LAND #2877 (asked #2876), right after
+  builder-push-skills, not before. Its LOW taken here: the names file has the reviewer's mail addresses too. IN THE
+  LANDING'S MESSAGE: Girsa's operator-push skill, line 10, quotes words that neither text has now; Norm's operator brief,
+  line 51, pushes a branch by name.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
