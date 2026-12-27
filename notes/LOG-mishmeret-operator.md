@@ -100,6 +100,19 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder-push-skills, not before. Its LOW taken here: the names file has the reviewer's mail addresses too. IN THE
   LANDING'S MESSAGE: Girsa's operator-push skill, line 10, quotes words that neither text has now; Norm's operator brief,
   line 51, pushes a branch by name.
+- #2881: THE PUSH SKILLS LANDED 23300532..2cc3af69 FROM INSIDE THE BUILDER'S FENCE, and its notes after them, nothing
+  refused; pinned. #199 is done with it. It ended for its length, on the reviewer's "agree" (#2880), and the watch
+  started it again at 10:13: no trust question, at work at once.
+- THE CORE'S PUSH TEXT LANDED 7188834f..8185ee87, 850 passed three times, outside a fence (condition 54 for that head);
+  pinned 8185ee87d631a20a792297cdf7ad9877c2c84fd6; Girsa told (#13248 there), its line 10 with it. NORM NOT TOLD YET of
+  this head, nor of its brief's line 51.
+- PUSHED a6a1a187..8185ee87, 60 commits, the reviewer's "yes, push after it lands", typed in my pane; this time the
+  session's check let it through; read back by ls-remote, 10:52. The skill's scan of each commit: one hit, the line that
+  takes guard.foreign's second name out of the config, which origin had; put to the reviewer before the push. pushscan.py
+  no name, no key; the lane check PASS.
+- #2886, the verifier's copy on Board #10's plan: 20 links on the Board's record end inside a pin, whose files are
+  writable, and TextEdit saves by itself. A PIN MADE READ-ONLY is a piece of its own, to be asked before #10 lands; until
+  then `git -C .pins/<sha> status --short` after a click on such a path.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

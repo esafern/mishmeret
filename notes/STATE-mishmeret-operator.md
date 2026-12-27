@@ -7,15 +7,14 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through a6a1a187. The next: approval, then the skill's scan of EACH commit, not the net diff; if the permission
-check stops it, the reviewer types it, the line with its `cd`.
-Code landings pinned, Girsa told. Norm told on the long jobs; a second note (#2858) for the reviewer to relay.
+PUSHED through 8185ee87. The next: approval, then the push skill's steps.
+Code landings pinned, Girsa told. Norm: a note (#2858) for the reviewer to relay; the push skill's head not told yet.
+A PIN MADE READ-ONLY: to be asked before Board #10 lands (#2886).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
-#199 A: the builder WORKS IN ITS FENCE since 12-27: corner, slots, branch, commit; LEFT: a landing from inside, its
-answer to #2855. Then me in the fence, the verifier last, each asked (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-#201 A: our own tmux server AFTER that (its order: O30, #2779).
+#199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
+(design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
+#201 A: our own tmux server, NEXT (its order: O30, #2779).
 OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
-THE CORE'S PUSH TEXT, mine: a pointer at the skill, right after builder-push-skills lands (#126 A; the log, #2866).
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -48,7 +47,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: the push skills (#31), #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: Board #10 (a path opens its file), #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
