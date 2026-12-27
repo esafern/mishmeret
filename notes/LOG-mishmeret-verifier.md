@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V553.** 2026-12-27 - #2936, the builder: land.py refused the secrets' landing, "no READY TO LAND", though #2934 was typed at a7d72673.
+  The cause: main was merged into the branch after the verdict, so the range's patch id is another; a rebase keeps it (run on a clone). A
+  verdict at the new head 7ac894f7, notes alone over a7d72673: READY TO LAND (#2937), the suite 865 passed. LOW, land.py's, with the
+  builder: the refusal's words say that none was typed. sec2/match.py asks which head would match.
 - **V552.** 2026-12-27 - #2933, the builder: the secrets' round at a7d72673: READY TO LAND (#2934; the copy #2935). Two NOTES for the plan's
   limits. The suite 865 passed, 32 rows RED, the record as before (134, 12, 3; none let through). A fifth set of rows, 56, for the round's
   own forms: of 492 that do harm in all five, 48 pass, all on main too, each kind named in #2934. Owed: our config's entry with the
