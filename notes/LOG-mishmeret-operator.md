@@ -199,6 +199,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   to the builder. It holds neither #218's move nor anything else. THE PUSH: its head then is to hold the mend, and the pins
   to have moved to it, or the reviewer is told of the case when the push is asked.
 - LANDED by the builder at night: 5a642867 (#1203) and 60b823cc (#924, #521), its gate on main still to end.
+- 12-28, #2988: THE LOW MENDED, LANDED at 8be6621e, pinned 8be6621ec3b488265684527ce0ad8ca11ced43b6. OUR MOVE WITH THAT
+  PIN: branch operator-pin-tmux-8be, abf1438b, one line on the approved commit; with the verifier (#2989); then asked of
+  the reviewer, since #218 names 1a3fa371. On a no, 51831546 lands as answered. Girsa and Norm need 8be6621e or later:
+  not told yet; the next head may hold a faster guard as well (the builder's, notes/PLAN-HOOK-COST.md on its branch).
+  THE PUSH, two ways to put to the reviewer: 1a3fa371 as soon as ours has moved, or all moved to the mend first.
+  #219, a role started by typing into a pane, is the builder's question.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
