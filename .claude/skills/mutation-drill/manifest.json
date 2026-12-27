@@ -1460,6 +1460,14 @@
   "how": "recorded: notes/PLAN-LAND-NAMES.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/link-help/mutations.json",
+  "default": "mishmeret/link_skills.py",
+  "selection": {
+   "mishmeret/link_skills.py": ["tests/test_shipped_skills.py", "-k", "makes_no_folder"]
+  },
+  "how": "recorded: notes/PLAN-LINK-HELP.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/board-open/mutations.json",
   "default": "mishmeret/board_server.py",
   "selection": {

@@ -1,0 +1,12 @@
+[
+ [
+  "h1 an option is no folder's name",
+  "        elif argv[1:] and argv[1].startswith(\"-\"):",
+  "        elif False:"
+ ],
+ [
+  "h2 a folder that is not there is not made",
+  "            os.listdir(top)         # a folder that is not there is said, not made\n",
+  ""
+ ]
+]

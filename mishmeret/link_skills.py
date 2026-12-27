@@ -97,8 +97,11 @@ def main(argv):
     try:
         if argv[1:] == ["--pi"]:
             print(" ".join(f"--skill {shlex.quote(os.path.join(SKILLS, n))}" for n in taken(config.load())))
+        elif argv[1:] and argv[1].startswith("-"):      # --help, or an option it does not have: no folder's name
+            print(__doc__)
         else:
             top = os.path.abspath(argv[1] if len(argv) > 1 else ".")
+            os.listdir(top)         # a folder that is not there is said, not made
             cfg = config.load()
             link(top, cfg)
             link_briefs(top, cfg)

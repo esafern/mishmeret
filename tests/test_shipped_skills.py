@@ -239,6 +239,15 @@ def test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_
     assert r.returncode == 0 and "skills: not linked - ConfigError" in r.stderr and r.stdout == "", (r.stderr, r.stdout)
 
 
+def test_the_linker_makes_no_folder_of_an_option_or_of_a_name_that_is_not_there(tmp_path):
+    """Girsa's report (#2974): `link_skills.py --help` made a folder named `--help`, with the links in it."""
+    for word, out, err in (("--help", "python3 link_skills.py [FOLDER]", ""), ("-h", "--pi", ""), ("--Pi", "--pi", ""),
+                           ("no-such-tree", "", "skills: not linked - FileNotFoundError")):
+        r = subprocess.run(["python3", os.path.join(PKG, "link_skills.py"), word], capture_output=True, text=True,
+                           cwd=tmp_path)
+        assert r.returncode == 0 and out in r.stdout and err in r.stderr and os.listdir(tmp_path) == [], (word, r)
+
+
 def test_the_pins_brief_core_is_linked_into_each_tree_and_a_pin_without_one_links_nothing(tmp_path, monkeypatch,
                                                                                           capsys):
     """notes/PLAN-BRIEF-CORE.md item 1: every `.md` of the pin's mishmeret/briefs/ and its LESSONS.md linked into
