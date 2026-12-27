@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V546.** 2026-12-27 - #2906 and #2908, the guard piece's round at a89163d3: READY TO LAND (#2910; the copy #2911, a correction #2912, the
+  whole list for README's Limits #2913 and #2914). The suite 859 passed, 36 rows RED, rule 45 on 55,161 commands: 1 newly refused, the case itself, 0 let through. The table again: no row that
+  main refuses passes. MY FAULT, a row of my own (R8): I gave the ref hook's new install to every operator unread; where a hand runs, the
+  hand does it. Owed: README's Limits, REFERENCE.md and that install, after the pins' moves. guard-piece-2026-12-27.md; verifier-keep/gp/.
 - **V545.** 2026-12-27 - #2899, the builder: the Board opens no file in a pin (Board #212 A), plan and build in one, at 4fc8c0ba: READY TO
   LAND (#2907), no finding to answer. The suite 852 passed, the 14 rows RED; of the two records' links, 26 end in a pin and all are
   refused. Three forms in the table open and none is on the record. open-pin-build-2026-12-27.md; verifier-keep/b212/.
