@@ -562,6 +562,9 @@ def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_sa
     assert len(opened(up)) == 1 and "it is on the matcher entry, where it does nothing" in opened(up)[0]
     other = {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "x.sh"}]}]}}
     assert sp.weak_hooks(other) == [], "another hook's entry is not the guard's"
+    off = sp.weak_hooks({**entry({"timeout": 15}), "disableAllHooks": True})
+    assert len(off) == 1 and "no call is judged" in off[0], off
+    assert sp.weak_hooks({**entry({"timeout": 15}), "disableAllHooks": False}) == []
     root = clone(tmp_path)
     (root / ".claude").mkdir()
     (root / ".claude" / "settings.json").write_text(json.dumps(entry({"timeout": 10})))

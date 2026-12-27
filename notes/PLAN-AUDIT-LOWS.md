@@ -56,8 +56,10 @@ those of Mishmeret's transcripts that I searched, the ones under 60 MB.
 ## Files
 
 - `mishmeret/role_guard.py`, `mishmeret/board_server.py`, `mishmeret/setup_project.py`, `mishmeret/land.py`.
-- `tests/test_audit_lows.py`, new; a row in `tests/test_guard.py`'s verdict test and `tests/test_setup_project.py`.
-- `notes/audit-lows/mutations.json`, and its row in the drill's manifest (Board #80 A).
+- `tests/test_audit_lows.py`, new; lines in `tests/test_guard.py`'s verdict test, `tests/test_setup_project.py` and
+  `tests/test_board.py`.
+- `notes/audit-lows/mutations.json`, 16 rows, each RED where its rule is checked; its row in the drill's manifest (Board
+  #80 A).
 - docs/REFERENCE.md and README's Limits: after the pins have moved, with the forms.
 
 ## Its limits

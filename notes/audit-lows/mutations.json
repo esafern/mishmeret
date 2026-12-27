@@ -1,0 +1,18 @@
+[
+ ["l1 a word with an escape or a brace is read whole", "(?=[^\\s;&|()<>]*[\"'\\\\{])", "(?=[^\\s;&|()<>]*[\"'])"],
+ ["l2 each choice of a brace list", "for w in _braces(_word(m.group())) if w and", "for w in [_word(m.group())] if w and"],
+ ["l3 a word with blanks that ends as a listed file", "                  os.path.basename(w).casefold() in names or not bases", "                  not bases"],
+ ["l4 a tool's own keys, nested", "            return [s for x in (v.values() if isinstance(v, dict) else v) for s in strings(x)]", "            return [x for x in (v.values() if isinstance(v, dict) else v) if isinstance(x, str)]"],
+ ["l5 the publishing tool is asked", "PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}", "PASSES - {\"Read\", \"Grep\", \"Glob\"}"],
+ ["l6 a granted tool is asked", "    if tool not in PASSES - {", "    if tool in {*FILE_TOOLS, *SHELL_TOOLS} | PASSES & {"],
+ ["l7 what is not JSON is refused", "    except (ValueError, RecursionError) as e:\n        return refuse(", "    except (ValueError, RecursionError) as e:\n        return 0 and refuse("],
+ ["l8 nor what is nested too deep", "    except (ValueError, RecursionError) as e:", "    except ValueError as e:"],
+ ["l9 cp -a", "set(o[1:]) & {\"R\", \"r\", \"a\"})", "set(o[1:]) & {\"R\", \"r\"})"],
+ ["l10 cp --archive", "o in (\"--recursive\", \"--archive\")", "o in (\"--recursive\",)"],
+ ["l11 tmux's next command", "        if said.endswith(\";\"):\n            calls.append([])", "        if False:\n            calls.append([])"],
+ ["l12 each kill on the line, not the first", "        for verb, rest in kills:\n", "        for verb, rest in kills[:1]:\n"],
+ ["l13 a kill is a command's first word", "call[0].startswith(\"kill\") and _kill_verb(call[0])", "next(filter(None, (w.startswith(\"kill\") and _kill_verb(w) for w in call)), None)"],
+ ["l14 no other site frames the Board", "        self.send_header(\"X-Frame-Options\", \"DENY\")", "        self.send_header(\"X-Other\", \"DENY\")", "mishmeret/board_server.py"],
+ ["l15 hooks turned off are said", "    if settings.get(\"disableAllHooks\"):", "    if False:", "mishmeret/setup_project.py"],
+ ["l16 main merged in after the verdict is said", "    if under:\n", "    if False:\n", "mishmeret/land.py"]
+]

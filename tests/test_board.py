@@ -328,6 +328,7 @@ def test_the_board_answer_is_not_sent_again_while_it_is_the_same(tmp_path, monke
         first = get("")
         tag, body = first.headers["X-Board-Hash"], first.read()
         assert first.status == 200 and json.loads(body)["items"] and len(tag) == 40, (first.status, tag)
+        assert first.headers["X-Frame-Options"] == "DENY", "another site's page may not hold the Board's"
         again = get(tag)
         assert again.status == 204 and again.read() == b"", "the same answer: nothing sent"
         assert get("").read() == body and len(built) == 1, "another tab's poll: the same build"

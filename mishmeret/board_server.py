@@ -1104,7 +1104,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Frame-Options", "DENY")     # a click inside another site's page is not the reviewer's answer
+        self.send_header("X-Frame-Options", "DENY")     # a click in another site's page is not the reviewer's answer
         for name, value in headers:
             self.send_header(name, value)
         self.end_headers()

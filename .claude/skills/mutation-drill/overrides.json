@@ -703,7 +703,21 @@
    "new": "(w.end() == len(lead)))"
   }
  },
+ "notes/secrets/mutations.json": {
+  "s11b a call that reaches no file still goes": {
+   "old": "    if tool not in PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}:",
+   "new": "    if True:"
+  }
+ },
  "notes/tmux-servers/mutations.json": {
+  "g1 -L a name is a server of its own": {
+   "old": "        elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):\n            continue\n        for verb",
+   "new": "        elif own_env or sock or _own_tmux_env(prefix, command, masked, m.start(), cwd):\n            continue\n        for verb"
+  },
+  "g3 a session named outright let through on a named server": {
+   "old": "            if verb == \"kill-server\" or sock:",
+   "new": "            if verb == \"kill-server\":"
+  },
   "t1 a call by the function names no socket": {
    "old": "tmux() { limited tmux ${MM_TMUX_SOCKET:+-L \"$MM_TMUX_SOCKET\"} \"$@\"; }",
    "new": "tmux() { limited tmux \"$@\"; }"

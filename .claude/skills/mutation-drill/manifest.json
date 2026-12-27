@@ -1452,6 +1452,17 @@
   "how": "recorded: notes/PLAN-BOARD-OPEN.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/audit-lows/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_audit_lows.py"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "not_sent_again_while"],
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "shorter_entry_is_said"],
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "verifiers_typed"]
+  },
+  "how": "recorded: notes/PLAN-AUDIT-LOWS.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/secrets/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
