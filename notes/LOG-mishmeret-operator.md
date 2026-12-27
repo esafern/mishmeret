@@ -125,6 +125,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   2026-12-27.txt, on the clipboard. Its brief scans each commit since my note of the morning, so that one went. The pin
   link's risk is the builder's question, #212, so no read-only pin of mine. AT OUR NEXT PIN MOVE: the reviewer's first
   click on a real file, looked at together.
+- #211 ANSWERED A (12:18), THE TMUX MOVE BEGUN AND PUT OFF: the builder closed, the watch off at 12:43, the landing begun
+  12:43; then the reviewer had to go out and wanted the work to go on (12:49, my pane). With the key on main nobody of
+  ours can be started till the session is ended, so the landing was stopped in its first gate: the hold released by
+  itself, main without the key, the watch on again (12:51 it started the builder). WHEN THEY ARE BACK: the builder and
+  the verifier between two turns, the watch off, the landing (some 40 minutes), then READY FOR THE MOVE in my pane.
+- THE AUDIT OF 2026-12-27, its first findings for us: ~/work/audits-2026-12-27/handoff/mishmeret.md, not to be changed,
+  audits run there. ON THE BOARD ALONE till fixed and the pins moved (#2895). #214 ANSWERED A in my pane, 12:46: after the
+  pin refusal (#212 A) and before the secrets (#213 A), its first three as one guard piece (#2896, #2897); the rest on the
+  builder's list. R2-1, the form of a READY TO LAND, to the verifier (#2898). MINE, run: each of the 340 pins' HEAD is
+  its folder's name, no tracked file changed in any.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

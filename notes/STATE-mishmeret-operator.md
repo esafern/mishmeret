@@ -9,11 +9,12 @@ before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 8185ee87. The next: approval, then the push skill's steps.
 Code landings pinned, Girsa told. Norm: a note on the push skill and Board #10 for the reviewer to relay.
-OUR NEXT PIN MOVE: Board #10, after #212's answer (a path into a pin); asked first; then one click on a real file.
+OUR NEXT PIN MOVE: Board #10, the pin refusal (#212 A) and the audit's guard piece; asked first; then one click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-#201 A: our own tmux server, passed, its day asked, #211: the steps are in the log, O31, #2892.
+#201 A: our own tmux server, passed (operator-tmux-socket), PUT OFF till the reviewer says they are back; never landed
+before, since the key on main stops every start: the steps are in the log, O31, #2892 and #211.
 OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
@@ -47,7 +48,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: asked, #213; #2851's LOW in its next guard piece, rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: the pin refusal; the audit's three with #2851's LOW (Board alone, #2895); the secrets (#213 A); rule reach 4 (2027-01-20).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
