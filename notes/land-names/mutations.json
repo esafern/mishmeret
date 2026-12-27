@@ -6,7 +6,17 @@
  ],
  [
   "n2 the refusal says what is uncommitted",
-  "f\"patch. git status says:\\n{dirty}\")",
+  "f\"patch. git status says:\\n{(status.stdout or status.stderr).rstrip()}\")",
   "\"patch\")"
+ ],
+ [
+  "n3 the first line keeps its first column",
+  "(status.stdout or status.stderr).rstrip()",
+  "(status.stdout or status.stderr).strip()"
+ ],
+ [
+  "n4 a git status that fails is no clean tree",
+  "    if status.returncode or status.stdout:",
+  "    if status.stdout:"
  ]
 ]

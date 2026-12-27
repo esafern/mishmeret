@@ -4282,7 +4282,13 @@ def test_land_py_takes_a_name_that_is_not_ascii_and_names_what_is_uncommitted(tm
     (tree / name).write_text("changed\n", encoding="utf-8")
     with pytest.raises(land.Refused) as refused:
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
-    assert "uncommitted changes" in str(refused.value) and f'M "{name}"' in str(refused.value), refused.value
+    # git's line whole: its first column blank, the change in the worktree and not in the index (#2959)
+    assert "uncommitted changes" in str(refused.value) and f'\n M "{name}"' in str(refused.value), refused.value
+    real = land.git
+    monkeypatch.setattr(land, "git", lambda cwd, first, *a, **k: real(
+        cwd, "no-such-command" if first == "status" else first, *a, **k))
+    with pytest.raises(land.Refused, match="no-such-command"):        # a git status that fails is no clean tree
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert calls["board"] == [], calls
 
 

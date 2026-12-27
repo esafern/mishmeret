@@ -21,7 +21,8 @@ which leaves the reader of a true one, too, to ask git.
 
 1. `land.git`, the one function through which land.py runs git, passes `core.quotepath=false`. Every list of names that
    land.py reads then holds them as they are: the names staged, a landing's changes, a conflict's files.
-2. The refusal ends with git status's own lines. If the false one comes back, it shows its cause.
+2. The refusal ends with git status's own lines, whole: the first column says whether a change is in the index or in the
+   worktree (the verifier's LOW, #2959). If the false one comes back, it shows its cause.
 
 ## Not built, and why
 
@@ -33,9 +34,11 @@ which leaves the reader of a true one, too, to ask git.
 ## Files
 
 - `mishmeret/land.py`, `tests/test_guard.py`.
-- `notes/land-names/mutations.json`, 2 rows, each RED; its row in the drill's manifest (Board #80 A).
+- `notes/land-names/mutations.json`, 4 rows, each RED; its row in the drill's manifest (Board #80 A).
 
 ## Its limits
 
 - A name that holds a quote, a backslash or a control character is still written in quotes by git, and refused.
+- A name whose bytes are not UTF-8 ends land.py in an error, where it was refused before. This Mac's disk takes no such
+  name; Linux does.
 - A name typed in another Unicode form than git keeps (a letter and its point apart, or as one) does not match it.
