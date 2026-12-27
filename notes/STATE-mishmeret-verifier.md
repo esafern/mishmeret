@@ -8,7 +8,7 @@ Rewritten in place when a check or a session ends; the log is `notes/LOG-mishmer
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
 - To be seen on main: our whole move, 51831546 (V557), on the reviewer's yes: at the kill nothing of this role's
-  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555); V561, V562; V560's
+  runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555); V561-V563; V560's
   owed parts: the lines in each project's own shim, docs/REFERENCE.md.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
@@ -55,7 +55,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/. Scratchpad left to delete: 365713626780.
+- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/. Scratchpad left to delete: 365713626780.
 
 ## How to resume
 

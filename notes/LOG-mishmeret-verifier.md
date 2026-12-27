@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V563.** 2026-12-27 - #2969, the builder: main's gate red at b4b663fa in a test of the slots, its mend 99daae23: READY TO LAND (#2971; the
+  copy #2972). The cause shown by slowing slots.py, one step at a time (verifier-keep/st/delay.py, rep.py). One LOW, a second race in the same
+  file; one NOTE, tests/test_fence.py:184; both older, the builder's. The suite in four parts, 875 passed in 288 s
+  (pin13/shards.py, its times from pin14/suite.out). slots-test-2026-12-27.md.
 - **V562.** 2026-12-27 - #2966, the builder: V559's B with its LOW taken, 0c679b74: READY TO LAND (#2967; the copy #2968), one NIT: a git
   status that fails is refused as "uncommitted changes", git's words after it. V559's mend, as sent, read a failed status as a clean tree;
   the builder saw it (a miss of R37, its row on the Board). Four rows RED, the suite 874 passed. On main by patch id: V559's A as 53b2858f, V560 as b4b663fa.
