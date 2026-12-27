@@ -79,6 +79,17 @@ def test_a_long_command_after_a_cd_into_the_folder_is_judged_in_time(rg):
         assert time.monotonic() - start < 4, to
 
 
+def test_a_glob_of_many_folders_reads_each_secrets_place_once(rg, monkeypatch):
+    """On the record: a glob that gave tens of thousands of folders took 8 seconds of the hook's 12."""
+    for i in range(50):
+        os.makedirs(f"{rg.home}/many/d{i}")
+    asked, real = [], os.path.realpath
+    monkeypatch.setattr(rg.os.path, "realpath", lambda p, **k: asked.append(p) or real(p, **k))
+    secret = f"{rg.home}/.other/x.json"
+    assert rg.sensitive_refusal("grep -r x ~/many/*", rg.home, None, (secret,)) is None
+    assert sum("/many/d" in str(p) for p in asked) >= 50 and asked.count(secret) < 10
+
+
 def _neighbor(rg, monkeypatch, tmp_path, text):
     path = tmp_path / "neighbor.json"
     path.write_text(text, encoding="utf-8")

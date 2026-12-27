@@ -111,8 +111,12 @@
    "new": "name == os.path.normpath(t)))),"
   },
   "s5-folder-held": {
-   "old": "    return next((t for t, tid in targets if tid and (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)",
+   "old": "    return next((t for t, at in reals if at.startswith(real)), None)",
    "new": "    return None"
+  },
+  "t1-grep-folder": {
+   "old": "        hit = sensitive_of(at(\"path\"), targets) or _holds(at(\"path\"), _reals(targets))",
+   "new": "        hit = sensitive_of(at(\"path\"), targets)"
   },
   "k4-uv-run-python": {
    "old": "_py_script(ran[bool(PYTHON.fullmatch(os.path.basename(ran[0]))):])",

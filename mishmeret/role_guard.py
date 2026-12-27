@@ -3268,11 +3268,16 @@ def _under(path, folders):
     return None
 
 
-def _holds(folder, targets):
-    """The target in `folder` (links followed, case-folded), or None: a listed folder holds what is in it, and one that
-    is not there is held by none."""
+def _reals(targets):
+    """The targets that are there, (path, its real one, case-folded), for `_holds`: read once, since a glob may give it
+    thousands of folders. A listed folder holds what is in it; what is not there is held by none."""
+    return [(t, os.path.realpath(t).casefold() + os.sep) for t, tid in targets if tid]
+
+
+def _holds(folder, reals):
+    """The target in `folder` (links followed), or None."""
     real = os.path.realpath(folder).casefold().rstrip(os.sep) + os.sep
-    return next((t for t, tid in targets if tid and (os.path.realpath(t).casefold() + os.sep).startswith(real)), None)
+    return next((t for t, at in reals if at.startswith(real)), None)
 
 
 def _sensitive_says(path, how):
@@ -3292,7 +3297,7 @@ def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
         hit = tool_input.get(key) and sensitive_of(at(key), targets)
         return _sensitive_says(hit, f"{tool} names") if hit else None
     if tool == "Grep":                          # it reads content: a folder holding one too
-        hit = sensitive_of(at("path"), targets) or _holds(at("path"), targets)
+        hit = sensitive_of(at("path"), targets) or _holds(at("path"), _reals(targets))
         return _sensitive_says(hit, "Grep would read") if hit else None
     if tool == "Glob":                          # it lists names: only a pattern naming one
         root = at("path")
@@ -3369,6 +3374,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         hit = _under(os.path.join(path, "x"), folders)
         if hit:
             return _sensitive_says(hit, f"{_said(prog)} would change what is in")
+    reals = _reals(targets)
     for m in _found(READS_UNDER, command, masked):
         prog = m.group(2)
         words = [_expand(x, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))
@@ -3390,7 +3396,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
             paths = paths[1:] or ["."]          # the first word is the pattern; with none after it, the folder it runs in
         here = _dir_before(command, masked, m.start(), cwd)
         for p in (p for w in paths if not UNREAD.search(w) for p in _globbed(os.path.join(here, w))):
-            hit = os.path.isdir(p) and _holds(p, targets)
+            hit = os.path.isdir(p) and _holds(p, reals)
             if hit:
                 return (_sensitive_says(hit, f"`{prog}` would read") + ". To search a clone: `git -C <the clone> "
                         "grep`; to copy one: `git clone`")
