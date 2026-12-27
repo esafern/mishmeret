@@ -326,20 +326,23 @@ AN ENTRY THAT ENDS IN `/` IS A FOLDER, `~/.config/<project>/`: every path under 
 and a deeper folder too, and a write, a move or a removal of it. `ls` of it passes. It takes the place of the globs
 `<folder>/*` and `<folder>/.*`, which match only the files that are there. A pin older than this reads such an entry as
 the folder alone and leaves its files open: the entry goes in with the pin's move, never before, and comes out with it
-(notes/PLAN-SECRETS.md, which says what is still not read).
+(notes/PLAN-SECRETS.md, which says what is still not read). Every call walks the folder, so list one of secrets, not a
+large one that holds some.
 
 `guard.scripts` gives a script, by its path from the repository's root, to the roles that may run it; any other
 session, a subagent and one with no role among them, is refused as [script]. Read: python, bash or `uv run` with its
 path, `./` or an absolute path, from the main clone or a worktree, and `python -m` or `uv run -m` with its dotted name,
 inside `( )`, `$( )` or backquotes too; a link to it is the script. Reading the script passes.
 
-THE BOUNDARY IS A PROJECT'S; THE FILE IS THE MACHINE'S. Each project's guard keeps its own list, the list of each project
-that its `projects` names, and the runners' own logins (pi's, and Claude Code's `~/.claude/.credentials.json`), listed or
-not. A project that names no other keeps none of theirs. While a neighbor's config is gone or cannot be read, its list is
-that of the last commit there that reads: what it has listed since is open here until the file is mended, so a config is
-moved in two steps, the new place first, the old one taken away once its neighbors name the new. With no such commit
-every command and file tool is refused, as [sensitive-unread]; a message still goes. A neighbor's `~/.claude.json` is not taken over (Board #216).
-  Not read: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() / ...`), a
+THE BOUNDARY IS A PROJECT'S; THE FILE IS THE MACHINE'S. Each project's guard keeps its own list, the list of each
+project that its `projects` names, and the runners' own logins (pi's, and Claude Code's
+`~/.claude/.credentials.json`), listed or not. A project that names no other keeps none of theirs. While a neighbor's
+config is gone or cannot be read, its list is that of the last commit there that reads: what it has listed since is
+open here until the file is mended, so a config is moved in two steps, the new place first, the old one taken away once
+its neighbors name the new. With no such commit every command and file tool is refused, as [sensitive-unread]; a
+message still goes. A neighbor's `~/.claude.json` is not taken over (Board #216).
+
+NOT READ: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() / ...`), a
 relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. It stops a
 mistaken read, not a determined one: every session runs as one user (Limits, in the README).
 

@@ -25,7 +25,8 @@ project's config and each project's recorded commands (359,295):
 1. A FOLDER ENTRY (condition 1): an entry ending in `/` covers every path under it, there or not. `_under` compares
    each folder above the path's real place with the listed one, by identity. Asked of it: each path in the command's
    text, one read only in part by what is read of it, and each path that `write_targets` says is written, moved or taken
-   out. `ls` of the folder passes. config.py takes the form as it is.
+   out. What stands in the folder now, a deeper folder and a link among it, is a target of its own, as its two globs
+   gave it (`_sensitive_targets`). `ls` of the folder passes. config.py takes the form as it is.
 2. THE NEIGHBORS' LISTS (conditions 3 and 8): `config.neighbor_secrets` reads the `guard.sensitive_paths` of each
    project in `projects`, and nothing else of its config. While that file is gone or cannot be read, it takes the list of
    the last commit there that reads. With none, every command and file tool is refused as
@@ -51,6 +52,9 @@ project's config and each project's recorded commands (359,295):
 - WHILE A NEIGHBOR'S CONFIG CANNOT BE READ, what it lists after its last readable commit at that path is open here
   (condition 9). After a move that is every new entry, until this project's config names the new place. So a move is made
   in two steps: the new place first, then the old one taken away once its neighbors' configs name the new.
+- A SECOND MACHINE: where a project that `projects` names has no clone, there is no config and no git to read, so every
+  command and file tool is refused until the entry is taken out of `projects` or that clone is there.
+- A LISTED FOLDER IS WALKED at every call: a folder of secrets, not a large one that holds some.
 - MISHMERET'S CLONE READ WHOLE, by the first project's roles: `grep -r x ~/work/mishmeret`, `cp -c -R ~/work/mishmeret`,
   and the same over `~/work`. The logins lie under it, in `.night/homes`, and a copy of the clone carries them into
   scratch, so the copy is refused rightly. The ways round, which the refusal names: `git -C <the clone> grep` and `git
@@ -63,11 +67,16 @@ It stops a mistaken read, not a determined one, as before. Still not read, by ki
 
 - the whole folder given to a program that is neither one of those that read what is under a folder (REFERENCE names
   them) nor a writer: another archiver, a tree's comparison, a copy made in an interpreter's code;
-- names that one program lists and another reads: through a pipe, a here-string or a loop's `read`;
-- a link to the folder, made and used in one command, and a relative link by another name;
-- a `cd` to a loop's variable; a bare new name given to a program that is no writer (`touch`);
+- names that one program lists and another reads: through a pipe, a substitution, a here-string, a loop's `read` or an
+  interpreter's code;
+- a name that the shell puts together: by braces, by a backslash, or by a glob with a part that is not read;
+- a link to the folder, made and used in one command, a relative link by another name, and what lies behind a link that
+  stands in the folder, by a bare name after a `cd`;
+- a `cd` to a loop's variable; a bare new name, after a `cd`, given to a program that is no writer (`touch`, `mkdir`);
 - the folder ABOVE a listed one moved whole;
-- a new copy of a login, until it is there: a glob is read as what it matches now.
+- a new copy of a login, until it is there: a glob is read as what it matches now;
+- a clone whose pin is missing: the shim (`project_shim.py`) lets Read and Grep pass inside such a clone, and knows a
+  hard link there to a file that the globs list, not to one in a folder entry. Not a case today: no such link.
 
 ## Not built
 

@@ -3228,9 +3228,13 @@ def _listed():
 
 
 def _sensitive_targets(listed=None):
-    """The listed paths, (path, its identity or None): a glob entry by what it matches now; a folder's ends in `/`."""
+    """The listed paths, (path, its identity or None): a glob entry by what it matches now; a folder's, which ends in
+    `/`, with each file, folder and link that stands in it now, as its globs gave them."""
     listed = _listed() if listed is None else listed
-    return [(q, _identity(q)) for p in listed for q in (glob.glob(p) if GLOBBY.search(p) else [p])]
+    there = [q for p in listed for q in (glob.glob(p) if GLOBBY.search(p) else [p])]
+    there += [os.path.join(d, x) for q in there if q.endswith(os.sep) for d, dirs, files in os.walk(q)
+              for x in dirs + files]
+    return [(q, _identity(q)) for q in there]
 
 
 def _identity(path):
@@ -3251,27 +3255,29 @@ def sensitive_of(path, targets):
 
 
 def _under(path, folders):
-    """The listed folder that `path` is under, there or not: each folder above its real place, by identity; a listed
-    folder that is not there, by its name. The folder itself is not under it: `ls` of it lists names."""
+    """The listed folder that `path` is under, there or not: each folder above its real place, and above the path as it
+    is written (a link that stands in the folder), by identity; a listed folder that is not there, by its name. The
+    folder itself is not under it: `ls` of it lists names."""
     if not folders:
         return None
     try:
-        at = os.path.realpath(path)
+        ways = {os.path.realpath(path), os.path.abspath(path)}
     except (OSError, ValueError):
         return None
-    while os.path.dirname(at) != at:
-        at = os.path.dirname(at)
-        ident = _identity(at)
-        for t, tid in folders:
-            if ident == tid if ident and tid else _fold(at) == _fold(os.path.realpath(t)):
-                return t
+    for at in ways:
+        while os.path.dirname(at) != at:
+            at = os.path.dirname(at)
+            ident = _identity(at)
+            for t, tid in folders:
+                if ident == tid if ident and tid else _fold(at) == _fold(os.path.realpath(t)):
+                    return t
     return None
 
 
 def _reals(targets):
     """The targets that are there, (path, its real one, case-folded), for `_holds`: read once, since a glob may give it
-    thousands of folders. A listed folder holds what is in it; what is not there is held by none."""
-    return [(t, os.path.realpath(t).casefold() + os.sep) for t, tid in targets if tid]
+    thousands of folders. What is not there is held by none."""
+    return [(t, os.path.realpath(t).casefold()) for t, tid in targets if tid]
 
 
 def _holds(folder, reals):
@@ -3301,8 +3307,6 @@ def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
         return _sensitive_says(hit, "Grep would read") if hit else None
     if tool == "Glob":                          # it lists names: only a pattern naming one
         root = at("path")
-        targets += [(os.path.join(d, f), None) for t, _ in targets if t.endswith(os.sep)      # each file in a folder's
-                    for d, _, names in os.walk(t) for f in names]
         pats = {os.path.join(r, os.path.expanduser(tool_input.get("pattern") or "")) for r in (root, os.path.realpath(root))}
         hit = sensitive_of(root, targets) or next((t for t, _ in targets for n in {os.path.normpath(t), os.path.realpath(t)}
                                                    for pat in pats if _glob_names(n, os.path.normpath(pat))), None)
@@ -3332,9 +3336,8 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         return None
     masked = mask(command)
     folders = [t for t in targets if t[0].endswith(os.sep)]
-    names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)} | {
-        f.casefold() for t, _ in folders for _, _, files in os.walk(t) for f in files}
-    # a relative name reaches into a listed folder by the name of a file there now or by the folder's own; each such
+    names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)}
+    # a relative name reaches into a listed folder by the name of what stands there now or by the folder's own; each such
     # word is looked up through every cd before it, which is slow, so no other word is
     bases = {os.path.basename(t[:-1]).casefold() for t, _ in folders}
     # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
@@ -3343,15 +3346,16 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
               for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
-        named = os.path.basename(tok).casefold() in names or not bases.isdisjoint(tok.casefold().split(os.sep)[:-1])
+        named = (os.path.basename(tok.rstrip(os.sep)).casefold() in names
+                 or not bases.isdisjoint(tok.casefold().split(os.sep)[:-1]))
         if relative and not (GLOBBY.search(tok) or named):
             continue                            # a bare word runs from PATH, a relative path needs its name
         word = _expand(tok, command[:start])
         unread = UNREAD.search(word) or re.search(r"[$`]", word)
         if unread:                              # `FOLDER/$f`: the part that is read says the folder
-            said = word[:unread.start()]
-            hit = folders and os.sep in said and _under(
-                os.path.join(_dir_before(command, masked, start, cwd), said + "x"), folders)
+            said = word[:unread.start()] + "x"
+            hit = folders and os.sep in said and _under(said if os.path.isabs(said) else os.path.join(
+                _dir_before(command, masked, start, cwd), said), folders)       # asked where it stands only if it must
             if hit:
                 return _sensitive_says(hit, "this command names a file in")
             continue
@@ -3371,7 +3375,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
                         "`board.py send --text-file FILE`)")
     # a file written, moved or taken out in a listed folder, or the folder itself
     for prog, _, path in write_targets(command, cwd) if folders else ():
-        hit = _under(os.path.join(path, "x"), folders)
+        hit = next(filter(None, (_under(os.path.join(p, "x"), folders) for p in _globbed(path))), None)
         if hit:
             return _sensitive_says(hit, f"{_said(prog)} would change what is in")
     reals = _reals(targets)

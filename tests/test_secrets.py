@@ -50,6 +50,18 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
         assert "[sensitive]" in (rg.sensitive_refusal(cmd, w, None, listed) or ""), cmd
     for cmd in ("cp $x $y", "cd ~/.keys && echo $n", "cp notes.md ~/.other/", "cat ~/.other/$f", "rm -rf ~/w/old"):
         assert rg.sensitive_refusal(cmd, w, None, listed) is None, cmd
+    # what stands in the folder now, as its two globs caught it: a folder by its bare name after a cd, and a link (#2931)
+    os.mkdir(f"{h}/far")
+    open(f"{h}/far/f.md", "w").close()
+    os.symlink(f"{h}/far/f.md", f"{h}/.keys/ln.json")
+    os.symlink(f"{h}/far", f"{h}/.keys/lnk")
+    for cmd in ("cd ~/.keys && grep -r x lnk", "cat ~/.keys/lnk/f2.md", "cd ~/.keys && diff -r deep/ /tmp/x",
+                "cd ~/.keys && grep -r x deep", "cd ~/.keys && cp -R deep/ /tmp/x", "cd ~/.keys; cd deep; grep -r x .",
+                "cat ~/.keys/ln.json", "echo a > ~/.keys/ln.json", "rm ~/.keys/ln.json", "mv ~/.k* /tmp/x",
+                "rm -rf ~/.key?"):
+        assert "[sensitive]" in (rg.sensitive_refusal(cmd, w, None, listed) or ""), cmd
+    for tool in ("Read", "Write", "Edit"):
+        assert rg.sensitive_tool_refusal(tool, {"file_path": "~/.keys/ln.json"}, w, listed), tool
     # a folder that the shell's glob names is read as what is there now (condition 12), and the way round is said
     deep = (f"{h}/.other/x.json",)
     for cmd in ("grep -r x ~/.o*", "cp -R ~/.[o]* /tmp/x", "rg x ~/.oth?r", "cd ~ && tar cf /tmp/t .o*",
@@ -74,8 +86,10 @@ def test_a_folder_entry_closes_every_path_under_it_there_or_not(rg):
 
 def test_a_long_command_after_a_cd_into_the_folder_is_judged_in_time(rg):
     """The hook has 12 seconds, and a call that outruns them is refused: each word had been looked up through every cd."""
-    for to, word in (("~/w/.keys", "of/"), ("~/.keys", "of")):      # its name alone; the folder itself
-        text = f"cd {to} && ls\n" + "\n".join(f"echo word{i} {word}{i} text" for i in range(1500))
+    # the folder's name alone; the folder itself; words read in part, each absolute
+    for to, word, n in (("~/w/.keys", "of/", 1500), ("~/.keys", "of", 1500), ("~/w", "/none/$x/f", 600)):
+        text = f"cd {to} && ls\n" + "\n".join(f"echo word{i} {word}{i} text" + "\ncd ~/w" * (i % 10 == 0 and n < 1500)
+                                              for i in range(n))
         start = time.monotonic()
         assert rg.sensitive_refusal(text, rg.home, None, (f"{rg.home}/.keys/",)) is None
         assert time.monotonic() - start < 4, to
@@ -113,7 +127,7 @@ def test_a_neighbors_secrets_are_closed_here_too_and_its_config_unread_stops_the
     assert _call(rg, "Read", file_path="~/.claude.json") == 0          # Board #216: not taken over from a neighbor yet
     assert _call(rg, "Read", file_path="notes.md") == 0
     capsys.readouterr()
-    for bad in ("{", json.dumps({**other, "guard": {"sensitive_paths": "~/.keys/"}})):        # no git there: refused
+    for bad in ("{", json.dumps({**other, "guard": {"sensitive_paths": {"~/.keys/": 1}}})):       # no git there: refused
         _neighbor(rg, monkeypatch, tmp_path, bad)
         for tool, args in (("Read", {"file_path": "notes.md"}), ("Bash", {"command": "ls"}), ("Monitor", {"command": "ls"})):
             assert _call(rg, tool, **args) == 2 and "[sensitive-unread]" in capsys.readouterr().err, tool

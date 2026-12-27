@@ -271,9 +271,8 @@ must stay open to it, and can name programs that the role's next session starts,
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it, or name one that does in `projects`, close it.
-A model session a role starts runs
-without the guard unless it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves
-out `project`; `pi` without Mishmeret's extension, anywhere.
+A model session a role starts runs without the guard unless it loads it: `claude` outside the project's trees or with
+`--setting-sources` that leaves out `project`; `pi` without Mishmeret's extension, anywhere.
 A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
 hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
 them: a statement's assignments, env's and sudo's options and assignments (past `--` too), every word of export,
