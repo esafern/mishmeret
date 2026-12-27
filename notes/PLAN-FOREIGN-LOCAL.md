@@ -89,6 +89,9 @@ guard's and the config's own tests that touch it: 66 passed. The verifier ran th
   red (brief-core's c22). Items 7 and 8 have no row, since mutate.py copies no `.claude/`: on a clone, the test of each
   is red with the .gitignore line taken out, and with our own repository in the committed list.
 - Inside a real fence, for both runners: the file is read, and taking it away is refused.
+- The whole suite, 2026-12-27: 844 passed, main's 839, none gone.
+- Rule 45, main's guard against this one with no local file: on 1,783 commands, each 200th of the record, none decided
+  otherwise, no fault. THE WHOLE RECORD IS OWED before the verifier's check.
 
 ## Limits
 

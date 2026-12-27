@@ -465,7 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M124 (a list of closed repositories that stays on this machine; Board #205 A), 2026-12-27, `builder-foreign-local`:
+  PLAN-FOREIGN-LOCAL.md, "The build". Its plan READY ONCE REVISED (V532). Which repository it is for is on the Board
+  alone.
+    * A PROBE WROTE ON THE LIVE BOARD: two scripts of mine ran the guard as a hook with no Board folder of their own,
+      and left 27 rows of refusals that no role had (21 as the verifier, 6 as the operator).
 - M123 (a limit on tmux's calls; a job's end wakes its role; Board #203 A), 2026-12-26, `builder-tmux-limit`:
+  READY TO LAND #2842, one NOTE left; LANDED a85fb958..d4c07ba7, 839 passed, main's 811.
   PLAN-TIMEOUT-MANAGER.md, "The build". The first version of its test held the stub's stderr open and read as a limit
   that did not work: a stub is made to do what the real server did, here to keep the output alone.
     * NOT YET #2809, 2 MEDIUM, 1 LOW. I mended the calls that the plan named and did not go through every read of tmux:
