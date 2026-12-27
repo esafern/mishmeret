@@ -3322,17 +3322,19 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         return None
     masked = mask(command)
     names = {os.path.basename(t).casefold() for t, _ in targets if not t.endswith(os.sep)}
-    # a relative name reaches into a listed folder only from inside it, or where the command names the folder
+    # a relative name reaches into a listed folder where it holds the folder's name, or from inside: each such word is
+    # looked up, which is slow, so not in every command that says the name somewhere (`girsa` is a project's too)
     folders = [t for t in targets if t[0].endswith(os.sep)]
-    near = any(os.path.basename(t[:-1]).casefold() in command.casefold() for t, _ in folders) \
-        or bool(_under(os.path.join(cwd, "x"), folders))
+    bases = {os.path.basename(t[:-1]).casefold() for t, _ in folders}
+    inside = bool(_under(os.path.join(cwd, "x"), folders)) or any(
+        re.search(r"\b(?:cd|pushd)\s[^;&|\n]*(?<![\w.-])" + re.escape(b) + r"(?![\w.-])", command, re.I) for b in bases)
     # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
     found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
     found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
               for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
     for start, end, tok, quoted in found:
         relative = not tok.startswith(("/", "~", "$"))
-        named = near or os.path.basename(tok).casefold() in names
+        named = inside or os.path.basename(tok).casefold() in names or not bases.isdisjoint(tok.casefold().split(os.sep)[:-1])
         if relative and not (GLOBBY.search(tok) or named):
             continue                            # a bare word runs from PATH, a relative path needs its name
         word = _expand(tok, command[:start])
@@ -3347,7 +3349,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
         if not os.path.isabs(word):
             word = os.path.join(_dir_before(command, masked, start, cwd), word)
             # `cd <a listed folder> && ls`: `ls` is a program's name there, not a file's; a name after `>` is a file's
-            if near and not (shell_glob or os.sep in tok or os.path.basename(tok).casefold() in names
+            if inside and not (shell_glob or os.sep in tok or os.path.basename(tok).casefold() in names
                              or os.path.lexists(word) or command[:start].rstrip(" \t").endswith(">")):
                 continue
         for p in (glob.glob(word) if shell_glob else [word]):
