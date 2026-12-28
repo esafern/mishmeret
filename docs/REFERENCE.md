@@ -1078,7 +1078,7 @@ its variable in the same command as the kill, or name its socket with `tmux -S`.
 read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`. Each of tmux's own
 commands on a line is read (`tmux ls \; kill-server`), behind a text of two lines or a redirect too, and `kill-session
 -a`, which ends every session but the one it names. Not read: a tmux command given to another to run (`if-shell`,
-`run-shell`, `set-hook`, `source-file`), and one behind a redirect that stands before tmux's first word.
+`run-shell`, `set-hook`, `source-file`), and one behind a redirect that stands between `tmux` and its command.
 
 Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
 that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's
@@ -1149,8 +1149,8 @@ SUCH A START GIVEN TO A TMUX PANE IS JUDGED TOO (notes/PLAN-PANE-STARTS.md, Boar
 `send-keys`, the command of a new window, pane or session or of `respawn-pane`, and `run-shell`'s. It is refused to
 every role but the project's operator, who may start its own project's roles that way, and under a name that cannot be
 read; another project's role is refused to it, and so is a start that it runs itself, outside a pane. A script that
-types a start whose role is a variable passes. A role's name in a sentence typed to a pane passes; a line of it that
-would run as a start is refused.
+types a start whose role is a variable passes. A role's name in a sentence typed to a pane passes; a start in it is
+refused where it stands as a command would: at the head of a line, after a `;`, in brackets or in backticks.
 
 Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by launchd's own job, as `--install-watch` writes
 it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.

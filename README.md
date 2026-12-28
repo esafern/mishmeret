@@ -283,8 +283,9 @@ own script that opens it passes, and only the projects that list it, or name one
 A model session a role starts runs without the guard unless it loads it: `claude` outside the project's trees or with
 `--setting-sources` that leaves out `project`; `pi` without Mishmeret's extension, anywhere. A start under another
 role's name is read in what a command gives a tmux pane too (docs/REFERENCE.md#roles-in-the-background). Not read there:
-tmux in a variable, a text from a program's output or a file, one that tmux keeps for later or hands to another of its
-own commands, and WezTerm's `send-text`; nor can the guard tell whether the reviewer asked the operator for a start.
+tmux in a variable, a function's own argument, a text from a program's output or a file, keys given by number, a
+redirect in the middle of the command, those of tmux's commands that keep or run a text or a command of their own, and
+WezTerm's own commands; nor can the guard tell whether the reviewer asked the operator for a start.
 A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
 hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
 them: a statement's assignments, env's and sudo's options and assignments (past `--` too), every word of export,
@@ -302,8 +303,8 @@ before a command is read by its shape, not its place, so a quoted assignment whe
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
 The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long]; the time is
 the wall's, so a busy machine refuses a long command sooner. A call judged by what git says is refused, the operator's
-too, when git cannot be started or says nothing for 10 s [guard-fault]: run it again. A hook that cannot
-answer - past its entry's 15 s, a fault in its shim or file, no python3 - blocks the call, since setup writes
+too, when git cannot be started or says nothing for 10 s [guard-fault]: run it again; where git
+cannot be started, tell the operator. A hook that cannot answer - past its entry's 15 s, a fault in its shim or file, no python3 - blocks the call, since setup writes
 `"onFailure": "block"` in the entry's command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/);
 without the key the call runs unjudged.
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
