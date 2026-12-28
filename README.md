@@ -304,7 +304,8 @@ name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
 The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long]; the time is
 the wall's, so a busy machine refuses a long command sooner. A call judged by what git says is refused, the operator's
 too, when git cannot be started or says nothing for 10 s [guard-fault]: run it again; where git
-cannot be started, tell the operator. A hook that cannot answer - past its entry's 15 s, a fault in its shim or file, no python3 - blocks the call, since setup writes
+cannot be started, tell the operator. A hook that cannot answer - past its entry's 15 s, a fault in its shim or file, no
+python3 - blocks the call, since setup writes
 `"onFailure": "block"` in the entry's command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/);
 without the key the call runs unjudged.
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
