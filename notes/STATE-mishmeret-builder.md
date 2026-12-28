@@ -36,25 +36,24 @@
 - The audit's findings (M128, M130), LANDED ..1a3fa371, pushed (#224 A), in every pin; README's Limits have them (M134).
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
-- M131-M134 LANDED ..3a127965, not pushed: the head for the projects' one move (#3035). REFERENCE's "A missing pin":
-  `builder-missing-pin-text` at b7c7eeb7, asked of the verifier; land it (`--plan notes/PLAN-SHIM-READER.md`).
+- M131-M134 LANDED ..3a127965, not pushed: the head for the projects' one move (#3035); ours is made. M135, four small
+  landings, ..467fa849.
 - OWED once every pin is at 3a127965 or later, the forms on the Board alone till then: README's Limits and REFERENCE.md
   (its sentence on `tmux send-keys` too) for #2981, #2984, #2992, #2997, #2963, #219 and #3043, from
   .night/builder-keep (trees-and-names, shim-reader, typed-starts).
 
 ## Next, in order (#1016, the reviewer)
 
-1. "A missing pin". Then the small list, its turn asked of the operator.
+1. NOTHING until the operator says that the last pin has moved (#3063); then what is OWED above.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
-   Small, turn not set: #947 a second session's board.py finds no transcript;
+   Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
    #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
-   cpu_watch.py, hand.py: --check passes with no Board (#2788); #547; #2971's LOW and NOTE; #2967's NIT;
-   a long text given to tmux outruns the guard (#3047).
-   test_ref_hook.py's two-names test fails alone (its tag does not move).
+   cpu_watch.py, hand.py: --check passes with no Board (#2788); a shim in both folders (#3068's NOTE).
+   The shim's next change takes #2963's NITs. No case: #3047's long text, #3052's NOTE, #2963's NOTE (#3062).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest. A test main
   collects keeps its name (#197 A).
-- To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
+- To-do, turn not set: #107 + #123 starter briefs, a state file's stub alone left. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the

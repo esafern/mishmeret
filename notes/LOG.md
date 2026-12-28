@@ -465,6 +465,22 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M135 (the operator's order of the small list, #3057), 2026-12-28: four landings, none a rule of the guard, not pushed.
+    * REFERENCE's "A missing pin": NOT YET #3052, READY #3055, LANDED a8c0f681..e2aa9ed9, 809 passed, 109 skipped.
+    * Tests that wait for the event, `builder-tests-under-load`, PLAN-TESTS-UNDER-LOAD.md: READY #3064 with a LOW, taken;
+      READY #3067, LANDED 9ba108e1..e5e0d5b2, 809 passed.
+    * setup_project.py finds a shim in .mishmeret/, `builder-setup-shim`, PLAN-SETUP-SHIM.md: READY #3068, LANDED
+      80feed18..27ac2d64, 810 passed.
+    * land.py's words when git status fails, `builder-small-four`, PLAN-LAND-NAMES.md's item 3: READY #3069, LANDED
+      27ac2d64..467fa849, 810 passed.
+    * NOT BUILT, NO CASE (#3062): #3047's long text, which the guard refuses at its deadline, met by no role in 5,557
+      refusals; #3052's NOTE, #2963's NIT 1 and NOTE; #947, no Board call by a second session since 2026-12-17. #547 and
+      #111 were built already: a list is read against main before it is worked.
+    * A TEST MADE QUICKER LOST WHAT ITS WAIT HELD: with the slots freed at the job's first word, a job that says it at
+      each look passed. The stored rows showed it (s20), not the test. Rows are run again when their test changes.
+    * A LOOP THAT WAITS TO BE TOLD HAS AN END OF ITS OWN: killed outright, pytest left mine running (#3064's LOW).
+    * A TEXT REPLACED ACROSS FILES REWORDS WHAT IS NOT MINE: the setup's first draft changed the project's own settings
+      and the shipped shim. Each file that may not change is a row (u5, u6).
 - M134 (the operator's #3016 and #3035), 2026-12-28: what the projects' next move brings, LANDED ..3a127965, not pushed.
     * README's Limits and REFERENCE.md for the audit's guard pieces, `builder-limits`: READY #3023, LANDED ..da6fd5a7.
     * girsa-verifier's #3027 and a LOW of #3033, one piece, `builder-program-names`, PLAN-PROGRAM-NAMES.md: the rules on
@@ -475,7 +491,6 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY SHARED READER WAS A STEP BACK FROM MAIN (#3043's MEDIUM): I put one rule's end of a text in place of another's,
       and compared the two on the record alone, which held none of the forms. Where a reader is replaced, the old one's
       reach is tried by forms too; it takes the further end of the two now.
-    * REFERENCE's "A missing pin", `builder-missing-pin-text` at b7c7eeb7, is with mishmeret-verifier.
 - M133 (Board #219 A, the operator's #2974, its first), 2026-12-28, `builder-219`, PLAN-PANE-STARTS.md: a role's start is
   judged where it runs, for all but the project's operator. NOT YET #3018 and #3029, READY #3033, LANDED
   acd99358..c51652c9, 783 passed, 109 skipped.
