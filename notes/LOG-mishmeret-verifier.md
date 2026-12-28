@@ -6,7 +6,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
 
 - **V572.** 2026-12-28 - the start; the inbox empty. Board #222 A: the old scratchpad 365713626780 is deleted, the one folder it names. Read first: the 16
   kept scripts are there, no worktree and no open file was in it; its one commit our repository lacks, 9d4ad2a1 in rb/, was a rebase's rehearsal, by patch-id
-  the landed 402be384. 268915436335 was not asked in #222 and is not deleted. Board #221 A: our move to d3b1cb42 is the operator's to land.
+  the landed 402be384. 268915436335 was not asked in #222: asked as Board #223, its one script with no
+  copy kept in verifier-keep/old268/. Board #221 A: our move to d3b1cb42 is the operator's to land.
 - **V571.** 2026-12-28 - the session's finish. Our move waits on Board #221. The old scratchpad 365713626780 is asked as Board #222; its 16 scripts with no copy
   are in verifier-keep/old365/, found by verifier-keep/unkept.py and own_probes.py. Six of this session's own copies are deleted; the rest of its scratchpad,
   268915436335, is disposable. #2977 (stop for the tmux move) and #2980 (put off) asked nothing more. A tracked review changed by a Python line at V569: a miss of mine (R56).

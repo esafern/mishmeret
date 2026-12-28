@@ -54,7 +54,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/. old365/ (365713626780's scripts, V571). Disposable, its deletion not yet asked: 268915436335.
+- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/. old365/ (365713626780's scripts, V571). old268/. 268915436335: deleted on an A or B to Board #223 (B: each later one too).
 
 ## How to resume
 
