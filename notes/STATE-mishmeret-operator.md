@@ -60,8 +60,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 1. First: the start reads; the inbox; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-   Our pin moves as at O21 (the log): worktree ~/work/mishmeret-operator-core, `--tests` named, after the landing
-   `ref_hook.py --install`, the Board restarted, the roles and Girsa told.
+   My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
