@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V570.** 2026-12-28 - #3003, the operator: our move with main's last code head, d3b1cb42, operator-pin-tmux-d3b at 1f4cd795: READY TO LAND
+  (#3005; the copy #3006), on the reviewer's yes to this pin; no finding. V557's and V566's answers hold; V566's LOW is gone from our own hook, 0.4 s against
+  6.6 s. ONE CALL HANGING IS ASKED AT EACH PLACE (pin23/stall3.py): the order of git's calls differs between two pins, so the same place is
+  not the same question; which.py names it. Rule 45 not run again: both halves ran on these files. V569 seen on main: 2056a9e8, d3b1cb42.
 - **V569.** 2026-12-28 - #2999, the builder: V568's piece with one test's name put back, faf4152c: READY TO LAND (#3000; the copy #3001), no finding. land.py had refused d7b45080:
   two test names of main's were gone, which my own list asks for before a verdict and I had not run: a miss of mine (R42), its row on the Board.
   THE NAMES ARE COMPARED BY gl/again.sh, `--collect-only` on main and on the tree that lands. V567 seen on main: 13b4f89f.

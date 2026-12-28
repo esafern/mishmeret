@@ -7,9 +7,9 @@ Rewritten in place when a check or a session ends; the log is `notes/LOG-mishmer
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- To be seen on main: our whole move, abf1438b (V566), on the reviewer's yes to it; on a no, 51831546 (V557): at the
-  kill nothing of this role's runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555);
-  V560's owed parts: the lines in each project's own shim, docs/REFERENCE.md; V569 (faf4152c, V568's piece).
+- To be seen on main: our whole move, 1f4cd795 (V570), on the reviewer's yes to its pin; else abf1438b (V566) or 51831546
+  (V557): at the kill nothing of this role's runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's
+  LOWs (V555); V560's owed parts: the lines in each project's own shim, docs/REFERENCE.md.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -55,7 +55,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, hc/ (r45.sh, rule 45 now), gl/. Scratchpad left to delete: 365713626780.
+- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/. Scratchpad left to delete: 365713626780.
 
 ## How to resume
 
