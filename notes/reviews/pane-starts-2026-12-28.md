@@ -54,3 +54,20 @@ Owed, once every pin has moved: docs/REFERENCE.md:982, a sentence that this piec
 
 Net code lines: 48 added and 5 taken out in role_guard.py. R5: tmux's reader and the variables' are used again; the reader of `$'...'` exists and was
 not. Every part of the plan's file list is in the diff. Probes: `.night/verifier-keep/ps3/`.
+
+## The round, 1a6710da6e89bcca42e65f6ee3ec73ffce0fff0d (#3026), its two commits put on main 25a8847f: NOT YET (#3029)
+
+All seven findings are done as asked. One MEDIUM and one NIT are new; the MEDIUM was in the first head too, and the first table had no row for it.
+
+- MEDIUM: a second common form of typing whose text the reader cuts short. The guard has a reader for it, used elsewhere.
+- NIT: the plan's limits, by kind, leave out those of tmux's commands that run a command of their own at once.
+
+The trial mend sent with the first verdict faulted the hook on a tmux with nothing readable after it; the builder found it and mended it. The second one,
+6 lines in and 2 out, was run for that first: 230 rows cut at every character, 20,254 texts, no fault.
+
+THE TABLE, three parts, 265 rows, each run for real: 176 start the role, 89 do not. Of the 176 main lets 172 through, the round 41, the second mend 21,
+which are the kinds that the plan names. Of the 89, none is refused. 88 of the rows were written before the round was read, 35 after.
+
+Run: the suite, 892 collected, 892 passed, none skipped; p1 to p21 and the re-pointed s27, each RED at its own rule; session_refusal, main's and the
+round's, on the 3,686 commands of ours and the first project's that name tmux or wezterm: 0 changed, 0 faults; the sessions' own scripts pass; the whole
+hook on a long text takes what main's takes. Not run: rule 45 by the whole hook, owed on the last head. Net code lines over main: 54 in, 6 out.

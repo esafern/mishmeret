@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V575.** 2026-12-28 - #3026, the builder: the round on a role's start given to a pane, 1a6710da: NOT YET (#3029; the copy #3030). The seven findings done; one MEDIUM new,
+  in the first head too, with no row in my first table; one NIT. A MEND I SUGGEST IS RUN ON EVERY FORM CUT AT EVERY CHARACTER before it goes out (ps3/faults.py): the first
+  one faulted the hook, and the builder found it. Two misses of mine on the Board, R37 and R65. The suite 892 passed, 22 rows RED, 265 forms, 3,686 commands with 0
+  changed. A RULE'S TIME IS TAKEN ON THE WHOLE HOOK: alone it looked slow, for the cost is one that main's rules pay already (ps3/hook.py).
 - **V574.** 2026-12-28 - #3017, the builder: README's Limits and the reference for the audit's guard pieces, b06f343e: READY TO LAND (#3019; the copy #3020). One LOW,
   a limit older than the piece told as a loop's alone; two NITs. A TEXT THAT SAYS WHAT IS READ IS ASKED OF EVERY PROJECT'S PIN TOO, not of main alone: what it
   calls read may still be open there. #3022, its second head a71c1705, the LOW and the NITs taken: READY TO LAND (#3023; the copy #3024).
