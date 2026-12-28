@@ -11,6 +11,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder. A ninth tree on an older pin, ours: ~/work/mishmeret-architect at d3b1cb42 (`board.py facts`), so what that text
   calls read is still open there. Nothing held up; it moves at the architect's next landing. The push of #226 ends at
   d6c1ec05, before that text: the check is for the push after it. In the state.
+- #226 A, 2026-12-29T00:01:59. After a fetch: origin's main at 1a3fa371 still, by ls-remote; d6c1ec05 a fast-forward of 96
+  commits, the range that O34 scanned. THE PUSH, first try: stopped by the session's own permission check (Claude Code's
+  auto mode), not by the guard or the push hook; a second try the same. Not tried another way; asked of the reviewer in my pane.
+- PUSHED, 1a3fa371..d6c1ec05, on the reviewer's own line in my pane (00:03): rc 0, d6c1ec05 read back by ls-remote; 3a127965
+  is an ancestor of it. Girsa's operator told, #14119 there. Norm's note, for the reviewer to relay, on the clipboard (it
+  held my push line) and in .night/operator-keep/norm-push-d6c1ec05-2026-12-29.txt.
+- LANDED, builder-limits-2, main b5c40dfe: README.md and docs/REFERENCE.md alone, no code, so no pin made; the projects are
+  not told. It goes out with the next push. My notes commit, refused at 00:02 while that landing held main, is this one.
 
 ## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
 

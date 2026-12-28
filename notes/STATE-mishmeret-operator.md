@@ -7,10 +7,9 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 1a3fa371 (#224 A). ALL THREE RUN 3a127965. THE PUSH IS ASKED, #226, through d6c1ec05, scanned clean (O34).
-On an A: fetch, origin's main still 1a3fa371, push that sha, never a later one unscanned; ls-remote; a word to Girsa's
-operator (#3071) and a note for Norm's, by the reviewer: both wait for it.
-THE PUSH AFTER IT, with builder-limits-2's text: first see the architect's tree on 3a127965 or later (#3077).
+PUSHED through d6c1ec05 (#226 A). ALL THREE RUN 3a127965. Girsa's operator told; Norm's note is with the reviewer to relay.
+THE NEXT PUSH, with builder-limits-2's text: first see the architect's tree on 3a127965 or later (#3077).
+A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES: norm-operator may send here; its accept list is empty, so ours go by the reviewer.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
@@ -29,7 +28,7 @@ at 6 an approved push, twice; then my word before each; at 7 the token's last da
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
 Waits the reviewer: the USB key; an API key to change (#2040, told); Remote Login off (#140 A); the calendar's feed;
-#226; `tmux -L mishmeret ls` for the shared CLAUDE.md's frozen-window line (asked three times).
+`tmux -L mishmeret ls` for the shared CLAUDE.md's frozen-window line (asked three times).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -53,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: README and REFERENCE (#3074); #3073 at its next guard piece; rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: #3073 at its next guard piece; rule reach 4 (2027-01-20).
 - MINE, nothing in hand.
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
