@@ -1444,6 +1444,14 @@
   "how": "recorded: notes/PLAN-PUSH-SKILLS.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/guard-lows/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_git_unanswered.py"]
+  },
+  "how": "recorded: notes/PLAN-GUARD-LOWS.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/git-unanswered/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {

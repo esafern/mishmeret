@@ -1522,10 +1522,29 @@ def corpus_roots(path=None):
 CORPUS_ROOTS = corpus_roots()
 
 
+def _linked(path):
+    """What _git_dirs gives for `path`, a linked worktree's top, read from the files that git itself reads there; None for
+    any other folder, or where they are not as `git worktree add` leaves them. A loop over the pins, each such a tree,
+    was a start of git for each, seconds on a busy machine (#2992)."""
+    try:
+        with open(os.path.join(path, ".git"), encoding="utf-8") as fh:
+            own = re.fullmatch(r"gitdir: (/[^\n]*/\.git/worktrees/[^/\n]+)\n", fh.read())
+        with open(os.path.join(own.group(1), "commondir"), encoding="utf-8") as fh:
+            common = os.path.join(own.group(1), fh.read().rstrip("\n"))
+        if os.path.isfile(os.path.join(own.group(1), "HEAD")) and os.path.isfile(os.path.join(common, "HEAD")):
+            return os.path.realpath(own.group(1)), os.path.realpath(common)
+    except (OSError, ValueError, AttributeError):       # no such file, no text, no match
+        pass
+    return None
+
+
 @functools.lru_cache(maxsize=None)      # a loop over many trees asks of each once
 def _git_dirs(path):
     """(git dir, common dir) of the repository `path` is in, both resolved; None when it is not in one. A git that does
     not answer, or cannot be started, is no such answer: it raises, and the call is refused as the guard's own fault."""
+    linked = None if "GIT_DIR" in os.environ else _linked(path)
+    if linked:
+        return linked
     out = subprocess.run(["git", "-C", path, "rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir"],
                          capture_output=True, text=True, timeout=10)
     lines = out.stdout.splitlines()
@@ -1889,12 +1908,9 @@ UNREAD = re.compile(r"\$\{[^}]*\}|\$\([^()]*\)|`[^`]*`|\$\w+|\$[@*#?!$0-9-]|\{[^
 
 def _checked_out(where):
     """[(worktree, refs/heads/<branch> or None)] of the repository `where` is in, the main clone first - or None when
-    git cannot say (the guard never opens wider for what it cannot read)."""
-    try:
-        out = subprocess.run(["git", "-C", where, "worktree", "list", "--porcelain"], capture_output=True, text=True,
-                             timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
+    git cannot say (the guard never opens wider for what it cannot read). It raises as _git_dirs does."""
+    out = subprocess.run(["git", "-C", where, "worktree", "list", "--porcelain"], capture_output=True, text=True,
+                         timeout=10)
     if out.returncode != 0:
         return None
     found = []
@@ -1907,12 +1923,10 @@ def _checked_out(where):
 
 
 def _head(where):
-    """The branch checked out where `where` is (refs/heads/...), "HEAD" when detached, None when git cannot say."""
-    try:
-        out = subprocess.run(["git", "-C", where, "rev-parse", "--symbolic-full-name", "HEAD"], capture_output=True,
-                             text=True, timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
+    """The branch checked out where `where` is (refs/heads/...), "HEAD" when detached, None when git cannot say. It
+    raises as _git_dirs does."""
+    out = subprocess.run(["git", "-C", where, "rev-parse", "--symbolic-full-name", "HEAD"], capture_output=True,
+                         text=True, timeout=10)
     return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else None
 
 

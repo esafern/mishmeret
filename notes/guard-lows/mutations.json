@@ -1,0 +1,27 @@
+[
+ [
+  "v1 the worktrees' list: silence read as none",
+  "    out = subprocess.run([\"git\", \"-C\", where, \"worktree\", \"list\", \"--porcelain\"], capture_output=True, text=True,\n                         timeout=10)",
+  "    try:\n        out = subprocess.run([\"git\", \"-C\", where, \"worktree\", \"list\", \"--porcelain\"], capture_output=True, text=True,\n                             timeout=10)\n    except (OSError, subprocess.SubprocessError):\n        return None"
+ ],
+ [
+  "v2 the branch checked out: silence read as none",
+  "    out = subprocess.run([\"git\", \"-C\", where, \"rev-parse\", \"--symbolic-full-name\", \"HEAD\"], capture_output=True,\n                         text=True, timeout=10)",
+  "    try:\n        out = subprocess.run([\"git\", \"-C\", where, \"rev-parse\", \"--symbolic-full-name\", \"HEAD\"], capture_output=True,\n                             text=True, timeout=10)\n    except (OSError, subprocess.SubprocessError):\n        return None"
+ ],
+ [
+  "v3 git started for each linked worktree",
+  "    linked = None if \"GIT_DIR\" in os.environ else _linked(path)",
+  "    linked = None"
+ ],
+ [
+  "v4 GIT_DIR passed over",
+  "    linked = None if \"GIT_DIR\" in os.environ else _linked(path)",
+  "    linked = _linked(path)"
+ ],
+ [
+  "v5 the common folder not read from its file",
+  "            common = os.path.join(own.group(1), fh.read().rstrip(\"\\n\"))",
+  "            common = own.group(1)"
+ ]
+]
