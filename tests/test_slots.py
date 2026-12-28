@@ -66,9 +66,10 @@ def taken(four, n):
 
 
 def until_told(tmp_path):
-    """A command that ends when the test says so, however slow the machine is; and what says it."""
+    """A command that ends when the test says so, however slow the machine is (after 600 looks where nothing says it: a
+    suite killed outright leaves no loop behind); and what says it."""
     go = tmp_path / "go"
-    return ("sh", "-c", 'until [ -e "$0" ]; do sleep 0.1; done', go), go.touch
+    return ("sh", "-c", 'for i in $(seq 600); do [ -e "$0" ] && exit; sleep 0.1; done', go), go.touch
 
 
 def test_the_commands_exit_is_runs_own(four):

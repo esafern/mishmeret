@@ -205,7 +205,9 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     me, req = there / "ex-builder.json", there / "ex-builder.request"
     ask = lambda rid, sid: ("python3 -c 'import json, sys; json.dump({\"id\": sys.argv[1], \"session\": sys.argv[2], "
                             f"\"kind\": \"command\", \"text\": \"hi\"}}, open(sys.argv[3], \"w\"))' {rid} {sid} {req}; "
-                            f"sleep 1.5; cat {there / ('ex-builder.answer.' + rid)}")
+                            # answered, or dropped, before it is taken away: at the next tick, or later on a slow machine
+                            f"for i in $(seq 300); do [ -e {req} ] || break; sleep 0.1; done; "
+                            f"cat {there / ('ex-builder.answer.' + rid)}")
     script = [["bash", {"command": f"cat {me}"}],
               ["bash", {"command": ask("r1", "another-session")}],
               ["bash", {"command": ask("r2", f"$(python3 -c 'import json; print(json.load(open(\"{me}\"))[\"sessionId\"])')")}],
