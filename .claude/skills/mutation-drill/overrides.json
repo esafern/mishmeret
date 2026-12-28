@@ -770,8 +770,16 @@
   }
  },
  "notes/pane-starts/mutations.json": {
+  "p16 tmux with no word after it, a fault": {
+   "old": "[<>][&|]?|\" + TMUX_WORD + \")*\")",
+   "new": "[<>][&|]?|\" + TMUX_WORD + \")+\")"
+  },
+  "p22 a text cut at a quote escaped within it": {
+   "old": "[<>][&|]?|\" + TMUX_WORD + \")*\")",
+   "new": "[<>][&|]?|\" + WORD + \")*\")"
+  },
   "p15 a text cut at a newline within its quotes": {
-   "old": "    given = GIVEN.match(command, m.start(3)).group()\n",
+   "old": "    given = command[m.start(3):max(m.end(3), GIVEN.match(command, m.start(3)).end())]\n",
    "new": "    given = command[m.start(3):m.end(3)]\n"
   },
   "p20 an ANSI-C text not decoded": {

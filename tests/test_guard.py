@@ -2000,7 +2000,8 @@ def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monke
                f'tmux send-keys -t %1 "{start} \\"say it\\"" Enter', f'tmux send-keys "cd \\"/x y\\" && {start}" Enter',
                'tmux send-keys "claude --agent \\"ex-verifier\\"" Enter', f'tmux new-window "bash -c \\"{start}\\""',
                'tmux send-keys "bash \\"start.sh\\"" Enter', f"tmux send-keys $'cd \\'/x y\\' && {start}' Enter",
-               f'tmux split-window "cd \\"/x y\\" && {start}"', f'tmux run-shell "cd \\"/x y\\" && {start}"')
+               f'tmux split-window "cd \\"/x y\\" && {start}"', f'tmux run-shell "cd \\"/x y\\" && {start}"',
+               f'tmux send-keys "cd \\"/x\ny\\" && {start}" Enter')
     body["start.sh"] = start + "\n"
     for cmd in refused:
         said = why(cmd)

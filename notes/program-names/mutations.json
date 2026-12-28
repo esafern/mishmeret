@@ -28,5 +28,25 @@
   "n6 a stop behind a text of two lines",
   "for call in _tmux_given(command, m)",
   "for call in _tmux_calls(command[m.start(3):m.end(3)])"
+ ],
+ [
+  "n7 the kill rule's own end given up",
+  "max(m.end(3), GIVEN.match(command, m.start(3)).end())",
+  "GIVEN.match(command, m.start(3)).end()"
+ ],
+ [
+  "n8 a redirect with & or | ends the words",
+  "|&>|[<>][&|]?|\" + TMUX_WORD",
+  "|[<>]|\" + TMUX_WORD"
+ ],
+ [
+  "n9 a name whose folder is a variable's",
+  "r\"(?:[\\w.~/-]|\\$\\w+|\\$\\{\\w+\\})+\", v)",
+  "r\"[\\w.~/-]+\", v)"
+ ],
+ [
+  "n10 cat, pushd and popd left off",
+  "|node|cat|pushd|popd\")",
+  "|node\")"
  ]
 ]

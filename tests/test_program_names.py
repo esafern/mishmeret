@@ -19,7 +19,8 @@ def judge(tmp_path, monkeypatch):
     rules = {"theirs": lambda c: rg.handover_refusal(c, home, (home + "/Downloads",)),
              "tracked": lambda c: rg.inplace_refusal(c, home + "/w", guarded=lambda *a: True,
                                                      tracked=lambda *a, **k: True),
-             "closed": lambda c: rg.sensitive_refusal(c, home, "ex-builder", (home + "/w/deep/k.json", home + "/w e/k.json"))}
+             "closed": lambda c: rg.sensitive_refusal(c, home, "ex-builder", (home + "/w/deep/k.json",
+                                                                              home + "/w e/k.json"))}
     return lambda kind, command: bool(rules[kind](command))
 
 
@@ -38,7 +39,7 @@ ROWS = [("theirs", "rm", "Downloads/theirs.txt"), ("theirs", "rm", "-f 'Download
 @pytest.mark.parametrize("kind, name, rest", ROWS)
 def test_a_programs_name_is_read_as_the_shell_reads_it(judge, kind, name, rest):
     for said in (name, f"'{name}'", f'"{name}"', f"\\{name}", f'{name[0]}"{name[1:]}"', f"/usr/bin/'{name}'",
-                 f"env X=1 '{name}'"):
+                 f"env X=1 '{name}'", f'"$V/bin/{name}"', f"'/usr'/${{V}}/{name}"):
         assert judge(kind, f"{said} {rest}"), said
     assert not judge(kind, f"echo '{name}' {rest.splitlines()[0]}"), "the words of an echo"
     assert not judge(kind, f"git commit -m '{name} {rest.splitlines()[0].replace(chr(39), '')}'"), "a message's words"
@@ -47,17 +48,33 @@ def test_a_programs_name_is_read_as_the_shell_reads_it(judge, kind, name, rest):
 def test_every_program_that_a_rule_on_files_names_is_given_back():
     """A program added to a pattern alone would be read only where its name stands plain."""
     rg = _fresh_guard()
+    assert all(rg.FILE_NAMES.fullmatch(n) for n in (*rg.HEREDOC_WRITERS, "pushd", "popd"))
     for pattern in (rg.HANDOVER_PROG, rg.READS_UNDER, rg.INTERPRETER):
         names = re.search(r"[^()]+", pattern.pattern.rpartition(r"(?:\S*/)?(")[2]).group().split("|")
         assert len(names) > 3 and set(names) <= set(rg.FILE_NAMES.pattern.split("|")), names
+
+
+def test_a_heredocs_writer_and_a_change_of_folder_are_read_so_too(judge):
+    rg = _fresh_guard()
+    for said in ("cat", "'cat'", r"\cat", "'tee'"):
+        assert rg.heredoc_write_refusal(f"{said} > n.md <<'EOF'\nx\nEOF", "/work/x"), said
+    for said in ("cd", "'pushd'", r"\pushd"):
+        assert judge("theirs", f"{said} Downloads && rm theirs.txt"), said
 
 
 def test_a_stop_of_tmux_is_read_past_a_text_of_two_lines():
     rg = _fresh_guard()
     says = lambda c: rg.tmux_refusal(c, "/work/x", lambda p: None)
     for cmd in ('tmux display-message "a\nb" \\; kill-server', "tmux set-buffer 'a\nb' \\; kill-session",
-                "tmux display-message $'a\\'b' \\; kill-server"):
+                "tmux display-message $'a\\'b' \\; kill-server",
+                # a bracket outside quotes, a redirect with & or | in it (#3043)
+                "tmux display-message $((1+2)) \\; kill-server", "tmux display-message <(true) \\; kill-server",
+                "tmux display-message ${x:-(a)} \\; kill-server",
+                'tmux display-message "$(echo "a\nb")" \\; kill-server',
+                "tmux ls 2>&1 \\; kill-server", "tmux ls &> x \\; kill-server", "tmux ls >| x \\; kill-server"):
         assert "tmux" in (says(cmd) or ""), cmd
     for fine in ("tmux display-message 'a\nkill-server'", 'tmux send-keys "a\nb" Enter\ntmux ls',
-                 "(cd /x; tmux )", 'tmux "open'):
+                 "(cd /x; tmux )", 'tmux "open', "tmux ls 2>&1; echo kill-server",
+                 "(tmux ls) & echo kill-server",
+                 "tmux ls && echo kill-server", "tmux ls | grep kill-server"):
         assert says(fine) is None, fine

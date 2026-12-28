@@ -154,7 +154,7 @@ RUN_NAMES = frozenset(NAMES + RUNNERS)      # read at run time: a later NAMES (t
 # the programs that the rules on files know by name: given back by the mask too, quoted or escaped
 # (notes/PLAN-PROGRAM-NAMES.md)
 FILE_NAMES = re.compile(r"ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget|g?sed|perl|ruby|g?awk|truncate|find|dd"
-                        r"|e?grep|fgrep|rg|tar|zip|ditto|python[\d.]*|node")
+                        r"|e?grep|fgrep|rg|tar|zip|ditto|python[\d.]*|node|cat|pushd|popd")
 # for the patterns that read the original text
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:""" + "|".join(SHELLS) + r""")["']?"""
 # what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the WRAPPERS - each
@@ -1349,7 +1349,7 @@ def _give_back(text, masked):
             continue
         v = said[0]
         name = os.path.basename(v)
-        if not ((name in RUN_NAMES or FILE_NAMES.fullmatch(name)) and re.fullmatch(r"[\w.~/-]+", v)
+        if not ((name in RUN_NAMES or FILE_NAMES.fullmatch(name)) and re.fullmatch(r"(?:[\w.~/-]|\$\w+|\$\{\w+\})+", v)
                 or re.match(r"[A-Za-z_]\w*\+?=|-", v)):
             continue
         given = re.sub(r"[\"'\\]", " ", text[w.start():w.end()])
@@ -3817,8 +3817,9 @@ def _as_run(body, m, command):
 TMUX_WORD = "(?:(?s:" + QUOTED.pattern + r")|\$\([^()]*\)|`[^`]*`|[^\s\"'\\;&|()<>`])+"
 
 
-# to the shell's own end of the command: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops
-GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + TMUX_WORD + ")*")
+# the shell's words on from tmux's own: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops.
+# It stops in its turn at a bracket outside quotes, so _tmux_given takes the further end of the two
+GIVEN = re.compile(r"(?:[ \t]|\\\n|&>|[<>][&|]?|" + TMUX_WORD + ")*")
 
 
 def _tmux_calls(text):
@@ -3837,7 +3838,7 @@ def _tmux_calls(text):
 
 def _tmux_given(command, m):
     """TMUX_KILL's match `m`: the words of each of tmux's own commands there, a `$'...'` as the shell gives it."""
-    given = GIVEN.match(command, m.start(3)).group()
+    given = command[m.start(3):max(m.end(3), GIVEN.match(command, m.start(3)).end())]
     spots = _ansi_spots(given)
     return _tmux_calls(ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given))
 
