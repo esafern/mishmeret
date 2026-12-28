@@ -240,7 +240,9 @@ sync` or a `pip install` typed in a worktree still does.
 
 A command's words are read as the shell gives them (notes/PLAN-WRAPPER-HOLE.md). The mask a rule reads keeps quotes
 around blanks, and gives back a quoted or escaped word standing in command text - a name it reads (git, tmux, every
-wrapper and runner; `g"it"`, `\nohup`, `".claude/check.py"`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
+wrapper and runner, and the programs that the rules on files know, `role_guard.FILE_NAMES`; `g"it"`, `\nohup`,
+`".claude/check.py"`, `"$V/bin/rg"`; not one that a variable, a brace list or a program's output gives:
+notes/PLAN-PROGRAM-NAMES.md), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
 git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way, the script a command
 runs among them: `nohup bash push.sh` is read as `bash push.sh`, a sourced file and a shell fed a heredoc or a pipe
 behind a wrapper as bare ones; `role_guard.PREFIX_NOT_READ` names each that does not, with why - a statement's start,
@@ -429,7 +431,10 @@ own process group (`role_guard._judged_within`): past `role_guard.DEADLINE` (12 
 killed and the call refused [too-long], its own fault [guard-fault], each a row like any rule's (notes/PLAN-GUARD-
 TIMEOUT.md); never a refusal without words - the child's own group call refused under load is passed over (the
 parent's makes the group), and a SystemExit or KeyboardInterrupt in the judging is a [guard-fault] too
-(notes/PLAN-GUARD-CHILD-FAULT.md). The first Bash rule, [heredoc-write], refuses cat or tee copying a heredoc's or a
+(notes/PLAN-GUARD-CHILD-FAULT.md). So is a git that cannot be started, or that leaves one of the guard's questions
+unanswered for 10 s - whose repository a folder is, its refs, its worktrees and their branches, whether a file is
+tracked: the call is refused, not judged as if git had said no (notes/PLAN-GIT-UNANSWERED.md,
+notes/PLAN-GUARD-LOWS.md). The first Bash rule, [heredoc-write], refuses cat or tee copying a heredoc's or a
 here-string's own text into a file, naming the Write tool for a new path and Edit for one that exists. Its costs:
 the shim is written by `setup_project.py` at a pin that has `check.py`, and a project with its own shims may add it
 at its pin bump (until
@@ -996,8 +1001,8 @@ keep-alive is refused first, ringing or not (A role on call, above). Where nothi
 down), SendMessage passes, and `board.py send` says the copy, headed "message #N", is the doorbell - for another
 project's role, by that project's watch.
 
-Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule,
-a keep-alive typed there included. A subagent's
+Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule
+but the one on a role's start (Roles in the background, below): a keep-alive typed there passes. A subagent's
 SendMessage passes, its role being none of the config's. A pointer may name its receiver as ListAgents does when two
 sessions share a name, "name [ref]".
 
@@ -1071,8 +1076,9 @@ live server's own folder, and `-S` with any socket in that folder. `tmux -L <nam
 project's own server is such a name in the live folder, and the guard cannot tell whose. So, for a test's tmux server: make its folder and set
 its variable in the same command as the kill, or name its socket with `tmux -S`. A removal written in a function is
 read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`. Each of tmux's own
-commands on a line is read (`tmux ls \; kill-server`), and `kill-session -a`, which ends every session but the one it
-names. Not read: a tmux command given to another to run (`if-shell`, `run-shell`, `set-hook`, `source-file`).
+commands on a line is read (`tmux ls \; kill-server`), behind a text of two lines or a redirect too, and `kill-session
+-a`, which ends every session but the one it names. Not read: a tmux command given to another to run (`if-shell`,
+`run-shell`, `set-hook`, `source-file`), and one behind a redirect that stands before tmux's first word.
 
 Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
 that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's
@@ -1138,6 +1144,13 @@ own, those of the projects in `projects` too, and a name that it cannot read; an
 which the watch finds a role, where it can be read. `agents.sh ROLE` starts a role as before,
 and a test's session takes an agent that is no role's. It reads the command as it is written, one level into a script:
 a guard on the ordinary forms (README, Limits).
+
+SUCH A START GIVEN TO A TMUX PANE IS JUDGED TOO (notes/PLAN-PANE-STARTS.md, Board #219 A): what is typed with
+`send-keys`, the command of a new window, pane or session or of `respawn-pane`, and `run-shell`'s. It is refused to
+every role but the project's operator, who may start its own project's roles that way, and under a name that cannot be
+read; another project's role is refused to it, and so is a start that it runs itself, outside a pane. A script that
+types a start whose role is a variable passes. A role's name in a sentence typed to a pane passes; a line of it that
+would run as a start is refused.
 
 Measured on macOS, Claude Code 2.1.358: a start, a ring and a finish by launchd's own job, as `--install-watch` writes
 it, with no terminal; a finish and fresh start with a view following it; the window closed, the roles running on.

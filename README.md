@@ -221,11 +221,11 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 ## Limits
 
-The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
-another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes, and
-the push hook what git actually pushes. Git's own dashed programs (`git-push`, `"$(git --exec-path)/git-reset"`) are
-read as `git <verb>`, and `git subtree`'s push, commits and branch moves as what they do. The push hook judges by
-the role in the command's own environment, so a command that sets another role (an interpreter's `env=`) is judged
+The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git, or another program that a
+rule names, hidden in a variable, another interpreter or a deeper script is not read, which is why the ref hook judges
+what git actually writes, and the push hook what git actually pushes. Git's own dashed programs (`git-push`,
+`"$(git --exec-path)/git-reset"`) are read as `git <verb>`, and `git subtree`'s push, commits and
+branch moves as what they do. The push hook judges by the role in the command's own environment, so a command that sets another role (an interpreter's `env=`) is judged
 as that role; `--no-verify` in a form the guard does not read skips it, and git's `send-pack` or `http-push` run so
 most likely do too (inferred); a push from a fresh clone, or a shell's write that removes `.git/hooks/pre-push`,
 runs no hook of ours. A retired remote is known by its URL as git gives it, not another spelling of the same
@@ -280,7 +280,10 @@ Every session runs as the same user, so the channel between projects stops a mis
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it, or name one that does in `projects`, close it.
 A model session a role starts runs without the guard unless it loads it: `claude` outside the project's trees or with
-`--setting-sources` that leaves out `project`; `pi` without Mishmeret's extension, anywhere.
+`--setting-sources` that leaves out `project`; `pi` without Mishmeret's extension, anywhere. A start under another
+role's name is read in what a command gives a tmux pane too (docs/REFERENCE.md#roles-in-the-background). Not read there:
+tmux in a variable, a text from a program's output or a file, one that tmux keeps for later or hands to another of its
+own commands, and WezTerm's `send-text`; nor can the guard tell whether the reviewer asked the operator for a start.
 A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
 hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
 them: a statement's assignments, env's and sudo's options and assignments (past `--` too), every word of export,
@@ -297,16 +300,17 @@ path in a variable the command sets too; a variable it does not set is read from
 before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
 The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has not judged [too-long]; the time is
-the wall's, so a busy machine refuses a long command sooner. A hook that cannot answer - past its entry's 15 s, a
-fault in its shim or file, no python3 - blocks the call, since setup writes `"onFailure": "block"` in the entry's
-command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/); without the key the call runs unjudged.
+the wall's, so a busy machine refuses a long command sooner. A call judged by what git says is refused, the operator's
+too, when git cannot be started or says nothing for 10 s [guard-fault]: run it again. A hook that cannot
+answer - past its entry's 15 s, a fault in its shim or file, no python3 - blocks the call, since setup writes
+`"onFailure": "block"` in the entry's command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/); without the key the call runs unjudged.
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
 heredoc's or a here-string's own text into a file is refused [heredoc-write], from the session's own words, never a
 script it runs (notes/PLAN-GUARD-TIMEOUT.md, Board #104 A). Not read: a program's own output (`python3 - <<W > F`),
 echo or printf into a file (285 of Mishmeret's 30,427 recorded commands and 1,394 of the first project's 245,730
 write 500 characters or more that way, 44 and 314 of them 1,000 or more: notes/guard-timeout/echocount.py), a heredoc
-piped into tee (`cat <<W | tee F`), one inside a shell's string (`bash -c`, `eval`) and a quoted or escaped cat
-(`\cat`, `"cat"`) - the last three none on either record.
+piped into tee (`cat <<W | tee F`) and one inside a shell's string (`bash -c`, `eval`) - the last two none on either
+record.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session
