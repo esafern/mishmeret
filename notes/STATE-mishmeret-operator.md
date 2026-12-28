@@ -10,8 +10,8 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; we run d3b1cb42. THE NEXT PUSH waits until both run d3b1cb42 or
 later, each on its reviewer's word: Girsa's operator told (#13789 there), Norm's note with the reviewer to relay. Till then
 #2981's case, d3b1cb42's LOWs and #219's forms on the Board alone. THE ONE MOVE of both is to
-the head that holds #219's piece (READY #3033), the Limits, #3028's LOW and the tmux rule's (#3034), all the builder's: tell
-Girsa's operator that head and write Norm's note anew; the next push after both have moved.
+the head that lands builder-program-names (6caec872, READY #3045, #3048), the last of four: pin it, tell Girsa's operator that
+head (its questions: #3036) and write Norm's note anew; ask for OUR move to it; the next push after all three have moved.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
@@ -51,8 +51,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER: #219's piece on its answer; rule reach 4 (2027-01-20).
-- MINE: branch operator-shim-names, aed1c258 (#2960, #2970), with the verifier (#3031); on its READY TO LAND, and low resource
-  mode off, `land.py land mishmeret-operator code`; then pinned, and one line to the builder (REFERENCE, "A missing pin").
+- MINE, nothing in hand; the shim and the lane check landed 1fdb7e92 (O32).
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 

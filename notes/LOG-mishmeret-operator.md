@@ -54,6 +54,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   refuses, any new config key, and whether project_shim.py's _reads_pass changes past d3b1cb42.
 - #3038: OUR SHIM AND THE NAMES READY TO LAND at aed1c258, 893 passed. Its LOW 1, older, in the lane check, its forms on the
   Board alone: taken before the landing as a second commit, a new head for the verifier's word.
+  READY TO LAND at 2632e1ff (#3040), LANDED 5deb99d1..1fdb7e92, 895 passed on the branch and on main after, none skipped;
+  pinned 1fdb7e924220b76c269fb3e61490df849667a512; the builder told (#3049). THE HOLE BEFORE IT, looked for in main's whole
+  history and origin's branches, merges' own lines left out: 174,053 added lines and message lines, one with such a
+  character, none carrying.
+- LANDED BY THE BUILDER, each pinned by the hand: #219's piece c51652c9, its gate in the fence 783 passed and 109 skipped,
+  mine above on it none skipped; README's Limits da6fd5a7. The two LOWs in one piece, builder-program-names, READY TO LAND at
+  6caec872 (#3048), its landing begun 12:37. FOR THE MOVE'S NOTES: #3042 (#219's), #3041 and #3045 (the names, the kill rule).
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
