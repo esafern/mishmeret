@@ -24,8 +24,8 @@ which leaves the reader of a true one, too, to ask git.
 2. The refusal ends with git status's own lines, whole: the first column says whether a change is in the index or in the
    worktree (the verifier's LOW, #2959). If the false one comes back, it shows its cause.
 3. Added on 2026-12-28 (the verifier's NIT, #2967; its turn #3057): a git status that itself fails is refused in words
-   of its own. The refusal opened with "the worktree has uncommitted changes", which nobody had seen; git's words, the true
-   cause, came on the next line. Never met on the record; seen by the verifier on a damaged index.
+   of its own. The refusal opened with "the worktree has uncommitted changes", which nobody had seen; git's words, the
+   true cause, came on the next line. Never met on the record; seen by the verifier on a damaged index.
 
 ## Not built, and why
 
