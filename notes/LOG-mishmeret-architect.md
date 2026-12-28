@@ -9,6 +9,14 @@ A64. **[2026-12-28, the session begun 09:41]**
     * The secrets are on main (06d360ce), so .night/secrets-q is deleted, as A63 said. KEPT:
       .night/architect-keep/push-key-gh-2026-12-24, until step 7.
     * Board #216 and #217, open at A63, are answered or replaced (#216 A; #217 by #218, then #221 A).
+    * **[11:43]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
+      start and this finish; no word of theirs in my pane, no correction. No question came; inbox 0; the Board has no
+      item without an answer. No message sent, and no session waits on me.
+    * A MISS of mine, a row on the Board: the start's merge piped into tail, its own status not read.
+    * NOT DONE, since not asked: the secrets' build read against my conditions 8-12 (the state's Next, 2).
+    * No background wait, run or server. Disposable: this session's text files in .night/ (their names hold a64),
+      check.py's logs in the temporary folder. Deleted from an earlier day: .night/secrets-q,
+      above. KEPT: push-key-gh-2026-12-24.
 
 A63. **[2026-12-27, the finish of the session begun 15:02]**
     * **[17:19]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
