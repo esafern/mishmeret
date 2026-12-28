@@ -1,0 +1,32 @@
+[
+ [
+  "n1 a file program's name in quotes not given back",
+  "(name in RUN_NAMES or FILE_NAMES.fullmatch(name))",
+  "name in RUN_NAMES"
+ ],
+ [
+  "n2 a reader left off the list",
+  "|e?grep|fgrep|rg|tar|",
+  "|e?grep|fgrep|tar|"
+ ],
+ [
+  "n3 an interpreter's words from its quote on",
+  "command[_after_name(command, m):m.end(3)]\n        words, codes",
+  "command[m.start(3):m.end(3)]\n        words, codes"
+ ],
+ [
+  "n4 a writer's words from its quote on",
+  "        for w in _split(command[_after_name(command, m):m.end(3)]):",
+  "        for w in _split(command[m.start(3):m.end(3)]):"
+ ],
+ [
+  "n5 a reader's words from its quote on",
+  "        a = _after_name(command, m)\n        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]\n        letters",
+  "        a = m.start(3)\n        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]\n        letters"
+ ],
+ [
+  "n6 a stop behind a text of two lines",
+  "for call in _tmux_given(command, m)",
+  "for call in _tmux_calls(command[m.start(3):m.end(3)])"
+ ]
+]

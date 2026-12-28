@@ -151,6 +151,10 @@ NAMES = ("git", "tmux", "wezterm", "claude", "pi", "pkill", "killall", "taskkill
 # `-- COMMAND` whose script it lacks. Its names are given back by the mask, so a quoted script is read too
 RUNNERS = ("check.py", "slots.py")
 RUN_NAMES = frozenset(NAMES + RUNNERS)      # read at run time: a later NAMES (the file tools' kinds) is another name's
+# the programs that the rules on files know by name: given back by the mask too, quoted or escaped
+# (notes/PLAN-PROGRAM-NAMES.md)
+FILE_NAMES = re.compile(r"ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget|g?sed|perl|ruby|g?awk|truncate|find|dd"
+                        r"|e?grep|fgrep|rg|tar|zip|ditto|python[\d.]*|node")
 # for the patterns that read the original text
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:""" + "|".join(SHELLS) + r""")["']?"""
 # what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the WRAPPERS - each
@@ -680,6 +684,14 @@ def _found(pattern, command, masked):
                          if not pattern.needs or any(flat.find(w, a, b) >= 0 for w in pattern.needs)
                          for m in pattern.finditer(flat, a, b)),
                         key=lambda m: m.start()))
+
+
+NAME_REST = re.compile(r"[^\s;&|()<>]*")
+
+
+def _after_name(command, m):
+    """Where the words after `m`'s program (its group 3) start: past what is left of a name in quotes (`"rm" x`)."""
+    return NAME_REST.match(command, m.start(3)).end()
 
 
 @functools.lru_cache(maxsize=512)       # every command of a line looks for the cds before it (#2148)
@@ -1336,7 +1348,8 @@ def _give_back(text, masked):
         if len(said) != 1:
             continue
         v = said[0]
-        if not (os.path.basename(v) in RUN_NAMES and re.fullmatch(r"[\w.~/-]+", v)
+        name = os.path.basename(v)
+        if not ((name in RUN_NAMES or FILE_NAMES.fullmatch(name)) and re.fullmatch(r"[\w.~/-]+", v)
                 or re.match(r"[A-Za-z_]\w*\+?=|-", v)):
             continue
         given = re.sub(r"[\"'\\]", " ", text[w.start():w.end()])
@@ -2844,7 +2857,7 @@ def interpreter_texts(command, masked):
     finder; the guard keys landed without one). A script file it runs is not read."""
     out = []
     for m in _found(INTERPRETER, command, masked):
-        prog, span = m.group(2), command[m.start(3):m.end(3)]
+        prog, span = m.group(2), command[_after_name(command, m):m.end(3)]
         words, codes, script, k = _split(span), [], False, 0
         python = prog.startswith("python")
         while k < len(words):
@@ -3053,7 +3066,7 @@ def write_targets(command, cwd, starts=False):
         prog = m.group(2)
         here = _dir_before(command, masked, m.start(), cwd)
         words = []
-        for w in _split(command[m.start(3):m.end(3)]):
+        for w in _split(command[_after_name(command, m):m.end(3)]):
             words += _loop_words(w, command, masked, m.start()) if "$" in w else [w]
         words = [_expand(w, command[:m.start(3)]) for w in words]
         editor = prog.lstrip("g") if prog.lstrip("g") in ARG_LETTERS or prog.lstrip("g") == "awk" else None
@@ -3441,7 +3454,8 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     reals = _reals(targets)
     for m in _found(READS_UNDER, command, masked):
         prog = m.group(2)
-        words = [_expand(w, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))]
+        a = _after_name(command, m)
+        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]
         letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
         longs = {w.split("=")[0] for w in words if w.startswith("--")}
         deep = (prog in ("rg", "tar", "ditto")
@@ -3803,6 +3817,10 @@ def _as_run(body, m, command):
 TMUX_WORD = "(?:(?s:" + QUOTED.pattern + r")|\$\([^()]*\)|`[^`]*`|[^\s\"'\\;&|()<>`])+"
 
 
+# to the shell's own end of the command: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops
+GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + TMUX_WORD + ")*")
+
+
 def _tmux_calls(text):
     """The words of each of tmux's own commands in `text`, its lines joined: a word that ends in `;` (escaped or quoted
     for the shell) ends one, unless a backslash reaches tmux before it."""
@@ -3815,6 +3833,13 @@ def _tmux_calls(text):
         if ends:
             calls.append([])
     return [c for c in calls if c]
+
+
+def _tmux_given(command, m):
+    """TMUX_KILL's match `m`: the words of each of tmux's own commands there, a `$'...'` as the shell gives it."""
+    given = GIVEN.match(command, m.start(3)).group()
+    spots = _ansi_spots(given)
+    return _tmux_calls(ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given))
 
 
 @_twice
@@ -3831,7 +3856,7 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
                     "close")
     for m in _found(TMUX_KILL, command, masked):
         prefix, opts = command[m.start(1):m.end(1)], command[m.start(2):m.end(2)]
-        kills = [(verb, " ".join(call[1:])) for call in _tmux_calls(command[m.start(3):m.end(3)])
+        kills = [(verb, " ".join(call[1:])) for call in _tmux_given(command, m)
                  for verb in [call[0].startswith("kill") and _kill_verb(call[0])] if verb]
         if not kills:
             continue
@@ -3958,8 +3983,6 @@ PANE_TYPES = re.compile(r"send(?:-k\w*)?")
 PANE_STARTS = re.compile(r"new|new[wp]|new-[psw][\w-]*|sp[\w-]*|respawn[\w-]*|popup|display-po\w*|run|run-\w*")
 KEY = re.compile(r"(?:\^|(?:[CMS]-)+)\S|(?:KP)?Enter|Escape|BSpace|B?Tab|Up|Down|Left|Right|Home|End|[DI]C|[NP]Page"
                  r"|F\d+", re.I)
-# to the shell's own end of the command: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops
-GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + TMUX_WORD + ")*")
 
 
 def _pane_lines(command, flat):
@@ -3967,10 +3990,7 @@ def _pane_lines(command, flat):
     as Enter as a line's end; and each word that a new pane is given, with the line from the word claude or pi on."""
     typed, lines = {}, []
     for m in _found(TMUX_KILL, command, flat):
-        given = GIVEN.match(command, m.start(3)).group()
-        spots = _ansi_spots(given)
-        given = ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given)
-        for verb, *words in _tmux_calls(given):
+        for verb, *words in _tmux_given(command, m):
             words = [_expand(w, command[:m.start()]) for w in words]
             if PANE_STARTS.fullmatch(verb):
                 lines += words
@@ -4000,7 +4020,7 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
     masked, acts = mask(command), []            # (what it runs, its target or None for all, a resume, claude's own)
     starts = ("claude --agent", "claude --name", "pi --role", "background.py start")
     for m in _found(CLAUDE, command, masked):
-        a = re.compile(r"\S*").match(command, m.start(3)).end()     # past the quote `"claude"` ends with
+        a = _after_name(command, m)
         words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]
         if re.search(r"(?<![\w-])xargs(?![\w-])", command[m.start(1):m.end(1)]):
             words.append("$")                   # xargs gives it its last words, which nothing here can read

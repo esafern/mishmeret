@@ -386,6 +386,10 @@
   }
  },
  "notes/test-audit/mutations.json": {
+  "l2 item 1: a name split by quotes not given back": {
+   "old": "if not ((name in RUN_NAMES or FILE_NAMES.fullmatch(name)) and",
+   "new": "if not (False and"
+  },
   "m3 #517 MEDIUM 1: a bash -c inherits no variable": {
    "old": "            why = refusal(role, arg, here, main_tree, read, depth, project_tree, guarded, land_sets)",
    "new": "            why = refusal(role, arg, here, main_tree, read, depth, project_tree, guarded)"
@@ -654,6 +658,10 @@
   }
  },
  "notes/role-sessions/mutations.json": {
+  "s2 a quoted claude read from its quote on": {
+   "old": "        a = _after_name(command, m)\n        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]\n        if re.search(",
+   "new": "        a = m.start(3)\n        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]\n        if re.search("
+  },
   "s27 a script not read": {
    "old": "            why = body and session_refusal(body, here, role, read, depth + 1)",
    "new": "            why = None"
@@ -746,6 +754,10 @@
   }
  },
  "notes/secrets/mutations.json": {
+  "s25b a loop's patterns are no folders": {
+   "old": "        a = _after_name(command, m)\n        words = [_expand(w, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))]\n        letters",
+   "new": "        a = _after_name(command, m)\n        words = [_expand(x, command[:a]) for w in _no_redirects(command, masked, a, m.end(3))\n                 for x in (_loop_words(w, command, masked, m.start()) if \"$\" in w else [w])]\n        letters"
+  },
   "s11b a call that reaches no file still goes": {
    "old": "    if tool not in PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}:",
    "new": "    if True:"
@@ -755,6 +767,16 @@
   "l18 tmux's line goes on in the next": {
    "old": "re.finditer(TMUX_WORD, text.replace(\"\\\\\\n\", \"  \")):",
    "new": "re.finditer(TMUX_WORD, text):"
+  }
+ },
+ "notes/pane-starts/mutations.json": {
+  "p15 a text cut at a newline within its quotes": {
+   "old": "    given = GIVEN.match(command, m.start(3)).group()\n",
+   "new": "    given = command[m.start(3):m.end(3)]\n"
+  },
+  "p20 an ANSI-C text not decoded": {
+   "old": "    return _tmux_calls(ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given))",
+   "new": "    return _tmux_calls(given)"
   }
  },
  "notes/tmux-servers/mutations.json": {
