@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
+
+- START: inbox 1, #3072; no code landing unpinned, the last 467fa849; main 96 past origin/main (not fetched); hand.py --ask
+  rc 0; low resource mode off; main free; no item of the Board open. Norm's main at 1a3fa371 still, its accept list empty.
+- #3072, Girsa's verifier: the guard refuses `land.py land --help` [land-role], the form that the landing skill names. To
+  the builder as #3073, for its next touch of the guard, with a second wrong refusal, mine of today: a search for the word
+  --help after a bare `--`, refused as a read of a closed file [sensitive]; its cause inferred, not isolated.
+- The clipboard read empty: Norm's note put on it again, compared with its file.
+
 ## O33. The thirty-third session, 2026-12-28 from 18:12 (the hooks' "Now:")
 
 - START: inbox 1, #3070; no code landing unpinned, the last 467fa849; main 93 past origin/main (not fetched); hand.py --ask
