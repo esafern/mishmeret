@@ -257,13 +257,21 @@ on stdin (`bash < push.sh`), one whose name
 does not end in `.sh`, one named by a variable the command does not set, one run by another interpreter or more than one
 level deep, one behind a shell's long option or an option's argument (`bash --noprofile push.sh`); a sourced
 script's function called by a quoted name or only from an eval's or a trap's string (`source lib.sh; "f"`); and a cd
-after a keyword before a script, a shell string, land.py or a write target, which is judged where the shell was - only
-git reads both places (`if true; then cd <main>; fi; bash reset.sh`; notes/PLAN-SCRIPT-AND-CD.md, Board #103).
+after a keyword before a script, land.py or a write target, which is judged where the shell was - only git and a shell's
+string read both places (`if true; then cd <main>; fi; bash reset.sh`; notes/PLAN-SCRIPT-AND-CD.md, Board #103).
 A cd in a shell of its own (`(cd /tmp)`, `$(cd /tmp)`, `cd /tmp | cat`, `cd /tmp &`) is read both ways, as moving the
 shell and as not, and refused when either is (notes/PLAN-SHELL-FORMS.md). Any other cd is read as if it ran and
 worked, so what follows is judged in its folder though the shell never moved: one that fails (`cd <main>; cd
 /tmp/none; git reset --hard`), one never reached (`false && cd /tmp`), and one not first in a body that a pipe or an
 `&` runs apart, or that does not run (`{ ls; cd /tmp; } | cat`, a function never called, `if false`).
+A git command or a cd in a loop is judged in each folder that the loop's list names (`for t in a b; do git -C $t reset
+--hard; done`; notes/PLAN-TREES-AND-NAMES.md). Not read, and so let through, is a folder given by a positional parameter
+(`set -- <main>; git -C $1 ...`, `for t; do`, a function's own `$1`, `bash -c '... $1' _ $t`); by a program's output or
+a `read` (`$(cat f)`, `| while read t`, `select`, `printf -v`); by a variable added to or changed (`t+=/x`,
+`D=$D/$t`, `${t%/}`, `${t##*/}`, `${t/a/b}`, `${!t}`); by an array, a range (`{a..c}`) or a `$'...'`; by `export
+GIT_DIR=$t/.git` or `env -C ${t:-x}` in a loop; by the `{}` of xargs or find; or in zsh's own loops (`for t (a b)`,
+`foreach`). Nor is git itself as a word of the list (`for g in git; do $g ...`). The ref hook still judges the refs that
+such a command moves; the files it changes, only a fence keeps.
 The hand (docs/REFERENCE.md#the-hand) checks what comes through its doors and closes nothing else: a role not started in
 a fence can still write the record and move main beside it. The fence (docs/REFERENCE.md#the-fence) is a Mac's; it
 closes writing, not reading, and scratch stays open to every role. A Claude Code role's `.claude.json`, in its home,

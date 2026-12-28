@@ -184,7 +184,8 @@ It writes the six-field config (checked by its own tree's config.py first), the 
 text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds (its
 `"timeout"` the guard's deadline and 3 s, 15, and `"onFailure": "block"` in the command's entry - so a hook that
 cannot answer blocks the call, where without it Claude Code runs it (notes/PLAN-M2-2-FAIL-CLOSED.md); a project's own
-role_guard entry with a shorter timeout, or without that key in its command's entry, is said, kept), the
+role_guard entry with a shorter timeout, or without that key in its command's entry, or for some tools alone, is said,
+kept, and so is `"disableAllHooks": true` in that file, which turns the guard off), the
 shipped skills' line in `.gitignore` (Skills shipped to every project, below), and an agent file for each Claude Code
 role, naming the start line it prints (the link step first); without `--write` it says what it would. The key's
 cost: a fault in `.claude/mishmeret_shim.py` or `.claude/hooks/role_guard.py` - conflict markers a stopped rebase
@@ -221,7 +222,8 @@ or `["*"]`, every role of the config) is its owners' alone; a subagent, or a ses
 that only reads, asks, talks or keeps the session's own tasks (`role_guard.PASSES`) runs. Any other is refused until it
 is placed - an MCP tool too, since an account's connectors reach every session - as pi's extension refuses a tool it
 does not know. `role_guard.py --tools` names each tool a role's agent file grants that the guard would refuse, and
-exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
+exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`). A call that the guard cannot read, its input
+empty, cut short or nested too deep, is refused.
 
 A COMMAND BEHIND `uv run` is judged as it is bare, in the folder uv goes to (notes/PLAN-UV-SUPPORT.md): `uv run git
 push` is git's push, `uv run pytest | tail` a piped check, `uv run tools/x.py` that script. uv's options are read by
@@ -345,8 +347,16 @@ its neighbors name the new. With no such commit every command and file tool is r
 message still goes. A neighbor's `~/.claude.json` is not taken over (Board #216).
 
 NOT READ: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() / ...`), a
-relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. It stops a
-mistaken read, not a determined one: every session runs as one user (Limits, in the README).
+relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. A name that the
+shell puts together is read where it is by a backslash, a brace list or a glob (`k\ey`, `{a,key}`, `k*`), and not by
+`$'...'`, a sequence (`{a..c}`), a brace list with a glob in it, a glob beside a backslash, a changed variable
+(`${HOME%/}`) or a substitution. Nor is a listed folder given whole to a program not named above (`7z a`, `diff -r`), a
+name that one program lists and another reads (`ls | while read f; do cat $f; done`), or the folder above it moved. It
+stops a mistaken read, not a determined one: every session runs as one user (Limits, in the README).
+
+A TOOL THAT CARRIES A FILE IS ASKED TOO: Artifact, and each tool that `guard.tools` grants, is refused as [sensitive]
+when a string of its input is a listed path. Not seen: a folder that holds one, an address (`file:`), a path inside a
+longer text, a glob or a variable, and what a file sent holds.
 
 ## A check's own status, and each refusal counted
 
@@ -911,7 +921,9 @@ The page shows each corner's open messages. These commands need only the Board's
 again only when its size or mtime changed (role_usage's rule for transcripts);
 a record whose last row is half written is parsed but
 not kept. The server builds the page's answer once for every open tab, again when a row is written, the running
-sessions are read again, or 5 s pass (notes/PLAN-BOARD-READ.md).
+sessions are read again, or 5 s pass (notes/PLAN-BOARD-READ.md). Each of its answers tells the browser to show the page
+in no other site's frame, where one click could be taken for the reviewer's answer (run in Chromium; Firefox and WebKit
+were not).
 
 A wait names the message it is on: `board.py status --role ME --state waiting-agent --waiting-for X --waiting-on N`,
 N a message on this Board to X, from any role - refused for one to another role, or from X: a message's done is its
@@ -1053,7 +1065,9 @@ refuses a tmux kill whose folder is neither there nor made earlier in the same c
 live server's own folder, and `-S` with any socket in that folder. `tmux -L <name> kill-...` alone is refused too: a
 project's own server is such a name in the live folder, and the guard cannot tell whose. So, for a test's tmux server: make its folder and set
 its variable in the same command as the kill, or name its socket with `tmux -S`. A removal written in a function is
-read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`.
+read where it stands, before the kill: put a cleanup in a quoted trap, `trap 'rm -rf "$D"' EXIT`. Each of tmux's own
+commands on a line is read (`tmux ls \; kill-server`), and `kill-session -a`, which ends every session but the one it
+names. Not read: a tmux command given to another to run (`if-shell`, `run-shell`, `set-hook`, `source-file`).
 
 Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
 that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's
