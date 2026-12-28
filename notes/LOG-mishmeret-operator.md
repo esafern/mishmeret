@@ -46,6 +46,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   check with names as they are. Two tests red first, five rows RED, three of them older ones re-pointed, 61 passed; with the
   verifier (#3031). LOW RESOURCE MODE ON at 10:52: its landing waits for both. A miss of mine, the guard's catch: a script
   written by a heredoc [heredoc-write].
+- #3034: #219'S PIECE READY TO LAND at 31106175, the builder lands it. One LOW more, older, in the tmux rule, on every pin; its
+  case on the Board alone. THE ORDER, to the builder: #219, the Limits, #3028's LOW, this one, then the small list. THE ONE
+  MOVE of Girsa and Norm is asked for at the head that holds the first four, and the next push after it.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
