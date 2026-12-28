@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V586.** 2026-12-29 - the session's finish. V585's piece seen on main by patch-id: 2963f7ef, cd1167a2, 305f673a; its LOW and three NITs taken as offered in aa0a83ed and b5c40dfe, documents
+  alone, read against my words, no suite run again on them. By `board.py facts` our architect's tree is on d3b1cb42 still, the operator's to see before the next push (#3077). Deleted, my role's
+  old scratch folders (Board #223 B): 216583586208, 299115958161, 146481333458, about 2.8 GB; first, the 44 scripts with no kept copy went to verifier-keep/old216/ and old146/, each compared.
+  Of this session's scratchpad, 100664297812, the two clones are deleted and the rest is disposable. Nothing of mine runs.
 - **V585.** 2026-12-28 - #3075, the builder: README's Limits and the reference for the newest guard pieces, 95584cad: READY TO LAND (#3076; the copy #3077), 919 passed. One LOW, a list of what
   is not read that is shorter than the plan's own; three NITs of words. A LIST OF WHAT IS NOT READ IS COUNTED AGAINST THE FORMS THAT PASS, kind by kind (lim2/kinds.py): each kind it named was
   true, and a third of the forms had none. To the operator: our architect's tree is on d3b1cb42 still. A miss of mine, R56, its row on the Board. V582, V583 and V584 seen on main: e5e0d5b2,
