@@ -10,8 +10,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - "BACK", the reviewer in my pane, 09:02: THE MOVE BEGINS, by O31's steps, branch operator-pin-tmux-d3b, 1f4cd795. The
   builder (#3007) and the verifier (#3008) asked to stop between two turns; the watch goes off only when both have
   answered, since it is what rings them. The builder's suite for #219's piece was running then, since 08:58.
-- IF THIS SESSION ENDS IN THE MIDDLE: `git log -1 --format=%h -- .claude/mishmeret.json` on main says whether the move has
-  landed; if it has, go on at O31's step 4, else at step 2.
+- Both stopped (#3009, #3011), then the watch off. The builder's log and state are on builder-notes, f46334cc, not on main;
+  its next session lands them. #219's piece, builder-219 at 8c1e176d, waits for the verifier's check after the move (#3010).
+- OUR MOVE LANDED, ae03d911: 873 names, 891 passed on the branch, on main before and on main after; pinned
+  ae03d91122209a5e51c644ba61017d9f346b0bde. Read after it: the hand gave way to d3b1cb42 by itself at 09:22, installed the
+  git hooks again (line 9 as step 5 has it) and served the Board; hand.py --ask rc 0, role_guard.py --tools rc 0, the page
+  200, main free, no slot held, the verifier exited, the builder and the architect idle.
+- LEFT OF STEP 5, after the reviewer's lines: the roles told (roles-newpin.txt, in .../s/252052493305/scratchpad); the click
+  on a real file; one SendMessage to another project's role seen to arrive; `tmux -L mishmeret ls` offered for the shared
+  CLAUDE.md; the branches operator-pin-*, operator-tmux-socket deleted. THEN, before the push, O31's list.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 

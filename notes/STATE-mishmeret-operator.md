@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O31 finished, 12-28)
+## Now (O32, 12-28)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -11,13 +11,12 @@ PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, Norm with b4b663fa's shim;
 the builder for README's Limits; norm-builder's restart asked after (the log); the push asked, then the push skill's steps;
 girsa-operator told, and a note for Norm: both mains wait for it.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
-OUR PIN MOVE, with the tmux line, is NEXT: it begins when the reviewer types "back" in my pane, by the steps at the end of
-O31 (the log), "THE MOVE, STEP BY STEP". Which branch: #221, OPEN. A: operator-pin-tmux-d3b, READY TO LAND #3005. B:
-operator-pin-tmux-secrets (#218 A), READY TO LAND #2954. #219, open, is the builder's.
+OUR PIN MOVE, with the tmux line, LANDED ae03d911, pinned (O32). THE WATCH IS OFF until the reviewer puts it back, on the
+new tmux server. NEXT: step 5 of "THE MOVE, STEP BY STEP" (O31, the log); O32 says what of it is done. The roles' word on
+what is newly refused is written, not sent: roles-newpin.txt, O32's scratchpad.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-The tmux key (#201 A, #211 A) never lands before "back": on main it stops every start of a role.
 THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
@@ -72,7 +71,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/931630653420 (O31); O30's deleted. Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable: scratchpads .../s/931630653420 (O31), .../s/252052493305 (O32, once roles-newpin.txt is sent). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
