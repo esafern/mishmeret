@@ -1,0 +1,54 @@
+# A role's start given to a pane: the check (#3010)
+
+mishmeret-verifier, 2026-12-28. Plan and build in one, builder-219 at 8c1e176d7f5f5a1107fddf9e049fdf6f0d9192b2, put on main 2e472d76:
+notes/PLAN-PANE-STARTS.md, READY; the build, **NOT YET**: one round, one MEDIUM, four LOWs, two NITs.
+
+What passes, form by form, is on the Board alone until every project's pin has moved.
+
+## The case
+
+Counted again on the three projects' records: 42 commands give a pane another role's start, 38 of them distinct, all the first project's
+operator's. My own search by words finds none that the build misses. The case is its reach, another role's authority, as Board #219 A has it.
+
+## The table (R65)
+
+Its rows are from tmux 3.8's manual and its `list-commands`. They were written after the diff was read, not before, as the rule asks. Each was RUN on a
+tmux server of its own, with stubs for the programs that start a role, then read by main's guard and by the build's.
+
+- 142 forms: 125 start the role, 17 do not.
+- Of the 125, main lets 121 through, the build 44. Of the 17, the build refuses none.
+- The operator is let by for its own project's roles and refused another project's; a role's own name passes.
+
+## Findings
+
+Each with its forms on the Board, in the verdict.
+
+1. MEDIUM: a text that a common form of typing can hold is cut short by the reader, and the start in it passes. Nine rows.
+2. LOW: a verb of the tmux on this machine that opens a pane is not in the list.
+3. LOW: two spellings of a line's end are not read as one.
+4. LOW: a script named in the line is not read, where the same script run straight is.
+5. LOW: a verb of tmux's that runs a command with no pane is not read, nor named as a limit.
+6. NIT: role_guard.py:3896, a space lost. NIT: notes/PLAN-HOOK-COST.md, its last newline lost.
+
+A trial mend of 1 to 5, 12 lines in and 5 out on a copy, closes 24 of the 44 with none of the 17 refused and no answer changed on 3,686 recorded
+commands. One stored row (notes/role-sessions/mutations.json, s27) then needs an override. The 20 that stay are for the plan's limits.
+
+## Run
+
+- THE SUITE on the tree that would land: 892 collected, 892 passed, none skipped. Main's test names: none gone, one new.
+- THE ROWS: p1 to p14 and the hook's cost's eleven, each RED at its own rule. The 752 stored rows of role_guard.py keep their lines.
+- RULE 45, the whole hook, main's guard and the build's, each command as the role that ran it: the third project's 1,874, the first project's 1,933
+  with tmux or wezterm, half of ours, 29,379. 0 newly refused, 0 newly let through, 0 faults, the same word for word.
+- THE CHANGED RULE ALONE, session_refusal by both, on all 293,634 of the first project's commands, each as the role that ran
+  it: 0 newly refused, 0 newly let through, 0 faults, the same word for word; 316 of them, in scripts too,
+  give the new reader something to judge.
+- THE SESSIONS' SCRIPTS: agents.sh and its options, agents-morning.sh by day and by night, term.sh, agents-lib.sh, as the builder and as the operator on our
+  own config: they pass, as on main.
+
+Not run by this verdict: the other half of ours by the whole hook, held by low resource mode and then by the slots; #3018 called it running when it
+only waited (#3021 corrects it). The round's head gets the whole. A popup, which needs a terminal attached; WezTerm; another machine's tmux.
+
+Owed, once every pin has moved: docs/REFERENCE.md:982, a sentence that this piece makes out of date.
+
+Net code lines: 48 added and 5 taken out in role_guard.py. R5: tmux's reader and the variables' are used again; the reader of `$'...'` exists and was
+not. Every part of the plan's file list is in the diff. Probes: `.night/verifier-keep/ps3/`.

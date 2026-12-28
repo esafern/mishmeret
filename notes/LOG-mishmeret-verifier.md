@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V574.** 2026-12-28 - #3017, the builder: README's Limits and the reference for the audit's guard pieces, b06f343e: READY TO LAND (#3019; the copy #3020). One LOW,
+  a limit older than the piece told as a loop's alone; two NITs. A TEXT THAT SAYS WHAT IS READ IS ASKED OF EVERY PROJECT'S PIN TOO, not of main alone: what it
+  calls read may still be open there. limits-docs-2026-12-28.md; verifier-keep/ps3/ (limits.py, test_lim.py, gitdir.py).
+- **V573.** 2026-12-28 - #3010, the builder: a role's start given to a pane (Board #219 A), plan and build in one, 8c1e176d: the plan READY, the build NOT YET (#3018; the
+  copy #3020). One MEDIUM, four LOWs, two NITs, the forms on the Board alone. The suite 892 passed, 25 rows RED, rule 45 with 0 changed. EACH FORM IS RUN FOR REAL on a
+  tmux server of its own with stubs, eight at once, 142 in 26 s, then asked of main's guard, the build's and a trial mend's (ps3/table.py): what the program
+  does decides the row, not my reading. A COUNT OF A SHAPE BY A PATTERN OVER THE TEXT was wrong here, some 100 for none: it is counted by the guard's own reader (cut.py). Two
+  misses of mine, their rows on the Board: R65, the diff read before the table; R56. #3021 CORRECTS #3018: a run said to be going was only waiting for a slot; `slots.py who`
+  and the run's own files are read before a run is called running. pane-starts-2026-12-28.md; verifier-keep/ps3/ (mend.diff).
+  Our move seen on main: ae03d911, its config as passed at 1f4cd795. Board #223 B: 268915436335 is deleted, and my own later ones may be without asking.
 - **V572.** 2026-12-28 - the start; the inbox empty. Board #222 A: the old scratchpad 365713626780 is deleted, the one folder it names. Read first: the 16
   kept scripts are there, no worktree and no open file was in it; its one commit our repository lacks, 9d4ad2a1 in rb/, was a rebase's rehearsal, by patch-id
   the landed 402be384. 268915436335 was not asked in #222: asked as Board #223, its one script with no

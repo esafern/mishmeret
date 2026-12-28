@@ -7,8 +7,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- To be seen on main: our whole move, 1f4cd795 (V570), the operator's to land (Board #221 A): at the kill nothing of this role's runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's
-  LOWs (V555); V560's owed parts: the lines in each project's own shim, docs/REFERENCE.md.
+- WITH THE BUILDER: #3010, a start given to a pane, NOT YET (#3018, V573): on its round's head the suite, ps3/table.py, rule 45 whole. builder-limits READY (#3019, V574): the
+  owed parts of V546, V552, V555. Owed still: V560's, the lines in each project's own shim, docs/REFERENCE.md.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -54,7 +54,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/. old365/ (365713626780's scripts, V571). old268/. 268915436335: deleted on an A or B to Board #223 (B: each later one too).
+- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/, ps3/ (V573). old365/, old268/. My own old scratch folders: looked at, then deleted, no asking (Board #223 B).
 
 ## How to resume
 
