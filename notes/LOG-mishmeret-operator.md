@@ -213,6 +213,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   one line on abf1438b; the new pin's tools rc 0, both fences the same text, four test files passed; with the verifier
   (#3003). The question for abf1438b stands until its verdict, then it is asked anew for this one. If it is taken, d3b1cb42
   is the head to offer Girsa and Norm as well, before the push.
+- #3005: READY TO LAND at 1f4cd795, 891 passed. #220 withdrawn, #221 asked in its place (A: d3b1cb42; B: #218's). A plain
+  `ls` by the guard, nine runs in turn, medians: 233 ms by f645bd89, 234 by 1a3fa371, 71 by d3b1cb42. TO TELL OUR ROLES
+  after the move, beside #2954's and #2991's lists: a loop that writes in the pins is refused; the loop over every pin
+  that only reads passes again.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

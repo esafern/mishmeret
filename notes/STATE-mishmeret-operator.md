@@ -12,8 +12,8 @@ the builder for README's Limits; norm-builder's restart asked after (the log); t
 girsa-operator told, and a note for Norm: both mains wait for it.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 OUR PIN MOVE, with the tmux line, #218 ANSWERED A: operator-pin-tmux-secrets, READY TO LAND #2954; it lands when the
-reviewer says "back". BETTER, on their yes: operator-pin-tmux-8be (READY, #2991), or the newest, operator-pin-tmux-d3b
-(with the verifier, #3003; the log). After it: the ref hook's line 9 read, the roles told what newly refuses (the log), one
+reviewer says "back", on a B to #221. On an A: operator-pin-tmux-d3b, the newest, READY TO LAND #3005 (the log).
+After it: the ref hook's line 9 read, the roles told what newly refuses (the log), one
 click on a file.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
