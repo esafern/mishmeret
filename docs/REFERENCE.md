@@ -28,16 +28,16 @@ command such as land.py or board.py, in a second clone or a `git clone` copy of 
 **A missing pin**, for every session that is not a visitor's - a role, a session with no role, a subagent - leaves
 reads: the guard's hook passes Read, Grep and Glob inside the clone's own tree, and ToolSearch, and refuses every other
 tool, saying why the guard was kept (the `.pins/` folder, or the role signal by name and value) and the two commands
-that make the pin - the config's operator's to run. Nothing passes while a `guard.sensitive_paths` entry, or anything in
-a folder that it lists, lies inside the clone, links followed. A Read or a Grep of a file that has a second name (a hard
-link) is refused: the other name may be a closed file's, one that no list there holds. Not read in that state: a Grep of
-a folder holding such a file (the guard's own Grep check compares paths too); no refusal row is written and a role
-cannot send on the Board. No hook makes a pin.
+that make the pin - the config's operator's to run. Of the reads, ToolSearch alone passes while a
+`guard.sensitive_paths` entry, or anything in a folder that it lists, lies inside the clone, links followed. A Read or a
+Grep of a file that has a second name (a hard link) is refused: the other name may be a closed file's, one that no list
+there holds. Not read in that state: a Grep of a folder holding such a file (the guard's own Grep check compares paths
+too); no refusal row is written and a role cannot send on the Board. No hook makes a pin.
 A project's clone keeps the same rule, by its own shim (`mishmeret/project_shim.py`, notes/PLAN-MISSING-PIN.md),
 with no visitor mode: with the checkout or the pin missing, the reads above pass and every other tool is refused. A
 Glob may list names outside the clone, through a link in it or a `**/../`. The shim is the project's own copy, which a
-pin's move does not change: `setup_project.py` says where it differs from the shipped one, and the operator copies the
-lines. A project whose shim is older than the rule, or its own, adds it by the two steps in the block's comment.
+pin's move does not change: the operator copies the lines from the shipped one. `setup_project.py`, run again, says
+whether a copy in `.claude/` differs, not where. A project whose shim is older than the rule, or its own, adds it by the two steps in the block's comment.
 
 ## The config
 
