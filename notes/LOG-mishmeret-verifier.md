@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V581.** 2026-12-28 - #3054, the operator: our own pin d3b1cb42 -> 3a127965 and the third project named in `projects` (Board #225 A), dbc6f6c4: READY TO LAND (#3059), 918 passed. A NAME ADDED
+  TO `projects` IS READ IN SEVEN PLACES (the Board's send, secrets, the fence's ports, the id check, SendMessage, a role's start, slots): each run by both pins. A PROBE
+  ON A STAND-IN HOME HAS NO WATCH: a refusal that rests on a watch's ring is asked on the real one. own-pin-3a127965-2026-12-28.md; verifier-keep/pin24/.
+- **V580.** 2026-12-28 - #3051, REFERENCE's "A missing pin", the builder's, at b7c7eeb7: NOT YET (#3052), two sentences that say more than the programs do, words offered;
+  #3053, e9588470, the words taken: READY TO LAND (#3055), 918 passed. Each sentence was asked of the hook with the pin missing, by both shims. A SENTENCE ABOUT WHAT A TOOL SAYS IS CHECKED
+  AGAINST ITS OUTPUT: setup_project.py says that a shim differs, not where. missing-pin-text-2026-12-28.md; verifier-keep/pn/. V579's piece on main at 3a127965.
 - **V579.** 2026-12-28 - #3045, the round on V578 at 6caec872: all four findings taken by the mend that was run, the guard's syntax tree the trial mend's: READY
   TO LAND (#3047), 915 passed, 37 of 37 rows RED. #3043 had said that all three mends ran the 324 forms, where two had: corrected in #3047, the forms run on the
   head. A WORD ON WHAT A TRIAL MEND RAN IS READ FROM EACH RUN'S OWN COMMAND. On main, by patch-id: #3031's piece (a0accc8c, 1fdb7e92), #3017's (da6fd5a7).

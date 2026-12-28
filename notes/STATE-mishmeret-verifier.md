@@ -7,8 +7,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- READY, to be seen on main: builder-program-names at 6caec872 (V579).
-- Owed, the builder's: docs/REFERENCE.md, "A missing pin", now; and :982, `send-keys`, once every pin has moved.
+- READY, to be seen on main: builder-missing-pin-text at e9588470 (V580); operator-pin-3a1 at dbc6f6c4 (V581).
+- Owed, the builder's: docs/REFERENCE.md's sentence on `send-keys`, once every pin has moved.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
