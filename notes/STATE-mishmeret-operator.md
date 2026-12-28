@@ -28,7 +28,7 @@ at 6 an approved push, twice; then my word before each; at 7 the token's last da
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
 Waits the reviewer: the USB key; an API key to change (#2040, told); Remote Login off (#140 A); the calendar's feed;
-`tmux -L mishmeret ls` for the shared CLAUDE.md's frozen-window line (asked three times).
+the shared CLAUDE.md's frozen-window line: yes to it, the file locked (#141 A), the command given (O35).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 

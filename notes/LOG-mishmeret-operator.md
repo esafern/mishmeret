@@ -19,6 +19,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   held my push line) and in .night/operator-keep/norm-push-d6c1ec05-2026-12-29.txt.
 - LANDED, builder-limits-2, main b5c40dfe: README.md and docs/REFERENCE.md alone, no code, so no pin made; the projects are
   not told. It goes out with the next push. My notes commit, refused at 00:02 while that landing held main, is this one.
+- THE FROZEN-WINDOW LINE of ~/work/CLAUDE.md: the reviewer's yes in my pane (00:21). From a terminal outside our server plain
+  `tmux ls` lists girsa and norm, not ours. NOT WRITTEN: the file is `uchg`, the reviewer's own lock (#141 A), which the yes
+  did not name; not cleared. The command, tried on a copy, given to them in my pane.
 
 ## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
 
