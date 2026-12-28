@@ -407,9 +407,8 @@ def test_the_hook_takes_the_role_by_mishmeret_role_and_two_names_that_differ_as_
     env, B = live, live["B"]
     with open(os.path.join(B, ".git", "hooks", "reference-transaction"), encoding="utf-8") as fh:
         assert 'MISHMERET_ROLE="${MISHMERET_ROLE-}" CLAUDE_CODE_AGENT="${CLAUDE_CODE_AGENT-}"' in fh.read()
-    root = _git(B, "rev-list", "--max-parents=0", "main")
     back = _git(B, "rev-parse", "known-good")
-    to = root if back != root else _git(B, "rev-parse", "main")
+    to = _git(B, "commit-tree", "main^{tree}", "-p", "main", "-m", "elsewhere")    # a commit of its own
     tag = f"git tag -f known-good {to}"
     rc, before, after, out = _run(env, None, "W", tag, {"MISHMERET_ROLE": "ex-builder"})
     assert rc and before == after and "refused by the ref hook" in out, out

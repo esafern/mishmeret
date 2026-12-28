@@ -65,6 +65,12 @@ def taken(four, n):
     until(lambda: len([ln for ln in held(four) if "(pid ?)" not in ln]) == n)
 
 
+def until_told(tmp_path):
+    """A command that ends when the test says so, however slow the machine is; and what says it."""
+    go = tmp_path / "go"
+    return ("sh", "-c", 'until [ -e "$0" ]; do sleep 0.1; done', go), go.touch
+
+
 def test_the_commands_exit_is_runs_own(four):
     assert four.do("run", "--", "sh", "-c", "echo out; exit 3")[:2] == (3, "out\n")
     assert four.do("run", "--", "sh", "-c", "kill -TERM $$")[0] == 143
@@ -86,11 +92,15 @@ def test_with_no_place_it_exits_75_and_names_each_holder(four, tmp_path):
     assert four.do("run", "--", "true")[0] == 0, "one is left"
 
 
-def test_a_wait_ends_when_a_place_is_free(four):
-    four("run", "--take", 4, "--", "sleep", 2)
+def test_a_wait_ends_when_a_place_is_free(four, tmp_path):
+    work, end = until_told(tmp_path)
+    four("run", "--take", 4, "--", *work)
     until(lambda: len(held(four)) == 4)
-    rc, out, err = four.do("run", "--take", 2, "--wait", 20, "--", "echo", "done")
-    assert (rc, out) == (0, "done\n") and err.count("waits for 2 of 4") == 1, err
+    p = four("run", "--take", 2, "--wait", 60, "--", "echo", "done")
+    said = p.stderr.readline()              # it has found no place and waits: only then is one freed
+    end()
+    out, err = p.communicate(timeout=30)
+    assert (p.returncode, out) == (0, "done\n") and (said + err).count("waits for 2 of 4") == 1, said + err
     four("run", "--take", 4, "--", "sleep", 60)
     until(lambda: len(held(four)) == 4)
     at = time.monotonic()
@@ -125,12 +135,14 @@ def test_two_takes_do_not_each_keep_half(four, monkeypatch):
 def test_a_slot_stands_for_the_work_and_not_for_run(four, tmp_path):
     """`run` killed outright: its slot is held until the command ends. A command that ends, a child of its left behind:
     free at once (mishmeret-architect's 10)."""
-    p = four("run", "--take", 2, "--", "sleep", 4)
+    work, end = until_told(tmp_path)
+    p = four("run", "--take", 2, "--", *work)
     taken(four, 2)
     os.kill(p.pid, signal.SIGKILL)
     p.wait()
     now = held(four)
     assert len(now) == 2 and all(f"its `run` ({p.pid}) gone" in ln for ln in now), now
+    end()
     until(lambda: not held(four))
     p = four("run", "--", "sh", "-c", "sleep 60 & exit 0")
     assert p.wait(timeout=20) == 0 and not held(four)

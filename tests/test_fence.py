@@ -181,8 +181,10 @@ OPEN = {
     "a new branch of its own": "git switch -q -c builder-b && git commit -q --allow-empty -m c",
     "a rebase": "git commit -q --allow-empty -m d && git rebase -q --force-rebase HEAD~1",
     "main's lock taken": "python3 -c \"import fcntl; fcntl.flock(open('{main}/.git/mishmeret-land.lock', 'a+'), 2)\"",
-    "a slot, its words written": f"{sys.executable} {PKG}/slots.py run -- sh -c 'sleep 1; {sys.executable} {PKG}/slots.py "
-                                 "who' | grep '^slot-1: .*, sh (pid '",
+    # the words come after the command's start, on a starved machine well after: looked for until they are there
+    "a slot, its words written": f"{sys.executable} {PKG}/slots.py run -- sh -c 'for i in $(seq 100); do "
+                                 f"{sys.executable} {PKG}/slots.py who | grep \"^slot-1: .*, sh (pid \" && exit; "
+                                 "sleep 0.1; done; exit 1'",
     "its session's file":"echo x > {board}/sessions/x.json",
     "its usage": f"python3 -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
                  "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\"",
