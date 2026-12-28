@@ -61,6 +61,21 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - LANDED BY THE BUILDER, each pinned by the hand: #219's piece c51652c9, its gate in the fence 783 passed and 109 skipped,
   mine above on it none skipped; README's Limits da6fd5a7. The two LOWs in one piece, builder-program-names, READY TO LAND at
   6caec872 (#3048), its landing begun 12:37. FOR THE MOVE'S NOTES: #3042 (#219's), #3041 and #3045 (the names, the kill rule).
+- THE HEAD FOR THE ONE MOVE: 3a127965, on main and pinned (#3050). Girsa's operator told, its four questions answered
+  (#13879 there). Norm's note, .night/operator-keep/norm-move-3a127965-2026-12-28.txt, NOT on the clipboard, which held an
+  email of the reviewer's: they were given the line that puts it there. Before it, two notes of the day: norm-wait and
+  norm-answer-shim (Norm's question: its shim commit may go out, since each main clone has those lines; my "point 4" was
+  too wide).
+- "THIS PASTING IS GETTING OLD", the reviewer in my pane, 12:48: messages between the operators, as with Girsa. Asked with our
+  own move on #225, ANSWERED A, both in one landing. Branch operator-pin-3a1, dbc6f6c4, READY TO LAND (#3059, four NOTES),
+  LANDED e2aa9ed9..29266b5e, 918 passed before and after; pinned. Read after it: the hand gave way at 14:03, the hooks and
+  the server with it, --ask rc 0, the page 200. A CORRECTION of mine to the reviewer: Norm's closed file was on our own list
+  already. NOT YET SEEN: a send either way on the live Boards.
+- THE BUILDER'S SMALL LIST: ordered 1, 3, 2, 4, 5 (#3057); 1, a text that outruns the guard, is refused at 12 s and is no
+  hole (#3058); three pieces of the rest go to landing, the others are built or have no case (#3062); nothing new given (#3063).
+  Its count of 630 [guard-fault] rows on Girsa's Board, 12-19 to 24, passed on untraced (#13888 there).
+- A miss of mine, the guard's catch: a check piped into head [piped-check]; and MISHMERET_ROLE set in a command
+  [role-variable], for a trial of the new pin's guard, run without it.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 

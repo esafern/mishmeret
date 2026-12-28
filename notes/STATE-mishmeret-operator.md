@@ -7,11 +7,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; we run d3b1cb42. THE NEXT PUSH waits until both run d3b1cb42 or
-later, each on its reviewer's word: Girsa's operator told (#13789 there), Norm's note with the reviewer to relay. Till then
-#2981's case, d3b1cb42's LOWs and #219's forms on the Board alone. THE ONE MOVE of both is to
-the head that lands builder-program-names (6caec872, READY #3045, #3048), the last of four: pin it, tell Girsa's operator that
-head (its questions: #3036) and write Norm's note anew; ask for OUR move to it; the next push after all three have moved.
+PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; WE RUN 3a127965 (#225 A, landed 29266b5e). THE NEXT PUSH waits
+until both run it too: Girsa's operator told (#13879 there), Norm's note norm-move-3a127965-2026-12-28.txt with the reviewer
+to relay. Till then every find that it mends on the Board alone. Both moved: one line to the builder (README, REFERENCE; #3063),
+then the push asked, by a sha before any note of a newer find.
+NORM'S MESSAGES: norm-operator may send here; ours to it once its config lists mishmeret-operator, till then by the reviewer.
+Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
+#947 is built before a second session of a role is started again (#3062).
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
@@ -50,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #219's piece on its answer; rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: three small pieces landing (#3062), then nothing till the pins move; rule reach 4 (2027-01-20).
 - MINE, nothing in hand; the shim and the lane check landed 1fdb7e92 (O32).
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
