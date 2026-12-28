@@ -3799,11 +3799,15 @@ def _as_run(body, m, command):
     return _called("", [body], runs=command) if body and m.group(4) else body
 
 
+# a word given to tmux, to its own last quote: WORD ends a "..." at an escaped quote within it
+TMUX_WORD = "(?:(?s:" + QUOTED.pattern + r")|\$\([^()]*\)|`[^`]*`|[^\s\"'\\;&|()<>`])+"
+
+
 def _tmux_calls(text):
     """The words of each of tmux's own commands in `text`, its lines joined: a word that ends in `;` (escaped or quoted
     for the shell) ends one, unless a backslash reaches tmux before it."""
     calls = [[]]
-    for w in re.finditer(WORD, text.replace("\\\n", "  ")):
+    for w in re.finditer(TMUX_WORD, text.replace("\\\n", "  ")):
         said = _word(w.group())
         ends = said.endswith(";") and not said.endswith("\\;")
         if said != ";":
@@ -3955,7 +3959,7 @@ PANE_STARTS = re.compile(r"new|new[wp]|new-[psw][\w-]*|sp[\w-]*|respawn[\w-]*|po
 KEY = re.compile(r"(?:\^|(?:[CMS]-)+)\S|(?:KP)?Enter|Escape|BSpace|B?Tab|Up|Down|Left|Right|Home|End|[DI]C|[NP]Page"
                  r"|F\d+", re.I)
 # to the shell's own end of the command: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops
-GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + WORD + ")*")
+GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + TMUX_WORD + ")*")
 
 
 def _pane_lines(command, flat):

@@ -17,8 +17,8 @@ No other role has done it. The case is its reach: any role could take the operat
 
 1. What tmux's own commands in a line give to a pane is read as a command of its own: the text typed there, for each
    pane its pieces in order, and the command a new pane, or tmux with no pane, is started with. It is judged for a
-   role's start alone, by the rule that is there, `session_refusal`: another role's name is [others-name], one that cannot be read
-   [session-unread].
+   role's start alone, by the rule that is there, `session_refusal`: another role's name is [others-name], one that
+   cannot be read [session-unread].
 2. The project's operator is let by for its own project's roles, and for a name that cannot be read. Another project's
    role is refused to it. A start that it runs itself stays refused, as #185 has it.
 3. A script that hands a pane a start whose role is a variable is let through, as `agents.sh` has it.
@@ -47,7 +47,7 @@ again, as a role that is no operator: 42 refused, and none that is no start.
 - It reads the command as it is written, and one level into a script that it runs or gives to a pane: a guard on the
   ordinary forms. By kind, not read (#3018): tmux behind a variable, a function's own argument, a text from a program's
   output or a file, keys given by number, a redirect in the middle of the command, and those of tmux's commands that
-  keep a text or a command for later.
+  keep or run a text or a command of their own (#3029).
 - A text typed to a role's own session is refused where a line of it, or a bracket in it, stands as such a start would
   as a command. In a sentence it passes. None on the record.
 - The guard cannot tell whether the reviewer asked the operator for a start.

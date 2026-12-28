@@ -743,6 +743,12 @@
    "new": "    if True:"
   }
  },
+ "notes/audit-lows/mutations.json": {
+  "l18 tmux's line goes on in the next": {
+   "old": "re.finditer(TMUX_WORD, text.replace(\"\\\\\\n\", \"  \")):",
+   "new": "re.finditer(TMUX_WORD, text):"
+  }
+ },
  "notes/tmux-servers/mutations.json": {
   "g1 -L a name is a server of its own": {
    "old": "        elif own_env or _own_tmux_env(prefix, command, masked, m.start(), cwd):\n            continue\n        for verb",

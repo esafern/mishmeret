@@ -1995,7 +1995,12 @@ def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monke
                f"tmux new-window 'cd /x\n{start}'", f"tmux send-keys '{start}\n'", f"tmux new-pane '{start}'",
                f"tmux newp {start}", f"tmux send-keys 'cd /x' ^M '{start}' ^J", f"tmux send-keys 'cd /x' $'\\n{start}\\n'",
                "tmux send-keys 'bash start.sh' Enter", "tmux new-window 'bash start.sh'", f"tmux run-shell '{start} -p x'",
-               f"tmux run '{start} -p x'")
+               f"tmux run '{start} -p x'",
+               # a quote within a quote, escaped (#3029)
+               f'tmux send-keys -t %1 "{start} \\"say it\\"" Enter', f'tmux send-keys "cd \\"/x y\\" && {start}" Enter',
+               'tmux send-keys "claude --agent \\"ex-verifier\\"" Enter', f'tmux new-window "bash -c \\"{start}\\""',
+               'tmux send-keys "bash \\"start.sh\\"" Enter', f"tmux send-keys $'cd \\'/x y\\' && {start}' Enter",
+               f'tmux split-window "cd \\"/x y\\" && {start}"', f'tmux run-shell "cd \\"/x y\\" && {start}"')
     body["start.sh"] = start + "\n"
     for cmd in refused:
         said = why(cmd)
@@ -2014,6 +2019,7 @@ def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monke
                  "tmux send-keys 'claude --agent try-one' Enter", "tmux new-window -d -n ex-verifier -c /work/x",
                  "tmux send-keys 'claude' Enter '--agent ex-verifier' Enter", f"echo \"tmux send-keys '{start}' Enter\"",
                  f"tmux display-message '{start}'", "tmux send-keys 'claude stop $NOT_SET_X' Enter",
+                 f'tmux send-keys "echo \\"{start}\\"" Enter', 'tmux send-keys "say \\"it', "tmux send-keys x\\",
                  "(cd /x; tmux )", 'tmux "open', "tmux send-keys 'bash agents.sh %1 ex-verifier' Enter",
                  f"tmux send-keys -t %1 'read what follows: {start}\nand answer' Enter"):
         assert why(fine) is None, (fine, why(fine))

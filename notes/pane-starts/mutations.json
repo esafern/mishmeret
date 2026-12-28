@@ -6,8 +6,18 @@
  ],
  [
   "p16 tmux with no word after it, a fault",
-  "[<>]|\" + WORD + \")*\")",
-  "[<>]|\" + WORD + \")+\")"
+  "[<>]|\" + TMUX_WORD + \")*\")",
+  "[<>]|\" + TMUX_WORD + \")+\")"
+ ],
+ [
+  "p22 a text cut at a quote escaped within it",
+  "[<>]|\" + TMUX_WORD + \")*\")",
+  "[<>]|\" + WORD + \")*\")"
+ ],
+ [
+  "p23 a word given to tmux ended at such a quote",
+  "re.finditer(TMUX_WORD, text.replace(",
+  "re.finditer(WORD, text.replace("
  ],
  [
   "p17 the newest verb for a pane not known",
