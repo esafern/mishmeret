@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V585.** 2026-12-28 - #3075, the builder: README's Limits and the reference for the newest guard pieces, 95584cad: READY TO LAND (#3076; the copy #3077), 919 passed. One LOW, a list of what
+  is not read that is shorter than the plan's own; three NITs of words. A LIST OF WHAT IS NOT READ IS COUNTED AGAINST THE FORMS THAT PASS, kind by kind (lim2/kinds.py): each kind it named was
+  true, and a third of the forms had none. To the operator: our architect's tree is on d3b1cb42 still. A miss of mine, R56, its row on the Board. V582, V583 and V584 seen on main: e5e0d5b2,
+  a2f624ed, 241a5f82. limits-docs-2-2026-12-28.md; verifier-keep/lim2/.
 - **V584.** 2026-12-28 - #3066, the builder: land.py's sentence when git status fails (the NIT of #2967), d3a9ba18: READY TO LAND (#3069), 918 passed. The damaged index run with the real
   land.py by main and by the head. land-status-fails-2026-12-28.md; verifier-keep/ln/, ln2/.
 - **V583.** 2026-12-28 - #3061, the builder: the setup finds a shim kept in `.mishmeret/`, plan and build, cd03ed67: READY TO LAND (#3068), 919 passed. LOW, my own words of #3052 in the
