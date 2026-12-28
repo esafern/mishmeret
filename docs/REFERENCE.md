@@ -37,7 +37,8 @@ A project's clone keeps the same rule, by its own shim (`mishmeret/project_shim.
 with no visitor mode: with the checkout or the pin missing, the reads above pass and every other tool is refused. A
 Glob may list names outside the clone, through a link in it or a `**/../`. The shim is the project's own copy, which a
 pin's move does not change: the operator copies the lines from the shipped one. `setup_project.py`, run again, says
-whether a copy in `.claude/` differs, not where. A project whose shim is older than the rule, or its own, adds it by the two steps in the block's comment.
+whether a copy in `.claude/` differs, not where. A project whose shim is older than the rule, or its own, adds it by the
+two steps in the block's comment.
 
 ## The config
 
