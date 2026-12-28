@@ -43,16 +43,16 @@ def test_a_git_that_gives_no_answer_refuses_what_is_judged_by_it(hook, tmp_path,
     assert hook("Bash", command="ls")[0] == 0, "what asks git nothing runs"
 
 
-@pytest.mark.parametrize("fault", [subprocess.TimeoutExpired("git", 10), FileNotFoundError("git")])
 @pytest.mark.parametrize("ask", ["_refs_there", "_tracked", "_checked_out", "_head"])
-def test_what_git_does_not_tell_is_not_none(hook, monkeypatch, ask, fault):
+def test_refs_or_a_tracked_file_that_git_does_not_tell_are_not_none(hook, monkeypatch, ask):
     """The worktrees' list and the branch checked out too: their None let the operator by, though `guard.refs` can give a
     ref to another role (#2984)."""
-    def run(*a, **k):
-        raise fault
-    monkeypatch.setattr(subprocess, "run", run)
-    with pytest.raises(type(fault)):
-        getattr(hook.rg, ask)("/work/book/x")
+    for fault in (subprocess.TimeoutExpired("git", 10), FileNotFoundError("git")):
+        def run(*a, **k):
+            raise fault
+        monkeypatch.setattr(subprocess, "run", run)
+        with pytest.raises(type(fault)):
+            getattr(hook.rg, ask)("/work/book/x")
 
 
 def test_a_linked_worktree_is_read_from_its_files_as_git_answers(hook, tmp_path, monkeypatch):
