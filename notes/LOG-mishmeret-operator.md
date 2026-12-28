@@ -208,6 +208,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #2991: OUR MOVE WITH 8be6621e READY TO LAND at abf1438b, 882 passed; asked of the reviewer on the Board, 01:14. MINE TO
   CHANGE: a loop over .pins/*/ with git in it takes some 4 s and is refused at a busy hour; `git worktree list` in the
   main clone gives each pin and its commit in one question. ff8136a5, the linker's --help, landed and pinned.
+- #3002: THE FASTER HOOK LANDED at 13b4f89f and the guard's three LOWs at d3b1cb42, both pinned; the builder has nothing
+  in flight. OUR MOVE WITH THE NEWEST, d3b1cb428a4accff038856213eb099e70f01e1e7: branch operator-pin-tmux-d3b, 1f4cd795,
+  one line on abf1438b; the new pin's tools rc 0, both fences the same text, four test files passed; with the verifier
+  (#3003). The question for abf1438b stands until its verdict, then it is asked anew for this one. If it is taken, d3b1cb42
+  is the head to offer Girsa and Norm as well, before the push.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 
