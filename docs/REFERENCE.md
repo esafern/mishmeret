@@ -355,8 +355,9 @@ name that one program lists and another reads (`ls | while read f; do cat $f; do
 stops a mistaken read, not a determined one: every session runs as one user (Limits, in the README).
 
 A TOOL THAT CARRIES A FILE IS ASKED TOO: Artifact, and each tool that `guard.tools` grants, is refused as [sensitive]
-when a string of its input is a listed path. Not seen: a folder that holds one, an address (`file:`), a path inside a
-longer text, a glob or a variable, and what a file sent holds.
+when a string of its input is a listed file, or a path in a listed folder. Not seen: a listed folder by itself, a folder
+that holds a listed file, an address (`file:`), a path inside a longer text, a glob or a variable, and what a file sent
+holds.
 
 ## A check's own status, and each refusal counted
 

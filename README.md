@@ -268,10 +268,10 @@ A git command or a cd in a loop is judged in each folder that the loop's list na
 --hard; done`; notes/PLAN-TREES-AND-NAMES.md). Not read, and so let through, is a folder given by a positional parameter
 (`set -- <main>; git -C $1 ...`, `for t; do`, a function's own `$1`, `bash -c '... $1' _ $t`); by a program's output or
 a `read` (`$(cat f)`, `| while read t`, `select`, `printf -v`); by a variable added to or changed (`t+=/x`,
-`D=$D/$t`, `${t%/}`, `${t##*/}`, `${t/a/b}`, `${!t}`); by an array, a range (`{a..c}`) or a `$'...'`; by `export
-GIT_DIR=$t/.git` or `env -C ${t:-x}` in a loop; by the `{}` of xargs or find; or in zsh's own loops (`for t (a b)`,
-`foreach`). Nor is git itself as a word of the list (`for g in git; do $g ...`). The ref hook still judges the refs that
-such a command moves; the files it changes, only a fence keeps.
+`D=$D/$t`, `${t%/}`, `${t##*/}`, `${t/a/b}`, `${!t}`); by an array, a range (`{a..c}`), a `$'...'` or a `~+`; by an
+`export GIT_DIR=...` before git; by `env -C ${t:-x}` on a loop's own variable; by the `{}` of xargs or find; or in
+zsh's own loops (`for t (a b)`, `foreach`). Nor is git itself as a word of the list (`for g in git; do $g ...`). The ref
+hook still judges the refs that such a command moves; the files it changes, only a fence keeps.
 The hand (docs/REFERENCE.md#the-hand) checks what comes through its doors and closes nothing else: a role not started in
 a fence can still write the record and move main beside it. The fence (docs/REFERENCE.md#the-fence) is a Mac's; it
 closes writing, not reading, and scratch stays open to every role. A Claude Code role's `.claude.json`, in its home,
