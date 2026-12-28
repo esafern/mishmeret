@@ -19,6 +19,19 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - LEFT OF STEP 5, after the reviewer's lines: the roles told (roles-newpin.txt, in .../s/252052493305/scratchpad); the click
   on a real file; one SendMessage to another project's role seen to arrive; `tmux -L mishmeret ls` offered for the shared
   CLAUDE.md; the branches operator-pin-*, operator-tmux-socket deleted. THEN, before the push, O31's list.
+- THE RESTART, the reviewer's, 09:38: our session on its own server; the builder and I resumed with our context, the
+  builder sandboxed (sandbox_check 1) with its door, home and token; the other projects' sessions still on the default server;
+  hand.py --ask rc 0, the page 200. The roles told (#3012, #3013, #3014). A SendMessage from the new server to
+  girsa-operator arrived, during its turn (Girsa's #13785, its answer #3015); told there too what d3b1cb42 brings. Its
+  pushes of main wait for 1a3fa371 on our origin.
+  The branches deleted, four of them by `git branch -D` on the reviewer's "yes" in my pane (09:41): two held what landed
+  (`git cherry`), two were replaced. THE WATCH BACK, the reviewer's line: 09:42 it started the verifier in %2 (#3010) and
+  rang the builder (#3012) on the new server; the architect's pi up in %0. The builder told to go on, README's Limits its
+  own now (#3016). LEFT OF THE MOVE: the click on a real file.
+- BEFORE THE PUSH, read: norm-builder's pi started anew 12-27 22:53, after Norm's pin commit of 21:28; origin's main 8185ee87
+  by ls-remote. THE SCAN of 8185ee87..1a3fa371, 58 commits, a fast-forward: the lane check PASS, key shapes 0, my names file's
+  hits 13 lines, all the standard name of Claude Code's login file, in 3 files on origin already. The push asked on the Board
+  (A: 1a3fa371 now; B: Girsa and Norm to d3b1cb42 first, then all).
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 

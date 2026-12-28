@@ -7,13 +7,11 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, Norm with b4b663fa's shim; ours alone is left. After ours: a word to
-the builder for README's Limits; norm-builder's restart asked after (the log); the push asked, then the push skill's steps;
-girsa-operator told, and a note for Norm: both mains wait for it.
+PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, we d3b1cb42. THE PUSH of 1a3fa371 is scanned and asked on the Board
+(O32, the log); on A: the push skill's step 5, girsa-operator told, and a note for Norm: both mains wait for it. Then their
+move to d3b1cb42 or later, which the next push waits for; till then #2981's case and d3b1cb42's LOWs on the Board alone.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
-OUR PIN MOVE, with the tmux line, LANDED ae03d911, pinned (O32). THE WATCH IS OFF until the reviewer puts it back, on the
-new tmux server. NEXT: step 5 of "THE MOVE, STEP BY STEP" (O31, the log); O32 says what of it is done. The roles' word on
-what is newly refused is written, not sent: roles-newpin.txt, O32's scratchpad.
+OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32); left of it: one click on a file's path on the Board.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
@@ -71,7 +69,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpads .../s/931630653420 (O31), .../s/252052493305 (O32, once roles-newpin.txt is sent). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable: scratchpads .../s/931630653420 (O31), .../s/252052493305 (O32; push/ has the scan). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
