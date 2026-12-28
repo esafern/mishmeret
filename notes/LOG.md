@@ -474,10 +474,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       b3a406da..ff8136a5, 774 passed, 109 skipped.
     * #2974's third, `builder-hook-cost`, PLAN-HOOK-COST.md: a pattern compiled at its first use, and asked only where its
       word stands. An `ls` 236 to 73 ms. My first form renamed `re.compile` in 89 lines and broke 19 stored rows; the
-      second gives the file its own `re` and changes none. With mishmeret-verifier (#2993).
+      second gives the file its own `re` and changes none. READY #2995, LANDED a3a67d1b..13b4f89f, 779 passed, 109
+      skipped. Its NIT not taken: `re` as a namespace of the whole module.
     * A ROW THAT STAYED GREEN there was a clause that did nothing: taken out, not given a test.
     * The LOWs of #2984 and #2992, `builder-guard-lows`, PLAN-GUARD-LOWS.md: a loop over the pins starts git once and not
-      353 times. With mishmeret-verifier (#2994). My reason for leaving two questions out of #2981 was not so.
+      353 times. My reason for leaving two questions out of #2981 was not so. READY #2997, refused at the landing: I had
+      renamed a test that main collects, with no word for it. Its name put back, READY #3000, LANDED d4e0aff3..d3b1cb42,
+      782 passed, 109 skipped. A miss is on the Board. Before a request: main's test names against the branch's.
     * #2974's first is on the Board alone; who may do it is the reviewer's (#219).
 - M131 (the small items; the operator's #2951, #2955), 2026-12-27, one piece and one landing each:
     * #1204, `builder-check-shim`: the check that a refusal teaches is the project's own, in `.mishmeret/` too. READY

@@ -38,8 +38,7 @@
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
 - The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
-- M132: #2981 and the linker LANDED ..ff8136a5. With the verifier, to land in this order: `builder-hook-cost` at bd2c53a4
-  (#2993), `builder-guard-lows` at d7b45080 (#2994). Then tell the operator.
+- M132: #2981, the linker, the hook's cost and the guard's LOWs, LANDED ..d3b1cb42, not pushed. Nothing in flight.
 
 ## Next, in order (#1016, the reviewer)
 
@@ -51,7 +50,8 @@
    #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
    cpu_watch.py, hand.py: --check passes with no Board (#2788); #547; #2971's LOW and NOTE; #2967's NIT.
    test_ref_hook.py's two-names test fails alone (its tag does not move).
-- Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest.
+- Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest. A test main
+  collects keeps its name (#197 A).
 - To-do, turn not set: #107 + #111 + #123 starter briefs. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
