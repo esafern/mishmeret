@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- WITH THE BUILDER: #3010, a start given to a pane, NOT YET (#3018, V573): on its round's head the suite, ps3/table.py, rule 45 whole. builder-limits READY (#3019, V574): the
+- WITH THE BUILDER: #3010, a start given to a pane, NOT YET (#3018, V573): on its round's head the suite, ps3/table.py, rule 45 whole. builder-limits READY at a71c1705 (#3023, V574): the
   owed parts of V546, V552, V555. Owed still: V560's, the lines in each project's own shim, docs/REFERENCE.md.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.

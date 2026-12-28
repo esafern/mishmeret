@@ -21,3 +21,7 @@ first and the third project: the same answers, so the text opens nothing there.
 
 Run: tests/test_readme_counts.py and tests/test_own_project.py, 22 passed; a merge with main has no conflict. Not run: the whole suite, which the
 gate runs; Firefox and WebKit; a live Artifact call. Net code lines: 0. Probes: `.night/verifier-keep/ps3/` (limits.py, test_lim.py, gitdir.py).
+
+## The second head, a71c1705bcecb3953d272ef687e4c31edef3470c (#3022): READY TO LAND
+
+One commit on the first: the LOW and both NITs taken, in words that say what was run, and nothing else. The two test files, 22 passed; no conflict with main.

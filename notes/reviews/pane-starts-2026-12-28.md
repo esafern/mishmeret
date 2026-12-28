@@ -45,8 +45,10 @@ commands. One stored row (notes/role-sessions/mutations.json, s27) then needs an
 - THE SESSIONS' SCRIPTS: agents.sh and its options, agents-morning.sh by day and by night, term.sh, agents-lib.sh, as the builder and as the operator on our
   own config: they pass, as on main.
 
-Not run by this verdict: the other half of ours by the whole hook, held by low resource mode and then by the slots; #3018 called it running when it
-only waited (#3021 corrects it). The round's head gets the whole. A popup, which needs a terminal attached; WezTerm; another machine's tmux.
+After the verdict: the other half of ours by the whole hook, 29,378 commands, 0 changed, the same word for word (#3025). #3018 called that run
+running when it only waited for a slot (#3021 corrects it).
+
+Not run: a popup, which needs a terminal attached; WezTerm; another machine's tmux.
 
 Owed, once every pin has moved: docs/REFERENCE.md:982, a sentence that this piece makes out of date.
 
