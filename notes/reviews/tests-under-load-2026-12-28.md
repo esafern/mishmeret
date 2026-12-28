@@ -22,4 +22,10 @@ The changed test of the ref hook is red with either role variable not read. Rows
 s31 RED, s27 by the fence's tests of what is refused and not by the changed line. s29, s30, s32 not run: no test of theirs changes.
 The whole suite: 918 collected, 918 passed, none skipped.
 
+## The second head, e95200d5c6bbe6fe3833285113386317166117fa (#3065): READY TO LAND
+
+The LOW and both NOTES taken, and nothing else changed. The kill again: nothing is left 80 s later. Starts slower by 2.5 s and 4.5 s pass; pi's test passes
+with its answers 1.6 s and 3 s late. Of notes/pi-first-class/mutations.json the ten rows of pi_guard.ts are RED by the changed test. Both changed files whole:
+19 passed. The whole suite was not run at this head by this role; the landing's gate runs it.
+
 Probes: `.night/verifier-keep/tw/`.
