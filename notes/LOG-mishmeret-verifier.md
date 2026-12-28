@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V568.** 2026-12-28 - #2994, the builder: V564's two LOWs and V566's one, plan and build in one, d7b45080: READY TO LAND after V567's piece
+  (#2997; the copy #2998), no finding; one NOTE on the Board alone, a gap the reviewer left to the fence (#168 A). `_linked` against git on 49
+  layouts (gl/layouts.py): never less refused. A loop over every pin 2.4 to 0.4 s. Rows v1-v5 and u1-u5 RED, the suite 895 passed on both pieces
+  together, rule 45 with V567's. BEFORE A GAP IS SENT, its name is looked for in the audits and the Board: this one was dropped there already.
+  guard-lows-2026-12-28.md; verifier-keep/gl/.
+- **V567.** 2026-12-28 - #2993, the builder: the hook's cost, a pattern compiled at its first use, plan and build in one, bd2c53a4: READY TO LAND
+  (#2995; the copy #2996), one NIT. A plain `ls` 257 to 79 ms. Eleven rows RED, the suite 888 passed, rule 45 on 81,910 commands (ours and the
+  third project's whole, three days of the first's), the same word for word. A SHORTCUT'S WORDS ARE READ FROM THE PATTERN'S PARSE TREE
+  (sound.py), and beside it old and new are asked of commands made hard at random (fuzz.py). hook-cost-2026-12-28.md; verifier-keep/hc/ (r45.sh:
+  rule 45 in halves, two slots each, three guards at once).
 - **V566.** 2026-12-28 - #2989, the operator: our move again with the later pin, 8be6621e, operator-pin-tmux-8be at abf1438b: READY TO LAND
   (#2991), on the reviewer's yes to this move. V557's answers hold. One LOW, the builder's (#2992): the new guard asks git of each folder a loop
   names, 354 questions for a loop over every pin, 3.5 to 3.9 s against 0.7 s, and [too-long] with git a little late. 1a3fa371 has it too,
