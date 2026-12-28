@@ -11,5 +11,8 @@
  ["g6 a pattern that cannot load passes", "    if live_why:\n", "    if False:\n"],
  ["g7 an import error stops the check",
   "    except Exception as e:      # noqa: BLE001", "    except OSError as e:      # noqa: BLE001"],
- ["g8 a name that is not ASCII read in git's escapes (#2960)", "\"-c\", \"core.quotepath=false\", ", ""]
+ ["g8 a name that is not ASCII read in git's escapes (#2960)", "\"-c\", \"core.quotepath=false\", ", ""],
+ ["g9 a line ends where Python ends one (#3038)", ".rstrip(\"\\n\").split(\"\\n\"):", ".splitlines():"],
+ ["g10 a lone carriage return ends a line (#3038)",
+  "capture_output=True, check=True).stdout.decode()", "capture_output=True, text=True, check=True).stdout"]
 ]

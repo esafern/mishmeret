@@ -83,8 +83,9 @@ NOT_PERSONAL = re.compile(r"(?i)@(?:example\.(?:com|org|net)|[a-z]+\.example)\b|
 
 
 def git(*args):
-    # quotepath: by default git writes a name that is not ASCII in octal escapes, which match no lane (#2960)
-    return subprocess.run(["git", "-c", "core.quotepath=false", *args], capture_output=True, text=True, check=True).stdout
+    # quotepath: by default git writes a name that is not ASCII in octal escapes, which match no lane (#2960); decode():
+    # text=True would end a line at a lone carriage return, which git does not (#3038)
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], capture_output=True, check=True).stdout.decode()
 
 
 def live_reader():
@@ -161,7 +162,8 @@ def main(argv):
     added, path, hunk, narrowed, tests = {}, None, False, {}, {"+": 0, "-": 0}
     live, state_glob, advice, live_why = live_reader()
     lived, at = [], 0       # (path, its line, the values) on an added state line; `at` the new side's line number
-    for line in git(*diff, "-U0", "--no-color", "--no-renames").splitlines():
+    # not splitlines(), which ends a line at characters that git does not, U+2028 among them (#3038)
+    for line in git(*diff, "-U0", "--no-color", "--no-renames").rstrip("\n").split("\n"):
         # a "+++ " line is a header only before the file's first @@: an added line "++ x" reads "+++ x" too, and was
         # left unscanned, the file's next lines filed under it (notes/PLAN-KNOWN-GAPS.md, item 9)
         if line.startswith("diff --git "):

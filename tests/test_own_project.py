@@ -459,6 +459,16 @@ def test_the_lane_check_reads_a_name_that_is_not_ascii_as_it_is(staged):
     assert rc == 1 and "THE SUITE: tests/test_משמרת.py: 1 added line skips a test" in out, out
 
 
+def test_the_lane_check_reads_an_added_line_to_the_end_that_git_gives_it(staged):
+    """The verifier's #3038, LOW 1: Python ends a line at more characters than git does, and what stood after one of
+    them in an added line was read by none of the checks."""
+    stage, check, _ = staged
+    for i, end in enumerate("\f\v\r\x1c\x1d\x1e\x85\u2028\u2029"):
+        stage(f"notes/a{i}.md", f"placeholder{end}{os.path.expanduser('~')}/x\n")
+    rc, out = check("mishmeret-builder")
+    assert rc == 1 and [f"notes/a{i}.md: 1 added line carries" in out for i in range(9)] == [True] * 9, out
+
+
 def test_the_lane_checks_hook_names_are_the_installed_pytests():
     """THE SUITE reads pytest's hook names written out (the verifier on c3e47a9, #462); a pytest that adds or drops a
     hook makes this red, so the list is rewritten from it (THE SECOND COPY OF THE TRUTH)."""
