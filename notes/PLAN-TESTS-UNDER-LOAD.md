@@ -20,7 +20,9 @@ whenever it is run without the tests before it, since the tag it moves then stan
 ## What to build
 
 1. The two tests of the slots hold them with a command that ends when the test says so: once the waiting job has said
-   that it waits, and once the killed `run`'s slot has been read.
+   that it waits, and once the killed `run`'s slot has been read. The first then waits 2 s in vain, and must have said
+   so once: with the slots freed at its first word, a job that says it at each look passed (row s20, green on the
+   first build).
 2. The fence's line looks for the words until they are there, 100 times at most.
 3. The ref hook's test moves its tag to a commit that it makes.
 

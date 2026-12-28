@@ -104,7 +104,9 @@ def test_a_wait_ends_when_a_place_is_free(four, tmp_path):
     four("run", "--take", 4, "--", "sleep", 60)
     until(lambda: len(held(four)) == 4)
     at = time.monotonic()
-    assert four.do("run", "--wait", 1, "--", "true")[0] == 75 and 1 <= time.monotonic() - at < 10
+    rc, _, err = four.do("run", "--wait", 2, "--", "true")
+    assert rc == 75 and 2 <= time.monotonic() - at < 10
+    assert err.count("waits for 1 of 4") == 1, "said once, though it looks each second: " + err
 
 
 def test_of_many_jobs_at_once_no_more_run_than_there_are_slots_and_none_is_lost(four, tmp_path):
