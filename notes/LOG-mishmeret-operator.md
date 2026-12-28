@@ -49,6 +49,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #3034: #219'S PIECE READY TO LAND at 31106175, the builder lands it. One LOW more, older, in the tmux rule, on every pin; its
   case on the Board alone. THE ORDER, to the builder: #219, the Limits, #3028's LOW, this one, then the small list. THE ONE
   MOVE of Girsa and Norm is asked for at the head that holds the first four, and the next push after it.
+- Girsa told to wait (#13833 there); its answer #3036: its move to d3b1cb42 had begun, a branch and its check, on its
+  reviewer's yes, and is held; the reviewer told of it in my pane. TO SEND IT with the head: what it brings, what it newly
+  refuses, any new config key, and whether project_shim.py's _reads_pass changes past d3b1cb42.
+- #3038: OUR SHIM AND THE NAMES READY TO LAND at aed1c258, 893 passed. Its LOW 1, older, in the lane check, its forms on the
+  Board alone: taken before the landing as a second commit, a new head for the verifier's word.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
