@@ -16,6 +16,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   read again before the push. Its pushes past the move wait for ours, and it asks a word when 3a127965 is on origin.
   Norm alone is left, at 1a3fa371.
 - The guard's catch: `land.py commit --help`, read as a role's name [land-role]; run again without it.
+- THE FINISH, 20:21, the watch's: inbox 0 open; Norm's main at 1a3fa371 still, its accept list empty; main past 467fa849
+  holds notes alone; hand.py --ask rc 0. The clipboard, which held a picture of the reviewer's at the start, read empty:
+  Norm's note put on it, compared with its file. ASKED TWICE IN MY PANE, NOT ANSWERED: whether that note was pasted, and
+  `tmux -L mishmeret ls` for the shared CLAUDE.md. Nothing deleted: O32's scratchpad and mine are both of this day.
+  The builder waits for Norm's move, not for this session, and was sent nothing.
 
 ## O32. The thirty-second session, 2026-12-28 from 08:55 (the hooks' "Now:")
 
