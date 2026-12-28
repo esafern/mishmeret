@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V569.** 2026-12-28 - #2999, the builder: V568's piece with one test's name put back, faf4152c: READY TO LAND (#3000; the copy #3001), no finding. land.py had refused d7b45080:
+  two test names of main's were gone, which my own list asks for before a verdict and I had not run: a miss of mine (R42), its row on the Board.
+  THE NAMES ARE COMPARED BY gl/again.sh, `--collect-only` on main and on the tree that lands. V567 seen on main: 13b4f89f.
 - **V568.** 2026-12-28 - #2994, the builder: V564's two LOWs and V566's one, plan and build in one, d7b45080: READY TO LAND after V567's piece
   (#2997; the copy #2998), no finding; one NOTE on the Board alone, a gap the reviewer left to the fence (#168 A). `_linked` against git on 49
   layouts (gl/layouts.py): never less refused. A loop over every pin 2.4 to 0.4 s. Rows v1-v5 and u1-u5 RED, the suite 895 passed on both pieces

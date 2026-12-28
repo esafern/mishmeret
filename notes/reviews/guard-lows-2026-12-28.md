@@ -44,6 +44,13 @@ answering nothing differs in 17 cases.
 
 NOTE, on the Board alone: one more spelling of a gap that the reviewer left to the fence (Board #168 A). Nothing to build.
 
+## The second round, faf4152c (#2999): READY TO LAND
+
+land.py refused d7b45080, since two test names that main collects were gone; this check had not compared them, a miss of mine. The builder put the
+name back: one test of tests/test_git_unanswered.py, its two faults now a loop within it, 7 lines in and 7 out, and nothing else. On main at
+aa3f40bf with both commits: 891 collected against main's 888, none of main's gone; the suite 891 passed, none skipped; v1 to v5 and u1 to u5 RED, and eight rows of
+mine, each question with one fault read as None again, RED; with git late by 1.1 s the file passes.
+
 Not run: the rest of the first project's record; the `_head` half of the first mend through the hook, seen in its test alone.
 
 Net code lines: 26 added and 12 taken out in role_guard.py. R5: nothing in the package reads a `.git` file or `commondir` already; fence.py names the

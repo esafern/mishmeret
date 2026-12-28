@@ -9,7 +9,7 @@ Rewritten in place when a check or a session ends; the log is `notes/LOG-mishmer
 - No escape row is due (V525).
 - To be seen on main: our whole move, abf1438b (V566), on the reviewer's yes to it; on a no, 51831546 (V557): at the
   kill nothing of this role's runs; the owed parts of the guard piece (V546), #2935 (V552), the audit's LOWs (V555);
-  V560's owed parts: the lines in each project's own shim, docs/REFERENCE.md; V567 (bd2c53a4), then V568 (d7b45080).
+  V560's owed parts: the lines in each project's own shim, docs/REFERENCE.md; V569 (faf4152c, V568's piece).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -60,7 +60,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
 ## How to resume
 
 - The start reads, then the inbox.
-- Before a verdict, the whole suite, for a skill's words too (V549); hb/names.py, a test gone by name (V428, missed V497). Ask too: who may write any words that reach a session (V430);
+- Before a verdict, the whole suite, for a skill's words too (V549); gl/again.sh, a test gone by name (V428, missed V497, V568). Ask too: who may write any words that reach a session (V430);
   for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449), and git's questions per command
   over the record (pin22/asks.py, V566).
 - A notes landing: land.py refuses it inside another role's hold - run it again after the release (V286). An
