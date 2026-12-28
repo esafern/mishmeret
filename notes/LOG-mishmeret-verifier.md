@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V579.** 2026-12-28 - #3045, the round on V578 at 6caec872: all four findings taken by the mend that was run, the guard's syntax tree the trial mend's: READY
+  TO LAND (#3047), 915 passed, 37 of 37 rows RED. #3043 had said that all three mends ran the 324 forms, where two had: corrected in #3047, the forms run on the
+  head. A WORD ON WHAT A TRIAL MEND RAN IS READ FROM EACH RUN'S OWN COMMAND. On main, by patch-id: #3031's piece (a0accc8c, 1fdb7e92), #3017's (da6fd5a7).
 - **V578.** 2026-12-28 - #3041, plan and build in one, builder-program-names at 493249ee: the plan READY, the build NOT YET (#3043). MEDIUM: the kill rule's new
   reader stops sooner than the old one on some lines, 23 real stops pass that main refuses; the mend, one line, run. Three LOWs, the forms on the Board alone.
   A READER THAT REPLACES ANOTHER IS ASKED WHERE EACH ONE STOPS, NOT ONLY ABOUT THE LINE IT WAS WRITTEN FOR. My rule 45 run on our record was cut off by my own

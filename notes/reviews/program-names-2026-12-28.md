@@ -16,4 +16,12 @@ The mend, one line, run: the further of the two ends.
 Three LOWs, each on main too. The second's kind stands in 72 commands of the first project's record; its mend, run, changes no answer there. The other two
 are not on the record.
 
-Net code lines: 20 more. R5: nothing written twice. Not run: Linux; the suite on the trial mend. Probes and the mend's diff: `.night/verifier-keep/pn/`.
+## The round, 6caec872d4946e155d6b309a0d3e2a41c8b521cb (#3045): READY TO LAND
+
+All four taken, by the mend that was run: the guard's syntax tree is the trial mend's, so its runs above stand for the head. Run again at the head: the 324
+forms, of which 5 real stops pass and nothing that main refuses (the kinds are in the plan's limits or on the Board); the pane rule's 265 forms, each answered
+as main does; 37 of 37 rows RED; 37,588 cut texts, no fault; long texts in main's time. The suite: 915 collected, 915 passed, none skipped.
+
+## Not run, and kept
+
+Net code lines: 21 more. R5: nothing written twice. Not run: Linux. Probes and the mend's diff: `.night/verifier-keep/pn/`.
