@@ -8,8 +8,8 @@ The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone ti
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; WE RUN 3a127965 (#225 A, landed 29266b5e). THE NEXT PUSH waits
-until both run it too: Girsa's operator told (#13879 there), Norm's note norm-move-3a127965-2026-12-28.txt with the reviewer
-to relay. Till then every find that it mends on the Board alone. Both moved: one line to the builder (README, REFERENCE; #3063),
+until both run it too: Girsa's operator told (#13879 there), Norm's note norm-move-3a127965-2026-12-28.txt on the reviewer's
+clipboard at 15:46, not known pasted. Till then every find that it mends on the Board alone. Both moved: one line to the builder (README, REFERENCE; #3063),
 then the push asked, by a sha before any note of a newer find.
 NORM'S MESSAGES: norm-operator may send here; ours to it once its config lists mishmeret-operator, till then by the reviewer.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
@@ -52,7 +52,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: three small pieces landing (#3062), then nothing till the pins move; rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: builder-small-four landing, the last of three (#3062); then nothing till the pins move; rule reach 4
+  (2027-01-20).
 - MINE, nothing in hand; the shim and the lane check landed 1fdb7e92 (O32).
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
@@ -73,7 +74,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpads .../s/931630653420 (O31), .../s/252052493305 (O32; push/ has the scan). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable: scratchpad .../s/252052493305 (O32); O31's deleted. Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

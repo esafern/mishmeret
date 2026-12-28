@@ -74,6 +74,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE BUILDER'S SMALL LIST: ordered 1, 3, 2, 4, 5 (#3057); 1, a text that outruns the guard, is refused at 12 s and is no
   hole (#3058); three pieces of the rest go to landing, the others are built or have no case (#3062); nothing new given (#3063).
   Its count of 630 [guard-fault] rows on Girsa's Board, 12-19 to 24, passed on untraced (#13888 there).
+- NORM'S NOTE on the clipboard by the reviewer's own line, compared with its file, 15:46; whether it was pasted I do not know.
+- LANDED BY THE BUILDER after our move, each pinned by the hand: e5e0d5b2 (the tests that wait for the event), 27ac2d64 (the
+  setup and a shim in .mishmeret/); builder-small-four, READY (#3069), holds main at my finish.
+- THE FINISH, 17:46, the watch's: inbox 0 open; Girsa's and Norm's mains at 1a3fa371 still, Norm's accept list empty. O31's
+  scratchpad looked at (command output and sent texts) and deleted. OFFERED, NOT ANSWERED: `tmux -L mishmeret ls` for the
+  shared CLAUDE.md, whose line on a frozen window says `tmux ls`, which since our move does not show our sessions.
 - A miss of mine, the guard's catch: a check piped into head [piped-check]; and MISHMERET_ROLE set in a command
   [role-variable], for a trial of the new pin's guard, run without it.
 
