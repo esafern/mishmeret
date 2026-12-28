@@ -37,7 +37,7 @@ A project's clone keeps the same rule, by its own shim (`mishmeret/project_shim.
 with no visitor mode: with the checkout or the pin missing, the reads above pass and every other tool is refused. A
 Glob may list names outside the clone, through a link in it or a `**/../`. The shim is the project's own copy, which a
 pin's move does not change: the operator copies the lines from the shipped one. `setup_project.py`, run again, says
-whether a copy in `.claude/` differs, not where. A project whose shim is older than the rule, or its own, adds it by the
+whether the project's copy differs, not where. A project whose shim is older than the rule, or its own, adds it by the
 two steps in the block's comment.
 
 ## The config
@@ -1157,7 +1157,7 @@ review skill maps its numbers to these, and lessons are cited by name). Before e
 `link_skills.py` (notes/PLAN-SKILLS-REACH.md) links each skill whose config parts the project has into the
 `.claude/skills/` of the folder the session starts in, from the pin, so a pin bump moves them at the next start:
 `agents.sh` runs it for the main clone, and each start line `setup_project.py` prints runs it first through the
-project's shim, `.claude/link_skills.py` (in `.mishmeret/` where the project keeps its shim's helper there). Its table
+project's shim, `.claude/link_skills.py` (in `.mishmeret/` where the project keeps its shim there). Its table
 names each skill's parts: landing the landing part, sessions the sessions part, status-report the board, sizes and
 start_reads parts, push-and-pin, review and mutations none - so a
 guard-only project gets those three. It replaces or removes only a link - one to a skill the pin no longer ships, or
