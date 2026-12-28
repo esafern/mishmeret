@@ -225,8 +225,8 @@ The guard reads a command's words. It is a guard on the ordinary forms, not a sa
 rule names, hidden in a variable, another interpreter or a deeper script is not read, which is why the ref hook judges
 what git actually writes, and the push hook what git actually pushes. Git's own dashed programs (`git-push`,
 `"$(git --exec-path)/git-reset"`) are read as `git <verb>`, and `git subtree`'s push, commits and
-branch moves as what they do. The push hook judges by the role in the command's own environment, so a command that sets another role (an interpreter's `env=`) is judged
-as that role; `--no-verify` in a form the guard does not read skips it, and git's `send-pack` or `http-push` run so
+branch moves as what they do. The push hook judges by the role in the command's own environment, so a command that
+sets another role (an interpreter's `env=`) is judged as that role; `--no-verify` in a form the guard does not read skips it, and git's `send-pack` or `http-push` run so
 most likely do too (inferred); a push from a fresh clone, or a shell's write that removes `.git/hooks/pre-push`,
 runs no hook of ours. A retired remote is known by its URL as git gives it, not another spelling of the same
 repository. A project's own push check runs in the push's own environment, so a word set on the push's line reaches
@@ -303,7 +303,8 @@ The guard judges a call within 12 s (role_guard.DEADLINE) and refuses one it has
 the wall's, so a busy machine refuses a long command sooner. A call judged by what git says is refused, the operator's
 too, when git cannot be started or says nothing for 10 s [guard-fault]: run it again. A hook that cannot
 answer - past its entry's 15 s, a fault in its shim or file, no python3 - blocks the call, since setup writes
-`"onFailure": "block"` in the entry's command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/); without the key the call runs unjudged.
+`"onFailure": "block"` in the entry's command (Claude Code 2.1.295 or later; measured on 2.1.353, notes/m2-2/);
+without the key the call runs unjudged.
 Without fork (Windows) it judges with no deadline. A file is written with the Write or Edit tool: cat or tee copying a
 heredoc's or a here-string's own text into a file is refused [heredoc-write], from the session's own words, never a
 script it runs (notes/PLAN-GUARD-TIMEOUT.md, Board #104 A). Not read: a program's own output (`python3 - <<W > F`),
