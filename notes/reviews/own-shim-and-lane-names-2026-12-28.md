@@ -15,3 +15,8 @@ crashed the check, which my probe had counted as a refusal until it told a crash
 
 Not run: a real missing pin; a cloud session; Linux. Net code lines: the shim 5 fewer, the lane check 1 more. R5: the lines are the shipped shim's.
 Owed after it: docs/REFERENCE.md, "A missing pin", the builder's. Probes: `.night/verifier-keep/os/`.
+
+## The second head, 2632e1ff86aae0f659002c5ba0efc350a22ae584 (#3039): READY TO LAND
+
+One commit on the first: LOW 1 taken, by the mend that was run, with two comments. Its test names nine characters. tests/test_own_project.py and
+tests/test_mutation_drill.py, 34 passed; g8, g9 and g10 RED. Not run at this head: the whole suite, which the gate runs.

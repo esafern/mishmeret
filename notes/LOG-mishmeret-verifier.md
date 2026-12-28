@@ -4,7 +4,7 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
-- **V577.** 2026-12-28 - #3031, the operator: our own shim's reader and the lane check's names, aed1c258: READY TO LAND (#3038). One LOW older than the commit, in the lane
+- **V577.** 2026-12-28 - #3031, the operator: our own shim's reader and the lane check's names, aed1c258: READY TO LAND (#3038); #3039, its second head 2632e1ff, the LOW taken: READY TO LAND (#3040). One LOW older than the commit, in the lane
   check, its form on the Board alone, its mend run. A PROBE THAT READS A REFUSAL FROM rc 1 COUNTS A CRASH AS ONE: my first mend crashed the check on every commit and
   read as a success; the check's own word FAIL is asked for too. own-shim-and-lane-names-2026-12-28.md; verifier-keep/os/.
 - **V576.** 2026-12-28 - #3032, the builder: the second round on a role's start given to a pane, 31106175: READY TO LAND (#3033; the copy #3034). No finding on it. One LOW older, in the kill

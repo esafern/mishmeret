@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- READY, to be seen on main: builder-219 at 31106175 (V576); builder-limits at a71c1705 (V574), the owed parts of V546, V552, V555; operator-shim-names at aed1c258 (V577), V560's.
+- READY, to be seen on main: builder-219 at 31106175 (V576); builder-limits at a71c1705 (V574), the owed parts of V546, V552, V555; operator-shim-names at 2632e1ff (V577), V560's.
   Owed after them: docs/REFERENCE.md, "A missing pin", and :982, `send-keys`, once every pin has moved.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
