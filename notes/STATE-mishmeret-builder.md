@@ -38,13 +38,13 @@
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
 - The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
-- #2981, `builder-2981` at ae5957ba (PLAN-GIT-UNANSWERED.md): with the verifier (#2982).
-- `builder-link-help` at f744f000 (PLAN-LINK-HELP.md), after it.
+- M132: #2981 and the linker LANDED ..ff8136a5. With the verifier, to land in this order: `builder-hook-cost` at bd2c53a4
+  (#2993), `builder-guard-lows` at d7b45080 (#2994). Then tell the operator.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The operator's #2974: one on the Board alone (.night/builder-keep/typed-starts); the hook's cost, to
-   plan (.night/builder-keep/hook-cost). Stop for the tmux move at the operator's word.
+1. The operator's #2974, its first (.night/builder-keep/typed-starts): waits for #219. Stop for the tmux move at the
+   operator's word.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript;

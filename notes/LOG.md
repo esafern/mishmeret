@@ -465,6 +465,20 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M132 (the operator's #2981 and #2974), 2026-12-27 and 28:
+    * #2981, `builder-2981`: a git that gives the guard no answer refuses the call. READY #2984 with two LOWs, LANDED
+      4213358e..8be6621e, 773 passed, 109 skipped. Landed with the LOWs open, since the projects ran the regression.
+    * MY STATE FILE, 58 bytes over its limit, turned main's suite red from 41d99223 to dd2cd815, 17 minutes. I had read
+      its size in the same command that landed it. A miss is on the Board.
+    * #2974's second, `builder-link-help`: link_skills.py makes no folder of `--help`. READY #2986, LANDED
+      b3a406da..ff8136a5, 774 passed, 109 skipped.
+    * #2974's third, `builder-hook-cost`, PLAN-HOOK-COST.md: a pattern compiled at its first use, and asked only where its
+      word stands. An `ls` 236 to 73 ms. My first form renamed `re.compile` in 89 lines and broke 19 stored rows; the
+      second gives the file its own `re` and changes none. With mishmeret-verifier (#2993).
+    * A ROW THAT STAYED GREEN there was a clause that did nothing: taken out, not given a test.
+    * The LOWs of #2984 and #2992, `builder-guard-lows`, PLAN-GUARD-LOWS.md: a loop over the pins starts git once and not
+      353 times. With mishmeret-verifier (#2994). My reason for leaving two questions out of #2981 was not so.
+    * #2974's first is on the Board alone; who may do it is the reviewer's (#219).
 - M131 (the small items; the operator's #2951, #2955), 2026-12-27, one piece and one landing each:
     * #1204, `builder-check-shim`: the check that a refusal teaches is the project's own, in `.mishmeret/` too. READY
       #2958, LANDED c92101b4..53b2858f.
