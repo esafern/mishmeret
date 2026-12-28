@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O32. The thirty-second session, 2026-12-28 from 08:55 (the hooks' "Now:")
+
+- START, by the watch on #221's answer: A (08:55), the newest version, d3b1cb42. Inbox 0 open; no code landing unpinned;
+  main 100 past origin/main (not fetched); hand.py --ask rc 0; low resource mode off; main free. #219 A, #222 A.
+- "BACK", the reviewer in my pane, 09:02: THE MOVE BEGINS, by O31's steps, branch operator-pin-tmux-d3b, 1f4cd795. The
+  builder (#3007) and the verifier (#3008) asked to stop between two turns; the watch goes off only when both have
+  answered, since it is what rings them. The builder's suite for #219's piece was running then, since 08:58.
+- IF THIS SESSION ENDS IN THE MIDDLE: `git log -1 --format=%h -- .claude/mishmeret.json` on main says whether the move has
+  landed; if it has, go on at O31's step 4, else at step 2.
+
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
 - START: inbox 0 open; no code landing unpinned, the last ff246722; main 154 past origin/main (not fetched);
