@@ -24,7 +24,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   did not name; not cleared. The command, tried on a copy, given to them in my pane.
 - #3078, the builder: #3074 is done, nothing in hand; does it begin on #3073 now? Answered: stay stopped, #3073 at its next
   touch of the guard - three wrong refusals known, each of a read with a way round, against a pin move for three projects.
-  The reviewer told in my pane, the order being theirs.
+  The reviewer told in my pane, the order being theirs. The answer is #3079.
+- THE FROZEN-WINDOW LINE IS IN, on the reviewer's "unlock the file and do it" (00:28): that one line of ~/work/CLAUDE.md
+  changed, by a diff with the copy taken before; the file `uchg` again.
 
 ## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
 
