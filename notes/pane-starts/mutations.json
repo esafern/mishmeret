@@ -1,0 +1,72 @@
+[
+ [
+  "p1 a line given to a pane is not read",
+  "    for line in _pane_lines(command, masked):\n",
+  "    for line in ():\n"
+ ],
+ [
+  "p2 the operator refused too",
+  "            or role == OPERATOR and _role_named(name, ROLE_NAMES))]",
+  "            )]"
+ ],
+ [
+  "p3 the operator let by for another project's role",
+  "            or role == OPERATOR and _role_named(name, ROLE_NAMES))]",
+  "            or role == OPERATOR)]"
+ ],
+ [
+  "p4 the operator refused for a name that cannot be read",
+  "            (role == OPERATOR or depth % 2) and re.search(",
+  "            depth % 2 and re.search("
+ ],
+ [
+  "p5 more than its starts judged in a pane's line",
+  "for what, name, _, _ in acts if what in starts and not (",
+  "for what, name, _, _ in acts if name and not ("
+ ],
+ [
+  "p6 a script's variable refused",
+  "            (role == OPERATOR or depth % 2) and re.search(",
+  "            role == OPERATOR and re.search("
+ ],
+ [
+  "p14 background.py's start of a name that cannot be read, passed",
+  "        acts = [(what, name, False, True) for what, name, _, _ in acts if what",
+  "        acts = [(what, name, False, own) for what, name, _, own in acts if what"
+ ],
+ [
+  "p7 a new pane's command is not read",
+  "            if PANE_STARTS.fullmatch(verb):",
+  "            if False:"
+ ],
+ [
+  "p8 a new pane's command in several words",
+  "                lines += [\" \".join(words[i:]) for i, w in enumerate(words) if os.path.basename(w) in (\"claude\", \"pi\")]\n",
+  ""
+ ],
+ [
+  "p9 a key typed as its name",
+  "\"\\n\" if KEY.fullmatch(w) else w\n",
+  "w\n"
+ ],
+ [
+  "p10 a target read as typed",
+  "            while words and re.match(r\"-[A-Za-z]\", words[0]):",
+  "            while False:"
+ ],
+ [
+  "p11 two panes' texts joined",
+  "            typed[pane] = typed.get(pane, \"\") + \"\".join(",
+  "            pane = \"\"\n            typed[pane] = typed.get(pane, \"\") + \"\".join("
+ ],
+ [
+  "p12 each call's text by itself",
+  "typed.get(pane, \"\") + \"\".join(",
+  "\"\".join("
+ ],
+ [
+  "p13 a variable not followed",
+  "            words = [_expand(w, command[:m.start()]) for w in words]\n",
+  ""
+ ]
+]

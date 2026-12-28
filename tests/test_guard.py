@@ -1971,6 +1971,45 @@ def test_no_session_is_started_under_another_roles_name(monkeypatch):
     assert "is not known" in why("claude --agent try-one")
 
 
+def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monkeypatch):
+    """Board #219 A: the start that is refused when run is refused when tmux types it into a pane, or starts a pane with
+    it; the project's operator starts its own roles that way, and no other project's."""
+    rg = _fresh_guard()
+    monkeypatch.setattr(rg, "_other_projects", lambda: ({"far-builder": ("Far", {})}, False))
+    body = {"named.sh": "tmux send-keys -t x 'claude --agent ex-verifier' Enter\n",
+            "agents.sh": 'tmux send-keys -t "$1" "claude --agent $2" Enter\ntmux new-window "claude --agent $2"\n'}
+    why = lambda cmd, role="ex-builder": rg.session_refusal(cmd, "/work/elsewhere", role, lambda p: body.get(os.path.basename(p)))
+    start = "claude --agent ex-verifier"
+    refused = (f"tmux send-keys -t ex:1.0 'cd /work/x && env -u A B=1 {start} --name ex-verifier' Enter",
+               f"tmux send -t %1 '{start}' C-m", f"tmux send-keys -t%1 -l '{start}'", f"tmux send-keys -lt %1 -- '{start}'",
+               "tmux send-keys -t %1 claude Space --agent Space ex-verifier Enter", f"tmux send-keys -t %1 C-u '{start}' Enter",
+               "tmux send-keys -t %1 'claude --agent ' && tmux send-keys -t %1 ex-verifier Enter",
+               f"tmux rename-window x \\; send-keys '{start}' Enter", f"L='{start}'; tmux send-keys -t %1 \"$L\" Enter",
+               "R=ex-verifier; tmux send-keys -t %1 \"claude --agent $R\" Enter", "tmux send-keys 'pi --role ex-verifier' Enter",
+               "tmux send-keys 'python3 background.py start ex-verifier' Enter", "tmux send-keys 'claude --name ex-verifier' Enter",
+               f"bash -c \"tmux send-keys '{start}' Enter\"", f"tmux send-keys \"bash -c '{start}'\" Enter", "bash named.sh",
+               f"tmux new-window -d -n x '{start}'", f"tmux neww -n x {start}", f"tmux new -d '{start}'",
+               f"tmux split-window -h 'cd x; {start}'", f"tmux respawn-pane -k -t %1 '{start}'")
+    for cmd in refused:
+        said = why(cmd)
+        assert said and "[others-name]" in said and "given to a pane" in said, (cmd, said)
+        assert why(cmd, "ex-operator") is None, "the project's operator"
+        assert why(cmd, "ex-verifier") is None, "its own name"
+    assert "[others-name]" in why(start, "ex-operator"), "run by itself it stays refused (#185 A)"
+    far = "tmux send-keys 'claude --agent far-builder' Enter"
+    assert "[others-name]" in why(far, "ex-operator") and "[others-name]" in why(far)
+    unread = 'for r in a b; do tmux send-keys -t %1 "claude --agent $r" Enter; done'
+    assert "[session-unread]" in why(unread) and why(unread, "ex-operator") is None
+    assert "[session-unread]" in why("tmux send-keys 'python3 background.py start $NOT_SET_X' Enter")
+    for fine in ("bash agents.sh %1 ex-verifier", 'tmux send-keys -t %1 "$TEXT" Enter', f"tmux send-keys 'echo {start}' Enter",
+                 "tmux send-keys -t ex-verifier '/land' Enter", "tmux send-keys -t claude 'x --agent ex-verifier' Enter",
+                 "tmux send-keys -t %1 'claude --agent ' && tmux send-keys -t %2 ex-verifier Enter",
+                 "tmux send-keys 'claude --agent try-one' Enter", "tmux new-window -d -n ex-verifier -c /work/x",
+                 "tmux send-keys 'claude' Enter '--agent ex-verifier' Enter", f"echo \"tmux send-keys '{start}' Enter\"",
+                 f"tmux display-message '{start}'", "tmux send-keys 'claude stop $NOT_SET_X' Enter"):
+        assert why(fine) is None, (fine, why(fine))
+
+
 def test_the_role_guard_keeps_every_role_off_the_live_tmux_server(tmp_path):
     """The reviewer, 2026-10-11, the Board #14: "A - Add the guard". Every role runs in a pane of the roles' tmux
     server, where $TMUX is set and tmux follows it ahead of TMUX_TMPDIR: a test's `TMUX_TMPDIR=<folder> tmux

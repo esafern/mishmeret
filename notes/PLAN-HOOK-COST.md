@@ -81,4 +81,3 @@ side. NOT RUN: the rest of the record by both guards, and the third project's; t
 - A long command still compiles what it uses.
 - `needs` is a second list beside a pattern: a program added to the pattern alone would be passed over. The test holds
   the two together.
-- `re` in this file is not the module: a name it lacks (`re.split`, say) is an AttributeError at that line's first use.

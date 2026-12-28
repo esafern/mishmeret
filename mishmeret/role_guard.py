@@ -59,6 +59,7 @@ import shlex
 import stat
 import subprocess
 import sys
+import types
 import unicodedata
 import warnings
 
@@ -81,9 +82,7 @@ class _Late:
         return getattr(self._made, name)
 
 
-class re:
-    compile, escape, search, match, fullmatch = _Late, _re.escape, _re.search, _re.match, _re.fullmatch
-    finditer, findall, sub, M, S = _re.finditer, _re.findall, _re.sub, _re.M, _re.S
+re = types.SimpleNamespace(**{**vars(_re), "compile": _Late})
 
 
 # THE PROJECT'S OWN (its .mishmeret/config.json, read by config.py): the operator, the roles' tmux session, the role
@@ -3892,7 +3891,9 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
 # NOR IS A SESSION STARTED UNDER ANOTHER ROLE'S NAME (the reviewer, Board #185 A): the guard and git's hooks take a
 # session's role from it. claude's --agent, pi's --role, and background.py's start, which agents.sh runs for the watch
 # and the reviewer: there the role is a variable, so a script's is let through.
-CLAUDE = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M,
+# NOR BY A LINE GIVEN TO A PANE (Board #219 A, notes/PLAN-PANE-STARTS.md): what tmux types there, or starts one with, is
+# read as a command of its own, for these starts alone. The project's operator starts its own roles that way.
+CLAUDE =re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M,
                     needs="claude pi")
 SESSION_VERBS = ("stop", "kill", "rm", "attach", "respawn")
 BACKGROUND_STEPS = ("stop", "type", "screen", "view", "resume", "start")
@@ -3949,10 +3950,44 @@ def _whose(target, resumed, names, homes=()):
     return out - {None}
 
 
+PANE_TYPES = re.compile(r"send(?:-k\w*)?")
+PANE_STARTS = re.compile(r"new|neww|new-[sw][\w-]*|sp[\w-]*|respawn[\w-]*|popup|display-po\w*")
+KEY = re.compile(r"(?:[CMS]-)+\S|(?:KP)?Enter|Escape|BSpace|B?Tab|Up|Down|Left|Right|Home|End|[DI]C|[NP]Page|F\d+",
+                 re.I)
+
+
+def _pane_lines(command, flat):
+    """What tmux's own commands in `command` give to a pane: for each target the text typed there, in order, a key such
+    as Enter as a line's end; and each word that a new pane is given, with the line from the word claude or pi on."""
+    typed, lines = {}, []
+    for m in _found(TMUX_KILL, command, flat):
+        for verb, *words in _tmux_calls(command[m.start(3):m.end(3)]):
+            words = [_expand(w, command[:m.start()]) for w in words]
+            if PANE_STARTS.fullmatch(verb):
+                lines += words
+                lines += [" ".join(words[i:]) for i, w in enumerate(words) if os.path.basename(w) in ("claude", "pi")]
+            if not PANE_TYPES.fullmatch(verb):
+                continue
+            pane, literal = "", False
+            while words and re.match(r"-[A-Za-z]", words[0]):
+                flag = words.pop(0)
+                literal |= "l" in flag and flag[1] not in "tcN"
+                if flag[-1] in "tcN" and words and (len(flag) == 2 or flag[1] not in "tcN"):
+                    value = words.pop(0)
+                    pane = value if flag[-1] == "t" else pane
+                elif flag[1] == "t":
+                    pane = flag[2:]
+            typed[pane] = typed.get(pane, "") + "".join(
+                w if literal else " " if w.lower() == "space" else "\n" if KEY.fullmatch(w) else w
+                for w in words[words[:1] == ["--"]:])
+    return lines + list(typed.values())
+
+
 @_twice
 def session_refusal(command, cwd, role=None, read=_read, depth=0):
     """None, or the reason to refuse `role` the command: it stops, or types into, another role's background session, or
-    starts one under another role's name (the comment above)."""
+    starts one under another role's name (the comment above). `depth`: 1 in a script, and 2 more in a line given to a
+    pane, which is judged for its starts alone."""
     masked, acts = mask(command), []            # (what it runs, its target or None for all, a resume, claude's own)
     starts = ("claude --agent", "claude --name", "pi --role", "background.py start")
     for m in _found(CLAUDE, command, masked):
@@ -3980,6 +4015,10 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
     # with no role written, xargs gives it one
     acts += [(f"background.py {verb}", (rest or [""])[0], False, False)
              for _, verb, rest in _calls(command, masked, "background.py") if verb in BACKGROUND_STEPS]
+    if depth > 1:                               # a script's variable passes there, as agents.sh has it
+        acts = [(what, name, False, True) for what, name, _, _ in acts if what in starts and not (
+            (role == OPERATOR or depth % 2) and re.search(r"[$`{*?\[]", name)
+            or role == OPERATOR and _role_named(name, ROLE_NAMES))]
     others, unread = _other_projects() if acts else ({}, False)
     names, homes = ROLE_NAMES | set(others), {o["homes"] for _, o in others.values() if o.get("homes")}
     for what, target, resumed, claudes in acts:
@@ -4022,6 +4061,10 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
         why = session_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), role, read, depth)
         if why:
             return why
+    for line in _pane_lines(command, masked):
+        why = session_refusal(line, cwd, role, read, depth + 2)
+        if why:
+            return f"{why} (in a line given to a pane)"
     return None
 
 # THE FILE TOOLS TOO (the reviewer, 2026-10-09: "A" - girsa-verifier's finding: this hook ran on Bash only, so a role's
