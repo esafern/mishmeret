@@ -465,6 +465,16 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M136 (the operator's #3074: the last pin has moved), 2026-12-28: README's Limits and REFERENCE for what 3a127965
+  brought, `builder-limits-2`, READY #3076, LANDED d1ec86a7..b5c40dfe, 810 passed, 109 skipped; after the push of #226 A.
+    * Written from the four plans and the kept findings; 64 rows asked of main's guard before a sentence was written. One
+      old sentence was false since 3a127965: a quoted or escaped cat is read.
+    * A SHORT LIST AFTER "NOT READ" IS TAKEN FOR THE WHOLE ONE: my Limits named fewer kinds than the plan on main
+      (#3076's LOW). Such a list is held against its plan's, kind by kind.
+    * A ROW THAT PASSES WHERE ITS PLAIN TWIN PASSES SAYS NOTHING: my first run on a listed folder had no folder there, and
+      all eight passed, the plain grep too. The plain form stands first in each group.
+    * #3073, two wrong refusals of the guard (`land.py land --help`; a search for the word --help): for my next touch of
+      role_guard.py, neither reproduced yet.
 - M135 (the operator's order of the small list, #3057), 2026-12-28: four landings, none a rule of the guard, not pushed.
     * REFERENCE's "A missing pin": NOT YET #3052, READY #3055, LANDED a8c0f681..e2aa9ed9, 809 passed, 109 skipped.
     * Tests that wait for the event, `builder-tests-under-load`, PLAN-TESTS-UNDER-LOAD.md: READY #3064 with a LOW, taken;

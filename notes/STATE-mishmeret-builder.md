@@ -34,17 +34,16 @@
   is for (#2827); a finding for Norm (#2858).
 - M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
 - The audit's findings (M128, M130), LANDED ..1a3fa371, pushed (#224 A), in every pin; README's Limits have them (M134).
-- The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
-  first project's key has moved, take out `NOT_YET` and take up the file's copies.
-- M131-M134 LANDED ..3a127965, not pushed: the head for the projects' one move (#3035); ours is made. M135, four small
-  landings, ..467fa849.
-- OWED once every pin is at 3a127965 or later, the forms on the Board alone till then: README's Limits and REFERENCE.md
-  (its sentence on `tmux send-keys` too) for #2981, #2984, #2992, #2997, #2963, #219 and #3043, from
-  .night/builder-keep (trees-and-names, shim-reader, typed-starts).
+- The secrets (#213 A; M129), LANDED ..06d360ce. #216 is A: when the operator writes that the first project's key has
+  moved, take out `NOT_YET` and take up the file's copies.
+- M131-M135 LANDED ..467fa849, pushed (#226 A); every project runs 3a127965. M136, README's Limits and REFERENCE for it,
+  LANDED ..b5c40dfe, not pushed. Nothing in flight.
+- At the next touch of role_guard.py: #3073's two wrong refusals (.night/builder-keep/wrong-refusals), the operator
+  answered whether each is mended. Open on main, so on the Board alone: #2997's and #3052's NOTEs, #3076's NOTE.
 
 ## Next, in order (#1016, the reviewer)
 
-1. NOTHING until the operator says that the last pin has moved (#3063); then what is OWED above.
+1. Nothing in hand: the next piece's turn is asked of the operator.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
