@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V583.** 2026-12-28 - #3061, the builder: the setup finds a shim kept in `.mishmeret/`, plan and build, cd03ed67: every probe done, the verdict waits for the whole suite. LOW, my own words of #3052 in the
+  reference go stale with it. A SENTENCE THAT NAMES WHERE A TOOL LOOKS IS SEARCHED FOR WHEN THE TOOL LOOKS ELSEWHERE. setup-shim-2026-12-28.md; verifier-keep/ss/.
+- **V582.** 2026-12-28 - #3060, the builder: three tests that wait for the event in place of a time, and one that runs alone, 1509dfab: READY TO LAND (#3064), 918 passed. LOW: a holding
+  command with no end outlives a killed pytest, the mend run. A TEST'S HELPER IS ASKED WHAT IT LEAVES WHEN THE RUN IS KILLED, not only when it fails. A fourth
+  test of the kind: tests/test_pi_role.py:208. tests-under-load-2026-12-28.md; verifier-keep/tw/.
 - **V581.** 2026-12-28 - #3054, the operator: our own pin d3b1cb42 -> 3a127965 and the third project named in `projects` (Board #225 A), dbc6f6c4: READY TO LAND (#3059), 918 passed. A NAME ADDED
   TO `projects` IS READ IN SEVEN PLACES (the Board's send, secrets, the fence's ports, the id check, SendMessage, a role's start, slots): each run by both pins. A PROBE
   ON A STAND-IN HOME HAS NO WATCH: a refusal that rests on a watch's ring is asked on the real one. own-pin-3a127965-2026-12-28.md; verifier-keep/pin24/.

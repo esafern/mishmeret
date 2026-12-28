@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - No escape row is due (V525).
-- READY, to be seen on main: builder-missing-pin-text at e9588470 (V580); operator-pin-3a1 at dbc6f6c4 (V581).
+- READY, to be seen on main: builder-tests-under-load at 1509dfab (V582). #3061, cd03ed67: the suite to come (V583).
 - Owed, the builder's: docs/REFERENCE.md's sentence on `send-keys`, once every pin has moved.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
@@ -54,7 +54,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
   f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/, ps3/ (V573), pn/. old365/, old268/. My own old scratch folders: looked at, then deleted, no asking (Board #223 B).
+- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/, ps3/ (V573), pn/, pin24/, tw/, ss/. old365/, old268/. My own old scratch folders: looked at, then deleted, no asking (Board #223 B).
 
 ## How to resume
 
