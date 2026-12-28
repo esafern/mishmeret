@@ -9,7 +9,8 @@ before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; we run d3b1cb42. THE NEXT PUSH waits until both run d3b1cb42 or
 later, each on its reviewer's word: Girsa's operator told (#13789 there), Norm's note with the reviewer to relay. Till then
-#2981's case, d3b1cb42's LOWs and #219's forms on the Board alone.
+#2981's case, d3b1cb42's LOWs and #219's forms on the Board alone. #219's piece is in its round (#3020); once on main, a push
+past it waits for the pins to hold it: tell both projects that head, one move in place of two, if they have not moved.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.

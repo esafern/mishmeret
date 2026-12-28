@@ -37,6 +37,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Girsa's operator told (#13789 there); Norm's note, .night/operator-keep/norm-pushed-2026-12-28.txt, on the clipboard for the
   reviewer to relay. THE NEXT PUSH waits until both run d3b1cb42 or later; each says when it has moved, and its own main then
   waits for that push.
+- #3020, the verifier's copy: #219's piece NOT YET at 8c1e176d, one round, its forms on the Board alone; README's Limits,
+  builder-limits at b06f343e, READY TO LAND, the builder lands it. Once #219's piece is on main, a push past it waits for the
+  pins to hold it too: one move for Girsa and Norm, to that head, in place of two - said to the reviewer.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
