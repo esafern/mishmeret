@@ -1989,7 +1989,14 @@ def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monke
                "tmux send-keys 'python3 background.py start ex-verifier' Enter", "tmux send-keys 'claude --name ex-verifier' Enter",
                f"bash -c \"tmux send-keys '{start}' Enter\"", f"tmux send-keys \"bash -c '{start}'\" Enter", "bash named.sh",
                f"tmux new-window -d -n x '{start}'", f"tmux neww -n x {start}", f"tmux new -d '{start}'",
-               f"tmux split-window -h 'cd x; {start}'", f"tmux respawn-pane -k -t %1 '{start}'")
+               f"tmux split-window -h 'cd x; {start}'", f"tmux respawn-pane -k -t %1 '{start}'",
+               # a text of two lines; the newest verb; two more spellings of the line's end; a script; no pane (#3018)
+               f"tmux send-keys -t %1 '{start} \"line one\nline two\"' Enter", f"tmux send-keys 'cd /x\n{start}' Enter",
+               f"tmux new-window 'cd /x\n{start}'", f"tmux send-keys '{start}\n'", f"tmux new-pane '{start}'",
+               f"tmux newp {start}", f"tmux send-keys 'cd /x' ^M '{start}' ^J", f"tmux send-keys 'cd /x' $'\\n{start}\\n'",
+               "tmux send-keys 'bash start.sh' Enter", "tmux new-window 'bash start.sh'", f"tmux run-shell '{start} -p x'",
+               f"tmux run '{start} -p x'")
+    body["start.sh"] = start + "\n"
     for cmd in refused:
         said = why(cmd)
         assert said and "[others-name]" in said and "given to a pane" in said, (cmd, said)
@@ -2006,7 +2013,9 @@ def test_no_role_but_the_operator_starts_another_by_a_line_given_to_a_pane(monke
                  "tmux send-keys -t %1 'claude --agent ' && tmux send-keys -t %2 ex-verifier Enter",
                  "tmux send-keys 'claude --agent try-one' Enter", "tmux new-window -d -n ex-verifier -c /work/x",
                  "tmux send-keys 'claude' Enter '--agent ex-verifier' Enter", f"echo \"tmux send-keys '{start}' Enter\"",
-                 f"tmux display-message '{start}'", "tmux send-keys 'claude stop $NOT_SET_X' Enter"):
+                 f"tmux display-message '{start}'", "tmux send-keys 'claude stop $NOT_SET_X' Enter",
+                 "(cd /x; tmux )", 'tmux "open', "tmux send-keys 'bash agents.sh %1 ex-verifier' Enter",
+                 f"tmux send-keys -t %1 'read what follows: {start}\nand answer' Enter"):
         assert why(fine) is None, (fine, why(fine))
 
 

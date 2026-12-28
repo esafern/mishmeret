@@ -646,6 +646,10 @@
   }
  },
  "notes/role-sessions/mutations.json": {
+  "s27 a script not read": {
+   "old": "            why = body and session_refusal(body, here, role, read, depth + 1)",
+   "new": "            why = None"
+  },
   "s24 another project's roles not known": {
    "old": "    names, homes = ROLE_NAMES | set(others), ",
    "new": "    names, homes = ROLE_NAMES, "

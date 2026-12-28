@@ -1,5 +1,40 @@
 [
  [
+  "p15 a text cut at a newline within its quotes",
+  "        given = GIVEN.match(command, m.start(3)).group()\n",
+  "        given = command[m.start(3):m.end(3)]\n"
+ ],
+ [
+  "p16 tmux with no word after it, a fault",
+  "[<>]|\" + WORD + \")*\")",
+  "[<>]|\" + WORD + \")+\")"
+ ],
+ [
+  "p17 the newest verb for a pane not known",
+  "new|new[wp]|new-[psw][\\w-]*|",
+  "new|neww|new-[sw][\\w-]*|"
+ ],
+ [
+  "p18 a start that needs no pane",
+  "|display-po\\w*|run|run-\\w*\")",
+  "|display-po\\w*\")"
+ ],
+ [
+  "p19 a caret key typed as its name",
+  "(?:\\^|(?:[CMS]-)+)\\S|",
+  "(?:[CMS]-)+\\S|"
+ ],
+ [
+  "p20 an ANSI-C text not decoded",
+  "        given = ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given)\n",
+  ""
+ ],
+ [
+  "p21 a script that a pane is given to run, not read",
+  "    if not depth % 2:\n",
+  "    if depth == 0:\n"
+ ],
+ [
   "p1 a line given to a pane is not read",
   "    for line in _pane_lines(command, masked):\n",
   "    for line in ():\n"

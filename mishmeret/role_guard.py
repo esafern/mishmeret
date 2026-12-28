@@ -3893,7 +3893,7 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
 # and the reviewer: there the role is a variable, so a script's is let through.
 # NOR BY A LINE GIVEN TO A PANE (Board #219 A, notes/PLAN-PANE-STARTS.md): what tmux types there, or starts one with, is
 # read as a command of its own, for these starts alone. The project's operator starts its own roles that way.
-CLAUDE =re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M,
+CLAUDE = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M,
                     needs="claude pi")
 SESSION_VERBS = ("stop", "kill", "rm", "attach", "respawn")
 BACKGROUND_STEPS = ("stop", "type", "screen", "view", "resume", "start")
@@ -3951,9 +3951,11 @@ def _whose(target, resumed, names, homes=()):
 
 
 PANE_TYPES = re.compile(r"send(?:-k\w*)?")
-PANE_STARTS = re.compile(r"new|neww|new-[sw][\w-]*|sp[\w-]*|respawn[\w-]*|popup|display-po\w*")
-KEY = re.compile(r"(?:[CMS]-)+\S|(?:KP)?Enter|Escape|BSpace|B?Tab|Up|Down|Left|Right|Home|End|[DI]C|[NP]Page|F\d+",
-                 re.I)
+PANE_STARTS = re.compile(r"new|new[wp]|new-[psw][\w-]*|sp[\w-]*|respawn[\w-]*|popup|display-po\w*|run|run-\w*")
+KEY = re.compile(r"(?:\^|(?:[CMS]-)+)\S|(?:KP)?Enter|Escape|BSpace|B?Tab|Up|Down|Left|Right|Home|End|[DI]C|[NP]Page"
+                 r"|F\d+", re.I)
+# to the shell's own end of the command: a newline inside quotes is the text's, where TMUX_KILL, read on the mask, stops
+GIVEN = re.compile(r"(?:[ \t]|\\\n|[<>]|" + WORD + ")*")
 
 
 def _pane_lines(command, flat):
@@ -3961,7 +3963,10 @@ def _pane_lines(command, flat):
     as Enter as a line's end; and each word that a new pane is given, with the line from the word claude or pi on."""
     typed, lines = {}, []
     for m in _found(TMUX_KILL, command, flat):
-        for verb, *words in _tmux_calls(command[m.start(3):m.end(3)]):
+        given = GIVEN.match(command, m.start(3)).group()
+        spots = _ansi_spots(given)
+        given = ANSI_C.sub(lambda a: _ansi(a) if a.start() in spots else a.group(), given)
+        for verb, *words in _tmux_calls(given):
             words = [_expand(w, command[:m.start()]) for w in words]
             if PANE_STARTS.fullmatch(verb):
                 lines += words
@@ -4050,11 +4055,11 @@ def session_refusal(command, cwd, role=None, read=_read, depth=0):
                     f"{', '.join(whose)} - a role's session is stopped and typed into by the watch, its own finish or the "
                     f"reviewer, in a terminal of their own; what you need of it goes on the Board (`board.py send --to "
                     f"{whose[0]}`). A session that you started yourself is reached by its whole id")
-    if depth == 0:
+    if not depth % 2:
         for m, path, a in scripts_run(command, masked):
             here = _dir_before(command, masked, a, cwd)
             body = _as_run(_script(here, path, read), m, command)
-            why = body and session_refusal(body, here, role, read, 1)
+            why = body and session_refusal(body, here, role, read, depth + 1)
             if why:
                 return f"{why} (in the script {path})"
     for m in shell_c(command, masked):
