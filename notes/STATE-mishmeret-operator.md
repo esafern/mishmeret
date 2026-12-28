@@ -7,11 +7,11 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, we d3b1cb42. THE PUSH of 1a3fa371 is scanned and asked on the Board
-(O32, the log); on A: the push skill's step 5, girsa-operator told, and a note for Norm: both mains wait for it. Then their
-move to d3b1cb42 or later, which the next push waits for; till then #2981's case and d3b1cb42's LOWs on the Board alone.
+PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; we run d3b1cb42. THE NEXT PUSH waits until both run d3b1cb42 or
+later, each on its reviewer's word: Girsa's operator told (#13789 there), Norm's note with the reviewer to relay. Till then
+#2981's case, d3b1cb42's LOWs and #219's forms on the Board alone.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
-OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32); left of it: one click on a file's path on the Board.
+OUR PIN MOVE AND THE TMUX SERVER, `tmux -L mishmeret`, DONE (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).

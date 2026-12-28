@@ -27,11 +27,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   The branches deleted, four of them by `git branch -D` on the reviewer's "yes" in my pane (09:41): two held what landed
   (`git cherry`), two were replaced. THE WATCH BACK, the reviewer's line: 09:42 it started the verifier in %2 (#3010) and
   rang the builder (#3012) on the new server; the architect's pi up in %0. The builder told to go on, README's Limits its
-  own now (#3016). LEFT OF THE MOVE: the click on a real file.
+  own now (#3016). The click on a file's path, Q&A #12: "works", the
+  reviewer in my pane, 09:46. THE MOVE IS COMPLETE.
 - BEFORE THE PUSH, read: norm-builder's pi started anew 12-27 22:53, after Norm's pin commit of 21:28; origin's main 8185ee87
   by ls-remote. THE SCAN of 8185ee87..1a3fa371, 58 commits, a fast-forward: the lane check PASS, key shapes 0, my names file's
   hits 13 lines, all the standard name of Claude Code's login file, in 3 files on origin already. The push asked on the Board
   (A: 1a3fa371 now; B: Girsa and Norm to d3b1cb42 first, then all).
+- PUSHED 8185ee87..1a3fa371, 58 commits, on #224 A (09:45, the page), fetched again just before; read back by ls-remote, 09:47.
+  Girsa's operator told (#13789 there); Norm's note, .night/operator-keep/norm-pushed-2026-12-28.txt, on the clipboard for the
+  reviewer to relay. THE NEXT PUSH waits until both run d3b1cb42 or later; each says when it has moved, and its own main then
+  waits for that push.
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
