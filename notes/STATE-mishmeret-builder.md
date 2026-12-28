@@ -38,12 +38,13 @@
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
 - The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
-- M132: #2981, the linker, the hook's cost and the guard's LOWs, LANDED ..d3b1cb42, not pushed. Nothing in flight.
+- M132 LANDED ..d3b1cb42, not pushed.
+- M133: `builder-219` at 8c1e176d (#219 A; PLAN-PANE-STARTS.md), suite clean, asked of the verifier. Lands after our pin's
+  move (#3007), `--because "Board #80 A"`; then tell the operator. Forms on the Board alone.
 
 ## Next, in order (#1016, the reviewer)
 
-1. The operator's #2974, its first (.night/builder-keep/typed-starts): waits for #219. Stop for the tmux move at the
-   operator's word.
+1. M133. Then the small list, its turn asked of the operator.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript;

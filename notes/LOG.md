@@ -465,6 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M133 (Board #219 A, the operator's #2974, its first), 2026-12-28, `builder-219` at 8c1e176d, PLAN-PANE-STARTS.md: a
+  role's start is judged where it runs, for all but the project's operator. The whole suite inside the fence: 783 passed,
+  109 skipped. With mishmeret-verifier; it lands after our own pin's move (#3007).
+    * MY COUNT IN #219 WAS BY WORDS: two of its 36 were strings in a test, and the record holds 42. Read as commands, by
+      the rule itself, before a number goes to the reviewer.
+    * #2995's NIT, left as costing a round, cost me a dead guard the next day: `re` lacked a flag. Taken here.
+    * Three older rows lost their line to my first form; the depth carries what a new parameter did, and they stand.
 - M132 (the operator's #2981 and #2974), 2026-12-27 and 28:
     * #2981, `builder-2981`: a git that gives the guard no answer refuses the call. READY #2984 with two LOWs, LANDED
       4213358e..8be6621e, 773 passed, 109 skipped. Landed with the LOWs open, since the projects ran the regression.
