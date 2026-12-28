@@ -71,3 +71,18 @@ which are the kinds that the plan names. Of the 89, none is refused. 88 of the r
 Run: the suite, 892 collected, 892 passed, none skipped; p1 to p21 and the re-pointed s27, each RED at its own rule; session_refusal, main's and the
 round's, on the 3,686 commands of ours and the first project's that name tmux or wezterm: 0 changed, 0 faults; the sessions' own scripts pass; the whole
 hook on a long text takes what main's takes. Not run: rule 45 by the whole hook, owed on the last head. Net code lines over main: 54 in, 6 out.
+
+## The second round, 31106175578dc9bb7109b282fc234616584d1e21 (#3032), its three commits put on main a68d27d4: READY TO LAND
+
+Both findings are done; role_guard.py is byte for byte the second mend. The 265 rows: 21 of the 176 starts are let through, the kinds that the plan's
+limits name, and none of the 89 others is refused.
+
+THE KILL RULE reads by the same new word, so it has a table of its own, 72 rows, each run on a private server: nothing that main refuses is let through,
+8 stops that main lets through are refused, and one shape that tmux itself rejects is refused as well.
+
+LOW, older than the piece, for one of its own: a kind of text that the kill rule still cuts short, on main and here. Its form is on the Board alone.
+
+Run: the suite, 892 collected, 892 passed, none skipped; p1 to p23, s27 and l18, each RED at its own rule; the 265 forms cut at every character, 24,214
+texts, no fault; the first project's 1,933 commands with tmux or wezterm by the changed rule, 0 changed; rule 45 by
+the whole hook on all 58,757 commands of ours, 0 changed, the same word for word, main's side of this morning used again.
+Not run: a popup, which needs a terminal attached; WezTerm; another machine's tmux; Linux. Net code lines over main: 59 in, 7 out.

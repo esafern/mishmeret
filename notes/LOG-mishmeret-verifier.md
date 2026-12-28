@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V577.** 2026-12-28 - #3031, the operator: our own shim's reader and the lane check's names, aed1c258: READY TO LAND (#3038). One LOW older than the commit, in the lane
+  check, its form on the Board alone, its mend run. A PROBE THAT READS A REFUSAL FROM rc 1 COUNTS A CRASH AS ONE: my first mend crashed the check on every commit and
+  read as a success; the check's own word FAIL is asked for too. own-shim-and-lane-names-2026-12-28.md; verifier-keep/os/.
+- **V576.** 2026-12-28 - #3032, the builder: the second round on a role's start given to a pane, 31106175: READY TO LAND (#3033; the copy #3034). No finding on it. One LOW older, in the kill
+  rule. A RULE THAT SHARES A CHANGED READER GETS ITS OWN TABLE (ps3/kills.py, 72 forms on private servers). MAIN'S SIDE OF RULE 45 IS USED AGAIN while its guard and
+  our config have not changed since: half the run. pane-starts-2026-12-28.md; verifier-keep/ps3/.
 - **V575.** 2026-12-28 - #3026, the builder: the round on a role's start given to a pane, 1a6710da: NOT YET (#3029; the copy #3030). The seven findings done; one MEDIUM new,
   in the first head too, with no row in my first table; one NIT. A MEND I SUGGEST IS RUN ON EVERY FORM CUT AT EVERY CHARACTER before it goes out (ps3/faults.py): the first
   one faulted the hook, and the builder found it. Two misses of mine on the Board, R37 and R65. The suite 892 passed, 22 rows RED, 265 forms, 3,686 commands with 0
