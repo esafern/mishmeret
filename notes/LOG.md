@@ -465,9 +465,23 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
-- M133 (Board #219 A, the operator's #2974, its first), 2026-12-28, `builder-219` at 8c1e176d, PLAN-PANE-STARTS.md: a
-  role's start is judged where it runs, for all but the project's operator. The whole suite inside the fence: 783 passed,
-  109 skipped. With mishmeret-verifier; it lands after our own pin's move (#3007).
+- M134 (the operator's #3016 and #3035), 2026-12-28: what the projects' next move brings, LANDED ..3a127965, not pushed.
+    * README's Limits and REFERENCE.md for the audit's guard pieces, `builder-limits`: READY #3023, LANDED ..da6fd5a7.
+    * girsa-verifier's #3027 and a LOW of #3033, one piece, `builder-program-names`, PLAN-PROGRAM-NAMES.md: the rules on
+      files know a program however its name is quoted, and the kill rule reads tmux's words further. NOT YET #3043,
+      READY #3047, LANDED 1fdb7e92..3a127965, 809 passed, 109 skipped. The forms are on the Board alone.
+    * THE REPORT NAMED THE READERS, AND THE WRITERS HAD IT TOO: each program asked of each rule in its plain and quoted
+      spelling, one table, showed 28 where the message had three.
+    * MY SHARED READER WAS A STEP BACK FROM MAIN (#3043's MEDIUM): I put one rule's end of a text in place of another's,
+      and compared the two on the record alone, which held none of the forms. Where a reader is replaced, the old one's
+      reach is tried by forms too; it takes the further end of the two now.
+    * REFERENCE's "A missing pin", `builder-missing-pin-text` at b7c7eeb7, is with mishmeret-verifier.
+- M133 (Board #219 A, the operator's #2974, its first), 2026-12-28, `builder-219`, PLAN-PANE-STARTS.md: a role's start is
+  judged where it runs, for all but the project's operator. NOT YET #3018 and #3029, READY #3033, LANDED
+  acd99358..c51652c9, 783 passed, 109 skipped.
+    * TWO ROUNDS ON HOW A TEXT ENDS: at a newline in quotes, then at a quote escaped within them. My forms had been the
+      record's 42, which are plain. The shell's quoting is a list; each of its kinds is a form to try before a request.
+    * The verifier's trial mend faulted on tmux with no word after it: a mend that is handed over is run like my own.
     * MY COUNT IN #219 WAS BY WORDS: two of its 36 were strings in a test, and the record holds 42. Read as commands, by
       the rule itself, before a number goes to the reviewer.
     * #2995's NIT, left as costing a round, cost me a dead guard the next day: `re` lacked a flag. Taken here.

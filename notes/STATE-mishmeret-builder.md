@@ -9,7 +9,7 @@
 - --tests appends (#108 A). Open: land.py's other one-value options keep their last.
 - script-and-cd (#103 A, #106 A). Open: B, a keyword's cd before the place readers;
   `cat <<W | tee F`.
-- #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f; #1388's items done (#1480). A commit changing
+- #104's fix (deadline, [heredoc-write]), LANDED 58c1244..020fb3f. A commit changing
   guard-measure's rules.py carries --because "Board #113 B" (no row). Open: a faster guard, to-do; the architect
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: NOTE 1 (y7 GREEN), NIT 1.
@@ -23,33 +23,34 @@
 
 ## In flight
 
-- The fence for roles run by pi (M95), the hand (M91), LANDED. At 97% of the week: finish and exit (#164 A).
+- At 97% of the week: finish and exit (#164 A).
 - M99-M101 LANDED ..22518f66. What #2385, #2427 and #2430 leave open is on the Board alone (#2157; #184 A).
 - M102-M115 LANDED ..86f55f23: the fence and its homes, land.py's two words, the drill faster. Open: #2733's NOTE 2.
 - On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
 - Job slots (#520; M116), LANDED ..119b11aa. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
-- M117 LANDED ..9c49af1f. Guard gaps: #2778's note 2.
+- M117. Open: #2778's note 2.
 - M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
   is for (#2827); a finding for Norm (#2858).
 - M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
-- The audit's findings (M128, M130), LANDED ..d7fcefe2, ..1a3fa371 (#2949), not pushed. Owed once every pin has moved:
-  README's Limits and REFERENCE.md, from .night/builder-keep/trees-and-names and audit-lows.
+- The audit's findings (M128, M130), LANDED ..1a3fa371, pushed (#224 A), in every pin; README's Limits have them (M134).
 - The secrets (#213 A; M129), LANDED ..06d360ce, not pushed (#2938). #216 is A: when the operator writes that the
   first project's key has moved, take out `NOT_YET` and take up the file's copies.
-- The small items (M131), LANDED ..60b823cc. In REFERENCE.md, once every shim has #2970's lines: "A missing pin".
-- M132 LANDED ..d3b1cb42, not pushed.
-- M133: `builder-219` at 8c1e176d (#219 A; PLAN-PANE-STARTS.md), suite clean, asked of the verifier. Lands after our pin's
-  move (#3007), `--because "Board #80 A"`; then tell the operator. Forms on the Board alone.
+- M131-M134 LANDED ..3a127965, not pushed: the head for the projects' one move (#3035). REFERENCE's "A missing pin":
+  `builder-missing-pin-text` at b7c7eeb7, asked of the verifier; land it (`--plan notes/PLAN-SHIM-READER.md`).
+- OWED once every pin is at 3a127965 or later, the forms on the Board alone till then: README's Limits and REFERENCE.md
+  (its sentence on `tmux send-keys` too) for #2981, #2984, #2992, #2997, #2963, #219 and #3043, from
+  .night/builder-keep (trees-and-names, shim-reader, typed-starts).
 
 ## Next, in order (#1016, the reviewer)
 
-1. M133. Then the small list, its turn asked of the operator.
+1. "A missing pin". Then the small list, its turn asked of the operator.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small, turn not set: #947 a second session's board.py finds no transcript;
    #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
-   cpu_watch.py, hand.py: --check passes with no Board (#2788); #547; #2971's LOW and NOTE; #2967's NIT.
+   cpu_watch.py, hand.py: --check passes with no Board (#2788); #547; #2971's LOW and NOTE; #2967's NIT;
+   a long text given to tmux outruns the guard (#3047).
    test_ref_hook.py's two-names test fails alone (its tag does not move).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest. A test main
   collects keeps its name (#197 A).
