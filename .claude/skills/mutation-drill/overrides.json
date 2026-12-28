@@ -606,6 +606,14 @@
   }
  },
  "notes/env-gap/mutations.json": {
+  "b1 a pattern goes on from its last match": {
+   "old": "(m for flat, a, b in _levels(command, masked)\n                         if not pattern.needs or any(flat.find(w, a, b) >= 0 for w in pattern.needs)\n                         for m in pattern.finditer(flat, a, b))",
+   "new": "pattern.finditer(_levels(command, masked)[0][0])"
+  },
+  "b2 every pattern over the mask": {
+   "old": "(m for flat, a, b in _levels(command, masked)\n                         if not pattern.needs or any(flat.find(w, a, b) >= 0 for w in pattern.needs)\n                         for m in pattern.finditer(flat, a, b))",
+   "new": "pattern.finditer(masked)"
+  },
   "f14 SCRIPT over the mask": {
    "old": "    found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)",
    "new": "    found = [*SCRIPT.finditer(masked), *(SCRIPT_AT.match(masked, s)"
@@ -692,6 +700,10 @@
   }
  },
  "notes/a12-gaps/mutations.json": {
+  "a1 item 7: the hand-over words to the line's end again": {
+   "old": "|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\\s)\" + ARGS, re.M,",
+   "new": "|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\\s)([^;&|\\n]*)\", re.M,"
+  },
   "a28 item 2: the running pin removable": {
    "old": "            if running and (_as_named(running, real.rstrip(os.sep)) + os.sep).startswith(real.rstrip(os.sep) + os.sep):",
    "new": "            if False:"

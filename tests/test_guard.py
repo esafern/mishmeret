@@ -5395,7 +5395,7 @@ def test_prefix_readers_lists_every_pattern_that_compiles_prefix():
                 on_start += [t.id for t in node.targets if isinstance(t, ast.Name)]
     unnamed = set(on_start) - set(rg.PREFIX_READERS) - set(rg.PREFIX_NOT_READ)
     assert on_start and not unnamed, unnamed
-    assert all(isinstance(getattr(rg, n, None), re.Pattern) and why for n, why in rg.PREFIX_NOT_READ.items()), \
+    assert all(isinstance(getattr(rg, n, None), rg.re.compile) and why for n, why in rg.PREFIX_NOT_READ.items()), \
         rg.PREFIX_NOT_READ
 
 

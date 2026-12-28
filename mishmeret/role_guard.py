@@ -54,7 +54,7 @@ import glob
 import itertools
 import json
 import os
-import re
+import re as _re
 import shlex
 import stat
 import subprocess
@@ -63,6 +63,28 @@ import unicodedata
 import warnings
 
 import config
+
+
+# A PATTERN IS COMPILED AT ITS FIRST USE (notes/PLAN-HOOK-COST.md): each call of a tool runs this file anew, and to compile
+# every pattern at its start took most of the call's time, 0.2 s and more. So `re` here is Python's own but for compile.
+class _Late:
+    """What re.compile gives in this file. `needs`: words, one of which every match holds (read by `_found`)."""
+
+    def __init__(self, pattern, flags=0, needs=""):
+        self.pattern, self._flags, self.needs = pattern, flags, needs.split()
+
+    @functools.cached_property
+    def _made(self):
+        return _re.compile(self.pattern, self._flags)
+
+    def __getattr__(self, name):
+        return getattr(self._made, name)
+
+
+class re:
+    compile, escape, search, match, fullmatch = _Late, _re.escape, _re.search, _re.match, _re.fullmatch
+    finditer, findall, sub, M, S = _re.finditer, _re.findall, _re.sub, _re.M, _re.S
+
 
 # THE PROJECT'S OWN (its .mishmeret/config.json, read by config.py): the operator, the roles' tmux session, the role
 # whose code landing names a plan, and the `guard` table - the corpus roots' list and its fallback, the other trees
@@ -230,7 +252,7 @@ PREFIX_NOT_READ = {
 # one (`git "push"`, `git \push`) matched nothing and every rule let it through; it is on git's line, not the next
 GIT = re.compile(BOUNDARY + PREFIX + r"(?:\S*/)?git"
                  r"((?:\s+-[Cc]\s+" + WORD + r"|\s+--(?:git-dir|work-tree|namespace|config-env|attr-source)\s+" + WORD
-                 + r"|\s+-" + WORD + r")*)[ \t]+(?!-)(" + WORD + r")([^;&|\n]*)", re.M)
+                 + r"|\s+-" + WORD + r")*)[ \t]+(?!-)(" + WORD + r")([^;&|\n]*)", re.M, needs="git")
 SHELL_C = re.compile(r"(?<![\w-])" + SHELL + r"\s+(?:-\w+\s+)*-c\s+(\"(?:[^\"\\]|\\.)*\"|'[^']*')"
                      r"|(?<![\w-])" + SHELL + r"(?:\s+-\w+)*\s*<<<\s*(\"(?:[^\"\\]|\\.)*\"|'[^']*')"
                      # eval's words and trap's string are a command too (girsa-verifier's LOW 1 on 110415f: `eval "git
@@ -389,6 +411,8 @@ def scripts_run(command, masked):
     matches do not overlap, and the mask keeps a quote's newline, so a WORD begun inside a blanked multi-line quote
     could swallow the statements after it (mishmeret-verifier's MEDIUM 1 on #103's plan): SCRIPT_AT is matched at each
     statement's start too, each word read once. A shell's `-n` (any flag cluster holding n) reads, runs nothing."""
+    if ".sh" not in _UNQUOTED.sub("", command):
+        return
     found = [*_found(SCRIPT, command, masked), *(SCRIPT_AT.match(_flat_at(command, masked, s), s)
                                                  for s, _ in _statements(command, masked))]
     seen = set()
@@ -653,7 +677,9 @@ def _levels(command, masked):
 @functools.lru_cache(maxsize=512)       # the rules ask one line the same patterns, and `_twice` asks each again (#2148)
 def _found(pattern, command, masked):
     """`pattern`'s matches in the command and in each substitution of its own (`_levels`), in order."""
-    return tuple(sorted((m for flat, a, b in _levels(command, masked) for m in pattern.finditer(flat, a, b)),
+    return tuple(sorted((m for flat, a, b in _levels(command, masked)
+                         if not pattern.needs or any(flat.find(w, a, b) >= 0 for w in pattern.needs)
+                         for m in pattern.finditer(flat, a, b)),
                         key=lambda m: m.start()))
 
 
@@ -2435,7 +2461,7 @@ NO_ROLE = "a session with no role"
 # into the main repository, so a copy of it shares that worktree's index and HEAD - girsa-verifier's `git checkout <rev>
 # -- tests/` in such a copy staged into its worktree; the reviewer's sweep for missing gates, 2026-10-27). Refused for
 # every role: a recursive `cp` whose source is a linked worktree's top folder (a `.git` that is a file).
-CP = re.compile(BOUNDARY + PREFIX + r"(?:\S*/)?cp(?=\s)([^;&|\n]*)", re.M)
+CP = re.compile(BOUNDARY + PREFIX + r"(?:\S*/)?cp(?=\s)([^;&|\n]*)", re.M, needs="cp")
 
 
 def _home_as_tilde(path):
@@ -2663,7 +2689,8 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
 # -x into it, xargs, an interpreter's or a script's own writes, ditto, dd, wget with no -O (it makes `<name>.1`).
 HANDOVER = tuple(os.path.realpath(os.path.expanduser(f)) for f in GUARD.get("handover", ()))  # absent: none
 HANDOVER_PROG = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget"
-                           r"|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\s)" + ARGS, re.M)
+                           r"|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\s)" + ARGS, re.M,
+                           needs="ln cp install rsync mv rm unlink tee curl wget sed perl ruby awk truncate find dd")
 REDIRECT_TO = re.compile(r"(?:&>>?|>>|>\||(?<![<>&=-])>)(?!&)[ \t]*(" + WORD + ")")
 NAMES, CONTENT = "names", "content"
 OPT_ARGS = {"cp": "t", "mv": "t", "ln": "t", "install": "tmogS", "rsync": "eTf", "curl": "oHdXAeburTwFKxEmyYzCQ",
@@ -2778,7 +2805,8 @@ def _landing(prog, opts, paths, here):
 # the folder the command runs in (`$xargs`, `$unnamed`).
 EDITS, DELETES = "edits", "deletes"
 A_REDIRECT = "a redirect"
-INTERPRETER = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(python[\d.]*|perl|ruby|node)(?=\s)" + ARGS, re.M)
+INTERPRETER = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(python[\d.]*|perl|ruby|node)(?=\s)" + ARGS, re.M,
+                         needs="python perl ruby node")
 CODE_FLAGS = {"perl": ("-e", "-E"), "ruby": ("-e",), "node": ("-e", "--eval", "-p", "--print")}
 
 
@@ -3211,9 +3239,9 @@ PATHISH = re.compile(r"[^\s'\"`;|&<>(),=]+")
 # a word the shell reads as another: `"$HOME"/.claude.json`, an escaped character, a brace list
 QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'\\{])""" + WORD)
 READS_UNDER = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(e?grep|fgrep|rg|cp|rsync|tar|zip|ditto|find)"
-                         r"(?![^\s;&|()<>])" + ARGS + ")", re.M)
+                         r"(?![^\s;&|()<>])" + ARGS + ")", re.M, needs="grep rg cp rsync tar zip ditto find")
 CLAUDE_MCP = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?claude\s+mcp\s+(get|add-json|add)(?![^\s;&|()<>])"
-                        + ARGS + ")", re.M)
+                        + ARGS + ")", re.M, needs="mcp")
 RUNS = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(" + WORD + ")" + ARGS + ")", re.M)
 # `find D | xargs cat` reads under D, and with stages between: `find D -print | sort | xargs cat` (V134 round, LOW 1)
 XARGS_AFTER = re.compile(r"(?:[ \t]*\|(?!\|)[^|;&\n]*)*?[ \t]*\|(?!\|)[ \t]*(?:\S*/)?xargs(?![^\s;&|()<>])")
@@ -3547,13 +3575,14 @@ def script_refusal(command, cwd, role=None, scripts=None):
 # takes no prefix of one. Not covered, as tmux's: wezterm behind a variable or a shell function, `kill <pid>`.
 TMUX_PREFIX = PREFIX      # one list of wrappers (it was a second copy of PREFIX's)
 TMUX_KILL = re.compile(BOUNDARY + "(" + TMUX_PREFIX + r")(?:\S*/)?tmux((?:\s+-(?:[2CDlNuvV]+|[cfLST]\s*" + WORD + r"))*)\s+"
-                       r"(?!-)([^;&|\n]+)", re.M)       # tmux's own commands (_tmux_calls)
+                       r"(?!-)([^;&|\n]+)", re.M, needs="tmux")       # tmux's own commands (_tmux_calls)
 KILL_VERBS = ("kill-server", "kill-session", "kill-window", "kill-pane")
 KILL_ALIASES = {"killw": "kill-window", "killp": "kill-pane"}
-PKILL = re.compile(BOUNDARY + TMUX_PREFIX + r"(?:\S*/)?(?:pkill|killall|taskkill)(?![\w-])([^;&|\n]*)", re.M)
+PKILL = re.compile(BOUNDARY + TMUX_PREFIX + r"(?:\S*/)?(?:pkill|killall|taskkill)(?![\w-])([^;&|\n]*)", re.M,
+                   needs="pkill killall taskkill")
 WEZ_KILL = re.compile(BOUNDARY + "(" + TMUX_PREFIX + r")(?:\S*/)?wezterm(?:\.exe)?(?:\s+(?:-n|--skip-config|--config(?:-file)?"
                       r"(?:=|\s+)" + WORD + r"))*\s+cli(?:\s+(?:--no-auto-start|--prefer-mux|--class(?:=|\s+)" + WORD
-                      + r"))*\s+kill-pane(?![\w-])", re.M)
+                      + r"))*\s+kill-pane(?![\w-])", re.M, needs="wezterm")
 WEZ_EXPORT = re.compile(r"(?<![\w-])export\s+WEZTERM_UNIX_SOCKET=")
 
 
@@ -3849,7 +3878,8 @@ def tmux_refusal(command, cwd, read=_read, own_env=False, depth=0, own_wez=False
 # NOR IS A SESSION STARTED UNDER ANOTHER ROLE'S NAME (the reviewer, Board #185 A): the guard and git's hooks take a
 # session's role from it. claude's --agent, pi's --role, and background.py's start, which agents.sh runs for the watch
 # and the reviewer: there the role is a variable, so a script's is let through.
-CLAUDE = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M)
+CLAUDE = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(claude|pi)(?![^\s;&|()<>])" + ARGS + ")", re.M,
+                    needs="claude pi")
 SESSION_VERBS = ("stop", "kill", "rm", "attach", "respawn")
 BACKGROUND_STEPS = ("stop", "type", "screen", "view", "resume", "start")
 RESUMES = re.compile(r"-p*(?:(c)|r(\S*))|--(?:(continue)|resume(?:=(.*))?)", re.S)

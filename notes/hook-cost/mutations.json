@@ -1,0 +1,13 @@
+[
+ ["k1 a pattern compiled at the start", "        self.pattern, self._flags, self.needs = pattern, flags, needs.split()", "        self.pattern, self._flags, self.needs = pattern, flags, needs.split()\n        self._made"],
+ ["k2 a pattern asked though none of its words is there", "                         if not pattern.needs or any(flat.find(w, a, b) >= 0 for w in pattern.needs)\n", ""],
+ ["k3 every script asked for, .sh or not", "    if \".sh\" not in _UNQUOTED.sub(\"\", command):", "    if False:"],
+ ["k4 a quoted .sh passed over", "    if \".sh\" not in _UNQUOTED.sub(\"\", command):", "    if \".sh\" not in command:"],
+ ["k6 a program without its word: hand-over", "awk truncate find dd\")", "awk find dd\")"],
+ ["k7 a program without its word: interpreter", "needs=\"python perl ruby node\"", "needs=\"python perl ruby\""],
+ ["k8 a program without its word: readers", "needs=\"grep rg cp rsync tar zip ditto find\"", "needs=\"grep rg cp rsync tar zip find\""],
+ ["k9 a program without its word: pkill", "needs=\"pkill killall taskkill\"", "needs=\"pkill taskkill\""],
+ ["k10 a program without its word: claude", "needs=\"claude pi\"", "needs=\"claude\""],
+ ["k11 another word than the program's: git", "re.M, needs=\"git\")", "re.M, needs=\"github\")"],
+ ["k12 a program added to the pattern alone", "|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\\s)\" + ARGS, re.M,", "|g?sed|perl|ruby|g?awk|truncate|find|dd|shred)(?=\\s)\" + ARGS, re.M,"]
+]

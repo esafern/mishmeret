@@ -1460,6 +1460,14 @@
   "how": "recorded: notes/PLAN-LAND-NAMES.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/hook-cost/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_hook_cost.py"]
+  },
+  "how": "recorded: notes/PLAN-HOOK-COST.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/link-help/mutations.json",
   "default": "mishmeret/link_skills.py",
   "selection": {
