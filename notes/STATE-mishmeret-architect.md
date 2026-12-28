@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-27 (A63): at start, see that .night/history has it. A62: secrets-build-2026-12-27.md, 8-12. A58:
+- UP since 2026-12-28 (A64), no question in hand. A62: secrets-build-2026-12-27.md, 8-12. A58:
   uv-rules-2026-12-26.md, 8-12. A59: foreign-local-2026-12-19.md, 1-4.
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
   it since 12-27 (#199 done); then the operator, the verifier last (58). NOT SEEN there: the true token by `--trial`, a
@@ -17,9 +17,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - A43's answers: board-writer-2026-12-23.md (conditions 11-21, the hand); fence-queue-2026-12-23.md (Board #168 A);
   runner-homes-2026-12-23.md (22-28, 33, 34; 24 and 25 replaced). Not now (#2157): five builds read back; Girsa's
   and Norm's writes.
-- KEPT in .night/: architect-keep/push-key-gh-2026-12-24, until step 7; secrets-q, until the secrets land.
+- KEPT in .night/: architect-keep/push-key-gh-2026-12-24, until step 7.
 - WHAT IS OPEN ON MAIN TODAY goes on the Board alone (#2157): #2167, #2173, #2184, #2195, #2351, #2363,
-  #2409, #2447, #2471, #2752, #2814, #2816, #2934 (read at start). A note is read against it before its commit (#2289).
+  #2409, #2447, #2471, #2752, #2814, #2816, #2934, #3014 (read at start). A note is read against it before its
+  commit (#2289).
 - A41: Board #154 A, both halves of protect-the-thing-2026-12-22.md. THE FENCE, conditions 1-10. THE PUSH KEY, a USB
   security key (#158 A): the reviewer buys it and runs push-key-steps-2026-12-22.md, the operator beside them.
 - An environment is listed by its names alone (`cut -d= -f1`). The CPU is read in <board_dir>/cpu_watch.json (no `top`
@@ -40,9 +41,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - The reviewer: the USB key, then its steps (from step 5 every push asks).
-- mishmeret-operator: our own tmux server (Board #211 A, 12-27; tmux-servers-2026-12-14.md, 1-8, 13).
-- mishmeret-builder: the secrets' landing (#2934; it has 8-12). Landed, not read by me: the hand (389fa5a), the fence
-  for pi roles (b938e8a3), the restart (1800f169), the local list (d6ba4141), uv (f645bd89).
+- Landed, not read by me: the hand (389fa5a), the fence for pi roles (b938e8a3), the restart (1800f169), the local
+  list (d6ba4141), uv (f645bd89), the secrets (06d360ce), our tmux server (ae03d911).
 - mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
   pin reaches 9261002 and the install has run there; check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED. Its first whole run so is mishmeret-verifier's, by
@@ -58,7 +58,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Open, not the reviewer's
 
 - Offered: config refusing land.planned == land.verifier.
-- #521: land.py land refusing "uncommitted changes" right after a commit; run it again.
+- #521: land.py land refusing "uncommitted changes" right after a commit: it says which since 81e824ae; run it again.
 - Not verified, in the A12 answer: that `claude -p` with no grant cannot write.
 - Not verified, 12-20: that a running Claude Code session takes settings.local.json at once; the round's lane_self.sh
   and forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an older git ignores
@@ -73,7 +73,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
-2. When asked, a build against its conditions: uv's (8-12), the local list's (1-4), the hand's
+2. When asked, a build against its conditions: the secrets' (8-12), uv's (8-12), the local list's (1-4), the hand's
    (3, 10-21), the fence's (1-40); 2f4759b's retired rows against condition 6 (mutation-drill-2026-12-15.md).
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-20's findings' fate.
 

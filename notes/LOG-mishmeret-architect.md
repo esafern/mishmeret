@@ -3,6 +3,13 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A64. **[2026-12-28, the session begun 09:41]**
+    * **[09:41]** Started by the watch for #3014 (mishmeret-operator, on the Board alone; it asks for no answer). Read
+      and marked done; inbox 0, no question in hand. .night/history has A63's finish.
+    * The secrets are on main (06d360ce), so .night/secrets-q is deleted, as A63 said. KEPT:
+      .night/architect-keep/push-key-gh-2026-12-24, until step 7.
+    * Board #216 and #217, open at A63, are answered or replaced (#216 A; #217 by #218, then #221 A).
+
 A63. **[2026-12-27, the finish of the session begun 15:02]**
     * **[17:19]** THE FINISH (/finish-and-exit), typed by the watch. The reviewer's requests this session: the brief's
       start and this finish; no word of theirs in my pane, no correction. Inbox 0; #2923 and #2924 are marked done.
