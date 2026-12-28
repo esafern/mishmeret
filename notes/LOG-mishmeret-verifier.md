@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V578.** 2026-12-28 - #3041, plan and build in one, builder-program-names at 493249ee: the plan READY, the build NOT YET (#3043). MEDIUM: the kill rule's new
+  reader stops sooner than the old one on some lines, 23 real stops pass that main refuses; the mend, one line, run. Three LOWs, the forms on the Board alone.
+  A READER THAT REPLACES ANOTHER IS ASKED WHERE EACH ONE STOPS, NOT ONLY ABOUT THE LINE IT WAS WRITTEN FOR. My rule 45 run on our record was cut off by my own
+  `timeout`, which stops the whole group, and a suite "completed" that had not begun: each was run again. program-names-2026-12-28.md; verifier-keep/pn/.
 - **V577.** 2026-12-28 - #3031, the operator: our own shim's reader and the lane check's names, aed1c258: READY TO LAND (#3038); #3039, its second head 2632e1ff, the LOW taken: READY TO LAND (#3040). One LOW older than the commit, in the lane
   check, its form on the Board alone, its mend run. A PROBE THAT READS A REFUSAL FROM rc 1 COUNTS A CRASH AS ONE: my first mend crashed the check on every commit and
   read as a success; the check's own word FAIL is asked for too. own-shim-and-lane-names-2026-12-28.md; verifier-keep/os/.
