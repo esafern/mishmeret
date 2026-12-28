@@ -23,6 +23,9 @@ which leaves the reader of a true one, too, to ask git.
    land.py reads then holds them as they are: the names staged, a landing's changes, a conflict's files.
 2. The refusal ends with git status's own lines, whole: the first column says whether a change is in the index or in the
    worktree (the verifier's LOW, #2959). If the false one comes back, it shows its cause.
+3. Added on 2026-12-28 (the verifier's NIT, #2967; its turn #3057): a git status that itself fails is refused in words
+   of its own. The refusal opened with "the worktree has uncommitted changes", which nobody had seen; git's words, the true
+   cause, came on the next line. Never met on the record; seen by the verifier on a damaged index.
 
 ## Not built, and why
 
@@ -34,7 +37,7 @@ which leaves the reader of a true one, too, to ask git.
 ## Files
 
 - `mishmeret/land.py`, `tests/test_guard.py`.
-- `notes/land-names/mutations.json`, 4 rows, each RED; its row in the drill's manifest (Board #80 A).
+- `notes/land-names/mutations.json`, 5 rows, each RED; its row in the drill's manifest (Board #80 A).
 
 ## Its limits
 

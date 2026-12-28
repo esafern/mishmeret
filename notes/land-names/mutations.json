@@ -6,17 +6,22 @@
  ],
  [
   "n2 the refusal says what is uncommitted",
-  "f\"patch. git status says:\\n{(status.stdout or status.stderr).rstrip()}\")",
+  "f\"patch. git status says:\\n{status.stdout.rstrip()}\")",
   "\"patch\")"
  ],
  [
   "n3 the first line keeps its first column",
-  "(status.stdout or status.stderr).rstrip()",
-  "(status.stdout or status.stderr).strip()"
+  "{status.stdout.rstrip()}",
+  "{status.stdout.strip()}"
  ],
  [
   "n4 a git status that fails is no clean tree",
-  "    if status.returncode or status.stdout:",
-  "    if status.stdout:"
+  "    if status.returncode:\n        raise Refused(f\"git status failed",
+  "    if False:\n        raise Refused(f\"git status failed"
+ ],
+ [
+  "n5 a git status that fails says so, and names no change",
+  "so what is uncommitted here is not known:",
+  "so the worktree has uncommitted changes:"
  ]
 ]

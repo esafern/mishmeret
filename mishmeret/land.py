@@ -743,9 +743,11 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None, because_tests=
         raise Refused(f"{branch} is the main branch: land a branch of your own")
     # not by `said`, which strips the first line's first column: whether the change is in the index or in the worktree
     status = git(where.top, "status", "--porcelain", "--untracked-files=no")
-    if status.returncode or status.stdout:
+    if status.returncode:
+        raise Refused(f"git status failed, so what is uncommitted here is not known:\n{status.stderr.rstrip()}")
+    if status.stdout:
         raise Refused("the worktree has uncommitted changes: commit them (land.py commit) or set them aside in a "
-                      f"patch. git status says:\n{(status.stdout or status.stderr).rstrip()}")
+                      f"patch. git status says:\n{status.stdout.rstrip()}")
     if kind == "code":
         refusal = verdict_refusal(where, role, because)
         if refusal:
