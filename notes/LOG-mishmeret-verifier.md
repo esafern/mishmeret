@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V571.** 2026-12-28 - the session's finish. Our move waits on Board #221. The old scratchpad 365713626780 is asked as Board #222; its 16 scripts with no copy
+  are in verifier-keep/old365/, found by verifier-keep/unkept.py and own_probes.py. Six of this session's own copies are deleted; the rest of its scratchpad,
+  268915436335, is disposable. #2977 (stop for the tmux move) and #2980 (put off) asked nothing more. A tracked review changed by a Python line at V569: a miss of mine (R56).
 - **V570.** 2026-12-28 - #3003, the operator: our move with main's last code head, d3b1cb42, operator-pin-tmux-d3b at 1f4cd795: READY TO LAND
   (#3005; the copy #3006), on the reviewer's yes to this pin; no finding. V557's and V566's answers hold; V566's LOW is gone from our own hook, 0.4 s against
   6.6 s. ONE CALL HANGING IS ASKED AT EACH PLACE (pin23/stall3.py): the order of git's calls differs between two pins, so the same place is
