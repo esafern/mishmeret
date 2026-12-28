@@ -50,7 +50,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER: #219's piece on its answer; rule reach 4 (2027-01-20).
-- MINE, with my next change in .claude/: lane_check.py reads git's escapes (#2960); b4b663fa's lines into our shim (#2970).
+- MINE: branch operator-shim-names, aed1c258 (#2960, #2970), with the verifier (#3031); on its READY TO LAND, and low resource
+  mode off, `land.py land mishmeret-operator code`; then pinned, and one line to the builder (REFERENCE, "A missing pin").
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 

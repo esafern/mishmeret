@@ -40,6 +40,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #3020, the verifier's copy: #219's piece NOT YET at 8c1e176d, one round, its forms on the Board alone; README's Limits,
   builder-limits at b06f343e, READY TO LAND, the builder lands it. Once #219's piece is on main, a push past it waits for the
   pins to hold it too: one move for Girsa and Norm, to that head, in place of two - said to the reviewer.
+- #3028, the builder: one LOW more in the guard, in 1a3fa371 and d3b1cb42 alike, its case on the Board alone; a piece of its
+  own after #219's and the Limits, its order kept. It too belongs in the one move. #219's round NOT YET again (#3029).
+- MINE, owed since #2960 and #2970: branch operator-shim-names, aed1c258 - our own shim with b4b663fa's two rules, the lane
+  check with names as they are. Two tests red first, five rows RED, three of them older ones re-pointed, 61 passed; with the
+  verifier (#3031). LOW RESOURCE MODE ON at 10:52: its landing waits for both. A miss of mine, the guard's catch: a script
+  written by a heredoc [heredoc-write].
 
 ## O31. The thirty-first session, 2026-12-26 from 18:01 (the hooks' "Now:")
 
