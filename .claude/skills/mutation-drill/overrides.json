@@ -101,8 +101,12 @@
  },
  "notes/fresh-clone/mutations.json": {
   "m6 the target inside the clone": {
-   "old": "    if not _inside(path, ROOT):\n        return False\n    if tool != \"Glob\":",
-   "new": "    if tool != \"Glob\":"
+   "old": "    if not _inside(path, ROOT):\n        return False\n    # a file with a second name",
+   "new": "    # a file with a second name"
+  },
+  "m7 Read: a hard link to a listed file": {
+   "old": "os.stat(path).st_nlink > 1",
+   "new": "False"
   },
   "m8 the guard's hook lets through only what _reads_pass passes": {
    "old": "passes = bool(event) and _reads_pass(event)",
@@ -476,6 +480,10 @@
   "v16 role_usage.pi_dir reads an absent part by get()": {
    "old": "if \"pi\" in (cfg[\"transcripts\"] if \"transcripts\" in cfg else {})",
    "new": "if \"pi\" in cfg.get(\"transcripts\", {})"
+  },
+  "v19 a Grep of a hard link to a listed secret passes (#2104)": {
+   "old": "    return tool == \"Glob\" or not (os.path.isfile",
+   "new": "    return tool != \"Read\" or not (os.path.isfile"
   }
  },
  "notes/watch-faults/mutations.json": {

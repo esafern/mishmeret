@@ -10,5 +10,6 @@
  ["g5 a live value reported, not refused", "{advice}\")\n        failed = True", "{advice}\")"],
  ["g6 a pattern that cannot load passes", "    if live_why:\n", "    if False:\n"],
  ["g7 an import error stops the check",
-  "    except Exception as e:      # noqa: BLE001", "    except OSError as e:      # noqa: BLE001"]
+  "    except Exception as e:      # noqa: BLE001", "    except OSError as e:      # noqa: BLE001"],
+ ["g8 a name that is not ASCII read in git's escapes (#2960)", "\"-c\", \"core.quotepath=false\", ", ""]
 ]

@@ -124,5 +124,11 @@
   "    except (ValueError, RecursionError):",
   "    except ValueError:",
   ".claude/mishmeret_shim.py"
+ ],
+ [
+  "v22 a folder's entry holds what stands in it (#2970)",
+  "for q in files if q.endswith(os.sep) for d,",
+  "for q in () for d,",
+  ".claude/mishmeret_shim.py"
  ]
 ]

@@ -447,6 +447,18 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     assert rc == 1 and "2 test functions fewer" in out, out
 
 
+def test_the_lane_check_reads_a_name_that_is_not_ascii_as_it_is(staged):
+    """The verifier's #2960: git writes such a name in octal escapes between quotes, so a role's own file was outside
+    its lane, and a test file was none to THE SUITE."""
+    stage, check, _ = staged
+    stage("notes/reviews/משמרת.md")
+    rc, out = check("mishmeret-verifier", "--doc-only")
+    assert rc == 0, out
+    stage("tests/test_משמרת.py", "import os\nos." + "_exit(0)\n")       # in pieces: whole, a skip to the check itself
+    rc, out = check("mishmeret-operator")
+    assert rc == 1 and "THE SUITE: tests/test_משמרת.py: 1 added line skips a test" in out, out
+
+
 def test_the_lane_checks_hook_names_are_the_installed_pytests():
     """THE SUITE reads pytest's hook names written out (the verifier on c3e47a9, #462); a pytest that adds or drops a
     hook makes this red, so the list is rewritten from it (THE SECOND COPY OF THE TRUTH)."""

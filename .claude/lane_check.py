@@ -83,7 +83,8 @@ NOT_PERSONAL = re.compile(r"(?i)@(?:example\.(?:com|org|net)|[a-z]+\.example)\b|
 
 
 def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+    # quotepath: by default git writes a name that is not ASCII in octal escapes, which match no lane (#2960)
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], capture_output=True, text=True, check=True).stdout
 
 
 def live_reader():

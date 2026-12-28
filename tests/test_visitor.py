@@ -189,6 +189,35 @@ def test_the_shim_never_passes_what_the_guard_refuses(tmp_path, monkeypatch):
     assert not shim._reads_pass({"tool_name": "WebFetch", "tool_input": {"url": "x"}, "cwd": str(c)})
 
 
+def test_our_shim_reads_a_folders_entry_as_the_guard_does_and_no_file_with_a_second_name(tmp_path, monkeypatch):
+    """notes/PLAN-SHIM-READER.md, for this repository's own shim. An entry that ends in `/` is a folder with all that
+    stands under it: while a link in it leads into the clone, nothing passes. A file with a second name is not read
+    whatever it is, since the guard closes some that no config lists; one with a single name is."""
+    c, _ = clone(tmp_path)
+    deep = tmp_path / "secret" / "a" / "deep.txt"
+    deep.parent.mkdir(parents=True)
+    deep.write_text("placeholder", encoding="utf-8")
+    os.link(deep, c / "deep.txt")
+    (tmp_path / "unlisted.txt").write_text("placeholder", encoding="utf-8")
+    os.link(tmp_path / "unlisted.txt", c / "other.txt")
+    (c / "plain.md").write_text("x", encoding="utf-8")
+    cfg = c / ".claude" / "mishmeret.json"
+    cfg.write_text(json.dumps({"guard": {"sensitive_paths": [f"{tmp_path}/secret/"]}}), encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("shim_folder", os.path.join(ROOT, ".claude", "mishmeret_shim.py"))
+    shim = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shim)
+    monkeypatch.setattr(shim, "ROOT", str(c))
+    monkeypatch.setattr(shim, "CONFIG", str(cfg))
+    passes = lambda tool, **args: shim._reads_pass({"tool_name": tool, "tool_input": args, "cwd": str(c)})
+    read = [(name, tool) for name in ("deep.txt", "other.txt")
+            for tool, args in (("Read", {"file_path": name}), ("Grep", {"pattern": "x", "path": name}))
+            if passes(tool, **args)]
+    assert read == []
+    assert passes("Read", file_path="plain.md") and passes("Grep", pattern="x") and passes("Glob", pattern="*.txt")
+    os.symlink(c / "plain.md", deep.parent / "into")        # the folder's own link: the file it names is a secret
+    assert not passes("Read", file_path="plain.md")
+
+
 def test_a_visitors_session_start_is_told_of_the_tutorial_by_its_source(tmp_path):
     c, env = clone(tmp_path)
     start = {"hook_event_name": "SessionStart", "source": "startup", "session_id": "s"}

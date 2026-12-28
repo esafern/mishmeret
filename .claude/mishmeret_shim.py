@@ -161,6 +161,8 @@ def _reads_pass(event):
     except (OSError, ValueError, AttributeError):
         return False
     files = [q for p in listed for q in glob.glob(os.path.expanduser(p))] + [os.path.expanduser(p) for p in listed]
+    files += [os.path.join(d, x) for q in files if q.endswith(os.sep) for d, dirs, names in os.walk(q)
+              for x in dirs + names]            # a folder's entry, read as the guard reads it
     if any(_inside(f, ROOT) for f in files):    # a secret inside the clone: nothing passes, as before
         return False
     path = os.path.expanduser(args.get("file_path" if tool == "Read" else "path") or ("" if tool == "Read" else "."))
@@ -173,16 +175,9 @@ def _reads_pass(event):
             return False
     if not _inside(path, ROOT):
         return False
-    if tool != "Glob":                          # a hard link inside to a secret outside (a Glob: names alone)
-        try:
-            st = os.stat(path)
-            for f in files:
-                g = os.stat(f) if os.path.exists(f) else None
-                if g and (g.st_dev, g.st_ino) == (st.st_dev, st.st_ino):
-                    return False
-        except OSError:
-            pass
-    return True
+    # a file with a second name may be a secret from outside the clone, and one that no list here holds: the guard
+    # closes some that no config names (a Glob gives names alone; git checks a file out with one name)
+    return tool == "Glob" or not (os.path.isfile(path) and os.stat(path).st_nlink > 1)
 
 
 def stand_in(name, old, module, kind):
