@@ -1157,8 +1157,9 @@ review skill maps its numbers to these, and lessons are cited by name). Before e
 `link_skills.py` (notes/PLAN-SKILLS-REACH.md) links each skill whose config parts the project has into the
 `.claude/skills/` of the folder the session starts in, from the pin, so a pin bump moves them at the next start:
 `agents.sh` runs it for the main clone, and each start line `setup_project.py` prints runs it first through the
-project's shim, `.claude/link_skills.py`. Its table names each skill's parts: landing the landing part, sessions the
-sessions part, status-report the board, sizes and start_reads parts, push-and-pin, review and mutations none - so a
+project's shim, `.claude/link_skills.py` (in `.mishmeret/` where the project keeps its shim's helper there). Its table
+names each skill's parts: landing the landing part, sessions the sessions part, status-report the board, sizes and
+start_reads parts, push-and-pin, review and mutations none - so a
 guard-only project gets those three. It replaces or removes only a link - one to a skill the pin no longer ships, or
 whose parts the config lacks, is removed - and never a file or folder of the project's own; a fault is said and the
 start goes on. The links hold this machine's path and are not committed: the project's `.gitignore` lists

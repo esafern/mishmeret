@@ -111,6 +111,7 @@ is not this role's, and says why.
 # what each start sends first: agents.sh types no prompt (#1203, notes/PLAN-SETUP-PROMPT.md)
 PROMPT = 'initialPrompt: "Read `{brief}` in full and follow it: it is the brief for this role."'
 SHIM = ".claude/mishmeret_shim.py"
+HELPERS = ("mishmeret_shim.py", "link_skills.py", "check.py", "slots.py")     # these sit in one folder
 # THE SHARED BRIEF CORE'S PARTS (notes/PLAN-BRIEF-CORE.md items 1, 2, 4; mishmeret-architect's conditions 2, 3, 7):
 # the linked core git-ignored; where the config has start_reads, board_hook.py's shim - it reports, it refuses nothing -
 # its `--core` entry at a compaction and, with no plain board_hook entry there, its `--brief`; and each role's brief
@@ -185,6 +186,29 @@ def sessions_part(project, names, pi, commit):
     drawn = {n: {"short": n[len(prefix):] if n.lower().startswith(prefix) else n, "colour": COLOURS[i % len(COLOURS)],
                  "page_light": "", "page_dark": "", "corner": False, "tmux": True} for i, n in enumerate(names)}
     return fields, drawn
+
+
+def shim_folder(root):
+    """The folder of the project's shim: `.claude`, or `.mishmeret` for a project that keeps it there alone (#3052)."""
+    there = [d for d in (".claude", ".mishmeret") if os.path.exists(os.path.join(root, d, "mishmeret_shim.py"))]
+    return (there or [".claude"])[0]
+
+
+def beside(at, made):
+    """`made` with the shim's helpers in the folder `at`, and each file that names or loads one naming it there."""
+    if at == ".claude":
+        return made
+    # two hold the project's own lines too, and the shim is compared with the shipped one
+    kept, out = (".claude/settings.json", ".gitignore", SHIM), {}
+    for rel, text in made.items():
+        if rel.startswith(".claude/hooks/"):
+            text = text.replace('".."))', f'"..", "..", "{at}"))')
+        for name in HELPERS:
+            if rel not in kept:
+                text = text.replace(f".claude/{name}", f"{at}/{name}")
+        name = os.path.basename(rel)
+        out[f"{at}/{name}" if rel == f".claude/{name}" and name in HELPERS else rel] = text
+    return out
 
 
 def tilde(path):
@@ -346,9 +370,10 @@ def root_scripts(root, project, cfg, made, has):
     if "tmux_session" in cfg and "board_dir" not in cfg:     # the verifier's LOW 1: the watch runs `board.py due`
         print("the config has no Board part (board_dir, board_port, page_order, budget): agents.sh starts the roles, "
               "but the watch (agents.sh --watch, agents-morning.sh --install-watch) needs it - add it to run them")
-    path = os.path.join(root, SHIM)
+    shim = f"{shim_folder(root)}/mishmeret_shim.py"
+    path = os.path.join(root, shim)
     if os.path.exists(path) and open(path, encoding="utf-8").read() != made[SHIM]:
-        why.append(f"the project's {SHIM} is not mishmeret/project_shim.py's, and an older one has no --sh (copy it "
+        why.append(f"the project's {shim} is not mishmeret/project_shim.py's, and an older one has no --sh (copy it "
                    "over, then run this again)")
     out = {}
     for name in ROOT_SCRIPTS:
@@ -419,7 +444,9 @@ def main(argv):
     linker = has(pinned, "mishmeret/link_skills.py")
     # the session behind the cd, the link step with it (mishmeret-verifier's LOW 1: `cd && link; claude` ran claude in
     # the terminal's folder when the cd failed)
-    start = (lambda r: f"{{ {LINK} claude --agent {r} --name {r}; }}") if linker else \
+    at = shim_folder(root)
+    link = LINK.replace(".claude", at)
+    start = (lambda r: f"{{ {link} claude --agent {r} --name {r}; }}") if linker else \
         (lambda r: f"claude --agent {r} --name {r}")
     made = files(root, a.project, a.operator, roles, [full(f) for f in a.foreign], a.protect, commit, a.sessions, start)
     cfg = json.load(open(kept, encoding="utf-8")) if os.path.exists(kept) else json.loads(made[".mishmeret/config.json"])
@@ -435,6 +462,7 @@ def main(argv):
     if a.sessions:
         made.update(root_scripts(root, a.project, cfg, made, has))
     made.update(brief_parts(root, a.project, cfg, made, has))
+    made = beside(at, made)
     # THE OPENING PROMPT, only where the brief it names is there or written now
     prompts, briefs = {}, cfg.get("start_reads", START_READS)["briefs"]
     # the kept config's roles too: a pin move's check names the operator alone (mishmeret-verifier's LOW 1, #2957)
@@ -454,7 +482,8 @@ def main(argv):
             print(f"  as it is   {rel}")
             continue
         if old is not None and rel not in (".claude/settings.json", ".gitignore"):     # these two gain a line
-            said = "it differs from mishmeret/project_shim.py" if rel == SHIM else "compare it with what this would write"
+            said = "it differs from mishmeret/project_shim.py" if rel == f"{at}/mishmeret_shim.py" else \
+                "compare it with what this would write"
             print(f"  KEPT       {rel} - the project's own, not replaced: {said}")
             continue
         written.append(rel)

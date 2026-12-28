@@ -207,6 +207,42 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert all((root / rel).read_text() == text for rel, text in before.items() if rel != ".claude/mishmeret_shim.py")
 
 
+def test_a_shim_that_the_project_keeps_in_its_config_folder_is_its_shim(tmp_path):
+    """#3052: such a project was offered a second shim in .claude/. Its helpers, hooks and start lines name its own."""
+    root = clone(tmp_path)
+    (root / ".mishmeret").mkdir()
+    (root / ".claude").mkdir()
+    shutil.copy(os.path.join(PKG, "project_shim.py"), root / ".mishmeret" / "mishmeret_shim.py")
+    own = {"permissions": {"allow": ["Bash(python3 .claude/check.py:*)"]}}
+    (root / ".claude" / "settings.json").write_text(json.dumps(own))
+    _, head = checkout(tmp_path)
+    args = (root, "--project", "Placeholder", "--operator", "ex-operator", "--protect", "refs/tags/x",
+            "--sessions", "--write")
+    out = setup(tmp_path, *args, pins={head: tmp_path / "mishmeret-checkout"})
+    assert out.returncode == 0 and "as it is   .mishmeret/mishmeret_shim.py" in out.stdout, out.stdout + out.stderr
+    helpers = {"mishmeret_shim.py", "link_skills.py", "check.py", "slots.py"}
+    assert {f for f in written(root) if os.path.basename(f) in helpers} == {f".mishmeret/{h}" for h in helpers}
+    assert "{ python3 .mishmeret/link_skills.py; claude --agent ex-operator" in out.stdout, out.stdout
+    assert ".mishmeret/link_skills.py" in (root / ".claude/agents/ex-operator.md").read_text()
+    assert json.loads((root / ".claude/settings.json").read_text())["permissions"] == own["permissions"]
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}
+    env["MISHMERET_DIR"] = str(tmp_path / "mm")
+    for name in ("role_guard", "ref_hook", "board_hook"):
+        text = (root / ".claude/hooks" / f"{name}.py").read_text()
+        assert '"..", "..", ".mishmeret"))' in text and ".claude/mishmeret_shim.py" not in text, text
+    for cmd in ("slots.py", "who"), ("check.py", tmp_path / "log", "--", "true"):
+        did = subprocess.run([sys.executable, f".mishmeret/{cmd[0]}", *cmd[1:]], cwd=root, env=env,
+                             capture_output=True, text=True)
+        assert did.returncode == 0, did.stdout + did.stderr
+    assert '/.mishmeret/mishmeret_shim.py" --sh agents.sh' in (root / "agents.sh").read_text()
+    # an older shim, there too: said by its own name, and no agents.sh that would run it
+    (root / ".mishmeret" / "mishmeret_shim.py").write_text("# the project's own\n")
+    (root / "agents.sh").unlink()
+    out = setup(tmp_path, *args).stdout
+    assert "KEPT       .mishmeret/mishmeret_shim.py - the project's own, not replaced: it differs from " in out, out
+    assert "not written agents.sh - the project's .mishmeret/mishmeret_shim.py is not" in out, out
+
+
 def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_cannot_write(tmp_path):
     """Git's steps printed, not run (girsa-architect's Q2), each a command of its own: the pin only when absent, the
     files' add and their commit, each worktree, the ref hook after both, each role's start - a pi role's line with the

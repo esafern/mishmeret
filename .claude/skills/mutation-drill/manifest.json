@@ -1516,6 +1516,14 @@
   "how": "recorded: notes/PLAN-SETUP-PROMPT.md (-- its selection -q -x)"
  },
  {
+  "file": "notes/setup-shim/mutations.json",
+  "default": "mishmeret/setup_project.py",
+  "selection": {
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "keeps_in_its_config_folder"]
+  },
+  "how": "recorded: notes/PLAN-SETUP-SHIM.md (-- its selection -q -x)"
+ },
+ {
   "file": "notes/audit-lows/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {

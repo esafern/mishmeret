@@ -1,0 +1,11 @@
+[
+ ["u1 a shim in .mishmeret/ is not looked for", "for d in (\".claude\", \".mishmeret\") if", "for d in (\".claude\",) if"],
+ ["u2 the helpers stay in .claude/", "out[f\"{at}/{name}\" if rel == f\".claude/{name}\" and name in HELPERS else rel] = text", "out[f\"{at}/{name}\" if rel == SHIM else rel] = text"],
+ ["u3 a hook loads the shim from .claude/", "            text = text.replace('\"..\"))', f'\"..\", \"..\", \"{at}\"))')", "            pass"],
+ ["u4 the texts name .claude/", "                text = text.replace(f\".claude/{name}\", f\"{at}/{name}\")", "                pass"],
+ ["u5 the project's own settings are reworded", "(\".claude/settings.json\", \".gitignore\", SHIM), {}", "(\".gitignore\", SHIM), {}"],
+ ["u6 the shipped shim is reworded", "(\".claude/settings.json\", \".gitignore\", SHIM), {}", "(\".claude/settings.json\", \".gitignore\"), {}"],
+ ["u7 the start line links from .claude/", "link = LINK.replace(\".claude\", at)", "link = LINK"],
+ ["u8 an older shim there is not said before agents.sh", "shim = f\"{shim_folder(root)}/mishmeret_shim.py\"", "shim = SHIM"],
+ ["u9 a kept shim there is not said to differ", "if rel == f\"{at}/mishmeret_shim.py\" else", "if rel == SHIM else"]
+]
