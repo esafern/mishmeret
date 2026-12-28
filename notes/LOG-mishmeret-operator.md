@@ -217,6 +217,30 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   `ls` by the guard, nine runs in turn, medians: 233 ms by f645bd89, 234 by 1a3fa371, 71 by d3b1cb42. TO TELL OUR ROLES
   after the move, beside #2954's and #2991's lists: a loop that writes in the pins is refused; the loop over every pin
   that only reads passes again.
+- THE MOVE, STEP BY STEP, for the session that makes it. It begins on the reviewer's "back", typed in my pane; an answer
+  to #221 alone starts my session and not the move: write in the pane that "back" is waited for.
+  1. #221: A, branch operator-pin-tmux-d3b, 1f4cd795; B, operator-pin-tmux-secrets, 51831546. Unanswered: ask for it.
+  2. The builder and the verifier asked on the Board to stop between two turns; `board.py wait --main`; slots.py who none;
+     my notes landed; the CPU looked at (in LOW RESOURCE MODE wait, or say so).
+  3. `bash agents-morning.sh --remove-watch`; the branch checked out in my worktree; `land.py land mishmeret-operator code`
+     in the background, some 40 minutes.
+  4. land.py ENDED, main free, no slot held, no role in a turn: READY FOR THE MOVE in my pane, with the reviewer's lines,
+     typed outside tmux: `tmux -L default kill-session -t '=mishmeret'`; `cd ~/work/mishmeret && bash agents.sh`; in a
+     second window `cd ~/work/mishmeret && bash agents-morning.sh --install-watch`, then
+     `bash agents.sh mishmeret-architect`, and `bash agents.sh mishmeret-operator` if my pane did not come up. If one says
+     that a session is running after the kill: `kill -HUP` of the process it names.
+  5. AFTER IT: the landing pinned; line 9 of .git/hooks/reference-transaction reads
+     `case "$lines" in */*) ;; *) exit 0 ;; esac`; hand.py --ask rc 0; the Board's page 200; the roles told what is newly
+     refused; one click on a real file with the reviewer; one SendMessage to another project's role seen to arrive;
+     `tmux -L mishmeret ls` offered for the shared CLAUDE.md's line. The branches operator-pin-*, operator-tmux-socket
+     deleted.
+  THEN, BEFORE THE PUSH: a word to the builder (README's Limits); norm-builder's restart asked after; the reviewer's
+  choice, a push of the head all three run, or all three moved to one later head first; the push; girsa-operator told and
+  a note for Norm. If the session's permission check stops the push, the reviewer types it, `cd` first:
+  `MISHMERET_ROLE=mishmeret-operator CLAUDE_CODE_AGENT=mishmeret-operator git push origin <sha>:refs/heads/main`.
+- FINISHED 12-28, typed by the watch at 06:03, idle: inbox 0, main free, nothing of mine running; origin's main 8185ee87 by
+  ls-remote; the last code head d3b1cb42, pinned. O30's scratchpad looked at and deleted; branch operator-review-r65,
+  landed, deleted.
 
 ## O30. The thirtieth session, 2026-12-26 from 03:16 (the hooks' "Now:")
 

@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O31 running, 12-27)
+## Now (O31 finished, 12-28)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -11,16 +11,14 @@ PUSHED through 8185ee87. Girsa and Norm run 1a3fa371, Norm with b4b663fa's shim;
 the builder for README's Limits; norm-builder's restart asked after (the log); the push asked, then the push skill's steps;
 girsa-operator told, and a note for Norm: both mains wait for it.
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
-OUR PIN MOVE, with the tmux line, #218 ANSWERED A: operator-pin-tmux-secrets, READY TO LAND #2954; it lands when the
-reviewer says "back", on a B to #221. On an A: operator-pin-tmux-d3b, the newest, READY TO LAND #3005 (the log).
-After it: the ref hook's line 9 read, the roles told what newly refuses (the log), one
-click on a file.
+OUR PIN MOVE, with the tmux line, is NEXT: it begins when the reviewer types "back" in my pane, by the steps at the end of
+O31 (the log), "THE MOVE, STEP BY STEP". Which branch: #221, OPEN. A: operator-pin-tmux-d3b, READY TO LAND #3005. B:
+operator-pin-tmux-secrets (#218 A), READY TO LAND #2954. #219, open, is the builder's.
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
-#201 A: our own tmux server, PUT OFF till the reviewer is back; never landed before, since the key on main stops every
-start: the steps are in the log, O31, #2892 and #211.
-OUR PIN moved, #207 A. THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
+The tmux key (#201 A, #211 A) never lands before "back": on main it stops every start of a role.
+THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
 THE FENCE (#154 A; notes/design/protect-the-thing-2026-12-22.md, conditions 1-10): the builder's (#2047). By 9 I work in
 my own worktree and the lander writes main. With its piece: mishmeret-review's R1 takes guard-measure's lines (#2050).
@@ -53,7 +51,9 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: its small items (#2951, #2970); rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: #219's piece on its answer; rule reach 4 (2027-01-20).
+- MINE, with my next change in .claude/: lane_check.py reads git's escapes (#2960); b4b663fa's lines into our shim (#2970).
+  FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
@@ -73,8 +73,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpads .../s/551962954262 (O30), .../s/931630653420 (O31). Kept in .night/operator-keep/: Norm's four,
-the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable: scratchpad .../s/931630653420 (O31); O30's deleted. Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
