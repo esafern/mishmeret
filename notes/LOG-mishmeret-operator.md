@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O33. The thirty-third session, 2026-12-28 from 18:12 (the hooks' "Now:")
+
+- START: inbox 1, #3070; no code landing unpinned, the last 467fa849; main 93 past origin/main (not fetched); hand.py --ask
+  rc 0; low resource mode off; main free; no item of the Board open.
+- #3070, the builder: its three small pieces are on main, ..467fa849, and it stops till the last pin has moved. Girsa's
+  operator told (#13941 there): none is needed for its move, and the setup, if it runs it, from main's copy with
+  `--commit`, since 3a127965's own offers Girsa a second shim. Norm's shim is in .claude/, so the note it has stands.
+- GIRSA'S MOVE to 3a127965 is a commit on a branch (18:00), its landing after two faults of its own are mended and pushed.
+  Norm's main is at 1a3fa371.
+- The guard's catch: `land.py commit --help`, read as a role's name [land-role]; run again without it.
+
 ## O32. The thirty-second session, 2026-12-28 from 08:55 (the hooks' "Now:")
 
 - START, by the watch on #221's answer: A (08:55), the newest version, d3b1cb42. Inbox 0 open; no code landing unpinned;

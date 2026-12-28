@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O32, 12-28)
+## Now (O33, 12-28)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -52,8 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: builder-small-four landing, the last of three (#3062); then nothing till the pins move; rule reach 4
-  (2027-01-20).
+- BUILDER'S ORDER: nothing till the pins move (#3070); then README and REFERENCE; rule reach 4 (2027-01-20).
 - MINE, nothing in hand; the shim and the lane check landed 1fdb7e92 (O32).
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
