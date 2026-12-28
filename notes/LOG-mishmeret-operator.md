@@ -12,6 +12,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   `--commit`, since 3a127965's own offers Girsa a second shim. Norm's shim is in .claude/, so the note it has stands.
 - GIRSA'S MOVE to 3a127965 is a commit on a branch (18:00), its landing after two faults of its own are mended and pushed.
   Norm's main is at 1a3fa371.
+- GIRSA HAS MOVED to 3a127965 (#3071, 18:20), read on its main; 12 of its worktrees beside it still stand on older pins, to be
+  read again before the push. Its pushes past the move wait for ours, and it asks a word when 3a127965 is on origin.
+  Norm alone is left, at 1a3fa371.
 - The guard's catch: `land.py commit --help`, read as a role's name [land-role]; run again without it.
 
 ## O32. The thirty-second session, 2026-12-28 from 08:55 (the hooks' "Now:")

@@ -7,10 +7,10 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 1a3fa371 (#224 A), which Girsa and Norm run; WE RUN 3a127965 (#225 A, landed 29266b5e). THE NEXT PUSH waits
-until both run it too: Girsa's operator told (#13879 there), Norm's note norm-move-3a127965-2026-12-28.txt on the reviewer's
-clipboard at 15:46, not known pasted. Till then every find that it mends on the Board alone. Both moved: one line to the builder (README, REFERENCE; #3063),
-then the push asked, by a sha before any note of a newer find.
+PUSHED through 1a3fa371 (#224 A), which Norm runs; WE RUN 3a127965 (#225 A), GIRSA TOO (#3071). THE NEXT PUSH waits
+for Norm: its note norm-move-3a127965-2026-12-28.txt, not known pasted, the reviewer asked. Till then every find that it
+mends on the Board alone. Norm moved: one line to the builder (README, REFERENCE; #3063), then the push asked, by a sha
+before any note of a newer find. PUSHED: a word to Girsa's operator, whose own pushes wait for it (#3071).
 NORM'S MESSAGES: norm-operator may send here; ours to it once its config lists mishmeret-operator, till then by the reviewer.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
