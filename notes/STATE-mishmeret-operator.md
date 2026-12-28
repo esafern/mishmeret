@@ -2,16 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O33, 12-28)
+## Now (O34, 12-28)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 1a3fa371 (#224 A), which Norm runs; WE RUN 3a127965 (#225 A), GIRSA TOO (#3071). THE NEXT PUSH waits
-for Norm: its note, norm-move-3a127965-2026-12-28.txt. Till then every find that it
-mends on the Board alone. Norm moved: one line to the builder (README, REFERENCE; #3063), then the push asked, by a sha
-before any note of a newer find. PUSHED: a word to Girsa's operator, whose own pushes wait for it (#3071).
-NORM'S MESSAGES: norm-operator may send here; ours to it once its config lists mishmeret-operator, till then by the reviewer.
+PUSHED through 1a3fa371 (#224 A). ALL THREE RUN 3a127965. THE PUSH IS ASKED, #226, through d6c1ec05, scanned clean (O34).
+On an A: fetch, origin's main still 1a3fa371, push that sha, never a later one unscanned; ls-remote; a word to Girsa's
+operator (#3071) and a note for Norm's, by the reviewer: both wait for it.
+NORM'S MESSAGES: norm-operator may send here; its accept list is empty, so ours go by the reviewer.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
@@ -29,7 +28,7 @@ at 6 an approved push, twice; then my word before each; at 7 the token's last da
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
 Waits the reviewer: the USB key; an API key to change (#2040, told); Remote Login off (#140 A); the calendar's feed;
-Norm's note to paste, on the clipboard 12-28; `tmux -L mishmeret ls` for the shared CLAUDE.md's frozen-window line (offered twice).
+#226; `tmux -L mishmeret ls` for the shared CLAUDE.md's frozen-window line (asked three times).
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -53,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: nothing till the pins move (#3070); then README and REFERENCE; rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: README and REFERENCE (#3074); #3073 at its next guard piece; rule reach 4 (2027-01-20).
 - MINE, nothing in hand.
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
@@ -74,7 +73,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable, both of 12-28: scratchpads .../s/252052493305 (O32), .../s/365756410547 (O33). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py (run a copy in the scratchpad, where it writes), the reviewer's three
+Disposable, all of 12-28: scratchpads .../s/252052493305 (O32), .../365756410547 (O33), .../307520605807 (O34). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

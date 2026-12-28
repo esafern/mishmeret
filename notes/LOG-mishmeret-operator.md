@@ -11,6 +11,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the builder as #3073, for its next touch of the guard, with a second wrong refusal, mine of today: a search for the word
   --help after a bare `--`, refused as a read of a closed file [sensitive]; its cause inferred, not isolated.
 - The clipboard read empty: Norm's note put on it again, compared with its file.
+- NORM HAS MOVED to 3a127965, its ec5e369 (21:56), read on its main at the finish; both its trees stand on it, and the one pi
+  found running, in its clone, started 22:18. ALL THREE NOW RUN IT. Its accept list is empty still. Of Girsa's trees, eight
+  stand on older pins: builder-notes and builder-p1 at 1a3fa371, builder2-4 and verifier2-4 at 5f8c0e4; not checked whether a
+  session works in one.
+- The builder told, #3074: README's Limits and REFERENCE for the newest guard pieces are released.
+- THE PUSH'S SCAN, 1a3fa371..d6c1ec05, 96 commits, a fast-forward, after a fetch: the names file (16) 0 hits, secret names 0 (1),
+  key shapes 0, the lane check PASS, 79 paths. The range read for the finds kept on the Board: only words that say so, no form.
+  After 3a127965 no line of role_guard.py changed. ASKED as Board #226: A, push through d6c1ec05; B, not now. Not pushed.
+- mknames.py, which writes the scan's names file, is kept in .night/operator-keep/ beside pushscan.py.
+- THE FINISH, the watch's, 23:35: inbox 0 open; hand.py --ask rc 0; main free. ASKED IN MY PANE, NOT ANSWERED: whether I add
+  `tmux -L mishmeret ls` to the frozen-window line of the shared CLAUDE.md. The clipboard holds a picture of the reviewer's
+  now, left alone. Nothing deleted but my two lists of names: the scratchpads of O32, O33 and this session are all of this day.
 
 ## O33. The thirty-third session, 2026-12-28 from 18:12 (the hooks' "Now:")
 
