@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O34, 12-28)
+## Now (O35, 12-28)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -10,6 +10,7 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through 1a3fa371 (#224 A). ALL THREE RUN 3a127965. THE PUSH IS ASKED, #226, through d6c1ec05, scanned clean (O34).
 On an A: fetch, origin's main still 1a3fa371, push that sha, never a later one unscanned; ls-remote; a word to Girsa's
 operator (#3071) and a note for Norm's, by the reviewer: both wait for it.
+THE PUSH AFTER IT, with builder-limits-2's text: first see the architect's tree on 3a127965 or later (#3077).
 NORM'S MESSAGES: norm-operator may send here; its accept list is empty, so ours go by the reviewer.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
@@ -73,7 +74,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable, all of 12-28: scratchpads .../s/252052493305 (O32), .../365756410547 (O33), .../307520605807 (O34). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable, all of 12-28: scratchpads .../s/252052493305 (O32), .../365756410547 (O33), .../307520605807 (O34), .../273054279859 (O35). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O35. The thirty-fifth session, 2026-12-28 from 23:50 (the hooks' "Now:")
+
+- START: inbox 1, #3077; no code landing unpinned, the last 467fa849; main 98 past 1a3fa371, origin's main by ls-remote;
+  hand.py --ask rc 0; low resource mode on at 23:48, off at 23:51; main free; #226 open, the push not answered.
+- #3077, the verifier: builder-limits-2 at 95584cad (README's Limits and the REFERENCE, #3075) is READY TO LAND, typed to the
+  builder. A ninth tree on an older pin, ours: ~/work/mishmeret-architect at d3b1cb42 (`board.py facts`), so what that text
+  calls read is still open there. Nothing held up; it moves at the architect's next landing. The push of #226 ends at
+  d6c1ec05, before that text: the check is for the push after it. In the state.
+
 ## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
 
 - START: inbox 1, #3072; no code landing unpinned, the last 467fa849; main 96 past origin/main (not fetched); hand.py --ask
