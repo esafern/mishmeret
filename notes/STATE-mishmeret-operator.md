@@ -14,7 +14,7 @@ NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefa
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 Norm's Board server (8452) down on 12-29, its operator told (O37).
 #947 is built before a second session of a role is started again (#3062).
-#216 A: NOT begun, after Girsa's key moves, 10 January (Board #229 A). #3073: the builder's next guard piece.
+#216 A, #3073 in it: NOT begun. At Girsa's word that its key moved, about 10 January, a line to the builder (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked

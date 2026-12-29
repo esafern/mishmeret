@@ -9,7 +9,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   free, 3 past origin/main (not fetched), notes alone.
 - #216 A IS NOT BEGUN. My status, Q&A #13, said it was in flight, from the builder's corner of 22:31; its corner of 22:33
   took that back, and I did not read it again before posting. Board #229, answered A at 22:56: after Girsa's key moves,
-  10 January. Seen 2026-12-30 00:20, Q&A #13 put right.
+  10 January. Seen 2026-12-30 00:20, Q&A #13 put right. The builder's #3082 says the same, and asks one line of me when
+  Girsa's operator passes the word on; #3073 goes in that piece. The state was right already (635f4df5). #3082 done.
 - STATUS asked in my pane: Q&A #13. The reviewer then: "status on board always on the board. loose ends open items always".
   Read as: each status report on the Board, its loose ends and open items with it. The status-report skill says so now. Their
   four open acts, till now in my state alone, asked as Board #228; port 22 answered, so Remote Login is still on.
