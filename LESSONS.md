@@ -300,3 +300,11 @@ example from no project in particular: what the rule is there to avoid, and what
     that; the role works, but its messages are never rung into it, and nobody notices for hours.
   - *Do:* fix the start itself, and until it lands start the role by the project's start line,
     then check that the watch rings it.
+- **SYMPTOM, CAUSE AND FIX ARE THREE CLAIMS** - in a report to another project each has its own
+  evidence, and one without it is left out or marked: "likely cause, not traced", "fix untested". A
+  report needs only the symptom.
+  - *Avoid:* a report says that a date parser drops the year and gives a one-line fix; the parser
+    was read, the step before it was not, and the fix changes nothing.
+  - *Do:* reproduce it live, with the date, the input and the output; follow that input through
+    every step to the same output; run the fix on every case reported and on some that work today;
+    have a second reader check cause and fix against the source before it is filed.

@@ -210,7 +210,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 **Shipped knowledge**
 
-- **`LESSONS.md`**: 55 named rules for how a session checks, tests and reports, each learned on a real project and
+- **`LESSONS.md`**: 56 named rules for how a session checks, tests and reports, each learned on a real project and
   cited by name.
 - **Six shipped skills**: status report, landing, sessions, push-and-pin, the verifier's review procedure (65
   numbered rules), and mutations, whose script takes one rule out at a time and names the test that fails; linked
