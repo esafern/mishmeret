@@ -2,16 +2,15 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O36, 12-29)
+## Now (O37, 12-29)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through d6c1ec05 (#226 A). ALL THREE RUN 3a127965. Girsa's and Norm's origins have it too (O35).
-THE NEXT PUSH, with builder-limits-2's text: first see the architect's tree on 3a127965 or later (#3077).
+PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965, the architect's tree too.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
-#227 A DONE, 08725b8c: a lesson on reports to other projects; text alone, no pin, it goes with the next push and move.
+#227 A DONE, 08725b8c: a lesson on reports to other projects; text alone, no pin, pushed; it reaches each project at its next move.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
@@ -73,7 +72,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpads .../s/273054279859 (O35) and .../s/723677131036 (O36), both 12-29. Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable, all of 12-29: scratchpads .../s/273054279859 (O35), .../723677131036 (O36), .../217864258381 (O37). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

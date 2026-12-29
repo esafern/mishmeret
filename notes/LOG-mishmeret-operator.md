@@ -3,6 +3,16 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O37. The thirty-seventh session, 2026-12-29 from 15:31 (the hooks' "Now:")
+
+- START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main
+  free, 20 past origin/main.
+- PUSHED, d6c1ec05..bdcd73b5, on the reviewer's "push" in my pane: 20 commits, a fast-forward after a fetch, bdcd73b5 read back
+  by ls-remote (15:32). Before it: #3077's condition met, the architect's tree on 3a127965 by its own config and `board.py
+  facts`; the names file (16) 0 hits, secret names 0 (1), key shapes 0, the lane check PASS, 10 paths; the range read for the
+  finds kept on the Board, and for the NOTEs of #2997, #3052 and #3076: none in it. Text alone, no code: no pin made, no
+  project told; Norm's and Girsa's operators had the lesson of #227 at its landing.
+
 ## O36. The thirty-sixth session, 2026-12-29 from 08:20 (the hooks' "Now:")
 
 - START: inbox 1, #3080; no code landing unpinned, main since b5c40dfe holds notes alone; main 16 past origin/main (not
