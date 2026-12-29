@@ -7,8 +7,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 
 - START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main
   free, 3 past origin/main (not fetched), notes alone.
-- GIRSA'S KEY HAS MOVED (#216 A), by the reviewer's word in the builder's pane, as its corner says: its piece is begun, #3073
-  with it.
+- #216 A IS NOT BEGUN. My status, Q&A #13, said it was in flight, from the builder's corner of 22:31; its corner of 22:33
+  took that back, and I did not read it again before posting. Board #229, answered A at 22:56: after Girsa's key moves,
+  10 January. Seen 2026-12-30 00:20, Q&A #13 put right.
 - STATUS asked in my pane: Q&A #13. The reviewer then: "status on board always on the board. loose ends open items always".
   Read as: each status report on the Board, its loose ends and open items with it. The status-report skill says so now. Their
   four open acts, till now in my state alone, asked as Board #228; port 22 answered, so Remote Login is still on.
