@@ -12,6 +12,7 @@ A push stopped by Claude Code's permission check: the reviewer's word in my pane
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 #227 A DONE, 08725b8c: a lesson on reports to other projects; text alone, no pin, pushed; it reaches each project at its next move.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
+Norm's Board server (8452) down on 12-29, its operator told (O37).
 #947 is built before a second session of a role is started again (#3062).
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
 Our sessions' server: `tmux -L mishmeret` (O32).

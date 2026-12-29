@@ -12,6 +12,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   facts`; the names file (16) 0 hits, secret names 0 (1), key shapes 0, the lane check PASS, 10 paths; the range read for the
   finds kept on the Board, and for the NOTEs of #2997, #3052 and #3076: none in it. Text alone, no code: no pin made, no
   project told; Norm's and Girsa's operators had the lesson of #227 at its landing.
+- NORM'S BOARD SERVER (8452) not running by `board.py facts`, 15:31 and 17:34; the cause not looked into, its own to mend. Its
+  operator told, #181 there.
+- THE FINISH, the watch's, 17:34: inbox 0 open; no item of the Board open; hand.py --ask rc 0; main free; low resource mode off;
+  origin's main bdcd73b5 by ls-remote. Main since then holds notes alone: no pin owed. Girsa's word on its key (#216) has not
+  come. Deleted: this session's two lists of names. The scratchpads of O35 and O36 hold files of this day, left for the next.
 
 ## O36. The thirty-sixth session, 2026-12-29 from 08:20 (the hooks' "Now:")
 
