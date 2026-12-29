@@ -34,10 +34,10 @@
   is for (#2827); a finding for Norm (#2858).
 - M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
 - The audit's findings (M128, M130), LANDED ..1a3fa371, pushed (#224 A), in every pin; README's Limits have them (M134).
-- The secrets (#213 A; M129), LANDED ..06d360ce. #216 is A: when the operator writes that the first project's key has
-  moved, take out `NOT_YET` and take up the file's copies.
+- The secrets (#213 A; M129), LANDED ..06d360ce. #229 A (M137): once the first project's key is out of its old file, due
+  2027-01-10, `NOT_YET` goes and the file's backup copies close with it. First see that expiring.py finds no key there.
 - M131-M135 LANDED ..467fa849, pushed (#226 A); every project runs 3a127965. M136, README's Limits and REFERENCE for it,
-  LANDED ..b5c40dfe, not pushed. Nothing in flight.
+  LANDED ..b5c40dfe. Nothing in flight.
 - At the next touch of role_guard.py: #3073's two wrong refusals (.night/builder-keep/wrong-refusals), the operator
   answered whether each is mended. Open on main, so on the Board alone: #2997's and #3052's NOTEs, #3076's NOTE.
 
@@ -48,7 +48,8 @@
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
    #949 demo.py:92 SYSTEMROOT, :253 input(), its server left by a signal (#2348);
-   cpu_watch.py, hand.py: --check passes with no Board (#2788); a shim in both folders (#3068's NOTE).
+   cpu_watch.py, hand.py: --check passes with no Board (#2788); hand.py's prune (#3081); a shim in both folders
+   (#3068's NOTE).
    The shim's next change takes #2963's NITs. No case: #3047's long text, #3052's NOTE, #2963's NOTE (#3062).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest. A test main
   collects keeps its name (#197 A).

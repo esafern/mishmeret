@@ -465,6 +465,15 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M137 (Board #216 A, #229 A), 2026-12-29 and 30: the first project's key, not moved yet; nothing built.
+    * The reviewer said in my pane that the key had moved. expiring.py, run with that project's config, still found it
+      in the old file on 12-29 at 22:33, good until 2027-01-12; that project's notes say renewed on 12-29, and moved at
+      the renewal of 2027-01-10. So `NOT_YET` stays.
+    * #229, answered A in my pane: after the move, the file and its backup copies together (ten on 12-29, in two places;
+      no project's list closes one).
+    * RENEWED IS NOT MOVED: my replies gave the day the old key ran out as the day of the move. Such a word is checked
+      by the tool that reads the date before the exception goes.
+    * #3081: hand.py's prune does not see a project's copy one folder deeper; kept for my next touch of hand.py.
 - M136 (the operator's #3074: the last pin has moved), 2026-12-28: README's Limits and REFERENCE for what 3a127965
   brought, `builder-limits-2`, READY #3076, LANDED d1ec86a7..b5c40dfe, 810 passed, 109 skipped; after the push of #226 A.
     * Written from the four plans and the kept findings; 64 rows asked of main's guard before a sentence was written. One
