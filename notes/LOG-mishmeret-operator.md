@@ -13,6 +13,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   as a proposal (#14345 there). Mishmeret's notes and documents, searched, hold no report of ours to another project: the one
   case is Norm's. ASKED as Board #227: A, a short lesson in LESSONS.md (recommended); B, Mishmeret left as it is.
 - NORM'S BOARD TAKES OUR MESSAGES, tried: the answer to #3080 was kept there as its #174.
+- #227 A: LANDED, 08725b8c, a notes landing from my worktree: LESSONS.md's SYMPTOM, CAUSE AND FIX ARE THREE CLAIMS, in the
+  words of the item, and README's count, 56. LESSONS.md is 22,797 bytes of its 25,000: room for about three more of this size.
+  Text alone: no pin made; it goes with the next push and each project's next move. Told: Norm's operator (#177 there) and
+  Girsa's (#14346 there), with the one point of Norm's text that the lesson leaves out, the recheck.
 
 ## O35. The thirty-fifth session, 2026-12-28 from 23:50 (the hooks' "Now:")
 
