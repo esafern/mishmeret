@@ -27,6 +27,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   The reviewer told in my pane, the order being theirs. The answer is #3079.
 - THE FROZEN-WINDOW LINE IS IN, on the reviewer's "unlock the file and do it" (00:28): that one line of ~/work/CLAUDE.md
   changed, by a diff with the copy taken before; the file `uchg` again.
+- THE FINISH, 02:29: inbox 0 open; no item of the Board open; hand.py --ask rc 0; main free; low resource mode off; origin's
+  main d6c1ec05 by ls-remote. Main since b5c40dfe holds notes alone: no pin owed. The architect's tree at d3b1cb42 still.
+- NORM TAKES OUR MESSAGES: its main's accept list names mishmeret-operator, its 664873c (00:08), on its origin. The next
+  note goes by the Board; none sent yet, so the way is not tried. Norm's and Girsa's origin/main, as last fetched there,
+  both name 3a127965: neither waits for our push any more.
+- DELETED, each looked at first: the scratchpads of O32, O33 and O34, all of 12-28. This session's is disposable. The
+  clipboard read empty at the finish.
 
 ## O34. The thirty-fourth session, 2026-12-28 from 21:33 (the hooks' "Now:")
 
