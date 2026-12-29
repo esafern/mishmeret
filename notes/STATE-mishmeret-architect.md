@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-28 (A64): at start, see that .night/history has it. A62: secrets-build-2026-12-27.md, 8-12. A58:
+- FINISHED 2026-12-29 (A65): at start, see that .night/history has it. A62: secrets-build-2026-12-27.md, 8-12. A58:
   uv-rules-2026-12-26.md, 8-12. A59: foreign-local-2026-12-19.md, 1-4.
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
   it since 12-27 (#199 done); then the operator, the verifier last (58). NOT SEEN there: the true token by `--trial`, a
@@ -35,8 +35,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - PRACTICE: a merge in a call of its own, before edits; a call that needs another's result never in its batch
   (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
-- Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first
-  (`git merge --ff-only main`).
+- Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first by
+  `python3 .claude/check.py -n 6 -- git merge --ff-only main` (piped into tail at two starts).
 
 ## Waiting on others
 

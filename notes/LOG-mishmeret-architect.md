@@ -3,6 +3,19 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A65. **[2026-12-29, the session begun 15:31]**
+    * **[15:31]** Started by hand. Inbox 0, no item of the Board open, no question in hand. .night/history has A64's
+      finish. The new lesson, SYMPTOM, CAUSE AND FIX ARE THREE CLAIMS (Board #227 A, 08725b8c), read on main. My tree
+      came level with main, and so to the pin that the other trees run (O37).
+    * A MISS of mine, a row on the Board (15:32): the start's merge piped into tail, A64's miss again, minutes after I
+      had read the rule. The state's own line gave the bare merge; it now gives the merge through check.py.
+    * **[17:33]** THE FINISH (/finish-and-exit), typed in my pane. The reviewer's requests this session: the brief's
+      start and this finish; no correction. No question came, no message sent, and no corner waits on me.
+    * NOT DONE, since not asked: the secrets', uv's and the local list's builds read against my conditions (the
+      state's Next, 2).
+    * No background wait, run or server. Deleted: A64's four text files in .night/. Disposable: this session's (their
+      names hold a65), check.py's logs in the temporary folder. KEPT: push-key-gh-2026-12-24, until step 7.
+
 A64. **[2026-12-28, the session begun 09:41]**
     * **[09:41]** Started by the watch for #3014 (mishmeret-operator, on the Board alone; it asks for no answer). Read
       and marked done; inbox 0, no question in hand. .night/history has A63's finish.
