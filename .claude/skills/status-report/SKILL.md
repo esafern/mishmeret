@@ -104,7 +104,10 @@ nothing and proposes nothing new.
 - Every entry named carries its Board #N or commit, every file its full path; roles, never people's names; paths with
   `~` (this repository is public). Plain words, no arrows.
 - It ends by naming what it rests on - the files read, the counts run - and what it did not check.
-- The full report goes on Mishmeret's Board, `board.py qa --role <you> --question "<the reviewer's words>"
-  --answer-file F`; the pane gets the answers in short, a few lines a question, and the Board's link.
+- The full report goes on Mishmeret's Board always, however short the question ("status"), its loose ends and open
+  items with it each time (the reviewer, 2026-12-29: "status on board always on the board. loose ends open items
+  always"). What waits on the reviewer stands there as an open item too, `board.py ask`, never in a state file alone.
+  `board.py qa --role <you> --question "<the reviewer's words>" --answer-file F`; the pane gets the answers in short, a
+  few lines a question, and the Board's link.
 - A fault seen while reading goes the usual way - logged in the role's log, to its owner - not into the report as new
   work.

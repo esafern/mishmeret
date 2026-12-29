@@ -3,6 +3,25 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O38. The thirty-eighth session, 2026-12-29 from 22:32 (the hooks' "Now:")
+
+- START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main
+  free, 3 past origin/main (not fetched), notes alone.
+- GIRSA'S KEY HAS MOVED (#216 A), by the reviewer's word in the builder's pane, as its corner says: its piece is begun, #3073
+  with it.
+- STATUS asked in my pane: Q&A #13. The reviewer then: "status on board always on the board. loose ends open items always".
+  Read as: each status report on the Board, its loose ends and open items with it. The status-report skill says so now. Their
+  four open acts, till now in my state alone, asked as Board #228; port 22 answered, so Remote Login is still on.
+- "DELETE THE MERGED BUILDER BRANCHES CLEAN UP THE PINS" (the reviewer, my pane). 87 branches deleted by `git branch -d`, the
+  builder's: 82 named builder-*, and env-gap, push-check-env, push-hook, shell-forms, showcase-ids. Kept: builder-login-file
+  (in flight), builder-notes (checked out), four that main does not hold (181-parts, job-slots, no-tmux, tmux-servers).
+  Pins 365 to 155, 2.1G to 1.3G: 210 removed by `git worktree remove`, no force, none refused, by the hand's rule (no config
+  names it, no running command shows it, 14 days old or more). Kept: 6 that configs name, 147 younger, and 2 of the next line.
+  The eight named are there and the hand answers, read after.
+- FOUND: `land.py hand prune` would have removed two pins in use by name, 00c958e5 and f7c1d497: two copies of the first
+  project under ~/work/girsa-tutorial, a folder deeper than it looks. Sent to the builder with the list of branches, #3081.
+  Two other copies, under ~/work/girsa-copies (dated 2026-12-25 and 2026-11-05), name 8738b21e, which had no pin before this prune either: not touched.
+
 ## O37. The thirty-seventh session, 2026-12-29 from 15:31 (the hooks' "Now:")
 
 - START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main

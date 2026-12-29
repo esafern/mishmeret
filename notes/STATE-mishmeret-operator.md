@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O37, 12-29)
+## Now (O38, 12-29)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -14,7 +14,7 @@ NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefa
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 Norm's Board server (8452) down on 12-29, its operator told (O37).
 #947 is built before a second session of a role is started again (#3062).
-#216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
+#216 A: Girsa's key has moved (the reviewer to the builder, 12-29): the builder's piece, with #3073.
 Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
@@ -28,7 +28,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-Waits the reviewer: the USB key; an API key to change (#2040, told); Remote Login off (#140 A); the calendar's feed.
+WAITS THE REVIEWER: Board #228, four acts. A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -36,8 +36,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
   notes/design/audit-2026-12-20.md; picked: #130 A, #131 A.
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
-- A prune of pins keeps every one that a config names (#282). The first project's pin moves are
-  girsa-operator's.
+- A prune of pins keeps every one that a config names (#282), ~/work/girsa-tutorial's copies too, which `hand prune`
+  misses (#3081). Last: O38. The first project's pin moves are girsa-operator's.
 - The push's secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo.
   Before writing that a push makes something public, grep origin for it.
 
@@ -52,7 +52,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   V131 LOW 1's code half.
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
-- BUILDER'S ORDER: #3073 at its next guard piece; rule reach 4 (2027-01-20).
+- BUILDER'S ORDER: rule reach 4 (2027-01-20).
 - MINE, nothing in hand.
   FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
@@ -73,7 +73,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable, all of 12-29: scratchpads .../s/273054279859 (O35), .../723677131036 (O36), .../217864258381 (O37). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable, all of 12-29: scratchpads .../s/273054279859 (O35), .../723677131036 (O36), .../217864258381 (O37), .../032581875021 (O38). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
