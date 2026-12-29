@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O36. The thirty-sixth session, 2026-12-29 from 08:20 (the hooks' "Now:")
+
+- START: inbox 1, #3080; no code landing unpinned, main since b5c40dfe holds notes alone; main 16 past origin/main (not
+  fetched); hand.py --ask rc 0; low resource mode off; main free; no item of the Board open. The architect's tree at d3b1cb42
+  still.
+- #3080, Norm's operator: a proposed rule for a report filed with another project - symptom, cause and fix are three claims,
+  each with its own evidence. Its word that the reviewer asked for it is not checked. Passed on whole to Girsa's operator,
+  as a proposal (#14345 there). Mishmeret's notes and documents, searched, hold no report of ours to another project: the one
+  case is Norm's. ASKED as Board #227: A, a short lesson in LESSONS.md (recommended); B, Mishmeret left as it is.
+- NORM'S BOARD TAKES OUR MESSAGES, tried: the answer to #3080 was kept there as its #174.
+
 ## O35. The thirty-fifth session, 2026-12-28 from 23:50 (the hooks' "Now:")
 
 - START: inbox 1, #3077; no code landing unpinned, the last 467fa849; main 98 past 1a3fa371, origin's main by ls-remote;

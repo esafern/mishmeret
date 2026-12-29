@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O35, 12-29)
+## Now (O36, 12-29)
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -10,8 +10,8 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through d6c1ec05 (#226 A). ALL THREE RUN 3a127965. Girsa's and Norm's origins have it too (O35).
 THE NEXT PUSH, with builder-limits-2's text: first see the architect's tree on 3a127965 or later (#3077).
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
-NORM'S MESSAGES go by the Board both ways since 12-29, no longer by the reviewer: `board.py send --to
-sefaria-citation-normalizer/norm-operator`, its accept list names us; not yet tried, the first one shows it.
+NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
+#227, a lesson on reports to other projects (Norm's #3080): on A, LESSONS.md and README's count of rules; Norm told.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #947 is built before a second session of a role is started again (#3062).
 #216 A: Girsa's word that its key has moved, by 12-30, goes to the builder (#2970).
