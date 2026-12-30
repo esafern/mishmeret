@@ -474,6 +474,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * RENEWED IS NOT MOVED: my replies gave the day the old key ran out as the day of the move. Such a word is checked
       by the tool that reads the date before the exception goes.
     * #3081: hand.py's prune does not see a project's copy one folder deeper; kept for my next touch of hand.py.
+    * #3083, 12-30: no code lands till the full audit's list of what blocks 1.0 is in; notes may. #229's piece waits
+      too.
+    * THE FINISH, 12-30: 61 small scripts of M128-M136 kept in `.night/builder-keep/scripts-2026-12-29`; my scratch of
+      12-27 to 12-29 deleted (clones of landed branches, extracts of recorded commands, sent drafts).
 - M136 (the operator's #3074: the last pin has moved), 2026-12-28: README's Limits and REFERENCE for what 3a127965
   brought, `builder-limits-2`, READY #3076, LANDED d1ec86a7..b5c40dfe, 810 passed, 109 skipped; after the push of #226 A.
     * Written from the four plans and the kept findings; 64 rows asked of main's guard before a sentence was written. One

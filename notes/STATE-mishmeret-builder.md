@@ -36,8 +36,8 @@
 - The audit's findings (M128, M130), LANDED ..1a3fa371, pushed (#224 A), in every pin; README's Limits have them (M134).
 - The secrets (#213 A; M129), LANDED ..06d360ce. #229 A (M137): once the first project's key is out of its old file, due
   2027-01-10, `NOT_YET` goes and the file's backup copies close with it. First see that expiring.py finds no key there.
-- M131-M135 LANDED ..467fa849, pushed (#226 A); every project runs 3a127965. M136, README's Limits and REFERENCE for it,
-  LANDED ..b5c40dfe. Nothing in flight.
+- M131-M136 LANDED ..b5c40dfe, pushed; every project runs 3a127965. Nothing in flight. Measuring scripts kept in
+  `.night/builder-keep/scripts-2026-12-29`.
 - At the next touch of role_guard.py: #3073's two wrong refusals (.night/builder-keep/wrong-refusals), the operator
   answered whether each is mended. Open on main, so on the Board alone: #2997's and #3052's NOTEs, #3076's NOTE.
 
