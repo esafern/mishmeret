@@ -75,7 +75,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/548400140054 (O39). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable: scratchpad .../s/000858012246 (O40). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

@@ -10,6 +10,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Norm's Board server (8452) still not running.
 - #231 ANSWERED A, 23:46: #216 A's piece waits for the audit's list, as all other code. No message: the builder has that
   already (#3083) and is told with the line it is owed when Girsa's key moves (#3082).
+- THE FINISH, 2026-12-31 01:48: inbox 0 open; hand.py --ask rc 0; the Board's page 200; main free; low resource mode off;
+  origin's main bdcd73b5 by ls-remote, main past it by notes and one skill's text: no pin owed, no push asked. No test run,
+  no code changed. The audit's list has not come; #228 open. No message sent this session. My scratch of O39 looked at and
+  deleted; mine of this session holds nothing to keep.
 
 ## O39. The thirty-ninth session, 2026-12-30 from 07:50 (the hooks' "Now:")
 
