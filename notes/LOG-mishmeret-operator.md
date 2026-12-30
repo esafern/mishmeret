@@ -16,6 +16,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (935b3821); job-slots, tmux-servers and no-tmux, no code. Main holds code past the pin 3a127965 that no project runs:
   mishmeret/land.py (241a5f82) and setup_project.py (a2f624ed), in 467fa849, whose pin is made. Waiting, not begun: #216 A.
   Girsa's and Norm's own half-done work not read: their operators'.
+- #230, "yes" in my pane, 08:01 (withdrawn for that): THE HAND restarted by `launchctl kickstart -k`, hand.py --ask rc 0, 2 doors
+  open; THE BOARD'S SERVER stopped and started again, page 200, 6 events in its feed. Both on Python 3.15.3. Before it: each
+  loads on 3.15.3, main free, no landing running.
+- FOUND: Girsa's Board server (8450, started 12-28) runs on the deleted 3.15.2 too. Told, not touched: #14973 there.
 
 ## O38. The thirty-eighth session, 2026-12-29 from 22:32 (the hooks' "Now:")
 

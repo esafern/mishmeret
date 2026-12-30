@@ -13,7 +13,7 @@ PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a1
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
-#230: the hand and the Board's server run on Python 3.15.2, gone from disk; at its A, both restarted, main free.
+After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230, done 12-30).
 Norm's Board (8452) down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
 #216 A, #3073 in it: NOT begun; waits for the list too. Girsa's key moved, about 10 January: a line to the builder (#3082).
@@ -30,7 +30,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-WAITS THE REVIEWER: Board #228, four acts; #230, a restart. A status goes on the Board, loose ends and open items too, always.
+WAITS THE REVIEWER: Board #228, four acts. A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -61,7 +61,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #230's answer; the hand; each code landing pinned.
+1. First: the start reads; the inbox; the audit's list; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
