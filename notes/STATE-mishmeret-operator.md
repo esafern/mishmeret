@@ -2,7 +2,7 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O39, 12-30)
+## Now (O40, 12-30)
 
 NO CODE LANDS (the reviewer, my pane, 12-30) till they have the full audit's list of what blocks 1.0; but a fault a user reports. Notes may.
 
@@ -16,7 +16,7 @@ Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, N
 After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230, done 12-30).
 Norm's Board (8452) down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
-#216 A, #3073 in it: NOT begun; waits for the list, or #231 B. Girsa's key moved, about 10 January: a line to the builder (#3082).
+#216 A, #3073 in it: NOT begun; waits for the list (#231 A). Girsa's key moved, about 10 January: a line to the builder, #231 A in it (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer's (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
@@ -30,7 +30,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-WAITS THE REVIEWER: #228, four acts; #231, #216 A's time; what 1.0 is. A status goes on the Board, loose ends and open items too, always.
+WAITS THE REVIEWER: #228, four acts; what 1.0 is. A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -61,7 +61,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; #231; the audit's list; the hand; each code landing pinned.
+1. First: the start reads; the inbox; the audit's list; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
