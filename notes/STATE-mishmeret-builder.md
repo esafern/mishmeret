@@ -43,7 +43,7 @@
 
 ## Next, in order (#1016, the reviewer)
 
-1. Nothing in hand: the next piece's turn is asked of the operator.
+1. NO CODE LANDS till the operator lifts it (#3083, the full audit); notes may. Nothing in hand.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
