@@ -8,6 +8,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - START: inbox 0 open; Board #228 and #230 open, neither answered, so the hand and the Board's server are not restarted; no
   code landing unpinned; hand.py --ask rc 0; low resource mode off; main free, 8 past origin/main (not fetched), text alone.
   `board.py facts`: Norm's Board server (8452) still not running.
+- NO CODE LANDS (the reviewer, my pane, 07:59): "A full audit of Girsa, Mishmeret and norm starts today. From now until I have
+  its list of what blocks 1.0, land no code. The one exception is a fault that a user reports. Notes may land." The builder
+  told, #3083. Words alone: nothing in land.py refuses a code landing for it.
+- ASKED what is half-done; read at 07:59: no code. The five trees clean, no stash, no rebase or merge stopped, main free, no
+  landing or test running. Four branches that main lacks: builder-181-parts, the form of #181 A before its landing
+  (935b3821); job-slots, tmux-servers and no-tmux, no code. Main holds code past the pin 3a127965 that no project runs:
+  mishmeret/land.py (241a5f82) and setup_project.py (a2f624ed), in 467fa849, whose pin is made. Waiting, not begun: #216 A.
+  Girsa's and Norm's own half-done work not read: their operators'.
 
 ## O38. The thirty-eighth session, 2026-12-29 from 22:32 (the hooks' "Now:")
 

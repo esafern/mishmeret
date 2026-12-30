@@ -2,7 +2,9 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O38, 12-29)
+## Now (O39, 12-30)
+
+NO CODE LANDS (the reviewer, my pane, 12-30) till they have the full audit's list of what blocks 1.0; but a fault a user reports. Notes may.
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -10,12 +12,11 @@ AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965, the architect's tree too.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
-#227 A DONE, 08725b8c: a lesson on reports to other projects; text alone, no pin, pushed; it reaches each project at its next move.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 #230: the hand and the Board's server run on Python 3.15.2, gone from disk; at its A, both restarted, main free.
-Norm's Board (8452) still down 12-30; its operator told.
+Norm's Board (8452) down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
-#216 A, #3073 in it: NOT begun. At Girsa's word that its key moved, about 10 January, a line to the builder (#3082).
+#216 A, #3073 in it: NOT begun; waits for the list too. Girsa's key moved, about 10 January: a line to the builder (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
