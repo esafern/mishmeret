@@ -9,16 +9,16 @@ NO CODE LANDS (the reviewer, my pane, 12-30) till they have the full audit's lis
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965, the architect's tree too.
+PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230, done 12-30).
 Norm's Board (8452) down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
-#216 A, #3073 in it: NOT begun; waits for the list too. Girsa's key moved, about 10 January: a line to the builder (#3082).
+#216 A, #3073 in it: NOT begun; waits for the list, or #231 B. Girsa's key moved, about 10 January: a line to the builder (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
-A CLOUD SESSION on Girsa's copy: the reviewer tries one (#2603). No more roles fenced without the reviewer.
+A CLOUD SESSION on Girsa's copy: the reviewer's (#2603). No more roles fenced without the reviewer.
 #199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
 THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
@@ -30,7 +30,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-WAITS THE REVIEWER: Board #228, four acts. A status goes on the Board, loose ends and open items too, always.
+WAITS THE REVIEWER: #228, four acts; #231, #216 A's time; what 1.0 is. A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -61,7 +61,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; the audit's list; the hand; each code landing pinned.
+1. First: the start reads; the inbox; #231; the audit's list; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
@@ -75,7 +75,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/032581875021 (O38). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable: scratchpad .../s/548400140054 (O39). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

@@ -19,7 +19,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #230, "yes" in my pane, 08:01 (withdrawn for that): THE HAND restarted by `launchctl kickstart -k`, hand.py --ask rc 0, 2 doors
   open; THE BOARD'S SERVER stopped and started again, page 200, 6 events in its feed. Both on Python 3.15.3. Before it: each
   loads on 3.15.3, main free, no landing running.
-- FOUND: Girsa's Board server (8450, started 12-28) runs on the deleted 3.15.2 too. Told, not touched: #14973 there.
+- FOUND: Girsa's Board server (8450, started 12-28) runs on the deleted 3.15.2 too. Told, not touched: #14973 there. It was
+  started again at 08:06, on 3.15.3 (`ps`).
+- STATUS, "extra comprehensive", asked in my pane at 09:47: Q&A #14. ASKED with it, Board #231: the piece of #216 A,
+  due about 10 January, waits for the audit's list (A, recommended) or is an exception to the freeze (B).
+- FOUND while reading: no note or document of Mishmeret says what its 1.0 is, and it has no tag; said to the reviewer. Six
+  Python processes of a run of 2026-12-25 11:33 (pids 48823 to 48828) are still there, in the main clone's folder, idle; not
+  mine, not stopped, said in the report. The branch builder-login-file is empty.
+- THE FINISH, 2026-12-30: inbox 0 open; hand.py --ask rc 0; main free; low resource mode off; 919 tests collected, not run, no code
+  or test changed since they passed. Origin's main bdcd73b5 after a fetch, main past it by text alone: no pin owed, no push
+  asked. My scratch of O38 looked at and deleted; mine of this session holds nothing to keep.
 
 ## O38. The thirty-eighth session, 2026-12-29 from 22:32 (the hooks' "Now:")
 
