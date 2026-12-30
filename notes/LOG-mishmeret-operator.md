@@ -24,6 +24,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   project under ~/work/girsa-tutorial, a folder deeper than it looks. Sent to the builder with the list of branches, #3081.
   Two other copies, under ~/work/girsa-copies (dated 2026-12-25 and 2026-11-05), name 8738b21e, which had no pin before this prune either: not touched.
 
+- ASKED when the tests last ran: on main at b5c40dfe's landing, 2026-12-29, 810 passed, 109 skipped (#3078); on a copy,
+  none skipped, 919 of 919 (#3076). No test or code of Mishmeret changed since. Not run by me.
+- FOUND at the finish: Homebrew's Python went 3.15.2 to 3.15.3 on 12-29, the old one deleted. The hand and the Board's
+  server, started 12-28, still run on it, and both answer. The hooks call .venv/bin/python, which is 3.15.3 now, and
+  landings since passed: no install again. The restart of both asked as Board #230, A recommended.
+- THE FINISH, the watch's, 02:23: inbox 0 open; #3081 and #3082 done; hand.py --ask rc 0; main free; low resource mode
+  off; origin's main bdcd73b5 by ls-remote, main past it by text alone: no pin owed, no push asked. My miss a row (STATE,
+  NOT PRINTOUT). The scratchpads of O35 to O37 looked at and deleted; O38's holds nothing to keep.
+
 ## O37. The thirty-seventh session, 2026-12-29 from 15:31 (the hooks' "Now:")
 
 - START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main

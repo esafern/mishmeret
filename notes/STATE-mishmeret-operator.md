@@ -12,7 +12,8 @@ A push stopped by Claude Code's permission check: the reviewer's word in my pane
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 #227 A DONE, 08725b8c: a lesson on reports to other projects; text alone, no pin, pushed; it reaches each project at its next move.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
-Norm's Board server (8452) down on 12-29, its operator told (O37).
+#230: the hand and the Board's server run on Python 3.15.2, gone from disk; at its A, both restarted, main free.
+Norm's Board (8452) still down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
 #216 A, #3073 in it: NOT begun. At Girsa's word that its key moved, about 10 January, a line to the builder (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
@@ -28,7 +29,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-WAITS THE REVIEWER: Board #228, four acts. A status goes on the Board, loose ends and open items too, always.
+WAITS THE REVIEWER: Board #228, four acts; #230, a restart. A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -59,7 +60,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the start reads; the inbox; the hand; each code landing pinned.
+1. First: the start reads; the inbox; #230's answer; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
@@ -73,7 +74,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
    over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable, all of 12-29: scratchpads .../s/273054279859 (O35), .../723677131036 (O36), .../217864258381 (O37), .../032581875021 (O38). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable: scratchpad .../s/032581875021 (O38). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
