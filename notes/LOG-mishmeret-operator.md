@@ -3,6 +3,12 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O39. The thirty-ninth session, 2026-12-30 from 07:50 (the hooks' "Now:")
+
+- START: inbox 0 open; Board #228 and #230 open, neither answered, so the hand and the Board's server are not restarted; no
+  code landing unpinned; hand.py --ask rc 0; low resource mode off; main free, 8 past origin/main (not fetched), text alone.
+  `board.py facts`: Norm's Board server (8452) still not running.
+
 ## O38. The thirty-eighth session, 2026-12-29 from 22:32 (the hooks' "Now:")
 
 - START: inbox 0 open; no item of the Board open; no code landing unpinned; hand.py --ask rc 0; low resource mode off; main
