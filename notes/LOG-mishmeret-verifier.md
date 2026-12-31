@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V599.** 2026-12-31 - #3121, the builder: the build of the third place (#235 A), builder-gate-place-code at e4cf3a57: NOT YET. 939 of 939 passed; 12 of 12 rows RED, d1 to d7 RED; landings in the real place
+  landed, red, stopped, killed, two at once, and one inside the fence: each as planned. MEDIUM 1: the shipped demo says that it writes nothing outside its folder, and its landing now makes one in the account's
+  caches. LOW 1: a row of test_ref_hook.py lands there too. Both mends run. gate-place-build-2026-12-31.md; private: B1. A miss of mine (R16, at #3112): "the suite's own landing tests" was said of one file's.
+  WHAT A RUN MUST NOT TOUCH IS LOOKED AT BEFORE IT AND AFTER IT: no test was red. The round: its diff, the suite, whether the real place is made (who.sh, forms_build.py, real_land.py, real_stop.py in `gp/`).
 - **V598.** 2026-12-31 - #3120, the builder: the double click landed, 85408662..0a3b9a47, by patch id what V597 checked. ESCAPES.md's rows of 4c-H1 and 7m-2 written; no miss row, since the page is
   older than this role (9df18e93). 6m-1's row waits for the third place: with it the fence's fix is whole.
 - **V597.** 2026-12-31 - #3114, the builder: the round of the Board's double click (#232 A), builder-double-click at ebf7d881: READY TO LAND. 938 of 938 passed; 23 of 23 rows RED;
