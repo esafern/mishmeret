@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V595.** 2026-12-31 - #3108, the builder: the Board's double click, plan and build in one, 2819d7fb: NOT YET (typed #3110, copy #3111), 936 passed, its 15 rows RED. With the
+  pointer still the fix holds, 0 of 129 on the two records against 129 of 129 on main. MEDIUM 1: a shift of a few px on to the option beside, or a small scroll, still answers
+  the next question, unsaid; 20 of 20 pressed. A HOLD WITH A DISTANCE IS PROBED AT ITS NEIGHBOR, NOT AT ITS POINT ALONE. A mend tried, 0 of 144. LOW 1: a held click can
+  cost the note. LOW 2: three breaks that no test sees. A miss of mine, R56 for the third session, its row on the Board. double-click-2026-12-31.md; the probes in
+  `.night/verifier-keep/dbl/`.
 - **V594.** 2026-12-31 - a session's start, no check: the builder's first start inside the fence, seen. The watch started it at 18:59:25 on #3107, which carries
   #3104's NOTE 3 as its item 1. macOS's `sandbox_check` of its claude process gives 1, of the operator's and of mine 0; the hand did its `set_status` and two `ask`s
   (`hand.out`), Board #235 and #236. Its start line is agents.sh's own, with the true program and token. The reviewer's hooks run inside: the time at a prompt and after a
