@@ -7,6 +7,7 @@ import io
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -694,7 +695,63 @@ def readme_lines():
     """The commands of the README's "Your own project", in order."""
     with open(os.path.join(os.path.dirname(PKG), "README.md"), encoding="utf-8") as fh:
         part = fh.read().split("### Your own project\n")[1].split("\n## ")[0]
-    return [line.strip() for line in part.splitlines() if line.startswith("    ")]
+    return [line.strip() for line in part.replace(" \\\n        ", " ").splitlines() if line.startswith("    ")]
+
+
+class Toy:
+    """A toy project, `book`, with one test, in a new folder with a home of its own; Mishmeret's checkout there is this
+    tree's code."""
+
+    def __init__(self, tmp_path):
+        home = tmp_path / "home"
+        self.work, self.book, mm = home / "work", home / "work" / "book", home / "work" / "mishmeret"
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE"))}
+        self.env.update({k: os.environ[k] for k in ("MISHMERET_TEST_COPIES", "MISHMERET_TEST_SLOTS")}, HOME=str(home),
+                        PYTHONDONTWRITEBYTECODE="1")
+        for who in ("AUTHOR", "COMMITTER"):
+            self.env.update({f"GIT_{who}_NAME": "placeholder", f"GIT_{who}_EMAIL": "placeholder@example.org"})
+        shutil.copytree(PKG, mm / "mishmeret", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy(os.path.join(os.path.dirname(PKG), "LESSONS.md"), mm)
+        self.run("git init -q -b main . && git remote add origin https://example.org/mishmeret.git && git add -A && "
+                 "git commit -q -m tree", mm)
+        (self.book / "tests").mkdir(parents=True)
+        (self.book / ".gitignore").write_text(".venv/\n")
+        (self.book / "app.py").write_text("GREETING = 'hello'\n")
+        (self.book / "tests" / "test_app.py").write_text(
+            "import os\n\n\ndef test_app():\n    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\n"
+            "    assert 'hello' in open(os.path.join(here, 'app.py')).read()\n")
+        self.run("git init -q -b main . && git add -A && git commit -q -m start", self.book)
+
+    def venv(self):
+        python = self.book / ".venv" / "bin" / "python"
+        python.parent.mkdir(parents=True)
+        python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        python.chmod(0o755)
+
+    def run(self, line, cwd, role=None, rc=0):
+        """What `line` says, run in `cwd`, its exit status `rc`; a role's is judged first by the project's own hook."""
+        env = dict(self.env, CLAUDE_CODE_AGENT=role) if role else self.env
+        if role:
+            event = {"hook_event_name": "PreToolUse", "cwd": str(cwd), "tool_name": "Bash",
+                     "tool_input": {"command": line}, "agent_type": role}
+            judged = subprocess.run(["python3", ".claude/hooks/role_guard.py"], input=json.dumps(event), cwd=cwd,
+                                    env=dict(env, CLAUDE_PROJECT_DIR=str(cwd)), capture_output=True, text=True,
+                                    timeout=60)
+            assert judged.returncode == 0, (line, judged.stderr)
+        r = subprocess.run(["bash", "-c", line], cwd=cwd, env=env, capture_output=True, text=True, timeout=120)
+        assert r.returncode == rc, (line, r.returncode, r.stdout, r.stderr)
+        return r.stdout + r.stderr
+
+    def steps(self, out):
+        """The steps a setup's output prints, run but for the Board's and the roles' starts; all of them returned."""
+        steps = [line.strip() for line in out.split("\nThen, in ")[1].splitlines() if line.startswith("   ")]
+        for step in steps:
+            if "board_server.py --detach" not in step and "claude --agent" not in step:
+                self.run(step, self.work)
+        return steps
+
+    def config(self):
+        return json.loads((self.book / ".mishmeret" / "config.json").read_text())
 
 
 def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
@@ -703,53 +760,27 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     land.py - each role's line judged first by the project's own hook. Refused on the way: a landing with no verdict,
     and one whose test fails. A second run of the setup writes nothing."""
     setup_line, commit_line, verdict_line, land_line = readme_lines()
-    home, book = tmp_path / "home", tmp_path / "home" / "work" / "book"
-    mm, work = home / "work" / "mishmeret", home / "work" / "book-builder"
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE"))}
-    env.update({k: os.environ[k] for k in ("MISHMERET_TEST_COPIES", "MISHMERET_TEST_SLOTS")}, HOME=str(home),
-               PYTHONDONTWRITEBYTECODE="1")
-    for who in ("AUTHOR", "COMMITTER"):
-        env.update({f"GIT_{who}_NAME": "placeholder", f"GIT_{who}_EMAIL": "placeholder@example.org"})
-
-    def run(line, cwd, role=None, rc=0):
-        mine = dict(env, CLAUDE_CODE_AGENT=role) if role else env
-        if role:
-            event = {"hook_event_name": "PreToolUse", "cwd": str(cwd), "tool_name": "Bash",
-                     "tool_input": {"command": line}, "agent_type": role}
-            judged = subprocess.run(["python3", ".claude/hooks/role_guard.py"], input=json.dumps(event), cwd=cwd,
-                                    env=dict(mine, CLAUDE_PROJECT_DIR=str(cwd)), capture_output=True, text=True,
-                                    timeout=60)
-            assert judged.returncode == 0, (line, judged.stderr)
-        r = subprocess.run(["bash", "-c", line], cwd=cwd, env=mine, capture_output=True, text=True, timeout=120)
-        assert r.returncode == rc, (line, r.returncode, r.stdout, r.stderr)
-        return r.stdout + r.stderr
-    shutil.copytree(PKG, mm / "mishmeret", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy(os.path.join(os.path.dirname(PKG), "LESSONS.md"), mm)
-    run("git init -q -b main . && git remote add origin https://example.org/mishmeret.git && git add -A && "
-        "git commit -q -m tree", mm)
-    (book / "tests").mkdir(parents=True)
-    (book / ".venv" / "bin").mkdir(parents=True)
-    python = book / ".venv" / "bin" / "python"
-    python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
-    python.chmod(0o755)
-    (book / ".gitignore").write_text(".venv/\n")
-    (book / "app.py").write_text("GREETING = 'hello'\n")
-    (book / "tests" / "test_app.py").write_text(
-        "import os\n\n\ndef test_app():\n    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\n"
-        "    assert 'hello' in open(os.path.join(here, 'app.py')).read()\n")
-    run("git init -q -b main . && git add -A && git commit -q -m start", book)
+    toy = Toy(tmp_path)
+    toy.venv()
+    run, book, work, env = toy.run, toy.book, toy.work / "book-builder", toy.env
 
     out = run(setup_line, book)
-    steps = [line.strip() for line in out.split("\nThen, in ")[1].splitlines() if line.startswith("   ")]
+    steps = toy.steps(out)
     served = [s for s in steps if "board_server.py --detach" in s]
     assert len(served) == 1 and sum("claude --agent" in s for s in steps) == 2, steps
-    for step in steps:
-        if step not in served and "claude --agent" not in step:
-            run(step, tmp_path)
-    assert "wrote" not in run(setup_line, book) and run("git status --porcelain", book) == ""
+    again = run(setup_line, book)
+    assert "wrote" not in again and "KEPT" not in again and run("git status --porcelain", book) == "", again
+    hooks = json.loads((book / ".claude" / "settings.json").read_text())["hooks"]
+    plain = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
+    assert {e for e, rows in hooks.items() if plain in [h["command"] for r in rows for h in r["hooks"]]} == \
+        {"PostToolUse", "UserPromptSubmit", "Notification", "SessionStart", "SessionEnd"}, hooks
 
-    port = json.loads((book / ".mishmeret" / "config.json").read_text())["board_port"]
-    line = "exec " + served[0].split("&& ")[1].replace(" --detach", "")         # in the foreground, to be ended here
+    assert f":{toy.config()['board_port']}/" in out and 20000 <= toy.config()["board_port"] < 30000, out
+    with socket.socket() as s:                  # a free port: the project's own is one for every run of this test
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    # in the foreground, to be ended here
+    line = "exec " + served[0].split("&& ")[1].replace("--detach", f"--port {port}")
     server = subprocess.Popen(["bash", "-c", line], cwd=book, env=env, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL)
     try:
@@ -775,8 +806,77 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     run(verdict_line.replace("COMMIT", head), book, "operator")
     assert "LANDED" in run(land_line, work, "builder") and main() == head
 
-    (work / "app.py").write_text("GREETING = 'goodbye'\n")       # its test fails; land.py's commit would refuse it first
+    (work / "app.py").write_text("GREETING = 'goodbye'\n")       # its test fails: land.py's commit refuses it first
     run("git commit -q -am 'a fault'", work)
     run(verdict_line.replace("COMMIT", run("git rev-parse HEAD", work).strip()), book, "operator")
     failed = run(land_line, work, "builder", rc=1)
     assert "test_app" in failed and main() == head, failed
+    assert run("git status --porcelain", book) == ""        # the Board's record, written by now, is in no repository
+
+
+def test_a_project_with_the_guard_alone_gains_the_landing_by_what_the_setup_prints(tmp_path):
+    """A KEPT CONFIG (notes/PLAN-README-PROJECT.md; mishmeret-verifier's #3136): --landing prints the fields it lacks
+    and each role's keys, by its name - pasted, a run with no option writes the shims that git tracks in no folder,
+    keeps the project's own lane check, and prints a `git add` with the config, which each worktree needs; a change then
+    lands by the project's own tools/land.py, on the verifier's word. The gate's Python, missing, is said. A config with
+    a Board and no landing is asked for the landing alone."""
+    toy = Toy(tmp_path)
+    run, book, work = toy.run, toy.book, toy.work / "book-builder"
+    guard = "python3 ~/work/mishmeret/mishmeret/setup_project.py . --project book --operator operator " + " ".join(
+        f"--role {r}=../book-{r}" for r in ("writer", "builder", "checker")) + " --write"
+    toy.steps(run(guard, book))
+    assert "land" not in toy.config() and not (book / ".claude" / "land.py").exists()
+
+    def printed(line):
+        """The fields and the roles' keys that a run prints to paste."""
+        text, found = run(line, book).split("then run this again:\n")[1], []
+        while text.startswith("{"):
+            value, end = json.JSONDecoder().raw_decode(text)
+            found, text = found + [value], text[end + 1:]
+        return found
+    path = book / ".mishmeret" / "config.json"
+    landing = guard.split(" --role")[0] + " --landing"       # the operator alone named, as at a pin move
+    refused = run(landing + " --verifier nobody", book, rc=1)
+    assert "land.verifier 'nobody' is not one of the roles" in refused, refused
+    fields, keys = printed(landing + " --verifier checker")
+    assert set(fields) == {"board_dir", "board_port", "page_order", "budget", "land", "python"}, fields
+    assert fields["page_order"] == list(keys) == ["operator", "writer", "builder", "checker"]
+    assert {r: k.get("kind") for r, k in keys.items()} == dict.fromkeys(keys, None) | {"builder": "builder"}
+    cfg = toy.config()
+    cfg.update(fields)
+    for r in cfg["roles"]:
+        r.update(keys[r["name"]])
+    path.write_text(json.dumps(cfg))
+
+    own = "print('PASS: the project\\'s own lanes')\n"
+    (book / ".claude" / "lane_check.py").write_text(own)
+    (book / "tools").mkdir()
+    (book / "tools" / "land.py").write_text(
+        "import os\nimport sys\n\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', "
+        "'.claude'))\nimport mishmeret_shim\n\nmishmeret_shim.stand_in(__name__, 'tools/land.py', 'land', 'command')\n")
+    run("git add tools .claude/lane_check.py && git commit -q -m own", book)
+    toy.steps(run(guard, book))
+    assert run("git status --porcelain", book) == "" and toy.config() == cfg
+    assert (book / ".claude" / "lane_check.py").read_text() == own and not (book / ".claude" / "land.py").exists()
+    assert sorted(os.listdir(book / ".claude" / "board")) == ["board.py", "board_server.py"]
+
+    run("git merge -q --ff-only main", work)
+    (work / "app.py").write_text("GREETING = 'hello'     # a change\n")
+    (toy.work / "message.txt").write_text("builder: a comment\n")
+    commit = "python3 tools/land.py commit builder code -F ../message.txt app.py --tests tests/"
+    missing = run(commit, work, "builder", rc=2)
+    assert "'.venv/bin/python'" in missing and "make it" in missing, missing
+    toy.venv()
+    run(commit, work, "builder")
+    head = run("git rev-parse HEAD", work).strip()
+    run("git merge -q --ff-only main", toy.work / "book-checker")
+    run(f"python3 .claude/board/board.py send --role checker --to builder --text checked --verdict 'READY TO LAND' "
+        f"--head {head}", toy.work / "book-checker", "checker")
+    assert "LANDED" in run("python3 tools/land.py land builder code", work, "builder")
+    assert run("git rev-parse main", book).strip() == head
+
+    del cfg["land"]
+    cfg["roles"][1].update(corner=False, page_light="", page_dark="")       # its own Board: the writer has no corner
+    cfg["page_order"].remove("writer")
+    path.write_text(json.dumps(cfg))
+    assert [sorted(p) for p in printed(landing)] == [["land"]]

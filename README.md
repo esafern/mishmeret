@@ -357,11 +357,16 @@ It needs a git repository with a commit on its main branch, its tests in `tests/
 `.venv`, which git ignores: a landing runs the tests with it. From the project's main clone, with Mishmeret's at
 `~/work/mishmeret`:
 
-    python3 ~/work/mishmeret/mishmeret/setup_project.py . --project book --operator operator --role builder=../book-builder --landing --sessions --write
+    python3 ~/work/mishmeret/mishmeret/setup_project.py . --project book --operator operator \
+        --role builder=../book-builder --landing --sessions --write
 
 This writes the guard, the landing command, the Board's commands, a brief for each role to fill in, and a starter lane
-check, which lets every role change every file until you write your own. It then prints the steps left, each a command, in order: the pin, the commit, the
-builder's worktree, the Board, and each role's start. Without `--write` it only says what it would do.
+check, which lets every role change every file until you write your own. It then prints the steps left, each a command,
+in order: the pin, the commit, the builder's worktree, the Board, and each role's start. Without `--write` it only says
+what it would do.
+
+A person starts each role, in a terminal of its own, by the line printed for it: the guard refuses to let one session
+start another as a role.
 
 Then a first change goes to main. The builder, in its session, changes `app.py`, writes the commit's message to a file
 and commits:
@@ -371,14 +376,16 @@ and commits:
 The operator, in its session, checks that commit and says so on the Board (`--verifier ROLE`, at the setup, gives this
 to a role of its own):
 
-    python3 .claude/board/board.py send --role operator --to builder --text "checked" --verdict "READY TO LAND" --head COMMIT
+    python3 .claude/board/board.py send --role operator --to builder --text "checked" \
+        --verdict "READY TO LAND" --head COMMIT
 
 The builder lands it. The landing is refused without that word, or when a test fails:
 
     python3 .claude/land.py land builder code
 
-To take the guard alone ([The guard alone](docs/REFERENCE.md#the-guard-alone)), leave out `--landing --sessions`: there is then no
-Board and no landing command, and a change goes to main by `git merge`. TUTORIAL.md walks that setup, a step at a time.
+To take the guard alone ([The guard alone](docs/REFERENCE.md#the-guard-alone)), leave out `--landing --sessions`: there
+is then no Board and no landing command, and a change goes to main by `git merge`. TUTORIAL.md walks that setup, a step
+at a time.
 
 ## The reference
 

@@ -181,8 +181,8 @@ ONE COMMAND WRITES IT (notes/PLAN-PROJECT-SETUP.md), run once from a Mishmeret c
 operator, in their own terminal:
 
     python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
-        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] \
-        [--write]
+        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] \
+        [--landing [--verifier ROLE]] [--sessions] [--write]
 
 It writes the six-field config (checked by its own tree's config.py first), the shim's helper (`project_shim.py`'s
 text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds (its
@@ -203,9 +203,20 @@ the shim's `--sh`. They are written only where they can run: the pin has them, t
 sessions part the pin reads, and its shim is `project_shim.py`'s - else the reason is said; for a kept config with
 no sessions part, the part to paste is printed, and for a role with `"tmux": false` its keys (`tmux` true and a
 colour: a tmux role without one is a config the pin refuses, and every hook fails closed on it). A name that gives
-`com.mishmeret`, Mishmeret's own watch's label, `default`, or no letters at all, is refused. No Board part is written,
-so the watch (`agents.sh --watch`) needs one added by hand, which it says. Every path under the home folder is written
-`~/...`. It
+`com.mishmeret`, Mishmeret's own watch's label, `default`, or no letters at all, is refused. Without
+`--landing` no Board part is written, and the watch (`agents.sh --watch`) needs one, which it says.
+
+With `--landing` (notes/PLAN-README-PROJECT.md) the project is more than the guard: the config gains the Board's part
+(its folder beside the main clone, its port from the project's name) and the landing's (`--verifier`, else the operator,
+gives the READY TO LAND; the gate is `tests/`, run by `.venv/bin/python`, which land.py says to make where it is
+missing; the operator is `planned`, so another role's landing needs no plan; the first other role, one with "builder" in
+its name before any, has the kind builder). Written with them: the shims of land.py, board.py and board_server.py, each
+only where git tracks none in any folder; the Board's hook at its five events; and a starter `.claude/lane_check.py`,
+which passes every file for every role until the project writes its lanes. A config that has both parts gets these files
+without the option; for a kept config that lacks one, the fields and each role's keys to paste are printed. A kept config
+changed since its last commit is in the printed `git add`.
+
+Every path under the home folder is written `~/...`. It
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each
 worktree, the ref hook's install (after the pin and the commit: the hook fails closed), each role's start. A pi role

@@ -75,6 +75,8 @@ time:
 2. A dry run, from their project's main clone:
    `python3 ~/work/mishmeret/mishmeret/setup_project.py . --project NAME --operator ROLE --role ROLE=WORKTREE`.
    Read what it would write with them.
+   With `--landing --sessions` it also writes the Board, the landing and a brief for each role; README's "Your own
+   project" goes on from there to a first change on main.
 3. The same with `--write`, then the git steps it prints, one at a time, each read before it runs.
 
 Before the first git step, say this: the pin step makes `<checkout>/.pins/<sha>`, and that ends visitor mode for a

@@ -1610,5 +1610,14 @@
    "mishmeret/board_server.py": ["tests/test_board.py", "-k", "beside_the_pointer"]
   },
   "how": "recorded: notes/PLAN-HELD-WORDS.md, the build (-- its selection -q)"
+ },
+ {
+  "file": "notes/readme-project/mutations.json",
+  "default": "mishmeret/setup_project.py",
+  "selection": {
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "readmes_own or gains_the_landing"],
+   "README.md": ["tests/test_setup_project.py", "-k", "readmes_own"]
+  },
+  "how": "recorded: notes/PLAN-README-PROJECT.md, the build (-- its selection -q)"
  }
 ]

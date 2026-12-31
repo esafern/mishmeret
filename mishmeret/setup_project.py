@@ -12,8 +12,10 @@ commit, each role's worktree, the ref hook, each role's start.
 
 --landing adds the Board and land.py (notes/PLAN-README-PROJECT.md): their parts of the config, their commands' shims,
 the Board's hook and a starter lane check. The verifier, whose READY TO LAND a change needs, is the operator unless
---verifier names another. A config that has the two parts gets the files without the option. --sessions adds the sessions part agents.sh reads (notes/PLAN-NORM-FIX.md), each role's drawing keys, and the root's
-agents.sh and agents-morning.sh; for a project's kept config with no sessions part, the part to paste is printed.
+--verifier names another. A config that has the two parts gets the files without the option; for a kept one that lacks
+either, what to paste is printed. --sessions adds the sessions part agents.sh reads (notes/PLAN-NORM-FIX.md), each
+role's drawing keys, and the root's agents.sh and agents-morning.sh; for a project's kept config with no sessions
+part, the part to paste is printed.
 DIR is the project's main clone; a relative WORKTREE or PATH is taken from the folder this runs in. `:pi` runs the
 role under pi, guarded by the pin's pi_guard.ts when started by its printed line (a bare `pi` runs no hook). Without
 --write it says what it would write. A file of the project's is never replaced (settings.json gains the hook beside
@@ -185,8 +187,8 @@ def knows(commit, key):
 
 
 def sessions_part(project, names, pi, commit):
-    """The sessions part's fields, and each role's drawing keys by its name: a tmux pane each, no Board corner (no
-    Board part is written) - `names` the roles' names in order, `pi` whether any runs under pi, `commit` the pin that
+    """The sessions part's fields, and each role's drawing keys by its name: a tmux pane each, no Board corner
+    (`add_landing` gives one) - `names` the roles' names in order, `pi` whether any runs under pi, `commit` the pin that
     reads them: a tmux server of the project's own where it knows one (notes/PLAN-TMUX-SERVERS.md; #2778, LOW 2)."""
     slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-")      # a tmux name and server, a launchd label
     # the verifier's LOW 1: com.mishmeret is Mishmeret's own watch's plist; `default` is tmux's shared server
@@ -205,24 +207,25 @@ def sessions_part(project, names, pi, commit):
 
 
 def add_landing(cfg, root, verifier):
-    """`cfg` with the Board and landing parts, and each role a corner on the Board's page. The Board's folder lies beside
-    the main clone, in no repository; its port comes from the project's name, the same at each run and below the ports a
-    system hands out; the gate is `tests/`, on the main clone's `.venv` where there is one."""
-    port = 20000 + zlib.crc32(cfg["project"].encode()) % 10000
-    for i, r in enumerate(cfg["roles"]):
-        light, dark = PAGE_COLOURS[i % len(PAGE_COLOURS)]
-        r.update({"short": r["name"], "colour": "", "tmux": False, **r, "corner": True, "page_light": light,
-                  "page_dark": dark})
-    for r in [r for r in cfg["roles"] if r["name"] not in (cfg["operator"], verifier)][:1]:
-        r["kind"] = "builder"
-    cfg.update(board_dir=tilde(root + "-board"), board_port=port, page_order=[r["short"] for r in cfg["roles"]],
-               budget={"warn_percent": 80},
-               # the operator, as demo.py's: a landing of the role named here needs a plan, and a first change has none
-               land={"planned": cfg["operator"], "verifier": verifier,
-                     "lane_check": ".claude/lane_check.py", "gate_sets": {"landing": ["tests/"]}, "gate_env": {},
-                     "hand_run": {}})
-    if os.path.exists(os.path.join(root, ".venv", "bin", "python")):
-        cfg["python"] = ".venv/bin/python"
+    """`cfg` with the Board and landing parts that it lacks. The Board's: each role a corner on its page, its folder
+    beside the main clone, in no repository, its port from the project's name, the same at each run and below the ports a
+    system hands out. The landing's: the gate `tests/`, on the main clone's `.venv`."""
+    if "board_dir" not in cfg:
+        for i, r in enumerate(cfg["roles"]):
+            light, dark = PAGE_COLOURS[i % len(PAGE_COLOURS)]
+            r.update({"short": r["name"], "colour": "", "tmux": False, **r, "corner": True, "page_light": light,
+                      "page_dark": dark})
+        cfg.update(board_dir=tilde(root + "-board"), board_port=20000 + zlib.crc32(cfg["project"].encode()) % 10000,
+                   page_order=[r["short"] for r in cfg["roles"]], budget={"warn_percent": 80})
+    if "land" not in cfg:
+        # the operator, as demo.py's: a landing of the role named here needs a plan, and a first change has none
+        cfg["land"] = {"planned": cfg["operator"], "verifier": verifier, "lane_check": ".claude/lane_check.py",
+                       "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}}
+        others = [r for r in cfg["roles"] if r["name"] not in (cfg["operator"], verifier) and "kind" not in r]
+        if not any(r.get("kind") == "builder" for r in cfg["roles"]):       # so its brief names the builder's section
+            for r in sorted(others, key=lambda r: "builder" not in r["name"])[:1]:
+                r["kind"] = "builder"
+        cfg.setdefault("python", ".venv/bin/python")        # named though missing: land.py then says to make it (#102)
 
 
 def landing_parts(root, project, cfg, made, has):
@@ -534,10 +537,18 @@ def main(argv):
         made.update(root_scripts(root, a.project, cfg, made, has))
     made.update(landing_parts(root, a.project, cfg, made, has))
     if a.landing and ("board_dir" not in cfg or "land" not in cfg):
-        print("the project's .mishmeret/config.json is kept, and lacks the Board's or the landing's part, so neither is "
-              "written. Add these fields to it, then run this again:\n" + json.dumps(
-                  {k: v for k, v in json.loads(made[".mishmeret/config.json"]).items()
-                   if k in ("board_dir", "board_port", "page_order", "budget", "land", "roles")}, indent=2))
+        want = json.loads(json.dumps(cfg))
+        add_landing(want, root, a.verifier or cfg["operator"])
+        why = refused(json.dumps(want), root, "the kept config with the Board's and the landing's parts")
+        if why:
+            raise SystemExit(f"not written: {why}")
+        keys = {r["name"]: {k: v for k, v in r.items() if was.get(k) != v}
+                for r, was in zip(want["roles"], cfg["roles"])}
+        keys = {name: k for name, k in keys.items() if k}
+        print("the project's .mishmeret/config.json is kept, and lacks the Board's or the landing's part. Add these "
+              "fields to it" + (", and to each role named below its keys" if keys else "") + ", then run this again:\n"
+              + json.dumps({k: v for k, v in want.items() if k not in cfg}, indent=2)
+              + ("\n" + json.dumps(keys, indent=2) if keys else ""))
     made.update(brief_parts(root, a.project, cfg, made, has))
     made = beside(at, made)
     # THE OPENING PROMPT, only where the brief it names is there or written now
@@ -549,7 +560,7 @@ def main(argv):
         if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):
             made[rel] = made[rel].replace("\n---\n", f"\n{prompts[rel]}\n---\n", 1)
     for rel, text in made.items():
-        if rel == ".mishmeret/config.json":
+        if rel == ".mishmeret/config.json" and not os.path.exists(kept):      # a kept one is not written over
             why = refused(text, root)
             if why:
                 raise SystemExit(f"not written: {why}")
@@ -595,6 +606,9 @@ def main(argv):
     pin = os.path.join(checkout, ".pins", commit)
     steps = [] if os.path.isdir(os.path.join(pin, "mishmeret")) else [
         ("the pin", f"git -C {tilde(checkout)} worktree add --detach {tilde(pin)} {commit}")]
+    mine = ".mishmeret/config.json"         # kept, and changed by hand since its last commit: a worktree needs it too
+    if mine not in written and git(root, "ls-files", "-m", "--", mine):
+        written.append(mine)
     if written:
         steps += [("the files", f"git -C {tilde(root)} add {' '.join(written)}"),
                   ("their commit", f"git -C {tilde(root)} commit -m \"Mishmeret's role guard, pinned at {commit[:9]}\"")]
