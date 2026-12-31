@@ -51,6 +51,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   A at 20:16: "Not pressed" beside the pointer comes after #234's third place and before the README setup.
 - THE SECOND FIX LANDED, 58155c98 and 0a3b9a47 (READY TO LAND, #3117; the verifier's whole suite 938 passed), pinned by the
   hand; REPORTED on the Board, Q&A #16. Open from it: one test line, with the builder's next piece. hand.py --ask rc 0.
+- #234'S THIRD PLACE LANDED, 0c2c66e2, 39cd292a and d9a63c7f (NOT YET at e4cf3a57, #3123; READY TO LAND, #3125; the verifier's
+  whole suite 939 passed), pinned by the hand; REPORTED, Q&A #17. FROM OUR PIN MOVE ON: a stopped landing's copy lies in
+  ~/Library/Caches/mishmeret-land and the next landing names it; mine to take away once no landing runs. The held push is
+  asked again in my pane, with #3102's one test.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
