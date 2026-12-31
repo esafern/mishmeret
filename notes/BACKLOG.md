@@ -1,8 +1,11 @@
-# The backlog of 2026-12-31: seven items, none approved for building
+# The backlog of 2026-12-31: seven items, none to be built before the freeze lifts
 
 Filed by mishmeret-operator (O41) from the reviewer's list, pasted in its pane at 20:06. The audit's freeze (#232)
-holds. Nothing here is built, planned or sent to a role until the reviewer gives its turn: asked on the Board, #238 for
-item 1's fix and #239 for the order of the rest. "Checked" says what I looked at on main acc2b3db and in the Board's record; the rest of each item is a proposal.
+holds, and nothing here is built, planned or sent to a role before it lifts. THE TURNS, 2026-12-31 20:17: item 1's fix is
+the first thing built then (#238 A); the rest go 4, 2, 3, 5, 7, 6 (#239 A), each with a plan and each asked again before
+it is built. Until item 1 is built, its check is run in all three projects before each push and each pin move.
+
+"Checked" says what I looked at on main acc2b3db and in the Board's record; the rest of each item is a proposal.
 
 THE ORDER, the reviewer's: item 1 first. The fence for the roles still outside it (#154 A) stays ahead of items 3 to 7,
 and ahead of new guard rules that only add another spelling of a command already refused. Items 3 to 5 come from other

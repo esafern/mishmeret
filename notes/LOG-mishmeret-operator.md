@@ -46,7 +46,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   but the pins, hold no `hook.` key and no core.hooksPath (rc 1, no output). ON SCRATCH, 2.98.0: with `enabled = false` for
   both events in the repository's config, a push and an update-ref that the hooks had refused passed, no hook run. #948 (tasks
   that close themselves) was lost when #202 A turned the journal down: put back as item 7. ASKED: #238 (item 1's fix now, or
-  first after the freeze: A, after) and #239 (the order of the rest). Till #238 is answered: the same check before each push.
+  first after the freeze: A, after) and #239 (the order of the rest). BOTH ANSWERED A, 20:17, the page: item 1's fix first once
+  the freeze lifts, then 4, 2, 3, 5, 7, 6; till it is built, item 1's check before each push and pin move. #237, the builder's,
+  A at 20:16: "Not pressed" beside the pointer comes after #234's third place and before the README setup.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
