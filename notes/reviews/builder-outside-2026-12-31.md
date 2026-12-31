@@ -27,3 +27,21 @@ builder has finished AND its pane is back at its shell. A close file written a m
 
 What stays as it was: the start line still gives the builder its door (`fence.hand`), so its Board writes and its landings go by the hand, which asks for my
 verdict. The lane check does not read `fence.roles`; the guard does for SendMessage alone, by which an `URGENT:` message reaches the builder again.
+
+# The way back (#3103)
+
+operator-builder-inside at 0e728eb102e9f31e9987b200a60c2c8b24c068f3, one commit on main 7a578fd6. **READY TO LAND**, after the fence's first fix (0453d8f9) and with the
+order of NOTE 2. No finding; one NOTE.
+
+- NOTE 3. While this line is in its landing's gate, main still has the old list, and whatever wakes the builder then (an answer to an item of its own, a message) starts it
+  OUTSIDE. The way out had the same: committed 16:18:33, on main 16:34:24, and #234's answer started the builder by the old list at 16:28:09 (next.log, main's reflog). So
+  the message that starts it says, as #3094 did the other way round: where `fence.inside()` is False, build nothing, finish and exit.
+- The case: Board #233 A, "outside, for this fix only", and that fix has its verdict (#3101).
+- The diff is one line, `fence.roles`. The config is then byte for byte the one of 8f9ce9f9, before the way out.
+- By the live pin 3a127965 and by the first fix's code, on that config: config.py --shell 0, `MM_FENCED` and `MM_HAND` both roles; role_guard.py --tools 0; hand.py --check 0.
+- The builder's fence, printed by the pin's code for the live folders: the same as the file its last fenced start left, and macOS takes it. The first fix's code changes its
+  two folders' lines alone, and macOS takes that too.
+- tests/test_own_project.py on the head alone: 18 passed. The whole suite on a merge of this head with 0453d8f9, which is what main will hold, outside any fence, in three
+  parts: 934 collected, 934 passed.
+
+Not run: the builder's start itself, inside; the first one after the landing is that test. Until the pin moves, its fence is the pin's, without the first fix.

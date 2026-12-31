@@ -4,6 +4,8 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V592.** 2026-12-31 - #3103, the operator: the builder's name back in `fence.roles` (Board #233 A), 0e728eb1: READY TO LAND after the first fix, 934 passed on the merge
+  of the two. builder-outside-2026-12-31.md, its second part. Its first start inside is not run.
 - **V591.** 2026-12-31 - #3100, the builder: the round on V590, 0453d8f9: READY TO LAND, 934 passed; the 19 rows of hand.py and board.py RED. The builder saw one more
   place of MEDIUM 1's kind; I ran the class, five, each on the old hand too: not this piece's, for the reviewer (B5, private). MY MISS: V590 said of the old hand what I had
   run for one case. A SENTENCE ON THE OLD CODE IS RUN OVER THE SAME CLASS AS THE ONE ON THE NEW. fence-audit-build-2026-12-31.md, its second part.

@@ -8,7 +8,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The fence's five changes (Board #232 A), 0453d8f9: READY TO LAND (V591); to see on main. B2, B5: the reviewer's, asked
   by the builder. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   Next by #3084: the Board's double click, the README's new project. Board #234's P3: its own piece.
-- The builder is out of `fence.roles` (V588; main 1b1b7b6d); its way back is a check of its own.
+- The builder's way back into `fence.roles`, 0e728eb1: READY TO LAND (V592), after that fix.
 - The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
