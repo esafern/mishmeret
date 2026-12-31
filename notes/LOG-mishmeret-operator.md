@@ -15,6 +15,18 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   each landing reported on the Board. Girsa and Norm move their pins once, after the third.
 - The meter before the start: 56% of the 7-day window at 15:39, reset 2027-01-03 15:00 (usage.json). CPU 86.5% idle.
 - MESSAGE SENT: #3084 to the builder, the three fixes and the rules.
+- #233 ANSWERED A on the page, 15:51: the builder outside its fence for the first fix alone. LANDED 1b1b7b6d (f717c021; V588
+  READY TO LAND, no finding), 919 passed, pinned: mishmeret-builder out of `fence.roles`, still in `fence.hand`.
+- THE ORDER, for the way back too: the builder finishes with /finish-and-exit, its pane is seen at its shell, then the line
+  lands, then a message starts it. Its session runs in the main clone, so its hooks read main's config at once: with the line
+  landed first, its Stop hook would write where its fence closes and the watch would not look for its close file (read by me
+  and by the verifier, not run). An answer to an item of its own starts it too: #234's did, inside, at 16:28, in the landing's
+  gate; it built nothing and was out again at 16:32.
+- #234 ANSWERED A, 16:27: two small places more go into the first fix, a third is a piece of its own, its turn asked by the
+  builder.
+- BEFORE THE NEXT PUSH: the first fix's plan and its review go to the reviewer with the ask, by the privacy rule of #232. I
+  read both, and the logs' and states' lines of the day, at 16:35: none says how.
+- MESSAGES SENT: #3088 to the verifier (the REQUEST); #3089, #3094 and the start's to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
 

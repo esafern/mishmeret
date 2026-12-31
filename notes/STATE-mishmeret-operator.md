@@ -6,6 +6,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
 #232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board; after the third, our pin, then Girsa and Norm told, one move each.
+#233 A: the builder is OUT of fence.roles (1b1b7b6d) for the first fix. That landed: it finishes and exits, its pane at its shell, THEN its name goes back, then a message (O41). The next push asks about that fix's plan and review (O41).
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -15,12 +16,11 @@ A push stopped by Claude Code's permission check: the reviewer's word in my pane
 NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230, done 12-30).
-Norm's Board (8452) down 12-30; its operator told.
 #947 is built before a second session of a role is started again (#3062).
 #216 A, #3073 in it: NOT begun; waits for the list (#231 A). Girsa's key moved, about 10 January: a line to the builder, #231 A in it (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer's (#2603). No more roles fenced without the reviewer.
-#199 A DONE: the builder works in its fence, landings too. Later me in the fence, the verifier last, each asked
+#199 A: later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
 THE LOCAL FILE .claude/mishmeret.local.json, two names: lost, only `board.py facts` shows it.
 #168 A: #56, #100 and #126's second half planned after the fence.
@@ -68,9 +68,8 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
 4. At each landing: the pin at once; girsa-operator told.
-   The drill's results: notes/reviews/mutation-drill/. Shims' line 2 (#1004): the builder's list.
+   Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
-5. THE CPU (#431): my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
 Disposable: scratchpad .../s/692825957841 (O41). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
