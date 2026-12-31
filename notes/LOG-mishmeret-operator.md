@@ -55,6 +55,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   whole suite 939 passed), pinned by the hand; REPORTED, Q&A #17. FROM OUR PIN MOVE ON: a stopped landing's copy lies in
   ~/Library/Caches/mishmeret-land and the next landing names it; mine to take away once no landing runs. The held push is
   asked again in my pane, with #3102's one test.
+- THE HELD PUSH, 0f82493d..8027bed3, 55 commits, scanned at 21:45: the names file (16) 0 hits, secret names 0 (1), key shapes 0,
+  the lane check PASS, forward only; item 1's check clear in the three projects. Asked in my pane; no word yet at 22:38.
+- #237 LANDED, 53221ca5 (READY TO LAND, #3131; the verifier's whole suite 940 passed), pinned by the hand; REPORTED, Q&A #18.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
