@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V605.** 2026-12-31 - #3138, the builder: the build of a new project from the README (#232 A, the third fix), builder-readme-project at 4cd575e0: READY TO LAND (typed #3139, copy #3140). README's four
+  blocks pasted: a landed change; five states of a kept config, what setup prints pasted: a landed change each. 942 of 942 passed outside a fence; 21 rows RED; my 8: 3 RED, 5 GREEN. LOW 1 (over a kept
+  config a mistyped --role or --protect is no longer refused; the mend tried) and NIT 1 (four shapes no test holds), owed with the next change to setup_project.py.
+  readme-project-build-2026-12-31.md; keep's rp/ (walk7-9, walkz, real2). Owed at its landing: 4b-M4's escape row. A miss of mine, R13: #2133's quiet hours carried as standing; the state corrected.
 - **V604.** 2026-12-31 - #3135, the builder: the plan of a new project from the README (#232 A, the third fix) at 6601b2e5, prototype f270a567: READY ONCE REVISED (typed #3136, copy #3137). README followed by
   hand outside a fence, hooks played: a landed change. Two MEDIUM, both an existing project's: the printed commit leaves the config out (4d-L2, on this piece's path); `--landing` prints a new project's part
   over a kept config. Four mends tried together. The suite 941 of 941. readme-project-plan-2026-12-31.md; keep's rp/ (toy.py, walk1-6, real.sh). Owed at its landing: 4b-M4's escape row.
