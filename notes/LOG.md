@@ -479,6 +479,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       message starts me outside. THE FINISH, 12-31: nothing built, #234 open. My scratch of the session is disposable;
       the private file beside it is not, and moves to `.night/builder-keep`, which only a session outside can write.
       Left as they are: over a hundred `mishmeret-project-*` folders in /private/tmp, whose maker I did not look up.
+    * #234 ANSWERED A: the two small places go into this fix; the third is a piece of its own, its turn to be asked.
+      The answer started me before the operator's line had landed, so inside again (fence.inside() True): nothing
+      built, the operator told (#3095), finished and exited once more, as #3094 has it. This commit is left on
+      `builder-notes`: main was held by that landing, which is to follow my exit, so I did not wait for its release.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my

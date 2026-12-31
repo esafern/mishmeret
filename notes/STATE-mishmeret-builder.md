@@ -33,15 +33,15 @@
 - M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
 - The secrets (#213 A; M129), LANDED ..06d360ce. #229 A (M137): once the first project's key is out of its old file, due
   2027-01-10, `NOT_YET` goes and the file's backup copies close with it. First see that expiring.py finds no key there.
-- Scripts of M128-M136: `.night/builder-keep/scripts-2026-12-29`. A fence refuses git's gc (M138).
+- Scripts of M128-M136: `.night/builder-keep/scripts-2026-12-29`.
 - At the next touch of role_guard.py: #3073's two wrong refusals (.night/builder-keep/wrong-refusals), the operator
   answered whether each is mended. Open on main, so on the Board alone: #2997's and #3052's NOTEs, #3076's NOTE.
 
 ## Next, in order (#1016, the reviewer)
 
-1. BOARD #232 A (#3084), in order, all else frozen (#3083), no new start at 70% of the week: THE FENCE,
-   PLAN-FENCE-AUDIT.md, revised (#3090), may it grow: #234; built OUTSIDE it (#233 A): if fence.inside(), finish
-   and exit (#3094); landed, ask to go back in. How it was passed is PRIVATE, in
+1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% of the week: THE FENCE,
+   PLAN-FENCE-AUDIT.md, revised (#3090); #234 A: P1's two go in, P3 is its own piece, ask when; built OUTSIDE it
+   (#233 A): if fence.inside(), finish and exit (#3094); landed, ask to go back in. How it was passed is PRIVATE, in
    the files that #3084, #3086 and #3090 name; first move mine to `.night/builder-keep`.
    Then the Board's double click; then a new project from the README.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
