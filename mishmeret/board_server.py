@@ -377,7 +377,24 @@ function drawQuiet() {
     (stuck.length ? stuck.join(", ") : "nothing waiting for you") : "";
   el.title = next.join("\n");
 }
-function draw() {
+// A BUTTON THAT CAME TO THE POINTER IS NOT PRESSED (Board #232 A; notes/PLAN-DOUBLE-CLICK.md): an answer's redraw put the
+// next question under a pointer that had not moved, and the second half of a double click answered it. So a button of
+// the list that a redraw brings under the pointer waits until the pointer has moved, however late the click comes
+const MOVED_PX = 12;                  // more than a hand shifts between two clicks
+let at = null, came = null;           // where the pointer is; the button a redraw brought there, and where that was
+const nameOf = b => b ? JSON.stringify(b.dataset) : "";
+const under = () => at ? nameOf((document.elementFromPoint(...at) || document.body).closest("#qlist button")) : "";
+function redrawn(how) {
+  const was = under(); how(); const now = under();
+  if (now !== was) came = now ? {button: now, at} : null;
+}
+const pointed = e => {
+  at = [e.clientX, e.clientY];
+  if (came && Math.hypot(at[0] - came.at[0], at[1] - came.at[1]) > MOVED_PX) came = null;
+};
+document.addEventListener("mousemove", pointed); document.addEventListener("mousedown", pointed);
+function draw() { redrawn(drawPage); }
+function drawPage() {
   drawHeld(); drawUsage(); drawQuiet(); drawNoCorner();
   document.getElementById("roles").innerHTML = ROLES.map(corner).join(""); fitCorners();
   const items = data.items;
@@ -500,7 +517,7 @@ async function refresh(force) {
   const r = await fetch("/api/board?have=" + last);      // 204: the answer held is still the Board's
   if (r.status === 204) { if (!force) return; }
   else { last = r.headers.get("X-Board-Hash") || ""; data = await r.json(); }
-  if (typing) { document.getElementById("roles").innerHTML = ROLES.map(corner).join(""); fitCorners(); drawHeld(); drawUsage(); drawNoCorner(); return; }   // keep a draft answer
+  if (typing) return redrawn(() => { document.getElementById("roles").innerHTML = ROLES.map(corner).join(""); fitCorners(); drawHeld(); drawUsage(); drawNoCorner(); });   // keep a draft answer
   draw();
 }
 async function setDeferred(id, on) {
@@ -513,13 +530,16 @@ async function startRole(role) {   // its corner's Start: agents.sh ROLE on the 
   if (!r.ok) { document.getElementById("qtitle").textContent = "Not started: " + await r.text(); return; }
   refresh(true);
 }
+function say(words, ms) {
+  const said = document.getElementById("opened"); said.textContent = words;
+  clearTimeout(said.timer); said.timer = setTimeout(() => { said.textContent = ""; }, ms);
+}
 async function openFile(el) {
-  const said = document.getElementById("opened"), body = {path: el.dataset.open, role: el.dataset.role};
-  said.textContent = "";
+  const body = {path: el.dataset.open, role: el.dataset.role};
+  say("", 0);
   const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
     .catch(() => ({text: () => "the Board's server does not answer"}));
-  said.textContent = (r.ok ? "Opened " : "Not opened: ") + await r.text();
-  clearTimeout(said.timer); said.timer = setTimeout(() => { said.textContent = ""; }, r.ok ? 4000 : 8000);
+  say((r.ok ? "Opened " : "Not opened: ") + await r.text(), r.ok ? 4000 : 8000);
 }
 async function send(id, answer) {
   const note = (document.querySelector(`textarea[data-note="${id}"]`) || {}).value || "";
@@ -537,6 +557,9 @@ document.addEventListener("click", e => {
   // before the option it may stand in; a press that selected text opens nothing, one that found some selected does
   const f = e.target.closest("[data-open]");
   if (f) { if (getSelection().isCollapsed || selAt().every((x, i) => x === pressedAt[i])) openFile(f); return; }
+  // a key's click has no detail, and is on the button that holds the focus
+  if (came && e.detail && came.button === nameOf(e.target.closest("#qlist button")))
+    return say("Not pressed: the page changed under the pointer. Move the pointer, then click.", 4000);
   const m = e.target.closest("button[data-mock]");
   if (m) { window.open("/mockups/" + m.dataset.mock, "girsa-mockups", "popup,width=1400,height=850"); return; }
   if (e.target.id === "toggle") { if (showMsgs || showQA || showDeferred || showTokens || showLandings || showVisitors) showMsgs = showQA = showDeferred = showTokens = showLandings = showVisitors = false; else showDone = !showDone; draw(); return; }

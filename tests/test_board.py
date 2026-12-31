@@ -1,12 +1,13 @@
 """The Board, its page, its hook and the status line, moved from Girsa's tests/test_pipeline_logic.py at 2aba11b0 (its history there). A placeholder project
 (tests/conftest.py): its roles are Girsa's shapes under the prefix "ex-"."""
+import contextlib
 import json
 import os
 import sys
 
 import pytest
 
-from conftest import PKG, REPO  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
+from conftest import PKG, REPO  # noqa: F401 (REPO: the placeholder project's root, written by the fixture)
 
 # A PAGE'S LOAD UNDER A LOADED MACHINE (#379: the frozen gate's run, other suites beside it, timed out at playwright's
 # 30 s on the scratch Board's "load"; alone, about 1 s): a wider limit, not a lighter event - the corner tests measure
@@ -4141,3 +4142,118 @@ def test_the_facts_are_each_projects_pins_heads_and_board_pid_read_now(tmp_path,
     monkeypatch.setattr(bd.config, "main_clone", lambda here: str(mine) if here == bd.HERE else real(here))
     assert bd.main(["facts", "--json"]) == 0 and [r["project"] for r in json.loads(capsys.readouterr().out)] == \
         ["Mish", "Idle", "P"], "the verb roots at the checkout this board.py belongs to"
+
+
+@contextlib.contextmanager
+def _questions_page(tmp_path, monkeypatch, titles):
+    """(the Board, the real page on it, headless) with a question for each title, each with options A and B.
+    Playwright is the gate's (README, Getting started): without it this fails, never skips."""
+    from playwright import sync_api
+    import threading
+    bs = _on_call_project(tmp_path, monkeypatch)
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+    for t in titles:
+        bs.board.ask("ex-builder", t, options=["A=First way", "B=Second way"])
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1229, "height": 900})
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
+            page.locator("#item-1").wait_for()
+            yield bs.board, page
+            browser.close()
+    finally:
+        server.shutdown()
+
+
+def test_a_button_that_comes_to_a_still_pointer_is_not_pressed(tmp_path, monkeypatch):
+    """Board #232 A (the full audit's 4c-H1; notes/PLAN-DOUBLE-CLICK.md): an answer's redraw put the next question
+    under the pointer, and the second half of a double click answered it, unsaid. A button that a redraw brings under
+    a pointer that has not moved is not pressed, and the page says so; the rule reads no clock, so the second click
+    here comes after the redraw, as a slow one does. A pointer that moved, a key, and a button that was there before
+    the redraw all press as ever. Placeholder questions, real mouse events."""
+    lies = """([x, y]) => { const b = document.elementFromPoint(x, y).closest("#qlist button");
+                            return b ? {...b.dataset} : null; }"""
+    with _questions_page(tmp_path, monkeypatch, [f"Question {n}" for n in range(1, 8)]) as (bd, page):
+        def point(selector, down=None):
+            page.locator(selector).scroll_into_view_if_needed()
+            box = page.locator(selector).bounding_box()
+            spot = [box["x"] + 30, box["y"] + (down or box["height"] / 2)]
+            page.mouse.move(*spot)
+            assert page.evaluate("([[x, y], s]) => !!document.elementFromPoint(x, y).closest(s)", [spot, selector])
+            return spot
+
+        def press():
+            page.evaluate("say('', 0)")                         # the last press's words, up for 4 s, are not this one's
+            page.mouse.down()
+            page.mouse.up()
+            return page.locator("#opened").text_content()
+
+        gone = lambda n: page.wait_for_function(f"!document.getElementById('item-{n}')")
+        answers = lambda: {i: it["answer"]["answer"] for i, it in bd.items().items() if it["answer"]}
+        held = "Not pressed: the page changed under the pointer. Move the pointer, then click."
+        x, y = point('.opt[data-id="1"][data-key="A"]')
+        assert press() == ""
+        gone(1)
+        assert page.evaluate(lies, [x, y]) == {"id": "2", "key": "A"}, "the fixture: the next question's option came"
+        assert press() == held
+        page.mouse.move(x + 3, y + 2)                           # a hand's shift between two clicks
+        assert press() == held and answers() == {1: "A"}
+        page.mouse.move(x + 40, y)
+        page.mouse.move(x, y)
+        press()
+        gone(2)
+        assert answers() == {1: "A", 2: "A"}, "the pointer moved: a choice"
+        assert page.evaluate(lies, [x, y]) == {"id": "3", "key": "A"}
+        page.locator('.opt[data-id="3"][data-key="A"]').focus()
+        page.keyboard.press("Enter")
+        gone(3)
+        assert answers()[3] == "A", "a key presses the button that holds the focus, wherever the pointer lies"
+        spot = point('.opt[data-id="4"][data-key="B"]')
+        bd.ask("ex-builder", "Question 8", options=["A=First way", "B=Second way"])
+        page.evaluate("refresh(true)")
+        assert page.locator("#item-8").count() == 1 and page.evaluate(lies, spot) == {"id": "4", "key": "B"}
+        press()
+        gone(4)
+        assert answers()[4] == "B", "a redraw that left the button in its place holds nothing off"
+        spot = point('button[data-defer="5"]')
+        press()
+        gone(5)
+        assert page.evaluate(lies, spot) == {"defer": "6"}, "the fixture: the next question's Later came"
+        assert press() == held and not bd.items()[6]["deferred"], "Later pressed twice puts one question off"
+        # beside a draft the corners alone are redrawn: a line under them moves the list, B's place taken by A
+        page.locator('textarea[data-note="7"]').fill("a placeholder draft")
+        spot = point('.opt[data-id="7"][data-key="B"]', down=2)
+        bd.send("ex-builder", "ex-demo-operator", "REQUEST placeholder")            # a role with no corner
+        page.evaluate("refresh(false)")
+        assert page.evaluate(lies, spot) == {"id": "7", "key": "A"}, "the fixture: the other letter came"
+        assert press() == held and 7 not in answers()
+
+
+def test_each_answer_goes_to_its_own_question_with_its_letter_and_note(tmp_path, monkeypatch):
+    """The full audit's 7m-2: no test clicked an answer on the page, so an answer given to another question, a letter
+    or a note lost, and a refusal unsaid all passed. With a draft in one question's box: the draft lives through a
+    redraw, B on another records B and that question's note, Send records the typed words, and an answer refused is
+    said. Placeholder questions."""
+    with _questions_page(tmp_path, monkeypatch, ["Question one", "Question two"]) as (bd, page):
+        note = lambda n: page.locator(f'textarea[data-note="{n}"]')
+        given = lambda: {i: (it["answer"]["answer"], it["answer"]["note"]) for i, it in bd.items().items()
+                         if it["answer"]}
+        note(1).fill("a draft for one")
+        bd.ask("ex-builder", "Question three", options=["A=First way", "B=Second way"])
+        page.evaluate("refresh(false)")
+        assert note(1).input_value() == "a draft for one", "a draft lives through a redraw"
+        note(2).fill("a note for two")
+        page.click('.opt[data-id="2"][data-key="B"]')
+        page.wait_for_function("!document.getElementById('item-2')")
+        assert given() == {2: ("B", "a note for two")}
+        note(1).fill("my own words")
+        page.click('button[data-send="1"]')
+        page.wait_for_function("!document.getElementById('item-1')")
+        assert given() == {1: ("my own words", ""), 2: ("B", "a note for two")}
+        bd.withdraw(3, "placeholder")
+        page.click('.opt[data-id="3"][data-key="A"]')
+        page.wait_for_function("document.getElementById('qtitle').textContent.startsWith('Not sent: ')")
+        assert "withdrawn" in page.locator("#qtitle").text_content() and 3 not in given()
