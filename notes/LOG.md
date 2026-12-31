@@ -496,6 +496,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * THE THIRD PLACE'S PLAN: READY ONCE REVISED (#3112), one MEDIUM, two LOW, all taken, the plan revised. No test
       differs in the new place (the verifier's run, 934 in each). MY SLIP: I asked what the place does to the tests, and
       not what the tests do to the place: they would have left a folder there at each run.
+    * THE LOOK ANSWERED by girsa-ui-steward (#3116, kept in `.night/builder-keep/look-3116.txt`): the foot of the window
+      is not enough; the words by the pointer, in the ink color, gone at the move that lifts the hold or after 4 s,
+      `role="status"` kept. A growth of the second fix under the freeze, so WHEN is asked (#237, A recommended: after
+      the third place, before the new project). The double click does not wait for it.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of

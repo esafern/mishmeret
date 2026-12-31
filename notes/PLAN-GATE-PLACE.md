@@ -49,7 +49,8 @@ On a placeholder project, `fence.inside` set by hand:
   went red, and one stopped with time to remove its copies; a link in the place is refused;
 - inside a fence, and on another system, they lie where they did;
 - a folder left in the place is named with its date by the next landing, and is still there after it;
-- with no name from the tests, the place is the one under the account's home (the function's answer alone, nothing made).
+- with no name from the tests, the place is the one under the account's home (the function's answer alone, nothing
+  made).
 Each is shown red with its rule out.
 
 ## What the build's check has to run
