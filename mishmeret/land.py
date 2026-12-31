@@ -233,7 +233,7 @@ def _record_folder():
 def _copies_place():
     """Where a landing's copies are made (notes/PLAN-GATE-PLACE.md): on a Mac a folder of their own among the account's
     caches, by the account's home and never $HOME. In scratch (None) for a landing that runs in a fence itself, and on
-    another system. The tests alone name another (tests/conftest.py)."""
+    another system. The tests (tests/conftest.py) and the demo, which writes in its own folder, alone name another."""
     if sys.platform != "darwin" or fence.inside():
         return None
     return os.environ.get("MISHMERET_TEST_COPIES") or os.path.join(

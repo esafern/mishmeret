@@ -1598,8 +1598,9 @@
   "file": "notes/gate-place/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {
-   "mishmeret/land.py": ["tests/test_guard.py", "-k", "place_of_their_own"]
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "place_of_their_own"],
+   "mishmeret/demo.py": ["clone"]
   },
-  "how": "recorded: notes/PLAN-GATE-PLACE.md, the build (-- its selection -q)"
+  "how": "recorded: notes/PLAN-GATE-PLACE.md, the build (-- its selection -q); g13 is RED outside a fence alone, on a Mac"
  }
 ]

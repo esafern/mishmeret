@@ -90,7 +90,7 @@ def build(tmp, showcase=False):
     home, checkout, main, tree = (os.path.join(tmp, n) for n in ("home", "mishmeret", "book", "book-builder"))
     os.makedirs(home)
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home, "MISHMERET_DIR": checkout,
-           "TMPDIR": tmp, "GIT_AUTHOR_NAME": "demo", "GIT_AUTHOR_EMAIL": "placeholder@example.org",
+           "TMPDIR": tmp, "MISHMERET_TEST_COPIES": os.path.join(tmp, "copies"), "GIT_AUTHOR_NAME": "demo", "GIT_AUTHOR_EMAIL": "placeholder@example.org",
            "GIT_COMMITTER_NAME": "demo", "GIT_COMMITTER_EMAIL": "placeholder@example.org", "GIT_CONFIG_NOSYSTEM": "1",
            "PYTHONDONTWRITEBYTECODE": "1"}       # the pin links the clone's mishmeret/: no __pycache__ there (V84 NIT 1)
     sha = must(["git", "-C", ROOT, "rev-parse", "HEAD"], env)

@@ -275,6 +275,8 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
                  "the verifier (here the operator): ", "message #2 from builder", "The demo is done."):
         assert line in out, (line, out)
     assert out.count("REFUSED") == 3, out
+    ran = re.findall(r"gate \(landing\).* in (/\S+):", out)
+    assert len(ran) == 3 and all(t.startswith(os.path.realpath(tmp_path) + os.sep) for t in ran), ran
     assert list(home.iterdir()) == [] and [p for p in tmp_path.iterdir() if p.name != "home"] == [], \
         list(tmp_path.iterdir())
     assert status() == before

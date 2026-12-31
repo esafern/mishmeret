@@ -20,6 +20,9 @@ files on this machine, which the REQUEST and the verdict name.
 2. THE TESTS' OWN PLACE. The suite's landing tests run land.py with the real home, and one cuts a landing short in its
    copy's removal by design: each run of the suite would leave a folder there for good (the review's MEDIUM 1, run). So
    the tests name another place, `MISHMERET_TEST_COPIES`, set in tests/conftest.py, as `MISHMERET_TEST_SLOTS` is.
+   The shipped demo names one too: it says that it writes nothing outside its folder, and the first build's landing
+   made the place in the account's caches (the build's check, MEDIUM 1, #3122). So does tests/test_ref_hook.py, whose
+   environment drops every name of ours and has one real landing (its LOW 1).
 3. WHAT WAS LEFT IS SAID. A landing prints one line for whatever else lies in the place, by name and date: "a landing
    that was stopped, unless one is running". It takes nothing away (the review's LOW 2).
 
@@ -37,8 +40,9 @@ at the same time, 934 passed in each, no test with another outcome. So no test i
 ## Files
 
 - `mishmeret/land.py`: `land`; `_copies_place`, where; `_copies_folder`, a landing's own folder there
-- `tests/conftest.py`: the tests' own place
-- `tests/test_guard.py`: `test_a_landings_copies_lie_in_a_place_of_their_own`
+- `mishmeret/demo.py`: the demo's own place
+- `tests/conftest.py`, `tests/test_ref_hook.py`: the tests' own place
+- `tests/test_guard.py`: `test_a_landings_copies_lie_in_a_place_of_their_own`; `tests/test_visitor.py`: the demo's test
 - `docs/REFERENCE.md`: where the copies are, and what a stopped landing leaves
 - `notes/gate-place/mutations.json`, and its row in the drill's manifest (Board #80 A)
 
@@ -53,12 +57,13 @@ On a placeholder project, `fence.inside` set by hand:
 - inside a fence, and on another system, they lie where they did;
 - a folder left in the place is named with its date by the next landing, and is still there after it;
 - with no name from the tests, the place is the one under the account's home (the function's answer alone, nothing
-  made).
+  made);
+- the demo's three gates run in its own folder (row g13, RED outside a fence alone).
 Each is shown red with its rule out.
 
 ## What the build's check has to run
 
-What my fence closes to me: a run of the landing tests outside one, with nothing left in the real place after it.
+What my fence closes to me: the whole suite outside one, the real place not made by it; and row g13.
 
 ## What a project brings at its pin move
 

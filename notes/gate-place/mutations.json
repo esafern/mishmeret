@@ -10,5 +10,6 @@
   ["g9 a file of the Finder's said to be a landing", "                if left.is_dir(follow_symlinks=False):", "                if True:", null, "place_of_their_own"],
   ["g10 a leftover's date not its own", "time.localtime(left.stat(follow_symlinks=False).st_mtime)", "time.localtime()", null, "place_of_their_own"],
   ["g11 a leftover taken away", "                          \"running\")", "                          \"running\")\n                    shutil.rmtree(left.path)", null, "place_of_their_own"],
-  ["g12 the copies left at the end", "            shutil.rmtree(copy, ignore_errors=True)\n    return _landing(", "            pass\n    return _landing("]
+  ["g12 the copies left at the end", "            shutil.rmtree(copy, ignore_errors=True)\n    return _landing(", "            pass\n    return _landing("],
+  ["g13 the demo's landing uses the account's place", "\"MISHMERET_TEST_COPIES\": os.path.join(tmp, \"copies\"), ", "", "mishmeret/demo.py", "the_demo_runs_to_its_end"]
 ]

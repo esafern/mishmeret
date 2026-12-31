@@ -57,6 +57,7 @@ def live(tmp_path_factory):
             fh.write(text)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_", "GIT_"))}
     env.update(MISHMERET_DIR=os.path.join(L, "mm"), GIT_AUTHOR_NAME="placeholder",
+               MISHMERET_TEST_COPIES=os.environ["MISHMERET_TEST_COPIES"],      # one row is a real landing
                GIT_AUTHOR_EMAIL="placeholder@example.org", GIT_COMMITTER_NAME="placeholder",
                GIT_COMMITTER_EMAIL="placeholder@example.org")
     _git(L, "init", "-q", "--bare", "origin.git")
