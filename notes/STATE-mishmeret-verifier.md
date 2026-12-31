@@ -6,10 +6,10 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: the reviewer's, asked
-  by the builder. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
-  Next by #3084: the Board's double click, the README's new project. Board #234's P3: its own piece.
-- The builder is back in `fence.roles` (V592), on main 79a4b1b4; to see: its first start inside.
-- The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
+  by the builder, Board #236. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
+  Next to come here (#3107): the Board's double click, a slow second click too, with 7m-2's browser test; then the
+  README's new project. Board #234's P3: its own piece, its turn asked, #235.
+- The builder is in the fence again, its first start inside seen (V594).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
@@ -23,7 +23,8 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
    `--baselines` with none red.
    THE FENCE: to see, the architect's next start (V481).
-   THE HOMES: at the builder's first start, V496's TO SEE, V528's NOTES. Each READY on code: none skipped (V503).
+   THE HOMES: what V594 leaves of V496's TO SEE (a finish inside, the scratch after three days), V528's NOTES. Each
+   READY on code: none skipped (V503).
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
 #2360: what is open, the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
@@ -56,7 +57,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
   osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573), fb/ (muts.py: a rows file by the
   manifest). The rest by `ls`.
-- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 875924501020. Whose is not
+- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 035767958485. Whose is not
   known: `~/Library/Caches/mh-1cp7365m`, `/private/tmp/mh-*` (V593).
 
 ## How to resume

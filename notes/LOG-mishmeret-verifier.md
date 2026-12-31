@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V594.** 2026-12-31 - a session's start, no check: the builder's first start inside the fence, seen. The watch started it at 18:59:25 on #3107, which carries
+  #3104's NOTE 3 as its item 1. macOS's `sandbox_check` of its claude process gives 1, of the operator's and of mine 0; the hand did its `set_status` and two `ask`s
+  (`hand.out`), Board #235 and #236. Its start line is agents.sh's own, with the true program and token. The reviewer's hooks run inside: the time at a prompt and after a
+  tool call, ponytail's start text. iTerm2's status hook cannot reach iTerm2 there and exits 0, as it does in my session for another reason: no fault of the fence. Of
+  V496's TO SEE are left the finish from the Stop hook to the watch's close, and the scratch after three days. #3077's line is closed: the architect's tree names 3a127965
+  (`board.py facts`). My old scratch 875924501020 is deleted (Board #223 B).
 - **V593.** 2026-12-31 - the session's finish. Nothing in check. On main, each by patch-id: the fence's first fix ..78d2c084, the builder's way back 79a4b1b4. Sent: #3098 and
   #3101 to the builder, #3099, #3102 and #3104 to the operator. Two misses of mine, their rows on the Board: R56 (V590), A SENTENCE OF ABSENCE IS A CLAIM (V591). To see: the
   builder's first start inside the fence, whether #3104's NOTE 3 reached its start message; the item on B2 and B5. Of this session's scratchpad, 875924501020, the clones are
