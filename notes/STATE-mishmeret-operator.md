@@ -55,7 +55,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER: rule reach 4 (2027-01-20).
 - FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
-- WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
+- THE BACKLOG, Windows (#950) in it: notes/BACKLOG.md, none approved; order asked.
 
 ## Next
 

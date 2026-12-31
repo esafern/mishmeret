@@ -41,6 +41,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   check PASS. HELD, 33 commits from 838a84a9 on: asked in my pane whether they go out before #234's third place is closed.
   THE REVIEWER, 19:55: "hold them until the third place is fixed". Then the push is asked again, with the one test of #3102.
 - THE METER: the Board's usage.json was 50 minutes old at 18:28; the audit's own log had 61% at 18:17. Read "seen_at" with it.
+- THE REVIEWER'S LIST, seven items, pasted in my pane at 20:06: notes/BACKLOG.md, each with what I checked. None approved; no
+  role told; the freeze holds. ITEM 1'S CHECK: git 2.98.0; the main clones of Mishmeret, Girsa and Norm, and their worktrees
+  but the pins, hold no `hook.` key and no core.hooksPath (rc 1, no output). ON SCRATCH, 2.98.0: with `enabled = false` for
+  both events in the repository's config, a push and an update-ref that the hooks had refused passed, no hook run. #948 (tasks
+  that close themselves) was lost when #202 A turned the journal down: put back as item 7. ASKED: #238 (item 1's fix now, or
+  first after the freeze: A, after) and #239 (the order of the rest). Till #238 is answered: the same check before each push.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
