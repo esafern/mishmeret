@@ -40,9 +40,9 @@
 
 1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% (week). The fence's first fix LANDED
    ..78d2c084 (M138). How: PRIVATE. The second, the Board's double click, LANDED ..0a3b9a47
-   (M139). NEXT #234's third place (#235 A): PLAN-GATE-PLACE.md (#3112), half private
-   (`.night/builder-keep/fence-audit/`), with #3117's LOW and NIT; then "Not pressed" by the pointer (#237 A;
-   `.night/builder-keep/look-3116.txt`); then a new project from the README. After 1.0: #236.
+   (M139). #234's third place (#235 A; M140): e4cf3a57, `builder-gate-place-code`, asked (#3121), half private
+   (`.night/builder-keep/fence-audit/`); land with --because "Board #80 A", tell the operator. Then #237 A:
+   PLAN-HELD-WORDS.md; then a new project from the README. After 1.0: #236.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);

@@ -465,6 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M140 (Board #235 A), 2026-12-31: the fence's third place built, `builder-gate-place-code`, e4cf3a57, PLAN-GATE-PLACE.md,
+  with #3117's LOW 1 and NIT. Its check asked (#3121).
+    * RUN inside my fence: the whole suite on a clone, 825 passed, 114 skipped; 12 rows of its own and the double click's
+      24, all RED. The real place is closed to me: the verifier runs it.
+    * MY SLIP, caught in the reading: row g11 (a leftover taken away) was RED at the line before its own, since the
+      mutation deleted the folder before it was named. A RED is read by its assertion, not by its color.
+    * PLAN-HELD-WORDS.md written meanwhile (#237 A), nothing built.
 - M139 (Board #232 A, the second fix; the operator's #3107), 2026-12-31: the Board's double click, `builder-double-click`,
   PLAN-DOUBLE-CLICK.md.
     * Back inside the fence: fence.inside() True. The two owed questions ASKED, Board #235 (when #234's third place is
