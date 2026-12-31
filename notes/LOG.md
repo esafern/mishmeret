@@ -465,6 +465,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M141 (Board #237 A), 2026-12-31: "Not pressed" beside the pointer, `builder-held-words`, 9b99b98e, PLAN-HELD-WORDS.md.
+  The look RIGHT AS IT IS (girsa-ui-steward, asked in Girsa's #15109, answered in #3129). Its check asked (#3130).
+    * RUN: the whole suite on a clone inside my fence, 826 passed, 114 skipped; 13 rows and the double click's 24 RED.
+    * FOUND BY THE ROWS: the clamp that the look asks for at the left edge could not take effect, since the width's 90%
+      gives it already. Taken out, and the steward told: right.
+    * MY SLIP, caught by the first run: the new element had the name of the header's (`#held`, who holds main). A name
+      on the page is searched for before it is given.
 - M140 (Board #235 A), 2026-12-31: the fence's third place built, `builder-gate-place-code`, e4cf3a57, PLAN-GATE-PLACE.md,
   with #3117's LOW 1 and NIT. Its check asked (#3121).
     * RUN inside my fence: the whole suite on a clone, 825 passed, 114 skipped; 12 rows of its own and the double click's
@@ -477,6 +484,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       MY SLIP: I had seen that such environments drop our names, looked in tests/ alone, and by a search for "land" that
       missed one. A default that moves is followed to every program that starts the one that has it, the shipped too.
     * The round at 2bf75dc1, asked (#3124): 825 passed, 114 skipped. Row g13 is RED outside a fence alone: the verifier's.
+    * READY TO LAND (#3125), no finding, its whole suite outside a fence 939 passed. LANDED 625e0967..d9a63c7f, the gate
+      inside my fence 825 passed, 114 skipped, main 824. The operator told (#3128).
 - M139 (Board #232 A, the second fix; the operator's #3107), 2026-12-31: the Board's double click, `builder-double-click`,
   PLAN-DOUBLE-CLICK.md.
     * Back inside the fence: fence.inside() True. The two owed questions ASKED, Board #235 (when #234's third place is
