@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V590.** 2026-12-31 - #3097, the builder: the build of the fence's five small changes with #234's two, 41ec84e4: NOT YET, 933 passed. The seven findings are
+  closed, each by a probe of mine. MEDIUM 1: the hand's new question to git has no time limit, and where git gives no answer the hand serves nothing after it;
+  the old one refused in 2 s. A NEW QUESTION TO ANOTHER PROGRAM IS ASKED WHAT HAPPENS WHEN IT DOES NOT ANSWER: my plan's review had the same thought for a
+  lock and not for this. Three LOW, three NITS, three NOTES. A miss of mine, R56 again, its row on the Board: two probe scripts in the private folder and a copy of
+  hand.py changed by an inline script; no tracked file. My old scratch 960839902541 is deleted (Board #223 B). fence-audit-build-2026-12-31.md.
 - **V589.** 2026-12-31 - the session's finish. Nothing in check; the build of the fence's five changes comes next. A miss of mine, R56, its row on the Board: three
   notes changed by an inline Python script, the guard passing the first and refusing the second; the edits read against git's diff. Of this session's scratchpad,
   960839902541, the clones are deleted and the rest is disposable: the probes are kept in the private folder. Nothing of mine runs. V588's line is on main at

@@ -5,9 +5,9 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 ## Now
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- In check: the fence's five changes (Board #232 A): the plan reviewed (V587) and revised (#3092, bc9a75bd: read
-  at the build's check), the build to come. #3084's PRIVACY RULE binds each review: the private half, with the table of
-  forms, is where #3090 says. Board #234 A: P1's two in this build, P3 a piece of its own.
+- In check: the fence's five changes (Board #232 A), 41ec84e4: NOT YET (V590), the round to come: its diff, B1's mend by
+  bf/'s pipe probes, the suite. #3084's PRIVACY RULE binds each review: the private half and the forms are beside
+  #3090's file. Board #234's P3 is a piece of its own.
 - The builder is out of `fence.roles` (V588; main 1b1b7b6d); its way back is a check of its own.
 - The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
@@ -55,7 +55,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
   osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573). The rest by `ls`; each review names its own.
-- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 960839902541. Whose is not
+- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 875924501020. Whose is not
   known: `~/Library/Caches/mh-1cp7365m`, a fence test's leftover of 12-25.
 
 ## How to resume
