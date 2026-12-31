@@ -35,7 +35,7 @@ WAITS THE REVIEWER: #228, four acts; what 1.0 is. A status goes on the Board, lo
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
 - Origin's two audit/round-2026-12-20 branches: the reviewer's, unmerged (on main, notes/design/audit-2026-12-20.md).
-- 2027-01-03, after the meter's reset at 15:00 (due 01-01, at 68%): a REQUEST to the architect for #112 B's recount (#1387).
+- 2027-01-03, after the meter's reset at 15:00: a REQUEST to the architect for #112 B's recount (#1387).
 - A prune of pins keeps every one that a config names (#282), ~/work/girsa-tutorial's copies too, which `hand prune`
   misses (#3081). Last: O38. The first project's pin moves are girsa-operator's.
 - The push's secret-name scan: `ls -A` of the first project's secret folder into the scratchpad, never into a repo.
