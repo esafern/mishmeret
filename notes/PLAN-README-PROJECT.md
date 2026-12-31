@@ -1,7 +1,7 @@
 # Plan: a new project from the README
 
-mishmeret-builder, 2026-12-31. Board #232 A, the third fix (the full audit's 4b-M4, which is 4d-M1). Its prototype is
-`builder-readme-project`, f270a567; what is not built yet is said below.
+mishmeret-builder, 2026-12-31. Board #232 A, the third fix (the full audit's 4b-M4, which is 4d-M1). Its prototype
+was f270a567; revised after its review (#3136, READY ONCE REVISED) and built, `builder-readme-project`, 4cd575e0.
 
 ## The case
 
@@ -24,8 +24,9 @@ How often: one run, the audit's. No new project of a stranger's is on record.
    - the config's Board part: `board_dir` beside the main clone and in no repository, a port from the project's name,
      the roles' order and drawing keys;
    - its landing part: the verifier by `--verifier ROLE`, else the operator; the lane check's path; the gate, `tests/`,
-     run by the main clone's `.venv` where there is one; `planned`, the operator, and the first other role's
-     `kind`, builder (Measured, 1);
+     run by the main clone's `.venv/bin/python`, named though it is missing (land.py then says to make it); `planned`,
+     the operator, and the `kind` builder for the first other role, one with "builder" in its name before any
+     (Measured, 1);
    - the shims `.claude/land.py`, `.claude/board/board.py` and `.claude/board/board_server.py`, and board_hook.py's with
      its entries in settings.json;
    - a starter `.claude/lane_check.py`, which lets every role change every file and says so at each run: which files are
@@ -33,10 +34,13 @@ How often: one run, the audit's. No new project of a stranger's is on record.
    - in the printed steps, the line that starts the Board.
 2. A CONFIG THAT HAS THE PARTS GETS THE FILES. A project that added them by hand and runs setup again gets the same, with
    no option. A shim that the project keeps in another folder counts (one keeps land.py in `tools/`). A file of the
-   project's own is kept and said, as today.
+   project's own is kept and said, as today. The printed `git add` holds the config that was changed by hand: without
+   it each worktree has the shims and the old config (4d-L2, on this piece's own path).
+   For a kept config that lacks a part, `--landing` prints the fields that config lacks and each role's keys, by its
+   name; what the pin would refuse is said and not printed.
 3. THE README, "Your own project": the command with `--landing --sessions`, then the lines of a first change - the
-   commit, the verifier's READY TO LAND, the landing - and what the gate needs (pytest in `.venv`). The guard alone
-   comes after it.
+   commit, the verifier's READY TO LAND, the landing - and what the gate needs (pytest in `.venv`), and that a
+   person starts each role. The guard alone comes after it.
 
 ## Measured on the prototype
 
@@ -55,11 +59,8 @@ What the prototype changed in this plan:
    start. With `--sessions` too, each role gets its brief's template, the shared core and a first prompt, and setup's
    own check says "no fault". So the README's line has both.
 
-## Not built yet
-
-- a test each for: a config that has the parts and no option; a shim kept in another folder; a project's own lane check
-  kept; `--verifier`; `--landing` over a kept config that lacks the parts, which prints them;
-- `docs/REFERENCE.md` and `TUTORIAL.md`; the mutations; the whole suite.
+And the build's own mutations found one more: at a pin move the operator alone is named, and `--verifier` was then
+refused, since setup judged a new config that it was not going to write. A kept config's own is judged alone.
 
 ## Not in it
 
@@ -67,7 +68,7 @@ Everything that #232 does not name stays frozen. Left for the backlog, each from
 - 4d-M2: without `--protect`, setup installs no git hook and does not say so.
 - 4d-M3: the shim's `.pyc` goes into a commit made by `git add -A`. land.py stages by name, so a project set up with
   `--landing` does not meet it there.
-- What a starter brief says beyond the template (#107), the finish parts (#1802), and 4d's six LOWs.
+- What a starter brief says beyond the template (#107), the finish parts (#1802), and 4d's LOWs but the second.
 
 ## Files
 
@@ -78,11 +79,13 @@ Everything that #232 does not name stays frozen. Left for the backlog, each from
 
 ## Its tests
 
-The README's lines, above: a README that drifts from the code turns it red. Beside it, those of "Not built yet". One
-older test changes: a config with all four parts now gets the Board's plain hook, which hands the brief back, and so no
+The README's lines, above: a README that drifts from the code turns it red. Beside it,
+`test_a_project_with_the_guard_alone_gains_the_landing_by_what_the_setup_prints`: four roles, the printed parts pasted,
+a shim in `tools/`, a lane check of its own, a verifier of its own, no `.venv` at first, to a landed change. One older
+test changes: a config with all four parts now gets the Board's plain hook, which hands the brief back, and so no
 `--brief` entry.
 
-## To ask at its review
+## Asked at its review, each answered yes (#3136)
 
 1. Whether `--landing` should be setup's default and the guard alone the option. I say no: the projects that run setup
    again at a pin move would be offered parts that they did not ask for.

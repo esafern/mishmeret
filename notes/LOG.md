@@ -473,6 +473,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       each was found by running the README's lines, none by reading.
     * REFUSED TWICE BY THE GUARD, rightly: a scratch script that set a session's role ([role-variable]; the run is the
       suite's test instead, as the suite plays its roles), and a script that edited tracked files ([in-place]).
+    * THE REVIEW: READY ONCE REVISED (#3136), two MEDIUM, three LOW, two NITS, all taken; BUILT, 4cd575e0. Its check
+      asked. RUN: the whole suite on a clone inside my fence, 828 passed, 114 skipped; 21 rows RED.
+    * FOUND BY THE ROWS: `--verifier` with the operator alone named, as at a pin move, was refused, for a config that
+      setup was not going to write; the test served the toy's Board on one port for every run, so two runs at once
+      failed; and no test read that the Board's folder is outside the main clone.
 - M141 (Board #237 A), 2026-12-31: "Not pressed" beside the pointer, `builder-held-words`, 9b99b98e, PLAN-HELD-WORDS.md.
   The look RIGHT AS IT IS (girsa-ui-steward, asked in Girsa's #15109, answered in #3129). Its check asked (#3130).
     * RUN: the whole suite on a clone inside my fence, 826 passed, 114 skipped; 13 rows and the double click's 24 RED.
