@@ -26,6 +26,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder.
 - BEFORE THE NEXT PUSH: the first fix's plan and its review go to the reviewer with the ask, by the privacy rule of #232. I
   read both, and the logs' and states' lines of the day, at 16:35: none says how.
+- THE FIRST FIX: NOT YET at 41ec84e4 (V590, #3099), READY TO LAND at 0453d8f9 (V591, #3102), 934 passed. One test of it goes
+  with the notes held for the reviewer's word before the push; which, and why, is in #3102 on the Board. Another point past
+  #232's words is asked by the builder.
 - MESSAGES SENT: #3088 to the verifier (the REQUEST); #3089, #3094 and the start's to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
