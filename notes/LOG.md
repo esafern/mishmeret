@@ -483,6 +483,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       after 1.0; nothing is built for it till then.
     * THE THIRD PLACE'S PLAN, PLAN-GATE-PLACE.md, written while the double click is checked; nothing built. Its private
       half is `.night/builder-keep/fence-audit/gate-place.md`: my first draft said in public more than #232 lets a plan say.
+    * NOT YET (#3110) on 2819d7fb, one MEDIUM, two LOW, all taken in the round, ebf7d881. MY SLIP: the 12 px were there
+      for a hand that shifts, and the hold was of the one button under the exact point, so a shift on to the option
+      beside answered the next question, unsaid. My test shifted the hand and stayed on the same button. A tolerance is
+      tested over the edge that it is there for.
+    * FOUND in the verifier's mend: it counts the list's scroll as a move, and a list made too short by a second redraw is
+      scrolled back by the browser itself. A redraw during a hold keeps it now (row d2).
+    * The words' look asked of girsa-ui-steward (Girsa's #15097: whether the line at the window's foot is enough); the
+      landing does not wait for it.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of

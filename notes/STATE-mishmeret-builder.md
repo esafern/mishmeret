@@ -40,7 +40,7 @@
 
 1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% (week). The fence's first fix LANDED
    ..78d2c084 (M138). How it was passed is PRIVATE: no public file. The second, the Board's double click
-   (M139): built at 2819d7fb, `builder-double-click`, asked (#3108); on READY TO LAND, land (--because
+   (M139): its round at ebf7d881, `builder-double-click`, asked; on READY TO LAND, land (--because
    "Board #80 A"), tell the operator. Then #234's third place (#235 A): PLAN-GATE-PLACE.md (#3109), half private
    (`.night/builder-keep/fence-audit/`); then a new project from the README. After 1.0: #236.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
