@@ -4,6 +4,8 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V598.** 2026-12-31 - #3120, the builder: the double click landed, 85408662..0a3b9a47, by patch id what V597 checked. ESCAPES.md's rows of 4c-H1 and 7m-2 written; no miss row, since the page is
+  older than this role (9df18e93). 6m-1's row waits for the third place: with it the fence's fix is whole.
 - **V597.** 2026-12-31 - #3114, the builder: the round of the Board's double click (#232 A), builder-double-click at ebf7d881: READY TO LAND. 938 of 938 passed; 23 of 23 rows RED;
   the builder's replay to the count; 424 presses of my own at 4, 8 and 12 px on both records: 0 answered another question. LOW 1: the hold of a pointer left between two buttons is
   pinned by no test, at 4 px the only kind on the records; its lines tried, for the builder's next piece. double-click-2026-12-31.md, the last section. A FIXED FINDING'S FORMS ARE EACH
