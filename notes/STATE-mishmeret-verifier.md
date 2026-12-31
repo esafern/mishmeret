@@ -8,8 +8,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: after 1.0
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   TO SEE: our first landing outside a fence past the pin move. #237 A is on main; its NIT owed (#3134).
-  THE README's project is on main, 298605c2 (V606; keep's rp/); its round, 7efac042, READY TO LAND (V607).
-  At its landing: the patch id. Owed: its two NITs.
+  THE README's project and its round are on main, 6be40ad2 (V608; keep's rp/): #232's three are done. Owed,
+  with the next change to setup_project.py: #3144's two NITs.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
