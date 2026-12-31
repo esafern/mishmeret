@@ -475,8 +475,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       I measured git's check on a repository at rest; beside a role that commits it answers wrongly unless the commit
       is named (the verifier's runs). A question put to a shared repository is measured while others write in it.
       What goes past #232's words is asked, Board #234.
-    * THE ORDER OF THE MOVE (the operator's #3089): I finish and exit first, then the config lands, then its message
-      starts me outside.
+    * THE ORDER OF THE MOVE (the operator's #3089, #3094): I finish and exit first, then the config lands, then its
+      message starts me outside. THE FINISH, 12-31: nothing built, #234 open. My scratch of the session is disposable;
+      the private file beside it is not, and moves to `.night/builder-keep`, which only a session outside can write.
+      Left as they are: over a hundred `mishmeret-project-*` folders in /private/tmp, whose maker I did not look up.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my

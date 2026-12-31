@@ -24,9 +24,8 @@
 ## In flight
 
 - At 97% of the week: finish and exit (#164 A).
-- M99-M101 LANDED ..22518f66. What #2385, #2427 and #2430 leave open is on the Board alone (#2157; #184 A).
-- M102-M115 LANDED ..86f55f23. Open: #2733's NOTE 2.
-- On the Board alone, the fence's open points: #2167, #2173, #2184, #2195, #2447; #2255's NIT.
+- On the Board alone: what #2385, #2427 and #2430 leave open (#2157; #184 A); the fence's open points, #2167, #2173,
+  #2184, #2195, #2447; #2255's NIT; #2733's NOTE 2.
 - M117's #2778 note 2. Job slots (M116), LANDED. Open: N read again a week after the pin has it, the drill's take after
   2027-01-15. Lines over 120 (#712).
 - M119-M126 LANDED ..2cc3af69. On the Board alone: #2850's rest, for the next guard piece; the names that M124's list
@@ -34,16 +33,17 @@
 - M127 (#10 A) LANDED. Open: the first real click; an answer says nothing with the server gone.
 - The secrets (#213 A; M129), LANDED ..06d360ce. #229 A (M137): once the first project's key is out of its old file, due
   2027-01-10, `NOT_YET` goes and the file's backup copies close with it. First see that expiring.py finds no key there.
-- M131-M136 LANDED ..b5c40dfe, pushed. Scripts: `.night/builder-keep/scripts-2026-12-29`.
+- Scripts of M128-M136: `.night/builder-keep/scripts-2026-12-29`. A fence refuses git's gc (M138).
 - At the next touch of role_guard.py: #3073's two wrong refusals (.night/builder-keep/wrong-refusals), the operator
   answered whether each is mended. Open on main, so on the Board alone: #2997's and #3052's NOTEs, #3076's NOTE.
 
 ## Next, in order (#1016, the reviewer)
 
 1. BOARD #232 A (#3084), in order, all else frozen (#3083), no new start at 70% of the week: THE FENCE,
-   PLAN-FENCE-AUDIT.md, revised (#3090), may it grow: #234; built OUTSIDE it (#233 A, #3089; see fence.inside() is
-   False; landed, ask to go back in); the Board's double click; a new project from the README. How the fence
-   was passed: in private files alone.
+   PLAN-FENCE-AUDIT.md, revised (#3090), may it grow: #234; built OUTSIDE it (#233 A): if fence.inside(), finish
+   and exit (#3094); landed, ask to go back in. How it was passed is PRIVATE, in
+   the files that #3084, #3086 and #3090 name; first move mine to `.night/builder-keep`.
+   Then the Board's double click; then a new project from the README.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
