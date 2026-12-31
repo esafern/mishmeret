@@ -5,7 +5,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 ## Now
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- The fence's five changes (Board #232 A), 0453d8f9: READY TO LAND (V591); to see on main. B2, B5: the reviewer's, asked
+- The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: the reviewer's, asked
   by the builder. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   Next by #3084: the Board's double click, the README's new project. Board #234's P3: its own piece.
 - The builder's way back into `fence.roles`, 0e728eb1: READY TO LAND (V592), after that fix.
