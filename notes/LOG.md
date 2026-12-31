@@ -467,7 +467,8 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
-      operator told what an A needs of it (#3085). No code before the answer.
+      operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of
+      the operator (#3087); no code before a session of mine starts outside.
     * THE PLAN, notes/PLAN-FENCE-AUDIT.md, LANDED 838a84a9; its review asked (#3086). What it leaves is in a private
       file that the REQUEST names.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it

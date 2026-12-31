@@ -40,9 +40,10 @@
 
 ## Next, in order (#1016, the reviewer)
 
-1. BOARD #232 A (#3084), in order, all else frozen (#3083), no new start at 70% of the week: THE FENCE, its plan
-   PLAN-FENCE-AUDIT.md on main, in review (#3086), no code before #233 (is it built outside the fence?); the Board's
-   double click; a new project from the README. How the fence was passed: in private files alone.
+1. BOARD #232 A (#3084), in order, all else frozen (#3083), no new start at 70% of the week: THE FENCE,
+   PLAN-FENCE-AUDIT.md in review (#3086), built OUTSIDE it (#233 A; config asked, #3087; first see fence.inside() is
+   False; at its landing ask to go back in); the Board's double click; a new project from the README. How the fence
+   was passed: in private files alone.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
