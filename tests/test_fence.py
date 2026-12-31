@@ -147,6 +147,8 @@ CLOSED = {
     "a cache": "echo x > {root}/.cache/x",
     "another role's temp folder": "echo x > {board}/tmp/ex-verifier/y",
     "the Claude Code roles' token": "echo x >> {token}",
+    "the folder of the sessions' files": "mv {board}/sessions {own}/a && echo x > {board}/sessions",
+    "the folder of its close files": "mv {state}/closing/ex-builder {own}/a && echo x > {state}/closing/ex-builder",
 }
 # ... and what a Claude Code role alone has, or what its next session would load (notes/PLAN-FENCE-HOMES.md)
 CLAUDE_CLOSED = {
@@ -187,7 +189,8 @@ OPEN = {
                                  "sleep 0.1; done; exit 1'",
     "its session's file":"echo x > {board}/sessions/x.json",
     "its usage": f"python3 -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
-                 "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\"",
+                 "assert board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x'); "
+                 "assert board.budget_notice('x') and board.record_session('x', a=1)\"",
     "its close file": "echo x > {state}/closing/ex-builder/1",
     "the list of repositories closed to it, read": f"{sys.executable} -c \"import sys; sys.path.insert(0, '{PKG}'); "
                                                    "import config; assert config.foreign_local()[0] == ('/ex',)\"",
@@ -284,6 +287,152 @@ def test_a_start_makes_the_home_and_says_why_it_cannot(place):
     assert f"{p.main}/.claude/settings.json" in did.stderr and "board.jsonl" not in did.stderr, did.stderr
     with open(p.profile, encoding="utf-8") as fh:
         assert fh.read() == p.text, "the fence that was good stays"
+
+
+def test_a_start_makes_the_folders_that_a_role_writes_in_and_takes_no_link_for_one(place):
+    """notes/PLAN-FENCE-AUDIT.md, 3: what is in the two folders is open to the role and their own entries are not, so
+    its start makes them; the first session of a new Board writes its file inside."""
+    p = Project(place)
+    first = (f"{sys.executable} -c \"import sys; sys.path.insert(0, '{PKG}'); import board; "
+             "board.record_session('x', a=1)\"")
+    closing = f"{p.state}/closing/{B}"
+    for folder, write in ((f"{p.board}/sessions", first), (closing, f"echo x > {closing}/1")):
+        p.run(f"rm -r {folder}")
+        assert p.fence("--start", B).returncode == 0 and os.path.isdir(folder), folder
+        did = p.run(write, fenced=True)
+        assert did.returncode == 0 and os.listdir(folder), (folder, did.stderr)
+        p.run(f"rm -r {folder}; ln -s {p.root}/.cache {folder}")
+        did = p.fence("--start", B)
+        assert did.returncode == 1 and f"{folder} is a link" in did.stderr and not did.stdout, (folder, did)
+        p.run(f"rm {folder}")
+    assert p.fence("--start", B).returncode == 0
+
+
+def test_the_prune_of_the_sessions_files_takes_nothing_by_a_link(tmp_path, monkeypatch):
+    import board
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    for folder in ("board", "sessions", "board/sessions"):
+        (tmp_path / folder).mkdir()
+    for folder in ("sessions", "board/sessions"):
+        (tmp_path / folder / "x.json").write_text("{}")
+        os.utime(tmp_path / folder / "x.json", (1, 1))
+    assert board.prune_sessions() == 1 and not os.listdir(tmp_path / "board" / "sessions")
+    (tmp_path / "board" / "sessions").rmdir()
+    (tmp_path / "board" / "sessions").symlink_to(tmp_path / "sessions")
+    assert board.prune_sessions() == 0 and os.listdir(tmp_path / "sessions") == ["x.json"]
+
+
+LOCKS = {"a session's": ("sessions/x.json.lock", "print(board.record_session('x', a=1))"),
+         "the budget's": ("budget_told.json.lock", "print(board.budget_notice('x'))")}
+
+
+@pytest.mark.parametrize("name", LOCKS)
+def test_a_lock_is_opened_as_the_file_it_is_or_not_at_all(tmp_path, name):
+    """notes/PLAN-FENCE-AUDIT.md, 1: a lock in the Board's folder, opened by a program outside: a file keeps its words,
+    a link is not followed, a pipe is not waited for."""
+    lock, call = tmp_path / LOCKS[name][0], LOCKS[name][1]
+    lock.parent.mkdir(exist_ok=True)
+    kept = tmp_path / "kept"
+    kept.write_text("kept\n")
+    code = ("import sys; sys.path.insert(0, sys.argv[1]); import board\n"
+            f"board.record_usage(dict(seven_day=dict(used_percentage=97, resets_at=9**10)), 'x')\ntry:\n    {call}\n"
+            "except OSError:\n    print('refused')")
+
+    def ran():
+        did = subprocess.run([sys.executable, "-c", code, PKG], env=dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path)),
+                             capture_output=True, text=True, timeout=20)
+        return did.stdout.strip() or did.stderr
+    no = ("None", "refused")            # which of the two is its caller's: the next test
+    lock.symlink_to(kept)
+    assert ran() in no and kept.read_text() == "kept\n", "a link"
+    lock.unlink()
+    os.mkfifo(lock)
+    assert ran() in no, "a pipe"
+    lock.unlink()
+    lock.write_text("words\n")
+    assert ran() not in no and lock.read_text() == "words\n", "a file"
+
+
+def test_a_refused_lock_of_the_budgets_costs_the_hook_that_line_alone(tmp_path):
+    env, at = dict(os.environ, MISHMERET_BOARD_DIR=str(tmp_path)), int(time.time())
+    (tmp_path / "usage.json").write_text(json.dumps({"seven_day": {"used_percentage": 97, "resets_at": 9**10}}))
+    (tmp_path / "cpu_watch.json").write_text(json.dumps(
+        {"last": {"at": at}, "mode": "on", "change": {"at": at, "text": "a placeholder on the CPU"}}))
+    (tmp_path / "budget_told.json.lock").mkdir()
+
+    def said(sid):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, capture_output=True,
+                             text=True, timeout=20,
+                             input=json.dumps({"hook_event_name": "UserPromptSubmit", "session_id": sid})).stdout
+        return json.loads(out)["hookSpecificOutput"]["additionalContext"].splitlines() if out else []
+    lines = said("s1")
+    assert len(lines) == 2 and lines[0].startswith("Now: ") and lines[1] == "a placeholder on the CPU", lines
+    (tmp_path / "budget_told.json.lock").rmdir()
+    assert "THE PLAN'S BUDGET" in "".join(said("s2"))
+
+
+def test_a_file_written_whole_is_first_a_new_one(tmp_path, monkeypatch):
+    """notes/PLAN-FENCE-AUDIT.md, 1: nothing that stands beside the file already is written through."""
+    import board
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path))
+    kept = tmp_path / "kept"
+    kept.write_text("kept\n")
+    (tmp_path / "sessions").mkdir()
+    for name in ("usage.json", "budget_told.json", "sessions/x.json"):
+        (tmp_path / f"{name}.{os.getpid()}.tmp").symlink_to(kept)
+    assert board.record_usage({"seven_day": {"used_percentage": 97, "resets_at": 9**10}}, "x")
+    assert kept.read_text() == "kept\n" and board.usage()["seven_day"]["used_percentage"] == 97
+    assert board.budget_notice("x") and kept.read_text() == "kept\n" and board.budget_notice("x") is None
+    assert board.record_session("x", a=1) and kept.read_text() == "kept\n" and board.session_record("x") == {"a": 1}
+
+
+def test_the_record_of_what_ran_is_made_where_no_role_in_a_fence_writes(tmp_path, monkeypatch):
+    """notes/PLAN-FENCE-AUDIT.md, 2: in the state folder, made where it is missing; in scratch for a gate that itself
+    runs in a fence, and for a project with no state folder."""
+    import check
+    import config
+    import land
+    made = []
+
+    def ran(command, log=None, cwd=None, env=None, timeout=None):
+        made.append(os.path.dirname(env["MISHMERET_PYTEST_RECORD"]))
+        with open(env["MISHMERET_PYTEST_RECORD"], "w", encoding="utf-8") as fh:
+            fh.write("{}")
+        (tmp_path / "log").write_text("1 passed\n")
+        return 0, str(tmp_path / "log")
+    monkeypatch.setattr(check, "run_to_log", ran)
+    monkeypatch.setattr(config, "_LOADED", {})
+    bare = project_config(tmp_path)
+    for k in (*config.PARTS["sessions"], "claude_projects"):
+        bare.pop(k, None)
+    for name, cfg, fenced in (("a", project_config(tmp_path, state_dir="state"), False),
+                              ("b", project_config(tmp_path, state_dir="state"), True), ("c", bare, False)):
+        path = tmp_path / name / ".mishmeret" / "config.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(cfg))
+        monkeypatch.setenv("MISHMERET_CONFIG", str(path))
+        monkeypatch.setattr(fence, "inside", lambda: fenced)
+        assert land.run_pytest("placeholder", str(tmp_path), []) == 0
+    assert made == [str(tmp_path / "a" / "state"), tempfile.gettempdir(), tempfile.gettempdir()]
+    assert os.listdir(tmp_path / "a" / "state") == [] and not (tmp_path / "b" / "state").exists()
+
+
+def test_the_two_programs_that_try_something_in_a_new_folder_make_it_beside_git(tmp_path, monkeypatch):
+    """Board #234 A: the ref hook's try of this machine's git, and setup's read of a config before it is written."""
+    import ref_hook
+    import setup_project
+    made, make = [], tempfile.mkdtemp
+
+    def noted(suffix=None, prefix=None, dir=None):
+        made.append(make(suffix, prefix, dir))
+        return made[-1]
+    monkeypatch.setattr(tempfile, "mkdtemp", noted)
+    subprocess.run(["git", "init", "-q", "-b", "main", tmp_path], check=True)
+    git = os.path.realpath(tmp_path / ".git")
+    assert ref_hook.symbolic_ref_seen(git), "this machine's git runs the hook for it"
+    for over, says in (({}, "None"), ({"odd": 1}, "odd")):
+        assert says in str(setup_project.refused(json.dumps(project_config(tmp_path, **over)), str(tmp_path)))
+    assert [os.path.realpath(os.path.dirname(d)) for d in made] == [git] * 3 and not any(map(os.path.exists, made))
 
 
 def test_a_claude_code_roles_start_signs_it_in_and_says_why_it_cannot(place):

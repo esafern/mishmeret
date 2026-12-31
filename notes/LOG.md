@@ -483,6 +483,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       The answer started me before the operator's line had landed, so inside again (fence.inside() True): nothing
       built, the operator told (#3095), finished and exited once more, as #3094 has it. This commit is left on
       `builder-notes`: main was held by that landing, which is to follow my exit, so I did not wait for its release.
+    * BUILT, `builder-fence-audit`, outside the fence (fence.inside() False at the start; the operator's #3096): the
+      five changes and #234's two small places, tests first, 15 red before the code. The whole suite on a frozen copy:
+      933 passed. 26 rows in notes/fence/mutations-audit.json, each red where its rule is checked; four older rows, whose
+      text moved, re-pointed in the drill's overrides.json and red again.
+    * A ROW RED IN THE TEST BEFORE ITS OWN (u8): the lock's test asked for the caller's answer too, which is the next
+      test's question. A test that asks one thing leaves each row its own place.
+    * A LIST CUT SHORT BY pytest'S PRINT is not the list: the stale rows showed two of four until the first two were
+      mended. The end of such a repair is the test run again, not the list worked through.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my

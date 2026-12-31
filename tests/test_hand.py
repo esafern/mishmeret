@@ -250,7 +250,9 @@ bad = [n for n in names if not n.startswith(("lib/", "notes/")) and not of("--be
 bad += [n for n in names if n.startswith("lib/test") and not os.environ.get("MISHMERET_BECAUSE_TESTS")]
 bad += [n for n in names if "--doc-only" in a and not n.endswith(".md")]
 bad += [] if not of("--plan") or "## The case" in open(of("--plan")).read() else ["the plan"]
-print("LANES", bad)
+if os.path.exists("s/meanwhile"):           # what goes on beside the landing while it is judged
+    subprocess.run(["/bin/sh", "s/meanwhile"], check=True)
+print("LANES", bad, of("--plan"))
 sys.exit(bool(bad))
 '''
 
@@ -369,8 +371,60 @@ def test_each_question_of_a_landing_refuses_alone(repo):
                         ("code after the verdict", f"covers {code[:8]}"), ("main held", "main is held by ex-architect"),
                         ("main moved", f"at {moved[:8]}"), ("another branch checked out", "has aside checked out")):
         assert words in no[name]["no"], (name, no[name])
+    # its copy of the plan is made where no role in a fence writes (notes/PLAN-FENCE-AUDIT.md, 2)
+    assert f"['the plan'] {repo.root}/s/" in no["a plan with no case"]["no"], no["a plan with no case"]
     assert repo.main() == old, "and not one of them moved it"
     assert "row" in repo.land() and repo.main() == head
+
+
+def test_an_object_that_git_does_not_find_sound_is_neither_landed_nor_pinned(repo):
+    """notes/PLAN-FENCE-AUDIT.md, 4: a file of the landing whose bytes are not those that its name was made from - all
+    the time, until the lane check has run, or only since then. Main does not move, and it lands once the bytes are
+    right, beside a file in refs/ that is no ref and another worktree's branch at a commit that is not there."""
+    head, old = repo.commit("notes/LOG.md", "a note\n"), repo.main()
+    blob, other = (os.path.join(repo.root, ".git", "objects", sha[:2], sha[2:]) for sha in (
+        repo.git("rev-parse", name) for name in (f"{head}:notes/LOG.md", "main:lib/a.py")))
+    good, bad, meanwhile = (os.path.join(repo.root, "s", n) for n in ("good", "bad", "meanwhile"))
+    shutil.copy(blob, good)
+    shutil.copy(other, bad)
+
+    def put(which):
+        shutil.copy(which, blob + ".new")
+        os.replace(blob + ".new", blob)
+    for first, then in ((bad, bad), (bad, good), (good, bad)):
+        put(first)
+        with open(meanwhile, "w", encoding="utf-8") as fh:
+            fh.write(f"cp {then} {blob}.new && mv -f {blob}.new {blob}\n")
+        said = repo.land(kind="notes", plan=None)
+        assert "git fsck" in said.get("no", "") and repo.main() == old, (first, then, said)
+    os.unlink(meanwhile)
+    put(good)
+    repo.git("worktree", "add", "-q", "-b", "gone", os.path.join(repo.root, "s", "gone"), at=repo.root)
+    for name, text in (("refs/.DS_Store", "no ref"), ("refs/heads/gone", "d" * 40 + "\n")):
+        with open(os.path.join(repo.root, ".git", name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+    said = repo.land(kind="notes", plan=None)
+    assert "row" in said and repo.main() == head, said
+    pins = os.path.join(repo.root, ".pins")
+    os.makedirs(pins)
+    put(bad)
+    assert "git fsck" in repo.ask(B, "pin", sha=head).get("no", "") and os.listdir(pins) == []
+    put(good)
+    assert repo.ask(B, "pin", sha=head)["row"] == {"pinned": head}
+
+
+def test_a_door_that_is_no_roles_is_given_nothing(tmp_path, monkeypatch):
+    """notes/PLAN-FENCE-AUDIT.md, 5: `--check` opens such a door, and asks there for what the hand never does."""
+    import board
+    import hand as hand_py
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path))
+    board.ask(A, "t", options=["A=yes", "B=no"])
+    for what, given in (("answer", {"item_id": 1, "text": "A"}), *((n, {}) for n in (*board.BY_DOOR, *hand_py.OWN))):
+        with pytest.raises(ValueError, match="no role's"):
+            hand_py.run("", {"do": what, "with": given})
+    with pytest.raises(ValueError, match="no request 'check'"):
+        hand_py.run("", {"do": "check", "with": {}})
+    assert not board.items()[1].get("answer")
 
 
 def test_a_verdict_taken_back_under_another_sha_does_not_land(repo):

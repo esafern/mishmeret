@@ -185,6 +185,14 @@
   "a2 a Claude Code role started outside its fence": {
    "old": "$(woken)${inside}claude --agent",
    "new": "$(woken)claude --agent"
+  },
+  "u7 the usage written under a name that a fence closes": {
+   "old": "prefix=os.path.basename(path) + \".\")",
+   "new": "prefix=\"x.\")"
+  },
+  "h5 a home whose sessions is a link": {
+   "old": "    if os.path.islink(folder):",
+   "new": "    if False:"
   }
  },
  "notes/fence/mutations.json": {
@@ -262,6 +270,10 @@
   "n6 the state folder not ignored (LOW 2)": {
    "old": "+ ([cfg[\"state_dir\"] + \"/\"] if sessions else []):",
    "new": ":"
+  },
+  "n16 a kept config the pin refuses not read (#639 HIGH 1)": {
+   "old": "    refusal = refused(json.dumps(cfg), root, \"the kept config\")\n",
+   "new": "    refusal = None\n"
   }
  },
  "notes/pi-first-class/mutations.json": {
@@ -386,6 +398,10 @@
   }
  },
  "notes/test-audit/mutations.json": {
+  "f2 item 8: the install says nothing": {
+   "old": "    if not symbolic_ref_seen(dirs[1]):",
+   "new": "    if False:"
+  },
   "l2 item 1: a name split by quotes not given back": {
    "old": "if not ((name in RUN_NAMES or FILE_NAMES.fullmatch(name)) and",
    "new": "if not (False and"

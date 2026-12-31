@@ -82,6 +82,19 @@
   "how": "recorded: notes/PLAN-FENCE.md, piece 2 (-- the first selection -q -x)"
  },
  {
+  "file": "notes/fence/mutations-audit.json",
+  "default": "mishmeret/fence.py",
+  "selection": {
+   "mishmeret/fence.py": ["tests/test_fence.py", "-k", "makes_the_folders or (is_refused and (sessions or close))"],
+   "mishmeret/board.py": ["tests/test_fence.py", "-k", "lock_is or budgets or written_whole or prune or own_work"],
+   "mishmeret/hand.py": ["tests/test_hand.py", "-k", "refuses_alone or find_sound or no_roles"],
+   "mishmeret/land.py": ["tests/test_fence.py", "-k", "record_of_what_ran"],
+   "mishmeret/ref_hook.py": ["tests/test_fence.py", "-k", "try_something"],
+   "mishmeret/setup_project.py": ["tests/test_fence.py", "-k", "try_something"]
+  },
+  "how": "recorded: notes/PLAN-FENCE-AUDIT.md (-- its selection -q -x); a Mac's, and outside any fence"
+ },
+ {
   "file": "notes/rebase-stamp/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {

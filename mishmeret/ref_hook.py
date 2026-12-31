@@ -220,11 +220,12 @@ def push_check(where):
     return None, path
 
 
-def symbolic_ref_seen():
+def symbolic_ref_seen(git):
     """True when this machine's git runs the reference-transaction hook for `git symbolic-ref` - measured on a scratch
     repository with a recording hook, never read from git's version (the test audit's item 8, mishmeret-architect's
-    condition 13: which version first does is not measured)."""
-    with tempfile.TemporaryDirectory() as d:
+    condition 13: which version first does is not measured). It is made in `git`, the repository's own folder, which no
+    role's fence opens."""
+    with tempfile.TemporaryDirectory(dir=git) as d:
         seen = os.path.join(d, "seen")
         if subprocess.run(["git", "init", "-q", d], capture_output=True).returncode:
             return False
@@ -268,7 +269,7 @@ def install(root=None):
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text.format(**fields))
         os.chmod(path, 0o755)
-    if not symbolic_ref_seen():         # said, not refused: a hook that judges every other ref is better than none
+    if not symbolic_ref_seen(dirs[1]):       # said, not refused: a hook that judges every other ref is better than none
         print("this machine's git does not run the reference-transaction hook for `git symbolic-ref` (measured on a "
               "scratch repository): main's branch made a link to another passes the hook - the role guard alone "
               "refuses it, by its words", file=sys.stderr)

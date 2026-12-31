@@ -104,6 +104,17 @@ def _verified(lander, role, tip, sha, because):
                      f"head it names gives this code - send {lander.VERIFIER} this head")
 
 
+def _sound(top, sha):
+    """ValueError unless git finds each object of its store to be what its name says: a merge and a checkout do not ask
+    (notes/PLAN-FENCE-AUDIT.md, 4). `sha` is named, since with no commit named git reads every worktree's branches and
+    index too, and calls the store unsound while another role commits."""
+    did = subprocess.run(["git", "-C", top, "fsck", "--no-dangling", "--no-progress", sha], capture_output=True,
+                         text=True)
+    if did.returncode & ~8:                 # 8 is the refs' alone: a `.DS_Store` there, which the Finder leaves
+        raise ValueError(f"git fsck finds the repository's objects unsound (exit {did.returncode}), so {sha[:8]} is "
+                         f"neither merged nor pinned: {(did.stderr + did.stdout).strip()[-300:]}")
+
+
 def land(role, branch, sha, kind, plan=None, because=None, session=None, because_tests=None):
     """THE LAST STEP OF A LANDING (item 4 of the plan): `sha`, which `branch` holds, made main's tip in the main clone.
     Each question is asked here again, with main's own code, lanes and record: land.py ran in the role's session, and
@@ -123,12 +134,14 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None, because
             raise ValueError(f"no branch {branch!r} is at {sha}")
         if lander.git(top, "merge-base", "--is-ancestor", tip, sha).returncode:
             raise ValueError(f"{main} moved: it is at {tip[:8]}, which {branch} does not hold - land again")
+        _sound(top, sha)                    # before the questions below read them, and again before the merge
         for words in filter(None, (because, because_tests)):
             _answered(words)
         if kind == "code" and lander.LAND_VERDICT:
             _verified(lander, role, tip, sha, because)
         rng = f"{tip}..{sha}"
-        with tempfile.TemporaryDirectory() as copy:
+        # in the state folder, which no fence opens, and not in scratch, which each does
+        with tempfile.TemporaryDirectory(dir=board.in_state_dir(config.load(), "")) as copy:
             if kind == "code" and role == lander.BUILDER and not plan:
                 raise ValueError(f"a code landing of {role} names its plan")
             if plan:                                # as the branch has it: main's tree has no new plan yet
@@ -145,6 +158,7 @@ def land(role, branch, sha, kind, plan=None, because=None, session=None, because
         if failed:
             raise ValueError(f"main's lane check refused {rng}:\n{said}")
         with lander.main_lock(where, f"{role}'s landing of {branch}, by the hand"):
+            _sound(top, sha)                # first: it takes seconds, and what is asked after it is asked late
             if lander.said(top, "rev-parse", f"refs/heads/{main}") != tip:
                 raise ValueError(f"{main} moved while the landing was checked: land again")
             held = board.hold_refusal(board.held(), role, session)
@@ -196,6 +210,7 @@ def pin(role, sha):
         raise ValueError(f"a pin is the full sha of a commit on main, not {sha!r}")
     at = os.path.join(top, ".pins", sha)
     if not os.path.isdir(at):
+        _sound(top, sha)
         _git(top, "worktree", "add", "--detach", at, sha)
     return {"pinned": sha}
 
@@ -313,6 +328,8 @@ def run(door, request):
     what, given = request["do"], dict(request["with"])
     if not isinstance(what, str) or what not in board.BY_DOOR and what not in OWN:
         raise ValueError(f"no request {what!r}: one of {', '.join([*board.BY_DOOR, *OWN])}")
+    if not door:                                # the one that `--check` opens (check)
+        raise ValueError(f"this door is no role's: it does nothing, and so no {what}")
     bad = [k for k, v in given.items() if not _plain(v)]
     if bad:
         raise ValueError(f"{what}: {', '.join(bad)} is no word, number or list of them")

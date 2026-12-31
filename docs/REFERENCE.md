@@ -812,7 +812,11 @@ the door of its own project's record. It takes a closed list of requests, never 
   must begin with an item and its answer, `Board #N X`, that the reviewer gave on the page: an answer that a role
   relayed does not count, and it stands for no verdict but the verifier's own landing's. Then it moves main, and pins
   the head of a code landing where the project keeps pins. It runs no test and no code of the branch, and makes no
-  landing that land.py has stopped waiting for;
+  landing that land.py has stopped waiting for. Before those questions, again before main moves, and before a pin is
+  made, it asks `git fsck` whether the repository's objects are sound, since neither a merge nor a checkout asks: an
+  unsound one is refused in git's words, and a stray file in `refs/` is not one. Each asking took 1.6 s on a
+  repository of 26,000 objects and 32 s on one of 106,000, three of them to a code landing with a pin, within the
+  300 s that land.py waits;
 - `land.py hand pin SHA` (a commit on main), `hand prune` (the pins that no config of this project or one beside it
   names, that no running command shows and that were made 14 days ago or more, however long a config named them: ask it
   a while after a pin moves, not at once), `hand drop BRANCH` (one that main holds in full) and
@@ -853,6 +857,12 @@ too: a signal to a program outside (but the question whether it lives, signal 0)
 Boards' ports and port 22 at every address, words typed into its terminal for the shell outside, launchd, `open`,
 Apple events and `top` (it runs as root and can signal any program: a role in a fence reads the CPU's last
 figures in `<board_dir>/cpu_watch.json`). Reading is not closed.
+  In `<board_dir>/sessions` and `<state_dir>/closing/<role>` the files are open and the folders' own entries are not:
+the role's start makes both, and refuses one that is a link. Where `sessions` is taken away while a fenced session
+runs, that session's hook says nothing until the role's next start. A program outside that writes a file whole where a
+role writes too makes a new one and renames it, and opens a lock there without following a link or waiting; what it
+makes for itself alone (the hand's copy of a plan, the gate's record of what ran) is in the state folder, not in
+scratch.
 
 A PI ROLE'S HOME, `<state_dir>/homes/<role>`, is pi's folder for that role alone (`PI_CODING_AGENT_DIR`). The reviewer's
 `AGENTS.md`, `settings.json` and `bin` are links in it, which the role cannot change; its login and its sessions are its

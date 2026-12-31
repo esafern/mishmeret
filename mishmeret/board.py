@@ -76,6 +76,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -1658,6 +1659,22 @@ BUDGET_WARN = 100 if _NO_BOARD else config.load()["budget"]["warn_percent"]
 WINDOWS = (("five_hour", "5-hour"), ("seven_day", "7-day"))
 
 
+# THE TWO WAYS TO WRITE WHERE A ROLE IN A FENCE WRITES TOO (notes/PLAN-FENCE-AUDIT.md, 1): what stands at a name there
+# may be the role's, so a program outside follows no link, waits for nothing and writes through nothing
+def _lock_file(path):
+    """`path`, a lock, open for flock: its bytes stay as they are."""
+    return open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600), "w")
+
+
+def _write_whole(path, rec):
+    """`rec` put at `path`, whole or not at all: a new file, renamed. It begins with `path`'s own name, which the fence
+    opens (fence.py)."""
+    fd, new = tempfile.mkstemp(dir=os.path.dirname(path), prefix=os.path.basename(path) + ".")
+    with open(fd, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(rec, f)
+    os.replace(new, path)
+
+
 def record_usage(rate_limits, session=None):
     """Keep the plan's windows as a status line last received them - one account, so the newest reading wins."""
     windows = {k: {"used_percentage": float(w["used_percentage"]), "resets_at": int(w["resets_at"])}
@@ -1666,10 +1683,7 @@ def record_usage(rate_limits, session=None):
         return None
     rec = dict(windows, seen_at=int(time.time()), session=session)
     os.makedirs(board_dir(), exist_ok=True)
-    tmp = os.path.join(board_dir(), f"usage.json.{os.getpid()}.tmp")      # a name that a role's fence opens (fence.py)
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(rec, f)
-    os.replace(tmp, os.path.join(board_dir(), "usage.json"))
+    _write_whole(os.path.join(board_dir(), "usage.json"), rec)
     return rec
 
 
@@ -1705,21 +1719,21 @@ def budget_notice(session_id):
         return None
     told_path = os.path.join(board_dir(), "budget_told.json")
     os.makedirs(board_dir(), exist_ok=True)
-    with open(told_path + ".lock", "w") as lock:     # one writer at a time, as record_session (the audit's item 12)
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        try:
-            with open(told_path, encoding="utf-8") as f:
-                told = json.load(f)
-        except (OSError, ValueError):
-            told = {}
-        keys = [f"{session_id} {k} {w['resets_at']}" for k, _, w in due]
-        if all(key in told for key in keys):
-            return None
-        told.update({key: int(time.time()) for key in keys})
-        tmp = f"{told_path}.{os.getpid()}.tmp"       # whole or not at all, as usage.json (girsa-verifier's note)
-        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(told, f)
-        os.replace(tmp, told_path)
+    try:
+        with _lock_file(told_path + ".lock") as lock:   # one writer at a time, as record_session (the audit's item 12)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                with open(told_path, encoding="utf-8") as f:
+                    told = json.load(f)
+            except (OSError, ValueError):
+                told = {}
+            keys = [f"{session_id} {k} {w['resets_at']}" for k, _, w in due]
+            if all(key in told for key in keys):
+                return None
+            told.update({key: int(time.time()) for key in keys})
+            _write_whole(told_path, told)
+    except OSError:         # tried again at the next call; the hook's other lines are not lost for it (cpu_notice)
+        return None
     said = "; ".join(f"the {label} window is at {w['used_percentage']:.0f}%, resetting "
                      f"{datetime.fromtimestamp(w['resets_at']).strftime('%a %H:%M')}" for k, label, w in due)
     return (f"THE PLAN'S BUDGET: {said}. Say so to the reviewer in your next reply. Commit what is finished, keep your "
@@ -1776,7 +1790,7 @@ def record_session(session_id, **fields):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     # ONE WRITER AT A TIME (girsa-verifier's note): the status line and the hook both read, merge and write; unlocked,
     # one could write back a prompt the other had just cleared
-    with open(path + ".lock", "w") as lock:
+    with _lock_file(path + ".lock") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         rec = session_record(session_id)
         for k, v in fields.items():
@@ -1784,10 +1798,7 @@ def record_session(session_id, **fields):
                 rec.pop(k, None)
             else:
                 rec[k] = v
-        tmp = f"{path}.{os.getpid()}.tmp"
-        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(rec, f)
-        os.replace(tmp, path)
+        _write_whole(path, rec)
     return rec
 
 
@@ -1797,11 +1808,12 @@ SESSION_DAYS = 30
 def prune_sessions(now=None):
     """Remove the session records, their locks and leftovers not written in SESSION_DAYS - at the server's start (M07's
     smaller items; notes/PLAN-KNOWN-GAPS.md, item 12: 800 files in the first project, kept for ever). `started_since`
-    reads only records written after a landing, so only a landing older than that loses one. Returns how many."""
+    reads only records written after a landing, so only a landing older than that loses one. Returns how many; none
+    where the folder is a link."""
     folder = os.path.join(board_dir(), "sessions")
     cut = (now or time.time()) - SESSION_DAYS * 86400
     gone = 0
-    for name in (os.listdir(folder) if os.path.isdir(folder) else ()):
+    for name in (os.listdir(folder) if os.path.isdir(folder) and not os.path.islink(folder) else ()):
         try:
             if os.path.getmtime(os.path.join(folder, name)) < cut:
                 os.remove(os.path.join(folder, name))

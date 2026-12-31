@@ -277,6 +277,11 @@ The hand (docs/REFERENCE.md#the-hand) checks what comes through its doors and cl
 a fence can still write the record and move main beside it. The fence (docs/REFERENCE.md#the-fence) is a Mac's; it
 closes writing, not reading, and scratch stays open to every role. A Claude Code role's `.claude.json`, in its home,
 must stay open to it, and can name programs that the role's next session starts, inside the same fence.
+The fence leaves open besides: a push over HTTPS where a login for it is saved on the machine, until the push key
+stands; `ps`, which shows what other programs were started with; and the sockets that other programs keep in the temp
+area. It holds the roles that `fence.roles` names and no other: in Mishmeret's own config the verifier's session is
+outside it, and the builder's tests, run there, with it. The start line that setup prints makes no fence: only a start
+by `agents.sh` does.
 Every session runs as the same user, so the channel between projects stops a mistaken sender, not a lying
 one, and a path a project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's
 own script that opens it passes, and only the projects that list it, or name one that does in `projects`, close it.

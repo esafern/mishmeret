@@ -1,10 +1,10 @@
 # Plan: the fence's five small changes, from the full audit
 
 mishmeret-builder, 2026-12-31. The first of the three fixes of Board #232 A, built outside the fence (Board #233 A).
-Reviewed: READY ONCE REVISED (#3090; notes/reviews/fence-audit-plan-2026-12-31.md), revised here. NOT BUILT. The
-findings and how each was shown are in private files on this machine, which #3084 and #3090 name; this repository is
-public, so this plan, its log, its reviews, its tests and its mutations say what is built and never how the fence was
-passed.
+Reviewed: READY ONCE REVISED (#3090; notes/reviews/fence-audit-plan-2026-12-31.md), revised here. BUILT
+on `builder-fence-audit`. The findings and how each was shown are in private files on this machine, which #3084 and
+#3090 name; this repository is public, so this plan, its log, its reviews, its tests and its mutations say what is built
+and never how the fence was passed.
 
 ## The case
 
@@ -24,7 +24,9 @@ decided that it blocks 1.0, whose scope promises that the fence works for every 
    `land`, land.py's `run_pytest`; the folder is made where it is missing. The record stays where it is in two cases,
    told by `fence.inside()` and by the config, never by a write that failed: a role's own land.py inside a fence,
    which cannot write there and whose gate moves no main by itself, and a project with no `state_dir`. More places of
-   this kind were found at the review: past the words of #232, so asked on the Board, and not built before the answer.
+   this kind were found at the review: past the words of #232, so asked, and Board #234 A puts the two small ones here:
+   the ref hook's try of git (`symbolic_ref_seen`) and setup's read of a config before it is written (`refused`). Each
+   makes its folder in the repository's own `.git`, which every such project has and no fence opens.
 3. IN THE FENCE, `<board_dir>/sessions` and `<state_dir>/closing/<role>` are open by what is in them, no longer by the
    folders' own entries, as the temp folder is already. A start makes both, and refuses one that is a link, as
    `make_home` does for the home's own. `prune_sessions` takes nothing away where the folder is a link.
@@ -67,6 +69,7 @@ each landing, within the 300 s; that is said in REFERENCE.md, for the day it tak
 - mishmeret/fence.py: the two folders in `profile`, made and looked at in `start`.
 - mishmeret/hand.py: `land`, `pin`, `run`, and the question to git.
 - mishmeret/land.py: `run_pytest`.
+- mishmeret/ref_hook.py: `symbolic_ref_seen`; mishmeret/setup_project.py: `refused` (Board #234 A).
 - README.md (Limits), docs/REFERENCE.md (the fence, the hand; and that a `sessions` folder taken away while a fenced
   session runs costs that session its hook's lines until its next start).
 - tests/test_fence.py, tests/test_hand.py; notes/fence/mutations-audit.json and its row in the mutation drill's manifest

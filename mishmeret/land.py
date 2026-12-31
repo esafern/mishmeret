@@ -218,6 +218,17 @@ def project_python():
     return path
 
 
+def _record_folder():
+    """Where the record of what ran is made: the state folder, which no fence opens (notes/PLAN-FENCE-AUDIT.md, 2). In
+    scratch (None) for a gate that runs in a fence itself, and for a project with no state folder."""
+    cfg = config.load()
+    if "state_dir" not in cfg or fence.inside():
+        return None
+    folder = config.expand(cfg["state_dir"], config.main_clone(config.root()))
+    os.makedirs(folder, exist_ok=True)
+    return folder
+
+
 def run_pytest(label, tree, args, env=None, record=None):
     """pytest with `args` in the folder `tree`, its output to a log (check.run_to_log, the one function that runs a
     command to a log; mishmeret-architect's condition 2, notes/design/check-wrapper-2026-12-03.md): its exit status, its
@@ -226,7 +237,7 @@ def run_pytest(label, tree, args, env=None, record=None):
     ONE RECORD OF WHAT RAN (notes/PLAN-TEST-AUDIT-CODE.md items 1 and 4): the plugin pytest_record/ writes {test id:
     outcome}, read into `record` where a dict is given; exit 0 with no record is refused - nothing ran (`--version`,
     `--help`). The run is killed after the config's `land.gate_timeout` seconds (exit 124)."""
-    fd, path = tempfile.mkstemp(prefix="pytest-record-", suffix=".json")
+    fd, path = tempfile.mkstemp(prefix="pytest-record-", suffix=".json", dir=_record_folder())
     os.close(fd)
     os.unlink(path)                             # absent until the plugin writes it at the session's end
     base = os.environ if env is None else env

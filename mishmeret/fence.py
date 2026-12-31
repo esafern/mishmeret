@@ -118,13 +118,18 @@ def token_file(cfg):
     return at
 
 
+def made(folder, mode=0o777):
+    """`folder`, which a role writes in, there: a link in its place is refused."""
+    if os.path.islink(folder):
+        raise ValueError(f"{folder} is a link: something wrote it there - look at it, then take it away")
+    os.makedirs(folder, mode=mode, exist_ok=True)
+
+
 def make_home(cfg, role):
     """The role's home, made or mended: the reviewer's settings linked, nothing of the role's own taken away."""
     _, theirs, links, _ = runner_home(cfg, role)
     home = home_of(cfg, role)
-    if os.path.islink(os.path.join(home, "sessions")):
-        raise ValueError(f"{home}/sessions is a link: something wrote it there - look at it, then take it away")
-    os.makedirs(os.path.join(home, "sessions"), mode=0o700, exist_ok=True)
+    made(os.path.join(home, "sessions"), mode=0o700)
     for name in links:
         to, at = os.path.join(os.path.expanduser(theirs), name), os.path.join(home, name)
         if os.path.islink(at) and os.readlink(at) != to:
@@ -193,7 +198,8 @@ def start(cfg, role):
     with open(os.path.join(config.main_clone(config.root()), ".git", LOCK), "a", encoding="utf-8"):
         pass                               # made here, since no fence lets a role make it
     slots.make(cfg)                        # the same
-    os.makedirs(os.path.join(state, "closing", role), exist_ok=True)
+    made(os.path.join(state, "closing", role))      # these two as well: inside, what is in them alone is open
+    made(os.path.join(config.expand(cfg["board_dir"]), "sessions"))
     for folder in ("fences", "pi-sessions"):        # its presence goes in the second, which it cannot make inside
         os.makedirs(os.path.join(state, folder), exist_ok=True)
     at = os.path.join(state, "fences", f"{role}.sb")
@@ -271,9 +277,10 @@ def profile(cfg, role):
     home, tmux = real(home_of(cfg, role)), f"/private/tmp/tmux-{os.getuid()}"
     trees = [real(os.path.expanduser(t)) for t in me.get("worktrees", ())]
     names = "|".join(e(b) for b in me.get("branches", [role]))
-    allow = [f"(subpath {q(p)})" for p in (*trees, *TMP, f"{git}/objects", *(Where(t).git_dir for t in trees),
-                                         f"{board}/sessions", f"{state}/closing/{role}")]
-    allow += [f"(literal {q(git + '/packed-refs.lock')})", rx("^/dev/"), rx(f"^{e(home)}/{runner_home(cfg, role)[3]}"),
+    allow = [f"(subpath {q(p)})" for p in (*trees, *TMP, f"{git}/objects", *(Where(t).git_dir for t in trees))]
+    # what is in the two folders, never their own entries (notes/PLAN-FENCE-AUDIT.md, 3)
+    allow += [rx(f"^{e(board)}/sessions/"), rx(f"^{e(state)}/closing/{e(role)}/"),
+              f"(literal {q(git + '/packed-refs.lock')})", rx("^/dev/"), rx(f"^{e(home)}/{runner_home(cfg, role)[3]}"),
               rx(f"^{e(git)}/(logs/)?refs/heads/({names})[^/]*$"),
               rx(f"^{e(state)}/pi-sessions/{e(role)}\\.(json|request|answer)"),
               rx(f"^{e(board)}/(budget_told|usage)\\.json(\\.|$)")]
