@@ -472,6 +472,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * MY SLIP, caught in the reading: row g11 (a leftover taken away) was RED at the line before its own, since the
       mutation deleted the folder before it was named. A RED is read by its assertion, not by its color.
     * PLAN-HELD-WORDS.md written meanwhile (#237 A), nothing built.
+    * NOT YET (#3122): the place right in every form run, and two callers reached the account's real one: the shipped
+      demo, which says that it writes nothing outside its folder, and a ref hook test with an environment of its own.
+      MY SLIP: I had seen that such environments drop our names, looked in tests/ alone, and by a search for "land" that
+      missed one. A default that moves is followed to every program that starts the one that has it, the shipped too.
+    * The round at 2bf75dc1, asked (#3124): 825 passed, 114 skipped. Row g13 is RED outside a fence alone: the verifier's.
 - M139 (Board #232 A, the second fix; the operator's #3107), 2026-12-31: the Board's double click, `builder-double-click`,
   PLAN-DOUBLE-CLICK.md.
     * Back inside the fence: fence.inside() True. The two owed questions ASKED, Board #235 (when #234's third place is

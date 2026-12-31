@@ -40,7 +40,7 @@
 
 1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% (week). The fence's first fix LANDED
    ..78d2c084 (M138). How: PRIVATE. The second, the Board's double click, LANDED ..0a3b9a47
-   (M139). #234's third place (#235 A; M140): e4cf3a57, `builder-gate-place-code`, asked (#3121), half private
+   (M139). #234's third place (#235 A; M140): 2bf75dc1, `builder-gate-place-code`, asked (#3124), half private
    (`.night/builder-keep/fence-audit/`); land with --because "Board #80 A", tell the operator. Then #237 A:
    PLAN-HELD-WORDS.md; then a new project from the README. After 1.0: #236.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
