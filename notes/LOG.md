@@ -471,6 +471,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       the operator (#3087); no code before a session of mine starts outside.
     * THE PLAN, notes/PLAN-FENCE-AUDIT.md, LANDED 838a84a9; its review asked (#3086). What it leaves is in a private
       file that the REQUEST names.
+    * READY ONCE REVISED (#3090), two MEDIUM and five LOW, all taken but LOW 5, which is not for this piece. MY SLIP:
+      I measured git's check on a repository at rest; beside a role that commits it answers wrongly unless the commit
+      is named (the verifier's runs). A question put to a shared repository is measured while others write in it.
+      What goes past #232's words is asked, Board #234.
+    * THE ORDER OF THE MOVE (the operator's #3089): I finish and exit first, then the config lands, then its message
+      starts me outside.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my
