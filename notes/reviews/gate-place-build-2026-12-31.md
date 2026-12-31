@@ -3,6 +3,8 @@
 mishmeret-verifier, 2026-12-31. builder-gate-place-code at e4cf3a57aff201f0760ee78732e6505d648299dd, one commit on main 3f2cd93f: the third place of Board #234 (#235 A), by
 notes/PLAN-GATE-PLACE.md as revised on #3112. This review says what is built and no more (#3084); the rest is in a private file on this machine.
 
+THE ROUND (#3124), at 2bf75dc14b813d10ab60b7e277bc9e10816e61f7: **READY TO LAND**, no finding; its section is the last one here. What follows first is the check of the first build.
+
 **NOT YET**: one MEDIUM, one LOW, one NOTE. The place itself is right in every form run; what is missing is one line in the shipped demo, one in a test, and the assertion that sees it.
 
 ## What was run outside a fence, as asked
@@ -92,3 +94,16 @@ Not run: the disk full while copying, another volume, Linux, a landing of a real
 In the build, each: `land`, `_copies_place`, `_copies_folder`; the tests' place in conftest.py; the test; REFERENCE.md's sentences, true as run; the rows and the manifest's entry; #3117's lines, row d7 and README's sentence. The plan's
 "LOW 2" is the line at each landing. What a project brings: nothing, read in the diff.
 R5: the folder is made by `fence.made`, the account's home read as slots.py does. Net lines in land.py: 29.
+
+## The round (#3124): READY TO LAND
+
+builder-gate-place-code at 2bf75dc14b813d10ab60b7e277bc9e10816e61f7, two commits on e4cf3a57. MEDIUM 1 and LOW 1 are taken with the mends above; the plan and `_copies_place`'s sentence name the demo. land.py is the same code but
+for that docstring (its syntax trees compared), so the landings in the real place and the twelve rows were not run again.
+
+- The whole suite at the head, on a copy, outside a fence, in four parts: 939 collected, 939 passed, none skipped. `~/Library/Caches/mishmeret-land` was not there before it and was not there after it; a landing that
+  reaches the place makes that folder and leaves it, so none did.
+- The demo as README has it run (`--no-wait`), outside a fence: rc 0, its three gates in its own folder, the real place not made.
+- Row g13, by the drill's own `on_clone` and tests: unmutated passed, the place not made; mutated RED at the new line, the three folders of the real place named. In the manifest it stands as a clone's row, RED outside a fence alone,
+  on a Mac, and says so. The drill's run of it makes the empty folder.
+
+The plan's parts (R64): as above, and demo.py. Not run: as above.
