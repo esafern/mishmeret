@@ -36,6 +36,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   ANSWERED A, 19:28: what #3102 names goes to maintenance, after 1.0, so the first fix's one test is still asked about before a push.
 - THE SECOND FIX: NOT YET at 2819d7fb (V595, #3111), one MEDIUM. For its report: whoever means to answer the next question in
   the same place moves the pointer first, and the page says so.
+- PUSHED IN PART, bdcd73b5..0f82493d, 17 commits, on the reviewer's "push" in my pane (19:53), read back by ls-remote. The whole
+  range to 68f057c3, 50 commits, was scanned first: the names file (16) 0 hits, secret names 0 (1), key shapes 0, the lane
+  check PASS. HELD, 33 commits from 838a84a9 on: asked in my pane whether they go out before #234's third place is closed.
 - THE METER: the Board's usage.json was 50 minutes old at 18:28; the audit's own log had 61% at 18:17. Read "seen_at" with it.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 

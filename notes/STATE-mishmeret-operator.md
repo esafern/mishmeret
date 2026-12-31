@@ -11,7 +11,7 @@ Its first fix LANDED 78d2c084 (Q&A #15), the builder in fence.roles again (79a4b
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965.
+PUSHED through 0f82493d (O41); from 838a84a9 on held, asked. ALL THREE RUN 3a127965.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
