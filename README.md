@@ -351,13 +351,34 @@ To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. In a
 `.pins/` in it), wherever it is, its hooks step aside for a session with no role, and the first session starts a
 tutorial (TUTORIAL.md). The tutorial is written for Claude Code; it has no pi path.
 
-To take the guard alone in your own project, one command writes what it needs
-([The guard alone](docs/REFERENCE.md#the-guard-alone)):
+### Your own project
 
-    python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
-        --role ROLE=WORKTREE[:pi] ... [--write]
+It needs a git repository with a commit on its main branch, its tests in `tests/`, and a Python with pytest in its
+`.venv`, which git ignores: a landing runs the tests with it. From the project's main clone, with Mishmeret's at
+`~/work/mishmeret`:
 
-Without `--write` it says what it would write. TUTORIAL.md walks it, a step at a time.
+    python3 ~/work/mishmeret/mishmeret/setup_project.py . --project book --operator operator --role builder=../book-builder --landing --sessions --write
+
+This writes the guard, the landing command, the Board's commands, a brief for each role to fill in, and a starter lane
+check, which lets every role change every file until you write your own. It then prints the steps left, each a command, in order: the pin, the commit, the
+builder's worktree, the Board, and each role's start. Without `--write` it only says what it would do.
+
+Then a first change goes to main. The builder, in its session, changes `app.py`, writes the commit's message to a file
+and commits:
+
+    python3 .claude/land.py commit builder code -F ../message.txt app.py --tests tests/
+
+The operator, in its session, checks that commit and says so on the Board (`--verifier ROLE`, at the setup, gives this
+to a role of its own):
+
+    python3 .claude/board/board.py send --role operator --to builder --text "checked" --verdict "READY TO LAND" --head COMMIT
+
+The builder lands it. The landing is refused without that word, or when a test fails:
+
+    python3 .claude/land.py land builder code
+
+To take the guard alone ([The guard alone](docs/REFERENCE.md#the-guard-alone)), leave out `--landing --sessions`: there is then no
+Board and no landing command, and a change goes to main by `git merge`. TUTORIAL.md walks that setup, a step at a time.
 
 ## The reference
 

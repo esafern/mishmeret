@@ -9,6 +9,8 @@ import os
 import shutil
 import subprocess
 import sys
+import time
+import urllib.request
 
 from conftest import PKG
 
@@ -137,18 +139,19 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert "the briefs against the shared core (start_reading_report.py --check): its faults\n" in said, said
     assert "  FAULT ex-operator: its START READS line does not name the shared core, .claude/briefs/core.md" in said, \
         said
-    starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
-    assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
-    git("rm", "-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
+    # its Board's part brings the plain entry, which hands the brief back: no --brief (notes/PLAN-README-PROJECT.md)
+    ends = lambda: [e["hooks"][0]["command"].split("board_hook.py\"")[1].strip() for e in json.loads(
+        (bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]]
+    assert ends() == ["", "--core"], ends()
+    git("rm","-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
     nocore = git(*ID, "commit-tree", git("write-tree"), "-p", "HEAD", "-m", "the modes, no core")
     git("reset", "-q")
     bare = kept(clone(tmp_path / "bare-2"), nocore)
     said = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", nocore, "--write").stdout
     assert f"the pin {nocore[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
         said and "BRIEF-" not in said, said
-    starts = json.loads((bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]
-    assert [e["hooks"][0]["command"].split()[-1] for e in starts] == ["--core", "--brief"], starts
-    plain = clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
+    assert ends() == ["", "--core"], ends()
+    plain =clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
     # (and the guard alone: no --core either)
     (plain / ".claude").mkdir()
     hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
@@ -685,3 +688,95 @@ def test_the_hook_gives_the_guard_its_deadline_and_3_s_and_a_shorter_entry_is_sa
     setup(tmp_path, fresh, "--project", "Placeholder", "--operator", "ex-operator", "--write")
     written = json.loads((fresh / ".claude" / "settings.json").read_text())["hooks"]["PreToolUse"]
     assert written == [sp.HOOK] and written[0]["hooks"][0]["onFailure"] == "block", written
+
+
+def readme_lines():
+    """The commands of the README's "Your own project", in order."""
+    with open(os.path.join(os.path.dirname(PKG), "README.md"), encoding="utf-8") as fh:
+        part = fh.read().split("### Your own project\n")[1].split("\n## ")[0]
+    return [line.strip() for line in part.splitlines() if line.startswith("    ")]
+
+
+def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
+    """THE README'S LINES, READ OUT OF IT AND RUN (notes/PLAN-README-PROJECT.md; the full audit's 4b-M4): a toy project
+    in a new folder with a home of its own, set up, its printed steps run, its Board served, and a change landed by
+    land.py - each role's line judged first by the project's own hook. Refused on the way: a landing with no verdict,
+    and one whose test fails. A second run of the setup writes nothing."""
+    setup_line, commit_line, verdict_line, land_line = readme_lines()
+    home, book = tmp_path / "home", tmp_path / "home" / "work" / "book"
+    mm, work = home / "work" / "mishmeret", home / "work" / "book-builder"
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE"))}
+    env.update({k: os.environ[k] for k in ("MISHMERET_TEST_COPIES", "MISHMERET_TEST_SLOTS")}, HOME=str(home),
+               PYTHONDONTWRITEBYTECODE="1")
+    for who in ("AUTHOR", "COMMITTER"):
+        env.update({f"GIT_{who}_NAME": "placeholder", f"GIT_{who}_EMAIL": "placeholder@example.org"})
+
+    def run(line, cwd, role=None, rc=0):
+        mine = dict(env, CLAUDE_CODE_AGENT=role) if role else env
+        if role:
+            event = {"hook_event_name": "PreToolUse", "cwd": str(cwd), "tool_name": "Bash",
+                     "tool_input": {"command": line}, "agent_type": role}
+            judged = subprocess.run(["python3", ".claude/hooks/role_guard.py"], input=json.dumps(event), cwd=cwd,
+                                    env=dict(mine, CLAUDE_PROJECT_DIR=str(cwd)), capture_output=True, text=True,
+                                    timeout=60)
+            assert judged.returncode == 0, (line, judged.stderr)
+        r = subprocess.run(["bash", "-c", line], cwd=cwd, env=mine, capture_output=True, text=True, timeout=120)
+        assert r.returncode == rc, (line, r.returncode, r.stdout, r.stderr)
+        return r.stdout + r.stderr
+    shutil.copytree(PKG, mm / "mishmeret", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy(os.path.join(os.path.dirname(PKG), "LESSONS.md"), mm)
+    run("git init -q -b main . && git remote add origin https://example.org/mishmeret.git && git add -A && "
+        "git commit -q -m tree", mm)
+    (book / "tests").mkdir(parents=True)
+    (book / ".venv" / "bin").mkdir(parents=True)
+    python = book / ".venv" / "bin" / "python"
+    python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    python.chmod(0o755)
+    (book / ".gitignore").write_text(".venv/\n")
+    (book / "app.py").write_text("GREETING = 'hello'\n")
+    (book / "tests" / "test_app.py").write_text(
+        "import os\n\n\ndef test_app():\n    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\n"
+        "    assert 'hello' in open(os.path.join(here, 'app.py')).read()\n")
+    run("git init -q -b main . && git add -A && git commit -q -m start", book)
+
+    out = run(setup_line, book)
+    steps = [line.strip() for line in out.split("\nThen, in ")[1].splitlines() if line.startswith("   ")]
+    served = [s for s in steps if "board_server.py --detach" in s]
+    assert len(served) == 1 and sum("claude --agent" in s for s in steps) == 2, steps
+    for step in steps:
+        if step not in served and "claude --agent" not in step:
+            run(step, tmp_path)
+    assert "wrote" not in run(setup_line, book) and run("git status --porcelain", book) == ""
+
+    port = json.loads((book / ".mishmeret" / "config.json").read_text())["board_port"]
+    line = "exec " + served[0].split("&& ")[1].replace(" --detach", "")         # in the foreground, to be ended here
+    server = subprocess.Popen(["bash", "-c", line], cwd=book, env=env, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL)
+    try:
+        page = ""
+        for _ in range(100):
+            with contextlib.suppress(OSError):
+                page = urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=2).read().decode()
+                break
+            time.sleep(0.1)
+        assert "builder" in page and "operator" in page
+    finally:
+        server.terminate()
+        server.wait(10)
+
+    main = lambda: run("git rev-parse main", book).strip()
+    start = main()
+    (work.parent / "message.txt").write_text("builder: a comment\n")
+    (work / "app.py").write_text("GREETING = 'hello'     # a change\n")
+    run(commit_line, work, "builder")
+    refused = run(land_line, work, "builder", rc=2)
+    assert "READY TO LAND" in refused and main() == start, refused
+    head = run("git rev-parse HEAD", work).strip()
+    run(verdict_line.replace("COMMIT", head), book, "operator")
+    assert "LANDED" in run(land_line, work, "builder") and main() == head
+
+    (work / "app.py").write_text("GREETING = 'goodbye'\n")       # its test fails; land.py's commit would refuse it first
+    run("git commit -q -am 'a fault'", work)
+    run(verdict_line.replace("COMMIT", run("git rev-parse HEAD", work).strip()), book, "operator")
+    failed = run(land_line, work, "builder", rc=1)
+    assert "test_app" in failed and main() == head, failed

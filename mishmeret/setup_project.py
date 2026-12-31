@@ -7,9 +7,12 @@ and the shipped skills' linker's shim (`.claude/link_skills.py`, run first by ea
 commit, each role's worktree, the ref hook, each role's start.
 
     python3 <mishmeret>/mishmeret/setup_project.py DIR --project NAME --operator ROLE --role ROLE=WORKTREE[:pi] ...
-            [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] [--write]
+            [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--landing [--verifier ROLE]] [--sessions]
+            [--write]
 
---sessions adds the sessions part agents.sh reads (notes/PLAN-NORM-FIX.md), each role's drawing keys, and the root's
+--landing adds the Board and land.py (notes/PLAN-README-PROJECT.md): their parts of the config, their commands' shims,
+the Board's hook and a starter lane check. The verifier, whose READY TO LAND a change needs, is the operator unless
+--verifier names another. A config that has the two parts gets the files without the option. --sessions adds the sessions part agents.sh reads (notes/PLAN-NORM-FIX.md), each role's drawing keys, and the root's
 agents.sh and agents-morning.sh; for a project's kept config with no sessions part, the part to paste is printed.
 DIR is the project's main clone; a relative WORKTREE or PATH is taken from the folder this runs in. `:pi` runs the
 role under pi, guarded by the pin's pi_guard.ts when started by its printed line (a bare `pi` runs no hook). Without
@@ -23,6 +26,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -111,7 +115,7 @@ is not this role's, and says why.
 # what each start sends first: agents.sh types no prompt (#1203, notes/PLAN-SETUP-PROMPT.md)
 PROMPT = 'initialPrompt: "Read `{brief}` in full and follow it: it is the brief for this role."'
 SHIM = ".claude/mishmeret_shim.py"
-HELPERS = ("mishmeret_shim.py", "link_skills.py", "check.py", "slots.py")     # these sit in one folder
+HELPERS = ("mishmeret_shim.py", "link_skills.py", "check.py", "slots.py", "land.py")     # these sit in one folder
 # THE SHARED BRIEF CORE'S PARTS (notes/PLAN-BRIEF-CORE.md items 1, 2, 4; mishmeret-architect's conditions 2, 3, 7):
 # the linked core git-ignored; where the config has start_reads, board_hook.py's shim - it reports, it refuses nothing -
 # its `--core` entry at a compaction and, with no plain board_hook entry there, its `--brief`; and each role's brief
@@ -146,6 +150,18 @@ holds only what they do not: {project}'s own.
 
 ## What is off limits
 """
+# THE BOARD AND THE LANDING (--landing; notes/PLAN-README-PROJECT.md; the full audit's 4b-M4): a project set up from the
+# README had neither, and one whose config named them was sent by the guard to a land.py that was not there
+BOARD_SHIM = COMMAND_SHIM.replace(".claude/{module}.py", ".claude/board/{module}.py").replace(
+    "os.path.dirname(os.path.abspath(__file__))", 'os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")')
+BOARD_EVENTS = ("PostToolUse", "UserPromptSubmit", "Notification", "SessionStart", "SessionEnd")
+LANE_CHECK = '''#!/usr/bin/env python3
+"""{project}'s lane check: land.py runs it at each commit and each landing, as `lane_check.py ROLE [--doc-only]
+[--range A..B] [--because WORDS] [--plan PATH]`, and goes on only where it exits 0. A STARTER: it lets every role change
+every file. Write here which files each role may change, and exit 1 for any other."""
+print("PASS: no lanes are set, so every role may change every file ({path})")
+'''
+PAGE_COLOURS = (("#9a7f2e", "#bfa66e"), ("#3d8590", "#73aab2"), ("#4f8048", "#8fb487"), ("#4a6fa0", "#86a2c9"))
 # THE ROOT'S SCRIPTS (notes/PLAN-NORM-FIX.md, #580): the pin's agents.sh and agents-morning.sh through the shim's --sh,
 # as Mishmeret's own root scripts run theirs - the watch runs `<root>/agents.sh --watch`
 ROOT_SCRIPTS = ("agents.sh", "agents-morning.sh")
@@ -188,6 +204,53 @@ def sessions_part(project, names, pi, commit):
     return fields, drawn
 
 
+def add_landing(cfg, root, verifier):
+    """`cfg` with the Board and landing parts, and each role a corner on the Board's page. The Board's folder lies beside
+    the main clone, in no repository; its port comes from the project's name, the same at each run and below the ports a
+    system hands out; the gate is `tests/`, on the main clone's `.venv` where there is one."""
+    port = 20000 + zlib.crc32(cfg["project"].encode()) % 10000
+    for i, r in enumerate(cfg["roles"]):
+        light, dark = PAGE_COLOURS[i % len(PAGE_COLOURS)]
+        r.update({"short": r["name"], "colour": "", "tmux": False, **r, "corner": True, "page_light": light,
+                  "page_dark": dark})
+    for r in [r for r in cfg["roles"] if r["name"] not in (cfg["operator"], verifier)][:1]:
+        r["kind"] = "builder"
+    cfg.update(board_dir=tilde(root + "-board"), board_port=port, page_order=[r["short"] for r in cfg["roles"]],
+               budget={"warn_percent": 80},
+               # the operator, as demo.py's: a landing of the role named here needs a plan, and a first change has none
+               land={"planned": cfg["operator"], "verifier": verifier,
+                     "lane_check": ".claude/lane_check.py", "gate_sets": {"landing": ["tests/"]}, "gate_env": {},
+                     "hand_run": {}})
+    if os.path.exists(os.path.join(root, ".venv", "bin", "python")):
+        cfg["python"] = ".venv/bin/python"
+
+
+def landing_parts(root, project, cfg, made, has):
+    """{path: text} of what the config's Board and landing parts need: each command's shim that the project has in no
+    folder, the Board's hook at each event, the lane check that the config names where there is none."""
+    if "board_dir" not in cfg or "land" not in cfg:
+        return {}
+    out = {}
+    for name, rel, shim in (("land", ".claude/land.py", COMMAND_SHIM), ("board", ".claude/board/board.py", BOARD_SHIM),
+                            ("board_server", ".claude/board/board_server.py", BOARD_SHIM)):
+        theirs = subprocess.run(["git", "-C", root, "grep", "-l", "mishmeret_shim", "--", f":(glob)**/{name}.py"],
+                                capture_output=True, text=True).stdout.split()
+        if not theirs and has(cfg["mishmeret_commit"], f"mishmeret/{name}.py"):
+            out[rel] = shim.format(module=name)
+    out[".claude/hooks/board_hook.py"] = REPORT_SHIM
+    settings = json.loads(made[".claude/settings.json"])
+    for event in BOARD_EVENTS:
+        entries = settings.setdefault("hooks", {}).setdefault(event, [])
+        if not any(h.get("command", "").endswith("board_hook.py\"") for e in entries for h in e.get("hooks", ())):
+            entries.append({**({"matcher": "*"} if event == "PostToolUse" else {}),
+                            "hooks": [{"type": "command", "command": BOARD_HOOK, "timeout": 10}]})
+    out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
+    lanes = cfg["land"]["lane_check"]
+    if not os.path.exists(os.path.join(root, lanes)):
+        out[lanes] = LANE_CHECK.format(project=project, path=lanes)
+    return out
+
+
 def shim_folder(root):
     """The folder of the project's shim: `.claude`, or `.mishmeret` for a project that keeps it there alone (#3052)."""
     there = [d for d in (".claude", ".mishmeret") if os.path.exists(os.path.join(root, d, "mishmeret_shim.py"))]
@@ -201,7 +264,7 @@ def beside(at, made):
     # two hold the project's own lines too, and the shim is compared with the shipped one
     kept, out = (".claude/settings.json", ".gitignore", SHIM), {}
     for rel, text in made.items():
-        if rel.startswith(".claude/hooks/"):
+        if rel.startswith((".claude/hooks/", ".claude/board/")):
             text = text.replace('".."))', f'"..", "..", "{at}"))')
         for name in HELPERS:
             if rel not in kept:
@@ -230,7 +293,7 @@ def git(where, *args):
     return r.stdout.strip()
 
 
-def files(root, project, operator, roles, foreign, protect, commit, sessions=False, start=None):
+def files(root, project, operator, roles, foreign, protect, commit, sessions=False, start=None, verifier=None):
     """{path from the root: its text} - what the guard needs, settings.json merged with the project's own; with
     `sessions`, the sessions part and each role's drawing keys too. `start(role)`: a Claude Code role's start line,
     behind its cd - the one the printed steps give (#510)."""
@@ -249,6 +312,8 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
         cfg.update(fields)
         for r in cfg["roles"]:
             r.update(drawn[r["name"]])
+    if verifier:
+        add_landing(cfg, root, verifier)
     with open(os.path.join(HERE, "project_shim.py"), encoding="utf-8") as fh:
         shim = fh.read()
     out = {".mishmeret/config.json": json.dumps(cfg, indent=2) + "\n", SHIM: shim,
@@ -415,9 +480,13 @@ def main(argv):
     p.add_argument("--foreign", action="append", default=[], metavar="PATH")
     p.add_argument("--protect", action="append", default=[], metavar="REF_GLOB")
     p.add_argument("--commit")
+    p.add_argument("--landing", action="store_true")
+    p.add_argument("--verifier", metavar="ROLE")
     p.add_argument("--sessions", action="store_true")
     p.add_argument("--write", action="store_true")
     a = p.parse_args(argv[1:])
+    if a.verifier and not a.landing:
+        raise SystemExit("--verifier is --landing's: the role whose READY TO LAND a change needs")
     root = full(a.dir)
     if git(root, "rev-parse", "--git-dir") != ".git":
         raise SystemExit(f"{root} is not a repository's main clone (its top folder, holding .git)")
@@ -449,7 +518,8 @@ def main(argv):
     link = LINK.replace(".claude", at)
     start = (lambda r: f"{{ {link} claude --agent {r} --name {r}; }}") if linker else \
         (lambda r: f"claude --agent {r} --name {r}")
-    made = files(root, a.project, a.operator, roles, [full(f) for f in a.foreign], a.protect, commit, a.sessions, start)
+    made = files(root, a.project, a.operator, roles, [full(f) for f in a.foreign], a.protect, commit, a.sessions, start,
+                 (a.verifier or a.operator) if a.landing else None)
     cfg = json.load(open(kept, encoding="utf-8")) if os.path.exists(kept) else json.loads(made[".mishmeret/config.json"])
     if not linker:
         del made[".claude/link_skills.py"]
@@ -462,6 +532,12 @@ def main(argv):
             del made[f".claude/{script}"]
     if a.sessions:
         made.update(root_scripts(root, a.project, cfg, made, has))
+    made.update(landing_parts(root, a.project, cfg, made, has))
+    if a.landing and ("board_dir" not in cfg or "land" not in cfg):
+        print("the project's .mishmeret/config.json is kept, and lacks the Board's or the landing's part, so neither is "
+              "written. Add these fields to it, then run this again:\n" + json.dumps(
+                  {k: v for k, v in json.loads(made[".mishmeret/config.json"]).items()
+                   if k in ("board_dir", "board_port", "page_order", "budget", "land", "roles")}, indent=2))
     made.update(brief_parts(root, a.project, cfg, made, has))
     made = beside(at, made)
     # THE OPENING PROMPT, only where the brief it names is there or written now
@@ -529,6 +605,9 @@ def main(argv):
     if a.protect:
         steps.append(("the ref hook, after the pin and the commit",
                       f"cd {tilde(root)} && python3 .claude/hooks/ref_hook.py --install"))
+    if ".claude/board/board_server.py" in made:
+        steps.append((f"the Board, its page on http://127.0.0.1:{cfg['board_port']}/",
+                      f"cd {tilde(root)} && python3 .claude/board/board_server.py --detach"))
     steps.append((f"{a.operator}'s start", f"cd {tilde(root)} && {start(a.operator)}"))
     # a pi role's line is pi_start.py's, as agents.sh types it (mishmeret-architect's condition 14): its agent file -
     # the project's own where it keeps one, else the one written here - and the project's commands, as its worktree
