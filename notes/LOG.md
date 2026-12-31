@@ -465,6 +465,20 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M139 (Board #232 A, the second fix; the operator's #3107), 2026-12-31: the Board's double click, `builder-double-click`,
+  PLAN-DOUBLE-CLICK.md.
+    * Back inside the fence: fence.inside() True. The two owed questions ASKED, Board #235 (when #234's third place is
+      built) and #236 (what #3101 leaves). #235's words were changed first: the double click does not wait for it.
+    * BUILT at 2819d7fb, plan and build in one check for their size. The rule is the cause itself, a button that came to
+      a pointer that had not moved, and not a pause: it reads no clock, so the slow second click is held off too. The
+      audit's counts reproduced (an option came in 42 of 83 and 87 of 212 real cases); none answers another question now.
+    * WIDER THAN THE FINDING, by the same lines: Later pressed twice put off two questions, and the corners' redraw
+      beside a draft put option A where B was.
+    * A TEST'S POINTER LAY ON NOTHING: a filled box had scrolled the option behind the corners, and `bounding_box`
+      still gave its place. The test asserts now that the button is under the pointer before it presses.
+    * WORDS LEFT FROM THE STEP BEFORE: the line stays up for 4 s, so a press that said nothing read as held off. Two rows
+      were red one assertion too late, which showed it. Each press clears the line first.
+    * NOT IN IT: 4c-M9, a draft lost when another question's option is clicked, met by the audit's own test 1 as written.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of

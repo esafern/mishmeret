@@ -39,10 +39,10 @@
 ## Next, in order (#1016, the reviewer)
 
 1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% of the week. The fence's first fix LANDED
-   ..78d2c084 (M138). FIRST, back inside (#3105): fence.inside() is True, else build nothing, exit, tell the operator.
-   Then ask the reviewer the two questions owed, in `.night/builder-keep/fence-audit/`: ask-third.txt (when #234's
-   third place is built), ask-holdup.txt (#3101). How the fence was passed is PRIVATE: in no public file.
-   Then the Board's double click; then a new project from the README.
+   ..78d2c084 (M138). How the fence was passed is PRIVATE: in no public file. The second, the Board's double click
+   (M139): built at 2819d7fb, `builder-double-click`, with the verifier; on READY TO LAND, land it (--because
+   "Board #80 A"), send the operator the commit and tests. Then by the answers to Board #235 (#234's third
+   place) and #236 (what #3101 leaves); then a new project from the README.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
    Small: #947 a second session's board.py finds no transcript, before one is started again (#3063);
