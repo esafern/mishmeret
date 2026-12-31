@@ -7,8 +7,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - In check: the fence's five changes (Board #232 A): the plan reviewed (V587) and revised (#3092, bc9a75bd: read
   at the build's check), the build to come. #3084's PRIVACY RULE binds each review: the private half, with the table of
-  forms, is where #3090 says. Board #234, the reviewer's: three places past #232.
-- To see on main: f717c021, the builder out of `fence.roles` (V588, #3093); its way back is a check of its own.
+  forms, is where #3090 says. Board #234 A: P1's two in this build, P3 a piece of its own.
+- The builder is out of `fence.roles` (V588; main 1b1b7b6d); its way back is a check of its own.
 - The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
