@@ -5,8 +5,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 ## Now (O41, 12-31)
 
 NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
-#232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board; after the third, our pin, then Girsa and Norm told, one move each.
-LANDED: the fence 78d2c084 (Q&A #15), the double click 0a3b9a47 (#16), #234's third place d9a63c7f (#17), #237 53221ca5 (#18); then the README, its report to say that no model has followed it yet (#3137). A role moved out of the fence or in: O41's order.
+#232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board.
+LANDED: the fence 78d2c084 (Q&A #15), the double click 0a3b9a47 (#16), #234's third place d9a63c7f (#17), #237 53221ca5 (#18), the README 298605c2 (#19). NO PIN MOVES before its small round (#3141); when they move: #240; a model's try of the README: #241. A role moved out of the fence or in: O41's order.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
