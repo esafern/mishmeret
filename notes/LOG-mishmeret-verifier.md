@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V589.** 2026-12-31 - the session's finish. Nothing in check; the build of the fence's five changes comes next. A miss of mine, R56, its row on the Board: three
+  notes changed by an inline Python script, the guard passing the first and refusing the second; the edits read against git's diff. Of this session's scratchpad,
+  960839902541, the clones are deleted and the rest is disposable: the probes are kept in the private folder. Nothing of mine runs.
 - **V588.** 2026-12-31 - #3088, the operator: the builder out of `fence.roles` for the fence's own piece (Board #233 A), f717c021: READY TO LAND, 919 passed. It
   lands once the builder has finished and its pane is at its shell; the way back the same. A CONFIG LINE THAT A RUNNING SESSION'S HOOKS READ IS ASKED WHAT IT
   DOES TO THE SESSION THAT IS UP. The builder revised V587's plan (#3092), read at the build's check; the places past #232 are Board #234.

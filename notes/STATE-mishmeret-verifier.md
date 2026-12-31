@@ -4,10 +4,11 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 
 ## Now
 
-- The own pin is read live, from main's config.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- In check: the fence's five changes (Board #232 A): the plan reviewed (V587), the build to come. #3084's PRIVACY RULE
-  binds each review: the private half's path is in the verdict's message.
+- In check: the fence's five changes (Board #232 A): the plan reviewed (V587) and revised (#3092, bc9a75bd: read
+  at the build's check), the build to come. #3084's PRIVACY RULE binds each review: the private half, with the table of
+  forms, is where #3090 says. Board #234, the reviewer's: three places past #232.
+- To see on main: f717c021, the builder out of `fence.roles` (V588, #3093); its way back is a check of its own.
 - The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
@@ -21,7 +22,7 @@ finish the critical, begin nothing, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
    `--baselines` with none red.
-   THE FENCE: the architect works in it, seen live (V481). To see: its next start.
+   THE FENCE: to see, the architect's next start (V481).
    THE HOMES: at the builder's first start, V496's TO SEE, V528's NOTES. Each READY on code: none skipped (V503).
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
 #2360: what is open is on the Board alone (#2385).
@@ -52,9 +53,10 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; shards.py, the
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
-  bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), aj/, bl/, gn/ (no Board; sweep.py), tm/, so/, b181/,
-  f29/, g182/, kf/, ms/, pin14/, pin15/, fr/, fa/, rr/, sm/, pin16/ to pin19/, mem/, fb/, tl/, uv/, fl/, ps/, ps2/, b10/, b201/.
-- osh/ (the own shim's grid; plant.py), lows/, r65/, b212/, gp/, sec/, sec2/, pin20/, ln/, st/, gu/, pin22/, pin23/, hc/ (r45.sh, rule 45 now), gl/, ps3/ (V573), pn/, pin24/, tw/, ss/, lim2/. old365/, old268/, old216/, old146/. My own old scratch folders: looked at, then deleted, no asking (Board #223 B).
+  bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
+  osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573). The rest by `ls`; each review names its own.
+- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 960839902541. Whose is not
+  known: `~/Library/Caches/mh-1cp7365m`, a fence test's leftover of 12-25.
 
 ## How to resume
 
