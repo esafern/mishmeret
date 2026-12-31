@@ -25,7 +25,7 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
    THE FENCE: to see, the architect's next start (V481).
    THE HOMES: at the builder's first start, V496's TO SEE, V528's NOTES. Each READY on code: none skipped (V503).
    V502, V504, V507, V519-V521: TO SEE. Of #181: #2427's NOTE 1, #2430's.
-#2360: what is open is on the Board alone (#2385).
+#2360: what is open, the Board alone (#2385).
    THE AUDIT (V461): with the reviewer, by number.
 0. M1-1 (#153 A) is on main (3d2f84e). Owed, by its message (#2093): the first project's block, the second's copy.
 00. The fence (#154 A; what is open, the Board alone): piece 2 is read against #2184, #2173, #2410, conditions 22-31.
