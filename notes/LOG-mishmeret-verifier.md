@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V602.** 2026-12-31 - #3130, the builder: "Not pressed" beside the pointer (#237 A), plan and build at 9b99b98e: READY TO LAND (typed #3131, copy #3132), one NIT (`openFile` leaves the words up), two
+  NOTES. 940 passed outside a fence, none skipped; 13 + 24 rows RED; my six: 3 RED, 3 GREEN, one of them NOTE 2. The records' presses: 257, 0 answered another. held-words-2026-12-31.md; keep's dbl/.
+  The NIT goes with the builder's next piece on board_server.py.
 - **V601.** 2026-12-31 - #3127, the builder: the third place landed, 625e0967..d9a63c7f, by patch id what V600 checked; with it #232's first fix is whole. ESCAPES.md's row of 6m-1 written, by #3084's rule, and
   4c-H1's row now names the test of #3117's LOW 1. Two misses of mine, their rows on the Board: none (V454, at #2323), R56 (two probes changed by `sed -i`). Next from the builder: notes/PLAN-HELD-WORDS.md
   (#237 A), plan and build together.
