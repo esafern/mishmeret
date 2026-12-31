@@ -60,3 +60,21 @@ the manifest. None owed.
 ## Not run
 
 The races, the last moment before each act, Linux, another git than 2.98.0, the live hand. This piece's own landing is asked by the old code.
+
+# The round (#3100)
+
+`builder-fence-audit` at 0453d8f9e7af52f42cec97af53704a4d6b74d08a, one commit on 41ec84e4. **READY TO LAND**. No finding; two NOTES. The round's diff was read whole; of the
+first part, only what the diff touches was run again.
+
+- MEDIUM 1: mended. `_sound` has a limit of 80 s, given as a ValueError. Run with 2 s on a landing asked of the hand's own `run`: refused at the limit, no git left
+  behind. Three askings fit in land.py's 300 s; with a fault asked about again they may not, and then the merge is refused by the question that is there for it (read).
+- LOW 1: mended. Asked once more: beside `git gc` 0 bad of 193, with `--prune=now` 0 of 185.
+- LOW 2, LOW 3 and the three NITS: reworded, each read against what was run in the first part. NOTE 1: a row, u28. NOTE 3: a sentence.
+- NOTE 4 (B5): what the builder saw at the round and did not build is as it says: older than this piece, run on the old hand and the new alike, and past #232. MY WORDS ON
+  MEDIUM 1 WERE TOO WIDE: "the old hand refused" holds for the case that I ran, not for its kind. For the reviewer, with NOTE 2.
+- NOTE 5 (B6): on a test that I asked for; for the operator, before the push.
+
+Run: the whole suite on a copy, in three parts, outside a fence: 934 collected, 934 passed. The rows of hand.py (11, four of them new) and of board.py (8): RED, each where
+its rule is checked. The other files' rows were not run again: those files are as they were at 41ec84e4.
+
+Net code, mishmeret/, both commits: 100 lines added, 44 taken out. Not run: as above.

@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V591.** 2026-12-31 - #3100, the builder: the round on V590, 0453d8f9: READY TO LAND, 934 passed; the 19 rows of hand.py and board.py RED. The builder saw one more
+  place of MEDIUM 1's kind; I ran the class, five, each on the old hand too: not this piece's, for the reviewer (B5, private). MY MISS: V590 said of the old hand what I had
+  run for one case. A SENTENCE ON THE OLD CODE IS RUN OVER THE SAME CLASS AS THE ONE ON THE NEW. fence-audit-build-2026-12-31.md, its second part.
 - **V590.** 2026-12-31 - #3097, the builder: the build of the fence's five small changes with #234's two, 41ec84e4: NOT YET, 933 passed. The seven findings are
   closed, each by a probe of mine. MEDIUM 1: the hand's new question to git has no time limit, and where git gives no answer the hand serves nothing after it;
   the old one refused in 2 s. A NEW QUESTION TO ANOTHER PROGRAM IS ASKED WHAT HAPPENS WHEN IT DOES NOT ANSWER: my plan's review had the same thought for a
