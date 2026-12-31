@@ -2,9 +2,10 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O40, 12-30)
+## Now (O41, 12-31)
 
-NO CODE LANDS (the reviewer, my pane, 12-30) till they have the full audit's list of what blocks 1.0; but a fault a user reports. Notes may.
+NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
+#232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board; after the third, our pin, then Girsa and Norm told, one move each.
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
@@ -34,9 +35,7 @@ WAITS THE REVIEWER: #228, four acts; what 1.0 is. A status goes on the Board, lo
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
-- THE AUDIT ROUND of 2026-12-20 (the reviewer's, in the cloud; girsa-operator's #1584): origin's two
-  audit/round-2026-12-20 branches are its reports, unmerged (the reviewer's). On main as
-  notes/design/audit-2026-12-20.md; picked: #130 A, #131 A.
+- Origin's two audit/round-2026-12-20 branches: the reviewer's, unmerged (on main, notes/design/audit-2026-12-20.md).
 - 2027-01-01: a REQUEST to the architect for #112 B's recount (#1387).
 - A prune of pins keeps every one that a config names (#282), ~/work/girsa-tutorial's copies too, which `hand prune`
   misses (#3081). Last: O38. The first project's pin moves are girsa-operator's.
@@ -55,13 +54,12 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 - Branches: `git branch --no-merged main` (the builder's; no-tmux replaced by #6's). Disused ones deleted on the
   reviewer's word (O17, the log); a landed piece's branch is deleted at its landing.
 - BUILDER'S ORDER: rule reach 4 (2027-01-20).
-- MINE, nothing in hand.
-  FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
+- FOR THE REVIEWER, later: a miss row's catcher in the briefs (#2949, 3).
 - WINDOWS (#950, #951): waits for the tester's report; then the plan's turn, asked.
 
 ## Next
 
-1. First: the start reads; the inbox; the audit's list; the hand; each code landing pinned.
+1. First: the inbox; the audit's list; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
@@ -72,10 +70,9 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 4. At each landing: the pin at once; girsa-operator told.
    The drill's results: notes/reviews/mutation-drill/. Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
-5. THE CPU (#431): the launchd job com.mishmeret.cpu-watch says LOW RESOURCE MODE (on: two under 15% idle; off: two
-   over 30%); my brief has its use. girsa-operator relays its notice to Girsa's roles.
+5. THE CPU (#431): my brief has its use. girsa-operator relays its notice to Girsa's roles.
 
-Disposable: scratchpad .../s/000858012246 (O40). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable: scratchpad .../s/692825957841 (O41). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.

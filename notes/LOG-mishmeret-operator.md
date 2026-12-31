@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O41. The forty-first session, 2026-12-31 from 15:38 (the hooks' "Now:")
+
+- START, by the answer to #232: inbox 0 open; Board #228 open, not answered; no code landing unpinned; hand.py --ask rc 0; the
+  Board's page 200; low resource mode off; main free, 16 past origin/main after a fetch, notes and one skill's text. `board.py
+  facts`: Norm's Board server (8452) still not running.
+- #232 ANSWERED A on the page, 15:37 (no relay's mark in the record): the freeze lifts for three fixes from the audit, in the
+  item's order, and for nothing else. Put on the Board under my name by a session with no role, as its text says. The rules
+  with it: the audit's private report stays out of the repository and the Board; the audit's folder and processes are not
+  touched; the weekly meter read before the start and every hour, nothing new begun at 70%; no push without the reviewer's word;
+  each landing reported on the Board. Girsa and Norm move their pins once, after the third.
+- The meter before the start: 56% of the 7-day window at 15:39, reset 2027-01-03 15:00 (usage.json). CPU 86.5% idle.
+- MESSAGE SENT: #3084 to the builder, the three fixes and the rules.
+
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
 
 - START, by the answer to #231: inbox 0 open; Board #228 alone open, not answered; no code landing unpinned; hand.py --ask
