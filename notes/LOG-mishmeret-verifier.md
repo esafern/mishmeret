@@ -4,6 +4,8 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V603.** 2026-12-31 - #3134, the builder: #237 A landed, 230c00ec..53221ca5, by patch id what V602 checked. #3131's NIT comes with their next change to board_server.py. Next from them: the new project
+  from the README, its prototype, then the plan to me.
 - **V602.** 2026-12-31 - #3130, the builder: "Not pressed" beside the pointer (#237 A), plan and build at 9b99b98e: READY TO LAND (typed #3131, copy #3132), one NIT (`openFile` leaves the words up), two
   NOTES. 940 passed outside a fence, none skipped; 13 + 24 rows RED; my six: 3 RED, 3 GREEN, one of them NOTE 2. The records' presses: 257, 0 answered another. held-words-2026-12-31.md; keep's dbl/.
   The NIT goes with the builder's next piece on board_server.py.

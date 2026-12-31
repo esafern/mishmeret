@@ -9,7 +9,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   THE DOUBLE CLICK is on main (0a3b9a47), its escape rows written (V598).
   #234's P3 is on main (d9a63c7f), 6m-1's escape row written. TO SEE: our first landing outside a fence
-  past the pin move. #237 A: READY TO LAND at 9b99b98e (V602); its NIT owed. Next: the README's.
+  past the pin move. #237 A is on main (53221ca5); its NIT owed (#3134). Next: the README's plan.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
