@@ -491,6 +491,11 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       scrolled back by the browser itself. A redraw during a hold keeps it now (row d2).
     * The words' look asked of girsa-ui-steward (Girsa's #15097: whether the line at the window's foot is enough); the
       landing does not wait for it.
+    * The round's check asked (#3114). The whole suite not run by me at ebf7d881: the slots were held past my wait, then
+      LOW RESOURCE MODE; the verifier runs it.
+    * THE THIRD PLACE'S PLAN: READY ONCE REVISED (#3112), one MEDIUM, two LOW, all taken, the plan revised. No test
+      differs in the new place (the verifier's run, 934 in each). MY SLIP: I asked what the place does to the tests, and
+      not what the tests do to the place: they would have left a folder there at each run.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of
