@@ -6,7 +6,7 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
 #232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board; after the third, our pin, then Girsa and Norm told, one move each.
-#233 A: the builder is OUT of fence.roles (1b1b7b6d) for the first fix. That landed: it finishes and exits, its pane at its shell, THEN its name goes back, then a message (O41). The next push asks about that fix's plan and review (O41).
+Its first fix LANDED 78d2c084 (Q&A #15), the builder in fence.roles again (79a4b1b4); the second, the double click, begun. A role moved out of the fence or in: O41's order. The next push asks about the first fix's plan, reviews and one test (#3102, O41).
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.

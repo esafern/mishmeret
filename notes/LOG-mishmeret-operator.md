@@ -29,7 +29,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE FIRST FIX: NOT YET at 41ec84e4 (V590, #3099), READY TO LAND at 0453d8f9 (V591, #3102), 934 passed. One test of it goes
   with the notes held for the reviewer's word before the push; which, and why, is in #3102 on the Board. Another point past
   #232's words is asked by the builder.
-- MESSAGES SENT: #3088 to the verifier (the REQUEST); #3089, #3094 and the start's to the builder.
+- THE FIRST FIX LANDED, 78d2c084 (#3106), 934 passed, pinned by the hand; REPORTED on the Board, Q&A #15.
+- THE WAY BACK LANDED, 79a4b1b4 (0e728eb1; #3104, no finding), 934 passed, pinned: mishmeret-builder in `fence.roles` again. It
+  was out from 1b1b7b6d to there. Its two questions wait till it is inside, so that no answer starts it outside in the gap.
+- THE METER: the Board's usage.json was 50 minutes old at 18:28; the audit's own log had 61% at 18:17. Read "seen_at" with it.
+- MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
 
