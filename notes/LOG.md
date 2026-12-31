@@ -479,6 +479,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * WORDS LEFT FROM THE STEP BEFORE: the line stays up for 4 s, so a press that said nothing read as held off. Two rows
       were red one assertion too late, which showed it. Each press clears the line first.
     * NOT IN IT: 4c-M9, a draft lost when another question's option is clicked, met by the audit's own test 1 as written.
+    * Its check asked (#3108). #235 ANSWERED A: the third place next, right after it. #236 ANSWERED A: with maintenance,
+      after 1.0; nothing is built for it till then.
+    * THE THIRD PLACE'S PLAN, PLAN-GATE-PLACE.md, written while the double click is checked; nothing built. Its private
+      half is `.night/builder-keep/fence-audit/gate-place.md`: my first draft said in public more than #232 lets a plan say.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of
