@@ -465,6 +465,17 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
+    * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
+      operator told what an A needs of it (#3085). No code before the answer.
+    * THE PLAN, notes/PLAN-FENCE-AUDIT.md, LANDED 838a84a9; its review asked (#3086). What it leaves is in a private
+      file that the REQUEST names.
+    * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
+      would refuse every landing. The plan leaves that bit out.
+    * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my
+      fence, with 167 lines of errors. The merge was whole and the objects unchanged. Not mended: frozen.
+    * Chromium starts inside the fence: seven of the Board page's tests passed there, so the second fix needs no other
+      place.
 - M137 (Board #216 A, #229 A), 2026-12-29 and 30: the first project's key, not moved yet; nothing built.
     * The reviewer said in my pane that the key had moved. expiring.py, run with that project's config, still found it
       in the old file on 12-29 at 22:33, good until 2027-01-12; that project's notes say renewed on 12-29, and moved at
