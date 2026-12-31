@@ -484,7 +484,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       its NIT 1, four tests. Its check asked. RUN: the whole suite on a clone inside my fence, 829 passed, 114 skipped;
       26 rows RED.
     * MY SLIP: I wrote "NITS: taken" to the verifier with two lost spaces still in the test. Each finding is read in the
-      diff before it is called taken.
+      diff before it is called taken. And again in the round: one of the two is still lost, though I wrote that both
+      were mended.
+    * THE ROUND READY TO LAND (#3144), its whole suite outside a fence 943 passed. LANDED 16bcd684..6be40ad2, the gate
+      inside my fence 829 passed, 114 skipped, main 828. The operator told that the pins wait for nothing of mine. OWED
+      at the next touch of setup_project.py, #3144's two NITS: a test that gives --verifier to a new project (a checker,
+      and "nobody"); the space at tests/test_setup_project.py:148.
+    * #232'S THREE FIXES ARE DONE. Nobody has run the README with a real session: the reviewer's to start.
 - M141 (Board #237 A), 2026-12-31: "Not pressed" beside the pointer, `builder-held-words`, 9b99b98e, PLAN-HELD-WORDS.md.
   The look RIGHT AS IT IS (girsa-ui-steward, asked in Girsa's #15109, answered in #3129). Its check asked (#3130).
     * RUN: the whole suite on a clone inside my fence, 826 passed, 114 skipped; 13 rows and the double click's 24 RED.
