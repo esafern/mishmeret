@@ -9,7 +9,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   THE DOUBLE CLICK (V595): NOT YET, #3110. The round comes back once: its diff, `dbl/`'s probes, both replays, the
   suite. At its landing: ESCAPES.md's rows of 4c-H1 and 7m-2 (R61).
-  Then #234's P3 (#235 A), its plan on main: PLAN-GATE-PLACE.md; then the README's new project.
+  #234's P3: its plan READY ONCE REVISED (V596, #3112); its build next, then the README's.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/

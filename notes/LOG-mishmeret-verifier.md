@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V596.** 2026-12-31 - #3109, the builder: the plan of where a landing's copies are made (#235 A), on main 2d6e92a5: READY ONCE REVISED (typed #3112, copy #3113). The measure asked
+  for: 934 passed in each place, no test differs. The place is closed to both fences, 15 forms. MEDIUM 1: the suite's own landings would leave a folder in the reviewer's
+  `~/Library/Caches` at each run; a mend run. LOW 1: a stop leaves a copy, not a kill alone; LOW 2 in the private half. A CHANGE OF WHERE CODE WRITES IS ASKED WHERE ITS TESTS WRITE.
+  A slip of mine: a probe tried a rename on the reviewer's real folder, trusting the fence to refuse it; it did. SUCH A FORM IS TRIED ON A STAND-IN.
+  gate-place-plan-2026-12-31.md. Seen: 1,477 bare `example-land-*` in the temp folder, the tests'; left, told to the operator.
 - **V595.** 2026-12-31 - #3108, the builder: the Board's double click, plan and build in one, 2819d7fb: NOT YET (typed #3110, copy #3111), 936 passed, its 15 rows RED. With the
   pointer still the fix holds, 0 of 129 on the two records against 129 of 129 on main. MEDIUM 1: a shift of a few px on to the option beside, or a small scroll, still answers
   the next question, unsaid; 20 of 20 pressed. A HOLD WITH A DISTANCE IS PROBED AT ITS NEIGHBOR, NOT AT ITS POINT ALONE. A mend tried, 0 of 144. LOW 1: a held click can
