@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V601.** 2026-12-31 - #3127, the builder: the third place landed, 625e0967..d9a63c7f, by patch id what V600 checked; with it #232's first fix is whole. ESCAPES.md's row of 6m-1 written, by #3084's rule, and
+  4c-H1's row now names the test of #3117's LOW 1. Two misses of mine, their rows on the Board: none (V454, at #2323), R56 (two probes changed by `sed -i`). Next from the builder: notes/PLAN-HELD-WORDS.md
+  (#237 A), plan and build together.
 - **V600.** 2026-12-31 - #3124, the builder: the round of the third place, builder-gate-place-code at 2bf75dc1: READY TO LAND, no finding. 939 of 939 passed, the real place not made by the suite nor by the
   demo; g13 RED by the drill's own on_clone (keep's gp/g13.py). gate-place-build-2026-12-31.md, the last section. Owed at its landing: 6m-1's escape row.
 - **V599.** 2026-12-31 - #3121, the builder: the build of the third place (#235 A), builder-gate-place-code at e4cf3a57: NOT YET. 939 of 939 passed; 12 of 12 rows RED, d1 to d7 RED; landings in the real place

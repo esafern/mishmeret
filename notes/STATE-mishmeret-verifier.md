@@ -8,8 +8,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: after 1.0
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   THE DOUBLE CLICK is on main (0a3b9a47), its escape rows written (V598).
-  #234's P3: READY TO LAND at 2bf75dc1 (V600; keep's gp/). At its landing: 6m-1's escape row (R61,
-  #3084). Then the README's.
+  #234's P3 is on main (d9a63c7f; keep's gp/), 6m-1's escape row written (V601). TO SEE: our first landing
+  outside a fence past the pin move. Next: #237 A (PLAN-HELD-WORDS.md), then the README's.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
