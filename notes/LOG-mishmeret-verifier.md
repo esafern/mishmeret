@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V588.** 2026-12-31 - #3088, the operator: the builder out of `fence.roles` for the fence's own piece (Board #233 A), f717c021: READY TO LAND, 919 passed. It
+  lands once the builder has finished and its pane is at its shell; the way back the same. A CONFIG LINE THAT A RUNNING SESSION'S HOOKS READ IS ASKED WHAT IT
+  DOES TO THE SESSION THAT IS UP. The builder revised V587's plan (#3092), read at the build's check; the places past #232 are Board #234.
+  builder-outside-2026-12-31.md.
 - **V587.** 2026-12-31 - #3086, the builder: the plan of the fence's five small changes (Board #232 A), notes/PLAN-FENCE-AUDIT.md at 838a84a9: READY ONCE
   REVISED. MEDIUM 1: `git fsck` with no commit named is answered "unsound" beside a role that commits (18 of 294, sound each time after); with the commit named,
   0 of 592, and the same unsound objects found. MEDIUM 2 and what concerns the fence's forms: in a private file, its path in the verdict's message. A QUESTION
