@@ -1,0 +1,15 @@
+[
+  ["w1 the words at the pointer's left edge", "s.style.left = Math.min(e.clientX + 12, ", "s.style.left = Math.min(e.clientX, ", null, "beside_the_pointer"],
+  ["w2 the words run out of the window", "s.style.left = Math.min(e.clientX + 12, innerWidth - s.offsetWidth - 4)", "s.style.left = e.clientX + 12", null, "beside_the_pointer"],
+  ["w3 the words wider than a narrow window", "width:max-content;max-width:90%;", "width:max-content;", null, "beside_the_pointer"],
+  ["w4 words that wrap cover the pointer", "e.clientY - s.offsetHeight - 6", "e.clientY - 25", null, "beside_the_pointer"],
+  ["w5 the words muted", "#unpressed{color:var(--ink)}", "#unpressed{color:var(--muted)}", null, "beside_the_pointer"],
+  ["w6 the words no status", "<div id=\"unpressed\" role=\"status\">", "<div id=\"unpressed\">", null, "beside_the_pointer"],
+  ["w7 the words stay after the hold", "came = null; say(\"\", 0, unpressed()); }", "came = null; }", null, "beside_the_pointer"],
+  ["w8 any move takes the words away", "if (came && !still()) { came = null; say(\"\", 0, unpressed()); }", "if (came && !still()) came = null; say(\"\", 0, unpressed());", null, "beside_the_pointer"],
+  ["w9 the words stay for good", "then click.\", 4000, s);", "then click.\", 4000000, s);", null, "beside_the_pointer"],
+  ["w10 the words at the foot again", "then click.\", 4000, s);", "then click.\", 4000);"],
+  ["w11 what opened said at the pointer", "said = document.getElementById(\"opened\")", "said = document.getElementById(\"unpressed\")", null, "beside_the_pointer"],
+  ["w12 the words take the click", " font-size:11.5px;background:var(--bg);border:1px solid var(--line);padding:0 4px;pointer-events:none}", " font-size:11.5px;background:var(--bg);border:1px solid var(--line);padding:0 4px}", null, "beside_the_pointer"],
+  ["w13 the words above the window", "s.style.top = Math.max(e.clientY - s.offsetHeight - 6, 0)", "s.style.top = (e.clientY - s.offsetHeight - 6)", null, "beside_the_pointer"]
+]

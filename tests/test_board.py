@@ -4185,10 +4185,61 @@ def _point(page, selector, down=None):
 
 def _press(page):
     """The button pressed where the pointer is, and what the page said to it."""
-    page.evaluate("say('', 0)")                         # the last press's words, up for 4 s, are not this one's
+    page.evaluate("say('', 0, unpressed())")            # the last press's words, up for 4 s, are not this one's
     page.mouse.down()
     page.mouse.up()
-    return page.locator("#opened").text_content()
+    return page.locator("#unpressed").text_content()
+
+
+def test_a_press_held_off_is_said_beside_the_pointer(tmp_path, monkeypatch):
+    """Board #237 A (notes/PLAN-HELD-WORDS.md; the look girsa-ui-steward's): the words stood at the foot of the window,
+    hundreds of px from the option that had taken no click. They stand 12 px right of the pointer and above it, inside
+    the window where it is near the edge or narrow, in the ink color, as a status; they go at the move that lifts the
+    hold and no smaller one, or by themselves. What a click opened is still said at the foot."""
+    with _questions_page(tmp_path, monkeypatch, [f"Question {n}" for n in range(1, 8)]) as (bd, page):
+        sign = page.locator("#unpressed")
+        width = lambda: page.evaluate("innerWidth")
+
+        def held_at(n, right=None):
+            """Question n answered by its A, `right` px from the option's right edge, and the press after it held off
+            there: the pointer's place, and the words' box."""
+            x, y = _point(page, f'.opt[data-id="{n}"][data-key="A"]')
+            if right:
+                box = page.locator(f'.opt[data-id="{n}"][data-key="A"]').bounding_box()
+                x = box["x"] + box["width"] - right
+                page.mouse.move(x, y)
+            _press(page)
+            page.wait_for_function(f"!document.getElementById('item-{n}')")
+            assert page.evaluate(LIES, [x, y]), "the fixture: a button came to the pointer"
+            assert _press(page) == HELD
+            return x, y, sign.bounding_box()
+        near = lambda a, b: abs(a - b) < 1
+        x, y, box = held_at(1)
+        assert near(box["x"], x + 12) and near(box["y"] + box["height"], y - 6), (x, y, box)
+        one_line = box["height"]
+        assert sign.get_attribute("role") == "status" and page.locator("#opened").text_content() == ""
+        ink = page.evaluate("""() => { const s = document.createElement("i"); s.style.color = "var(--ink)";
+            document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }""")
+        assert sign.evaluate("s => getComputedStyle(s).color") == ink
+        assert page.evaluate("([x, y]) => document.elementFromPoint(x, y).id", [box["x"] + 9, box["y"] + 9]) != \
+            "unpressed", "a click on the words is what lies under them"
+        page.mouse.move(x + 8, y)
+        assert sign.text_content() == HELD, "a hand's shift leaves the words"
+        page.mouse.move(x + 20, y)
+        assert sign.text_content() == "" and not sign.is_visible(), "the hold is lifted, and the words go with it"
+        page.set_viewport_size({"width": 760, "height": 900})
+        x, y, box = held_at(2, right=8)
+        assert x + 12 + box["width"] > width(), "the fixture: no room for the words at the pointer's right"
+        assert near(box["x"] + box["width"], width() - 4) and near(box["y"] + box["height"], y - 6), (x, y, box)
+        page.set_viewport_size({"width": 400, "height": 900})
+        x, y, box = held_at(3)
+        assert box["x"] >= 4 and box["x"] + box["width"] <= width() and box["height"] > one_line * 1.5, box
+        assert near(box["y"] + box["height"], y - 6), "words that wrap do not cover the pointer"
+        page.evaluate("sayUnpressed({clientX: 57, clientY: 10})")
+        assert sign.bounding_box()["y"] == 0, "no part above the window"
+        page.wait_for_function("!unpressed().textContent", timeout=8000)      # by themselves
+        page.evaluate("say('Opened a placeholder', 4000)")
+        assert (page.locator("#opened").text_content(), sign.text_content()) == ("Opened a placeholder", "")
 
 
 def test_a_second_click_a_little_beside_the_first_is_held_off_too(tmp_path, monkeypatch):

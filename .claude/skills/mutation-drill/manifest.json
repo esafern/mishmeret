@@ -1602,5 +1602,13 @@
    "mishmeret/demo.py": ["clone"]
   },
   "how": "recorded: notes/PLAN-GATE-PLACE.md, the build (-- its selection -q); g13 is RED outside a fence alone, on a Mac"
+ },
+ {
+  "file": "notes/held-words/mutations.json",
+  "default": "mishmeret/board_server.py",
+  "selection": {
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "beside_the_pointer"]
+  },
+  "how": "recorded: notes/PLAN-HELD-WORDS.md, the build (-- its selection -q)"
  }
 ]

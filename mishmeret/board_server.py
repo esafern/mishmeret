@@ -84,9 +84,11 @@ button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .path{text-decoration:underline dotted var(--muted);text-underline-offset:2px;cursor:pointer}
 .path:hover,.path:focus-visible{text-decoration:underline solid}.path:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .opt:disabled .path{text-decoration:none;cursor:inherit}   /* a closed question's option takes no click */
-#opened{position:fixed;z-index:1;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;overflow-wrap:anywhere;
- font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:0 4px;pointer-events:none}
-#opened:empty{display:none}
+#opened,#unpressed{position:fixed;z-index:1;width:max-content;max-width:90%;overflow-wrap:anywhere;
+ font-size:11.5px;background:var(--bg);border:1px solid var(--line);padding:0 4px;pointer-events:none}
+#opened{bottom:16px;left:50%;transform:translateX(-50%);color:var(--muted)}
+#unpressed{color:var(--ink)}      /* beside the pointer: a click that did nothing is said where the eye is */
+#opened:empty,#unpressed:empty{display:none}
 /* COPY ON SELECT'S SIGN: a muted word beside the pointer for a moment, over the page's ground - no toast, no colour
    (girsa-ui-steward) */
 #copied{position:fixed;z-index:1;font-size:11.5px;color:var(--muted);background:var(--bg);padding:0 4px;pointer-events:none}
@@ -181,6 +183,7 @@ a,a:visited{color:var(--accent);text-decoration:none}a:hover{text-decoration:und
 <div id="qlist"></div></section>
 <div id="copied" hidden></div>
 <div id="opened" role="status"></div>
+<div id="unpressed" role="status"></div>
 <script>
 "use strict";
 const ROLES = ["ui-steward", "architect", "operator", "verifier", "builder"];
@@ -391,7 +394,7 @@ function redrawn(how) {
   const was = under(), held = still(); how();
   if (under() !== was || held) came = onList();      // held: a list grown shorter scrolls by itself, which is no move
 }
-const pointed = e => { at = [e.clientX, e.clientY]; if (!still()) came = null; };
+const pointed = e => { at = [e.clientX, e.clientY]; if (came && !still()) { came = null; say("", 0, unpressed()); } };
 const early = e => still() && e.detail && e.target.closest("#qlist button");    // a key's click has no detail
 document.addEventListener("mousemove", pointed);
 document.addEventListener("mousedown", e => { pointed(e); if (early(e)) e.preventDefault(); });   // a draft keeps the focus
@@ -532,9 +535,15 @@ async function startRole(role) {   // its corner's Start: agents.sh ROLE on the 
   if (!r.ok) { document.getElementById("qtitle").textContent = "Not started: " + await r.text(); return; }
   refresh(true);
 }
-function say(words, ms) {
-  const said = document.getElementById("opened"); said.textContent = words;
+function say(words, ms, said = document.getElementById("opened")) {
+  said.textContent = words;
   clearTimeout(said.timer); said.timer = setTimeout(() => { said.textContent = ""; }, ms);
+}
+const unpressed = () => document.getElementById("unpressed");
+function sayUnpressed(e) {   // beside the pointer, until it has moved or 4 s (Board #237 A; girsa-ui-steward's look)
+  const s = unpressed(); say("Not pressed: the page changed under the pointer. Move the pointer, then click.", 4000, s);
+  s.style.left = Math.min(e.clientX + 12, innerWidth - s.offsetWidth - 4) + "px";
+  s.style.top = Math.max(e.clientY - s.offsetHeight - 6, 0) + "px";
 }
 async function openFile(el) {
   const body = {path: el.dataset.open, role: el.dataset.role};
@@ -559,7 +568,7 @@ document.addEventListener("click", e => {
   // before the option it may stand in; a press that selected text opens nothing, one that found some selected does
   const f = e.target.closest("[data-open]");
   if (f) { if (getSelection().isCollapsed || selAt().every((x, i) => x === pressedAt[i])) openFile(f); return; }
-  if (early(e)) return say("Not pressed: the page changed under the pointer. Move the pointer, then click.", 4000);
+  if (early(e)) return sayUnpressed(e);
   const m = e.target.closest("button[data-mock]");
   if (m) { window.open("/mockups/" + m.dataset.mock, "girsa-mockups", "popup,width=1400,height=850"); return; }
   if (e.target.id === "toggle") { if (showMsgs || showQA || showDeferred || showTokens || showLandings || showVisitors) showMsgs = showQA = showDeferred = showTokens = showLandings = showVisitors = false; else showDone = !showDone; draw(); return; }
