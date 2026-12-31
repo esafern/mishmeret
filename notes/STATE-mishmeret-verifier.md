@@ -9,7 +9,6 @@ The log: `notes/LOG-mishmeret-verifier.md`.
   by the builder, Board #236. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   Next to come here (#3107): the Board's double click, a slow second click too, with 7m-2's browser test; then the
   README's new project. Board #234's P3: its own piece, its turn asked, #235.
-- The builder is in the fence again, its first start inside seen (V594).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
