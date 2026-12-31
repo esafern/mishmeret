@@ -8,7 +8,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: the reviewer's, asked
   by the builder. #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
   Next by #3084: the Board's double click, the README's new project. Board #234's P3: its own piece.
-- The builder's way back into `fence.roles`, 0e728eb1: READY TO LAND (V592), after that fix.
+- The builder is back in `fence.roles` (V592), on main 79a4b1b4; to see: its first start inside.
 - The operator's (#3077): our architect's tree to 3a127965 or later before the push that carries b5c40dfe.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
@@ -54,9 +54,10 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; shards.py, the
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
-  osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573). The rest by `ls`; each review names its own.
+  osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573), fb/ (muts.py: a rows file by the
+  manifest). The rest by `ls`.
 - My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 875924501020. Whose is not
-  known: `~/Library/Caches/mh-1cp7365m`, a fence test's leftover of 12-25.
+  known: `~/Library/Caches/mh-1cp7365m`, `/private/tmp/mh-*` (V593).
 
 ## How to resume
 

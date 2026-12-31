@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V593.** 2026-12-31 - the session's finish. Nothing in check. On main, each by patch-id: the fence's first fix ..78d2c084, the builder's way back 79a4b1b4. Sent: #3098 and
+  #3101 to the builder, #3099, #3102 and #3104 to the operator. Two misses of mine, their rows on the Board: R56 (V590), A SENTENCE OF ABSENCE IS A CLAIM (V591). To see: the
+  builder's first start inside the fence, whether #3104's NOTE 3 reached its start message; the item on B2 and B5. Of this session's scratchpad, 875924501020, the clones are
+  deleted and the rest is disposable; two scripts are kept in `.night/verifier-keep/fb/`, the probes in the private folder. Nothing of mine runs. Eight `mh-*` folders in
+  /private/tmp, of 12-23 to 12-30, are none of this session's; whose, not known, so left.
 - **V592.** 2026-12-31 - #3103, the operator: the builder's name back in `fence.roles` (Board #233 A), 0e728eb1: READY TO LAND after the first fix, 934 passed on the merge
   of the two. builder-outside-2026-12-31.md, its second part. Its first start inside is not run.
 - **V591.** 2026-12-31 - #3100, the builder: the round on V590, 0453d8f9: READY TO LAND, 934 passed; the 19 rows of hand.py and board.py RED. The builder saw one more
