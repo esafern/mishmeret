@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V607.** 2027-01-01 - #3143, the builder: the round of #3139, builder-setup-slip at 7efac042: READY TO LAND (typed #3144, copy #3145). LOW 1 fixed by a better line than mine, NIT 1 by four tests' rows. 28
+  forms of setup's arguments in four states of a project: 224 runs, the answer that main gave before `--landing`; 448 more with it. 943 of 943 passed outside a fence; 26 rows RED; my 2 GREEN: NIT 1, no test
+  gives `--verifier` to a new project. NIT 2, a space. readme-project-build-2026-12-31.md, "The round"; keep's rp/ (walk10). The pins (#240) wait for its landing.
 - **V606.** 2026-12-31 - #3142, the builder: a new project from the README landed, 4b12dfef..298605c2, by patch id what V605 checked (both commits, and the whole); its two tests pass on a copy of main. ESCAPES.md's
   row of 4b-M4 = 4d-M1 written; the check that let it through was mine, V361 (#1552), a miss row of rule none: what setup prints was quoted and not followed. #3139's LOW 1 and NIT 1 come as one round, before
   any project moves its pin.

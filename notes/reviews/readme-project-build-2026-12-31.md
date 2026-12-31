@@ -86,3 +86,32 @@ Linux; a session of a model that follows the README (the plan's review, NOTE 3: 
 
 READY TO LAND at 4cd575e06e7bc22e112b553211f4058bde364956. LOW 1 and NIT 1 are owed with the builder's next change to setup_project.py, best before a project moves its pin, which is when LOW 1
 is met.
+
+## The round (#3143)
+
+Landed first: 298605c2, by patch id the build above. The round: builder-setup-slip at 7efac0421f86628161ace2e3c0b7d503f1ed7c2e, two commits on it.
+
+- LOW 1, FIXED, by a better line than the one tried here: the config that setup would write is judged at every run, with the operator in the verifier's place where a config is kept. So a slip beside
+  `--verifier`, which this review's line left unjudged, is refused too.
+- THE TABLE, its rows from setup's own `--help`: 28 forms of its arguments (5 with nothing wrong in them, the rest slips, or names out of the ordinary, in each option that takes a value but
+  `--verifier`), dry, on a new project and on three kept configs (the guard alone; with the sessions; with the Board and the landing too).
+  - With no `--landing`, with and without `--sessions`: 224 runs on main 37e597c8, before `--landing`, and on the round. The same answer in each. So no run that main refused now passes.
+  - On the round, the same with `--landing`, alone, with a verifier that is a role, with one that is none, and with `--sessions`: 448 runs. No form refused without `--landing` passes with it.
+  - Let through, as the builder says: over a config that has both parts, `--verifier` with a name that is no role. Nothing is written from it.
+- NIT 1, FIXED: the four rows are the builder's r23 to r26, each RED by its own test.
+- THE SUITE, a copy at 7efac042, outside a fence, four parts: 943 collected, 943 passed, none skipped.
+- THE 26 ROWS: RED, each by its own assertion. r20 read ELSEWHERE in my run, which gave README.md's row the script's selection; by the manifest's own it is RED.
+- AGAIN AT THIS COMMIT: README's blocks pasted, and four of the kept configs' walks, each to a landed change; the two real projects dry, word for word main's but for the pin.
+
+Findings, neither holding the landing:
+- NIT 1, a test: no test gives `--verifier` to a new project. Two rows of mine are GREEN over setup's 11 tests: the kept config's exception given to a new one (the product then writes `nobody` as the
+  verifier), and the operator's name written in place of the role named. At the round both are right. If never fixed: a later edit writes a project whose landings wait on a role that is none, or
+  on the wrong one, with every test green.
+- NIT 2: one of the two lost spaces is still lost, in the same line: tests/test_setup_project.py:148, `"-q","--cached"`.
+
+NOTE, no change asked while #232's freeze holds: these are taken in all four states, on main 37e597c8 as on the round: a role given twice, the operator given as a role, a role whose worktree is the
+main clone or another role's, a role named `..`, an empty `--foreign` or `--project`. With `--landing` or `--sessions` the first two are refused, and with `--sessions` the empty project.
+
+Size: setup_project.py +5 -2, net 3; tests net 21. No helper to use was found missing: the line calls `refused`, as before. Not run: Linux; setup with `--write` on either real project.
+
+READY TO LAND at 7efac0421f86628161ace2e3c0b7d503f1ed7c2e.
