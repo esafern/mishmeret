@@ -1615,7 +1615,7 @@
   "file": "notes/readme-project/mutations.json",
   "default": "mishmeret/setup_project.py",
   "selection": {
-   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "readmes_own or gains_the_landing"],
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "readmes_own or gains_the_landing or guard_needs or in_the_config_folder"],
    "README.md": ["tests/test_setup_project.py", "-k", "readmes_own"]
   },
   "how": "recorded: notes/PLAN-README-PROJECT.md, the build (-- its selection -q)"

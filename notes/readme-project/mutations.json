@@ -19,5 +19,10 @@
   ["r18 no landing part from the option", "    if verifier:\n        add_landing(cfg, root, verifier)", "    if False:\n        add_landing(cfg, root, verifier)", null, "readmes_own"],
   ["r19 the option needed for a config that has the parts", "    made.update(landing_parts(root, a.project, cfg, made, has))", "    made.update(landing_parts(root, a.project, cfg, made, has) if a.landing else {})", null, "gains_the_landing"],
   ["r20 README's line without the landing", " --landing --sessions --write", " --sessions --write", "README.md", "readmes_own"],
-  ["r21 a config that is kept judged as if written", "        if rel == \".mishmeret/config.json\" and not os.path.exists(kept):", "        if rel == \".mishmeret/config.json\":", null, "gains_the_landing"]
+  ["r21 a verifier of the kept config's alone refused", "                judged[\"land\"][\"verifier\"] = a.operator", "                pass", null, "gains_the_landing"],
+  ["r22 the arguments not judged over a kept config", "            why = refused(json.dumps(judged), root)", "            why = None if os.path.exists(kept) else refused(json.dumps(judged), root)"],
+  ["r23 a shim that the pin has no module for", "        if not theirs and has(cfg[\"mishmeret_commit\"], f\"mishmeret/{name}.py\"):", "        if not theirs:", null, "guard_needs"],
+  ["r24 a role's own kind written over", "not in (cfg[\"operator\"], verifier) and \"kind\" not in r]", "not in (cfg[\"operator\"], verifier)]", null, "gains_the_landing"],
+  ["r25 the Board's shims look in .claude/ alone", "rel.startswith((\".claude/hooks/\", \".claude/board/\"))", "rel.startswith(\".claude/hooks/\")", null, "in_the_config_folder"],
+  ["r26 land.py not beside the helper", "\"check.py\", \"slots.py\", \"land.py\")", "\"check.py\", \"slots.py\")", null, "in_the_config_folder"]
 ]

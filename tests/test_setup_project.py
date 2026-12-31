@@ -144,7 +144,8 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     ends = lambda: [e["hooks"][0]["command"].split("board_hook.py\"")[1].strip() for e in json.loads(
         (bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]]
     assert ends() == ["", "--core"], ends()
-    git("rm","-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
+    assert not (bare / ".claude" / "land.py").exists() and not (bare / ".claude" / "board").exists()    # not the pin's
+    git("rm", "-q","--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
     nocore = git(*ID, "commit-tree", git("write-tree"), "-p", "HEAD", "-m", "the modes, no core")
     git("reset", "-q")
     bare = kept(clone(tmp_path / "bare-2"), nocore)
@@ -152,7 +153,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     assert f"the pin {nocore[:9]} has no shared core (mishmeret/briefs/core.md): no brief template is written" in \
         said and "BRIEF-" not in said, said
     assert ends() == ["", "--core"], ends()
-    plain =clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
+    plain = clone(tmp_path / "plain")       # a plain board_hook entry hands the brief back already: no --brief entry
     # (and the guard alone: no --core either)
     (plain / ".claude").mkdir()
     hook = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/board_hook.py"'
@@ -838,6 +839,10 @@ def test_a_project_with_the_guard_alone_gains_the_landing_by_what_the_setup_prin
     landing = guard.split(" --role")[0] + " --landing"       # the operator alone named, as at a pin move
     refused = run(landing + " --verifier nobody", book, rc=1)
     assert "land.verifier 'nobody' is not one of the roles" in refused, refused
+    for slip in ('--role "the builder=../b3"', '--protect "v*"'):       # judged though the config is kept (#3139)
+        for line in (guard, landing + " --verifier checker --write"):
+            assert "not written: " in run(f"{line} {slip}", book, rc=1), (line, slip)
+    assert run("git status --porcelain", book) == ""
     fields, keys = printed(landing + " --verifier checker")
     assert set(fields) == {"board_dir", "board_port", "page_order", "budget", "land", "python"}, fields
     assert fields["page_order"] == list(keys) == ["operator", "writer", "builder", "checker"]
@@ -880,3 +885,19 @@ def test_a_project_with_the_guard_alone_gains_the_landing_by_what_the_setup_prin
     cfg["page_order"].remove("writer")
     path.write_text(json.dumps(cfg))
     assert [sorted(p) for p in printed(landing)] == [["land"]]
+    cfg["roles"][2]["kind"] = "architect"       # a role's own kind stays, whatever its name
+    path.write_text(json.dumps(cfg))
+    assert printed(landing)[1:] == [{"writer": {"kind": "builder"}}]
+
+
+def test_the_landing_and_the_board_run_where_the_shim_is_in_the_config_folder(tmp_path):
+    """A project that keeps its shim's helper in .mishmeret/ (#3052; mishmeret-verifier's #3139): land.py is put beside
+    it, and the Board's shims look for it there."""
+    toy = Toy(tmp_path)
+    (toy.book / ".mishmeret").mkdir()
+    shutil.copy(os.path.join(PKG, "project_shim.py"), toy.book / ".mishmeret" / "mishmeret_shim.py")
+    toy.run("git add .mishmeret && git commit -q -m helper", toy.book)
+    toy.steps(toy.run(readme_lines()[0], toy.book))
+    assert not (toy.book / ".claude" / "land.py").exists()
+    assert "usage" in toy.run("python3 .mishmeret/land.py --help", toy.book)
+    toy.run("python3 .claude/board/board.py inbox --role operator", toy.book, "operator")

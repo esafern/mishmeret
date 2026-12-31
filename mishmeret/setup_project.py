@@ -560,8 +560,11 @@ def main(argv):
         if rel in made and (brief in made or os.path.exists(os.path.join(root, brief))):
             made[rel] = made[rel].replace("\n---\n", f"\n{prompts[rel]}\n---\n", 1)
     for rel, text in made.items():
-        if rel == ".mishmeret/config.json" and not os.path.exists(kept):      # a kept one is not written over
-            why = refused(text, root)
+        if rel == ".mishmeret/config.json":
+            judged = json.loads(text)
+            if "land" in judged and os.path.exists(kept):       # --verifier may name a role of the kept config's alone
+                judged["land"]["verifier"] = a.operator
+            why = refused(json.dumps(judged), root)
             if why:
                 raise SystemExit(f"not written: {why}")
         path = os.path.join(root, rel)
