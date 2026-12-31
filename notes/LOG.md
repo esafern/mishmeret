@@ -465,6 +465,14 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M142 (Board #232 A, the third fix), 2026-12-31: a new project from the README, PLAN-README-PROJECT.md with its
+  prototype, `builder-readme-project`, f270a567. The plan's review asked.
+    * RUN: tests/test_setup_project.py, 9 passed, the README's own lines among them: the setup to a landed change in 4 s.
+      Not the whole suite, no mutation yet.
+    * THE PROTOTYPE CHANGED THE DRAFT THREE TIMES (who `land.planned` is, the port, `--sessions` on the README's line):
+      each was found by running the README's lines, none by reading.
+    * REFUSED TWICE BY THE GUARD, rightly: a scratch script that set a session's role ([role-variable]; the run is the
+      suite's test instead, as the suite plays its roles), and a script that edited tracked files ([in-place]).
 - M141 (Board #237 A), 2026-12-31: "Not pressed" beside the pointer, `builder-held-words`, 9b99b98e, PLAN-HELD-WORDS.md.
   The look RIGHT AS IT IS (girsa-ui-steward, asked in Girsa's #15109, answered in #3129). Its check asked (#3130).
     * RUN: the whole suite on a clone inside my fence, 826 passed, 114 skipped; 13 rows and the double click's 24 RED.
