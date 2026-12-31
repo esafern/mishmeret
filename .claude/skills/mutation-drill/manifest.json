@@ -1590,7 +1590,7 @@
   "file": "notes/double-click/mutations.json",
   "default": "mishmeret/board_server.py",
   "selection": {
-   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "still_pointer or own_question_with"]
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "still_pointer or own_question_with or a_little_beside or scrolls_back"]
   },
   "how": "recorded: notes/PLAN-DOUBLE-CLICK.md, the build (-- its selection -q)"
  }

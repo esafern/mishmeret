@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from conftest import PKG, REPO  # noqa: F401 (REPO: the placeholder project's root, written by the fixture)
+from conftest import PKG, REPO  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
 
 # A PAGE'S LOAD UNDER A LOADED MACHINE (#379: the frozen gate's run, other suites beside it, timed out at playwright's
 # 30 s on the scratch Board's "load"; alone, about 1 s): a wider limit, not a lighter event - the corner tests measure
@@ -4168,32 +4168,99 @@ def _questions_page(tmp_path, monkeypatch, titles):
         server.shutdown()
 
 
+LIES = """([x, y]) => { const b = document.elementFromPoint(x, y).closest("#qlist button");
+                        return b ? {...b.dataset} : null; }"""
+HELD = "Not pressed: the page changed under the pointer. Move the pointer, then click."
+
+
+def _point(page, selector, down=None):
+    """The pointer on the button, `down` px under its top edge (over its bottom edge where negative), else its middle."""
+    page.locator(selector).scroll_into_view_if_needed()
+    box = page.locator(selector).bounding_box()
+    spot = [box["x"] + 30, box["y"] + (box["height"] / 2 if down is None else down % box["height"])]
+    page.mouse.move(*spot)
+    assert page.evaluate("([[x, y], s]) => !!document.elementFromPoint(x, y).closest(s)", [spot, selector])
+    return spot
+
+
+def _press(page):
+    """The button pressed where the pointer is, and what the page said to it."""
+    page.evaluate("say('', 0)")                         # the last press's words, up for 4 s, are not this one's
+    page.mouse.down()
+    page.mouse.up()
+    return page.locator("#opened").text_content()
+
+
+def test_a_second_click_a_little_beside_the_first_is_held_off_too(tmp_path, monkeypatch):
+    """The verifier's #3110 on the double click (notes/PLAN-DOUBLE-CLICK.md): the hold was of the one button under the
+    pointer's exact point, so a hand that shifted 8 px on to the option beside answered the next question, unsaid. It
+    is of the whole list, until the pointer has moved more than 12 px over it from where the redraw found it: a small
+    scroll lifts nothing, nor does a second redraw, nor one that scrolls a shortened list by itself; small steps that
+    add up do, and so does a scroll. A window made smaller than the pointer's place stops no redraw."""
+    ask = lambda bd, t: bd.ask("ex-builder", t, options=["A=First way", "B=Second way"])
+    with _questions_page(tmp_path, monkeypatch, [f"Question {n}" for n in range(1, 8)]) as (bd, page):
+        gone = lambda n: page.wait_for_function(f"!document.getElementById('item-{n}')")
+        scroll = lambda by: page.evaluate("by => { document.getElementById('qlist').scrollTop += by; }", by)
+        answers = lambda: {i: it["answer"]["answer"] for i, it in bd.items().items() if it["answer"]}
+        x, y = _point(page, '.opt[data-id="1"][data-key="A"]', down=-2)
+        _press(page)
+        gone(1)
+        page.mouse.move(x, y + 8)
+        assert page.evaluate(LIES, [x, y + 8]) == {"id": "2", "key": "B"}, "the fixture: the shift is on the other letter"
+        assert _press(page) == HELD, "a shift on to the button beside"
+        ask(bd, "Question 8")
+        page.evaluate("refresh(true)")
+        assert page.locator("#item-8").count() == 1
+        assert _press(page) == HELD, "a second redraw, which left the button in its place"
+        page.mouse.move(x + 200, y + 8, steps=40)
+        assert _press(page) == "", "small steps add up to a move"
+        gone(2)
+        x, y = _point(page, '.opt[data-id="3"][data-key="A"]')
+        _press(page)
+        gone(3)
+        scroll(8)
+        assert page.evaluate(LIES, [x, y]) and _press(page) == HELD, "a scroll as small as a hand's shift"
+        scroll(32)
+        assert page.evaluate(LIES, [x, y]) == {"id": "4", "key": "B"}, "the fixture: an option after the scroll"
+        assert _press(page) == "", "the reviewer's own scroll is a move"
+        gone(4)
+        assert answers() == {1: "A", 2: "B", 3: "A", 4: "B"}
+        page.mouse.move(600, 880)
+        page.set_viewport_size({"width": 1229, "height": 700})
+        ask(bd, "Question 9")
+        page.evaluate("refresh(true)")
+        assert page.locator("#item-9").count() == 1, "the pointer's last place is outside the window: drawn all the same"
+
+
+def test_a_list_that_scrolls_back_by_itself_lifts_no_hold(tmp_path, monkeypatch):
+    """A question withdrawn between the two clicks leaves the list too short for its scroll, and the browser scrolls it
+    back, 20 px here: the pointer did not move, so the next question's option, still under it, is still held off."""
+    with _questions_page(tmp_path, monkeypatch, [f"Question {n}" for n in range(1, 5)]) as (bd, page):
+        page.evaluate("""() => { const q = document.getElementById("qlist"), c = q.children;       // two cards fill it
+            q.style.flex = "none"; q.style.height = c[2].offsetTop - c[0].offsetTop + "px"; q.scrollTop = 20; }""")
+        top = lambda: page.evaluate("document.getElementById('qlist').scrollTop")
+        spot = _point(page, '.opt[data-id="1"][data-key="A"]', down=-4)
+        _press(page)
+        page.wait_for_function("!document.getElementById('item-1')")
+        assert top() == 20 and page.evaluate(LIES, spot) == {"id": "2", "key": "A"}, "the fixture: the option came"
+        bd.withdraw(4, "placeholder")
+        page.evaluate("refresh(true)")
+        assert top() == 0 and page.evaluate(LIES, spot) == {"id": "2", "key": "A"}, "the fixture: scrolled, still there"
+        assert _press(page) == HELD and not bd.items()[2]["answer"]
+
+
 def test_a_button_that_comes_to_a_still_pointer_is_not_pressed(tmp_path, monkeypatch):
     """Board #232 A (the full audit's 4c-H1; notes/PLAN-DOUBLE-CLICK.md): an answer's redraw put the next question
     under the pointer, and the second half of a double click answered it, unsaid. A button that a redraw brings under
     a pointer that has not moved is not pressed, and the page says so; the rule reads no clock, so the second click
     here comes after the redraw, as a slow one does. A pointer that moved, a key, and a button that was there before
     the redraw all press as ever. Placeholder questions, real mouse events."""
-    lies = """([x, y]) => { const b = document.elementFromPoint(x, y).closest("#qlist button");
-                            return b ? {...b.dataset} : null; }"""
+    lies, held = LIES, HELD
     with _questions_page(tmp_path, monkeypatch, [f"Question {n}" for n in range(1, 8)]) as (bd, page):
-        def point(selector, down=None):
-            page.locator(selector).scroll_into_view_if_needed()
-            box = page.locator(selector).bounding_box()
-            spot = [box["x"] + 30, box["y"] + (down or box["height"] / 2)]
-            page.mouse.move(*spot)
-            assert page.evaluate("([[x, y], s]) => !!document.elementFromPoint(x, y).closest(s)", [spot, selector])
-            return spot
-
-        def press():
-            page.evaluate("say('', 0)")                         # the last press's words, up for 4 s, are not this one's
-            page.mouse.down()
-            page.mouse.up()
-            return page.locator("#opened").text_content()
-
+        point = lambda selector, down=None: _point(page, selector, down)
+        press = lambda: _press(page)
         gone = lambda n: page.wait_for_function(f"!document.getElementById('item-{n}')")
         answers = lambda: {i: it["answer"]["answer"] for i, it in bd.items().items() if it["answer"]}
-        held = "Not pressed: the page changed under the pointer. Move the pointer, then click."
         x, y = point('.opt[data-id="1"][data-key="A"]')
         assert press() == ""
         gone(1)
@@ -4230,6 +4297,13 @@ def test_a_button_that_comes_to_a_still_pointer_is_not_pressed(tmp_path, monkeyp
         page.evaluate("refresh(false)")
         assert page.evaluate(lies, spot) == {"id": "7", "key": "A"}, "the fixture: the other letter came"
         assert press() == held and 7 not in answers()
+        # the press held off left the focus in the box, so the next redraw spares the draft, and it goes with the choice
+        bd.send("ex-builder", "ex-architect", "REQUEST placeholder")
+        page.evaluate("refresh(false)")
+        page.mouse.move(spot[0] + 40, spot[1])
+        assert press() == ""
+        gone(7)
+        assert (bd.items()[7]["answer"]["answer"], bd.items()[7]["answer"]["note"]) == ("A", "a placeholder draft")
 
 
 def test_each_answer_goes_to_its_own_question_with_its_letter_and_note(tmp_path, monkeypatch):

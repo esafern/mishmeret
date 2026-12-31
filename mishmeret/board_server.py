@@ -378,21 +378,23 @@ function drawQuiet() {
   el.title = next.join("\n");
 }
 // A BUTTON THAT CAME TO THE POINTER IS NOT PRESSED (Board #232 A; notes/PLAN-DOUBLE-CLICK.md): an answer's redraw put the
-// next question under a pointer that had not moved, and the second half of a double click answered it. So a button of
-// the list that a redraw brings under the pointer waits until the pointer has moved, however late the click comes
+// next question under a pointer that had not moved, and the second half of a double click answered it. So once a redraw
+// changes what lies under the pointer, no button of the list is pressed until the pointer has moved over the list,
+// however late the click comes: a hand that shifts a little may be on the button beside (mishmeret-verifier's #3110)
 const MOVED_PX = 12;                  // more than a hand shifts between two clicks
-let at = null, came = null;           // where the pointer is; the button a redraw brought there, and where that was
+let at = null, came = null;           // where the pointer is; where on the list it was when a redraw changed that
 const nameOf = b => b ? JSON.stringify(b.dataset) : "";
 const under = () => at ? nameOf((document.elementFromPoint(...at) || document.body).closest("#qlist button")) : "";
+const onList = () => [at[0], at[1] + document.getElementById("qlist").scrollTop];     // a scroll moves it too
+const still = () => came && Math.hypot(onList()[0] - came[0], onList()[1] - came[1]) <= MOVED_PX;
 function redrawn(how) {
-  const was = under(); how(); const now = under();
-  if (now !== was) came = now ? {button: now, at} : null;
+  const was = under(), held = still(); how();
+  if (under() !== was || held) came = onList();      // held: a list grown shorter scrolls by itself, which is no move
 }
-const pointed = e => {
-  at = [e.clientX, e.clientY];
-  if (came && Math.hypot(at[0] - came.at[0], at[1] - came.at[1]) > MOVED_PX) came = null;
-};
-document.addEventListener("mousemove", pointed); document.addEventListener("mousedown", pointed);
+const pointed = e => { at = [e.clientX, e.clientY]; if (!still()) came = null; };
+const early = e => still() && e.detail && e.target.closest("#qlist button");    // a key's click has no detail
+document.addEventListener("mousemove", pointed);
+document.addEventListener("mousedown", e => { pointed(e); if (early(e)) e.preventDefault(); });   // a draft keeps the focus
 function draw() { redrawn(drawPage); }
 function drawPage() {
   drawHeld(); drawUsage(); drawQuiet(); drawNoCorner();
@@ -557,9 +559,7 @@ document.addEventListener("click", e => {
   // before the option it may stand in; a press that selected text opens nothing, one that found some selected does
   const f = e.target.closest("[data-open]");
   if (f) { if (getSelection().isCollapsed || selAt().every((x, i) => x === pressedAt[i])) openFile(f); return; }
-  // a key's click has no detail, and is on the button that holds the focus
-  if (came && e.detail && came.button === nameOf(e.target.closest("#qlist button")))
-    return say("Not pressed: the page changed under the pointer. Move the pointer, then click.", 4000);
+  if (early(e)) return say("Not pressed: the page changed under the pointer. Move the pointer, then click.", 4000);
   const m = e.target.closest("button[data-mock]");
   if (m) { window.open("/mockups/" + m.dataset.mock, "girsa-mockups", "popup,width=1400,height=850"); return; }
   if (e.target.id === "toggle") { if (showMsgs || showQA || showDeferred || showTokens || showLandings || showVisitors) showMsgs = showQA = showDeferred = showTokens = showLandings = showVisitors = false; else showDone = !showDone; draw(); return; }
