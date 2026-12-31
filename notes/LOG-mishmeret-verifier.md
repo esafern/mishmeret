@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V604.** 2026-12-31 - #3135, the builder: the plan of a new project from the README (#232 A, the third fix) at 6601b2e5, prototype f270a567: READY ONCE REVISED (typed #3136, copy #3137). README followed by
+  hand outside a fence, hooks played: a landed change. Two MEDIUM, both an existing project's: the printed commit leaves the config out (4d-L2, on this piece's path); `--landing` prints a new project's part
+  over a kept config. Four mends tried together. The suite 941 of 941. readme-project-plan-2026-12-31.md; keep's rp/ (toy.py, walk1-6, real.sh). Owed at its landing: 4b-M4's escape row.
 - **V603.** 2026-12-31 - #3134, the builder: #237 A landed, 230c00ec..53221ca5, by patch id what V602 checked. #3131's NIT comes with their next change to board_server.py. Next from them: the new project
   from the README, its prototype, then the plan to me.
 - **V602.** 2026-12-31 - #3130, the builder: "Not pressed" beside the pointer (#237 A), plan and build at 9b99b98e: READY TO LAND (typed #3131, copy #3132), one NIT (`openFile` leaves the words up), two

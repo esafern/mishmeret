@@ -7,9 +7,9 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: after 1.0
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
-  THE DOUBLE CLICK is on main (0a3b9a47), its escape rows written (V598).
-  #234's P3 is on main (d9a63c7f), 6m-1's escape row written. TO SEE: our first landing outside a fence
-  past the pin move. #237 A is on main (53221ca5); its NIT owed (#3134). Next: the README's plan.
+  On main, escape rows written: THE DOUBLE CLICK (0a3b9a47), #234's P3 (d9a63c7f). TO SEE: our first
+  landing outside a fence past the pin move. #237 A is on main; its NIT owed (#3134).
+  THE README's PLAN: READY ONCE REVISED (V604; keep's rp/). Next: its build, 4b-M4's row.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
