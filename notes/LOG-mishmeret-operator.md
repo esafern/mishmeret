@@ -63,6 +63,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   REPORTED, Q&A #19. All that #232 names is on main. OWED: one small round on setup_project.py (#3139, LOW 1), before any
   project moves its pin. ASKED: #240, when the pins move (A: ours after the round, Girsa's and Norm's once, after the audit's
   list) and #241, a model that follows the README by itself on a toy (A: after January 3, before 1.0).
+- THE ROUND LANDED, b7d19579 and 6be40ad2 (READY TO LAND, #3144; the verifier's whole suite 943 passed), pinned by the hand: #232
+  is done, and 6be40ad2 is the head for the pins. TO SAY at each move: a landing asks git about the whole repository up to three
+  times (32 s for one on Girsa), and may name a stopped landing's folder in ~/Library/Caches/mishmeret-land; no config
+  changes. #112 B's recount, due today, is asked after the week's reset, 01-03 15:00: the meter was at 68%.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")
