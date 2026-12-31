@@ -494,6 +494,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * NOT YET (#3098) on 41ec84e4, one MEDIUM, all taken in the round. MY SLIP: the hand's question to git had no time
       limit, so a git that gives no answer stopped every landing after it, where the old hand refused. A program that
       answers for all asks each other program with a limit, and gives its silence as a refusal. Four rows more, 30.
+    * READY TO LAND (#3101) on 0453d8f9, LANDED 7a578fd6..78d2c084: 934 passed in the branch and again on main, which
+      had 919. Nothing of it runs until the operator moves the pin. Not run: the races, Linux, another git, the live
+      hand with the new code.
+    * OWED, not asked: two questions to the reviewer, when #234's third place is built and what #3101 leaves for them.
+      The operator (#3105) has them asked once I am back inside the fence, since an answer now would start me outside.
+      #3101's B6, on a test, the operator puts to the reviewer before the push.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my

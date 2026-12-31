@@ -14,8 +14,7 @@
   recounts printf/echo two weeks on (#1386).
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: NOTE 1 (y7 GREEN), NIT 1.
 - Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
-- Rule reach 1b (#95 A) ..d4233f7. Open: a12-gaps' a2 GREEN (A12's).
-- Second sessions' request (#1510). Open: NIT 2.
+- Rule reach 1b (#95 A). Open: a12-gaps' a2 GREEN (A12's). Second sessions' request (#1510): NIT 2.
 - P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
   M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
 - The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
@@ -39,10 +38,10 @@
 
 ## Next, in order (#1016, the reviewer)
 
-1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% of the week: THE FENCE,
-   PLAN-FENCE-AUDIT.md, revised (#3090); #234 A: P1's two go in, P3 is its own piece, ask when; built OUTSIDE it
-   (#233 A): if fence.inside(), finish and exit (#3094); landed, ask to go back in. How it was passed is PRIVATE, in
-   the files that #3084, #3086 and #3090 name; first move mine to `.night/builder-keep`.
+1. BOARD #232 A (#3084), all else frozen (#3083), no new start at 70% of the week. The fence's first fix LANDED
+   ..78d2c084 (M138). FIRST, back inside (#3105): fence.inside() is True, else build nothing, exit, tell the operator.
+   Then ask the reviewer the two questions owed, in `.night/builder-keep/fence-audit/`: ask-third.txt (when #234's
+   third place is built), ask-holdup.txt (#3101). How the fence was passed is PRIVATE: in no public file.
    Then the Board's double click; then a new project from the README.
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
@@ -53,7 +52,7 @@
    The shim's next change takes #2963's NITs. No case: #3047's long text, #3052's NOTE, #2963's NOTE (#3062).
 - Before a landing run test_mutation_drill.py: a new mutations file wants its row in the manifest. A test main
   collects keeps its name (#197 A).
-- To-do, turn not set: #107 + #123 starter briefs, a state file's stub alone left. #959 a shipped mishmeret-finish skill.
+- To-do, no turn: #107 + #123 starter briefs, a state's stub alone left. #959 a shipped mishmeret-finish skill.
 ## Waiting on the reviewer's own word
 
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the
