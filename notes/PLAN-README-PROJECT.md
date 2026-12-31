@@ -60,7 +60,8 @@ What the prototype changed in this plan:
    own check says "no fault". So the README's line has both.
 
 And the build's own mutations found one more: at a pin move the operator alone is named, and `--verifier` was then
-refused, since setup judged a new config that it was not going to write. A kept config's own is judged alone.
+refused, since setup judged a new config that it was not going to write. The mend landed with a slip: over a kept
+config no argument was judged (#3139, LOW 1). Each is judged again, 7efac042, with the operator in the verifier's place.
 
 ## Not in it
 

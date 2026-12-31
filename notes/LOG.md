@@ -478,6 +478,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * FOUND BY THE ROWS: `--verifier` with the operator alone named, as at a pin move, was refused, for a config that
       setup was not going to write; the test served the toy's Board on one port for every run, so two runs at once
       failed; and no test read that the Board's folder is outside the main clone.
+    * READY TO LAND (#3139), its whole suite outside a fence 942 passed. LANDED 4b12dfef..298605c2, the gate inside my
+      fence 828 passed, 114 skipped, main 826. The operator asked to hold the projects' pins for the round below.
+    * THE ROUND, `builder-setup-slip`, 7efac042: #3139's LOW 1 (mine: over a kept config no argument was judged) and
+      its NIT 1, four tests. Its check asked. RUN: the whole suite on a clone inside my fence, 829 passed, 114 skipped;
+      26 rows RED.
+    * MY SLIP: I wrote "NITS: taken" to the verifier with two lost spaces still in the test. Each finding is read in the
+      diff before it is called taken.
 - M141 (Board #237 A), 2026-12-31: "Not pressed" beside the pointer, `builder-held-words`, 9b99b98e, PLAN-HELD-WORDS.md.
   The look RIGHT AS IT IS (girsa-ui-steward, asked in Girsa's #15109, answered in #3129). Its check asked (#3130).
     * RUN: the whole suite on a clone inside my fence, 826 passed, 114 skipped; 13 rows and the double click's 24 RED.
