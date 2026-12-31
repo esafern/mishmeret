@@ -1,5 +1,7 @@
 # The Board's double click, plan and build: the check (#3108)
 
+THE ROUND (#3114), at ebf7d881c7b98b8dca587709350e89744eca76a2: **READY TO LAND**, one LOW on a test; its section is the last one here. What follows first is the check of the first build.
+
 mishmeret-verifier, 2026-12-31. builder-double-click at 2819d7fbf0aa506f439e60602c65adde39a2f683, one commit on main 96b1b116: the second fix of Board
 #232 A, with notes/PLAN-DOUBLE-CLICK.md. **NOT YET**: one MEDIUM, two LOW, three NOTES, one NIT. The fix holds for a pointer that has not moved at all; it does not
 yet hold for the hand's shift that its own 12 px are there for.
@@ -125,3 +127,63 @@ Past the finding's words, every button and every redraw: right, and the same lin
 - R5: main's page had no code that follows the pointer (`elementFromPoint`, `mousemove`: none; `clientX` once, for the "Copied" sign). `say` is taken out of `openFile` and used by both.
   Net lines of code: 23 in board_server.py.
 - Main has moved to 5c422b94 since, documents alone.
+
+## The round (#3114): READY TO LAND
+
+builder-double-click at ebf7d881c7b98b8dca587709350e89744eca76a2, one commit on 2819d7fb. MEDIUM 1, LOW 1, LOW 2, NOTE 3 and the NIT are taken, NOTE 1 is named in the plan, NOTE 2 was
+asked of girsa-ui-steward. One LOW is new, on a test; it does not hold the landing.
+
+### The records, pressed for real
+
+Each real page answer given with another question open, the first press on the option chosen; then a second press where a shift up or down meets another question's option:
+
+| the second press | Mishmeret's record | the first project's |
+|---|---|---|
+| still, or 4 px over an edge (the builder's replay.py, run again) | 0 of 42, 41, 31 answered | 0 of 87, 80, 50 |
+| 4 px (my replay) | 0 of 49 | 0 of 95 |
+| 8 px | 0 of 36 on to the button beside, 0 of 50 from a gap | not run |
+| 12 px | not run | 0 of 92 on to the button beside, 0 of 102 from a gap |
+
+In my replay each of the 424 was held off in words, and each was taken after a move of 40 px. The builder's 331 were each taken after a move of 20 px.
+
+### Past my mend: a redraw during a hold keeps it
+
+Right, and needed: my form failed where a shortened list is scrolled back by the browser (row d2, RED here). Its cost was looked for: the place is read again at each redraw, so a pointer that moves
+9 px between each two redraws was still held off after 36 px, in words; the next 14 px at once lifted it. The page asks the Board every 5 s and redraws only on a change, so a hand does not meet
+that. Nothing else in the page scrolls the list, but a link to an item, which comes from another window.
+
+### LOW 1: the hold of a pointer left between two buttons is pinned by no test
+
+Break: `if ((under() !== was && under()) || held)`, a redraw that leaves the pointer on no button sets no hold. All 87 of tests/test_board.py pass with it, and the page then answers the other
+question, unsaid, at 49 of 49 places of Mishmeret's record at 4 px. At that shift every place on both records is of this kind (304 and 538 places; on to the button beside: none, since the
+buttons lie further apart), so it is the most of MEDIUM 1's case.
+If never fixed: a later change can bring that back and the gate stays green.
+The lines, run in test_a_second_click_a_little_beside_the_first_is_held_off_too after `gone(4)`: pass at this head, RED with the break at the last assertion.
+
+    page.add_style_tag(content="#item-6 { position: relative; top: 4px; }")       # its words a little longer
+    x, y = _point(page, '.opt[data-id="5"][data-key="A"]', down=2)
+    _press(page)
+    gone(5)
+    assert page.evaluate(LIES, [x, y]) is None, "the fixture: the redraw left the pointer between two buttons"
+    page.mouse.move(x, y + 4)
+    assert page.evaluate(LIES, [x, y + 4]) == {"id": "6", "key": "A"}, "the fixture: the shift is on an option"
+    assert _press(page) == HELD, "a shift from between two buttons on to one"
+
+and 5: "A" in the answers asserted after it. With a row of the break, in the builder's next code piece.
+
+NIT. README's sentence names the button that came; the rule now holds off the whole list. True as far as it goes; at the next touch.
+
+### The forms again (R65)
+
+The two rows let through above are now held off, said: 8 and 11 px on to the button beside, 3 and 5 px from no button, a scroll of 8 px. New rows: a list grown shorter, during a hold and with none (held off, said);
+a scroll away and back (held off, said); a note typed, B held off, another role's line, B again (recorded with its note); Send held off beside a draft (the draft stays, and goes at the next press); seven
+questions each pointed at and pressed (seven answers, no words). Every other row came out as before. Still let through: NOTE 1's, as on main.
+
+### Run
+
+- The whole suite at the head, on a copy, outside a fence, in three parts: 938 collected, 938 passed, none skipped.
+- notes/double-click/mutations.json: 23 of 23 RED. Seven rows of my own on the round's lines: three RED; one is LOW 1; three more GREEN on the piece's four tests, not run
+  on the whole file or the page, so no finding: the press not heard as a place; every press in the list keeping the focus where it was (by reading, Later beside a draft would then leave its card on the
+  list); the whole page held off and not the list.
+- The plan's parts (R64): the page's script, the four tests, replay.py, the rows and the manifest's selection, README's sentence: each in the build. Net lines of code in board_server.py: 23, as before.
+- Not run: Firefox, WebKit, Linux, a hand on a real mouse, a zoom.

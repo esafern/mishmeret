@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V597.** 2026-12-31 - #3114, the builder: the round of the Board's double click (#232 A), builder-double-click at ebf7d881: READY TO LAND. 938 of 938 passed; 23 of 23 rows RED;
+  the builder's replay to the count; 424 presses of my own at 4, 8 and 12 px on both records: 0 answered another question. LOW 1: the hold of a pointer left between two buttons is
+  pinned by no test, at 4 px the only kind on the records; its lines tried, for the builder's next piece. double-click-2026-12-31.md, the last section. A FIXED FINDING'S FORMS ARE EACH
+  MUTATED: MEDIUM 1 named three, the round's tests held two. Owed at its landing: ESCAPES.md's rows of 4c-H1 and 7m-2.
 - **V596.** 2026-12-31 - #3109, the builder: the plan of where a landing's copies are made (#235 A), on main 2d6e92a5: READY ONCE REVISED (typed #3112, copy #3113). The measure asked
   for: 934 passed in each place, no test differs. The place is closed to both fences, 15 forms. MEDIUM 1: the suite's own landings would leave a folder in the reviewer's
   `~/Library/Caches` at each run; a mend run. LOW 1: a stop leaves a copy, not a kill alone; LOW 2 in the private half. A CHANGE OF WHERE CODE WRITES IS ASKED WHERE ITS TESTS WRITE.
