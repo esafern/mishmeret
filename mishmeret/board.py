@@ -1660,9 +1660,9 @@ WINDOWS = (("five_hour", "5-hour"), ("seven_day", "7-day"))
 
 
 # THE TWO WAYS TO WRITE WHERE A ROLE IN A FENCE WRITES TOO (notes/PLAN-FENCE-AUDIT.md, 1): what stands at a name there
-# may be the role's, so a program outside follows no link, waits for nothing and writes through nothing
+# may be the role's, so a program outside follows no link and writes through nothing
 def _lock_file(path):
-    """`path`, a lock, open for flock: its bytes stay as they are."""
+    """`path`, a lock, open for flock: its bytes stay as they are, and the opening, not the lock, waits for nothing."""
     return open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600), "w")
 
 

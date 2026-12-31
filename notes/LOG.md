@@ -491,6 +491,9 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       test's question. A test that asks one thing leaves each row its own place.
     * A LIST CUT SHORT BY pytest'S PRINT is not the list: the stale rows showed two of four until the first two were
       mended. The end of such a repair is the test run again, not the list worked through.
+    * NOT YET (#3098) on 41ec84e4, one MEDIUM, all taken in the round. MY SLIP: the hand's question to git had no time
+      limit, so a git that gives no answer stopped every landing after it, where the old hand refused. A program that
+      answers for all asks each other program with a limit, and gives its silence as a refusal. Four rows more, 30.
     * FOUND, in the plan's measure: `git fsck` exits 8 on the main clone, for a `.DS_Store` in `refs/`; read plainly it
       would refuse every landing. The plan leaves that bit out.
     * SEEN: git's own housekeeping, begun by a merge in my worktree, is refused at the other worktrees' records by my

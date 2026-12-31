@@ -36,6 +36,7 @@ EVERY = 20              # seconds between two looks at the pin that the config n
 PRUNE_AFTER = 14        # days that a pin no config names is kept
 LIMIT = 1 << 20        # bytes in a request
 WAIT = 5                # seconds a silent caller is waited for
+FSCK = 80               # seconds for git's answer on the objects: three fit in land.HAND_REPLY; one took 32 (#3090)
 PATH_LIMIT = 103        # bytes of a socket's path: macOS holds 104, its end mark among them (Linux 108)
 DOING = threading.Lock()        # one landing, or one of the small ones, at a time
 WRITING = threading.Lock()      # one request at a time: the functions read the record's kept parse before its lock
@@ -108,11 +109,17 @@ def _sound(top, sha):
     """ValueError unless git finds each object of its store to be what its name says: a merge and a checkout do not ask
     (notes/PLAN-FENCE-AUDIT.md, 4). `sha` is named, since with no commit named git reads every worktree's branches and
     index too, and calls the store unsound while another role commits."""
-    did = subprocess.run(["git", "-C", top, "fsck", "--no-dangling", "--no-progress", sha], capture_output=True,
-                         text=True)
-    if did.returncode & ~8:                 # 8 is the refs' alone: a `.DS_Store` there, which the Finder leaves
-        raise ValueError(f"git fsck finds the repository's objects unsound (exit {did.returncode}), so {sha[:8]} is "
-                         f"neither merged nor pinned: {(did.stderr + did.stdout).strip()[-300:]}")
+    for _ in range(2):          # once more: git's own tidying may take a pack away while it is read (#3098)
+        try:
+            did = subprocess.run(["git", "-C", top, "fsck", "--no-dangling", "--no-progress", sha],
+                                 capture_output=True, text=True, timeout=FSCK)
+        except subprocess.TimeoutExpired:       # a ValueError, as each refusal: a landing made says "not pinned" by it
+            raise ValueError(f"git fsck gave no answer in {FSCK} s, so {sha[:8]} is neither merged nor "
+                             "pinned") from None
+        if not did.returncode & ~8:             # 8 is the refs' alone: a `.DS_Store` there, which the Finder leaves
+            return
+    raise ValueError(f"git fsck finds the repository's objects unsound (exit {did.returncode}), so {sha[:8]} is "
+                     f"neither merged nor pinned: {(did.stderr + did.stdout).strip()[-300:]}")
 
 
 def land(role, branch, sha, kind, plan=None, because=None, session=None, because_tests=None):

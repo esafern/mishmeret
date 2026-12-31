@@ -10,6 +10,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 import pytest
@@ -411,6 +412,53 @@ def test_an_object_that_git_does_not_find_sound_is_neither_landed_nor_pinned(rep
     assert "git fsck" in repo.ask(B, "pin", sha=head).get("no", "") and os.listdir(pins) == []
     put(good)
     assert repo.ask(B, "pin", sha=head)["row"] == {"pinned": head}
+
+
+def test_git_is_asked_of_the_objects_once_more_and_waited_for_so_long_and_no_longer(repo, monkeypatch, tmp_path):
+    """#3098: a git that gives no answer is a refusal, and the next request is served; one that finds a fault while a
+    pack is put in another's place is asked again; an object that is not there is a fault as one with other bytes is."""
+    import hand as hand_py
+    repo.stop()
+    monkeypatch.setenv("MISHMERET_CONFIG", repo.path)
+    head, real, once = repo.commit("notes/LOG.md", "a note\n"), shutil.which("git"), tmp_path / "once"
+    repo.git("branch", "done", "main", at=repo.root)
+    stand_in = tmp_path / "bin" / "git"
+    stand_in.parent.mkdir()
+    stand_in.write_text(f"#!/bin/sh\ncase \" $* \" in *' fsck '*) rm '{once}' 2>/dev/null && exit 2 ;; esac\n"
+                        f"exec '{real}' \"$@\"\n")
+    stand_in.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{stand_in.parent}:{os.environ['PATH']}")
+    once.touch()
+    hand_py._sound(repo.root, head)
+    assert not once.exists(), "it was asked twice"
+    silent = os.path.join(repo.root, ".git", "objects", "00", "0" * 38)
+    os.makedirs(os.path.dirname(silent), exist_ok=True)
+    os.mkfifo(silent)
+
+    def let_go():               # a hand that waits for ever ends here, with other words
+        fd = os.open(silent, os.O_RDWR)
+        os.unlink(silent)
+        time.sleep(1)
+        os.close(fd)
+    late = threading.Timer(20, let_go)
+    late.start()
+    monkeypatch.setattr(hand_py, "FSCK", 1)
+    ends = socket.socketpair()              # a caller who waits for the landing
+    monkeypatch.setattr(hand_py.CALLER, "end", ends[0], raising=False)
+    try:
+        with pytest.raises(ValueError, match="gave no answer in 1 s"):
+            hand_py.run(B, {"do": "land", "with": {"branch": "work", "sha": head, "kind": "notes"}})
+        assert hand_py.run(B, {"do": "drop", "with": {"branch": "done"}})["dropped"] == "done"
+    finally:
+        late.cancel()
+        for end in ends:
+            end.close()
+    os.unlink(silent)
+    monkeypatch.setattr(hand_py, "FSCK", 80)
+    blob = repo.git("rev-parse", f"{head}:notes/LOG.md")
+    os.unlink(os.path.join(repo.root, ".git", "objects", blob[:2], blob[2:]))
+    with pytest.raises(ValueError, match=r"unsound \(exit 2\)"):
+        hand_py._sound(repo.root, head)
 
 
 def test_a_door_that_is_no_roles_is_given_nothing(tmp_path, monkeypatch):

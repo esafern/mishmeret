@@ -33,7 +33,8 @@ decided that it blocks 1.0, whose scope promises that the fence works for every 
 4. THE HAND ASKS GIT WHETHER ITS OBJECTS ARE SOUND: `git fsck --no-dangling --no-progress <sha>`, in `land` before the
    verdict and the lane check are read and again before the merge, and in `pin`. An unsound one refuses, with git's
    words. The commit is named: with none, git also reads every worktree's branches, logs and index, and calls the
-   repository unsound while another role commits (the review's MEDIUM 1, run).
+   repository unsound while another role commits (the review's MEDIUM 1, run). A fault is asked about once more, since
+   git's own tidying can look like one, and no answer in 80 s is a refusal like any other (the build's check, #3098).
 5. THE HAND REFUSES A DOOR WITH NO ROLE anything that it would do. `--check`, which opens such a door, asks for what
    the hand never does, and gets its answer as now.
 
