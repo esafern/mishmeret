@@ -394,7 +394,12 @@ for one. Before the hold, it collects the landing set without
 running it (`--collect-only`) at the branch's head, at its merge base with main, and - when the base collects a test
 the head does not - at main's tip, and refuses a test collected at both the base and the tip that the head no longer
 collects or deselects, on the same words; a collection that fails decides nothing, the gates do
-(notes/PLAN-NAMES-CHECK.md). A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py
+(notes/PLAN-NAMES-CHECK.md). On a Mac, a code landing outside a fence makes its copies in
+`~/Library/Caches/mishmeret-land/`, one folder for each landing, taken away at its end; inside a fence, and on another
+system, in the temp folder. A landing that is stopped in its last gate has no time to take a big clone's copy away, and
+macOS does not clear that place by age: the next landing of any project names what lies there ("also in ...: <folder>,
+of <date>: a landing that was stopped, unless one is running") and leaves it, for you to delete once no landing runs
+(notes/PLAN-GATE-PLACE.md). A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py
 ... -- <check>` as that check; every other rule reads the command after check.py's `--` as it reads one after `nohup` (`role_guard.RUNNERS`, the one
 list of Mishmeret's scripts that run `-- COMMAND`: `check.py -- git push origin main` is refused as the push is), and
 its LOG as a file the command writes (notes/PLAN-CHECK-WRAPPER-HOLE.md). Its piped-check and check-status

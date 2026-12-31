@@ -14,6 +14,7 @@
   ["d4 the reviewer's own scroll is no move", "at[1] + document.getElementById(\"qlist\").scrollTop]", "at[1]]", null, "a_little_beside"],
   ["d5 a pointer outside the window stops the redraw", "(document.elementFromPoint(...at) || document.body)", "document.elementFromPoint(...at)", null, "a_little_beside"],
   ["d6 the one button under the exact point held off, not the list", "  if (early(e)) return say(", "  if (early(e) && nameOf(e.target.closest(\"#qlist button\")) === nameOf(document.elementFromPoint(came[0], came[1] - document.getElementById(\"qlist\").scrollTop).closest(\"#qlist button\"))) return say(", null, "a_little_beside"],
+  ["d7 a redraw that leaves the pointer between two buttons sets no hold", "  if (under() !== was || held) came", "  if ((under() !== was && under()) || held) came", null, "a_little_beside"],
   ["s7 the server drops the note", "data.get(\"answer\", \"\"), data.get(\"note\", \"\"),", "data.get(\"answer\", \"\"), \"\","],
   ["s11 a click sends no letter", "return send(+opt.dataset.id, opt.dataset.key);", "return send(+opt.dataset.id, null);"],
   ["s12 a click answers the first question", "return send(+opt.dataset.id, opt.dataset.key);", "return send(data.items[0].id, opt.dataset.key);"],

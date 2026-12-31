@@ -1,0 +1,14 @@
+[
+  ["g1 the copies stay in scratch", "dir=place)", "dir=None)", null, "place_of_their_own"],
+  ["g2 a landing inside a fence uses the place", "    if sys.platform != \"darwin\" or fence.inside():\n        return None\n    return os.environ.get(\"MISHMERET_TEST_COPIES\")", "    if sys.platform != \"darwin\":\n        return None\n    return os.environ.get(\"MISHMERET_TEST_COPIES\")", null, "place_of_their_own"],
+  ["g3 another system uses the place", "    if sys.platform != \"darwin\" or fence.inside():", "    if fence.inside():", null, "place_of_their_own"],
+  ["g4 the place by $HOME", "pwd.getpwuid(os.getuid()).pw_dir, \"Library\"", "os.path.expanduser(\"~\"), \"Library\"", null, "place_of_their_own"],
+  ["g5 the tests' own place not read", "    return os.environ.get(\"MISHMERET_TEST_COPIES\") or os.path.join(\n        pwd.getpwuid(os.getuid()).pw_dir, \"Library\", \"Caches\", \"mishmeret-land\")", "    return os.path.join(\n        os.path.dirname(os.environ.get(\"MISHMERET_TEST_COPIES\", \"\")) or pwd.getpwuid(os.getuid()).pw_dir, \"Library\", \"Caches\", \"mishmeret-land\")", null, "place_of_their_own"],
+  ["g6 a link in the place followed", "            fence.made(place, mode=0o700)", "            os.makedirs(place, mode=0o700, exist_ok=True)", null, "place_of_their_own"],
+  ["g7 the place open to others", "fence.made(place, mode=0o700)", "fence.made(place)", null, "place_of_their_own"],
+  ["g8 a leftover not said", "                if left.is_dir(follow_symlinks=False):", "                if False:", null, "place_of_their_own"],
+  ["g9 a file of the Finder's said to be a landing", "                if left.is_dir(follow_symlinks=False):", "                if True:", null, "place_of_their_own"],
+  ["g10 a leftover's date not its own", "time.localtime(left.stat(follow_symlinks=False).st_mtime)", "time.localtime()", null, "place_of_their_own"],
+  ["g11 a leftover taken away", "                          \"running\")", "                          \"running\")\n                    shutil.rmtree(left.path)", null, "place_of_their_own"],
+  ["g12 the copies left at the end", "            shutil.rmtree(copy, ignore_errors=True)\n    return _landing(", "            pass\n    return _landing("]
+]

@@ -4224,7 +4224,15 @@ def test_a_second_click_a_little_beside_the_first_is_held_off_too(tmp_path, monk
         assert page.evaluate(LIES, [x, y]) == {"id": "4", "key": "B"}, "the fixture: an option after the scroll"
         assert _press(page) == "", "the reviewer's own scroll is a move"
         gone(4)
-        assert answers() == {1: "A", 2: "B", 3: "A", 4: "B"}
+        page.add_style_tag(content="#item-6 { position: relative; top: 4px; }")       # its words a little longer
+        x, y = _point(page, '.opt[data-id="5"][data-key="A"]', down=2)
+        _press(page)
+        gone(5)
+        assert page.evaluate(LIES, [x, y]) is None, "the fixture: the redraw left the pointer between two buttons"
+        page.mouse.move(x, y + 4)
+        assert page.evaluate(LIES, [x, y + 4]) == {"id": "6", "key": "A"}, "the fixture: the shift is on an option"
+        assert _press(page) == HELD, "a shift from between two buttons on to one"
+        assert answers() == {1: "A", 2: "B", 3: "A", 4: "B", 5: "A"}
         page.mouse.move(600, 880)
         page.set_viewport_size({"width": 1229, "height": 700})
         ask(bd, "Question 9")

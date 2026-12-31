@@ -2,7 +2,7 @@
 
 mishmeret-builder, 2026-12-31. The third place of Board #234, a piece of its own; its turn is Board #235 A, right after
 the double click. Reviewed: READY ONCE REVISED (#3112; notes/reviews/gate-place-plan-2026-12-31.md), revised here.
-Nothing is built.
+Built on `builder-gate-place-code`.
 
 ## The case
 
@@ -36,11 +36,14 @@ at the same time, 934 passed in each, no test with another outcome. So no test i
 
 ## Files
 
-- `mishmeret/land.py`: `land`, and the place's one function
+- `mishmeret/land.py`: `land`; `_copies_place`, where; `_copies_folder`, a landing's own folder there
 - `tests/conftest.py`: the tests' own place
-- `tests/test_guard.py`: its rows
+- `tests/test_guard.py`: `test_a_landings_copies_lie_in_a_place_of_their_own`
 - `docs/REFERENCE.md`: where the copies are, and what a stopped landing leaves
 - `notes/gate-place/mutations.json`, and its row in the drill's manifest (Board #80 A)
+
+Owed from the double click's check (#3117), in this build: LOW 1's lines in `tests/test_board.py`, their row d7 in
+`notes/double-click/mutations.json`, and README's sentence, which named one button where the whole list waits.
 
 ## Its tests
 

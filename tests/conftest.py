@@ -102,6 +102,7 @@ with open(os.path.join(REPO, "tools", "check.py"), "w", encoding="utf-8") as fh:
 for k in [k for k in os.environ if k.startswith("MISHMERET_") and k != "MISHMERET_CONFIG"]:
     del os.environ[k]
 os.environ["MISHMERET_TEST_SLOTS"] = os.path.join(REPO, "slots")      # or a test would take, or make, the machine's own
+os.environ["MISHMERET_TEST_COPIES"] = os.path.join(REPO, "copies")    # or a landing cut short would leave its there
 # the role of the session running the suite: the Board refuses another role's writes under it (notes/PLAN-AUDIT-FIXES.md,
 # item 3), and a test that needs one sets its own
 os.environ.pop("CLAUDE_CODE_AGENT", None)

@@ -1593,5 +1593,13 @@
    "mishmeret/board_server.py": ["tests/test_board.py", "-k", "still_pointer or own_question_with or a_little_beside or scrolls_back"]
   },
   "how": "recorded: notes/PLAN-DOUBLE-CLICK.md, the build (-- its selection -q)"
+ },
+ {
+  "file": "notes/gate-place/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "place_of_their_own"]
+  },
+  "how": "recorded: notes/PLAN-GATE-PLACE.md, the build (-- its selection -q)"
  }
 ]

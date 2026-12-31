@@ -2707,6 +2707,80 @@ def test_land_py_stopped_releases_the_hold_and_leaves_nothing_staged(tmp_path):
     assert rc == 128 + signal.SIGTERM and staged == "", (rc, staged)
 
 
+def test_a_landings_copies_lie_in_a_place_of_their_own(tmp_path, monkeypatch, capsys):
+    """Board #235 A (notes/PLAN-GATE-PLACE.md): on a Mac, a landing outside a fence makes its copies in one place of
+    their own, empty again after a landing that passed, one that went red and one stopped with time to remove them.
+    What a stopped one left is named with its date by the next, and not taken away; a link in the place is refused.
+    Inside a fence, and on another system, the copies lie in scratch as before. A placeholder repository."""
+    import shutil
+    import time
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    place, scratch = tmp_path / "copies", tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setattr(land.tempfile, "tempdir", str(scratch))
+    monkeypatch.setattr(land.sys, "platform", "darwin")
+    monkeypatch.setattr(land, "_whole", lambda src, dst, name: shutil.copytree(src, dst, symlinks=True))
+    monkeypatch.setattr(land.fence, "inside", lambda: False)
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("MISHMERET_TEST_COPIES")
+    home = land.pwd.getpwuid(os.getuid()).pw_dir
+    assert land._copies_place() == os.path.join(home, "Library", "Caches", "mishmeret-land")       # asked, not made
+    monkeypatch.setenv("MISHMERET_TEST_COPIES", str(place))
+    with monkeypatch.context() as other:
+        other.setattr(land.sys, "platform", "linux")
+        assert land._copies_place() is None
+
+    def landed(gate=lambda tree: 0):
+        """One more commit landed: the folders its gates ran in, under `place` or `scratch`."""
+        ran = []
+        monkeypatch.setattr(land, "run_gate", lambda tree, name, *_: ran.append(str(tree)) or gate(str(tree)))
+        with open(tree / "placeholder.py", "a", encoding="utf-8") as fh:
+            fh.write("# one more line\n")
+        git(tree, "commit", "-q", "-am", "placeholder: one more line")
+        try:
+            land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+        finally:
+            landed.ran = ran
+        return ran
+
+    def stop(tree):
+        if tree.endswith(os.sep + "main"):
+            raise SystemExit(143)                       # what land.py's own handler makes of a SIGTERM
+        return 0
+    under = lambda folder: len(landed.ran) >= 1 and all(t.startswith(str(folder) + os.sep) for t in landed.ran)
+    assert len(landed()) == 3 and under(place) and os.listdir(place) == [], landed.ran
+    assert place.stat().st_mode & 0o777 == 0o700
+    with pytest.raises(land.Red):
+        landed(lambda tree: 1)
+    assert under(place) and os.listdir(place) == [], landed.ran
+    with pytest.raises(SystemExit):
+        landed(stop)
+    assert under(place) and os.listdir(place) == [], landed.ran
+    assert "also in" not in capsys.readouterr().out
+
+    left = place / "placeholder-land-left"
+    left.mkdir()
+    (place / ".DS_Store").write_text("", encoding="utf-8")
+    noon = time.mktime((2030, 1, 2, 12, 0, 0, 0, 0, -1))
+    os.utime(left, (noon, noon))
+    landed()
+    said = [line for line in capsys.readouterr().out.splitlines() if "also in" in line]
+    assert said == [f"  also in {place}: placeholder-land-left, of 2030-01-02: a landing that was stopped, unless one "
+                    "is running"]
+    assert sorted(os.listdir(place)) == [".DS_Store", "placeholder-land-left"]
+
+    shutil.rmtree(place)
+    place.symlink_to(scratch)
+    with pytest.raises(land.Refused, match="is a link"):
+        landed()
+    assert landed.ran == [] and os.listdir(scratch) == []
+    place.unlink()
+    monkeypatch.setattr(land.fence, "inside", lambda: True)
+    landed()
+    assert under(scratch) and os.listdir(scratch) == [] and not place.exists(), landed.ran
+
+
 def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, capsys):
     """notes/PLAN-TEST-AUDIT-CODE.md item 3 (the test audit's finding 3; V162 MEDIUM 1): main's gate runs beside the
     branch's at a code landing, and the two records are compared by id. A swap - one test skipped, another added, the

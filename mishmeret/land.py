@@ -50,6 +50,7 @@ import fcntl
 import io
 import json
 import os
+import pwd
 import re
 import shlex
 import shutil
@@ -227,6 +228,34 @@ def _record_folder():
     folder = config.expand(cfg["state_dir"], config.main_clone(config.root()))
     os.makedirs(folder, exist_ok=True)
     return folder
+
+
+def _copies_place():
+    """Where a landing's copies are made (notes/PLAN-GATE-PLACE.md): on a Mac a folder of their own among the account's
+    caches, by the account's home and never $HOME. In scratch (None) for a landing that runs in a fence itself, and on
+    another system. The tests alone name another (tests/conftest.py)."""
+    if sys.platform != "darwin" or fence.inside():
+        return None
+    return os.environ.get("MISHMERET_TEST_COPIES") or os.path.join(
+        pwd.getpwuid(os.getuid()).pw_dir, "Library", "Caches", "mishmeret-land")
+
+
+def _copies_folder():
+    """A new folder for one landing's copies. What lies in the place already is named and left: a landing stopped in its
+    gate has no time to remove a big clone's copy."""
+    place = _copies_place()
+    if place:
+        try:
+            fence.made(place, mode=0o700)
+        except (ValueError, OSError) as e:
+            raise Refused(f"no place for the landing's copies: {e}")
+        for left in sorted(os.scandir(place), key=lambda entry: entry.name):
+            with contextlib.suppress(FileNotFoundError):        # another landing's, which ended meanwhile
+                if left.is_dir(follow_symlinks=False):
+                    day = time.strftime("%Y-%m-%d", time.localtime(left.stat(follow_symlinks=False).st_mtime))
+                    print(f"  also in {place}: {left.name}, of {day}: a landing that was stopped, unless one is "
+                          "running")
+    return tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-", dir=place)
 
 
 def run_pytest(label, tree, args, env=None, record=None):
@@ -765,7 +794,7 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None, because_tests=
             raise Refused(refusal)
         subject = said(where.top, "log", "-1", "--format=%s")[:120]
         named = f" (plan {plan})" if plan else ""            # the plan where every role reads it (girsa-verifier's LOW 1)
-        copy = tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-")      # for the frozen gate
+        copy = _copies_folder()
         try:
             _names_before_hold(where, because_tests, copy)  # inside the try: its clone goes with the folder (#1048)
             return _held(where.main_tree, role, f"{branch}{named}: {subject}",

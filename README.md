@@ -148,7 +148,7 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 - **Questions and decisions** (`board.py`, `board_server.py`): a role asks, with options, a recommendation and links;
   the reviewer answers with one click; the role waits on its item and is handed the answer. A double click
-  answers one question: a button that a redraw brings under the pointer waits until the pointer has moved. The
+  answers one question: when a redraw changes what lies under the pointer, the list's buttons wait until it moves. The
   record is append-only and lives outside every repository. On a Mac, a click on a file's path in a role's words opens
   it in the text editor.
 - **Each role's corner**: its state, what it works on, what just finished, how its last session ended - its age beside
