@@ -499,7 +499,12 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * THE LOOK ANSWERED by girsa-ui-steward (#3116, kept in `.night/builder-keep/look-3116.txt`): the foot of the window
       is not enough; the words by the pointer, in the ink color, gone at the move that lifts the hold or after 4 s,
       `role="status"` kept. A growth of the second fix under the freeze, so WHEN is asked (#237, A recommended: after
-      the third place, before the new project). The double click does not wait for it.
+      the third place, before the new project). The double click does not wait for it. ANSWERED A.
+    * READY TO LAND (#3117) at ebf7d881; the verifier's whole suite outside a fence, 938 passed. LANDED
+      85408662..0a3b9a47, the gate inside my fence: 824 passed, 114 skipped, main 820. OWED in the third place's build:
+      a test and a row for a pointer that a redraw leaves between two buttons (its lines are in the review), and
+      README's sentence, which names one button where the whole list waits. The live Board runs the pin and has the fix
+      at the next pin move.
 - M138 (Board #232 A; the operator's #3084), 2026-12-31: the freeze lifts for three fixes, the fence's first.
     * ASKED, Board #233: whether the fence's fix is built outside the fence, as #199 has it; #232 does not say. The
       operator told what an A needs of it (#3085). ANSWERED A: outside, for this fix only. The config's change asked of
