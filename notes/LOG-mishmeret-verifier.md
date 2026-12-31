@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V587.** 2026-12-31 - #3086, the builder: the plan of the fence's five small changes (Board #232 A), notes/PLAN-FENCE-AUDIT.md at 838a84a9: READY ONCE
+  REVISED. MEDIUM 1: `git fsck` with no commit named is answered "unsound" beside a role that commits (18 of 294, sound each time after); with the commit named,
+  0 of 592, and the same unsound objects found. MEDIUM 2 and what concerns the fence's forms: in a private file, its path in the verdict's message. A QUESTION
+  PUT TO A LIVE REPOSITORY IS ASKED BESIDE THE ROLES THAT WRITE IN IT, not of a still one alone. My old scratch folder 100664297812 is deleted (Board #223 B).
+  fence-audit-plan-2026-12-31.md.
 - **V586.** 2026-12-29 - the session's finish. V585's piece seen on main by patch-id: 2963f7ef, cd1167a2, 305f673a; its LOW and three NITs taken as offered in aa0a83ed and b5c40dfe, documents
   alone, read against my words, no suite run again on them. By `board.py facts` our architect's tree is on d3b1cb42 still, the operator's to see before the next push (#3077). Deleted, my role's
   old scratch folders (Board #223 B): 216583586208, 299115958161, 146481333458, about 2.8 GB; first, the 44 scripts with no kept copy went to verifier-keep/old216/ and old146/, each compared.
