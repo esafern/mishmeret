@@ -472,6 +472,10 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       gives it already. Taken out, and the steward told: right.
     * MY SLIP, caught by the first run: the new element had the name of the header's (`#held`, who holds main). A name
       on the page is searched for before it is given.
+    * READY TO LAND (#3131), its whole suite outside a fence 940 passed. LANDED 230c00ec..53221ca5, the gate inside my
+      fence 826 passed, 114 skipped, main 825. OWED at the next touch of board_server.py: `openFile` clears the words
+      at the pointer too (`say("", 0, unpressed());` beside its own), or they stand up to 4 s after a path is opened.
+    * PLAN-README-PROJECT.md drafted meanwhile (#232 A's third fix), nothing built.
 - M140 (Board #235 A), 2026-12-31: the fence's third place built, `builder-gate-place-code`, e4cf3a57, PLAN-GATE-PLACE.md,
   with #3117's LOW 1 and NIT. Its check asked (#3121).
     * RUN inside my fence: the whole suite on a clone, 825 passed, 114 skipped; 12 rows of its own and the double click's
