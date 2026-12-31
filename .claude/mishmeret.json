@@ -21,7 +21,7 @@
                "sefaria-citation-normalizer": {"config": "~/work/sefaria-citation-normalizer/.mishmeret/config.json",
                                                "accept": ["norm-operator"]}},
   "cpu_watch": {"also": ["Girsa/girsa-operator"]},
-  "fence": {"hand": ["mishmeret-architect", "mishmeret-builder"], "roles": ["mishmeret-architect", "mishmeret-builder"]},
+  "fence": {"hand": ["mishmeret-architect", "mishmeret-builder"], "roles": ["mishmeret-architect"]},
   "board_dir": "~/work/mishmeret-board",
   "board_port": 8451,
   "tmux_session": "mishmeret", "tmux_socket": "mishmeret",
