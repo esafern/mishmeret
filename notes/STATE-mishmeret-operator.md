@@ -6,16 +6,16 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
 #232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board; after the third, our pin, then Girsa and Norm told, one move each.
-Its first fix LANDED 78d2c084 (Q&A #15), the builder in fence.roles again (79a4b1b4); the second, the double click, begun. A role moved out of the fence or in: O41's order. The next push asks about the first fix's plan, reviews and one test (#3102, O41).
+Its first fix LANDED 78d2c084 (Q&A #15), the builder in fence.roles again (79a4b1b4); then the double click, #234's third place (#235 A), the README. A role moved out of the fence or in: O41's order. The next push asks about the first fix's plan, reviews and one test (#3102, O41).
 
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
 PUSHED through bdcd73b5 (O37, the reviewer's word in my pane). ALL THREE RUN 3a127965.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
-NORM'S MESSAGES go by the Board both ways, tried 12-29: `board.py send --to sefaria-citation-normalizer/norm-operator`.
+NORM'S MESSAGES go by the Board both ways: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
-After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230, done 12-30).
+After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230).
 #947 is built before a second session of a role is started again (#3062).
 #216 A, #3073 in it: NOT begun; waits for the list (#231 A). Girsa's key moved, about 10 January: a line to the builder, #231 A in it (#3082).
 Our sessions' server: `tmux -L mishmeret` (O32).

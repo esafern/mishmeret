@@ -32,6 +32,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - THE FIRST FIX LANDED, 78d2c084 (#3106), 934 passed, pinned by the hand; REPORTED on the Board, Q&A #15.
 - THE WAY BACK LANDED, 79a4b1b4 (0e728eb1; #3104, no finding), 934 passed, pinned: mishmeret-builder in `fence.roles` again. It
   was out from 1b1b7b6d to there. Its two questions wait till it is inside, so that no answer starts it outside in the gap.
+- #235 ANSWERED A, 19:28, the page: #234's third place is built right after the double click, before the README setup. #236
+  ANSWERED A, 19:28: what #3102 names goes to maintenance, after 1.0, so the first fix's one test is still asked about before a push.
+- THE SECOND FIX: NOT YET at 2819d7fb (V595, #3111), one MEDIUM. For its report: whoever means to answer the next question in
+  the same place moves the pointer first, and the page says so.
 - THE METER: the Board's usage.json was 50 minutes old at 18:28; the audit's own log had 61% at 18:17. Read "seen_at" with it.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
