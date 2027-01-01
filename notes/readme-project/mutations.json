@@ -11,7 +11,7 @@
   ["r10 a shim that the project keeps elsewhere not counted", "if not theirs and has(", "if has(", null, "gains_the_landing"],
   ["r11 the printed part a new project's", "want = json.loads(json.dumps(cfg))", "want = json.loads(made[\".mishmeret/config.json\"])", null, "gains_the_landing"],
   ["r12 a config with a Board given another", "    if \"board_dir\" not in cfg:\n        for i, r", "    if True:\n        for i, r", null, "gains_the_landing"],
-  ["r13 the changed config left out of the printed files", "    if mine not in written and git(", "    if False and git(", null, "gains_the_landing"],
+  ["r13 the changed config left out of the printed files", "\"ls-files\", \"-m\", \"-o\"", "\"ls-files\", \"-o\"", null, "gains_the_landing"],
   ["r14 the gate's Python not named", "        cfg.setdefault(\"python\", \".venv/bin/python\")", "        cfg.get(\"python\", \".venv/bin/python\")"],
   ["r15 the first other role the builder, whatever its name", "sorted(others, key=lambda r: \"builder\" not in r[\"name\"])[:1]", "others[:1]", null, "gains_the_landing"],
   ["r16 the verifier not the one named", "add_landing(want, root, a.verifier or cfg[\"operator\"])", "add_landing(want, root, cfg[\"operator\"])", null, "gains_the_landing"],

@@ -293,8 +293,10 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
         ran = subprocess.run([shell, "-c", lines[7]], capture_output=True, text=True,
                              env=dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}"))
         assert ran.returncode != 0 and not (tmp_path / "started").exists(), (shell, ran.stderr)
-    # the pin there, its step gone; nothing written, no add and no commit; a role's branch there before its worktree is
-    # checked out, not made again (girsa-verifier's NOTE 4 on 26589c0: `-b` fails, a branch of that name exists)
+    # the pin there, its step gone; all of it committed, no add and no commit; a role's branch there before its worktree
+    # is checked out, not made again (girsa-verifier's NOTE 4 on 26589c0: `-b` fails, a branch of that name exists)
+    subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(root), *ID, "commit", "-q", "-m", "setup"], check=True)
     subprocess.run(["git", "-C", str(root), "branch", "ex-pi"], check=True)
     out = setup(tmp_path, *args, "--write", pins={head: tree})
     steps = out.stdout.split("Then,", 1)[1]
@@ -765,8 +767,13 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     toy = Toy(tmp_path)
     toy.venv()
     run, book, work, env = toy.run, toy.book, toy.work / "book-builder", toy.env
+    own = tmp_path / "home" / ".config" / "git" / "ignore"      # the user's own, which another machine has not
+    own.parent.mkdir(parents=True)
+    own.write_text("__pycache__/\n")
 
     out = run(setup_line, book)
+    assert "__pycache__/" in (book / ".gitignore").read_text().splitlines()
+    own.unlink()
     steps = toy.steps(out)
     served = [s for s in steps if "board_server.py --detach" in s]
     assert len(served) == 1 and sum("claude --agent" in s for s in steps) == 2, steps
@@ -824,6 +831,12 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     assert "land as code: new.py" in run(f"{notes_line} NOTES.md new.py", work, "builder", rc=2)
     run(f"{notes_line} NOTES.md && rm new.py", work, "builder")
     assert "LANDED" in run(as_notes, work, "builder") and main() != head
+    # the starter alone: git failing is no pass, and a submodule is no document, whatever git's settings say (#3171)
+    starter = "python3 .claude/lane_check.py builder --doc-only"
+    run(f"{starter} --range no-such..HEAD", work, "builder", rc=1)
+    run("git config diff.ignoreSubmodules all && git update-index --add --cacheinfo 160000,$(git rev-parse HEAD),sub", work)
+    assert "land as code: sub" in run(starter, work, "builder", rc=1)
+    run("git config --unset diff.ignoreSubmodules && git reset -q", work)
     assert run("git status --porcelain", book) == ""        # the Board's record, written by now, is in no repository
     # the hooks' bytecode, which each tree has by now, is in no commit (the full audit's 4d-M3)
     assert (work / ".claude" / "__pycache__").is_dir() and (book / ".claude" / "__pycache__").is_dir()
@@ -854,12 +867,16 @@ def test_the_readmes_setup_installs_neither_of_gits_hooks_and_its_option_both(tm
 def test_a_project_that_ignores_the_guards_files_is_told_that_its_worktrees_have_none(tmp_path):
     """Board #244 A, the full audit's 4b-M3 (its s2.py): with `.claude/` ignored, the printed `git add` stopped, the
     commit after it went through, and the builder's worktree had no hook, unsaid. Now said, with the line to take out;
-    with it out, the worktree has the hook. A project that ignores bytecode by a line of its own gets no second one."""
+    with it out, the worktree has the hook: the setup run again, before any commit, prints the add and the commit of
+    what the first run wrote (#3171). A project that ignores bytecode by a line of its own gets no second one, and a
+    file that a `!` line lets in is not called ignored."""
     toy = Toy(tmp_path)
     run, book = toy.run, toy.book
+    setup_line = readme_lines()[0]
+    (book / ".gitignore").write_text(".venv/\n.claude/*\n!.claude/**\n")
+    assert "NO GUARD" not in run(setup_line.replace(" --write", ""), book)
     (book / ".gitignore").write_text(".venv/\n*.py[cod]\n.claude/\n")
     run("git commit -q -am ignore", book)
-    setup_line = readme_lines()[0]
     out = run(setup_line.replace(" --write", ""), book)
     warned, steps = out.split("\nNothing written")
     assert "NO GUARD IN A ROLE'S WORKTREE: git ignores" in warned and ".gitignore:3:.claude/" in warned, out
@@ -870,8 +887,7 @@ def test_a_project_that_ignores_the_guards_files_is_told_that_its_worktrees_have
     assert "__pycache__" not in text, text
     (book / ".gitignore").write_text(text.replace(".claude/\n", "", 1))
     out = run(setup_line, book)
-    assert "NO GUARD" not in out
-    run("git add -A && git commit -q -m setup", book)
+    assert "NO GUARD" not in out and "wrote" not in out
     toy.steps(out)
     assert (toy.work / "book-builder" / ".claude" / "hooks" / "role_guard.py").exists()
 

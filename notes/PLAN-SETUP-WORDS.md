@@ -33,6 +33,17 @@ Each was run by the audit on a project set up from the README, and is run again 
 6. The starter lane check refuses, under `--doc-only`, any file that is not a `.md`, staged or in the range; a file
    renamed to a `.md` counts under its old name too. Where git cannot answer, it fails, so nothing passes.
 
+7. After #3171:
+   - The steps name what this run wrote and, now, what an earlier run wrote that is not committed yet. Without it, the
+     warning of item 2 led to worktrees with no guard: take the line out, run the setup again, and no `git add` was
+     printed.
+   - A file that a `!` line lets in is not called ignored, in the warning and for the bytecode's line.
+   - The starter lane check counts a submodule whatever git's settings say. Its failing where git fails, and the user's
+     own ignore file being left out, have their tests.
+
+#245 was wider than its case: land.py asks the same lane check about each commit made after the verdict, so with the
+old starter, code committed after READY TO LAND landed unread too. Item 6 closes both.
+
 ## Not in it
 
 - Setup still goes on, and prints its steps, for a project that ignores `.claude/`: #244 asks for a warning.
@@ -53,8 +64,8 @@ Each was run by the audit on a project set up from the README, and is run again 
 `git add -A`. `..._installs_neither_of_gits_hooks_and_its_option_both`: the option read out of the README; a script's
 push goes through without it, and is refused with it. `..._ignores_the_guards_files_is_told_...`: the warning, and the
 hook in the worktree once the line is out. `..._verifier_is_a_role_of_its_own_...`, and the version's. The README's own
-lines go on to notes: code is refused as such at the commit and at the landing, renamed too, and a document lands. 11
-rows, each red.
+lines go on to notes: code is refused as such at the commit and at the landing, renamed too, and a document lands. 16
+rows, each red, and r13 of notes/readme-project, moved to the line that took the place of its own.
 
 ## What a project brings at its pin move
 

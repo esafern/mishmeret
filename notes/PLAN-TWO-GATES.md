@@ -25,6 +25,10 @@ about 2.3 GB for each of its two suites.
   change nothing, is not run. Otherwise they run side by side.
 - **The landing says** which way it ran, and both readings.
 
+A fault older than this piece, in the same function (#3171, LOW 1): side by side, a stop after the branch's suite had
+ended and before main's had was not acted on until main's had run to its end. The wait for main's now stands where a stop
+ends it.
+
 What stays: both suites whole, the comparison test by test, a red one stops the landing, a stop kills what runs. In
 the sequence main's suite has no thread of its own, so a stop there goes up as a stop and is not told as main's fault.
 
@@ -41,5 +45,5 @@ The cost: a landing under pressure holds main longer, by up to one suite. A hold
 
 ## Measured
 
-13 rows, each red at its own promise. Inside my fence both readings are made: the level by `sysctl`, the watch's file.
+14 rows, each red at its own promise. Inside my fence both readings are made: the level by `sysctl`, the watch's file.
 Not run: a landing of the first project's; Linux.

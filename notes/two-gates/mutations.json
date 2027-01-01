@@ -5,6 +5,7 @@
   ["p4 a red branch runs main's gate all the same", "    if rc:\n        raise Red(f\"the landing gate is red on the copy of {where.top}\")\n    if pressed:\n        run_main()\n", "    if pressed:\n        run_main()\n    if rc:\n        raise Red(f\"the landing gate is red on the copy of {where.top}\")\n", null, "under_pressure_mains"],
   ["p5 a stop in main's gate told as its fault", "        except Exception as e:      # said below", "        except BaseException as e:      # said below", null, "under_pressure_mains"],
   ["p6 the landing does not say why", "'side by side'}: {why}\"", "'side by side'}\"", null, "under_pressure_mains"],
+  ["p14 a stop once the branch's gate has ended waits for main's (#3171)", "        if not pressed:\n            beside.join()       # in here: a stop while main's gate alone still runs ends it too (#3171)\n", "", null, "mains_still_running"],
   ["p7 this project's own Board alone", "            folders.append(config.other_project(name)[\"board_dir\"])", "            config.other_project(name)", null, "counts_as_pressure"],
   ["p8 an old reading taken", "            if time.time() - state[\"last\"][\"at\"] <= board_py.CPU_STALE:", "            if True:", null, "counts_as_pressure"],
   ["p9 a later off undoes an on", "mode = \"on\" if \"on\" in (mode, state.get(\"mode\")) else \"off\"", "mode = state.get(\"mode\")", null, "counts_as_pressure"],

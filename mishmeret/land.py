@@ -370,6 +370,8 @@ def _gate_beside_main(where, tip, because_tests, copy):
         beside.start()
     try:
         rc = run_gate(own, "landing", on_branch)
+        if not pressed:
+            beside.join()       # in here: a stop while main's gate alone still runs ends it too (#3171)
     except BaseException:
         check.stop_all()        # main's gate too, before the join waits on it (V167 MEDIUM 1)
         raise

@@ -168,8 +168,8 @@ import sys
 args = sys.argv[1:]
 what = args[args.index("--range") + 1] if "--range" in args else "--cached"
 if "--doc-only" in args:
-    names = subprocess.run(["git", "diff", "--no-renames", "--name-only", "-z", what], check=True, capture_output=True,
-                           text=True).stdout.split("\\0")
+    names = subprocess.run(["git", "diff", "--no-renames", "--ignore-submodules=none", "--name-only", "-z", what],
+                           check=True, capture_output=True, text=True).stdout.split("\\0")
     code = [name for name in names if name and not name.endswith(".md")]
     if code:
         sys.exit("FAIL: notes take documents (.md) alone; land as code: " + ", ".join(code))
@@ -310,9 +310,10 @@ def git(where, *args):
 
 def ignored(root, paths, *options):
     """{path: the ignore file, its line and the pattern} of those of `paths` that git, run with `options`, would not add:
-    a tracked file is never one."""
+    a tracked file is never one, nor is one that a `!` line lets in, which -v prints too."""
     r = subprocess.run(["git", "-C", root, *options, "check-ignore", "-v", "--", *paths], capture_output=True, text=True)
-    return {path: by for by, path in (line.split("\t", 1) for line in r.stdout.splitlines())}
+    return {path: by for by, path in (line.split("\t", 1) for line in r.stdout.splitlines())
+            if not by.split(":", 2)[2].startswith("!")}
 
 
 def files(root, project, operator, roles, foreign, protect, commit, sessions=False, start=None, verifier=None):
@@ -633,9 +634,9 @@ def main(argv):
     pin = os.path.join(checkout, ".pins", commit)
     steps = [] if os.path.isdir(os.path.join(pin, "mishmeret")) else [
         ("the pin", f"git -C {tilde(checkout)} worktree add --detach {tilde(pin)} {commit}")]
-    mine = ".mishmeret/config.json"         # kept, and changed by hand since its last commit: a worktree needs it too
-    if mine not in written and git(root, "ls-files", "-m", "--", mine):
-        written.append(mine)
+    # not in git yet, from a run before this one, or changed since their last commit: a worktree needs them too
+    written += [rel for rel in git(root, "ls-files", "-m", "-o", "--exclude-standard", "--", *made).splitlines()
+                if rel not in written]
     if written:
         steps += [("the files", f"git -C {tilde(root)} add {' '.join(written)}"),
                   ("their commit", f"git -C {tilde(root)} commit -m \"Mishmeret's role guard, pinned at {commit[:9]}\"")]

@@ -1654,7 +1654,7 @@
   "file": "notes/two-gates/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {
-   "mishmeret/land.py": ["tests/test_guard.py", "-k", "under_pressure_mains or counts_as_pressure"]
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "under_pressure_mains or counts_as_pressure or mains_still_running"]
   },
   "how": "recorded: notes/PLAN-TWO-GATES.md, the build (-- its selection -q)"
  }

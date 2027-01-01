@@ -3240,6 +3240,42 @@ def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypa
     assert time.monotonic() - started < 10 and seen and check_py.LIVE == set(), (seen, check_py.LIVE)
 
 
+def test_a_stop_after_the_branchs_gate_ends_mains_still_running(tmp_path, monkeypatch):
+    """mishmeret-verifier's #3171, LOW 1: side by side, the branch's gate done and main's not, a stop was met in the
+    join, outside what calls stop_all, and land.py waited for main's whole suite. A real SIGTERM, to a handler like
+    land.py's own."""
+    import signal
+    import threading
+    import time
+    import check as check_py
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(check_py, "STOPPING", [])
+
+    def stop(*_):
+        raise SystemExit(128 + 15)
+
+    def gate(t, name, record=None, label=None):
+        if t.endswith(os.sep + "tip"):
+            return check_py.run_to_log(["sleep", "20"], timeout=600)[0]
+        for _ in range(200):                    # the branch's: done once main's runs, and the stop comes after it
+            if check_py.LIVE:
+                break
+            time.sleep(0.05)
+        threading.Timer(0.5, os.kill, (os.getpid(), signal.SIGTERM)).start()
+        return 0
+    monkeypatch.setattr(land, "run_gate", gate)
+    copy = tmp_path / "copy"
+    copy.mkdir()
+    before = signal.signal(signal.SIGTERM, stop)
+    started = time.monotonic()
+    try:
+        with pytest.raises(SystemExit):
+            land._gate_beside_main(land.Where(str(tree)), git(main, "rev-parse", "main").strip(), None, str(copy))
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    assert time.monotonic() - started < 15 and check_py.LIVE == set(), check_py.LIVE
+
+
 def test_under_pressure_mains_gate_runs_after_the_branchs(tmp_path, monkeypatch, capsys):
     """Board #246 A (notes/PLAN-TWO-GATES.md): under pressure main's gate starts once the branch's has ended, otherwise
     while it runs, and the landing says which and why. After it, too: the two are compared, a red branch raises (main's
