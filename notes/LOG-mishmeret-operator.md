@@ -17,8 +17,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - OUR PIN, 3a127965 -> 6be40ad2: d3dd6d7b on operator-ownpin-6be40ad2, in my worktree. By the new pin on its config: --tools,
   --check --pin-core, cpu_watch.py --check, hand.py --check, each rc 0; tests/test_own_project.py 18 passed. Its check is asked
   (#3150). It lands after the push, as #240 says.
-- #243: of 1,501 folders example-land-*, 1,399 are older than a day in every part; they hold empty folders alone, 0 bytes. They go
-  once no test or landing runs, Girsa's too.
+- #243: of 1,501 folders example-land-*, 1,399 are older than a day in every part; they hold empty folders alone, 0 bytes. DELETED,
+  1,399 of 1,399, with no test or landing running, Girsa's too; 103 younger ones left. A first try deleted nothing: its look for a
+  running test matched its own command line.
+- THE PIN'S CHECK: READY TO LAND at d3dd6d7b (#3151), no finding. OWED to the verifier after the landing: how it ended, and whether
+  its copy in ~/Library/Caches/mishmeret-land was gone. The push asked again in my pane, 09:26.
 - A SLIP OF MINE: a `find` over the temp folder for each of 1,460 folders ran past two minutes and was the busiest process when LOW
   RESOURCE MODE came on at 09:09. Stopped; one script did the count in 16 s.
 - GIRSA (#3148): its work on the audit's list starts after ours. OWED to girsa-operator when #244's work is on main, pushed and

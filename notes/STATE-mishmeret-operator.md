@@ -6,8 +6,8 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 #244 A: what blocks 1.0 is built, by the builder (#3149); all else stays frozen (#3083). After its last landing: the push asked, the pin, girsa-operator told the sha and what it newly asks (#3148); Girsa and Norm move once. Then the closing read since bdcd73b, the tag. The audit's folder is read only; nothing of its PRIVATE reports goes out.
 THE PUSH of #242 A, through ff559d7c, scanned: stopped by Claude Code's permission check; the reviewer's word in my pane lets it through (O35).
-OUR PIN to 6be40ad2 (#240 A): d3dd6d7b, operator-ownpin-6be40ad2, its check #3150; lands after the push. Then the hand, hooks and Board's server read back, the roles told (O41, THE ROUND LANDED).
-#241 A: a model tries the README after January 3; I prepare the folder and steps. #243 A: the log, O42. A role moved out of the fence or in: O41's order.
+OUR PIN to 6be40ad2 (#240 A): d3dd6d7b, operator-ownpin-6be40ad2, READY (#3151); lands after the push. Then the hand, hooks and Board's server read back, the roles told (O41, THE ROUND LANDED).
+#241 A: a model tries the README after January 3; I prepare the folder and steps. A role moved out of the fence or in: O41's order.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
