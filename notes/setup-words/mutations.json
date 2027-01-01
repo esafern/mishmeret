@@ -5,5 +5,9 @@
   ["g4 the line to take out said once a file", "dict.fromkeys(never.values())", "never.values()", null, "guards_files_is_told"],
   ["g5 the README silent on git's hooks (4d-M2)", "It installs neither of git's hooks, so a script", "A script", "README.md", "neither_of_gits_hooks"],
   ["g6 a new project's --verifier is not read (#3144)", "(a.verifier or a.operator) if a.landing", "a.operator if a.landing", null, "verifier_is_a_role_of_its_own"],
+  ["g8 the starter lane check takes code as notes (#245)", "if \"--doc-only\" in args:", "if False:", null, "readmes_own_lines"],
+  ["g9 it reads what is staged at a landing too", "what = args[args.index(\"--range\") + 1] if \"--range\" in args else \"--cached\"", "what = \"--cached\"", null, "readmes_own_lines"],
+  ["g10 code renamed as a document passes", "\"diff\", \"--no-renames\", \"--name-only\"", "\"diff\", \"--name-only\"", null, "readmes_own_lines"],
+  ["g11 a commit's staged files not read", "if \"--range\" in args else \"--cached\"", "if \"--range\" in args else \"HEAD..HEAD\"", null, "readmes_own_lines"],
   ["g7 no version number", "1.0.0\n", "next\n", "VERSION", "one_version_number"]
 ]

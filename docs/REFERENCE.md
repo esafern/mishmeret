@@ -213,7 +213,8 @@ gives the READY TO LAND; the gate is `tests/`, run by `.venv/bin/python`, which 
 missing; the operator is `planned`, so another role's landing needs no plan; the first other role, one with "builder" in
 its name before any, has the kind builder). Written with them: the shims of land.py, board.py and board_server.py, each
 only where git tracks none in any folder; the Board's hook at its five events; and a starter `.claude/lane_check.py`,
-which passes every file for every role until the project writes its lanes. A config that has both parts gets these files
+which passes every file for every role until the project writes its lanes, but under `--doc-only`, land.py's for notes,
+`.md` files alone. A config that has both parts gets these files
 without the option; for a kept config that lacks one, the fields and each role's keys to paste are printed. A kept config
 changed since its last commit is in the printed `git add`.
 

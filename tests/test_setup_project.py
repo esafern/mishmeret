@@ -813,6 +813,17 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     run(verdict_line.replace("COMMIT", run("git rev-parse HEAD", work).strip()), book, "operator")
     failed = run(land_line, work, "builder", rc=1)
     assert "test_app" in failed and main() == head, failed
+    # nor as notes, which meet no test and no verdict (Board #245 A): not that commit, nor one named a document
+    as_notes = land_line.replace(" code", " notes")
+    assert as_notes != land_line and "documents (.md) alone; land as code: app.py" in run(as_notes, work, "builder", rc=2)
+    run("git reset -q --hard main && git mv app.py app.md && git commit -q -m renamed", work)
+    assert "land as code: app.py" in run(as_notes, work, "builder", rc=2) and main() == head
+    run("git reset -q --hard main && echo words > NOTES.md && echo x = 1 > new.py", work)
+    notes_line = commit_line.split(" app.py")[0].replace(" code ", " notes ")
+    (work.parent / "message.txt").write_text("builder: a note\n")
+    assert "land as code: new.py" in run(f"{notes_line} NOTES.md new.py", work, "builder", rc=2)
+    run(f"{notes_line} NOTES.md && rm new.py", work, "builder")
+    assert "LANDED" in run(as_notes, work, "builder") and main() != head
     assert run("git status --porcelain", book) == ""        # the Board's record, written by now, is in no repository
     # the hooks' bytecode, which each tree has by now, is in no commit (the full audit's 4d-M3)
     assert (work / ".claude" / "__pycache__").is_dir() and (book / ".claude" / "__pycache__").is_dir()

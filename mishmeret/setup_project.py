@@ -160,7 +160,19 @@ BOARD_EVENTS = ("PostToolUse", "UserPromptSubmit", "Notification", "SessionStart
 LANE_CHECK = '''#!/usr/bin/env python3
 """{project}'s lane check: land.py runs it at each commit and each landing, as `lane_check.py ROLE [--doc-only]
 [--range A..B] [--because WORDS] [--plan PATH]`, and goes on only where it exits 0. A STARTER: it lets every role change
-every file. Write here which files each role may change, and exit 1 for any other."""
+every file. Write here which files each role may change, and exit 1 for any other. Keep --doc-only, which land.py gives
+for notes: they meet no test and no verdict, so they take documents alone."""
+import subprocess
+import sys
+
+args = sys.argv[1:]
+what = args[args.index("--range") + 1] if "--range" in args else "--cached"
+if "--doc-only" in args:
+    names = subprocess.run(["git", "diff", "--no-renames", "--name-only", "-z", what], check=True, capture_output=True,
+                           text=True).stdout.split("\\0")
+    code = [name for name in names if name and not name.endswith(".md")]
+    if code:
+        sys.exit("FAIL: notes take documents (.md) alone; land as code: " + ", ".join(code))
 print("PASS: no lanes are set, so every role may change every file ({path})")
 '''
 PAGE_COLOURS = (("#9a7f2e", "#bfa66e"), ("#3d8590", "#73aab2"), ("#4f8048", "#8fb487"), ("#4a6fa0", "#86a2c9"))

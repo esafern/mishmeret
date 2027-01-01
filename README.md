@@ -361,9 +361,9 @@ It needs a git repository with a commit on its main branch, its tests in `tests/
         --role builder=../book-builder --landing --sessions --write
 
 This writes the guard, the landing command, the Board's commands, a brief for each role to fill in, and a starter lane
-check, which lets every role change every file until you write your own. It then prints the steps left, each a command,
-in order: the pin, the commit, the builder's worktree, the Board, and each role's start. Without `--write` it only says
-what it would do.
+check, which lets every role change every file until you write your own, and takes only `.md` files as notes, which land
+with no test and no verdict. It then prints the steps left, each a command, in order: the pin, the commit, the builder's
+worktree, the Board, and each role's start. Without `--write` it only says what it would do.
 
 It installs neither of git's hooks, so a script that moves main or pushes by itself is not stopped: for both, add
 `--protect 'refs/tags/v*'` (the tags that only the operator may then move), and run the step that it prints for them.

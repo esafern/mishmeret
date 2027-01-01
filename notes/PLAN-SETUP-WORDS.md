@@ -15,6 +15,9 @@ Each was run by the audit on a project set up from the README, and is run again 
 - **Git's hooks (4d-M2, d4.py).** The README's setup installs neither the ref hook nor the push hook, and does not say
   so. A builder's Python script pushed main.
 - **No version number.** SCOPE-1.0.md asks for one.
+- **Code lands as notes in a new project (Board #245 A, given in my pane on 2027-01-01).** Mine, from #232: the starter
+  lane check that setup writes read no `--doc-only`, and a notes landing meets no gate and no verdict. On a toy set up
+  by the README's lines, a change whose test fails reached main as notes. Found while writing #244's tests.
 
 ## What to build
 
@@ -26,13 +29,15 @@ Each was run by the audit on a project set up from the README, and is run again 
 4. `VERSION` at the root, `1.0.0`, and the README's rule for it: the first number where a project must change its config
    or settings at the pin move, the second for something new, the third for a mend; main carries the next release's
    number, and the release is the operator's tag on the reviewer's word. Nothing reads it: a project pins a commit.
-5. #3144's NITS: a test that gives `--verifier` to a new project, and a space in a test.
+5. #3144's NITS: a test that gives `--verifier` to a new project, and a space in a test. #3152's: an import in a test.
+6. The starter lane check refuses, under `--doc-only`, any file that is not a `.md`, staged or in the range; a file
+   renamed to a `.md` counts under its old name too. Where git cannot answer, it fails, so nothing passes.
 
 ## Not in it
 
 - Setup still goes on, and prints its steps, for a project that ignores `.claude/`: #244 asks for a warning.
 - The hooks are not installed by default: that refuses where another hook or `core.hooksPath` is there (V-4.md).
-- The starter lane check lets code land as notes: asked as Board #245.
+- demo.py's own lane check, which passes everything: its project is thrown away, and lands code alone.
 
 ## Files
 
@@ -45,8 +50,11 @@ Each was run by the audit on a project set up from the README, and is run again 
 `..._readmes_own_lines_...` with the caller's `PYTHON...` variables out: each tree clean after its hooks ran, and after
 `git add -A`. `..._installs_neither_of_gits_hooks_and_its_option_both`: the option read out of the README; a script's
 push goes through without it, and is refused with it. `..._ignores_the_guards_files_is_told_...`: the warning, and the
-hook in the worktree once the line is out. `..._verifier_is_a_role_of_its_own_...`, and the version's. 7 rows, each red.
+hook in the worktree once the line is out. `..._verifier_is_a_role_of_its_own_...`, and the version's. The README's own
+lines go on to notes: code is refused as such at the commit and at the landing, renamed too, and a document lands. 11
+rows, each red.
 
 ## What a project brings at its pin move
 
-Nothing. A later run of setup adds `__pycache__/` to the `.gitignore` of a project that does not ignore it.
+Nothing, but for a project that kept the starter lane check as it was written before this: setup never replaces a
+project's file, so it copies the new one or writes its own. I know of none. A later run of setup adds `__pycache__/` to the `.gitignore` of a project that does not ignore it.
