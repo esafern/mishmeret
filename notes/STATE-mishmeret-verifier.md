@@ -6,8 +6,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - #232's three are on main (V608). The fence's B2, B5: after 1.0 (#236 A). #3084's PRIVACY RULE binds each
-  review: the private half, the forms: beside #3090's file.- #244 A: the second landing, the last, with #245 A and #246 A: NOT YET at 44134f33 (V614, #3171). Its round comes here:
-  the suite under the lock, the mends' rows, verifier-keep/s2/. At its landing: ESCAPES.md's rows (V614's list).
+  review: the private half, the forms: beside #3090's file.- #244 A: the second landing, the last, with #245 A and #246 A: READY TO LAND at 4d824bb6 (V615). At its landing:
+  ESCAPES.md's rows (V614's list). Owed: its LOW 3, at setup_project.py's next change.
   Then our pin's second move, and the closing read since bdcd73b (O42).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.

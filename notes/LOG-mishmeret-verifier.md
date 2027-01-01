@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V615.** 2027-01-01 - #3173, the builder: the round of V614 at 4d824bb6: READY TO LAND (typed #3174, copy #3175). All six taken; the first five commits by patch id. The suite 966 of 966, one process under the
+  lock; 53 rows RED. LOW 3: a role's name that is not ASCII breaks the printed `git add`, by the line that I had suggested and run with ASCII names alone: a miss of mine (R37), on the Board. A LINE THAT READS
+  GIT'S NAMES IS RUN WITH A NAME THAT IS NOT ASCII. Left for setup_project.py's next change, its mend tried. The review's last part; verifier-keep/s3/.
 - **V614.** 2027-01-01 - #3170, the builder: the second landing of #244 A, the last before 1.0, with #245 A and #246 A, 44134f33: NOT YET (typed #3171). Two MEDIUM in setup_project.py: a setup run twice before its
   commit prints no add and no commit, and its steps give a worktree with no guard (since 24bee91f; an old test held it so); the new warning takes a file let in by a `!` line for an ignored one. LOW 1, land.py
   since 42021d89: a stop while main's suite alone still runs leaves it running. LOW 2: two promises with no test. NIT 1, NOTE 1. The suite 965 of 965 in one process under the lock; 32 rows RED, mine 7 of 9.

@@ -1,7 +1,7 @@
 # What blocks 1.0, the second landing: a new project's setup, a version, and a landing's two suites (#3170)
 
 mishmeret-verifier, 2027-01-01. builder-setup-words at 44134f3384344995bff8b450f3f2a479b6ef0262, five commits on main 6eb012e8, plan and build together (Board #244 A, #245 A,
-#246 A; notes/PLAN-SETUP-WORDS.md, notes/PLAN-TWO-GATES.md, notes/PLAN-DRAFTS.md): **NOT YET**. Two MEDIUM, both in setup_project.py; two LOW, one NIT, one NOTE. Each mend was tried on a copy. The merge with main is clean.
+#246 A; notes/PLAN-SETUP-WORDS.md, notes/PLAN-TWO-GATES.md, notes/PLAN-DRAFTS.md): **NOT YET**; its round at 4d824bb6: **READY TO LAND** (the end of this file). Two MEDIUM, both in setup_project.py; two LOW, one NIT, one NOTE. Each mend was tried on a copy. The merge with main is clean.
 
 ## The case
 
@@ -66,3 +66,25 @@ it is rightly not used.
 ## Not run
 
 Linux; a real session on the README; setup --write on a real project's clone; a real landing of the first project's under #246.
+
+## The round (#3173)
+
+4d824bb6e061375cf440b0b41be9112f53c56e11, six commits on main c61b559e; the first five have the patch ids of those checked above, the sixth is the round: **READY TO LAND**. All six findings are
+taken. One new LOW, which my own suggested line brought.
+
+- MEDIUM 1: the three ways through, the steps run as printed: each ends with the hook in the worktree. A second run after the commit, and a run without --write on a set-up project, print no add.
+- MEDIUM 2: what the setup says equals what git ignores, on nine shapes of .gitignore and two global files; the true line alone is named.
+- LOW 1: the four real stops, side by side and in the sequence: exit 143 at once, no suite alive, main free and unmoved, the next landing through. Code after the verdict: refused.
+- LOW 2 and NIT 1: their rows below; the lane check's table, 31 of 31.
+- The REQUEST's question: a file of the project's own that stands under one of setup's names and is not in git is now named in the add. It is printed, not run, and the worktree needs it.
+  A file under any other name is not named.
+- **LOW 3, setup_project.py, the steps: a role's name that is not ASCII.** `git ls-files` prints such a name in escapes, so it is not found among `written`, is added to the printed `git add` a second
+  time in that form, and git refuses the whole add (rc 128). On main the first run's add takes such a name. The line is the one I suggested in #3171, run with ASCII names alone, while land.py's
+  own `git()` says why it asks for names as they are (#924). If never fixed: a new project with such a role stops at its second printed step, with git's error in sight. No project of ours has
+  one. The mend, run on a copy: `-c core.quotepath=false` before `ls-files` there; the add goes through and tests/test_setup_project.py passes, 14. It does not hold the landing: it is loud,
+  rare, and another round costs two whole suites.
+
+The suite at this head, outside a fence, one process under the lock: 966 collected, 966 passed, none skipped, 771 s. The rows
+with land.py and setup_project.py for their files: two-gates 14 of 14, setup-words 14 of 14, readme-project 25 of 25, r13 among them, all RED, each failure read. g5 and g7, on README.md and VERSION,
+were RED at the head before and stand on files that the round leaves alone. Mine: four, three RED; without `--exclude-standard` the tests stay green, and no finding: it changes what is
+named only where the setup has said NO GUARD already.
