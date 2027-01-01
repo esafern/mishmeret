@@ -43,6 +43,8 @@ Each was run by the audit on a project set up from the README, and is run again 
 
 - `mishmeret/setup_project.py`, `README.md`, `docs/REFERENCE.md`, `VERSION`
 - `tests/test_setup_project.py`, `tests/test_readme_counts.py`
+- `mishmeret/board_server.py` and `tests/test_board.py`: #3159's LOW 1 and NIT 1 on the first landing (PLAN-DRAFTS.md)
+- `tests/test_hand.py`: #3152
 - `notes/setup-words/mutations.json` and its row in the drill's manifest (Board #80 A)
 
 ## Its tests

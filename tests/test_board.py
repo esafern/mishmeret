@@ -4415,6 +4415,14 @@ def test_a_typed_answer_not_sent_outlives_every_redraw(tmp_path, monkeypatch):
         page.click("#deftoggle")
         assert note(1).input_value() == draft, "Later"
         page.mouse.move(5, 5)
+        page.route("**/api/answer", lambda route: route.fulfill(status=409, body="placeholder: not taken"))    # #3159
+        page.click('button[data-send="1"]')
+        page.wait_for_function("document.getElementById('qtitle').textContent.startsWith('Not sent: ')")
+        page.evaluate("document.activeElement.blur(); refresh(true)")
+        page.wait_for_function("!document.getElementById('qtitle').textContent.startsWith('Not sent: ')")
+        assert note(1).input_value() == draft, "an answer not taken"
+        page.unroute("**/api/answer")
+        page.mouse.move(5, 5)
         page.click('button[data-send="1"]')
         page.wait_for_function("!document.getElementById('item-1')")
         given = {i: (it["answer"]["answer"], it["answer"]["note"]) for i, it in bd.items().items() if it["answer"]}
@@ -4424,6 +4432,10 @@ def test_a_typed_answer_not_sent_outlives_every_redraw(tmp_path, monkeypatch):
         page.click("#toggle")
         page.click('button[data-change="1"]')
         assert note(1).input_value() == "", "sent: the box is empty again"
+        note(1).fill("half a sen")
+        page.click('button[data-unchange="1"]')
+        page.click('button[data-change="1"]')
+        assert note(1).input_value() == "", "Keep it: the words of a change given up are not the next one's"
 
 
 def test_each_answer_goes_to_its_own_question_with_its_letter_and_note(tmp_path, monkeypatch):

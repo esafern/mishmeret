@@ -4,5 +4,7 @@
   ["f3 a draft read as HTML", "${esc(drafts[it.id] || \"\")}</textarea>", "${drafts[it.id] || \"\"}</textarea>", null, "outlives_every_redraw"],
   ["f4 a sent answer still in its box", " delete drafts[id];", "", null, "outlives_every_redraw"],
   ["f5 one draft for every box", "drafts[e.target.dataset.note] = e.target.value", "for (const i of data.items) drafts[i.id] = e.target.value", null, "outlives_every_redraw"],
-  ["f6 \"Not pressed\" goes on over a file opened (#3131)", "say(\"\", 0); say(\"\", 0, unpressed());", "say(\"\", 0);", null, "beside_the_pointer"]
+  ["f6 \"Not pressed\" goes on over a file opened (#3131)", "say(\"\", 0); say(\"\", 0, unpressed());", "say(\"\", 0);", null, "beside_the_pointer"],
+  ["f7 a draft forgotten before its answer is taken (#3159)", "  const r = await fetch(\"/api/answer\"", "  delete drafts[id];\n  const r = await fetch(\"/api/answer\"", null, "outlives_every_redraw"],
+  ["f8 \"Keep it\" keeps the words of the change given up (#3159)", " delete drafts[un.dataset.unchange];", "", null, "outlives_every_redraw"]
 ]

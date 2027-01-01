@@ -592,7 +592,7 @@ document.addEventListener("click", e => {
   const df = e.target.closest("button[data-defer], button[data-undefer]");
   if (df) return setDeferred(+(df.dataset.defer || df.dataset.undefer), !!df.dataset.defer);
   const ch = e.target.closest("button[data-change]"); if (ch) { changing.add(+ch.dataset.change); draw(); return; }
-  const un = e.target.closest("button[data-unchange]"); if (un) { changing.delete(+un.dataset.unchange); draw(); return; }
+  const un = e.target.closest("button[data-unchange]"); if (un) { changing.delete(+un.dataset.unchange); delete drafts[un.dataset.unchange]; draw(); return; }
   // an address in an option's words opens, and is no answer
   const opt = e.target.closest(".opt[data-id]"); if (opt && !opt.disabled && !e.target.closest("a")) return send(+opt.dataset.id, opt.dataset.key);
   const s = e.target.closest("button[data-send]"); if (s) return send(+s.dataset.send, null);
