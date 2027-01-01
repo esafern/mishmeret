@@ -7,7 +7,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: after 1.0
   (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
-  TO SEE: our first landing outside a fence past the pin move. #237 A is on main; its NIT owed (#3134).
+  TO SEE: our first landing outside a fence past the pin move (#240). #237 A is on main; its NIT owed (#3134).
   THE README's project and its round are on main, 6be40ad2 (V608; keep's rp/): #232's three are done. Owed,
   with the next change to setup_project.py: #3144's two NITs.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
@@ -17,7 +17,7 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 
 ## Next
 
-HEAVY RUNS: by the CPU check (#2133 was one night's). #232: one at a time, the audit first; at 70% of the week
+HEAVY RUNS: by the CPU check. #232: one at a time, the audit first; at 70% of the week
 nothing new. AT 97% (#164 A): finish the critical, commit, /finish-and-exit.
 THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
@@ -57,8 +57,8 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
   osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573), fb/ (muts.py: a rows file by the
   manifest). The rest by `ls`.
-- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 035767958485. Whose is not
-  known: `~/Library/Caches/mh-1cp7365m`, `/private/tmp/mh-*` (V593).
+- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 035767958485 (small files). Whose is not
+  known: `~/Library/Caches/mh-*`, `/private/tmp/mh-*` (V593, V609).
 
 ## How to resume
 

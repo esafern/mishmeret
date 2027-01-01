@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V609.** 2027-01-01 - the session's finish (V594 to V608). Nothing in check, the inbox empty, no role's corner waits on this one. #232's three fixes are on main, each checked: the third place ..d9a63c7f, the
+  double click ..0a3b9a47 with "Not pressed" ..53221ca5, the README's project ..298605c2 and its round ..6be40ad2. Owed by the builder: #3131's NIT, #3144's two. Not run by me: Linux; setup with `--write` on
+  either real project; a real session that follows the README (Board #241, open); no project runs these fixes before its pin moves (#240, open). Of the scratchpad, 035767958485, the copies are deleted and the
+  rest is disposable; the probes are in `.night/verifier-keep/` dbl/, gp/, rp/, three in the private folder. Nothing of mine runs. The `mh-*` folders in /private/tmp and two in `~/Library/Caches` were all made
+  before this session; whose, not known, so left.
 - **V608.** 2027-01-01 - #3147, the builder: the round landed, 16bcd684..6be40ad2, by patch id what V607 checked. #232's three fixes are on main, each checked. #3144's two NITs come with the builder's
   next change to setup_project.py. Nothing is queued here.
 - **V607.** 2027-01-01 - #3143, the builder: the round of #3139, builder-setup-slip at 7efac042: READY TO LAND (typed #3144, copy #3145). LOW 1 fixed by a better line than mine, NIT 1 by four tests' rows. 28
