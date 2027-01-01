@@ -3,6 +3,28 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O42. The forty-second session, 2027-01-01 from 09:05 (the hooks' "Now:")
+
+- START, by the answer to #240: inbox 0 open; no code landing unpinned; hand.py --ask rc 0; main free, 28 past origin/main after a
+  fetch. Board #228 open still.
+- ANSWERED A on the page, 09:05: #240 (our pin now, Girsa's and Norm's once, after the audit's list), #241 (a model follows the
+  README after January 3, before 1.0), #242 (push through ff559d7c), #243 (the test folders older than a day). 09:06: #244, all
+  of what blocks 1.0 is built.
+- THE PUSH of #242, 8027bed3..ff559d7c, 26 commits, scanned again: the names file (16) 0 hits, secret names 0 (1), key shapes 0, the
+  lane check PASS, forward only; no `hook.` key and no core.hooksPath in the three projects and their worktrees but the pins;
+  the range read for the finds kept on the Board: none in it. STOPPED by Claude Code's permission check, not tried another way.
+  Two commits past ff559d7c are not in #242's word.
+- OUR PIN, 3a127965 -> 6be40ad2: d3dd6d7b on operator-ownpin-6be40ad2, in my worktree. By the new pin on its config: --tools,
+  --check --pin-core, cpu_watch.py --check, hand.py --check, each rc 0; tests/test_own_project.py 18 passed. Its check is asked
+  (#3150). It lands after the push, as #240 says.
+- #243: of 1,501 folders example-land-*, 1,399 are older than a day in every part; they hold empty folders alone, 0 bytes. They go
+  once no test or landing runs, Girsa's too.
+- A SLIP OF MINE: a `find` over the temp folder for each of 1,460 folders ran past two minutes and was the busiest process when LOW
+  RESOURCE MODE came on at 09:09. Stopped; one script did the count in 16 s.
+- GIRSA (#3148): its work on the audit's list starts after ours. OWED to girsa-operator when #244's work is on main, pushed and
+  pinned: the full sha, and what the new pin newly refuses or asks of a config.
+- MESSAGES SENT: #3149 to the builder (#244's work and its rules); #3150 to the verifier (the pin's check).
+
 ## O41. The forty-first session, 2026-12-31 from 15:38 (the hooks' "Now:")
 
 - START, by the answer to #232: inbox 0 open; Board #228 open, not answered; no code landing unpinned; hand.py --ask rc 0; the
