@@ -465,6 +465,19 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M143 (Board #244 A, what blocks 1.0; the operator's #3149), 2027-01-01: three pieces in two landings.
+    * THE SIX TESTS (the audit's V-7m.md, 2 to 7; PLAN-BLOCKING-TESTS.md), 1dd20b16, and A TYPED ANSWER OUTLIVES EVERY
+      REDRAW (4c-M9; PLAN-DRAFTS.md; with #3131's NIT), 1164b141, on `builder-drafts`. RUN: the whole suite on a clone
+      inside my fence, 845 passed, 114 skipped; 11 and 6 rows RED. Its check asked (#3153).
+    * SETUP'S WORDS AND THE VERSION (4d-M3, 4b-M3, 4d-M2, VERSION 1.0.0; PLAN-SETUP-WORDS.md; with #3144's NITS and
+      #3152's), 26fbf3af, on `builder-setup-words`. RUN: its files' tests, 79 passed, 1 skipped; 7 rows RED. Not the
+      whole suite yet: it waits for the first landing.
+    * FOUND, MINE (#232's third fix): the starter lane check that setup writes reads no `--doc-only`, so a new project
+      lands code as notes, no gate and no verdict: a change whose test fails reached main on a toy. Asked as #245.
+    * THE TOY'S ENVIRONMENT HID 4d-M3: it turned Python's bytecode off. A stand-in's settings are read for what they
+      keep from being seen.
+    * TWO STORED ROWS QUOTED BOTH ENDS OF ONE LINE, so a change at either end lost one of them: the addition is a step
+      of its own.
 - M142 (Board #232 A, the third fix), 2026-12-31: a new project from the README, PLAN-README-PROJECT.md with its
   prototype, `builder-readme-project`, f270a567. The plan's review asked.
     * RUN: tests/test_setup_project.py, 9 passed, the README's own lines among them: the setup to a landed change in 4 s.
