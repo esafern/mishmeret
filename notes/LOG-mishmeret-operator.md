@@ -67,6 +67,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   is done, and 6be40ad2 is the head for the pins. TO SAY at each move: a landing asks git about the whole repository up to three
   times (32 s for one on Girsa), and may name a stopped landing's folder in ~/Library/Caches/mishmeret-land; no config
   changes. #112 B's recount, due today, is asked after the week's reset, 01-03 15:00: the meter was at 68%.
+- THE NEXT PUSH, 8027bed3..ff559d7c, 26 commits, scanned: the names file (16) 0 hits, secret names 0 (1), key shapes 0, the lane
+  check PASS, forward only; item 1's check clear in the three projects, again at the finish. Asked in my pane, not answered,
+  so put on the Board: #242. #243: the folders example-land-* that our tests leave in the temp folder (1,501, 43 MB), none
+  deleted.
+- HOW WE DEPLOY AFTER 1.0, the reviewer's discussion in my pane: answered, three questions back, nothing built, no Board item,
+  by its own words. Both texts are in .night/operator-keep/deployment-discussion-2026-12-31.txt, outside git.
+- THE AUDIT'S LIST: its checks ended 2027-01-01 02:10 and VERDICT.md is written, by its STATUS.md; it goes to the reviewer, and
+  nothing to a builder before their yes. Read by me at the finish; no role told.
+- THE FINISH, the watch's, 2027-01-01 02:34: inbox 0 open; hand.py --ask rc 0; the Board's page 200; main free; 6be40ad2's pin there,
+  no code landing unpinned; origin's main 8027bed3 by ls-remote. No test run by me. My scratch of O40 looked at and deleted;
+  mine of this session holds nothing to keep.
 - MESSAGES SENT: #3088 and #3103 to the verifier (the REQUESTS); #3089, #3094, #3096, #3105 and the start inside to the builder.
 
 ## O40. The fortieth session, 2026-12-30 from 23:47 (the hooks' "Now:")

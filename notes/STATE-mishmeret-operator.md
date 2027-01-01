@@ -2,22 +2,20 @@
 
 The log: `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (O41, 12-31)
+## Now (O41 finished, 2027-01-01)
 
-NO CODE LANDS till the reviewer has the full audit's list of what blocks 1.0, but a fault a user reports and #232 A's three fixes, in its order (the builder, #3084). Notes may.
-#232 A, MINE: each landing pinned and reported on the Board (commit, its test); the 7-day meter read hourly, at 70% nothing new begun; the audit's private report never in the repository or on the Board.
-LANDED: the fence 78d2c084 (Q&A #15), the double click 0a3b9a47 (#16), #234's third place d9a63c7f (#17), #237 53221ca5 (#18), the README 298605c2 (#19). Its round 6be40ad2 is THE HEAD FOR THE PINS (#3146), once pushed; when they move: #240; a model's try of the README: #241. A role moved out of the fence or in: O41's order.
+NO CODE LANDS but a fault a user reports (the builder, #3084). Notes may. THE AUDIT'S LIST is written (01-01 02:10, VERDICT.md in ~/work/audits-full-2026-12-30, read only): nothing of it begins before the reviewer's yes; its private reports never in the repository or on the Board.
+#232 A IS DONE (the log, O41). 6be40ad2 is THE HEAD FOR THE PINS, once pushed: #242, to ff559d7c, scanned; fetch and the hooks check again first. When they move: #240; a model's try of the README: #241. A role moved out of the fence or in: O41's order.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-PUSHED through 8027bed3 (O41), #3102's test as it is. ALL THREE RUN 3a127965.
+PUSHED through 8027bed3 (O41). ALL THREE RUN 3a127965.
 A push stopped by Claude Code's permission check: the reviewer's word in my pane let it through (O35).
 NORM'S MESSAGES go by the Board both ways: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230).
 #947 is built before a second session of a role is started again (#3062).
 #216 A, #3073 in it: NOT begun; waits for the list (#231 A). Girsa's key moved, about 10 January: a line to the builder, #231 A in it (#3082).
-Our sessions' server: `tmux -L mishmeret` (O32).
 A CLOUD SESSION on Girsa's copy: the reviewer's (#2603). No more roles fenced without the reviewer.
 #199 A: later me in the fence, the verifier last, each asked
 (design/gate-in-a-fence-2026-12-25.md, 53, 54, 58).
@@ -30,7 +28,7 @@ THE PUSH KEY, a USB one (#158 A): design/push-key-steps-2026-12-22.md, with the 
 at 6 an approved push, twice; then my word before each; at 7 the token's last day to Girsa.
 Step 7 mended (88dcd251): offer it the day step 6 passes (#179 A, #2359); after its check c, a `gh` read as each
 project's operator does, a failure to the architect. Norm's words for it: the reviewer relays (O27).
-WAITS THE REVIEWER: #228, four acts; what 1.0 is. A status goes on the Board, loose ends and open items too, always.
+WAITS THE REVIEWER: #228, four acts; #240 to #243 (#243: old test folders in the temp folder); how we deploy after 1.0, a discussion, no Board item, nothing built (.night/operator-keep/deployment-discussion-2026-12-31.txt). A status goes on the Board, loose ends and open items too, always.
 
 Pins, heads and the push: read live (`board.py facts`, git); values with times in the log, never here (#1432).
 
@@ -58,7 +56,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the inbox; the audit's list; the hand; each code landing pinned.
+1. First: the inbox; the answers to #240 to #243; the audit's list; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
@@ -70,7 +68,7 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
    Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
 
-Disposable: scratchpad .../s/692825957841 (O41). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the reviewer's three
+Disposable: scratchpad .../s/692825957841 (O41). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies in the scratchpad, where they write), the deployment discussion, the reviewer's three
 clipboard texts of 12-22. Look at the clipboard before pbcopy: only over an empty one or a relay of mine.
 
 The session is ready to clear and exit.
