@@ -1,0 +1,15 @@
+[
+  ["p1 side by side under pressure too", "    if not pressed:\n        beside.start()", "    if True:\n        pressed = False\n        beside.start()", null, "under_pressure_mains"],
+  ["p2 always one after the other", "    pressed, why = pressure()", "    pressed, why = True, pressure()[1]", null, "under_pressure_mains"],
+  ["p3 main's gate not run after the branch's", "    if pressed:\n        run_main()\n", "", null, "under_pressure_mains"],
+  ["p4 a red branch runs main's gate all the same", "    if rc:\n        raise Red(f\"the landing gate is red on the copy of {where.top}\")\n    if pressed:\n        run_main()\n", "    if pressed:\n        run_main()\n    if rc:\n        raise Red(f\"the landing gate is red on the copy of {where.top}\")\n", null, "under_pressure_mains"],
+  ["p5 a stop in main's gate told as its fault", "        except Exception as e:      # said below", "        except BaseException as e:      # said below", null, "under_pressure_mains"],
+  ["p6 the landing does not say why", "'side by side'}: {why}\"", "'side by side'}\"", null, "under_pressure_mains"],
+  ["p7 this project's own Board alone", "            folders.append(config.other_project(name)[\"board_dir\"])", "            config.other_project(name)", null, "counts_as_pressure"],
+  ["p8 an old reading taken", "            if time.time() - state[\"last\"][\"at\"] <= board_py.CPU_STALE:", "            if True:", null, "counts_as_pressure"],
+  ["p9 a later off undoes an on", "mode = \"on\" if \"on\" in (mode, state.get(\"mode\")) else \"off\"", "mode = state.get(\"mode\")", null, "counts_as_pressure"],
+  ["p10 a memory warning is no pressure", "(level or 0) > 1,", "(level or 0) > 2,", null, "counts_as_pressure"],
+  ["p11 low resource mode is no pressure", "    return mode == \"on\" or (level or 0) > 1,", "    return (level or 0) > 1,", null, "counts_as_pressure"],
+  ["p12 a project that cannot be read stops the landing", "        with contextlib.suppress(config.ConfigError):\n            folders.append", "        if True:\n            folders.append", null, "counts_as_pressure"],
+  ["p13 no sysctl stops the landing", "    except (OSError, ValueError, subprocess.SubprocessError):\n        return None\n\n\ndef pressure", "    except (ValueError, subprocess.SubprocessError):\n        return None\n\n\ndef pressure", null, "counts_as_pressure"]
+]

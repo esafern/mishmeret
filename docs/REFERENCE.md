@@ -399,7 +399,8 @@ once, every `--tests` is run, all in one pytest run; `none`, an option (`-k` wou
 quote beside a second is refused, exit 2, before anything is staged. A code landing
 runs the branch's gate on a copy of the worktree taken whole, what git ignores with it, so an edit made there meanwhile
 is not tested (a commit made there still refuses the merge; notes/PLAN-182.md); and
-main's gate beside it, in parallel on a clone of main's tip, and refuses a branch that passes fewer
+main's gate beside it, in parallel on a clone of main's tip (after it when the machine is under pressure: low resource
+mode, or macOS's memory level over 1; the landing says which way, and why), and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
 included), unless `--because-tests` carries the reviewer's words: a word for a path, `--because`, is none for a test
 (notes/PLAN-LAND-WORDS.md). The commit carries each word in a line of its own, and a landing judges each commit under
@@ -800,7 +801,7 @@ its role, the program (never the command's words, which may hold a secret), its 
 
 The count is the config's `slots`, else the machine's cores less 6, at least 1; where another project in `projects`
 gives another, `run` says so. A landing's gate takes no slot, since it holds main and every role would wait longer for
-it. Its cost is what the default leaves free: a gate runs two suites side by side, and two projects may land at once, so
+it. Its cost is what the default leaves free: a gate may run two suites side by side, and two projects may land at once, so
 four cores for the gates and two for the sessions and the Board.
 
 A slot is a file in `~/.mishmeret/slots`, by the account's home whatever `HOME` says, locked by the kernel. The command

@@ -313,8 +313,41 @@ def compared(main, branch):
     return sum(outcome == "passed" for outcome in branch.values()), len(on_main), lost
 
 
+def _memory_level():
+    """macOS's own memory pressure level: 1 normal, 2 a warning, 4 critical. None where it cannot be read (Linux)."""
+    try:
+        return int(subprocess.run(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"], capture_output=True, text=True,
+                                  timeout=10).stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def pressure():
+    """(whether this machine is under pressure, why) - Board #246 A, notes/PLAN-TWO-GATES.md: low resource mode is on, or
+    macOS warns of its memory. One project's config runs the machine's CPU watch, so its state is looked for on this
+    project's Board and on those of `projects`. A reading that is not there, or is old, is no pressure, and is said."""
+    import board as board_py
+    folders = [board_py.board_dir()]
+    for name in _CFG.get("projects", {}):
+        with contextlib.suppress(config.ConfigError):
+            folders.append(config.other_project(name)["board_dir"])
+    mode = "not read"
+    for folder in folders:
+        try:
+            with open(os.path.join(folder, "cpu_watch.json"), encoding="utf-8") as fh:
+                state = json.load(fh)
+            if time.time() - state["last"]["at"] <= board_py.CPU_STALE:
+                mode = "on" if "on" in (mode, state.get("mode")) else "off"
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    level = _memory_level()
+    return mode == "on" or (level or 0) > 1, (f"low resource mode {mode}, macOS's memory level "
+                                              f"{'not read' if level is None else f'{level} (1 is normal)'}")
+
+
 def _gate_beside_main(where, tip, because_tests, copy):
-    """The branch's landing gate, and main's own at `tip` beside it, in parallel, on a clone in `copy` - run at every
+    """The branch's landing gate, and main's own at `tip` beside it, in parallel, on a clone in `copy` - after it where
+    the machine is under pressure (`pressure()`, read once, here), and then not at all if the branch's is red. Run at every
     code landing, no record of main kept (V162 MEDIUM 1: one keyed by main's tree would have hit at 0 of the last 7
     landings; measured, the pair took no longer than one). Red: the branch's gate failed. Refused, unless
     `because_tests` carries the reviewer's words: the branch passes fewer tests than main, or one that passed on main is
@@ -323,23 +356,30 @@ def _gate_beside_main(where, tip, because_tests, copy):
     runs: no tolerance (condition 11)."""
     base, own = _clone_at(where, os.path.join(copy, "tip"), tip), _branch_copy(where, os.path.join(copy, "branch"))
     on_main, on_branch, main_side = {}, {}, {}
+    pressed, why = pressure()
+    print(f"  the branch's gate and {where.main_branch}'s run {'one after the other' if pressed else 'side by side'}: {why}",
+          flush=True)
 
     def run_main():
         try:
             main_side["rc"] = run_gate(base, "landing", on_main, f"gate (landing) on {where.main_branch} {tip[:8]}")
-        except BaseException as e:      # said in this thread, below
+        except Exception as e:      # said below; a stop (SystemExit) goes on up, where main's gate has no thread
             main_side["error"] = e
     beside = threading.Thread(target=run_main)
-    beside.start()
+    if not pressed:
+        beside.start()
     try:
         rc = run_gate(own, "landing", on_branch)
     except BaseException:
         check.stop_all()        # main's gate too, before the join waits on it (V167 MEDIUM 1)
         raise
     finally:
-        beside.join()
+        if not pressed:
+            beside.join()
     if rc:
         raise Red(f"the landing gate is red on the copy of {where.top}")
+    if pressed:
+        run_main()
     if "error" in main_side:
         raise Refused(f"main's gate at {tip[:8]}, run beside the branch's, did not finish: {main_side['error']}")
     if main_side["rc"] and not on_main:

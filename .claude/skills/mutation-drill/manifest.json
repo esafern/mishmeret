@@ -1649,5 +1649,13 @@
    "VERSION": ["tests/test_readme_counts.py"]
   },
   "how": "recorded: notes/PLAN-SETUP-WORDS.md, the build (-- its selection -q)"
+ },
+ {
+  "file": "notes/two-gates/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "under_pressure_mains or counts_as_pressure"]
+  },
+  "how": "recorded: notes/PLAN-TWO-GATES.md, the build (-- its selection -q)"
  }
 ]

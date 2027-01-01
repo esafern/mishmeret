@@ -27,8 +27,8 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
    test, needs both options there.
 3. LAND, from your worktree, your branch checked out: `land.py land ROLE notes|code`. The role named in the config's
    `land.planned` names its plan with `--plan`. The script takes the hold, rebases as a step of its own, checks the
-   range's lanes, runs the gate on a copy of your worktree with main's beside it (code: you may edit meanwhile, not
-   commit), merges with `--ff-only`, then runs the gate again on a frozen copy of the main tree, and releases the hold.
+   range's lanes, runs the gate on a copy of your worktree with main's beside it, or after it on a machine under
+   pressure, which takes up to one suite longer and is said (code: you may edit meanwhile, not commit), merges with `--ff-only`, then runs the gate again on a frozen copy of the main tree, and releases the hold.
    A branch that passes fewer tests than main, or skips, xfails, deselects or no longer collects one that passed there
    (a test removed or renamed included), is refused unless `--because-tests` carries the reviewer's words. A code
    landing collects the tests before it takes the hold (the branch's head, its base, main's tip), and refuses a test

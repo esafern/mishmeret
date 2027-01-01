@@ -84,7 +84,8 @@ flowchart LR
    taken out.
 5. The builder lands it through `land.py land`: the verifier's READY TO LAND for its head is read from the Board, the
    tests are collected to refuse one the branch removed before main is held, main is held, the branch is rebased,
-   the gate runs beside main's and is compared with it test by test, main moves forward, and the hold is released.
+   the gate runs beside main's (after it, on a machine under pressure) and is compared with it test by test, main moves
+   forward, and the hold is released.
 6. The operator pins main's new head and tells each project that pins Mishmeret what the landing brings. A push waits
    for the reviewer's word.
 

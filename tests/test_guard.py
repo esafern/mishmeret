@@ -2216,6 +2216,7 @@ def _placeholder_clone_and_worktree(tmp_path, monkeypatch, gate_rc=0, hold_rc=0)
     monkeypatch.setattr(land, "lane_check", lambda repo, role, **kw: (0, "PASS"))
     monkeypatch.setattr(land, "board", board)
     monkeypatch.setattr(land, "run_gate", lambda tree, name, *_: calls["gate"].append(tree) or gate_rc)
+    monkeypatch.setattr(land, "pressure", lambda: (False, "placeholder"))       # whatever this machine is under
     # the names before the hold: their own tests put the real check back (_names_landing)
     monkeypatch.setattr(land, "_names_before_hold", lambda where, because, copy: None)
     noon = datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
@@ -3237,6 +3238,105 @@ def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypa
     with pytest.raises(SystemExit):
         land._gate_beside_main(land.Where(str(tree)), git(main, "rev-parse", "main").strip(), None, str(copy))
     assert time.monotonic() - started < 10 and seen and check_py.LIVE == set(), (seen, check_py.LIVE)
+
+
+def test_under_pressure_mains_gate_runs_after_the_branchs(tmp_path, monkeypatch, capsys):
+    """Board #246 A (notes/PLAN-TWO-GATES.md): under pressure main's gate starts once the branch's has ended, otherwise
+    while it runs, and the landing says which and why. After it, too: the two are compared, a red branch raises (main's
+    is then not run), main's own failure is refused with its words, and a stop in main's gate stays a stop."""
+    import threading
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    where, tip = land.Where(str(tree)), git(main, "rev-parse", "main").strip()
+    ran, mains = [], threading.Event()
+    does = {"branch": lambda: 0, "main": lambda: 0}
+
+    def gate(t, name, record=None, label=None):
+        side = "main" if t.endswith(os.sep + "tip") else "branch"
+        ran.append(side + " begins")
+        if side == "main":
+            mains.set()
+        else:
+            ran.append("together" if mains.wait(0.5 if pressed else 10) else "alone")
+        record.update({"t::a": "passed"} if side == "branch" else {"t::a": "passed", "t::b": "passed"})
+        rc = does[side]()
+        ran.append(side + " ends")
+        return rc
+    monkeypatch.setattr(land, "run_gate", gate)
+
+    def run(n):
+        ran.clear()
+        mains.clear()
+        (tmp_path / n).mkdir()
+        land._gate_beside_main(where, tip, None, str(tmp_path / n))
+    for pressed, way in ((False, "side by side"), (True, "one after the other")):
+        monkeypatch.setattr(land, "pressure", lambda: (pressed, "placeholder why"))
+        with pytest.raises(land.Refused, match=r"not collected here \(1\): t::b"):
+            run(way)
+        assert f"  the branch's gate and main's run {way}: placeholder why\n" in capsys.readouterr().out
+        assert ("together" in ran) is not pressed, ran
+    assert ran == ["branch begins", "alone", "branch ends", "main begins", "main ends"]
+
+    def fault():
+        raise land.Refused("placeholder fault")
+    does["main"] = fault
+    with pytest.raises(land.Refused, match="did not finish: placeholder fault"):
+        run("fault")
+
+    def stop():
+        raise SystemExit(128 + 15)
+    does["main"] = stop
+    with pytest.raises(SystemExit):
+        run("stop")
+    does["branch"] = lambda: 1
+    with pytest.raises(land.Red):
+        run("red")
+    assert ran == ["branch begins", "alone", "branch ends"]
+
+
+def test_what_counts_as_pressure(tmp_path, monkeypatch):
+    """Board #246 A: low resource mode on, on this project's Board or on that of a project in `projects` (one project runs
+    the machine's watch), or macOS's memory level over 1. An old reading, a broken file, a project that cannot be read
+    or a machine with neither reading is no pressure, and the words say what was not read."""
+    import time
+    import board
+    land = _land()
+    ours, theirs, stubs = tmp_path / "ours", tmp_path / "theirs", tmp_path / "bin"
+    for d in (ours, theirs, stubs):
+        d.mkdir()
+
+    def other(name):
+        if name == "Gone":
+            raise land.config.ConfigError("placeholder")
+        return {"board_dir": str(theirs)}
+    monkeypatch.setattr(board, "board_dir", lambda: str(ours))
+    monkeypatch.setattr(land.config, "other_project", other)
+    monkeypatch.setitem(land._CFG, "projects", {"Gone": {}, "Other": {}})
+    monkeypatch.setenv("PATH", str(stubs))         # no sysctl, until one is put here
+
+    def watch(folder, mode, age=0):
+        (folder / "cpu_watch.json").write_text(json.dumps({"mode": mode, "last": {"at": time.time() - age}}),
+                                               encoding="utf-8")
+
+    def level(text):
+        (stubs / "sysctl").write_text('#!/bin/sh\n[ "$*" = "-n kern.memorystatus_vm_pressure_level" ] || exit 9\n'
+                                      f"echo '{text}'\n", encoding="utf-8")
+        (stubs / "sysctl").chmod(0o755)
+    no_level = "macOS's memory level not read"
+    assert land.pressure() == (False, f"low resource mode not read, {no_level}")
+    for folder in (ours, theirs):
+        watch(folder, "on")
+        assert land.pressure() == (True, f"low resource mode on, {no_level}"), folder
+        watch(folder, "on", age=board.CPU_STALE + 60)
+        assert land.pressure() == (False, f"low resource mode not read, {no_level}"), folder
+    watch(ours, "on")
+    watch(theirs, "off")
+    assert land.pressure()[0], "one watch's off does not undo another's on"
+    (ours / "cpu_watch.json").write_text("[", encoding="utf-8")
+    for read, under in (("1", False), ("2", True), ("4", True)):
+        level(read)
+        assert land.pressure() == (under, f"low resource mode off, macOS's memory level {read} (1 is normal)")
+    level("unknown oid")
+    assert land.pressure() == (False, f"low resource mode off, {no_level}")
 
 
 def test_the_branch_is_gated_on_a_copy_that_no_one_edits(tmp_path, monkeypatch):
