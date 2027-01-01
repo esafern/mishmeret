@@ -26,7 +26,26 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   RESOURCE MODE came on at 09:09. Stopped; one script did the count in 16 s.
 - GIRSA (#3148): its work on the audit's list starts after ours. OWED to girsa-operator when #244's work is on main, pushed and
   pinned: the full sha, and what the new pin newly refuses or asks of a config.
-- MESSAGES SENT: #3149 to the builder (#244's work and its rules); #3150 to the verifier (the pin's check).
+- PUSHED, 8027bed3..ff559d7c, 26 commits, on the reviewer's "yes" in my pane (09:37), fetched and the hooks' switch looked for again
+  first; read back by ls-remote.
+- ONE HEAVY RUN AT A TIME ON THIS MAC, across all projects, the reviewer's words in my pane, 09:37, until they lift it: a full suite,
+  a drill, the guard tests or any run over a minute starts through `/usr/bin/lockf -k /tmp/mac-heavy-tests.lock nice -n 10`, the lock
+  outermost (before land.py, check.py, slots.py), never one inside another, no limit that counts the wait, no suite in parts. A
+  second run was seen to wait; the lock opens inside a fence (the architect, the builder). Not first come, first served: my landing
+  waited an hour. The three roles have it (#3154 to #3156), each in its state.
+- THE TWO PROCESSES OF 7.5 GB, 08:33 to 09:23, which the reviewer asked about: no test. Kraken, two pages at a time, 07:42 to 09:25,
+  of a session with no role. One page of it under the lock: peak memory footprint 8,029,278,792 bytes, maximum resident set size
+  1,674,559,488. So the last line of `time -l` is read, not the resident size alone.
+- #246 ANSWERED A, 10:45 (Girsa's #3157, asked on our Board): a landing's two suites one after the other when the Mac is under
+  pressure. The builder's, in #244's second landing, the last (#3165, #3166).
+- #244'S FIRST LANDING: dca3ae6e..a880b089 (READY TO LAND, #3159), 845 passed and 114 skipped in the builder's fence, pinned by the
+  hand: the six tests, and a typed answer that outlives a redraw.
+- OUR PIN HAS MOVED: LANDED 1bb46bdf..e31d1680, 959 passed on the branch, on main before and after; 1,588 s under the lock; its copy
+  in ~/Library/Caches/mishmeret-land gone. e31d1680 pinned. Read back: the hand gave way at 10:51:16, two doors, --ask rc 0; the
+  hooks' text as it was; the Board's server new, its page 200. The roles told. The three other trees stand on 3a127965 till rebased.
+- A MISS OF THE GUARD met again: `land.py land` with a help option is refused [land-role] (#3073, 1).
+- MESSAGES SENT: #3149, #3155 and #3165 to the builder; #3150 and #3154 to the verifier; #3156 to the architect; the pin's landing to
+  each of the three; to girsa-operator, on its Board, #15158, #15162 and #15169.
 
 ## O41. The forty-first session, 2026-12-31 from 15:38 (the hooks' "Now:")
 

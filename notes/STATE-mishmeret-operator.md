@@ -4,14 +4,13 @@ The log: `notes/LOG-mishmeret-operator.md`, by item.
 
 ## Now (O42, 2027-01-01)
 
-#244 A: what blocks 1.0 is built, by the builder (#3149); all else stays frozen (#3083). After its last landing: the push asked, the pin, girsa-operator told the sha and what it newly asks (#3148); Girsa and Norm move once. Then the closing read since bdcd73b, the tag. The audit's folder is read only; nothing of its PRIVATE reports goes out.
-THE PUSH of #242 A, through ff559d7c, scanned: stopped by Claude Code's permission check; the reviewer's word in my pane lets it through (O35).
-OUR PIN to 6be40ad2 (#240 A): d3dd6d7b, operator-ownpin-6be40ad2, READY (#3151); lands after the push. Then the hand, hooks and Board's server read back, the roles told (O41, THE ROUND LANDED).
+ONE HEAVY RUN AT A TIME ON THIS MAC, all projects, till the reviewer lifts it: a suite, a drill, the guard tests, any run over a minute, landings too: `/usr/bin/lockf -k /tmp/mac-heavy-tests.lock nice -n 10 ...`, outermost, in the background, no suite in parts (the log, O42).
+#244 A: what blocks 1.0 is built, by the builder (#3149); all else stays frozen (#3083). Its first landing is a880b089; the second, the last, brings #246 A too. After it I ask one push and our second pin move, then tell girsa-operator the sha and what it newly asks (#3148, #246); Girsa and Norm move once. Then the closing read since bdcd73b, the tag. The audit's folder is read only; nothing of its PRIVATE reports goes out.
+A push stopped by Claude Code's permission check: the reviewer's yes in my pane lets it through.
 #241 A: a model tries the README after January 3; I prepare the folder and steps. A role moved out of the fence or in: O41's order.
 The finds of #2167, #2173, #2184, #2814 (9, 10) and #2851: on the Board alone till closed on main; read the range for them
 before a push.
 AT 97% OF THE 7-DAY WINDOW (#164 A): finish, commit, exit.
-ALL THREE RUN 3a127965.
 NORM'S MESSAGES go by the Board both ways: `board.py send --to sefaria-citation-normalizer/norm-operator`.
 Norm's or Girsa's clone gone or moved: our guard refuses every command (#3059, NOTE 4).
 After Homebrew moves Python, the hand and the Board's server are restarted, main free (#230).
@@ -57,16 +56,15 @@ Pins, heads and the push: read live (`board.py facts`, git); values with times i
 
 ## Next
 
-1. First: the inbox; #242's push; our pin; the hand; each code landing pinned.
+1. First: the inbox; #244's last landing; the hand; each code landing pinned.
 2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
    My worktree: ~/work/mishmeret-operator-core.
 3. Push-and-pin's retired values: the builder's, #432.
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
-   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa, Norm: done.
-4. At each landing: the pin at once; girsa-operator told.
-   Shims' line 2 (#1004): the builder's list.
+   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log).
+4. Shims' line 2 (#1004): the builder's list.
    THE MONTHLY AUDIT (#79 A): REQUESTs to the architect (audit) and the verifier (drill, `--hold`, #81 A); NEXT 2027-01-15.
 
 Disposable: scratchpad .../s/890255016893 (O42). Kept in .night/operator-keep/: Norm's notes, the push's pushscan.py and mknames.py (run copies), the reviewer's three
