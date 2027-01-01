@@ -296,6 +296,13 @@ def git(where, *args):
     return r.stdout.strip()
 
 
+def ignored(root, paths, *options):
+    """{path: the ignore file, its line and the pattern} of those of `paths` that git, run with `options`, would not add:
+    a tracked file is never one."""
+    r = subprocess.run(["git", "-C", root, *options, "check-ignore", "-v", "--", *paths], capture_output=True, text=True)
+    return {path: by for by, path in (line.split("\t", 1) for line in r.stdout.splitlines())}
+
+
 def files(root, project, operator, roles, foreign, protect, commit, sessions=False, start=None, verifier=None):
     """{path from the root: its text} - what the guard needs, settings.json merged with the project's own; with
     `sessions`, the sessions part and each role's drawing keys too. `start(role)`: a Claude Code role's start line,
@@ -331,6 +338,11 @@ def files(root, project, operator, roles, foreign, protect, commit, sessions=Fal
     for line in [IGNORED, BRIEFS_IGNORED, LOCAL_IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
         if line not in ignore.splitlines():
             ignore += ("" if not ignore or ignore.endswith("\n") else "\n") + line + "\n"
+    # the hooks' bytecode, each tree's own: `git add -A` committed it, and the next role's merge stopped on its own
+    # (Board #244 A, the full audit's 4d-M3); none added where a line of the project's own ignores it in every folder
+    at = ["__pycache__/x.pyc", ".claude/__pycache__/x.pyc"]
+    if len(ignored(root, at, "-c", "core.excludesFile=/dev/null")) < len(at):
+        ignore = ignore.removesuffix("\n") + "\n__pycache__/\n"
     out[".gitignore"] = ignore
     if protect:
         out[".claude/hooks/ref_hook.py"] = HOOK_SHIM.format(module="ref_hook")
@@ -642,6 +654,14 @@ def main(argv):
                                  [moved(c) for c in commands], [moved(s) for s in skills], presence=presence,
                                  show=tilde)
         steps.append((f"{r}'s start", f"cd {tilde(w)} && " + (line if pi else start(r))))
+    # A PROJECT THAT IGNORES .claude/ (Board #244 A, the full audit's 4b-M3): the `git add` below stopped, the commit
+    # after it did not, and each worktree was made with no hook in it, unsaid
+    never = ignored(root, list(made))
+    if never:
+        print(f"\nNO GUARD IN A ROLE'S WORKTREE: git ignores {len(never)} of these files ({next(iter(never))} is one), "
+              "so no commit and no worktree holds them. Before the steps below, take out the line that ignores them:"
+              + "".join(f"\n  {by}" for by in dict.fromkeys(never.values()))
+              + "\nand name by itself what should stay out of git in that folder.")
     print(("\nThen, in your own terminal or the operator's, in order:" if a.write else
            "\nNothing written (--write writes it). Then, in order:"))
     for i, (what, command) in enumerate(steps, 1):

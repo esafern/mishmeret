@@ -1639,5 +1639,15 @@
    "mishmeret/board_server.py": ["tests/test_board.py", "-k", "outlives_every_redraw or beside_the_pointer"]
   },
   "how": "recorded: notes/PLAN-DRAFTS.md, the build (-- its selection -q)"
+ },
+ {
+  "file": "notes/setup-words/mutations.json",
+  "default": "mishmeret/setup_project.py",
+  "selection": {
+   "mishmeret/setup_project.py": ["tests/test_setup_project.py", "-k", "readmes_own_lines or guards_files_is_told or role_of_its_own"],
+   "README.md": ["tests/test_setup_project.py", "-k", "neither_of_gits_hooks"],
+   "VERSION": ["tests/test_readme_counts.py"]
+  },
+  "how": "recorded: notes/PLAN-SETUP-WORDS.md, the build (-- its selection -q)"
  }
 ]

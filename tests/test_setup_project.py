@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -145,7 +146,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
         (bare / ".claude" / "settings.json").read_text())["hooks"]["SessionStart"]]
     assert ends() == ["", "--core"], ends()
     assert not (bare / ".claude" / "land.py").exists() and not (bare / ".claude" / "board").exists()    # not the pin's
-    git("rm", "-q","--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
+    git("rm", "-q", "--cached", "mishmeret/briefs/core.md")       # a pin with the modes and no core: the entries alone
     nocore = git(*ID, "commit-tree", git("write-tree"), "-p", "HEAD", "-m", "the modes, no core")
     git("reset", "-q")
     bare = kept(clone(tmp_path / "bare-2"), nocore)
@@ -175,7 +176,7 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
     # skills' links never committed (notes/PLAN-SKILLS-REACH.md)
     assert "~/work/placeholder-pi && pi --role ex-pi" in (root / ".claude/agents/ex-pi.md").read_text()
     assert (root / ".gitignore").read_text() == \
-        "build/\n.claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n"
+        "build/\n.claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n__pycache__/\n"
     assert "stand_in(__name__, \".claude/link_skills.py\", \"link_skills\", \"command\")" in \
         (root / ".claude" / "link_skills.py").read_text()
     for rel in written(root):
@@ -422,7 +423,7 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
         assert f"wrote      {name}" in out.stdout and os.access(root / name, os.X_OK), out.stdout
     assert "the config has no Board part" in out.stdout and "--install-watch" in out.stdout, out.stdout     # LOW 1
     assert (root / ".gitignore").read_text() == \
-        ".claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n.night/\n"      # LOW 2
+        ".claude/skills/mishmeret-*\n.claude/briefs/\n.mishmeret/config.local.json\n.night/\n__pycache__/\n"      # LOW 2
     # the briefs checked at the run's end (notes/PLAN-BRIEF-CORE.md item 5): no core yet, said; a linked core a brief
     # does not name, its fault printed, never a stop
     # read against the core of the pin it runs from, before any start links it (mishmeret-verifier's MEDIUM 1 on
@@ -706,9 +707,9 @@ class Toy:
     def __init__(self, tmp_path):
         home = tmp_path / "home"
         self.work, self.book, mm = home / "work", home / "work" / "book", home / "work" / "mishmeret"
-        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE"))}
-        self.env.update({k: os.environ[k] for k in ("MISHMERET_TEST_COPIES", "MISHMERET_TEST_SLOTS")}, HOME=str(home),
-                        PYTHONDONTWRITEBYTECODE="1")
+        # no PYTHON... of the caller's: with its bytecode off, the hooks' own was never seen (the full audit's 4d-M3)
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE", "PYTHON"))}
+        self.env.update({k: os.environ[k] for k in ("MISHMERET_TEST_COPIES", "MISHMERET_TEST_SLOTS")}, HOME=str(home))
         for who in ("AUTHOR", "COMMITTER"):
             self.env.update({f"GIT_{who}_NAME": "placeholder", f"GIT_{who}_EMAIL": "placeholder@example.org"})
         shutil.copytree(PKG, mm / "mishmeret", ignore=shutil.ignore_patterns("__pycache__"))
@@ -813,6 +814,66 @@ def test_the_readmes_own_lines_set_up_a_project_and_land_a_change(tmp_path):
     failed = run(land_line, work, "builder", rc=1)
     assert "test_app" in failed and main() == head, failed
     assert run("git status --porcelain", book) == ""        # the Board's record, written by now, is in no repository
+    # the hooks' bytecode, which each tree has by now, is in no commit (the full audit's 4d-M3)
+    assert (work / ".claude" / "__pycache__").is_dir() and (book / ".claude" / "__pycache__").is_dir()
+    assert run("git add -A && git status --porcelain", work, "builder") == ""
+
+
+def test_the_readmes_setup_installs_neither_of_gits_hooks_and_its_option_both(tmp_path):
+    """Board #244 A, the full audit's 4d-M2 (its d4.py): the README did not say that its setup installs no ref hook and
+    no push hook, and a builder's script, which the guard does not read, pushed main. With the option that it now names,
+    the step printed for them installs both, and the same script is refused."""
+    with open(os.path.join(os.path.dirname(PKG), "README.md"), encoding="utf-8") as fh:
+        option = re.search(r"It installs neither of git's hooks, .*?`(--protect '[^']+')`", fh.read(), re.S).group(1)
+    for given, both in (("", False), (option, True)):
+        toy = Toy(tmp_path / str(both))
+        run, book, work = toy.run, toy.book, toy.work / "book-builder"
+        run("git init -q --bare ../remote.git && git remote add origin ../remote.git && git push -q origin main", book)
+        before = run("git --git-dir=../remote.git rev-parse main", book)
+        toy.steps(run(f"{readme_lines()[0]} {given}", book))
+        ours = [h for h in ("reference-transaction", "pre-push") if (book / ".git" / "hooks" / h).exists()]
+        assert ours == (["reference-transaction", "pre-push"] if both else []), ours
+        (work / "rel.py").write_text("import subprocess\nsubprocess.run(['git', 'push', '-q', '../remote.git', "
+                                     "'HEAD:main'], check=True)\n")
+        said = run("python3 rel.py", work, "builder", rc=1 if both else 0)
+        assert ("refused by the push hook" in said) == both, said
+        assert (run("git --git-dir=../remote.git rev-parse main", book) == before) == both
+
+
+def test_a_project_that_ignores_the_guards_files_is_told_that_its_worktrees_have_none(tmp_path):
+    """Board #244 A, the full audit's 4b-M3 (its s2.py): with `.claude/` ignored, the printed `git add` stopped, the
+    commit after it went through, and the builder's worktree had no hook, unsaid. Now said, with the line to take out;
+    with it out, the worktree has the hook. A project that ignores bytecode by a line of its own gets no second one."""
+    toy = Toy(tmp_path)
+    run, book = toy.run, toy.book
+    (book / ".gitignore").write_text(".venv/\n*.py[cod]\n.claude/\n")
+    run("git commit -q -am ignore", book)
+    setup_line = readme_lines()[0]
+    out = run(setup_line.replace(" --write", ""), book)
+    warned, steps = out.split("\nNothing written")
+    assert "NO GUARD IN A ROLE'S WORKTREE: git ignores" in warned and ".gitignore:3:.claude/" in warned, out
+    assert len(re.findall(r"\.gitignore:\d", warned)) == 1, "the one line, once"
+    out = run(setup_line, book)
+    assert "NO GUARD IN A ROLE'S WORKTREE" in out
+    text = (book / ".gitignore").read_text()
+    assert "__pycache__" not in text, text
+    (book / ".gitignore").write_text(text.replace(".claude/\n", "", 1))
+    out = run(setup_line, book)
+    assert "NO GUARD" not in out
+    run("git add -A && git commit -q -m setup", book)
+    toy.steps(out)
+    assert (toy.work / "book-builder" / ".claude" / "hooks" / "role_guard.py").exists()
+
+
+def test_a_new_projects_verifier_is_a_role_of_its_own_or_the_setup_is_refused(tmp_path):
+    """mishmeret-verifier's #3144, NIT 1: no test gave `--verifier` to a new project."""
+    toy = Toy(tmp_path)
+    line = readme_lines()[0].replace(" --landing", " --role checker=../book-checker --landing --verifier ")
+    refused = toy.run(line.replace("--verifier ", "--verifier nobody"), toy.book, rc=1)
+    assert "not written: " in refused and "land.verifier 'nobody' is not one of the roles" in refused, refused
+    assert toy.run("git status --porcelain", toy.book) == ""
+    toy.run(line.replace("--verifier ", "--verifier checker"), toy.book)
+    assert toy.config()["land"]["verifier"] == "checker"
 
 
 def test_a_project_with_the_guard_alone_gains_the_landing_by_what_the_setup_prints(tmp_path):

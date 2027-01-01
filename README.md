@@ -365,6 +365,9 @@ check, which lets every role change every file until you write your own. It then
 in order: the pin, the commit, the builder's worktree, the Board, and each role's start. Without `--write` it only says
 what it would do.
 
+It installs neither of git's hooks, so a script that moves main or pushes by itself is not stopped: for both, add
+`--protect 'refs/tags/v*'` (the tags that only the operator may then move), and run the step that it prints for them.
+
 A person starts each role, in a terminal of its own, by the line printed for it: the guard refuses to let one session
 start another as a role.
 
@@ -412,5 +415,12 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 - [A role run by pi](docs/REFERENCE.md#a-role-run-by-pi)
 - [How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)
 - [Tests](docs/REFERENCE.md#tests)
+
+## The version
+
+[VERSION](VERSION) holds it, as three numbers. A change raises the first where a project must change its config or its
+settings as it moves its pin, the second where it brings something new, and the third where it only mends. Main
+carries the number of the release that comes next; the release is the commit that the operator tags `v` and that
+number, on the reviewer's word. A project still pins a commit, never a number.
 
 MIT license (`LICENSE`).

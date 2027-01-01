@@ -433,6 +433,7 @@ def test_git_is_asked_of_the_objects_once_more_and_waited_for_so_long_and_no_lon
     """#3098: a git that gives no answer is a refusal, and the next request is served; one that finds a fault while a
     pack is put in another's place is asked again; an object that is not there is a fault as one with other bytes is."""
     import hand as hand_py
+    import land  # noqa: F401  (by the suite's own config: loaded first by this one's, it kept its verdict rule, #3152)
     repo.stop()
     monkeypatch.setenv("MISHMERET_CONFIG", repo.path)
     head, real, once = repo.commit("notes/LOG.md", "a note\n"), shutil.which("git"), tmp_path / "once"

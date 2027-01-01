@@ -190,7 +190,8 @@ text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside wha
 cannot answer blocks the call, where without it Claude Code runs it (notes/PLAN-M2-2-FAIL-CLOSED.md); a project's own
 role_guard entry with a shorter timeout, or without that key in its command's entry, or for some tools alone, is said,
 kept, and so is `"disableAllHooks": true` in that file, which turns the guard off), the
-shipped skills' line in `.gitignore` (Skills shipped to every project, below), and an agent file for each Claude Code
+shipped skills' line in `.gitignore` (Skills shipped to every project, below) and one for `__pycache__/`, where the
+project has none (the hooks' bytecode, which a role's `git add -A` would commit), and an agent file for each Claude Code
 role, naming the start line it prints (the link step first); without `--write` it says what it would. The key's
 cost: a fault in `.claude/mishmeret_shim.py` or `.claude/hooks/role_guard.py` - conflict markers a stopped rebase
 leaves - blocks every tool in that tree, Edit and `git rebase --abort` included, each call shown blocked with the
@@ -219,7 +220,9 @@ changed since its last commit is in the printed `git add`.
 Every path under the home folder is written `~/...`. It
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each
-worktree, the ref hook's install (after the pin and the commit: the hook fails closed), each role's start. A pi role
+worktree, the ref hook's install (after the pin and the commit: the hook fails closed; it installs the push hook too, and
+without `--protect` neither is), each role's start. Where git ignores any of the files, as in a project that ignores
+`.claude/`, it says before the steps that no worktree would have the guard, and which line to take out. A pi role
 (`:pi`) gets an agent file too, which its start line appends to pi's system prompt; that line, printed by
 `pi_start.py` (the one agents.sh runs), runs pi with the pin's `pi_guard.ts`. Its costs: each project keeps its own
 copy of the shim's helper, which a later run does not replace; a pi role is guarded only when started by its line - a

@@ -1,0 +1,9 @@
+[
+  ["g1 the hooks' bytecode not ignored (4d-M3)", "ignore = ignore.removesuffix(\"\\n\") + \"\\n__pycache__/\\n\"", "pass", null, "readmes_own_lines"],
+  ["g2 a second line where the project ignores bytecode", "\"core.excludesFile=/dev/null\")) < len(at):", "\"core.excludesFile=/dev/null\")) <= len(at):"],
+  ["g3 a project that ignores .claude/ is not told (4b-M3)", "    if never:\n", "    if False:\n", null, "guards_files_is_told"],
+  ["g4 the line to take out said once a file", "dict.fromkeys(never.values())", "never.values()", null, "guards_files_is_told"],
+  ["g5 the README silent on git's hooks (4d-M2)", "It installs neither of git's hooks, so a script", "A script", "README.md", "neither_of_gits_hooks"],
+  ["g6 a new project's --verifier is not read (#3144)", "(a.verifier or a.operator) if a.landing", "a.operator if a.landing", null, "verifier_is_a_role_of_its_own"],
+  ["g7 no version number", "1.0.0\n", "next\n", "VERSION", "one_version_number"]
+]
