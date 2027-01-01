@@ -6,11 +6,9 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
 - #232's three are on main (V608). The fence's B2, B5: after 1.0 (#236 A). #3084's PRIVACY RULE binds each
-  review: the private half, the forms: beside #3090's file.
-  TO SEE: our pin's move d3dd6d7b (V610: READY TO LAND, after the push, #240), the first landing outside a fence
-  by the new code.
-- #244 A: the first landing is on main, a880b089 (V612). The second and last comes here: setup's words, README,
-  VERSION, #245 A, and owed in it #3159's LOW 1 and NIT 1, #3144's two, #3152.
+  review: the private half, the forms: beside #3090's file.- #244 A: the first landing is on main, a880b089 (V612). The second and last comes here: setup's words, README,
+  VERSION, #245 A, #246 A (land.py's two suites, #3165), and owed in it #3159's LOW 1 and NIT 1, #3144's two, #3152.
+  Then our pin's second move, and the closing read since bdcd73b (O42).
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi.

@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V613.** 2027-01-01 - #3167, the operator: our own pin is 6be40ad2, landed as e31d1680, the same patch id as d3dd6d7b (V610), one line of the config. SEEN: the first landing outside a fence by the new code
+  ended well, by the operator's word, and its copy is gone (`ls`: ~/Library/Caches/mishmeret-land is there, empty); the hand and the Board's server run from the new pin (`ps`), and the page served says
+  "Not pressed", which the old pin's does not. My worktree stands on it. #3154's two processes of 7.5 GB were no test of ours (the operator's O42). O42 also: of `time -l`, the peak memory footprint is the
+  line to read, so the 184 MB of V612, a resident size, is no bound. Coming with #244's second landing: #246 A, a landing's two suites one after the other when the Mac is under pressure (#3165).
 - **V612.** 2027-01-01 - #3164, the builder: the first landing of #244 A is on main, fd79c43e and a880b089, each the same patch id as the commit I checked (1dd20b16, 1164b141). Its gate, by the builder's
   word: 845 passed, 114 skipped in its fence; the largest process 184 MB, for the operator's #3154. Two rows in ESCAPES.md: 4c-M9; and the nine promises with no test. Five of the nine came in with pieces that
   I had passed (V172's, V397, V447, the secrets and the audit's lows): a miss of mine, kept on the Board. FROM NOW ON each new refusal or default in a diff is named beside the row that breaks it; one with
