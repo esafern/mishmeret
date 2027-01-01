@@ -208,6 +208,7 @@ const ago = ts => { if (!ts) return "no report yet"; const m = Math.round((Date.
   return m < 1 ? "reported just now" : m < 60 ? `reported ${m} min ago` : m < 1440 ? `reported ${Math.floor(m / 60)} h ${m % 60} min ago` : "reported " + when(ts); };
 let last = "", showDone = false, showQA = false, showDeferred = false, showTokens = false, showLandings = false, showVisitors = false, showMsgs = false, visitors = null, tokens = null, tokenDay = "", data = {items: [], roles: {}, qa: []};
 const changing = new Set();   // answered items the reviewer is changing (their options open again)
+const drafts = {};            // what stands typed and not sent in each item's box, by its number
 document.getElementById("key").innerHTML = STATES.map(([k, w]) => `<span${k === "background" ? ' class="bg"' : ""} style="--c:var(--st-${k})">${w}</span>`).join("");
 // WHAT THE SESSION ITSELF REPORTS (Q&A #56 ideas 1, 2 and 5): a prompt waiting for you in its pane, its context and
 // prompt cache as its status line last saw them (compacted, no context until its next turn: what it was at its last
@@ -322,7 +323,7 @@ function card(it, open) {
     ${opts ? `<div class="opts">${opts}</div>` : ""}
     ${open && a ? `<div class="answered">Changing your answer - it is now ${esc(a.answer)}. <button class="change" data-unchange="${it.id}">Keep it</button></div>` : ""}
     ${open && it.deferred ? `<div class="answered">Deferred ${esc(when(it.deferred.ts))} - answer it here, or <button class="change" data-undefer="${it.id}">Bring back</button></div>` : ""}
-    ${open ? `<div class="free"><textarea data-note="${it.id}" dir="auto" placeholder="${(it.options || []).length ? "A note with your choice, or your own answer" : "Your answer"}"></textarea>
+    ${open ? `<div class="free"><textarea data-note="${it.id}" dir="auto" placeholder="${(it.options || []).length ? "A note with your choice, or your own answer" : "Your answer"}">\n${esc(drafts[it.id] || "")}</textarea>
       <button data-send="${it.id}">Send</button>${a || it.deferred ? "" : `<button class="change" data-defer="${it.id}" title="Put this question off: it moves to Deferred, and its role is told to go on with other work">Later</button>`}</div>` : result}</div>`;
 }
 function planCard(p) {
@@ -547,11 +548,13 @@ function sayUnpressed(e) {   // beside the pointer, until it has moved or 4 s (B
 }
 async function openFile(el) {
   const body = {path: el.dataset.open, role: el.dataset.role};
-  say("", 0);
+  say("", 0); say("", 0, unpressed());      // a press held off just before is over too (#3131)
   const r = await fetch("/api/open", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
     .catch(() => ({text: () => "the Board's server does not answer"}));
   say((r.ok ? "Opened " : "Not opened: ") + await r.text(), r.ok ? 4000 : 8000);
 }
+// A TYPED ANSWER NOT YET SENT outlives every redraw (Board #244 A; notes/PLAN-DRAFTS.md): each redraw makes the boxes anew
+document.addEventListener("input", e => { if (e.target.dataset.note) drafts[e.target.dataset.note] = e.target.value; });
 async function send(id, answer) {
   const note = (document.querySelector(`textarea[data-note="${id}"]`) || {}).value || "";
   const body = answer === null ? {id, answer: note} : {id, answer, note};
@@ -560,7 +563,7 @@ async function send(id, answer) {
   const r = await fetch("/api/answer", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
   if (!r.ok) { document.getElementById("qtitle").textContent = "Not sent: " + await r.text(); return; }
   if (document.activeElement) document.activeElement.blur();
-  changing.delete(id);
+  changing.delete(id); delete drafts[id];
   refresh(true);
 }
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-open]")) openFile(e.target); });

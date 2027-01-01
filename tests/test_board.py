@@ -4260,6 +4260,8 @@ def test_a_press_held_off_is_said_beside_the_pointer(tmp_path, monkeypatch):
         page.wait_for_function("!unpressed().textContent", timeout=8000)      # by themselves
         page.evaluate("say('Opened a placeholder', 4000)")
         assert (page.locator("#opened").text_content(), sign.text_content()) == ("Opened a placeholder", "")
+        page.evaluate("sayUnpressed({clientX: 57, clientY: 99})")       # a path opened next, the pointer hardly moved
+        assert page.evaluate("openFile({dataset: {}}), unpressed().textContent") == "", "#3131: the words went on 4 s"
 
 
 def test_a_second_click_a_little_beside_the_first_is_held_off_too(tmp_path, monkeypatch):
@@ -4383,6 +4385,45 @@ def test_a_button_that_comes_to_a_still_pointer_is_not_pressed(tmp_path, monkeyp
         assert press() == ""
         gone(7)
         assert (bd.items()[7]["answer"]["answer"], bd.items()[7]["answer"]["note"]) == ("A", "a placeholder draft")
+
+
+def test_a_typed_answer_not_sent_outlives_every_redraw(tmp_path, monkeypatch):
+    """Board #244 A, the full audit's 4c-M9 (notes/PLAN-DRAFTS.md; its m9.py): a draft was kept only while its box had
+    the focus. It was lost at a role's status after the focus left, at a click on another question's option, and on
+    "Your questions" and Back; so too at Later and Bring back. It stands through each, as typed, goes out with the
+    answer, and is gone once sent. Placeholder questions."""
+    with _questions_page(tmp_path, monkeypatch, ["Question one", "Question two", "Question three"]) as (bd, page):
+        note = lambda n: page.locator(f'textarea[data-note="{n}"]')
+        draft = '\n  a long <b>"considered"</b> answer &amp; more\n\nתשובה </textarea>'
+        note(1).fill(draft)
+        note(3).fill("a note for three")
+        page.evaluate("document.activeElement.blur()")
+        page.evaluate("document.getElementById('item-1').id = 'item-1-old'")       # so a redraw is seen
+        bd.set_status("ex-builder", "working", now="placeholder")
+        page.evaluate("refresh(false)")
+        page.wait_for_function("document.getElementById('item-1')")
+        assert note(1).input_value() == draft, "a role's status, the focus elsewhere"
+        page.click('.opt[data-id="2"][data-key="A"]')
+        page.wait_for_function("!document.getElementById('item-2')")
+        assert note(1).input_value() == draft, "another question's option clicked"
+        page.click("#qatoggle")
+        page.wait_for_function("!document.getElementById('item-1')")
+        page.click("#toggle")
+        assert note(1).input_value() == draft, "Your questions, and Back"
+        page.click('button[data-defer="1"]')
+        page.wait_for_function("!document.getElementById('item-1')")
+        page.click("#deftoggle")
+        assert note(1).input_value() == draft, "Later"
+        page.mouse.move(5, 5)
+        page.click('button[data-send="1"]')
+        page.wait_for_function("!document.getElementById('item-1')")
+        given = {i: (it["answer"]["answer"], it["answer"]["note"]) for i, it in bd.items().items() if it["answer"]}
+        assert given == {1: (draft.strip(), ""), 2: ("A", "")}, "sent as typed, and no other question's words with it"
+        page.click("#toggle")
+        assert note(3).input_value() == "a note for three"
+        page.click("#toggle")
+        page.click('button[data-change="1"]')
+        assert note(1).input_value() == "", "sent: the box is empty again"
 
 
 def test_each_answer_goes_to_its_own_question_with_its_letter_and_note(tmp_path, monkeypatch):

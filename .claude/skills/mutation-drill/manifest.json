@@ -1631,5 +1631,13 @@
    "mishmeret/ref_hook.py": ["tests/test_ref_hook.py", "-k", "none_of_the_commands_settings"]
   },
   "how": "recorded: notes/PLAN-BLOCKING-TESTS.md, the build (-- its selection -q)"
+ },
+ {
+  "file": "notes/drafts/mutations.json",
+  "default": "mishmeret/board_server.py",
+  "selection": {
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "outlives_every_redraw or beside_the_pointer"]
+  },
+  "how": "recorded: notes/PLAN-DRAFTS.md, the build (-- its selection -q)"
  }
 ]

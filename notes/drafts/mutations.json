@@ -1,0 +1,8 @@
+[
+  ["f1 a box drawn empty", ">\\n${esc(drafts[it.id] || \"\")}</textarea>", "></textarea>", null, "outlives_every_redraw"],
+  ["f2 a draft's first empty line lost at each redraw", ">\\n${esc(drafts[it.id] || \"\")}</textarea>", ">${esc(drafts[it.id] || \"\")}</textarea>", null, "outlives_every_redraw"],
+  ["f3 a draft read as HTML", "${esc(drafts[it.id] || \"\")}</textarea>", "${drafts[it.id] || \"\"}</textarea>", null, "outlives_every_redraw"],
+  ["f4 a sent answer still in its box", " delete drafts[id];", "", null, "outlives_every_redraw"],
+  ["f5 one draft for every box", "drafts[e.target.dataset.note] = e.target.value", "for (const i of data.items) drafts[i.id] = e.target.value", null, "outlives_every_redraw"],
+  ["f6 \"Not pressed\" goes on over a file opened (#3131)", "say(\"\", 0); say(\"\", 0, unpressed());", "say(\"\", 0);", null, "beside_the_pointer"]
+]
