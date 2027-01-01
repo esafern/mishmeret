@@ -419,7 +419,7 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 
 ## The version
 
-[VERSION](VERSION) holds it, as three numbers. A change raises the first where a project must change its config or its
+The file `VERSION` holds it, as three numbers. A change raises the first where a project must change its config or its
 settings as it moves its pin, the second where it brings something new, and the third where it only mends. Main
 carries the number of the release that comes next; the release is the commit that the operator tags `v` and that
 number, on the reviewer's word. A project still pins a commit, never a number.

@@ -55,7 +55,7 @@ def test_mishmeret_has_one_version_number_and_the_readme_says_where():
     """Board #244 A: 1.0 needs a version number, in one place, and the README's rule for raising it."""
     assert re.fullmatch(r"\d+\.\d+\.\d+\n", read("VERSION"))
     part = read("README.md").split("\n## The version\n")[1].split("\n## ")[0]
-    assert "[VERSION](VERSION)" in part and read("VERSION").strip() not in read("README.md"), "no second copy to go stale"
+    assert "`VERSION`" in part and read("VERSION").strip() not in read("README.md"), "no second copy to go stale"
 
 
 def named(section):
