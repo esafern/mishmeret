@@ -5,21 +5,22 @@ The log: `notes/LOG-mishmeret-verifier.md`.
 ## Now
 
 - Open, the operator's: the shim's `--sh` with the pin missing (:236) untested.
-- The fence's five changes (Board #232 A), 0453d8f9 (V591), on main ..78d2c084. B2, B5: after 1.0
-  (#236 A). #3084's PRIVACY RULE binds each review: the private half, the forms: beside #3090's file.
+- #232's three are on main (V608). The fence's B2, B5: after 1.0 (#236 A). #3084's PRIVACY RULE binds each
+  review: the private half, the forms: beside #3090's file.
   TO SEE: our pin's move d3dd6d7b (V610: READY TO LAND, after the push, #240), the first landing outside a fence
-  by the new code. #232's three are on main (V608). NITs owed, at each file's next change: #3131
-  (board_server.py), #3144's two (setup_project.py), #3152 (test_hand.py).
+  by the new code.
+- #244 A: the first landing 1164b141 is READY TO LAND (V611, #3159). At its landing: ESCAPES.md's rows of 4c-M9 and
+  7m's tests. Owed: its LOW 1, NIT 1; #3144's two and #3152, with the second piece.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
-- Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
+- Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi.
 - Held from girsa-verifier (V11): nine notes with the builder; checked when one is touched.
 
 ## Next
 
-HEAVY RUNS: by the CPU check. #232: one at a time, the audit first; at 70% of the week
-nothing new. AT 97% (#164 A): finish the critical, commit, /finish-and-exit.
-THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
+HEAVY RUNS: ONE AT A TIME ON THIS MAC, not in parts, till the reviewer lifts it (#3154): in the background, outermost
+`/usr/bin/lockf -k /tmp/mac-heavy-tests.lock nice -n 10`. AT 97% (#164 A): finish the critical, commit, exit.
+THE DRILL (V466): done on 1f2ad1c6d; five GREEN rows are the builder's. The next, on the 15th's REQUEST, is
    compared with it (reviews/mutation-drill/, V511): one run, `--hold` c26/hold.py (V513), after
    `--baselines` with none red.
    THE FENCE: to see, the architect's next start (V481).
@@ -50,14 +51,14 @@ THE DRILL (V466): done on 1f2ad1c6d, reported; five GREEN rows are the builder's
   rule 45 timed); mt/ (#1299, #1301, #1304).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (second sessions' probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
-  check's cases, probes and drill results; c20/held.py prints main's holder, c21/test_vprobe.py the hook probe,
+  check's cases, probes and drill results; c21/test_vprobe.py the hook probe,
   c23/vreal_ask.py asks the live pin's hook or a copy's about a command; c26/hold.py the drill's `--hold`; c30/ the
   night's fence/mutate/M96/M97 scripts); pin12/ (V460, V459's visit.py), pin13/ (V470; shards.py, the
   suite in N parts; move_live.sh, a pin moved under a hand), audit/ (V461), bgb/ and
   bg2/ (V462, V468: trial.py runs real sessions), ts/ to ts3/ (V520-V522: real kills; grid.py), gn/ (no Board; sweep.py),
-  osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573), fb/ (muts.py: a rows file by the
+  osh/ (the own shim's grid; plant.py), hc/ (r45.sh, rule 45 now), ps3/ (V573), bt/ (rows.py: a rows file by the
   manifest). The rest by `ls`.
-- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 035767958485 (small files). Whose is not
+- My own old scratch folders: looked at, then deleted, no asking (Board #223 B); next, 093936321087. Whose is not
   known: `~/Library/Caches/mh-*`, `/private/tmp/mh-*` (V593, V609).
 
 ## How to resume

@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V611.** 2027-01-01 - #3153, the builder: the first landing of #244 A, six tests and the typed answer that was lost (4c-M9), 1164b141: READY TO LAND (typed #3159, copy #3160). Main loses the draft
+  in the audit's three cases, the head keeps it, in Chromium, Firefox and WebKit. 17 rows RED; my m2 GREEN: LOW 1, no test holds the draft when an answer is refused; its lines tried. NIT 1, "Keep it".
+  959 collected, 951 passed, #3152's eight red by my parts' order again; shards.py keeps the gate's order from now on. A FAULT OF MY OWN RUNNER IS MENDED WHEN IT IS FOUND, not met again at the next run.
+  Owed at its landing: the rows of 4c-M9 and of 7m's tests. blocking-tests-and-drafts-2027-01-01.md; verifier-keep/bt/.
+  #3154, the operator, for the reviewer: one heavy run at a time on this Mac, through a lock, no suite in parts; answered (#3158). My two suites were up when low resource mode went on, twice.
 - **V610.** 2027-01-01 - #3150, the operator: our own pin 3a127965 -> 6be40ad2 (Board #240 A), d3dd6d7b: READY TO LAND (typed #3151), after the push, as #240 says. Each fence, old and new, with each
   pin's code inside it: a role that is up keeps working. The hand's landing takes about 5 s longer. The suite in three parts: 935 passed, 8 failed by the order of my parts; in the file's own order all
   pass. NIT 1 to the builder (#3152): a test that loads land.py first, under another project's config, leaves the verdict rule on. A RED UNDER LOAD IS READ BEFORE IT IS CALLED LOAD: the machine
