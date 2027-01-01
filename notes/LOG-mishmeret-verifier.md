@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V614.** 2027-01-01 - #3170, the builder: the second landing of #244 A, the last before 1.0, with #245 A and #246 A, 44134f33: NOT YET (typed #3171). Two MEDIUM in setup_project.py: a setup run twice before its
+  commit prints no add and no commit, and its steps give a worktree with no guard (since 24bee91f; an old test held it so); the new warning takes a file let in by a `!` line for an ignored one. LOW 1, land.py
+  since 42021d89: a stop while main's suite alone still runs leaves it running. LOW 2: two promises with no test. NIT 1, NOTE 1. The suite 965 of 965 in one process under the lock; 32 rows RED, mine 7 of 9.
+  #245 was wider than its item: code after the verdict landed too, on main. A STEP PRINTED IS FOLLOWED AS PRINTED: both MEDIUMs came from doing what the setup says, where the test did it by hand. A MEND IS RUN
+  BEFORE IT IS SENT (R37): my first for the warning silenced it whole. setup-words-and-two-gates-2027-01-01.md; verifier-keep/s2/. Owed at its landing: the rows of 4d-M3, 4b-M3, 4d-M2, #245 (V605 passed it), LOW 1.
 - **V613.** 2027-01-01 - #3167, the operator: our own pin is 6be40ad2, landed as e31d1680, the same patch id as d3dd6d7b (V610), one line of the config. SEEN: the first landing outside a fence by the new code
   ended well, by the operator's word, and its copy is gone (`ls`: ~/Library/Caches/mishmeret-land is there, empty); the hand and the Board's server run from the new pin (`ps`), and the page served says
   "Not pressed", which the old pin's does not. My worktree stands on it. #3154's two processes of 7.5 GB were no test of ours (the operator's O42). O42 also: of `time -l`, the peak memory footprint is the
