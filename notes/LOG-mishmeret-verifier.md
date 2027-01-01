@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V612.** 2027-01-01 - #3164, the builder: the first landing of #244 A is on main, fd79c43e and a880b089, each the same patch id as the commit I checked (1dd20b16, 1164b141). Its gate, by the builder's
+  word: 845 passed, 114 skipped in its fence; the largest process 184 MB, for the operator's #3154. Two rows in ESCAPES.md: 4c-M9; and the nine promises with no test. Five of the nine came in with pieces that
+  I had passed (V172's, V397, V447, the secrets and the audit's lows): a miss of mine, kept on the Board. FROM NOW ON each new refusal or default in a diff is named beside the row that breaks it; one with
+  no row is a finding. Next from the builder: the second landing and the last, with #3159's LOW and NIT.
 - **V611.** 2027-01-01 - #3153, the builder: the first landing of #244 A, six tests and the typed answer that was lost (4c-M9), 1164b141: READY TO LAND (typed #3159, copy #3160). Main loses the draft
   in the audit's three cases, the head keeps it, in Chromium, Firefox and WebKit. 17 rows RED; my m2 GREEN: LOW 1, no test holds the draft when an answer is refused; its lines tried. NIT 1, "Keep it".
   959 collected, 951 passed, #3152's eight red by my parts' order again; shards.py keeps the gate's order from now on. A FAULT OF MY OWN RUNNER IS MENDED WHEN IT IS FOUND, not met again at the next run.

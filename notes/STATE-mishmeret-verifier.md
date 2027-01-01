@@ -9,8 +9,8 @@ The log: `notes/LOG-mishmeret-verifier.md`.
   review: the private half, the forms: beside #3090's file.
   TO SEE: our pin's move d3dd6d7b (V610: READY TO LAND, after the push, #240), the first landing outside a fence
   by the new code.
-- #244 A: the first landing 1164b141 is READY TO LAND (V611, #3159). At its landing: ESCAPES.md's rows of 4c-M9 and
-  7m's tests. Owed: its LOW 1, NIT 1; #3144's two and #3152, with the second piece.
+- #244 A: the first landing is on main, a880b089 (V612). The second and last comes here: setup's words, README,
+  VERSION, #245 A, and owed in it #3159's LOW 1 and NIT 1, #3144's two, #3152.
 - Every code landing needs this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`); land.py matches
   it by patch-id and lets doc-only commits after it pass.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi.
@@ -46,8 +46,7 @@ THE DRILL (V466): done on 1f2ad1c6d; five GREEN rows are the builder's. The next
 
 ## Scratch
 
-- Kept, in this worktree's git-ignored `.night/verifier-keep/` (r45.sh's paths name the old scratch, set them
-  first): js/ (#903), sc/ (r45.sh, tdecide.py, times.py:
+- Kept, in this worktree's git-ignored `.night/verifier-keep/`: js/ (#903), sc/ (tdecide.py, times.py:
   rule 45 timed); mt/ (#1299, #1301, #1304).
 - Also kept here: lf/, ll/ (rule reach 2), pin5/ to pin11/ (the pin moves' R50 and runs), mp/ (M1-1), cw/ (#148 A),
   sr/ (second sessions' probes); c2/ (V359, both drill results); c3/-c30/ (V360-V458: each
@@ -64,6 +63,7 @@ THE DRILL (V466): done on 1f2ad1c6d; five GREEN rows are the builder's. The next
 ## How to resume
 
 - The start reads, then the inbox.
+- Each new refusal or default in a diff: its row, or a finding (V612).
 - Before a verdict, the whole suite, for a skill's words too (V549); gl/again.sh, a test gone by name (V428, missed V497, V568). Ask too: who may write any words that reach a session (V430);
   for a guard change, the time of our two long scripts, old and new (c29/hook_time.py, V449), and git's questions per command
   over the record (pin22/asks.py, V566).
