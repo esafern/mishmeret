@@ -378,6 +378,21 @@ def test_each_question_of_a_landing_refuses_alone(repo):
     assert "row" in repo.land() and repo.main() == head
 
 
+def test_a_merge_that_git_refuses_is_not_told_as_landed(repo):
+    """The full audit's 7m-1 (notes/PLAN-BLOCKING-TESTS.md): main's tree holds an unsaved edit of a file the landing
+    changes, so git refuses the merge; the hand says so and never "landed", main and the edit as they were."""
+    head = repo.commit("notes/LOG.md", "a note\n")
+    assert "row" in repo.land(kind="notes", plan=None) and repo.main() == head
+    repo.commit("notes/LOG.md", "another note\n")
+    edited = os.path.join(repo.root, "notes", "LOG.md")
+    with open(edited, "w", encoding="utf-8") as fh:
+        fh.write("an edit not committed\n")
+    answer = repo.land(kind="notes", plan=None)
+    assert "git merge --ff-only refused" in answer.get("no", "") and repo.main() == head, answer
+    with open(edited, encoding="utf-8") as fh:
+        assert fh.read() == "an edit not committed\n"
+
+
 def test_an_object_that_git_does_not_find_sound_is_neither_landed_nor_pinned(repo):
     """notes/PLAN-FENCE-AUDIT.md, 4: a file of the landing whose bytes are not those that its name was made from - all
     the time, until the lane check has run, or only since then. Main does not move, and it lands once the bytes are

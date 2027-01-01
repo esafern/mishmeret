@@ -162,8 +162,20 @@ def test_a_neighbors_broken_config_is_read_from_its_last_commit_that_reads(rg, m
 
 
 def test_the_runners_logins_are_closed_with_nothing_listed(rg):
-    for path in ("~/.pi/agent/auth.json", "~/.pi/agent/auth.json.bak", "~/.pi/agent/mcp-auth.json",
-                 "~/.claude/.credentials.json"):
-        assert _call(rg, "Read", file_path=path) == 2, path
-        assert _call(rg, "Bash", command=f"cat {path}") == 2, path
-    assert _call(rg, "Read", file_path="~/.pi/agent/settings.json") == 0
+    """Each login, its backup too, to each tool that reads a file or lists names (the full audit's 7m-4;
+    notes/PLAN-BLOCKING-TESTS.md)."""
+    logins = {"~/.pi/agent/auth.json": "~/.pi/agent/auth.json", "~/.pi/agent/auth.json?*": "~/.pi/agent/auth.json.bak",
+              "~/.pi/agent/mcp-auth.json": "~/.pi/agent/mcp-auth.json",
+              "~/.pi/agent/mcp-auth.json?*": "~/.pi/agent/mcp-auth.json.bak",
+              "~/.claude/.credentials.json": "~/.claude/.credentials.json"}
+    assert set(logins) == set(rg.LOGINS), "a login listed in the guard has its path here"
+    os.makedirs(os.path.join(rg.home, ".claude"))
+    for path in logins.values():
+        open(os.path.expanduser(path), "a").close()
+    ways = lambda path: (("Read", {"file_path": path}), ("Bash", {"command": f"cat {path}"}), ("Grep", {"pattern": "x", "path": path}),
+                         ("Glob", {"pattern": path}))
+    for path in logins.values():
+        for tool, given in ways(path):
+            assert _call(rg, tool, **given) == 2, (tool, path)
+    for tool, given in ways("~/.pi/agent/settings.json"):
+        assert _call(rg, tool, **given) == 0, tool

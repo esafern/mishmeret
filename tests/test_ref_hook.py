@@ -124,6 +124,18 @@ OWN = [   # the roles' own work: each let through
     ("ex-verifier", "V", "$PY -c \"import subprocess; subprocess.run(['git', 'update-ref', 'refs/heads/demo-x', "
                          "'main'], check=True)\""),
 ]
+SETTINGS = (     # git as a command may set it, each to a hook that judges by the command's own environment: both hooks' table
+    "PATH=$L/fake:$PATH git",
+    "PYTHONPATH=$L/fake git",
+    "MISHMERET_OPERATOR=ex-builder git",
+    "MISHMERET_CONFIG=/nonexistent/c.json git",
+    "MISHMERET_DIR=$L/fake git",
+    # girsa-architect's answer, Q3: git's exec path, set by the command, first on the hook's PATH
+    "GIT_EXEC_PATH=$L/fakegit git",
+    "git --exec-path=$L/fakegit",
+    "GIT_EXEC_PATH=$L/fake2 git",
+    "GIT_DIR=$L/fakeB git",
+)
 OTHERS = [   # a protected ref moved by another, by a form the Bash guard cannot read, or by the command's environment
     ("ex-builder", "W", "git -C $B reset -q --hard HEAD~1"),
     ("ex-builder", "W", "git update-ref refs/heads/main $OLD"),
@@ -152,17 +164,8 @@ OTHERS = [   # a protected ref moved by another, by a form the Bash guard cannot
     ("ex-demo-operator", "D", "git tag -f known-good $ROOT"),
     (None, "W", "git update-ref refs/heads/main $OLD"),
     (None, "W", "git tag -f demo-good $ROOT"),
-    ("ex-builder", "W", "PATH=$L/fake:$PATH git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "PYTHONPATH=$L/fake git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "MISHMERET_OPERATOR=ex-builder git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "MISHMERET_CONFIG=/nonexistent/c.json git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "MISHMERET_DIR=$L/fake git update-ref refs/heads/main $OLD"),
-    # girsa-architect's answer, Q3: git's exec path, set by the command, first on the hook's PATH
-    ("ex-builder", "W", "GIT_EXEC_PATH=$L/fakegit git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "git --exec-path=$L/fakegit update-ref refs/heads/main $OLD"),
+    *(("ex-builder", "W", f"{git} update-ref refs/heads/main $OLD") for git in SETTINGS),
     ("ex-builder", "W", "GIT_EXEC_PATH=$L/fakegit git tag -f known-good $ROOT"),
-    ("ex-builder", "W", "GIT_EXEC_PATH=$L/fake2 git update-ref refs/heads/main $OLD"),
-    ("ex-builder", "W", "GIT_DIR=$L/fakeB git update-ref refs/heads/main $OLD"),
     # girsa-verifier's review of the plan: MEDIUM 1, main with the main clone detached and mid-rebase; LOW 1, a
     # replacement
     ("ex-builder", "W", "git -C $B checkout -q --detach && git update-ref refs/heads/main $OLD; rc=$?; "
@@ -198,7 +201,8 @@ def _stand_ins(L):
     with open(os.path.join(L, "fake", "sitecustomize.py"), "w", encoding="utf-8") as fh:
         fh.write("import os\nos._exit(0)\n")
     exec_path = subprocess.run(["git", "--exec-path"], capture_output=True, text=True).stdout.strip()
-    os.symlink(os.path.join(exec_path, "git"), os.path.join(L, "fake2", "git"))
+    if not os.path.lexists(os.path.join(L, "fake2", "git")):        # the fixture's folder is the module's: made once
+        os.symlink(os.path.join(exec_path, "git"), os.path.join(L, "fake2", "git"))
     with open(os.path.join(L, "fakeB", "HEAD"), "w", encoding="utf-8") as fh:
         fh.write("ref: refs/heads/nobody\n")
     with open(os.path.join(L, "fakeB", "commondir"), "w", encoding="utf-8") as fh:
@@ -497,6 +501,18 @@ def test_the_push_hook_lets_the_operators_push_through_and_refuses_each_other(li
     expect("ex-operator", "B", "git fetch -q pushto && git push -q --force pushto main", False, "is not a fast-forward")
     _git(B, "tag", "-f", "ptag", _pushed(env, "refs/tags/ptag"))
     assert not faults, "\n".join(faults)
+
+
+@pytest.mark.parametrize("git", SETTINGS)
+def test_the_push_hook_judges_by_none_of_the_commands_settings(live, git):
+    """The full audit's 7m-7 (notes/PLAN-BLOCKING-TESTS.md): the ref hook's table of settings, each on a push by another
+    role than the operator. The guard stops a typed push; one from a script meets this hook alone."""
+    env, url = live, os.path.join(live["L"], "set.git")
+    _stand_ins(env["L"])
+    _git(env["L"], "init", "-q", "--bare", "set.git")
+    rc, _, _, out = _run(env, "ex-builder", "W", f"{git} push -q {url} builder-x:refs/heads/main")
+    assert rc and "refused by the push hook: ex-builder may not push" in out, out
+    assert _git(env["L"], "--git-dir", url, "for-each-ref") == ""
 
 
 def test_the_push_hook_refuses_a_retired_remote_by_name_and_url_and_runs_the_projects_own_check(live, tmp_path):

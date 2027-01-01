@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from conftest import PKG, REPO  # noqa: F401  (REPO: the placeholder project's root)
+from conftest import PKG, REPO, project_config  # noqa: F401  (REPO: the placeholder project's root)
 
 
 def _land():
@@ -2324,6 +2324,88 @@ def test_a_refused_main_tree_commit_unstages_its_own_names_and_never_writes_head
     with pytest.raises(land.Refused):
         land.commit("ex-operator", "notes", str(message), ["plan.md"], cwd=str(main))
     assert "NOT UNSTAGED: plan.md (placeholder lock) - unstage them: git reset -q -- plan.md" in capsys.readouterr().out
+
+
+def _as_operator(tmp_path, monkeypatch, **answers):
+    """The placeholder clone with ex-operator at work in its main tree, a code file and a document changed there, and a
+    message: (land, main, git, calls, message, a reader of what must not have moved)."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch, **answers)
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
+    message = tmp_path / "message.txt"
+    message.write_text("Placeholder change\n", encoding="utf-8")
+    (main / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
+    (main / "plan.md").write_text("# A placeholder plan, changed\n", encoding="utf-8")
+    return land, main, git, calls, str(message), lambda: (git(main, "rev-parse", "HEAD"),
+                                                         git(main, "diff", "--cached", "--name-only"))
+
+
+DOCS_ALONE = """import subprocess, sys
+staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+code = [n for n in staged if not n.endswith(".md")]
+print("NOT A DOCUMENT", code)
+sys.exit("--doc-only" in sys.argv and bool(code))
+"""
+
+
+def test_code_is_not_committed_in_the_main_tree_as_notes(tmp_path, monkeypatch):
+    """The full audit's 7m-1 (notes/PLAN-BLOCKING-TESTS.md): a notes commit meets no gate, no verdict and no words, so
+    the project's own lane check, run whole here, is told that it takes documents alone."""
+    real = _land().lane_check
+    land, main, git, calls, message, state = _as_operator(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "lane_check", real)
+    (main / "tools").mkdir()
+    (main / "tools" / "lanes.py").write_text(DOCS_ALONE, encoding="utf-8")
+    before = state()
+    with pytest.raises(land.Refused, match="the lane check refused"):
+        land.commit("ex-operator", "notes", message, ["placeholder.py"], cwd=str(main))
+    assert state() == before and calls["gate"] == []
+    land.commit("ex-operator", "notes", message, ["plan.md"], cwd=str(main))
+    assert git(main, "show", "--format=", "--name-only", "HEAD").split() == ["plan.md"]
+
+
+def test_code_that_fails_its_gate_is_not_committed_in_the_main_tree(tmp_path, monkeypatch):
+    """The full audit's 7m-1: the gate's "exit 1" alone stops nothing - the commit is not made, and main is free."""
+    land, main, git, calls, message, state = _as_operator(tmp_path, monkeypatch, gate_rc=1)
+    before = state()
+    with pytest.raises(land.Red, match="the landing gate is red"):
+        land.commit("ex-operator", "code", message, ["placeholder.py"], because="placeholder words", cwd=str(main))
+    assert state() == before and calls == {"board": ["hold", "release"], "gate": [str(main)]}
+
+
+def test_a_config_silent_on_the_verdict_asks_for_it(tmp_path, monkeypatch):
+    """The full audit's 7m-1: every new project's config leaves `land.verdict` out, and every other test sets it. land.py
+    read on such a config lands no code without the verifier's word."""
+    import importlib.util
+    _, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    cfg = project_config(REPO)
+    del cfg["land"]["verdict"]
+    silent = tmp_path / "silent.json"
+    silent.write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setenv("MISHMERET_CONFIG", str(silent))
+    spec = importlib.util.spec_from_file_location("land_silent", os.path.join(PKG, "land.py"))
+    land = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(land)
+    monkeypatch.setattr(land, "_names_before_hold", lambda *a: pytest.fail("the landing went on with no verdict"))
+    (tree / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: a code change")
+    before = git(main, "rev-parse", "main")
+    with pytest.raises(land.Refused, match="no READY TO LAND from ex-verifier"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main") == before
+
+
+def test_a_commit_that_git_refuses_is_not_told_as_made(tmp_path, monkeypatch, capsys):
+    """The full audit's 7m-1: the repository's own pre-commit hook refuses, and land.py says so, its names unstaged -
+    never "committed", with the sha of the commit before."""
+    land, main, git, calls, message, state = _as_operator(tmp_path, monkeypatch)
+    hook = main / ".git" / "hooks" / "pre-commit"
+    hook.parent.mkdir(exist_ok=True)
+    hook.write_text("#!/bin/sh\necho placeholder: no >&2\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    before = state()
+    with pytest.raises(land.Refused, match="git commit: placeholder: no"):
+        land.commit("ex-operator", "notes", message, ["plan.md"], cwd=str(main))
+    assert state() == before and "committed" not in capsys.readouterr().out
 
 
 def test_a_notes_move_of_main_is_refused_while_another_holds_main(tmp_path, monkeypatch, capsys):

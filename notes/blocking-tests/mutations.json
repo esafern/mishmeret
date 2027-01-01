@@ -1,0 +1,13 @@
+[
+  ["b1 the page listens on every address (S-step-5)", "ThreadingHTTPServer((\"127.0.0.1\", args.port), Handler)", "ThreadingHTTPServer((\"0.0.0.0\", args.port), Handler)", "mishmeret/board_server.py", "listens_on_this_mac_alone"],
+  ["b2 a notes commit takes code (L-step-25)", "rc, output = lane_check(where.top, role, doc_only=kind == \"notes\", because=because, message=fh.name,", "rc, output = lane_check(where.top, role, doc_only=False, because=because, message=fh.name,", null, "main_tree_as_notes"],
+  ["b3 a red gate stops no commit in the main tree (L-site-18)", "raise Red(f\"the {name} gate is red in {tree}\")", "pass", null, "fails_its_gate"],
+  ["b4 a config silent on the verdict needs none (L-step-76)", "_LAND.get(\"verdict\", True)", "_LAND.get(\"verdict\", False)", null, "silent_on_the_verdict"],
+  ["b5 git's refusal of a commit is told as made (L-site-49)", "raise Refused(f\"git commit: {(done.stderr or done.stdout).strip()}\")", "pass", null, "git_refuses_is_not_told_as_made"],
+  ["b6 git's refusal of the hand's merge is told as landed (H-site-17)", "raise ValueError(f\"git merge --ff-only refused: {(merged.stderr or merged.stdout).strip()}\")", "pass", "mishmeret/hand.py", "git_refuses_is_not_told_as_landed"],
+  ["b7 Grep reads a login (G-step-11)", "PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}:", "PASSES - {\"Read\", \"Glob\", \"Artifact\"}:", "mishmeret/role_guard.py", "('Grep',"],
+  ["b8 Glob names a login (G-step-13)", "PASSES - {\"Read\", \"Grep\", \"Glob\", \"Artifact\"}:", "PASSES - {\"Read\", \"Grep\", \"Artifact\"}:", "mishmeret/role_guard.py", "('Glob',"],
+  ["b9 a login's backup is open (G-kind-46)", "\"~/.pi/agent/mcp-auth.json?*\", \"~/.claude/.credentials.json\")", "\"~/.claude/.credentials.json\")", "mishmeret/role_guard.py", "a login listed in the guard has its path here"],
+  ["b11 a login's backup is matched by no file that is there", "(glob.glob(p) if GLOBBY.search(p) else [p])", "[p]", "mishmeret/role_guard.py", "auth.json.bak"],
+  ["b10 the push hook judges by the command's settings (R-step-9)", "c=$(printf '%s\\\\n' \"$lines\" | env -i PATH=", "c=$(printf '%s\\\\n' \"$lines\" | env PATH=", "mishmeret/ref_hook.py"]
+]

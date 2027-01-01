@@ -389,6 +389,26 @@ def test_the_board_folder_keeps_one_old_log_and_a_months_session_records(tmp_pat
     assert log.read_bytes() == b"small", "a log under the limit stays"
 
 
+def test_the_boards_page_listens_on_this_mac_alone(tmp_path, monkeypatch):
+    """The full audit's 7m-5 (notes/PLAN-BLOCKING-TESTS.md; TUTORIAL.md's word): the address that the server itself binds
+    is this machine's own. Behind it stand only the Host and Origin checks, which read what the caller writes."""
+    import importlib.util
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    bound = []
+
+    class Bound(bs.ThreadingHTTPServer):        # a real socket, asked where it listens, and closed
+        def serve_forever(self):
+            bound.append(self.socket.getsockname()[0])
+            self.server_close()
+    monkeypatch.setattr(bs, "ThreadingHTTPServer", Bound)
+    bs.main(["--port", "0"])
+    assert bound == ["127.0.0.1"]
+
+
 def test_the_board_takes_answers_only_from_its_own_page_and_only_as_a_json_object(tmp_path, monkeypatch):
     """The Mishmeret audit's items 8 and 18 (2026-11-01): the guard that keeps another website the reviewer visits from
     answering a role's question had no test - switched off, every test passed; and a JSON list sent to either route
