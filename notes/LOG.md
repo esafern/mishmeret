@@ -480,6 +480,13 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
     * ONE HEAVY RUN AT A TIME ON THIS MAC (#3155): I had run eleven rows in three parallel parts just after the rule was
       given, before I read it. The landing's largest process held 184 MB (/usr/bin/time -l), so the 7.5 GB ones that
       the operator asked about were not this suite's, as far as it runs in my fence.
+    * THE CHECK: NOT YET (#3171), two MEDIUM in setup_project.py, two LOW, a NIT, a NOTE, all taken, 4d824bb6. Setup run
+      twice before the commit printed no `git add`, and my new warning led there; a file let in by a `!` line was called
+      ignored. My test had committed by hand where a person follows the printed steps: a test of printed steps runs
+      them as printed. RUN: 852 passed, 114 skipped; 22 rows RED.
+    * READY TO LAND (#3174), its whole suite outside a fence 966 passed. LANDED 4e06fbc1..d6b29a72, the gate inside my
+      fence 852 passed, 114 skipped, main 845. The operator told that it is the last (#3176). OWED at the next change
+      of setup_project.py: #3174's LOW 3, `core.quotepath=false` in the steps' ls-files, with a test and a row.
 - M143 (Board #244 A, what blocks 1.0; the operator's #3149), 2027-01-01: three pieces in two landings.
     * THE SIX TESTS (the audit's V-7m.md, 2 to 7; PLAN-BLOCKING-TESTS.md), 1dd20b16, and A TYPED ANSWER OUTLIVES EVERY
       REDRAW (4c-M9; PLAN-DRAFTS.md; with #3131's NIT), 1164b141, on `builder-drafts`. RUN: the whole suite on a clone

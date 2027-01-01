@@ -39,10 +39,10 @@
 
 ## Next, in order (#1016, the reviewer)
 
-1. BOARD #244 A, what blocks 1.0 (#3149; M143, M144): the first landing is on main, a880b089. The second and last,
-   with #245 A and #246 A: `builder-setup-words` 44134f33 (PLAN-SETUP-WORDS.md, PLAN-TWO-GATES.md), with the verifier,
-   #3170. Then landed, and the operator told that it is the last.
-   ALL ELSE IS FROZEN (#3083). #232 A done (M138-M142; private: `.night/builder-keep/fence-audit/`).
+1. NOTHING IN HAND. #244 A, #245 A and #246 A are on main, ..d6b29a72 (M143, M144), the operator told (#3176). The
+   closing read before the tag is not mine to start; what it finds may come here. ALL ELSE IS FROZEN (#3083).
+   At the next change of setup_project.py: #3174's LOW 3 (M144).
+   #232 A done (M138-M142; private: `.night/builder-keep/fence-audit/`).
    After 1.0: #236; the operator's order (#238 A, #239 A).
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
    NOT TO BUILD: #824, the journal (M118, #202 A).
