@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V610.** 2027-01-01 - #3150, the operator: our own pin 3a127965 -> 6be40ad2 (Board #240 A), d3dd6d7b: READY TO LAND (typed #3151), after the push, as #240 says. Each fence, old and new, with each
+  pin's code inside it: a role that is up keeps working. The hand's landing takes about 5 s longer. The suite in three parts: 935 passed, 8 failed by the order of my parts; in the file's own order all
+  pass. NIT 1 to the builder (#3152): a test that loads land.py first, under another project's config, leaves the verdict rule on. A RED UNDER LOAD IS READ BEFORE IT IS CALLED LOAD: the machine
+  stood at 6% idle, each of the eight passed alone, and the cause was the order. To see: the landing, the first outside a fence by the new code. own-pin-6be40ad2-2027-01-01.md; verifier-keep/pin25/.
 - **V609.** 2027-01-01 - the session's finish (V594 to V608). Nothing in check, the inbox empty, no role's corner waits on this one. #232's three fixes are on main, each checked: the third place ..d9a63c7f, the
   double click ..0a3b9a47 with "Not pressed" ..53221ca5, the README's project ..298605c2 and its round ..6be40ad2. Owed by the builder: #3131's NIT, #3144's two. Not run by me: Linux; setup with `--write` on
   either real project; a real session that follows the README (Board #241, open); no project runs these fixes before its pin moves (#240, open). Of the scratchpad, 035767958485, the copies are deleted and the
