@@ -4,8 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-29 (A65): at start, see that .night/history has it. A62: secrets-build-2026-12-27.md, 8-12. A58:
-  uv-rules-2026-12-26.md, 8-12. A59: foreign-local-2026-12-19.md, 1-4.
+- ONE HEAVY RUN AT A TIME ON THIS MAC (#3156, the reviewer, 2027-01-01, until lifted): any run over a minute is
+  `/usr/bin/lockf -k /tmp/mac-heavy-tests.lock nice -n 10 <command>`, outermost, never nested, its wait not timed.
+- A62: secrets-build-2026-12-27.md, 8-12. A58: uv-rules-2026-12-26.md, 8-12. A59: foreign-local-2026-12-19.md, 1-4.
 - THE CLAUDE ROLES' FENCE: claude-homes-2026-12-25.md (41-50), gate-in-a-fence-2026-12-25.md (51-58). The builder is in
   it since 12-27 (#199 done); then the operator, the verifier last (58). NOT SEEN there: the true token by `--trial`, a
   killed session's end row.
@@ -36,21 +37,21 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   (a look before a delete too, and a check after an edit);
   `cd X || exit 1`; a result acted on goes through check.py, never `| tail`. `git push -h` is a push to the guard.
 - Commits: `land.py commit|land mishmeret-architect notes` from `~/work/mishmeret-architect`, main merged first by
-  `python3 .claude/check.py -n 6 -- git merge --ff-only main` (piped into tail at two starts).
+  `python3 .claude/check.py -n 6 -- git merge --ff-only main`.
 
 ## Waiting on others
 
-- The reviewer: the USB key, then its steps (from step 5 every push asks).
+- The reviewer: the USB key's steps (from step 5 every push asks).
 - Landed, not read by me: the hand (389fa5a), the fence for pi roles (b938e8a3), the restart (1800f169), the local
   list (d6ba4141), uv (f645bd89), the secrets (06d360ce), our tmux server (ae03d911).
-- mishmeret-operator: #1387 (start me 2027-01-01 for #112 B's count); #1723 for Girsa (guard.push_check only once its
-  pin reaches 9261002 and the install has run there; check_push.py's mode 644).
+- mishmeret-operator: #1723 for Girsa (guard.push_check only once its pin reaches 9261002 and the install has run
+  there; check_push.py's mode 644).
 - The drill (#2390): drill-record-2026-12-24.md, 9-22 LANDED. Its first whole run so is mishmeret-verifier's, by
   2027-01-15. Its stale rows (2f4759b) not read by me.
 
 ## The reviewer's
 
-- Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence), part of the fence too. Both CLAUDE.md
+- Remote Login off (#140 A; still on 12-25, by A47; not readable from my fence). Both CLAUDE.md
   files are locked (`uchg`, #141 A).
 - Told in my pane 12-25, no answer: a landing without the verifier's word keeps `--because` (A53).
 - An API key to change (printed 12-22; #2040). Claude Code's sign-in is renewed, to 2027-01-24 (#2549).
@@ -59,10 +60,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Offered: config refusing land.planned == land.verifier.
 - #521: land.py land refusing "uncommitted changes" right after a commit: it says which since 81e824ae; run it again.
-- Not verified, in the A12 answer: that `claude -p` with no grant cannot write.
-- Not verified, 12-20: that a running Claude Code session takes settings.local.json at once; the round's lane_self.sh
-  and forged_verdict.sh's selection not run again; Girsa's 150 push words not counted; that an older git ignores
-  configured hooks (inferred).
+- Not verified: that `claude -p` with no grant cannot write (A12). 12-20: that a running Claude Code
+  session takes settings.local.json at once; the round's lane_self.sh and forged_verdict.sh's selection not run again;
+  Girsa's 150 push words not counted; that an older git ignores configured hooks (inferred).
 - Not verified, 12-24: step 7's release link and its token in `gh`. 12-25: that a year's token can be taken back.
 - Not verified, 12-22 (the fence): a `!` line in a fenced pane; WezTerm's socket; colima; Girsa's and Norm's roles.
 - Not read: the verifier's reviews of my answers since 12-14; whether A12's, the guard keys', the visitor's and the
@@ -70,7 +70,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-0. 2027-01-01: #112 B's count, on the operator's REQUEST (echocount.py's readers, printf/echo writes into a file per
+0. 2027-01-03: #112 B's count, on the operator's REQUEST (#1387; echocount.py's readers, printf/echo writes into a file per
    active day, before and after; a rise to the reviewer). A fenced role's home is one more folder for extract.py.
 1. At start: the notebook's section 1, the inbox, `board.py list`. Under pi check `$MISHMERET_ROLE`.
 2. When asked, a build against its conditions: the secrets' (8-12), uv's (8-12), the local list's (1-4), the hand's

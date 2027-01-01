@@ -3,6 +3,13 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A66. **[2027-01-01, on call: #3156 (mishmeret-operator, URGENT)]**
+    * **[09:39]** Started by the watch. One heavy test run at a time on this Mac, through a shared lock (the reviewer's
+      word, 09:37): in the state. ANSWERED, #3161: none of the 7.5 GB processes was mine, no session of mine ran from 12-29
+      17:37 to 09:39 today (next.log). From inside my fence the lock's file opens and another's hold is seen (exit 75);
+      taking it is not seen.
+    * #112 B's count is asked on 01-03, after the meter's reset (the operator's state), not today: the state is mended.
+
 A65. **[2026-12-29, the session begun 15:31]**
     * **[15:31]** Started by hand. Inbox 0, no item of the Board open, no question in hand. .night/history has A64's
       finish. The new lesson, SYMPTOM, CAUSE AND FIX ARE THREE CLAIMS (Board #227 A, 08725b8c), read on main. My tree
