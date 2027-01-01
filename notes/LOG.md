@@ -465,6 +465,21 @@ M77. **[2026-12-18, rule reach 7 built (notes/PLAN-MISS-ROWS.md; READY ONCE REVI
       and the guard refuses that step to every role. A procedure is read once as the one who does it, step by step.
     * A NEW PROJECT'S OWN SERVER (#2778's LOW 2), `builder-setup-socket`: READY TO LAND #2782, LANDED
       355f3ea4..9c49af1f, 809 passed. Its verdict found that such a project started no role: M119.
+- M144 (Board #244 A's second landing, with #245 A and #246 A), 2027-01-01: `builder-setup-words`, 44134f33. Its check
+  asked (#3170).
+    * THE FIRST LANDING: READY TO LAND (#3159), LANDED dca3ae6e..a880b089, the gate inside my fence 845 passed, 114
+      skipped, main 829. Its LOW 1 and NIT 1 are in the second (41250525; two rows more in notes/drafts).
+    * THE STARTER LANE CHECK TAKES DOCUMENTS ALONE AS NOTES, 79b02287: #245, answered A by the reviewer in my pane
+      ("fix the starter lane check with the second landing"). Four rows more in notes/setup-words.
+    * A LANDING'S TWO SUITES ONE AFTER THE OTHER UNDER PRESSURE, 3f2fb5ae (#246 A, the operator's #3165;
+      PLAN-TWO-GATES.md). One project runs the machine's CPU watch, so its state is looked for on the Boards of
+      `projects` too. 13 rows RED. Not run: a stop by a real signal in the second suite, asked of the verifier.
+    * RUN: the whole suite on a clone inside my fence. First 1 failed, 850 passed: "(VERSION)" in the README was read as
+      a rule's name, by a test in tests/test_board.py that the tests of the changed files did not reach. Mended; 851
+      passed, 114 skipped.
+    * ONE HEAVY RUN AT A TIME ON THIS MAC (#3155): I had run eleven rows in three parallel parts just after the rule was
+      given, before I read it. The landing's largest process held 184 MB (/usr/bin/time -l), so the 7.5 GB ones that
+      the operator asked about were not this suite's, as far as it runs in my fence.
 - M143 (Board #244 A, what blocks 1.0; the operator's #3149), 2027-01-01: three pieces in two landings.
     * THE SIX TESTS (the audit's V-7m.md, 2 to 7; PLAN-BLOCKING-TESTS.md), 1dd20b16, and A TYPED ANSWER OUTLIVES EVERY
       REDRAW (4c-M9; PLAN-DRAFTS.md; with #3131's NIT), 1164b141, on `builder-drafts`. RUN: the whole suite on a clone

@@ -15,14 +15,15 @@
 - The brief core's step 1, LANDED ..b7bf13a (#1392). Open: NOTE 1 (y7 GREEN), NIT 1.
 - Rule reach 7 ..a9bcf92. Open: older tests' importorskip (M77); 70 older rows apart in the drill (#1414).
 - Rule reach 1b (#95 A). Open: a12-gaps' a2 GREEN (A12's). Second sessions' request (#1510): NIT 2.
-- P (the push hook) ..19c38a7; the showcase's ids ..0aa3915; the push check's env and `sh -p` ..9261002 (log
-  M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
-- The env gap (#147 A), LANDED ..ca75b77 (log M81). The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
+- P (the push hook) ..19c38a7 (log M80). Open: P's NOTE 3, [pin] reads no `git worktree move` destination.
+- The shell forms (#151 A) ..0202f5c (M82). Open: LOW 2.
 - M1-1 (#153 A) ..3d2f84e (M83). Open: NOTE 1.
 
 ## In flight
 
 - At 97% of the week: finish and exit (#164 A).
+- ONE HEAVY RUN AT A TIME, no suite split, until the reviewer lifts it (#3155): `/usr/bin/lockf -k
+  /tmp/mac-heavy-tests.lock nice -n 10 <command>` outermost, in the background.
 - On the Board alone: what #2385, #2427 and #2430 leave open (#2157; #184 A); the fence's open points, #2167, #2173,
   #2184, #2195, #2447; #2255's NIT; #2733's NOTE 2.
 - M117's #2778 note 2. Job slots (M116), LANDED. Open: N read again a week after the pin has it, the drill's take after
@@ -38,10 +39,9 @@
 
 ## Next, in order (#1016, the reviewer)
 
-1. BOARD #244 A, what blocks 1.0 (#3149; M143), two landings; the operator told of each, and which is the last:
-   a. `builder-drafts` 1164b141 (PLAN-DRAFTS.md): with the verifier, #3153.
-   b. `builder-setup-words` 26fbf3af, on (a) (PLAN-SETUP-WORDS.md): once (a) has landed, rebased, the whole suite, the
-      verifier. #245, if A, goes in with it.
+1. BOARD #244 A, what blocks 1.0 (#3149; M143, M144): the first landing is on main, a880b089. The second and last,
+   with #245 A and #246 A: `builder-setup-words` 44134f33 (PLAN-SETUP-WORDS.md, PLAN-TWO-GATES.md), with the verifier,
+   #3170. Then landed, and the operator told that it is the last.
    ALL ELSE IS FROZEN (#3083). #232 A done (M138-M142; private: `.night/builder-keep/fence-audit/`).
    After 1.0: #236; the operator's order (#238 A, #239 A).
 2. Rule reach 4: due 2027-01-20. Windows (#950) waits for #951; #949 joins.
